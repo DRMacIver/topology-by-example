@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
 from pathlib import Path
 import re
@@ -146,9 +146,11 @@ class Plan:
     rigid: dict[int, int]
     spheres: dict[int, int]
     circles: dict[int, int]
+    fans: dict[int, tuple[int, int]] = field(default_factory=dict)
 
     def unary(self) -> dict[int, int]:
-        return self.copies | self.twins | self.rigid | self.spheres | self.circles
+        fans = {w: x for w, (x, _) in self.fans.items()}
+        return self.copies | self.twins | self.rigid | self.spheres | self.circles | fans
 
     def words(self) -> set[int]:
         return (self.direct.keys() | self.pairs.keys() | self.caps.keys() | self.unary().keys())

@@ -139,7 +139,7 @@ private theorem keepsLeft (hx : IsMax x) (hy : IsMax y)
   rw [eq, f.symm_apply_apply]
   rfl
 
-private theorem fixImage {i : X → Z} {p : Z → X} (inv : Function.LeftInverse p i)
+theorem fixImage {i : X → Z} {p : Z → X} (inv : Function.LeftInverse p i)
     (mi : Monotone i) (mp : Monotone p) (rig : OrderRigid X)
     (f : Equiv.Perm Z) (hf : PreservesOrder f)
     (keep : ∀ a, i (p (f (i a))) = f (i a))

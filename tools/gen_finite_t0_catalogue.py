@@ -109,6 +109,10 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
             # points and can omit the first set of leaves.
             size, maxima = (4 * n - m, 2 * n) if x & 8192 else (7 * n, 4 * n)
             offer(compact.rigid(x), size, maxima, result.rigid, x)
+        if x & 1088 == 1088 and not x & 4096 and (pair := compact.twin(x)) is not None:
+            # At one maximal point the tips admit exactly the symmetric group.
+            offer(pair, n + 2, m + 1, result.fans, (x, 2))
+            offer(compact.twin(pair), n + 3, m + 2, result.fans, (x, 3))
         offer(compact.twin(x), 3 * n, 2 * n, result.twins, x)
         offer(compact.circle(x, False), 12 * n, 8 * n, result.circles, x)
         offer(compact.sphere(x, False), 18 * n, 12 * n, result.spheres, x)
@@ -173,6 +177,9 @@ def recipes(p: compact.Plan) -> dict[int, str]:
                     continue
                 entries[w] = (f"FixedWedge.markedCertified {compact.row(p.direct[x])} euler{x}\n"
                               f"    row{y} {compact.CHECK} {compact.CHECK}")
+        for w, (x, k) in sorted(p.fans.items()):
+            if x in entries and w not in entries:
+                entries[w] = f"Fan.certified {k} row{x} {compact.CHECK}"
         for name, edges in [("double", p.copies), ("twins", p.twins),
                             ("cap", p.caps), ("rigid", rigid)]:
             for w, x in sorted(edges.items()):
@@ -240,7 +247,7 @@ def generate(p: compact.Plan, count: int = 12) -> str:
     imports = compact.table_imports([
         f"public import TopologyByExample.Wip.FiniteT0CompactPart{i}" for i in range(count)
     ])
-    imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastDirectWedge")
+    imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFan")
     lines = ["""/-
 Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.

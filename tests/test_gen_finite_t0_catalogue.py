@@ -13,8 +13,8 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 1836
-    assert sum(n < 200 for n, _ in costs.values()) >= 1433
+    assert len(costs) >= 1902
+    assert sum(n < 200 for n, _ in costs.values()) >= 1634
     assert all(0 <= m <= n <= 1000 for n, m in costs.values())
     assert costs[2776642688] == (6, 4)
     assert costs[2776641664] == (10, 4)
@@ -41,6 +41,15 @@ def test_concrete_catalogue():
                 assert x & 64 and gen.rigid(x) == w
                 assert costs[w] == ((4 * n - m, 2 * n) if x & 8192 else (7 * n, 4 * n))
             kinds["rigid"] += 1
+        elif w in plan.fans:
+            x, k = plan.fans[w]
+            assert x in seen and k in (2, 3)
+            assert x & 1088 == 1088
+            assert w == (gen.twin(x) if k == 2 else gen.twin(gen.twin(x)))
+            n, m = costs[x]
+            assert costs[w] == (n + k, m + k - 1)
+            assert term == f"Fan.certified {k} row{x} {gen.CHECK}"
+            kinds["fan"] += 1
         elif w in plan.circles or w in plan.spheres:
             x = (plan.circles | plan.spheres)[w]
             assert x in seen
@@ -102,8 +111,8 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=158, pair=331, double=431, twins=433, cap=739, rigid=34,
-                         product=72, wedge=30, structural=32)
+    assert kinds == dict(code=158, pair=306, double=420, twins=192, cap=762, rigid=34,
+                         fan=254, product=72, wedge=30, structural=32)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
 

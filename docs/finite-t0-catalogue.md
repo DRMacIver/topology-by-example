@@ -69,6 +69,14 @@ test works even when the second space is itself a large wedge. The resulting
 rigid wedge has $n_1+n_2-1$ points. See
 [the wedge proof](../lean/TopologyByExample/Wip/FiniteT0FastDirectWedge.lean).
 
+A rigid semiregular space also gives two inexpensive examples with
+nontrivial automorphisms. Choose a maximum with a largest principal ideal
+and put two or three incomparable points immediately above it. Each new
+point now has more predecessors than any old point, so automorphisms
+preserve the original space and fix it pointwise. The new points may be
+permuted freely. This gives the groups $S_2$ and $S_3$, respectively.
+See [the proof](../lean/TopologyByExample/Wip/FiniteT0FastFan.lean).
+
 The command compares predicted sizes with the lengths of the actual Lean
 enumerations. It also samples some structural witnesses outside the planner.
 The 1,000-point limit is still a work in progress. The command reports how
