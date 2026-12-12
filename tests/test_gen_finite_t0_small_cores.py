@@ -37,3 +37,9 @@ def test_marked_maps():
         for j in range(70):
             if mask >> j & 1:
                 assert (1, 2, 7, 11)[cores.PROJECTION[i]] >> cores.PROJECTION[j] & 1
+
+
+def test_seifert_presentation_fresh():
+    import gen_finite_t0_seifert_group as group
+
+    assert group.OUTPUT.read_text() == group.generate()

@@ -254,7 +254,8 @@ class KnuthBendix:
         del self.rules[lhs]
         self.lengths = {len(k) for k in self.rules}
 
-    def complete(self) -> None:
+    def complete(self, *, until: tuple[Word, ...] = ()) -> None:
+        """Optionally stop once the requested words have proofs, even for infinite groups."""
         k = self.pres.gens
         for l in range(2 * k):
             self.add_rule((l, inv_letter(l)), (), [])
@@ -267,6 +268,8 @@ class KnuthBendix:
         for i, r in enumerate(self.pres.rels):
             push_eq(tuple(r), (), [((), i, False)])
         while pending:
+            if until and all(self.membership(w) is not None for w in until):
+                return
             if len(self.rules) > self.max_rules:
                 raise RuntimeError("Knuth-Bendix: too many rules")
             _, _, u, v, proof = heapq.heappop(pending)
@@ -874,10 +877,11 @@ def no_long_decl(text: str) -> str:
 class Bundle:
     """A presentation, its Knuth--Bendix completion and the claims made against it."""
 
-    def __init__(self, name: str, pres: Pres):
+    def __init__(self, name: str, pres: Pres, *, until: tuple[Word, ...] = ()):
         self.name = name
         self.pres = pres
-        self.kb = complete(pres)
+        self.kb = KnuthBendix(pres)
+        self.kb.complete(until=until)
         self.claims: list[list[Factor]] = []
         self.deriv: Derivation | None = None
         self.final: list[list[Factor]] = []

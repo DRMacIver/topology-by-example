@@ -438,8 +438,8 @@ class Target:
     derivation)."""
     lean: str
     pres: gc.Pres
-    values: tuple[bool, bool, bool, bool]   # trivial, abelian, finite, torsion-free
-    facts: tuple[str, str, str, str]
+    values: tuple[bool, bool, bool, bool] | tuple[()]   # trivial, abelian, finite, torsion-free
+    facts: tuple[str, str, str, str] | tuple[()]
     own: bool = False
     torsion: tuple[Word, int] | None = None
 
@@ -649,7 +649,12 @@ class Certificate:
 
 def certify(model: Model, tg: Target) -> Certificate:
     order = core(build_model(model.term))
-    tree = bfs_tree(order)
+    return certify_order(model, tg, order)
+
+
+def certify_order(model: Model, tg: Target, order: Order, root: int = 0) -> Certificate:
+    """Use an existing labelled order and a chosen root for the spanning tree."""
+    tree = bfs_tree(order, root)
     assert check_tree(order, tree)
     pres = edge_pres(order, tree)
     sim = simplify(pres)
@@ -713,13 +718,16 @@ def emit(cert: Certificate) -> str:
     return em.render()
 
 
-def emit_body(em: gc.Emitter, cert: Certificate) -> None:
+def emit_body(em: gc.Emitter, cert: Certificate, *, existing_code: str | None = None) -> None:
     """Emit declarations for one model inside an existing certificate namespace."""
     md, tg, p = cert.model, cert.target, cert.model.name
     emit_target(em, tg)
     rows = gc.lean_list([str(x) for x in cert.order], "    ")
     tr = cert.tree
-    em.add(f"/-- The space: {md.title}. -/\ndef {p}Code : Code :=\n  ⟨{rows}, by decide +kernel⟩\n")
+    if existing_code:
+        em.add(f"/-- The original labelled order. -/\nabbrev {p}Code := {existing_code}\n")
+    else:
+        em.add(f"/-- The space: {md.title}. -/\ndef {p}Code : Code :=\n  ⟨{rows}, by decide +kernel⟩\n")
     em.add(f"/-- A BFS spanning tree of the comparability graph of `{p}Code`. -/\n"
            f"def {p}Tree : TreeData :=\n  ⟨{tr.root},\n  {gc.lean_list([str(x) for x in tr.parent])},\n"
            f"  {gc.lean_list([str(x) for x in tr.depth])}⟩\n\n"
@@ -763,6 +771,8 @@ def emit_body(em: gc.Emitter, cert: Certificate) -> None:
            f"  (fundamentalGroupMulEquiv {p}Tree {p}Tree_check).trans <|\n"
            f"    (Pres.congrMulEquiv {p}Edge_eq).trans <|\n"
            f"      Tietze.mulEquiv {p}Deriv_check {dc} {p}Tietze_check\n")
+    if not tg.values:
+        return
     v = "⟨" + ", ".join(lean_bool(b) for b in tg.values) + "⟩"
     facts = [f.format(dc=dc) for f in tg.facts]
     em.add(f"/-- The four fundamental-group coordinates of `{p}Code`. -/\n"
