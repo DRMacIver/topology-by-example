@@ -28684,8 +28684,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Ch. 5 (Heath, Exactly k-to-1 Maps), Question 9, p. 92",
-      "axioms_or_forcing_note": "ZFC open problem; whereas arcs and odd-Euler graphs admit no 2-to-1 maps, every known continuum admits a k-to-1 map for all k ≥ 3.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes. One metric continuum admits no exactly k-to-one map onto a metric continuum for any finite k ≥ 2. In particular, k = 3 works.",
       "rank": 917,
       "id": "TBE-OP-0917"
     },
