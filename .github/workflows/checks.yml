@@ -94,7 +94,9 @@ jobs:
             exit 0
           fi
           git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '^(lean/|data/crosswalks/steen-seebach--mathlib/|\.github/workflows/checks\.yml$)'; then
+          git diff --name-only "$BASE_SHA" HEAD > "$RUNNER_TEMP/changed-inputs"
+          if grep -Eq -e '^(lean/|data/crosswalks/steen-seebach--mathlib/|\.github/workflows/checks\.yml$)' \
+              -e '^tools/(lean_build_profile|gen_finite_t0_compact)\.py$' "$RUNNER_TEMP/changed-inputs"; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -216,6 +218,49 @@ jobs:
           else
             lake build --wfail
           fi
+
+      # The 32-coordinate classification is a separate Lake target while being
+      # developed. Recheck its full import closure on changes to that work, with
+      # only unrelated dependencies from the library build above cached.
+      - name: Check finite T₀ benchmark scope
+        id: table-scope
+        if: steps.scope.outputs.run == 'true'
+        shell: python
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          import os
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, "tools")
+          from lean_build_profile import table_changed
+          event = os.environ["EVENT"]
+          run = event in {"schedule", "workflow_dispatch"}
+          if event == "pull_request":
+              path = Path(os.environ["RUNNER_TEMP"]) / "changed-inputs"
+              run = not path.exists() or table_changed(Path("lean"), path.read_text().splitlines())
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("run=" + str(run).lower(), file=output)
+
+      - name: Cold build of the finite T₀ classification
+        id: table-build
+        if: steps.table-scope.outputs.run == 'true'
+        run: |
+          python3 tools/lean_build_profile.py --cold-table --threads "$(nproc)" \
+            --output work/finite-table-profile || {
+              tail -100 work/finite-table-profile/build.log
+              exit 1
+            }
+
+      - name: Finite T₀ build measurements
+        if: ${{ !cancelled() && steps.table-build.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: finite-table-profile
+          path: |
+            work/finite-table-profile/build.log
+            work/finite-table-profile/result.json
+          if-no-files-found: warn
 
       - name: Cold build measurements
         if: ${{ !cancelled() && env.CLEAN == 'true' && steps.build.outcome != 'skipped' }}

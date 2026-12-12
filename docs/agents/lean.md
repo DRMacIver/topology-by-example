@@ -83,6 +83,21 @@ Prefer paired before/after runs on the same machine; matching runner labels and
 CPU counts alone do not establish comparable hardware performance.
 Restored project artifacts and incremental runs are not cold-build measurements.
 
+**Finite T₀ classification.** The 32-coordinate target is
+`TopologyByExample.Wip.FiniteT0Compact`. Run `lake build --wfail` with that target
+for development. To time the full table with unrelated imports cached, run
+`python3 tools/lean_build_profile.py --cold-table --threads 4 --output work/table-profile`
+from the repository root after building the library. It stages a temporary package
+with the same sources and pinned dependencies. All transitive imports under
+`Wip/` and `Slices/FiniteT0/` start cold, including the projected table, supporting
+theory and upper bound. Lake checks that the other
+imports are already built before timing starts. The tool rejects a successful run
+if the rebuilt modules differ from the expected set. Setup and lint are excluded.
+Checks runs this measurement on pull requests changing the target or these
+dependencies, on manual runs and on the weekly clean run. The `finite-table-profile`
+artifact contains the log and timing report. The target remains outside the
+published library while under development.
+
 `--profile TopologyByExample.Theorems.Example` instead recompiles one already-built
 module into the measurement directory using Lake's module setup and compiler
 options, with declaration/tactic profiling enabled. Its imports are prebuilt;

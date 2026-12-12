@@ -3,6 +3,7 @@
 Examples (from the repository root):
   python3 tools/lean_build_profile.py --cold --threads 4 --output work/lean-baseline
   python3 tools/lean_build_profile.py --cold --threads auto --output work/lean-local
+  python3 tools/lean_build_profile.py --cold-table --threads 4 --output work/lean-table
   python3 tools/lean_build_profile.py --profile TopologyByExample.Theorems.Example \
       --output work/lean-example
 
@@ -10,6 +11,9 @@ Cold means no project build artifacts, with Mathlib already prebuilt. Existing
 project artifacts are moved aside, never removed. Close other builds in this
 checkout before running. Profiling compiles a module anew against built imports;
 it is not a cold whole-project measurement.
+
+--cold-table uses a temporary copy with unrelated dependencies cached.
+It rechecks the finite T₀ slice and the 32-coordinate classification together.
 """
 
 from __future__ import annotations
@@ -22,11 +26,14 @@ from pathlib import Path
 import platform
 import re
 import resource
+import shutil
 import subprocess
+from tempfile import TemporaryDirectory
 import time
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
+TABLE = "TopologyByExample.Wip.FiniteT0Compact"
 BUILT = re.compile(r"Built (TopologyByExample[\w.]*) \(([\d.]+)(ms|s)\)")
 
 
@@ -86,11 +93,62 @@ def prepare_cold_build(lean: Path) -> Path | None:
     return backup
 
 
+def table_inputs(lean: Path) -> tuple[set[str], set[str]]:
+    """Find the table and unrelated imports. Lake verifies the split."""
+    modules = set()
+    pending = [TABLE]
+    while pending:
+        name = pending.pop()
+        if name in modules:
+            continue
+        modules.add(name)
+        source = lean / Path(*name.split(".")).with_suffix(".lean")
+        pending.extend(re.findall(
+            r"^\s*(?:public\s+)?(?:meta\s+)?import\s+(TopologyByExample(?:\.\w+)+)",
+            source.read_text(), re.M))
+    # The public slice also contains the projected witness table and much of
+    # the topology needed by the full table. Include both in the timed build.
+    prefixes = ("TopologyByExample.Wip.", "TopologyByExample.Slices.FiniteT0.")
+    cold = {m for m in modules if m.startswith(prefixes)}
+    return cold, modules - cold
+
+
+def table_changed(lean: Path, changes: list[str]) -> bool:
+    """Run the cold measurement on table PRs without charging unrelated builds."""
+    inputs = {"tools/lean_build_profile.py", "tools/gen_finite_t0_compact.py"}
+    cold, _ = table_inputs(lean)
+    inputs.update("lean/" + name.replace(".", "/") + ".lean" for name in cold)
+    return not inputs.isdisjoint(changes)
+
+
+def stage_table(lean: Path, target: Path, cold: set[str], warm: set[str]) -> None:
+    """Copy sources and only warm build products into an empty Lake package."""
+    (target / ".lake").mkdir()
+    (target / ".lake/packages").symlink_to((lean / ".lake/packages").resolve(),
+                                            target_is_directory=True)
+    for file in ["lake-manifest.json", "lakefile.toml", "lean-toolchain", "TopologyByExample.lean"]:
+        shutil.copyfile(lean / file, target / file)
+    for name in cold | warm:
+        path = Path(*name.split("."))
+        source = path.with_suffix(".lean")
+        (target / source.parent).mkdir(exist_ok=True, parents=True)
+        shutil.copyfile(lean / source, target / source)
+        if name not in warm:
+            continue
+        for directory in [".lake/build/lib/lean", ".lake/build/ir"]:
+            parent = Path(directory) / path.parent
+            (target / parent).mkdir(exist_ok=True, parents=True)
+            for file in (lean / parent).glob(path.name + ".*"):
+                if file.is_file() and not file.name.endswith(".setup.json"):
+                    shutil.copyfile(file, target / parent / file.name)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--threads", default=os.environ.get("LEAN_NUM_THREADS", "auto"))
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--cold", action="store_true")
+    mode.add_argument("--cold-table", action="store_true")
     mode.add_argument("--profile", metavar="MODULE")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -105,6 +163,9 @@ def main():
     subprocess.run(["lake", "build", "--no-build", "Mathlib"], cwd=lean, env=env, check=True)
     before = input_digest(lean)
     backup = None
+    cold = set()
+    cwd = lean
+    temp = None
     if args.profile:
         if not re.fullmatch(r"TopologyByExample(?:\.[A-Za-z][A-Za-z0-9_]*)+", args.profile):
             parser.error("profile expects a TopologyByExample module")
@@ -115,6 +176,15 @@ def main():
                    "--", "--error=warning", "--profile",
                    "-Dtrace.profiler=true", "-Dtrace.profiler.threshold=20",
                    "-o", str(out / (path.name + ".olean"))]
+    elif args.cold_table:
+        cold, warm = table_inputs(lean)
+        temp = TemporaryDirectory(prefix="table-", dir=out)
+        cwd = Path(temp.name)
+        stage_table(lean, cwd, cold, warm)
+        subprocess.run(["lake", "build", "--no-build", *sorted(warm)],
+                       cwd=cwd, env=env, check=True)
+        print(f"Verified {len(warm)} cached imports; rebuilding {len(cold)} table modules")
+        command = ["lake", "build", "--wfail", "--no-cache", TABLE]
     else:
         if args.cold:
             backup = prepare_cold_build(lean)
@@ -124,12 +194,16 @@ def main():
     usage_before = resource.getrusage(resource.RUSAGE_CHILDREN)
     started = time.monotonic()
     with (out / "build.log").open("w") as log:
-        process = subprocess.run(command, cwd=lean, env=env, stdout=log, stderr=subprocess.STDOUT)
+        process = subprocess.run(command, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT)
     elapsed = time.monotonic() - started
     usage_after = resource.getrusage(resource.RUSAGE_CHILDREN)
+    if temp is not None:
+        temp.cleanup()
     after = input_digest(lean)
     durations = module_times((out / "build.log").read_text())
-    result = {"mode": "module-profile" if args.profile else "cold" if args.cold else "incremental",
+    mode_name = ("cold-table" if args.cold_table else "module-profile" if args.profile
+                 else "cold" if args.cold else "incremental")
+    result = {"mode": mode_name, "expected_cold_modules": sorted(cold),
               "threads": threads, "elapsed_seconds": elapsed, "exit_code": process.returncode,
               "user_seconds": usage_after.ru_utime - usage_before.ru_utime,
               "system_seconds": usage_after.ru_stime - usage_before.ru_stime,
@@ -142,6 +216,8 @@ def main():
     print(f"Finished in {elapsed:.1f}s; exit {process.returncode}; {len(durations)} compiled modules")
     if before != after:
         raise SystemExit("inputs changed during measurement; do not use this benchmark")
+    if args.cold_table and not process.returncode and durations.keys() != cold:
+        raise SystemExit("compiled modules differ from the table dependency set; discard this run")
     raise SystemExit(process.returncode)
 
 
