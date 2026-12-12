@@ -4,8 +4,9 @@ For the two-core question start with the [equivalence to unrestricted
 Polish existence](two-core-equivalence.md), the
 [countable graph refinement](two-core-countable-graph.md) and the
 [extension to any finite number of cores](two-core-swaps.md).
-The [cofinite trace obstruction](two-core-cofinite.md) shows that
-every infinite set has an infinite subset missed by a Polish subcandidate.
+The [infinite removal theorem](two-core-infinite-removal.md) strengthens
+the [cofinite trace obstruction](two-core-cofinite.md). Every infinite set
+has an infinite subset whose deletion leaves a Polish candidate.
 See also the [working synthesis](two-core-synthesis.md),
 including the colouring audit, the [shift construction](two-core-shift.md),
 its [extension to Polish carriers](two-core-carrier-shift.md) and
