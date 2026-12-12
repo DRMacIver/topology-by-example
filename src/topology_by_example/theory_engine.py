@@ -116,7 +116,7 @@ class Engine:
                    graph_from_checked(data['links']), data['known'],
                    data['guarded'], data['consistency'])
 
-    def close(self, *, assume=(), forbidden=(), witness=(), preclosed=False):
+    def close(self, *, assume=(), forbidden=(), witness=(), preclosed=False, exclusions=()):
         """Alternate exact SAT closure with propagation of signed answers.
 
         A positive existential creates its own carrier. A negative one
@@ -125,10 +125,11 @@ class Engine:
         """
         clauses = self.clauses.copy()
         sources = self.profiles.copy()
-        if forbidden:
-            if bits := self.screen.containing(forbidden):
+        exclusions = tuple(exclusions) + ((forbidden,) if forbidden else ())
+        for facts in exclusions:
+            if bits := self.screen.containing(facts):
                 raise ValueError('Conditional counterexample: ' + next(self.screen.members(bits)))
-            clauses.add(clause(self.variables, forbidden))
+            clauses.add(clause(self.variables, facts))
         if witness:
             sources['$witness'] = frozenset(witness)
         answers = {}
@@ -153,7 +154,7 @@ class Engine:
                 learn(negate(a), dict(contradiction=path_to(parents, negate(a))))
 
         rounds = 0
-        refresh_all = not preclosed or bool(forbidden)
+        refresh_all = not preclosed or bool(exclusions)
         modified = {'$witness'} if witness else set()
         while True:
             while pending:
@@ -303,14 +304,14 @@ class Engine:
         return dict(hypothetical=True, restrict=list(map(signed, restrict)),
                     screen=list(map(signed, screen)), comparisons=results)
 
-    def conjectures(self, baseline, *, width=3, limit=12, hubs=(), classes=None):
+    def conjectures(self, baseline, *, width=3, limit=12, hubs=(), classes=None, explain=True):
         """Rank minimal absent conjunctions drawn from open catalogue rows.
 
         For consistent G, adding ¬C excludes G iff G entails every literal
         of C. The very same criterion screens all existing sources. Ranking
         counts distinct equivalence classes including signed transfers.
         """
-        if not limit:
+        if limit == 0:
             return []
         rows = {k: v for k, v in self.open_rows(baseline).items() if '/' not in k}
         rows.update({k: q.facts for k, q in self.questions.items() if q.necessary_only
@@ -343,6 +344,8 @@ class Engine:
                                    dict(drop=signed(lit), source=next(known.members(
                                        known.containing(first[:i] + first[i+1:]))))
                                    for i, lit in enumerate(first)]))
+        if not explain:
+            return result
         with closing(IncrementalSAT(self.variables, baseline.clauses)) as sat:
             for mask, lead in zip(ranked, result):
                 shared = shared_hypotheses(sat, targets, rows, mask, groups[mask][0])
