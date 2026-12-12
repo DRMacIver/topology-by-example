@@ -749,6 +749,7 @@ public import TopologyByExample.Theorems.ClopenFunctionSpaceCover
 public import TopologyByExample.Theorems.ClopenFunctionSpaceReflection
 public import TopologyByExample.Theorems.ClopenFunctionSpaceSeed
 public import TopologyByExample.Theorems.ClopenFunctionSpaceTree
+public import TopologyByExample.Theorems.ClopenHSpace
 public import TopologyByExample.Theorems.ClopenHomeoGroup
 public import TopologyByExample.Theorems.ClopenHomeomorphism
 public import TopologyByExample.Theorems.ClopenLocalHomogeneity
