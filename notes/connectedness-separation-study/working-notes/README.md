@@ -83,6 +83,9 @@ a puncture with arbitrarily thin closed dispersion sets.
 The [dense subspace argument](two-core-dense-point.md) gives a
 separator test on every countable set avoiding a dispersion point
 of a dense connected subspace and proves uniqueness in the exceptional case.
+The [two-centre argument](two-core-centres.md) shows that in the
+grid case at most two points can disperse any nondegenerate connected
+subset, counting all such subsets together.
 The [affine cut obstruction](two-core-affine.md) rules out bounded
 finite endpoint words and some unbounded ones in a proposed
 infinite-subspace construction for the two-piece case.
