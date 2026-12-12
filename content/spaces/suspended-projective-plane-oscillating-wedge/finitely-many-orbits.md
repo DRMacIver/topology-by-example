@@ -6,8 +6,9 @@ lean: TopologyByExample.Wild.WSuspendedPlane.orbits
 Deleting a pole from the suspension leaves an open cone.
 Deleting any other point leaves a continuous image of a cylinder with
 one interior point removed, which is path connected. Indeed, the
-horizontal and vertical slices missing the deleted point form a
-path-connected cover of the punctured product.
+fibres of the two projections that miss the deleted point cover the
+punctured product. Each is path connected, and each fibre of one
+projection meets every such fibre of the other.
 
 In the oscillating cylinder, removing a point above height zero
 leaves a continuous image of a punctured square. Removing a base
