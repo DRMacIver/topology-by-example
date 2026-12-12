@@ -66,6 +66,7 @@ from .sharpness import _load_pibase_space_rows, analyze_sharpness
 DEFAULT_FRONTIER_LEAN = LEAN_DIR / "TopologyByExample" / "OpenProblems" / "FrontierMined.lean"
 DEFAULT_DEFINITIONS_LEAN = LEAN_DIR / "TopologyByExample" / "OpenProblems" / "Definitions.lean"
 FRONTIER_MODULE = "TopologyByExample.OpenProblems.FrontierMined"
+MINED_SUPPLEMENTS = ("CompactProfiles", "CompactOpenQuestions", "HomeomorphismProfiles")
 FRONTIER_REL_PATH = "lean/TopologyByExample/OpenProblems/FrontierMined.lean"
 
 VALID_SOURCES = ("problems", "frontier", "sharpness", "implications", "transfers")
@@ -530,8 +531,8 @@ class ExistingOpenProblemsIndex:
                     self.existing_sharpness_keys.add(m_sh.group(1))
 
         definitions = _parse_frontier_lean_defs(frontier_lean_path)
-        for filename in ("CompactProfiles.lean", "CompactOpenQuestions.lean"):
-            definitions.extend(_parse_frontier_lean_defs(frontier_lean_path.with_name(filename)))
+        for module in MINED_SUPPLEMENTS:
+            definitions.extend(_parse_frontier_lean_defs(frontier_lean_path.with_name(f"{module}.lean")))
         for short_name, body in definitions:
             self.existing_short_names.add(short_name)
             q = _extract_query_from_lean_body(content, body, prop_head_to_id)

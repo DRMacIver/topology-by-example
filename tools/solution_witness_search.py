@@ -23,7 +23,7 @@ from profile_conditions import probe_conditions
 from study_witness_search import search
 from topology_by_example.content import Value, evaluate, load_content, parse_expr
 from topology_by_example.expand_open_problems import (
-    synthesize_existence_prop, synthesize_space_property_prop,
+    MINED_SUPPLEMENTS, synthesize_existence_prop, synthesize_space_property_prop,
 )
 from topology_by_example.lean_index import parse_lean_file, _strip_comments_preserve_lines
 from topology_by_example.recipe_validation import ConditionalRecipe, validate_unconditional_recipe
@@ -63,7 +63,7 @@ def targets(content, problems, source):
                     synthesize_space_property_prop(content, sid, prop) or ""):
                 cells[pid] = (sid, prop)
                 continue
-        elif "RowMUA" in name or name.startswith("CompactProfile"):
+        elif "RowMUA" in name or name.startswith(("CompactProfile", "HomeomorphismProfile")):
             parts = token.findall(body)
             if parts and body == EXISTS + " ∧ ".join(parts):
                 rows[pid] = [literals[p] for p in parts]
@@ -77,7 +77,7 @@ def targets(content, problems, source):
 def catalogue_targets(content, problems, directory=LEAN):
     """Read generated problems in their own modules so short names cannot collide."""
     rows, cells, skipped = {}, {}, []
-    for module in ("FrontierMined", "CompactProfiles", "CompactOpenQuestions"):
+    for module in ("FrontierMined", *MINED_SUPPLEMENTS):
         subset = [p for p in problems if p["lean_module"] == f"TopologyByExample.OpenProblems.{module}"]
         if subset:
             found, named, rest = targets(content, subset, (directory / f"{module}.lean").read_text())

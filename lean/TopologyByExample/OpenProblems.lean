@@ -10,6 +10,7 @@ public import TopologyByExample.OpenProblems.DefinitionsExt
 public import TopologyByExample.OpenProblems.FrontierMined
 public import TopologyByExample.OpenProblems.CompactProfiles
 public import TopologyByExample.OpenProblems.CompactOpenQuestions
+public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.OpenProblems.BetaNatAndUltrafilters
 public import TopologyByExample.OpenProblems.SelectionAndReals

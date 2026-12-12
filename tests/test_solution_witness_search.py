@@ -20,21 +20,22 @@ def fixture():
     return content
 
 
-def test_compact_profile_index(tmp_path):
+@pytest.mark.parametrize("prefix", ["CompactProfile", "HomeomorphismProfile"])
+def test_profile_index(tmp_path, prefix):
     from topology_by_example.expand_open_problems import ExistingOpenProblemsIndex
 
     c = fixture()
-    module = "TopologyByExample.OpenProblems.CompactProfiles"
-    entry = dict(lean_module=module, lean_name=module + ".CompactProfile01", id="p", locator="")
-    (tmp_path / "CompactProfiles.lean").write_text("""def CompactProfile01 : Prop :=
+    module = f"TopologyByExample.OpenProblems.{prefix}s"
+    entry = dict(lean_module=module, lean_name=module + f".{prefix}01", id="p", locator="")
+    (tmp_path / f"{prefix}s.lean").write_text(f"""def {prefix}01 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X), ¬(ToyAlpha X) ∧ ToyBeta X
 
-end TopologyByExample.OpenProblems.CompactProfiles
+end {module}
 """)
     expected = [("alpha", False), ("beta", True)]
     assert miner.catalogue_targets(c, [entry], tmp_path) == ({"p": expected}, {}, [])
     index = ExistingOpenProblemsIndex(c, tmp_path / "catalogue.json", tmp_path / "FrontierMined.lean")
-    assert index.query_already_covered(expected) == "CompactProfile01"
+    assert index.query_already_covered(expected) == f"{prefix}01"
 
 
 def test_compact_open_cell_index(tmp_path):
