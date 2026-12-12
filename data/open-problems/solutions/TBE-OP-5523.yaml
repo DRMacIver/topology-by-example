@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5523
+resolution: disproved
+date: "2026-12-12"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5523.disproved
+notes: "Translations would make the space homogeneous, contrary to the cut-point obstruction in TBE-OP-5525."
