@@ -60693,8 +60693,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 66 (Kozlov-Reznichenko-Sipacheva), Question 1.17(b), p. 715",
-      "axioms_or_forcing_note": "ZFC (a positive answer would embed every ind = 0 metrizable space into a zero-dimensional metrizable free group via the Graev extension).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. A variant of Kulesza’s metrizable space of small inductive dimension zero has no compatible metric with only rational distances.",
       "rank": 2062,
       "id": "TBE-OP-2062"
     },
@@ -60721,8 +60721,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 66 (Kozlov-Reznichenko-Sipacheva), Question 1.17(a), p. 715",
-      "axioms_or_forcing_note": "ZFC (every strongly zero-dimensional metrizable space admits a rational-valued ultrametric; open for general ind = 0 metrizable spaces).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. A variant of Kulesza’s metrizable space of small inductive dimension zero has no compatible metric whose set of distances is zero-dimensional.",
       "rank": 2063,
       "id": "TBE-OP-2063"
     },
