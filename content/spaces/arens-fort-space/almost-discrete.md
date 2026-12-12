@@ -1,8 +1,8 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.ArensFort.almost
+lean: TopologyByExample.HomeoGroups.arensFort_almostDiscrete
 ---
-Every point other than $(0,0)$ has an open singleton. The singleton
-$\{(0,0)\}$ is not open, since it misses infinitely many points of
-every column. $\blacksquare$
+Each point other than $p$ is isolated. Every neighbourhood of $p$
+contains all but finitely many points of each of all but finitely
+many columns, so $p$ is not isolated. $\blacksquare$

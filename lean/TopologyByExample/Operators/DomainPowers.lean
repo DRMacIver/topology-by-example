@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DomainTheoryCore
+public import TopologyByExample.Theorems.ScottProductCore
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Theorems.PSpaces
@@ -29,12 +29,6 @@ open Set Topology TopologicalSpace
 namespace TopologyByExample
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-
-private theorem directed_image_spec {f : X → Y} (hf : Continuous f) {D : Set X}
-    (hd : DirectedOn SpecLE D) : DirectedOn SpecLE (f '' D) := by
-  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
-  obtain ⟨z, hz, hxz, hyz⟩ := hd x hx y hy
-  exact ⟨_, ⟨z, hz, rfl⟩, hxz.map hf, hyz.map hf⟩
 
 /-- Monotone convergence descends along continuous retractions. -/
 theorem dSpace_of_retract (s : X → Y) (r : Y → X) (hs : Continuous s)
@@ -543,24 +537,135 @@ private theorem open_of_scott_cPower [CSpace X] [FirstCountableTopology X]
   · exact hy' n i ‹_›
   exact hb' i n (by omega)
 
+private theorem isScottOpenSpec_power (h : ScottTopologySpace X)
+    {U : Set (ℕ → X)} (ho : IsOpen U) : IsScottOpenSpec U := by
+  refine ⟨IsOpen.isSaturated ho, ?_⟩
+  intro D hn hd s hs hu
+  have hc : s ∈ closure D := by
+    apply closure_of_directed_pi hn hd
+    intro i
+    apply mem_closure_iff.mpr
+    intro V hv hsi
+    obtain ⟨x, hx, hx'⟩ := ((h.isOpen_iff_isScottOpenSpec V).mp hv).2 _
+      (hn.image fun f ↦ f i) (directed_image_spec (continuous_apply i) hd) _
+      (lub_pi.mp hs i) hsi
+    exact ⟨x, hx', hx⟩
+  obtain ⟨x, hx, hx'⟩ := mem_closure_iff.mp hc U ho hu
+  exact ⟨x, hx', hx⟩
+
 /-- A diagonal approximation, generalizing Lucas Wiman's argument in TBE-OP-5126.
 The factor need not have a least element. -/
 theorem scott_countablePower_of_firstCountable_cSpace (h : ScottTopologySpace X)
     (_ : FirstCountableTopology X) (_ : CSpace X) (_ : UltraconnectedSpace X) :
     ScottTopologySpace (ℕ → X) where
+  isOpen_iff_isScottOpenSpec _ := ⟨isScottOpenSpec_power h, open_of_scott_cPower⟩
+
+omit [TopologicalSpace X] in
+private theorem const_lub {D : Set X} (hn : D.Nonempty) (y : Y) :
+    IsSpecLUB ((fun _ ↦ y) '' D) y := by
+  obtain ⟨d, hd⟩ := hn
+  refine ⟨?_, fun z hz ↦ hz _ ⟨d, hd, rfl⟩⟩
+  rintro _ ⟨_, -, rfl⟩
+  exact specLE_refl _
+
+private theorem scott_update {U : Set (ℕ → X)} (h : IsScottOpenSpec U)
+    (x : ℕ → X) (i : ℕ) : IsScottOpenSpec (Function.update x i ⁻¹' U) := by
+  apply h.preimage_of_lub (Function.update x i) (continuous_const.update i continuous_id)
+  intro D hn s hs
+  apply lub_pi.mpr
+  intro j
+  rw [image_image]
+  by_cases hj : j = i
+  · subst j
+    simpa using hs
+  simpa [hj] using const_lub hn (x j)
+
+private theorem scott_update_section [CoreCompactSpace X] [ScottTopologySpace X]
+    {U : Set (ℕ → X)} (h : IsScottOpenSpec U) (i : ℕ) (V : Set X) :
+    IsScottOpenSpec {x | WayBelowOpen V {a | Function.update x i a ∈ U}} := by
+  apply isScottOpenSpec_wayBelow (R := fun a x ↦ Function.update x i a ∈ U) _ _ V
+  · exact fun x ↦ scott_update h x i
+  · intro a
+    apply h.preimage_of_lub (fun x ↦ Function.update x i a)
+      (continuous_id.update i continuous_const)
+    intro D hn s hs
+    apply lub_pi.mpr
+    intro j
+    rw [image_image]
+    by_cases hj : j = i
+    · subst j
+      simpa using const_lub hn a
+    simpa [hj] using lub_pi.mp hs j
+
+private def pad (b : X) (n : ℕ) (x : ℕ → X) (i : ℕ) := if i < n then x i else b
+
+private theorem open_pad [CoreCompactSpace X] [ScottTopologySpace X] (b : X) (n : ℕ)
+    {U : Set (ℕ → X)} (h : IsScottOpenSpec U) : IsOpen (pad b n ⁻¹' U) := by
+  induction n generalizing U with
+  | zero =>
+    have eq (x : ℕ → X) : pad b 0 x = fun _ ↦ b := by ext i; simp [pad]
+    simp only [show pad b 0 = fun _ _ ↦ b from funext eq]
+    by_cases he : (fun _ : ℕ ↦ b) ∈ U <;> simp [preimage, he]
+  | succ n ih =>
+    have he (x : ℕ → X) : pad b (n + 1) x = Function.update (pad b n x) n (x n) := by
+      ext i
+      by_cases hi : i = n
+      · subst i; simp [pad]
+      simp [pad, hi, le_iff_lt_or_eq]
+    apply isOpen_iff_mem_nhds.mpr
+    intro x hx
+    let f : X → ℕ → X := Function.update (pad b n x) n
+    have ho : IsOpen (f ⁻¹' U) := by
+      apply (ScottTopologySpace.isOpen_iff_isScottOpenSpec _).mpr
+      exact scott_update h (pad b n x) n
+    have hm : x n ∈ f ⁻¹' U := by
+      change Function.update (pad b n x) n (x n) ∈ U
+      rw [← he]
+      exact hx
+    obtain ⟨V, hv, hvx, hw⟩ := CoreCompactSpace.exists_wayBelowOpen _ ho _ hm
+    have hA := ih (scott_update_section h n V)
+    refine Filter.mem_of_superset (Filter.inter_mem (hA.mem_nhds hw)
+      ((hv.preimage (continuous_apply n)).mem_nhds hvx)) ?_
+    intro y hy
+    rw [mem_preimage, he]
+    exact hy.1.1 hy.2
+
+/-- Finite truncations witness Scott openness in a countable power of a compact,
+ultraconnected, core-compact Scott space. -/
+theorem scott_countablePower_of_coreCompact (h : ScottTopologySpace X)
+    (_ : CoreCompactSpace X) (_ : CompactSpace X) (_ : UltraconnectedSpace X) :
+    ScottTopologySpace (ℕ → X) where
   isOpen_iff_isScottOpenSpec U := by
-    refine ⟨fun ho ↦ ⟨IsOpen.isSaturated ho, ?_⟩, open_of_scott_cPower⟩
-    intro D hn hd s hs hu
-    have hc : s ∈ closure D := by
-      apply closure_of_directed_pi hn hd
+    refine ⟨isScottOpenSpec_power h, fun hu ↦ isOpen_iff_mem_nhds.mpr fun x hx ↦ ?_⟩
+    have : Nonempty X := ⟨x 0⟩
+    obtain ⟨b, hb⟩ := exists_forall_specializes_of_compactSpace_of_ultraconnectedSpace (X := X)
+    let z (n : ℕ) := pad b n x
+    have hmono {m n} (hmn : m ≤ n) : SpecLE (z m) (z n) := by
+      apply le_pi.mpr
       intro i
-      apply mem_closure_iff.mpr
-      intro V hv hsi
-      obtain ⟨x, hx, hx'⟩ := ((h.isOpen_iff_isScottOpenSpec V).mp hv).2 _
-        (hn.image fun f ↦ f i) (directed_image_spec (continuous_apply i) hd) _
-        (lub_pi.mp hs i) hsi
-      exact ⟨x, hx', hx⟩
-    obtain ⟨x, hx, hx'⟩ := mem_closure_iff.mp hc U ho hu
-    exact ⟨x, hx', hx⟩
+      dsimp [z, pad]
+      split_ifs
+      · exact specLE_refl _
+      · omega
+      · exact specLE_iff_specializes.mpr (hb _)
+      exact specLE_refl _
+    have hd : DirectedOn SpecLE (range z) := by
+      rintro _ ⟨n, rfl⟩ _ ⟨m, rfl⟩
+      exact ⟨_, mem_range_self (max n m), hmono (le_max_left _ _), hmono (le_max_right _ _)⟩
+    have hl (n) (y : ℕ → X) : SpecLE (pad b n y) y := by
+      apply le_pi.mpr
+      intro i
+      unfold pad
+      split
+      · exact specLE_refl _
+      exact specLE_iff_specializes.mpr (hb _)
+    have hs : IsSpecLUB (range z) x := by
+      refine ⟨?_, fun u hub ↦ le_pi.mpr fun i ↦ ?_⟩
+      · rintro _ ⟨n, rfl⟩
+        exact hl n x
+      simpa [z, pad] using le_pi.mp (hub _ (mem_range_self (i+1))) i
+    obtain ⟨_, ⟨n, rfl⟩, hn⟩ := hu.2 _ (range_nonempty _) hd _ hs hx
+    exact Filter.mem_of_superset ((open_pad b n hu).mem_nhds hn)
+      fun y hy ↦ isSaturated_iff_forall_specLE.mp hu.1 _ hy _ (hl n y)
 
 end TopologyByExample

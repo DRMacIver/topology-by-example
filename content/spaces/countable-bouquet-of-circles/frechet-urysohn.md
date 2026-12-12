@@ -1,13 +1,11 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.CountableBouquet.frechet
+lean: TopologyByExample.CWComplexes.countableBouquet_frechet
 ---
-Here the domain is $\mathbb R$ and the collapsed set is $\mathbb Z$.
-
-The quotient map $q$ is closed, since the saturation of a closed set is
-either that set or its union with the closed set being collapsed.
-Given $x\in\overline A$ in the quotient, $q(\overline{q^{-1}(A)})$
-is closed and contains $A$, so it contains $x$. Choose a point over
-$x$ in $\overline{q^{-1}(A)}$. By first countability in the domain it
-is a limit of a sequence from $q^{-1}(A)$, whose image converges to $x$. $\blacksquare$
+Each interval $[n,n+1]$ maps onto one closed petal. Closedness
+can be tested on those petals because these intervals form a locally
+finite closed cover of the real line. Take the closure of $A$ separately
+on each petal. Their union is closed, since on each petal the only
+possible extra point is the basepoint. Thus a point in $\overline A$
+is a limit of a sequence from $A$ in one metrizable petal. $\blacksquare$

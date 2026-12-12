@@ -9,7 +9,10 @@ forms:
 ---
 ## Definition
 
-The set $\mathbb{Z} \times \mathbb{R}$ equipped with the upper-set topology of the partial order in which $(m, s) \le (n, t)$ when either $m = n$ and $s \le t$, or $m < n$ and $s + c(n - m) \le t$, where $c(1) = 0$, $c(2) = -1$, $c(3) = -2 - \sqrt{2}$, and $c(k) = -k - \sqrt{2}$ for $k \ge 4$.
+The set $\mathbb{Z} \times \mathbb{R}$ equipped with the upper-set topology of the partial order in which $(m, s) \le (n, t)$ when either $m = n$ and $s \le t$, or $m < n$ and $s + c(n - m) \le t$, where for $k\ge1$ the offset is
+$$
+c(k)=-(k-1)-\frac{(k-1)(k-2)}{2}\sqrt{2}.
+$$
 
 ## Description
 

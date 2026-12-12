@@ -1324,3 +1324,11 @@
   year: 1990
   publisher: Topology and its Applications 35, 137–152
   url: https://doi.org/10.1016/0166-8641(90)90099-N
+
+- id: van-mill-2013-unique-homogeneity
+  kind: reference
+  authors: [Jan van Mill]
+  title: Unique homogeneity, I
+  year: 2013
+  url: https://www.winterschool.eu/files/321-van_Mill_Uniquely_homogeneous_spaces_I.pdf
+  notes: Lecture slides, Hejnice.

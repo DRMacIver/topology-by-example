@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5998
+resolution: disproved
+date: "2026-12-12"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5998.disproved
+notes: >-
+  Inside a clopen initial cylinder about zero, swap zero in a fresh coordinate
+  with an isolated ordinal above the projection of a prescribed compact set.
+  This gives the obstruction to continuity of composition.

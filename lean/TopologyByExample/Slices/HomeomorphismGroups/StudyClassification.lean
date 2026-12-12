@@ -49,18 +49,18 @@ theorem cover (r : Fin 23 → Bool) (hr : r ∈ TopologyByExample.Slices.Homeomo
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem upper_bound : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realisedRows.ncard ≤ 3499 :=
+theorem upper_bound : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realisedRows.ncard ≤ 3293 :=
   TopologyByExample.Slices.Sparse.ncard_le_of_cover _ TopologyByExample.Slices.HomeomorphismGroups.Candidates.candidates cover
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem bounds : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realisedRows.ncard ∈ Set.Icc 75 3499 :=
+theorem bounds : TopologyByExample.Slices.HomeomorphismGroups.Witnesses.realisedRows.ncard ∈ Set.Icc 92 3293 :=
   ⟨TopologyByExample.Slices.HomeomorphismGroups.Witnesses.lower_bound, upper_bound⟩
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- Classify an assignment using the selected witnesses and the exhaustive candidate cover. -/
-def classify (r : Fin 23 → Bool) : TopologyByExample.Slices.Sparse.Outcome 75 3499 :=
+def classify (r : Fin 23 → Bool) : TopologyByExample.Slices.Sparse.Outcome 92 3293 :=
   TopologyByExample.Slices.Sparse.classify TopologyByExample.Slices.HomeomorphismGroups.Witnesses.witnessRows TopologyByExample.Slices.HomeomorphismGroups.Candidates.candidates r
 
 set_option maxHeartbeats 0 in

@@ -1,6 +1,6 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.IndiscreteCardinality.nat_not_finite
+lean: TopologyByExample.BasicSeparation.indiscreteNat_not_finite
 ---
-The underlying set is $\mathbb N$, which is infinite. $\blacksquare$
+The underlying set is the infinite set of natural numbers. $\blacksquare$

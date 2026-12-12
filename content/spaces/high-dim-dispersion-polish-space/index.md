@@ -1,6 +1,8 @@
 ---
 name: High-dimensional dispersion Polish space
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.Spaces.HighDimDispersionPolishSpace.hasDispersionPoint.exists_point.choose⟩"}
 lean:
   type: TopologyByExample.Spaces.HighDimDispersionPolishSpace.Space
   module: TopologyByExample.Spaces.HighDimDispersionPolishSpace

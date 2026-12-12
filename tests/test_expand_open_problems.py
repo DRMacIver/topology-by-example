@@ -265,6 +265,8 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
                 "decision": "admit",
                 "tier": "B",
                 "importance_score": 78,
+                "difficulty": "D2",
+                "difficulty_reason": "A concrete construction is available.",
                 "logical_type": "Type A (ZFC)",
                 "domain": "general-ordered-topology",
                 "provenance": "frontier-mined",
@@ -317,6 +319,7 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
     assert "TBE-OP-0011" in loaded.by_id
     assert loaded.by_id["TBE-OP-0011"].tier == "B"
     assert loaded.by_id["TBE-OP-0011"].importance_score == 78
+    assert loaded.by_id["TBE-OP-0011"].points == 30
 
     # Re-admitting the same lean_name is rejected
     with pytest.raises(ValueError, match="already exists"):
@@ -356,6 +359,7 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
             }
         ]
     }
+    del fu_ok["decisions"][0]["importance_score"]  # Tier alone suffices.
     fu_res = admit_triaged_batch(
         fu_ok,
         catalogue_path=cat_path,
