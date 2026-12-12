@@ -210,65 +210,6 @@ theorem aspherical_iff_false_of_finite_pi_nonacyclic {X : Type} [TopologicalSpac
   exact Bool.false_ne_true (hn.mp (TopologyByExample.acyclic_of_simplyConnected_aspherical ha))
 
 end TopologyByExample.FinitePoset.Pi1Cert.Examples
-namespace TopologyByExample.FinitePoset.ReducedFinitePi
-
-/-- Check distinctness by comparing natural numbers directly. -/
-def distinctWords : List ℕ → Bool
-  | [] => true
-  | x :: xs => xs.all (fun y ↦ !Nat.beq x y) && distinctWords xs
-
-theorem nodup_of_distinctWords {l : List ℕ} (h : distinctWords l = true) : l.Nodup := by
-  induction l with
-  | nil => simp
-  | cons x xs ih =>
-    rw [distinctWords, Bool.and_eq_true] at h
-    refine List.nodup_cons.mpr ⟨fun hx ↦ ?_, ih h.2⟩
-    have := List.all_eq_true.mp h.1 x hx
-    simp at this
-
-end TopologyByExample.FinitePoset.ReducedFinitePi
-namespace TopologyByExample.FinitePoset.ReducedBuckets
-
-theorem nodup_split {l : List ℕ} {p : ℕ → Bool}
-    (ha : (l.filter p).Nodup) (hb : (l.filter (fun x ↦ !p x)).Nodup) :
-    l.Nodup := by
-  induction l with
-  | nil => simp
-  | cons x xs ih =>
-    cases hx : p x with
-    | false =>
-      simp only [List.filter_cons, hx, Bool.false_eq_true, Bool.not_false, ↓reduceIte,
-        List.nodup_cons] at ha hb
-      exact List.nodup_cons.mpr ⟨fun h ↦ hb.1 (List.mem_filter.mpr ⟨h, by simp [hx]⟩),
-        ih ha hb.2⟩
-    | true =>
-      simp only [List.filter_cons, hx, Bool.false_eq_true, Bool.not_true, ↓reduceIte,
-        List.nodup_cons] at ha hb
-      exact List.nodup_cons.mpr ⟨fun h ↦ ha.1 (List.mem_filter.mpr ⟨h, hx⟩), ih ha.2 hb⟩
-
-/-- Split on the low bits of each residue, then compare the actual words. -/
-def bucketed : ℕ → List ℕ → Bool
-  | 0, l => ReducedFinitePi.distinctWords l
-  | k + 1, l =>
-    let p := fun x : ℕ ↦ (x % 251).testBit k
-    bucketed k (l.filter p) && bucketed k (l.filter (fun x ↦ !p x))
-
-theorem bucketed_sound {k : ℕ} {l : List ℕ} (h : bucketed k l = true) : l.Nodup := by
-  induction k generalizing l with
-  | zero => exact ReducedFinitePi.nodup_of_distinctWords h
-  | succ k ih =>
-    rw [bucketed, Bool.and_eq_true] at h
-    exact nodup_split (ih h.1) (ih h.2)
-
-theorem lowerBound_of_checks {l : List ℕ} {n : ℕ} (hl : AllRealised32 l)
-    (hd : bucketed 7 l = true) (hb : l.all (fun x ↦ Nat.blt x (2 ^ 32)) = true)
-    (hn : Nat.beq l.length n = true) : n ≤ realisedRows.ncard := by
-  rw [← Nat.eq_of_beq_eq_true hn]
-  apply le_ncard_of_allRealised32 hl (bucketed_sound hd)
-  intro w hw
-  exact Nat.blt_eq.mp (List.all_eq_true.mp hb w hw)
-
-end TopologyByExample.FinitePoset.ReducedBuckets
 namespace TopologyByExample.FinitePoset.MapSearch
 
 namespace Problem

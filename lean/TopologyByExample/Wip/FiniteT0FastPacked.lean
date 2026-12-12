@@ -75,4 +75,34 @@ theorem pair_word {a b : Code} {w v t : ℕ}
   intro i
   rw [pair_eq, ht]
 
+/-- Compare ignoring semiregularity, breaking ties in favour of the semiregular
+space. Thus each capped space immediately follows its source. -/
+def orderKey (w : ℕ) : ℕ := 2 * (w ||| 1024) + if w.testBit 10 then 0 else 1
+
+/-- Check strict ordering in one pass starting with a lower bound. -/
+def orderedFrom : ℕ → List ℕ → Bool
+  | _, [] => true
+  | lo, w :: ws => Nat.ble lo (orderKey w) && orderedFrom ((orderKey w) + 1) ws
+
+theorem orderedFrom_sound {lo : ℕ} {ws : List ℕ} (h : orderedFrom lo ws = true) :
+    ws.Nodup ∧ ∀ w ∈ ws, lo ≤ orderKey w := by
+  induction ws generalizing lo with
+  | nil => simp
+  | cons x xs ih =>
+    rw [orderedFrom, Bool.and_eq_true, Nat.ble_eq] at h
+    obtain ⟨nd, upper⟩ := ih h.2
+    refine ⟨List.nodup_cons.mpr ⟨fun hx ↦ Nat.lt_irrefl _ (upper x hx), nd⟩, ?_⟩
+    intro w hw
+    rcases List.mem_cons.mp hw with rfl | hw
+    · exact h.1
+    · exact h.1.trans (Nat.le_of_lt (upper w hw))
+
+theorem lowerBound_of_ordered {l : List ℕ} {n : ℕ} (hl : AllRealised32 l)
+    (hd : orderedFrom 0 l = true) (hb : l.all (fun x ↦ Nat.blt x (2 ^ 32)) = true)
+    (hn : Nat.beq l.length n = true) : n ≤ realisedRows.ncard := by
+  rw [← Nat.eq_of_beq_eq_true hn]
+  apply le_ncard_of_allRealised32 hl (orderedFrom_sound hd).1
+  intro w hw
+  exact Nat.blt_eq.mp (List.all_eq_true.mp hb w hw)
+
 end TopologyByExample.FinitePoset.Compact

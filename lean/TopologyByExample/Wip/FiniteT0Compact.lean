@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Wip.FiniteT0FastHigman
+public import TopologyByExample.Wip.FiniteT0FullUpperBoundFinal
 public import TopologyByExample.Wip.FiniteT0CompactPart0
 public import TopologyByExample.Wip.FiniteT0CompactPart1
 public import TopologyByExample.Wip.FiniteT0CompactPart2
@@ -32,13 +34,12 @@ public import TopologyByExample.Wip.FiniteT0FastLowDim0
 public import TopologyByExample.Wip.FiniteT0FastLowDim1
 public import TopologyByExample.Wip.FiniteT0FastLowDim2
 public import TopologyByExample.Wip.FiniteT0FastLowDim3
-public import TopologyByExample.Wip.FiniteT0FullUpperBoundFinal
+public import TopologyByExample.Wip.FiniteT0FastPacked
 public import TopologyByExample.Wip.FiniteT0FastFixedRows
 public import TopologyByExample.Wip.FiniteT0FastTwins
 public import TopologyByExample.Wip.FiniteT0FastSphereRows
 public import TopologyByExample.Wip.FiniteT0FastRigidSemi
 public import TopologyByExample.Wip.FiniteT0FastKlein
-public import TopologyByExample.Wip.FiniteT0FastHigman
 public import TopologyByExample.Wip.FiniteT0FastMarkedWedge
 public import TopologyByExample.Wip.FiniteT0FastMarkedPair
 import TopologyByExample.Crosswalk.AssertDecl
@@ -60,6 +61,9 @@ David R. MacIver, who reviews this work and is responsible for it.
 
 namespace TopologyByExample.FinitePoset.Compact
 
+-- Check independent blocks in parallel once all imported modules have built.
+set_option Elab.async true
+
 private theorem marked68691136 : wordRow32 68691136 ∈ realisedRows :=
   Rigidify.semi_word ReducedFixed4.row68691072.mem (by decide +kernel)
 
@@ -75,116 +79,150 @@ private theorem marked3344442560 : wordRow32 3344442560 ∈ realisedRows :=
 private theorem marked2182620352 : wordRow32 2182620352 ∈ realisedRows :=
   Rigidify.semi_word ReducedSupport2.row2182619136.mem (by decide +kernel)
 
+private theorem euler2048402624 : FixedWedge.unitEuler ReducedCosets0.row2048402624 :=
+  by decide +kernel
+
+private theorem euler2090345664 : FixedWedge.unitEuler FastHigman.row2090345664 :=
+  by decide +kernel
+
 private theorem marked1678779584 : wordRow32 1678779584 ∈ realisedRows :=
-  FixedWedge.marked_wedge FastHigman.row2090345664 ReducedFinitePi7.row1733309632.mem
+  FixedWedge.marked_wedge FastHigman.row2090345664 euler2090345664
+    ReducedFinitePi7.row1733309632.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked1141908672 : wordRow32 1141908672 ∈ realisedRows :=
-  FixedWedge.marked_wedge FastHigman.row2090345664 ReducedFinitePi3.row1196438720.mem
+  FixedWedge.marked_wedge FastHigman.row2090345664 euler2090345664
+    ReducedFinitePi3.row1196438720.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked3289916608 : wordRow32 3289916608 ∈ realisedRows :=
-  FixedWedge.marked_wedge FastHigman.row2090345664 ReducedFixed6.row3344446656.mem
+  FixedWedge.marked_wedge FastHigman.row2090345664 euler2090345664
+    ReducedFixed6.row3344446656.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked1679303872 : wordRow32 1679303872 ∈ realisedRows :=
-  FixedWedge.marked_wedge FastHigman.row2090345664 ReducedFixed0.row1733829824.mem
+  FixedWedge.marked_wedge FastHigman.row2090345664 euler2090345664
+    ReducedFixed0.row1733829824.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked1410868416 : wordRow32 1410868416 ∈ realisedRows :=
-  FixedWedge.marked_wedge FastHigman.row2090345664 ReducedMixedFixed.row1465398464.mem
+  FixedWedge.marked_wedge FastHigman.row2090345664 euler2090345664
+    ReducedMixedFixed.row1465398464.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked1142432960 : wordRow32 1142432960 ∈ realisedRows :=
-  FixedWedge.marked_wedge FastHigman.row2090345664 ReducedFixed7.row1196958912.mem
+  FixedWedge.marked_wedge FastHigman.row2090345664 euler2090345664
+    ReducedFixed7.row1196958912.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked3826263232 : wordRow32 3826263232 ∈ realisedRows :=
-  FixedWedge.marked_wedge FastHigman.row2090345664 ReducedFinitePi2.row3880793280.mem
+  FixedWedge.marked_wedge FastHigman.row2090345664 euler2090345664
+    ReducedFinitePi2.row3880793280.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked3826787520 : wordRow32 3826787520 ∈ realisedRows :=
-  FixedWedge.marked_wedge FastHigman.row2090345664 ReducedFixed7.row3881317568.mem
+  FixedWedge.marked_wedge FastHigman.row2090345664 euler2090345664
+    ReducedFixed7.row3881317568.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked3289392320 : wordRow32 3289392320 ∈ realisedRows :=
-  FixedWedge.marked_wedge FastHigman.row2090345664 ReducedFinitePi3.row3343922368.mem
+  FixedWedge.marked_wedge FastHigman.row2090345664 euler2090345664
+    ReducedFinitePi3.row3343922368.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked537928896 : wordRow32 537928896 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 ReducedFreePi4.row605037760.mem
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    ReducedFreePi4.row605037760.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked538453184 : wordRow32 538453184 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 ReducedFixed0.row605562048.mem
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    ReducedFixed0.row605562048.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked2685412544 : wordRow32 2685412544 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 ReducedFreePi5.row2752521408.mem
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    ReducedFreePi5.row2752521408.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked2685936832 : wordRow32 2685936832 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 marked2753045696
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    marked2753045696
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked1074799808 : wordRow32 1074799808 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 marked1141908672
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    marked1141908672
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked1075324096 : wordRow32 1075324096 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 marked1142432960
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    marked1142432960
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked3222807744 : wordRow32 3222807744 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 marked3289916608
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    marked3289916608
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked1343759552 : wordRow32 1343759552 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 marked1410868416
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    marked1410868416
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked1611670720 : wordRow32 1611670720 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 marked1678779584
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    marked1678779584
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked1612195008 : wordRow32 1612195008 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 marked1679303872
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    marked1679303872
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked3759678656 : wordRow32 3759678656 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 marked3826787520
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    marked3826787520
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked2014848192 : wordRow32 2014848192 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 FastHigman.row2090345664.mem
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    FastHigman.row2090345664.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked1108354240 : wordRow32 1108354240 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 ReducedFinitePi3.row1196438720.mem
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    ReducedFinitePi3.row1196438720.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked1108878528 : wordRow32 1108878528 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 ReducedFixed7.row1196958912.mem
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    ReducedFixed7.row1196958912.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked1645225152 : wordRow32 1645225152 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 ReducedFinitePi7.row1733309632.mem
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    ReducedFinitePi7.row1733309632.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked1645749440 : wordRow32 1645749440 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 ReducedFixed0.row1733829824.mem
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    ReducedFixed0.row1733829824.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked3256362176 : wordRow32 3256362176 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 ReducedFixed6.row3344446656.mem
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    ReducedFixed6.row3344446656.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked3792708800 : wordRow32 3792708800 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 ReducedFinitePi2.row3880793280.mem
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    ReducedFinitePi2.row3880793280.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem marked3793233088 : wordRow32 3793233088 ∈ realisedRows :=
-  FixedWedge.marked_wedge ReducedCosets0.row2048402624 ReducedFixed7.row3881317568.mem
+  FixedWedge.marked_wedge ReducedCosets0.row2048402624 euler2048402624
+    ReducedFixed7.row3881317568.mem
     (by decide +kernel) (by decide +kernel)
 
 private theorem fixed2216174784 : wordRow32 2216174784 ∈ realisedRows :=
@@ -501,7 +539,8 @@ private theorem built536872064 : wordRow32 536872064 ∈ realisedRows :=
 private theorem built537920640 : wordRow32 537920640 ∈ realisedRows :=
   (pair_word (t := 537920640)
       ReducedCosets0.row2048402624 ReducedCircleComponents.row2776642688
-      (by decide +kernel))
+      ⟨(by decide +kernel), (by decide +kernel),
+        FixedWedge.sum_euler euler2048402624 (by decide +kernel), (by decide +kernel)⟩)
 
 private theorem built537928832 : wordRow32 537928832 ∈ realisedRows :=
   (Twins.twin_word (v := 537928832) marked537928896
@@ -514,7 +553,8 @@ private theorem built538453120 : wordRow32 538453120 ∈ realisedRows :=
 private theorem built540017856 : wordRow32 540017856 ∈ realisedRows :=
   (pair_word (t := 540017856)
       ReducedCosets0.row2048402624 ReducedCircleComponents.row632296640
-      (by decide +kernel))
+      ⟨(by decide +kernel), (by decide +kernel),
+        FixedWedge.sum_euler euler2048402624 (by decide +kernel), (by decide +kernel)⟩)
 
 private theorem built538969216 : wordRow32 538969216 ∈ realisedRows :=
   (double_word (v := 538969216) built540017856
@@ -796,7 +836,8 @@ private theorem built1140851840 : wordRow32 1140851840 ∈ realisedRows :=
 private theorem built1141900480 : wordRow32 1141900480 ∈ realisedRows :=
   (pair_word (t := 1141900480)
       FastHigman.row2090345664 ReducedMixedFixed.row1465398464
-      (by decide +kernel))
+      ⟨(by decide +kernel), (by decide +kernel),
+        FixedWedge.sum_euler euler2090345664 (by decide +kernel), (by decide +kernel)⟩)
 
 private theorem built1141900416 : wordRow32 1141900416 ∈ realisedRows :=
   (Twins.twin_word (v := 1141900416) built1141900480
@@ -980,7 +1021,8 @@ private theorem built1644168320 : wordRow32 1644168320 ∈ realisedRows :=
 private theorem built1645216896 : wordRow32 1645216896 ∈ realisedRows :=
   (pair_word (t := 1645216896)
       ReducedCosets0.row2048402624 ReducedFinitePi3.row1732260992
-      (by decide +kernel))
+      ⟨(by decide +kernel), (by decide +kernel),
+        FixedWedge.sum_euler euler2048402624 (by decide +kernel), (by decide +kernel)⟩)
 
 private theorem built1645225088 : wordRow32 1645225088 ∈ realisedRows :=
   (Twins.twin_word (v := 1645225088) marked1645225152
@@ -993,7 +1035,8 @@ private theorem built1645749376 : wordRow32 1645749376 ∈ realisedRows :=
 private theorem built1647314112 : wordRow32 1647314112 ∈ realisedRows :=
   (pair_word (t := 1647314112)
       ReducedCosets0.row2048402624 ReducedPointComponents.row2146968768
-      (by decide +kernel))
+      ⟨(by decide +kernel), (by decide +kernel),
+        FixedWedge.sum_euler euler2048402624 (by decide +kernel), (by decide +kernel)⟩)
 
 private theorem built1646265472 : wordRow32 1646265472 ∈ realisedRows :=
   (double_word (v := 1646265472) built1647314112
@@ -1010,7 +1053,8 @@ private theorem built1677722752 : wordRow32 1677722752 ∈ realisedRows :=
 private theorem built1678771328 : wordRow32 1678771328 ∈ realisedRows :=
   (pair_word (t := 1678771328)
       FastHigman.row2090345664 ReducedFinitePi3.row1732260992
-      (by decide +kernel))
+      ⟨(by decide +kernel), (by decide +kernel),
+        FixedWedge.sum_euler euler2090345664 (by decide +kernel), (by decide +kernel)⟩)
 
 private theorem built1678779520 : wordRow32 1678779520 ∈ realisedRows :=
   (Twins.twin_word (v := 1678779520) marked1678779584
@@ -1023,7 +1067,8 @@ private theorem built1679303808 : wordRow32 1679303808 ∈ realisedRows :=
 private theorem built1680868544 : wordRow32 1680868544 ∈ realisedRows :=
   (pair_word (t := 1680868544)
       FastHigman.row2090345664 ReducedFinitePi3.row1731204288
-      (by decide +kernel))
+      ⟨(by decide +kernel), (by decide +kernel),
+        FixedWedge.sum_euler euler2090345664 (by decide +kernel), (by decide +kernel)⟩)
 
 private theorem built1679819904 : wordRow32 1679819904 ∈ realisedRows :=
   (double_word (v := 1679819904) built1680868544
@@ -1036,7 +1081,8 @@ private theorem built1680868480 : wordRow32 1680868480 ∈ realisedRows :=
 private theorem built1687160000 : wordRow32 1687160000 ∈ realisedRows :=
   (pair_word (t := 1687160000)
       FastHigman.row2090345664 ReducedWeak0.row2144871616
-      (by decide +kernel))
+      ⟨(by decide +kernel), (by decide +kernel),
+        FixedWedge.sum_euler euler2090345664 (by decide +kernel), (by decide +kernel)⟩)
 
 private theorem built1687159936 : wordRow32 1687159936 ∈ realisedRows :=
   (Twins.twin_word (v := 1687159936) built1687160000
@@ -1057,7 +1103,8 @@ private theorem built1687692416 : wordRow32 1687692416 ∈ realisedRows :=
 private theorem built1689257152 : wordRow32 1689257152 ∈ realisedRows :=
   (pair_word (t := 1689257152)
       FastHigman.row2090345664 ReducedPointComponents.row2146968768
-      (by decide +kernel))
+      ⟨(by decide +kernel), (by decide +kernel),
+        FixedWedge.sum_euler euler2090345664 (by decide +kernel), (by decide +kernel)⟩)
 
 private theorem built1688208512 : wordRow32 1688208512 ∈ realisedRows :=
   (double_word (v := 1688208512) built1689257152
@@ -1478,7 +1525,8 @@ private theorem built2684355712 : wordRow32 2684355712 ∈ realisedRows :=
 private theorem built2685404352 : wordRow32 2685404352 ∈ realisedRows :=
   (pair_word (t := 2685404352)
       ReducedCosets0.row2048402624 ReducedGraphs.row613430464
-      (by decide +kernel))
+      ⟨(by decide +kernel), (by decide +kernel),
+        FixedWedge.sum_euler euler2048402624 (by decide +kernel), (by decide +kernel)⟩)
 
 private theorem built2685404288 : wordRow32 2685404288 ∈ realisedRows :=
   (Twins.twin_word (v := 2685404288) built2685404352
@@ -2073,9 +2121,9 @@ private theorem built3881317504 : wordRow32 3881317504 ∈ realisedRows :=
 
 /-- Certified words, part 0. -/
 def part0 : List ℕ :=
-  [0, 1024, 1152, 128, 9216, 8192,
+  [1024, 0, 1152, 128, 9216, 8192,
    9344, 8320, 1049600, 1048576, 1049728, 1048704,
-   1049792, 1048768, 1056896, 1057792, 1056768, 1057920,
+   1049792, 1048768, 1057792, 1056768, 1057920, 1056896,
    1057984, 1056960, 1582080, 1581056, 1582208, 1581184,
    1582272, 1581248, 2098176, 2097152, 2098304, 2097280,
    3146752, 3145728, 3146880, 3145856, 3146944, 3145920,
@@ -2085,9 +2133,9 @@ def part0 : List ℕ :=
    17835200, 17834176]
 
 theorem part0_ok : AllRealised32 part0 :=
-  .cons built0 <|
   .cons (Twins.twin_word (v := 1024) built0
       (by decide +kernel)) <|
+  .cons built0 <|
   withCap (double_word (v := 1152) ReducedTorsion4.row1582272.mem
       (by decide +kernel))
     (by decide +kernel) <|
@@ -2104,12 +2152,12 @@ theorem part0_ok : AllRealised32 part0 :=
     (by decide +kernel) <|
   withCap built1049792
     (by decide +kernel) <|
-  .cons ReducedTorsion2.row1056896.mem <|
   withCap (Twins.twin_word (v := 1057792) ReducedTorsion2.row1056896.mem
       (by decide +kernel))
     (by decide +kernel) <|
   .cons (Twins.twin_word (v := 1057920) built1057984
       (by decide +kernel)) <|
+  .cons ReducedTorsion2.row1056896.mem <|
   withCap built1057984
     (by decide +kernel) <|
   withCap (Twins.twin_word (v := 1582080) built1582208
@@ -2257,8 +2305,8 @@ def part2 : List ℕ :=
    51913728, 51912704, 51913856, 51912832, 51913920, 51912896,
    52429824, 52428800, 52429952, 52428928, 53478400, 53477376,
    53478528, 53477504, 53478592, 53477568, 67109888, 67108864,
-   67110016, 67108992, 67112960, 67113984, 67114112, 67113088,
-   67118080, 67117056, 67118208, 67117184, 67121152, 67122176,
+   67110016, 67108992, 67113984, 67112960, 67114112, 67113088,
+   67118080, 67117056, 67118208, 67117184, 67122176, 67121152,
    67122304, 67121280, 68158464, 68157440, 68158592, 68157568,
    68158656, 68157632, 68162560, 68161536, 68162688, 68161664,
    68162752, 68161728]
@@ -2305,9 +2353,9 @@ theorem part2_ok : AllRealised32 part2 :=
   withCap (double_word (v := 67110016) ReducedFreePi3.row68166848.mem
       (by decide +kernel))
     (by decide +kernel) <|
-  .cons (double_word (v := 67112960) ReducedHigher2.row67121152.mem
-      (by decide +kernel)) <|
   .cons (double_word (v := 67113984) FastLowDim0.row67122304.mem
+      (by decide +kernel)) <|
+  .cons (double_word (v := 67112960) ReducedHigher2.row67121152.mem
       (by decide +kernel)) <|
   withCap (double_word (v := 67114112) ReducedFreePi3.row68170944.mem
       (by decide +kernel))
@@ -2318,9 +2366,9 @@ theorem part2_ok : AllRealised32 part2 :=
   withCap (SphereProduct.twice true (v := 67118208) ReducedFreePi3.row68170944.mem
       (by decide +kernel))
     (by decide +kernel) <|
-  .cons ReducedHigher2.row67121152.mem <|
   .cons (Twins.twin_word (v := 67122176) ReducedHigher2.row67121152.mem
       (by decide +kernel)) <|
+  .cons ReducedHigher2.row67121152.mem <|
   withCap FastLowDim0.row67122304.mem
     (by decide +kernel) <|
   withCap (Twins.twin_word (v := 68158464) built68158592
@@ -2437,14 +2485,14 @@ theorem part3_ok : AllRealised32 part3 :=
 def part4 : List ℕ :=
   [77079680, 77078656, 77079744, 77078720, 77595648, 77594624,
    77595776, 77594752, 78644224, 78643200, 78644352, 78643328,
-   78644416, 78643392, 83886080, 83887104, 83887232, 83886208,
+   78644416, 78643392, 83887104, 83886080, 83887232, 83886208,
    83891200, 83890176, 83891328, 83890304, 83895296, 83894272,
    83895424, 83894400, 83899392, 83898368, 83899520, 83898496,
    84935680, 84934656, 84935808, 84934784, 84935872, 84934848,
    84939776, 84938752, 84939904, 84938880, 84939968, 84938944,
    84943872, 84942848, 84944000, 84942976, 84944064, 84943040,
    84947968, 84946944, 84948096, 84947072, 84948160, 84947136,
-   85467136, 85468160]
+   85468160, 85467136]
 
 theorem part4_ok : AllRealised32 part4 :=
   withCap built77079680
@@ -2464,9 +2512,9 @@ theorem part4_ok : AllRealised32 part4 :=
     (by decide +kernel) <|
   withCap built78644416
     (by decide +kernel) <|
-  .cons built83886080 <|
   .cons (Twins.twin_word (v := 83887104) built83886080
       (by decide +kernel)) <|
+  .cons built83886080 <|
   withCap (double_word (v := 83887232) built84935872
       (by decide +kernel))
     (by decide +kernel) <|
@@ -2516,9 +2564,9 @@ theorem part4_ok : AllRealised32 part4 :=
     (by decide +kernel) <|
   withCap ReducedFreePi4.row84948160.mem
     (by decide +kernel) <|
-  .cons ReducedFixed1.row85467136.mem <|
   .cons (Twins.twin_word (v := 85468160) ReducedFixed1.row85467136.mem
       (by decide +kernel)) <|
+  .cons ReducedFixed1.row85467136.mem <|
   .nil
 
 /-- Certified words, part 5. -/
@@ -2633,7 +2681,8 @@ theorem part6_ok : AllRealised32 part6 :=
     (by decide +kernel) <|
   withCap (pair_word (t := 537920704)
       ReducedCosets0.row2048402624 ReducedCircleComponents.row2777691328
-      (by decide +kernel))
+      ⟨(by decide +kernel), (by decide +kernel),
+        FixedWedge.sum_euler euler2048402624 (by decide +kernel), (by decide +kernel)⟩)
     (by decide +kernel) <|
   withCap (Twins.twin_word (v := 537928704) built537928832
       (by decide +kernel))
@@ -2789,7 +2838,8 @@ theorem part7_ok : AllRealised32 part7 :=
     (by decide +kernel) <|
   withCap (pair_word (t := 613418176)
       FastHigman.row2090345664 ReducedCircleComponents.row2777691328
-      (by decide +kernel))
+      ⟨(by decide +kernel), (by decide +kernel),
+        FixedWedge.sum_euler euler2090345664 (by decide +kernel), (by decide +kernel)⟩)
     (by decide +kernel) <|
   withCap (Twins.twin_word (v := 613422080) built613422208
       (by decide +kernel))
@@ -3108,7 +3158,8 @@ theorem part11_ok : AllRealised32 part11 :=
     (by decide +kernel) <|
   withCap (pair_word (t := 1108346048)
       ReducedCosets0.row2048402624 ReducedMixedFixed.row1465398464
-      (by decide +kernel))
+      ⟨(by decide +kernel), (by decide +kernel),
+        FixedWedge.sum_euler euler2048402624 (by decide +kernel), (by decide +kernel)⟩)
     (by decide +kernel) <|
   withCap (Twins.twin_word (v := 1108354048) built1108354176
       (by decide +kernel))
@@ -3482,7 +3533,8 @@ theorem part15_ok : AllRealised32 part15 :=
     (by decide +kernel) <|
   withCap (pair_word (t := 1645216960)
       ReducedCosets0.row2048402624 ReducedFinitePi7.row1733309632
-      (by decide +kernel))
+      ⟨(by decide +kernel), (by decide +kernel),
+        FixedWedge.sum_euler euler2048402624 (by decide +kernel), (by decide +kernel)⟩)
     (by decide +kernel) <|
   withCap (Twins.twin_word (v := 1645224960) built1645225088
       (by decide +kernel))
@@ -3544,7 +3596,8 @@ theorem part16_ok : AllRealised32 part16 :=
     (by decide +kernel) <|
   withCap (pair_word (t := 1678771392)
       FastHigman.row2090345664 ReducedFinitePi7.row1733309632
-      (by decide +kernel))
+      ⟨(by decide +kernel), (by decide +kernel),
+        FixedWedge.sum_euler euler2090345664 (by decide +kernel), (by decide +kernel)⟩)
     (by decide +kernel) <|
   withCap (Twins.twin_word (v := 1678779392) built1678779520
       (by decide +kernel))
@@ -3715,8 +3768,8 @@ def part18 : List ℕ :=
    1737491456, 1737490432, 1737491584, 1737490560, 1737491648, 1737490624,
    1737495552, 1737494528, 1737495680, 1737494656, 1737495744, 1737494720,
    1738540032, 1738539008, 1738540160, 1738539136, 1738541056, 1738541184,
-   1738543360, 1738543488, 1738543872, 1738544000, 1738544128, 1738543104,
-   1738544256, 1738543232, 1738544384, 1738544512]
+   1738544128, 1738543104, 1738544256, 1738543232, 1738544384, 1738543360,
+   1738544512, 1738543488, 1738544896, 1738543872]
 
 theorem part18_ok : AllRealised32 part18 :=
   withCap built1733309568
@@ -3770,14 +3823,6 @@ theorem part18_ok : AllRealised32 part18 :=
       (by decide +kernel)) <|
   .cons (double_word (v := 1738541184) ReducedPointComponents.row1739589824.mem
       (by decide +kernel)) <|
-  .cons (double_word (v := 1738543360) ReducedPointComponents.row1739591936.mem
-      (by decide +kernel)) <|
-  .cons (double_word (v := 1738543488) ReducedPointComponents.row1739592128.mem
-      (by decide +kernel)) <|
-  .cons (double_word (v := 1738543872) ReducedPointComponents.row1739592448.mem
-      (by decide +kernel)) <|
-  .cons (double_word (v := 1738544000) ReducedPointComponents.row1739592640.mem
-      (by decide +kernel)) <|
   withCap (double_word (v := 1738544128) built1738544256
       (by decide +kernel))
     (by decide +kernel) <|
@@ -3785,21 +3830,29 @@ theorem part18_ok : AllRealised32 part18 :=
     (by decide +kernel) <|
   .cons (double_word (v := 1738544384) ReducedPointComponents.row1739592960.mem
       (by decide +kernel)) <|
+  .cons (double_word (v := 1738543360) ReducedPointComponents.row1739591936.mem
+      (by decide +kernel)) <|
   .cons (double_word (v := 1738544512) ReducedPointComponents.row1739593152.mem
+      (by decide +kernel)) <|
+  .cons (double_word (v := 1738543488) ReducedPointComponents.row1739592128.mem
+      (by decide +kernel)) <|
+  .cons (double_word (v := 1738544896) ReducedPointComponents.row1739593472.mem
+      (by decide +kernel)) <|
+  .cons (double_word (v := 1738543872) ReducedPointComponents.row1739592448.mem
       (by decide +kernel)) <|
   .nil
 
 /-- Certified words, part 19. -/
 def part19 : List ℕ :=
-  [1738544896, 1738545152, 1738545280, 1738545408, 1738545536, 1738545920,
-   1738546048, 1738546945, 1738547105, 1739588608, 1739587584, 1739588736,
+  [1738544000, 1738545152, 1738545280, 1738545408, 1738545536, 1738545920,
+   1738546945, 1738546048, 1738547105, 1739588608, 1739587584, 1739588736,
    1739587712, 1739588800, 1739587776, 1739589632, 1739589760, 1739589824,
-   1739591936, 1739592064, 1739592128, 1739592448, 1739592576, 1739592640,
    1739592704, 1739591680, 1739592832, 1739591808, 1739592896, 1739591872,
-   1739592960, 1739593088, 1739593152, 1739593472, 1739593488, 1739593600]
+   1739592960, 1739591936, 1739593088, 1739592064, 1739593152, 1739592128,
+   1739593472, 1739592448, 1739593488, 1739593600, 1739592576, 1739593616]
 
 theorem part19_ok : AllRealised32 part19 :=
-  .cons (double_word (v := 1738544896) ReducedPointComponents.row1739593472.mem
+  .cons (double_word (v := 1738544000) ReducedPointComponents.row1739592640.mem
       (by decide +kernel)) <|
   .cons (double_word (v := 1738545152) ReducedPointComponents.row1739593728.mem
       (by decide +kernel)) <|
@@ -3811,9 +3864,9 @@ theorem part19_ok : AllRealised32 part19 :=
       (by decide +kernel)) <|
   .cons (double_word (v := 1738545920) ReducedPointComponents.row1739594496.mem
       (by decide +kernel)) <|
+  .cons ReducedPointComponents.row1738546945.mem <|
   .cons (double_word (v := 1738546048) ReducedPointComponents.row1739594688.mem
       (by decide +kernel)) <|
-  .cons ReducedPointComponents.row1738546945.mem <|
   .cons ReducedPointComponents.row1738547105.mem <|
   withCap (Twins.twin_word (v := 1739588608) built1739588736
       (by decide +kernel))
@@ -3825,12 +3878,6 @@ theorem part19_ok : AllRealised32 part19 :=
   .cons ReducedPointComponents.row1739589632.mem <|
   .cons ReducedPointComponents.row1739589760.mem <|
   .cons ReducedPointComponents.row1739589824.mem <|
-  .cons ReducedPointComponents.row1739591936.mem <|
-  .cons ReducedPointComponents.row1739592064.mem <|
-  .cons ReducedPointComponents.row1739592128.mem <|
-  .cons ReducedPointComponents.row1739592448.mem <|
-  .cons ReducedPointComponents.row1739592576.mem <|
-  .cons ReducedPointComponents.row1739592640.mem <|
   withCap (Twins.twin_word (v := 1739592704) built1739592832
       (by decide +kernel))
     (by decide +kernel) <|
@@ -3839,16 +3886,22 @@ theorem part19_ok : AllRealised32 part19 :=
   withCap ReducedPointComponents.row1739592896.mem
     (by decide +kernel) <|
   .cons ReducedPointComponents.row1739592960.mem <|
+  .cons ReducedPointComponents.row1739591936.mem <|
   .cons ReducedPointComponents.row1739593088.mem <|
+  .cons ReducedPointComponents.row1739592064.mem <|
   .cons ReducedPointComponents.row1739593152.mem <|
+  .cons ReducedPointComponents.row1739592128.mem <|
   .cons ReducedPointComponents.row1739593472.mem <|
+  .cons ReducedPointComponents.row1739592448.mem <|
   .cons ReducedPointComponents.row1739593488.mem <|
   .cons ReducedPointComponents.row1739593600.mem <|
+  .cons ReducedPointComponents.row1739592576.mem <|
+  .cons ReducedPointComponents.row1739593616.mem <|
   .nil
 
 /-- Certified words, part 20. -/
 def part20 : List ℕ :=
-  [1739593616, 1739593728, 1739593856, 1739593920, 1739593984, 1739594112,
+  [1739592640, 1739593728, 1739593856, 1739593920, 1739593984, 1739594112,
    1739594176, 1739594496, 1739594512, 1739594624, 1739594640, 1739594688,
    1739594704, 2014848000, 2014846976, 2014848128, 2014847104, 2014848192,
    2014847168, 2048402432, 2048401408, 2048402560, 2048401536, 2048402624,
@@ -3858,7 +3911,7 @@ def part20 : List ℕ :=
    2144870592, 2144875520, 2144874496, 2144875648, 2144874624]
 
 theorem part20_ok : AllRealised32 part20 :=
-  .cons ReducedPointComponents.row1739593616.mem <|
+  .cons ReducedPointComponents.row1739592640.mem <|
   .cons ReducedPointComponents.row1739593728.mem <|
   .cons ReducedPointComponents.row1739593856.mem <|
   .cons ReducedPointComponents.row1739593920.mem <|
@@ -3918,9 +3971,9 @@ def part21 : List ℕ :=
   [2144875712, 2144874688, 2146968576, 2146967552, 2146968704, 2146967680,
    2146968768, 2146967744, 2146972672, 2146971648, 2146972800, 2146971776,
    2146972864, 2146971840, 2147002368, 2147002496, 2147002560, 2147006464,
-   2147006592, 2147006656, 2147037440, 2147037568, 2147037632, 2147037952,
-   2147038080, 2147038144, 2147038464, 2147038592, 2147038656, 2147038976,
-   2147039104, 2147072256, 2147072384, 2147072448, 2147089344, 2147220416,
+   2147006592, 2147006656, 2147038464, 2147037440, 2147038592, 2147037568,
+   2147038656, 2147037632, 2147038976, 2147037952, 2147039104, 2147038080,
+   2147038144, 2147072256, 2147072384, 2147072448, 2147089344, 2147220416,
    2147395584]
 
 theorem part21_ok : AllRealised32 part21 :=
@@ -3946,17 +3999,17 @@ theorem part21_ok : AllRealised32 part21 :=
   .cons ReducedPointComponents.row2147006464.mem <|
   .cons ReducedPointComponents.row2147006592.mem <|
   .cons ReducedPointComponents.row2147006656.mem <|
+  .cons ReducedPointComponents.row2147038464.mem <|
   .cons ReducedPointComponents.row2147037440.mem <|
+  .cons ReducedPointComponents.row2147038592.mem <|
   .cons ReducedPointComponents.row2147037568.mem <|
+  .cons ReducedPointComponents.row2147038656.mem <|
   .cons ReducedPointComponents.row2147037632.mem <|
+  .cons ReducedPointComponents.row2147038976.mem <|
   .cons ReducedPointComponents.row2147037952.mem <|
+  .cons ReducedPointComponents.row2147039104.mem <|
   .cons ReducedPointComponents.row2147038080.mem <|
   .cons ReducedPointComponents.row2147038144.mem <|
-  .cons ReducedPointComponents.row2147038464.mem <|
-  .cons ReducedPointComponents.row2147038592.mem <|
-  .cons ReducedPointComponents.row2147038656.mem <|
-  .cons ReducedPointComponents.row2147038976.mem <|
-  .cons ReducedPointComponents.row2147039104.mem <|
   .cons ReducedPointComponents.row2147072256.mem <|
   .cons ReducedPointComponents.row2147072384.mem <|
   .cons ReducedPointComponents.row2147072448.mem <|
@@ -4057,11 +4110,11 @@ def part23 : List ℕ :=
   [2165318656, 2165317632, 2165318784, 2165317760, 2165318848, 2165317824,
    2165842944, 2165841920, 2165843072, 2165842048, 2165843136, 2165842112,
    2166359040, 2166358016, 2166359168, 2166358144, 2167407616, 2167406592,
-   2167407744, 2167406720, 2167407808, 2167406784, 2181038080, 2181039104,
+   2167407744, 2167406720, 2167407808, 2167406784, 2181039104, 2181038080,
    2181039232, 2181038208, 2181047296, 2181046272, 2181047424, 2181046400,
    2182087680, 2182086656, 2182087808, 2182086784, 2182087872, 2182086848,
    2182095872, 2182094848, 2182096000, 2182094976, 2182096064, 2182095040,
-   2182619136, 2182620160, 2182620288, 2182619264, 2182620352, 2182619328,
+   2182620160, 2182619136, 2182620288, 2182619264, 2182620352, 2182619328,
    2183136256, 2183135232, 2183136384, 2183135360, 2184184832, 2184183808,
    2184184960, 2184183936]
 
@@ -4092,9 +4145,9 @@ theorem part23_ok : AllRealised32 part23 :=
     (by decide +kernel) <|
   withCap built2167407808
     (by decide +kernel) <|
-  .cons built2181038080 <|
   .cons (Twins.twin_word (v := 2181039104) built2181038080
       (by decide +kernel)) <|
+  .cons built2181038080 <|
   withCap (double_word (v := 2181039232) marked2182620352
       (by decide +kernel))
     (by decide +kernel) <|
@@ -4117,9 +4170,9 @@ theorem part23_ok : AllRealised32 part23 :=
     (by decide +kernel) <|
   withCap built2182096064
     (by decide +kernel) <|
-  .cons ReducedSupport2.row2182619136.mem <|
   .cons (Twins.twin_word (v := 2182620160) ReducedSupport2.row2182619136.mem
       (by decide +kernel)) <|
+  .cons ReducedSupport2.row2182619136.mem <|
   withCap (Twins.twin_word (v := 2182620288) marked2182620352
       (by decide +kernel))
     (by decide +kernel) <|
@@ -4505,25 +4558,25 @@ theorem part27_ok : AllRealised32 part27 :=
 
 /-- Certified words, part 28. -/
 def part28 : List ℕ :=
-  [2687501504, 2687500480, 2751463424, 2751463552, 2751464448, 2751464576,
+  [2687501504, 2687500480, 2751464448, 2751463424, 2751464576, 2751463552,
    2751468544, 2751467520, 2751468672, 2751467648, 2751472640, 2751471616,
    2751472768, 2751471744, 2751476736, 2751475712, 2751476864, 2751475840,
    2752513024, 2752512000, 2752513152, 2752512128, 2752513216, 2752512192,
    2752517120, 2752516096, 2752517248, 2752516224, 2752517312, 2752516288,
    2752521216, 2752520192, 2752521344, 2752520320, 2752521408, 2752520384,
    2752525312, 2752524288, 2752525440, 2752524416, 2752525504, 2752524480,
-   2753044672, 2753045504, 2753044480, 2753045632, 2753044608, 2753045696,
+   2753045504, 2753044480, 2753045632, 2753044608, 2753045696, 2753044672,
    2753561600, 2753560576, 2753561728, 2753560704, 2753565696, 2753564672]
 
 theorem part28_ok : AllRealised32 part28 :=
   withCap built2687501504
     (by decide +kernel) <|
-  .cons (double_word (v := 2751463424) built2751463552
-      (by decide +kernel)) <|
-  .cons built2751463552 <|
   .cons (double_word (v := 2751464448) built2751464576
       (by decide +kernel)) <|
+  .cons (double_word (v := 2751463424) built2751463552
+      (by decide +kernel)) <|
   .cons built2751464576 <|
+  .cons built2751463552 <|
   withCap (double_word (v := 2751468544) ReducedFreePi3.row2751476864.mem
       (by decide +kernel))
     (by decide +kernel) <|
@@ -4573,13 +4626,13 @@ theorem part28_ok : AllRealised32 part28 :=
     (by decide +kernel) <|
   withCap ReducedFreePi5.row2752525504.mem
     (by decide +kernel) <|
-  .cons ReducedFixed2.row2753044672.mem <|
   withCap (Twins.twin_word (v := 2753045504) built2753045632
       (by decide +kernel))
     (by decide +kernel) <|
   withCap built2753045632
     (by decide +kernel) <|
   .cons marked2753045696 <|
+  .cons ReducedFixed2.row2753044672.mem <|
   withCap (double_word (v := 2753561600) built2753561728
       (by decide +kernel))
     (by decide +kernel) <|
@@ -4861,22 +4914,22 @@ theorem part31_ok : AllRealised32 part31 :=
 
 /-- Certified words, part 32. -/
 def part32 : List ℕ :=
-  [2778211520, 2778210496, 3221225472, 3221226496, 3221226624, 3221225600,
+  [2778211520, 2778210496, 3221226496, 3221225472, 3221226624, 3221225600,
    3221234688, 3221233664, 3221234816, 3221233792, 3222275072, 3222274048,
-   3222275200, 3222274176, 3222275264, 3222274240, 3222282368, 3222283264,
-   3222282240, 3222283392, 3222283456, 3222282432, 3222807552, 3222806528,
+   3222275200, 3222274176, 3222275264, 3222274240, 3222283264, 3222282240,
+   3222283392, 3222282368, 3222283456, 3222282432, 3222807552, 3222806528,
    3222807680, 3222806656, 3222807744, 3222806720, 3223323648, 3223322624,
    3223323776, 3223322752, 3224372224, 3224371200, 3224372352, 3224371328,
-   3224372416, 3224371392, 3254779904, 3254780928, 3254781056, 3254780032,
+   3224372416, 3224371392, 3254780928, 3254779904, 3254781056, 3254780032,
    3254789120, 3254788096, 3254789248, 3254788224, 3255829504, 3255828480,
-   3255829632, 3255828608, 3255829696, 3255828672, 3255836800]
+   3255829632, 3255828608, 3255829696, 3255828672, 3255837696, 3255836672]
 
 theorem part32_ok : AllRealised32 part32 :=
   withCap FixedCircle.witness
     (by decide +kernel) <|
-  .cons built3221225472 <|
   .cons (Twins.twin_word (v := 3221226496) built3221225472
       (by decide +kernel)) <|
+  .cons built3221225472 <|
   withCap (double_word (v := 3221226624) marked3222807744
       (by decide +kernel))
     (by decide +kernel) <|
@@ -4893,12 +4946,12 @@ theorem part32_ok : AllRealised32 part32 :=
     (by decide +kernel) <|
   withCap built3222275264
     (by decide +kernel) <|
-  .cons ReducedCovers2.row3222282368.mem <|
   withCap (Twins.twin_word (v := 3222283264) ReducedCovers2.row3222282368.mem
       (by decide +kernel))
     (by decide +kernel) <|
   .cons (Twins.twin_word (v := 3222283392) built3222283456
       (by decide +kernel)) <|
+  .cons ReducedCovers2.row3222282368.mem <|
   withCap built3222283456
     (by decide +kernel) <|
   withCap (Twins.twin_word (v := 3222807552) built3222807680
@@ -4920,9 +4973,9 @@ theorem part32_ok : AllRealised32 part32 :=
     (by decide +kernel) <|
   withCap built3224372416
     (by decide +kernel) <|
-  .cons built3254779904 <|
   .cons (Twins.twin_word (v := 3254780928) built3254779904
       (by decide +kernel)) <|
+  .cons built3254779904 <|
   withCap (double_word (v := 3254781056) marked3256362176
       (by decide +kernel))
     (by decide +kernel) <|
@@ -4941,28 +4994,28 @@ theorem part32_ok : AllRealised32 part32 :=
       marked3792708800 ReducedFinitePi3.row3343922368.mem
       (by decide +kernel) (by decide +kernel))
     (by decide +kernel) <|
-  .cons ReducedRegular4.row3255836800.mem <|
+  withCap (Twins.twin_word (v := 3255837696) ReducedRegular4.row3255836800.mem
+      (by decide +kernel))
+    (by decide +kernel) <|
   .nil
 
 /-- Certified words, part 33. -/
 def part33 : List ℕ :=
-  [3255837696, 3255836672, 3255837824, 3255837888, 3255836864, 3256361984,
-   3256360960, 3256362112, 3256361088, 3256362176, 3256361152, 3256878080,
-   3256877056, 3256878208, 3256877184, 3257926656, 3257925632, 3257926784,
-   3257925760, 3257926848, 3257925824, 3288335360, 3288334336, 3288335488,
-   3288334464, 3288343552, 3288342528, 3288343680, 3288342656, 3289383936,
-   3289382912, 3289384064, 3289383040, 3289384128, 3289383104, 3289392128,
-   3289391104, 3289392256, 3289391232, 3289392320, 3289391296, 3289916416,
-   3289915392, 3289916544, 3289915520, 3289916608, 3289915584, 3290432512,
-   3290431488, 3290432640, 3290431616, 3291481088, 3291480064, 3291481216,
-   3291480192, 3291481280, 3291480256, 3296723968, 3296722944]
+  [3255837824, 3255836800, 3255837888, 3255836864, 3256361984, 3256360960,
+   3256362112, 3256361088, 3256362176, 3256361152, 3256878080, 3256877056,
+   3256878208, 3256877184, 3257926656, 3257925632, 3257926784, 3257925760,
+   3257926848, 3257925824, 3288335360, 3288334336, 3288335488, 3288334464,
+   3288343552, 3288342528, 3288343680, 3288342656, 3289383936, 3289382912,
+   3289384064, 3289383040, 3289384128, 3289383104, 3289392128, 3289391104,
+   3289392256, 3289391232, 3289392320, 3289391296, 3289916416, 3289915392,
+   3289916544, 3289915520, 3289916608, 3289915584, 3290432512, 3290431488,
+   3290432640, 3290431616, 3291481088, 3291480064, 3291481216, 3291480192,
+   3291481280, 3291480256, 3296723968, 3296722944]
 
 theorem part33_ok : AllRealised32 part33 :=
-  withCap (Twins.twin_word (v := 3255837696) ReducedRegular4.row3255836800.mem
-      (by decide +kernel))
-    (by decide +kernel) <|
   .cons (Twins.twin_word (v := 3255837824) built3255837888
       (by decide +kernel)) <|
+  .cons ReducedRegular4.row3255836800.mem <|
   withCap built3255837888
     (by decide +kernel) <|
   withCap (Twins.twin_word (v := 3256361984) built3256362112
@@ -5041,8 +5094,8 @@ def part34 : List ℕ :=
    3297780736, 3297779712, 3297780864, 3297779840, 3297780928, 3297779904,
    3298305024, 3298304000, 3298305152, 3298304128, 3298305216, 3298304192,
    3298821120, 3298820096, 3298821248, 3298820224, 3299869696, 3299868672,
-   3299869824, 3299868800, 3299869888, 3299868864, 3338665984, 3338666112,
-   3338667008, 3338667136, 3338671104, 3338670080, 3338671232, 3338670208,
+   3299869824, 3299868800, 3299869888, 3299868864, 3338667008, 3338665984,
+   3338667136, 3338666112, 3338671104, 3338670080, 3338671232, 3338670208,
    3339715584, 3339714560, 3339715712, 3339714688, 3339715776, 3339714752,
    3339719680, 3339718656, 3339719808, 3339718784, 3339719872, 3339718848,
    3340764160, 3340763136]
@@ -5087,13 +5140,13 @@ theorem part34_ok : AllRealised32 part34 :=
     (by decide +kernel) <|
   withCap built3299869888
     (by decide +kernel) <|
-  .cons (double_word (v := 3338665984) built3338666112
-      (by decide +kernel)) <|
-  .cons built3338666112 <|
   .cons (Twins.twin_word (v := 3338667008) built3338666112
+      (by decide +kernel)) <|
+  .cons (double_word (v := 3338665984) built3338666112
       (by decide +kernel)) <|
   .cons (double_word (v := 3338667136) ReducedHigher2.row3343918272.mem
       (by decide +kernel)) <|
+  .cons built3338666112 <|
   withCap (double_word (v := 3338671104) FastLowDim3.row3342873728.mem
       (by decide +kernel))
     (by decide +kernel) <|
@@ -5131,8 +5184,8 @@ def part35 : List ℕ :=
    3342869504, 3342868480, 3342869632, 3342868608, 3342873600, 3342872576,
    3342873728, 3342872704, 3343918080, 3343917056, 3343918208, 3343917184,
    3343918272, 3343917248, 3343922176, 3343921152, 3343922304, 3343921280,
-   3343922368, 3343921344, 3344441536, 3344442368, 3344441344, 3344442496,
-   3344441472, 3344442560, 3344446464, 3344445440, 3344446592, 3344445568,
+   3343922368, 3343921344, 3344442368, 3344441344, 3344442496, 3344441472,
+   3344442560, 3344441536, 3344446464, 3344445440, 3344446592, 3344445568,
    3344446656, 3344445632, 3758097408, 3758096384, 3758097536, 3758096512,
    3758105600, 3758104576, 3758105728, 3758104704]
 
@@ -5183,13 +5236,13 @@ theorem part35_ok : AllRealised32 part35 :=
     (by decide +kernel) <|
   withCap ReducedFinitePi3.row3343922368.mem
     (by decide +kernel) <|
-  .cons ReducedFixed0.row3344441536.mem <|
   withCap (Twins.twin_word (v := 3344442368) built3344442496
       (by decide +kernel))
     (by decide +kernel) <|
   withCap built3344442496
     (by decide +kernel) <|
   .cons marked3344442560 <|
+  .cons ReducedFixed0.row3344441536.mem <|
   withCap (Twins.twin_word (v := 3344446464) built3344446592
       (by decide +kernel))
     (by decide +kernel) <|
@@ -5400,9 +5453,9 @@ def part38 : List ℕ :=
    3875538048, 3875537024, 3875542016, 3875540992, 3875542144, 3875541120,
    3876586496, 3876585472, 3876586624, 3876585600, 3876586688, 3876585664,
    3876590592, 3876589568, 3876590720, 3876589696, 3876590784, 3876589760,
-   3877634048, 3877635072, 3877635200, 3877634176, 3877638144, 3877639168,
-   3877639296, 3877638272, 3878682752, 3878683648, 3878682624, 3878683776,
-   3878683840, 3878682816, 3878686848, 3878687744, 3878686720]
+   3877635072, 3877634048, 3877635200, 3877634176, 3877639168, 3877638144,
+   3877639296, 3877638272, 3878683648, 3878682624, 3878683776, 3878682752,
+   3878683840, 3878682816, 3878687744, 3878686720, 3878687872]
 
 theorem part38_ok : AllRealised32 part38 :=
   withCap (Twins.twin_word (v := 3835175936) built3835176064
@@ -5452,35 +5505,36 @@ theorem part38_ok : AllRealised32 part38 :=
       ReducedFixed7.row3881317568 ReducedFinitePi2.row3880793280
       (by decide +kernel))
     (by decide +kernel) <|
-  .cons built3877634048 <|
   .cons (Twins.twin_word (v := 3877635072) built3877634048
       (by decide +kernel)) <|
+  .cons built3877634048 <|
   withCap (double_word (v := 3877635200) built3878683840
       (by decide +kernel))
     (by decide +kernel) <|
-  .cons built3877638144 <|
   .cons (Twins.twin_word (v := 3877639168) built3877638144
       (by decide +kernel)) <|
+  .cons built3877638144 <|
   withCap (double_word (v := 3877639296) ReducedFinitePi6.row3878687936.mem
       (by decide +kernel))
     (by decide +kernel) <|
-  .cons built3878682752 <|
   withCap (Twins.twin_word (v := 3878683648) built3878682752
       (by decide +kernel))
     (by decide +kernel) <|
   .cons (Twins.twin_word (v := 3878683776) built3878683840
       (by decide +kernel)) <|
+  .cons built3878682752 <|
   withCap built3878683840
     (by decide +kernel) <|
-  .cons ReducedFinitePi2.row3878686848.mem <|
   withCap (Twins.twin_word (v := 3878687744) ReducedFinitePi2.row3878686848.mem
       (by decide +kernel))
     (by decide +kernel) <|
+  .cons (Twins.twin_word (v := 3878687872) ReducedFinitePi6.row3878687936.mem
+      (by decide +kernel)) <|
   .nil
 
 /-- Certified words, part 39. -/
 def part39 : List ℕ :=
-  [3878687872, 3878687936, 3878686912, 3879740416, 3879739392, 3879740544,
+  [3878686848, 3878687936, 3878686912, 3879740416, 3879739392, 3879740544,
    3879739520, 3879744512, 3879743488, 3879744640, 3879743616, 3880788992,
    3880787968, 3880789120, 3880788096, 3880789184, 3880788160, 3880793088,
    3880792064, 3880793216, 3880792192, 3880793280, 3880792256, 3881313280,
@@ -5488,8 +5542,7 @@ def part39 : List ℕ :=
    3881316352, 3881317504, 3881316480, 3881317568, 3881316544, 3884187623]
 
 theorem part39_ok : AllRealised32 part39 :=
-  .cons (Twins.twin_word (v := 3878687872) ReducedFinitePi6.row3878687936.mem
-      (by decide +kernel)) <|
+  .cons ReducedFinitePi2.row3878686848.mem <|
   withCap ReducedFinitePi6.row3878687936.mem
     (by decide +kernel) <|
   withCap built3879740416
@@ -5619,7 +5672,7 @@ theorem allRealised : AllRealised32 words :=
   part39_ok
 
 theorem lowerBound : 2260 ≤ realisedRows.ncard :=
-  ReducedBuckets.lowerBound_of_checks allRealised (by decide +kernel) (by decide +kernel)
+  lowerBound_of_ordered allRealised (by decide +kernel) (by decide +kernel)
     (by decide +kernel)
 
 assert_standard_axioms lowerBound

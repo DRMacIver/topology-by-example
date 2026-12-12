@@ -191,7 +191,11 @@ def test_compact_plan():
     assert "assert_standard_axioms witness" in text
     assert "assert_standard_axioms realised_iff" in text
     parts = re.findall(r"def part\d+ : List ℕ :=\s*\[([\d\s,]+)\]", text)
-    assert sorted(int(w) for part in parts for w in part.split(",")) == sorted(p.words())
+    words = [int(w) for part in parts for w in part.split(",")]
+    assert sorted(words) == sorted(p.words())
+    keys = [2 * (w | 1024) + int(not (w & 1024)) for w in words]
+    assert all(x < y for x, y in zip(keys, keys[1:]))
+    assert text.count("FixedWedge.unitEuler ") == len({x for x, _ in gen.MARKED_WEDGES.values()})
     coded = p.direct.keys() - gen.STRUCTURAL.keys() - gen.FIXED_WEDGES.keys()
     assert {int(w) for w in re.findall(r"\.row(\d+)", text)} == coded - gen.MARKED
     assert {int(w) for w in re.findall(r"private theorem marked(\d+)", text)} == gen.MARKED

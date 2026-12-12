@@ -374,8 +374,12 @@ def proof(p: Plan, w: int) -> str:
     if x in MARKED or y in MARKED:
         return (f"(FastSum.distinct_pair (t := {w})\n      {proof(p, x)} {proof(p, y)}\n"
                 f"      {CHECK} {CHECK})")
+    checks = CHECK
+    if x in {left for left, _ in MARKED_WEDGES.values()}:
+        checks = (f"⟨{CHECK}, {CHECK},\n"
+                  f"        FixedWedge.sum_euler euler{x} {CHECK}, {CHECK}⟩")
     return (f"(pair_word (t := {w})\n      {row(p.direct[x])} {row(p.direct[y])}\n"
-            f"      {CHECK})")
+            f"      {checks})")
 
 
 CLASSIFICATION = """
@@ -418,19 +422,28 @@ assert_standard_axioms realised_iff
 def aggregate(p: Plan) -> str:
     """Emit adjacent source/cap pairs to avoid repeating the source proof."""
     targets = {source: target for target, source in p.caps.items()}
-    sources = sorted(p.words() - p.caps.keys())
+    # Use bit 10 as a tie-breaker to put each cap immediately after its source.
+    # Lean checks strict monotonicity of the entire list.
+    sources = sorted(p.words() - p.caps.keys(), key=lambda w: (w | 1024, not (w & 1024)))
     parts = []
-    out = [f"namespace {PREFIX}Compact", ""]
+    out = [f"namespace {PREFIX}Compact", "",
+           "-- Check independent blocks in parallel once all imported modules have built.",
+           "set_option Elab.async true", ""]
     for v, w in MARKED_EXTENSIONS.items():
         if v in p.direct:
             assert rigid(w) == v
             out.extend([f"private theorem marked{v} : wordRow32 {v} ∈ realisedRows :=",
                         f"  Rigidify.semi_word {proof(p, w)} {CHECK}", ""])
+    # Computing the Euler characteristic traverses the entire left space.
+    for x in sorted({x for w, (x, _) in MARKED_WEDGES.items() if w in p.direct}):
+        out.extend([f"private theorem euler{x} : FixedWedge.unitEuler {row(p.direct[x])} :=",
+                    "  by decide +kernel", ""])
     # A torsion wedge may use an earlier Higman wedge as its right summand.
     for w, (x, y) in MARKED_WEDGES.items():
         if w in p.direct:
             out.extend([f"private theorem marked{w} : wordRow32 {w} ∈ realisedRows :=",
-                        f"  FixedWedge.marked_wedge {row(p.direct[x])} {proof(p, y)}",
+                        f"  FixedWedge.marked_wedge {row(p.direct[x])} euler{x}",
+                        f"    {proof(p, y)}",
                         f"    {CHECK} {CHECK}", ""])
     for w, (x, y) in FIXED_WEDGES.items():
         out.extend([f"private theorem fixed{w} : wordRow32 {w} ∈ realisedRows :=",
@@ -472,7 +485,7 @@ def aggregate(p: Plan) -> str:
             "  " + " ++\n    ".join(parts), "", "theorem allRealised : AllRealised32 words :=",
             *[f"  {part}_ok.append <|" for part in parts[:-1]], f"  {parts[-1]}_ok", "",
             f"theorem lowerBound : {len(p.words())} ≤ realisedRows.ncard :=",
-            f"  ReducedBuckets.lowerBound_of_checks allRealised {CHECK} {CHECK}",
+            f"  lowerBound_of_ordered allRealised {CHECK} {CHECK}",
             f"    {CHECK}", "", "assert_standard_axioms lowerBound", "",
             CLASSIFICATION.strip(), "", f"end {PREFIX}Compact", ""]
     return "\n".join(out)
@@ -676,15 +689,14 @@ def extract(p: Plan, count: int = 0) -> tuple[list[str], list[str]]:
 
     roots = [require(PREFIX + row(s)) for s in p.direct.values()
              if s.namespace.startswith("Reduced") and s.word not in MARKED_WEDGES]
-    shared = require(PREFIX + "ReducedBuckets.lowerBound_of_checks")
-    needed = shared.union(*roots)
+    needed = set().union(*roots)
     imports.update("public import " + name for name, users in batches.items()
                    if not users.isdisjoint(needed))
     groups = [needed]
     if count:
         cost = {k: sum(len(files[m][i]) for i in span)
                 for k, (m, span) in spans.items() if k in needed}
-        groups = partition(roots, shared, cost, count)
+        groups = partition(roots, set(), cost, count)
     all_lines: dict[str, set[int]] = {m: set() for m in order}
     for module, span in spans.values():
         all_lines[module].update(span)
@@ -738,18 +750,22 @@ David R. MacIver, who reviews this work and is responsible for it.
 
 
 def table(p: Plan, imports: list[str], body: str = "") -> str:
-    return module_text(p, imports + [
+    # Let Lake discover the long Higman and upper-bound dependency chains
+    # before the independent seed proofs fill its queue.
+    return module_text(p, [
+        "public import TopologyByExample.Wip.FiniteT0FastHigman",
+        "public import TopologyByExample.Wip.FiniteT0FullUpperBoundFinal",
+        *imports,
         *(f"public import TopologyByExample.Wip.FiniteT0{ns}"
           for ns in sorted({ns for ns, _, _ in STRUCTURAL.values()})),
         *(f"public import TopologyByExample.Wip.FiniteT0FastLowDim{i}"
           for i in range(len(low_dim.ROWS))),
-        "public import TopologyByExample.Wip.FiniteT0FullUpperBoundFinal",
+        "public import TopologyByExample.Wip.FiniteT0FastPacked",
         "public import TopologyByExample.Wip.FiniteT0FastFixedRows",
         "public import TopologyByExample.Wip.FiniteT0FastTwins",
         "public import TopologyByExample.Wip.FiniteT0FastSphereRows",
         "public import TopologyByExample.Wip.FiniteT0FastRigidSemi",
         "public import TopologyByExample.Wip.FiniteT0FastKlein",
-        "public import TopologyByExample.Wip.FiniteT0FastHigman",
         "public import TopologyByExample.Wip.FiniteT0FastMarkedWedge",
         "public import TopologyByExample.Wip.FiniteT0FastMarkedPair",
         "import TopologyByExample.Crosswalk.AssertDecl",
@@ -760,8 +776,7 @@ def generate(p: Plan, seeds: bool) -> str:
     if seeds:
         imports, (body,) = extract(p)
         return table(p, imports, body)
-    return table(p, ["public import TopologyByExample.Wip.FiniteT0" + doubles.BASE,
-                     "public import " + MODULE + "Buckets"])
+    return table(p, ["public import TopologyByExample.Wip.FiniteT0" + doubles.BASE])
 
 
 def modules(p: Plan, stem: str, count: int, prefix: str = "") -> dict[str, str]:

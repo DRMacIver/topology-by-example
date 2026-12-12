@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0FastFixedRows
+public import TopologyByExample.Wip.FiniteT0FastPairs
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -40,10 +41,23 @@ open FiniteT0 UpperBound PerfectWedge CWComplexes
     finiteFundamentalGroup := u.testBit 25 && v.testBit 22
     torsionFreeFundamentalGroup := u.testBit 26 && v.testBit 22 }
 
+/-- A condition on the left summand that can be checked once for many wedges. -/
+abbrev unitEuler {a : Code} {u : ℕ} (_ : a.RealisesWord32 u) : Prop :=
+  a.euler = 1
+
+-- Use the same Euler certificate for disjoint sums with this left summand.
+theorem sum_euler {a b : Code} {u v : ℕ} {ha : a.RealisesWord32 u}
+    (eu : unitEuler ha) {z : Bool}
+    (h : (if u.testBit 31 || v.testBit 31 then u.testBit 31 && v.testBit 31
+      else decide (1 + b.euler = 0)) = z) : FastSum.eulerCheck a b u v = z := by
+  change a.euler = 1 at eu
+  rw [FastSum.eulerCheck, eu]
+  exact h
+
 theorem marked_wedge {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u)
-    (hb : wordRow32 v ∈ realisedRows)
+    (eu : unitEuler ha) (hb : wordRow32 v ∈ realisedRows)
     (hc : u.testBit 12 = false ∧ u.testBit 19 = true ∧ u.testBit 22 = false ∧
-      u.testBit 24 = false ∧ u.testBit 27 = true ∧ a.euler = 1 ∧
+      u.testBit 24 = false ∧ u.testBit 27 = true ∧
       v.testBit 13 = true ∧ v.testBit 20 = true ∧
       ((v.testBit 22 = true ∧ v.testBit 23 = false) ∨
         (v.testBit 22 = false ∧ v.testBit 25 = false ∧ u.testBit 23 = false ∧
@@ -51,8 +65,9 @@ theorem marked_wedge {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u)
     (hw : ∀ i : Fin 32, markedProfile (acyclicValues u v) (v.testBit 31)
       true true true (v.testBit 19) true i = wordRow32 w i) :
     wordRow32 w ∈ realisedRows := by
+  change a.euler = 1 at eu
   rw [← funext hw]
-  obtain ⟨hd, fa, ns, na, ac, eu, cb, hf, cases⟩ := hc
+  obtain ⟨hd, fa, ns, na, ac, cb, hf, cases⟩ := hc
   obtain ⟨Y, _, _, _, hy⟩ := hb
   let : PartialOrder Y := specializationOrder Y
   let : Topology.IsUpperSet Y := FiniteT0.isUpperSet_specializationOrder Y
