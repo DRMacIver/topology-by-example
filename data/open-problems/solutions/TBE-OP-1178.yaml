@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1178
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0696.full
+notes: >-
+  R. Cauty, Sur l'approximation interne des dendroïdes par des arbres (preprint, 2007), Corollary 1.
+  Apply the small tree retractions of TBE-OP-0718. The same face extensions as in TBE-OP-0696 work
+  with all nonempty compact sets. The Vietoris topology agrees with the Hausdorff metric topology.
+  Claude Opus 5.5 reviewed the Lean proof.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0508
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0508.nadler
+notes: >-
+  On each approximating tree of TBE-OP-0718, extension over a cylinder provides simultaneous local
+  contractions around finite sets. An order-two cover of the dendroid induces a cover of bounded
+  multiplicity on its symmetric product. Controlled extension on faces of finite cubes and Brouwer
+  give fixed points on the approximating symmetric products. The small retractions then give
+  approximate fixed points on the original symmetric product, and compactness gives a fixed point.
+  Claude Opus 5.5 reviewed the Lean proof.

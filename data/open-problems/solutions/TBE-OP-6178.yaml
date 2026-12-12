@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6178
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2656.metrizableProfile
+notes: >-
+  The group in TBE-OP-2656 has a metrizable orbit topology. A countable dense subset of the kernel
+  cannot be translated onto a dense subset meeting two labels. Recovery of fractional linear maps
+  from three evaluations gives continuity of the compact-open group operations. Claude Opus 5.5
+  reviewed the Lean proof.

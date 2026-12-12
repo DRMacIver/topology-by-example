@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6181
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2656.nonseparableProfile
+notes: >-
+  Use the pattern subgroup from TBE-OP-3806 with more than continuum many coordinates. Distinct
+  continuous coordinate maps to the complex plane rule out a countable dense subset. Thus countable
+  dense homogeneity holds vacuously under the definition used here. Cofinite convergence of
+  single-coordinate deviations precludes metrizability. Three-point recovery gives continuity of the
+  compact-open group operations. Claude Opus 5.5 reviewed the Lean proof.
