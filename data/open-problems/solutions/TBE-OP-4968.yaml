@@ -7,7 +7,7 @@ agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.Lefschetz.tbe_op_4968
 notes: >-
-  No. The rationally acyclic case of the Lefschetz fixed-point theorem
-  applies. If a self-map moved every point, a finite chain approximation
-  on small simplices would have zero diagonal. The augmented trace
-  identity and rational acyclicity rule this out.
+  No. The Lefschetz number of every self-map is one. The only
+  contribution is the trace on zeroth rational homology, where
+  the induced map preserves the augmentation. The Lefschetz
+  fixed-point theorem therefore gives a fixed point.

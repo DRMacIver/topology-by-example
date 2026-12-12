@@ -8,12 +8,11 @@ module
 public import TopologyByExample.OpenProblems.Solutions.Lefschetz.Basic
 
 /-!
-# Filling rational cycles globally and locally
+# Local fillings of rational cycles
 
-Over a field we can choose preimages under a boundary operator linearly.
-We use the singular homology of the whole space for the global choice, and
-the null-homotopy of a smaller neighborhood in a larger one for the local
-choice. In degree zero the required condition is vanishing augmentation.
+For an inclusion homotopic to a constant map, augmented cycles of
+the smaller space bound in the larger one. Over a field we can choose
+the fillings linearly.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
 -/
@@ -134,22 +133,6 @@ private theorem null_fill (f : C(X, Y)) (hh : f.Nullhomotopic) {n : ℕ}
     have hz : singularHomologyMap ℚ a (n + 1) = 0 :=
       ModuleCat.hom_ext (LinearMap.ext fun _ ↦ Subsingleton.elim _ _)
     rw [hz, Limits.zero_comp]
-
-/-- A rationally acyclic space admits linear fillings of all its augmented cycles. -/
-theorem acyclic_fill [RationallyAcyclicSpace X] (n : ℕ) :
-    ∃ L : Ch X n →ₗ[ℚ] Ch X (n + 1), ∀ c, Cycle c → bd X n (L c) = c := by
-  obtain ⟨L, hL⟩ := lift_range (bd X n)
-  refine ⟨L, fun c hc ↦ hL c ?_⟩
-  suffices he : concreteMapChain ℚ (ContinuousMap.id X) n c ∈ (bd X n).range by
-    simpa only [concreteMapChain_id, LinearMap.id_apply] using he
-  cases n with
-  | zero =>
-    have := RationallyAcyclicSpace.pathConnected (X := X)
-    let x := Classical.arbitrary X
-    exact fill_zero _ x (fun y ↦ PathConnectedSpace.somePath x y) c hc
-  | succ n =>
-    have := RationallyAcyclicSpace.vanish (X := X) (n + 1) (Nat.succ_pos n)
-    exact fill_pos _ n (ModuleCat.hom_ext (LinearMap.ext fun _ ↦ Subsingleton.elim _ _)) c hc
 
 private theorem inc_injective (U : Set X) (n : ℕ) :
     Function.Injective (fun s : Simplex U n ↦ (mvInclUToX U).comp s) := by

@@ -35,7 +35,7 @@ structure Control (P : Scheme X m) (f : C(X, X)) (D : ℕ) (r : ℕ → ℝ) (δ
   pos : ∀ n, 0 < r n
   /-- More room is allowed in higher degrees. -/
   mono : Monotone r
-  /-- The labels of a small simplex see a common point. -/
+  /-- A ball of radius δ has at most D + 1 labels. -/
   order : ∀ x, (P.label '' ball x δ).ncard ≤ D + 1
   /-- Any nonempty subset of the nearby labels gives a centre close to the image of x. -/
   close : ∀ x (A : Finset (Fin m)), A.Nonempty → ↑A ⊆ P.label '' ball x δ →
@@ -48,7 +48,7 @@ namespace Control
 
 variable {P : Scheme X m} {f : C(X, X)} {r : ℕ → ℝ} {δ : ℝ} (h : Control P f D r δ)
 
-private theorem nearby {n : ℕ} {s : Simplex X n} {x : X} (hs : range s ⊆ ball x δ) :
+theorem nearby {n : ℕ} {s : Simplex X n} {x : X} (hs : range s ⊆ ball x δ) :
     ↑(labels P.label s) ⊆ P.label '' ball x δ := by
   intro i hi
   obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hi
@@ -111,6 +111,12 @@ private theorem control (n : ℕ) (hn : n ≤ D) (s : Simplex X n) (x : X)
     rw [mem_ball] at hz ⊢
     linarith [dist_triangle z (P.center A) (f x)]
 
+/-- The approximation stays in a prescribed ball around the image. -/
+theorem supported (n : ℕ) (hn : n ≤ D) (s : Simplex X n) (x : X)
+    (hs : range s ⊆ ball x δ) :
+    Supported (ball (f x) (r n)) (P.approx n (vec s)) :=
+  (h.control n hn s x hs).1
+
 /-- Keep only the first D + 1 degrees of the approximation. -/
 def truncate (P : Scheme X m) (D n : ℕ) : Ch X n →ₗ[ℚ] Ch X n :=
   if n ≤ D then P.approx n else 0
@@ -129,7 +135,7 @@ theorem chain (n : ℕ) (s : Simplex X (n + 1)) (hs : ∃ x, range s ⊆ ball x 
     exact (ncard_le_ncard (nearby hx)).trans ((h.order x).trans (by omega))
   · rfl
 
-/-- If the displacement is larger than the two error bounds then every simplex
+/-- If the displacement is at least the two error bounds then every simplex
 in the approximation is disjoint from its input simplex. -/
 theorem separate (hm : ∀ x, r D + δ ≤ dist (f x) x) (n : ℕ) (s : Simplex X n)
     (hs : ∃ x, range s ⊆ ball x δ) :

@@ -8,5 +8,5 @@ model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.Lefschetz.tbe_op_4978
 notes: >-
   No. Every continuous self-map of a rationally acyclic compact CW
-  complex fixes a point by the augmented trace argument. This applies
-  in particular to each self-homeomorphism.
+  complex has Lefschetz number one and therefore fixes a point.
+  This applies in particular to each self-homeomorphism.

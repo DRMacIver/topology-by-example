@@ -5,20 +5,15 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Lefschetz.Control
-public import TopologyByExample.OpenProblems.Solutions.Lefschetz.LocalScale
-public import TopologyByExample.OpenProblems.Solutions.Lefschetz.LocalLabels
 public import TopologyByExample.OpenProblems.Solutions.Lefschetz.Obstruction
 
 /-!
-# The rationally acyclic case of the Lefschetz fixed-point theorem
+# The Lefschetz fixed-point theorem
 
-Suppose a self-map moves every point. Compactness gives a positive lower
-bound for its displacement. A finite cover of bounded order and local
-contractions give a finite approximation of the map on small singular
-chains. Its images avoid the original simplices, contradicting the
-augmented trace formula. The argument uses finite covering dimension
-and local contractibility, both available for compact CW complexes.
+A fixed-point-free map of a compact metric space has a positive minimum
+displacement. Use this as a bound on the approximation error to force
+vanishing of the Lefschetz number. Compact CW complexes satisfy the
+required dimension and local contractibility hypotheses.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
 -/
@@ -30,75 +25,64 @@ open scoped unitInterval
 
 namespace TopologyByExample.Lefschetz
 
-open Metric
+variable {X : Type*} [MetricSpace X] [CompactSpace X] [hdim : FiniteDimensionalSpace X]
 
-variable {X : Type*} [MetricSpace X] [CompactSpace X]
-
-private theorem choose_scheme [Nonempty X] (lc : LocallyContractibleSpace X)
-    (f : C(X, X)) {D : ℕ} (hD : CoveringDimLe X D) {ε : ℝ} (he : 0 < ε) :
-    ∃ (m : ℕ) (P : Scheme X m) (r : ℕ → ℝ) (δ : ℝ),
-      0 < δ ∧ r D + δ ≤ ε ∧ Control P f D r δ := by
-  classical
-  obtain ⟨r, hr, hm, htop, hb⟩ := scales lc D (half_pos he)
-  obtain ⟨m, c, a, d, hd, ha⟩ := label_cover f hD (half_pos (hr 0))
-  let δ := min d (ε / 2)
-  have hδ (x : X) : ball x δ ⊆ ball x d := ball_subset_ball (min_le_left _ _)
-  let u (A : Finset (Fin m)) := if h : A.Nonempty then c h.choose else Classical.arbitrary X
-  have hex (n : ℕ) (A : Finset (Fin m)) :
-      ∃ L : Ch X n →ₗ[ℚ] Ch X (n + 1), n < D → ∀ z,
-        Supported (ball (u A) (2 * r n)) z → Cycle z →
-          bd X n (L z) = z ∧ Supported (ball (u A) (r (n + 1) / 2)) (L z) := by
-    by_cases hn : n < D
-    · obtain ⟨h, hh⟩ := hb n hn (u A)
-      obtain ⟨L, hL⟩ := local_fill h hh n
-      exact ⟨L, fun _ ↦ hL⟩
-    · exact ⟨0, fun h ↦ (hn h).elim⟩
-  choose L hL using hex
-  refine ⟨m, ⟨a, u, L⟩, r, δ, lt_min hd (half_pos he),
-    by linarith [show δ ≤ ε / 2 from min_le_right _ _],
-    hr, hm, ?_, ?_, fun n hn A ↦ hL n A hn⟩
-  · intro x
-    exact (ncard_le_ncard (image_mono (hδ x))).trans (ha x).1
-  · intro x A hA hs
-    change dist (u A) (f x) < r 0 / 2
-    dsimp only [u]
-    rw [dite_eq_left hA]
-    obtain ⟨z, hz, heq⟩ := hs hA.choose_spec
-    rw [← heq]
-    exact (ha x).2 z (hδ x hz)
+/-- Lefschetz fixed-point theorem for finite-dimensional locally contractible
+compact metric spaces. -/
+theorem lefschetz_of_locallyContractible (lc : LocallyContractibleSpace X)
+    (f : C(X, X)) (hn : number f ≠ 0) : ∃ x, f x = x := by
+  obtain ⟨d, hD⟩ := hdim.out
+  have h := finite_homology lc hD
+  cases isEmpty_or_nonempty X with
+  | inl he =>
+    have hz : (singularHomologyMap ℚ f 0).hom = 0 := by
+      have := empty_homology (X := X) 0
+      exact LinearMap.ext fun _ ↦ Subsingleton.elim _ _
+    apply (hn _).elim
+    rw [number_eq_sum f 0 (fun n _ ↦ empty_homology n)]
+    simp [hz]
+  | inr hne =>
+    obtain ⟨x, _, hmin⟩ := isCompact_univ.exists_isMinOn univ_nonempty
+      (f.continuous.dist continuous_id).continuousOn
+    by_contra! hfree
+    have hε : 0 < dist (f x) x := dist_pos.mpr (hfree x)
+    obtain ⟨m, P, r, δ, hd, he, hc, _, hf⟩ :=
+      choose_scheme lc f hD (Nat.le_succ d) hε
+    exact hn (obstruction hd hc hf (fun y ↦ he.trans (hmin (mem_univ y)))
+      (fun n ↦ (h n).1) (fun n ↦ (h n).2))
 
 /-- A rationally acyclic compact metric space of finite covering dimension
 has the fixed-point property if it is locally contractible. -/
 theorem fixedPoint_of_locallyContractible [RationallyAcyclicSpace X]
-    [hdim : FiniteDimensionalSpace X] (lc : LocallyContractibleSpace X) :
-    FixedPointProperty X := by
-  have := RationallyAcyclicSpace.pathConnected (X := X)
-  obtain ⟨D, hD⟩ := hdim.out
-  refine ⟨fun f hf ↦ ?_⟩
-  obtain ⟨x, _, hmin⟩ := isCompact_univ.exists_isMinOn univ_nonempty
-    (hf.dist continuous_id).continuousOn
-  by_contra! h
-  have hε : 0 < dist (f x) x := dist_pos.mpr (h x)
-  obtain ⟨m, P, r, δ, hd, he, hc⟩ := choose_scheme lc ⟨f, hf⟩ hD hε
-  have hm : ∀ y, r D + δ ≤ dist (f y) y :=
-    fun y ↦ he.trans (hmin (mem_univ y))
-  refine obstruction hd (Control.truncate P D) ?_ ⟨D + 1, ?_⟩ ?_ hc.chain (hc.separate hm)
-  · intro n
-    rw [Control.truncate]
-    split
-    · exact P.finite_approx n
-    · exact ⟨∅, fun _ ↦ by simp⟩
-  · intro n hn
-    rw [Control.truncate, ite_eq_right (by omega)]
-  · intro c
-    simp only [Control.truncate, Nat.zero_le, ite_true, P.approx_aug]
+    (lc : LocallyContractibleSpace X) : FixedPointProperty X := by
+  refine ⟨fun f hf ↦ lefschetz_of_locallyContractible lc ⟨f, hf⟩ ?_⟩
+  rw [number_acyclic]
+  exact one_ne_zero
+
+variable {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] [CWComplexSpace Y]
+
+/-- Compact CW complexes have finite-dimensional rational homology, zero
+above some common bound. -/
+theorem cw_finite_homology (Y : Type*) [TopologicalSpace Y] [CompactSpace Y] [CWComplexSpace Y] :
+    ∃ d : ℕ, ∀ n, Module.Finite ℚ (SingularHomology ℚ Y n) ∧
+      (d < n → Subsingleton (SingularHomology ℚ Y n)) := by
+  have := CWComplexes.cw_compact_metrizable (X := Y)
+  let := TopologicalSpace.metrizableSpaceMetric Y
+  obtain ⟨d, hd⟩ := (CWComplexes.cw_compact_finiteDimensional (X := Y)).out
+  exact ⟨d, finite_homology (cw_locallyContractibleSpace Y) hd⟩
+
+/-- Lefschetz fixed-point theorem for compact CW complexes. -/
+theorem lefschetz (f : C(Y, Y)) (hn : number f ≠ 0) : ∃ x, f x = x := by
+  have := CWComplexes.cw_compact_metrizable (X := Y)
+  let := TopologicalSpace.metrizableSpaceMetric Y
+  have := CWComplexes.cw_compact_finiteDimensional (X := Y)
+  exact lefschetz_of_locallyContractible (cw_locallyContractibleSpace Y) f hn
 
 /-- Rationally acyclic compact CW complexes have the fixed-point property. -/
 theorem fixedPoint (Y : Type*) [TopologicalSpace Y] [CompactSpace Y] [CWComplexSpace Y]
     [RationallyAcyclicSpace Y] : FixedPointProperty Y := by
-  have := CWComplexes.cw_compact_metrizable (X := Y)
-  let := TopologicalSpace.metrizableSpaceMetric Y
-  have := CWComplexes.cw_compact_finiteDimensional (X := Y)
-  exact fixedPoint_of_locallyContractible (cw_locallyContractibleSpace Y)
+  refine ⟨fun f hf ↦ lefschetz ⟨f, hf⟩ ?_⟩
+  rw [number_acyclic]
+  exact one_ne_zero
 
 end TopologyByExample.Lefschetz
