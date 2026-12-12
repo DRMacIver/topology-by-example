@@ -69,7 +69,6 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
@@ -94,7 +93,6 @@ public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.KatetovSequence
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
-public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocallyConnectedZeroDimensional
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
@@ -163,7 +161,6 @@ public import TopologyByExample.Theorems.UniformConeCompact
 public import TopologyByExample.Theorems.UniformConeCovering
 public import TopologyByExample.Theorems.UniformConeTransfers
 public import TopologyByExample.Theorems.UniqueSequentialLimits
-public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -847,6 +844,12 @@ theorem «conditional_rule.compact-scattered-implies-sequentially-compact» (X :
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+theorem «conditional_rule.compact-t0-nonempty-implies-has-closed-point» (X : Type _) [TopologicalSpace X] [CompactSpace X] [T0Space X] [Nonempty X] :
+    TopologyByExample.HasClosedPoint X :=
+  TopologyByExample.hasClosedPoint_of_compactSpace_t0Space
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 theorem «conditional_rule.compact-t2-cardinality-at-most-c-implies-weight-at-most-c» (X : Type _) [TopologicalSpace X] [CompactSpace X] [T2Space X] (h3 : Cardinal.mk X ≤ Cardinal.continuum) :
     TopologyByExample.WeightAtMostContinuum X :=
   TopologyByExample.CompactHausdorff.compact_t2_cardinalityAtMostContinuum_weight h3
@@ -1213,21 +1216,9 @@ theorem «conditional_rule.discrete-connected-implies-subsingleton» (X : Type _
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-theorem «conditional_rule.discrete-finite-implies-has-cofinite-topology» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] [Finite X] :
-    TopologyByExample.HasCofiniteTopology X :=
-  TopologyByExample.HasCofiniteTopology.of_finite_discrete
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
 theorem «conditional_rule.discrete-implies-countable-dense-homogeneous» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.CountableDenseHomogeneousSpace X :=
   TopologyByExample.PolishSpaces.countableDenseHomogeneous_of_discrete
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-theorem «conditional_rule.discrete-implies-door» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
-    TopologyByExample.DoorSpace X :=
-  TopologyByExample.DoorSpace.of_discrete
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1270,12 +1261,6 @@ theorem «conditional_rule.discrete-implies-sigma-locally-finite-base» (X : Typ
 theorem «conditional_rule.discrete-implies-zero-dimensional» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
     ZeroDimensionalSpace X :=
   inferInstance
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-theorem «conditional_rule.door-implies-has-closed-point» (X : Type _) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [Nonempty X] :
-    TopologyByExample.HasClosedPoint X :=
-  TopologyByExample.DoorSpace.hasClosedPoint
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1465,12 +1450,6 @@ theorem «conditional_rule.fully-t4-implies-normal» (X : Type _) [TopologicalSp
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-theorem «conditional_rule.has-cofinite-topology-implies-t1» (X : Type _) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
-    T1Space X :=
-  TopologyByExample.HasCofiniteTopology.t1
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
 theorem «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X : Type _) [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X] :
     TopologyByExample.LocallyArcConnectedSpace X :=
   TopologyByExample.locallyArcConnectedSpace_of_t2_locallyPathConnected
@@ -1603,12 +1582,6 @@ theorem «conditional_rule.lindelof-countably-paracompact-implies-paracompact» 
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-theorem «conditional_rule.lindelof-implies-weakly-lindelof» (X : Type _) [TopologicalSpace X] [LindelofSpace X] :
-    TopologyByExample.WeaklyLindelofSpace X :=
-  TopologyByExample.WeaklyLindelofSpace.of_lindelof
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
 theorem «conditional_rule.lindelof-perfectly-normal-implies-hereditarily-lindelof» (X : Type _) [TopologicalSpace X] [LindelofSpace X] [PerfectlyNormalSpace X] :
     HereditarilyLindelofSpace X :=
   TopologyByExample.hereditarilyLindelofSpace_of_lindelofSpace_of_perfectlyNormalSpace
@@ -1648,12 +1621,6 @@ theorem «conditional_rule.linearly-orderable-countably-compact-implies-sequenti
 theorem «conditional_rule.linearly-orderable-implies-completely-normal» (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     CompletelyNormalSpace X :=
   by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact OrderTopology.completelyNormalSpace
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-theorem «conditional_rule.linearly-orderable-implies-locally-orderable» (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
-    TopologyByExample.LocallyOrderableSpace X :=
-  TopologyByExample.LocallyOrderableSpace.of_orderable h1
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]

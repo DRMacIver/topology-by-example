@@ -119,11 +119,8 @@ public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.CoverGames
-public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DenseTraceBiconnected
-public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
@@ -133,12 +130,10 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
-public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
-public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -157,7 +152,6 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
-public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
@@ -183,7 +177,6 @@ public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
-public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
@@ -621,9 +614,6 @@ example : AlexandrovDiscrete TopologyByExample.DivisorTopology :=
 -- divisor-topology: anticompact = true
 example : TopologyByExample.AnticompactSpace TopologyByExample.DivisorTopology :=
     TopologyByExample.DivisorTopology.anticompactSpace
--- divisor-topology: artinian = false
-example : ¬(TopologyByExample.ArtinianSpace TopologyByExample.DivisorTopology) :=
-    TopologyByExample.DivisorTopology.not_artinian
 -- divisor-topology: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.DivisorTopology) :=
     TopologyByExample.DivisorTopology.not_biconnected
@@ -648,9 +638,6 @@ example : ¬(TopologyByExample.FullyT4Space TopologyByExample.DivisorTopology) :
 -- divisor-topology: hyperconnected = false
 example : ¬(PreirreducibleSpace TopologyByExample.DivisorTopology) :=
     TopologyByExample.DivisorTopology.not_preirreducibleSpace
--- divisor-topology: locally-finite = true
-example : TopologyByExample.LocallyFiniteSpace TopologyByExample.DivisorTopology :=
-    TopologyByExample.DivisorTopology.locallyFinite
 -- divisor-topology: locally-relatively-compact = false
 example : ¬(TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.DivisorTopology) :=
     TopologyByExample.DivisorTopology.not_locallyRelativelyCompactSpace
@@ -692,9 +679,6 @@ example : HereditarilyLindelofSpace TopologyByExample.DoubleArrow :=
 -- double-arrow: second-countable = false
 example : ¬(SecondCountableTopology TopologyByExample.DoubleArrow) :=
     TopologyByExample.DoubleArrow.not_secondCountableTopology
--- double-arrow: semimetrizable = false
-example : ¬(TopologyByExample.Develop.Semi TopologyByExample.DoubleArrow) :=
-    TopologyByExample.Develop.doubleArrow
 -- double-arrow: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.DoubleArrow :=
     TopologyByExample.DoubleArrow.instSeparableSpace
@@ -925,15 +909,9 @@ example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.IndiscreteIrra
 -- indiscrete-irrational-extension: connected = true
 example : PreconnectedSpace TopologyByExample.IndiscreteIrrationalExtension :=
     TopologyByExample.IndiscreteIrrationalExtension.preconnectedSpace
--- indiscrete-irrational-extension: cut-point-space = true
-example : TopologyByExample.CutPointSpace TopologyByExample.IndiscreteIrrationalExtension :=
-    TopologyByExample.IndiscreteExtension.cutPointSpace
 -- indiscrete-irrational-extension: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.IndiscreteIrrationalExtension) :=
     TopologyByExample.IndiscreteIrrationalExtension.not_locallyConnectedSpace
--- indiscrete-irrational-extension: locally-pseudometrizable = false
-example : ¬(TopologyByExample.LocallyPseudoMetrizableSpace TopologyByExample.IndiscreteIrrationalExtension) :=
-    TopologyByExample.IndiscreteIrrationalExtension.not_locallyPseudoMetrizable
 -- indiscrete-irrational-extension: metacompact = true
 example : TopologyByExample.MetacompactSpace TopologyByExample.IndiscreteIrrationalExtension :=
     TopologyByExample.IndiscreteIrrationalExtension.metacompactSpace
@@ -949,9 +927,6 @@ example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.IndiscreteIrra
 -- indiscrete-irrational-extension: sigma-compact = false
 example : ¬(SigmaCompactSpace TopologyByExample.IndiscreteIrrationalExtension) :=
     TopologyByExample.IndiscreteIrrationalExtension.not_sigmaCompactSpace
--- indiscrete-irrational-extension: sigma-relatively-compact = true
-example : TopologyByExample.CoverGames.SigmaRelative TopologyByExample.IndiscreteIrrationalExtension :=
-    TopologyByExample.CoverGames.indiscrete_irrational
 -- indiscrete-irrational-extension: submetrizable = true
 example : TopologyByExample.SubmetrizableSpace TopologyByExample.IndiscreteIrrationalExtension :=
     TopologyByExample.IndiscreteIrrationalExtension.submetrizableSpace
@@ -975,9 +950,6 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Infinit
 -- infinite-broom: connected = true
 example : PreconnectedSpace TopologyByExample.InfiniteBroom :=
     TopologyByExample.InfiniteBroom.preconnectedSpace
--- infinite-broom: embeddable-in-euclidean-space = true
-example : TopologyByExample.EuclideanEmbeddable TopologyByExample.InfiniteBroom :=
-    TopologyByExample.EuclideanEmbeddable.planar
 -- infinite-broom: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.InfiniteBroom) :=
     TopologyByExample.PolishSpaces.infiniteBroom_not_embeddableInRealLine

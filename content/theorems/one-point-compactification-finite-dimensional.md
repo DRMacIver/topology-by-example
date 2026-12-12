@@ -2,16 +2,29 @@
 name: One-point compactifications preserve finite dimensionality
 kind: transfer
 operator: one-point-compactification
-clauses:
-  - [~arg1.t2, ~arg1.weakly-locally-compact, ~arg1.finite-dimensional, result.finite-dimensional]
+rule: all-implies
+property: finite-dimensional
 status: lean
-lean: TopologyByExample.PolishSpaces.onePoint_finiteDimensional
-lean_proof: "fun ht2 hlc hfd ↦ by let := ht2; let := hlc; let := hfd; exact TopologyByExample.PolishSpaces.onePoint_finiteDimensional"
+lean: TopologyByExample.onePoint_finiteDimensional_of_finiteDimensional
 ---
 ## Statement
 
-The [one-point compactification](../operators/one-point-compactification.md) of a [Hausdorff](../properties/t2.md), [weakly locally compact](../properties/weakly-locally-compact.md), [finite-dimensional](../properties/finite-dimensional.md) space is finite-dimensional.
+If $X$ is [finite-dimensional](../properties/finite-dimensional.md), so is
+its [one-point compactification](../operators/one-point-compactification.md) $X^*$.
 
 ## Proof
 
-Adding a single point to a locally compact Hausdorff space preserves any finite upper bound on covering dimension. $\blacksquare$
+Suppose $X$ has covering dimension at most $n$. Restrict a finite open cover
+to the open subspace $X$ and shrink there to multiplicity at most $n+1$.
+Restore one original cover member containing the added point, keeping the
+other shrunk sets. The resulting open shrinking covers $X^*$ and has
+multiplicity at most $n+2$. $\blacksquare$
+
+For a [Hausdorff](../properties/t2.md),
+[weakly locally compact](../properties/weakly-locally-compact.md) space
+one can keep the original bound $n$. Indeed, $X^*$ is then compact
+Hausdorff, so an open neighbourhood $W$ of infinity has closure inside
+some chosen cover member $U$ containing infinity. Before shrinking on $X$,
+remove $\overline W$ from all members except $U$. The shrinking must cover
+$W\cap X$ by the member corresponding to $U$ alone. Adjoining $W$ to
+that member therefore keeps the multiplicity at most $n+1$.
