@@ -71,7 +71,7 @@ deployment to the site (`monographs/README.md`):
   v0.3.1): **Complete** classification of 30 central properties of general topology. 104 exclusion
   theorems reduce the space of profiles to 1,467 realisable combinations — **1,448 realised in
   ZFC** and **19 conditional** under $\mathsf{CH}$ or a normal binary Souslin tree.
-- **Volume 2 — *Compact Hausdorff Spaces*** (`02-compact-hausdorff`, v0.17.1): Ambient compact
+- **Volume 2 — *Compact Hausdorff Spaces*** (`02-compact-hausdorff`, v0.17.2): Ambient compact
   Hausdorff classification of 28 cardinal, convergence, hereditary, Banach-space (Corson,
   Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and
   structural properties. Unconditional ZFC implications leave 598 candidates: **462 (77.3%)
