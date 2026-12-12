@@ -45,6 +45,9 @@ public abbrev A := _root_.CofiniteTopology ℝ
 /-- Cofinite-trace extension of a space `X` by an uncountable cofinite space. -/
 @[expose] public def Extension (X : Type) := X ⊕ A
 
+public instance (X : Type) : Nonempty (Extension X) :=
+  inferInstanceAs (Nonempty (X ⊕ A))
+
 variable {X : Type} [TopologicalSpace X]
 
 /-- Inclusion of the base space into its cofinite extension. -/
