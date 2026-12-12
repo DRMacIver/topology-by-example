@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0022
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.TierS.Op0022.not_vaught
+notes: >-
+  No. The permutation group of the natural numbers is Polish in the pointwise
+  topology. Its action in TBE-OP-0023 therefore refutes the general dichotomy.
+  The action uses Knight's infinitary sentence T from the counterexample of
+  Ackerman, Freer and Knight (arXiv:2610.15217), formalized by Cameron Freer.

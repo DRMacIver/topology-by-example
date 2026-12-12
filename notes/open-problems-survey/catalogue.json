@@ -3524,8 +3524,8 @@
       ],
       "source_id": "srivastava-1998-borel-sets",
       "locator": "Ch. 5, p. 236",
-      "axioms_or_forcing_note": "Open in ZFC; proved for all CLI Polish groups by Becker (1994), including abelian, nilpotent, locally compact, and TSI Polish groups, while general Polish groups (equivalently Homeo(I^N) or Iso(U)) remain open.",
-      "status_notes": "Open in ZFC as of 2026. One of the central open conjectures of descriptive set theory and mathematical logic.",
+      "axioms_or_forcing_note": "ZFC. The group may be any Polish group.",
+      "status_notes": "Becker (1994) proved the dichotomy for Polish groups admitting a compatible complete left-invariant metric. TBE-OP-0023 concerns the group of permutations of the natural numbers.",
       "rank": 22,
       "id": "TBE-OP-0022"
     },
