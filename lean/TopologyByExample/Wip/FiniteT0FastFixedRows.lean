@@ -38,13 +38,14 @@ open FiniteT0 UpperBound PerfectWedge CWComplexes
 /-- Mark all points with distinct labels and make the result semiregular. -/
 @[expose] def breakSymmetry (p : Model) : Model := Rigidify.semi p (Equiv.refl _)
 
-theorem marked_agrees (p : Model) [PathConnectedSpace p.carrier]
+theorem prepared_agrees (p : Model) [PathConnectedSpace p.carrier]
     (hd : ¬ DimAtMostOneSpace p.carrier)
     {fp : Bool} (hf : FixedPointProperty p.carrier ↔ fp = true)
     {v : HomotopyValues} (hh : v.Agrees p.carrier)
     (ns : v.simplyConnected = false) {eu : Bool}
-    (he : EulerCharacteristicZeroSpace p.carrier ↔ eu = true) :
-    ∀ i, (coordinate i).holds (breakSymmetry p).carrier ↔
+    (he : EulerCharacteristicZeroSpace p.carrier ↔ eu = true)
+    (direct : Bool) (ok : direct = true → RigidSpace p.carrier ∧ SemiregularSpace p.carrier) :
+    ∀ i, (coordinate i).holds (if direct then p else breakSymmetry p).carrier ↔
       markedProfile v eu true true true fp true i = true := by
   let P := p.carrier
   classical
@@ -78,6 +79,18 @@ theorem marked_agrees (p : Model) [PathConnectedSpace p.carrier]
       hh.simplyConnected, hh.aspherical, hh.abelianFundamentalGroup, hh.finiteFundamentalGroup,
       hh.torsionFreeFundamentalGroup, hh.acyclic, hh.rationallyAcyclic, hh.torsionFreeHomology,
       hh.trivialFirstHomology, he]
+  cases direct
+  case true =>
+    obtain ⟨hr, hs⟩ := ok rfl
+    change RigidSpace P at hr
+    change SemiregularSpace P at hs
+    have ha : AbelianHomeomorphismGroup P := HomeoGroups.rigid_abelianHomeomorphismGroup
+    have hfpp : HomeomorphismFixedPointProperty P := HomeoGroups.rigid_nonempty_hfpp
+    change ∀ i, (coordinate i).holds P ↔ markedProfile v eu true true true fp true i = true
+    simpa only [rig, ab, semi, homeo, decide_eq_true hr, decide_eq_true ha, decide_eq_true hs,
+      decide_eq_true hfpp] using hp
+  change ∀ i, (coordinate i).holds (breakSymmetry p).carrier ↔
+    markedProfile v eu true true true fp true i = true
   have eq : FastCap.decoratedRow (markedProfile v eu rig ab semi fp homeo) true true true true =
       markedProfile v eu true true true fp true := by
     funext i
@@ -85,6 +98,16 @@ theorem marked_agrees (p : Model) [PathConnectedSpace p.carrier]
   rw [← eq]
   exact Rigidify.semi_agrees p hp rfl rfl rfl (Equiv.refl _)
     (fun _ _ ↦ Iff.rfl) (fun _ ↦ rfl) (fun _ ↦ iff_of_true rfl rfl)
+
+theorem marked_agrees (p : Model) [PathConnectedSpace p.carrier]
+    (hd : ¬ DimAtMostOneSpace p.carrier)
+    {fp : Bool} (hf : FixedPointProperty p.carrier ↔ fp = true)
+    {v : HomotopyValues} (hh : v.Agrees p.carrier)
+    (ns : v.simplyConnected = false) {eu : Bool}
+    (he : EulerCharacteristicZeroSpace p.carrier ↔ eu = true) :
+    ∀ i, (coordinate i).holds (breakSymmetry p).carrier ↔
+      markedProfile v eu true true true fp true i = true := by
+  exact prepared_agrees p hd hf hh ns he false (by simp)
 
 theorem marked_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.IsUpperSet P]
     [Finite P] [PathConnectedSpace P] (hd : ¬ DimAtMostOneSpace P)

@@ -57,6 +57,14 @@ upper leaf at each of the $2n-m$ nonmaxima. It has $4n-m$ points and $2n$
 maxima. Disconnected inputs may have isolated points, so the construction
 first adds an upper leaf at each point. This gives $7n$ points and $4n$ maxima.
 
+For two rigid semiregular summands, the planner also tries joining maxima
+with largest principal ideals. If both ideals have at least two points, the
+identified point has a strictly larger ideal than every other point. Every
+automorphism therefore fixes it. The planner checks that deleting the chosen
+point leaves the larger summand connected, so that summand cannot move into
+the smaller one. The resulting rigid wedge has $n_1+n_2-1$ points. See
+[the wedge proof](../lean/TopologyByExample/Wip/FiniteT0FastDirectWedge.lean).
+
 The command compares predicted sizes with the lengths of the actual Lean
 enumerations. It also samples some structural witnesses outside the planner.
 The 1,000-point limit is still a work in progress. The command reports how

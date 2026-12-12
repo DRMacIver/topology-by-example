@@ -54,8 +54,7 @@ theorem sum_euler {a b : Code} {u v : ℕ} {ha : a.RealisesWord32 u}
   rw [FastSum.eulerCheck, eu]
   exact h
 
-/-- Mark a wedge with an acyclic left summand and a certified right summand. -/
-@[expose] def markedCertified {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u)
+theorem joined_agrees {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u)
     (eu : unitEuler ha) (hb : Certified v)
     (hc : u.testBit 12 = false ∧ u.testBit 19 = true ∧ u.testBit 22 = false ∧
       u.testBit 24 = false ∧ u.testBit 27 = true ∧
@@ -64,8 +63,11 @@ theorem sum_euler {a b : Code} {u v : ℕ} {ha : a.RealisesWord32 u}
         (v.testBit 22 = false ∧ v.testBit 25 = false ∧ u.testBit 23 = false ∧
           u.testBit 26 = false)))
     (hw : ∀ i : Fin 32, markedProfile (acyclicValues u v) (v.testBit 31)
-      true true true (v.testBit 19) true i = wordRow32 w i) :
-    Certified w := by
+      true true true (v.testBit 19) true i = wordRow32 w i)
+    (x : a.Space) (y : hb.model.carrier) (hx : IsMax x) (hym : IsMax y)
+    (direct : Bool) (ok : direct = true → RigidSpace (axes x y) ∧ SemiregularSpace (axes x y)) :
+    (if direct then joined (Model.ofCode a) hb.model x y
+      else breakSymmetry (joined (Model.ofCode a) hb.model x y)).Realises w := by
   change a.euler = 1 at eu
   obtain ⟨hd, fa, ns, na, ac, cb, hf, cases⟩ := hc
   let Y := hb.model.carrier
@@ -81,18 +83,13 @@ theorem sum_euler {a b : Code} {u v : ℕ} {ha : a.RealisesWord32 u}
   have : PathConnectedSpace Y := PathPreconnectedSpace.pathConnectedSpace
   let l := Model.ofCode a
   have : Nonempty l.carrier := inferInstanceAs (Nonempty a.Space)
-  refine ⟨build l hb.model, ?_⟩
   unfold Model.Realises
   rw [← funext hw]
-  let x : a.Space := (firstMax l).val
-  let y : Y := (firstMax hb.model).val
-  have hx : IsMax x := (firstMax l).property
-  have hym : IsMax y := (firstMax hb.model).property
   obtain ⟨ht, wide, U, V, p, h, ⟨f⟩, ⟨g⟩⟩ :=
     axes_data hx hym (fun d ↦ Bool.false_ne_true (hd.symm.trans ((ha 12).mp d)))
   have := t0Space_of_isUpperSet (α := axes x y)
   have : PathConnectedSpace (joined l hb.model x y).carrier := ht
-  refine marked_agrees (joined l hb.model x y) wide ?_ ?_ rfl ?_
+  refine prepared_agrees (joined l hb.model x y) wide ?_ ?_ rfl ?_ direct ok
   · change FixedPointProperty (axes x y) ↔ _
     rw [fixed_iff h f g,
       and_iff_right (show FixedPointProperty a.Space from (ha 19).mpr fa)]
@@ -113,6 +110,27 @@ theorem sum_euler {a b : Code} {u v : ℕ} {ha : a.RealisesWord32 u}
       Code.eulerNumber_space, eu, add_comm, add_sub_cancel_right,
       ← eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero]
     exact hy 31
+
+/-- Mark a wedge with an acyclic left summand and a certified right summand. -/
+@[expose] def markedCertified {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u)
+    (eu : unitEuler ha) (hb : Certified v)
+    (hc : u.testBit 12 = false ∧ u.testBit 19 = true ∧ u.testBit 22 = false ∧
+      u.testBit 24 = false ∧ u.testBit 27 = true ∧
+      v.testBit 13 = true ∧ v.testBit 20 = true ∧
+      ((v.testBit 22 = true ∧ v.testBit 23 = false) ∨
+        (v.testBit 22 = false ∧ v.testBit 25 = false ∧ u.testBit 23 = false ∧
+          u.testBit 26 = false)))
+    (hw : ∀ i : Fin 32, markedProfile (acyclicValues u v) (v.testBit 31)
+      true true true (v.testBit 19) true i = wordRow32 w i) :
+    Certified w := by
+  have := (ha.data.agrees.acyclic.mpr hc.2.2.2.2.1).pathConnected
+  have hfpp : HomeomorphismFixedPointProperty hb.model.carrier :=
+    (hb.correct 20).mpr hc.2.2.2.2.2.2.1
+  have : Nonempty hb.model.carrier := (hfpp.out (Homeomorph.refl _)).nonempty
+  let l := Model.ofCode a
+  have : Nonempty l.carrier := inferInstanceAs (Nonempty a.Space)
+  exact ⟨build l hb.model, joined_agrees ha eu hb hc hw _ _ (firstMax l).property
+    (firstMax hb.model).property false (by simp)⟩
 
 theorem marked_wedge {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u)
     (eu : unitEuler ha) (hb : wordRow32 v ∈ realisedRows)

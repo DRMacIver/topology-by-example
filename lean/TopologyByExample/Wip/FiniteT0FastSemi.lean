@@ -27,8 +27,10 @@ namespace TopologyByExample.FinitePoset.Code
 
 variable {c a b : Code} {p : c.Space} {A B : Set c.Space}
 
-private theorem semi_side (h : Wedge.IsOpenWedge A B p) (sa : SemiregularSpace A)
-    (x y : c.Space) (hy : y ∈ A) (hc : ∀ z, y ≤ z → ∃ w, x ≤ w ∧ z ≤ w) : x ≤ y := by
+theorem semi_side {T : Type} [PartialOrder T] [TopologicalSpace T] [Topology.IsUpperSet T]
+    {A B : Set T} {p : T} (h : Wedge.IsOpenWedge A B p)
+    (sa : SemiregularSpace A)
+    (x y : T) (hy : y ∈ A) (hc : ∀ z, y ≤ z → ∃ w, x ≤ w ∧ z ≤ w) : x ≤ y := by
   have up := Topology.IsUpperSet.isOpen_iff_isUpperSet.mp h.isOpen_left
   have side (u : A) (hs : ∀ z, y ≤ z → ∃ w, u.val ≤ w ∧ z ≤ w) : u.val ≤ y := by
     apply FiniteT0.semiregularSpace_iff_common_upper_bounds.mp sa u ⟨y, hy⟩
