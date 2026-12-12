@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2747
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0223.disproved2747
+notes: >-
+  On the compact ordinal interval, finite tests show that the net of initial segment indicators has
+  a limit in the real evaluation product outside the evaluation image. Claude Opus 5.5 reviewed the
+  Lean proof.
