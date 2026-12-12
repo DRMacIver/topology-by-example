@@ -20,6 +20,23 @@ def fixture():
     return content
 
 
+def test_compact_profile_index(tmp_path):
+    from topology_by_example.expand_open_problems import ExistingOpenProblemsIndex
+
+    c = fixture()
+    module = "TopologyByExample.OpenProblems.CompactProfiles"
+    entry = dict(lean_module=module, lean_name=module + ".CompactProfile01", id="p", locator="")
+    (tmp_path / "CompactProfiles.lean").write_text("""def CompactProfile01 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X), ¬(ToyAlpha X) ∧ ToyBeta X
+
+end TopologyByExample.OpenProblems.CompactProfiles
+""")
+    expected = [("alpha", False), ("beta", True)]
+    assert miner.catalogue_targets(c, [entry], tmp_path) == ({"p": expected}, {}, [])
+    index = ExistingOpenProblemsIndex(c, tmp_path / "catalogue.json", tmp_path / "FrontierMined.lean")
+    assert index.query_already_covered(expected) == "CompactProfile01"
+
+
 def test_whole_statements_and_internal_conjunctions():
     content = fixture()
     content.properties["gamma"].lean = "∀ x : X, A x ∧ B x"
