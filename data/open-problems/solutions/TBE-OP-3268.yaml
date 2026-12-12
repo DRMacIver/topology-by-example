@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3268
+resolution: proved
+date: "2026-12-11"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.MarkovContinuum.proved
+notes: >-
+  Evgenii Pavlov’s witness for TBE-OP-0052 has cardinality continuum.
+  Its parameter group is a countable product of countably infinite groups,
+  and the other factors are countable. The same unconditionally closed
+  nonalgebraic set therefore gives the required example.

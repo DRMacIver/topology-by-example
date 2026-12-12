@@ -71,7 +71,10 @@ public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.CdhOrbits
+public import TopologyByExample.Theorems.CdhStabilizers
 public import TopologyByExample.Theorems.ChartCardinality
+public import TopologyByExample.Theorems.ClopenLocalization
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedDiscreteNaturals
 public import TopologyByExample.Theorems.ClosedExtensionObstructions
@@ -224,6 +227,7 @@ public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishHomogeneousCut
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCompactDim
@@ -437,6 +441,12 @@ example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continu
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.cardinalityLessThanContinuum_le h1
+-- cdh-countable-stabilizer: A countable point stabiliser forces countability in a separable countable dense homogeneous space
+noncomputable example := @TopologyByExample.HomeoGroups.countable_of_countable_stabilizer
+assert_standard_axioms TopologyByExample.HomeoGroups.countable_of_countable_stabilizer
+-- cdh-finite-stabiliser-lower-bound: A lower bound on pointwise stabilisers of finite sets in separable CDH spaces
+noncomputable example := @TopologyByExample.HomeoGroups.power_aleph0_le_pointwiseStabilizer
+assert_standard_axioms TopologyByExample.HomeoGroups.power_aleph0_le_pointwiseStabilizer
 -- ch-compact-t2-card-at-most-c-implies-sequentially-compact: Under CH, compact Hausdorff spaces of cardinality at most continuum are sequentially compact
 noncomputable example := @TopologyByExample.CompactHausdorff.ch_compact_t2_cardAtMostContinuum_sequentiallyCompact
 assert_standard_axioms TopologyByExample.CompactHausdorff.ch_compact_t2_cardAtMostContinuum_sequentiallyCompact
@@ -679,6 +689,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∀ S : Set (Set X), (∀ s ∈ 
 -- countable-complement-open-sets-obstruct-biconnectedness: Countable complements of open sets obstruct biconnectedness on an uncountable space
 noncomputable example := @TopologyByExample.not_biconnected_of_countable_complements
 assert_standard_axioms TopologyByExample.not_biconnected_of_countable_complements
+-- countable-homeo-finitely-many-orbits-implies-countable: Spaces with countable homeomorphism group and finitely many orbits are countable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableHomeomorphismGroup X] [TopologyByExample.FinitelyManyOrbitsSpace X] :
+    Countable X :=
+    TopologyByExample.HomeoGroups.countableHomeo_finitelyManyOrbits_countable
 -- countable-implies-countable-dispersion-set: Countable spaces have countable dispersion sets
 example (X : Type u) [TopologicalSpace X] [Countable X] :
     TopologyByExample.HasCountableDispersionSet X :=
@@ -1458,6 +1472,9 @@ example (X : Type u) [TopologicalSpace X] :
 -- open-image-weakly-locally-compact: Weak local compactness passes to open continuous images
 noncomputable example := @IsOpenQuotientMap.weaklyLocallyCompactSpace
 assert_standard_axioms IsOpenQuotientMap.weaklyLocallyCompactSpace
+-- open-orbits-clopen-localisation: Localising a homeomorphism to a clopen neighbourhood
+noncomputable example := @TopologyByExample.HomeoGroups.localize_clopen
+assert_standard_axioms TopologyByExample.HomeoGroups.localize_clopen
 -- p-point-weak-p-point: P-points are weak P-points
 noncomputable example := @TopologyByExample.SpecialPoints.IsPPoint.isWeakPPoint
 assert_standard_axioms TopologyByExample.SpecialPoints.IsPPoint.isWeakPPoint
@@ -1529,6 +1546,10 @@ assert_standard_axioms TopologyByExample.not_countablyMetacompactSpace_of_plane_
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((CompletelyRegularSpace Y) → (CompletelyRegularSpace (TopologyByExample.PointwiseFunctionSpace X Y))) :=
     TopologyByExample.PointwiseFunctionSpace.completelyRegularSpace
+-- polish-homogeneous-cds-locally-connected-implies-locally-compact: Local compactness from homogeneity, local connectedness and a countable dispersion set
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.HasCountableDispersionSet X] :
+    LocallyCompactSpace X :=
+    TopologyByExample.PolishSpaces.locallyCompact_of_homogeneous_locallyConnected_cds
 -- product-b-space: A product of two nonempty spaces is $B$-space iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (TopologyByExample.BSpace (X × Y)) ↔ (TopologyByExample.BSpace X) ∧ (TopologyByExample.BSpace Y) :=
@@ -1901,6 +1922,10 @@ assert_standard_axioms TopologyByExample.UltrafilterProperties.isSelective_iff_f
 -- selective-ultrafilter-p-point: Selective ultrafilters are P-points of the remainder
 noncomputable example := @TopologyByExample.UltrafilterProperties.IsSelective.isPPoint
 assert_standard_axioms TopologyByExample.UltrafilterProperties.IsSelective.isPPoint
+-- separable-cdh-abelian-implies-countable: Separable countable dense homogeneous spaces with abelian homeomorphism group are countable
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] :
+    Countable X :=
+    TopologyByExample.HomeoGroups.separable_cdh_abelian_countable
 -- separable-fully-t4-implies-lindelof: Separable fully T₄ spaces are Lindelöf
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.FullyT4Space X] :
     LindelofSpace X :=
@@ -2038,6 +2063,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologicalSpace.IsCompletelyMetrizableSpace (X ⊕ Y)) ↔ (TopologicalSpace.IsCompletelyMetrizableSpace X) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace Y) :=
     TopologyByExample.isCompletelyMetrizableSpace_sum_iff
+-- sum-countable-cdh-discrete: Countable summands of second-countable countable dense homogeneous spaces are discrete
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((SecondCountableTopology X) → (SecondCountableTopology Y) → (TopologyByExample.CountableDenseHomogeneousSpace (X ⊕ Y)) → (Countable X) → (DiscreteTopology X)) ∧ ((SecondCountableTopology X) → (SecondCountableTopology Y) → (TopologyByExample.CountableDenseHomogeneousSpace (X ⊕ Y)) → (Countable Y) → (DiscreteTopology Y)) :=
+    ⟨fun _ _ _ ↦ (TopologyByExample.CdhOrbits.sum_discrete (Y := X) (Z := Y)).1, fun _ _ _ ↦ (TopologyByExample.CdhOrbits.sum_discrete (Y := X) (Z := Y)).2⟩
 -- sum-countable: A disjoint sum is countable iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (Countable (X ⊕ Y)) ↔ (Countable X) ∧ (Countable Y) :=
@@ -4970,6 +4999,39 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.normalSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.normalSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ omega-bounded
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    ∀ s : Set X, s.Countable → IsCompact (closure s) := by
+  have s1 : ∀ s : Set Empty, s.Countable → IsCompact (closure s) := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → CompactSpace Empty := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Empty)
+    have v_compact : CompactSpace Empty := (i_2 v_finite)
+    have i_3 : (CompactSpace Empty) → ∀ s : Set Empty, s.Countable → IsCompact (closure s) := by
+      intro h1
+      exact (fun _ _ ↦ isClosed_closure.isCompact : ∀ s : Set Empty, s.Countable → IsCompact (closure s))
+    have v_omega_bounded : ∀ s : Set Empty, s.Countable → IsCompact (closure s) := (i_3 v_compact)
+    exact v_omega_bounded
+  have s2 : ∀ s : Set Unit, s.Countable → IsCompact (closure s) := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
+    have i_2 : (CompactSpace Unit) → ∀ s : Set Unit, s.Countable → IsCompact (closure s) := by
+      intro h1
+      exact (fun _ _ ↦ isClosed_closure.isCompact : ∀ s : Set Unit, s.Countable → IsCompact (closure s))
+    have v_omega_bounded : ∀ s : Set Unit, s.Countable → IsCompact (closure s) := (i_2 v_compact)
+    exact v_omega_bounded
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.omegaBounded_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.omegaBounded_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ open-orbits
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.OpenOrbitsSpace X := by

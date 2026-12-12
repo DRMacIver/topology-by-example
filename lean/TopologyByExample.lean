@@ -111,6 +111,7 @@ public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.SmythPowerdomain.Scott
 public import TopologyByExample.Operators.SmythPowerdomain.Sober
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Operators.UniqueSequentialLimitsPower
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Operators.WedgeBlowUpCovering
@@ -421,11 +422,13 @@ public import TopologyByExample.Spaces.LeftRayOmegaPlusOne
 public import TopologyByExample.Spaces.LexOmegaOneIntTop
 public import TopologyByExample.Spaces.LexicographicDowkerCone
 public import TopologyByExample.Spaces.LexicographicHilbertCube
+public import TopologyByExample.Spaces.LexicographicHomogeneous
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongLexicographicProduct
 public import TopologyByExample.Spaces.LongLine
+public import TopologyByExample.Spaces.LongOrderBounds
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.MADPsiSpace
@@ -580,6 +583,7 @@ public import TopologyByExample.Spaces.SolomonScattered
 public import TopologyByExample.Spaces.SolomonTopology
 public import TopologyByExample.Spaces.SolomonVariantDouble
 public import TopologyByExample.Spaces.SolomonZeroDimension
+public import TopologyByExample.Spaces.SorgenfreyHomogeneous
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SpecialLuzinSpace
@@ -709,12 +713,16 @@ public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.CdhGerms
+public import TopologyByExample.Theorems.CdhOrbits
 public import TopologyByExample.Theorems.CdhSigmaCompactLocallyCompact
+public import TopologyByExample.Theorems.CdhStabilizers
 public import TopologyByExample.Theorems.CechPospisil
 public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClopenAvoidance
 public import TopologyByExample.Theorems.ClopenBackAndForth
+public import TopologyByExample.Theorems.ClopenComposition
 public import TopologyByExample.Theorems.ClopenCorrespondence
 public import TopologyByExample.Theorems.ClopenDispersionTreeCore
 public import TopologyByExample.Theorems.ClopenDispersionTreeCuts
@@ -724,7 +732,9 @@ public import TopologyByExample.Theorems.ClopenFunctionSpaceCover
 public import TopologyByExample.Theorems.ClopenFunctionSpaceReflection
 public import TopologyByExample.Theorems.ClopenFunctionSpaceSeed
 public import TopologyByExample.Theorems.ClopenFunctionSpaceTree
+public import TopologyByExample.Theorems.ClopenHomeoGroup
 public import TopologyByExample.Theorems.ClopenHomeomorphism
+public import TopologyByExample.Theorems.ClopenLocalization
 public import TopologyByExample.Theorems.ClopenPatterns
 public import TopologyByExample.Theorems.ClopenPiBaseObstruction
 public import TopologyByExample.Theorems.ClopenTransversalSeedPorts
@@ -782,6 +792,7 @@ public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactLimits
+public import TopologyByExample.Theorems.CompactOpenHomeoProducts
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
@@ -1235,6 +1246,7 @@ public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RetractMetacompactness
 public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderOmegaOneTail
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.RightRayArcs
@@ -1244,6 +1256,7 @@ public import TopologyByExample.Theorems.Sapirovskii.Dyadic
 public import TopologyByExample.Theorems.Sapirovskii.Mapping
 public import TopologyByExample.Theorems.Sapirovskii.PiCharacterTightness
 public import TopologyByExample.Theorems.Sapirovskii.Splitting
+public import TopologyByExample.Theorems.ScatteredAnticompact
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredObstructions
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
@@ -1342,6 +1355,7 @@ public import TopologyByExample.Theorems.ThinFibreSurjection
 public import TopologyByExample.Theorems.ThomasMetacompact
 public import TopologyByExample.Theorems.TodorcevicPart01
 public import TopologyByExample.Theorems.TodorcevicPart02
+public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.TriageBatch10Theorems

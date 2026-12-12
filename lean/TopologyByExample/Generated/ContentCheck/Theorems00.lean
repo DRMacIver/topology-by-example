@@ -51,6 +51,9 @@ public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.CdhGerms
+public import TopologyByExample.Theorems.CdhOrbits
+public import TopologyByExample.Theorems.CdhStabilizers
 public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
@@ -206,6 +209,7 @@ public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishCdhDispersion
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCore
@@ -436,10 +440,19 @@ assert_standard_axioms TopologyByExample.CauchySequenceCompletion.distance_limit
 -- cauchy-sequence-completion: Cauchy sequences give a complete metric space with dense isometric embedding
 noncomputable example := @TopologyByExample.CauchySequenceCompletion.completion_spec
 assert_standard_axioms TopologyByExample.CauchySequenceCompletion.completion_spec
+-- cdh-clopen-germs: Continuum many germs inside a clopen neighbourhood of a non-isolated point
+noncomputable example := @TopologyByExample.HomeoGroups.mk_germsFixing_clopen
+assert_standard_axioms TopologyByExample.HomeoGroups.mk_germsFixing_clopen
+-- cdh-finite-stabiliser-germs: Continuum many germs survive finite pointwise constraints in second-countable CDH spaces
+noncomputable example := @TopologyByExample.HomeoGroups.mk_germsFixing_finite
+assert_standard_axioms TopologyByExample.HomeoGroups.mk_germsFixing_finite
 -- cdh-rigid-separable-implies-subsingleton: Separable rigid countable dense homogeneous spaces have at most one point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.RigidSpace X] [TopologicalSpace.SeparableSpace X] :
     Subsingleton X :=
     TopologyByExample.cdh_rigid_separable_subsingleton
+-- cdh-second-countable-finite-stabiliser: Pointwise stabilisers of finite sets in second-countable CDH spaces
+noncomputable example := @TopologyByExample.HomeoGroups.mk_pointwiseStabilizer_of_secondCountable
+assert_standard_axioms TopologyByExample.HomeoGroups.mk_pointwiseStabilizer_of_secondCountable
 -- ch-implies-splitting-number-aleph-one: The continuum hypothesis implies $\mathfrak{s} = \aleph_1$
 noncomputable example := @TopologyByExample.CardinalCharacteristics.splittingNumber_eq_aleph_one_of_ch
 assert_standard_axioms TopologyByExample.CardinalCharacteristics.splittingNumber_eq_aleph_one_of_ch
@@ -1339,6 +1352,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExampl
 -- not-two-pow-aleph-one-eq-c-corson-ccc-completely-normal-implies-hereditarily-paracompact: Under $2^{\aleph_1} > \mathfrak{c}$, completely normal ccc Corson compacta are hereditarily paracompact
 noncomputable example := @TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_c_corson_ccc_completelyNormal_hereditarilyParacompact
 assert_standard_axioms TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_c_corson_ccc_completelyNormal_hereditarilyParacompact
+-- nowhere-locally-compact-separable-t2-cdh-cds-implies-punctiform: Countable dispersion sets in nowhere locally compact CDH spaces
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.HasCountableDispersionSet X] [T2Space X] [TopologyByExample.NowhereLocallyCompactSpace X] :
+    TopologyByExample.PunctiformSpace X :=
+    TopologyByExample.PolishSpaces.punctiform_of_cdh_countableDispersionSet
 -- one-point-compactification-completely-normal-of-t2: The one-point compactification of a completely normal, Hausdorff, weakly locally compact space is completely normal
 example (X : Type u) [TopologicalSpace X] :
     ((CompletelyNormalSpace X) → (T2Space X) → (WeaklyLocallyCompactSpace X) → (CompletelyNormalSpace (OnePoint X))) :=
@@ -1998,6 +2015,14 @@ example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T0Space X
 -- second-factor-embeds-in-product: A space embeds in its product with a space as a vertical slice
 noncomputable example := @isEmbedding_prodMkRight
 assert_standard_axioms isEmbedding_prodMkRight
+-- separable-cdh-countable-homeo-implies-countable: Separable countable dense homogeneous spaces with countable homeomorphism group are countable
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.CountableHomeomorphismGroup X] :
+    Countable X :=
+    TopologyByExample.HomeoGroups.separable_cdh_countableHomeo_countable
+-- separable-cdh-uniquely-homogeneous-implies-discrete: Separable uniquely homogeneous countable dense homogeneous spaces are discrete
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.HomeoGroups.separable_cdh_uniquelyHomogeneous_discrete
 -- sequential-countably-compact-implies-sequentially-compact: Sequential countably compact spaces are sequentially compact
 example (X : Type u) [TopologicalSpace X] [SequentialSpace X] [CountablyCompactSpace X] :
     SeqCompactSpace X :=

@@ -13,7 +13,7 @@ import json
 import math
 import random
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
@@ -480,6 +480,22 @@ def _parse_solution_entry(
     )
 
 
+def _resolve_contributor_names(records: list[SolutionRecord]) -> list[SolutionRecord]:
+    """Expand handle-only credits when the same account has one unambiguous name."""
+    names: dict[str, set[str]] = collections.defaultdict(set)
+    for record in records:
+        login = record.github.casefold()
+        if login and record.contributor.casefold() != login:
+            names[login].add(record.contributor)
+
+    for i, record in enumerate(records):
+        login = record.github.casefold()
+        if record.contributor.casefold() == login and len(names[login]) == 1:
+            (name,) = names[login]
+            records[i] = replace(record, contributor=name)
+    return records
+
+
 def load_solutions(path: Path | None) -> list[SolutionRecord]:
     """Parse and validate verified resolutions from a per-problem directory
     (``data/open-problems/solutions/*.yaml``) or a legacy single ``solutions.yaml`` file."""
@@ -503,7 +519,7 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
                     expected_pid=f.stem,
                 )
             )
-        return out
+        return _resolve_contributor_names(out)
     if not path.is_file():
         return []
     raw = safe_load_yaml(path.read_text(encoding="utf-8"))
@@ -518,7 +534,7 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
         raise ValueError(f"{path}: 'solutions' must be a list")
     for idx, entry in enumerate(items, 1):
         out.append(_parse_solution_entry(entry, source=f"{path}: solutions[{idx}]", seen_ids=seen_ids))
-    return out
+    return _resolve_contributor_names(out)
 
 
 def load_open_problems_catalogue(

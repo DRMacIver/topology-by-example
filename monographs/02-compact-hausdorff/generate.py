@@ -330,18 +330,65 @@ def generate_meta() -> str:
     ])
 
 
+# Little-endian study words proved by CompactExtraProfiles. Append these after
+# the original recipes so that existing construction numbers remain stable.
+EXTRA_RECIPES = {
+    16488: r"$H$ $\oplus$ identified-pair quotient of $\beta\N$",
+    16456: r"No.~180 $\oplus$ Lebesgue measure algebra Stone space",
+    16448: r"No.~180 $\oplus$ Stone space of the measure algebra on $2^{2^{\cont}}$",
+    1064940: r"Double arrow square $\times$ Cantor space",
+    201539468: r"Filled Corson tree $K$",
+    201539340: r"$K$ $\vee$ compact uncountable star",
+    201539328: r"$K$ $\vee$ compact supercontinuum star",
+    134234216: r"Oscillating cone over $\beta\N/(p\sim q)$",
+    134234184: r"Oscillating cone over $\beta\N/(p\sim q)\oplus S(\mathcal M)$",
+    134234176: r"Oscillating cone over $\beta\N/(p\sim q)\oplus S(\mathcal M_{2^{\cont}})$",
+}
+EXTRA_ZFC = {format(w, "028b")[::-1] for w in EXTRA_RECIPES}
+
+
+def terminal_recipes():
+    """The words of LargeSequentialProfiles.twenty and .four, in study bit order."""
+    rows = {}
+    for extra, partner in [
+        (0, r"Fort compactum"),
+        (64, r"Suslin double arrow"),
+        (96, r"Suslin--Parovi\v{c}enko compactum (zero-dimensional)"),
+        (262240, r"Cantor space"),
+    ]:
+        for normal, seed in [(131072, r"$H$"), (0, r"$(H\times 2^\omega)$")]:
+            base = 13320 + extra + normal
+            recipe = seed + r" $\oplus$ " + partner
+            rows[base + 1048576] = recipe
+            rows[base] = recipe + r" $\oplus[0,1]$"
+            if normal:
+                rows[base - normal + 134217728] = "Uniform cone on " + recipe
+    for extra, partner in [
+        (0, "compact uncountable star"),
+        (64, "compact Suslin interval"),
+        (96, r"Suslin--Parovi\v{c}enko cone"),
+        (262240, "unit interval"),
+    ]:
+        rows[13320 + extra + 131072 + 134217728] = r"$J\vee$ " + partner
+    return {format(word, "028b")[::-1]: (tex, ("diamond",)) for word, tex in rows.items()}
+
+
+TERMINAL = terminal_recipes()
+
+
 def generate_summary_tables(c, m, cond_by_pat) -> str:
     props = m["properties"]
     cands = m["candidate_patterns"]
     zfc_set = {w["pattern"] for w in m["witnesses"]}
-    cond_set = set(cond_by_pat)
+    zfc_set.update(EXTRA_ZFC)
+    cond_set = set(cond_by_pat) - EXTRA_ZFC
     all_w = zfc_set | cond_set
     n_cands = len(cands)
     n_zfc = len(zfc_set)
     n_cond = len(cond_set)
     n_res = len(all_w)
     n_unres = n_cands - n_res
-    ax_counts = Counter(tuple(axs) for _, axs in cond_by_pat.values())
+    ax_counts = Counter(tuple(cond_by_pat[pat][1]) for pat in cond_set)
     n_st = ax_counts[("binary-souslin-tree",)]
     n_b1 = ax_counts[("bounding-number-aleph-one",)]
     n_ch = ax_counts[("ch",)]
@@ -611,7 +658,7 @@ def generate_frontier_table(c, m, cond_by_pat) -> str:
             "% Auto-generated size-3 frontier table (0 remaining size-<=2 frontier pairs)",
             r"\begin{table}[htbp]",
             r"\centering",
-            f"\\caption{{All 1,568 literal combinations of size $\\le 2$ (56 singletons and 1,512 signed pairs) are now 100\\% resolved. Shown below are {shown_phrase} minimal unresolved size-3 frontier triples across the remaining {len(cands) - len(all_w)} unresolved candidates.}}",
+            f"\\caption{{All 1,568 literal combinations of size $\\le 2$ (56 singletons and 1,512 signed pairs) are now 100\\% resolved. These are {shown_phrase} missing triples among the {len(cands) - len(all_w)} candidates without certified witnesses. Published models supply triples 1 and 5.}}",
             r"\label{tab:ch-frontier-size2}",
             r"\scriptsize",
             r"\begin{tabular}{@{}r l r@{}}",
@@ -628,6 +675,41 @@ def generate_frontier_table(c, m, cond_by_pat) -> str:
             r"\end{table}",
             "",
         ]
+        # Match SmallTightProfiles.nine and .three by the distinguishing flags.
+        small = {
+            p for p in set(cands) - all_w
+            if p[2] == p[10] == p[13] == "1" and p[12] == p[17] == "0"
+        }
+        words = {(p[18], p[5], p[6], p[20], p[27]): int(p[::-1], 2) for p in small}
+        rows = [
+            ("000", r"Non-$\mathrm{ccc}$", [9228, 1057804, 134226956]),
+            ("011", r"Separable, not $\mathrm{hSep}$", [9324, 1057900, 134227052]),
+            ("001", r"$\mathrm{ccc}$, nonseparable", [9292, 1057868, 134227020]),
+            ("111", r"$\mathrm{hSep}$", [271468, 1320044, 134489196]),
+        ]
+        efimov = {format(n, "028b")[::-1] for n in (1049708, 1049612)}
+        if not efimov <= set(cands) - all_w - small:
+            raise ValueError("Review SmallEfimov.branch")
+        covered = [i for i, (_, a, x, b, y, c, z) in enumerate(f3, 1)
+                   if any(p[props.index(a)] == x and p[props.index(b)] == y
+                          and p[props.index(c)] == z for p in small | efimov)]
+        if len(f3) != 6 or len(small) != 12 or covered != [1, 5]:
+            raise ValueError("Review published small compacta and frontier")
+        lines += [
+            r"\begin{table}[htbp]\centering\small",
+            r"\caption{The twelve witnesses with convergent sequences in \cref{sec:small-tight}. "
+            r"Each integer codes the full profile with the first property in bit zero. "
+            r"Mixed means disconnected and not zero-dimensional.}",
+            r"\label{tab:small-tight}",
+            r"\begin{tabular}{lrrr}\toprule",
+            r"Density & Mixed & Zero-dimensional & Connected \\\midrule",
+        ]
+        for flags, label, expected in rows:
+            actual = [words[tuple(flags + shape)] for shape in ("00", "10", "01")]
+            if actual != expected:
+                raise ValueError(f"Check SmallTightProfiles for {label}: {actual}")
+            lines.append(label + " & " + " & ".join(map(str, actual)) + r" \\")
+        lines += [r"\bottomrule\end{tabular}\end{table}", ""]
         return "\n".join(lines)
 
     lines = [
@@ -728,8 +810,8 @@ def generate_zfc_appendix(c, m, space_names) -> str:
     rows.sort(key=lambda item: (0 if "(" not in item[0] else 1, item[0]))
 
     lines = [
-        "% Auto-generated table of all verified ZFC Compact Hausdorff witnesses",
-        f"This appendix lists all {len(rows)} distinct 28-property profiles realised in $\\ZFC$ by Lean-verified compact Hausdorff spaces and operator constructions, ordered with base spaces first followed by compound recipes.",
+        "% Auto-generated table of the ZFC Compact Hausdorff witnesses",
+        f"This table lists the {len(rows) + len(EXTRA_ZFC)} distinct profiles realised in $\\ZFC$ by Lean-verified compact Hausdorff spaces and operator constructions, with the final ten constructions explained in \\cref{{sec:extra-zfc}}.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{7.4cm} >{\raggedright\arraybackslash}p{6.2cm}@{}}",
@@ -747,8 +829,70 @@ def generate_zfc_appendix(c, m, space_names) -> str:
     for i, (rec, _, sig) in enumerate(rows, 1):
         rec_s = format_expr_tex(parse_expr(rec), space_names)
         lines.append(f"{i} & {rec_s} & {sig} \\\\")
+    for i, (word, recipe) in enumerate(EXTRA_RECIPES.items(), len(rows) + 1):
+        sig = summarize_profile(props, format(word, "028b")[::-1])
+        lines.append(f"{i} & {recipe} & {sig} \\\\")
     lines += [r"\end{longtable}", r"\endgroup", ""]
     return "\n".join(lines)
+
+
+def exclusion_index(m, conditional):
+    """Assign each profile to its first applicable exclusion in the synthesis table."""
+    rules = [
+        ("thm:ma-suslin-elim", "linearly-orderable countable-chain-condition ~separable"),
+        ("thm:ma-szentmiklossy", "perfectly-normal ~hereditarily-separable"),
+        ("thm:ma-szentmiklossy-s", "hereditarily-separable ~perfectly-normal"),
+        ("thm:ma-corson-ccc", "corson-compact countable-chain-condition ~metrizable"),
+        ("thm:ma-sapirovskii-sep", "countable-chain-condition countable-tightness ~separable"),
+        ("cor:ch-card-seqc", "cardinality-at-most-c ~sequentially-compact"),
+        ("thm:ch-ed-weight-ccc", "extremally-disconnected weight-at-most-c ~countable-chain-condition"),
+        ("thm:jones-scattered-hsep", "separable scattered completely-normal ~hereditarily-separable"),
+        ("thm:not-two-pow-ccc-t5-tight", "countable-chain-condition completely-normal ~countable-tightness"),
+        ("thm:watson-fleissner-corson", "corson-compact completely-normal ~hereditarily-paracompact"),
+        ("thm:pfa-dow-juhasz", "countable-tightness weight-at-most-c ~cardinality-at-most-c"),
+        ("cor:dyadic-ch", "dyadic ~metrizable ~contains-beta-nat"),
+        ("thm:sequence-closure", "countable-tightness ~sequentially-compact"),
+        ("thm:sequence-closure", "completely-normal ~sequentially-compact"),
+        ("thm:compact-sequentiality", "countable-tightness ~sequential"),
+        # Published models without forcing certificates must come last.
+        ("prop:dow-radial", "separable radial ~countable-tightness"),
+        ("prop:dow-tall", "completely-normal countable-tightness ~hereditarily-paracompact"),
+        ("thm:t5-radial", "completely-normal ~radial"),
+        ("prop:dow-cohen", "separable ~cardinality-at-most-c ~contains-beta-nat"),
+    ]
+    props = m["properties"]
+    tests = [
+        (label, [(props.index(lit.lstrip("~")), "0" if lit.startswith("~") else "1")
+                 for lit in clause.split()])
+        for label, clause in rules
+    ]
+    zfc = {w["pattern"] for w in m["witnesses"]}
+    candidates = set(m["candidate_patterns"])
+    if not EXTRA_ZFC <= set(conditional) <= candidates - zfc:
+        raise ValueError("Expected conditional-only candidate profiles")
+    groups = defaultdict(list)
+    counts = Counter()
+    for pat in sorted(candidates):
+        label = next((name for name, test in tests if all(pat[i] == bit for i, bit in test)), None)
+        if pat in zfc | EXTRA_ZFC:
+            if pat in EXTRA_ZFC:
+                groups["sec:extra-zfc"].append(conditional[pat])
+            if label:
+                raise ValueError(f"{label} conflicts with ZFC witness {pat}")
+        elif pat in conditional:
+            groups[label].append(conditional[pat])
+        else:
+            counts[label] += 1
+    # Check the figures quoted in the text, including the overlap with earlier exclusions.
+    totals = (len(zfc), len(conditional), len(groups[None]), sum(counts.values()), counts[None],
+              len(groups["cor:dyadic-ch"]), len(groups["thm:sequence-closure"]),
+              counts["thm:sequence-closure"], len(groups["thm:compact-sequentiality"]),
+              len(groups["prop:dow-radial"]), len(groups["prop:dow-tall"]),
+              len(groups["thm:t5-radial"]), len(groups["prop:dow-cohen"]))
+    if totals != (179, 283, 27, 136, 0, 9, 18, 6, 23, 4, 17, 11, 9):
+        raise ValueError(f"Review the exclusion counts in the frontier chapters: {totals}")
+    order = ["sec:extra-zfc", *dict(tests), None]
+    return {key: groups[key] for key in order if groups[key]}
 
 
 def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
@@ -756,14 +900,14 @@ def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
     rows = []
     for pat, (rec, axs) in cond_by_pat.items():
         ax_s = ", ".join(AXIOM_SHORT.get(a, tex_escape(a)) for a in axs)
-        rec_s = format_expr_tex(parse_expr(rec), space_names)
+        rec_s = rec if pat in TERMINAL else format_expr_tex(parse_expr(rec), space_names)
         sig = summarize_profile(props, pat)
         rows.append((axs, rec, ax_s, rec_s, sig))
     rows.sort(key=lambda r: (r[0], r[1]))
 
     lines = [
-        "% Auto-generated table of all conditional-only Compact Hausdorff witnesses",
-        f"This appendix lists all {len(rows)} candidate profiles not yet realised in $\\ZFC$ that are realised under an explicit additional set-theoretic assumption, grouped by axiom.",
+        "% Auto-generated table of all conditional Compact Hausdorff witnesses",
+        f"This appendix lists all {len(rows)} conditional constructions by axiom. The twenty-four using $H$ or $J$ are proved in \\cref{{sec:terminal}}. Ten profiles also have unconditional witnesses (\\cref{{sec:extra-zfc}}).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{6.3cm} >{\raggedright\arraybackslash}p{4.6cm}@{}}",
@@ -781,6 +925,23 @@ def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
     for i, (_, _, ax_s, rec_s, sig) in enumerate(rows, 1):
         lines.append(f"{i} & {ax_s} & {rec_s} & {sig} \\\\")
     lines += [r"\end{longtable}", r"\endgroup", ""]
+    numbers = {(rec, axs): i for i, (axs, rec, *_) in enumerate(rows, 1)}
+    lines += [
+        r"\section*{Which witnesses have a conditional exclusion?}",
+        r"The first group also has unconditional witnesses. For each other number we list the first applicable",
+        r"exclusion in \cref{tab:strict-independence}, followed by four groups using published models.",
+        r"The last group has no matching exclusion.",
+        r"\begingroup\small",
+        r"\begin{description}",
+    ]
+    groups = exclusion_index(m, cond_by_pat)
+    for label in groups:
+        ids = sorted(numbers[key] for key in groups[label])
+        title = rf"\Cref{{{label}}}" if label else "One-sided YES"
+        if label in {"prop:dow-radial", "prop:dow-tall", "thm:t5-radial", "prop:dow-cohen"}:
+            title += " (published model)"
+        lines.append(rf"\item[{title} ({len(ids)})] " + ", ".join(map(str, ids)) + ".")
+    lines += [r"\end{description}", r"\endgroup", ""]
     return "\n".join(lines)
 
 
@@ -806,7 +967,7 @@ def generate_spaces_appendix(c, m, cond_by_pat, space_names) -> str:
     )
     lines = [
         "% Auto-generated base-space inventory",
-        f"This appendix lists all {len(all_spaces)} base spaces appearing in the {len(m['witnesses'])} $\\ZFC$ witnesses ({len(zfc_spaces)} $\\ZFC$ base spaces) and {len(cond_by_pat)} conditional-only witnesses ({len(extra_only)} additional spaces appearing only in conditional recipes: {n_cond_ax} requiring axioms beyond $\\ZFC$ and {partner_phrase} in conditional constructions), together with their canonical Lean~4 declarations.",
+        f"This appendix lists the {len(all_spaces)} catalogue spaces appearing in the {len(m['witnesses'])} $\\ZFC$ witnesses ({len(zfc_spaces)} $\\ZFC$ base spaces) and {len(cond_by_pat)} catalogue constructions ({len(extra_only)} additional spaces appearing only in conditional recipes: {n_cond_ax} requiring axioms beyond $\\ZFC$ and {partner_phrase} in conditional constructions), together with their canonical Lean~4 declarations.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{5.8cm}@{}}",
@@ -972,6 +1133,11 @@ def build_all() -> dict[str, str]:
         pat = row_str(word, len(props))
         cond_by_pat[pat] = (cr.recipe, cr.axioms)
 
+    catalogue_recipes = cond_by_pat.copy()
+    sector = {p for p in m["candidate_patterns"] if p[2:4] == "01" and p[10] == p[12] == "1"}
+    if len(TERMINAL) != 24 or TERMINAL.keys() != sector or sector & catalogue_recipes.keys():
+        raise ValueError("Review terminal-fibre witnesses")
+    cond_by_pat.update(TERMINAL)
     outputs = {
         "meta.tex": generate_meta(),
         "summary_tables.tex": generate_summary_tables(c, m, cond_by_pat),
@@ -980,7 +1146,7 @@ def build_all() -> dict[str, str]:
         "frontier_table.tex": generate_frontier_table(c, m, cond_by_pat),
         "appendix_zfc.tex": generate_zfc_appendix(c, m, space_names),
         "appendix_conditional.tex": generate_conditional_appendix(c, m, cond_by_pat, space_names),
-        "appendix_spaces.tex": generate_spaces_appendix(c, m, cond_by_pat, space_names),
+        "appendix_spaces.tex": generate_spaces_appendix(c, m, catalogue_recipes, space_names),
         "appendix_theorems.tex": generate_theorems_appendix(c, m),
     }
     outputs["references.bib"] = generate_bib(cited_entries(

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1129
+resolution: proved
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Op0660.regular_open_image
+notes: >-
+  The regular case of Problem 5.3.7 follows from the construction for TBE-OP-0660. Its open
+  continuous surjection from a Hausdorff Boolean group works for every nonempty target. Claude Opus
+  5.5 reviewed the Lean proof.

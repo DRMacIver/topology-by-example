@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0463
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0463.disproved
+notes: >-
+  We use Lucas Wiman's free Boolean group construction and give the pointed free Boolean group on
+  the unit interval a Hausdorff kω topology. A finite coloring argument applied to small increments
+  along a path rules out a free compact action. Codenotti and Lupini, Universal minimal flows of
+  inductive limits of Lie groups, Theorem 1.4 and Proposition 7.4 (doi:10.5281/zenodo.22737569),
+  give a separate negative answer using SU(∞). Claude Opus 5.5 reviewed the Lean proof.

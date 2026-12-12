@@ -381,7 +381,7 @@ def test_real_lean_header_parser_and_namespace_resolution(tmp_path):
     lean = Path(__file__).parents[1] / "lean"
     pin = (lean / "lean-toolchain").read_text().strip()
     compiler = Path.home() / ".elan/toolchains" / pin.replace("/", "--").replace(":", "---") / "bin/lean"
-    if not compiler.is_file() or REAL_WHICH("lake") is None:
+    if not compiler.is_file():
         pytest.skip("the pinned Lean toolchain is not already installed")
     src = tmp_path / "src"
     lib = tmp_path / "lib"
@@ -397,17 +397,14 @@ def test_real_lean_header_parser_and_namespace_resolution(tmp_path):
     # different verifier responsibility. These files are never loaded by Lean.
     Fixture.write(lib / "SnapshotProbe/Root.olean", "fixture artifact")
     Fixture.write(lib / "SnapshotProbe/Dependency.olean", "fixture artifact")
-    base_path = subprocess.run(["lake", "env", "printenv", "LEAN_PATH"], cwd=lean,
-                              capture_output=True, text=True, check=True).stdout.strip()
-    source_path = subprocess.run(["lake", "env", "printenv", "LEAN_SRC_PATH"], cwd=lean,
-                                capture_output=True, text=True, check=True).stdout.strip()
 
     def run(*, extra_source=None):
-        sources = os.pathsep.join([str(extra_source)] if extra_source else [])
-        sources = os.pathsep.join(p for p in [sources, str(src), source_path] if p)
-        return subprocess.run(["lake", "env", "env", f"LEAN_PATH={lib}{os.pathsep}{base_path}",
-            f"LEAN_SRC_PATH={sources}", str(compiler), "--run", str(environment.HELPER),
-            "SnapshotProbe.Root"], cwd=lean, capture_output=True, text=True, check=False)
+        # Lean adds its own standard library. Invoking Lake here would also try
+        # to fetch the project's dependencies in a fresh worktree.
+        sources = [src] if extra_source is None else [extra_source, src]
+        env = dict(os.environ, LEAN_PATH=str(lib), LEAN_SRC_PATH=os.pathsep.join(map(str, sources)))
+        return subprocess.run([str(compiler), "--run", str(environment.HELPER), "SnapshotProbe.Root"],
+                              cwd=tmp_path, env=env, capture_output=True, text=True, check=False)
 
     result = run()
     assert result.returncode == 0, result.stdout + result.stderr

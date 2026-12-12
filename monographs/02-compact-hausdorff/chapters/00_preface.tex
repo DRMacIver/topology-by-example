@@ -30,29 +30,25 @@ Over the twenty-eight study properties, an unconditional Lean-verified library
 of $82$ direct $\ZFC$ implication theorems (together with multi-step exclusions
 through auxiliary properties) restricts every compact Hausdorff space to a
 certified cover of $598$ candidate profiles. Within this $598$-element cover,
-$179$ profiles ($29.9\%$) are realised unconditionally in $\ZFC$ from $50$ base
-spaces and six compact-preserving or compactifying operators, and $259$ further
-profiles ($43.3\%$) are realised conditionally under explicit set-theoretic
+$189$ profiles ($31.6\%$) have unconditional witnesses. The first $179$
+use $50$ base spaces and six compact-preserving or compactifying operators.
+Ten more follow in \cref{sec:extra-zfc}. The other $273$ witnessed
+profiles ($45.7\%$) are realised conditionally under explicit set-theoretic
 axioms beyond $\ZFC$ ($\Diam$, $\mathfrak{s}/2^{\aleph_1}$, $\CH$, $\ST$,
 $\mathfrak{b}=\aleph_1$, $\mathsf{MA}(\sigma\text{-centred}) + \neg\CH$,
 $\mathsf{MA}(\aleph_1) + \mathsf{NSV}$, and $\ST +
 \mathsf{MA}(\sigma\text{-centred}) + \neg\CH + \mathsf{NSV}_\sigma$), drawing
-on $60$ additional base and partner spaces ($110$ base spaces in total).
-Together, $438$ of the $598$ candidates ($73.2\%$) are formally resolved: all
+on $60$ additional base and partner spaces and the terminal-fibre
+construction of \cref{sec:terminal}.
+Together, $462$ of the $598$ candidates ($77.3\%$) are formally resolved: all
 $1{,}568$ literal combinations of size at most~$2$ are settled, ten structural
 layers are $100\%$ classified, and every first-countable or Fr\'echet--Urysohn
-profile outside the Corson/Eberlein sector is resolved. Of the $160$ remaining
-unresolved candidates ($26.8\%$), $154$ ($96.2\%$) are formally refuted in
-Lean~4 by conditional exclusion theorems---including $139$ from pure
-$\mathrm{Con}(\ZFC)$ (covering all $26$ remaining Corson and Eberlein profiles
-via the Fleissner--Watson theorem under $\diamondsuit_{\mathrm{stat}}$ in $L$,
-all $20$ separable completely normal non-countably-tight profiles under pure
-$\mathsf{OCA}$, and all $39$ $\mathrm{ccc}$ completely normal
-non-countably-tight profiles under $2^{\aleph_1} > \cont$) and $15$ more under
-the Proper Forcing Axiom $\mathsf{PFA}$ via the $2023$ theorem of Dow and
-Juh\'asz~\cite{dow-juhasz-2023}---leaving only $6$ non-Lean-refuted candidates
-(all non-$\mathrm{ccc}$ completely normal Efimov profiles of uncountable
-tightness, all $6$ of which are refuted in the literature under $\mathsf{PFA}$).
+profile outside the Corson/Eberlein sector is resolved. Each of the $136$
+remaining candidates has a conditional exclusion. The ordinary models
+cover $127$. Model~12, constructed relative to a supercompact cardinal,
+covers the other $9$. The Dow--Juh\'asz bound~\cite{dow-juhasz-2023}
+applies directly to $3$ and, via the closure of a sequence, to six
+completely normal Efimov profiles.
 
 \section*{Scope and Honest Boundaries}
 
@@ -60,19 +56,15 @@ Unlike Volume~1, whose thirty-property universe admits a complete $100\%$
 classification in $\ZFC$ plus $\CH$ and $\ST$, the compact Hausdorff landscape
 meets active open problems of set-theoretic topology head-on. Volume~2
 (Version~\MonographVersion) makes no claim of completeness where open problems
-remain. At the same time, the $160$ unresolved candidates no longer reflect
-unharvested textbook examples: $154$ of them ($96.2\%$) are formally refuted
-in Lean~4 under consistent axioms (which also establishes strict $\ZFC$
-independence for $131$ of the $259$ conditionally realised profiles, leaving
-$128$ one-sided conditional witnesses whose $\ZFC$-provability versus
-independence remains open in Lean~4), the minimal unresolved frontier consists
-of just seven size-$3$ triples, and the $6$ remaining non-Lean-refuted
-candidates all lie in the non-$\mathrm{ccc}$ completely normal Efimov sector
-(refuted in the literature under $\mathsf{PFA}$, leaving zero rows doubly open
-in the literature relative to a supercompact cardinal). Chapters~\ref{ch:exclusions-frontier}
-and~\ref{ch:open-problems-lineage} document every remaining open problem and
-its mathematical lineage candidly, without claiming novelty for classical open
-questions.
+remain. Of the $273$ conditional-only profiles, $205$ also have an opposing
+exclusion using a certified model. Published model constructions supply
+$41$ more exclusions (\cref{prop:dow-radial,prop:dow-tall,thm:t5-radial,prop:dow-cohen}), leaving
+$27$ conditional witnesses without an exclusion. In the other direction, published models give witnesses for $14$
+of the $136$ remaining candidates (\cref{sec:small-tight}). Counting both
+sources gives $260$ profiles with two-sided evidence and $122$ with only
+an exclusion. Chapters~\ref{ch:exclusions-frontier} and~\ref{ch:open-problems-lineage}
+explain the scope of the forcing certificates and the six triples missing from the certified
+inventory, four of which still lack witnesses after including published models.
 
 \section*{Authorship, Formal Verification, and Forcing Certification}
 
@@ -162,7 +154,7 @@ the structure theory of compacta or selectively as a reference manual:
     the one-point cone bypass $\Opc{X \times (0, 1]}$.
   \item \textbf{Part~\ref{part:zfc-atlas}
     (\cref{ch:atlas-ordered-cubes,ch:atlas-convergence-corson})} surveys the
-    $50$ $\ZFC$ base compacta anchoring all $179$ unconditional profiles:
+    $50$ $\ZFC$ base compacta anchoring the first $179$ unconditional profiles:
     finite, countable, metrizable, ordered, dyadic, and Eberlein compacta
     (\cref{ch:atlas-ordered-cubes}), followed by convergence, sequential,
     scattered, Stone--\v{C}ech, measure-algebra, and Todor\v{c}evi\'c's Corson
@@ -179,16 +171,14 @@ the structure theory of compacta or selectively as a reference manual:
     forcing-backed Nyikos--Soukup--Veli\v{c}kovi\'c $\gamma\N$ compactifications
     (\cref{ch:cardinals-ma-forcing}); our Lean-verified conditional exclusion
     theorems---culminating in Dow and Juh\'asz's~$2023$ $\mathsf{PFA}$ cardinal
-    bound~\cite{dow-juhasz-2023}---strict-independence synthesis, and the
-    seven-triple size-$3$ frontier (\cref{ch:exclusions-frontier}); and a
+    bound~\cite{dow-juhasz-2023}---two-sided evidence, and the
+    six-triple size-$3$ frontier (\cref{ch:exclusions-frontier}); and a
     complete epistemic stratification of all $598$ profiles and historical
-    walkthrough of every remaining open problem---distinguishing settled
-    independence, one-sided known profiles (YES or NO in an extension of $\ZFC$
-    with $\ZFC$-status versus independence open), and the $6$ profiles doubly
-    open inside Lean~4 (\cref{ch:open-problems-lineage}).
+    account of the remaining one-sided questions
+    (\cref{ch:open-problems-lineage}).
   \item \textbf{Appendices~\ref{app:zfc}--\ref{app:provenance}} provide the
-    complete auto-generated lookup tables for all $179$ $\ZFC$ profiles, all
-    $259$ conditional-only profiles, all $110$ base spaces with Lean~4
+    complete auto-generated lookup tables for all $189$ $\ZFC$ profiles, all
+    $259$ conditional constructions, all $110$ base spaces with Lean~4
     cross-references, and all $82$ direct unconditional exclusion theorems,
     followed by \cref{app:set-theory} (\emph{Set-Theoretic Quick Reference and
     Forcing Certification}) and \cref{app:provenance} (\emph{Provenance,

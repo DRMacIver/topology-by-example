@@ -33,7 +33,8 @@ This file establishes the remaining Polish-space invariants for the constructed 
 * `pseudoArc_not_rigid`: the pseudo-arc is not rigid (as a nontrivial homogeneous space).
 
 This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+David R. MacIver, who reviews it and is responsible for it. Codex (OpenAI's AI model)
+generalized the endpoint and chain matching lemmas under the direction of Lucas Wiman.
 -/
 
 @[expose] public section
@@ -3154,18 +3155,21 @@ private theorem unfold_from_disjoint_tip {X : Type*} [MetricSpace X] [CompactSpa
     exact ⟨F, hF2, fun ε hε ↦ hFmesh ε (hE'mesh ε hε), hpF,
       fun y hy ↦ hFexcl y (hE'tip hy), hE'tip.trans hFtip⟩
 
-/-- Bing's 1-endpoint theorem on `PseudoArcConstruction.Space`: every point is exclusively in the
-first link of arbitrarily fine taut covering chains with nonempty opposite tip. -/
-private theorem exists_tautCoverChain_start_at (p : PseudoArcConstruction.Space)
+/-- Bing's 1-endpoint theorem for a chainable continuum with nested subcontinua.
+Every point lies exclusively in the first link of arbitrarily fine taut covering chains
+with nonempty opposite tip. -/
+private theorem exists_tautCoverChain_start_at {X : Type*} [MetricSpace X] [CompactSpace X]
+    [ConnectedSpace X] [Nontrivial X] (hNest : HasNestedSubcontinua X)
+    (hfine : ∀ ε > 0, ∃ C : TautCoverChain X, C.HasMesh ε) (p : X)
     {ε : ℝ} (hε : 0 < ε) :
-    ∃ (C : TautCoverChain PseudoArcConstruction.Space),
+    ∃ (C : TautCoverChain X),
       2 ≤ C.length ∧ C.HasMesh ε ∧
       (∀ s : Fin C.length, p ∈ C.link s → s.val = 0) ∧
       C.tipLast.Nonempty := by
   obtain ⟨q₀, hq₀p⟩ := exists_ne p
   let ε' := min ε (dist p q₀ / 2)
   have hε' : 0 < ε' := lt_min hε (half_pos (dist_pos.mpr hq₀p.symm))
-  obtain ⟨E0, hE0mesh⟩ := exists_stageChain_hasMesh hε'
+  obtain ⟨E0, hE0mesh⟩ := hfine _ hε'
   have hproper : ∀ i : Fin E0.length, E0.link i ≠ univ := fun i h ↦ by
     have hlt := hE0mesh i p (h ▸ mem_univ p) q₀ (h ▸ mem_univ q₀)
     have hle : ε' ≤ dist p q₀ / 2 := min_le_right _ _
@@ -3173,9 +3177,9 @@ private theorem exists_tautCoverChain_start_at (p : PseudoArcConstruction.Space)
   obtain ⟨E, hE2, hEmesh', hW₀, hWM⟩ := E0.trim_ends _ rfl hproper
   have hEmesh : E.HasMesh ε := fun i x hx y hy ↦
     (hEmesh' ε' hE0mesh i x hx y hy).trans_le (min_le_left _ _)
-  have finish : ∀ F : TautCoverChain PseudoArcConstruction.Space, (hF2 : 2 ≤ F.length) →
+  have finish : ∀ F : TautCoverChain X, (hF2 : 2 ≤ F.length) →
       F.HasMesh ε → p ∈ F.link ⟨0, by omega⟩ → F.tipLast.Nonempty →
-      ∃ C : TautCoverChain PseudoArcConstruction.Space, 2 ≤ C.length ∧ C.HasMesh ε ∧
+      ∃ C : TautCoverChain X, 2 ≤ C.length ∧ C.HasMesh ε ∧
         (∀ s : Fin C.length, p ∈ C.link s → s.val = 0) ∧ C.tipLast.Nonempty := by
     intro F hF2 hFmesh hpF hFtip
     obtain ⟨C, hClen, hCsub, _, hCexcl⟩ := F.make_exclusive_zero hF2 hpF
@@ -3214,21 +3218,21 @@ private theorem exists_tautCoverChain_start_at (p : PseudoArcConstruction.Space)
       have hpVMc : p ∈ V_Mᶜ := fun h ↦ (hclVM (subset_closure h)).2 rfl
       let A := connectedComponentIn V₀ᶜ p
       let B := connectedComponentIn V_Mᶜ p
-      rcases PseudoArcConstruction.hasNestedSubcontinua A B
+      rcases hNest A B
           (isClosed_connectedComponentIn_of_isClosed hV₀o.isClosed_compl p).isCompact
           isPreconnected_connectedComponentIn
           (isClosed_connectedComponentIn_of_isClosed hVMo.isClosed_compl p).isCompact
           isPreconnected_connectedComponentIn
           ⟨p, mem_connectedComponentIn hpV₀c, mem_connectedComponentIn hpVMc⟩ with hAB | hBA
       · obtain ⟨F, hF2, hFmesh, hpF, _, hFtip⟩ := unfold_from_disjoint_tip
-          PseudoArcConstruction.hasNestedSubcontinua E hE3 hW₀ hWM hV₀o hW₀V₀
+          hNest E hE3 hW₀ hWM hV₀o hW₀V₀
           (hclV₀.trans sdiff_subset) hWMVM hpV₀c (hAB.trans (connectedComponentIn_subset V_Mᶜ p))
         exact finish F hF2 (hFmesh ε hEmesh) hpF (hWM.mono hFtip)
       · have hrev_len : E.rev.length = E.length := rfl
         have hErev_cl : closure V_M ⊆ E.rev.link ⟨0, by omega⟩ := by
           simpa [TautCoverChain.rev] using hclVM.trans sdiff_subset
         obtain ⟨F, hF2, hFmesh, hpF, _, hFtip⟩ := unfold_from_disjoint_tip
-          PseudoArcConstruction.hasNestedSubcontinua E.rev (by omega) (by rwa [E.tipZero_rev])
+          hNest E.rev (by omega) (by rwa [E.tipZero_rev])
           (by rwa [E.tipLast_rev]) hVMo (by rwa [E.tipZero_rev]) hErev_cl
           (by rwa [E.tipLast_rev]) hpVMc (hBA.trans (connectedComponentIn_subset V₀ᶜ p))
         exact finish F hF2 (hFmesh ε (TautCoverChain.rev_hasMesh hEmesh)) hpF
@@ -3430,19 +3434,22 @@ private theorem TautCoverChain.prepend_singleton_cap {X : Type*} [MetricSpace X]
         exact h ⟨0, by omega⟩ (by dsimp only; omega) (hclUp0 (subset_closure hxi))
       · exact h ⟨i.val - 1, by omega⟩ (by dsimp only; omega) (hsub_old i (by omega) hxi)
 
-/-- Bing's 2-endpoint theorem on `PseudoArcConstruction.Space`: any two points in distinct
-composants are simultaneous exclusive opposite endpoints of arbitrarily fine taut covering
-chains. -/
-private theorem exists_tautCoverChain_endpoints {p q : PseudoArcConstruction.Space}
+/-- Bing's 2-endpoint theorem for a chainable continuum with nested subcontinua.
+Any two points in distinct composants are simultaneous exclusive opposite endpoints
+of arbitrarily fine taut covering chains. -/
+private theorem endpoints_of_nested {X : Type*} [MetricSpace X] [CompactSpace X]
+    [ConnectedSpace X] [Nontrivial X] (hNest : HasNestedSubcontinua X)
+    (hfine : ∀ ε > 0, ∃ C : TautCoverChain X, C.HasMesh ε)
+    {p q : X}
     (hpq : q ∉ composant p) {ε : ℝ} (hε : 0 < ε) :
-    ∃ C : TautCoverChain PseudoArcConstruction.Space,
+    ∃ C : TautCoverChain X,
       2 ≤ C.length ∧ C.HasMesh ε ∧
       (∀ s : Fin C.length, p ∈ C.link s → s.val = 0) ∧
       (∀ s : Fin C.length, q ∈ C.link s → s.val = C.length - 1) := by
   have hpq_ne : p ≠ q := fun h ↦ hpq (h ▸ mem_composant_self p)
   let δ := min (ε / 2) (dist p q / 4)
   have hδ : 0 < δ := lt_min (half_pos hε) (div_pos (dist_pos.mpr hpq_ne) (by norm_num))
-  obtain ⟨E, hE2, hEmesh, hEp0, hEtip⟩ := exists_tautCoverChain_start_at p hδ
+  obtain ⟨E, hE2, hEmesh, hEp0, hEtip⟩ := exists_tautCoverChain_start_at hNest hfine p hδ
   have hp_in_0 : p ∈ E.link ⟨0, by omega⟩ := by
     obtain ⟨s, hs⟩ := E.exists_mem p
     exact (Fin.ext (hEp0 s hs) : s = ⟨0, by omega⟩) ▸ hs
@@ -3602,7 +3609,7 @@ private theorem exists_tautCoverChain_endpoints {p q : PseudoArcConstruction.Spa
         simpa [TautCoverChain.rev] using hE''last
       rw [this]; exact hclVM.trans sdiff_subset
     obtain ⟨F, hF2, hFmesh, hqF, hFexcl, _⟩ := unfold_from_disjoint_tip
-      PseudoArcConstruction.hasNestedSubcontinua E''.rev (by omega)
+      hNest E''.rev (by omega)
       (by rw [E''.tipZero_rev, hE''tipL]; exact hE'tip)
       (by rw [E''.tipLast_rev, hE''tip0]; exact singleton_nonempty p)
       hVMo (by rw [E''.tipZero_rev, hE''tipL]; exact hWMVM) hclVM_rev
@@ -3623,6 +3630,18 @@ private theorem exists_tautCoverChain_endpoints {p q : PseudoArcConstruction.Spa
       have hsLt : s.val < G.length := by have := s.isLt; omega
       have h1 := hGq ⟨G.length - 1 - s.val, by omega⟩ hs
       dsimp only at h1; omega
+
+/-- Bing's 2-endpoint theorem on `PseudoArcConstruction.Space`: any two points in distinct
+composants are simultaneous exclusive opposite endpoints of arbitrarily fine taut covering
+chains. -/
+private theorem exists_tautCoverChain_endpoints {p q : PseudoArcConstruction.Space}
+    (hpq : q ∉ composant p) {ε : ℝ} (hε : 0 < ε) :
+    ∃ C : TautCoverChain PseudoArcConstruction.Space,
+      2 ≤ C.length ∧ C.HasMesh ε ∧
+      (∀ s : Fin C.length, p ∈ C.link s → s.val = 0) ∧
+      (∀ s : Fin C.length, q ∈ C.link s → s.val = C.length - 1) :=
+  endpoints_of_nested PseudoArcConstruction.hasNestedSubcontinua
+    (fun _ h ↦ exists_stageChain_hasMesh h) hpq hε
 
 /-! ### 6. Cantor back-and-forth and homogeneity of the pseudo-arc -/
 
@@ -3720,8 +3739,8 @@ private theorem exists_chainSystem_map {X : Type*} [MetricSpace X] [CompactSpace
   exact ⟨f, hcont, fun m x ↦ hf x m, huniq⟩
 
 /-- A symmetric refining system of matching taut covering chains induces an autohomeomorphism
-carrying the exclusive endpoints of `C` to those of `D`. -/
-private theorem homeomorph_of_chain_system {X : Type*} [MetricSpace X] [CompactSpace X]
+matching every pair that belongs to corresponding links at all stages. -/
+private theorem matching_homeomorph {X : Type*} [MetricSpace X] [CompactSpace X]
     (C D : ℕ → TautCoverChain X)
     (hlen : ∀ m, (C m).length = (D m).length)
     (hCmesh : ∀ m, (C m).HasMesh (1 / (m + 1 : ℝ)))
@@ -3731,13 +3750,9 @@ private theorem homeomorph_of_chain_system {X : Type*} [MetricSpace X] [CompactS
       closure ((C (m + 1)).link j) ⊆ (C m).link (r m j))
     (hDref : ∀ m (j : Fin (C (m + 1)).length),
       closure ((D (m + 1)).link (finCongr (hlen (m + 1)) j)) ⊆
-        (D m).link (finCongr (hlen m) (r m j)))
-    {p q p' q' : X}
-    (hp : ∀ m (s : Fin (C m).length), p ∈ (C m).link s → s.val = 0)
-    (hq : ∀ m (s : Fin (C m).length), q ∈ (C m).link s → s.val = (C m).length - 1)
-    (hp' : ∀ m (s : Fin (D m).length), p' ∈ (D m).link s → s.val = 0)
-    (hq' : ∀ m (s : Fin (D m).length), q' ∈ (D m).link s → s.val = (D m).length - 1) :
-    ∃ h : X ≃ₜ X, h p = p' ∧ h q = q' := by
+        (D m).link (finCongr (hlen m) (r m j))) :
+    ∃ h : X ≃ₜ X, ∀ x y, (∀ m, ∃ i, x ∈ (C m).link i ∧
+        y ∈ (D m).link (finCongr (hlen m) i)) → h x = y := by
   obtain ⟨f, hf_cont, hf_mem, hf_uniq⟩ :=
     exists_chainSystem_map C D hlen hDmesh r hCref hDref
   let r' : ∀ m, Fin (D (m + 1)).length → Fin (D m).length :=
@@ -3774,23 +3789,43 @@ private theorem homeomorph_of_chain_system {X : Type*} [MetricSpace X] [CompactS
       right_inv := hfg
       continuous_toFun := hf_cont
       continuous_invFun := hg_cont }
-  refine ⟨h, ?_, ?_⟩
-  · symm
-    apply hf_uniq p p'
-    intro m
+  refine ⟨h, fun x y hxy ↦ (hf_uniq x y fun m ↦ ?_).symm⟩
+  obtain ⟨i, hxi, hyi⟩ := hxy m
+  exact mem_iUnion₂.mpr ⟨i, hxi, subset_closure hyi⟩
+
+/-- A symmetric refining system of matching taut covering chains induces an autohomeomorphism
+carrying the exclusive endpoints of `C` to those of `D`. -/
+private theorem homeomorph_of_chain_system {X : Type*} [MetricSpace X] [CompactSpace X]
+    (C D : ℕ → TautCoverChain X)
+    (hlen : ∀ m, (C m).length = (D m).length)
+    (hCmesh : ∀ m, (C m).HasMesh (1 / (m + 1 : ℝ)))
+    (hDmesh : ∀ m, (D m).HasMesh (1 / (m + 1 : ℝ)))
+    (r : ∀ m, Fin (C (m + 1)).length → Fin (C m).length)
+    (hCref : ∀ m (j : Fin (C (m + 1)).length),
+      closure ((C (m + 1)).link j) ⊆ (C m).link (r m j))
+    (hDref : ∀ m (j : Fin (C (m + 1)).length),
+      closure ((D (m + 1)).link (finCongr (hlen (m + 1)) j)) ⊆
+        (D m).link (finCongr (hlen m) (r m j)))
+    {p q p' q' : X}
+    (hp : ∀ m (s : Fin (C m).length), p ∈ (C m).link s → s.val = 0)
+    (hq : ∀ m (s : Fin (C m).length), q ∈ (C m).link s → s.val = (C m).length - 1)
+    (hp' : ∀ m (s : Fin (D m).length), p' ∈ (D m).link s → s.val = 0)
+    (hq' : ∀ m (s : Fin (D m).length), q' ∈ (D m).link s → s.val = (D m).length - 1) :
+    ∃ h : X ≃ₜ X, h p = p' ∧ h q = q' := by
+  obtain ⟨h, hmatch⟩ := matching_homeomorph C D hlen hCmesh hDmesh r hCref hDref
+  refine ⟨h, hmatch p p' ?_, hmatch q q' ?_⟩
+  · intro m
     obtain ⟨s, hs⟩ := (C m).exists_mem p
     obtain ⟨t, ht⟩ := (D m).exists_mem p'
     have hst : finCongr (hlen m) s = t := Fin.ext (by
       change s.val = t.val; rw [hp m s hs, hp' m t ht])
-    exact mem_iUnion₂.mpr ⟨s, hs, hst ▸ subset_closure ht⟩
-  · symm
-    apply hf_uniq q q'
-    intro m
+    exact ⟨s, hs, hst ▸ ht⟩
+  · intro m
     obtain ⟨s, hs⟩ := (C m).exists_mem q
     obtain ⟨t, ht⟩ := (D m).exists_mem q'
     have hst : finCongr (hlen m) s = t := Fin.ext (by
       change s.val = t.val; rw [hq m s hs, hq' m t ht, hlen m])
-    exact mem_iUnion₂.mpr ⟨s, hs, hst ▸ subset_closure ht⟩
+    exact ⟨s, hs, hst ▸ ht⟩
 
 /-- Data carried at stage `m` of the back-and-forth construction between `(p, q)` and `(p', q')`. -/
 private structure BackAndForthStage (p q p' q' : PseudoArcConstruction.Space) (m : ℕ) where

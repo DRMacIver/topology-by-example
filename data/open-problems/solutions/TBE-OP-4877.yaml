@@ -1,7 +1,7 @@
 problem_id: TBE-OP-4877
 resolution: proved
 date: '2026-12-03'
-contributor: deklanw
+contributor: Deklan Webster
 github: deklanw
 model: Claude Fable 5.2 / Gemini 4 Neon / GPT-6.2 Astra
 lean_declaration: TopologyByExample.FranklinRajagopalanPower.instNormalSpace

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5571
+resolution: literature_resolution
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ErdosHomogeneity.op5571
+notes: >-
+  A homeomorphism records each reciprocal level as a row of a square-summable Boolean matrix.
+  Flipping precisely the entries where two matrices differ interchanges them.
+  Compare Dijkstra, van Mill and Steprāns, Complete Erdős space is unstable (2004),
+  Proposition 4.3, for a Boolean group model.
