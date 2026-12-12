@@ -13,8 +13,8 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 1902
-    assert sum(n < 200 for n, _ in costs.values()) >= 1634
+    assert len(costs) >= 1953
+    assert sum(n < 200 for n, _ in costs.values()) >= 1651
     assert all(0 <= m <= n <= 1000 for n, m in costs.values())
     assert costs[2776642688] == (6, 4)
     assert costs[2776641664] == (10, 4)
@@ -54,7 +54,15 @@ def test_concrete_catalogue():
             x = (plan.circles | plan.spheres)[w]
             assert x in seen
             args = f"{str(w in plan.circles).lower()} {str(bool(w & 128)).lower()}"
-            assert term == f"SphereProduct.certified {args} row{x} {gen.CHECK}"
+            if w & 128 and x & 1088 == 1088:
+                op = f"SphereProduct.layeredCertified {str(w in plan.circles).lower()}"
+                assert term == f"{op} row{x} {gen.CHECK}"
+                if w in costs:
+                    n, m = costs[x]
+                    f = 4 if w in plan.circles else 6
+                    assert costs[w] == (2 * f * n - 2 * m, f * n)
+            else:
+                assert term == f"SphereProduct.certified {args} row{x} {gen.CHECK}"
             kinds["product"] += 1
         elif w in gen.FIXED_WEDGES or w in gen.MARKED_WEDGES:
             x, y = (gen.FIXED_WEDGES | gen.MARKED_WEDGES)[w]

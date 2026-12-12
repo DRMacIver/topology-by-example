@@ -78,7 +78,7 @@ structure Frame (A : Type) [PartialOrder A] where
 variable {Y : Type} [PartialOrder Y] [TopologicalSpace Y] [Topology.IsUpperSet Y] [Finite Y]
 variable {A : Type} [PartialOrder A] [TopologicalSpace A] [Topology.IsUpperSet A] [Finite A]
 
-private theorem constraints (F : Frame A) (hn : ¬ NormalSpace Y) :
+theorem constraints (F : Frame A) (hn : ¬ NormalSpace Y) :
     ¬ NormalSpace (A × Y) ∧ ¬ ExtremallyDisconnected (A × Y) ∧
       ¬ DimAtMostOneSpace (A × Y) := by
   rw [normalSpace_iff_unique_minimum_below] at hn
@@ -125,16 +125,16 @@ private theorem constraints (F : Frame A) (hn : ¬ NormalSpace Y) :
 @[expose] def symmetrise (p : Model) (turn : Equiv.Perm p.carrier) (abelian : Bool) : Model :=
   if abelian then Rigidify.semi p turn else p.twins
 
-theorem symmetry_agrees (p : Model) [Nonempty p.carrier]
+theorem rawSymmetry (p : Model) [Nonempty p.carrier]
     (n8 : ¬ NormalSpace p.carrier) (n11 : ¬ ExtremallyDisconnected p.carrier)
     (n12 : ¬ DimAtMostOneSpace p.carrier) {v : HomotopyValues} (hh : v.Agrees p.carrier)
     {eu : Bool} (he : EulerCharacteristicZeroSpace p.carrier ↔ eu = true)
     {conn hs : Bool} (hc : PreconnectedSpace p.carrier ↔ conn = true)
     (hx : AdmitsHSpaceStructure p.carrier ↔ hs = true)
     (turn : Equiv.Perm p.carrier) (turn_order : PreservesOrder turn)
-    (turn_free : ∀ x, turn x ≠ x) (turn_twice : ∀ x, turn (turn x) = x) (abelian : Bool) :
-    ∀ i, (coordinate i).holds (symmetrise p turn abelian).carrier ↔
-      symmetryRow conn hs v eu abelian true i = true := by
+    (turn_free : ∀ x, turn x ≠ x) :
+    ∃ ab semi, ∀ i, (coordinate i).holds p.carrier ↔
+      symmetryRow conn hs v eu ab semi i = true := by
   let P := p.carrier
   classical
   have := t0Space_of_isUpperSet (α := P)
@@ -169,6 +169,19 @@ theorem symmetry_agrees (p : Model) [Nonempty p.carrier]
       hx, hh.simplyConnected, hh.aspherical,
       hh.abelianFundamentalGroup, hh.finiteFundamentalGroup, hh.torsionFreeFundamentalGroup,
       hh.acyclic, hh.rationallyAcyclic, hh.torsionFreeHomology, hh.trivialFirstHomology, he]
+  exact ⟨ab, semi, hp⟩
+
+theorem symmetry_agrees (p : Model) [Nonempty p.carrier]
+    (n8 : ¬ NormalSpace p.carrier) (n11 : ¬ ExtremallyDisconnected p.carrier)
+    (n12 : ¬ DimAtMostOneSpace p.carrier) {v : HomotopyValues} (hh : v.Agrees p.carrier)
+    {eu : Bool} (he : EulerCharacteristicZeroSpace p.carrier ↔ eu = true)
+    {conn hs : Bool} (hc : PreconnectedSpace p.carrier ↔ conn = true)
+    (hx : AdmitsHSpaceStructure p.carrier ↔ hs = true)
+    (turn : Equiv.Perm p.carrier) (turn_order : PreservesOrder turn)
+    (turn_free : ∀ x, turn x ≠ x) (turn_twice : ∀ x, turn (turn x) = x) (abelian : Bool) :
+    ∀ i, (coordinate i).holds (symmetrise p turn abelian).carrier ↔
+      symmetryRow conn hs v eu abelian true i = true := by
+  obtain ⟨ab, semi, hp⟩ := rawSymmetry p n8 n11 n12 hh he hc hx turn turn_order turn_free
   have eq : FastCap.decoratedRow (symmetryRow conn hs v eu ab semi) false abelian true false =
       symmetryRow conn hs v eu abelian true := by
     funext i

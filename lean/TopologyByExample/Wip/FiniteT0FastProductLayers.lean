@@ -1,0 +1,305 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Wip.FiniteT0FastSphereRows
+import TopologyByExample.Crosswalk.AssertDecl
+
+/-!
+# Recovering a rigid semiregular factor in a product
+
+In the circle and sphere orders the two bottom points have identical strict
+upper sets. In a product with a semiregular order, any pair of distinct points
+with identical strict upper sets lies over maximal points of the second factor.
+This detects when two maximal points have the same second coordinate. Inclusion
+of the sets of maximal points above a given point then recovers the second
+coordinate up to automorphism. Rigidity fixes that coordinate, so automorphisms
+can only exchange the two points at each level of the first factor.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+public section
+
+open Set
+namespace TopologyByExample.FinitePoset.SphereProduct
+open FiniteT0 Rigidify Decoration Pi1Cert.Examples
+
+variable {A Y Z : Type} [PartialOrder A] [PartialOrder Y] [PartialOrder Z]
+
+private def Paired (z : Z) : Prop :=
+  ∃ t : Z, t ≠ z ∧ ∀ u, z < u ↔ t < u
+
+private theorem strict {e : Equiv.Perm Z} (h : PreservesOrder e) (x y : Z) :
+    e x < e y ↔ x < y := by
+  rw [lt_iff_le_not_ge, lt_iff_le_not_ge, h, h]
+
+private theorem Paired.map {e : Equiv.Perm Z} {z : Z} (p : Paired z) (h : PreservesOrder e) :
+    Paired (e z) := by
+  obtain ⟨t, ne, ht⟩ := p
+  refine ⟨e t, e.injective.ne ne, fun u ↦ ?_⟩
+  obtain ⟨v, rfl⟩ := e.surjective u
+  rw [strict h, strict h, ht]
+
+private def Related (p q : Z) : Prop :=
+  ∀ m, q ≤ m → IsMax m → ∃ n, p ≤ n ∧ ∃ t, Paired t ∧ t ≤ m ∧ t ≤ n
+
+private theorem Related.map {e : Equiv.Perm Z} {p q : Z} (r : Related p q)
+    (h : PreservesOrder e) : Related (e p) (e q) := by
+  intro m qm hm
+  obtain ⟨v, rfl⟩ := e.surjective m
+  obtain ⟨n, pn, t, ht, tv, tn⟩ :=
+    r v ((h q v).mp qm) ((isMax_apply_iff_of_preservesOrder h _).mp hm)
+  exact ⟨e n, (h _ _).mpr pn, e t, ht.map h, (h _ _).mpr tv, (h _ _).mpr tn⟩
+
+variable [TopologicalSpace Y] [Topology.IsUpperSet Y]
+
+private theorem pairedMax (hs : SemiregularSpace Y) {p : A × Y} (hp : Paired p) :
+    IsMax p.2 := by
+  obtain ⟨t, ne, ht⟩ := hp
+  intro y hy
+  by_contra hn
+  have up : p < (p.1, y) := lt_of_le_not_ge ⟨le_rfl, hy⟩ fun h ↦ hn h.2
+  have above := ((ht _).mp up).le
+  have le : t.2 ≤ p.2 := by
+    apply semiregularSpace_iff_common_upper_bounds.mp hs
+    intro v hv
+    by_cases h : v ≤ p.2
+    · exact ⟨y, above.2, h.trans hy⟩
+    have hlt : p < (p.1, v) := lt_of_le_not_ge ⟨le_rfl, hv⟩ fun e ↦ h e.2
+    exact ⟨v, ((ht _).mp hlt).le.2, le_rfl⟩
+  have lt : t < p := lt_of_le_of_ne ⟨above.1, le⟩ ne
+  exact (lt_irrefl p) ((ht p).mpr lt)
+
+private structure Layers (F : Frame A) : Prop where
+  above : ∀ a : A, IsMax a → F.a ≤ a
+  same : ∀ a : A, F.a < a ↔ F.b < a
+  orbit : ∀ a b : A, (IsMin b ↔ IsMin a) → (IsMax b ↔ IsMax a) → b = a ∨ b = F.swap a
+  beat : ∀ a : A, IsMax a → ¬ IsDownBeatPoint a
+
+variable {F : Frame A}
+
+omit [TopologicalSpace Y] [Topology.IsUpperSet Y] in
+private theorem pairedBottom (l : Layers F) {y : Y} (hy : IsMax y) : Paired (F.a, y) := by
+  refine ⟨(F.b, y), fun e ↦ F.ab (congrArg Prod.fst e.symm), ?_⟩
+  rintro ⟨a, b⟩
+  by_cases h : y ≤ b
+  · have e := hy.eq_of_le h
+    subst b
+    simpa only [Prod.mk_lt_mk, lt_self_iff_false, le_refl, and_true, and_false, or_false]
+      using l.same a
+  · exact iff_of_false (fun e ↦ h e.le.2) (fun e ↦ h e.le.2)
+
+private theorem related_iff [Finite A] [Finite Y] (l : Layers F) (hs : SemiregularSpace Y)
+    (p q : A × Y) : Related p q ↔ p.2 ≤ q.2 := by
+  constructor
+  · intro h
+    apply semiregularSpace_iff_common_upper_bounds.mp hs
+    intro z hz
+    obtain ⟨m, b, hm⟩ := Finite.exists_le_maximal (p := fun _ : A × Y ↦ True)
+      (a := (q.1, z)) trivial
+    have hmax : IsMax m := fun _ he ↦ hm.2 trivial he
+    obtain ⟨n, pn, t, ht, tm, tn⟩ := h m (le_trans (show q ≤ (q.1, z) from ⟨le_rfl, hz⟩) b) hmax
+    exact ⟨n.2, pn.2, b.2.trans (((pairedMax hs ht) tm.2).trans tn.2)⟩
+  · intro le m qm hm
+    obtain ⟨a, pa, ha⟩ := Finite.exists_le_maximal (p := fun _ : A ↦ True) (a := p.1) trivial
+    obtain ⟨m1, m2⟩ := Prod.isMax_iff.mp hm
+    exact ⟨(a, m.2), ⟨pa, le.trans qm.2⟩, (F.a, m.2), pairedBottom l m2,
+      ⟨l.above _ m1, le_rfl⟩, ⟨l.above _ (fun _ h ↦ ha.2 trivial h), le_rfl⟩⟩
+
+variable [Finite A] [Finite Y]
+
+private theorem second (l : Layers F) (hs : SemiregularSpace Y) (hr : OrderRigid Y)
+    (e : Equiv.Perm (A × Y)) (he : PreservesOrder e) (p : A × Y) : (e p).2 = p.2 := by
+  have mono {f : Equiv.Perm (A × Y)} (h : PreservesOrder f) {u v : A × Y}
+      (le : u.2 ≤ v.2) : (f u).2 ≤ (f v).2 :=
+    (related_iff l hs _ _).mp (((related_iff l hs u v).mpr le).map h)
+  have eq {f : Equiv.Perm (A × Y)} (h : PreservesOrder f) (u : A × Y) :
+      (f (F.a, u.2)).2 = (f u).2 :=
+    le_antisymm (mono h le_rfl) (mono h le_rfl)
+  let k : Equiv.Perm Y := {
+    toFun y := (e (F.a, y)).2
+    invFun y := (e.symm (F.a, y)).2
+    left_inv y := by dsimp only; rw [eq he.symm, e.symm_apply_apply]
+    right_inv y := by dsimp only; rw [eq he, e.apply_symm_apply] }
+  have hk : PreservesOrder k := by
+    intro u v
+    change (e (F.a, u)).2 ≤ (e (F.a, v)).2 ↔ u ≤ v
+    refine ⟨fun h ↦ ?_, fun h ↦ mono he h⟩
+    simpa only [e.symm_apply_apply] using mono he.symm h
+  exact (eq he p).symm.trans (hr k hk _)
+
+private def marking (l : Layers F) (hs : SemiregularSpace Y) (hr : OrderRigid Y) :
+    Marking (A × Y) false [] where
+  e := Equiv.prodCongr (⟨F.swap, F.swap, F.twice, F.twice⟩ : Equiv.Perm A) (Equiv.refl _)
+  order u v := and_congr (F.order u.1 v.1) Iff.rfl
+  twice _ := Prod.ext (F.twice _) rfl
+  fixed p := iff_of_false (fun h ↦ F.free _ (congrArg Prod.fst h)) Bool.false_ne_true
+  keeps := by simp
+  orbit e he _ p := by
+    have snd := second l hs hr e he
+    have inv := second l hs hr _ he.symm
+    have back (a : A) : ((e (a, p.2)).1, p.2) = e (a, p.2) := Prod.ext rfl (snd (a, p.2)).symm
+    have forth (a : A) : ((e.symm (a, p.2)).1, p.2) = e.symm (a, p.2) :=
+      Prod.ext rfl (inv (a, p.2)).symm
+    let f : Equiv.Perm A := {
+      toFun a := (e (a, p.2)).1
+      invFun a := (e.symm (a, p.2)).1
+      left_inv a := by dsimp only; rw [back, e.symm_apply_apply]
+      right_inv a := by dsimp only; rw [forth, e.apply_symm_apply] }
+    have hf : PreservesOrder f := by
+      intro a b
+      refine ⟨fun h ↦ ?_, fun h ↦ ((he (a, p.2) (b, p.2)).mpr ⟨h, le_rfl⟩).1⟩
+      have cmp : e (a, p.2) ≤ e (b, p.2) := by
+        rw [← back a, ← back b]
+        exact ⟨h, le_rfl⟩
+      exact ((he _ _).mp cmp).1
+    have low : IsMin (f p.1) ↔ IsMin p.1 :=
+      isMax_apply_iff_of_preservesOrder (P := Aᵒᵈ) (σ := f)
+        (fun a b ↦ hf b a) p.1
+    have orbit := l.orbit p.1 (f p.1) low (isMax_apply_iff_of_preservesOrder hf _)
+    exact orbit.imp (fun h ↦ Prod.ext h (snd p)) (fun h ↦ Prod.ext h (snd p))
+
+omit [TopologicalSpace Y] [Topology.IsUpperSet Y] [Finite A] [Finite Y] in
+private theorem noBeat (l : Layers F) (p : A × Y) (hp : IsMax p) : ¬ IsDownBeatPoint p := by
+  obtain ⟨ha, _⟩ := Prod.isMax_iff.mp hp
+  rintro ⟨z, hz, greatest⟩
+  have below (a : A) (h : a < p.1) : (a, p.2) ≤ z :=
+    greatest _ (lt_of_le_not_ge ⟨h.le, le_rfl⟩ fun e ↦ h.not_ge e.1)
+  have lt : F.a < p.1 :=
+    lt_of_le_of_ne (l.above _ ha) (fun h ↦ by
+      have eq := ha.eq_of_le (le_trans (le_of_eq h.symm) F.ad)
+      exact F.cd ((ha.eq_of_le (le_trans (le_of_eq h.symm) F.ac)).symm.trans eq))
+  exact l.beat _ ha ⟨z.1, lt_of_le_not_ge hz.le.1
+    (fun h ↦ hz.not_ge ⟨h, (below _ lt).2⟩), fun a h ↦ (below a h).1⟩
+
+private theorem sphereLayers : Layers sphereFrame := by
+  constructor
+  all_goals try unfold IsMax
+  all_goals try unfold IsMin
+  all_goals try unfold IsDownBeatPoint
+  all_goals decide +kernel
+
+private theorem circleLayers : Layers circleFrame := by
+  constructor
+  all_goals try unfold IsMax
+  all_goals try unfold IsMin
+  all_goals try unfold IsDownBeatPoint
+  all_goals decide +kernel
+
+/-- One extra point above each nonmaximum. -/
+@[expose] def spread (p : Model) : Model :=
+  p.decorate {x | ¬ IsMax x} (fun x ↦ @instDecidableNot _ (p.maxDec x))
+
+private theorem spread_agrees (a y : Model) [PathConnectedSpace a.carrier]
+    [PathConnectedSpace y.carrier] (F : Frame a.carrier) (l : Layers F)
+    (hs : SemiregularSpace y.carrier) (hr : OrderRigid y.carrier)
+    (nn : ¬ NormalSpace y.carrier) {v : HomotopyValues} (hh : v.Agrees (a.carrier × y.carrier))
+    {eu : Bool} (he : EulerCharacteristicZeroSpace (a.carrier × y.carrier) ↔ eu = true) :
+    ∀ i, (coordinate i).holds (spread (product a y)).carrier ↔
+      profile v eu true true i = true := by
+  let P := a.carrier × y.carrier
+  let turn : Equiv.Perm P := turnFirst a y F
+  have ho : PreservesOrder turn := fun x y ↦ and_congr (F.order x.1 y.1) Iff.rfl
+  have free (x : P) : turn x ≠ x := fun h ↦ F.free x.1 (congrArg Prod.fst h)
+  obtain ⟨n8, n11, n12⟩ := constraints F nn
+  have pc : PathConnectedSpace (product a y).carrier := inferInstanceAs (PathConnectedSpace P)
+  have nx : ¬ AdmitsHSpaceStructure P := by
+    intro hp
+    have := FiniteT0.contractibleSpace_of_admitsHSpaceStructure hp
+    obtain ⟨x, hx⟩ := fixedPointProperty_iff.mp UpperBound.fixedPointProperty_of_contractibleSpace
+      turn (fun a b ↦ (ho a b).mpr)
+    exact free x hx
+  obtain ⟨ab, reg, hp⟩ := rawSymmetry (product a y) n8 n11 n12 hh he
+    (iff_of_true inferInstance rfl) (iff_of_false nx Bool.false_ne_true) turn ho free
+  let m := (marking l hs hr).semi (noBeat l)
+  let S : Set P := {p | ¬ IsMax p}
+  have nf : ¬ OrderAutomorphismFixedPointProperty (Decoration P S) := by
+    intro h
+    obtain ⟨x, hx⟩ := h _ m.order
+    exact Bool.false_ne_true ((m.fixed x).mp hx)
+  have nr : ¬ OrderRigid (Decoration P S) := by
+    intro h
+    obtain ⟨x⟩ := (inferInstance : Nonempty P)
+    exact nf (fun e he ↦ ⟨of x, h e he (of x)⟩)
+  have eq : FastCap.decoratedRow (profile v eu ab reg) false true true false =
+      profile v eu true true := by
+    funext i
+    fin_cases i <;> rfl
+  rw [← eq]
+  exact FastCap.decorated (S := S) hp rfl rfl (iff_of_false nr Bool.false_ne_true)
+    (iff_of_true m.commutes rfl)
+    (iff_of_true (Decoration.semiregularSpace fun _ ↦ Iff.rfl) rfl)
+    (iff_of_false nf Bool.false_ne_true)
+
+/-- A rigid semiregular second factor needs no orbit labels. -/
+@[expose] def layered (circle : Bool) (y : Model) : Model :=
+  if circle then spread (product (.ofCode circle4Code) y)
+  else spread (product (.ofCode sphereCode) y)
+
+private theorem layerTransfer {p : Model} {t u : Slices.Row 32}
+    (ht : ∀ i, (coordinate i).holds p.carrier ↔ t i = true) (h : t = u) :
+    ∀ i, (coordinate i).holds p.carrier ↔ u i = true := h ▸ ht
+
+theorem layer_agrees (circle : Bool) {w v : ℕ} (p : Model)
+    (h : p.Realises w) (rig : w.testBit 6 = true) (semi : w.testBit 10 = true)
+    (hc : w.testBit 8 = false ∧ w.testBit 13 = true ∧ (circle = true ∨ w.testBit 23 = false) ∧
+      word circle true w = v) :
+    (layered circle p).Realises v := by
+  let Y := p.carrier
+  let r := wordRow32 w
+  have nn : ¬ NormalSpace Y := fun hp ↦ Bool.false_ne_true (hc.1.symm.trans ((h 8).mp hp))
+  have : Nonempty Y := by
+    by_contra! hem
+    exact nn inferInstance
+  have : PreconnectedSpace Y := (h 13).mpr hc.2.1
+  have : PathPreconnectedSpace Y := FiniteT0.pathPreconnectedSpace_iff_preconnectedSpace.mpr this
+  have : PathConnectedSpace Y := PathPreconnectedSpace.pathConnectedSpace
+  have hv : (⟨r 22, r 23, r 24, r 25, r 26, r 27, r 28, r 29, r 30⟩ :
+      HomotopyValues).Agrees Y := ⟨h 22, h 23, h 24, h 25, h 26, h 27, h 28, h 29, h 30⟩
+  have hs : SemiregularSpace Y := (h 10).mpr semi
+  have hr : OrderRigid Y := rigidSpace_iff.mp ((h 6).mpr rig)
+  rw [← hc.2.2.2]
+  cases circle with
+  | true =>
+    have : PathConnectedSpace (Model.ofCode circle4Code).carrier := circle4_pathConnectedSpace
+    have he : EulerCharacteristicZeroSpace (circle4Code.Space × Y) ↔ true = true :=
+      iff_of_true ((eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero _).mpr
+        CircleProduct.euler) rfl
+    have hr := spread_agrees (.ofCode circle4Code) p circleFrame circleLayers hs hr nn
+      (CircleProduct.values hv) he
+    apply layerTransfer (p := layered true p) hr
+    funext i
+    unfold word wordRow32
+    simp only [ite_true, Nat.testBit_or, Nat.testBit_and]
+    fin_cases i <;> rfl
+  | false =>
+    have : PathConnectedSpace (Model.ofCode sphereCode).carrier := sphere_pathConnectedSpace
+    have ha : r 23 = false := hc.2.2.1.resolve_left Bool.false_ne_true
+    have he : EulerCharacteristicZeroSpace (sphereCode.Space × Y) ↔ r 31 = true := by
+      apply Iff.trans _ (show EulerCharacteristicZeroSpace Y ↔ _ from h 31)
+      rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero,
+        eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, euler]
+      omega
+    have hr := spread_agrees (.ofCode sphereCode) p sphereFrame sphereLayers hs hr nn
+      (values hv ha) he
+    apply layerTransfer (p := layered false p) hr
+    funext i
+    unfold word wordRow32
+    simp only [Bool.false_eq_true, ite_false, Nat.testBit_or, Nat.testBit_and]
+    fin_cases i <;> first | rfl | exact ha
+
+/-- A semiregular product with commuting automorphisms and a free involution. -/
+@[expose] def layeredCertified (circle : Bool) {w v : ℕ} (h : Certified w)
+    (hc : w.testBit 6 = true ∧ w.testBit 10 = true ∧ w.testBit 8 = false ∧
+      w.testBit 13 = true ∧ (circle = true ∨ w.testBit 23 = false) ∧ word circle true w = v) :
+    Certified v :=
+  ⟨layered circle h.model, layer_agrees circle h.model h.correct hc.1 hc.2.1 hc.2.2⟩
+
+assert_standard_axioms layeredCertified
+
+end TopologyByExample.FinitePoset.SphereProduct

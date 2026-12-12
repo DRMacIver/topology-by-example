@@ -114,6 +114,9 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
             offer(pair, n + 2, m + 1, result.fans, (x, 2))
             offer(compact.twin(pair), n + 3, m + 2, result.fans, (x, 3))
         offer(compact.twin(x), 3 * n, 2 * n, result.twins, x)
+        if x & 1088 == 1088:
+            offer(compact.circle(x, True), 8 * n - 2 * m, 4 * n, result.circles, x)
+            offer(compact.sphere(x, True), 12 * n - 2 * m, 6 * n, result.spheres, x)
         offer(compact.circle(x, False), 12 * n, 8 * n, result.circles, x)
         offer(compact.sphere(x, False), 18 * n, 12 * n, result.spheres, x)
     return result, costs
@@ -194,6 +197,10 @@ def recipes(p: compact.Plan) -> dict[int, str]:
         for circle, edges in [(True, p.circles), (False, p.spheres)]:
             for w, x in sorted(edges.items()):
                 if x in entries and w not in entries:
+                    if w & 128 and x & 1088 == 1088:
+                        op = f"SphereProduct.layeredCertified {str(circle).lower()}"
+                        entries[w] = f"{op} row{x} {compact.CHECK}"
+                        continue
                     args = f"{str(circle).lower()} {str(bool(w & 128)).lower()}"
                     entries[w] = f"SphereProduct.certified {args} row{x} {compact.CHECK}"
         if len(entries) == before:
@@ -248,6 +255,7 @@ def generate(p: compact.Plan, count: int = 12) -> str:
         f"public import TopologyByExample.Wip.FiniteT0CompactPart{i}" for i in range(count)
     ])
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFan")
+    imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastProductLayers")
     lines = ["""/-
 Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.

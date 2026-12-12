@@ -43,6 +43,7 @@ public import TopologyByExample.Wip.FiniteT0FastKlein
 public import TopologyByExample.Wip.FiniteT0FastMarkedWedge
 public import TopologyByExample.Wip.FiniteT0FastMarkedPair
 public import TopologyByExample.Wip.FiniteT0FastFan
+public import TopologyByExample.Wip.FiniteT0FastProductLayers
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -7675,7 +7676,7 @@ def row2147492864 : Certified 2147492864 :=
 
 /-- A finite model of profile 2147492992. -/
 def row2147492992 : Certified 2147492992 :=
-  SphereProduct.certified true true row1056896 (by decide +kernel)
+  SphereProduct.layeredCertified true row2148541632 (by decide +kernel)
 
 /-- A finite model of profile 2164270080. -/
 def row2164270080 : Certified 2164270080 :=
@@ -7683,7 +7684,7 @@ def row2164270080 : Certified 2164270080 :=
 
 /-- A finite model of profile 2164270208. -/
 def row2164270208 : Certified 2164270208 :=
-  SphereProduct.certified true true row320349376 (by decide +kernel)
+  SphereProduct.layeredCertified true row320349376 (by decide +kernel)
 
 /-- A finite model of profile 2214601728. -/
 def row2214601728 : Certified 2214601728 :=
@@ -7691,7 +7692,7 @@ def row2214601728 : Certified 2214601728 :=
 
 /-- A finite model of profile 2214601856. -/
 def row2214601856 : Certified 2214601856 :=
-  SphereProduct.certified true true row68170944 (by decide +kernel)
+  SphereProduct.layeredCertified true row68170944 (by decide +kernel)
 
 /-- A finite model of profile 2231378944. -/
 def row2231378944 : Certified 2231378944 :=
@@ -7699,7 +7700,7 @@ def row2231378944 : Certified 2231378944 :=
 
 /-- A finite model of profile 2231379072. -/
 def row2231379072 : Certified 2231379072 :=
-  SphereProduct.certified true true row1465398464 (by decide +kernel)
+  SphereProduct.layeredCertified true row1465398464 (by decide +kernel)
 
 /-- A finite model of profile 2684363776. -/
 def row2684363776 : Certified 2684363776 :=
@@ -7707,7 +7708,7 @@ def row2684363776 : Certified 2684363776 :=
 
 /-- A finite model of profile 2684363904. -/
 def row2684363904 : Certified 2684363904 :=
-  SphereProduct.certified true true row2048402624 (by decide +kernel)
+  SphereProduct.layeredCertified true row2048402624 (by decide +kernel)
 
 /-- A finite model of profile 2751472640. -/
 def row2751472640 : Certified 2751472640 :=
@@ -7715,7 +7716,7 @@ def row2751472640 : Certified 2751472640 :=
 
 /-- A finite model of profile 2751472768. -/
 def row2751472768 : Certified 2751472768 :=
-  SphereProduct.certified true true row2751476864 (by decide +kernel)
+  SphereProduct.layeredCertified true row2752521408 (by decide +kernel)
 
 /-- A finite model of profile 2759861248. -/
 def row2759861248 : Certified 2759861248 :=
@@ -7723,7 +7724,7 @@ def row2759861248 : Certified 2759861248 :=
 
 /-- A finite model of profile 2759861376. -/
 def row2759861376 : Certified 2759861376 :=
-  SphereProduct.certified true true row613430464 (by decide +kernel)
+  SphereProduct.layeredCertified true row613430464 (by decide +kernel)
 
 /-- A finite model of profile 2768249856. -/
 def row2768249856 : Certified 2768249856 :=
@@ -7731,7 +7732,7 @@ def row2768249856 : Certified 2768249856 :=
 
 /-- A finite model of profile 2768249984. -/
 def row2768249984 : Certified 2768249984 :=
-  SphereProduct.certified true true row1732260992 (by decide +kernel)
+  SphereProduct.layeredCertified true row1733309632 (by decide +kernel)
 
 /-- A finite model of profile 2776638464. -/
 def row2776638464 : Certified 2776638464 :=
@@ -7739,7 +7740,7 @@ def row2776638464 : Certified 2776638464 :=
 
 /-- A finite model of profile 2776638592. -/
 def row2776638592 : Certified 2776638592 :=
-  SphereProduct.certified true true row2146972864 (by decide +kernel)
+  SphereProduct.layeredCertified true row2146972864 (by decide +kernel)
 
 /-- A finite model of profile 9216. -/
 def row9216 : Certified 9216 :=
@@ -7747,7 +7748,7 @@ def row9216 : Certified 9216 :=
 
 /-- A finite model of profile 9344. -/
 def row9344 : Certified 9344 :=
-  SphereProduct.certified false true row1056896 (by decide +kernel)
+  SphereProduct.layeredCertified false row1582272 (by decide +kernel)
 
 /-- A finite model of profile 16786432. -/
 def row16786432 : Certified 16786432 :=
@@ -7755,7 +7756,7 @@ def row16786432 : Certified 16786432 :=
 
 /-- A finite model of profile 16786560. -/
 def row16786560 : Certified 16786560 :=
-  SphereProduct.certified false true row18359488 (by decide +kernel)
+  SphereProduct.layeredCertified false row17835200 (by decide +kernel)
 
 /-- A finite model of profile 33563648. -/
 def row33563648 : Certified 33563648 :=
@@ -7763,7 +7764,7 @@ def row33563648 : Certified 33563648 :=
 
 /-- A finite model of profile 33563776. -/
 def row33563776 : Certified 33563776 :=
-  SphereProduct.certified false true row303572160 (by decide +kernel)
+  SphereProduct.layeredCertified false row303572160 (by decide +kernel)
 
 /-- A finite model of profile 50340864. -/
 def row50340864 : Certified 50340864 :=
@@ -7771,7 +7772,7 @@ def row50340864 : Certified 50340864 :=
 
 /-- A finite model of profile 50340992. -/
 def row50340992 : Certified 50340992 :=
-  SphereProduct.certified false true row320349376 (by decide +kernel)
+  SphereProduct.layeredCertified false row320349376 (by decide +kernel)
 
 /-- A finite model of profile 67118080. -/
 def row67118080 : Certified 67118080 :=
@@ -7779,7 +7780,7 @@ def row67118080 : Certified 67118080 :=
 
 /-- A finite model of profile 67118208. -/
 def row67118208 : Certified 67118208 :=
-  SphereProduct.certified false true row68170944 (by decide +kernel)
+  SphereProduct.layeredCertified false row68170944 (by decide +kernel)
 
 /-- A finite model of profile 83895296. -/
 def row83895296 : Certified 83895296 :=
@@ -7787,7 +7788,7 @@ def row83895296 : Certified 83895296 :=
 
 /-- A finite model of profile 83895424. -/
 def row83895424 : Certified 83895424 :=
-  SphereProduct.certified false true row84948160 (by decide +kernel)
+  SphereProduct.layeredCertified false row84948160 (by decide +kernel)
 
 /-- A finite model of profile 536880128. -/
 def row536880128 : Certified 536880128 :=
@@ -7795,7 +7796,7 @@ def row536880128 : Certified 536880128 :=
 
 /-- A finite model of profile 536880256. -/
 def row536880256 : Certified 536880256 :=
-  SphereProduct.certified false true row537928896 (by decide +kernel)
+  SphereProduct.layeredCertified false row537928896 (by decide +kernel)
 
 /-- A finite model of profile 603988992. -/
 def row603988992 : Certified 603988992 :=
@@ -7803,7 +7804,7 @@ def row603988992 : Certified 603988992 :=
 
 /-- A finite model of profile 603989120. -/
 def row603989120 : Certified 603989120 :=
-  SphereProduct.certified false true row605037760 (by decide +kernel)
+  SphereProduct.layeredCertified false row605037760 (by decide +kernel)
 
 /-- A finite model of profile 620766208. -/
 def row620766208 : Certified 620766208 :=
@@ -7811,7 +7812,7 @@ def row620766208 : Certified 620766208 :=
 
 /-- A finite model of profile 620766336. -/
 def row620766336 : Certified 620766336 :=
-  SphereProduct.certified false true row621819072 (by decide +kernel)
+  SphereProduct.layeredCertified false row621819072 (by decide +kernel)
 
 /-- A finite model of profile 1107305472. -/
 def row1107305472 : Certified 1107305472 :=
@@ -7819,7 +7820,7 @@ def row1107305472 : Certified 1107305472 :=
 
 /-- A finite model of profile 1107305600. -/
 def row1107305600 : Certified 1107305600 :=
-  SphereProduct.certified false true row1377313984 (by decide +kernel)
+  SphereProduct.layeredCertified false row1377313984 (by decide +kernel)
 
 /-- A finite model of profile 1140859904. -/
 def row1140859904 : Certified 1140859904 :=
@@ -7827,7 +7828,7 @@ def row1140859904 : Certified 1140859904 :=
 
 /-- A finite model of profile 1140860032. -/
 def row1140860032 : Certified 1140860032 :=
-  SphereProduct.certified false true row1410868416 (by decide +kernel)
+  SphereProduct.layeredCertified false row1410868416 (by decide +kernel)
 
 /-- A finite model of profile 1195385856. -/
 def row1195385856 : Certified 1195385856 :=
@@ -7835,7 +7836,7 @@ def row1195385856 : Certified 1195385856 :=
 
 /-- A finite model of profile 1195385984. -/
 def row1195385984 : Certified 1195385984 :=
-  SphereProduct.certified false true row1465398464 (by decide +kernel)
+  SphereProduct.layeredCertified false row1465398464 (by decide +kernel)
 
 /-- A finite model of profile 1610621952. -/
 def row1610621952 : Certified 1610621952 :=
@@ -7843,7 +7844,7 @@ def row1610621952 : Certified 1610621952 :=
 
 /-- A finite model of profile 1610622080. -/
 def row1610622080 : Certified 1610622080 :=
-  SphereProduct.certified false true row2014848192 (by decide +kernel)
+  SphereProduct.layeredCertified false row2014848192 (by decide +kernel)
 
 /-- A finite model of profile 1644176384. -/
 def row1644176384 : Certified 1644176384 :=
@@ -7851,7 +7852,7 @@ def row1644176384 : Certified 1644176384 :=
 
 /-- A finite model of profile 1644176512. -/
 def row1644176512 : Certified 1644176512 :=
-  SphereProduct.certified false true row2048402624 (by decide +kernel)
+  SphereProduct.layeredCertified false row2048402624 (by decide +kernel)
 
 /-- A finite model of profile 1677730816. -/
 def row1677730816 : Certified 1677730816 :=
@@ -7859,7 +7860,7 @@ def row1677730816 : Certified 1677730816 :=
 
 /-- A finite model of profile 1677730944. -/
 def row1677730944 : Certified 1677730944 :=
-  SphereProduct.certified false true row1678779584 (by decide +kernel)
+  SphereProduct.layeredCertified false row1678779584 (by decide +kernel)
 
 /-- A finite model of profile 1732256768. -/
 def row1732256768 : Certified 1732256768 :=
@@ -7867,7 +7868,7 @@ def row1732256768 : Certified 1732256768 :=
 
 /-- A finite model of profile 1732256896. -/
 def row1732256896 : Certified 1732256896 :=
-  SphereProduct.certified false true row1732260992 (by decide +kernel)
+  SphereProduct.layeredCertified false row1733309632 (by decide +kernel)
 
 /-- A finite model of profile 2181047296. -/
 def row2181047296 : Certified 2181047296 :=
@@ -7883,7 +7884,7 @@ def row2197824512 : Certified 2197824512 :=
 
 /-- A finite model of profile 2197824640. -/
 def row2197824640 : Certified 2197824640 :=
-  SphereProduct.certified false true row2198873280 (by decide +kernel)
+  SphereProduct.layeredCertified false row2198873280 (by decide +kernel)
 
 /-- A finite model of profile 3221234688. -/
 def row3221234688 : Certified 3221234688 :=
@@ -7899,7 +7900,7 @@ def row3254789120 : Certified 3254789120 :=
 
 /-- A finite model of profile 3254789248. -/
 def row3254789248 : Certified 3254789248 :=
-  SphereProduct.certified false true row3255836800 (by decide +kernel)
+  SphereProduct.layeredCertified false row3256362176 (by decide +kernel)
 
 /-- A finite model of profile 3288343552. -/
 def row3288343552 : Certified 3288343552 :=
@@ -7907,7 +7908,7 @@ def row3288343552 : Certified 3288343552 :=
 
 /-- A finite model of profile 3288343680. -/
 def row3288343680 : Certified 3288343680 :=
-  SphereProduct.certified false true row3289392320 (by decide +kernel)
+  SphereProduct.layeredCertified false row3289392320 (by decide +kernel)
 
 /-- A finite model of profile 3342869504. -/
 def row3342869504 : Certified 3342869504 :=
@@ -7915,7 +7916,7 @@ def row3342869504 : Certified 3342869504 :=
 
 /-- A finite model of profile 3342869632. -/
 def row3342869632 : Certified 3342869632 :=
-  SphereProduct.certified false true row3344441536 (by decide +kernel)
+  SphereProduct.layeredCertified false row3343922368 (by decide +kernel)
 
 /-- A finite model of profile 3758105600. -/
 def row3758105600 : Certified 3758105600 :=
@@ -7923,7 +7924,7 @@ def row3758105600 : Certified 3758105600 :=
 
 /-- A finite model of profile 3758105728. -/
 def row3758105728 : Certified 3758105728 :=
-  SphereProduct.certified false true row3759154368 (by decide +kernel)
+  SphereProduct.layeredCertified false row3759154368 (by decide +kernel)
 
 /-- A finite model of profile 3791660032. -/
 def row3791660032 : Certified 3791660032 :=
@@ -7931,7 +7932,7 @@ def row3791660032 : Certified 3791660032 :=
 
 /-- A finite model of profile 3791660160. -/
 def row3791660160 : Certified 3791660160 :=
-  SphereProduct.certified false true row3792708800 (by decide +kernel)
+  SphereProduct.layeredCertified false row3792708800 (by decide +kernel)
 
 /-- A finite model of profile 3825214464. -/
 def row3825214464 : Certified 3825214464 :=
@@ -7939,7 +7940,7 @@ def row3825214464 : Certified 3825214464 :=
 
 /-- A finite model of profile 3825214592. -/
 def row3825214592 : Certified 3825214592 :=
-  SphereProduct.certified false true row3826263232 (by decide +kernel)
+  SphereProduct.layeredCertified false row3826263232 (by decide +kernel)
 
 /-- A finite model of profile 3879740416. -/
 def row3879740416 : Certified 3879740416 :=
@@ -7947,7 +7948,7 @@ def row3879740416 : Certified 3879740416 :=
 
 /-- A finite model of profile 3879740544. -/
 def row3879740544 : Certified 3879740544 :=
-  SphereProduct.certified false true row3879744640 (by decide +kernel)
+  SphereProduct.layeredCertified false row3880793280 (by decide +kernel)
 
 /-- A finite model of profile 1074799808. -/
 def row1074799808 : Certified 1074799808 :=
@@ -9649,7 +9650,7 @@ def row1073751040 : Certified 1073751040 :=
 
 /-- A finite model of profile 1073751168. -/
 def row1073751168 : Certified 1073751168 :=
-  SphereProduct.certified false true row1343759552 (by decide +kernel)
+  SphereProduct.layeredCertified false row1343759552 (by decide +kernel)
 
 /-- A finite model of profile 1076888576. -/
 def row1076888576 : Certified 1076888576 :=

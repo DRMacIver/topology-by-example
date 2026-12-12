@@ -77,6 +77,17 @@ preserve the original space and fix it pointwise. The new points may be
 permuted freely. This gives the groups $S_2$ and $S_3$, respectively.
 See [the proof](../lean/TopologyByExample/Wip/FiniteT0FastFan.lean).
 
+For products with the four-point circle or six-point sphere, the order
+recovers the rigid semiregular second factor. Two maximal points have the
+same second coordinate precisely when they share a lower bound with a
+distinct partner having the same strict upper set. Semiregularity then
+recovers each second coordinate from the maxima above it. Rigidity fixes
+these coordinates, leaving only swaps within two-point levels, which
+commute. Adding a leaf above each nonmaximal point makes the product
+semiregular while preserving the free involution. For a first factor of
+size $f$ and a second with $n$ points and $m$ maxima, this gives
+$2fn-2m$ points. See [the product proof](../lean/TopologyByExample/Wip/FiniteT0FastProductLayers.lean).
+
 The command compares predicted sizes with the lengths of the actual Lean
 enumerations. It also samples some structural witnesses outside the planner.
 The 1,000-point limit is still a work in progress. The command reports how
