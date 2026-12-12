@@ -1194,6 +1194,7 @@ public import TopologyByExample.Theorems.PathLoopErasure
 public import TopologyByExample.Theorems.PathParameter
 public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PathlessConeTransfers
+public import TopologyByExample.Theorems.PathlessHomology
 public import TopologyByExample.Theorems.PerfectCardinality
 public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectMetacompact
