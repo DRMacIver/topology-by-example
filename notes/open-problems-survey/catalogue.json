@@ -7782,8 +7782,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 34 (Lewis), Question 10, p. 305",
-      "axioms_or_forcing_note": "ZFC (planar case solved by Hoehn-Oversteegen 2016; general non-planar case open)",
-      "status_notes": "Open in ZFC as of 2026. Every known homogeneous indecomposable metric continuum is circle-like (pseudo-arc, solenoid, or solenoid of pseudo-arcs).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. A homogeneous indecomposable metric curve can fail to be circle-like.",
       "rank": 172,
       "id": "TBE-OP-0172"
     },
@@ -12488,8 +12488,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 20, Question 22 (?460), p. 309",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Second of the three pillars (with Questions 15 and 23) of Rogers's classification program for homogeneous curves.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. A homogeneous indecomposable metric curve with an essential circle map can fail to be a solenoid and admit no such decomposition.",
       "rank": 339,
       "id": "TBE-OP-0339"
     },
@@ -23195,8 +23195,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 91, p. 175; Rogers, p. 207 & p. 208",
-      "axioms_or_forcing_note": "ZFC (Hagopian proved the atriodic case; Rogers's Terminal Decomposition Theorem gives a quotient)",
-      "status_notes": "Open in ZFC as of 2026. Second of Rogers's three central classification questions for homogeneous curves.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. There is a cyclic homogeneous indecomposable metric curve which is neither a solenoid nor the total space of such a decomposition.",
       "rank": 721,
       "id": "TBE-OP-0721"
     },
@@ -37263,8 +37263,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems F21, p. 28",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems F21, p. 28; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. There exists a non-tree-like indecomposable homogeneous curve which is not a solenoid and has no continuous decomposition into tree-like continua with solenoid quotient.",
       "rank": 1225,
       "id": "TBE-OP-1225"
     },
