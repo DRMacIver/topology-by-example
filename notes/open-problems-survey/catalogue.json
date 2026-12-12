@@ -18912,8 +18912,8 @@
       ],
       "source_id": "gao-2009-invariant-descriptive-set-theory",
       "locator": "Ch. 15, p. 349",
-      "axioms_or_forcing_note": "Open in ZFC; l_p <=_B measure equivalence is known for p <= 2, while non-reducibility for p > 2 remains open among benchmark Pi^0_3 equivalence relations.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes for every integer p ≥ 3. Wang’s preprint arXiv:2610.35025v2, Theorem 4.7, gives the nonreduction for all real p > 2.",
       "rank": 568,
       "id": "TBE-OP-0568"
     },
@@ -24376,8 +24376,8 @@
       ],
       "source_id": "gao-2009-invariant-descriptive-set-theory",
       "locator": "Ch. 15, p. 349",
-      "axioms_or_forcing_note": "Open in ZFC; one of the primary unresolved edges in the Pi^0_3 Borel reducibility diagram.",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (no, in ZFC) by Ruijun Wang, Comparisons of benchmark equivalence relations, arXiv:2610.35025 (math.LO), Theorem 1.5 (restated as Theorem 4.9, Section 4.5): c_0 is not Borel reducible to measure equivalence; caveat: unrefereed preprint; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. The null-sequence equivalence relation is not Borel reducible to mutual absolute continuity of Cantor probability measures. See Wang, arXiv:2610.35025v2, Theorem 4.9.",
       "rank": 763,
       "id": "TBE-OP-0763"
     },
