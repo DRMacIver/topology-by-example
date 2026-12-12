@@ -17993,8 +17993,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems C30, p. 17",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems C30, p. 17; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes. There is a noncompact Tychonoff pseudocompact space with a point-countable clopen base, hence with a point-countable open refinement of every open cover.",
       "rank": 535,
       "id": "TBE-OP-0535"
     },
