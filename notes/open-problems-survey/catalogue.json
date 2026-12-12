@@ -5168,8 +5168,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41, Problem 1, p. 389; also Ch. 66, Question 1.9, p. 713",
-      "axioms_or_forcing_note": "Known for locally compact groups (Pasynkov) and Lindelof Sigma-groups; open for cosmic (countable-network) topological groups.",
-      "status_notes": "Open in ZFC; flagship problem in the dimension theory of topological groups.",
+      "axioms_or_forcing_note": "ZFC. A countable network is required, with no assumption of local compactness.",
+      "status_notes": "Leibo (arXiv:2608.21257, Question 1) asks whether covering dimension and both inductive dimensions coincide for topological groups with a countable network.",
       "rank": 81,
       "id": "TBE-OP-0081"
     },
