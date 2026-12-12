@@ -8,10 +8,11 @@ module
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 
 /-!
-# Products with circle models
+# Homology of products with spaces covered by two contractible sets
 
 Adapt the Mayer–Vietoris proof of `singularHomologyCircleProdSuccEquiv` to
-an arbitrary two-set cover with the same homotopy data.
+an arbitrary two-set cover with contractible pieces. Keeping the projection
+in the statement lets us iterate the splitting for successive suspensions.
 
 This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
 working under the direction of David R. MacIver, who reviews it and is responsible for it.
@@ -25,14 +26,36 @@ noncomputable section
 
 namespace TopologyByExample
 
-/-- Product splitting for a circle model covered by two contractible open arcs. -/
-def circleModelProdSuccEquiv (R : Type) [CommRing R] {T : Type} [TopologicalSpace T]
-    {A B : Set T} (ha : IsOpen A) (hb : IsOpen B) (hab : A ∪ B = univ)
+/-- A splitting in which projection to the second space induces the first coordinate. -/
+def ProductSplit (R : Type) [CommRing R] (T Y : Type) [TopologicalSpace T] [TopologicalSpace Y]
+    (n : ℕ) (M : ModuleCat.{0} R) :=
+  { e : (SingularHomology R Y n × M) ≃ₗ[R] SingularHomology R (T × Y) n //
+    ∀ (a : SingularHomology R Y n) (b : M), singularHomologyMap R ContinuousMap.snd n
+      (e (a, b)) = a }
+
+/-- Splitting over two discrete points in sum and second coordinates. -/
+def boolSplit (R : Type) [CommRing R] (Y : Type) [TopologicalSpace Y] (n : ℕ) :
+    ProductSplit R Bool Y n (SingularHomology R Y n) := by
+  let M := SingularHomology R Y n
+  let e : (M × M) ≃ₗ[R] (M × M) :=
+    { toFun := fun p ↦ (p.1 - p.2, p.2)
+      invFun := fun p ↦ (p.1 + p.2, p.2)
+      map_add' := fun p q ↦ Prod.ext (by simp; abel) rfl
+      map_smul' := fun r p ↦ Prod.ext (by simp [smul_sub]) rfl
+      left_inv := fun p ↦ Prod.ext (sub_add_cancel _ _) rfl
+      right_inv := fun p ↦ Prod.ext (add_sub_cancel_right _ _) rfl }
+  refine ⟨e.trans (boolProdSingularHomologyEquiv R Y n), fun a b ↦ ?_⟩
+  exact (singularHomologyMap_snd_boolProd_equiv R Y n (a - b) b).trans (sub_add_cancel _ _)
+
+/-- Passing from the intersection to a union of two contractible open sets shifts
+the complementary summand by one degree, preserving the projection. -/
+def coverProdSplit (R : Type) [CommRing R] {T Z : Type} [TopologicalSpace T]
+    [TopologicalSpace Z] {A B : Set T} (ha : IsOpen A) (hb : IsOpen B) (hab : A ∪ B = univ)
     [ContractibleSpace A] [ContractibleSpace B]
-    (e : ContinuousMap.HomotopyEquiv (A ∩ B : Set T) Bool)
-    (Y : Type) [TopologicalSpace Y] (n : ℕ) :
-    SingularHomology R (T × Y) (n + 1) ≃ₗ[R]
-      SingularHomology R Y (n + 1) × SingularHomology R Y n := by
+    (e : ContinuousMap.HomotopyEquiv (A ∩ B : Set T) Z)
+    (Y : Type) [TopologicalSpace Y] {M : ℕ → ModuleCat.{0} R}
+    (split : ∀ n, ProductSplit R Z Y n (M n)) (n : ℕ) :
+    ProductSplit R T Y (n + 1) (M n) := by
   let X := T × Y
   let U : Set X := A ×ˢ Set.univ
   let V : Set X := B ×ˢ Set.univ
@@ -67,19 +90,18 @@ def circleModelProdSuccEquiv (R : Type) [CommRing R] {T : Type} [TopologicalSpac
           (continuous_snd.comp continuous_subtypeVal)
       continuous_invFun := Continuous.subtype_mk
         ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd) _ }
-  let hUVEq : ContinuousMap.HomotopyEquiv (U ∩ V : Set X) (Bool × Y) :=
+  let hUVEq : ContinuousMap.HomotopyEquiv (U ∩ V : Set X) (Z × Y) :=
     homeoUV.toHomotopyEquiv.trans
-      (homotopyEquivProdRight
-        e)
+      (homotopyEquivProdRight e)
   let eUV : ∀ m : ℕ,
-      (SingularHomology R Y m × SingularHomology R Y m) ≃ₗ[R]
+      (SingularHomology R Y m × M m) ≃ₗ[R]
         SingularHomology R (U ∩ V : Set X) m :=
-    fun m ↦ (boolProdSingularHomologyEquiv R Y m).trans
+    fun m ↦ (split m).val.trans
       (homotopyEquivSingularHomologyEquiv R hUVEq.symm m)
   have hpU_eq : hEqU.toFun = ContinuousMap.snd.comp (mvInclUToX U) := rfl
   have hpV_eq : hEqV.toFun = ContinuousMap.snd.comp (mvInclVToX V) := rfl
-  have hmvIn_fst : ∀ (m : ℕ) (a b : SingularHomology R Y m),
-      eU m (mayerVietorisIn R U V m (eUV m (a, b))).1 = a + b := by
+  have hmvIn_fst : ∀ (m : ℕ) (a : SingularHomology R Y m) (b : M m),
+      eU m (mayerVietorisIn R U V m (eUV m (a, b))).1 = a := by
     intro m a b
     have hcomp : (hEqU.toFun.comp (mvInclUVToU U V)).comp hUVEq.invFun = ContinuousMap.snd := by
       ext ⟨b', y⟩; rfl
@@ -87,13 +109,13 @@ def circleModelProdSuccEquiv (R : Type) [CommRing R] {T : Type} [TopologicalSpac
         singularHomologyMap R (mvInclUVToU U V) m ≫ singularHomologyMap R hEqU.toFun m =
         singularHomologyMap R ContinuousMap.snd m := by
       rw [← singularHomologyMap_comp, ← singularHomologyMap_comp, hcomp]
-    have hval := congrArg (fun f ↦ f (boolProdSingularHomologyEquiv R Y m (a, b))) hm
+    have hval := congrArg (fun f ↦ f ((split m).val (a, b))) hm
     change (singularHomologyMap R hUVEq.invFun m ≫ singularHomologyMap R (mvInclUVToU U V) m ≫
-      singularHomologyMap R hEqU.toFun m) (boolProdSingularHomologyEquiv R Y m (a, b)) = a + b
+      singularHomologyMap R hEqU.toFun m) ((split m).val (a, b)) = a
     rw [hval]
-    exact singularHomologyMap_snd_boolProd_equiv R Y m a b
-  have hmvIn_snd : ∀ (m : ℕ) (a b : SingularHomology R Y m),
-      eV m (mayerVietorisIn R U V m (eUV m (a, b))).2 = -(a + b) := by
+    exact (split m).property a b
+  have hmvIn_snd : ∀ (m : ℕ) (a : SingularHomology R Y m) (b : M m),
+      eV m (mayerVietorisIn R U V m (eUV m (a, b))).2 = -a := by
     intro m a b
     have hcomp : (hEqV.toFun.comp (mvInclUVToV U V)).comp hUVEq.invFun = ContinuousMap.snd := by
       ext ⟨b', y⟩; rfl
@@ -101,16 +123,16 @@ def circleModelProdSuccEquiv (R : Type) [CommRing R] {T : Type} [TopologicalSpac
         singularHomologyMap R (mvInclUVToV U V) m ≫ singularHomologyMap R hEqV.toFun m =
         singularHomologyMap R ContinuousMap.snd m := by
       rw [← singularHomologyMap_comp, ← singularHomologyMap_comp, hcomp]
-    have hval := congrArg (fun f ↦ f (boolProdSingularHomologyEquiv R Y m (a, b))) hm
+    have hval := congrArg (fun f ↦ f ((split m).val (a, b))) hm
     change eV m (-singularHomologyMap R (mvInclUVToV U V) m
-      (singularHomologyMap R hUVEq.invFun m (boolProdSingularHomologyEquiv R Y m (a, b)))) =
-      -(a + b)
+      (singularHomologyMap R hUVEq.invFun m ((split m).val (a, b)))) =
+      -a
     rw [map_neg]
     congr 1
     change (singularHomologyMap R hUVEq.invFun m ≫ singularHomologyMap R (mvInclUVToV U V) m ≫
-      singularHomologyMap R hEqV.toFun m) (boolProdSingularHomologyEquiv R Y m (a, b)) = a + b
+      singularHomologyMap R hEqV.toFun m) ((split m).val (a, b)) = a
     rw [hval]
-    exact singularHomologyMap_snd_boolProd_equiv R Y m a b
+    exact (split m).property a b
   have hsnd_out : ∀ (u : SingularHomology R (U : Set X) (n + 1))
       (v : SingularHomology R (V : Set X) (n + 1)),
       singularHomologyMap R ContinuousMap.snd (n + 1) (mayerVietorisOut R U V (n + 1) (u, v)) =
@@ -130,13 +152,16 @@ def circleModelProdSuccEquiv (R : Type) [CommRing R] {T : Type} [TopologicalSpac
     exact congrArg₂ (· + ·) hu hv
   let pMap : SingularHomology R X (n + 1) →ₗ[R] SingularHomology R Y (n + 1) :=
     (singularHomologyMap R ContinuousMap.snd (n + 1)).hom
-  let qMap : SingularHomology R X (n + 1) →ₗ[R] SingularHomology R Y n :=
-    ((LinearMap.fst R (SingularHomology R Y n) (SingularHomology R Y n)).comp
+  let qMap : SingularHomology R X (n + 1) →ₗ[R] M n :=
+    ((LinearMap.snd R (SingularHomology R Y n) (M n)).comp
       (eUV n).symm.toLinearMap).comp (mayerVietorisBoundary R hU hV hUV n)
   let Φ : SingularHomology R X (n + 1) →ₗ[R]
-      SingularHomology R Y (n + 1) × SingularHomology R Y n :=
+      SingularHomology R Y (n + 1) × M n :=
     pMap.prod qMap
-  refine LinearEquiv.ofBijective Φ ⟨?_, ?_⟩
+  suffices h : Function.Bijective Φ by
+    let E := LinearEquiv.ofBijective Φ h
+    exact ⟨E.symm, fun a b ↦ congrArg Prod.fst (E.apply_symm_apply (a, b))⟩
+  constructor
   · -- Injectivity of `Φ`.
     intro z₁ z₂ hz
     have h0 : Φ (z₁ - z₂) = 0 := by rw [map_sub, hz, sub_self]
@@ -148,17 +173,16 @@ def circleModelProdSuccEquiv (R : Type) [CommRing R] {T : Type} [TopologicalSpac
       rcases hab : (eUV n).symm (mayerVietorisBoundary R hU hV hUV n z) with ⟨a, b⟩
       have hδeq : mayerVietorisBoundary R hU hV hUV n z = eUV n (a, b) := by
         rw [← hab, LinearEquiv.apply_symm_apply]
-      have ha0 : a = 0 := by
-        have hq : qMap z = a := by simp [qMap, hab]
+      have hb0 : b = 0 := by
+        have hq : qMap z = b := by simp [qMap, hab]
         rw [← hq, hq0]
       have hin0 : mayerVietorisIn R U V n (eUV n (a, b)) = 0 := by
         rw [← hδeq]
         exact (mayerVietoris_exact_left R hU hV hUV n _).mpr ⟨z, rfl⟩
-      have hsum : a + b = 0 := by
+      have ha0 : a = 0 := by
         have hf := congrArg (fun p ↦ eU n p.1) hin0
         rw [hmvIn_fst n a b] at hf
         simpa using hf
-      have hb0 : b = 0 := by rw [ha0, zero_add] at hsum; exact hsum
       rw [hδeq, ha0, hb0]
       exact map_zero (eUV n)
     obtain ⟨⟨u, v⟩, huv⟩ := (mayerVietoris_exact_right R hU hV hUV n z).mp hδ0
@@ -169,23 +193,23 @@ def circleModelProdSuccEquiv (R : Type) [CommRing R] {T : Type} [TopologicalSpac
     have heq : mayerVietorisIn R U V (n + 1) (eUV (n + 1) (eU (n + 1) u, 0)) = (u, v) := by
       apply Prod.ext
       · apply (eU (n + 1)).injective
-        rw [hmvIn_fst (n + 1) (eU (n + 1) u) 0, add_zero]
+        rw [hmvIn_fst (n + 1) (eU (n + 1) u) 0]
       · apply (eV (n + 1)).injective
-        rw [hmvIn_snd (n + 1) (eU (n + 1) u) 0, add_zero]
+        rw [hmvIn_snd (n + 1) (eU (n + 1) u) 0]
         exact (eq_neg_of_add_eq_zero_right hsum).symm
     rw [← huv]
     exact (mayerVietoris_exact_mid R hU hV hUV (n + 1) (u, v)).mpr
       ⟨eUV (n + 1) (eU (n + 1) u, 0), heq⟩
   · -- Surjectivity of `Φ`.
     rintro ⟨y₁, y₀⟩
-    have hin0 : mayerVietorisIn R U V n (eUV n (y₀, -y₀)) = 0 := by
+    have hin0 : mayerVietorisIn R U V n (eUV n (0, y₀)) = 0 := by
       apply Prod.ext
       · apply (eU n).injective
-        rw [hmvIn_fst n y₀ (-y₀), add_neg_cancel, Prod.fst_zero, map_zero]
+        rw [hmvIn_fst n 0 y₀, Prod.fst_zero, map_zero]
       · apply (eV n).injective
-        rw [hmvIn_snd n y₀ (-y₀), add_neg_cancel, neg_zero, Prod.snd_zero, map_zero]
+        rw [hmvIn_snd n 0 y₀, neg_zero, Prod.snd_zero, map_zero]
     obtain ⟨z₀, hz₀⟩ :=
-      (mayerVietoris_exact_left R hU hV hUV n (eUV n (y₀, -y₀))).mp hin0
+      (mayerVietoris_exact_left R hU hV hUV n (eUV n (0, y₀))).mp hin0
     let z := z₀ + mayerVietorisOut R U V (n + 1) ((eU (n + 1)).symm (y₁ - pMap z₀), 0)
     refine ⟨z, Prod.ext ?_ ?_⟩
     · change pMap z = y₁
@@ -199,6 +223,16 @@ def circleModelProdSuccEquiv (R : Type) [CommRing R] {T : Type} [TopologicalSpac
           (mayerVietorisOut R U V (n + 1) ((eU (n + 1)).symm (y₁ - pMap z₀), 0)) = 0 :=
         (mayerVietoris_exact_right R hU hV hUV n _).mpr ⟨_, rfl⟩
       simp only [z, qMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, map_add, hδout,
-        map_zero, add_zero, hz₀, LinearEquiv.symm_apply_apply, LinearMap.fst_apply]
+        map_zero, add_zero, hz₀, LinearEquiv.symm_apply_apply, LinearMap.snd_apply]
+
+/-- Product splitting for a circle model covered by two contractible open arcs. -/
+def circleModelProdSuccEquiv (R : Type) [CommRing R] {T : Type} [TopologicalSpace T]
+    {A B : Set T} (ha : IsOpen A) (hb : IsOpen B) (hab : A ∪ B = univ)
+    [ContractibleSpace A] [ContractibleSpace B]
+    (e : ContinuousMap.HomotopyEquiv (A ∩ B : Set T) Bool)
+    (Y : Type) [TopologicalSpace Y] (n : ℕ) :
+    SingularHomology R (T × Y) (n + 1) ≃ₗ[R]
+      SingularHomology R Y (n + 1) × SingularHomology R Y n :=
+  (coverProdSplit R ha hb hab e Y (M := SingularHomology R Y) (boolSplit R Y) n).val.symm
 
 end TopologyByExample

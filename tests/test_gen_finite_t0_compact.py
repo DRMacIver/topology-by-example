@@ -43,9 +43,13 @@ def test_compact_plan():
     prior = legacy(base.keys() | gen.unions.candidates(gen.unions.metrics(base)).keys())
     assert len(prior - extended - spheres) == 72
     assert prior <= p.words()
-    assert len(p.words() - prior) == 8
-    assert {3834643648, 3833595008} <= p.words() - prior
-    assert all(w >> 22 & 511 == 402 for w in p.words() - prior)
+    marked = gen.closure(prior)
+    assert len(marked - prior) == 8
+    assert {3834643648, 3833595008} <= marked - prior
+    assert all(w >> 22 & 511 == 402 for w in marked - prior)
+    assert len(p.words() - marked) == 42
+    assert all(gen.sphere(x) == w for w, x in p.spheres.items())
+    assert all(w & (1 << 13) and not w & (3 << 19) for w in p.words() - marked)
     extra = wedges - prev
     assert len(extra) == 94
     assert all((w >> 22) & 511 in (272, 336, 400) for w in extra)
@@ -64,7 +68,7 @@ def test_compact_plan():
     # separate homology and automorphism check on at least 100 vertices.
     assert {2182096064, 3222283456} <= p.rigid.keys()
     assert all(not (x & 4096) for w, x in p.rigid.items() if w & 1024)
-    edges = p.caps | p.copies | p.twins | p.rigid
+    edges = p.caps | p.unary()
     for w in p.words():
         path = set()
         while w not in p.direct and w not in p.pairs:

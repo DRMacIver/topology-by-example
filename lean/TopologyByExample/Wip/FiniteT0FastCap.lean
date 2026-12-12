@@ -248,7 +248,7 @@ def collapse (S : Set X) : ComparableRetraction (Decoration X S) X where
     · exact of_le_top.mpr le_rfl)
 
 open UpperBound in
-private theorem negative {A : Type} [TopologicalSpace A] [Finite A] [T0Space A]
+theorem negative {A : Type} [TopologicalSpace A] [Finite A] [T0Space A]
     (hn : ¬ NormalSpace A) (he : ¬ ExtremallyDisconnected A) :
     ¬ DiscreteTopology A ∧ ¬ IndiscreteTopology A ∧ ¬ IsEmpty A ∧ Nat.card A ≠ 1 ∧
     ¬ AlmostDiscreteSpace A ∧ ¬ UniquelyHomogeneousSpace A ∧ ¬ CompletelyNormalSpace A ∧
