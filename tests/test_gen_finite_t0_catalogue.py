@@ -13,13 +13,16 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 2022
-    assert sum(n < 200 for n, _ in costs.values()) >= 1693
+    assert len(costs) >= 2040
+    assert sum(n < 200 for n, _ in costs.values()) >= 1702
     assert all(0 <= m <= n <= 1000 for n, m in costs.values())
     assert costs[2776642688] == (6, 4)
     assert costs[2776641664] == (10, 4)
     direct = catalogue.direct_wedges(plan)
-    assert direct.keys() == gen.MARKED_WEDGES.keys() | {270017728}
+    assert direct.keys() == gen.MARKED_WEDGES.keys() | {270017728, 2761434304}
+    assert costs[2761434304][0] == 208
+    assert costs[613950656] == (121, 63)
+    assert costs[76555456] == (179, 93)
     assert costs[270017728][0] == 166
     assert costs[1410868416][0] == 170
     assert costs[1343759552][0] == 214
@@ -80,8 +83,8 @@ def test_concrete_catalogue():
             else:
                 assert term == f"SphereProduct.certified {args} row{x} {gen.CHECK}"
             kinds["product"] += 1
-        elif w in gen.FIXED_WEDGES or w in gen.MARKED_WEDGES:
-            x, y = (gen.FIXED_WEDGES | gen.MARKED_WEDGES)[w]
+        elif w in gen.FIXED_WEDGES or w in catalogue.ACYCLIC_WEDGES:
+            x, y = (gen.FIXED_WEDGES | catalogue.ACYCLIC_WEDGES)[w]
             assert x in seen and y in seen
             if w in gen.FIXED_WEDGES:
                 op = "fixedDirect" if w in direct else "certified"
@@ -98,7 +101,8 @@ def test_concrete_catalogue():
                 if "torsionObstruction" in term:
                     assert y & ~x & (1 << 26)
                 else:
-                    assert "sizeObstruction" in term
+                    op = "modelSizeObstruction" if y in gen.FENCED_SEEDS else "sizeObstruction"
+                    assert op in term
                     assert costs[x][0] > costs[y][0]
             else:
                 assert term.startswith(f"FixedWedge.markedCertified {gen.row(plan.direct[x])} ")
@@ -139,8 +143,8 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=158, pair=307, double=421, twins=179, cap=699, rigid=26,
-                         fan=267, fence=7, product=134, wedge=30, structural=32)
+    assert kinds == dict(code=158, pair=307, double=421, twins=173, cap=699, rigid=25,
+                         fan=273, fence=7, product=134, wedge=31, structural=32)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
 

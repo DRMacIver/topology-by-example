@@ -14,6 +14,8 @@ import textwrap
 import gen_finite_t0_compact as compact
 
 LIMIT = 1000
+# A rigid acyclic Higman order joined to a fixed-point model of the circle.
+ACYCLIC_WEDGES = compact.MARKED_WEDGES | {2761434304: (2090345664, 2778211520)}
 OUTPUT = compact.doubles.DIRECTORY / "FiniteT0Catalogue.lean"
 
 
@@ -21,11 +23,12 @@ def direct_wedges(p: compact.Plan) -> dict[int, tuple[int, int, int]]:
     """Choose two largest principal ideals and certify connectivity off the left point."""
     roots = p.direct.keys() - compact.MARKED - compact.STRUCTURAL.keys() - compact.FIXED_WEDGES.keys()
     result = {}
-    for w, (x, y) in sorted((compact.MARKED_WEDGES | compact.FIXED_WEDGES).items()):
+    for w, (x, y) in sorted((ACYCLIC_WEDGES | compact.FIXED_WEDGES).items()):
         if w not in p.direct or (x & y & 1088) != 1088 or y & 256:
             continue
         a = compact.wedges.source_code(p.direct[x])
-        if not (y & ~x & (1 << 26)) and (y not in roots or len(a) <= p.direct[y].points):
+        if not (y & ~x & (1 << 26)) and (
+                y not in roots | compact.FENCED_SEEDS.keys() or len(a) <= p.direct[y].points):
             continue
         i = max(range(len(a)), key=lambda k: a[k].bit_count())
         start = 0 if i else 1
@@ -88,7 +91,7 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
     codes = compact.unions.codes(sources, projected=True)
     assert codes.keys() == roots
     result = compact.Plan(**{k: v.copy() for k, v in vars(p).items()})
-    costs = compact.FENCED_FIXED.copy()
+    costs = compact.FENCED_SEEDS.copy()
     for w, down in codes.items():
         below = 0
         for i, mask in enumerate(down):
@@ -109,7 +112,7 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
     allowed = p.words()
     wedges: dict[int, list[tuple[int, int]]] = {}
     for w in direct_wedges(p):
-        x, y = (compact.MARKED_WEDGES | compact.FIXED_WEDGES)[w]
+        x, y = (ACYCLIC_WEDGES | compact.FIXED_WEDGES)[w]
         wedges.setdefault(y, []).append((w, x))
     queue = sorted(costs)
     # Only pairs of original codes can use the order and Euler checks.
@@ -171,9 +174,9 @@ def recipes(p: compact.Plan) -> dict[int, str]:
             assert term.startswith("(pair_word ")
             entries[w] = term[1:-1].replace("pair_word ", "Certified.pair ", 1)
     for w, (module, term, _) in sorted(compact.STRUCTURAL.items()):
-        if w not in p.direct:
+        if w not in p.direct or w in ACYCLIC_WEDGES:
             continue
-        if module in {
+        if w in compact.FENCED_SEEDS or module in {
             "FastFixedAbelian", "FastFixedCircle", "FastDegreeRows", "FastPuncturedRows",
             "FastJoinRows",
         }:
@@ -220,7 +223,7 @@ def recipes(p: compact.Plan) -> dict[int, str]:
                     continue
                 entries[w] = (f"FixedWedge.certified {compact.row(p.direct[x])} "
                               f"{compact.row(p.direct[y])}\n    {compact.CHECK} {compact.CHECK}")
-        for w, (x, y) in sorted(compact.MARKED_WEDGES.items()):
+        for w, (x, y) in sorted(ACYCLIC_WEDGES.items()):
             if w in p.direct and w not in entries and x in roots and y in entries:
                 if w in direct:
                     i, start, steps = direct[w]
@@ -229,6 +232,8 @@ def recipes(p: compact.Plan) -> dict[int, str]:
                     right = f"(FixedWedge.choosePoint row{y} {check})"
                     if y & ~x & (1 << 26):
                         obstruction = f"(FixedWedge.torsionObstruction {left} _ {check})"
+                    elif y in compact.FENCED_SEEDS:
+                        obstruction = f"(FixedWedge.modelSizeObstruction {left}\n      row{y} {check})"
                     else:
                         obstruction = f"(FixedWedge.sizeObstruction {left}\n      {compact.row(p.direct[y])} {check})"
                     entries[w] = (

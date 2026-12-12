@@ -141,7 +141,7 @@ private theorem torsionFree_of_equiv {Y Z : Type} [TopologicalSpace Y] [Topologi
 open FinitePoset FinitePoset.Pi1Cert
 
 /-- Attach the homology calculation to the five homotopy group coordinates. -/
-private theorem agrees_of_groups [PathConnectedSpace X] [PathConnectedSpace B]
+theorem agrees_of_groups [PathConnectedSpace X] [PathConnectedSpace B]
     (h : IsOpenWedge A B p) (hA : AcyclicSpace A)
     {b : HomotopyValues} (hb : b.Agrees B) {sc asp ab fin tf : Bool}
     (hs : SimplyConnectedSpace X ↔ sc = true) (hp : AsphericalSpace X ↔ asp = true)

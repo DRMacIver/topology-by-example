@@ -15,7 +15,8 @@ import TopologyByExample.Crosswalk.AssertDecl
 An acyclic left summand of Euler characteristic one preserves the homology
 and Euler characteristic of the right summand. A simply connected right
 summand preserves the left fundamental group. If the left group has torsion
-and the right is infinite, the wedge group retains both features.
+and the right is infinite, the wedge group retains both features. For two
+aspherical summands the wedge remains aspherical, so its group is torsion-free.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -36,10 +37,11 @@ open FiniteT0 UpperBound PerfectWedge CWComplexes
 @[expose] def acyclicValues (u v : ℕ) : HomotopyValues :=
   { readValues v with
     simplyConnected := false
-    aspherical := false
+    aspherical := u.testBit 23 && v.testBit 23
     abelianFundamentalGroup := false
     finiteFundamentalGroup := u.testBit 25 && v.testBit 22
-    torsionFreeFundamentalGroup := u.testBit 26 && v.testBit 22 }
+    torsionFreeFundamentalGroup :=
+      (u.testBit 26 && v.testBit 22) || (u.testBit 23 && v.testBit 23) }
 
 /-- A condition on the left summand that can be checked once for many wedges. -/
 abbrev unitEuler {a : Code} {u : ℕ} (_ : a.RealisesWord32 u) : Prop :=
@@ -61,7 +63,8 @@ theorem joined_agrees {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u)
       v.testBit 13 = true ∧ v.testBit 20 = true ∧
       ((v.testBit 22 = true ∧ v.testBit 23 = false) ∨
         (v.testBit 22 = false ∧ v.testBit 25 = false ∧ u.testBit 23 = false ∧
-          u.testBit 26 = false)))
+          u.testBit 26 = false) ∨
+        (u.testBit 23 = true ∧ v.testBit 23 = true ∧ u.testBit 25 = false)))
     (hw : ∀ i : Fin 32, markedProfile (acyclicValues u v) (v.testBit 31)
       true true true (v.testBit 19) true i = wordRow32 w i)
     (x : a.Space) (y : hb.model.carrier) (hx : IsMax x) (hym : IsMax y)
@@ -98,13 +101,28 @@ theorem joined_agrees {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u)
       ⟨hy 22, hy 23, hy 24, hy 25, hy 26, hy 27, hy 28, hy 29, hy 30⟩
     have left : (readValues u).Agrees a.Space := ha.data.agrees
     have := g.symm.surjective.pathConnectedSpace g.symm.continuous
-    rcases cases with ⟨sc, asp⟩ | ⟨sc, inf, asp, tf⟩
+    rcases cases with ⟨sc, asp⟩ | ⟨sc, inf, asp, tf⟩ | ⟨ax, ay, inf⟩
     · have eq := h.agrees (left.of_homeomorph f) (right.of_homeomorph g) ac sc asp
-      simp only [acyclicValues, readValues, ns, na, sc, Bool.and_true] at eq ⊢
+      simp only [acyclicValues, readValues, ns, na, sc, asp, Bool.and_true, Bool.and_false,
+        Bool.or_false] at eq ⊢
       exact eq
     · have eq := h.agrees_torsion (left.of_homeomorph f) (right.of_homeomorph g) ac asp na tf inf
-      simp only [acyclicValues, sc, Bool.and_false]
+      simp only [acyclicValues, sc, asp, Bool.and_false, Bool.false_and, Bool.or_false]
       exact eq
+    · have l := left.of_homeomorph f
+      have r := right.of_homeomorph g
+      have : PathConnectedSpace (axes x y) := ht
+      have asp := h.asphericalSpace_iff_finite.mpr ⟨l.aspherical.mpr ax, r.aspherical.mpr ay⟩
+      have nab : ¬ AbelianFundamentalGroupSpace (axes x y) := fun t ↦
+        Bool.false_ne_true (na.symm.trans (l.abelianFundamentalGroup.mp (h.abelian_left t)))
+      have nf : ¬ FiniteFundamentalGroupSpace (axes x y) := fun t ↦
+        Bool.false_ne_true (inf.symm.trans (l.finiteFundamentalGroup.mp (h.finite_left t)))
+      simp only [acyclicValues, ax, ay, inf, Bool.false_and, Bool.and_true, Bool.or_true]
+      exact h.agrees_of_groups (l.acyclic.mpr ac) r
+        (iff_of_false (fun _ ↦ nab ⟨fun _ _ _ ↦ Subsingleton.elim _ _⟩) Bool.false_ne_true)
+        (iff_of_true asp rfl) (iff_of_false nab Bool.false_ne_true)
+        (iff_of_false nf Bool.false_ne_true)
+        (iff_of_true torsionFreeFundamentalGroupSpace_of_aspherical rfl)
   · change EulerCharacteristicZeroSpace (axes x y) ↔ _
     rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, euler h f g,
       Code.eulerNumber_space, eu, add_comm, add_sub_cancel_right,
@@ -119,7 +137,8 @@ theorem joined_agrees {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u)
       v.testBit 13 = true ∧ v.testBit 20 = true ∧
       ((v.testBit 22 = true ∧ v.testBit 23 = false) ∨
         (v.testBit 22 = false ∧ v.testBit 25 = false ∧ u.testBit 23 = false ∧
-          u.testBit 26 = false)))
+          u.testBit 26 = false) ∨
+        (u.testBit 23 = true ∧ v.testBit 23 = true ∧ u.testBit 25 = false)))
     (hw : ∀ i : Fin 32, markedProfile (acyclicValues u v) (v.testBit 31)
       true true true (v.testBit 19) true i = wordRow32 w i) :
     Certified w := by
@@ -139,7 +158,8 @@ theorem marked_wedge {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u)
       v.testBit 13 = true ∧ v.testBit 20 = true ∧
       ((v.testBit 22 = true ∧ v.testBit 23 = false) ∨
         (v.testBit 22 = false ∧ v.testBit 25 = false ∧ u.testBit 23 = false ∧
-          u.testBit 26 = false)))
+          u.testBit 26 = false) ∨
+        (u.testBit 23 = true ∧ v.testBit 23 = true ∧ u.testBit 25 = false)))
     (hw : ∀ i : Fin 32, markedProfile (acyclicValues u v) (v.testBit 31)
       true true true (v.testBit 19) true i = wordRow32 w i) :
     wordRow32 w ∈ realisedRows := by

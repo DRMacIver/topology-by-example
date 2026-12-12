@@ -337,6 +337,15 @@ theorem sizeObstruction {a b : Code} {u v : ℕ}
     exact big
   exact lt.not_ge (Nat.card_le_card_of_injective i h.injective)
 
+theorem modelSizeObstruction {a : Code} {u v : ℕ} (_ : a.RealisesWord32 u)
+    (b : Certified v) (small : b.model.size < a.n) :
+    NoRetraction a.Space b.model.carrier := by
+  intro i _ _ _ h
+  have lt : Nat.card b.model.carrier < Nat.card a.Space := by
+    rw [Code.natCard_space, Model.card]
+    exact small
+  exact lt.not_ge (Nat.card_le_card_of_injective i h.injective)
+
 theorem torsionObstruction {a : Code} {u v : ℕ} (ha : a.RealisesWord32 u)
     (b : Pointed v) (ht : u.testBit 26 = false ∧ v.testBit 26 = true) :
     NoRetraction a.Space b.space.model.carrier := by
@@ -363,7 +372,8 @@ def directWedge {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u) (b : Pointed 
       v.testBit 13 = true ∧ v.testBit 20 = true ∧
       ((v.testBit 22 = true ∧ v.testBit 23 = false) ∨
         (v.testBit 22 = false ∧ v.testBit 25 = false ∧ u.testBit 23 = false ∧
-          u.testBit 26 = false)))
+          u.testBit 26 = false) ∨
+        (u.testBit 23 = true ∧ v.testBit 23 = true ∧ u.testBit 25 = false)))
     (hw : ∀ i : Fin 32, markedProfile (acyclicValues u v) (v.testBit 31)
       true true true (v.testBit 19) true i = wordRow32 w i) :
     Certified w := by

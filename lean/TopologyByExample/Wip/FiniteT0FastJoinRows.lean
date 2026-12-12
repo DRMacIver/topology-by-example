@@ -9,6 +9,7 @@ public import TopologyByExample.Wip.FiniteT0FastJoin
 public import TopologyByExample.Wip.FiniteT0FastDegreeRows
 public import TopologyByExample.Wip.FiniteT0FastFixedCircle
 public import TopologyByExample.Wip.FiniteT0FastAttachmentRows
+import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionTorus
 import TopologyByExample.Slices.FiniteT0.DimensionRules
 import TopologyByExample.Slices.FiniteT0.VanKampenCover
 import TopologyByExample.Crosswalk.AssertDecl
@@ -20,7 +21,10 @@ The two critical edges give a fixed-point model of Euler characteristic zero.
 Wedging two copies gives characteristic minus one. In either case the
 degree-two attachment adds higher torsion, while the Klein bottle attachment
 adds first homology torsion. Both preserve the Euler number.
-One or two circles attached to the Higman model give free first homology.
+A circle attached to the Higman model gives free first homology. Two
+circles joined at a point give the negative Euler characteristic case.
+Their infinite fundamental group cannot be abelian, since that would force
+the Euler characteristic of this finite aspherical space to vanish.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -223,7 +227,8 @@ open Pi1Cert.Examples MapSearch.FPPModels HigmanAspherical
 private theorem addCircle (a : Model) (x : a.carrier) (hx : IsMax x)
     [PathConnectedSpace a.carrier] [AsphericalSpace a.carrier]
     [TorsionFreeHomologySpace a.carrier] {n : ℤ} (fp : FixedPointProperty a.carrier)
-    (na : ¬ AbelianFundamentalGroupSpace a.carrier) (nf : ¬ FiniteFundamentalGroupSpace a.carrier)
+    (na : n = 1 → ¬ AbelianFundamentalGroupSpace a.carrier)
+    (nf : ¬ FiniteFundamentalGroupSpace a.carrier)
     (eu : eulerNumber a.carrier = n) :
     PerfectWedge.Piece (withCircle a x).carrier true (n - 1) false ∧
       FixedPointProperty (withCircle a x).carrier := by
@@ -243,12 +248,20 @@ private theorem addCircle (a : Model) (x : a.carrier) (hx : IsMax x)
   have a := FixedCircle.agrees.of_homotopyEquiv i.toHomotopyEquiv
   have asp := hw.asphericalSpace_iff_finite.mpr ⟨a.aspherical.mpr rfl,
     (asphericalSpace_iff_of_homotopyEquiv j.toHomotopyEquiv).mpr inferInstance⟩
-  have ab : ¬ AbelianFundamentalGroupSpace (axes c x) := fun h ↦ na
-    ((abelianFundamentalGroupSpace_iff_of_homotopyEquiv j.toHomotopyEquiv).mp
-      (hw.symm.abelian_left h))
   have fin : ¬ FiniteFundamentalGroupSpace (axes c x) := fun h ↦ nf
     ((finiteFundamentalGroupSpace_iff_of_homotopyEquiv j.toHomotopyEquiv).mp
       (hw.symm.finite_left h))
+  have ab : ¬ AbelianFundamentalGroupSpace (axes c x) := by
+    intro h
+    obtain ⟨z, hz⟩ : ∃ z : axes c x, ¬ Finite (FundamentalGroup (axes c x) z) := by
+      by_contra! hfin
+      exact fin ⟨hfin⟩
+    have zero := FiniteT0.eulerCharacteristicZeroSpace_of_aspherical_abelian_infinite z
+      (not_finite_iff_infinite.mp hz)
+    have eq := (eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero _).mp zero
+    rw [PerfectWedge.euler hw i j, FixedCircle.number, eu] at eq
+    exact na (by omega) ((abelianFundamentalGroupSpace_iff_of_homotopyEquiv j.toHomotopyEquiv).mp
+      (hw.symm.abelian_left h))
   have tf := (PerfectWedge.torsion hw i j).mpr
     ⟨FixedCircle.agrees.torsionFreeHomology.mpr rfl, inferInstance⟩
   have h1 : ¬ TrivialFirstHomologySpace (axes c x) := by
@@ -285,23 +298,31 @@ theorem oneCircle : PerfectWedge.Piece first.carrier true 0 false ∧
     inferInstanceAs (TorsionFreeHomologySpace hopCode.Space)
   exact addCircle (n := 1) a _ (FixedWedge.firstMax a).property
     (fixedPointProperty_of_rationallyAcyclicSpace hopCode.Space)
-    (fun h ↦ Bool.false_ne_true (hop_pi1Values.abelianFundamentalGroup.mp h))
+    (fun _ h ↦ Bool.false_ne_true (hop_pi1Values.abelianFundamentalGroup.mp h))
     (fun h ↦ Bool.false_ne_true (hop_pi1Values.finiteFundamentalGroup.mp h)) (rational_euler hq)
 
-/-- Attach a second fixed-point circle at the first maximum. -/
+/-- Join the two eleven-point circles at point eight. -/
 @[expose] def second : Model :=
-  have : Nonempty first.carrier := oneCircle.1.connected.nonempty
-  withCircle first (FixedWedge.firstMax first).val
+  withCircle (.ofCode fppCircleElevenCode) ⟨8, by decide⟩
 
 theorem twoCircles : PerfectWedge.Piece second.carrier true (-1) false ∧
     FixedPointProperty second.carrier := by
-  obtain ⟨h, fp⟩ := oneCircle
-  have := h.connected
-  have := h.homotopy.aspherical.mpr rfl
-  have := h.homotopy.torsionFreeHomology.mpr rfl
-  exact addCircle first _ (FixedWedge.firstMax first).property fp
-    (fun t ↦ Bool.false_ne_true (h.homotopy.abelianFundamentalGroup.mp t))
-    (fun t ↦ Bool.false_ne_true (h.homotopy.finiteFundamentalGroup.mp t)) h.number
+  let a := Model.ofCode fppCircleElevenCode
+  have : PathConnectedSpace a.carrier := fppCircleEleven_pathConnectedSpace
+  have : AsphericalSpace a.carrier := FixedCircle.agrees.aspherical.mpr rfl
+  have : TorsionFreeHomologySpace a.carrier := FixedCircle.agrees.torsionFreeHomology.mpr rfl
+  exact addCircle (n := 0) a ⟨8, by decide⟩
+    (show IsMax (⟨8, by decide⟩ : FixedCircle.C) from by unfold IsMax; decide +kernel)
+    fppCircleEleven_fixedPointProperty (by intro h; omega)
+    (fun t ↦ Bool.false_ne_true (FixedCircle.agrees.finiteFundamentalGroup.mp t)) FixedCircle.number
+
+/-- A path through the two summands, passing through the common point. -/
+@[expose] def visits : Fence.Walk second.carrier 21 :=
+  Fence.modelWalk second
+  [0, 4, 2, 6, 1, 7, 3, 5, 9, 10, 8, 11, 15, 13, 17, 12, 18, 14, 16, 19, 20]
+  [0, 2, 2, 1, 1, 3, 3, 5, 7, 6, 11, 11, 13, 13, 12, 12, 14, 14, 16, 18, 20]
+  [0, 4, 2, 6, 1, 7, 3, 5, 10, 8, 9, 11, 15, 13, 17, 12, 18, 14, 16, 19, 20]
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 /-- One circle gives Euler characteristic zero. -/
 @[expose] def circleZeroModel : Certified 2761434304 :=
@@ -309,7 +330,19 @@ theorem twoCircles : PerfectWedge.Piece second.carrier true (-1) false ∧
 
 /-- Two circles give negative Euler characteristic. -/
 @[expose] def circleNegativeModel : Certified 613950656 :=
-  certify second twoCircles (by funext i; fin_cases i <;> rfl)
+  by
+    refine ⟨FixedWedge.fenced second visits, ?_⟩
+    unfold Model.Realises
+    obtain ⟨h, fp⟩ := twoCircles
+    have := h.connected
+    have e : EulerCharacteristicZeroSpace second.carrier ↔ false = true := by
+      rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, h.number]
+      decide
+    have proof := FixedWedge.fenced_agrees second h.wide (iff_of_true fp rfl)
+      h.homotopy rfl e visits
+    intro i
+    refine (proof i).trans ?_
+    fin_cases i <;> rfl
 
 theorem circleZero : wordRow32 2761434304 ∈ realisedRows := circleZeroModel.mem
 

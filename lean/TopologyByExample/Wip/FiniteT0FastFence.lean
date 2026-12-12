@@ -403,4 +403,25 @@ def certified {u v : ℕ} (h : c.RealisesWord32 u) (d : Data c n)
 
 assert_standard_axioms certified
 
+
+/-- Read an index in the enumeration of a nonempty model. -/
+def index (p : Model) (hp : 0 < p.size) (s : List ℕ) (i : ℕ) : Fin p.size :=
+  ⟨s[i]?.getD 0 % p.size, Nat.mod_lt _ hp⟩
+
+/-- Check a path against an arbitrary model using indices in its enumeration. -/
+def modelWalk (p : Model) (peaks valleys visits : List ℕ) (hp : 0 < p.size) (hn : 0 < n)
+    (adj : ∀ i : Fin n, p.point (index p hp valleys i) ≤ p.point (index p hp peaks i) ∧
+      (i.val + 1 < n → p.point (index p hp valleys i) ≤ p.point (index p hp peaks (i.val + 1))))
+    (all : ∀ j : Fin p.size, index p hp peaks (visits[j.val]?.getD 0 % n) = j) :
+    Walk p.carrier n where
+  peak i := p.point (index p hp peaks i)
+  valley i := p.point (index p hp valleys i)
+  steps i j h := by
+    rcases h with h | h
+    · rw [← h]; exact (adj i).1
+    · rw [← h]; exact (adj i).2 (h.symm ▸ j.isLt)
+  covers x := by
+    obtain ⟨j, rfl⟩ := p.bijective_point.surjective x
+    exact ⟨⟨_, Nat.mod_lt (visits[j.val]?.getD 0) hn⟩, congrArg p.point (all j)⟩
+
 end TopologyByExample.FinitePoset.Fence
