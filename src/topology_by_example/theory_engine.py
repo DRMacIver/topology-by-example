@@ -52,6 +52,33 @@ def untag(answer):
     return answer.removeprefix('~')
 
 
+def screen_profile(example, required):
+    """A partial description must establish every literal to refute a conjecture."""
+    conflicts = [signed(lit) for lit in required if opposite(lit) in example]
+    missing = [signed(lit) for lit in required if lit not in example and opposite(lit) not in example]
+    status = 'excluded' if conflicts else 'unknown' if missing else 'counterexample'
+    return dict(status=status, conflicts=conflicts, missing=missing)
+
+
+def shared_hypotheses(sat, targets, rows, mask, forbidden):
+    """Find additional conditions forced on every direct witness.
+
+    Only the actual carriers enter the intersection. Answers reached by
+    implication need not even describe the same sort of space.
+    """
+    common = {lit for lit, bits in targets.bits.items()
+              if bits & mask == mask and not lit[0].startswith('@')}
+    properties = sorted({p for p, _ in common})
+    extra = common - sat.closure(forbidden, properties)
+    choices = []
+    for lit in sorted(extra):
+        implied = extra & sat.closure((*forbidden, lit), properties)
+        explicit = sum(lit in rows[k] for k in targets.members(mask))
+        choices.append(dict(literal=signed(lit), explicit=explicit, inferred=mask.bit_count() - explicit,
+                            implies=sorted(map(signed, implied - {lit}))))
+    return sorted(choices, key=lambda h: (-len(h['implies']), -h['explicit'], h['literal']))
+
+
 @dataclass
 class Closure:
     answers: dict
@@ -218,6 +245,64 @@ class Engine:
             result.append(dict(gap, goals=goals, indirect=extra))
         return sorted(result, key=lambda item: (-len(item['goals']), item['source'], item['missing']))
 
+    def impact(self, goals, by_id, classes):
+        """Follow the correct sign of each exclusion, counting each class once."""
+        answers = set()
+        for key in goals:
+            yes = self.questions[key].counterexample
+            answers.add(answer_id(key, yes))
+            answers.update(by_id.get(key, {}).get('if_proved' if yes else 'if_disproved', {}))
+        distinct = {classes.get(untag(a), untag(a)) for a in answers}
+        return dict(answers=sorted(answers), distinct_questions=len(distinct))
+
+    def compare_conjectures(self, report, *, limit, restrict=(), screen=()):
+        """Explore restrictions without admitting a proposed example to closure.
+
+        Count the original direct routes that still work, then follow their
+        signed links again. A lost direct route need not lose an answer.
+        """
+        by_id = {h['id']: h for h in report['hubs']}
+        classes = {k: h['representative'] for k, h in by_id.items()}
+        leads = report['conjectures'][:limit]
+        baseline = self.close(preclosed=True)
+        with closing(IncrementalSAT(self.variables, baseline.clauses)) as sat:
+            if restrict and sat.model(restrict) is None:
+                raise ValueError('Inconsistent restrictions')
+            example = sat.closure(screen, self.properties) if screen else set()
+            keys = {k for lead in leads for k in lead['goals']}
+            targets = Support({k: sat.closure(self.questions[k].facts, self.properties) for k in keys})
+        bits = {k: 1 << i for i, k in enumerate(targets.keys)}
+        retained = targets.containing(restrict)
+        results = []
+        for lead in leads:
+            original = [(untag(s), not s.startswith('~')) for s in lead['forbid']]
+            goals = [k for k in lead['goals'] if bits[k] & retained]
+            impact = self.impact(goals, by_id, classes)
+            item = dict(forbid=lead['forbid'], original_classes=lead['distinct_questions'],
+                        retained_classes=impact['distinct_questions'], retained_goals=len(goals),
+                        lost_goals=sorted(set(lead['goals']) - set(goals)),
+                        lost_answers=sorted(set(lead['answers']) - set(impact['answers'])))
+            if example:
+                result = screen_profile(example, [*original, *restrict])
+                item['screen'] = result
+                if result['status'] == 'counterexample':
+                    # Group equally effective restrictions by the direct
+                    # routes they retain. Unknown facts cannot rule out a space.
+                    choices = defaultdict(list)
+                    mask = sum(bits[k] for k in goals)
+                    for lit in sorted(example):
+                        if not lit[0].startswith('@') and (hits := mask & targets.bits[opposite(lit)]):
+                            choices[hits].append(signed(opposite(lit)))
+                    options = [dict(add_one_of=lits, direct=hits.bit_count(),
+                                    distinct_questions=self.impact(targets.members(hits), by_id,
+                                                                   classes)['distinct_questions'])
+                               for hits, lits in choices.items()]
+                    item['restrictions'] = sorted(options, key=lambda v: (
+                        -v['distinct_questions'], -v['direct'], v['add_one_of']))
+            results.append(item)
+        return dict(hypothetical=True, restrict=list(map(signed, restrict)),
+                    screen=list(map(signed, screen)), comparisons=results)
+
     def conjectures(self, baseline, *, width=3, limit=12, hubs=(), classes=None):
         """Rank minimal absent conjunctions drawn from open catalogue rows.
 
@@ -247,15 +332,7 @@ class Engine:
                 groups[hits].append(c)
         by_id = {h['id']: h for h in hubs}
         classes = classes or {}
-        impact = {}
-        for mask in groups:
-            answers = set()
-            for key in targets.members(mask):
-                yes = self.questions[key].counterexample
-                answers.add(answer_id(key, yes))
-                answers.update(by_id.get(key, {}).get('if_proved' if yes else 'if_disproved', {}))
-            distinct = {classes.get(untag(a), untag(a)) for a in answers}
-            impact[mask] = dict(answers=sorted(answers), distinct_questions=len(distinct))
+        impact = {mask: self.impact(targets.members(mask), by_id, classes) for mask in groups}
         ranked = sorted(groups, key=lambda b: (-impact[b]['distinct_questions'], len(groups[b][0]), groups[b][0]))
         result = []
         for mask in ranked[:limit]:
@@ -266,6 +343,13 @@ class Engine:
                                    dict(drop=signed(lit), source=next(known.members(
                                        known.containing(first[:i] + first[i+1:]))))
                                    for i, lit in enumerate(first)]))
+        with closing(IncrementalSAT(self.variables, baseline.clauses)) as sat:
+            for mask, lead in zip(ranked, result):
+                shared = shared_hypotheses(sat, targets, rows, mask, groups[mask][0])
+                lead['shared_hypotheses'] = shared
+                if shared:
+                    lead['specialization'] = dict(forbid=[*lead['forbid'], shared[0]['literal']],
+                                                  applications_checked=False)
         return result
 
 

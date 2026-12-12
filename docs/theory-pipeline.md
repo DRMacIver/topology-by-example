@@ -130,6 +130,49 @@ both as a catalogue question and in a study. The counts are separate.
 obstructions to the corresponding signed catalogue answers. The obstruction
 remains a hypothesis throughout.
 
+### Which assumptions can we add?
+
+For each ranked conjecture, `shared_hypotheses` lists signed properties
+forced on **every direct application**, after removing consequences of
+the forbidden conjunction itself. The intersection uses the closure of
+each witness or counterexample description. A consequence reached by a
+problem link may involve a different space and does not enter the
+intersection. `explicit` counts appearances in the input profiles,
+including projected profiles. `inferred` counts the remaining applications.
+
+The first suggestion implies the most other shared properties together
+with the original conjunction. Ties favour explicit occurrences and then
+literal order. This is a heuristic for narrowing the statement. A strict
+update tries to prove all the same applications with that one extra
+assumption. Inspect `specialization.forbid`, `specialization.proofs` and
+`specialization.applications_checked`. The check certifies implications
+**from** the restricted conjecture. Its truth is still hypothetical.
+Other suggestions and model-only rankings are SAT estimates.
+
+To compare the first lead with a restriction of your choice, or test a
+possible witness before formalising it, run
+
+```sh
+uv run tools/theory_guide.py --rank conjectures --limit 1 --restrict t2
+uv run tools/theory_guide.py --rank conjectures --limit 1 --restrict t1 \
+  --screen '~countable-homeomorphism-group,torsion-homeomorphism-group,uniquely-homogeneous,abelian-homeomorphism-group,admits-topological-group-structure,connected,locally-connected,separable,metrizable'
+```
+
+Both flags accept comma-separated signed properties. `lost_goals` lists
+direct applications whose profiles no longer suffice. `lost_answers`
+accounts for the signed links still reachable, and the class counts
+collapse equivalent questions. This comparison holds the original routes
+fixed. For a full hypothetical closure use `--forbid`.
+
+`--screen` closes a single temporary profile in the selected context.
+A counterexample must imply every forbidden literal. An opposite literal
+excludes the example, and missing information leaves the test undecided.
+On a hit the guide ranks additional single conditions that provably
+conflict with the supplied profile, grouping choices with the same direct
+applications under `add_one_of`. Each choice may still admit other
+counterexamples. This test neither asserts that the example exists nor
+adds it to the stored theory.
+
 ### Partial statements and checked reductions
 
 The update reads compiled catalogue bodies and elaborates the property
