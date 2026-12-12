@@ -59,6 +59,12 @@ to the other profiles.
   discrete compact Hausdorff subspace is finite. A construction intended
   to work there must allow an infinite non-Hausdorff compact subspace.
 
+[SmallCountablyCompact](../lean/TopologyByExample/Theorems/SmallCountablyCompact.lean)
+gives a size obstruction without any separation assumption. A countably
+compact space of cardinality below the tower number is sequentially
+compact. Thus each infinite compact subspace of a proposed example must
+have at least $\mathfrak t$ points, even in the non-Hausdorff case.
+
 ## Literature leads
 
 [Balogh](https://doi.org/10.1090/S0002-9939-1989-0930252-6) gives the
@@ -74,8 +80,8 @@ with no claim about their status in the literature.
 
 ## Reproduction
 
-The canonical study input SHA-256 after integrating main at `5c8620c9`
-is `c5d733271ba592537b1408e035717a8406ecf2858530220286e6b3d7e6fcc30e`.
+The canonical study input SHA-256 after integrating main at `e7b10382`
+is `a9382ca3a42a4796cde1472486b7643a7544984361f2f3a2f107c709621d5739`.
 Rebuild with `uv run python monographs/build.py weak-separation --out work/weak-separation.pdf`.
 The generator checks the four profiles and the entire sum calculation
 against the current certificates.

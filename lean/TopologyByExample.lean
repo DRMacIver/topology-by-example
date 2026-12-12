@@ -111,6 +111,7 @@ public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.SmythPowerdomain.Scott
 public import TopologyByExample.Operators.SmythPowerdomain.Sober
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Operators.UniqueSequentialLimitsPower
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Operators.WedgeBlowUpCovering
@@ -1312,6 +1313,7 @@ public import TopologyByExample.Theorems.SinglePointBoundaries
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SlitCompletionContinuity
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SmallCountablyCompact
 public import TopologyByExample.Theorems.SmallFiberEmbeddings
 public import TopologyByExample.Theorems.SorgenfreyBoxes
 public import TopologyByExample.Theorems.SorgenfreyMixedInterior

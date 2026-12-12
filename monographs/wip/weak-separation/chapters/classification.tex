@@ -154,3 +154,33 @@ topology to lower tightness can destroy compactness. For instance,
 apply the countable tightness modification to $\beta\N$. The new
 topology is strictly finer. Were it compact, the identity to the old
 Hausdorff topology would be a homeomorphism.
+
+\begin{proposition}
+Every countably compact space of cardinality less than $\mathfrak t$
+is sequentially compact.
+\end{proposition}
+\begin{proof}
+Suppose a sequence has no convergent subsequence. Well order the
+points of the space. At each point choose an infinite set of indices
+almost contained in each earlier choice, with infinitely many indices
+removed from each of those choices. Require the new terms to miss
+some neighbourhood of the current point.
+
+Indeed the earlier sets have an infinite pseudointersection by the
+definition of $\mathfrak t$. At the first step take all the indices.
+Along this pseudointersection the sequence does not converge to the
+current point, so infinitely many terms miss some neighbourhood of it.
+Take the indices of these terms and discard every other one. This
+ensures strict decrease modulo finite sets.
+
+Finally take an infinite pseudointersection of the whole family.
+The resulting subsequence visits some neighbourhood of each point
+only finitely often. This contradicts countable compactness.
+\end{proof}
+
+Consequently every infinite compact subspace of any of the four
+examples sought above has at least $\mathfrak t$ points. Otherwise
+it would be both sequentially compact and sequentially discrete,
+hence finite. In particular, when $\mathfrak t=\mathfrak c$ even
+a non-Hausdorff compact subspace of this kind must have at least
+continuum many points.

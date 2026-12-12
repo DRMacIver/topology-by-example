@@ -14,7 +14,7 @@ cardinal functions, an open-problems desk, and two formalised foundational textb
 | --- | --- |
 | Canonical spaces | **673** rows (634 individual spaces + 12 parameterised families covering 39 rows) |
 | Canonical properties | **148** (68 main, 80 supporting) |
-| Canonical theorems | **2,187** (all Lean-verified) |
+| Canonical theorems | **2,188** (all Lean-verified) |
 | Operators / axioms / consistency regimes | **13** operators / **21** set-theoretic axioms / **16** certified joint-consistency regimes |
 | Monographs | **10** (2 numbered volumes, 1 companion work, 7 WIP monographs) |
 | Pinned source differences | **86** (Steen & Seebach 2e and π-Base) |
