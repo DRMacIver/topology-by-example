@@ -24515,8 +24515,8 @@
       ],
       "source_id": "zapletal-2008-forcing-idealized",
       "locator": "Question 7.3.5, p. 311; Sec. 4.3, p. 153",
-      "axioms_or_forcing_note": "Pure ZFC potential-theory / combinatorics problem motivated by ccc/properness of polar-ideal forcings.",
-      "status_notes": "Surviving open problem. Lean statement corrected on 2026-12-09 against Zapletal (2008, §4.3 & Question 7.3.5, p. 311): replaced the degenerate discrete-sum supremum with the Borel-measure outer Newtonian capacity in ENNReal (newtonianOuterCapacity).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "There is a sequence of compact sets uniformly below a capacity threshold for which the union of every two distinct terms exceeds that threshold by a fixed amount. The statement uses the supremum metric. The companion theorem euclidean_not_ramsey proves the conclusion with the Euclidean metric on the classical unit ball.",
       "rank": 768,
       "id": "TBE-OP-0768"
     },
