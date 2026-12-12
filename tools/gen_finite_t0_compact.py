@@ -5,7 +5,7 @@ With --seeds, also extract the transitive dependencies of the selected declarati
 from the old build's Lean reference index. Build the old certificates once before
 extraction. The index only selects source lines. Lean checks every retained proof.
 
-From lean/ after building the original certificates and FiniteT0FastTwins:
+From lean/ after building the original certificates and the Fast modules:
 
     python ../tools/gen_finite_t0_compact.py ../work/Compact.lean --seeds
     lake env lean -R ../work ../work/Compact.lean
@@ -93,9 +93,11 @@ def compose(direct: dict[int, doubles.Source], data: dict[int, tuple[int, int]])
 
 def sources() -> dict[int, doubles.Source]:
     base = doubles.sources()
-    klein = doubles.sources("FastKlein")
-    assert base.keys().isdisjoint(klein)
-    return base | klein
+    for name in ("FastKlein", "FastHigman"):
+        extra = doubles.sources(name)
+        assert base.keys().isdisjoint(extra)
+        base.update(extra)
+    return base
 
 
 def plan() -> Plan:
@@ -108,6 +110,7 @@ def plan() -> Plan:
     # twins. Leave cycles of mutually derivable words to the greedy step.
     connected = {w for w in base if w & (1 << 13)}
     seeds = connected - unions.caps(connected).keys() - {twin(w) for w in connected if twin(w) != w}
+    mandatory = seeds.copy()
     primary = {w: data[w] for w in sorted(seeds & data.keys())}
     missing = target - closure(seeds | unions.candidates(primary).keys())
 
@@ -127,6 +130,13 @@ def plan() -> Plan:
         missing -= options.pop(best)
     # Some older proofs refer to external codes with no local size data.
     seeds.update(missing)
+    # Pairs between two later choices can make an earlier seed redundant.
+    # Remove expensive ones first, rechecking all targets after each deletion.
+    for w in sorted(seeds - mandatory, key=lambda v: (-base[v].points, v)):
+        rest = seeds - {w}
+        pairs = unions.candidates({v: data[v] for v in sorted(rest & data.keys())})
+        if target <= closure(rest | pairs.keys()):
+            seeds = rest
     result = compose({w: base[w] for w in sorted(seeds)}, data)
     assert result.words() == target
     return result
@@ -235,6 +245,15 @@ def group_literals(text: str) -> str:
                   encode, text, flags=re.S)
 
 
+def reuse_upper_sets(text: str) -> str:
+    """Reuse local transpose proofs when checking a clopen partition."""
+    return re.sub(
+        r"(theorem row\d+_partition : (w\d+)\.piecesOK \2Ups\s+row\d+Pieces = true :=)"
+        r" by decide \+kernel",
+        r"\1\n  Bool.and_intro (Bool.and_intro \2_ups (by decide +kernel)) (by decide +kernel)",
+        text)
+
+
 def column_checks(text: str) -> str:
     """Check transposes and explicit maps with packed column operations."""
     text = re.sub(r"(theorem w\d+_ups : w\d+\.upsOK w\d+Ups = true :=) by decide \+kernel",
@@ -320,7 +339,7 @@ def generate(p: Plan, seeds: bool) -> str:
         body = body.replace("(acyclic_of_simplyConnected_aspherical ha)",
                             "(TopologyByExample.acyclic_of_simplyConnected_aspherical ha)")
         imports.append("import TopologyByExample.Wip.FiniteT0FastLiteral")
-        body = group_literals(column_checks(body))
+        body = group_literals(reuse_upper_sets(column_checks(body)))
     else:
         imports = ["public import TopologyByExample.Wip.FiniteT0" + doubles.BASE,
                    "public import " + MODULE + "Buckets"]
@@ -335,6 +354,7 @@ module
 {chr(10).join(imports)}
 public import TopologyByExample.Wip.FiniteT0FastTwins
 public import TopologyByExample.Wip.FiniteT0FastKlein
+public import TopologyByExample.Wip.FiniteT0FastHigman
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

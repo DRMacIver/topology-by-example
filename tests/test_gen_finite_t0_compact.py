@@ -18,10 +18,13 @@ def test_compact_plan():
     earlier = gen.closure(known)
     assert len(earlier) == 1617
     assert earlier <= p.words()
-    assert len(p.words() - earlier) == 50
-    assert all((w >> 22) & 511 == 18 for w in p.words() - earlier)
+    new = p.words() - earlier
+    assert len(new) == 96
+    assert sum((w >> 22) & 511 == 18 for w in new) == 50
+    assert sum((w >> 22) & 511 == 498 for w in new) == 6
+    assert sum((w >> 22) & 511 in (272, 400, 402) for w in new) == 40
     assert p.words() <= gen.doubles.allowed()
-    assert len(p.direct) <= 221
+    assert len(p.direct) <= 209
     base = gen.sources()
     assert all(base[w] == s for w, s in p.direct.items())
     assert all(gen.doubles.double(x) == w for w, x in p.copies.items())
@@ -84,3 +87,11 @@ def d : Derivation :=
 def t : Tietze := groupCert% "[[[0]], [[0]], [], [], [], []]"
 def alias : Pres := edge
 """
+
+
+def test_partition_reuses_local_transpose():
+    local = ("theorem row124_partition : w013.piecesOK w013Ups\n"
+             "    row124Pieces = true := by decide +kernel")
+    external = local.replace("w013", "Witnesses.w013")
+    assert "Bool.and_intro w013_ups" in gen.reuse_upper_sets(local)
+    assert gen.reuse_upper_sets(external) == external
