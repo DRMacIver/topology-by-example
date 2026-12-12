@@ -57,7 +57,12 @@ FIXED_WEDGES = {
 }
 
 
+# The mapping cylinder has 16 + 4 + 161 points before marking.
+ATTACHMENT_SUMMAND = 1465398464
 STRUCTURAL = {
+    345515200: ("FastAttachmentRows", "DoubleCylinder.KleinAttachment.asphericalRow",
+                symmetry_cost(181, True)),
+    337126592: ("FastAttachmentRows", "attachedWedge", symmetry_cost(181 + 25 - 1, True)),
     **{word + (128 if ab else 0): (
         "FastTorsionRows", f"(PerfectWedge.torsion{name} {str(eu).lower()} {str(ab).lower()})",
         symmetry_cost(size, ab))
@@ -229,6 +234,7 @@ def plan() -> Plan:
     required.update(extensions.PATHS)
     required.update(torsion.SITES)
     required.add(torsion.LEFT)
+    required.add(ATTACHMENT_SUMMAND)
     required.update(w for pair in FIXED_WEDGES.values() for w in pair)
     seeds.update(required, STRUCTURAL, FIXED_WEDGES)
     mandatory = seeds - {w for w in seeds - required
@@ -340,6 +346,8 @@ def aggregate(p: Plan) -> str:
         out.extend([f"private theorem fixed{w} : wordRow32 {w} ∈ realisedRows :=",
                     f"  FixedWedge.wedge_word {row(p.direct[x])} {row(p.direct[y])}",
                     f"    {CHECK} {CHECK}", ""])
+    out.extend(["private theorem attachedWedge : wordRow32 337126592 ∈ realisedRows :=",
+                f"  DoubleCylinder.KleinAttachment.wedgeRow {row(p.direct[ATTACHMENT_SUMMAND])}", ""])
     shared = set()
     unary = p.unary()
     def share(w: int) -> None:

@@ -77,7 +77,7 @@ private theorem square_eq (f : circle4Code.Space →o X) (T : RootedTree (f z))
   rfl
 
 /-- The two circles following the horizontal and vertical pairs of edges. -/
-def axis (vertical : Bool) : circle4Code.Space →o kleinQuotientCode.Space :=
+@[expose] def axis (vertical : Bool) : circle4Code.Space →o kleinQuotientCode.Space :=
   let idx (i : circle4Code.Space) := if vertical then [0, 2, 8, 10].getD i.val 0
     else [0, 1, 4, 5].getD i.val 0
   let p (i : circle4Code.Space) : kleinQuotientCode.Space :=

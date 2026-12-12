@@ -32,26 +32,26 @@ open McCord CWComplexes
 
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
-private theorem acyclicMap (a : AcyclicSpace X) (b : AcyclicSpace Y) (f : C(X, Y)) :
-    QuasiIso (concreteSingularChainMap ℤ f) := by
+theorem quasiIso_of_vanishing (R : Type) [CommRing R] [PathConnectedSpace X]
+    [PathConnectedSpace Y] (a : ∀ n, 1 ≤ n → Subsingleton (SingularHomology R X n))
+    (b : ∀ n, 1 ≤ n → Subsingleton (SingularHomology R Y n)) (f : C(X, Y)) :
+    QuasiIso (concreteSingularChainMap R f) := by
   rw [quasiIso_concreteSingularChainMap_iff]
   intro n
   apply (ConcreteCategory.isIso_iff_bijective _).mpr
   cases n with
   | zero =>
-    have := a.pathConnected
-    have := b.pathConnected
-    let e := pathConnectedSingularHomologyZeroEquiv ℤ (X := X)
-    let d := pathConnectedSingularHomologyZeroEquiv ℤ (X := Y)
-    have eq : (fun x ↦ singularHomologyMap ℤ f 0 x) = fun x ↦ d.symm (e x) := by
+    let e := pathConnectedSingularHomologyZeroEquiv R (X := X)
+    let d := pathConnectedSingularHomologyZeroEquiv R (X := Y)
+    have eq : (fun x ↦ singularHomologyMap R f 0 x) = fun x ↦ d.symm (e x) := by
       funext x
       apply d.injective
       rw [LinearEquiv.apply_symm_apply]
-      exact singularHomologyZeroAug_naturality ℤ f x
+      exact singularHomologyZeroAug_naturality R f x
     exact (congrArg Function.Bijective eq).mpr (d.symm.bijective.comp e.bijective)
   | succ n =>
-    have := a.vanish (n + 1) (by omega)
-    have := b.vanish (n + 1) (by omega)
+    have := a (n + 1) (by omega)
+    have := b (n + 1) (by omega)
     exact ⟨fun _ _ _ ↦ Subsingleton.elim _ _, fun y ↦ ⟨0, Subsingleton.elim _ y⟩⟩
 
 theorem acyclicProduct [PartialOrder X] [Topology.IsUpperSet X] [Finite X]
@@ -70,8 +70,10 @@ theorem acyclicProduct [PartialOrder X] [Topology.IsUpperSet X] [Finite X]
       right_inv _ := rfl
       continuous_toFun := (continuous_subtypeVal.fst.subtype_mk _).prodMk continuous_subtypeVal.snd
       continuous_invFun := (continuous_fst.subtypeVal.prodMk continuous_snd).subtype_mk _ }
-    exact acyclicMap ((Homeomorph.acyclicSpace_iff e).mpr
-      (prod_acyclic_iff_of_contractible_left.mpr b)) contractible_acyclic _
+    have ha := (Homeomorph.acyclicSpace_iff e).mpr
+      (prod_acyclic_iff_of_contractible_left.mpr b)
+    have := ha.pathConnected
+    exact quasiIso_of_vanishing ℤ ha.vanish contractible_acyclic.vanish _
   refine ⟨inferInstance, fun n hn ↦ ?_⟩
   have iso := (quasiIso_concreteSingularChainMap_iff ℤ p).mp h n
   have := a.vanish n hn
