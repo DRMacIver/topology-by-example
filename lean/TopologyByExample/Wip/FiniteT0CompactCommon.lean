@@ -283,12 +283,3 @@ open Problem
 end Code
 
 end TopologyByExample.FinitePoset.MapSearch
-namespace TopologyByExample.FinitePoset
-
-theorem Code.orderFixedPointProperty_of_embedCheck {c k : Code} {emb : List ℕ} {t : ℕ}
-    (h : c.embedCheck k emb t = true) (hf : OrderFixedPointProperty k.Space) :
-    OrderFixedPointProperty (c.maskSet t) := by
-  obtain ⟨e, he⟩ := exists_equiv_of_embedCheck h
-  exact orderFixedPointProperty_of_equiv e he hf
-
-end TopologyByExample.FinitePoset

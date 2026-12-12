@@ -59,6 +59,27 @@ FIXED_WEDGES = {
 }
 
 
+# The acyclic left summand preserves the right summand's homology and Euler
+# characteristic. Unlike a checked order, the marked wedge does not come
+# with a cardinality certificate. Use distinct_pair for sums involving it.
+MARKED_WEDGES = {
+    **{wedges.target(v): (wedges.LEFT, v) for group in wedges.RIGHT for v in group},
+    **{torsion.target(v): (torsion.LEFT, v) for v in torsion.SITES},
+    # Perfect finite fundamental group and simply connected right summand.
+    1108354240: (torsion.LEFT, 1196438720),
+    1108878528: (torsion.LEFT, 1196958912),
+    1645225152: (torsion.LEFT, 1733309632),
+    1645749440: (torsion.LEFT, 1733829824),
+    3256362176: (torsion.LEFT, 3344446656),
+    3792708800: (torsion.LEFT, 3880793280),
+    3793233088: (torsion.LEFT, 3881317568),
+}
+
+
+MARKED_EXTENSIONS = {extensions.target(w): w for w in extensions.PATHS}
+MARKED = MARKED_WEDGES.keys() | MARKED_EXTENSIONS.keys()
+
+
 # The mapping cylinder has 16 + 4 + 161 points before marking.
 ATTACHMENT_SUMMAND = 1465398464
 # Each of the N + 3 rounds subdivides two edges, adding four points.
@@ -262,7 +283,7 @@ def plan() -> Plan:
     required = {w for group in wedges.RIGHT for w in group}
     required.update(extensions.PATHS)
     required.update(torsion.SITES)
-    required.add(torsion.LEFT)
+    required.update(w for pair in MARKED_WEDGES.values() for w in pair)
     required.add(ATTACHMENT_SUMMAND)
     required.update(w for pair in FIXED_WEDGES.values() for w in pair)
     seeds.update(required, STRUCTURAL, FIXED_WEDGES)
@@ -320,13 +341,14 @@ def plan() -> Plan:
 
 
 def row(source: doubles.Source) -> str:
-    if source.namespace.startswith(("FastWedges", "FastExtensions", "FastTorsionWedges")):
-        return f"derived{source.word}"
+    assert source.word not in MARKED
     return f"{source.namespace}.row{source.word}"
 
 
 def proof(p: Plan, w: int) -> str:
     if w in p.direct:
+        if w in MARKED:
+            return f"marked{w}"
         if w in FIXED_WEDGES:
             return f"fixed{w}"
         if w in STRUCTURAL:
@@ -349,6 +371,9 @@ def proof(p: Plan, w: int) -> str:
         source = proof(p, x) if x in p.direct else f"built{x}"
         return f"({op} (v := {w}) {source}\n      {CHECK})"
     x, y = p.pairs[w]
+    if x in MARKED or y in MARKED:
+        return (f"(FastSum.distinct_pair (t := {w})\n      {proof(p, x)} {proof(p, y)}\n"
+                f"      {CHECK} {CHECK})")
     return (f"(pair_word (t := {w})\n      {row(p.direct[x])} {row(p.direct[y])}\n"
             f"      {CHECK})")
 
@@ -396,18 +421,17 @@ def aggregate(p: Plan) -> str:
     sources = sorted(p.words() - p.caps.keys())
     parts = []
     out = [f"namespace {PREFIX}Compact", ""]
-    for groups, target, extra in (
-        (wedges.RIGHT, wedges.target, ""),
-        (extensions.GROUPS, extensions.target, ""),
-        (torsion.GROUPS, torsion.target, row(p.direct[torsion.LEFT]) + " "),
-    ):
-        for w in (x for group in groups for x in group):
-            v = target(w)
-            if v not in p.direct:
-                continue
-            ns = p.direct[v].namespace
-            out.extend([f"private theorem derived{v} : {ns}.w{v}.RealisesWord32 {v} :=",
-                        f"  {ns}.row{v} {extra}{row(p.direct[w])}", ""])
+    for v, w in MARKED_EXTENSIONS.items():
+        if v in p.direct:
+            assert rigid(w) == v
+            out.extend([f"private theorem marked{v} : wordRow32 {v} ∈ realisedRows :=",
+                        f"  Rigidify.semi_word {proof(p, w)} {CHECK}", ""])
+    # A torsion wedge may use an earlier Higman wedge as its right summand.
+    for w, (x, y) in MARKED_WEDGES.items():
+        if w in p.direct:
+            out.extend([f"private theorem marked{w} : wordRow32 {w} ∈ realisedRows :=",
+                        f"  FixedWedge.marked_wedge {row(p.direct[x])} {proof(p, y)}",
+                        f"    {CHECK} {CHECK}", ""])
     for w, (x, y) in FIXED_WEDGES.items():
         out.extend([f"private theorem fixed{w} : wordRow32 {w} ∈ realisedRows :=",
                     f"  FixedWedge.wedge_word {row(p.direct[x])} {row(p.direct[y])}",
@@ -644,7 +668,7 @@ def extract(p: Plan, count: int = 0) -> tuple[list[str], list[str]]:
         return used
 
     roots = [require(PREFIX + row(s)) for s in p.direct.values()
-             if s.namespace.startswith("Reduced")]
+             if s.namespace.startswith("Reduced") and s.word not in MARKED_WEDGES]
     shared = require(PREFIX + "ReducedBuckets.lowerBound_of_checks")
     needed = shared.union(*roots)
     groups = [needed]
@@ -717,12 +741,8 @@ def table(p: Plan, imports: list[str], body: str = "") -> str:
         "public import TopologyByExample.Wip.FiniteT0FastRigidSemi",
         "public import TopologyByExample.Wip.FiniteT0FastKlein",
         "public import TopologyByExample.Wip.FiniteT0FastHigman",
-        *(f"public import TopologyByExample.Wip.FiniteT0FastWedges{i}"
-          for i in range(len(wedges.RIGHT))),
-        *(f"public import TopologyByExample.Wip.FiniteT0FastExtensions{i}"
-          for i in range(len(extensions.GROUPS))),
-        *(f"public import TopologyByExample.Wip.FiniteT0FastTorsionWedges{i}"
-          for i in range(len(torsion.GROUPS))),
+        "public import TopologyByExample.Wip.FiniteT0FastMarkedWedge",
+        "public import TopologyByExample.Wip.FiniteT0FastMarkedPair",
         "import TopologyByExample.Crosswalk.AssertDecl",
     ], body + "\n" + aggregate(p))
 
@@ -776,7 +796,8 @@ def main() -> None:
             parser.error("missing or stale files: " + ", ".join(stale))
     else:
         for path, text in files.items():
-            path.write_text(text)
+            if not path.exists() or path.read_text() != text:
+                path.write_text(text)
     print(f"{len(p.direct)} seeds, {len(p.copies)} doubles, {len(p.pairs)} sums, "
           f"{len(p.twins)} twins, {len(p.rigid)} rigidifications, "
           f"{len(p.spheres)} sphere products, {len(p.circles)} circle products, "

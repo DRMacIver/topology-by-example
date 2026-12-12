@@ -28,7 +28,8 @@ open FiniteT0 Sum Topology HomeoGroups Set
 
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
-theorem invariant_of_larger [Finite Y] [PreconnectedSpace X] (hlt : Nat.card Y < Nat.card X)
+theorem invariant_of_no_retract [PreconnectedSpace X]
+    (hn : ∀ i : C(X, Y), ∀ r : C(Y, X), ¬ Function.LeftInverse r i)
     (h : (X ⊕ Y) ≃ₜ (X ⊕ Y)) : h '' range inl = range inl := by
   have keep (f : (X ⊕ Y) ≃ₜ (X ⊕ Y)) (x : X) : f (inl x) ∈ range inl := by
     cases he : f (inl x) with
@@ -37,14 +38,27 @@ theorem invariant_of_larger [Finite Y] [PreconnectedSpace X] (hlt : Nat.card Y <
       have hm := mem_of_isClopen_of_preconnected isClopen_range_inr
         (f.continuous.comp continuous_inl) (y₀ := x) ⟨y, he.symm⟩
       choose g hg using hm
-      have inj : Function.Injective g := fun a b hab ↦
-        inl_injective (f.injective ((hg a).symm.trans ((congrArg inr hab).trans (hg b))))
-      exact (hlt.not_ge (Nat.card_le_card_of_injective g inj)).elim
+      let i : C(X, Y) :=
+        ⟨g, IsEmbedding.inr.continuous_iff.mpr (by
+          rw [show inr ∘ g = f ∘ inl from funext hg]
+          exact f.continuous.comp continuous_inl)⟩
+      let r : C(Y, X) := ⟨Sum.elim id (fun _ ↦ x) ∘ f.symm ∘ inr,
+        (continuous_id.sumElim continuous_const).comp (f.symm.continuous.comp continuous_inr)⟩
+      apply (hn i r ?_).elim
+      intro z
+      change Sum.elim id (fun _ ↦ x) (f.symm (inr (g z))) = z
+      rw [hg, Function.comp_apply, f.symm_apply_apply]
+      rfl
   refine Set.Subset.antisymm (Set.image_subset_iff.mpr ?_) ?_
   · rintro _ ⟨x, rfl⟩
     exact keep h x
   · rintro _ ⟨x, rfl⟩
     exact ⟨_, keep h.symm x, h.apply_symm_apply _⟩
+
+theorem invariant_of_larger [Finite Y] [PreconnectedSpace X] (hlt : Nat.card Y < Nat.card X)
+    (h : (X ⊕ Y) ≃ₜ (X ⊕ Y)) : h '' range inl = range inl :=
+  invariant_of_no_retract (fun _ _ hi ↦ hlt.not_ge
+    (Nat.card_le_card_of_injective _ hi.injective)) h
 
 private theorem maps_sum
     (h : (∀ f : (X ⊕ Y) ≃ₜ (X ⊕ Y), f '' range inl = range inl) ∨
@@ -109,7 +123,7 @@ theorem pair_agrees [Finite X] [Finite Y] [T0Space X] [T0Space Y]
     (h : ∀ i, (coordinate i).holds X ↔ r i = true)
     (k : ∀ i, (coordinate i).holds Y ↔ s i = true)
     (hd : r 0 = false ∧ s 0 = false)
-    (hm : (r 13 = true ∧ Nat.card Y < Nat.card X) ∨
+    (hm : (∀ f : (X ⊕ Y) ≃ₜ (X ⊕ Y), f '' range inl = range inl) ∨
       ((r 7 && s 7) = false ∧ (r 20 || s 20) = false))
     (he : eulerNumber X + eulerNumber Y = 0 ↔ z = true) :
     ∀ i, (coordinate i).holds (X ⊕ Y) ↔ pairRow r s z i = true := by
@@ -132,9 +146,8 @@ theorem pair_agrees [Finite X] [Finite Y] [T0Space X] [T0Space Y]
     rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, eulerNumber_sum]
     exact he
   obtain ⟨hr, ha, hf⟩ := maps_sum (X := X) (Y := Y) (by
-    rcases hm with ⟨hc, hl⟩ | ⟨hn, hp⟩
-    · have : PreconnectedSpace X := (h 13).mpr hc
-      exact .inl (invariant_of_larger hl)
+    rcases hm with hi | ⟨hn, hp⟩
+    · exact .inl hi
     · exact .inr ⟨fun v ↦ Bool.false_ne_true
         (hn.symm.trans ((paired_and (h 7) (k 7)).mp v)), fun v ↦ Bool.false_ne_true
         (hp.symm.trans ((paired_or (h 20) (k 20)).mp v))⟩)
@@ -200,8 +213,10 @@ theorem pair_word {a b : Code} {w v t : ℕ}
   rw [← funext ht]
   refine ⟨a.Space ⊕ b.Space, inferInstance, inferInstance, inferInstance,
     pair_agrees (r := wordRow32 w) (s := wordRow32 v) h k hd ?_ ?_⟩
-  · rw [Code.natCard_space, Code.natCard_space]
-    exact hm
+  · rcases hm with ⟨hc, hl⟩ | hn
+    · have : PreconnectedSpace a.Space := (h 13).mpr hc
+      exact .inl (invariant_of_larger (by rw [Code.natCard_space, Code.natCard_space]; exact hl))
+    · exact .inr hn
   · rw [← he]
     exact eulerCheck_correct h k
 

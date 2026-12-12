@@ -26,80 +26,791 @@ namespace TopologyByExample.FinitePoset.ReducedPointComponents
 
 open MapSearch
 
-/-- Clopen components of `Witnesses.w076` and their dismantlings. -/
-def row1738547105Pieces : List Piece :=
-  [⟨1, [], 1, pointCode, [0], pointData⟩,
+/-- Clopen components of `Witnesses.w085` and their dismantlings. -/
+def row1739589824Pieces : List Piece :=
+  [⟨119, [(1, 5), (2, 6), (4, 0), (0, 5), (5, 6)], 64, pointCode, [6], pointData⟩,
+   ⟨8, [], 8, pointCode, [3], pointData⟩]
+
+theorem row1739589824_partition : Witnesses.w085.piecesOK Witnesses.w085Ups
+    row1739589824Pieces = true := by decide +kernel
+
+theorem row1739589824 : Witnesses.w085.RealisesWord32 1739589824 :=
+  Witnesses.w085.realisesWord32_of_realisesWord Witnesses.w085_realises
+    (by decide +kernel) (by decide +kernel)
+    (Code.agrees_of_piecesOK row1739589824_partition) (by decide +kernel)
+
+/-- Clopen components of `Witnesses.w091` and their dismantlings. -/
+def row1739592128Pieces : List Piece :=
+  [⟨61, [(2, 0), (3, 0), (4, 0), (0, 5)], 32, pointCode, [5], pointData⟩,
    ⟨2, [], 2, pointCode, [1], pointData⟩]
 
-theorem row1738547105_partition : Witnesses.w076.piecesOK Witnesses.w076Ups
-    row1738547105Pieces = true := by decide +kernel
+theorem row1739592128_partition : Witnesses.w091.piecesOK Witnesses.w091Ups
+    row1739592128Pieces = true := by decide +kernel
 
-theorem row1738547105 : Witnesses.w076.RealisesWord32 1738547105 :=
-  Witnesses.w076.realisesWord32_of_realisesWord Witnesses.w076_realises
+theorem row1739592128 : Witnesses.w091.RealisesWord32 1739592128 :=
+  Witnesses.w091.realisesWord32_of_realisesWord Witnesses.w091_realises
     (by decide +kernel) (by decide +kernel)
-    (Code.agrees_of_piecesOK row1738547105_partition) (by decide +kernel)
+    (Code.agrees_of_piecesOK row1739592128_partition) (by decide +kernel)
 
-/-- Clopen components of `Witnesses.w130` and their dismantlings. -/
-def row2147002496Pieces : List Piece :=
-  [⟨31, [(0, 3), (1, 4), (2, 4), (3, 4)], 16, pointCode, [4], pointData⟩]
+/-- Clopen components of `Witnesses.w102` and their dismantlings. -/
+def row1739593488Pieces : List Piece :=
+  [⟨29, [(2, 0), (3, 0), (0, 4)], 16, pointCode, [4], pointData⟩,
+   ⟨2, [], 2, pointCode, [1], pointData⟩]
 
-theorem row2147002496_partition : Witnesses.w130.piecesOK Witnesses.w130Ups
-    row2147002496Pieces = true := by decide +kernel
+theorem row1739593488_partition : Witnesses.w102.piecesOK Witnesses.w102Ups
+    row1739593488Pieces = true := by decide +kernel
 
-theorem row2147002496 : Witnesses.w130.RealisesWord32 2147002496 :=
-  Witnesses.w130.realisesWord32_of_realisesWord Witnesses.w130_realises
+theorem row1739593488 : Witnesses.w102.RealisesWord32 1739593488 :=
+  Witnesses.w102.realisesWord32_of_realisesWord Witnesses.w102_realises
     (by decide +kernel) (by decide +kernel)
-    (Code.agrees_of_piecesOK row2147002496_partition) (by decide +kernel)
+    (Code.agrees_of_piecesOK row1739593488_partition) (by decide +kernel)
 
-/-- Clopen components of `Witnesses.w133` and their dismantlings. -/
-def row2147006592Pieces : List Piece :=
-  [⟨15, [(0, 2), (1, 2), (2, 3)], 8, pointCode, [3], pointData⟩]
+/-- Clopen components of `Witnesses.w105` and their dismantlings. -/
+def row1739593728Pieces : List Piece :=
+  [⟨35, [(0, 5), (1, 5)], 32, pointCode, [5], pointData⟩,
+   ⟨4, [], 4, pointCode, [2], pointData⟩,
+   ⟨8, [], 8, pointCode, [3], pointData⟩,
+   ⟨16, [], 16, pointCode, [4], pointData⟩]
 
-theorem row2147006592_partition : Witnesses.w133.piecesOK Witnesses.w133Ups
-    row2147006592Pieces = true := by decide +kernel
+theorem row1739593728_partition : Witnesses.w105.piecesOK Witnesses.w105Ups
+    row1739593728Pieces = true := by decide +kernel
 
-theorem row2147006592 : Witnesses.w133.RealisesWord32 2147006592 :=
-  Witnesses.w133.realisesWord32_of_realisesWord Witnesses.w133_realises
+theorem row1739593728 : Witnesses.w105.RealisesWord32 1739593728 :=
+  Witnesses.w105.realisesWord32_of_realisesWord Witnesses.w105_realises
     (by decide +kernel) (by decide +kernel)
-    (Code.agrees_of_piecesOK row2147006592_partition) (by decide +kernel)
+    (Code.agrees_of_piecesOK row1739593728_partition) (by decide +kernel)
 
-/-- Clopen components of `Witnesses.w143` and their dismantlings. -/
-def row2147038656Pieces : List Piece :=
-  [⟨255, [(1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (0, 7)], 128, pointCode, [7], pointData⟩]
+/-- Clopen components of `Witnesses.w113` and their dismantlings. -/
+def row1739594624Pieces : List Piece :=
+  [⟨9, [(0, 3)], 8, pointCode, [3], pointData⟩,
+   ⟨18, [(1, 4)], 16, pointCode, [4], pointData⟩,
+   ⟨4, [], 4, pointCode, [2], pointData⟩]
 
-theorem row2147038656_partition : Witnesses.w143.piecesOK Witnesses.w143Ups
-    row2147038656Pieces = true := by decide +kernel
+theorem row1739594624_partition : Witnesses.w113.piecesOK Witnesses.w113Ups
+    row1739594624Pieces = true := by decide +kernel
 
-theorem row2147038656 : Witnesses.w143.RealisesWord32 2147038656 :=
-  Witnesses.w143.realisesWord32_of_realisesWord Witnesses.w143_realises
+theorem row1739594624 : Witnesses.w113.RealisesWord32 1739594624 :=
+  Witnesses.w113.realisesWord32_of_realisesWord Witnesses.w113_realises
     (by decide +kernel) (by decide +kernel)
-    (Code.agrees_of_piecesOK row2147038656_partition) (by decide +kernel)
+    (Code.agrees_of_piecesOK row1739594624_partition) (by decide +kernel)
 
-/-- Clopen components of `Witnesses.w151` and their dismantlings. -/
-def row2147395584Pieces : List Piece :=
-  [⟨15, [(0, 3), (1, 3), (2, 3)], 8, pointCode, [3], pointData⟩]
+/-- Clopen components of `Witnesses.w128` and their dismantlings. -/
+def row2146972864Pieces : List Piece :=
+  [⟨127, [(2, 0), (3, 0), (4, 1), (1, 6), (5, 0), (0, 6)], 64, pointCode, [6], pointData⟩]
 
-theorem row2147395584_partition : Witnesses.w151.piecesOK Witnesses.w151Ups
-    row2147395584Pieces = true := by decide +kernel
+theorem row2146972864_partition : Witnesses.w128.piecesOK Witnesses.w128Ups
+    row2146972864Pieces = true := by decide +kernel
 
-theorem row2147395584 : Witnesses.w151.RealisesWord32 2147395584 :=
-  Witnesses.w151.realisesWord32_of_realisesWord Witnesses.w151_realises
+theorem row2146972864 : Witnesses.w128.RealisesWord32 2146972864 :=
+  Witnesses.w128.realisesWord32_of_realisesWord Witnesses.w128_realises
     (by decide +kernel) (by decide +kernel)
-    (Code.agrees_of_piecesOK row2147395584_partition) (by decide +kernel)
+    (Code.agrees_of_piecesOK row2146972864_partition) (by decide +kernel)
 
-/-- Clopen components of `Witnesses.w173` and their dismantlings. -/
-def row3884187623Pieces : List Piece :=
-  []
+/-- Clopen components of `Witnesses.w144` and their dismantlings. -/
+def row2147038976Pieces : List Piece :=
+  [⟨63, [(1, 0), (2, 0), (3, 0), (4, 0), (0, 5)], 32, pointCode, [5], pointData⟩]
 
-theorem row3884187623_partition : Witnesses.w173.piecesOK Witnesses.w173Ups
-    row3884187623Pieces = true := by decide +kernel
+theorem row2147038976_partition : Witnesses.w144.piecesOK Witnesses.w144Ups
+    row2147038976Pieces = true := by decide +kernel
 
-theorem row3884187623 : Witnesses.w173.RealisesWord32 3884187623 :=
-  Witnesses.w173.realisesWord32_of_realisesWord Witnesses.w173_realises
+theorem row2147038976 : Witnesses.w144.RealisesWord32 2147038976 :=
+  Witnesses.w144.realisesWord32_of_realisesWord Witnesses.w144_realises
     (by decide +kernel) (by decide +kernel)
-    (Code.agrees_of_piecesOK row3884187623_partition) (by decide +kernel)
+    (Code.agrees_of_piecesOK row2147038976_partition) (by decide +kernel)
+
+/-- Clopen components of `Witnesses.w148` and their dismantlings. -/
+def row2147072448Pieces : List Piece :=
+  [⟨31, [(1, 0), (2, 0), (0, 3), (3, 4)], 16, pointCode, [4], pointData⟩]
+
+theorem row2147072448_partition : Witnesses.w148.piecesOK Witnesses.w148Ups
+    row2147072448Pieces = true := by decide +kernel
+
+theorem row2147072448 : Witnesses.w148.RealisesWord32 2147072448 :=
+  Witnesses.w148.realisesWord32_of_realisesWord Witnesses.w148_realises
+    (by decide +kernel) (by decide +kernel)
+    (Code.agrees_of_piecesOK row2147072448_partition) (by decide +kernel)
+
+/-- Clopen components of `Witnesses.w153` and their dismantlings. -/
+def row2147432208Pieces : List Piece :=
+  [⟨15, [(1, 0), (2, 0), (0, 3)], 8, pointCode, [3], pointData⟩]
+
+theorem row2147432208_partition : Witnesses.w153.piecesOK Witnesses.w153Ups
+    row2147432208Pieces = true := by decide +kernel
+
+theorem row2147432208 : Witnesses.w153.RealisesWord32 2147432208 :=
+  Witnesses.w153.realisesWord32_of_realisesWord Witnesses.w153_realises
+    (by decide +kernel) (by decide +kernel)
+    (Code.agrees_of_piecesOK row2147432208_partition) (by decide +kernel)
 
 end TopologyByExample.FinitePoset.ReducedPointComponents
+namespace TopologyByExample.FinitePoset.ReducedCircleComponents
+
+open MapSearch Pi1Cert.Examples HomologyCert.Examples
+
+/-- The nine homotopy coordinates of the four-point circle. -/
+def circleData : ComponentHomotopyData circle4Code :=
+  .ofCert ⟨false, true, false, true⟩ true circle4_pi1Values
+    (iff_of_true (asphericalSpace_of_heightAtMostOne
+      (show HeightAtMostOne circle4Code.Space by decide +kernel)) rfl)
+    circle_sound (by decide +kernel)
+
+/-- The witness `reduced 632296640`, with 8 points. -/
+def w016 : Code := ⟨[1, 2, 4, 10, 22, 36, 100, 166], by decide +kernel⟩
+
+/-- The up masks of the points of `w016`. -/
+def w016Ups : List ℕ := [1, 154, 244, 8, 16, 224, 64, 128]
+
+/-- A dismantling of `w016` onto its core. -/
+def w016Steps : List (ℕ × ℕ) := [(3, 1), (5, 2), (6, 2)]
+
+theorem w016_ups : w016.upsOK w016Ups = true :=
+  Code.upsOK_of_transposeOK (by decide +kernel)
+
+theorem w016_dismantle : w016.checkDismantle w016Ups (2 ^ w016.n - 1) w016Steps
+    151 = true := by
+  decide +kernel
+
+/-- A monotone self-map of `w016` without fixed points. -/
+def w016Free : List ℕ := [1, 0, 0, 0, 0, 0, 0, 0]
+
+/-- The search problem `w016Aut`. -/
+def w016Aut : Problem where
+  n := 8
+  downs := 11989747785043018241
+  ups := 9241632794838604289
+  edges := [(1, 3), (1, 4), (2, 4), (2, 5), (5, 6), (1, 7), (5, 7)]
+  strict := true
+  accepted := [[0, 1, 2, 3, 4, 5, 6, 7]]
+  fuel := 64
+
+theorem w016_autMatches : w016Aut.Matches w016 = true := by decide +kernel
+
+/-- The search tree for the automorphisms of `w016`. -/
+def w016AutTokens : List ℕ := [1, 0]
+
+theorem w016_autRun : w016Aut.run w016Aut.degreeState w016AutTokens = true :=
+  by decide +kernel
+
+theorem w016_hspace : AdmitsHSpaceStructure w016.Space :=
+  Code.admitsHSpaceStructure_of_check w016_ups w016_dismantle (q := 0)
+    (by decide +kernel)
+
+theorem w016_fpp : ¬FixedPointProperty w016.Space :=
+  Code.not_fpp_of_not_orderFixedPointProperty
+    (Code.not_orderFixedPointProperty_of_columns (g := w016Free)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel))
+
+theorem w016_rigid : RigidSpace w016.Space :=
+  Code.rigidSpace_of_orderRigid
+    (MapSearch.Code.orderRigid_of_run w016_autMatches w016_autRun rfl (by decide +kernel))
+
+theorem w016_abel : AbelianHomeomorphismGroup w016.Space :=
+  Code.abelian_of_orderAutomorphismsCommute
+    (MapSearch.Code.orderAutomorphismsCommute_of_run w016_autMatches w016_autRun
+      rfl (by decide +kernel))
+
+theorem w016_hfpp : HomeomorphismFixedPointProperty w016.Space :=
+  Code.hfpp_of_orderAutomorphismFixedPointProperty
+    (MapSearch.Code.orderAutomorphismFixedPointProperty_of_run_accepted
+      w016_autMatches w016_autRun rfl (by decide +kernel))
+
+/-- The witness `reduced 632296640` realises the row `3151040`. -/
+theorem w016_realises : w016.RealisesWord 3151040 :=
+  w016.realisesWord_of 3151040 (by decide +kernel)
+    (Code.iff_bit_of_true w016_rigid rfl)
+    (Code.iff_bit_of_true w016_abel rfl)
+    (Code.iff_bit_of_false w016_fpp rfl)
+    (Code.iff_bit_of_true w016_hfpp rfl)
+    (Code.iff_bit_of_true w016_hspace rfl)
+    (by decide +kernel)
+
+/-- Clopen components of `w016` and their dismantlings. -/
+def row632296640Pieces : List Piece :=
+  [⟨1, [], 1, pointCode, [0], pointData⟩,
+   ⟨254, [(3, 1), (5, 2), (6, 2)], 150, circle4Code, [1, 2, 4, 7], circleData⟩]
+
+theorem row632296640_partition : w016.piecesOK w016Ups
+    row632296640Pieces = true :=
+  Code.piecesOK_of_packed w016_ups (by decide +kernel)
+
+theorem row632296640 : w016.RealisesWord32 632296640 :=
+  w016.realisesWord32_of_realisesWord w016_realises
+    (by decide +kernel) (by decide +kernel)
+    (Code.agrees_of_piecesOK row632296640_partition) (by decide +kernel)
+
+/-- The witness `reduced 2776642688`, with 6 points. -/
+def w029 : Code := ⟨[1, 2, 5, 10, 19, 35], by decide +kernel⟩
+
+/-- The up masks of the points of `w029`. -/
+def w029Ups : List ℕ := [53, 58, 4, 8, 16, 32]
+
+/-- A dismantling of `w029` onto its core. -/
+def w029Steps : List (ℕ × ℕ) := [(2, 0), (3, 1)]
+
+theorem w029_ups : w029.upsOK w029Ups = true :=
+  Code.upsOK_of_transposeOK (by decide +kernel)
+
+theorem w029_dismantle : w029.checkDismantle w029Ups (2 ^ w029.n - 1) w029Steps
+    51 = true := by
+  decide +kernel
+
+/-- A monotone self-map of `w029` without fixed points. -/
+def w029Free : List ℕ := [1, 0, 1, 0, 5, 4]
+
+/-- The search problem `w029Aut`. -/
+def w029Aut : Problem where
+  n := 6
+  downs := 37902372993
+  ups := 34630291125
+  edges := [(0, 2), (1, 3), (0, 4), (1, 4), (0, 5), (1, 5)]
+  strict := true
+  accepted := [[0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 5, 4], [1, 0, 3, 2, 4, 5], [1, 0, 3, 2, 5, 4]]
+  fuel := 64
+
+theorem w029_autMatches : w029Aut.Matches w029 = true := by decide +kernel
+
+/-- The search tree for the automorphisms of `w029`. -/
+def w029AutTokens : List ℕ := [2, 0, 0, 2, 4, 4, 1, 0, 1, 1, 2, 4, 4, 1, 2, 1, 3]
+
+theorem w029_autRun : w029Aut.run w029Aut.degreeState w029AutTokens = true :=
+  by decide +kernel
+
+/-- An automorphism of `w029`. -/
+def w029Moving : List ℕ := [0, 1, 2, 3, 5, 4]
+
+/-- An automorphism of `w029`. -/
+def w029FreeAut : List ℕ := [1, 0, 3, 2, 5, 4]
+
+theorem w029_hspace : ¬AdmitsHSpaceStructure w029.Space :=
+  Code.not_admitsHSpaceStructure_of_check w029_ups w029_dismantle (by decide +kernel)
+    (by decide +kernel)
+
+theorem w029_fpp : ¬FixedPointProperty w029.Space :=
+  Code.not_fpp_of_not_orderFixedPointProperty
+    (Code.not_orderFixedPointProperty_of_columns (g := w029Free)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel))
+
+theorem w029_rigid : ¬RigidSpace w029.Space :=
+  Code.not_rigidSpace_of_not_orderRigid
+    (Code.not_orderRigid_of_columns (g := w029Moving)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel))
+
+theorem w029_abel : AbelianHomeomorphismGroup w029.Space :=
+  Code.abelian_of_orderAutomorphismsCommute
+    (MapSearch.Code.orderAutomorphismsCommute_of_run w029_autMatches w029_autRun
+      rfl (by decide +kernel))
+
+theorem w029_hfpp : ¬HomeomorphismFixedPointProperty w029.Space :=
+  Code.not_hfpp_of_not_orderAutomorphismFixedPointProperty
+    (Code.not_orderAutomorphismFixedPointProperty_of_columns (g := w029FreeAut)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel))
+
+/-- The witness `reduced 2776642688` realises the row `4207744`. -/
+theorem w029_realises : w029.RealisesWord 4207744 :=
+  w029.realisesWord_of 4207744 (by decide +kernel)
+    (Code.iff_bit_of_false w029_rigid rfl)
+    (Code.iff_bit_of_true w029_abel rfl)
+    (Code.iff_bit_of_false w029_fpp rfl)
+    (Code.iff_bit_of_false w029_hfpp rfl)
+    (Code.iff_bit_of_false w029_hspace rfl)
+    (by decide +kernel)
+
+/-- Clopen components of `w029` and their dismantlings. -/
+def row2776642688Pieces : List Piece :=
+  [⟨63, [(2, 0), (3, 1)], 51, circle4Code, [0, 1, 4, 5], circleData⟩]
+
+theorem row2776642688_partition : w029.piecesOK w029Ups
+    row2776642688Pieces = true :=
+  Code.piecesOK_of_packed w029_ups (by decide +kernel)
+
+theorem row2776642688 : w029.RealisesWord32 2776642688 :=
+  w029.realisesWord32_of_realisesWord w029_realises
+    (by decide +kernel) (by decide +kernel)
+    (Code.agrees_of_piecesOK row2776642688_partition) (by decide +kernel)
+
+/-- The witness `reduced 2777691328`, with 7 points. -/
+def w046 : Code := ⟨[1, 2, 5, 11, 18, 50, 83], by decide +kernel⟩
+
+/-- The up masks of the points of `w046`. -/
+def w046Ups : List ℕ := [77, 122, 4, 8, 112, 32, 64]
+
+/-- A dismantling of `w046` onto its core. -/
+def w046Steps : List (ℕ × ℕ) := [(2, 0), (4, 1), (5, 1)]
+
+theorem w046_ups : w046.upsOK w046Ups = true :=
+  Code.upsOK_of_transposeOK (by decide +kernel)
+
+theorem w046_dismantle : w046.checkDismantle w046Ups (2 ^ w046.n - 1) w046Steps
+    75 = true := by
+  decide +kernel
+
+/-- A monotone self-map of `w046` without fixed points. -/
+def w046Free : List ℕ := [1, 0, 1, 6, 0, 0, 3]
+
+/-- The search problem `w046Aut`. -/
+def w046Aut : Problem where
+  n := 7
+  downs := 366760702329089
+  ups := 282604569967949
+  edges := [(0, 2), (0, 3), (1, 3), (1, 4), (4, 5), (0, 6), (4, 6)]
+  strict := true
+  accepted := [[0, 1, 2, 3, 4, 5, 6]]
+  fuel := 64
+
+theorem w046_autMatches : w046Aut.Matches w046 = true := by decide +kernel
+
+/-- The search tree for the automorphisms of `w046`. -/
+def w046AutTokens : List ℕ := [1, 0]
+
+theorem w046_autRun : w046Aut.run w046Aut.degreeState w046AutTokens = true :=
+  by decide +kernel
+
+theorem w046_hspace : ¬AdmitsHSpaceStructure w046.Space :=
+  Code.not_admitsHSpaceStructure_of_check w046_ups w046_dismantle (by decide +kernel)
+    (by decide +kernel)
+
+theorem w046_fpp : ¬FixedPointProperty w046.Space :=
+  Code.not_fpp_of_not_orderFixedPointProperty
+    (Code.not_orderFixedPointProperty_of_columns (g := w046Free)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel))
+
+theorem w046_rigid : RigidSpace w046.Space :=
+  Code.rigidSpace_of_orderRigid
+    (MapSearch.Code.orderRigid_of_run w046_autMatches w046_autRun rfl (by decide +kernel))
+
+theorem w046_abel : AbelianHomeomorphismGroup w046.Space :=
+  Code.abelian_of_orderAutomorphismsCommute
+    (MapSearch.Code.orderAutomorphismsCommute_of_run w046_autMatches w046_autRun
+      rfl (by decide +kernel))
+
+theorem w046_hfpp : HomeomorphismFixedPointProperty w046.Space :=
+  Code.hfpp_of_orderAutomorphismFixedPointProperty
+    (MapSearch.Code.orderAutomorphismFixedPointProperty_of_run_accepted
+      w046_autMatches w046_autRun rfl (by decide +kernel))
+
+/-- The witness `reduced 2777691328` realises the row `5256384`. -/
+theorem w046_realises : w046.RealisesWord 5256384 :=
+  w046.realisesWord_of 5256384 (by decide +kernel)
+    (Code.iff_bit_of_true w046_rigid rfl)
+    (Code.iff_bit_of_true w046_abel rfl)
+    (Code.iff_bit_of_false w046_fpp rfl)
+    (Code.iff_bit_of_true w046_hfpp rfl)
+    (Code.iff_bit_of_false w046_hspace rfl)
+    (by decide +kernel)
+
+/-- Clopen components of `w046` and their dismantlings. -/
+def row2777691328Pieces : List Piece :=
+  [⟨127, [(2, 0), (4, 1), (5, 1)], 75, circle4Code, [0, 1, 3, 6], circleData⟩]
+
+theorem row2777691328_partition : w046.piecesOK w046Ups
+    row2777691328Pieces = true :=
+  Code.piecesOK_of_packed w046_ups (by decide +kernel)
+
+theorem row2777691328 : w046.RealisesWord32 2777691328 :=
+  w046.realisesWord32_of_realisesWord w046_realises
+    (by decide +kernel) (by decide +kernel)
+    (Code.agrees_of_piecesOK row2777691328_partition) (by decide +kernel)
+
+end TopologyByExample.FinitePoset.ReducedCircleComponents
+namespace TopologyByExample.GroupCert.Examples
+
+end TopologyByExample.GroupCert.Examples
+
+namespace TopologyByExample.FinitePoset.HomologyCert
+
+open Code
+
+set_option linter.longDeclaration false
+
+namespace Graph0
+
+end Graph0
+
+namespace Graph1
+
+end Graph1
+
+namespace Graph2
+
+end Graph2
+
+namespace Graph3
+
+/-- Graph core 3. -/
+def code : Code := ⟨[
+  1,
+  2,
+  4,
+  11,
+  21,
+  38], by decide +kernel⟩
+
+/-- Level 0: the chains with 0 points. -/
+def lv0 : FLevel where
+  nl := 1
+  mt := 0
+  ft := 0
+  hoff := 0x100000000
+  hent := 0x20003
+  kh := 1
+  kφ := 0
+  frees := []
+  pairs := []
+  bcells := []
+
+/-- Level 1: the chains with 1 point. -/
+def lv1 : FLevel where
+  nl := 6
+  mt := 0x810204081
+  ft := 0
+  hoff := 0x9000000070000000500000005000000020000000100000000
+  hent := ofLimbs [
+    0x1000100020002000100000001000300020002000100000001000100010000,
+    0x20004]
+  kh := 3
+  kφ := 0
+  frees := []
+  pairs := []
+  bcells := []
+
+/-- Level 2: the chains with 2 points. -/
+def lv2 : FLevel where
+  nl := 6
+  mt := 0x922511289
+  ft := 0x500020005000100040002000400000003000100030000
+  hoff := 0
+  hent := 0
+  kh := 0
+  kφ := 1
+  frees := [
+    ⟨[(0, -1), (1, 1), (2, 1), (3, -1), (4, -1), (5, 1)],
+     0x20,
+     0x200000000000000000000⟩]
+  pairs := []
+  bcells := []
+
+/-- The certificate. -/
+def cert : FCert := ⟨5, [lv0, lv1, lv2]⟩
+
+theorem top_ok : topOK code (llen cert.levels) = true := by decide +kernel
+
+theorem valid_ok : lall (validT code) (allTuples code) = true := by decide +kernel
+
+theorem bcells_ok : Nat.beq (llen (cert.lvl 0).bcells) 0 = true := by decide +kernel
+
+theorem tuples_ok_0 : tuplesOK code (cert.lvl (0 - 1)) (cert.lvl 0) 0 = true := by
+  decide +kernel
+
+theorem tuples_ok_1 : tuplesOK code (cert.lvl (1 - 1)) (cert.lvl 1) 1 = true := by
+  decide +kernel
+
+theorem tuples_ok_2 : tuplesOK code (cert.lvl (2 - 1)) (cert.lvl 2) 2 = true := by
+  decide +kernel
+
+theorem tuples_upto_1 : allBelow 1 (fun L ↦ tuplesOK code (cert.lvl (L - 1)) (cert.lvl L) L) =
+    true :=
+  allBelow_succ tuples_ok_0 allBelow_zero
+
+theorem tuples_upto_2 : allBelow 2 (fun L ↦ tuplesOK code (cert.lvl (L - 1)) (cert.lvl L) L) =
+    true :=
+  allBelow_succ tuples_ok_1 tuples_upto_1
+
+theorem tuples_upto_3 : allBelow 3 (fun L ↦ tuplesOK code (cert.lvl (L - 1)) (cert.lvl L) L) =
+    true :=
+  allBelow_succ tuples_ok_2 tuples_upto_2
+
+theorem global_ok : cert.globalOK code = true :=
+  Bool.and_intro (Bool.and_intro (Bool.and_intro top_ok valid_ok) bcells_ok) tuples_upto_3
+
+theorem level_ok_0 : cert.levelOK 0 = true := by decide +kernel
+
+theorem rows_ok_0_0 : cert.rowsOK 0 0 1 = true := by decide +kernel
+
+theorem rows_ok_0 : cert.rowsOK 0 0 1 = true :=
+  rows_ok_0_0
+
+theorem level_ok_1 : cert.levelOK 1 = true := by decide +kernel
+
+theorem rows_ok_1_0 : cert.rowsOK 1 0 6 = true := by decide +kernel
+
+theorem rows_ok_1 : cert.rowsOK 1 0 6 = true :=
+  rows_ok_1_0
+
+theorem level_ok_2 : cert.levelOK 2 = true := by decide +kernel
+
+theorem rows_ok_2_0 : cert.rowsOK 2 0 6 = true := by decide +kernel
+
+theorem rows_ok_2 : cert.rowsOK 2 0 6 = true :=
+  rows_ok_2_0
+
+theorem levels_upto_1 : allBelow 1 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
+    true :=
+  allBelow_succ (Bool.and_intro level_ok_0 rows_ok_0) allBelow_zero
+
+theorem levels_upto_2 : allBelow 2 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
+    true :=
+  allBelow_succ (Bool.and_intro level_ok_1 rows_ok_1) levels_upto_1
+
+theorem levels_upto_3 : allBelow 3 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
+    true :=
+  allBelow_succ (Bool.and_intro level_ok_2 rows_ok_2) levels_upto_2
+
+/-- All the checks. -/
+theorem ok : cert.ok code = true :=
+  Bool.and_intro global_ok levels_upto_3
+
+theorem low_ok : lall Block.lowOK (cert.toCert code).blocks = true := by decide +kernel
+
+end Graph3
+
+namespace Graph4
+
+end Graph4
+
+namespace Graph5
+
+end Graph5
+
+namespace Graph6
+
+end Graph6
+
+namespace Graph7
+
+end Graph7
+
+namespace Graph8
+
+end Graph8
+
+namespace Graph9
+
+end Graph9
+
+namespace Graph10
+
+end Graph10
+
+namespace Graph11
+
+end Graph11
+
+namespace Graph12
+
+end Graph12
+
+namespace Graph13
+
+end Graph13
+
+namespace Graph14
+
+end Graph14
+
+namespace Graph15
+
+end Graph15
+
+namespace Graph16
+
+end Graph16
+
+end TopologyByExample.FinitePoset.HomologyCert
+
+namespace TopologyByExample.FinitePoset.Pi1Cert.Examples
+
+open TopologyByExample.GroupCert TopologyByExample.GroupCert.Examples
+
+/-- The space: graph core 3. -/
+def graph3Code : Code :=
+  ⟨[
+    1, 2, 4, 11, 21, 38], by decide +kernel⟩
+
+/-- A BFS spanning tree of the comparability graph of `graph3Code`. -/
+def graph3Tree : TreeData :=
+  ⟨0,
+  [
+    0, 3, 4, 0, 0, 1],
+  [
+    0, 2, 2, 1, 1, 3]⟩
+
+theorem graph3Tree_check : graph3Tree.check graph3Code = true := by decide +kernel
+
+/-- The strictly comparable pairs of `graph3Code`. -/
+def graph3Pairs : List (ℕ × ℕ) :=
+  [
+    (0, 3), (1, 3), (0, 4), (2, 4), (1, 5), (2, 5)]
+
+theorem graph3Pairs_eq : edgeList graph3Code = graph3Pairs := by decide +kernel
+
+/-- The generator indices of `graph3Pairs`, packed. -/
+def graph3Index : IdxTable :=
+  ⟨3, 12103458492522496⟩
+
+theorem graph3Index_check : graph3Index.checkFrom graph3Code.n 0 graph3Pairs = true := by
+  decide +kernel
+
+/-- The edge-path presentation of `graph3Code`. -/
+def graph3Edge : Pres :=
+  groupCert% "[6, [
+    [2], [6], [0], [4], [8]]]"
+
+theorem graph3Edge_eq : edgePres graph3Code graph3Tree = graph3Edge := by
+  rw [edgePres_eq_edgePresT graph3Pairs_eq graph3Index_check graph3Tree_check]
+  exact Pres.eq_of_gens_rels (by decide +kernel) (by decide +kernel)
+
+/-- A derivation over `graph3Edge`. -/
+def graph3Deriv : Derivation :=
+  groupCert% "[[
+    [
+      [2], [6], [0], [4], [8]]],
+  []]"
+
+theorem graph3Deriv_check : graph3Deriv.check graph3Edge = true := by decide +kernel
+
+theorem graph3TargetDeriv_check : (Derivation.ofRels free1).check free1 = true := by
+  decide +kernel
+
+/-- A Tietze isomorphism from `graph3Edge` to `free1`. -/
+def graph3Tietze : Tietze :=
+  groupCert% "[[
+    [], [], [], [], [], [0]],
+  [
+    [10]],
+  [
+    [], [], [], [], []],
+  [],
+  [
+    [[[], 2, true]], [[[], 0, true]], [[[], 3, true]], [[[], 1, true]], [[[], 4, true]], []],
+  [
+    []]]"
+
+theorem graph3Tietze_check :
+    graph3Tietze.check graph3Edge free1 graph3Deriv (Derivation.ofRels free1) = true := by
+  decide +kernel
+
+/-- The space of `graph3Code` is path-connected. -/
+theorem graph3_pathConnectedSpace : PathConnectedSpace graph3Code.Space :=
+  pathConnectedSpace graph3Tree graph3Tree_check
+
+/-- The fundamental group of `graph3Code` is presented by `free1`. -/
+noncomputable def graph3Pi1 :
+    FundamentalGroup graph3Code.Space (graph3Tree.rootPoint graph3Tree_check) ≃* free1.Group :=
+  (fundamentalGroupMulEquiv graph3Tree graph3Tree_check).trans <|
+    (Pres.congrMulEquiv graph3Edge_eq).trans <|
+      Tietze.mulEquiv graph3Deriv_check graph3TargetDeriv_check graph3Tietze_check
+
+/-- The four fundamental-group coordinates of `graph3Code`. -/
+theorem graph3_pi1Values : (⟨false, true, false, true⟩ : Pi1Values).Agrees graph3Code.Space :=
+  haveI := graph3_pathConnectedSpace
+  Pi1Values.agrees_of_mulEquiv graph3Pi1 _
+    (iff_of_false (not_subsingleton_of_infinite free1_infinite) Bool.false_ne_true)
+    (iff_of_true (mul_comm_of_abelianCheck graph3TargetDeriv_check (cl := []) (by decide +kernel))
+      rfl)
+    (iff_of_false (not_finite_of_infinite free1_infinite) Bool.false_ne_true)
+    (iff_of_true (free1_torsionFree) rfl)
+
+/-- The nine homotopy coordinates of graph core 3. -/
+def graph3Data : ComponentHomotopyData graph3Code :=
+  .ofFast ⟨false, true, false, true⟩ true graph3_pi1Values
+    (iff_of_true (asphericalSpace_of_heightAtMostOne
+      (show HeightAtMostOne graph3Code.Space by decide +kernel)) rfl)
+    HomologyCert.Graph3.ok HomologyCert.Graph3.low_ok
+
+end TopologyByExample.FinitePoset.Pi1Cert.Examples
+namespace TopologyByExample.FinitePoset.ReducedGraphs
+
+open MapSearch Pi1Cert.Examples
+
+/-- The witness `reduced 2777683136`, with 15 points. -/
+def w089 : Code := ⟨[1, 2, 4, 8, 16, 36, 67, 137, 276, 520, 1040, 2568, 5136, 8714, 17428],
+    by decide +kernel⟩
+
+/-- The up masks of the points of `w089`. -/
+def w089Ups : List ℕ := [193, 8258, 16676, 10888, 21776, 32, 64, 128, 256, 10752, 21504, 2048,
+    4096, 8192, 16384]
+
+/-- A dismantling of `w089` onto its core. -/
+def w089Steps : List (ℕ × ℕ) := [(5, 2), (9, 3), (10, 4), (11, 3), (12, 4)]
+
+theorem w089_ups : w089.upsOK w089Ups = true :=
+  Code.upsOK_of_transposeOK (by decide +kernel)
+
+theorem w089_dismantle : w089.checkDismantle w089Ups (2 ^ w089.n - 1) w089Steps
+    25055 = true := by
+  decide +kernel
+
+/-- A monotone self-map of `w089` without fixed points. -/
+def w089Free : List ℕ := [1, 3, 0, 0, 0, 0, 13, 6, 0, 0, 0, 0, 0, 7, 0]
+
+/-- The search problem `w089Aut`. -/
+def w089Aut : Problem where
+  n := 15
+  downs := 28678291022181173378696326164943864909393678308616648793604636082177
+  ups := 26960358049567167643227541411143124815820633548896470399913635676353
+  edges := [(2, 5), (0, 6), (1, 6), (0, 7), (3, 7), (2, 8), (4, 8), (3, 9), (4, 10), (9, 11), (10,
+      12), (1, 13), (9, 13), (2, 14), (10, 14)]
+  strict := true
+  accepted := [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]]
+  fuel := 64
+
+theorem w089_autMatches : w089Aut.Matches w089 = true := by decide +kernel
+
+/-- The search tree for the automorphisms of `w089`. -/
+def w089AutTokens : List ℕ := [1, 0]
+
+theorem w089_autRun : w089Aut.run w089Aut.degreeState w089AutTokens = true :=
+  by decide +kernel
+
+theorem w089_hspace : ¬AdmitsHSpaceStructure w089.Space :=
+  Code.not_admitsHSpaceStructure_of_check w089_ups w089_dismantle (by decide +kernel)
+    (by decide +kernel)
+
+theorem w089_fpp : ¬FixedPointProperty w089.Space :=
+  Code.not_fpp_of_not_orderFixedPointProperty
+    (Code.not_orderFixedPointProperty_of_columns (g := w089Free)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel))
+
+theorem w089_rigid : RigidSpace w089.Space :=
+  Code.rigidSpace_of_orderRigid
+    (MapSearch.Code.orderRigid_of_run w089_autMatches w089_autRun rfl (by decide +kernel))
+
+theorem w089_abel : AbelianHomeomorphismGroup w089.Space :=
+  Code.abelian_of_orderAutomorphismsCommute
+    (MapSearch.Code.orderAutomorphismsCommute_of_run w089_autMatches w089_autRun
+      rfl (by decide +kernel))
+
+theorem w089_hfpp : HomeomorphismFixedPointProperty w089.Space :=
+  Code.hfpp_of_orderAutomorphismFixedPointProperty
+    (MapSearch.Code.orderAutomorphismFixedPointProperty_of_run_accepted
+      w089_autMatches w089_autRun rfl (by decide +kernel))
+
+/-- The witness `reduced 2777683136` realises the row `5248192`. -/
+theorem w089_realises : w089.RealisesWord 5248192 :=
+  w089.realisesWord_of 5248192 (by decide +kernel)
+    (Code.iff_bit_of_true w089_rigid rfl)
+    (Code.iff_bit_of_true w089_abel rfl)
+    (Code.iff_bit_of_false w089_fpp rfl)
+    (Code.iff_bit_of_true w089_hfpp rfl)
+    (Code.iff_bit_of_false w089_hspace rfl)
+    (by decide +kernel)
+
+/-- Clopen components of `w089` and their dismantlings. -/
+def row2777683136Pieces : List Piece :=
+  [⟨10955, [(9, 3), (11, 3)], 8395, graph3Code, [0, 1, 3, 6, 7, 13], graph3Data⟩,
+   ⟨21812, [(5, 2), (10, 4), (12, 4)], 16660, circle4Code, [2, 4, 8, 14],
+       ReducedCircleComponents.circleData⟩]
+
+theorem row2777683136_partition : w089.piecesOK w089Ups
+    row2777683136Pieces = true :=
+  Code.piecesOK_of_packed w089_ups (by decide +kernel)
+
+theorem row2777683136 : w089.RealisesWord32 2777683136 :=
+  w089.realisesWord32_of_realisesWord w089_realises
+    (by decide +kernel) (by decide +kernel)
+    (Code.agrees_of_piecesOK row2777683136_partition) (by decide +kernel)
+
+end TopologyByExample.FinitePoset.ReducedGraphs
 namespace TopologyByExample.FinitePoset.HomologyCert
 
 open Code
@@ -160,7 +871,19 @@ end FinitePi12
 
 namespace FinitePi13
 
-/-- Component 13. -/
+end FinitePi13
+
+namespace FinitePi14
+
+end FinitePi14
+
+namespace FinitePi15
+
+end FinitePi15
+
+namespace FinitePi16
+
+/-- Component 16. -/
 def code : Code := ⟨[
   1,
   2,
@@ -169,12 +892,14 @@ def code : Code := ⟨[
   19,
   35,
   79,
-  143,
-  307,
+  151,
+  283,
   563,
-  1231,
-  2867,
-  5119], by decide +kernel⟩
+  1063,
+  2091,
+  6911,
+  10111,
+  19903], by decide +kernel⟩
 
 /-- Level 0: the chains with 0 points. -/
 def lv0 : FLevel where
@@ -182,7 +907,7 @@ def lv0 : FLevel where
   mt := 0
   ft := 0
   hoff := 0x100000000
-  hent := 0x2000a
+  hent := 0x2000c
   kh := 1
   kφ := 0
   frees := []
@@ -191,16 +916,16 @@ def lv0 : FLevel where
 
 /-- Level 1: the chains with 1 point. -/
 def lv1 : FLevel where
-  nl := 0xd
-  mt := 0x1000400100040010004001000400100040010004001
+  nl := 0xf
+  mt := 0x100010001000100010001000100010001000100010001000100010001
   ft := 0
   hoff := ofLimbs [
-    0xb0000000a000000070000000400000003000000020000000100000000,
-    0x160000001400000012000000120000000f0000000c]
+    0x700000006000000050000000400000003000000020000000100000000,
+    0x140000001200000010000000100000000f0000000c0000000b00000008]
   hent := ofLimbs [
-    0x10018000100200002001e000100180001001b0001001a0001001900010018,
-    0x10018000100220002001e000100180001001d0001001c000100210002001e,
-    0x2002a0001001c0002001e00010018000100230002001e]
+    0x1002700010026000100250001002400010023000100220001002100010020,
+    0x10029000100330002002a0001002000010028000100310002002a00010020,
+    0x2003a000100270002002a00010020]
   kh := 3
   kφ := 0
   frees := []
@@ -209,40 +934,46 @@ def lv1 : FLevel where
 
 /-- Level 2: the chains with 2 points. -/
 def lv2 : FLevel where
-  nl := 0x2e
+  nl := 0x3e
   mt := ofLimbs [
-    0x900440204101044021010408102401100840410110084024011005002400c005,
-    0x4401200500150024010408104012004900440204101080440111008404042010,
-    0x2401100840410204101080]
+    0x101012002100410081009001100210041004400840090011001400240030005,
+    0x801100110402020401080108401010201040104400840101020102200420081,
+    0x8801080204040408041004200440048004c0012002100410081010102010401,
+    0x24004400820102020104010801100120014001480]
   ft := ofLimbs [
     0x5000100050000000400010004000000030001000300000002000100020000,
-    0x7000300070002000700010007000000060003000600020006000100060000,
-    0x9000500090004000900010009000000080005000800040008000100080000,
-    0xb0001000b0000000a0007000a0006000a0003000a0002000a0001000a0000,
-    0xc0003000c0002000c0001000c0000000b0009000b0008000b0005000b0004,
-    0xc0009000c0008000c0007000c0006000c0005000c0004]
+    0x7000400070002000700010007000000060003000600020006000100060000,
+    0x9000500090004000900010009000000080004000800030008000100080000,
+    0xb0005000b0003000b0001000b0000000a0005000a0002000a0001000a0000,
+    0xc0007000c0006000c0005000c0004000c0003000c0002000c0001000c0000,
+    0xd0005000d0004000d0003000d0002000d0001000d0000000c000b000c0009,
+    0xe0003000e0002000e0001000e0000000d000a000d0009000d0008000d0006,
+    0xe000b000e000a000e0008000e0007000e0005000e0004]
   hoff := ofLimbs [
-    0xf0000000e000000050000000400000003000000020000000100000000,
-    0x1f0000001e0000001d0000001c0000001b0000001a0000001900000018,
-    0x35000000340000002b0000002a00000029000000280000002100000020,
-    0x3600000036000000360000003600000036000000360000003600000036,
-    0x4400000042000000400000003e0000003e0000003e0000003e0000003e,
-    0x620000005a0000005600000052000000520000004c00000046]
+    0x700000006000000050000000400000003000000020000000100000000,
+    0xf0000000e0000000d0000000c0000000b0000000a0000000900000008,
+    0x1f0000001e0000001d0000001c00000019000000160000001100000010,
+    0x2f0000002e0000002d0000002c00000029000000260000002100000020,
+    0x3000000030000000300000003000000030000000300000003000000030,
+    0x3a00000038000000360000003400000030000000300000003000000030,
+    0x4a0000004800000046000000440000004400000040000000400000003c,
+    0x6e00000064000000600000005c0000005c0000005400000052]
   hent := ofLimbs [
-    0x2001d00020015000100140002001c00020013000200120002001100020010,
-    0x100140002001e000200390001003800010031000200300001002100020020,
-    0x2003900010038000100310002003000010021000200200002001f00020015,
-    0x2001b0002001a000200190002001800020017000200160002001500020014,
-    0x2003900010038000100310002003000020020000200150001001400020020,
-    0x2002500010021000200200002001500010014000200240002002300020022,
-    0x2001500010014000200270002002600020039000100380001003100020030,
-    0x1003000020014000200390001003800010031000200300001002100020020,
-    0x1002000020014000100330002001700010032000200160001003100020015,
-    0x100300002002300010020000200140001003a000200380001003000020022,
-    0x100200002001400020036000100320001001a000200160001003b00020038,
-    0x2003800010030000100260002002200010020000200140002003800010030,
-    0x2003e0001003a]
-  kh := 9
+    0x2001f0002001e0002001d0002001c0002001b0002001a0002001900020018,
+    0x2002700020026000200250002002400020023000200220002002100020020,
+    0x200320001001a0002003d000100310002003000020019000100180002003c,
+    0x2002b0002002a00020029000200280002003f000200340001001c0002003e,
+    0x2003000010018000200450001003100020030000200190001001800020044,
+    0x2002f0002002e0002002d0002002c00020047000200360001001e00020046,
+    0x200320001001a000200300001001800010031000200300002001900010018,
+    0x2003a000200300001002200010018000200360001001e000200340001001c,
+    0x1005100020025000100500002002400020042000200340001002a0001001c,
+    0x100500002003e0001003c00020032000200240001001a0001005200020026,
+    0x1004400020036000200240001001e00010053000200270001005600020054,
+    0x20054000100500001003c000200240001005b000200580001005000020047,
+    0x200320001002e000200240001001a00020058000100500001004400020024,
+    0x2005e0001005600020054000100500002003e0001003c]
+  kh := 0xa
   kφ := 0
   frees := []
   pairs := []
@@ -250,87 +981,129 @@ def lv2 : FLevel where
 
 /-- Level 3: the chains with 3 points. -/
 def lv3 : FLevel where
-  nl := 0x40
+  nl := 0x60
   mt := ofLimbs [
-    0x5102480c40511108844242110910484224111045022410c085025012408c045,
-    0x2841404a0149024412049014112085024811244121090448122411108844412,
-    0x4442205101844421210508182441120850418114086025011805402600d00551,
-    0x9104842405201890]
+    0x405044408841090211022404440850109012402440430085009401240230045,
+    0x821104120444084809101120144024803100510442084405080908441084203,
+    0x48025003200530406020c0118012440484090112012120421084110812090411,
+    0x1444088411012201422084210812101409081110212041404480850092011401,
+    0x1410181210212041408180450086009401180150026003400548409011201240,
+    0x9041202240148018841101220144018221042208]
   ft := ofLimbs [
     0x1000e000c0000000b00090003000b00080002000a00090001000a00080000,
-    0x100006001200110005001200100004000f000d0003000f000c0002000e000d,
-    0x17001500070017001400060016001500050016001400040013001100070013,
-    0x9001c00180008001b00190003001b00180002001a00190001001a00180000,
-    0x1a000e001d0019000d001d0018000c001c001b000b001c001a000a001c0019,
-    0x21001f00070021001e00060020001f00050020001e0004001d001b000f001d,
-    0x150023001e00140022002100130022002000120022001f00110022001e0010,
-    0x2400020026002500010026002400000023002100170023002000160023001f,
-    0x29002500070029002400060028002500050028002400040027002500030027,
-    0xd002b0024000c002a0027000b002a0026000a002a00250009002a00240008,
-    0x280012002c00250011002c00240010002b0027000f002b0026000e002b0025,
-    0x2d00290017002d00280016002d00250015002d00240014002c00290013002c]
+    0x100004001200110003001200100002000f000d0005000f000c0004000e000d,
+    0x17001500070017001400060016001500050016001400040013001100050013,
+    0x3001e001c0002001b00190007001b00180006001a00190001001a00180000,
+    0x200002002200210001002200200000001f001d0007001f001c0006001e001d,
+    0x25002100070025002000060024002100050024002000040023002100030023,
+    0xd00270020000c00260023000b00260022000a002600210009002600200008,
+    0x24001600280021001500280020001400270024000f00270022000e00270021,
+    0x290025001f00290023001e00290021001d00290020001c0028002500170028,
+    0x5002e002a0004002d002b0003002d002a0002002c002b0001002c002a0000,
+    0x2c000a0030002b00090030002a0008002f002b0007002f002a0006002e002b,
+    0x31002e00130031002d00120031002b00110031002a00100030002d000b0030,
+    0x190033002a00180032002f00170032002e00160032002b00150032002a0014,
+    0x3400020036003500010036003400000033002f001b0033002c001a0033002b,
+    0x39003500070039003400060038003500050038003400040037003500030037,
+    0x11003b00340010003a0038000f003a0036000e003a0035000d003a0034000c,
+    0x36001a003c00350019003c00340018003b00380013003b00370012003b0035,
+    0x3d0039001f003d0037001e003d0035001d003d0034001c003c0039001b003c]
   hoff := ofLimbs [
     0x700000006000000050000000400000003000000020000000100000000,
-    0xf0000000e0000000d0000000c0000000b0000000a0000000900000008,
-    0x1000000010000000100000001000000010000000100000001000000010,
-    0x1000000010000000100000001000000010000000100000001000000010,
-    0x1000000010000000100000001000000010000000100000001000000010,
-    0x1e0000001c0000001a0000001800000016000000140000001200000010,
-    0x2800000028000000240000002000000020000000200000002000000020,
-    0x3800000038000000340000003000000030000000300000003000000030,
-    0x40]
+    0x1f0000001e0000001d0000001c00000013000000120000000900000008,
+    0x2700000026000000250000002400000023000000220000002100000020,
+    0x2800000028000000280000002800000028000000280000002800000028,
+    0x2800000028000000280000002800000028000000280000002800000028,
+    0x2800000028000000280000002800000028000000280000002800000028,
+    0x3800000038000000300000003000000028000000280000002800000028,
+    0x400000004000000040000000400000003c0000003c0000003a00000038,
+    0x4c0000004c0000004c0000004c00000048000000480000004200000040,
+    0x72000000700000006e0000006c00000052000000500000004e0000004c,
+    0x8c0000008c0000007c0000007c0000007c0000007c0000007c0000007c,
+    0xbc000000bc000000a00000009c0000009c000000980000009000000090,
+    0xc4]
   hent := ofLimbs [
     0x1000700010006000100050001000400010003000100020001000100010000,
-    0x1000f0001000e0001000d0001000c0001000b0001000a0001000900010008,
-    0x2001300010003000200120001000200020011000100010002001000010000,
-    0x2001b0001000b0002001a0001000a00020019000100090002001800010008,
-    0x1001500020011000200050001000100010014000200100002000400010000,
-    0x2001600010014000100120002001000010006000200040002000200010000,
-    0x1001d000200190002000d000100090001001c000200180002000c00010008,
-    0x2001e0001001c0001001a000200180001000e0002000c0002000a00010008]
-  kh := 8
-  kφ := 0
+    0x1001200010011000200100001000300020002000200010001000000010014,
+    0x100170002000b0001000a0001000900020008000100160001001500020013,
+    0x1000b0001000a00010009000100080001001b0002001a0002001900010018,
+    0x1000f0001000e0001000d0001000c0001001f0001001e0001001d0001001c,
+    0x2001300010012000100110002001000010003000200020002000100010000,
+    0x1001b0002001a00020019000100180002000b0001000a0001000900020008,
+    0x2001200010010000100020002000000010011000200010001001000020000,
+    0x1001b0002001a000100180002000b0001000a000200080001001800020008,
+    0x200210001000500020020000100040002001a000100180001000a00020008,
+    0x1000700020006000100030002000200020001000100000002002400010014,
+    0x200130001001200010011000200100001000b0002000a0002000900010008,
+    0x100220002001b0001001a0001001900020018000200170001001600010015,
+    0x2002300010007000200220001000600010027000200260002002500020023,
+    0x100200001001f0002001d0001001c00010005000200040002002a0001001e,
+    0x200090001000800010007000200060002002b000100290002002800020021,
+    0x2001b0001001a000100190002001800020017000100160001000b0002000a,
+    0x2002600010022000100160002000600010027000200260002002300010022,
+    0x100290002002800020021000100200002001d0001001c0001000500020004,
+    0x1002c00020024000100140002000c00020028000100200001001c00020004,
+    0x2000900010008000100070002000600010003000200020002000100010000,
+    0x10015000200130001001200010011000200100002000d0001000b0002000a,
+    0x20023000100220002001b0001001a00010019000200180002001700010016,
+    0x2001e000100140001000e0002000c0001002d000100270002002600020025,
+    0x2002e0001002c0001002a00020024]
+  kh := 0x1c
+  kφ := 1
   frees := []
-  pairs := []
+  pairs := [
+    (2, ⟨[(24, -1), (25, 1), (30, 1), (31, -1), (48, 1), (49, -1), (54, -1), (55, 1)],
+      0x2020880200a0000000080800,
+      ofLimbs [
+        0x200000000000000000000000000000000000000000000,
+        0x2000000000000,
+        0x0,
+        0x20000000200000000000000000000,
+        0x2000000000000000100000000000000000000000000000000000000020000,
+        0x10000000000000000000000000000000100000000000000000000]⟩)]
   bcells := []
 
 /-- Level 4: the chains with 4 points. -/
 def lv4 : FLevel where
-  nl := 0x20
+  nl := 0x30
   mt := ofLimbs [
-    0x25412608d0455112885424a114912485224911245122490c485225112488c445,
-    0x91148864252118914486225111845422610d0858]
+    0x204530446084c051809244448849091211212442448431085209441248231045,
+    0x6043408548449085203240544448885109221142248445085210940948125023,
+    0x9045208640548098845108620344058225044608541098125024]
   ft := ofLimbs [
-    0x17001500130003001700140012000200160015001100010016001400100000,
-    0x1b001900130007001b001800120006001a001900110005001a001800100004,
-    0x230021001f000b00230020001e000a00220021001d000900220020001c0008,
-    0x270025001f000f00270024001e000e00260025001d000d00260024001c000c,
-    0x330031002b000300330030002a000200320031002900010032003000280000,
-    0x370035002b000700370034002a000600360035002900050036003400280004,
-    0x3b0039002f000b003b0038002e000a003a0039002d0009003a0038002c0008,
-    0x3f003d002f000f003f003c002e000e003e003d002d000d003e003c002c000c]
+    0x230021001b000300230020001a000200220021001900010022002000180000,
+    0x270025001d000700270024001c000600260025001900050026002400180004,
+    0x2b0029001f000f002b0028001e000e002a0029001d000d002a0028001c000c,
+    0x2f002d001f0017002f002c001e0016002e002d001b0015002e002c001a0014,
+    0x3b003900330003003b003800320002003a003900310001003a003800300000,
+    0x3f003d0035000b003f003c0034000a003e003d00330009003e003c00320008,
+    0x4300410037000f004300400036000e004200410035000d004200400034000c,
+    0x47004500370013004700440036001200460045003100110046004400300010,
+    0x530051004d000700530050004c000600520051004900050052005000480004,
+    0x570055004d000b00570054004c000a00560055004b000900560054004a0008,
+    0x5b0059004f0013005b0058004e0012005a005900490011005a005800480010,
+    0x5f005d004f0017005f005c004e0016005e005d004b0015005e005c004a0014]
   hoff := 0
   hent := 0
   kh := 0
   kφ := 1
-  frees := [
-    ⟨[(0, 1), (1, -1), (2, -1), (3, 1), (4, -1), (5, 1), (6, 1), (7, -1), (16, -1),
-      (17, 1), (18, 1), (19, -1), (20, 1), (21, -1), (22, -1), (23, 1)],
-     0x800000,
+  frees := []
+  pairs := []
+  bcells := [
+    ⟨[(0, -1), (1, 1), (2, 1), (3, -1), (4, -1), (5, 1), (6, 1), (7, -1), (8, -1),
+      (9, 1), (10, 1), (11, -1), (12, -1), (13, 1), (14, 1), (15, -1), (16, 1),
+      (17, -1), (18, -1), (19, 1), (20, 1), (21, -1), (22, -1), (23, 1), (24, 1),
+      (25, -1), (26, -1), (27, 1), (28, 1), (29, -1), (30, -1), (31, 1), (32, 1),
+      (33, -1), (34, -1), (35, 1), (36, -1), (37, 1), (38, 1), (39, -1), (40, -1),
+      (41, 1), (42, 1), (43, -1), (44, 1), (45, -1), (46, -1), (47, 1)],
+     0x800000000000,
      ofLimbs [
        0x0,
-       0x20000000000000000000000000000]⟩,
-    ⟨[(8, 1), (9, -1), (10, -1), (11, 1), (12, -1), (13, 1), (14, 1), (15, -1),
-      (24, -1), (25, 1), (26, 1), (27, -1), (28, 1), (29, -1), (30, -1), (31, 1)],
-     0x80000000,
-     ofLimbs [
        0x0,
        0x2000000000000000000000000000000000000000000000000000000000000]⟩]
-  pairs := []
-  bcells := []
 
 /-- The certificate. -/
-def cert : FCert := ⟨8, [lv0, lv1, lv2, lv3, lv4]⟩
+def cert : FCert := ⟨9, [lv0, lv1, lv2, lv3, lv4]⟩
 
 theorem top_ok : topOK code (llen cert.levels) = true := by decide +kernel
 
@@ -385,30 +1158,30 @@ theorem rows_ok_0 : cert.rowsOK 0 0 1 = true :=
 
 theorem level_ok_1 : cert.levelOK 1 = true := by decide +kernel
 
-theorem rows_ok_1_0 : cert.rowsOK 1 0 13 = true := by decide +kernel
+theorem rows_ok_1_0 : cert.rowsOK 1 0 15 = true := by decide +kernel
 
-theorem rows_ok_1 : cert.rowsOK 1 0 13 = true :=
+theorem rows_ok_1 : cert.rowsOK 1 0 15 = true :=
   rows_ok_1_0
 
 theorem level_ok_2 : cert.levelOK 2 = true := by decide +kernel
 
-theorem rows_ok_2_0 : cert.rowsOK 2 0 46 = true := by decide +kernel
+theorem rows_ok_2_0 : cert.rowsOK 2 0 62 = true := by decide +kernel
 
-theorem rows_ok_2 : cert.rowsOK 2 0 46 = true :=
+theorem rows_ok_2 : cert.rowsOK 2 0 62 = true :=
   rows_ok_2_0
 
 theorem level_ok_3 : cert.levelOK 3 = true := by decide +kernel
 
-theorem rows_ok_3_0 : cert.rowsOK 3 0 64 = true := by decide +kernel
+theorem rows_ok_3_0 : cert.rowsOK 3 0 96 = true := by decide +kernel
 
-theorem rows_ok_3 : cert.rowsOK 3 0 64 = true :=
+theorem rows_ok_3 : cert.rowsOK 3 0 96 = true :=
   rows_ok_3_0
 
 theorem level_ok_4 : cert.levelOK 4 = true := by decide +kernel
 
-theorem rows_ok_4_0 : cert.rowsOK 4 0 32 = true := by decide +kernel
+theorem rows_ok_4_0 : cert.rowsOK 4 0 48 = true := by decide +kernel
 
-theorem rows_ok_4 : cert.rowsOK 4 0 32 = true :=
+theorem rows_ok_4 : cert.rowsOK 4 0 48 = true :=
   rows_ok_4_0
 
 theorem levels_upto_1 : allBelow 1 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
@@ -437,24 +1210,12 @@ theorem ok : cert.ok code = true :=
 
 theorem low_ok : lall Block.lowOK (cert.toCert code).blocks = true := by decide +kernel
 
-theorem values : HomologyValues.ofCert (cert.toCert code) = ⟨false, false, true, true⟩ := by
+theorem values : HomologyValues.ofCert (cert.toCert code) = ⟨false, true, false, true⟩ := by
   decide +kernel
 
 /-- The homology values of the space. -/
-theorem agrees : (⟨false, false, true, true⟩ : HomologyValues).Agrees code.Space :=
+theorem agrees : (⟨false, true, false, true⟩ : HomologyValues).Agrees code.Space :=
   values ▸ HomologyValues.agrees_ofCert (FCert.sound ok) low_ok
-
-end FinitePi13
-
-namespace FinitePi14
-
-end FinitePi14
-
-namespace FinitePi15
-
-end FinitePi15
-
-namespace FinitePi16
 
 end FinitePi16
 
@@ -516,313 +1277,248 @@ namespace TopologyByExample.FinitePoset.Pi1Cert.Examples
 
 open TopologyByExample.GroupCert TopologyByExample.GroupCert.Examples
 
-/-- The space: component 13. -/
-def finitePi13Code : Code :=
+/-- The space: component 16. -/
+def finitePi16Code : Code :=
   ⟨[
-    1, 2, 7, 11, 19, 35, 79, 143, 307, 563, 1231, 2867, 5119], by decide +kernel⟩
+    1, 2, 7, 11, 19, 35, 79, 151, 283, 563, 1063, 2091, 6911, 10111, 19903], by decide +kernel⟩
 
-/-- A BFS spanning tree of the comparability graph of `finitePi13Code`. -/
-def finitePi13Tree : TreeData :=
+/-- A BFS spanning tree of the comparability graph of `finitePi16Code`. -/
+def finitePi16Tree : TreeData :=
   ⟨0,
   [
-    0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   [
-    0, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]⟩
+    0, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]⟩
 
-theorem finitePi13Tree_check : finitePi13Tree.check finitePi13Code = true := by decide +kernel
+theorem finitePi16Tree_check : finitePi16Tree.check finitePi16Code = true := by decide +kernel
 
-/-- The strictly comparable pairs of `finitePi13Code`. -/
-def finitePi13Pairs : List (ℕ × ℕ) :=
+/-- The strictly comparable pairs of `finitePi16Code`. -/
+def finitePi16Pairs : List (ℕ × ℕ) :=
   [
     (0, 2), (1, 2), (0, 3), (1, 3), (0, 4), (1, 4), (0, 5), (1, 5), (0, 6), (1, 6), (2, 6), (3, 6),
-    (0, 7), (1, 7), (2, 7), (3, 7), (0, 8), (1, 8), (4, 8), (5, 8), (0, 9), (1, 9), (4, 9), (5, 9),
-    (0, 10), (1, 10), (2, 10), (3, 10), (6, 10), (7, 10), (0, 11), (1, 11), (4, 11), (5, 11),
-    (8, 11), (9, 11), (0, 12), (1, 12), (2, 12), (3, 12), (4, 12), (5, 12), (6, 12), (7, 12),
-    (8, 12), (9, 12)]
+    (0, 7), (1, 7), (2, 7), (4, 7), (0, 8), (1, 8), (3, 8), (4, 8), (0, 9), (1, 9), (4, 9), (5, 9),
+    (0, 10), (1, 10), (2, 10), (5, 10), (0, 11), (1, 11), (3, 11), (5, 11), (0, 12), (1, 12),
+    (2, 12), (3, 12), (4, 12), (5, 12), (6, 12), (7, 12), (9, 12), (11, 12), (0, 13), (1, 13),
+    (2, 13), (3, 13), (4, 13), (5, 13), (6, 13), (8, 13), (9, 13), (10, 13), (0, 14), (1, 14),
+    (2, 14), (3, 14), (4, 14), (5, 14), (7, 14), (8, 14), (10, 14), (11, 14)]
 
-theorem finitePi13Pairs_eq : edgeList finitePi13Code = finitePi13Pairs := by decide +kernel
+theorem finitePi16Pairs_eq : edgeList finitePi16Code = finitePi16Pairs := by decide +kernel
 
-/-- The generator indices of `finitePi13Pairs`, packed. -/
-def finitePi13Index : IdxTable :=
+/-- The generator indices of `finitePi16Pairs`, packed. -/
+def finitePi16Index : IdxTable :=
   ⟨6, ofChunks [
-      9588216939495817216, 5558692372725900409, 157246804, 2611776324490, 43917518086258688,
-      9224939940435984384, 8412724103928086568, 680193, 11276124160, 189147138490368,
-      3208814734501478400, 0, 2915]⟩
+      9588216939495817216, 5121771727718359153, 3777397267973330, 2313161373808328704,
+      9235756935830058674, 957121167364, 10062167491397550080, 15492382718154506243, 242193910,
+      213717572648960, 13835058055282163712, 59401, 4107062476800, 3647915698170101760, 0,
+      1020002304, 68691164311584768]⟩
 
-theorem finitePi13Index_check : finitePi13Index.checkFrom finitePi13Code.n 0 finitePi13Pairs = true
+theorem finitePi16Index_check : finitePi16Index.checkFrom finitePi16Code.n 0 finitePi16Pairs = true
     := by
   decide +kernel
 
-/-- The edge-path presentation of `finitePi13Code`. -/
-def finitePi13Edge : Pres :=
-  groupCert% "[46, [
-    [0, 20, 17], [0, 28, 25], [0, 52, 49], [0, 76, 73], [2, 20, 19], [2, 28, 27], [2, 52, 51],
-    [2, 76, 75], [4, 22, 17], [4, 30, 25], [4, 54, 49], [4, 78, 73], [6, 22, 19], [6, 30, 27],
-    [6, 54, 51], [6, 78, 75], [8, 36, 33], [8, 44, 41], [8, 64, 61], [8, 80, 73], [10, 36, 35],
-    [10, 44, 43], [10, 64, 63], [10, 80, 75], [12, 38, 33], [12, 46, 41], [12, 66, 61],
-    [12, 82, 73], [14, 38, 35], [14, 46, 43], [14, 66, 63], [14, 82, 75], [16, 56, 49],
-    [16, 84, 73], [18, 56, 51], [18, 84, 75], [20, 56, 53], [20, 84, 77], [22, 56, 55],
-    [22, 84, 79], [24, 58, 49], [24, 86, 73], [26, 58, 51], [26, 86, 75], [28, 58, 53],
-    [28, 86, 77], [30, 58, 55], [30, 86, 79], [32, 68, 61], [32, 88, 73], [34, 68, 63],
-    [34, 88, 75], [36, 68, 65], [36, 88, 81], [38, 68, 67], [38, 88, 83], [40, 70, 61],
-    [40, 90, 73], [42, 70, 63], [42, 90, 75], [44, 70, 65], [44, 90, 81], [46, 70, 67],
-    [46, 90, 83], [2], [0], [4], [8], [12], [16], [24], [32], [40], [48], [60], [72]]]"
+/-- The edge-path presentation of `finitePi16Code`. -/
+def finitePi16Edge : Pres :=
+  groupCert% "[62, [
+    [0, 20, 17], [0, 28, 25], [0, 52, 49], [0, 68, 65], [0, 88, 85], [0, 108, 105], [2, 20, 19],
+    [2, 28, 27], [2, 52, 51], [2, 68, 67], [2, 88, 87], [2, 108, 107], [4, 22, 17], [4, 36, 33],
+    [4, 60, 57], [4, 70, 65], [4, 90, 85], [4, 110, 105], [6, 22, 19], [6, 36, 35], [6, 60, 59],
+    [6, 70, 67], [6, 90, 87], [6, 110, 107], [8, 30, 25], [8, 38, 33], [8, 44, 41], [8, 72, 65],
+    [8, 92, 85], [8, 112, 105], [10, 30, 27], [10, 38, 35], [10, 44, 43], [10, 72, 67],
+    [10, 92, 87], [10, 112, 107], [12, 46, 41], [12, 54, 49], [12, 62, 57], [12, 74, 65],
+    [12, 94, 85], [12, 114, 105], [14, 46, 43], [14, 54, 51], [14, 62, 59], [14, 74, 67],
+    [14, 94, 87], [14, 114, 107], [16, 76, 65], [16, 96, 85], [18, 76, 67], [18, 96, 87],
+    [20, 76, 69], [20, 96, 89], [22, 76, 71], [22, 96, 91], [24, 78, 65], [24, 116, 105],
+    [26, 78, 67], [26, 116, 107], [28, 78, 69], [28, 116, 109], [30, 78, 73], [30, 116, 113],
+    [32, 98, 85], [32, 118, 105], [34, 98, 87], [34, 118, 107], [36, 98, 91], [36, 118, 111],
+    [38, 98, 93], [38, 118, 113], [40, 80, 65], [40, 100, 85], [42, 80, 67], [42, 100, 87],
+    [44, 80, 73], [44, 100, 93], [46, 80, 75], [46, 100, 95], [48, 102, 85], [48, 120, 105],
+    [50, 102, 87], [50, 120, 107], [52, 102, 89], [52, 120, 109], [54, 102, 95], [54, 120, 115],
+    [56, 82, 65], [56, 122, 105], [58, 82, 67], [58, 122, 107], [60, 82, 71], [60, 122, 111],
+    [62, 82, 75], [62, 122, 115], [2], [0], [4], [8], [12], [16], [24], [32], [40], [48], [56],
+    [64], [84], [104]]]"
 
-theorem finitePi13Edge_eq : edgePres finitePi13Code finitePi13Tree = finitePi13Edge := by
-  rw [edgePres_eq_edgePresT finitePi13Pairs_eq finitePi13Index_check finitePi13Tree_check]
+theorem finitePi16Edge_eq : edgePres finitePi16Code finitePi16Tree = finitePi16Edge := by
+  rw [edgePres_eq_edgePresT finitePi16Pairs_eq finitePi16Index_check finitePi16Tree_check]
   exact Pres.eq_of_gens_rels (by decide +kernel) (by decide +kernel)
 
-/-- A derivation over `finitePi13Edge`. -/
-def finitePi13Deriv : Derivation :=
+/-- A derivation over `finitePi16Edge`. -/
+def finitePi16Deriv : Derivation :=
   groupCert% "[[
     [
-      [0, 20, 17], [0, 28, 25], [0, 52, 49], [0, 76, 73], [2, 20, 19], [2, 28, 27], [2, 52, 51],
-      [2, 76, 75], [4, 22, 17], [4, 30, 25], [4, 54, 49], [4, 78, 73], [6, 22, 19], [6, 30, 27],
-      [6, 54, 51], [6, 78, 75]],
+      [0, 20, 17], [0, 28, 25], [0, 52, 49], [0, 68, 65], [0, 88, 85], [0, 108, 105], [2, 20, 19],
+      [2, 28, 27], [2, 52, 51], [2, 68, 67], [2, 88, 87], [2, 108, 107], [4, 22, 17], [4, 36, 33],
+      [4, 60, 57], [4, 70, 65]],
     [
-      [8, 36, 33], [8, 44, 41], [8, 64, 61], [8, 80, 73], [10, 36, 35], [10, 44, 43], [10, 64, 63],
-      [10, 80, 75], [12, 38, 33], [12, 46, 41], [12, 66, 61], [12, 82, 73], [14, 38, 35],
-      [14, 46, 43], [14, 66, 63], [14, 82, 75]],
+      [4, 90, 85], [4, 110, 105], [6, 22, 19], [6, 36, 35], [6, 60, 59], [6, 70, 67], [6, 90, 87],
+      [6, 110, 107], [8, 30, 25], [8, 38, 33], [8, 44, 41], [8, 72, 65], [8, 92, 85],
+      [8, 112, 105], [10, 30, 27], [10, 38, 35]],
     [
-      [16, 56, 49], [16, 84, 73], [18, 56, 51], [18, 84, 75], [20, 56, 53], [20, 84, 77],
-      [22, 56, 55], [22, 84, 79], [24, 58, 49], [24, 86, 73], [26, 58, 51], [26, 86, 75],
-      [28, 58, 53], [28, 86, 77], [30, 58, 55], [30, 86, 79]],
+      [10, 44, 43], [10, 72, 67], [10, 92, 87], [10, 112, 107], [12, 46, 41], [12, 54, 49],
+      [12, 62, 57], [12, 74, 65], [12, 94, 85], [12, 114, 105], [14, 46, 43], [14, 54, 51],
+      [14, 62, 59], [14, 74, 67], [14, 94, 87], [14, 114, 107]],
     [
-      [32, 68, 61], [32, 88, 73], [34, 68, 63], [34, 88, 75], [36, 68, 65], [36, 88, 81],
-      [38, 68, 67], [38, 88, 83], [40, 70, 61], [40, 90, 73], [42, 70, 63], [42, 90, 75],
-      [44, 70, 65], [44, 90, 81], [46, 70, 67], [46, 90, 83]],
+      [16, 76, 65], [16, 96, 85], [18, 76, 67], [18, 96, 87], [20, 76, 69], [20, 96, 89],
+      [22, 76, 71], [22, 96, 91], [24, 78, 65], [24, 116, 105], [26, 78, 67], [26, 116, 107],
+      [28, 78, 69], [28, 116, 109], [30, 78, 73], [30, 116, 113]],
     [
-      [2], [0], [4], [8], [12], [16], [24], [32], [40], [48], [60], [72], [20, 19], [28, 27],
-      [52, 51], [76, 75]],
+      [32, 98, 85], [32, 118, 105], [34, 98, 87], [34, 118, 107], [36, 98, 91], [36, 118, 111],
+      [38, 98, 93], [38, 118, 113], [40, 80, 65], [40, 100, 85], [42, 80, 67], [42, 100, 87],
+      [44, 80, 73], [44, 100, 93], [46, 80, 75], [46, 100, 95]],
     [
-      [20, 17], [28, 25], [52, 49], [76, 73], [22, 17], [30, 25], [54, 49], [78, 73], [36, 33],
-      [44, 41], [64, 61], [80, 73], [38, 33], [46, 41], [66, 61], [82, 73]],
+      [48, 102, 85], [48, 120, 105], [50, 102, 87], [50, 120, 107], [52, 102, 89], [52, 120, 109],
+      [54, 102, 95], [54, 120, 115], [56, 82, 65], [56, 122, 105], [58, 82, 67], [58, 122, 107],
+      [60, 82, 71], [60, 122, 111], [62, 82, 75], [62, 122, 115]],
     [
-      [20], [22], [56, 49], [84, 73], [19], [18], [6, 22], [6], [28], [30], [58, 49], [86, 73],
-      [27], [26], [36], [38]],
+      [2], [0], [4], [8], [12], [16], [24], [32], [40], [48], [56], [64], [84], [104], [20, 19],
+      [28, 27]],
     [
-      [68, 61], [88, 73], [10, 35], [14, 35], [44], [46], [70, 61], [90, 73], [10, 43], [52], [54],
-      [56], [58], [51], [50], [64]],
+      [52, 51], [68, 67], [88, 87], [108, 107], [20, 17], [28, 25], [52, 49], [68, 65], [88, 85],
+      [108, 105], [22, 17], [36, 33], [60, 57], [70, 65], [90, 85], [110, 105]],
     [
-      [66], [68], [70], [10, 63], [76], [78], [80], [82], [84], [86], [88], [90], [75], [74],
-      [10, 80], [10]],
+      [30, 25], [38, 33], [44, 41], [72, 65], [92, 85], [112, 105], [46, 41], [54, 49], [62, 57],
+      [74, 65], [94, 85], [114, 105], [20], [22], [76, 65], [96, 85]],
     [
-      [35], [43], [63], [34], [14], [42], [62]]],
+      [19], [18], [6, 22], [6], [36, 35], [60, 59], [28], [30], [78, 65], [116, 105], [27], [26],
+      [10, 30], [10], [44, 43], [36]],
+    [
+      [38], [98, 85], [118, 105], [35], [34], [44], [46], [80, 65], [100, 85], [43], [42],
+      [14, 46], [14], [52], [54], [102, 85]],
+    [
+      [120, 105], [51], [50], [60], [62], [82, 65], [122, 105], [59], [58], [68], [70], [72], [74],
+      [76], [78], [80]],
+    [
+      [82], [67], [66], [88], [90], [92], [94], [96], [98], [100], [102], [87], [86], [108], [110],
+      [112]],
+    [
+      [114], [116], [118], [120], [122], [107], [106]]],
   [
-    [[[], 64, true], [[], 4, false]], [[[], 64, true], [[], 5, false]],
-    [[[], 64, true], [[], 6, false]], [[[], 64, true], [[], 7, false]],
-    [[[], 65, true], [[], 0, false]], [[[], 65, true], [[], 1, false]],
-    [[[], 65, true], [[], 2, false]], [[[], 65, true], [[], 3, false]],
-    [[[], 66, true], [[], 8, false]], [[[], 66, true], [[], 9, false]],
-    [[[], 66, true], [[], 10, false]], [[[], 66, true], [[], 11, false]],
-    [[[], 67, true], [[], 16, false]], [[[], 67, true], [[], 17, false]],
-    [[[], 67, true], [[], 18, false]], [[[], 67, true], [[], 19, false]],
-    [[[], 68, true], [[], 24, false]], [[[], 68, true], [[], 25, false]],
-    [[[], 68, true], [[], 26, false]], [[[], 68, true], [[], 27, false]],
-    [[[20, 17], 69, false], [[], 80, false]], [[[22, 17], 69, false], [[], 84, false]],
-    [[[], 69, true], [[], 32, false]], [[[], 69, true], [[], 33, false]],
-    [[[], 96, true], [[], 76, false]], [[[], 100, true]],
-    [[[6, 22, 19], 101, false], [[], 12, false]], [[[6], 97, true], [[], 102, false]],
-    [[[28, 25], 70, false], [[], 81, false]], [[[30, 25], 70, false], [[], 85, false]],
-    [[[], 70, true], [[], 40, false]], [[[], 70, true], [[], 41, false]],
-    [[[], 104, true], [[], 77, false]], [[[], 108, true]],
-    [[[36, 33], 71, false], [[], 88, false]], [[[38, 33], 71, false], [[], 92, false]],
-    [[[], 71, true], [[], 48, false]], [[[], 71, true], [[], 49, false]],
-    [[[10], 110, true], [[], 20, false]], [[[14], 111, true], [[], 28, false]],
-    [[[44, 41], 72, false], [[], 89, false]], [[[46, 41], 72, false], [[], 93, false]],
-    [[[], 72, true], [[], 56, false]], [[[], 72, true], [[], 57, false]],
-    [[[10], 116, true], [[], 21, false]], [[[52, 49], 73, false], [[], 82, false]],
-    [[[54, 49], 73, false], [[], 86, false]], [[[56, 49], 73, false], [[], 98, false]],
-    [[[58, 49], 73, false], [[], 106, false]], [[[], 121, true], [[], 78, false]],
-    [[[], 125, true]], [[[64, 61], 74, false], [[], 90, false]],
-    [[[66, 61], 74, false], [[], 94, false]], [[[68, 61], 74, false], [[], 112, false]],
-    [[[70, 61], 74, false], [[], 118, false]], [[[10], 127, true], [[], 22, false]],
-    [[[76, 73], 75, false], [[], 83, false]], [[[78, 73], 75, false], [[], 87, false]],
-    [[[80, 73], 75, false], [[], 91, false]], [[[82, 73], 75, false], [[], 95, false]],
-    [[[84, 73], 75, false], [[], 99, false]], [[[86, 73], 75, false], [[], 107, false]],
-    [[[88, 73], 75, false], [[], 113, false]], [[[90, 73], 75, false], [[], 119, false]],
-    [[[], 132, true], [[], 79, false]], [[[], 140, true]],
-    [[[10, 80, 75], 141, false], [[], 23, false]], [[[10], 134, true], [[], 142, false]],
-    [[[], 143, true], [[], 114, false]], [[[], 143, true], [[], 120, false]],
-    [[[], 143, true], [[], 131, false]], [[[], 144, true]],
-    [[[14, 35], 147, false], [[], 115, false]], [[[], 145, true]], [[[], 146, true]]]]"
+    [[[], 96, true], [[], 6, false]], [[[], 96, true], [[], 7, false]],
+    [[[], 96, true], [[], 8, false]], [[[], 96, true], [[], 9, false]],
+    [[[], 96, true], [[], 10, false]], [[[], 96, true], [[], 11, false]],
+    [[[], 97, true], [[], 0, false]], [[[], 97, true], [[], 1, false]],
+    [[[], 97, true], [[], 2, false]], [[[], 97, true], [[], 3, false]],
+    [[[], 97, true], [[], 4, false]], [[[], 97, true], [[], 5, false]],
+    [[[], 98, true], [[], 12, false]], [[[], 98, true], [[], 13, false]],
+    [[[], 98, true], [[], 14, false]], [[[], 98, true], [[], 15, false]],
+    [[[], 98, true], [[], 16, false]], [[[], 98, true], [[], 17, false]],
+    [[[], 99, true], [[], 24, false]], [[[], 99, true], [[], 25, false]],
+    [[[], 99, true], [[], 26, false]], [[[], 99, true], [[], 27, false]],
+    [[[], 99, true], [[], 28, false]], [[[], 99, true], [[], 29, false]],
+    [[[], 100, true], [[], 36, false]], [[[], 100, true], [[], 37, false]],
+    [[[], 100, true], [[], 38, false]], [[[], 100, true], [[], 39, false]],
+    [[[], 100, true], [[], 40, false]], [[[], 100, true], [[], 41, false]],
+    [[[20, 17], 101, false], [[], 116, false]], [[[22, 17], 101, false], [[], 122, false]],
+    [[[], 101, true], [[], 48, false]], [[[], 101, true], [[], 49, false]],
+    [[[], 140, true], [[], 110, false]], [[[], 144, true]],
+    [[[6, 22, 19], 145, false], [[], 18, false]], [[[6], 141, true], [[], 146, false]],
+    [[[], 147, true], [[], 19, false]], [[[], 147, true], [[], 20, false]],
+    [[[28, 25], 102, false], [[], 117, false]], [[[30, 25], 102, false], [[], 128, false]],
+    [[[], 102, true], [[], 56, false]], [[[], 102, true], [[], 57, false]],
+    [[[], 150, true], [[], 111, false]], [[[], 154, true]],
+    [[[10, 30, 27], 155, false], [[], 30, false]], [[[10], 151, true], [[], 156, false]],
+    [[[], 157, true], [[], 32, false]], [[[36, 33], 103, false], [[], 123, false]],
+    [[[38, 33], 103, false], [[], 129, false]], [[[], 103, true], [[], 64, false]],
+    [[[], 103, true], [[], 65, false]], [[[], 159, true], [[], 148, false]], [[[], 163, true]],
+    [[[44, 41], 104, false], [[], 130, false]], [[[46, 41], 104, false], [[], 134, false]],
+    [[[], 104, true], [[], 72, false]], [[[], 104, true], [[], 73, false]],
+    [[[], 165, true], [[], 158, false]], [[[], 169, true]],
+    [[[14, 46, 43], 170, false], [[], 42, false]], [[[14], 166, true], [[], 171, false]],
+    [[[52, 49], 105, false], [[], 118, false]], [[[54, 49], 105, false], [[], 135, false]],
+    [[[], 105, true], [[], 80, false]], [[[], 105, true], [[], 81, false]],
+    [[[], 173, true], [[], 112, false]], [[[], 177, true]],
+    [[[60, 57], 106, false], [[], 124, false]], [[[62, 57], 106, false], [[], 136, false]],
+    [[[], 106, true], [[], 88, false]], [[[], 106, true], [[], 89, false]],
+    [[[], 179, true], [[], 149, false]], [[[], 183, true]],
+    [[[68, 65], 107, false], [[], 119, false]], [[[70, 65], 107, false], [[], 125, false]],
+    [[[72, 65], 107, false], [[], 131, false]], [[[74, 65], 107, false], [[], 137, false]],
+    [[[76, 65], 107, false], [[], 142, false]], [[[78, 65], 107, false], [[], 152, false]],
+    [[[80, 65], 107, false], [[], 167, false]], [[[82, 65], 107, false], [[], 181, false]],
+    [[[], 185, true], [[], 113, false]], [[[], 193, true]],
+    [[[88, 85], 108, false], [[], 120, false]], [[[90, 85], 108, false], [[], 126, false]],
+    [[[92, 85], 108, false], [[], 132, false]], [[[94, 85], 108, false], [[], 138, false]],
+    [[[96, 85], 108, false], [[], 143, false]], [[[98, 85], 108, false], [[], 161, false]],
+    [[[100, 85], 108, false], [[], 168, false]], [[[102, 85], 108, false], [[], 175, false]],
+    [[[], 195, true], [[], 114, false]], [[[], 203, true]],
+    [[[108, 105], 109, false], [[], 121, false]], [[[110, 105], 109, false], [[], 127, false]],
+    [[[112, 105], 109, false], [[], 133, false]], [[[114, 105], 109, false], [[], 139, false]],
+    [[[116, 105], 109, false], [[], 153, false]], [[[118, 105], 109, false], [[], 162, false]],
+    [[[120, 105], 109, false], [[], 176, false]], [[[122, 105], 109, false], [[], 182, false]],
+    [[[], 205, true], [[], 115, false]], [[[], 213, true]]]]"
 
-theorem finitePi13Deriv_check : finitePi13Deriv.check finitePi13Edge = true := by decide +kernel
+theorem finitePi16Deriv_check : finitePi16Deriv.check finitePi16Edge = true := by decide +kernel
 
-theorem finitePi13TargetDeriv_check : (Derivation.ofRels trivialPres).check trivialPres = true := by
+theorem finitePi16TargetDeriv_check : (Derivation.ofRels trivialPres).check trivialPres = true := by
   decide +kernel
 
-/-- A Tietze isomorphism from `finitePi13Edge` to `trivialPres`. -/
-def finitePi13Tietze : Tietze :=
+/-- A Tietze isomorphism from `finitePi16Edge` to `trivialPres`. -/
+def finitePi16Tietze : Tietze :=
   groupCert% "[[
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
+    [], [], [], [], [], [], [], [], [], [], [], [], [], []],
   [],
   [
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], []],
+    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
+    [], [], [], [], [], [], [], [], [], [], [], [], [], []],
   [],
   [
-    [[[], 65, true]], [[[], 64, true]], [[[], 66, true]], [[[], 103, true]], [[[], 67, true]],
-    [[[], 143, true]], [[[], 68, true]], [[[], 148, true]], [[[], 69, true]], [[[], 101, true]],
-    [[[], 96, true]], [[[], 97, true]], [[[], 70, true]], [[[], 109, true]], [[[], 104, true]],
-    [[[], 105, true]], [[[], 71, true]], [[[], 147, true]], [[[], 110, true]], [[[], 111, true]],
-    [[[], 72, true]], [[[], 149, true]], [[[], 116, true]], [[[], 117, true]], [[[], 73, true]],
-    [[[], 126, true]], [[[], 121, true]], [[[], 122, true]], [[[], 123, true]], [[[], 124, true]],
-    [[[], 74, true]], [[[], 150, true]], [[[], 127, true]], [[[], 128, true]], [[[], 129, true]],
-    [[[], 130, true]], [[[], 75, true]], [[[], 141, true]], [[[], 132, true]], [[[], 133, true]],
-    [[[], 134, true]], [[[], 135, true]], [[[], 136, true]], [[[], 137, true]], [[[], 138, true]],
-    [[[], 139, true]]],
+    [[[], 97, true]], [[[], 96, true]], [[[], 98, true]], [[[], 147, true]], [[[], 99, true]],
+    [[[], 157, true]], [[[], 100, true]], [[[], 172, true]], [[[], 101, true]], [[[], 145, true]],
+    [[[], 140, true]], [[[], 141, true]], [[[], 102, true]], [[[], 155, true]], [[[], 150, true]],
+    [[[], 151, true]], [[[], 103, true]], [[[], 164, true]], [[[], 159, true]], [[[], 160, true]],
+    [[[], 104, true]], [[[], 170, true]], [[[], 165, true]], [[[], 166, true]], [[[], 105, true]],
+    [[[], 178, true]], [[[], 173, true]], [[[], 174, true]], [[[], 106, true]], [[[], 184, true]],
+    [[[], 179, true]], [[[], 180, true]], [[[], 107, true]], [[[], 194, true]], [[[], 185, true]],
+    [[[], 186, true]], [[[], 187, true]], [[[], 188, true]], [[[], 189, true]], [[[], 190, true]],
+    [[[], 191, true]], [[[], 192, true]], [[[], 108, true]], [[[], 204, true]], [[[], 195, true]],
+    [[[], 196, true]], [[[], 197, true]], [[[], 198, true]], [[[], 199, true]], [[[], 200, true]],
+    [[[], 201, true]], [[[], 202, true]], [[[], 109, true]], [[[], 214, true]], [[[], 205, true]],
+    [[[], 206, true]], [[[], 207, true]], [[[], 208, true]], [[[], 209, true]], [[[], 210, true]],
+    [[[], 211, true]], [[[], 212, true]]],
   []]"
 
-theorem finitePi13Tietze_check :
-    finitePi13Tietze.check finitePi13Edge trivialPres finitePi13Deriv (Derivation.ofRels
+theorem finitePi16Tietze_check :
+    finitePi16Tietze.check finitePi16Edge trivialPres finitePi16Deriv (Derivation.ofRels
       trivialPres) = true := by
   decide +kernel
 
-/-- The space of `finitePi13Code` is path-connected. -/
-theorem finitePi13_pathConnectedSpace : PathConnectedSpace finitePi13Code.Space :=
-  pathConnectedSpace finitePi13Tree finitePi13Tree_check
+/-- The space of `finitePi16Code` is path-connected. -/
+theorem finitePi16_pathConnectedSpace : PathConnectedSpace finitePi16Code.Space :=
+  pathConnectedSpace finitePi16Tree finitePi16Tree_check
 
-/-- The fundamental group of `finitePi13Code` is presented by `trivialPres`. -/
-noncomputable def finitePi13Pi1 :
-    FundamentalGroup finitePi13Code.Space (finitePi13Tree.rootPoint finitePi13Tree_check) ≃*
+/-- The fundamental group of `finitePi16Code` is presented by `trivialPres`. -/
+noncomputable def finitePi16Pi1 :
+    FundamentalGroup finitePi16Code.Space (finitePi16Tree.rootPoint finitePi16Tree_check) ≃*
       trivialPres.Group :=
-  (fundamentalGroupMulEquiv finitePi13Tree finitePi13Tree_check).trans <|
-    (Pres.congrMulEquiv finitePi13Edge_eq).trans <|
-      Tietze.mulEquiv finitePi13Deriv_check finitePi13TargetDeriv_check finitePi13Tietze_check
+  (fundamentalGroupMulEquiv finitePi16Tree finitePi16Tree_check).trans <|
+    (Pres.congrMulEquiv finitePi16Edge_eq).trans <|
+      Tietze.mulEquiv finitePi16Deriv_check finitePi16TargetDeriv_check finitePi16Tietze_check
 
-/-- The four fundamental-group coordinates of `finitePi13Code`. -/
-theorem finitePi13_pi1Values : (⟨true, true, true, true⟩ : Pi1Values).Agrees finitePi13Code.Space :=
-  haveI := finitePi13_pathConnectedSpace
-  Pi1Values.agrees_of_mulEquiv finitePi13Pi1 _
-    (iff_of_true (subsingleton_of_trivialCheck finitePi13TargetDeriv_check (cl := []) (by
+/-- The four fundamental-group coordinates of `finitePi16Code`. -/
+theorem finitePi16_pi1Values : (⟨true, true, true, true⟩ : Pi1Values).Agrees finitePi16Code.Space :=
+  haveI := finitePi16_pathConnectedSpace
+  Pi1Values.agrees_of_mulEquiv finitePi16Pi1 _
+    (iff_of_true (subsingleton_of_trivialCheck finitePi16TargetDeriv_check (cl := []) (by
       decide +kernel)) rfl)
-    (iff_of_true (comm_of_subsingleton (subsingleton_of_trivialCheck finitePi13TargetDeriv_check
+    (iff_of_true (comm_of_subsingleton (subsingleton_of_trivialCheck finitePi16TargetDeriv_check
       (cl := []) (by decide +kernel))) rfl)
-    (iff_of_true (finite_of_subsingleton (subsingleton_of_trivialCheck finitePi13TargetDeriv_check
+    (iff_of_true (finite_of_subsingleton (subsingleton_of_trivialCheck finitePi16TargetDeriv_check
       (cl := []) (by decide +kernel))) rfl)
     (iff_of_true (torsionFree_of_subsingleton (subsingleton_of_trivialCheck
-      finitePi13TargetDeriv_check (cl := []) (by decide +kernel))) rfl)
+      finitePi16TargetDeriv_check (cl := []) (by decide +kernel))) rfl)
 
-/-- The nine homotopy coordinates of component 13. -/
-def finitePi13Data : ComponentHomotopyData finitePi13Code :=
-  .ofFast ⟨true, true, true, true⟩ false finitePi13_pi1Values
-    (aspherical_iff_false_of_finite_pi_nonacyclic finitePi13_pathConnectedSpace
-      (finitePi13_pi1Values.finiteFundamentalGroup.mpr rfl)
-      HomologyCert.FinitePi13.agrees.acyclic)
-    HomologyCert.FinitePi13.ok HomologyCert.FinitePi13.low_ok
+/-- The nine homotopy coordinates of component 16. -/
+def finitePi16Data : ComponentHomotopyData finitePi16Code :=
+  .ofFast ⟨true, true, true, true⟩ false finitePi16_pi1Values
+    (aspherical_iff_false_of_finite_pi_nonacyclic finitePi16_pathConnectedSpace
+      (finitePi16_pi1Values.finiteFundamentalGroup.mpr rfl)
+      HomologyCert.FinitePi16.agrees.acyclic)
+    HomologyCert.FinitePi16.ok HomologyCert.FinitePi16.low_ok
 
 end TopologyByExample.FinitePoset.Pi1Cert.Examples
-namespace TopologyByExample.FinitePoset.ReducedFinitePi6
-
-open MapSearch Pi1Cert.Examples
-
-/-- The witness `reduced 3878687936`, with 27 points. -/
-def w038 : Code := ⟨[1, 2, 4, 10, 22, 38, 70, 132, 388, 534, 1094, 2102, 4134, 8326, 20518, 41094,
-    67638, 135222, 270534, 532678, 1183798, 2367686, 4331574, 9320694, 17309894, 50864326,
-    84680902], by decide +kernel⟩
-
-/-- The up masks of the points of `w038`. -/
-def w038Ups : List ℕ := [1, 134217338, 134217716, 8, 13830672, 13850656, 128713792, 128754048,
-    256, 512, 1024, 12650496, 13783040, 128753664, 16384, 32768, 65536, 13762560, 77856768,
-    126353408, 1048576, 2097152, 4194304, 8388608, 117440512, 33554432, 67108864]
-
-/-- A dismantling of `w038` onto its core. -/
-def w038Steps : List (ℕ × ℕ) := [(3, 1), (7, 2), (8, 2), (9, 4), (10, 6), (12, 5), (14, 5), (15,
-    13), (16, 11), (20, 17), (21, 18), (24, 19), (25, 19)]
-
-theorem w038_ups : w038.upsOK w038Ups = true :=
-  Code.upsOK_of_transposeOK (by decide +kernel)
-
-theorem w038_dismantle : w038.checkDismantle w038Ups (2 ^ w038.n - 1) w038Steps
-    80619639 = true := by
-  decide +kernel
-
-/-- A monotone self-map of `w038` without fixed points. -/
-def w038Free : List ℕ := [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0]
-
-/-- The search problem `w038Aut`. -/
-def w038Aut : Problem where
-  n := 27
-  downs := ofLimbs [103572179043100692711076782422811139976006654465048515182593,
-      7860935900638105565809241901422760919529242538689828225024,
-      1356296903096780756986314415954200051170107081627762037100736,
-      429383186914271397408186337121143949408]
-  ups := ofLimbs [302053344970184234915056875725688074214863640252171251875841,
-      6277469262126716773498600864575834445464864056508476880276,
-      392318859923170497199452628168539316616973906645726789632,
-      340282368188589096748169406608174022656]
-  edges := [(1, 3), (1, 4), (2, 4), (1, 5), (2, 5), (1, 6), (2, 6), (2, 7), (7, 8), (4, 9), (6,
-      10), (4, 11), (5, 11), (5, 12), (1, 13), (7, 13), (12, 14), (13, 15), (11, 16), (4, 17),
-      (12, 17), (6, 18), (13, 18), (6, 19), (13, 19), (17, 20), (18, 21), (11, 22), (17, 22), (11,
-      23), (17, 23), (18, 23), (19, 23), (19, 24), (24, 25), (18, 26), (24, 26)]
-  strict := true
-  accepted := [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
-      23, 24, 25, 26]]
-  fuel := 64
-
-theorem w038_autMatches : w038Aut.Matches w038 = true := by decide +kernel
-
-/-- The search tree for the automorphisms of `w038`. -/
-def w038AutTokens : List ℕ := [1, 0]
-
-theorem w038_autRun : w038Aut.run w038Aut.degreeState w038AutTokens = true :=
-  by decide +kernel
-
-theorem w038_hspace : AdmitsHSpaceStructure w038.Space :=
-  Code.admitsHSpaceStructure_of_check w038_ups w038_dismantle (q := 0)
-    (by decide +kernel)
-
-theorem w038_fpp : ¬FixedPointProperty w038.Space :=
-  Code.not_fpp_of_not_orderFixedPointProperty
-    (Code.not_orderFixedPointProperty_of_columns (g := w038Free)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel))
-
-theorem w038_rigid : RigidSpace w038.Space :=
-  Code.rigidSpace_of_orderRigid
-    (MapSearch.Code.orderRigid_of_run w038_autMatches w038_autRun rfl (by decide +kernel))
-
-theorem w038_abel : AbelianHomeomorphismGroup w038.Space :=
-  Code.abelian_of_orderAutomorphismsCommute
-    (MapSearch.Code.orderAutomorphismsCommute_of_involutions w038_autMatches w038_autRun
-      rfl (by decide +kernel))
-
-theorem w038_hfpp : HomeomorphismFixedPointProperty w038.Space :=
-  Code.hfpp_of_orderAutomorphismFixedPointProperty
-    (MapSearch.Code.orderAutomorphismFixedPointProperty_of_run_accepted
-      w038_autMatches w038_autRun rfl (by decide +kernel))
-
-/-- The witness `reduced 3878687936` realises the row `7345344`. -/
-theorem w038_realises : w038.RealisesWord 7345344 :=
-  w038.realisesWord_of 7345344 (by decide +kernel)
-    (Code.iff_bit_of_true w038_rigid rfl)
-    (Code.iff_bit_of_true w038_abel rfl)
-    (Code.iff_bit_of_false w038_fpp rfl)
-    (Code.iff_bit_of_true w038_hfpp rfl)
-    (Code.iff_bit_of_true w038_hspace rfl)
-    (by decide +kernel)
-
-/-- Clopen components of `w038` and their dismantlings. -/
-def row3878687936Pieces : List Piece :=
-  [⟨1, [], 1, pointCode, [0], pointData⟩,
-   ⟨134217726, [(3, 1), (7, 2), (8, 2), (9, 4), (10, 6), (12, 5), (14, 5), (15, 13), (16, 11),
-       (20, 17), (21, 18), (24, 19), (25, 19)], 80619638, finitePi13Code, [1, 2, 4, 5, 6, 13, 11,
-       17, 18, 19, 22, 26, 23], finitePi13Data⟩]
-
-theorem row3878687936_partition : w038.piecesOK w038Ups
-    row3878687936Pieces = true :=
-  Code.piecesOK_of_packed w038_ups (by decide +kernel)
-
-theorem row3878687936 : w038.RealisesWord32 3878687936 :=
-  w038.realisesWord32_of_realisesWord w038_realises
-    (by decide +kernel) (by decide +kernel)
-    (Code.agrees_of_piecesOK row3878687936_partition) (by decide +kernel)
-
-end TopologyByExample.FinitePoset.ReducedFinitePi6
 namespace TopologyByExample.FinitePoset.HomologyCert
 
 open Code
@@ -851,35 +1547,17 @@ end FreePi16
 
 namespace FreePi20
 
-end FreePi20
-
-namespace FreePi24
-
-end FreePi24
-
-namespace FreePi28
-
-end FreePi28
-
-namespace FreePi32
-
-end FreePi32
-
-namespace FreePi36
-
-/-- Component 36. -/
+/-- Component 20. -/
 def code : Code := ⟨[
   1,
   2,
   4,
   13,
-  21,
+  22,
   38,
-  70,
-  230,
-  358,
-  998,
-  1510], by decide +kernel⟩
+  103,
+  182,
+  311], by decide +kernel⟩
 
 /-- Level 0: the chains with 0 points. -/
 def lv0 : FLevel where
@@ -887,7 +1565,7 @@ def lv0 : FLevel where
   mt := 0
   ft := 0
   hoff := 0x100000000
-  hent := 0x20002
+  hent := 0x20000
   kh := 1
   kφ := 0
   frees := []
@@ -896,17 +1574,17 @@ def lv0 : FLevel where
 
 /-- Level 1: the chains with 1 point. -/
 def lv1 : FLevel where
-  nl := 0xb
-  mt := 0x1001001001001001001001001001001
+  nl := 9
+  mt := 0x100401004010040100401
   ft := 0
   hoff := ofLimbs [
-    0xc0000000a000000080000000500000004000000040000000200000000,
-    0x1400000011000000100000000e]
+    0xe0000000d0000000b0000000600000005000000030000000000000000,
+    0x1300000012]
   hent := ofLimbs [
-    0x2000200020001000100000002000100020011000100100002000100010000,
-    0x1001500020011000100140002001100010013000200110001001200020011,
-    0x2001a000100140002001100020011]
-  kh := 3
+    0x2000600010004000200000001000100020000000100090002000600010004,
+    0x20006000100040002000600010009000200060001000c0002000a00010009,
+    0x2000e0002000a00010009]
+  kh := 5
   kφ := 0
   frees := []
   pairs := []
@@ -914,86 +1592,55 @@ def lv1 : FLevel where
 
 /-- Level 2: the chains with 2 points. -/
 def lv2 : FLevel where
-  nl := 0x1c
-  mt := ofLimbs [
-    0x9009802804808810220228048082102180280420820881081202202804406009,
-    0xa012022042080]
+  nl := 0x13
+  mt := 0x482210481405409042208c0442110448220a0481809
   ft := ofLimbs [
-    0x6000200060001000500020005000100040002000400000003000200030000,
-    0x8000600080005000800020008000100070006000700050007000200070001,
-    0xa0002000a0001000900080009000700090006000900050009000200090001,
-    0xa0008000a0007000a0006000a0005]
+    0x6000100060000000500020005000100040002000400010003000200030000,
+    0x8000100080000000700050007000400070002000700010006000500060002,
+    0x800050008000400080002]
   hoff := ofLimbs [
-    0x300000002000000010000000000000000000000000000000000000000,
-    0xb0000000a000000090000000800000007000000060000000500000004,
-    0xe0000000c0000000c0000000c0000000c0000000c0000000c0000000c,
-    0x1800000014000000140000001200000010]
+    0x400000004000000020000000200000001000000000000000000000000,
+    0x900000009000000080000000800000008000000080000000800000005,
+    0x100000000d0000000d0000000b]
   hent := ofLimbs [
-    0x2000f0002000e0002000d0002000c0002000b0002000a0002000900020008,
-    0x100190002000d000100180002000c00020013000200120002001100020010,
-    0x2001e0001001a000100120002000e0001001b0002000f0001001a0002000e]
-  kh := 4
+    0x2000500010004000100010001000000020005000100040002000300020002,
+    0x2000800010006000200020001000700020003000100060002000200020004]
+  kh := 3
   kφ := 1
   frees := [
-    ⟨[(0, 1), (1, -1), (2, -1), (3, 1)],
-     8,
-     0x2000000000000⟩]
+    ⟨[(0, 1), (1, -1), (4, 1), (6, -1), (9, 1), (10, -1), (11, 1)],
+     0x10928,
+     ofLimbs [
+       0x200000000000200000000000200000002000000000000,
+       0x2]⟩,
+    ⟨[(4, -1), (6, 1), (9, -1), (10, 1), (12, -1), (14, -1), (17, 1)],
+     0x78000,
+     ofLimbs [
+       0x2000000000000000000000000000000000000000000000000000000000000,
+       0x200020002]⟩]
   pairs := []
   bcells := []
 
 /-- Level 3: the chains with 3 points. -/
 def lv3 : FLevel where
-  nl := 0x20
-  mt := ofLimbs [
-    0x910a12422680c8182302580a81422824889091222228850892122188308520a2,
-    0xa81482825029812824248288]
+  nl := 0xa
+  mt := 0x249228a44948a24a248c862
   ft := ofLimbs [
-    0x5000e000c0004000b00090007000b00080006000a00090005000a00080004,
-    0x100006001200110005001200100004000f000d0007000f000c0006000e000d,
-    0x140013000b00140012000a0014001100090014001000080013001100070013,
-    0x500180016000400150013000f00150012000e00150011000d00150010000c,
-    0x18000a001a00170009001a0016000800190017000700190016000600180017,
-    0x1b0019000f001b0018000e001b0017000d001b0016000c001a0019000b001a]
-  hoff := ofLimbs [
-    0x700000006000000050000000400000003000000020000000100000000,
-    0x800000008000000080000000800000008000000080000000800000008,
-    0xe0000000c0000000a0000000800000008000000080000000800000008,
-    0x1800000018000000140000001000000010000000100000001000000010,
-    0x20]
-  hent := ofLimbs [
-    0x1000700010006000100050001000400010003000100020001000100010000,
-    0x2000b000100030002000a0001000200020009000100010002000800010000,
-    0x1000d0002000900020005000100010001000c000200080002000400010000,
-    0x2000e0001000c0001000a0002000800010006000200040002000200010000]
-  kh := 8
-  kφ := 0
-  frees := []
-  pairs := []
-  bcells := []
-
-/-- Level 4: the chains with 4 points. -/
-def lv4 : FLevel where
-  nl := 0x10
-  mt := 0xa8950a9252298930a524a2688d0992322588b09522a2
-  ft := ofLimbs [
-    0xf000d000b0003000f000c000a0002000e000d00090001000e000c00080000,
-    0x130011000b000700130010000a000600120011000900050012001000080004,
-    0x1b001900170003001b001800160002001a001900150001001a001800140000,
-    0x1f001d00170007001f001c00160006001e001d00150005001e001c00140004]
+    0x5000d000a0004000c000b0003000c000a0002000900080005000900070004,
+    0x12001000050012000f00040011001000030011000f0002000d000b]
   hoff := 0
   hent := 0
   kh := 0
   kφ := 1
   frees := [
-    ⟨[(0, 1), (1, -1), (2, -1), (3, 1), (4, -1), (5, 1), (6, 1), (7, -1), (8, -1),
-      (9, 1), (10, 1), (11, -1), (12, 1), (13, -1), (14, -1), (15, 1)],
-     0x8000,
-     0x2000000000000000000000000000000000000000000000000000000000000⟩]
+    ⟨[(2, -1), (3, 1), (4, 1), (5, -1), (6, 1), (7, -1), (8, -1), (9, 1)],
+     0x200,
+     0x2000000000000000000000000000000000000⟩]
   pairs := []
   bcells := []
 
 /-- The certificate. -/
-def cert : FCert := ⟨8, [lv0, lv1, lv2, lv3, lv4]⟩
+def cert : FCert := ⟨7, [lv0, lv1, lv2, lv3]⟩
 
 theorem top_ok : topOK code (llen cert.levels) = true := by decide +kernel
 
@@ -1013,9 +1660,6 @@ theorem tuples_ok_2 : tuplesOK code (cert.lvl (2 - 1)) (cert.lvl 2) 2 = true := 
 theorem tuples_ok_3 : tuplesOK code (cert.lvl (3 - 1)) (cert.lvl 3) 3 = true := by
   decide +kernel
 
-theorem tuples_ok_4 : tuplesOK code (cert.lvl (4 - 1)) (cert.lvl 4) 4 = true := by
-  decide +kernel
-
 theorem tuples_upto_1 : allBelow 1 (fun L ↦ tuplesOK code (cert.lvl (L - 1)) (cert.lvl L) L) =
     true :=
   allBelow_succ tuples_ok_0 allBelow_zero
@@ -1032,12 +1676,8 @@ theorem tuples_upto_4 : allBelow 4 (fun L ↦ tuplesOK code (cert.lvl (L - 1)) (
     true :=
   allBelow_succ tuples_ok_3 tuples_upto_3
 
-theorem tuples_upto_5 : allBelow 5 (fun L ↦ tuplesOK code (cert.lvl (L - 1)) (cert.lvl L) L) =
-    true :=
-  allBelow_succ tuples_ok_4 tuples_upto_4
-
 theorem global_ok : cert.globalOK code = true :=
-  Bool.and_intro (Bool.and_intro (Bool.and_intro top_ok valid_ok) bcells_ok) tuples_upto_5
+  Bool.and_intro (Bool.and_intro (Bool.and_intro top_ok valid_ok) bcells_ok) tuples_upto_4
 
 theorem level_ok_0 : cert.levelOK 0 = true := by decide +kernel
 
@@ -1048,31 +1688,24 @@ theorem rows_ok_0 : cert.rowsOK 0 0 1 = true :=
 
 theorem level_ok_1 : cert.levelOK 1 = true := by decide +kernel
 
-theorem rows_ok_1_0 : cert.rowsOK 1 0 11 = true := by decide +kernel
+theorem rows_ok_1_0 : cert.rowsOK 1 0 9 = true := by decide +kernel
 
-theorem rows_ok_1 : cert.rowsOK 1 0 11 = true :=
+theorem rows_ok_1 : cert.rowsOK 1 0 9 = true :=
   rows_ok_1_0
 
 theorem level_ok_2 : cert.levelOK 2 = true := by decide +kernel
 
-theorem rows_ok_2_0 : cert.rowsOK 2 0 28 = true := by decide +kernel
+theorem rows_ok_2_0 : cert.rowsOK 2 0 19 = true := by decide +kernel
 
-theorem rows_ok_2 : cert.rowsOK 2 0 28 = true :=
+theorem rows_ok_2 : cert.rowsOK 2 0 19 = true :=
   rows_ok_2_0
 
 theorem level_ok_3 : cert.levelOK 3 = true := by decide +kernel
 
-theorem rows_ok_3_0 : cert.rowsOK 3 0 32 = true := by decide +kernel
+theorem rows_ok_3_0 : cert.rowsOK 3 0 10 = true := by decide +kernel
 
-theorem rows_ok_3 : cert.rowsOK 3 0 32 = true :=
+theorem rows_ok_3 : cert.rowsOK 3 0 10 = true :=
   rows_ok_3_0
-
-theorem level_ok_4 : cert.levelOK 4 = true := by decide +kernel
-
-theorem rows_ok_4_0 : cert.rowsOK 4 0 16 = true := by decide +kernel
-
-theorem rows_ok_4 : cert.rowsOK 4 0 16 = true :=
-  rows_ok_4_0
 
 theorem levels_upto_1 : allBelow 1 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
     true :=
@@ -1090,15 +1723,27 @@ theorem levels_upto_4 : allBelow 4 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 
     true :=
   allBelow_succ (Bool.and_intro level_ok_3 rows_ok_3) levels_upto_3
 
-theorem levels_upto_5 : allBelow 5 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
-    true :=
-  allBelow_succ (Bool.and_intro level_ok_4 rows_ok_4) levels_upto_4
-
 /-- All the checks. -/
 theorem ok : cert.ok code = true :=
-  Bool.and_intro global_ok levels_upto_5
+  Bool.and_intro global_ok levels_upto_4
 
 theorem low_ok : lall Block.lowOK (cert.toCert code).blocks = true := by decide +kernel
+
+end FreePi20
+
+namespace FreePi24
+
+end FreePi24
+
+namespace FreePi28
+
+end FreePi28
+
+namespace FreePi32
+
+end FreePi32
+
+namespace FreePi36
 
 end FreePi36
 
@@ -1160,151 +1805,125 @@ namespace TopologyByExample.FinitePoset.Pi1Cert.Examples
 
 open TopologyByExample.GroupCert TopologyByExample.GroupCert.Examples
 
-/-- The space: component 36. -/
-def freePi36Code : Code :=
+/-- The space: component 20. -/
+def freePi20Code : Code :=
   ⟨[
-    1, 2, 4, 13, 21, 38, 70, 230, 358, 998, 1510], by decide +kernel⟩
+    1, 2, 4, 13, 22, 38, 103, 182, 311], by decide +kernel⟩
 
-/-- A BFS spanning tree of the comparability graph of `freePi36Code`. -/
-def freePi36Tree : TreeData :=
+/-- A BFS spanning tree of the comparability graph of `freePi20Code`. -/
+def freePi20Tree : TreeData :=
   ⟨0,
   [
-    0, 5, 3, 0, 0, 2, 2, 2, 2, 2, 2],
+    0, 6, 3, 0, 8, 6, 0, 2, 0],
   [
-    0, 4, 2, 1, 1, 3, 3, 3, 3, 3, 3]⟩
+    0, 2, 2, 1, 2, 2, 1, 3, 1]⟩
 
-theorem freePi36Tree_check : freePi36Tree.check freePi36Code = true := by decide +kernel
+theorem freePi20Tree_check : freePi20Tree.check freePi20Code = true := by decide +kernel
 
-/-- The strictly comparable pairs of `freePi36Code`. -/
-def freePi36Pairs : List (ℕ × ℕ) :=
+/-- The strictly comparable pairs of `freePi20Code`. -/
+def freePi20Pairs : List (ℕ × ℕ) :=
   [
-    (0, 3), (2, 3), (0, 4), (2, 4), (1, 5), (2, 5), (1, 6), (2, 6), (1, 7), (2, 7), (5, 7), (6, 7),
-    (1, 8), (2, 8), (5, 8), (6, 8), (1, 9), (2, 9), (5, 9), (6, 9), (7, 9), (8, 9), (1, 10),
-    (2, 10), (5, 10), (6, 10), (7, 10), (8, 10)]
+    (0, 3), (2, 3), (1, 4), (2, 4), (1, 5), (2, 5), (0, 6), (1, 6), (2, 6), (5, 6), (1, 7), (2, 7),
+    (4, 7), (5, 7), (0, 8), (1, 8), (2, 8), (4, 8), (5, 8)]
 
-theorem freePi36Pairs_eq : edgeList freePi36Code = freePi36Pairs := by decide +kernel
+theorem freePi20Pairs_eq : edgeList freePi20Code = freePi20Pairs := by decide +kernel
 
-/-- The generator indices of `freePi36Pairs`, packed. -/
-def freePi36Index : IdxTable :=
+/-- The generator indices of `freePi20Pairs`, packed. -/
+def freePi20Index : IdxTable :=
   ⟨5, ofChunks [
-      2097152, 2305892513556463616, 101121684108, 0, 8250594517342748672, 11078116211517555474,
-      59954170039369729, 121633473822720]⟩
+      15399605239808, 7505462084300847364, 65, 9223372041518841856, 9428]⟩
 
-theorem freePi36Index_check : freePi36Index.checkFrom freePi36Code.n 0 freePi36Pairs = true := by
+theorem freePi20Index_check : freePi20Index.checkFrom freePi20Code.n 0 freePi20Pairs = true := by
   decide +kernel
 
-/-- The edge-path presentation of `freePi36Code`. -/
-def freePi36Edge : Pres :=
-  groupCert% "[28, [
-    [8, 20, 17], [8, 28, 25], [8, 36, 33], [8, 48, 45], [10, 20, 19], [10, 28, 27], [10, 36, 35],
-    [10, 48, 47], [12, 22, 17], [12, 30, 25], [12, 38, 33], [12, 50, 45], [14, 22, 19],
-    [14, 30, 27], [14, 38, 35], [14, 50, 47], [16, 40, 33], [16, 52, 45], [18, 40, 35],
-    [18, 52, 47], [20, 40, 37], [20, 52, 49], [22, 40, 39], [22, 52, 51], [24, 42, 33],
-    [24, 54, 45], [26, 42, 35], [26, 54, 47], [28, 42, 37], [28, 54, 49], [30, 42, 39],
-    [30, 54, 51], [8], [2], [0], [4], [10], [14], [18], [26], [34], [46]]]"
+/-- The edge-path presentation of `freePi20Code`. -/
+def freePi20Edge : Pres :=
+  groupCert% "[19, [
+    [4, 24, 21], [4, 34, 31], [6, 24, 23], [6, 34, 33], [8, 18, 15], [8, 26, 21], [8, 36, 31],
+    [10, 18, 17], [10, 26, 23], [10, 36, 33], [14], [2], [0], [34], [18], [12], [22], [28]]]"
 
-theorem freePi36Edge_eq : edgePres freePi36Code freePi36Tree = freePi36Edge := by
-  rw [edgePres_eq_edgePresT freePi36Pairs_eq freePi36Index_check freePi36Tree_check]
+theorem freePi20Edge_eq : edgePres freePi20Code freePi20Tree = freePi20Edge := by
+  rw [edgePres_eq_edgePresT freePi20Pairs_eq freePi20Index_check freePi20Tree_check]
   exact Pres.eq_of_gens_rels (by decide +kernel) (by decide +kernel)
 
-/-- A derivation over `freePi36Edge`. -/
-def freePi36Deriv : Derivation :=
+/-- A derivation over `freePi20Edge`. -/
+def freePi20Deriv : Derivation :=
   groupCert% "[[
     [
-      [8, 20, 17], [8, 28, 25], [8, 36, 33], [8, 48, 45], [10, 20, 19], [10, 28, 27], [10, 36, 35],
-      [10, 48, 47], [12, 22, 17], [12, 30, 25], [12, 38, 33], [12, 50, 45], [14, 22, 19],
-      [14, 30, 27], [14, 38, 35], [14, 50, 47]],
+      [4, 24, 21], [4, 34, 31], [6, 24, 23], [6, 34, 33], [8, 18, 15], [8, 26, 21], [8, 36, 31],
+      [10, 18, 17], [10, 26, 23], [10, 36, 33], [14], [2], [0], [34], [18], [12]],
     [
-      [16, 40, 33], [16, 52, 45], [18, 40, 35], [18, 52, 47], [20, 40, 37], [20, 52, 49],
-      [22, 40, 39], [22, 52, 51], [24, 42, 33], [24, 54, 45], [26, 42, 35], [26, 54, 47],
-      [28, 42, 37], [28, 54, 49], [30, 42, 39], [30, 54, 51]],
+      [22], [28], [8, 18], [4, 31], [6, 33], [8], [10, 17], [26, 21], [36, 31], [6, 24], [10, 26],
+      [30, 5], [36, 5], [24, 6], [4, 7, 21], [32, 7]],
     [
-      [8], [2], [0], [4], [10], [14], [18], [26], [34], [46], [20, 17], [28, 25], [36, 33],
-      [48, 45], [20, 19], [28, 27]],
-    [
-      [36, 35], [48, 47], [22, 19], [20], [22], [17], [16], [12, 22], [40, 33], [52, 45], [12],
-      [30, 25], [38, 33], [50, 45], [28], [25]],
-    [
-      [24], [30], [42, 33], [54, 45], [36], [33], [32], [38], [40], [42], [48], [45], [44], [50],
-      [52], [54]]],
+      [10, 20], [16, 11], [20, 10], [4, 7, 10], [10, 4, 7], [20, 6, 5], [16, 4, 7], [26, 6, 5]]],
   [
-    [[[], 32, true], [[], 0, false]], [[[], 32, true], [[], 1, false]],
-    [[[], 32, true], [[], 2, false]], [[[], 32, true], [[], 3, false]],
-    [[[], 36, true], [[], 4, false]], [[[], 36, true], [[], 5, false]],
-    [[[], 36, true], [[], 6, false]], [[[], 36, true], [[], 7, false]],
-    [[[], 37, true], [[], 12, false]], [[[20, 19], 38, false], [[], 46, false]],
-    [[[22, 19], 38, false], [[], 50, false]], [[[], 51, true], [[], 42, false]], [[[], 53, true]],
-    [[[12, 22, 17], 54, false], [[], 8, false]], [[[], 54, true], [[], 16, false]],
-    [[[], 54, true], [[], 17, false]], [[[12], 52, true], [[], 55, false]],
-    [[[], 58, true], [[], 9, false]], [[[], 58, true], [[], 10, false]],
-    [[[], 58, true], [[], 11, false]], [[[28, 27], 39, false], [[], 47, false]],
-    [[[], 62, true], [[], 43, false]], [[[], 63, true]], [[[30, 25], 64, false], [[], 59, false]],
-    [[[], 64, true], [[], 24, false]], [[[], 64, true], [[], 25, false]],
-    [[[36, 35], 40, false], [[], 48, false]], [[[], 68, true], [[], 44, false]], [[[], 69, true]],
-    [[[38, 33], 70, false], [[], 60, false]], [[[40, 33], 70, false], [[], 56, false]],
-    [[[42, 33], 70, false], [[], 66, false]], [[[48, 47], 41, false], [[], 49, false]],
-    [[[], 74, true], [[], 45, false]], [[[], 75, true]], [[[50, 45], 76, false], [[], 61, false]],
-    [[[52, 45], 76, false], [[], 57, false]], [[[54, 45], 76, false], [[], 67, false]]]]"
+    [[[8, 18, 15], 10, false], [[], 4, false]], [[[4], 13, true], [[], 1, false]],
+    [[[6], 13, true], [[], 3, false]], [[[8], 14, true], [[], 18, false]],
+    [[[10], 14, true], [[], 7, false]], [[[], 21, true], [[], 5, false]],
+    [[[], 21, true], [[], 6, false]], [[[6, 24, 23], 16, false], [[], 2, false]],
+    [[[10, 26, 23], 16, false], [[], 8, false]], [[[], 19, true]],
+    [[[36, 31], 27, false], [[], 24, false]], [[[7], 25, false]],
+    [[[4], 29, true], [[], 0, false]], [[[], 20, true]], [[[10], 23, true], [[], 26, false]],
+    [[[], 22, true]], [[[11], 32, false]], [[[4, 7, 21], 34, false], [[], 30, false]],
+    [[[6, 5], 35, false]], [[[], 34, false], [[11], 36, true]], [[[], 33, false], [[], 36, false]],
+    [[[], 23, false], [[], 37, false]]]]"
 
-theorem freePi36Deriv_check : freePi36Deriv.check freePi36Edge = true := by decide +kernel
+theorem freePi20Deriv_check : freePi20Deriv.check freePi20Edge = true := by decide +kernel
 
-theorem freePi36TargetDeriv_check : (Derivation.ofRels free1).check free1 = true := by
+theorem freePi20TargetDeriv_check : (Derivation.ofRels free2).check free2 = true := by
   decide +kernel
 
-/-- A Tietze isomorphism from `freePi36Edge` to `free1`. -/
-def freePi36Tietze : Tietze :=
+/-- A Tietze isomorphism from `freePi20Edge` to `free2`. -/
+def freePi20Tietze : Tietze :=
   groupCert% "[[
-    [], [], [], [0], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], []],
+    [], [], [0], [2], [], [2, 1], [], [], [2, 1], [], [0, 3], [], [3], [0, 3], [], [0], [2], [],
+    [0]],
   [
-    [6]],
+    [4], [6]],
   [
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
   [],
   [
-    [[[], 34, true]], [[[], 33, true]], [[[], 35, true]], [], [[[], 32, true]], [[[], 36, true]],
-    [[[], 58, true]], [[[], 37, true]], [[[], 54, true]], [[[], 38, true]], [[[], 51, true]],
-    [[[], 52, true]], [[[], 64, true]], [[[], 39, true]], [[[], 62, true]], [[[], 65, true]],
-    [[[], 70, true]], [[[], 40, true]], [[[], 68, true]], [[[], 71, true]], [[[], 72, true]],
-    [[[], 73, true]], [[[], 76, true]], [[[], 41, true]], [[[], 74, true]], [[[], 77, true]],
-    [[[], 78, true]], [[[], 79, true]]],
+    [[[], 12, true]], [[[], 11, true]], [], [], [[[], 21, true]], [[[], 36, true]],
+    [[[], 15, true]], [[[], 10, true]], [[[], 38, true]], [[[], 14, true]], [[[], 37, true]],
+    [[[], 16, true]], [[[], 29, true]], [[[], 39, true]], [[[], 17, true]], [[[], 27, true]],
+    [[[], 31, true]], [[[], 13, true]], [[[], 28, true]]],
   [
-    []]]"
+    [], []]]"
 
-theorem freePi36Tietze_check :
-    freePi36Tietze.check freePi36Edge free1 freePi36Deriv (Derivation.ofRels free1) = true := by
+theorem freePi20Tietze_check :
+    freePi20Tietze.check freePi20Edge free2 freePi20Deriv (Derivation.ofRels free2) = true := by
   decide +kernel
 
-/-- The space of `freePi36Code` is path-connected. -/
-theorem freePi36_pathConnectedSpace : PathConnectedSpace freePi36Code.Space :=
-  pathConnectedSpace freePi36Tree freePi36Tree_check
+/-- The space of `freePi20Code` is path-connected. -/
+theorem freePi20_pathConnectedSpace : PathConnectedSpace freePi20Code.Space :=
+  pathConnectedSpace freePi20Tree freePi20Tree_check
 
-/-- The fundamental group of `freePi36Code` is presented by `free1`. -/
-noncomputable def freePi36Pi1 :
-    FundamentalGroup freePi36Code.Space (freePi36Tree.rootPoint freePi36Tree_check) ≃* free1.Group
+/-- The fundamental group of `freePi20Code` is presented by `free2`. -/
+noncomputable def freePi20Pi1 :
+    FundamentalGroup freePi20Code.Space (freePi20Tree.rootPoint freePi20Tree_check) ≃* free2.Group
       :=
-  (fundamentalGroupMulEquiv freePi36Tree freePi36Tree_check).trans <|
-    (Pres.congrMulEquiv freePi36Edge_eq).trans <|
-      Tietze.mulEquiv freePi36Deriv_check freePi36TargetDeriv_check freePi36Tietze_check
+  (fundamentalGroupMulEquiv freePi20Tree freePi20Tree_check).trans <|
+    (Pres.congrMulEquiv freePi20Edge_eq).trans <|
+      Tietze.mulEquiv freePi20Deriv_check freePi20TargetDeriv_check freePi20Tietze_check
 
-/-- The four fundamental-group coordinates of `freePi36Code`. -/
-theorem freePi36_pi1Values : (⟨false, true, false, true⟩ : Pi1Values).Agrees freePi36Code.Space :=
-  haveI := freePi36_pathConnectedSpace
-  Pi1Values.agrees_of_mulEquiv freePi36Pi1 _
-    (iff_of_false (not_subsingleton_of_infinite free1_infinite) Bool.false_ne_true)
-    (iff_of_true (mul_comm_of_abelianCheck freePi36TargetDeriv_check (cl := []) (by
-      decide +kernel)) rfl)
-    (iff_of_false (not_finite_of_infinite free1_infinite) Bool.false_ne_true)
-    (iff_of_true (free1_torsionFree) rfl)
+/-- The four fundamental-group coordinates of `freePi20Code`. -/
+theorem freePi20_pi1Values : (⟨false, false, false, true⟩ : Pi1Values).Agrees freePi20Code.Space :=
+  haveI := freePi20_pathConnectedSpace
+  Pi1Values.agrees_of_mulEquiv freePi20Pi1 _
+    (iff_of_false (not_subsingleton_of_infinite free2_infinite) Bool.false_ne_true)
+    (iff_of_false (not_comm_of_ne free2_not_commute) Bool.false_ne_true)
+    (iff_of_false (not_finite_of_infinite free2_infinite) Bool.false_ne_true)
+    (iff_of_true (free2_torsionFree) rfl)
 
-/-- The nine homotopy coordinates of component 36. -/
-def freePi36Data : ComponentHomotopyData freePi36Code :=
-  .ofFast ⟨false, true, false, true⟩ false freePi36_pi1Values
-    (HomologyCert.aspherical_iff_false_of_free_of_higher freePi36_pathConnectedSpace
-      freePi36Pi1 rfl (HomologyCert.FCert.sound HomologyCert.FreePi36.ok)
-      (n := 1) (by decide +kernel))
-    HomologyCert.FreePi36.ok HomologyCert.FreePi36.low_ok
+/-- The nine homotopy coordinates of component 20. -/
+def freePi20Data : ComponentHomotopyData freePi20Code :=
+  .ofFast ⟨false, false, false, true⟩ false freePi20_pi1Values
+    (HomologyCert.aspherical_iff_false_of_free_of_higher freePi20_pathConnectedSpace
+      freePi20Pi1 rfl (HomologyCert.FCert.sound HomologyCert.FreePi20.ok)
+      (n := 0) (by decide +kernel))
+    HomologyCert.FreePi20.ok HomologyCert.FreePi20.low_ok
 
 end TopologyByExample.FinitePoset.Pi1Cert.Examples
 namespace TopologyByExample.FinitePoset.HomologyCert
@@ -1313,111 +1932,122 @@ open Code
 
 set_option linter.longDeclaration false
 
-namespace FreePi1
+namespace FreePi3
 
-end FreePi1
+end FreePi3
 
-namespace FreePi5
+namespace FreePi7
 
-end FreePi5
+end FreePi7
 
-namespace FreePi9
+namespace FreePi11
 
-end FreePi9
+end FreePi11
 
-namespace FreePi13
+namespace FreePi15
 
-end FreePi13
+end FreePi15
 
-namespace FreePi17
+namespace FreePi19
 
-end FreePi17
+end FreePi19
 
-namespace FreePi21
+namespace FreePi23
 
-end FreePi21
+end FreePi23
 
-namespace FreePi25
+namespace FreePi27
 
-end FreePi25
+end FreePi27
 
-namespace FreePi29
+namespace FreePi31
 
-end FreePi29
+end FreePi31
 
-namespace FreePi33
+namespace FreePi35
 
-end FreePi33
+end FreePi35
 
-namespace FreePi37
+namespace FreePi39
 
-end FreePi37
+end FreePi39
 
-namespace FreePi41
+namespace FreePi43
 
-end FreePi41
+end FreePi43
 
-namespace FreePi45
+namespace FreePi47
 
-end FreePi45
+end FreePi47
 
-namespace FreePi49
+namespace FreePi51
 
-end FreePi49
+end FreePi51
 
-namespace FreePi53
+namespace FreePi55
 
-end FreePi53
+end FreePi55
 
-namespace FreePi57
+namespace FreePi59
 
-end FreePi57
+end FreePi59
 
-namespace FreePi61
+namespace FreePi63
 
-end FreePi61
+end FreePi63
 
-namespace FreePi65
+namespace FreePi67
 
-end FreePi65
+end FreePi67
 
-namespace FreePi69
+namespace FreePi71
 
-end FreePi69
+end FreePi71
 
-namespace FreePi73
+namespace FreePi75
 
-end FreePi73
+end FreePi75
 
-namespace FreePi77
+namespace FreePi79
 
-end FreePi77
+end FreePi79
 
-namespace FreePi81
+namespace FreePi83
 
-/-- Component 81. -/
+end FreePi83
+
+namespace FreePi87
+
+end FreePi87
+
+namespace FreePi91
+
+/-- Component 91. -/
 def code : Code := ⟨[
   1,
   2,
   4,
   8,
   16,
-  37,
-  87,
-  152,
+  35,
+  84,
+  148,
   280,
   536,
   1048,
-  2712,
-  5272,
-  8984,
-  16792,
-  34072,
-  67100,
-  165146,
-  311192,
-  620444,
-  1167260], by decide +kernel⟩
+  2072,
+  4308,
+  8406,
+  17688,
+  35096,
+  67096,
+  131864,
+  264728,
+  527384,
+  1313307,
+  2477848,
+  4951832,
+  9326360], by decide +kernel⟩
 
 /-- Level 0: the chains with 0 points. -/
 def lv0 : FLevel where
@@ -1425,7 +2055,7 @@ def lv0 : FLevel where
   mt := 0
   ft := 0
   hoff := 0x100000000
-  hent := 0x20005
+  hent := 0x20001
   kh := 1
   kφ := 0
   frees := []
@@ -1434,31 +2064,33 @@ def lv0 : FLevel where
 
 /-- Level 1: the chains with 1 point. -/
 def lv1 : FLevel where
-  nl := 0x15
+  nl := 0x18
   mt := ofLimbs [
-    0x4000010000040000100000400001000004000010000040000100000400001,
-    0x10000040000100000400001000004000010000040000100]
+    0x400000200000100000080000040000020000010000008000004000002000001,
+    0x10000008000004000002000001000000800000400000200000100000080000,
+    0x8000004000002000]
   ft := 0
   hoff := ofLimbs [
-    0x100000000e0000000e0000000b00000005000000040000000100000000,
-    0x4c000000440000003c000000340000002c000000260000001e00000018,
-    0x6e000000650000005e000000570000005300000051]
+    0x12000000100000000f0000000b00000006000000020000000200000000,
+    0x3900000032000000310000002e00000029000000220000001d00000016,
+    0x68000000620000005c00000059000000520000004e0000004700000040,
+    0x70]
   hent := ofLimbs [
-    0x1000300020002000100000001000100010003000200020001000000010000,
-    0x20002000100000001000500020002000100000001002c000200270001001e,
-    0x1002f0002002d0001002c000200270001001e000100030002000200010000,
-    0x20002000100000001002c0002002700010020000100030002000200010000,
-    0x2000200010000000100310002002d0001002c000200270001001e00010003,
-    0x1001e0001000300020002000100000001002c000200270001002100010003,
-    0x1001e000100030002000200010000000100330002002d0001002c00020027,
-    0x1001e000100030002000200010000000100340002002d0001002c00020027,
-    0x1001e000100030002000200010000000100350002002d0001002c00020027,
-    0x2002700010003000200020001000000010040000200380001002c00020027,
-    0x100000002002700010003000200020001000000020022000100010001002c,
-    0x20002000100000002002d0001002c000200270001001e0001000300020002,
-    0x100030002000200010000000200380001002c000200270001001e00010003,
-    0x20049000100330002002d0001002c000200270001001e]
-  kh := 9
+    0x20001000100000001001500020012000200100001000e0002000100010000,
+    0x200010001001500020012000200100001000f000100350002002f00010027,
+    0x2000100010000000100150002001200010011000200100001001500020012,
+    0x1002900020001000100000001003800020036000100350002002f00010027,
+    0x20036000100350002002f000100270002000100010000000100350002002f,
+    0x2001200020010000100350002002f0001002a00020001000100000001003a,
+    0x20036000100350002002f0001002700020001000100000002001200010015,
+    0x1003d00020036000100350002002f0001002700020001000100000001003c,
+    0x100000001003e00020036000100350002002f000100270002000100010000,
+    0x20001000100000001004800020040000100350002002f0001002700020001,
+    0x20040000100350002002f000100270002000100010000000100350002002f,
+    0x2002f0001002700020001000100000002002f000200010001000000010049,
+    0x20040000100350002002f0001002700020001000100000002003600010035,
+    0x200500001003c00020036000100350002002f000100270002000100010000]
+  kh := 8
   kφ := 0
   frees := []
   pairs := []
@@ -1466,116 +2098,120 @@ def lv1 : FLevel where
 
 /-- Level 2: the chains with 2 points. -/
 def lv2 : FLevel where
-  nl := 0x4d
+  nl := 0x54
   mt := ofLimbs [
-    0x800108000820002200010800048000220000a000044000210001040004800021,
-    0x1008008020028000108000808004020014000088000408002020008200040,
-    0x100800404001010800081000400802002008200040800200801002004400021,
-    0x100200401000408001028000102000804004002020008100010410002040010,
-    0x8020040080200201000208000840002120000840004100020400101000804004,
-    0x1004008010040040200101000108000440001120000840004100020400100800,
-    0x110000840004100020100]
+    0x408000210000208000110000108000090000084000050000044000022000021,
+    0x4000201000200400200200108000104000101000100400081000080800041000,
+    0x100080088000081000080100080080044000041000040100040080020800020,
+    0x800040200040010040008020200020100020010020008010400010200010010,
+    0x10080010020010001010000810000210000108080008040008001008000804,
+    0x2400002100002080002040002008002004002002002001002000102000081400,
+    0x8480000420000410000408000400800400400400200400100400010400008,
+    0x88000084000082000080400080080080040080020080010080001080]
   ft := ofLimbs [
-    0x7000400070003000600040006000200060001000600000005000200050000,
-    0xb0004000b0003000a0004000a000300090004000900030008000400080003,
-    0xd0004000d0003000c000a000c0007000c0004000c0003000b0009000b0007,
-    0xf0004000f0003000e0008000e0007000e0004000e0003000d0009000d0008,
-    0x1100010010000a00100009001000040010000300100002000f000a000f0008,
-    0x12000700120004001200030011000f0011000a001100080011000400110003,
-    0x1300020012000f0012000d0012000c0012000b0012000a0012000900120008,
-    0x13000d0013000c0013000a0013000900130008001300070013000400130003,
-    0x1400090014000800140007001400040014000300140002001300100013000e,
-    0x1400100014000f0014000e0014000b0014000a]
+    0x8000400080003000700040007000200060004000600020005000100050000,
+    0xc0004000c0002000b0004000b0003000a0004000a00030009000400090003,
+    0xe0003000d0007000d0006000d0004000d0002000d0001000c0007000c0006,
+    0x100003000f000b000f0008000f0004000f0003000e000a000e0008000e0004,
+    0x120003001100090011000800110004001100030010000a0010000900100004,
+    0x1400000013000b0013000a00130004001300030012000b0012000900120004,
+    0x15000400150003001400120014000b00140009001400040014000300140001,
+    0x150012001500100015000f0015000e0015000b0015000a0015000900150008,
+    0x1600100016000f0016000b0016000a00160009001600080016000400160003,
+    0x17000b0017000a001700090017000800170004001700030016001300160011,
+    0x17001300170012001700110017000e]
   hoff := ofLimbs [
-    0x100000000000000000000000000000000000000000000000000000000,
-    0xf0000000e000000090000000800000007000000060000000300000002,
-    0x1900000018000000150000001400000013000000120000001100000010,
-    0x2a0000002a00000027000000240000001f0000001e0000001d0000001a,
-    0x3a00000037000000340000002f0000002e0000002e0000002e0000002e,
-    0x4200000042000000420000004200000041000000400000003b0000003a,
-    0x4900000046000000460000004600000046000000440000004400000042,
-    0x5a000000560000005400000052000000500000004e0000004a0000004a,
-    0x730000006b0000006900000067000000650000005e0000005e0000005e,
-    0x86000000800000007d000000790000007900000075]
+    0x500000004000000030000000200000001000000000000000000000000,
+    0x12000000120000000d0000000c0000000b0000000a0000000700000006,
+    0x1a00000016000000160000001400000012000000120000001200000012,
+    0x2400000021000000200000001f0000001e0000001d0000001c0000001b,
+    0x3600000033000000300000002b0000002a000000290000002600000025,
+    0x4600000043000000400000003b0000003a0000003a0000003a00000036,
+    0x4e0000004e0000004e0000004d0000004c000000470000004600000046,
+    0x5200000052000000520000005200000050000000500000004e0000004e,
+    0x65000000610000005f0000005d0000005b000000590000005500000055,
+    0x79000000770000006f0000006d0000006b000000690000006900000069,
+    0x8a00000084000000810000007d0000007d]
   hent := ofLimbs [
-    0x2002500020024000200230001002200020010000200100002002100020020,
-    0x2002900020028000200230001002200020013000100110002001000020012,
-    0x2002f00020026000100120002002e0002002d0002002c0002002b0002002a,
-    0x1002000020048000200330002003200020022000100100002003100020030,
-    0x100100002004a000200380001002000020049000100390002003800020021,
-    0x100200002004d000200230001002200010011000200100002004b0002003a,
-    0x100120002004f0002003c000100240002004e000100390002003800020021,
-    0x20023000100220001001d00010011000200100001001c000200500002003e,
-    0x2002200010010000200260001001200020022000100100001001f0001001e,
-    0x2003800010020000100390002003800020021000100200001004c00020036,
-    0x1002e000100200002003e000100120002003c000100240002003a00010010,
-    0x2002b00020024000200460002003a00010032000100220002004200020038,
-    0x20029000100590002002800020068000100650001005c0001004f0001003c,
-    0x2004b000100480002003a00020028000100100001005b0002002a0001005a,
-    0x2006100010059000200280001005c0002002b000100600002005d00010059,
-    0x2006100010059000200280002005d00010059000100480002002800010064,
-    0x200680001005c0001004f0001003c0002002b00020024]
+    0x2001800020018000200290002002800020003000200020002000100020000,
+    0x2001b00010019000200180002001a0002002d0002002c0002002b0001002a,
+    0x1000200020000000100050002000100010004000200000002002b0001002a,
+    0x2003500020034000200330002003200020031000200300002000600010004,
+    0x2002a000100180002003900020038000200370002002e0001001a00020036,
+    0x2005100010041000200400002002900010028000200500002003b0002003a,
+    0x1001900020018000200530002004200010018000200520002004000010028,
+    0x2005500010041000200400002002900010028000200540002002b0001002a,
+    0x200180001002400020057000200460001001a00020056000200440001002c,
+    0x2002a0001001800010027000100260002002b0001002a0001002500010019,
+    0x2004000020029000100280002003e0002002a000100180002002e0001001a,
+    0x1001a000200440001002c0002004200010018000200400001002800010041,
+    0x200420001003a0001002a0002004a00020040000100360001002800020046,
+    0x100180001006200020032000100610002003100010060000200300002004e,
+    0x2003300010067000200640001006000020053000100500002004200020030,
+    0x1006000010050000200300001006b00020068000100600002003000010063,
+    0x1005600010044000200330002002c00020068000100600002003000020064,
+    0x2006e00010063]
   kh := 8
   kφ := 1
   frees := [
-    ⟨[(0, 1), (1, -1), (2, -1), (4, 1)],
-     0x10,
-     0x20000000000000000⟩,
-    ⟨[(3, 1), (5, -1), (30, 1), (39, -1), (44, 1), (45, -1), (46, 1)],
-     0x10020042108888aa80,
-     ofLimbs [
-       0x2000000020000000200000002000000020000000000000000000000000000,
-       0x2000000000000000200000000000000020000000000000002000000000000,
-       0x200000000000000000002000000000000000000020000000000000000,
-       0x2000000000000000000000000000000000000,
-       0x20000000000000000]⟩,
-    ⟨[(0, 1), (1, -1), (2, -1), (3, 1), (30, 1), (34, 1), (39, -1), (44, 1), (56, -1),
-      (65, 1)],
-     0x10060080007800000000,
+    ⟨[(0, 1), (1, -1), (47, -1), (48, 1)],
+     0x1000000000000,
      ofLimbs [
        0x0,
        0x0,
-       0x1000100010001000000000000,
-       0x20000000000000000000000000000,
-       0x2000000000000000000000000000000000000000200020000]⟩]
+       0x0,
+       0x2]⟩,
+    ⟨[(0, 1), (1, -1), (15, -1), (16, 1), (18, 1), (21, -1), (39, 1), (47, -1), (53, 1),
+      (54, -1), (55, 1)],
+     0x8020084111111002a80,
+     ofLimbs [
+       0x20000000200000002000000020000000000000000000000000000,
+       0x2000000000000000200000000000000000000000000000000,
+       0x2000000000000000200000000000000020000000000000002,
+       0x20000000000000000000200000000,
+       0x200000000000000000000000000000000000000020000]⟩]
   pairs := []
   bcells := []
 
 /-- Level 3: the chains with 3 points. -/
 def lv3 : FLevel where
-  nl := 0x6a
+  nl := 0x70
   mt := ofLimbs [
-    0x801108008820042200210800a080050200212001088005080028200112000888,
-    0x808208041020204201020804208021020102200810802088010420081200408,
-    0x208200881004208012040088142000a040050020280081020808102040220201,
-    0x200820a001042008202041008205001022008102040808202081010208042040,
-    0x8020840088200421001208008824200120400900204800821100108400840204,
-    0x8400841100208401040208200840a0020420102020810084020820102100420,
-    0x1100110800844002420011090400481002400412001090004420802102010802,
-    0x1104100820404100420801100a0080440402042010110041080204400842004,
-    0x220801102008800844002220009084008408042004210]
+    0x4408004110004108002090002084002050002044001090001084001050001044,
+    0x1002010801041001040801021001020800881000880800811000810800441000,
+    0x808100808080804100804080408100408080402100402080202100202080201,
+    0x208200110200108140800140200140010140008100810100808100210100208,
+    0x1020800820440020410020401020400820081020080820041020040820021020,
+    0x2408002402002400102400082104002102002100102100082088002081002080,
+    0x8100408010408008400810400808400410400408400210400208400110400108,
+    0x1048000842020042010042001042000841040041020041001041000840880040,
+    0x8008108008088004108004088002108002088001108001084808004804004800,
+    0x200840010840008820200820100820010820008804400804100804010804008,
+    0x88080088040088001088000884080084]
   ft := ofLimbs [
-    0x70014001200060011000f000b0011000e000a0010000f00070010000e0006,
-    0x16000a00180017000900180016000800150013000d00150012000c00140013,
-    0x1d001b0009001d001a0008001c001b0007001c001a000600190017000b0019,
-    0xb00250023000a0021001f000d0021001e000c0020001f00090020001e0008,
-    0x28000c002a00290009002a0028000800260024000d00260023000c00250024,
-    0x2c002b0021002c002a0020002c0029001f002c0028001e002b0029000d002b,
-    0xb0031002d000a0030002e00090030002d0008002f002e0007002f002d0006,
-    0x2f00100033002e000f0033002d000e0032002e000d0032002d000c0031002e,
-    0x34003200150034002f00140034002e00130034002d00120033003100110033,
-    0x1f0036002d001e0035003100190035003000180035002e00170035002d0016,
-    0x380008003a00390007003a003800060036003200210036003000200036002e,
-    0x3d0039000d003d0038000c003c0039000b003c0038000a003b00390009003b,
-    0x17003f00380016003e003d0015003e003a0014003e00390013003e00380012,
-    0x3a001c00400039001b00400038001a003f003c0019003f003b0018003f0039,
-    0x41003c00250041003900240041003800230041003700220040003b001d0040,
-    0xa0046004400090046004300080045004400070045004300060041003d0026,
-    0x44000f00490043000e00480044000d00480043000c00470044000b00470043,
-    0x4a0045001c004a0044001b004a0043001a0049004700110049004500100049,
-    0x22004b00480021004b00460020004b0044001f004b0043001e004a0046001d,
-    0x4c00480026004c00470025004c00440024004c00430023004c0042]
+    0x30015001300020011000f00050011000e00040010000f00030010000e0002,
+    0x17000a00190018000700190017000600160014000500160013000400150014,
+    0x1e001c000d001e001b000c001d001c0007001d001b0006001a0018000b001a,
+    0x700250023000600220020000b0022001f000a0021002000090021001f0008,
+    0x27000c00290028000900290027000800260024000900260023000800250024,
+    0x2e002c000d002e002b000c002d002c000b002d002b000a002a0028000d002a,
+    0x2800350031002700340032000d00340031000c003300320009003300310008,
+    0x36000800380037000700380036000600350034002a00350033002900350032,
+    0x3b0037000d003b0036000c003a0037000b003a0036000a0039003700090039,
+    0x1c003d0036001b003c003a001a003c00380019003c00370018003c00360017,
+    0x390021003e00370020003e0036001f003d003b001e003d0038001d003d0037,
+    0x3f003b002a003f00390029003f00370028003f00360027003e003a0022003e,
+    0xb00440040000a004300410009004300400008004200410007004200400006,
+    0x42001d00460041001c00460040001b00450041000d00450040000c00440041,
+    0x470044002200470043002100470041002000470040001f00460045001e0046,
+    0x2c00490040002b004800430026004800420025004800410024004800400023,
+    0x4a0008004c004b0007004c004a000600490045002e00490044002d00490041,
+    0x4f004b000d004f004a000c004e004b000b004e004a000a004d004b0009004d,
+    0x240051004a00230050004e001a0050004c00190050004b00180050004a0017,
+    0x4d00290052004b00280052004a00270051004d00260051004c00250051004b,
+    0x53004f002e0053004e002d0053004b002c0053004a002b0052004f002a0052]
   hoff := ofLimbs [
+    0x0,
     0x700000006000000050000000400000003000000020000000100000000,
     0x130000001200000011000000100000000f0000000e0000000d0000000c,
     0x1f0000001e000000150000001400000014000000140000001400000014,
@@ -1586,10 +2222,10 @@ def lv3 : FLevel where
     0x4000000040000000380000003800000038000000380000003800000038,
     0x5800000058000000560000005400000050000000500000004e0000004c,
     0x5c0000005c0000005c0000005c0000005c0000005c0000005c0000005c,
-    0x700000006e0000006c00000062000000600000005e0000005c0000005c,
-    0x8800000080000000800000008000000080000000800000008000000071,
-    0xa10000009d0000009d0000009d0000009a0000008c0000008c0000008c,
-    0xb4000000ad000000ad]
+    0x71000000700000006e0000006c00000062000000600000005e0000005c,
+    0x8c00000088000000800000008000000080000000800000008000000080,
+    0xad000000ad000000a10000009d0000009d0000009a0000008c0000008c,
+    0xb4]
   hent := ofLimbs [
     0x1000b0001000a000100090001000800010007000100060001000500010004,
     0x1000f0001000e0001000d0001000c00020013000100120001001100020010,
@@ -1616,43 +2252,46 @@ def lv3 : FLevel where
     0x20032000100300001002e00020026]
   kh := 0xf
   kφ := 1
-  frees := []
+  frees := [
+    ⟨[(0, -1), (1, 1), (2, 1), (3, -1), (4, 1), (5, -1), (6, -1), (7, 1)],
+     0x80,
+     0x20000000000000000000000000000⟩]
   pairs := [
-    (2, ⟨[(32, -1), (33, 1), (34, 1), (35, -1), (56, 1), (57, -1), (58, -1), (59, 1)],
-      0x84011000202800000000208000,
+    (2, ⟨[(40, -1), (41, 1), (42, 1), (43, -1), (64, 1), (65, -1), (66, -1), (67, 1)],
+      0x2200880020280000000020800000,
       ofLimbs [
-        0x2000000000000000000000000000000000000000000000000000000000000,
-        0x200000000000000000000,
         0x0,
-        0x20000000200000000000000000000000000000000000000000000,
-        0x200000000000000000000,
-        0x200000000000000020000000000000000,
-        0x10000000000000000000200000000]⟩)]
+        0x20000000000000000000000020000000000000000000000000000,
+        0x0,
+        0x0,
+        0x20000000000000000000000000000000200000002000000000000,
+        0x2000000000000000200000000000000000000000000000000000000000000,
+        0x10000000000000002000000000000000000000000000000000000]⟩)]
   bcells := []
 
 /-- Level 4: the chains with 4 points. -/
 def lv4 : FLevel where
   nl := 0x34
   mt := ofLimbs [
-    0x820a081050208212041088205081028208112040888142080a10205022028108,
-    0x840a08205021021208108824208121020902204810821108108820842204210,
-    0x8884820824102120420902084208821042108120840884110820882104220821,
-    0x208842084210221022108108820884104220812104088805084028220112100,
-    0x88208441022204211]
+    0x8808208110208108204410204408204110204108140810140808140210140208,
+    0x1040810824081024080824021024020821041021040821021021020820881020,
+    0x4202104202084201104201084104104104084102104102084088104088084081,
+    0x208820110820108804410804408804110804108480810480808480410480408,
+    0x88081088080888041088040884081084080884021084020882021082]
   ft := ofLimbs [
-    0x1f001d001b0013001f001c001a0012001e001d00190011001e001c00180010,
-    0x2b002900250003002b002800240002002a002900210001002a002800200000,
-    0x2f002d00270007002f002c00260006002e002d00210005002e002c00200004,
-    0x3300310025000b003300300024000a00320031002300090032003000220008,
-    0x37003500270013003700340026001200360035002300110036003400220010,
-    0x430041003f000700430040003e000600420041003900050042004000380004,
-    0x470045003d000b00470044003c000a00460045003b000900460044003a0008,
-    0x4b0049003b000f004b0048003a000e004a00490039000d004a00480038000c,
-    0x50004e003f00170050004d003e0016004f004e003d0015004f004d003c0014,
-    0x5c005a00560003005c005900550002005b005a00520001005b005900510000,
-    0x60005e0054000f0060005d0053000e005f005e0052000d005f005d0051000c,
-    0x64006200580013006400610057001200630062005400110063006100530010,
-    0x69006700580017006900660057001600680067005600150068006600550014]
+    0x2700250023001b002700240022001a00260025002100190026002400200018,
+    0x330031002d000b00330030002c000a00320031002900090032003000280008,
+    0x370035002f000f00370034002e000e003600350029000d003600340028000c,
+    0x3b0039002d0013003b0038002c0012003a0039002b0011003a0038002a0010,
+    0x3f003d002f001b003f003c002e001a003e003d002b0019003e003c002a0018,
+    0x4b00490047000f004b00480046000e004a00490041000d004a00480040000c,
+    0x4f004d00450013004f004c00440012004e004d00430011004e004c00420010,
+    0x53005100430017005300500042001600520051004100150052005000400014,
+    0x5700550047001f005700540046001e005600550045001d005600540044001c,
+    0x630061005d000b00630060005c000a00620061005900090062006000580008,
+    0x670065005b001700670064005a001600660065005900150066006400580014,
+    0x6b0069005f001b006b0068005e001a006a0069005b0019006a0068005a0018,
+    0x6f006d005f001f006f006c005e001e006e006d005d001d006e006c005c001c]
   hoff := 0
   hent := 0
   kh := 0
@@ -1729,23 +2368,23 @@ theorem rows_ok_0 : cert.rowsOK 0 0 1 = true :=
 
 theorem level_ok_1 : cert.levelOK 1 = true := by decide +kernel
 
-theorem rows_ok_1_0 : cert.rowsOK 1 0 21 = true := by decide +kernel
+theorem rows_ok_1_0 : cert.rowsOK 1 0 24 = true := by decide +kernel
 
-theorem rows_ok_1 : cert.rowsOK 1 0 21 = true :=
+theorem rows_ok_1 : cert.rowsOK 1 0 24 = true :=
   rows_ok_1_0
 
 theorem level_ok_2 : cert.levelOK 2 = true := by decide +kernel
 
-theorem rows_ok_2_0 : cert.rowsOK 2 0 77 = true := by decide +kernel
+theorem rows_ok_2_0 : cert.rowsOK 2 0 84 = true := by decide +kernel
 
-theorem rows_ok_2 : cert.rowsOK 2 0 77 = true :=
+theorem rows_ok_2 : cert.rowsOK 2 0 84 = true :=
   rows_ok_2_0
 
 theorem level_ok_3 : cert.levelOK 3 = true := by decide +kernel
 
-theorem rows_ok_3_0 : cert.rowsOK 3 0 106 = true := by decide +kernel
+theorem rows_ok_3_0 : cert.rowsOK 3 0 112 = true := by decide +kernel
 
-theorem rows_ok_3 : cert.rowsOK 3 0 106 = true :=
+theorem rows_ok_3 : cert.rowsOK 3 0 112 = true :=
   rows_ok_3_0
 
 theorem level_ok_4 : cert.levelOK 4 = true := by decide +kernel
@@ -1781,15 +2420,7 @@ theorem ok : cert.ok code = true :=
 
 theorem low_ok : lall Block.lowOK (cert.toCert code).blocks = true := by decide +kernel
 
-end FreePi81
-
-namespace FreePi85
-
-end FreePi85
-
-namespace FreePi89
-
-end FreePi89
+end FreePi91
 
 end TopologyByExample.FinitePoset.HomologyCert
 
@@ -1797,1354 +2428,604 @@ namespace TopologyByExample.FinitePoset.Pi1Cert.Examples
 
 open TopologyByExample.GroupCert TopologyByExample.GroupCert.Examples
 
-/-- The space: component 81. -/
-def freePi81Code : Code :=
+/-- The space: component 91. -/
+def freePi91Code : Code :=
   ⟨[
-    1, 2, 4, 8, 16, 37, 87, 152, 280, 536, 1048, 2712, 5272, 8984, 16792, 34072, 67100, 165146,
-    311192, 620444, 1167260], by decide +kernel⟩
+    1, 2, 4, 8, 16, 35, 84, 148, 280, 536, 1048, 2072, 4308, 8406, 17688, 35096, 67096, 131864,
+    264728, 527384, 1313307, 2477848, 4951832, 9326360], by decide +kernel⟩
 
-/-- A BFS spanning tree of the comparability graph of `freePi81Code`. -/
-def freePi81Tree : TreeData :=
+/-- A BFS spanning tree of the comparability graph of `freePi91Code`. -/
+def freePi91Tree : TreeData :=
   ⟨0,
   [
-    0, 6, 5, 16, 6, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 2, 1, 4, 2, 2],
+    0, 5, 13, 20, 20, 0, 4, 4, 3, 20, 3, 20, 4, 1, 3, 3, 3, 3, 20, 3, 0, 3, 3, 3],
   [
-    0, 2, 2, 4, 2, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]⟩
+    0, 2, 4, 2, 2, 1, 3, 3, 3, 2, 3, 2, 3, 3, 3, 3, 3, 3, 2, 3, 1, 3, 3, 3]⟩
 
-theorem freePi81Tree_check : freePi81Tree.check freePi81Code = true := by decide +kernel
+theorem freePi91Tree_check : freePi91Tree.check freePi91Code = true := by decide +kernel
 
-/-- The strictly comparable pairs of `freePi81Code`. -/
-def freePi81Pairs : List (ℕ × ℕ) :=
+/-- The strictly comparable pairs of `freePi91Code`. -/
+def freePi91Pairs : List (ℕ × ℕ) :=
   [
-    (0, 5), (2, 5), (0, 6), (1, 6), (2, 6), (4, 6), (3, 7), (4, 7), (3, 8), (4, 8), (3, 9), (4, 9),
-    (3, 10), (4, 10), (3, 11), (4, 11), (7, 11), (9, 11), (3, 12), (4, 12), (7, 12), (10, 12),
-    (3, 13), (4, 13), (8, 13), (9, 13), (3, 14), (4, 14), (7, 14), (8, 14), (3, 15), (4, 15),
-    (8, 15), (10, 15), (2, 16), (3, 16), (4, 16), (9, 16), (10, 16), (1, 17), (3, 17), (4, 17),
-    (8, 17), (10, 17), (15, 17), (3, 18), (4, 18), (7, 18), (8, 18), (9, 18), (10, 18), (11, 18),
-    (12, 18), (13, 18), (15, 18), (2, 19), (3, 19), (4, 19), (7, 19), (8, 19), (9, 19), (10, 19),
-    (12, 19), (13, 19), (14, 19), (16, 19), (2, 20), (3, 20), (4, 20), (7, 20), (8, 20), (9, 20),
-    (10, 20), (11, 20), (14, 20), (15, 20), (16, 20)]
+    (0, 5), (1, 5), (2, 6), (4, 6), (2, 7), (4, 7), (3, 8), (4, 8), (3, 9), (4, 9), (3, 10),
+    (4, 10), (3, 11), (4, 11), (2, 12), (4, 12), (6, 12), (7, 12), (1, 13), (2, 13), (4, 13),
+    (6, 13), (7, 13), (3, 14), (4, 14), (8, 14), (10, 14), (3, 15), (4, 15), (8, 15), (11, 15),
+    (3, 16), (4, 16), (9, 16), (10, 16), (3, 17), (4, 17), (8, 17), (9, 17), (3, 18), (4, 18),
+    (9, 18), (11, 18), (3, 19), (4, 19), (10, 19), (11, 19), (0, 20), (1, 20), (3, 20), (4, 20),
+    (9, 20), (11, 20), (18, 20), (3, 21), (4, 21), (8, 21), (9, 21), (10, 21), (11, 21), (14, 21),
+    (15, 21), (16, 21), (18, 21), (3, 22), (4, 22), (8, 22), (9, 22), (10, 22), (11, 22), (15, 22),
+    (16, 22), (17, 22), (19, 22), (3, 23), (4, 23), (8, 23), (9, 23), (10, 23), (11, 23), (14, 23),
+    (17, 23), (18, 23), (19, 23)]
 
-theorem freePi81Pairs_eq : edgeList freePi81Code = freePi81Pairs := by decide +kernel
+theorem freePi91Pairs_eq : edgeList freePi91Code = freePi91Pairs := by decide +kernel
 
-/-- The generator indices of `freePi81Pairs`, packed. -/
-def freePi81Index : IdxTable :=
+/-- The generator indices of `freePi91Pairs`, packed. -/
+def freePi91Index : IdxTable :=
   ⟨7, ofChunks [
-      8796093022208, 0, 6917529027641081856, 0, 39936, 262656, 74793179110440960,
-      725105928285716480, 1632632349644702598, 16230973057043269742, 4892821877912000656,
-      1148369226, 0, 0, 0, 0, 0, 15393838071808, 9103736, 8412724103928086528, 4842241458240,
-      1224979098644774912, 2575040844054660672, 0, 2695844731393671168, 74219, 0, 39193247744, 0,
-      137232795041792, 0, 17771204129603977216, 3, 0, 312475648, 0, 164934038061056, 0,
-      14420526006840328192, 4]⟩
+      0, 0, 192512, 2048, 216172782113783952, 576460752303423488, 168087840096264, 0,
+      9513291262866751488, 7625050699935515010, 2499916565, 11597229480418610176,
+      412965065774348384, 151, 0, 0, 0, 43264, 0, 49838663063830528, 0, 0, 1333129690872807424,
+      657293574144, 0, 14641213740733693952, 39693, 29273397577908224, 44211156488814626, 0,
+      14591663050378444800, 2669009733, 0, 0, 0, 0, 0, 0, 0, 10486240, 0, 79349555153338368, 0, 0,
+      4797235200, 0, 0, 41760, 0, 46164075071143936, 0, 0, 2804154368]⟩
 
-theorem freePi81Index_check : freePi81Index.checkFrom freePi81Code.n 0 freePi81Pairs = true := by
+theorem freePi91Index_check : freePi91Index.checkFrom freePi91Code.n 0 freePi91Pairs = true := by
   decide +kernel
 
-/-- The edge-path presentation of `freePi81Code`. -/
-def freePi81Edge : Pres :=
-  groupCert% "[77, [
-    [12, 32, 29], [12, 40, 37], [12, 56, 53], [12, 94, 91], [12, 116, 113], [12, 138, 135],
-    [14, 32, 31], [14, 40, 39], [14, 56, 55], [14, 94, 93], [14, 116, 115], [14, 138, 137],
-    [16, 48, 45], [16, 58, 53], [16, 64, 61], [16, 84, 81], [16, 96, 91], [16, 118, 113],
-    [16, 140, 135], [18, 48, 47], [18, 58, 55], [18, 64, 63], [18, 84, 83], [18, 96, 93],
-    [18, 118, 115], [18, 140, 137], [20, 34, 29], [20, 50, 45], [20, 74, 71], [20, 98, 91],
-    [20, 120, 113], [20, 142, 135], [22, 34, 31], [22, 50, 47], [22, 74, 73], [22, 98, 93],
-    [22, 120, 115], [22, 142, 137], [24, 42, 37], [24, 66, 61], [24, 76, 71], [24, 86, 81],
-    [24, 100, 91], [24, 122, 113], [24, 144, 135], [26, 42, 39], [26, 66, 63], [26, 76, 73],
-    [26, 86, 83], [26, 100, 93], [26, 122, 115], [26, 144, 137], [28, 102, 91], [28, 146, 135],
-    [30, 102, 93], [30, 146, 137], [32, 102, 95], [32, 146, 139], [34, 102, 99], [34, 146, 143],
-    [36, 104, 91], [36, 124, 113], [38, 104, 93], [38, 124, 115], [40, 104, 95], [40, 124, 117],
-    [42, 104, 101], [42, 124, 123], [44, 106, 91], [44, 126, 113], [46, 106, 93], [46, 126, 115],
-    [48, 106, 97], [48, 126, 119], [50, 106, 99], [50, 126, 121], [52, 128, 113], [52, 148, 135],
-    [54, 128, 115], [54, 148, 137], [56, 128, 117], [56, 148, 139], [58, 128, 119], [58, 148, 141],
-    [60, 88, 81], [60, 108, 91], [60, 150, 135], [62, 88, 83], [62, 108, 93], [62, 150, 137],
-    [64, 88, 85], [64, 108, 97], [64, 150, 141], [66, 88, 87], [66, 108, 101], [66, 150, 145],
-    [68, 130, 111], [68, 152, 133], [70, 130, 113], [70, 152, 135], [72, 130, 115], [72, 152, 137],
-    [74, 130, 121], [74, 152, 143], [76, 130, 123], [76, 152, 145], [6], [2], [70], [10], [0], [4],
-    [14], [18], [22], [26], [30], [38], [46], [54], [62], [68], [78], [92], [110], [132]]]"
+/-- The edge-path presentation of `freePi91Code`. -/
+def freePi91Edge : Pres :=
+  groupCert% "[84, [
+    [4, 32, 29], [4, 42, 39], [6, 32, 31], [6, 42, 41], [8, 34, 29], [8, 44, 39], [10, 34, 31],
+    [10, 44, 41], [12, 50, 47], [12, 58, 55], [12, 74, 71], [12, 112, 109], [12, 132, 129],
+    [12, 152, 149], [14, 50, 49], [14, 58, 57], [14, 74, 73], [14, 112, 111], [14, 132, 131],
+    [14, 152, 151], [16, 66, 63], [16, 76, 71], [16, 82, 79], [16, 102, 99], [16, 114, 109],
+    [16, 134, 129], [16, 154, 149], [18, 66, 65], [18, 76, 73], [18, 82, 81], [18, 102, 101],
+    [18, 114, 111], [18, 134, 131], [18, 154, 151], [20, 52, 47], [20, 68, 63], [20, 90, 87],
+    [20, 116, 109], [20, 136, 129], [20, 156, 149], [22, 52, 49], [22, 68, 65], [22, 90, 89],
+    [22, 116, 111], [22, 136, 131], [22, 156, 151], [24, 60, 55], [24, 84, 79], [24, 92, 87],
+    [24, 104, 99], [24, 118, 109], [24, 138, 129], [24, 158, 149], [26, 60, 57], [26, 84, 81],
+    [26, 92, 89], [26, 104, 101], [26, 118, 111], [26, 138, 131], [26, 158, 151], [46, 120, 109],
+    [46, 160, 149], [48, 120, 111], [48, 160, 151], [50, 120, 113], [50, 160, 153], [52, 120, 117],
+    [52, 160, 157], [54, 122, 109], [54, 140, 129], [56, 122, 111], [56, 140, 131], [58, 122, 113],
+    [58, 140, 133], [60, 122, 119], [60, 140, 139], [62, 124, 109], [62, 142, 129], [64, 124, 111],
+    [64, 142, 131], [66, 124, 115], [66, 142, 135], [68, 124, 117], [68, 142, 137], [70, 144, 129],
+    [70, 162, 149], [72, 144, 131], [72, 162, 151], [74, 144, 133], [74, 162, 153], [76, 144, 135],
+    [76, 162, 155], [78, 106, 99], [78, 126, 109], [78, 164, 149], [80, 106, 101], [80, 126, 111],
+    [80, 164, 151], [82, 106, 103], [82, 126, 115], [82, 164, 155], [84, 106, 105], [84, 126, 119],
+    [84, 164, 159], [86, 146, 129], [86, 166, 149], [88, 146, 131], [88, 166, 151], [90, 146, 137],
+    [90, 166, 157], [92, 146, 139], [92, 166, 159], [2], [38], [98], [100], [0], [6], [10], [12],
+    [102], [20], [104], [30], [36], [46], [54], [62], [70], [106], [86], [94], [108], [128],
+    [148]]]"
 
-theorem freePi81Edge_eq : edgePres freePi81Code freePi81Tree = freePi81Edge := by
-  rw [edgePres_eq_edgePresT freePi81Pairs_eq freePi81Index_check freePi81Tree_check]
+theorem freePi91Edge_eq : edgePres freePi91Code freePi91Tree = freePi91Edge := by
+  rw [edgePres_eq_edgePresT freePi91Pairs_eq freePi91Index_check freePi91Tree_check]
   exact Pres.eq_of_gens_rels (by decide +kernel) (by decide +kernel)
 
-/-- A derivation over `freePi81Edge`. -/
-def freePi81Deriv : Derivation :=
+/-- A derivation over `freePi91Edge`. -/
+def freePi91Deriv : Derivation :=
   groupCert% "[[
     [
-      [12, 32, 29], [12, 40, 37], [12, 56, 53], [12, 94, 91], [12, 116, 113], [12, 138, 135],
-      [14, 32, 31], [14, 40, 39], [14, 56, 55], [14, 94, 93], [14, 116, 115], [14, 138, 137],
-      [16, 48, 45], [16, 58, 53], [16, 64, 61], [16, 84, 81]],
+      [4, 32, 29], [4, 42, 39], [6, 32, 31], [6, 42, 41], [8, 34, 29], [8, 44, 39], [10, 34, 31],
+      [10, 44, 41], [12, 50, 47], [12, 58, 55], [12, 74, 71], [12, 112, 109], [12, 132, 129],
+      [12, 152, 149], [14, 50, 49], [14, 58, 57]],
     [
-      [16, 96, 91], [16, 118, 113], [16, 140, 135], [18, 48, 47], [18, 58, 55], [18, 64, 63],
-      [18, 84, 83], [18, 96, 93], [18, 118, 115], [18, 140, 137], [20, 34, 29], [20, 50, 45],
-      [20, 74, 71], [20, 98, 91], [20, 120, 113], [20, 142, 135]],
+      [14, 74, 73], [14, 112, 111], [14, 132, 131], [14, 152, 151], [16, 66, 63], [16, 76, 71],
+      [16, 82, 79], [16, 102, 99], [16, 114, 109], [16, 134, 129], [16, 154, 149], [18, 66, 65],
+      [18, 76, 73], [18, 82, 81], [18, 102, 101], [18, 114, 111]],
     [
-      [22, 34, 31], [22, 50, 47], [22, 74, 73], [22, 98, 93], [22, 120, 115], [22, 142, 137],
-      [24, 42, 37], [24, 66, 61], [24, 76, 71], [24, 86, 81], [24, 100, 91], [24, 122, 113],
-      [24, 144, 135], [26, 42, 39], [26, 66, 63], [26, 76, 73]],
+      [18, 134, 131], [18, 154, 151], [20, 52, 47], [20, 68, 63], [20, 90, 87], [20, 116, 109],
+      [20, 136, 129], [20, 156, 149], [22, 52, 49], [22, 68, 65], [22, 90, 89], [22, 116, 111],
+      [22, 136, 131], [22, 156, 151], [24, 60, 55], [24, 84, 79]],
     [
-      [26, 86, 83], [26, 100, 93], [26, 122, 115], [26, 144, 137], [28, 102, 91], [28, 146, 135],
-      [30, 102, 93], [30, 146, 137], [32, 102, 95], [32, 146, 139], [34, 102, 99], [34, 146, 143],
-      [36, 104, 91], [36, 124, 113], [38, 104, 93], [38, 124, 115]],
+      [24, 92, 87], [24, 104, 99], [24, 118, 109], [24, 138, 129], [24, 158, 149], [26, 60, 57],
+      [26, 84, 81], [26, 92, 89], [26, 104, 101], [26, 118, 111], [26, 138, 131], [26, 158, 151],
+      [46, 120, 109], [46, 160, 149], [48, 120, 111], [48, 160, 151]],
     [
-      [40, 104, 95], [40, 124, 117], [42, 104, 101], [42, 124, 123], [44, 106, 91], [44, 126, 113],
-      [46, 106, 93], [46, 126, 115], [48, 106, 97], [48, 126, 119], [50, 106, 99], [50, 126, 121],
-      [52, 128, 113], [52, 148, 135], [54, 128, 115], [54, 148, 137]],
+      [50, 120, 113], [50, 160, 153], [52, 120, 117], [52, 160, 157], [54, 122, 109],
+      [54, 140, 129], [56, 122, 111], [56, 140, 131], [58, 122, 113], [58, 140, 133],
+      [60, 122, 119], [60, 140, 139], [62, 124, 109], [62, 142, 129], [64, 124, 111],
+      [64, 142, 131]],
     [
-      [56, 128, 117], [56, 148, 139], [58, 128, 119], [58, 148, 141], [60, 88, 81], [60, 108, 91],
-      [60, 150, 135], [62, 88, 83], [62, 108, 93], [62, 150, 137], [64, 88, 85], [64, 108, 97],
-      [64, 150, 141], [66, 88, 87], [66, 108, 101], [66, 150, 145]],
+      [66, 124, 115], [66, 142, 135], [68, 124, 117], [68, 142, 137], [70, 144, 129],
+      [70, 162, 149], [72, 144, 131], [72, 162, 151], [74, 144, 133], [74, 162, 153],
+      [76, 144, 135], [76, 162, 155], [78, 106, 99], [78, 126, 109], [78, 164, 149], [80, 106,
+        101]],
     [
-      [68, 130, 111], [68, 152, 133], [70, 130, 113], [70, 152, 135], [72, 130, 115],
-      [72, 152, 137], [74, 130, 121], [74, 152, 143], [76, 130, 123], [76, 152, 145], [6], [2],
-      [70], [10], [0], [4]],
+      [80, 126, 111], [80, 164, 151], [82, 106, 103], [82, 126, 115], [82, 164, 155],
+      [84, 106, 105], [84, 126, 119], [84, 164, 159], [86, 146, 129], [86, 166, 149],
+      [88, 146, 131], [88, 166, 151], [90, 146, 137], [90, 166, 157], [92, 146, 139],
+      [92, 166, 159]],
     [
-      [14], [18], [22], [26], [30], [38], [46], [54], [62], [68], [78], [92], [110], [132],
-      [20, 74], [24, 76]],
+      [2], [38], [98], [100], [0], [6], [10], [12], [102], [20], [104], [30], [36], [46], [54],
+      [62]],
     [
-      [130, 113], [152, 135], [32, 31], [40, 39], [56, 55], [94, 93], [116, 115], [138, 137],
-      [48, 47], [58, 55], [64, 63], [84, 83], [96, 93], [34, 31], [50, 47], [74, 73]],
+      [70], [106], [86], [94], [108], [128], [148], [4, 42], [8, 44], [16, 102], [24, 104],
+      [78, 106], [18, 102], [26, 104], [32, 31], [42, 41]],
     [
-      [98, 93], [42, 39], [66, 63], [86, 83], [100, 93], [32], [34], [102, 93], [12, 29], [20, 29],
-      [40], [42], [104, 93], [12, 37], [24, 37], [48]],
+      [34, 31], [50, 47], [58, 55], [74, 71], [112, 109], [132, 129], [152, 149], [16], [18],
+      [66, 63], [76, 71], [82, 79], [114, 109], [134, 129], [154, 149], [66, 65]],
     [
-      [50], [106, 93], [16, 45], [56], [58], [12, 53], [16, 53], [64], [66], [88, 83], [108, 93],
-      [16, 61], [130, 111], [152, 133], [94], [96]],
+      [82, 81], [52, 47], [68, 63], [90, 87], [116, 109], [136, 129], [156, 149], [24], [26],
+      [60, 55], [84, 79], [92, 87], [118, 109], [138, 129], [158, 149], [60, 57]],
     [
-      [98], [100], [102], [104], [106], [108], [12, 91], [130], [113], [112], [12, 116], [16, 118],
-      [20, 120], [24, 122], [36, 124], [44, 126]],
+      [32], [34], [4, 29], [8, 29], [50], [52], [120, 109], [160, 149], [14, 49], [22, 49], [58],
+      [60], [122, 109], [140, 129], [14, 57], [57]],
     [
-      [52, 128], [152], [135], [134], [12, 138], [16, 140], [20, 142], [24, 144], [28, 146],
-      [52, 148], [60, 150], [28, 13], [20, 13], [12, 146], [36, 13], [24, 13]],
+      [56], [14], [49], [74, 73], [112, 111], [132, 131], [152, 151], [48], [22], [90, 89], [66],
+      [68], [124, 109], [142, 129], [65], [64]],
     [
-      [12, 124], [52, 13], [16, 13], [12, 128], [12, 148], [90, 13], [116, 12], [13, 115],
-      [138, 12], [13, 137], [114, 12], [136, 12], [44, 17], [16, 126], [12, 61], [12, 84, 81]],
+      [74], [76], [144, 129], [162, 149], [73], [72], [78], [82], [84], [126, 109], [164, 149],
+      [81], [80], [90], [92], [146, 129]],
     [
-      [12, 118], [12, 140], [12, 126], [60, 13], [12, 150], [118, 12], [140, 12], [12, 82, 81],
-      [12, 74], [12, 120], [12, 142], [74, 12], [13, 73], [120, 12], [142, 12], [72, 12]],
+      [166, 149], [89], [88], [112], [114], [116], [118], [120], [122], [124], [126], [111], [110],
+      [132], [134], [136]],
     [
-      [12, 76], [12, 122], [12, 144], [76, 12], [122, 12], [144, 12], [146, 12], [124, 12],
-      [126, 12], [128, 12], [148, 12], [150, 12], [82, 81, 12], [88, 81, 12], [86, 81, 12],
-      [84, 81, 12]],
+      [138], [140], [142], [144], [146], [131], [130], [152], [154], [156], [158], [160], [162],
+      [164], [166], [151]],
     [
-      [44, 13]]],
+      [150], [28, 5], [8, 5], [42, 4], [5, 41], [40, 4], [4, 44], [44, 4]]],
   [
-    [[[20, 74, 71], 108, false], [[], 28, false]], [[[24, 76, 71], 108, false], [[], 40, false]],
-    [[[], 108, true], [[], 98, false]], [[[], 108, true], [[], 99, false]],
-    [[[], 112, true], [[], 6, false]], [[[], 112, true], [[], 7, false]],
-    [[[], 112, true], [[], 8, false]], [[[], 112, true], [[], 9, false]],
-    [[[], 112, true], [[], 10, false]], [[[], 112, true], [[], 11, false]],
-    [[[], 113, true], [[], 19, false]], [[[], 113, true], [[], 20, false]],
-    [[[], 113, true], [[], 21, false]], [[[], 113, true], [[], 22, false]],
-    [[[], 113, true], [[], 23, false]], [[[], 114, true], [[], 32, false]],
-    [[[], 114, true], [[], 33, false]], [[[], 114, true], [[], 34, false]],
-    [[[], 114, true], [[], 35, false]], [[[], 115, true], [[], 45, false]],
-    [[[], 115, true], [[], 46, false]], [[[], 115, true], [[], 48, false]],
-    [[[], 115, true], [[], 49, false]], [[[32, 31], 116, false], [[], 130, false]],
-    [[[34, 31], 116, false], [[], 141, false]], [[[], 116, true], [[], 54, false]],
-    [[[12], 149, true], [[], 0, false]], [[[20], 150, true], [[], 26, false]],
-    [[[40, 39], 117, false], [[], 131, false]], [[[42, 39], 117, false], [[], 145, false]],
-    [[[], 117, true], [[], 62, false]], [[[12], 154, true], [[], 1, false]],
-    [[[24], 155, true], [[], 38, false]], [[[48, 47], 118, false], [[], 136, false]],
-    [[[50, 47], 118, false], [[], 142, false]], [[[], 118, true], [[], 70, false]],
-    [[[16], 159, true], [[], 12, false]], [[[56, 55], 119, false], [[], 132, false]],
-    [[[58, 55], 119, false], [[], 137, false]], [[[12], 163, true], [[], 2, false]],
-    [[[16], 164, true], [[], 13, false]], [[[64, 63], 120, false], [[], 138, false]],
-    [[[66, 63], 120, false], [[], 146, false]], [[[], 120, true], [[], 87, false]],
-    [[[], 120, true], [[], 88, false]], [[[16], 167, true], [[], 14, false]],
-    [[[], 121, true], [[], 96, false]], [[[], 121, true], [[], 97, false]],
-    [[[94, 93], 123, false], [[], 133, false]], [[[96, 93], 123, false], [[], 140, false]],
-    [[[98, 93], 123, false], [[], 144, false]], [[[100, 93], 123, false], [[], 148, false]],
-    [[[102, 93], 123, false], [[], 151, false]], [[[104, 93], 123, false], [[], 156, false]],
-    [[[106, 93], 123, false], [[], 161, false]], [[[108, 93], 123, false], [[], 170, false]],
-    [[[12], 174, true], [[], 3, false]], [[[130, 111], 124, false], [[], 172, false]],
-    [[[], 183, true], [[], 128, false]], [[[], 184, true]],
-    [[[12, 116, 113], 185, false], [[], 4, false]],
-    [[[16, 118, 113], 185, false], [[], 17, false]],
-    [[[20, 120, 113], 185, false], [[], 30, false]],
-    [[[24, 122, 113], 185, false], [[], 43, false]],
-    [[[36, 124, 113], 185, false], [[], 61, false]],
-    [[[44, 126, 113], 185, false], [[], 69, false]],
-    [[[52, 128, 113], 185, false], [[], 76, false]], [[[152, 133], 125, false], [[], 173, false]],
-    [[[], 193, true], [[], 129, false]], [[[], 194, true]],
-    [[[12, 138, 135], 195, false], [[], 5, false]],
-    [[[16, 140, 135], 195, false], [[], 18, false]],
-    [[[20, 142, 135], 195, false], [[], 31, false]],
-    [[[24, 144, 135], 195, false], [[], 44, false]],
-    [[[28, 146, 135], 195, false], [[], 53, false]],
-    [[[52, 148, 135], 195, false], [[], 77, false]],
-    [[[60, 150, 135], 195, false], [[], 86, false]], [[[], 152, true]],
-    [[[20, 29], 203, false], [[], 153, false]], [[[], 203, true], [[], 200, false]],
-    [[[], 157, true]], [[[24, 37], 206, false], [[], 158, false]],
-    [[[], 206, true], [[], 190, false]], [[[], 165, true]],
-    [[[16, 53], 209, false], [[], 166, false]], [[[], 209, true], [[], 192, false]],
-    [[[], 209, true], [[], 201, false]], [[[], 182, true]], [[[13], 186, false]],
-    [[[], 214, true], [[], 134, false]], [[[13], 196, false]], [[[], 216, true], [[], 135, false]],
-    [[[], 215, true]], [[[], 217, true]], [[[], 162, true]], [[[], 220, true], [[], 191, false]],
-    [[[], 210, true], [[], 171, false]], [[[], 210, true], [[], 15, false]],
-    [[[], 210, true], [[], 187, false]], [[[], 210, true], [[], 197, false]],
-    [[[], 210, true], [[], 221, false]], [[[], 222, true]], [[[], 227, true], [[], 202, false]],
-    [[[13], 224, false]], [[[13], 225, false]], [[[12], 139, true], [[], 223, false]],
-    [[[], 204, true], [[], 126, false]], [[[], 204, true], [[], 188, false]],
-    [[[], 204, true], [[], 198, false]], [[[13], 232, false]], [[[], 235, true], [[], 143, false]],
-    [[[13], 233, false]], [[[13], 234, false]], [[[], 236, true]],
-    [[[], 207, true], [[], 127, false]], [[[], 207, true], [[], 189, false]],
-    [[[], 207, true], [[], 199, false]], [[[13], 240, false]], [[[13], 241, false]],
-    [[[13], 242, false]], [[[13], 205, false]], [[[13], 208, false]], [[[13], 226, false]],
-    [[[13], 211, false]], [[[13], 212, false]], [[[13], 228, false]], [[[13], 231, false]],
-    [[[], 169, false], [[], 252, false]], [[[], 147, false], [[], 252, false]],
-    [[[], 139, false], [[], 252, false]], [[[], 220, false], [[], 210, false]]]]"
+    [[[4, 42, 39], 113, false], [[], 1, false]], [[[8, 44, 39], 113, false], [[], 5, false]],
+    [[[16, 102, 99], 114, false], [[], 23, false]], [[[24, 104, 99], 114, false], [[], 49, false]],
+    [[[78, 106, 99], 114, false], [[], 92, false]],
+    [[[18, 102, 101], 115, false], [[], 30, false]],
+    [[[26, 104, 101], 115, false], [[], 56, false]], [[[], 117, true], [[], 2, false]],
+    [[[], 117, true], [[], 3, false]], [[[], 118, true], [[], 6, false]],
+    [[[], 119, true], [[], 8, false]], [[[], 119, true], [[], 9, false]],
+    [[[], 119, true], [[], 10, false]], [[[], 119, true], [[], 11, false]],
+    [[[], 119, true], [[], 12, false]], [[[], 119, true], [[], 13, false]],
+    [[[16], 120, true], [[], 137, false]], [[[18], 120, true], [[], 140, false]],
+    [[[], 151, true], [[], 20, false]], [[[], 151, true], [[], 21, false]],
+    [[[], 151, true], [[], 22, false]], [[[], 151, true], [[], 24, false]],
+    [[[], 151, true], [[], 25, false]], [[[], 151, true], [[], 26, false]],
+    [[[], 152, true], [[], 27, false]], [[[], 152, true], [[], 29, false]],
+    [[[], 121, true], [[], 34, false]], [[[], 121, true], [[], 35, false]],
+    [[[], 121, true], [[], 36, false]], [[[], 121, true], [[], 37, false]],
+    [[[], 121, true], [[], 38, false]], [[[], 121, true], [[], 39, false]],
+    [[[24], 122, true], [[], 138, false]], [[[26], 122, true], [[], 141, false]],
+    [[[], 167, true], [[], 46, false]], [[[], 167, true], [[], 47, false]],
+    [[[], 167, true], [[], 48, false]], [[[], 167, true], [[], 50, false]],
+    [[[], 167, true], [[], 51, false]], [[[], 167, true], [[], 52, false]],
+    [[[], 168, true], [[], 53, false]], [[[32, 31], 123, false], [[], 142, false]],
+    [[[34, 31], 123, false], [[], 144, false]], [[[4], 176, true], [[], 0, false]],
+    [[[8], 177, true], [[], 4, false]], [[[50, 47], 125, false], [[], 145, false]],
+    [[[52, 47], 125, false], [[], 161, false]], [[[], 125, true], [[], 60, false]],
+    [[[], 125, true], [[], 61, false]], [[[14], 180, true], [[], 14, false]],
+    [[[22], 181, true], [[], 40, false]], [[[58, 55], 126, false], [[], 146, false]],
+    [[[60, 55], 126, false], [[], 169, false]], [[[], 126, true], [[], 68, false]],
+    [[[], 126, true], [[], 69, false]], [[[14], 186, true], [[], 15, false]],
+    [[[], 187, true], [[], 175, false]], [[[], 191, true]],
+    [[[14, 57], 192, false], [[], 190, false]], [[[], 193, true], [[], 184, false]],
+    [[[], 193, true], [[], 16, false]], [[[], 193, true], [[], 17, false]],
+    [[[], 193, true], [[], 18, false]], [[[], 193, true], [[], 19, false]], [[[], 194, true]],
+    [[[22, 49], 199, false], [[], 185, false]], [[[], 200, true], [[], 42, false]],
+    [[[66, 63], 127, false], [[], 153, false]], [[[68, 63], 127, false], [[], 162, false]],
+    [[[], 127, true], [[], 76, false]], [[[], 127, true], [[], 77, false]],
+    [[[], 202, true], [[], 159, false]], [[[], 206, true]],
+    [[[74, 71], 128, false], [[], 147, false]], [[[76, 71], 128, false], [[], 154, false]],
+    [[[], 128, true], [[], 84, false]], [[[], 128, true], [[], 85, false]],
+    [[[], 208, true], [[], 195, false]], [[[], 212, true]], [[[78], 129, true], [[], 139, false]],
+    [[[82, 79], 214, false], [[], 155, false]], [[[84, 79], 214, false], [[], 170, false]],
+    [[[], 214, true], [[], 93, false]], [[[], 214, true], [[], 94, false]],
+    [[[], 215, true], [[], 160, false]], [[[], 219, true]],
+    [[[90, 87], 130, false], [[], 163, false]], [[[92, 87], 130, false], [[], 171, false]],
+    [[[], 130, true], [[], 104, false]], [[[], 130, true], [[], 105, false]],
+    [[[], 221, true], [[], 201, false]], [[[], 225, true]],
+    [[[112, 109], 132, false], [[], 148, false]], [[[114, 109], 132, false], [[], 156, false]],
+    [[[116, 109], 132, false], [[], 164, false]], [[[118, 109], 132, false], [[], 172, false]],
+    [[[120, 109], 132, false], [[], 182, false]], [[[122, 109], 132, false], [[], 188, false]],
+    [[[124, 109], 132, false], [[], 204, false]], [[[126, 109], 132, false], [[], 217, false]],
+    [[[], 227, true], [[], 196, false]], [[[], 235, true]],
+    [[[132, 129], 133, false], [[], 149, false]], [[[134, 129], 133, false], [[], 157, false]],
+    [[[136, 129], 133, false], [[], 165, false]], [[[138, 129], 133, false], [[], 173, false]],
+    [[[140, 129], 133, false], [[], 189, false]], [[[142, 129], 133, false], [[], 205, false]],
+    [[[144, 129], 133, false], [[], 210, false]], [[[146, 129], 133, false], [[], 223, false]],
+    [[[], 237, true], [[], 197, false]], [[[], 245, true]],
+    [[[152, 149], 134, false], [[], 150, false]], [[[154, 149], 134, false], [[], 158, false]],
+    [[[156, 149], 134, false], [[], 166, false]], [[[158, 149], 134, false], [[], 174, false]],
+    [[[160, 149], 134, false], [[], 183, false]], [[[162, 149], 134, false], [[], 211, false]],
+    [[[164, 149], 134, false], [[], 218, false]], [[[166, 149], 134, false], [[], 224, false]],
+    [[[], 247, true], [[], 198, false]], [[[], 255, true]], [[[], 178, true]],
+    [[[8, 29], 257, false], [[], 179, false]], [[[5], 135, false]],
+    [[[], 259, true], [[], 143, false]], [[[], 260, true]], [[[], 258, true], [[], 136, false]],
+    [[[5], 262, false]]]]"
 
-theorem freePi81Deriv_check : freePi81Deriv.check freePi81Edge = true := by decide +kernel
+theorem freePi91Deriv_check : freePi91Deriv.check freePi91Edge = true := by decide +kernel
 
-theorem freePi81TargetDeriv_check : (Derivation.ofRels free3).check free3 = true := by
+theorem freePi91TargetDeriv_check : (Derivation.ofRels free2).check free2 = true := by
   decide +kernel
 
-/-- A Tietze isomorphism from `freePi81Edge` to `free3`. -/
-def freePi81Tietze : Tietze :=
+/-- A Tietze isomorphism from `freePi91Edge` to `free2`. -/
+def freePi91Tietze : Tietze :=
   groupCert% "[[
-    [], [], [], [], [0], [], [2], [], [2], [], [2], [], [2], [], [2], [], [], [], [2], [], [], [],
-    [2], [], [], [], [2], [], [], [], [2], [], [], [], [], [], [3], [3], [3], [], [4], [3, 4],
-    [3, 4], [3, 4], [3, 4], [2], [], [], [], [], [], [], [], [], [], [], [], [3], [3], [3], [3],
-    [3], [3], [3], [3], [], [], [], [3], [3], [3], [3], [3], [3], [3], [3], []],
+    [], [], [0], [], [0], [], [], [], [], [], [], [], [], [], [0], [], [], [], [], [], [1], [1],
+    [1], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
+    [], [], [], [2], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
+    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
   [
-    [8], [12], [80]],
+    [4], [96]],
   [
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], []],
+    [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
   [],
   [
-    [[[], 110, true]], [[[], 107, true]], [[[], 111, true]], [[[], 106, true]], [],
-    [[[], 109, true]], [], [[[], 112, true]], [[[], 210, true]], [[[], 113, true]],
-    [[[], 204, true]], [[[], 114, true]], [[[], 207, true]], [[[], 115, true]], [[[], 203, true]],
-    [[[], 116, true]], [[[], 149, true]], [[[], 150, true]], [[[], 206, true]], [[[], 117, true]],
-    [[[], 154, true]], [[[], 155, true]], [[[], 256, true]], [[[], 118, true]], [[[], 159, true]],
-    [[[], 160, true]], [[[], 209, true]], [[[], 119, true]], [[[], 163, true]], [[[], 164, true]],
-    [[[], 227, true]], [[[], 120, true]], [[[], 167, true]], [[[], 168, true]], [[[], 121, true]],
-    [[[], 108, true]], [[[], 239, true]], [[[], 235, true]], [[[], 243, true]], [[[], 122, true]],
-    [], [[[], 252, true]], [[[], 255, true]], [[[], 254, true]], [[[], 253, true]],
-    [[[], 213, true]], [[[], 123, true]], [[[], 174, true]], [[[], 175, true]], [[[], 176, true]],
-    [[[], 177, true]], [[[], 178, true]], [[[], 179, true]], [[[], 180, true]], [[[], 181, true]],
-    [[[], 124, true]], [[[], 185, true]], [[[], 218, true]], [[[], 214, true]], [[[], 229, true]],
-    [[[], 237, true]], [[[], 244, true]], [[[], 247, true]], [[[], 248, true]], [[[], 249, true]],
-    [[[], 183, true]], [[[], 125, true]], [[[], 195, true]], [[[], 219, true]], [[[], 216, true]],
-    [[[], 230, true]], [[[], 238, true]], [[[], 245, true]], [[[], 246, true]], [[[], 250, true]],
-    [[[], 251, true]], [[[], 193, true]]],
+    [[[], 116, true]], [[[], 112, true]], [], [[[], 117, true]], [[[], 258, true]],
+    [[[], 118, true]], [[[], 119, true]], [[[], 193, true]], [[[], 151, true]], [[[], 152, true]],
+    [[[], 121, true]], [[[], 200, true]], [[[], 167, true]], [[[], 168, true]], [[[], 257, true]],
+    [[[], 123, true]], [[[], 176, true]], [[[], 177, true]], [[[], 124, true]], [[[], 113, true]],
+    [[[], 261, true]], [[[], 259, true]], [[[], 263, true]], [[[], 125, true]], [[[], 199, true]],
+    [[[], 180, true]], [[[], 181, true]], [[[], 126, true]], [[[], 192, true]], [[[], 186, true]],
+    [[[], 187, true]], [[[], 127, true]], [[[], 207, true]], [[[], 202, true]], [[[], 203, true]],
+    [[[], 128, true]], [[[], 213, true]], [[[], 208, true]], [[[], 209, true]], [[[], 214, true]],
+    [[[], 220, true]], [[[], 215, true]], [[[], 216, true]], [[[], 130, true]], [[[], 226, true]],
+    [[[], 221, true]], [[[], 222, true]], [[[], 131, true]], [], [[[], 114, true]],
+    [[[], 115, true]], [[[], 120, true]], [[[], 122, true]], [[[], 129, true]], [[[], 132, true]],
+    [[[], 236, true]], [[[], 227, true]], [[[], 228, true]], [[[], 229, true]], [[[], 230, true]],
+    [[[], 231, true]], [[[], 232, true]], [[[], 233, true]], [[[], 234, true]], [[[], 133, true]],
+    [[[], 246, true]], [[[], 237, true]], [[[], 238, true]], [[[], 239, true]], [[[], 240, true]],
+    [[[], 241, true]], [[[], 242, true]], [[[], 243, true]], [[[], 244, true]], [[[], 134, true]],
+    [[[], 256, true]], [[[], 247, true]], [[[], 248, true]], [[[], 249, true]], [[[], 250, true]],
+    [[[], 251, true]], [[[], 252, true]], [[[], 253, true]], [[[], 254, true]]],
   [
-    [], [], []]]"
+    [], []]]"
 
-theorem freePi81Tietze_check :
-    freePi81Tietze.check freePi81Edge free3 freePi81Deriv (Derivation.ofRels free3) = true := by
+theorem freePi91Tietze_check :
+    freePi91Tietze.check freePi91Edge free2 freePi91Deriv (Derivation.ofRels free2) = true := by
   decide +kernel
 
-/-- The space of `freePi81Code` is path-connected. -/
-theorem freePi81_pathConnectedSpace : PathConnectedSpace freePi81Code.Space :=
-  pathConnectedSpace freePi81Tree freePi81Tree_check
+/-- The space of `freePi91Code` is path-connected. -/
+theorem freePi91_pathConnectedSpace : PathConnectedSpace freePi91Code.Space :=
+  pathConnectedSpace freePi91Tree freePi91Tree_check
 
-/-- The fundamental group of `freePi81Code` is presented by `free3`. -/
-noncomputable def freePi81Pi1 :
-    FundamentalGroup freePi81Code.Space (freePi81Tree.rootPoint freePi81Tree_check) ≃* free3.Group
+/-- The fundamental group of `freePi91Code` is presented by `free2`. -/
+noncomputable def freePi91Pi1 :
+    FundamentalGroup freePi91Code.Space (freePi91Tree.rootPoint freePi91Tree_check) ≃* free2.Group
       :=
-  (fundamentalGroupMulEquiv freePi81Tree freePi81Tree_check).trans <|
-    (Pres.congrMulEquiv freePi81Edge_eq).trans <|
-      Tietze.mulEquiv freePi81Deriv_check freePi81TargetDeriv_check freePi81Tietze_check
+  (fundamentalGroupMulEquiv freePi91Tree freePi91Tree_check).trans <|
+    (Pres.congrMulEquiv freePi91Edge_eq).trans <|
+      Tietze.mulEquiv freePi91Deriv_check freePi91TargetDeriv_check freePi91Tietze_check
 
-/-- The four fundamental-group coordinates of `freePi81Code`. -/
-theorem freePi81_pi1Values : (⟨false, false, false, true⟩ : Pi1Values).Agrees freePi81Code.Space :=
-  haveI := freePi81_pathConnectedSpace
-  Pi1Values.agrees_of_mulEquiv freePi81Pi1 _
-    (iff_of_false (not_subsingleton_of_infinite free3_infinite) Bool.false_ne_true)
-    (iff_of_false (not_comm_of_ne free3_not_commute) Bool.false_ne_true)
-    (iff_of_false (not_finite_of_infinite free3_infinite) Bool.false_ne_true)
-    (iff_of_true (free3_torsionFree) rfl)
+/-- The four fundamental-group coordinates of `freePi91Code`. -/
+theorem freePi91_pi1Values : (⟨false, false, false, true⟩ : Pi1Values).Agrees freePi91Code.Space :=
+  haveI := freePi91_pathConnectedSpace
+  Pi1Values.agrees_of_mulEquiv freePi91Pi1 _
+    (iff_of_false (not_subsingleton_of_infinite free2_infinite) Bool.false_ne_true)
+    (iff_of_false (not_comm_of_ne free2_not_commute) Bool.false_ne_true)
+    (iff_of_false (not_finite_of_infinite free2_infinite) Bool.false_ne_true)
+    (iff_of_true (free2_torsionFree) rfl)
 
-/-- The nine homotopy coordinates of component 81. -/
-def freePi81Data : ComponentHomotopyData freePi81Code :=
-  .ofFast ⟨false, false, false, true⟩ false freePi81_pi1Values
-    (HomologyCert.aspherical_iff_false_of_free_of_higher freePi81_pathConnectedSpace
-      freePi81Pi1 rfl (HomologyCert.FCert.sound HomologyCert.FreePi81.ok)
+/-- The nine homotopy coordinates of component 91. -/
+def freePi91Data : ComponentHomotopyData freePi91Code :=
+  .ofFast ⟨false, false, false, true⟩ false freePi91_pi1Values
+    (HomologyCert.aspherical_iff_false_of_free_of_higher freePi91_pathConnectedSpace
+      freePi91Pi1 rfl (HomologyCert.FCert.sound HomologyCert.FreePi91.ok)
       (n := 0) (by decide +kernel))
-    HomologyCert.FreePi81.ok HomologyCert.FreePi81.low_ok
+    HomologyCert.FreePi91.ok HomologyCert.FreePi91.low_ok
 
 end TopologyByExample.FinitePoset.Pi1Cert.Examples
 namespace TopologyByExample.FinitePoset.ReducedFreePi3
 
 open MapSearch Pi1Cert.Examples
 
-/-- The witness `reduced 68166848`, with 29 points. -/
-def w002 : Code := ⟨[1, 2, 4, 8, 16, 33, 66, 136, 261, 535, 1048, 2072, 4120, 8216, 21528, 42008,
-    71704, 134168, 272408, 536604, 1070104, 2139160, 4266008, 8522776, 17313820, 33826842,
-    67501080, 134986780, 269384732], by decide +kernel⟩
+/-- The witness `reduced 2215650496`, with 38 points. -/
+def w024 : Code := ⟨[1, 2, 4, 8, 16, 32, 64, 129, 260, 520, 1040, 2080, 4099, 8272, 16468, 32864,
+    65632, 131168, 262240, 532560, 1065044, 2121812, 4218966, 8552544, 17072224, 33751136,
+    67207264, 134545504, 268828776, 545423456, 1090814048, 2181234784, 4362174560, 8858763368,
+    17314414691, 34553167968, 69105844328, 137917595752], by decide +kernel⟩
 
-/-- The up masks of the points of `w002`. -/
-def w002Ups : List ℕ := [801, 33555010, 419955460, 536870024, 536870416, 32, 64, 128, 256, 512,
-    481477632, 516360192, 492392448, 523018240, 336609280, 203456512, 205586432, 411172864,
-    369360896, 419954688, 1048576, 2097152, 4194304, 8388608, 16777216, 33554432, 67108864,
-    134217728, 268435456]
+/-- The up masks of the points of `w024`. -/
+def w024Ups : List ℕ := [17179873409, 17184067586, 7356676, 215016800776, 7889936, 274870011936,
+    274877898816, 128, 256, 512, 1024, 2048, 4096, 6823936, 7356416, 246516056064, 264375435264,
+    252102967296, 267781406720, 524288, 1048576, 2097152, 4194304, 172343951360, 104169734144,
+    105260253184, 210520506368, 189112778752, 215016800256, 536870912, 1073741824, 2147483648,
+    4294967296, 8589934592, 17179869184, 34359738368, 68719476736, 137438953472]
 
-/-- A dismantling of `w002` onto its core. -/
-def w002Steps : List (ℕ × ℕ) := [(5, 0), (6, 1), (7, 3), (20, 14), (21, 15), (22, 16), (23, 17),
-    (24, 19)]
+/-- A dismantling of `w024` onto its core. -/
+def w024Steps : List (ℕ × ℕ) := [(7, 0), (8, 2), (2, 14), (9, 3), (3, 28), (10, 4), (11, 5), (19,
+    13), (20, 14), (29, 23), (30, 24), (31, 25), (32, 26), (33, 28)]
 
-theorem w002_ups : w002.upsOK w002Ups = true :=
+theorem w024_ups : w024.upsOK w024Ups = true :=
   Code.upsOK_of_transposeOK (by decide +kernel)
 
-theorem w002_dismantle : w002.checkDismantle w002Ups (2 ^ w002.n - 1) w002Steps
-    504364831 = true := by
+theorem w024_dismantle : w024.checkDismantle w024Ups (2 ^ w024.n - 1) w024Steps
+    258233331827 = true := by
   decide +kernel
 
-/-- A monotone self-map of `w002` without fixed points. -/
-def w002Free : List ℕ := [2, 0, 0, 0, 0, 2, 0, 0, 9, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0]
+/-- A monotone self-map of `w024` without fixed points. -/
+def w024Free : List ℕ := [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 0, 0, 0]
 
-/-- The search problem `w002Aut`. -/
-def w002Aut : Problem where
-  n := 29
-  downs := ofLimbs [1580386027989797069614294496112969664943725420006604801,
-      1573872921939332982398241279303936086842473722551820354624,
-      32991565535494498584685647663137792079251631142794918430208,
-      1393861405709169490077182075698350673391808169280015480401921, 1103399863301]
-  ups := ofLimbs [1532495542337738000338376897605531331195569384412152609,
-      560231505574757929812388865718463114301419023535370582098944,
-      1198758720941961893298361003729708584696209959623327806,
-      1532495542293136552393534905231451066410343099426406401, 1099511628800]
-  edges := [(0, 5), (1, 6), (3, 7), (0, 8), (2, 8), (0, 9), (1, 9), (2, 9), (4, 9), (3, 10), (4,
-      10), (3, 11), (4, 11), (3, 12), (4, 12), (3, 13), (4, 13), (10, 14), (12, 14), (10, 15),
-      (13, 15), (11, 16), (12, 16), (10, 17), (11, 17), (11, 18), (13, 18), (2, 19), (12, 19),
-      (13, 19), (14, 20), (15, 21), (16, 22), (17, 23), (19, 24), (1, 25), (18, 25), (14, 26),
-      (15, 26), (16, 26), (18, 26), (15, 27), (16, 27), (17, 27), (19, 27), (14, 28), (17, 28),
-      (18, 28), (19, 28)]
+/-- The search problem `w024Aut`. -/
+def w024Aut : Problem where
+  n := 38
+  downs := ofLimbs [50216813883184789963019662971548535047579179124530356420609,
+      1593795362503423509568495162671218153291763142403366584320,
+      49183528764754280868233627980306352804341111855981264896,
+      1556563549832285742261071240623886519414328456005050368,
+      37662658583551066876718747724844122342546797695990776731669,
+      75362002237993834465505241453972246103411649365384122875928,
+      144557278336848491652342364277717885424277884374319515042312, 8826726128144]
+  ups := ofLimbs [50216858926669718225684241590921305643164943319032987127937,
+      1569275433849524686344364467860891720310636321737657016802,
+      941614300165349875157212576747158569194273645868442252738560,
+      1532495540868676456687809060605291216718529296519397605,
+      150232453491050047329295261861955346070555693967814950912,
+      1496577676629566847179907136295063858531655845167104,
+      46768052394673963974248304005291811234857122529792, 8796093022224]
+  edges := [(0, 7), (2, 8), (3, 9), (4, 10), (5, 11), (0, 12), (1, 12), (4, 13), (6, 13), (2, 14),
+      (4, 14), (6, 14), (5, 15), (6, 15), (5, 16), (6, 16), (5, 17), (6, 17), (5, 18), (6, 18),
+      (13, 19), (14, 20), (13, 21), (14, 21), (1, 22), (13, 22), (14, 22), (15, 23), (17, 23),
+      (15, 24), (18, 24), (16, 25), (17, 25), (15, 26), (16, 26), (16, 27), (18, 27), (3, 28),
+      (17, 28), (18, 28), (23, 29), (24, 30), (25, 31), (26, 32), (28, 33), (0, 34), (1, 34), (27,
+      34), (23, 35), (24, 35), (25, 35), (27, 35), (24, 36), (25, 36), (26, 36), (28, 36), (23,
+      37), (26, 37), (27, 37), (28, 37)]
   strict := true
   accepted := [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
-      23, 24, 25, 26, 27, 28]]
+      23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]]
   fuel := 64
 
-theorem w002_autMatches : w002Aut.Matches w002 = true := by decide +kernel
+theorem w024_autMatches : w024Aut.Matches w024 = true := by decide +kernel
 
-/-- The search tree for the automorphisms of `w002`. -/
-def w002AutTokens : List ℕ := [1, 0]
+/-- The search tree for the automorphisms of `w024`. -/
+def w024AutTokens : List ℕ := [1, 0]
 
-theorem w002_autRun : w002Aut.run w002Aut.degreeState w002AutTokens = true :=
+theorem w024_autRun : w024Aut.run w024Aut.degreeState w024AutTokens = true :=
   by decide +kernel
 
-theorem w002_hspace : ¬AdmitsHSpaceStructure w002.Space :=
-  Code.not_admitsHSpaceStructure_of_check w002_ups w002_dismantle (by decide +kernel)
+theorem w024_hspace : ¬AdmitsHSpaceStructure w024.Space :=
+  Code.not_admitsHSpaceStructure_of_check w024_ups w024_dismantle (by decide +kernel)
     (by decide +kernel)
 
-theorem w002_fpp : ¬FixedPointProperty w002.Space :=
+theorem w024_fpp : ¬FixedPointProperty w024.Space :=
   Code.not_fpp_of_not_orderFixedPointProperty
-    (Code.not_orderFixedPointProperty_of_columns (g := w002Free)
+    (Code.not_orderFixedPointProperty_of_columns (g := w024Free)
       (by decide +kernel) (by decide +kernel) (by decide +kernel))
 
-theorem w002_rigid : RigidSpace w002.Space :=
+theorem w024_rigid : RigidSpace w024.Space :=
   Code.rigidSpace_of_orderRigid
-    (MapSearch.Code.orderRigid_of_run w002_autMatches w002_autRun rfl (by decide +kernel))
+    (MapSearch.Code.orderRigid_of_run w024_autMatches w024_autRun rfl (by decide +kernel))
 
-theorem w002_abel : AbelianHomeomorphismGroup w002.Space :=
+theorem w024_abel : AbelianHomeomorphismGroup w024.Space :=
   Code.abelian_of_orderAutomorphismsCommute
-    (MapSearch.Code.orderAutomorphismsCommute_of_involutions w002_autMatches w002_autRun
+    (MapSearch.Code.orderAutomorphismsCommute_of_involutions w024_autMatches w024_autRun
       rfl (by decide +kernel))
 
-theorem w002_hfpp : HomeomorphismFixedPointProperty w002.Space :=
+theorem w024_hfpp : HomeomorphismFixedPointProperty w024.Space :=
   Code.hfpp_of_orderAutomorphismFixedPointProperty
     (MapSearch.Code.orderAutomorphismFixedPointProperty_of_run_accepted
-      w002_autMatches w002_autRun rfl (by decide +kernel))
+      w024_autMatches w024_autRun rfl (by decide +kernel))
 
-/-- The witness `reduced 68166848` realises the row `1057984`. -/
-theorem w002_realises : w002.RealisesWord 1057984 :=
-  w002.realisesWord_of 1057984 (by decide +kernel)
-    (Code.iff_bit_of_true w002_rigid rfl)
-    (Code.iff_bit_of_true w002_abel rfl)
-    (Code.iff_bit_of_false w002_fpp rfl)
-    (Code.iff_bit_of_true w002_hfpp rfl)
-    (Code.iff_bit_of_false w002_hspace rfl)
+/-- The witness `reduced 2215650496` realises the row `5252288`. -/
+theorem w024_realises : w024.RealisesWord 5252288 :=
+  w024.realisesWord_of 5252288 (by decide +kernel)
+    (Code.iff_bit_of_true w024_rigid rfl)
+    (Code.iff_bit_of_true w024_abel rfl)
+    (Code.iff_bit_of_false w024_fpp rfl)
+    (Code.iff_bit_of_true w024_hfpp rfl)
+    (Code.iff_bit_of_false w024_hspace rfl)
     (by decide +kernel)
 
-/-- Clopen components of `w002` and their dismantlings. -/
-def row68166848Pieces : List Piece :=
-  [⟨536870911, [(5, 0), (6, 1), (7, 3), (20, 14), (21, 15), (22, 16), (23, 17), (24, 19)],
-      504364831, freePi81Code, [0, 1, 2, 3, 4, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 25,
-      26, 27, 28], freePi81Data⟩]
+/-- Clopen components of `w024` and their dismantlings. -/
+def row2215650496Pieces : List Piece :=
+  [⟨274877906943, [(7, 0), (8, 2), (2, 14), (9, 3), (3, 28), (10, 4), (11, 5), (19, 13), (20, 14),
+      (29, 23), (30, 24), (31, 25), (32, 26), (33, 28)], 258233331827, freePi91Code, [0, 1, 4, 5,
+      6, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 34, 35, 36, 37], freePi91Data⟩]
 
-theorem row68166848_partition : w002.piecesOK w002Ups
-    row68166848Pieces = true :=
-  Code.piecesOK_of_packed w002_ups (by decide +kernel)
+theorem row2215650496_partition : w024.piecesOK w024Ups
+    row2215650496Pieces = true :=
+  Code.piecesOK_of_packed w024_ups (by decide +kernel)
 
-theorem row68166848 : w002.RealisesWord32 68166848 :=
-  w002.realisesWord32_of_realisesWord w002_realises
+theorem row2215650496 : w024.RealisesWord32 2215650496 :=
+  w024.realisesWord32_of_realisesWord w024_realises
     (by decide +kernel) (by decide +kernel)
-    (Code.agrees_of_piecesOK row68166848_partition) (by decide +kernel)
+    (Code.agrees_of_piecesOK row2215650496_partition) (by decide +kernel)
 
 end TopologyByExample.FinitePoset.ReducedFreePi3
-namespace TopologyByExample.FinitePoset.ReducedFreePi4
+namespace TopologyByExample.FinitePoset.ReducedFreePi5
 
 open MapSearch Pi1Cert.Examples
 
-/-- The witness `reduced 2771391680`, with 21 points. -/
-def w046 : Code := ⟨[1, 2, 4, 8, 20, 42, 66, 140, 268, 578, 1164, 2122, 4492, 8460, 24844, 37260,
-    74124, 209292, 336268, 860556, 1388940], by decide +kernel⟩
+/-- The witness `reduced 2752521408`, with 12 points. -/
+def w037 : Code := ⟨[1, 2, 4, 9, 18, 37, 70, 134, 326, 647, 1222, 2247], by decide +kernel⟩
 
-/-- The up masks of the points of `w046`. -/
-def w046Ups : List ℕ := [1, 2658, 2094484, 2096552, 16, 32, 2624, 2069632, 2093312, 512, 1024,
-    2048, 1216512, 2056192, 16384, 32768, 2031616, 131072, 1835008, 524288, 1048576]
+/-- The up masks of the points of `w037`. -/
+def w037Ups : List ℕ := [2601, 4050, 4068, 8, 16, 32, 3392, 3712, 256, 512, 1024, 2048]
 
-/-- A dismantling of `w046` onto its core. -/
-def w046Steps : List (ℕ × ℕ) := [(4, 2), (6, 1), (9, 1), (10, 7), (13, 8), (14, 8), (15, 12), (18,
-    16), (19, 16)]
+/-- A dismantling of `w037` onto its core. -/
+def w037Steps : List (ℕ × ℕ) := [(3, 0), (4, 1), (8, 6)]
 
-theorem w046_ups : w046.upsOK w046Ups = true :=
+theorem w037_ups : w037.upsOK w037Ups = true :=
   Code.upsOK_of_transposeOK (by decide +kernel)
 
-theorem w046_dismantle : w046.checkDismantle w046Ups (2 ^ w046.n - 1) w046Steps
-    1251759 = true := by
+theorem w037_dismantle : w037.checkDismantle w037Ups (2 ^ w037.n - 1) w037Steps
+    3815 = true := by
   decide +kernel
 
-/-- A monotone self-map of `w046` without fixed points. -/
-def w046Free : List ℕ := [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+/-- A monotone self-map of `w037` without fixed points. -/
+def w037Free : List ℕ := [2, 0, 0, 2, 0, 9, 0, 0, 0, 5, 0, 5]
 
-/-- The search problem `w046Aut`. -/
-def w046Aut : Problem where
-  n := 21
-  downs := ofLimbs [453520700652416996025960213000999699776828019891049318055937,
-      128832340869054220800657980253346486294310777712131561369600, 1456409579718]
-  ups := ofLimbs [402517712436336029527193164880366644446144863274032269623297,
-      703035418308728050294378496065903892989381738829917467967488, 1099511889920]
-  edges := [(2, 4), (1, 5), (3, 5), (1, 6), (2, 7), (3, 7), (2, 8), (3, 8), (6, 9), (7, 10), (3,
-      11), (6, 11), (7, 12), (8, 12), (8, 13), (13, 14), (12, 15), (7, 16), (13, 16), (12, 17),
-      (16, 17), (16, 18), (18, 19), (12, 20), (18, 20)]
+/-- The search problem `w037Aut`. -/
+def w037Aut : Problem where
+  n := 12
+  downs := 12235456182141763995881240312100698271522817
+  ups := 11151733894906849023880430978095883394820649
+  edges := [(0, 3), (1, 4), (0, 5), (2, 5), (1, 6), (2, 6), (1, 7), (2, 7), (6, 8), (0, 9), (7,
+      9), (6, 10), (7, 10), (0, 11), (6, 11), (7, 11)]
   strict := true
-  accepted := [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]]
+  accepted := [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]]
   fuel := 64
 
-theorem w046_autMatches : w046Aut.Matches w046 = true := by decide +kernel
+theorem w037_autMatches : w037Aut.Matches w037 = true := by decide +kernel
 
-/-- The search tree for the automorphisms of `w046`. -/
-def w046AutTokens : List ℕ := [1, 0]
+/-- The search tree for the automorphisms of `w037`. -/
+def w037AutTokens : List ℕ := [1, 0]
 
-theorem w046_autRun : w046Aut.run w046Aut.degreeState w046AutTokens = true :=
+theorem w037_autRun : w037Aut.run w037Aut.degreeState w037AutTokens = true :=
   by decide +kernel
 
-theorem w046_hspace : AdmitsHSpaceStructure w046.Space :=
-  Code.admitsHSpaceStructure_of_check w046_ups w046_dismantle (q := 0)
+theorem w037_hspace : ¬AdmitsHSpaceStructure w037.Space :=
+  Code.not_admitsHSpaceStructure_of_check w037_ups w037_dismantle (by decide +kernel)
     (by decide +kernel)
 
-theorem w046_fpp : ¬FixedPointProperty w046.Space :=
+theorem w037_fpp : ¬FixedPointProperty w037.Space :=
   Code.not_fpp_of_not_orderFixedPointProperty
-    (Code.not_orderFixedPointProperty_of_columns (g := w046Free)
+    (Code.not_orderFixedPointProperty_of_columns (g := w037Free)
       (by decide +kernel) (by decide +kernel) (by decide +kernel))
 
-theorem w046_rigid : RigidSpace w046.Space :=
+theorem w037_rigid : RigidSpace w037.Space :=
   Code.rigidSpace_of_orderRigid
-    (MapSearch.Code.orderRigid_of_run w046_autMatches w046_autRun rfl (by decide +kernel))
+    (MapSearch.Code.orderRigid_of_run w037_autMatches w037_autRun rfl (by decide +kernel))
 
-theorem w046_abel : AbelianHomeomorphismGroup w046.Space :=
+theorem w037_abel : AbelianHomeomorphismGroup w037.Space :=
   Code.abelian_of_orderAutomorphismsCommute
-    (MapSearch.Code.orderAutomorphismsCommute_of_involutions w046_autMatches w046_autRun
+    (MapSearch.Code.orderAutomorphismsCommute_of_involutions w037_autMatches w037_autRun
       rfl (by decide +kernel))
 
-theorem w046_hfpp : HomeomorphismFixedPointProperty w046.Space :=
+theorem w037_hfpp : HomeomorphismFixedPointProperty w037.Space :=
   Code.hfpp_of_orderAutomorphismFixedPointProperty
     (MapSearch.Code.orderAutomorphismFixedPointProperty_of_run_accepted
-      w046_autMatches w046_autRun rfl (by decide +kernel))
+      w037_autMatches w037_autRun rfl (by decide +kernel))
 
-/-- The witness `reduced 2771391680` realises the row `7345344`. -/
-theorem w046_realises : w046.RealisesWord 7345344 :=
-  w046.realisesWord_of 7345344 (by decide +kernel)
-    (Code.iff_bit_of_true w046_rigid rfl)
-    (Code.iff_bit_of_true w046_abel rfl)
-    (Code.iff_bit_of_false w046_fpp rfl)
-    (Code.iff_bit_of_true w046_hfpp rfl)
-    (Code.iff_bit_of_true w046_hspace rfl)
+/-- The witness `reduced 2752521408` realises the row `5252288`. -/
+theorem w037_realises : w037.RealisesWord 5252288 :=
+  w037.realisesWord_of 5252288 (by decide +kernel)
+    (Code.iff_bit_of_true w037_rigid rfl)
+    (Code.iff_bit_of_true w037_abel rfl)
+    (Code.iff_bit_of_false w037_fpp rfl)
+    (Code.iff_bit_of_true w037_hfpp rfl)
+    (Code.iff_bit_of_false w037_hspace rfl)
     (by decide +kernel)
 
-/-- Clopen components of `w046` and their dismantlings. -/
-def row2771391680Pieces : List Piece :=
-  [⟨1, [], 1, pointCode, [0], pointData⟩,
-   ⟨2097150, [(4, 2), (6, 1), (9, 1), (10, 7), (13, 8), (14, 8), (15, 12), (18, 16), (19, 16)],
-       1251758, freePi36Code, [1, 2, 3, 5, 11, 7, 8, 12, 16, 17, 20], freePi36Data⟩]
+/-- Clopen components of `w037` and their dismantlings. -/
+def row2752521408Pieces : List Piece :=
+  [⟨4095, [(3, 0), (4, 1), (8, 6)], 3815, freePi20Code, [0, 1, 2, 5, 6, 7, 9, 10, 11],
+      freePi20Data⟩]
 
-theorem row2771391680_partition : w046.piecesOK w046Ups
-    row2771391680Pieces = true :=
-  Code.piecesOK_of_packed w046_ups (by decide +kernel)
+theorem row2752521408_partition : w037.piecesOK w037Ups
+    row2752521408Pieces = true :=
+  Code.piecesOK_of_packed w037_ups (by decide +kernel)
 
-theorem row2771391680 : w046.RealisesWord32 2771391680 :=
-  w046.realisesWord32_of_realisesWord w046_realises
+theorem row2752521408 : w037.RealisesWord32 2752521408 :=
+  w037.realisesWord32_of_realisesWord w037_realises
     (by decide +kernel) (by decide +kernel)
-    (Code.agrees_of_piecesOK row2771391680_partition) (by decide +kernel)
+    (Code.agrees_of_piecesOK row2752521408_partition) (by decide +kernel)
 
-end TopologyByExample.FinitePoset.ReducedFreePi4
-namespace TopologyByExample.FinitePoset.HomologyCert
-
-open Code
-
-set_option linter.longDeclaration false
-
-namespace Higher2
-
-end Higher2
-
-namespace Higher6
-
-end Higher6
-
-namespace Higher10
-
-/-- Component 10. -/
-def code : Code := ⟨[
-  1,
-  2,
-  4,
-  8,
-  19,
-  35,
-  76,
-  140,
-  268,
-  524,
-  1075,
-  2099,
-  4300,
-  8524,
-  16780,
-  33548,
-  66124,
-  131724,
-  265267,
-  701388,
-  1168332,
-  2322431], by decide +kernel⟩
-
-/-- Level 0: the chains with 0 points. -/
-def lv0 : FLevel where
-  nl := 1
-  mt := 0
-  ft := 0
-  hoff := 0x100000000
-  hent := 0x20012
-  kh := 1
-  kφ := 0
-  frees := []
-  pairs := []
-  bcells := []
-
-/-- Level 1: the chains with 1 point. -/
-def lv1 : FLevel where
-  nl := 0x16
-  mt := ofLimbs [
-    0x2000004000008000010000020000040000080000100000200000400000800001,
-    0x800001000002000004000008000010000020000040000080000100000]
-  ft := 0
-  hoff := ofLimbs [
-    0x130000000e0000000d0000000c00000007000000020000000100000000,
-    0x330000002c000000290000002400000023000000220000001d00000018,
-    0x500000004e0000004800000044000000440000003f00000038]
-  hent := ofLimbs [
-    0x1003000010052000200500002003900010032000100300001002d0001002c,
-    0x10034000100300001002f0001002e00010052000200500002003900010033,
-    0x1005200020050000200390001003500010030000100520002005000020039,
-    0x2003900010037000100300001005200020050000200390001003600010030,
-    0x2005000020039000100380001003000010031000100300001005200020050,
-    0x2003c00020039000100320001003000010052000200500001003000010052,
-    0x10052000200500001003a0002003900010030000100520002005000010043,
-    0x100300001005200020050000100450002003c000200390001003200010030,
-    0x1005200020050000200390001003000010052000200500001003b00020039,
-    0x200500001003000010052000200500002003c000200390001003200010030]
-  kh := 7
-  kφ := 0
-  frees := []
-  pairs := []
-  bcells := []
-
-/-- Level 2: the chains with 2 points. -/
-def lv2 : FLevel where
-  nl := 0x56
-  mt := ofLimbs [
-    0x820002040004200010400022000084000120000440000880002100004800011,
-    0x1040004020010040020800081000200800801001080004100010080040100,
-    0x810002002008004010400040800100200400400840002040008020020040042,
-    0x101000084000108080020080080020200040408001004004002010004020800,
-    0x208000810002008008010020020080040200020800041020004040010008040,
-    0x4000108000410001010004008010010040020100040400021000042800008800,
-    0x2004008008020010080020200040800082000108000220000480000a000014,
-    0x8800021000081000202000802]
-  ft := ofLimbs [
-    0x7000300070002000600030006000200050001000500000004000100040000,
-    0xa0005000a0004000a0001000a000000090003000900020008000300080002,
-    0xc0007000c0006000c0003000c0002000b0005000b0004000b0001000b0000,
-    0xe0008000e0007000e0003000e0002000d0008000d0006000d0003000d0002,
-    0x100009001000060010000300100002000f0009000f0008000f0003000f0002,
-    0x12000500120004001200010012000000110009001100070011000300110002,
-    0x13000900130008001300070013000600130003001300020012000b0012000a,
-    0x140007001400060014000300140002001300110013000f0013000d0013000c,
-    0x15000100150000001400100014000f0014000e0014000c0014000900140008,
-    0x15000900150008001500070015000600150005001500040015000300150002,
-    0x150011001500100015000e0015000d0015000b0015000a]
-  hoff := ofLimbs [
-    0x700000006000000050000000400000003000000020000000100000000,
-    0xf0000000e0000000d0000000c0000000b0000000a0000000900000008,
-    0x1700000016000000150000001400000013000000120000001100000010,
-    0x25000000220000001d0000001c0000001b0000001a0000001900000018,
-    0x35000000320000002d0000002c0000002b0000002a0000002900000028,
-    0x3c0000003c0000003c0000003c0000003b0000003a0000003900000038,
-    0x3c0000003c0000003c0000003c0000003c0000003c0000003c0000003c,
-    0x42000000400000003c0000003c0000003c0000003c0000003c0000003c,
-    0x5200000050000000500000004c0000004c000000480000004600000044,
-    0x68000000660000005e0000005c0000005a000000580000005600000054,
-    0x860000007c0000007800000074000000740000007000000070]
-  hent := ofLimbs [
-    0x2002f0002002e0002002d0002002c00020023000200220002002100020020,
-    0x2002700020026000200250002002400020033000200320002003100020030,
-    0x200370002003600020035000200340002002b0002002a0002002900020028,
-    0x200440002002d0001002c000200500002003b0002003a0002003900020038,
-    0x20053000200480001003000020052000200460001002e0002005100010045,
-    0x200440002002d0001002c000200580002003f0002003e0002003d0002003c,
-    0x2005b0002004a000100320002005a000200440001002c0002005900010045,
-    0x10045000200440002002d0001002c00020043000200420002004100020040,
-    0x2004a000100320002004800010030000200460001002e000200440001002c,
-    0x20056000200480001003e000100300002004e00020044000100360001002c,
-    0x1007100020039000100700002003800010069000200250001006800020024,
-    0x200380001002e000100720002003a0001006b000200270001006a00020026,
-    0x100730002003b000100760002007400010070000200520001005000020046,
-    0x1007b00020078000100700002005b000100580002004a0002003800010032,
-    0x200740001007000010050000200380002006e0001006a0001002a00020026,
-    0x2004600010042000200380001002e00020078000100700001005800020038,
-    0x2007e0001007600020074000100700002005200010050]
-  kh := 0xa
-  kφ := 0
-  frees := []
-  pairs := []
-  bcells := []
-
-/-- Level 3: the chains with 3 points. -/
-def lv3 : FLevel where
-  nl := 0x80
-  mt := ofLimbs [
-    0x4220010840041200104400208800821002048008110010880042100104800411,
-    0x2008204020420081040104200410401022004084008420021040081200204400,
-    0x4002110004840011080820202040802202008404082010204040120100440208,
-    0x842001208004410208040810102008408011010804041010100840401100088,
-    0x208020820042042008104020402081004200820802042004208010420022080,
-    0x12100044280800a0080280020a000422080088100220020880042084008204,
-    0x210400440420101040404021010044008210020440042100104400221000844,
-    0xa000114408011004044002110004420801081004200210800441040104080410,
-    0x4018008220020480042200104800222000848001220004480008a0002180004,
-    0x480840202040808022020048020820081080200a008018010820041080100a0,
-    0x8808022008088002220004840802100408400221000481040204080810022040]
-  ft := ofLimbs [
-    0x1001200100000000f000d0003000f000c0002000e000d0001000e000c0000,
-    0x14000600160015000500160014000400130011000300130010000200120011,
-    0x1b00190009001b00180008001a00190005001a001800040017001500070017,
-    0x9002200200008001f001d0009001f001c0008001e001d0007001e001c0006,
-    0x24000a00260025000500260024000400230021000b00230020000a00220021,
-    0x2b0029000b002b0028000a002a00290007002a0028000600270025000b0027,
-    0xd0030002c000c002f002d0003002f002c0002002e002d0001002e002c0000,
-    0x2e00120031002d00110031002c00100030002f000f0030002e000e0030002d,
-    0x35003300070035003200060034003300050034003200040031002f00130031,
-    0x1500380032001400370033000b00370032000a003600330009003600320008,
-    0x34001a00390033001900390032001800380035001700380034001600380033,
-    0x3a00370023003a00360022003a00330021003a0032002000390036001b0039,
-    0x5003e003c0004003b0037002b003b0035002a003b00330029003b00320028,
-    0x3c000a0040003d00090040003c0008003f003d0007003f003c0006003e003d,
-    0x42003f00170042003e00160042003d00150042003c00140041003d000b0041,
-    0x210044003c002000430040001f0043003f001e0043003d001d0043003c001c,
-    0x3e00260045003d00250045003c00240044004100230044004000220044003d,
-    0x4b00470003004b00460002004a00470001004a004600000045004100270045,
-    0x9004e00480008004d00490007004d00480006004c00490005004c00480004,
-    0x4a000e00500047000d00500046000c004f0049000b004f0048000a004e0049,
-    0x51004b00130051004a00120051004700110051004600100050004b000f0050,
-    0x1d00530048001c0052004e001b0052004c001a005200490019005200480018,
-    0x4c00260054004900250054004800240053004e001f0053004d001e00530049,
-    0x55004f002b0055004d002a0055004900290055004800280054004f00270054]
-  hoff := ofLimbs [
-    0x700000006000000050000000400000003000000020000000100000000,
-    0xf0000000e0000000d0000000c0000000b0000000a0000000900000008,
-    0x270000002600000025000000240000001b0000001a0000001100000010,
-    0x2f0000002e0000002d0000002c0000002b0000002a0000002900000028,
-    0x3000000030000000300000003000000030000000300000003000000030,
-    0x3000000030000000300000003000000030000000300000003000000030,
-    0x3000000030000000300000003000000030000000300000003000000030,
-    0x3000000030000000300000003000000030000000300000003000000030,
-    0x3000000030000000300000003000000030000000300000003000000030,
-    0x4400000044000000420000004000000040000000400000003800000038,
-    0x50000000500000004a0000004800000048000000480000004800000048,
-    0x5a00000058000000560000005400000054000000540000005400000054,
-    0x82000000800000007e0000007c00000062000000600000005e0000005c,
-    0x9400000094000000900000008c0000008c0000008c0000008c0000008c,
-    0xac000000ac0000009c0000009c0000009c0000009c0000009c0000009c,
-    0xdc000000dc000000c0000000bc000000bc000000b8000000b0000000b0,
-    0xe4]
-  hent := ofLimbs [
-    0x1000700010006000100050001000400010003000100020001000100010000,
-    0x1000f0001000e0001000d0001000c0001000b0001000a0001000900010008,
-    0x1001a00010019000200180001000b0002000a00020009000100080001001c,
-    0x1001f000200130001001200010011000200100001001e0001001d0002001b,
-    0x1001300010012000100110001001000010023000200220002002100010020,
-    0x1001700010016000100150001001400010027000100260001002500010024,
-    0x2001b0001001a00010019000200180001000b0002000a0002000900010008,
-    0x1002300020022000200210001002000020013000100120001001100020010,
-    0x2001a000100180001000a0002000800010019000200090001001800020008,
-    0x1002300020022000100200002001300010012000200100001002000020010,
-    0x2002900010001000200280001000000020022000100200001001200020010,
-    0x200310001000d000200300001000c0002002b000100030002002a00010002,
-    0x1000f0002000e0001000b0002000a0002000900010008000200340001001c,
-    0x2001b0001001a000100190002001800010013000200120002001100010010,
-    0x10032000200230001002200010021000200200002001f0001001e0001001d,
-    0x200330001000f000200320001000e00010037000200360002003500020033,
-    0x100300001002700020025000100240001000d0002000c0002003a00010026,
-    0x1002c0002002800020004000100000002003b000100390002003800020031,
-    0x100060002000400020002000100000001002d000200290002000500010001,
-    0x20011000100100001000f0002000e0002002e0001002c0001002a00020028,
-    0x200230001002200010021000200200002001f0001001e0001001300020012,
-    0x20036000100320001001e0002000e00010037000200360002003300010032,
-    0x1003900020038000200310001003000020025000100240001000d0002000c,
-    0x1003c000200340001001c000200140002003800010030000100240002000c,
-    0x20011000100100001000f0002000e0001000b0002000a0002000900010008,
-    0x1001d0002001b0001001a0001001900020018000200150001001300020012,
-    0x2003300010032000200230001002200010021000200200002001f0001001e,
-    0x200260001001c00010016000200140001003d000100370002003600020035,
-    0x2003e0001003c0001003a00020034]
-  kh := 0x1c
-  kφ := 1
-  frees := []
-  pairs := [
-    (2, ⟨[(44, -1), (45, 1), (50, 1), (51, -1), (68, 1), (69, -1), (74, -1), (75, 1)],
-      0x2020008800200a000000000008080000,
-      ofLimbs [
-        0x0,
-        0x200000000000000000000000000000002000000000000,
-        0x0,
-        0x0,
-        0x200000002000000000000000000000000000000000000,
-        0x200000000000000000000,
-        0x20000000000000001000000000000,
-        0x10000000000000000000000000000000100000000000000000000]⟩)]
-  bcells := []
-
-/-- Level 4: the chains with 4 points. -/
-def lv4 : FLevel where
-  nl := 0x40
-  mt := ofLimbs [
-    0x4220810842041208104410208840821102048408111010884042110104840411,
-    0x20a0204280220a00842208208820422042088104208420821042081208204420,
-    0x820442042108104410421041044102210408440422101084404121010442808,
-    0x82180204a0081180108a0042180104a004114408211020444012110044420821,
-    0x4840122100448104220410481022204084808422021048081220204480208a00,
-    0x88082220204880222200848408221020]
-  ft := ofLimbs [
-    0x27002500230003002700240022000200260025002100010026002400200000,
-    0x2b002900230007002b002800220006002a002900210005002a002800200004,
-    0x370035002f000b00370034002e000a00360035002d000900360034002c0008,
-    0x3b00390031000f003b00380030000e003a0039002d000d003a0038002c000c,
-    0x3f003d00330017003f003c00320016003e003d00310015003e003c00300014,
-    0x4300410033001f004300400032001e00420041002f001d00420040002e001c,
-    0x4f004d0047000b004f004c0046000a004e004d00450009004e004c00440008,
-    0x53005100490013005300500048001200520051004700110052005000460010,
-    0x570055004b001700570054004a001600560055004900150056005400480014,
-    0x5b0059004b001b005b0058004a001a005a005900450019005a005800440018,
-    0x6b0069005f0003006b0068005e0002006a0069005d0001006a0068005c0000,
-    0x6f006d005f0007006f006c005e0006006e006d005d0005006e006c005c0004,
-    0x7300710065000f007300700064000e007200710061000d007200700060000c,
-    0x77007500650013007700740064001200760075006300110076007400620010,
-    0x7b00790067001b007b00780066001a007a007900610019007a007800600018,
-    0x7f007d0067001f007f007c0066001e007e007d0063001d007e007c0062001c]
-  hoff := 0
-  hent := 0
-  kh := 0
-  kφ := 1
-  frees := [
-    ⟨[(0, 1), (1, -1), (2, -1), (3, 1), (4, -1), (5, 1), (6, 1), (7, -1), (40, -1),
-      (41, 1), (42, 1), (43, -1), (44, 1), (45, -1), (46, -1), (47, 1)],
-     0x800000000000,
-     ofLimbs [
-       0x0,
-       0x0,
-       0x2000000000000000000000000000000000000000000000000000000000000]⟩]
-  pairs := []
-  bcells := [
-    ⟨[(8, -1), (9, 1), (10, 1), (11, -1), (12, -1), (13, 1), (14, 1), (15, -1),
-      (16, -1), (17, 1), (18, 1), (19, -1), (20, -1), (21, 1), (22, 1), (23, -1),
-      (24, 1), (25, -1), (26, -1), (27, 1), (28, 1), (29, -1), (30, -1), (31, 1),
-      (32, 1), (33, -1), (34, -1), (35, 1), (36, 1), (37, -1), (38, -1), (39, 1),
-      (48, 1), (49, -1), (50, -1), (51, 1), (52, -1), (53, 1), (54, 1), (55, -1),
-      (56, -1), (57, 1), (58, 1), (59, -1), (60, 1), (61, -1), (62, -1), (63, 1)],
-     0x8000000000000000,
-     ofLimbs [
-       0x0,
-       0x0,
-       0x0,
-       0x2000000000000000000000000000000000000000000000000000000000000]⟩]
-
-/-- The certificate. -/
-def cert : FCert := ⟨9, [lv0, lv1, lv2, lv3, lv4]⟩
-
-theorem top_ok : topOK code (llen cert.levels) = true := by decide +kernel
-
-theorem valid_ok : lall (validT code) (allTuples code) = true := by decide +kernel
-
-theorem bcells_ok : Nat.beq (llen (cert.lvl 0).bcells) 0 = true := by decide +kernel
-
-theorem tuples_ok_0 : tuplesOK code (cert.lvl (0 - 1)) (cert.lvl 0) 0 = true := by
-  decide +kernel
-
-theorem tuples_ok_1 : tuplesOK code (cert.lvl (1 - 1)) (cert.lvl 1) 1 = true := by
-  decide +kernel
-
-theorem tuples_ok_2 : tuplesOK code (cert.lvl (2 - 1)) (cert.lvl 2) 2 = true := by
-  decide +kernel
-
-theorem tuples_ok_3 : tuplesOK code (cert.lvl (3 - 1)) (cert.lvl 3) 3 = true := by
-  decide +kernel
-
-theorem tuples_ok_4 : tuplesOK code (cert.lvl (4 - 1)) (cert.lvl 4) 4 = true := by
-  decide +kernel
-
-theorem tuples_upto_1 : allBelow 1 (fun L ↦ tuplesOK code (cert.lvl (L - 1)) (cert.lvl L) L) =
-    true :=
-  allBelow_succ tuples_ok_0 allBelow_zero
-
-theorem tuples_upto_2 : allBelow 2 (fun L ↦ tuplesOK code (cert.lvl (L - 1)) (cert.lvl L) L) =
-    true :=
-  allBelow_succ tuples_ok_1 tuples_upto_1
-
-theorem tuples_upto_3 : allBelow 3 (fun L ↦ tuplesOK code (cert.lvl (L - 1)) (cert.lvl L) L) =
-    true :=
-  allBelow_succ tuples_ok_2 tuples_upto_2
-
-theorem tuples_upto_4 : allBelow 4 (fun L ↦ tuplesOK code (cert.lvl (L - 1)) (cert.lvl L) L) =
-    true :=
-  allBelow_succ tuples_ok_3 tuples_upto_3
-
-theorem tuples_upto_5 : allBelow 5 (fun L ↦ tuplesOK code (cert.lvl (L - 1)) (cert.lvl L) L) =
-    true :=
-  allBelow_succ tuples_ok_4 tuples_upto_4
-
-theorem global_ok : cert.globalOK code = true :=
-  Bool.and_intro (Bool.and_intro (Bool.and_intro top_ok valid_ok) bcells_ok) tuples_upto_5
-
-theorem level_ok_0 : cert.levelOK 0 = true := by decide +kernel
-
-theorem rows_ok_0_0 : cert.rowsOK 0 0 1 = true := by decide +kernel
-
-theorem rows_ok_0 : cert.rowsOK 0 0 1 = true :=
-  rows_ok_0_0
-
-theorem level_ok_1 : cert.levelOK 1 = true := by decide +kernel
-
-theorem rows_ok_1_0 : cert.rowsOK 1 0 22 = true := by decide +kernel
-
-theorem rows_ok_1 : cert.rowsOK 1 0 22 = true :=
-  rows_ok_1_0
-
-theorem level_ok_2 : cert.levelOK 2 = true := by decide +kernel
-
-theorem rows_ok_2_0 : cert.rowsOK 2 0 86 = true := by decide +kernel
-
-theorem rows_ok_2 : cert.rowsOK 2 0 86 = true :=
-  rows_ok_2_0
-
-theorem level_ok_3 : cert.levelOK 3 = true := by decide +kernel
-
-theorem rows_ok_3_0 : cert.rowsOK 3 0 128 = true := by decide +kernel
-
-theorem rows_ok_3 : cert.rowsOK 3 0 128 = true :=
-  rows_ok_3_0
-
-theorem level_ok_4 : cert.levelOK 4 = true := by decide +kernel
-
-theorem rows_ok_4_0 : cert.rowsOK 4 0 64 = true := by decide +kernel
-
-theorem rows_ok_4 : cert.rowsOK 4 0 64 = true :=
-  rows_ok_4_0
-
-theorem levels_upto_1 : allBelow 1 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
-    true :=
-  allBelow_succ (Bool.and_intro level_ok_0 rows_ok_0) allBelow_zero
-
-theorem levels_upto_2 : allBelow 2 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
-    true :=
-  allBelow_succ (Bool.and_intro level_ok_1 rows_ok_1) levels_upto_1
-
-theorem levels_upto_3 : allBelow 3 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
-    true :=
-  allBelow_succ (Bool.and_intro level_ok_2 rows_ok_2) levels_upto_2
-
-theorem levels_upto_4 : allBelow 4 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
-    true :=
-  allBelow_succ (Bool.and_intro level_ok_3 rows_ok_3) levels_upto_3
-
-theorem levels_upto_5 : allBelow 5 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
-    true :=
-  allBelow_succ (Bool.and_intro level_ok_4 rows_ok_4) levels_upto_4
-
-/-- All the checks. -/
-theorem ok : cert.ok code = true :=
-  Bool.and_intro global_ok levels_upto_5
-
-theorem low_ok : lall Block.lowOK (cert.toCert code).blocks = true := by decide +kernel
-
-theorem values : HomologyValues.ofCert (cert.toCert code) = ⟨false, false, false, true⟩ := by
-  decide +kernel
-
-/-- The homology values of the space. -/
-theorem agrees : (⟨false, false, false, true⟩ : HomologyValues).Agrees code.Space :=
-  values ▸ HomologyValues.agrees_ofCert (FCert.sound ok) low_ok
-
-end Higher10
-
-namespace Higher14
-
-end Higher14
-
-namespace Higher18
-
-end Higher18
-
-namespace Higher22
-
-end Higher22
-
-namespace Higher26
-
-end Higher26
-
-end TopologyByExample.FinitePoset.HomologyCert
-
-namespace TopologyByExample.FinitePoset.Pi1Cert.Examples
-
-open TopologyByExample.GroupCert TopologyByExample.GroupCert.Examples
-
-/-- The space: component 10. -/
-def higher10Code : Code :=
-  ⟨[
-    1, 2, 4, 8, 19, 35, 76, 140, 268, 524, 1075, 2099, 4300, 8524, 16780, 33548, 66124, 131724,
-    265267, 701388, 1168332, 2322431], by decide +kernel⟩
-
-/-- A BFS spanning tree of the comparability graph of `higher10Code`. -/
-def higher10Tree : TreeData :=
-  ⟨0,
-  [
-    0, 4, 21, 21, 0, 0, 21, 21, 21, 21, 0, 0, 2, 21, 21, 2, 21, 21, 0, 2, 2, 0],
-  [
-    0, 2, 2, 2, 1, 1, 2, 2, 2, 2, 1, 1, 3, 2, 2, 3, 2, 2, 1, 3, 3, 1]⟩
-
-theorem higher10Tree_check : higher10Tree.check higher10Code = true := by decide +kernel
-
-/-- The strictly comparable pairs of `higher10Code`. -/
-def higher10Pairs : List (ℕ × ℕ) :=
-  [
-    (0, 4), (1, 4), (0, 5), (1, 5), (2, 6), (3, 6), (2, 7), (3, 7), (2, 8), (3, 8), (2, 9), (3, 9),
-    (0, 10), (1, 10), (4, 10), (5, 10), (0, 11), (1, 11), (4, 11), (5, 11), (2, 12), (3, 12),
-    (6, 12), (7, 12), (2, 13), (3, 13), (6, 13), (8, 13), (2, 14), (3, 14), (7, 14), (8, 14),
-    (2, 15), (3, 15), (8, 15), (9, 15), (2, 16), (3, 16), (6, 16), (9, 16), (2, 17), (3, 17),
-    (7, 17), (9, 17), (0, 18), (1, 18), (4, 18), (5, 18), (10, 18), (11, 18), (2, 19), (3, 19),
-    (6, 19), (7, 19), (8, 19), (9, 19), (12, 19), (13, 19), (15, 19), (17, 19), (2, 20), (3, 20),
-    (6, 20), (7, 20), (8, 20), (9, 20), (12, 20), (14, 20), (15, 20), (16, 20), (0, 21), (1, 21),
-    (2, 21), (3, 21), (4, 21), (5, 21), (6, 21), (7, 21), (8, 21), (9, 21), (10, 21), (11, 21),
-    (13, 21), (14, 21), (16, 21), (17, 21)]
-
-theorem higher10Pairs_eq : edgeList higher10Code = higher10Pairs := by decide +kernel
-
-/-- The generator indices of `higher10Pairs`, packed. -/
-def higher10Index : IdxTable :=
-  ⟨7, ofChunks [
-      68719476736, 131840, 6935543426187264011, 9401683410944, 2498091173281792, 22659564553895936,
-      7206113738712945664, 9583660007044424764, 5808854430736540227, 631185605929,
-      163114749003825152, 5764620167417954304, 2, 626432, 157286447, 942941171980697600,
-      10764665512681472, 0, 12107153542502964224, 39677, 4935056786202820608, 2697352708096, 0,
-      17319577901474512896, 9, 0, 671088832, 0, 45598959380463616, 0, 0, 1063, 0, 11270472335360,
-      0, 14051230837395947520, 41, 0, 17944576, 0, 190365045186625536, 0, 9223372036854775808,
-      696349]⟩
-
-theorem higher10Index_check : higher10Index.checkFrom higher10Code.n 0 higher10Pairs = true := by
-  decide +kernel
-
-/-- The edge-path presentation of `higher10Code`. -/
-def higher10Edge : Pres :=
-  groupCert% "[86, [
-    [0, 28, 25], [0, 36, 33], [0, 92, 89], [0, 148, 141], [2, 28, 27], [2, 36, 35], [2, 92, 91],
-    [2, 148, 143], [4, 30, 25], [4, 38, 33], [4, 94, 89], [4, 150, 141], [6, 30, 27], [6, 38, 35],
-    [6, 94, 91], [6, 150, 143], [8, 44, 41], [8, 52, 49], [8, 76, 73], [8, 104, 101],
-    [8, 124, 121], [8, 152, 145], [10, 44, 43], [10, 52, 51], [10, 76, 75], [10, 104, 103],
-    [10, 124, 123], [10, 152, 147], [12, 46, 41], [12, 60, 57], [12, 84, 81], [12, 106, 101],
-    [12, 126, 121], [12, 154, 145], [14, 46, 43], [14, 60, 59], [14, 84, 83], [14, 106, 103],
-    [14, 126, 123], [14, 154, 147], [16, 54, 49], [16, 62, 57], [16, 68, 65], [16, 108, 101],
-    [16, 128, 121], [16, 156, 145], [18, 54, 51], [18, 62, 59], [18, 68, 67], [18, 108, 103],
-    [18, 128, 123], [18, 156, 147], [20, 70, 65], [20, 78, 73], [20, 86, 81], [20, 110, 101],
-    [20, 130, 121], [20, 158, 145], [22, 70, 67], [22, 78, 75], [22, 86, 83], [22, 110, 103],
-    [22, 130, 123], [22, 158, 147], [24, 96, 89], [24, 160, 141], [26, 96, 91], [26, 160, 143],
-    [28, 96, 93], [28, 160, 149], [30, 96, 95], [30, 160, 151], [32, 98, 89], [32, 162, 141],
-    [34, 98, 91], [34, 162, 143], [36, 98, 93], [36, 162, 149], [38, 98, 95], [38, 162, 151],
-    [40, 112, 101], [40, 132, 121], [42, 112, 103], [42, 132, 123], [44, 112, 105], [44, 132, 125],
-    [46, 112, 107], [46, 132, 127], [48, 114, 101], [48, 164, 145], [50, 114, 103], [50, 164, 147],
-    [52, 114, 105], [52, 164, 153], [54, 114, 109], [54, 164, 157], [56, 134, 121], [56, 166, 145],
-    [58, 134, 123], [58, 166, 147], [60, 134, 127], [60, 166, 155], [62, 134, 129], [62, 166, 157],
-    [64, 116, 101], [64, 136, 121], [66, 116, 103], [66, 136, 123], [68, 116, 109], [68, 136, 129],
-    [70, 116, 111], [70, 136, 131], [72, 138, 121], [72, 168, 145], [74, 138, 123], [74, 168, 147],
-    [76, 138, 125], [76, 168, 153], [78, 138, 131], [78, 168, 159], [80, 118, 101], [80, 170, 145],
-    [82, 118, 103], [82, 170, 147], [84, 118, 107], [84, 170, 155], [86, 118, 111], [86, 170, 159],
-    [2], [144], [146], [0], [4], [152], [154], [156], [158], [24], [32], [40], [164], [166], [64],
-    [168], [170], [88], [100], [120], [140]]]"
-
-theorem higher10Edge_eq : edgePres higher10Code higher10Tree = higher10Edge := by
-  rw [edgePres_eq_edgePresT higher10Pairs_eq higher10Index_check higher10Tree_check]
-  exact Pres.eq_of_gens_rels (by decide +kernel) (by decide +kernel)
-
-/-- A derivation over `higher10Edge`. -/
-def higher10Deriv : Derivation :=
-  groupCert% "[[
-    [
-      [0, 28, 25], [0, 36, 33], [0, 92, 89], [0, 148, 141], [2, 28, 27], [2, 36, 35], [2, 92, 91],
-      [2, 148, 143], [4, 30, 25], [4, 38, 33], [4, 94, 89], [4, 150, 141], [6, 30, 27],
-      [6, 38, 35], [6, 94, 91], [6, 150, 143]],
-    [
-      [8, 44, 41], [8, 52, 49], [8, 76, 73], [8, 104, 101], [8, 124, 121], [8, 152, 145],
-      [10, 44, 43], [10, 52, 51], [10, 76, 75], [10, 104, 103], [10, 124, 123], [10, 152, 147],
-      [12, 46, 41], [12, 60, 57], [12, 84, 81], [12, 106, 101]],
-    [
-      [12, 126, 121], [12, 154, 145], [14, 46, 43], [14, 60, 59], [14, 84, 83], [14, 106, 103],
-      [14, 126, 123], [14, 154, 147], [16, 54, 49], [16, 62, 57], [16, 68, 65], [16, 108, 101],
-      [16, 128, 121], [16, 156, 145], [18, 54, 51], [18, 62, 59]],
-    [
-      [18, 68, 67], [18, 108, 103], [18, 128, 123], [18, 156, 147], [20, 70, 65], [20, 78, 73],
-      [20, 86, 81], [20, 110, 101], [20, 130, 121], [20, 158, 145], [22, 70, 67], [22, 78, 75],
-      [22, 86, 83], [22, 110, 103], [22, 130, 123], [22, 158, 147]],
-    [
-      [24, 96, 89], [24, 160, 141], [26, 96, 91], [26, 160, 143], [28, 96, 93], [28, 160, 149],
-      [30, 96, 95], [30, 160, 151], [32, 98, 89], [32, 162, 141], [34, 98, 91], [34, 162, 143],
-      [36, 98, 93], [36, 162, 149], [38, 98, 95], [38, 162, 151]],
-    [
-      [40, 112, 101], [40, 132, 121], [42, 112, 103], [42, 132, 123], [44, 112, 105],
-      [44, 132, 125], [46, 112, 107], [46, 132, 127], [48, 114, 101], [48, 164, 145],
-      [50, 114, 103], [50, 164, 147], [52, 114, 105], [52, 164, 153], [54, 114, 109],
-      [54, 164, 157]],
-    [
-      [56, 134, 121], [56, 166, 145], [58, 134, 123], [58, 166, 147], [60, 134, 127],
-      [60, 166, 155], [62, 134, 129], [62, 166, 157], [64, 116, 101], [64, 136, 121],
-      [66, 116, 103], [66, 136, 123], [68, 116, 109], [68, 136, 129], [70, 116, 111],
-      [70, 136, 131]],
-    [
-      [72, 138, 121], [72, 168, 145], [74, 138, 123], [74, 168, 147], [76, 138, 125],
-      [76, 168, 153], [78, 138, 131], [78, 168, 159], [80, 118, 101], [80, 170, 145],
-      [82, 118, 103], [82, 170, 147], [84, 118, 107], [84, 170, 155], [86, 118, 111],
-      [86, 170, 159]],
-    [
-      [2], [144], [146], [0], [4], [152], [154], [156], [158], [24], [32], [40], [164], [166],
-      [64], [168]],
-    [
-      [170], [88], [100], [120], [140], [28, 27], [36, 35], [92, 91], [148, 143], [8, 152],
-      [12, 154], [16, 156], [20, 158], [48, 164], [56, 166], [72, 168]],
-    [
-      [80, 170], [10, 152], [14, 154], [18, 156], [22, 158], [28, 25], [36, 33], [92, 89],
-      [148, 141], [30, 25], [38, 33], [94, 89], [150, 141], [8], [10], [44, 41]],
-    [
-      [52, 49], [76, 73], [104, 101], [124, 121], [44, 43], [52, 51], [76, 75], [104, 103],
-      [124, 123], [12], [14], [46, 41], [60, 57], [84, 81], [106, 101], [126, 121]],
-    [
-      [60, 59], [84, 83], [16], [18], [54, 49], [62, 57], [68, 65], [108, 101], [128, 121],
-      [68, 67], [20], [22], [70, 65], [78, 73], [86, 81], [110, 101]],
-    [
-      [130, 121], [28], [30], [96, 89], [160, 141], [27], [26], [6, 30], [6], [36], [38], [98, 89],
-      [162, 141], [35], [34], [44]],
-    [
-      [46], [112, 101], [132, 121], [43], [42], [48], [52], [54], [114, 101], [51], [50], [56],
-      [60], [62], [134, 121], [59]],
-    [
-      [58], [68], [70], [116, 101], [136, 121], [67], [66], [72], [76], [78], [138, 121], [75],
-      [74], [80], [84], [86]],
-    [
-      [118, 101], [83], [82], [92], [94], [96], [98], [91], [90], [104], [106], [108], [110],
-      [112], [114], [116]],
-    [
-      [118], [103], [102], [124], [126], [128], [130], [132], [134], [136], [138], [123], [122],
-      [148], [150], [160]],
-    [
-      [162], [143], [142]]],
-  [
-    [[[], 128, true], [[], 4, false]], [[[], 128, true], [[], 5, false]],
-    [[[], 128, true], [[], 6, false]], [[[], 128, true], [[], 7, false]],
-    [[[8, 152, 145], 129, false], [[], 21, false]],
-    [[[12, 154, 145], 129, false], [[], 33, false]],
-    [[[16, 156, 145], 129, false], [[], 45, false]],
-    [[[20, 158, 145], 129, false], [[], 57, false]],
-    [[[48, 164, 145], 129, false], [[], 89, false]],
-    [[[56, 166, 145], 129, false], [[], 97, false]],
-    [[[72, 168, 145], 129, false], [[], 113, false]],
-    [[[80, 170, 145], 129, false], [[], 121, false]],
-    [[[10, 152, 147], 130, false], [[], 27, false]],
-    [[[14, 154, 147], 130, false], [[], 39, false]],
-    [[[18, 156, 147], 130, false], [[], 51, false]],
-    [[[22, 158, 147], 130, false], [[], 63, false]], [[[], 131, true], [[], 0, false]],
-    [[[], 131, true], [[], 1, false]], [[[], 131, true], [[], 2, false]],
-    [[[], 131, true], [[], 3, false]], [[[], 132, true], [[], 8, false]],
-    [[[], 132, true], [[], 9, false]], [[[], 132, true], [[], 10, false]],
-    [[[], 132, true], [[], 11, false]], [[[8], 133, true], [[], 153, false]],
-    [[[10], 133, true], [[], 161, false]], [[[], 173, true], [[], 16, false]],
-    [[[], 173, true], [[], 17, false]], [[[], 173, true], [[], 18, false]],
-    [[[], 173, true], [[], 19, false]], [[[], 173, true], [[], 20, false]],
-    [[[], 174, true], [[], 22, false]], [[[], 174, true], [[], 23, false]],
-    [[[], 174, true], [[], 24, false]], [[[], 174, true], [[], 25, false]],
-    [[[], 174, true], [[], 26, false]], [[[12], 134, true], [[], 154, false]],
-    [[[14], 134, true], [[], 162, false]], [[[], 185, true], [[], 28, false]],
-    [[[], 185, true], [[], 29, false]], [[[], 185, true], [[], 30, false]],
-    [[[], 185, true], [[], 31, false]], [[[], 185, true], [[], 32, false]],
-    [[[], 186, true], [[], 35, false]], [[[], 186, true], [[], 36, false]],
-    [[[16], 135, true], [[], 155, false]], [[[18], 135, true], [[], 163, false]],
-    [[[], 194, true], [[], 40, false]], [[[], 194, true], [[], 41, false]],
-    [[[], 194, true], [[], 42, false]], [[[], 194, true], [[], 43, false]],
-    [[[], 194, true], [[], 44, false]], [[[], 195, true], [[], 48, false]],
-    [[[20], 136, true], [[], 156, false]], [[[22], 136, true], [[], 164, false]],
-    [[[], 202, true], [[], 52, false]], [[[], 202, true], [[], 53, false]],
-    [[[], 202, true], [[], 54, false]], [[[], 202, true], [[], 55, false]],
-    [[[], 202, true], [[], 56, false]], [[[28, 25], 137, false], [[], 165, false]],
-    [[[30, 25], 137, false], [[], 169, false]], [[[], 137, true], [[], 64, false]],
-    [[[], 137, true], [[], 65, false]], [[[], 209, true], [[], 149, false]], [[[], 213, true]],
-    [[[6, 30, 27], 214, false], [[], 12, false]], [[[6], 210, true], [[], 215, false]],
-    [[[36, 33], 138, false], [[], 166, false]], [[[38, 33], 138, false], [[], 170, false]],
-    [[[], 138, true], [[], 72, false]], [[[], 138, true], [[], 73, false]],
-    [[[], 217, true], [[], 150, false]], [[[], 221, true]],
-    [[[44, 41], 139, false], [[], 175, false]], [[[46, 41], 139, false], [[], 187, false]],
-    [[[], 139, true], [[], 80, false]], [[[], 139, true], [[], 81, false]],
-    [[[], 223, true], [[], 180, false]], [[[], 227, true]], [[[48], 140, true], [[], 157, false]],
-    [[[52, 49], 229, false], [[], 176, false]], [[[54, 49], 229, false], [[], 196, false]],
-    [[[], 229, true], [[], 88, false]], [[[], 230, true], [[], 181, false]], [[[], 233, true]],
-    [[[56], 141, true], [[], 158, false]], [[[60, 57], 235, false], [[], 188, false]],
-    [[[62, 57], 235, false], [[], 197, false]], [[[], 235, true], [[], 96, false]],
-    [[[], 236, true], [[], 192, false]], [[[], 239, true]],
-    [[[68, 65], 142, false], [[], 198, false]], [[[70, 65], 142, false], [[], 204, false]],
-    [[[], 142, true], [[], 104, false]], [[[], 142, true], [[], 105, false]],
-    [[[], 241, true], [[], 201, false]], [[[], 245, true]], [[[72], 143, true], [[], 159, false]],
-    [[[76, 73], 247, false], [[], 177, false]], [[[78, 73], 247, false], [[], 205, false]],
-    [[[], 247, true], [[], 112, false]], [[[], 248, true], [[], 182, false]], [[[], 251, true]],
-    [[[80], 144, true], [[], 160, false]], [[[84, 81], 253, false], [[], 189, false]],
-    [[[86, 81], 253, false], [[], 206, false]], [[[], 253, true], [[], 120, false]],
-    [[[], 254, true], [[], 193, false]], [[[], 257, true]],
-    [[[92, 89], 145, false], [[], 167, false]], [[[94, 89], 145, false], [[], 171, false]],
-    [[[96, 89], 145, false], [[], 211, false]], [[[98, 89], 145, false], [[], 219, false]],
-    [[[], 259, true], [[], 151, false]], [[[], 263, true]],
-    [[[104, 101], 146, false], [[], 178, false]], [[[106, 101], 146, false], [[], 190, false]],
-    [[[108, 101], 146, false], [[], 199, false]], [[[110, 101], 146, false], [[], 207, false]],
-    [[[112, 101], 146, false], [[], 225, false]], [[[114, 101], 146, false], [[], 232, false]],
-    [[[116, 101], 146, false], [[], 243, false]], [[[118, 101], 146, false], [[], 256, false]],
-    [[[], 265, true], [[], 183, false]], [[[], 273, true]],
-    [[[124, 121], 147, false], [[], 179, false]], [[[126, 121], 147, false], [[], 191, false]],
-    [[[128, 121], 147, false], [[], 200, false]], [[[130, 121], 147, false], [[], 208, false]],
-    [[[132, 121], 147, false], [[], 226, false]], [[[134, 121], 147, false], [[], 238, false]],
-    [[[136, 121], 147, false], [[], 244, false]], [[[138, 121], 147, false], [[], 250, false]],
-    [[[], 275, true], [[], 184, false]], [[[], 283, true]],
-    [[[148, 141], 148, false], [[], 168, false]], [[[150, 141], 148, false], [[], 172, false]],
-    [[[160, 141], 148, false], [[], 212, false]], [[[162, 141], 148, false], [[], 220, false]],
-    [[[], 285, true], [[], 152, false]], [[[], 289, true]]]]"
-
-theorem higher10Deriv_check : higher10Deriv.check higher10Edge = true := by decide +kernel
-
-theorem higher10TargetDeriv_check : (Derivation.ofRels trivialPres).check trivialPres = true := by
-  decide +kernel
-
-/-- A Tietze isomorphism from `higher10Edge` to `trivialPres`. -/
-def higher10Tietze : Tietze :=
-  groupCert% "[[
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], []],
-  [],
-  [
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], []],
-  [],
-  [
-    [[[], 131, true]], [[[], 128, true]], [[[], 132, true]], [[[], 216, true]], [[[], 173, true]],
-    [[[], 174, true]], [[[], 185, true]], [[[], 186, true]], [[[], 194, true]], [[[], 195, true]],
-    [[[], 202, true]], [[[], 203, true]], [[[], 137, true]], [[[], 214, true]], [[[], 209, true]],
-    [[[], 210, true]], [[[], 138, true]], [[[], 222, true]], [[[], 217, true]], [[[], 218, true]],
-    [[[], 139, true]], [[[], 228, true]], [[[], 223, true]], [[[], 224, true]], [[[], 229, true]],
-    [[[], 234, true]], [[[], 230, true]], [[[], 231, true]], [[[], 235, true]], [[[], 240, true]],
-    [[[], 236, true]], [[[], 237, true]], [[[], 142, true]], [[[], 246, true]], [[[], 241, true]],
-    [[[], 242, true]], [[[], 247, true]], [[[], 252, true]], [[[], 248, true]], [[[], 249, true]],
-    [[[], 253, true]], [[[], 258, true]], [[[], 254, true]], [[[], 255, true]], [[[], 145, true]],
-    [[[], 264, true]], [[[], 259, true]], [[[], 260, true]], [[[], 261, true]], [[[], 262, true]],
-    [[[], 146, true]], [[[], 274, true]], [[[], 265, true]], [[[], 266, true]], [[[], 267, true]],
-    [[[], 268, true]], [[[], 269, true]], [[[], 270, true]], [[[], 271, true]], [[[], 272, true]],
-    [[[], 147, true]], [[[], 284, true]], [[[], 275, true]], [[[], 276, true]], [[[], 277, true]],
-    [[[], 278, true]], [[[], 279, true]], [[[], 280, true]], [[[], 281, true]], [[[], 282, true]],
-    [[[], 148, true]], [[[], 290, true]], [[[], 129, true]], [[[], 130, true]], [[[], 285, true]],
-    [[[], 286, true]], [[[], 133, true]], [[[], 134, true]], [[[], 135, true]], [[[], 136, true]],
-    [[[], 287, true]], [[[], 288, true]], [[[], 140, true]], [[[], 141, true]], [[[], 143, true]],
-    [[[], 144, true]]],
-  []]"
-
-theorem higher10Tietze_check :
-    higher10Tietze.check higher10Edge trivialPres higher10Deriv (Derivation.ofRels trivialPres) =
-      true := by
-  decide +kernel
-
-/-- The space of `higher10Code` is path-connected. -/
-theorem higher10_pathConnectedSpace : PathConnectedSpace higher10Code.Space :=
-  pathConnectedSpace higher10Tree higher10Tree_check
-
-/-- The fundamental group of `higher10Code` is presented by `trivialPres`. -/
-noncomputable def higher10Pi1 :
-    FundamentalGroup higher10Code.Space (higher10Tree.rootPoint higher10Tree_check) ≃*
-      trivialPres.Group :=
-  (fundamentalGroupMulEquiv higher10Tree higher10Tree_check).trans <|
-    (Pres.congrMulEquiv higher10Edge_eq).trans <|
-      Tietze.mulEquiv higher10Deriv_check higher10TargetDeriv_check higher10Tietze_check
-
-/-- The four fundamental-group coordinates of `higher10Code`. -/
-theorem higher10_pi1Values : (⟨true, true, true, true⟩ : Pi1Values).Agrees higher10Code.Space :=
-  haveI := higher10_pathConnectedSpace
-  Pi1Values.agrees_of_mulEquiv higher10Pi1 _
-    (iff_of_true (subsingleton_of_trivialCheck higher10TargetDeriv_check (cl := []) (by
-      decide +kernel)) rfl)
-    (iff_of_true (comm_of_subsingleton (subsingleton_of_trivialCheck higher10TargetDeriv_check (cl
-      := []) (by decide +kernel))) rfl)
-    (iff_of_true (finite_of_subsingleton (subsingleton_of_trivialCheck higher10TargetDeriv_check
-      (cl := []) (by decide +kernel))) rfl)
-    (iff_of_true (torsionFree_of_subsingleton (subsingleton_of_trivialCheck
-      higher10TargetDeriv_check (cl := []) (by decide +kernel))) rfl)
-
-/-- The nine homotopy coordinates of component 10. -/
-def higher10Data : ComponentHomotopyData higher10Code :=
-  .ofFast ⟨true, true, true, true⟩ false higher10_pi1Values
-    (aspherical_iff_false_of_finite_pi_nonacyclic higher10_pathConnectedSpace
-      (higher10_pi1Values.finiteFundamentalGroup.mpr rfl)
-      HomologyCert.Higher10.agrees.acyclic)
-    HomologyCert.Higher10.ok HomologyCert.Higher10.low_ok
-
-end TopologyByExample.FinitePoset.Pi1Cert.Examples
-namespace TopologyByExample.FinitePoset.ReducedHigher2
+end TopologyByExample.FinitePoset.ReducedFreePi5
+namespace TopologyByExample.FinitePoset.ReducedMixedFixed
 
 open MapSearch Pi1Cert.Examples
 
-/-- The witness `reduced 3343918272`, with 41 points. -/
-def w014 : Code := ⟨[1, 2, 4, 8, 17, 34, 74, 138, 266, 517, 1028, 2056, 5124, 10248, 16901, 33098,
-    65930, 131274, 263173, 526346, 1311749, 2130250, 4260234, 8519882, 17303690, 34080842,
-    67372549, 134744074, 268699141, 671614986, 1091045514, 2181564490, 4362339845, 8640891338,
-    17448568325, 34494482698, 86168045061, 171933436170, 292393584133, 584267237834,
-    1134375669711], by decide +kernel⟩
+/-- The core of a rationally acyclic witness. -/
+abbrev core16 := finitePi16Code
 
-/-- The up masks of the points of `w014`. -/
-def w014Ups : List ℕ := [1464920719889, 1833614148066, 1464920724996, 1833614158280, 16, 32,
-    1660049064000, 1658960674944, 1829662458112, 1464919409152, 1464920708096, 1833599248384,
-    4096, 8192, 16384, 558347878400, 1108105822208, 1649275961344, 1464920702976, 1833599238144,
-    1048576, 2097152, 4194304, 8388608, 559436267520, 1110282600448, 1378751610880, 1821737222144,
-    1460557316096, 536870912, 1073741824, 2147483648, 4294967296, 8589934592, 360777252864,
-    1821066133504, 68719476736, 137438953472, 274877906944, 549755813888, 1099511627776]
+theorem core16_fpp : OrderFixedPointProperty core16.Space := by
+  have : RationallyAcyclicSpace core16.Space :=
+    HomologyCert.FinitePi16.agrees.rationallyAcyclic.mpr rfl
+  exact fixedPointProperty_iff.mp (FiniteT0.fixedPointProperty_of_rationallyAcyclicSpace _)
 
-/-- A dismantling of `w014` onto its core. -/
-def w014Steps : List (ℕ × ℕ) := [(4, 0), (5, 1), (10, 2), (11, 3), (12, 2), (13, 3), (14, 9), (20,
-    18), (21, 15), (22, 16), (23, 17), (27, 19), (29, 19), (30, 24), (31, 25), (32, 26), (34, 28),
-    (36, 28), (37, 35)]
+/-- The witness `reduced 1465398464`, with 25 points. -/
+def w017 : Code := ⟨[1, 2, 5, 11, 19, 35, 66, 194, 283, 555, 1075, 2115, 4379, 8747, 17459, 34899,
+    67659, 133219, 297043, 591947, 1150587, 2263931, 4327523, 12716131, 21171579],
+    by decide +kernel⟩
 
-theorem w014_ups : w014.upsOK w014Ups = true :=
+/-- The up masks of the points of `w017`. -/
+def w017Ups : List ℕ := [33554237, 33554426, 4, 20525832, 20239632, 32663072, 33523904, 128,
+    18878720, 3154432, 17843200, 33523712, 4096, 8192, 16384, 3440640, 18415616, 31588352, 262144,
+    524288, 1048576, 2097152, 29360128, 8388608, 16777216]
+
+/-- A dismantling of `w017` onto its core. -/
+def w017Steps : List (ℕ × ℕ) := [(2, 0), (6, 1), (7, 1), (12, 8), (13, 9), (14, 10), (18, 15),
+    (19, 16), (22, 17), (23, 17)]
+
+theorem w017_ups : w017.upsOK w017Ups = true :=
   Code.upsOK_of_transposeOK (by decide +kernel)
 
-theorem w014_dismantle : w014.checkDismantle w014Ups (2 ^ w014.n - 1) w014Steps
-    1967481914319 = true := by
+theorem w017_dismantle : w017.checkDismantle w017Ups (2 ^ w017.n - 1) w017Steps
+    20156219 = true := by
   decide +kernel
 
-/-- A monotone self-map of `w014` without fixed points. -/
-def w014Free : List ℕ := [2, 0, 0, 0, 2, 0, 0, 0, 0, 18, 0, 0, 0, 0, 18, 0, 0, 0, 9, 0, 9, 0, 0,
-    0, 0, 0, 28, 0, 26, 0, 0, 0, 28, 0, 26, 0, 26, 0, 40, 0, 38]
+/-- The points of `w017` matching those of `core16`. -/
+def w017Emb : List ℕ := [0, 1, 3, 4, 5, 11, 8, 9, 10, 17, 16, 15, 21, 24, 20]
 
-/-- The search problem `w014Aut`. -/
-def w014Aut : Problem where
-  n := 41
-  downs := ofLimbs [397528445354090664343132528457507938836736435552257,
-      386865329408129841169789180945077915758597847279207488,
-      404698549002836397011941471277951112793363901339971620864,
-      403311448976390270927243359534986858386333614800289715781632,
-      53600564132325187511736888850534878994999247302022206062592,
-      7846473044290607057504617989179295893324117100157959405832,
-      125640696245534305243416957952163630582608063053740105859329,
-      106833425488886221335757173959819879573338134631195829342232, 1247259239113723883111653]
-  ups := ofLimbs [393642749337945190231816871329828081322055559299601,
-      251096713126281246049503530843956183168753822877119252792320,
-      392318858461756750720530981729583795977044234721031094954,
-      401735021515112149148971461531552522395190027145809173151744,
-      93536104789199054412968392783511852630560379590488,
-      521144264866001923659723433111148101811140334920895971584,
-      98079714615439187680132745431363724383942479672676450304,
-      100433627766209728184455931321716453830547863462131441598464, 1208925819614904052613120]
-  edges := [(0, 4), (1, 5), (1, 6), (3, 6), (1, 7), (3, 7), (1, 8), (3, 8), (0, 9), (2, 9), (2,
-      10), (3, 11), (10, 12), (11, 13), (9, 14), (6, 15), (8, 15), (7, 16), (8, 16), (6, 17), (7,
-      17), (0, 18), (10, 18), (1, 19), (11, 19), (18, 20), (15, 21), (16, 22), (17, 23), (7, 24),
-      (19, 24), (6, 25), (19, 25), (9, 26), (18, 26), (19, 27), (9, 28), (18, 28), (27, 29), (24,
-      30), (25, 31), (26, 32), (15, 33), (16, 33), (24, 33), (25, 33), (28, 34), (8, 35), (27,
-      35), (34, 36), (35, 37), (26, 38), (34, 38), (15, 39), (17, 39), (24, 39), (35, 39), (16,
-      40), (17, 40), (25, 40), (26, 40), (28, 40), (35, 40)]
+/-- The search problem `w017Aut`. -/
+def w017Aut : Problem where
+  n := 25
+  downs := ofLimbs [9290754310697800411126210366413220966233942909226319873,
+      1671330083689525816129840574760973037966795907228695003419,
+      608981695381650318001612038507208975599843038657519812675659, 21171579]
+  ups := ofLimbs [6177829079487384989754248851947292969349842152898690877,
+      164773920577284396596433067971064535919001641953411291156736,
+      401734552968922603640121117171850332371487197470609351704576, 16777216]
+  edges := [(0, 2), (0, 3), (1, 3), (0, 4), (1, 4), (0, 5), (1, 5), (1, 6), (6, 7), (3, 8), (4,
+      8), (3, 9), (5, 9), (4, 10), (5, 10), (0, 11), (6, 11), (8, 12), (9, 13), (10, 14), (4, 15),
+      (11, 15), (3, 16), (11, 16), (5, 17), (11, 17), (15, 18), (16, 19), (9, 20), (10, 20), (15,
+      20), (16, 20), (8, 21), (9, 21), (15, 21), (17, 21), (17, 22), (22, 23), (8, 24), (10, 24),
+      (16, 24), (22, 24)]
   strict := true
   accepted := [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
-      23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]]
+      23, 24]]
   fuel := 64
 
-theorem w014_autMatches : w014Aut.Matches w014 = true := by decide +kernel
+theorem w017_autMatches : w017Aut.Matches w017 = true := by decide +kernel
 
-/-- The search tree for the automorphisms of `w014`. -/
-def w014AutTokens : List ℕ := [1, 0]
+/-- The search tree for the automorphisms of `w017`. -/
+def w017AutTokens : List ℕ := [1, 0]
 
-theorem w014_autRun : w014Aut.run w014Aut.degreeState w014AutTokens = true :=
+theorem w017_autRun : w017Aut.run w017Aut.degreeState w017AutTokens = true :=
   by decide +kernel
 
-theorem w014_hspace : ¬AdmitsHSpaceStructure w014.Space :=
-  Code.not_admitsHSpaceStructure_of_check w014_ups w014_dismantle (by decide +kernel)
+theorem w017_hspace : ¬AdmitsHSpaceStructure w017.Space :=
+  Code.not_admitsHSpaceStructure_of_check w017_ups w017_dismantle (by decide +kernel)
     (by decide +kernel)
 
-theorem w014_fpp : ¬FixedPointProperty w014.Space :=
-  Code.not_fpp_of_not_orderFixedPointProperty
-    (Code.not_orderFixedPointProperty_of_columns (g := w014Free)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel))
+theorem w017_fpp : FixedPointProperty w017.Space :=
+  Code.fixedPointProperty_of_core w017_ups w017_dismantle (k := core16)
+    (emb := w017Emb) (Code.embedCheck_of_packed (by decide +kernel)) core16_fpp
 
-theorem w014_rigid : RigidSpace w014.Space :=
+theorem w017_rigid : RigidSpace w017.Space :=
   Code.rigidSpace_of_orderRigid
-    (MapSearch.Code.orderRigid_of_run w014_autMatches w014_autRun rfl (by decide +kernel))
+    (MapSearch.Code.orderRigid_of_run w017_autMatches w017_autRun rfl (by decide +kernel))
 
-theorem w014_abel : AbelianHomeomorphismGroup w014.Space :=
+theorem w017_abel : AbelianHomeomorphismGroup w017.Space :=
   Code.abelian_of_orderAutomorphismsCommute
-    (MapSearch.Code.orderAutomorphismsCommute_of_involutions w014_autMatches w014_autRun
+    (MapSearch.Code.orderAutomorphismsCommute_of_involutions w017_autMatches w017_autRun
       rfl (by decide +kernel))
 
-theorem w014_hfpp : HomeomorphismFixedPointProperty w014.Space :=
+theorem w017_hfpp : HomeomorphismFixedPointProperty w017.Space :=
   Code.hfpp_of_orderAutomorphismFixedPointProperty
     (MapSearch.Code.orderAutomorphismFixedPointProperty_of_run_accepted
-      w014_autMatches w014_autRun rfl (by decide +kernel))
+      w017_autMatches w017_autRun rfl (by decide +kernel))
 
-/-- The witness `reduced 3343918272` realises the row `5252288`. -/
-theorem w014_realises : w014.RealisesWord 5252288 :=
-  w014.realisesWord_of 5252288 (by decide +kernel)
-    (Code.iff_bit_of_true w014_rigid rfl)
-    (Code.iff_bit_of_true w014_abel rfl)
-    (Code.iff_bit_of_false w014_fpp rfl)
-    (Code.iff_bit_of_true w014_hfpp rfl)
-    (Code.iff_bit_of_false w014_hspace rfl)
+/-- The witness `reduced 1465398464` realises the row `1586368`. -/
+theorem w017_realises : w017.RealisesWord 1586368 :=
+  w017.realisesWord_of 1586368 (by decide +kernel)
+    (Code.iff_bit_of_true w017_rigid rfl)
+    (Code.iff_bit_of_true w017_abel rfl)
+    (Code.iff_bit_of_true w017_fpp rfl)
+    (Code.iff_bit_of_true w017_hfpp rfl)
+    (Code.iff_bit_of_false w017_hspace rfl)
     (by decide +kernel)
 
-/-- Clopen components of `w014` and their dismantlings. -/
-def row3343918272Pieces : List Piece :=
-  [⟨2199023255551, [(4, 0), (5, 1), (10, 2), (11, 3), (12, 2), (13, 3), (14, 9), (20, 18), (21,
-      15), (22, 16), (23, 17), (27, 19), (29, 19), (30, 24), (31, 25), (32, 26), (34, 28), (36,
-      28), (37, 35)], 1967481914319, higher10Code, [0, 2, 1, 3, 9, 18, 6, 8, 7, 19, 26, 28, 15,
-      17, 16, 24, 25, 35, 38, 39, 33, 40], higher10Data⟩]
+/-- Clopen components of `w017` and their dismantlings. -/
+def row1465398464Pieces : List Piece :=
+  [⟨33554431, [(2, 0), (6, 1), (7, 1), (12, 8), (13, 9), (14, 10), (18, 15), (19, 16), (22, 17),
+      (23, 17)], 20156219, finitePi16Code, [0, 1, 3, 4, 5, 11, 8, 9, 10, 17, 16, 15, 21, 24, 20],
+      finitePi16Data⟩]
 
-theorem row3343918272_partition : w014.piecesOK w014Ups
-    row3343918272Pieces = true :=
-  Code.piecesOK_of_packed w014_ups (by decide +kernel)
+theorem row1465398464_partition : w017.piecesOK w017Ups
+    row1465398464Pieces = true :=
+  Code.piecesOK_of_packed w017_ups (by decide +kernel)
 
-theorem row3343918272 : w014.RealisesWord32 3343918272 :=
-  w014.realisesWord32_of_realisesWord w014_realises
+theorem row1465398464 : w017.RealisesWord32 1465398464 :=
+  w017.realisesWord32_of_realisesWord w017_realises
     (by decide +kernel) (by decide +kernel)
-    (Code.agrees_of_piecesOK row3343918272_partition) (by decide +kernel)
+    (Code.agrees_of_piecesOK row1465398464_partition) (by decide +kernel)
 
-end TopologyByExample.FinitePoset.ReducedHigher2
+end TopologyByExample.FinitePoset.ReducedMixedFixed
 namespace TopologyByExample.FinitePoset.HomologyCert
 
 open Code
@@ -3152,192 +3033,6 @@ open Code
 set_option linter.longDeclaration false
 
 namespace FixedPi0
-
-/-- Component 0. -/
-def code : Code := ⟨[
-  1,
-  2,
-  4,
-  11,
-  21,
-  38,
-  70,
-  230,
-  319,
-  607], by decide +kernel⟩
-
-/-- Level 0: the chains with 0 points. -/
-def lv0 : FLevel where
-  nl := 1
-  mt := 0
-  ft := 0
-  hoff := 0x100000000
-  hent := 0x20007
-  kh := 1
-  kφ := 0
-  frees := []
-  pairs := []
-  bcells := []
-
-/-- Level 1: the chains with 1 point. -/
-def lv1 : FLevel where
-  nl := 0xa
-  mt := 0x8010020040080100200400801
-  ft := 0
-  hoff := ofLimbs [
-    0xd0000000c0000000b0000000800000005000000040000000300000000,
-    0x130000000f0000000d]
-  hent := ofLimbs [
-    0x1000f0002000d0001000800010009000100080002000d0001000c00010008,
-    0x100080002000d000100080001000b0001000a000100100002000d00010008,
-    0x200150001000f0002000d]
-  kh := 4
-  kφ := 0
-  frees := []
-  pairs := []
-  bcells := []
-
-/-- Level 2: the chains with 2 points. -/
-def lv2 : FLevel where
-  nl := 0x18
-  mt := 0x902108220480a01481104210440901300a02108211042090220501102809
-  ft := ofLimbs [
-    0x6000200060001000500020005000100040002000400000003000100030000,
-    0x8000300080002000800010008000000070006000700050007000200070001,
-    0x9000600090004000900030009000200090001000900000008000500080004]
-  hoff := ofLimbs [
-    0xb0000000a000000090000000800000003000000020000000100000000,
-    0x100000000c0000000c0000000c0000000c0000000c0000000c0000000c,
-    0x2400000020000000200000001600000014000000120000001000000010,
-    0x28]
-  hent := ofLimbs [
-    0x1000900020008000200070002000100010000000200060002000500020004,
-    0x1000900020008000200010001000000020003000200020002000100020000,
-    0x20001000100000001000b000200050001000a000200040002000800010000,
-    0x1000d0002000c0001000a0001000900020008000200070001000600020004,
-    0x2000e0001000b00020005000100020002000c0001000a0001000600020004]
-  kh := 0xa
-  kφ := 0
-  frees := []
-  pairs := []
-  bcells := []
-
-/-- Level 3: the chains with 3 points. -/
-def lv3 : FLevel where
-  nl := 0x10
-  mt := 0x912428521182a09491224511142909310c2290a2
-  ft := ofLimbs [
-    0x1000f000c0000000b00090007000b00080006000a00090005000a00080004,
-    0x1200000011000e00050011000d00040010000e00030010000c0002000f000d,
-    0x17001400070017001300060016001400030016001200020015001300010015]
-  hoff := 0
-  hent := 0
-  kh := 0
-  kφ := 1
-  frees := [
-    ⟨[(0, -1), (1, 1), (2, 1), (3, -1), (4, 1), (5, -1), (6, -1), (7, 1), (8, 1),
-      (9, -1), (10, -1), (11, 1), (12, 1), (13, -1), (14, -1), (15, 1)],
-     0x8000,
-     0x2000000000000000000000000000000000000000000000000000000000000⟩]
-  pairs := []
-  bcells := []
-
-/-- The certificate. -/
-def cert : FCert := ⟨7, [lv0, lv1, lv2, lv3]⟩
-
-theorem top_ok : topOK code (llen cert.levels) = true := by decide +kernel
-
-theorem valid_ok : lall (validT code) (allTuples code) = true := by decide +kernel
-
-theorem bcells_ok : Nat.beq (llen (cert.lvl 0).bcells) 0 = true := by decide +kernel
-
-theorem tuples_ok_0 : tuplesOK code (cert.lvl (0 - 1)) (cert.lvl 0) 0 = true := by
-  decide +kernel
-
-theorem tuples_ok_1 : tuplesOK code (cert.lvl (1 - 1)) (cert.lvl 1) 1 = true := by
-  decide +kernel
-
-theorem tuples_ok_2 : tuplesOK code (cert.lvl (2 - 1)) (cert.lvl 2) 2 = true := by
-  decide +kernel
-
-theorem tuples_ok_3 : tuplesOK code (cert.lvl (3 - 1)) (cert.lvl 3) 3 = true := by
-  decide +kernel
-
-theorem tuples_upto_1 : allBelow 1 (fun L ↦ tuplesOK code (cert.lvl (L - 1)) (cert.lvl L) L) =
-    true :=
-  allBelow_succ tuples_ok_0 allBelow_zero
-
-theorem tuples_upto_2 : allBelow 2 (fun L ↦ tuplesOK code (cert.lvl (L - 1)) (cert.lvl L) L) =
-    true :=
-  allBelow_succ tuples_ok_1 tuples_upto_1
-
-theorem tuples_upto_3 : allBelow 3 (fun L ↦ tuplesOK code (cert.lvl (L - 1)) (cert.lvl L) L) =
-    true :=
-  allBelow_succ tuples_ok_2 tuples_upto_2
-
-theorem tuples_upto_4 : allBelow 4 (fun L ↦ tuplesOK code (cert.lvl (L - 1)) (cert.lvl L) L) =
-    true :=
-  allBelow_succ tuples_ok_3 tuples_upto_3
-
-theorem global_ok : cert.globalOK code = true :=
-  Bool.and_intro (Bool.and_intro (Bool.and_intro top_ok valid_ok) bcells_ok) tuples_upto_4
-
-theorem level_ok_0 : cert.levelOK 0 = true := by decide +kernel
-
-theorem rows_ok_0_0 : cert.rowsOK 0 0 1 = true := by decide +kernel
-
-theorem rows_ok_0 : cert.rowsOK 0 0 1 = true :=
-  rows_ok_0_0
-
-theorem level_ok_1 : cert.levelOK 1 = true := by decide +kernel
-
-theorem rows_ok_1_0 : cert.rowsOK 1 0 10 = true := by decide +kernel
-
-theorem rows_ok_1 : cert.rowsOK 1 0 10 = true :=
-  rows_ok_1_0
-
-theorem level_ok_2 : cert.levelOK 2 = true := by decide +kernel
-
-theorem rows_ok_2_0 : cert.rowsOK 2 0 24 = true := by decide +kernel
-
-theorem rows_ok_2 : cert.rowsOK 2 0 24 = true :=
-  rows_ok_2_0
-
-theorem level_ok_3 : cert.levelOK 3 = true := by decide +kernel
-
-theorem rows_ok_3_0 : cert.rowsOK 3 0 16 = true := by decide +kernel
-
-theorem rows_ok_3 : cert.rowsOK 3 0 16 = true :=
-  rows_ok_3_0
-
-theorem levels_upto_1 : allBelow 1 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
-    true :=
-  allBelow_succ (Bool.and_intro level_ok_0 rows_ok_0) allBelow_zero
-
-theorem levels_upto_2 : allBelow 2 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
-    true :=
-  allBelow_succ (Bool.and_intro level_ok_1 rows_ok_1) levels_upto_1
-
-theorem levels_upto_3 : allBelow 3 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
-    true :=
-  allBelow_succ (Bool.and_intro level_ok_2 rows_ok_2) levels_upto_2
-
-theorem levels_upto_4 : allBelow 4 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
-    true :=
-  allBelow_succ (Bool.and_intro level_ok_3 rows_ok_3) levels_upto_3
-
-/-- All the checks. -/
-theorem ok : cert.ok code = true :=
-  Bool.and_intro global_ok levels_upto_4
-
-theorem low_ok : lall Block.lowOK (cert.toCert code).blocks = true := by decide +kernel
-
-theorem values : HomologyValues.ofCert (cert.toCert code) = ⟨false, false, true, true⟩ := by
-  decide +kernel
-
-/-- The homology values of the space. -/
-theorem agrees : (⟨false, false, true, true⟩ : HomologyValues).Agrees code.Space :=
-  values ▸ HomologyValues.agrees_ofCert (FCert.sound ok) low_ok
 
 end FixedPi0
 
@@ -3363,298 +3058,7 @@ end FixedPi40
 
 namespace FixedPi48
 
-end FixedPi48
-
-end TopologyByExample.FinitePoset.HomologyCert
-
-namespace TopologyByExample.FinitePoset.Pi1Cert.Examples
-
-open TopologyByExample.GroupCert TopologyByExample.GroupCert.Examples
-
-/-- The space: component 0. -/
-def fixedPi0Code : Code :=
-  ⟨[
-    1, 2, 4, 11, 21, 38, 70, 230, 319, 607], by decide +kernel⟩
-
-/-- A BFS spanning tree of the comparability graph of `fixedPi0Code`. -/
-def fixedPi0Tree : TreeData :=
-  ⟨0,
-  [
-    0, 3, 4, 0, 0, 8, 9, 1, 0, 0],
-  [
-    0, 2, 2, 1, 1, 2, 2, 3, 1, 1]⟩
-
-theorem fixedPi0Tree_check : fixedPi0Tree.check fixedPi0Code = true := by decide +kernel
-
-/-- The strictly comparable pairs of `fixedPi0Code`. -/
-def fixedPi0Pairs : List (ℕ × ℕ) :=
-  [
-    (0, 3), (1, 3), (0, 4), (2, 4), (1, 5), (2, 5), (1, 6), (2, 6), (1, 7), (2, 7), (5, 7), (6, 7),
-    (0, 8), (1, 8), (2, 8), (3, 8), (4, 8), (5, 8), (0, 9), (1, 9), (2, 9), (3, 9), (4, 9), (6, 9)]
-
-theorem fixedPi0Pairs_eq : edgeList fixedPi0Code = fixedPi0Pairs := by decide +kernel
-
-/-- The generator indices of `fixedPi0Pairs`, packed. -/
-def fixedPi0Index : IdxTable :=
-  ⟨5, ofChunks [
-      646512839229440, 11745387869874036738, 13835058055284843676, 202661983231672491,
-      297426485248, 772112384]⟩
-
-theorem fixedPi0Index_check : fixedPi0Index.checkFrom fixedPi0Code.n 0 fixedPi0Pairs = true := by
-  decide +kernel
-
-/-- The edge-path presentation of `fixedPi0Code`. -/
-def fixedPi0Edge : Pres :=
-  groupCert% "[24, [
-    [0, 30, 25], [0, 42, 37], [2, 30, 27], [2, 42, 39], [4, 32, 25], [4, 44, 37], [6, 32, 29],
-    [6, 44, 41], [8, 20, 17], [8, 34, 27], [10, 20, 19], [10, 34, 29], [12, 22, 17], [12, 46, 39],
-    [14, 22, 19], [14, 46, 41], [2], [6], [0], [4], [34], [46], [16], [24], [36]]]"
-
-theorem fixedPi0Edge_eq : edgePres fixedPi0Code fixedPi0Tree = fixedPi0Edge := by
-  rw [edgePres_eq_edgePresT fixedPi0Pairs_eq fixedPi0Index_check fixedPi0Tree_check]
-  exact Pres.eq_of_gens_rels (by decide +kernel) (by decide +kernel)
-
-/-- A derivation over `fixedPi0Edge`. -/
-def fixedPi0Deriv : Derivation :=
-  groupCert% "[[
-    [
-      [0, 30, 25], [0, 42, 37], [2, 30, 27], [2, 42, 39], [4, 32, 25], [4, 44, 37], [6, 32, 29],
-      [6, 44, 41], [8, 20, 17], [8, 34, 27], [10, 20, 19], [10, 34, 29], [12, 22, 17],
-      [12, 46, 39], [14, 22, 19], [14, 46, 41]],
-    [
-      [2], [6], [0], [4], [34], [46], [16], [24], [36], [30, 27], [42, 39], [32, 29], [44, 41],
-      [30, 25], [42, 37], [32, 25]],
-    [
-      [44, 37], [8, 27], [10, 29], [12, 39], [8, 20], [12, 22], [30], [32], [27], [26], [8], [29],
-      [28], [10], [20], [10, 19]],
-    [
-      [19], [18], [14, 22], [42], [44], [39], [38], [12], [41], [40], [22], [14]]],
-  [
-    [[[], 16, true], [[], 2, false]], [[[], 16, true], [[], 3, false]],
-    [[[], 17, true], [[], 6, false]], [[[], 17, true], [[], 7, false]],
-    [[[], 18, true], [[], 0, false]], [[[], 18, true], [[], 1, false]],
-    [[[], 19, true], [[], 4, false]], [[[], 19, true], [[], 5, false]],
-    [[[8], 20, true], [[], 9, false]], [[[10], 20, true], [[], 11, false]],
-    [[[12], 21, true], [[], 13, false]], [[[8, 20, 17], 22, false], [[], 8, false]],
-    [[[12, 22, 17], 22, false], [[], 12, false]], [[[30, 25], 23, false], [[], 29, false]],
-    [[[32, 25], 23, false], [[], 31, false]], [[[], 38, true], [[], 25, false]], [[[], 40, true]],
-    [[[8, 27], 41, false], [[], 33, false]], [[[], 39, true], [[], 27, false]], [[[], 43, true]],
-    [[[10, 29], 44, false], [[], 34, false]], [[[], 42, true], [[], 36, false]],
-    [[[10], 46, true], [[], 10, false]], [[[], 45, true], [[], 47, false]], [[[], 48, true]],
-    [[[14, 22, 19], 49, false], [[], 14, false]], [[[42, 37], 24, false], [[], 30, false]],
-    [[[44, 37], 24, false], [[], 32, false]], [[[], 51, true], [[], 26, false]], [[[], 53, true]],
-    [[[12, 39], 54, false], [[], 35, false]], [[[], 52, true], [[], 28, false]], [[[], 56, true]],
-    [[[], 55, true], [[], 37, false]], [[[14], 58, true], [[], 50, false]]]]"
-
-theorem fixedPi0Deriv_check : fixedPi0Deriv.check fixedPi0Edge = true := by decide +kernel
-
-theorem fixedPi0TargetDeriv_check : (Derivation.ofRels trivialPres).check trivialPres = true := by
-  decide +kernel
-
-/-- A Tietze isomorphism from `fixedPi0Edge` to `trivialPres`. -/
-def fixedPi0Tietze : Tietze :=
-  groupCert% "[[
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
-  [],
-  [
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    []],
-  [],
-  [
-    [[[], 18, true]], [[[], 16, true]], [[[], 19, true]], [[[], 17, true]], [[[], 42, true]],
-    [[[], 45, true]], [[[], 55, true]], [[[], 59, true]], [[[], 22, true]], [[[], 49, true]],
-    [[[], 46, true]], [[[], 58, true]], [[[], 23, true]], [[[], 41, true]], [[[], 44, true]],
-    [[[], 38, true]], [[[], 39, true]], [[[], 20, true]], [[[], 24, true]], [[[], 54, true]],
-    [[[], 57, true]], [[[], 51, true]], [[[], 52, true]], [[[], 21, true]]],
-  []]"
-
-theorem fixedPi0Tietze_check :
-    fixedPi0Tietze.check fixedPi0Edge trivialPres fixedPi0Deriv (Derivation.ofRels trivialPres) =
-      true := by
-  decide +kernel
-
-/-- The space of `fixedPi0Code` is path-connected. -/
-theorem fixedPi0_pathConnectedSpace : PathConnectedSpace fixedPi0Code.Space :=
-  pathConnectedSpace fixedPi0Tree fixedPi0Tree_check
-
-/-- The fundamental group of `fixedPi0Code` is presented by `trivialPres`. -/
-noncomputable def fixedPi0Pi1 :
-    FundamentalGroup fixedPi0Code.Space (fixedPi0Tree.rootPoint fixedPi0Tree_check) ≃*
-      trivialPres.Group :=
-  (fundamentalGroupMulEquiv fixedPi0Tree fixedPi0Tree_check).trans <|
-    (Pres.congrMulEquiv fixedPi0Edge_eq).trans <|
-      Tietze.mulEquiv fixedPi0Deriv_check fixedPi0TargetDeriv_check fixedPi0Tietze_check
-
-/-- The four fundamental-group coordinates of `fixedPi0Code`. -/
-theorem fixedPi0_pi1Values : (⟨true, true, true, true⟩ : Pi1Values).Agrees fixedPi0Code.Space :=
-  haveI := fixedPi0_pathConnectedSpace
-  Pi1Values.agrees_of_mulEquiv fixedPi0Pi1 _
-    (iff_of_true (subsingleton_of_trivialCheck fixedPi0TargetDeriv_check (cl := []) (by
-      decide +kernel)) rfl)
-    (iff_of_true (comm_of_subsingleton (subsingleton_of_trivialCheck fixedPi0TargetDeriv_check (cl
-      := []) (by decide +kernel))) rfl)
-    (iff_of_true (finite_of_subsingleton (subsingleton_of_trivialCheck fixedPi0TargetDeriv_check
-      (cl := []) (by decide +kernel))) rfl)
-    (iff_of_true (torsionFree_of_subsingleton (subsingleton_of_trivialCheck
-      fixedPi0TargetDeriv_check (cl := []) (by decide +kernel))) rfl)
-
-/-- The nine homotopy coordinates of component 0. -/
-def fixedPi0Data : ComponentHomotopyData fixedPi0Code :=
-  .ofFast ⟨true, true, true, true⟩ false fixedPi0_pi1Values
-    (aspherical_iff_false_of_finite_pi_nonacyclic fixedPi0_pathConnectedSpace
-      (fixedPi0_pi1Values.finiteFundamentalGroup.mpr rfl)
-      HomologyCert.FixedPi0.agrees.acyclic)
-    HomologyCert.FixedPi0.ok HomologyCert.FixedPi0.low_ok
-
-end TopologyByExample.FinitePoset.Pi1Cert.Examples
-
-namespace TopologyByExample.FinitePoset.ReducedFixed0
-
-open MapSearch Pi1Cert.Examples
-
-/-- The core for the fixed-point argument. -/
-abbrev core00 := fixedPi0Code
-
-/-- The search problem `core00Problem`. -/
-def core00Problem : Problem where
-  n := 10
-  downs := 751815522799502971195598309377
-  ups := 634134937051789474101592042265
-  edges := [(0, 3), (1, 3), (0, 4), (2, 4), (1, 5), (2, 5), (1, 6), (2, 6), (5, 7), (6, 7), (3,
-      8), (4, 8), (5, 8), (3, 9), (4, 9), (6, 9)]
-  strict := false
-  accepted := []
-  fuel := 64
-
-theorem core00_matches : core00Problem.Matches core00 = true := by decide +kernel
-
-/-- Search tree excluding a monotone self-map without fixed points. -/
-def core00Tokens : List ℕ := [2, 1, 0, 0, 2, 1, 2, 2, 2, 0, 0, 0, 0]
-
-theorem core00_fpp : OrderFixedPointProperty core00.Space :=
-  MapSearch.Code.orderFixedPointProperty_of_run core00_matches (tokens := core00Tokens)
-    (by decide +kernel) rfl rfl
-
-/-- The witness `reduced 1733829824`, with 14 points. -/
-def w009 : Code := ⟨[1, 2, 4, 12, 22, 38, 67, 133, 268, 579, 1157, 2102, 4311, 8431],
-    by decide +kernel⟩
-
-/-- The up masks of the points of `w009`. -/
-def w009Ups : List ℕ := [14017, 14962, 15804, 8456, 6160, 10272, 12864, 13440, 256, 512, 1024,
-    2048, 4096, 8192]
-
-/-- A dismantling of `w009` onto its core. -/
-def w009Steps : List (ℕ × ℕ) := [(3, 2), (8, 2), (9, 6), (10, 7)]
-
-theorem w009_ups : w009.upsOK w009Ups = true :=
-  Code.upsOK_of_transposeOK (by decide +kernel)
-
-theorem w009_dismantle : w009.checkDismantle w009Ups (2 ^ w009.n - 1) w009Steps
-    14583 = true := by
-  decide +kernel
-
-/-- The points of `w009` matching those of `core00`. -/
-def w009Emb : List ℕ := [0, 1, 2, 6, 7, 4, 5, 11, 12, 13]
-
-/-- The search problem `w009Aut`. -/
-def w009Aut : Problem where
-  n := 14
-  downs := 51683492604755027514013147076410174338971632057748526497793
-  ups := 50218346425403791685383749528518217652306012424111231121089
-  edges := [(2, 3), (1, 4), (2, 4), (1, 5), (2, 5), (0, 6), (1, 6), (0, 7), (2, 7), (3, 8), (6,
-      9), (7, 10), (4, 11), (5, 11), (4, 12), (6, 12), (7, 12), (3, 13), (5, 13), (6, 13), (7, 13)]
-  strict := true
-  accepted := [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]]
-  fuel := 64
-
-theorem w009_autMatches : w009Aut.Matches w009 = true := by decide +kernel
-
-/-- The search tree for the automorphisms of `w009`. -/
-def w009AutTokens : List ℕ := [1, 0]
-
-theorem w009_autRun : w009Aut.run w009Aut.degreeState w009AutTokens = true :=
-  by decide +kernel
-
-theorem w009_hspace : ¬AdmitsHSpaceStructure w009.Space :=
-  Code.not_admitsHSpaceStructure_of_check w009_ups w009_dismantle (by decide +kernel)
-    (by decide +kernel)
-
-theorem w009_fpp : FixedPointProperty w009.Space :=
-  Code.fixedPointProperty_of_core w009_ups w009_dismantle (k := core00)
-    (emb := w009Emb) (Code.embedCheck_of_packed (by decide +kernel)) core00_fpp
-
-theorem w009_rigid : RigidSpace w009.Space :=
-  Code.rigidSpace_of_orderRigid
-    (MapSearch.Code.orderRigid_of_run w009_autMatches w009_autRun rfl (by decide +kernel))
-
-theorem w009_abel : AbelianHomeomorphismGroup w009.Space :=
-  Code.abelian_of_orderAutomorphismsCommute
-    (MapSearch.Code.orderAutomorphismsCommute_of_involutions w009_autMatches w009_autRun
-      rfl (by decide +kernel))
-
-theorem w009_hfpp : HomeomorphismFixedPointProperty w009.Space :=
-  Code.hfpp_of_orderAutomorphismFixedPointProperty
-    (MapSearch.Code.orderAutomorphismFixedPointProperty_of_run_accepted
-      w009_autMatches w009_autRun rfl (by decide +kernel))
-
-/-- The witness `reduced 1733829824` realises the row `1582272`. -/
-theorem w009_realises : w009.RealisesWord 1582272 :=
-  w009.realisesWord_of 1582272 (by decide +kernel)
-    (Code.iff_bit_of_true w009_rigid rfl)
-    (Code.iff_bit_of_true w009_abel rfl)
-    (Code.iff_bit_of_true w009_fpp rfl)
-    (Code.iff_bit_of_true w009_hfpp rfl)
-    (Code.iff_bit_of_false w009_hspace rfl)
-    (by decide +kernel)
-
-/-- Clopen components of `w009` and their dismantlings. -/
-def row1733829824Pieces : List Piece :=
-  [⟨16383, [(3, 2), (8, 2), (9, 6), (10, 7)], 14583, fixedPi0Code, [0, 1, 2, 6, 7, 4, 5, 11, 12,
-      13], fixedPi0Data⟩]
-
-theorem row1733829824_partition : w009.piecesOK w009Ups
-    row1733829824Pieces = true :=
-  Code.piecesOK_of_packed w009_ups (by decide +kernel)
-
-theorem row1733829824 : w009.RealisesWord32 1733829824 :=
-  w009.realisesWord32_of_realisesWord w009_realises
-    (by decide +kernel) (by decide +kernel)
-    (Code.agrees_of_piecesOK row1733829824_partition) (by decide +kernel)
-
-end TopologyByExample.FinitePoset.ReducedFixed0
-namespace TopologyByExample.FinitePoset.HomologyCert
-
-open Code
-
-set_option linter.longDeclaration false
-
-namespace FixedPi1
-
-end FixedPi1
-
-namespace FixedPi9
-
-end FixedPi9
-
-namespace FixedPi17
-
-end FixedPi17
-
-namespace FixedPi25
-
-end FixedPi25
-
-namespace FixedPi33
-
-end FixedPi33
-
-namespace FixedPi41
-
-end FixedPi41
-
-namespace FixedPi49
-
-/-- Component 49. -/
+/-- Component 48. -/
 def code : Code := ⟨[
   1,
   2,
@@ -3665,32 +3069,31 @@ def code : Code := ⟨[
   64,
   128,
   256,
-  521,
-  1041,
-  2082,
-  4164,
+  512,
+  1033,
+  2066,
+  4129,
   8258,
   16420,
-  32792,
-  65560,
-  131168,
-  262528,
-  524672,
-  1048960,
-  2097536,
-  4292632,
-  8422937,
-  16914534,
-  33585254,
-  67895680,
-  137363840,
-  269746560,
-  539230592,
-  1075315072,
-  2150105472,
-  6916145536,
-  10405806464,
-  21210556415], by decide +kernel⟩
+  32808,
+  65616,
+  131084,
+  262336,
+  524432,
+  1049344,
+  2097920,
+  4195072,
+  8438829,
+  17107154,
+  33707053,
+  67905746,
+  137364224,
+  273679104,
+  542114560,
+  1080034048,
+  3631219456,
+  5106283519,
+  10342105856], by decide +kernel⟩
 
 /-- Level 0: the chains with 0 points. -/
 def lv0 : FLevel where
@@ -3698,7 +3101,7 @@ def lv0 : FLevel where
   mt := 0
   ft := 0
   hoff := 0x100000000
-  hent := 0x2000b
+  hent := 0x2000a
   kh := 1
   kφ := 0
   frees := []
@@ -3707,50 +3110,42 @@ def lv0 : FLevel where
 
 /-- Level 1: the chains with 1 point. -/
 def lv1 : FLevel where
-  nl := 0x23
+  nl := 0x22
   mt := ofLimbs [
-    0x1000000001000000001000000001000000001000000001000000001000000001,
-    0x100000000100000000100000000100000000100000000100000000100000000,
-    0x10000000010000000010000000010000000010000000010000000010000000,
-    0x1000000001000000001000000001000000001000000001000000001000000,
-    0x100000000100000000100000000100000000100000000100000]
+    0x20000000040000000080000000100000000200000000400000000800000001,
+    0x40000000080000000100000000200000000400000000800000001000000,
+    0x80000000100000000200000000400000000800000001000000002000,
+    0x80000000100000000200000000400000000800000001000000002000000004,
+    0x800000001000000002000000004000000]
   ft := 0
   hoff := ofLimbs [
-    0x22000000200000001e000000140000000c000000090000000800000000,
-    0x480000004400000042000000400000004000000038000000320000002a,
-    0x870000007e000000760000006e000000660000005e0000005c00000052,
-    0xbc000000b2000000a8000000a20000009a000000920000008f0000008e,
-    0xd9000000d4000000cb000000c4]
+    0x1b00000015000000130000000d0000000b000000080000000100000000,
+    0x3e0000003c00000034000000320000002c0000002c0000002600000022,
+    0x68000000620000005c000000560000004e000000480000004400000040,
+    0x8e00000088000000840000007e00000078000000710000006e00000069,
+    0x9d0000009600000093]
   hent := ofLimbs [
-    0x2006b000100680001002900020028000200210001001e0002000a00010006,
-    0x200210001001f0002000a0001000600010029000200280001000600010004,
-    0x1001b0002001a0002000a000100060002006b000100680001002900020028,
-    0x20028000100260002006b000100680001002900020028000200210001001f,
-    0x200530001004b00010029000200280002000a000100060002002800010027,
-    0x200530001004c00010029000200280002000a00010006000100720002006b,
-    0x2006b0001006800010029000200280002000a00010006000100720002006b,
-    0x2006b00010068000100290002002800010022000200210002000a00010006,
-    0x10029000200280002000a0001000600020008000100040001002900020028,
-    0x1002900020028000200210001001f0001001c0002001a0002000a00010006,
-    0x200210001001f0001001d0002001a0002000a000100060002006b00010068,
-    0x2000a000100060001002a000200280002006b000100680001002900020028,
-    0x2000a00010006000100720002006b000200530001004d0001002900020028,
-    0x2000a00010006000100720002006b000200530001004e0001002900020028,
-    0x2000a00010006000100720002006b000200530001004f0001002900020028,
-    0x2000a00010006000100720002006b00020053000100500001002900020028,
-    0x100060002006b000100680001002900020028000200210001001f0002001a,
-    0x10026000200280002006b000100680001002900020028000200210002000a,
-    0x200530001005100010029000200280002000a000100060002002d00020028,
-    0x200530001005200010029000200280002000a00010006000100720002006b,
-    0x100720002006b00010029000200280002000a00010006000100720002006b,
-    0x1005d00020055000200530001004b00010029000200280002000a00010006,
-    0x200530001004b00010029000200280002000a00010006000100720002006b,
-    0x10029000200280002000a00010006000100720002006b0001005e00020055,
-    0x10029000200280002000a00010006000100720002006b0001005400020053,
-    0x1004b00010029000200280002000a00010006000100720002006b00020053,
-    0x10029000200280002000a00010006000100720002006b0002005500020053,
-    0x2006b]
-  kh := 0xa
+    0x1005d0002005c0002002600010025000100200002001e0001000200010000,
+    0x10022000100200002001e0002001e0001001c0001001f0002001e00010008,
+    0x10023000100200002001e0002001e0001001d0001005d0002005c00020026,
+    0x1002700020026000100200002001e000100110001005d0002005c00020026,
+    0x100200002001e0002005c00010058000100200002001e0001005d0002005c,
+    0x2002600010025000100200002001e0002005c000100580001004900020048,
+    0x100200002001e000200060001000200020004000100000001005d0002005c,
+    0x100200002001e0001001f0002001e0001005d0002005c0002002600010025,
+    0x1001f0002001e0002000e000100080001005d0002005c000100200002001e,
+    0x20013000100110001005d0002005c0001002700020026000100200002001e,
+    0x100200002001e0001005d0002005c0001002700020026000100200002001e,
+    0x1004b00020048000100200002001e0002005c000100580001004a00020048,
+    0x2005c000100580001004c00020048000100200002001e0002005c00010058,
+    0x2001e0001001c0001005d0002005c00020026000100200002001e0002001e,
+    0x1005d0002005c000200310002002600010022000100200002001e0002002a,
+    0x100200002001e0002005c000100580001004d00020048000100200002001e,
+    0x100630002005c000100200002001e0002005c000100580001004e00020048,
+    0x100200002001e0002005c000100580001004f00020048000100200002001e,
+    0x100200002001e0002005c000100200002001e0002005c0001005800020048,
+    0x200690002005c000100580001004d00020048]
+  kh := 8
   kφ := 0
   frees := []
   pairs := []
@@ -3758,267 +3153,211 @@ def lv1 : FLevel where
 
 /-- Level 2: the chains with 2 points. -/
 def lv2 : FLevel where
-  nl := 0x76
+  nl := 0x6c
   mt := ofLimbs [
-    0x800000040100000041000000080200000082000000100400000104000000201,
-    0x400200000400800000800800000804000001001000001020000002002000002,
-    0x4008000008008000008020000010020000010020000020020000020020000,
-    0x40800000080002000100002000100080000200080000200200000400200,
-    0x200101000000200100000400100000800010001000010002000004002080,
-    0x400000400408000000800800001000800002000080004000080008000020010,
-    0x801000001001000002001000004001000008000100010000100020000040,
-    0x4080000008000100010000100010200000020200000040001000080001,
-    0x20000020000100040000100040400000080200000100001000200001000208,
-    0x80000100100000100100400000200400000400001000800001000808000001,
-    0x200200000400200000800200001000001002000001002008000004004000,
-    0x80000800000401000000401800000002200000004200000008200000010020,
-    0x2900000001100000002080000004080000008008000010008000020008000040,
-    0x202000000204000000208000000210000000220000000240000000280000000,
-    0x100004000100008000080010000080020000020040000020080000020100000,
-    0x4400000008400000010400000020010000040010000080010000100010000200,
-    0x240000000]
+    0x810000002002000004080000010010000020400000080200000102000000401,
+    0x200040000401000001001000002008000008008000010080000040040000,
+    0x10000040080000100100000200200000800100001002000004004000008002,
+    0x2000080008000080020000100080000100100080000400100000800800002,
+    0x20000100008000400010001000010004000008008080000020100000080040,
+    0x2000400008000080020000080080000100200000100410000001010000004,
+    0x8000100002000400004001000004004000002008080000020040000080040,
+    0x2080000008100000020000800080001000102000000404000001000800004,
+    0x1000000201000000800008002000010004100000010100000040000800100001,
+    0x8010000020000080080000100101000000402000001000008004000010008,
+    0x4400000009000000013000000009000000022000000080400000200800,
+    0x4000008010000010040000020100000040400000081000000104000000210,
+    0x100000100100000400200001000200004000400010000800040000800100001,
+    0x2004000008008000020010000080000080200000100480000001100000004,
+    0x9000000022000000082000]
   ft := ofLimbs [
-    0xc0006000c0002000b0005000b0001000a0004000a00000009000300090000,
-    0x10000400100003000f0004000f0003000e0005000e0002000d0006000d0001,
-    0x14000800140007001300080013000700120008001200070011000600110005,
-    0x17000300170000001600100016000f00160004001600030015000800150007,
-    0x1800060018000500180002001800010017000f0017000a0017000900170004,
-    0x19000b00190006001900050019000200190001001800110018000c0018000b,
-    0x1b0007001a0013001a0012001a0008001a00070019000e0019000d0019000c,
-    0x1d0007001c0014001c0012001c0008001c0007001b0015001b0014001b0008,
-    0x1f0007001e0014001e0013001e0008001e0007001d0015001d0012001d0008,
-    0x20001400200013002000120020000800200007001f0015001f0013001f0008,
-    0x21001200210008002100070020001f0020001c0020001b0020001a00200015,
-    0x2200000021001e0021001d0021001b0021001a002100150021001400210013,
-    0x22000800220007002200060022000500220004002200030022000200220001,
-    0x2200130022001200220011002200100022000e0022000d0022000a00220009,
-    0x22001f0022001e0022001d0022001c0022001500220014]
+    0xd0006000d0001000c0005000c0000000b0004000b0001000a0003000a0000,
+    0x110003001100020010000600100004000f0005000f0003000e0005000e0002,
+    0x15000900150008001400090014000800130007001300040012000700120006,
+    0x17000e0017000a001700050017000300170002001700000016000900160008,
+    0x180012001800100018000b001800070018000600180004001800010017000f,
+    0x1900110019000e0019000c0019000a00190005001900030019000200190000,
+    0x1a0013001a0012001a000d001a000b001a0007001a0006001a0004001a0001,
+    0x1c0016001c0014001c0009001c0008001b0015001b0014001b0009001b0008,
+    0x1e0016001e0015001e0009001e0008001d0016001d0014001d0009001d0008,
+    0x1f001e001f001c001f001b001f0016001f0015001f0014001f0009001f0008,
+    0x20000700200006002000050020000400200003002000020020000100200000,
+    0x20001300200011002000100020000f0020000d0020000c0020000900200008,
+    0x2100150021001400210009002100080020001d0020001c0020001600200014,
+    0x21001e0021001d0021001b00210016]
   hoff := ofLimbs [
-    0x900000009000000080000000800000003000000020000000100000000,
-    0x1700000016000000150000001400000013000000130000000a0000000a,
-    0x1f0000001e0000001d0000001c0000001b0000001a0000001900000018,
-    0x2200000022000000220000002200000022000000220000002100000020,
-    0x2a0000002a000000290000002800000026000000260000002600000022,
-    0x320000002e0000002e0000002d0000002a0000002a0000002a0000002a,
-    0x3e0000003d0000003c0000003b0000003a0000003a0000003600000034,
-    0x460000004500000044000000430000004200000041000000400000003f,
-    0x5e0000005b0000005800000053000000520000004f0000004c00000047,
-    0x620000006200000062000000620000006200000061000000600000005f,
-    0x6600000062000000620000006200000062000000620000006200000062,
-    0x760000007600000076000000720000006e0000006c0000006a00000068,
-    0xa00000009e00000098000000960000008c0000008a0000008900000078,
-    0xc0000000be000000ba000000b6000000b6000000a6000000a2000000a2,
-    0xe4000000da000000d6000000d2000000d2000000ca000000c8]
+    0x700000007000000020000000200000001000000010000000000000000,
+    0x1100000011000000100000000f0000000e0000000d0000000c0000000c,
+    0x1f0000001e0000001d0000001c0000001c000000170000001700000016,
+    0x2400000024000000240000002400000023000000220000002100000020,
+    0x2600000026000000260000002500000025000000250000002400000024,
+    0x34000000320000002e0000002c0000002c0000002c0000002900000026,
+    0x4600000044000000400000003e0000003b0000003b0000003b00000038,
+    0x51000000500000004f0000004e0000004d0000004c0000004b0000004a,
+    0x61000000600000005f0000005e0000005b000000580000005300000052,
+    0x6200000062000000620000006200000062000000620000006200000062,
+    0x8500000083000000810000007f0000007d000000740000006b00000062,
+    0xaa000000a2000000a2000000a20000009a000000920000008e0000008e,
+    0xc0000000be000000bc000000ba000000ba000000b6000000b4000000b2,
+    0xd2000000ce000000ca000000ca000000c2]
   hent := ofLimbs [
-    0x1000900020008000200070002000100010000000200060002000500020004,
-    0x100130002001200010011000200100002000d0002000b0002000d0002000b,
-    0x2000300020002000200010002000000020017000100160002001500010014,
-    0x2003500020034000200330002003200020031000200300002000f0002000e,
-    0x2000800010000000100090002000800020001000100000002003700020036,
-    0x200120002000d0001001600020011000100100001000b0001000c0001000a,
-    0x100100001000b0001001600020012000200110001000b0001001600010013,
-    0x2003d0002003c0002003b0002003a00020039000200380002001400020011,
-    0x1003000020058000200430002004200020041000200400002003f0002003e,
-    0x100360002005a000200480001003000020059000100490002004800020031,
-    0x2005d000100490002004800020031000100300002005c0002005b0002004e,
-    0x20045000200440002005f0002004c000100340002005e0002004a00010032,
-    0x2004800010030000100490002004800020031000100300002004700020046,
-    0x1003a000100300002004e000100360002004c000100340002004a00010032,
-    0x1006000020004000200560002004c0001003e000100340002005200020048,
-    0x200130001001200020011000100100002000f0001000e0001000d0001000b,
-    0x2006a00010067000200650001006400020017000200160001001500020014,
-    0x100060002000400020001000100000001006100020005000100660001006b,
-    0x1006700020017000100630002006200010060000100090002000800020007,
-    0x10074000200400001006b0002006a00010067000200170002000f0001000e,
-    0x1000d0001000b000200620001006000010006000200040001007500020041,
-    0x1001500020014000200130001001200020011000100100002000f0001000e,
-    0x20005000100020001006b0002006a00010067000200650002001700020016,
-    0x10076000200420002006a00010067000200170001000e0002006800010061,
-    0x1007e0002007c000100740002005e0001005c0002004a0002004000010032,
-    0x100740002005b000100580002004e00020040000100360001007700020043,
-    0x1005c00020040000200780001007400010058000200400001007b00020078,
-    0x2005e0001005c0002004a0001004600020040000100320002007c00010074,
-    0x200820001007e0002007c00010074]
-  kh := 0x11
-  kφ := 2
+    0x200070002000f0001000e0001000d0002000c000200010002000700020001,
+    0x2000800020005000200040002000300020017000100160001001500020014,
+    0x2000a0002000a000200130001001200010011000200100002000300020009,
+    0x2002f0002002e0002002d0002002c0001001b0002001a0002001900010018,
+    0x1000c000100010001000b0001000600010002000100000002003100020030,
+    0x1000c000100010002000d000100010002001100010010000100030002000d,
+    0x2001200020011000100100001000300020011000100030002000e0002000d,
+    0x200150001000700010019000200180001000a000200150001001400010007,
+    0x200180001000a000200180001000a00020016000200150001001400010007,
+    0x2003700020036000200350002003400020033000200320002001b00010019,
+    0x200530001004b0002004a0002002d0001002c000200520002003900020038,
+    0x2003b0002003a000200550002004c00010030000200540002004a0001002c,
+    0x1000f0002000e0002000d0001000c00020005000100010002003d0002003c,
+    0x2001600020015000100140002000900010007000100430002003f0001003e,
+    0x2001100010010000200040001000300010045000200410001004000010017,
+    0x2000800010042000200040002004700010046000100420001001300020012,
+    0x200180001000a000200080001004500020009000100430002000500010044,
+    0x2002d0001002c0001004900020048000100440002001b0001001a00010019,
+    0x1000f0002000e0002000d0001000c00020005000100010001004b0002004a,
+    0x100170002001600020015000100140002000900010007000100430002003f,
+    0x1001300020012000200110001001000020004000100030001004500020041,
+    0x2001b0001001a00010019000200180001000a000200080002004700010042,
+    0x100380001002c0002004c000100300002004a0001002c0002004800010044,
+    0x1005e000200340001005d000200330001005c00020032000200500002004a,
+    0x1005c00020055000100520002004c00020032000100300001005f00020035,
+    0x1003c00020035000200600001005c00010052000200320001006300020060,
+    0x200660001005f]
+  kh := 9
+  kφ := 1
   frees := [
-    ⟨[(6, -1), (10, 1), (38, 1), (41, -1), (45, -1), (50, 1)],
-     0x2431000000000005500000000a00,
+    ⟨[(28, 1), (29, -1), (42, -1), (43, 1)],
+     0x440500000000ca0000008020,
      ofLimbs [
-       0x100000002000000000000000000000000000000000000,
+       0x1000000000000000000000000000000000000000200000000000000000000,
        0x0,
-       0x200000002000000000000000000000000000000000000000000000000,
-       0x200000002,
+       0x2000200000000000200000002000000000000000000000000000000000000,
        0x0,
        0x0,
-       0x10000000000030000000000000000000100010000000000000003]⟩]
+       0x200000000000000010000000000000000000000000000000200000001]⟩,
+    ⟨[(34, 1), (35, -1), (49, -1), (50, 1)],
+     0x8882000000cc000000040080,
+     ofLimbs [
+       0x20000000000000000000000000000,
+       0x100000000,
+       0x0,
+       0x20002000000000002000200000000,
+       0x0,
+       0x2000000000000000100000000000000020000000000000000000000010000]⟩]
   pairs := []
   bcells := []
 
 /-- Level 3: the chains with 3 points. -/
 def lv3 : FLevel where
-  nl := 0x84
+  nl := 0x68
   mt := ofLimbs [
-    0x8200020010040040010400080020100082002000104002000204008000408008,
-    0x800800080082000100100400200104000400200800404008000808008001000,
-    0x100102000200200200400208000800401001000410002000802002040080004,
-    0x8000810008000810020001020020002020080004040080004008040008010010,
-    0x4008002020020004040020008020080010040080010400200020800200040800,
-    0x8020020010040020020040080040080080040400200080800200100200800200,
-    0x40020020080020080100040080100400200200800200400400800800800800,
-    0x82000080104000080200400200400800200800800801001000802001002,
-    0x8000080110000080210400000420400000840000801080000802081000004101,
-    0x200040080300400000600200000c00000801800000802202000004401000008,
-    0x80400400200800800201000800802001000804001002008002002010002008,
-    0x400000820400001040000802080000804081000008101000010200008020400,
-    0x900200001200000802400000804404000008801000011000008022000008041,
-    0x12000010204000020028000008210000010060000010440000020148020000,
-    0x200804000400808000400810000800820000800840001000880000804100001,
-    0x4100000808004002010008002020008008040010008080010020100020020200,
-    0x808404000010801000021000008042000008082020000104010000208000080,
-    0x4000012002000024000008048000008088020000110020000220000080440000,
-    0x900]
+    0x204001000802002020080008080080020100800080400400200102000800401,
+    0x20010010080010200200040100410020001040040004040100010100100040,
+    0x200201000204004000802008080020020200040080100800200400400800408,
+    0x20400800081001000102002000408001001010020004040040010008100040,
+    0x4008002010010004100080010400100040400800101001000208008000820010,
+    0x80100100101000800404001001008008004020010008100080020400100080,
+    0x1000002200008008800010020100080080400100200800800802001002004008,
+    0x300000800c0000100241000000901000002400008009000010022080000088,
+    0x20081000080084000081010000200240000408100001001301000000c02000,
+    0x8010010010040020020100080010400080021000200044000401010001001040,
+    0x100441000001101000004400008011000010040100080100400100400400,
+    0x1008008008020020010080040080200100100481000001201000004800008012,
+    0x8000080220000100820800002081000008200008020800010080100080200400,
+    0x9010000024020000090000080240000100881000002201000008]
   ft := ofLimbs [
-    0x10021001e0000001d001b000f001d001a000e001c001b000d001c001a000c,
-    0x24000400230020000d0023001f000c0022002000030022001e00020021001f,
-    0x2a00270011002a002600100029002700070029002500060028002600050028,
-    0x90031002b00080030002e00070030002c0006002f002d0005002f002b0004,
-    0x3300140035003400130035003300120032002d000b0032002c000a0031002e,
-    0x3a00380019003a003700180039003800170039003700160036003400150036,
-    0x130041003f0012003e003c0017003e003b0016003d003c0013003d003b0012,
-    0x4300160045004400150045004300140042004000190042003f001800410040,
-    0x4a00480019004a004700180049004800150049004700140046004400170046,
-    0x17004f004b0016004e004c0015004e004b0014004d004c0013004d004b0012,
-    0x4d00350051004c00340051004b00330050004c00190050004b0018004f004c,
-    0x520050003a0052004f00390052004c00380052004b00370051004e00360051,
-    0x480054004b00470053004f003e0053004d003d0053004c003c0053004b003b,
-    0x55001400570056001300570055001200540050004a0054004e00490054004c,
-    0x5a00560019005a005500180059005600170059005500160058005600150058,
-    0x38005c00550037005b00580036005b00570035005b00560034005b00550033,
-    0x570041005d00560040005d0055003f005c005a003a005c00590039005c0056,
-    0x5e00590046005e00580045005e00560044005e00550043005d005a0042005d,
-    0x9006a006000080069006300030069005f00020068006200010068005f0000,
-    0x640010006c0063000f006c0062000e006b0064000b006b0061000a006a0065,
-    0x6f00670015006f00660014006e00670013006e00660012006d00650011006d,
-    0x3c00720066003b007100670019007100660018007000670017007000660016,
-    0x6e004100730067004000730066003f00720070003e0072006e003d00720067,
-    0x74007000460074006f00450074006700440074006600430073007100420073,
-    0x750071004a0075006f0049007500670048007500660047]
+    0xb0020001c000a001f001d0009001f001b0008001e001c0001001e001a0000,
+    0x23001000260023000d00260022000c0025002200030025002100020020001d,
+    0x2d002b0005002d00280004002c002a0001002c002800000027002400110027,
+    0x3003400300002002f002a000f002f0029000e002e002b0009002e00290008,
+    0x31001200360033001100360032001000350032000700350030000600340031,
+    0x3b00390017003b00380016003a00390015003a003800140037003300130037,
+    0x15004200400014003f003d0019003f003c0018003e003d0015003e003c0014,
+    0x44001800460045001700460044001600430041001900430040001800420041,
+    0x4b00490017004b00480016004a00490015004a004800140047004500190047,
+    0x3b004d004a003a004d00490039004d00480038004c00490019004c00480018,
+    0x480044004e004c003f004e004a003e004e0049003d004e0048003c004d004b,
+    0x5a00550005005a00500004004f004c0047004f004b0046004f00490045004f,
+    0xd005d0054000c005c0055000b005c0053000a005b00560007005b00510006,
+    0x580014005f00570013005f00540012005e0053000f005e0052000e005d0056,
+    0x620059003d00620058003c0061005900190061005800180060005900150060,
+    0x4300630060004200630059004100630058004000620061003f00620060003e,
+    0x64001800670065001700670064001600660065001500660064001400630061,
+    0x690067003b00690066003a0069006500390069006400380068006500190068,
+    0x45006b00640044006a00680043006a00660042006a00650041006a00640040,
+    0x6b00680047006b00670046006b0065]
   hoff := ofLimbs [
     0x0,
     0x0,
     0x0,
-    0x700000006000000050000000400000003000000020000000100000000,
-    0xf0000000e0000000d0000000c0000000b0000000a0000000900000008,
-    0x270000002600000025000000240000001b0000001a0000001100000010,
-    0x2800000028000000280000002800000028000000280000002800000028,
-    0x2800000028000000280000002800000028000000280000002800000028,
-    0x2800000028000000280000002800000028000000280000002800000028,
-    0x3800000038000000300000003000000028000000280000002800000028,
-    0x480000004800000042000000400000003c0000003c0000003a00000038,
-    0x4c0000004c0000004c0000004c0000004c0000004c0000004c0000004c,
-    0x4c0000004c0000004c0000004c0000004c0000004c0000004c0000004c,
-    0x52000000500000004e0000004c0000004c0000004c0000004c0000004c,
-    0x7c0000007c0000007c0000007c00000072000000700000006e0000006c,
-    0x9800000098000000880000008800000088000000840000007c0000007c,
-    0xc4000000bc000000bc000000a00000009c]
+    0x300000002000000010000000000000000000000000000000000000000,
+    0xb0000000a000000090000000800000007000000060000000500000004,
+    0x1800000018000000180000001800000017000000160000001500000014,
+    0x1800000018000000180000001800000018000000180000001800000018,
+    0x1800000018000000180000001800000018000000180000001800000018,
+    0x1800000018000000180000001800000018000000180000001800000018,
+    0x2200000020000000180000001800000018000000180000001800000018,
+    0x2a00000028000000280000002800000028000000280000002400000024,
+    0x4400000044000000440000004400000032000000300000002e0000002c,
+    0x58000000580000005400000050000000500000004c0000004400000044,
+    0x60]
   hent := ofLimbs [
     0x1000700010006000100050001000400010003000100020001000100010000,
-    0x1001b0001001a00010019000100180001000b0001000a0001000900010008,
-    0x100120001001100020010000100030002000200020001000100000001001c,
-    0x10014000200070001000600010005000200040001001e0001001d00020013,
-    0x1000f0001000e0001000d0001000c0001001f000100170002001600020015,
-    0x2001300010012000100110002001000010003000200020002000100010000,
-    0x1001700020016000200150001001400020007000100060001000500020004,
-    0x2001200010010000100020002000000010011000200010001001000020000,
-    0x1001700020016000100140002000700010006000200040001001400020004,
-    0x2002100010009000200200001000800020016000100140001000600020004,
-    0x200050001000400010003000200020002000100010000000200280001001c,
-    0x200130001001200010011000200100001000b0002000a0001000700020006,
-    0x100220002001f0001001e0001001d00020017000100160001001500020014,
-    0x200230001000b000200220001000a0001002b0002002a0002002900020023,
-    0x100200001001b00020019000100180001000900020008000200260001001a,
-    0x2001900010018000100090002000800020027000100250002002400020021,
-    0x2002400010020000100180002000800010025000200240002002100010020,
-    0x10015000200140001000b0002000a00010007000200060002000500010004,
-    0x1002b0002002a00020023000100220002001f0001001e0002001700010016,
-    0x1002c000200280001001c0002000c0002002a000100220001001e0002000a,
-    0x1000700020006000200050001000400010003000200020002000100010000,
-    0x20014000200130001001200010011000200100002000d0001000b0002000a,
-    0x20023000100220002001f0001001e0001001d000200170001001600010015,
-    0x1001c0002001a0001000e0002000c0001002d0001002b0002002a00020029,
-    0x2002e0001002c0002002800010026]
-  kh := 0x1c
-  kφ := 1
-  frees := [
-    ⟨[(0, -1), (1, 1), (2, 1), (3, -1), (4, 1), (5, -1), (6, -1), (7, 1), (8, 1),
-      (9, -1), (96, -1), (97, 1), (98, 1), (99, -1), (104, -1), (105, 1)],
-     0x200000000000000000000000000,
-     ofLimbs [
-       0x0,
-       0x0,
-       0x0,
-       0x0,
-       0x0,
-       0x0,
-       0x2000000000000000000000000000000000000]⟩]
-  pairs := [
-    (2, ⟨[(48, -1), (49, 1), (54, 1), (55, -1), (72, 1), (73, -1), (78, -1), (79, 1)],
-      0x2200880000020a0000000088000000000,
-      ofLimbs [
-        0x0,
-        0x0,
-        0x200000000000000020000000000000000000000000000,
-        0x0,
-        0x2000000020000000000000000000000000000000000000000000000000000,
-        0x200000000000000000000,
-        0x1000000000000000000000000000000000000000000000000000000000000,
-        0x10000000000000000000000000000000000000002000000000000,
-        0x10000]⟩)]
+    0x2000c00010007000200060002000500010004000100120001001100010010,
+    0x1000b0001000a0001000900010008000100130002000f0001000e0001000d,
+    0x2000f0001000e0001000d0002000c00010007000200060002000500010004,
+    0x2000e0001000c00010006000200040001000d000200050001000c00020004,
+    0x2001700010003000200160001000200020015000100010002001400010000,
+    0x1000700020006000200050001000400010001000200000002001a00010012,
+    0x100140001001300020011000100100002000f0001000e0001000d0002000c,
+    0x200110001001000010001000200000002001b000100190002001800020015,
+    0x2001800010014000100100002000000010019000200180002001500010014,
+    0x1001d0002001700020009000100030001001c000200160002000800010002,
+    0x2001e0001001c0001001a00020016000200120001000a0002000800010002]
+  kh := 0x12
+  kφ := 0
+  frees := []
+  pairs := []
   bcells := []
 
 /-- Level 4: the chains with 4 points. -/
 def lv4 : FLevel where
-  nl := 0x30
+  nl := 0x20
   mt := ofLimbs [
-    0x2004208002008408008010810008020810020041020020082020080104040080,
-    0x800200c004008018008008022020020044040020088020080110040080210400,
-    0x408008020810008040810020081020020102020080204040080300400200600,
-    0x8024008008044040020088080020110020080220040080410400200820800201,
-    0x4008082020020104040020208020080410040080480200200900400201200400,
-    0x8020020110040020220040080440080080840400201080800202100200804200,
-    0x900400201200800202400400804800800808]
+    0x80090400100240400800901001002208008008820010022040080088100100,
+    0x11040010044040080110100100301000800c0400100300800800c02001002410,
+    0x10082040080208100100481000801204001004804008012010010044100080,
+    0x900800802402001008810008022040010088040080220100100820800802082,
+    0x9010008024040010]
   ft := ofLimbs [
-    0x3b00390033001b003b00380032001a003a003900310019003a003800300018,
-    0x3f003d0037001f003f003c0036001e003e003d0035001d003e003c0034001c,
-    0x43004100350023004300400034002200420041003100210042004000300020,
-    0x4700450037002f004700440036002e004600450033002d004600440032002c,
-    0x530051004b001b00530050004a001a00520051004900190052005000480018,
-    0x570055004f001f00570054004e001e00560055004d001d00560054004c001c,
-    0x5b0059004f0027005b0058004e0026005a005900490025005a005800480024,
-    0x5f005d004d002b005f005c004c002a005e005d004b0029005e005c004a0028,
-    0x77007500710023007700740070002200760075006d002100760074006c0020,
-    0x7b007900730027007b007800720026007a0079006d0025007a0078006c0024,
-    0x7f007d0071002b007f007c0070002a007e007d006f0029007e007c006e0028,
-    0x8300810073002f008300800072002e00820081006f002d00820080006e002c]
+    0x350033002f001f00350032002e001e00340033002d001d00340032002c001c,
+    0x39003700310023003900360030002200380037002d002100380036002c0020,
+    0x3d003b0031002b003d003a0030002a003c003b002f0029003c003a002e0028,
+    0x51004f004d00230051004e004c00220050004f004b00210050004e004a0020,
+    0x550053004d002700550052004c002600540053004b002500540052004a0024,
+    0x5f005d0059001f005f005c0058001e005e005d0057001d005e005c0056001c,
+    0x630061005b002700630060005a002600620061005700250062006000560024,
+    0x670065005b002b00670064005a002a00660065005900290066006400580028]
   hoff := 0
   hent := 0
   kh := 0
   kφ := 1
-  frees := []
-  pairs := []
-  bcells := [
-    ⟨[(0, -1), (1, 1), (2, 1), (3, -1), (4, -1), (5, 1), (6, 1), (7, -1), (8, -1),
+  frees := [
+    ⟨[(0, -1), (1, 1), (2, 1), (3, -1), (4, 1), (5, -1), (6, -1), (7, 1), (8, -1),
       (9, 1), (10, 1), (11, -1), (12, -1), (13, 1), (14, 1), (15, -1), (16, 1),
-      (17, -1), (18, -1), (19, 1), (20, 1), (21, -1), (22, -1), (23, 1), (24, 1),
-      (25, -1), (26, -1), (27, 1), (28, 1), (29, -1), (30, -1), (31, 1), (32, 1),
-      (33, -1), (34, -1), (35, 1), (36, -1), (37, 1), (38, 1), (39, -1), (40, -1),
-      (41, 1), (42, 1), (43, -1), (44, 1), (45, -1), (46, -1), (47, 1)],
-     0x800000000000,
+      (17, -1), (18, -1), (19, 1), (20, 1), (21, -1), (22, -1), (23, 1), (24, -1),
+      (25, 1), (26, 1), (27, -1), (28, 1), (29, -1), (30, -1), (31, 1)],
+     0x80000000,
      ofLimbs [
        0x0,
-       0x0,
        0x2000000000000000000000000000000000000000000000000000000000000]⟩]
+  pairs := []
+  bcells := []
 
 /-- The certificate. -/
 def cert : FCert := ⟨9, [lv0, lv1, lv2, lv3, lv4]⟩
@@ -4076,30 +3415,30 @@ theorem rows_ok_0 : cert.rowsOK 0 0 1 = true :=
 
 theorem level_ok_1 : cert.levelOK 1 = true := by decide +kernel
 
-theorem rows_ok_1_0 : cert.rowsOK 1 0 35 = true := by decide +kernel
+theorem rows_ok_1_0 : cert.rowsOK 1 0 34 = true := by decide +kernel
 
-theorem rows_ok_1 : cert.rowsOK 1 0 35 = true :=
+theorem rows_ok_1 : cert.rowsOK 1 0 34 = true :=
   rows_ok_1_0
 
 theorem level_ok_2 : cert.levelOK 2 = true := by decide +kernel
 
-theorem rows_ok_2_0 : cert.rowsOK 2 0 118 = true := by decide +kernel
+theorem rows_ok_2_0 : cert.rowsOK 2 0 108 = true := by decide +kernel
 
-theorem rows_ok_2 : cert.rowsOK 2 0 118 = true :=
+theorem rows_ok_2 : cert.rowsOK 2 0 108 = true :=
   rows_ok_2_0
 
 theorem level_ok_3 : cert.levelOK 3 = true := by decide +kernel
 
-theorem rows_ok_3_0 : cert.rowsOK 3 0 132 = true := by decide +kernel
+theorem rows_ok_3_0 : cert.rowsOK 3 0 104 = true := by decide +kernel
 
-theorem rows_ok_3 : cert.rowsOK 3 0 132 = true :=
+theorem rows_ok_3 : cert.rowsOK 3 0 104 = true :=
   rows_ok_3_0
 
 theorem level_ok_4 : cert.levelOK 4 = true := by decide +kernel
 
-theorem rows_ok_4_0 : cert.rowsOK 4 0 48 = true := by decide +kernel
+theorem rows_ok_4_0 : cert.rowsOK 4 0 32 = true := by decide +kernel
 
-theorem rows_ok_4 : cert.rowsOK 4 0 48 = true :=
+theorem rows_ok_4 : cert.rowsOK 4 0 32 = true :=
   rows_ok_4_0
 
 theorem levels_upto_1 : allBelow 1 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
@@ -4128,7 +3467,7 @@ theorem ok : cert.ok code = true :=
 
 theorem low_ok : lall Block.lowOK (cert.toCert code).blocks = true := by decide +kernel
 
-end FixedPi49
+end FixedPi48
 
 end TopologyByExample.FinitePoset.HomologyCert
 
@@ -4136,589 +3475,581 @@ namespace TopologyByExample.FinitePoset.Pi1Cert.Examples
 
 open TopologyByExample.GroupCert TopologyByExample.GroupCert.Examples
 
-/-- The space: component 49. -/
-def fixedPi49Code : Code :=
+/-- The space: component 48. -/
+def fixedPi48Code : Code :=
   ⟨[
-    1, 2, 4, 8, 16, 32, 64, 128, 256, 521, 1041, 2082, 4164, 8258, 16420, 32792, 65560, 131168,
-    262528, 524672, 1048960, 2097536, 4292632, 8422937, 16914534, 33585254, 67895680, 137363840,
-    269746560, 539230592, 1075315072, 2150105472, 6916145536, 10405806464, 21210556415],
-      by decide +kernel⟩
+    1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1033, 2066, 4129, 8258, 16420, 32808, 65616, 131084,
+    262336, 524432, 1049344, 2097920, 4195072, 8438829, 17107154, 33707053, 67905746, 137364224,
+    273679104, 542114560, 1080034048, 3631219456, 5106283519, 10342105856], by decide +kernel⟩
 
-/-- A BFS spanning tree of the comparability graph of `fixedPi49Code`. -/
-def fixedPi49Tree : TreeData :=
+/-- A BFS spanning tree of the comparability graph of `fixedPi48Code`. -/
+def fixedPi48Tree : TreeData :=
   ⟨0,
   [
-    0, 34, 34, 9, 10, 34, 34, 34, 34, 0, 0, 1, 2, 34, 34, 23, 34, 34, 34, 34, 34, 34, 3, 0, 1, 1,
-    7, 7, 34, 34, 34, 34, 7, 7, 0],
+    0, 32, 23, 10, 32, 12, 32, 32, 32, 32, 0, 1, 0, 32, 23, 23, 32, 25, 6, 32, 32, 8, 32, 0, 1, 0,
+    1, 8, 32, 32, 8, 8, 0, 8],
   [
-    0, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 1, 3, 3, 3, 3, 2, 2, 2, 2,
-    3, 3, 1]⟩
+    0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 3, 1, 2, 2, 2, 2, 2, 3, 2, 2, 3, 2, 1, 3, 1, 3, 3, 2, 2, 3, 3,
+    1, 3]⟩
 
-theorem fixedPi49Tree_check : fixedPi49Tree.check fixedPi49Code = true := by decide +kernel
+theorem fixedPi48Tree_check : fixedPi48Tree.check fixedPi48Code = true := by decide +kernel
 
-/-- The strictly comparable pairs of `fixedPi49Code`. -/
-def fixedPi49Pairs : List (ℕ × ℕ) :=
+/-- The strictly comparable pairs of `fixedPi48Code`. -/
+def fixedPi48Pairs : List (ℕ × ℕ) :=
   [
-    (0, 9), (3, 9), (0, 10), (4, 10), (1, 11), (5, 11), (2, 12), (6, 12), (1, 13), (6, 13),
-    (2, 14), (5, 14), (3, 15), (4, 15), (3, 16), (4, 16), (5, 17), (6, 17), (7, 18), (8, 18),
-    (7, 19), (8, 19), (7, 20), (8, 20), (7, 21), (8, 21), (3, 22), (4, 22), (15, 22), (16, 22),
-    (0, 23), (3, 23), (4, 23), (9, 23), (10, 23), (15, 23), (1, 24), (2, 24), (5, 24), (6, 24),
-    (11, 24), (12, 24), (17, 24), (1, 25), (2, 25), (5, 25), (6, 25), (11, 25), (12, 25), (13, 25),
-    (14, 25), (7, 26), (8, 26), (18, 26), (19, 26), (7, 27), (8, 27), (20, 27), (21, 27), (7, 28),
-    (8, 28), (18, 28), (20, 28), (7, 29), (8, 29), (18, 29), (21, 29), (7, 30), (8, 30), (19, 30),
-    (20, 30), (7, 31), (8, 31), (19, 31), (21, 31), (7, 32), (8, 32), (18, 32), (19, 32), (20, 32),
-    (21, 32), (26, 32), (27, 32), (28, 32), (31, 32), (7, 33), (8, 33), (18, 33), (19, 33),
-    (20, 33), (21, 33), (26, 33), (27, 33), (29, 33), (30, 33), (0, 34), (1, 34), (2, 34), (3, 34),
-    (4, 34), (5, 34), (6, 34), (7, 34), (8, 34), (9, 34), (10, 34), (13, 34), (14, 34), (16, 34),
-    (17, 34), (18, 34), (19, 34), (20, 34), (21, 34), (28, 34), (29, 34), (30, 34), (31, 34)]
+    (0, 10), (3, 10), (1, 11), (4, 11), (0, 12), (5, 12), (1, 13), (6, 13), (2, 14), (5, 14),
+    (3, 15), (5, 15), (4, 16), (6, 16), (2, 17), (3, 17), (6, 18), (7, 18), (4, 19), (7, 19),
+    (8, 20), (9, 20), (8, 21), (9, 21), (8, 22), (9, 22), (0, 23), (2, 23), (3, 23), (5, 23),
+    (10, 23), (14, 23), (15, 23), (1, 24), (4, 24), (6, 24), (7, 24), (11, 24), (16, 24), (18, 24),
+    (0, 25), (2, 25), (3, 25), (5, 25), (10, 25), (12, 25), (14, 25), (17, 25), (1, 26), (4, 26),
+    (6, 26), (7, 26), (11, 26), (13, 26), (18, 26), (19, 26), (8, 27), (9, 27), (20, 27), (21, 27),
+    (8, 28), (9, 28), (20, 28), (22, 28), (8, 29), (9, 29), (20, 29), (22, 29), (8, 30), (9, 30),
+    (21, 30), (22, 30), (8, 31), (9, 31), (20, 31), (21, 31), (22, 31), (27, 31), (28, 31),
+    (30, 31), (0, 32), (1, 32), (2, 32), (3, 32), (4, 32), (5, 32), (6, 32), (7, 32), (8, 32),
+    (9, 32), (12, 32), (13, 32), (15, 32), (16, 32), (17, 32), (19, 32), (20, 32), (22, 32),
+    (28, 32), (29, 32), (8, 33), (9, 33), (20, 33), (21, 33), (22, 33), (27, 33), (29, 33),
+    (30, 33)]
 
-theorem fixedPi49Pairs_eq : edgeList fixedPi49Code = fixedPi49Pairs := by decide +kernel
+theorem fixedPi48Pairs_eq : edgeList fixedPi48Code = fixedPi48Pairs := by decide +kernel
 
-/-- The generator indices of `fixedPi49Pairs`, packed. -/
-def fixedPi49Index : IdxTable :=
+/-- The generator indices of `fixedPi48Pairs`, packed. -/
+def fixedPi48Index : IdxTable :=
   ⟨7, ofChunks [
-      0, 128, 257698037760, 6685030696878080, 0, 524304, 2974264852480, 3298534883328,
-      9223372036854775808, 40961, 1486094336, 1627389952, 1073741824, 3746994889972714496, 31,
-      802816, 11529215046269796352, 290130332244508913, 0, 396, 96757044215808,
-      3263983829936766992, 3602879701896396800, 0, 153122387634421760, 1629201354457088,
-      1776810790486016, 0, 1451284979920142336, 15976350353306158603, 881917196399, 0,
-      14515845693509206016, 1298099976261337088, 434850961, 0, 4611686018427387904, 8, 212992, 0,
-      76561193665298432, 0, 105, 0, 852306229479866368, 0, 0, 0, 425029963612160, 0, 0, 0,
-      210453397504, 227633266688, 0, 0, 104857600, 112197632, 0, 3710966092953288704, 2, 0, 0,
-      127543348822016, 0, 27, 0, 1477743627730944, 245446179691692032, 0, 0, 4626604192193052672,
-      121698770749487, 0, 0, 7421703487488, 59964344714, 0, 0, 1261076555010932736, 29543664, 0, 0,
-      11612536174903558144, 14554, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46916, 0,
-      0, 2954361355555045376, 23, 0, 0, 14412978959027273728, 1, 0, 0, 16287065742245888, 0, 0, 0,
-      8021925167104, 0, 0, 0, 3926040576]⟩
+      0, 4194304, 5629722872512512, 343597383680, 1152921504606846976, 3072, 3298673295360,
+      1327104, 0, 6917529027648421890, 2305843009213777923, 5, 22517998136918016,
+      6053084189790568478, 365037860421632, 0, 4611699212566921312, 3448214493593602, 1409286144,
+      1441151880758558720, 362752, 90181248, 5440, 985162418487296, 3458764513824735440,
+      387309567953913858, 0, 0, 3675095625608726929, 1494648619008, 0, 4611686018427387904,
+      272186302479229105, 844665106, 0, 1814480058853621760, 7261353966338834432, 3254, 0,
+      6918584558803746816, 1, 0, 0, 14637334444113920, 0, 0, 0, 377487360, 23040, 0, 0,
+      1639310264363077632, 0, 0, 103587052037079040, 0, 0, 0, 16777216, 24117248, 0, 0, 9728, 93,
+      0, 16140901064495857664, 6614661952700421, 0, 0, 60801275029094400, 0, 0, 0, 236223201280,
+      97280, 0, 0, 6959189608701624320, 51, 0, 0, 3624152560828888, 0, 0, 13763000461244235776,
+      14060982753, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 173388585653764096, 210, 0,
+      0, 108422154420224, 0, 0, 0, 57323552768, 0, 0, 16140901064495857664, 219145]⟩
 
-theorem fixedPi49Index_check : fixedPi49Index.checkFrom fixedPi49Code.n 0 fixedPi49Pairs = true :=
+theorem fixedPi48Index_check : fixedPi48Index.checkFrom fixedPi48Code.n 0 fixedPi48Pairs = true :=
     by
   decide +kernel
 
-/-- The edge-path presentation of `fixedPi49Code`. -/
-def fixedPi49Edge : Pres :=
-  groupCert% "[118, [
-    [0, 66, 61], [0, 208, 191], [2, 66, 63], [2, 208, 197], [4, 68, 61], [4, 210, 191],
-    [6, 68, 65], [6, 210, 199], [8, 80, 73], [8, 94, 87], [10, 80, 77], [10, 94, 91], [12, 82, 75],
-    [12, 96, 89], [14, 82, 79], [14, 96, 93], [16, 98, 87], [16, 212, 193], [18, 98, 93],
-    [18, 212, 203], [20, 100, 89], [20, 214, 195], [22, 100, 91], [22, 214, 201], [24, 56, 53],
-    [24, 70, 63], [26, 56, 55], [26, 70, 65], [28, 58, 53], [28, 216, 197], [30, 58, 55],
-    [30, 216, 199], [32, 84, 77], [32, 218, 201], [34, 84, 79], [34, 218, 203], [36, 106, 103],
-    [36, 122, 119], [36, 130, 127], [36, 154, 151], [36, 174, 171], [36, 220, 205], [38, 106, 105],
-    [38, 122, 121], [38, 130, 129], [38, 154, 153], [38, 174, 173], [38, 220, 207], [40, 108, 103],
-    [40, 138, 135], [40, 146, 143], [40, 156, 151], [40, 176, 171], [40, 222, 205], [42, 108, 105],
-    [42, 138, 137], [42, 146, 145], [42, 156, 153], [42, 176, 173], [42, 222, 207], [44, 114, 111],
-    [44, 124, 119], [44, 140, 135], [44, 158, 151], [44, 178, 171], [44, 224, 205], [46, 114, 113],
-    [46, 124, 121], [46, 140, 137], [46, 158, 153], [46, 178, 173], [46, 224, 207], [48, 116, 111],
-    [48, 132, 127], [48, 148, 143], [48, 160, 151], [48, 180, 171], [48, 226, 205], [50, 116, 113],
-    [50, 132, 129], [50, 148, 145], [50, 160, 153], [50, 180, 173], [50, 226, 207],
-    [102, 162, 151], [102, 182, 171], [104, 162, 153], [104, 182, 173], [106, 162, 155],
-    [106, 182, 175], [108, 162, 157], [108, 182, 177], [110, 164, 151], [110, 184, 171],
-    [112, 164, 153], [112, 184, 173], [114, 164, 159], [114, 184, 179], [116, 164, 161],
-    [116, 184, 181], [118, 166, 151], [118, 228, 205], [120, 166, 153], [120, 228, 207],
-    [122, 166, 155], [122, 228, 221], [124, 166, 159], [124, 228, 225], [126, 186, 171],
-    [126, 230, 205], [128, 186, 173], [128, 230, 207], [130, 186, 175], [130, 230, 221],
-    [132, 186, 181], [132, 230, 227], [134, 188, 171], [134, 232, 205], [136, 188, 173],
-    [136, 232, 207], [138, 188, 177], [138, 232, 223], [140, 188, 179], [140, 232, 225],
-    [142, 168, 151], [142, 234, 205], [144, 168, 153], [144, 234, 207], [146, 168, 157],
-    [146, 234, 223], [148, 168, 161], [148, 234, 227], [192], [194], [2], [6], [200], [202], [204],
-    [206], [0], [4], [8], [12], [212], [214], [70], [216], [218], [220], [222], [224], [226], [52],
-    [60], [72], [86], [102], [110], [228], [230], [232], [234], [150], [170], [190]]]"
+/-- The edge-path presentation of `fixedPi48Code`. -/
+def fixedPi48Edge : Pres :=
+  groupCert% "[108, [
+    [0, 60, 53], [0, 88, 81], [2, 60, 57], [2, 88, 85], [4, 74, 67], [4, 104, 97], [6, 74, 69],
+    [6, 104, 99], [8, 90, 81], [8, 180, 161], [10, 90, 87], [10, 180, 171], [12, 106, 97],
+    [12, 182, 163], [14, 106, 101], [14, 182, 173], [16, 62, 55], [16, 92, 83], [18, 62, 59],
+    [18, 92, 87], [20, 64, 57], [20, 184, 167], [22, 64, 59], [22, 184, 171], [24, 76, 69],
+    [24, 186, 169], [26, 76, 71], [26, 186, 173], [28, 94, 83], [28, 188, 165], [30, 94, 85],
+    [30, 188, 167], [32, 78, 71], [32, 108, 101], [34, 78, 73], [34, 108, 103], [36, 110, 99],
+    [36, 190, 169], [38, 110, 103], [38, 190, 175], [40, 116, 113], [40, 124, 121], [40, 132, 129],
+    [40, 148, 145], [40, 192, 177], [40, 204, 201], [42, 116, 115], [42, 124, 123], [42, 132, 131],
+    [42, 148, 147], [42, 192, 179], [42, 204, 203], [44, 118, 113], [44, 140, 137], [44, 150, 145],
+    [44, 206, 201], [46, 118, 115], [46, 140, 139], [46, 150, 147], [46, 206, 203], [48, 126, 121],
+    [48, 134, 129], [48, 142, 137], [48, 152, 145], [48, 194, 177], [48, 208, 201], [50, 126, 123],
+    [50, 134, 131], [50, 142, 139], [50, 152, 147], [50, 194, 179], [50, 208, 203],
+    [112, 154, 145], [112, 210, 201], [114, 154, 147], [114, 210, 203], [116, 154, 149],
+    [116, 210, 205], [118, 154, 151], [118, 210, 207], [120, 156, 145], [120, 196, 177],
+    [122, 156, 147], [122, 196, 179], [124, 156, 149], [124, 196, 193], [126, 156, 153],
+    [126, 196, 195], [128, 198, 177], [128, 212, 201], [130, 198, 179], [130, 212, 203],
+    [132, 198, 193], [132, 212, 205], [134, 198, 195], [134, 212, 209], [136, 158, 145],
+    [136, 214, 201], [138, 158, 147], [138, 214, 203], [140, 158, 151], [140, 214, 207],
+    [142, 158, 153], [142, 214, 209], [162], [54], [2], [168], [10], [172], [174], [176], [178],
+    [0], [4], [8], [182], [62], [64], [186], [94], [32], [190], [192], [44], [194], [52], [66],
+    [80], [96], [112], [196], [198], [136], [144], [160], [200]]]"
 
-theorem fixedPi49Edge_eq : edgePres fixedPi49Code fixedPi49Tree = fixedPi49Edge := by
-  rw [edgePres_eq_edgePresT fixedPi49Pairs_eq fixedPi49Index_check fixedPi49Tree_check]
+theorem fixedPi48Edge_eq : edgePres fixedPi48Code fixedPi48Tree = fixedPi48Edge := by
+  rw [edgePres_eq_edgePresT fixedPi48Pairs_eq fixedPi48Index_check fixedPi48Tree_check]
   exact Pres.eq_of_gens_rels (by decide +kernel) (by decide +kernel)
 
 set_option linter.longDeclaration false in
-/-- A derivation over `fixedPi49Edge`. -/
-def fixedPi49Deriv : Derivation :=
+/-- A derivation over `fixedPi48Edge`. -/
+def fixedPi48Deriv : Derivation :=
   groupCert% "[[
     [
-      [0, 66, 61], [0, 208, 191], [2, 66, 63], [2, 208, 197], [4, 68, 61], [4, 210, 191],
-      [6, 68, 65], [6, 210, 199], [8, 80, 73], [8, 94, 87], [10, 80, 77], [10, 94, 91],
-      [12, 82, 75], [12, 96, 89], [14, 82, 79], [14, 96, 93]],
+      [0, 60, 53], [0, 88, 81], [2, 60, 57], [2, 88, 85], [4, 74, 67], [4, 104, 97], [6, 74, 69],
+      [6, 104, 99], [8, 90, 81], [8, 180, 161], [10, 90, 87], [10, 180, 171], [12, 106, 97],
+      [12, 182, 163], [14, 106, 101], [14, 182, 173]],
     [
-      [16, 98, 87], [16, 212, 193], [18, 98, 93], [18, 212, 203], [20, 100, 89], [20, 214, 195],
-      [22, 100, 91], [22, 214, 201], [24, 56, 53], [24, 70, 63], [26, 56, 55], [26, 70, 65],
-      [28, 58, 53], [28, 216, 197], [30, 58, 55], [30, 216, 199]],
+      [16, 62, 55], [16, 92, 83], [18, 62, 59], [18, 92, 87], [20, 64, 57], [20, 184, 167],
+      [22, 64, 59], [22, 184, 171], [24, 76, 69], [24, 186, 169], [26, 76, 71], [26, 186, 173],
+      [28, 94, 83], [28, 188, 165], [30, 94, 85], [30, 188, 167]],
     [
-      [32, 84, 77], [32, 218, 201], [34, 84, 79], [34, 218, 203], [36, 106, 103], [36, 122, 119],
-      [36, 130, 127], [36, 154, 151], [36, 174, 171], [36, 220, 205], [38, 106, 105],
-      [38, 122, 121], [38, 130, 129], [38, 154, 153], [38, 174, 173], [38, 220, 207]],
+      [32, 78, 71], [32, 108, 101], [34, 78, 73], [34, 108, 103], [36, 110, 99], [36, 190, 169],
+      [38, 110, 103], [38, 190, 175], [40, 116, 113], [40, 124, 121], [40, 132, 129],
+      [40, 148, 145], [40, 192, 177], [40, 204, 201], [42, 116, 115], [42, 124, 123]],
     [
-      [40, 108, 103], [40, 138, 135], [40, 146, 143], [40, 156, 151], [40, 176, 171],
-      [40, 222, 205], [42, 108, 105], [42, 138, 137], [42, 146, 145], [42, 156, 153],
-      [42, 176, 173], [42, 222, 207], [44, 114, 111], [44, 124, 119], [44, 140, 135],
-      [44, 158, 151]],
+      [42, 132, 131], [42, 148, 147], [42, 192, 179], [42, 204, 203], [44, 118, 113],
+      [44, 140, 137], [44, 150, 145], [44, 206, 201], [46, 118, 115], [46, 140, 139],
+      [46, 150, 147], [46, 206, 203], [48, 126, 121], [48, 134, 129], [48, 142, 137],
+      [48, 152, 145]],
     [
-      [44, 178, 171], [44, 224, 205], [46, 114, 113], [46, 124, 121], [46, 140, 137],
-      [46, 158, 153], [46, 178, 173], [46, 224, 207], [48, 116, 111], [48, 132, 127],
-      [48, 148, 143], [48, 160, 151], [48, 180, 171], [48, 226, 205], [50, 116, 113],
-      [50, 132, 129]],
+      [48, 194, 177], [48, 208, 201], [50, 126, 123], [50, 134, 131], [50, 142, 139],
+      [50, 152, 147], [50, 194, 179], [50, 208, 203], [112, 154, 145], [112, 210, 201],
+      [114, 154, 147], [114, 210, 203], [116, 154, 149], [116, 210, 205], [118, 154, 151],
+      [118, 210, 207]],
     [
-      [50, 148, 145], [50, 160, 153], [50, 180, 173], [50, 226, 207], [102, 162, 151],
-      [102, 182, 171], [104, 162, 153], [104, 182, 173], [106, 162, 155], [106, 182, 175],
-      [108, 162, 157], [108, 182, 177], [110, 164, 151], [110, 184, 171], [112, 164, 153],
-      [112, 184, 173]],
+      [120, 156, 145], [120, 196, 177], [122, 156, 147], [122, 196, 179], [124, 156, 149],
+      [124, 196, 193], [126, 156, 153], [126, 196, 195], [128, 198, 177], [128, 212, 201],
+      [130, 198, 179], [130, 212, 203], [132, 198, 193], [132, 212, 205], [134, 198, 195],
+      [134, 212, 209]],
     [
-      [114, 164, 159], [114, 184, 179], [116, 164, 161], [116, 184, 181], [118, 166, 151],
-      [118, 228, 205], [120, 166, 153], [120, 228, 207], [122, 166, 155], [122, 228, 221],
-      [124, 166, 159], [124, 228, 225], [126, 186, 171], [126, 230, 205], [128, 186, 173],
-      [128, 230, 207]],
+      [136, 158, 145], [136, 214, 201], [138, 158, 147], [138, 214, 203], [140, 158, 151],
+      [140, 214, 207], [142, 158, 153], [142, 214, 209], [162], [54], [2], [168], [10], [172],
+      [174], [176]],
     [
-      [130, 186, 175], [130, 230, 221], [132, 186, 181], [132, 230, 227], [134, 188, 171],
-      [134, 232, 205], [136, 188, 173], [136, 232, 207], [138, 188, 177], [138, 232, 223],
-      [140, 188, 179], [140, 232, 225], [142, 168, 151], [142, 234, 205], [144, 168, 153],
-      [144, 234, 207]],
+      [178], [0], [4], [8], [182], [62], [64], [186], [94], [32], [190], [192], [44], [194], [52],
+      [66]],
     [
-      [146, 168, 157], [146, 234, 223], [148, 168, 161], [148, 234, 227], [192], [194], [2], [6],
-      [200], [202], [204], [206], [0], [4], [8], [12]],
+      [80], [96], [112], [196], [198], [136], [144], [160], [200], [12, 182], [16, 62], [60, 57],
+      [88, 85], [24, 186], [36, 190], [90, 87]],
     [
-      [212], [214], [70], [216], [218], [220], [222], [224], [226], [52], [60], [72], [86], [102],
-      [110], [228]],
+      [180, 171], [14, 182], [26, 186], [38, 190], [40, 192], [48, 194], [120, 196], [128, 198],
+      [42, 192], [50, 194], [60, 53], [88, 81], [74, 67], [104, 97], [90, 81], [180, 161]],
     [
-      [230], [232], [234], [150], [170], [190], [16, 212], [20, 214], [66, 63], [208, 197],
-      [68, 65], [210, 199], [22, 214], [32, 218], [18, 212], [34, 218]],
+      [12], [14], [106, 97], [106, 101], [16], [18, 59], [92, 83], [20, 57], [22, 59], [24], [26],
+      [76, 69], [76, 71], [28, 83], [30, 85], [78, 71]],
     [
-      [36, 220], [40, 222], [44, 224], [48, 226], [118, 228], [126, 230], [134, 232], [142, 234],
-      [38, 220], [42, 222], [46, 224], [50, 226], [66, 61], [208, 191], [68, 61], [210, 191]],
+      [108, 101], [36], [38], [110, 99], [110, 103], [40], [42], [116, 113], [124, 121],
+      [132, 129], [148, 145], [204, 201], [116, 115], [124, 123], [132, 131], [148, 147]],
     [
-      [80, 73], [94, 87], [82, 75], [96, 89], [16], [18], [98, 87], [98, 93], [20], [22],
-      [100, 89], [100, 91], [24, 63], [26, 65], [28, 197], [32]],
+      [204, 203], [118, 113], [140, 137], [150, 145], [206, 201], [48], [50], [126, 121],
+      [134, 129], [142, 137], [152, 145], [208, 201], [60], [57], [56], [20]],
     [
-      [34], [84, 77], [84, 79], [36], [38], [106, 103], [122, 119], [130, 127], [154, 151],
-      [174, 171], [106, 105], [122, 121], [130, 129], [154, 153], [174, 173], [40]],
+      [184, 167], [74], [6, 69], [88], [90], [85], [84], [30], [87], [86], [18, 92], [188, 167],
+      [104], [106], [6, 99], [101]],
     [
-      [42], [108, 103], [138, 135], [146, 143], [156, 151], [176, 171], [138, 137], [146, 145],
-      [44], [46], [114, 111], [124, 119], [140, 135], [158, 151], [178, 171], [114, 113]],
+      [100], [108], [34, 103], [116], [118], [154, 145], [210, 201], [115], [114], [46, 118], [46],
+      [140, 139], [120], [124], [126], [156, 145]],
     [
-      [48], [50], [116, 111], [132, 127], [148, 143], [160, 151], [180, 171], [24, 56], [28, 58],
-      [66], [68], [63], [62], [24], [65], [64]],
+      [123], [122], [128], [132], [134], [212, 201], [131], [130], [140], [142], [158, 145],
+      [214, 201], [139], [138], [148], [150]],
     [
-      [26], [56], [26, 55], [55], [54], [30, 58], [80], [10, 77], [94], [98], [10, 91], [93], [92],
-      [14, 96], [106], [108]],
+      [152], [154], [156], [158], [147], [146], [180], [171], [170], [22, 184], [204], [206],
+      [208], [210], [212], [214]],
     [
-      [162, 151], [182, 171], [105], [104], [114], [116], [164, 151], [184, 171], [113], [112],
-      [118], [122], [124], [166, 151], [121], [120]],
+      [203], [202], [68, 7], [76, 7], [98, 7], [110, 7], [18, 82], [58, 19], [22, 19], [82, 18],
+      [28, 18], [22, 166], [18, 166], [166, 18], [188, 18], [6, 71]],
     [
-      [126], [130], [132], [186, 171], [129], [128], [134], [138], [140], [188, 171], [137], [136],
-      [142], [146], [148], [168, 151]],
-    [
-      [145], [144], [154], [156], [158], [160], [162], [164], [166], [168], [153], [152], [174],
-      [176], [178], [180]],
-    [
-      [182], [184], [186], [188], [173], [172], [208], [210], [197], [196], [28], [199], [198],
-      [58], [30], [76, 11]],
-    [
-      [84, 11], [90, 11], [100, 11], [14, 74, 79], [14, 88], [88, 14], [100, 14], [15, 11],
-      [14, 10], [11, 74, 79], [10, 79], [78, 11], [11, 74, 11], [74, 11, 11], [100, 11], [88, 11]],
-    [
-      [96, 11], [82, 11, 11]]],
+      [70, 7], [78, 7], [19, 188, 165], [19, 19, 165], [34, 6, 73], [102, 35], [110, 35], [6, 35],
+      [34, 7], [6, 6, 73], [164, 18, 18], [72, 7, 7], [102, 7], [184, 18], [92, 18]]],
   [
-    [[[16, 212, 193], 132, false], [[], 17, false]],
-    [[[20, 214, 195], 133, false], [[], 21, false]], [[[], 134, true], [[], 2, false]],
-    [[[], 134, true], [[], 3, false]], [[[], 135, true], [[], 6, false]],
-    [[[], 135, true], [[], 7, false]], [[[22, 214, 201], 136, false], [[], 23, false]],
-    [[[32, 218, 201], 136, false], [[], 33, false]],
-    [[[18, 212, 203], 137, false], [[], 19, false]],
-    [[[34, 218, 203], 137, false], [[], 35, false]],
-    [[[36, 220, 205], 138, false], [[], 41, false]],
-    [[[40, 222, 205], 138, false], [[], 53, false]],
-    [[[44, 224, 205], 138, false], [[], 65, false]],
-    [[[48, 226, 205], 138, false], [[], 77, false]],
-    [[[118, 228, 205], 138, false], [[], 101, false]],
-    [[[126, 230, 205], 138, false], [[], 109, false]],
-    [[[134, 232, 205], 138, false], [[], 117, false]],
-    [[[142, 234, 205], 138, false], [[], 125, false]],
-    [[[38, 220, 207], 139, false], [[], 47, false]],
-    [[[42, 222, 207], 139, false], [[], 59, false]],
-    [[[46, 224, 207], 139, false], [[], 71, false]],
-    [[[50, 226, 207], 139, false], [[], 83, false]], [[[], 140, true], [[], 0, false]],
-    [[[], 140, true], [[], 1, false]], [[[], 141, true], [[], 4, false]],
-    [[[], 141, true], [[], 5, false]], [[[], 142, true], [[], 8, false]],
-    [[[], 142, true], [[], 9, false]], [[[], 143, true], [[], 12, false]],
-    [[[], 143, true], [[], 13, false]], [[[16], 144, true], [[], 166, false]],
-    [[[18], 144, true], [[], 174, false]], [[[], 196, true], [[], 16, false]],
-    [[[], 197, true], [[], 18, false]], [[[20], 145, true], [[], 167, false]],
-    [[[22], 145, true], [[], 172, false]], [[[], 200, true], [[], 20, false]],
-    [[[], 201, true], [[], 22, false]], [[[24], 146, true], [[], 25, false]],
-    [[[26], 146, true], [[], 27, false]], [[[28], 147, true], [[], 29, false]],
-    [[[32], 148, true], [[], 173, false]], [[[34], 148, true], [[], 175, false]],
-    [[[], 207, true], [[], 32, false]], [[[], 208, true], [[], 34, false]],
-    [[[36], 149, true], [[], 176, false]], [[[38], 149, true], [[], 184, false]],
-    [[[], 211, true], [[], 36, false]], [[[], 211, true], [[], 37, false]],
-    [[[], 211, true], [[], 38, false]], [[[], 211, true], [[], 39, false]],
-    [[[], 211, true], [[], 40, false]], [[[], 212, true], [[], 42, false]],
-    [[[], 212, true], [[], 43, false]], [[[], 212, true], [[], 44, false]],
-    [[[], 212, true], [[], 45, false]], [[[], 212, true], [[], 46, false]],
-    [[[40], 150, true], [[], 177, false]], [[[42], 150, true], [[], 185, false]],
-    [[[], 223, true], [[], 48, false]], [[[], 223, true], [[], 49, false]],
-    [[[], 223, true], [[], 50, false]], [[[], 223, true], [[], 51, false]],
-    [[[], 223, true], [[], 52, false]], [[[], 224, true], [[], 55, false]],
-    [[[], 224, true], [[], 56, false]], [[[44], 151, true], [[], 178, false]],
-    [[[46], 151, true], [[], 186, false]], [[[], 232, true], [[], 60, false]],
-    [[[], 232, true], [[], 61, false]], [[[], 232, true], [[], 62, false]],
-    [[[], 232, true], [[], 63, false]], [[[], 232, true], [[], 64, false]],
-    [[[], 233, true], [[], 66, false]], [[[48], 152, true], [[], 179, false]],
-    [[[50], 152, true], [[], 187, false]], [[[], 240, true], [[], 72, false]],
-    [[[], 240, true], [[], 73, false]], [[[], 240, true], [[], 74, false]],
-    [[[], 240, true], [[], 75, false]], [[[], 240, true], [[], 76, false]],
-    [[[24, 56, 53], 153, false], [[], 24, false]], [[[28, 58, 53], 153, false], [[], 28, false]],
-    [[[66, 61], 154, false], [[], 188, false]], [[[68, 61], 154, false], [[], 190, false]],
-    [[[], 249, true], [[], 168, false]], [[[], 251, true]],
-    [[[24, 63], 252, false], [[], 204, false]], [[[], 250, true], [[], 170, false]],
-    [[[], 254, true]], [[[26, 65], 255, false], [[], 205, false]],
-    [[[], 253, true], [[], 247, false]], [[[26], 257, true], [[], 26, false]],
-    [[[], 256, true], [[], 258, false]], [[[], 259, true]],
-    [[[30, 58, 55], 260, false], [[], 30, false]], [[[80, 73], 155, false], [[], 192, false]],
-    [[[10], 262, true], [[], 10, false]], [[[94, 87], 156, false], [[], 193, false]],
-    [[[98, 87], 156, false], [[], 198, false]], [[[10], 264, true], [[], 11, false]],
-    [[[], 265, true], [[], 199, false]], [[[], 267, true]],
-    [[[14, 96, 93], 268, false], [[], 15, false]], [[[106, 103], 157, false], [[], 213, false]],
-    [[[108, 103], 157, false], [[], 225, false]], [[[], 157, true], [[], 84, false]],
-    [[[], 157, true], [[], 85, false]], [[[], 270, true], [[], 218, false]], [[[], 274, true]],
-    [[[114, 111], 158, false], [[], 234, false]], [[[116, 111], 158, false], [[], 242, false]],
-    [[[], 158, true], [[], 92, false]], [[[], 158, true], [[], 93, false]],
-    [[[], 276, true], [[], 239, false]], [[[], 280, true]], [[[118], 159, true], [[], 180, false]],
-    [[[122, 119], 282, false], [[], 214, false]], [[[124, 119], 282, false], [[], 235, false]],
-    [[[], 282, true], [[], 100, false]], [[[], 283, true], [[], 219, false]], [[[], 286, true]],
-    [[[126], 160, true], [[], 181, false]], [[[130, 127], 288, false], [[], 215, false]],
-    [[[132, 127], 288, false], [[], 243, false]], [[[], 288, true], [[], 108, false]],
-    [[[], 289, true], [[], 220, false]], [[[], 292, true]], [[[134], 161, true], [[], 182, false]],
-    [[[138, 135], 294, false], [[], 226, false]], [[[140, 135], 294, false], [[], 236, false]],
-    [[[], 294, true], [[], 116, false]], [[[], 295, true], [[], 230, false]], [[[], 298, true]],
-    [[[142], 162, true], [[], 183, false]], [[[146, 143], 300, false], [[], 227, false]],
-    [[[148, 143], 300, false], [[], 244, false]], [[[], 300, true], [[], 124, false]],
-    [[[], 301, true], [[], 231, false]], [[[], 304, true]],
-    [[[154, 151], 163, false], [[], 216, false]], [[[156, 151], 163, false], [[], 228, false]],
-    [[[158, 151], 163, false], [[], 237, false]], [[[160, 151], 163, false], [[], 245, false]],
-    [[[162, 151], 163, false], [[], 272, false]], [[[164, 151], 163, false], [[], 278, false]],
-    [[[166, 151], 163, false], [[], 285, false]], [[[168, 151], 163, false], [[], 303, false]],
-    [[[], 306, true], [[], 221, false]], [[[], 314, true]],
-    [[[174, 171], 164, false], [[], 217, false]], [[[176, 171], 164, false], [[], 229, false]],
-    [[[178, 171], 164, false], [[], 238, false]], [[[180, 171], 164, false], [[], 246, false]],
-    [[[182, 171], 164, false], [[], 273, false]], [[[184, 171], 164, false], [[], 279, false]],
-    [[[186, 171], 164, false], [[], 291, false]], [[[188, 171], 164, false], [[], 297, false]],
-    [[[], 316, true], [[], 222, false]], [[[], 324, true]],
-    [[[208, 191], 165, false], [[], 189, false]], [[[210, 191], 165, false], [[], 191, false]],
-    [[[], 326, true], [[], 169, false]], [[[], 328, true]],
-    [[[28, 197], 329, false], [[], 206, false]], [[[], 327, true], [[], 171, false]],
-    [[[], 331, true]], [[[], 330, true], [[], 248, false]], [[[30], 333, true], [[], 261, false]],
-    [[[], 263, true]], [[[84, 77], 335, false], [[], 209, false]], [[[], 266, true]],
-    [[[100, 91], 337, false], [[], 203, false]], [[[14], 194, true], [[], 14, false]],
-    [[[14], 195, true], [[], 269, false]], [[[15], 340, false]],
-    [[[100, 89], 341, false], [[], 202, false]], [[[], 342, true], [[], 338, false]],
-    [[[11], 343, true]], [[[], 344, true], [[], 339, false]], [[[], 336, true], [[], 210, false]],
-    [[[], 346, true]], [[[11, 74, 79], 347, false], [[], 345, false]], [[[10], 348, false]],
-    [[[], 342, false], [[15], 344, true]], [[[], 341, false], [[15], 344, true]],
-    [[[], 195, false], [[], 351, false]], [[[], 194, false], [[], 349, false]]]]"
+    [[[12, 182, 163], 104, false], [[], 13, false]], [[[16, 62, 55], 105, false], [[], 16, false]],
+    [[[], 106, true], [[], 2, false]], [[[], 106, true], [[], 3, false]],
+    [[[24, 186, 169], 107, false], [[], 25, false]],
+    [[[36, 190, 169], 107, false], [[], 37, false]], [[[], 108, true], [[], 10, false]],
+    [[[], 108, true], [[], 11, false]], [[[14, 182, 173], 109, false], [[], 15, false]],
+    [[[26, 186, 173], 109, false], [[], 27, false]],
+    [[[38, 190, 175], 110, false], [[], 39, false]],
+    [[[40, 192, 177], 111, false], [[], 44, false]],
+    [[[48, 194, 177], 111, false], [[], 64, false]],
+    [[[120, 196, 177], 111, false], [[], 81, false]],
+    [[[128, 198, 177], 111, false], [[], 88, false]],
+    [[[42, 192, 179], 112, false], [[], 50, false]],
+    [[[50, 194, 179], 112, false], [[], 70, false]], [[[], 113, true], [[], 0, false]],
+    [[[], 113, true], [[], 1, false]], [[[], 114, true], [[], 4, false]],
+    [[[], 114, true], [[], 5, false]], [[[], 115, true], [[], 8, false]],
+    [[[], 115, true], [[], 9, false]], [[[12], 116, true], [[], 137, false]],
+    [[[14], 116, true], [[], 145, false]], [[[], 160, true], [[], 12, false]],
+    [[[], 161, true], [[], 14, false]], [[[16], 117, true], [[], 138, false]],
+    [[[18], 117, true], [[], 18, false]], [[[], 164, true], [[], 17, false]],
+    [[[20], 118, true], [[], 20, false]], [[[22], 118, true], [[], 22, false]],
+    [[[24], 119, true], [[], 141, false]], [[[26], 119, true], [[], 146, false]],
+    [[[], 169, true], [[], 24, false]], [[[], 170, true], [[], 26, false]],
+    [[[28], 120, true], [[], 28, false]], [[[30], 120, true], [[], 30, false]],
+    [[[], 121, true], [[], 32, false]], [[[], 121, true], [[], 33, false]],
+    [[[36], 122, true], [[], 142, false]], [[[38], 122, true], [[], 147, false]],
+    [[[], 177, true], [[], 36, false]], [[[], 178, true], [[], 38, false]],
+    [[[40], 123, true], [[], 148, false]], [[[42], 123, true], [[], 152, false]],
+    [[[], 181, true], [[], 40, false]], [[[], 181, true], [[], 41, false]],
+    [[[], 181, true], [[], 42, false]], [[[], 181, true], [[], 43, false]],
+    [[[], 181, true], [[], 45, false]], [[[], 182, true], [[], 46, false]],
+    [[[], 182, true], [[], 47, false]], [[[], 182, true], [[], 48, false]],
+    [[[], 182, true], [[], 49, false]], [[[], 182, true], [[], 51, false]],
+    [[[], 124, true], [[], 52, false]], [[[], 124, true], [[], 53, false]],
+    [[[], 124, true], [[], 54, false]], [[[], 124, true], [[], 55, false]],
+    [[[48], 125, true], [[], 149, false]], [[[50], 125, true], [[], 153, false]],
+    [[[], 197, true], [[], 60, false]], [[[], 197, true], [[], 61, false]],
+    [[[], 197, true], [[], 62, false]], [[[], 197, true], [[], 63, false]],
+    [[[], 197, true], [[], 65, false]], [[[60, 53], 126, false], [[], 154, false]],
+    [[[], 204, true], [[], 139, false]], [[[], 205, true]],
+    [[[20, 57], 206, false], [[], 167, false]], [[[], 207, true], [[], 21, false]],
+    [[[74, 67], 127, false], [[], 156, false]], [[[6], 209, true], [[], 6, false]],
+    [[[88, 81], 128, false], [[], 155, false]], [[[90, 81], 128, false], [[], 158, false]],
+    [[[], 211, true], [[], 140, false]], [[[], 213, true]],
+    [[[30, 85], 214, false], [[], 174, false]], [[[], 212, true], [[], 143, false]],
+    [[[], 216, true]], [[[18, 92, 87], 217, false], [[], 19, false]],
+    [[[], 215, true], [[], 31, false]], [[[104, 97], 129, false], [[], 157, false]],
+    [[[106, 97], 129, false], [[], 162, false]], [[[6], 220, true], [[], 7, false]],
+    [[[], 221, true], [[], 163, false]], [[[], 223, true]],
+    [[[108, 101], 224, false], [[], 176, false]], [[[34], 225, true], [[], 35, false]],
+    [[[116, 113], 130, false], [[], 183, false]], [[[118, 113], 130, false], [[], 193, false]],
+    [[[], 130, true], [[], 72, false]], [[[], 130, true], [[], 73, false]],
+    [[[], 227, true], [[], 188, false]], [[[], 231, true]],
+    [[[46, 118, 115], 232, false], [[], 56, false]], [[[46], 228, true], [[], 233, false]],
+    [[[], 234, true], [[], 57, false]], [[[120], 131, true], [[], 150, false]],
+    [[[124, 121], 236, false], [[], 184, false]], [[[126, 121], 236, false], [[], 199, false]],
+    [[[], 236, true], [[], 80, false]], [[[], 237, true], [[], 189, false]], [[[], 240, true]],
+    [[[128], 132, true], [[], 151, false]], [[[132, 129], 242, false], [[], 185, false]],
+    [[[134, 129], 242, false], [[], 200, false]], [[[], 242, true], [[], 89, false]],
+    [[[], 243, true], [[], 190, false]], [[[], 246, true]],
+    [[[140, 137], 133, false], [[], 194, false]], [[[142, 137], 133, false], [[], 201, false]],
+    [[[], 133, true], [[], 96, false]], [[[], 133, true], [[], 97, false]],
+    [[[], 248, true], [[], 235, false]], [[[], 252, true]],
+    [[[148, 145], 134, false], [[], 186, false]], [[[150, 145], 134, false], [[], 195, false]],
+    [[[152, 145], 134, false], [[], 202, false]], [[[154, 145], 134, false], [[], 229, false]],
+    [[[156, 145], 134, false], [[], 239, false]], [[[158, 145], 134, false], [[], 250, false]],
+    [[[], 254, true], [[], 191, false]], [[[], 260, true]],
+    [[[180, 161], 135, false], [[], 159, false]], [[[], 262, true], [[], 144, false]],
+    [[[], 263, true]], [[[22, 184, 171], 264, false], [[], 23, false]],
+    [[[204, 201], 136, false], [[], 187, false]], [[[206, 201], 136, false], [[], 196, false]],
+    [[[208, 201], 136, false], [[], 203, false]], [[[210, 201], 136, false], [[], 230, false]],
+    [[[212, 201], 136, false], [[], 245, false]], [[[214, 201], 136, false], [[], 251, false]],
+    [[[], 266, true], [[], 192, false]], [[[], 272, true]], [[[], 210, true]],
+    [[[76, 69], 274, false], [[], 171, false]], [[[], 222, true]],
+    [[[110, 99], 276, false], [[], 179, false]], [[[18], 166, true], [[], 218, false]],
+    [[[], 165, true]], [[[22, 59], 279, false], [[], 168, false]], [[[19], 278, false]],
+    [[[28, 83], 281, false], [[], 173, false]], [[[22], 208, true], [[], 265, false]],
+    [[[], 280, true], [[], 283, false]], [[[19], 284, false]],
+    [[[188, 167], 285, false], [[], 219, false]], [[[], 275, true], [[], 172, false]],
+    [[[], 287, true]], [[[78, 71], 288, false], [[], 175, false]],
+    [[[], 282, true], [[], 29, false]], [[[19], 286, true], [[], 290, false]],
+    [[[34], 289, true], [[], 34, false]], [[[], 226, true]],
+    [[[110, 103], 293, false], [[], 180, false]], [[[], 277, true], [[], 294, false]],
+    [[[], 295, true]], [[[], 296, true], [[], 292, false]], [[[], 291, true]], [[[], 297, true]],
+    [[[], 293, false], [[], 296, false]], [[[], 208, false], [[], 285, false]],
+    [[[], 166, false], [[], 281, false]]]]"
 
-theorem fixedPi49Deriv_check : fixedPi49Deriv.check fixedPi49Edge = true := by decide +kernel
+theorem fixedPi48Deriv_check : fixedPi48Deriv.check fixedPi48Edge = true := by decide +kernel
 
-theorem fixedPi49TargetDeriv_check : (Derivation.ofRels free1).check free1 = true := by
+theorem fixedPi48TargetDeriv_check : (Derivation.ofRels free2).check free2 = true := by
   decide +kernel
 
-/-- A Tietze isomorphism from `fixedPi49Edge` to `free1`. -/
-def fixedPi49Tietze : Tietze :=
+/-- A Tietze isomorphism from `fixedPi48Edge` to `free2`. -/
+def fixedPi48Tietze : Tietze :=
   groupCert% "[[
-    [], [], [], [], [], [0], [], [1], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [0, 0], [0], [0], [], [0, 0], [0], [],
-    [0], [0], [], [], [0], [], [0], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], []],
+    [], [], [], [0], [], [], [], [], [], [2], [], [2], [], [], [3], [], [], [0], [], [], [], [],
+    [], [], [], [], [], [], [], [2], [], [], [], [], [0], [0], [0, 0], [], [0], [0], [], [3], [],
+    [], [], [], [3], [], [], [0], [], [0], [], [], [], [0], [], [], [], [], [], [], [], [], [], [],
+    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [3, 3], [3], [], [], [], [],
+    [], [], [], [], [3], [], [3], [], [], [], [], [], [], [], [], [], [], [], [], []],
   [
-    [10]],
+    [6], [18]],
   [
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
+    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
   [],
   [
-    [[[], 140, true]], [[[], 134, true]], [[[], 141, true]], [[[], 135, true]], [[[], 142, true]],
-    [], [[[], 143, true]], [[[], 344, true]], [[[], 196, true]], [[[], 197, true]],
-    [[[], 200, true]], [[[], 201, true]], [[[], 253, true]], [[[], 256, true]], [[[], 330, true]],
-    [[[], 334, true]], [[[], 207, true]], [[[], 208, true]], [[[], 211, true]], [[[], 212, true]],
-    [[[], 223, true]], [[[], 224, true]], [[[], 232, true]], [[[], 233, true]], [[[], 240, true]],
-    [[[], 241, true]], [[[], 153, true]], [[[], 260, true]], [[[], 257, true]], [[[], 333, true]],
-    [[[], 154, true]], [[[], 252, true]], [[[], 255, true]], [[[], 249, true]], [[[], 250, true]],
-    [[[], 146, true]], [[[], 155, true]], [[[], 349, true]], [[[], 335, true]], [[[], 347, true]],
-    [[[], 262, true]], [[[], 353, true]], [[[], 336, true]], [[[], 156, true]], [[[], 351, true]],
-    [[[], 337, true]], [[[], 268, true]], [[[], 264, true]], [[[], 352, true]], [[[], 265, true]],
-    [[[], 350, true]], [[[], 157, true]], [[[], 275, true]], [[[], 270, true]], [[[], 271, true]],
-    [[[], 158, true]], [[[], 281, true]], [[[], 276, true]], [[[], 277, true]], [[[], 282, true]],
-    [[[], 287, true]], [[[], 283, true]], [[[], 284, true]], [[[], 288, true]], [[[], 293, true]],
-    [[[], 289, true]], [[[], 290, true]], [[[], 294, true]], [[[], 299, true]], [[[], 295, true]],
-    [[[], 296, true]], [[[], 300, true]], [[[], 305, true]], [[[], 301, true]], [[[], 302, true]],
-    [[[], 163, true]], [[[], 315, true]], [[[], 306, true]], [[[], 307, true]], [[[], 308, true]],
-    [[[], 309, true]], [[[], 310, true]], [[[], 311, true]], [[[], 312, true]], [[[], 313, true]],
-    [[[], 164, true]], [[[], 325, true]], [[[], 316, true]], [[[], 317, true]], [[[], 318, true]],
-    [[[], 319, true]], [[[], 320, true]], [[[], 321, true]], [[[], 322, true]], [[[], 323, true]],
-    [[[], 165, true]], [[[], 132, true]], [[[], 133, true]], [[[], 329, true]], [[[], 332, true]],
-    [[[], 136, true]], [[[], 137, true]], [[[], 138, true]], [[[], 139, true]], [[[], 326, true]],
-    [[[], 327, true]], [[[], 144, true]], [[[], 145, true]], [[[], 147, true]], [[[], 148, true]],
-    [[[], 149, true]], [[[], 150, true]], [[[], 151, true]], [[[], 152, true]], [[[], 159, true]],
-    [[[], 160, true]], [[[], 161, true]], [[[], 162, true]]],
+    [[[], 113, true]], [[[], 106, true]], [[[], 114, true]], [], [[[], 115, true]],
+    [[[], 108, true]], [[[], 160, true]], [[[], 161, true]], [[[], 164, true]], [],
+    [[[], 207, true]], [[[], 280, true]], [[[], 169, true]], [[[], 170, true]], [[[], 282, true]],
+    [[[], 215, true]], [[[], 121, true]], [[[], 296, true]], [[[], 177, true]], [[[], 178, true]],
+    [[[], 181, true]], [[[], 182, true]], [[[], 124, true]], [[[], 234, true]], [[[], 197, true]],
+    [[[], 198, true]], [[[], 126, true]], [[[], 105, true]], [[[], 206, true]], [[[], 279, true]],
+    [[[], 204, true]], [[[], 117, true]], [[[], 118, true]], [[[], 127, true]], [[[], 274, true]],
+    [[[], 288, true]], [[[], 299, true]], [[[], 209, true]], [[[], 275, true]], [[[], 289, true]],
+    [[[], 128, true]], [[[], 281, true]], [[[], 214, true]], [[[], 217, true]], [[[], 211, true]],
+    [[[], 212, true]], [[[], 302, true]], [[[], 120, true]], [[[], 129, true]], [[[], 276, true]],
+    [[[], 224, true]], [[[], 300, true]], [[[], 220, true]], [[[], 221, true]], [[[], 225, true]],
+    [[[], 277, true]], [[[], 130, true]], [[[], 232, true]], [[[], 227, true]], [[[], 228, true]],
+    [[[], 236, true]], [[[], 241, true]], [[[], 237, true]], [[[], 238, true]], [[[], 242, true]],
+    [[[], 247, true]], [[[], 243, true]], [[[], 244, true]], [[[], 133, true]], [[[], 253, true]],
+    [[[], 248, true]], [[[], 249, true]], [[[], 134, true]], [[[], 261, true]], [[[], 254, true]],
+    [[[], 255, true]], [[[], 256, true]], [[[], 257, true]], [[[], 258, true]], [[[], 259, true]],
+    [[[], 135, true]], [[[], 104, true]], [[[], 298, true]], [[[], 285, true]], [[[], 107, true]],
+    [[[], 264, true]], [[[], 109, true]], [[[], 110, true]], [[[], 111, true]], [[[], 112, true]],
+    [[[], 262, true]], [[[], 116, true]], [[[], 301, true]], [[[], 119, true]], [[[], 286, true]],
+    [[[], 122, true]], [[[], 123, true]], [[[], 125, true]], [[[], 131, true]], [[[], 132, true]],
+    [[[], 136, true]], [[[], 273, true]], [[[], 266, true]], [[[], 267, true]], [[[], 268, true]],
+    [[[], 269, true]], [[[], 270, true]], [[[], 271, true]]],
   [
-    []]]"
+    [], []]]"
 
-theorem fixedPi49Tietze_check :
-    fixedPi49Tietze.check fixedPi49Edge free1 fixedPi49Deriv (Derivation.ofRels free1) = true := by
+theorem fixedPi48Tietze_check :
+    fixedPi48Tietze.check fixedPi48Edge free2 fixedPi48Deriv (Derivation.ofRels free2) = true := by
   decide +kernel
 
-/-- The space of `fixedPi49Code` is path-connected. -/
-theorem fixedPi49_pathConnectedSpace : PathConnectedSpace fixedPi49Code.Space :=
-  pathConnectedSpace fixedPi49Tree fixedPi49Tree_check
+/-- The space of `fixedPi48Code` is path-connected. -/
+theorem fixedPi48_pathConnectedSpace : PathConnectedSpace fixedPi48Code.Space :=
+  pathConnectedSpace fixedPi48Tree fixedPi48Tree_check
 
-/-- The fundamental group of `fixedPi49Code` is presented by `free1`. -/
-noncomputable def fixedPi49Pi1 :
-    FundamentalGroup fixedPi49Code.Space (fixedPi49Tree.rootPoint fixedPi49Tree_check) ≃*
-      free1.Group :=
-  (fundamentalGroupMulEquiv fixedPi49Tree fixedPi49Tree_check).trans <|
-    (Pres.congrMulEquiv fixedPi49Edge_eq).trans <|
-      Tietze.mulEquiv fixedPi49Deriv_check fixedPi49TargetDeriv_check fixedPi49Tietze_check
+/-- The fundamental group of `fixedPi48Code` is presented by `free2`. -/
+noncomputable def fixedPi48Pi1 :
+    FundamentalGroup fixedPi48Code.Space (fixedPi48Tree.rootPoint fixedPi48Tree_check) ≃*
+      free2.Group :=
+  (fundamentalGroupMulEquiv fixedPi48Tree fixedPi48Tree_check).trans <|
+    (Pres.congrMulEquiv fixedPi48Edge_eq).trans <|
+      Tietze.mulEquiv fixedPi48Deriv_check fixedPi48TargetDeriv_check fixedPi48Tietze_check
 
-/-- The four fundamental-group coordinates of `fixedPi49Code`. -/
-theorem fixedPi49_pi1Values : (⟨false, true, false, true⟩ : Pi1Values).Agrees fixedPi49Code.Space :=
-  haveI := fixedPi49_pathConnectedSpace
-  Pi1Values.agrees_of_mulEquiv fixedPi49Pi1 _
-    (iff_of_false (not_subsingleton_of_infinite free1_infinite) Bool.false_ne_true)
-    (iff_of_true (mul_comm_of_abelianCheck fixedPi49TargetDeriv_check (cl := []) (by
-      decide +kernel)) rfl)
-    (iff_of_false (not_finite_of_infinite free1_infinite) Bool.false_ne_true)
-    (iff_of_true (free1_torsionFree) rfl)
+/-- The four fundamental-group coordinates of `fixedPi48Code`. -/
+theorem fixedPi48_pi1Values : (⟨false, false, false,
+    true⟩ : Pi1Values).Agrees fixedPi48Code.Space :=
+  haveI := fixedPi48_pathConnectedSpace
+  Pi1Values.agrees_of_mulEquiv fixedPi48Pi1 _
+    (iff_of_false (not_subsingleton_of_infinite free2_infinite) Bool.false_ne_true)
+    (iff_of_false (not_comm_of_ne free2_not_commute) Bool.false_ne_true)
+    (iff_of_false (not_finite_of_infinite free2_infinite) Bool.false_ne_true)
+    (iff_of_true (free2_torsionFree) rfl)
 
-/-- The nine homotopy coordinates of component 49. -/
-def fixedPi49Data : ComponentHomotopyData fixedPi49Code :=
-  .ofFast ⟨false, true, false, true⟩ false fixedPi49_pi1Values
-    (HomologyCert.aspherical_iff_false_of_free_of_higher fixedPi49_pathConnectedSpace
-      fixedPi49Pi1 rfl (HomologyCert.FCert.sound HomologyCert.FixedPi49.ok)
-      (n := 0) (by decide +kernel))
-    HomologyCert.FixedPi49.ok HomologyCert.FixedPi49.low_ok
+/-- The nine homotopy coordinates of component 48. -/
+def fixedPi48Data : ComponentHomotopyData fixedPi48Code :=
+  .ofFast ⟨false, false, false, true⟩ false fixedPi48_pi1Values
+    (HomologyCert.aspherical_iff_false_of_free_of_higher fixedPi48_pathConnectedSpace
+      fixedPi48Pi1 rfl (HomologyCert.FCert.sound HomologyCert.FixedPi48.ok)
+      (n := 1) (by decide +kernel))
+    HomologyCert.FixedPi48.ok HomologyCert.FixedPi48.low_ok
 
 end TopologyByExample.FinitePoset.Pi1Cert.Examples
 
-namespace TopologyByExample.FinitePoset.ReducedFixed1
+namespace TopologyByExample.FinitePoset.ReducedFixed0
 
 open MapSearch Pi1Cert.Examples
 
 /-- The core for the fixed-point argument. -/
-abbrev core49 := fixedPi49Code
+abbrev core48 := fixedPi48Code
 
-/-- The search problem `core49Problem`. -/
-def core49Problem : Problem where
-  n := 35
-  downs := ofLimbs [1532495540888189603557202168845508050984653578074849281,
-      102100982916134744147395058066350557390177340670703292186624,
-      95816047344808812739462831370061250754425386006740992,
-      6424257225265405716401718556701266147427925185748797493251,
-      402322995479072060958691264466426183938303226054344694612768,
-      1605844022049680438900685113701920904209778401374378999677185, 20713433]
-  ups := ofLimbs [810630397754880748107924245137655586889993492019492918658561,
-      100458159668924375067510778983460206739112170272951803904513,
-      25114632704682027340532887327338263714168578350347947345408,
-      6277103167749629240438338037643118894819903235942991269888,
-      580672138548028371422173423509570498385672244987691008,
-      392318858467376538511474522721844647692307790924959731968, 16777216]
-  edges := [(0, 9), (3, 9), (0, 10), (4, 10), (1, 11), (5, 11), (2, 12), (6, 12), (1, 13), (6,
-      13), (2, 14), (5, 14), (3, 15), (4, 15), (3, 16), (4, 16), (5, 17), (6, 17), (7, 18), (8,
-      18), (7, 19), (8, 19), (7, 20), (8, 20), (7, 21), (8, 21), (15, 22), (16, 22), (9, 23), (10,
-      23), (15, 23), (11, 24), (12, 24), (17, 24), (11, 25), (12, 25), (13, 25), (14, 25), (18,
-      26), (19, 26), (20, 27), (21, 27), (18, 28), (20, 28), (18, 29), (21, 29), (19, 30), (20,
-      30), (19, 31), (21, 31), (26, 32), (27, 32), (28, 32), (31, 32), (26, 33), (27, 33), (29,
-      33), (30, 33), (9, 34), (10, 34), (13, 34), (14, 34), (16, 34), (17, 34), (28, 34), (29,
-      34), (30, 34), (31, 34)]
+/-- The search problem `core48Problem`. -/
+def core48Problem : Problem where
+  n := 34
+  downs := ofLimbs [47890485653452823398647073364001628312594766435975169,
+      49470871680016766570802061701640805691518175911899825152,
+      50221411371179329474250763013632733262879417624806133080320,
+      307853835728154925649874410442897291018756297508531378847744,
+      75326783256119118150865346322643676779993839750201576914976,
+      54988066558245605267596960584476159296290193728]
+  ups := ofLimbs [62850755393980974000072175299766761990390867665945351951361,
+      401783550980516771453389887805898814869605900304877112919044,
+      50216910039670676608899883433858828213712541954897718804481,
+      6035697770084203570870161176839535671231751555563652104,
+      38312388525259942181121934701901187436476509299314524192,
+      45671926167919944189688752521527704457094922240]
+  edges := [(0, 10), (3, 10), (1, 11), (4, 11), (0, 12), (5, 12), (1, 13), (6, 13), (2, 14), (5,
+      14), (3, 15), (5, 15), (4, 16), (6, 16), (2, 17), (3, 17), (6, 18), (7, 18), (4, 19), (7,
+      19), (8, 20), (9, 20), (8, 21), (9, 21), (8, 22), (9, 22), (10, 23), (14, 23), (15, 23),
+      (11, 24), (16, 24), (18, 24), (10, 25), (12, 25), (14, 25), (17, 25), (11, 26), (13, 26),
+      (18, 26), (19, 26), (20, 27), (21, 27), (20, 28), (22, 28), (20, 29), (22, 29), (21, 30),
+      (22, 30), (27, 31), (28, 31), (30, 31), (12, 32), (13, 32), (15, 32), (16, 32), (17, 32),
+      (19, 32), (28, 32), (29, 32), (27, 33), (29, 33), (30, 33)]
   strict := false
   accepted := []
   fuel := 64
 
-theorem core49_matches : core49Problem.Matches core49 = true := by decide +kernel
+theorem core48_matches : core48Problem.Matches core48 = true := by decide +kernel
 
 /-- Search tree excluding a monotone self-map without fixed points. -/
-def core49Tokens : List ℕ := [2, 34, 11, 0, 2, 34, 12, 0, 2, 34, 15, 0, 2, 34, 22, 0, 2, 34, 23,
-    2, 0, 3, 0, 0, 2, 34, 24, 2, 25, 17, 0, 2, 25, 24, 0, 0, 2, 34, 25, 2, 25, 17, 0, 2, 25, 24,
-    0, 0, 2, 32, 29, 0, 2, 32, 30, 0, 2, 32, 33, 2, 33, 28, 0, 2, 33, 31, 0, 2, 33, 32, 0, 2, 18,
-    19, 0, 2, 18, 20, 0, 0, 2, 33, 28, 0, 2, 33, 31, 0, 2, 33, 32, 2, 18, 19, 0, 2, 18, 20, 0, 0,
-    2, 34, 26, 0, 2, 34, 27, 0, 2, 34, 32, 0, 0]
+def core48Tokens : List ℕ := [2, 32, 10, 0, 2, 32, 11, 0, 2, 32, 14, 0, 2, 32, 18, 0, 2, 32, 21,
+    0, 2, 32, 23, 2, 25, 15, 0, 2, 25, 23, 0, 0, 2, 32, 24, 2, 26, 16, 0, 2, 26, 24, 0, 0, 2, 32,
+    25, 2, 25, 15, 0, 2, 25, 23, 0, 0, 2, 32, 26, 2, 26, 16, 0, 2, 26, 24, 0, 0, 2, 20, 21, 0, 2,
+    20, 22, 2, 22, 20, 0, 0, 0]
 
-theorem core49_fpp : OrderFixedPointProperty core49.Space :=
-  MapSearch.Code.orderFixedPointProperty_of_run core49_matches (tokens := core49Tokens)
+theorem core48_fpp : OrderFixedPointProperty core48.Space :=
+  MapSearch.Code.orderFixedPointProperty_of_run core48_matches (tokens := core48Tokens)
     (by decide +kernel) rfl rfl
 
-/-- The witness `reduced 85467136`, with 35 points. -/
-def w002 : Code := ⟨[1, 2, 4, 8, 16, 32, 64, 128, 256, 521, 1041, 2082, 4164, 8258, 16420, 32792,
-    65560, 131168, 262528, 524672, 1048960, 2097536, 4292632, 8422937, 16914534, 33585254,
-    67895680, 137363840, 269746560, 539230592, 1075315072, 2150105472, 6916145536, 10405806464,
-    21210556415], by decide +kernel⟩
+/-- The witness `reduced 605562048`, with 56 points. -/
+def w001 : Code := ⟨[1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4097, 8194, 16400, 33792,
+    65568, 131140, 262280, 524548, 1049096, 2097424, 4194384, 8389152, 16777536, 33555072,
+    67109024, 134220800, 268438528, 536872960, 1073807392, 2684356608, 4295098436, 8590196872,
+    17180393732, 34360787464, 68721574160, 137443147856, 274886296096, 549772591424,
+    1099545182848, 2199090364576, 4398065516884, 8796135228072, 17592192991572, 35184448897704,
+    70369146833920, 140738025229312, 351844123544576, 703688247086080, 1266638200507392,
+    2392537973132288, 6896137600502784, 12033056193907712, 21603205402070017, 37858385296166910],
+    by decide +kernel⟩
 
-/-- The up masks of the points of `w002`. -/
-def w002Ups : List ℕ := [17188259329, 17230211074, 17230221316, 17192550920, 17192551440,
-    17230350368, 17230344256, 34296561792, 34296561920, 17188258304, 17188258816, 50333696,
-    50335744, 17213431808, 17213440000, 12615680, 17184129024, 17196777472, 30937448448,
-    33353629696, 31542214656, 32885440512, 4194304, 8388608, 16777216, 33554432, 12952010752,
-    13019119616, 21743271936, 26306674688, 26843545600, 23622320128, 4294967296, 8589934592,
-    17179869184]
+/-- The up masks of the points of `w001`. -/
+def w001Ups : List ℕ := [18014398509486081, 36028797018972162, 36050808727011332,
+    36072820435058696, 36050993416257552, 36075252534542368, 36051478762356800, 36076084709818496,
+    36051422926078208, 36074186276340224, 71987225696437248, 71987228380760064, 4096, 8192, 16384,
+    32768, 36028798092771328, 21994527653888, 43989055307776, 36046406385401856,
+    36064015751839744, 22058954129408, 36046526648156160, 44255351406592, 36033744838066176,
+    36038692657168384, 36066180481417216, 34128841060384768, 65091088632774656, 71635384257216512,
+    1073741824, 2147483648, 4294967296, 8589934592, 17179869184, 34359738368, 68719476736,
+    137438953472, 274877906944, 549755813888, 1099511627776, 2199023255552, 4398046511104,
+    8796093022208, 17592186044416, 35184372088832, 27373441485111296, 71635381572861952,
+    281474976710656, 45598946227126272, 55169095435288576, 33776997205278720, 4503599627370496,
+    9007199254740992, 18014398509481984, 36028797018963968]
 
-/-- A dismantling of `w002` onto its core. -/
-def w002Steps : List (ℕ × ℕ) := []
+/-- A dismantling of `w001` onto its core. -/
+def w001Steps : List (ℕ × ℕ) := [(12, 0), (0, 54), (13, 1), (1, 55), (14, 4), (15, 10), (16, 5),
+    (29, 11), (30, 5), (31, 11), (32, 17), (33, 18), (34, 19), (35, 20), (36, 21), (37, 22), (38,
+    23), (39, 24), (40, 25), (41, 26), (48, 46), (52, 51)]
 
-theorem w002_ups : w002.upsOK w002Ups = true :=
+theorem w001_ups : w001.upsOK w001Ups = true :=
   Code.upsOK_of_transposeOK (by decide +kernel)
 
-theorem w002_dismantle : w002.checkDismantle w002Ups (2 ^ w002.n - 1) w002Steps
-    34359738367 = true := by
+theorem w001_dismantle : w001.checkDismantle w001Ups (2 ^ w001.n - 1) w001Steps
+    67268121924079612 = true := by
   decide +kernel
 
-/-- The points of `w002` matching those of `core49`. -/
-def w002Emb : List ℕ := [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
-    21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+/-- The points of `w001` matching those of `core48`. -/
+def w001Emb : List ℕ := [2, 3, 4, 6, 7, 8, 9, 5, 10, 11, 17, 18, 19, 20, 21, 24, 25, 22, 23, 26,
+    28, 27, 47, 42, 43, 44, 45, 46, 49, 50, 51, 53, 55, 54]
 
-/-- The search problem `w002Hfpp`. -/
-def w002Hfpp : Problem where
-  n := 35
-  downs := ofLimbs [1532495540888189603557202168845508050984653578074849281,
-      102100982916134744147395058066350557390177340670703292186624,
-      95816047344808812739462831370061250754425386006740992,
-      6424257225265405716401718556701266147427925185748797493251,
-      402322995479072060958691264466426183938303226054344694612768,
-      1605844022049680438900685113701920904209778401374378999677185, 20713433]
-  ups := ofLimbs [810630397754880748107924245137655586889993492019492918658561,
-      100458159668924375067510778983460206739112170272951803904513,
-      25114632704682027340532887327338263714168578350347947345408,
-      6277103167749629240438338037643118894819903235942991269888,
-      580672138548028371422173423509570498385672244987691008,
-      392318858467376538511474522721844647692307790924959731968, 16777216]
-  edges := [(0, 9), (3, 9), (0, 10), (4, 10), (1, 11), (5, 11), (2, 12), (6, 12), (1, 13), (6,
-      13), (2, 14), (5, 14), (3, 15), (4, 15), (3, 16), (4, 16), (5, 17), (6, 17), (7, 18), (8,
-      18), (7, 19), (8, 19), (7, 20), (8, 20), (7, 21), (8, 21), (15, 22), (16, 22), (9, 23), (10,
-      23), (15, 23), (11, 24), (12, 24), (17, 24), (11, 25), (12, 25), (13, 25), (14, 25), (18,
-      26), (19, 26), (20, 27), (21, 27), (18, 28), (20, 28), (18, 29), (21, 29), (19, 30), (20,
-      30), (19, 31), (21, 31), (26, 32), (27, 32), (28, 32), (31, 32), (26, 33), (27, 33), (29,
-      33), (30, 33), (9, 34), (10, 34), (13, 34), (14, 34), (16, 34), (17, 34), (28, 34), (29,
-      34), (30, 34), (31, 34)]
+/-- The search problem `w001Aut`. -/
+def w001Aut : Problem where
+  n := 56
+  downs := ofLimbs [2993155353253689197250333971542258282492523240751105,
+      803469022129495143346167345803237125330657292721620653178880,
+      1496577676626844598625166985771129141246261620375552,
+      402126829923209239221503974474410918747984159273822510383104,
+      748677049685838320402766647869711293229120230522880,
+      200893307956568505947825126908078992847491974875992547166208,
+      374151555395174679455865397717972344504977197105152,
+      100434777137842542334930637721624422388706250544313651954304,
+      426842918240134732319739737233849503297159042700980432928768,
+      50218347138615163760073974023038359931308235694967644750336,
+      7846377262772310424471543717854967745256085780733526802432,
+      25108515445369335537885799360812055607696536474506185670912,
+      294239190614405151896683396392268457796161480440152238080,
+      15692772297467329429864900549964839883254556734523747336216,
+      351518846589116565790562486134649775278892724096169106476032,
+      45767979473455007705182429677233828970496]
+  ups := ofLimbs [490401753418938589264737538051913527485702544622570442753,
+      806609548855704345391470445696628356624591009279006103054346,
+      588527675487501429656179458708185123657508326529193870336,
+      401734511064747571673083672901618562670046401359971683991488,
+      125566555384679162307342303840663577342354321980497145626624,
+      200867303469673162216324809186699018344189999037615249031168,
+      803579362182581900939190362081395797938158229577695105388544,
+      100433627943393966444642899656443613426080315505605685018624,
+      187072209578355574828145874423233448574904443551744,
+      50216813883093446459135459112702320333166080795101290823680,
+      93536104789177787414072936610695571327891351273472,
+      25108406941546723229567729556351160166583040397550645411840,
+      46768052394588893707036468305347785663945675636736,
+      1016890481132642283828510172491402513726826573428832847527936,
+      23384026197294449125148109761661034357260510298112, 43556142965880123625543404654923626840064]
+  edges := [(0, 12), (1, 13), (4, 14), (10, 15), (5, 16), (2, 17), (6, 17), (3, 18), (7, 18), (2,
+      19), (8, 19), (3, 20), (9, 20), (4, 21), (8, 21), (4, 22), (6, 22), (5, 23), (9, 23), (6,
+      24), (8, 24), (7, 25), (9, 25), (5, 26), (7, 26), (10, 27), (11, 27), (10, 28), (11, 28),
+      (11, 29), (16, 30), (29, 31), (17, 32), (18, 33), (19, 34), (20, 35), (21, 36), (22, 37),
+      (23, 38), (24, 39), (25, 40), (26, 41), (17, 42), (21, 42), (24, 42), (18, 43), (23, 43),
+      (25, 43), (17, 44), (19, 44), (21, 44), (22, 44), (18, 45), (20, 45), (23, 45), (26, 45),
+      (27, 46), (28, 46), (10, 47), (29, 47), (46, 48), (28, 49), (47, 49), (28, 50), (47, 50),
+      (27, 51), (47, 51), (51, 52), (46, 53), (49, 53), (51, 53), (0, 54), (46, 54), (50, 54),
+      (51, 54), (1, 55), (16, 55), (19, 55), (20, 55), (22, 55), (24, 55), (25, 55), (26, 55),
+      (49, 55), (50, 55)]
   strict := true
-  accepted := []
+  accepted := [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+      23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45,
+      46, 47, 48, 49, 50, 51, 52, 53, 54, 55]]
   fuel := 64
 
-theorem w002_hfppMatches : w002Hfpp.Matches w002 = true := by decide +kernel
+theorem w001_autMatches : w001Aut.Matches w001 = true := by decide +kernel
 
-/-- The search tree for the fixed points of the automorphisms of `w002`. -/
-def w002HfppTokens : List ℕ := [0]
+/-- The search tree for the automorphisms of `w001`. -/
+def w001AutTokens : List ℕ := [1, 0]
 
-/-- An automorphism of `w002`. -/
-def w002Moving : List ℕ := [0, 2, 1, 3, 4, 6, 5, 7, 8, 9, 10, 12, 11, 14, 13, 15, 16, 17, 18, 19,
-    20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+theorem w001_autRun : w001Aut.run w001Aut.degreeState w001AutTokens = true :=
+  by decide +kernel
 
-/-- An automorphism of `w002`. -/
-def w002G : List ℕ := [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21, 18,
-    19, 22, 23, 24, 25, 27, 26, 28, 30, 29, 31, 32, 33, 34]
-
-/-- An automorphism of `w002`. -/
-def w002K : List ℕ := [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 18, 20,
-    21, 22, 23, 24, 25, 26, 27, 30, 31, 28, 29, 33, 32, 34]
-
-theorem w002_hspace : ¬AdmitsHSpaceStructure w002.Space :=
-  Code.not_admitsHSpaceStructure_of_check w002_ups w002_dismantle (by decide +kernel)
+theorem w001_hspace : ¬AdmitsHSpaceStructure w001.Space :=
+  Code.not_admitsHSpaceStructure_of_check w001_ups w001_dismantle (by decide +kernel)
     (by decide +kernel)
 
-theorem w002_fpp : FixedPointProperty w002.Space :=
-  Code.fixedPointProperty_of_core w002_ups w002_dismantle (k := core49)
-    (emb := w002Emb) (Code.embedCheck_of_packed (by decide +kernel)) core49_fpp
+theorem w001_fpp : FixedPointProperty w001.Space :=
+  Code.fixedPointProperty_of_core w001_ups w001_dismantle (k := core48)
+    (emb := w001Emb) (Code.embedCheck_of_packed (by decide +kernel)) core48_fpp
 
-theorem w002_rigid : ¬RigidSpace w002.Space :=
-  Code.not_rigidSpace_of_not_orderRigid
-    (Code.not_orderRigid_of_columns (g := w002Moving)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel))
+theorem w001_rigid : RigidSpace w001.Space :=
+  Code.rigidSpace_of_orderRigid
+    (MapSearch.Code.orderRigid_of_run w001_autMatches w001_autRun rfl (by decide +kernel))
 
-theorem w002_abel : ¬AbelianHomeomorphismGroup w002.Space :=
-  Code.not_abelian_of_not_orderAutomorphismsCommute
-    (Code.not_orderAutomorphismsCommute_of_columns (g := w002G) (k := w002K)
-      (by decide +kernel) (by decide +kernel)
-      (by decide +kernel) (by decide +kernel) (by decide +kernel))
+theorem w001_abel : AbelianHomeomorphismGroup w001.Space :=
+  Code.abelian_of_orderAutomorphismsCommute
+    (MapSearch.Code.orderAutomorphismsCommute_of_involutions w001_autMatches w001_autRun
+      rfl (by decide +kernel))
 
-theorem w002_hfpp : HomeomorphismFixedPointProperty w002.Space :=
+theorem w001_hfpp : HomeomorphismFixedPointProperty w001.Space :=
   Code.hfpp_of_orderAutomorphismFixedPointProperty
-    (MapSearch.Code.orderAutomorphismFixedPointProperty_of_run w002_hfppMatches
-      (tokens := w002HfppTokens) (by decide +kernel) rfl rfl)
+    (MapSearch.Code.orderAutomorphismFixedPointProperty_of_run_accepted
+      w001_autMatches w001_autRun rfl (by decide +kernel))
 
-/-- The witness `reduced 85467136` realises the row `1581056`. -/
-theorem w002_realises : w002.RealisesWord 1581056 :=
-  w002.realisesWord_of 1581056 (by decide +kernel)
-    (Code.iff_bit_of_false w002_rigid rfl)
-    (Code.iff_bit_of_false w002_abel rfl)
-    (Code.iff_bit_of_true w002_fpp rfl)
-    (Code.iff_bit_of_true w002_hfpp rfl)
-    (Code.iff_bit_of_false w002_hspace rfl)
+/-- The witness `reduced 605562048` realises the row `1582272`. -/
+theorem w001_realises : w001.RealisesWord 1582272 :=
+  w001.realisesWord_of 1582272 (by decide +kernel)
+    (Code.iff_bit_of_true w001_rigid rfl)
+    (Code.iff_bit_of_true w001_abel rfl)
+    (Code.iff_bit_of_true w001_fpp rfl)
+    (Code.iff_bit_of_true w001_hfpp rfl)
+    (Code.iff_bit_of_false w001_hspace rfl)
     (by decide +kernel)
 
-/-- Clopen components of `w002` and their dismantlings. -/
-def row85467136Pieces : List Piece :=
-  [⟨34359738367, [], 34359738367, fixedPi49Code, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,
-      14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
-      fixedPi49Data⟩]
+/-- Clopen components of `w001` and their dismantlings. -/
+def row605562048Pieces : List Piece :=
+  [⟨72057594037927935, [(12, 0), (0, 54), (13, 1), (1, 55), (14, 4), (15, 10), (16, 5), (29, 11),
+      (30, 5), (31, 11), (32, 17), (33, 18), (34, 19), (35, 20), (36, 21), (37, 22), (38, 23),
+      (39, 24), (40, 25), (41, 26), (48, 46), (52, 51)], 67268121924079612, fixedPi48Code, [2, 3,
+      4, 6, 7, 8, 9, 5, 10, 11, 17, 18, 19, 20, 21, 24, 25, 22, 23, 26, 28, 27, 47, 42, 43, 44,
+      45, 46, 49, 50, 51, 53, 55, 54], fixedPi48Data⟩]
 
-theorem row85467136_partition : w002.piecesOK w002Ups
-    row85467136Pieces = true :=
-  Code.piecesOK_of_packed w002_ups (by decide +kernel)
+theorem row605562048_partition : w001.piecesOK w001Ups
+    row605562048Pieces = true :=
+  Code.piecesOK_of_packed w001_ups (by decide +kernel)
 
-theorem row85467136 : w002.RealisesWord32 85467136 :=
-  w002.realisesWord32_of_realisesWord w002_realises
+theorem row605562048 : w001.RealisesWord32 605562048 :=
+  w001.realisesWord32_of_realisesWord w001_realises
     (by decide +kernel) (by decide +kernel)
-    (Code.agrees_of_piecesOK row85467136_partition) (by decide +kernel)
+    (Code.agrees_of_piecesOK row605562048_partition) (by decide +kernel)
 
-end TopologyByExample.FinitePoset.ReducedFixed1
+end TopologyByExample.FinitePoset.ReducedFixed0
 namespace TopologyByExample.FinitePoset.HomologyCert
 
 open Code
 
 set_option linter.longDeclaration false
 
-namespace FixedPi6
+namespace FixedPi3
 
-end FixedPi6
+end FixedPi3
 
-namespace FixedPi14
+namespace FixedPi11
 
-end FixedPi14
+end FixedPi11
 
-namespace FixedPi22
+namespace FixedPi19
 
-end FixedPi22
+end FixedPi19
 
-namespace FixedPi30
+namespace FixedPi27
 
-/-- Component 30. -/
+end FixedPi27
+
+namespace FixedPi35
+
+/-- Component 35. -/
 def code : Code := ⟨[
   1,
   2,
-  7,
-  11,
-  19,
+  4,
+  8,
+  16,
   35,
   67,
-  131,
-  259,
-  515,
-  1287,
-  2567,
-  4235,
-  8835,
-  16651,
-  32819,
-  65619,
-  131087,
-  263139,
-  885747,
-  1447919,
-  2509807,
-  4226959,
-  8651763,
-  25461747,
-  42279923], by decide +kernel⟩
+  145,
+  273,
+  530,
+  1042,
+  2060,
+  4120,
+  8204,
+  16404,
+  32792,
+  66739,
+  131891,
+  262867,
+  525651,
+  1083420,
+  2109468,
+  4216860,
+  8445980,
+  32569372,
+  49346588,
+  133232668,
+  200341532], by decide +kernel⟩
 
 /-- Level 0: the chains with 0 points. -/
 def lv0 : FLevel where
@@ -4726,7 +4057,7 @@ def lv0 : FLevel where
   mt := 0
   ft := 0
   hoff := 0x100000000
-  hent := 0x20012
+  hent := 0x20004
   kh := 1
   kφ := 0
   frees := []
@@ -4735,27 +4066,31 @@ def lv0 : FLevel where
 
 /-- Level 1: the chains with 1 point. -/
 def lv1 : FLevel where
-  nl := 0x1a
+  nl := 0x1c
   mt := ofLimbs [
-    0x8000001000000200000040000008000001000000200000040000008000001,
-    0x4000000800000100000020000004000000800000100000020000004000,
-    0x80000010000002000000400000080000010000002]
+    0x10000000800000040000002000000100000008000000400000020000001,
+    0x200000010000000800000040000002000000100000008000000400000020,
+    0x4000000200000010000000800000040000002000000100000008000000400,
+    0x8000]
   ft := 0
   hoff := ofLimbs [
-    0xd0000000c0000000b0000000800000005000000020000000100000000,
-    0x1f0000001c000000190000001600000013000000100000000f0000000e,
-    0x300000002e0000002c0000002a00000028000000280000002500000022,
-    0x3a0000003600000032]
+    0x16000000120000000e0000000e0000000a000000060000000200000000,
+    0x2f0000002b0000002600000025000000220000001e0000001c0000001a,
+    0x4600000042000000400000003c00000037000000340000003300000030,
+    0x51000000500000004d0000004c0000004a]
   hent := ofLimbs [
-    0x1004500020042000100300001004400020042000100300001003100010030,
-    0x1003600010035000100340001003300010032000100390002003700010030,
-    0x2004200010030000100580002004f000100300001004b0002004200010030,
-    0x10030000100590002004f00010030000100660002005c000100300001004c,
-    0x1004d00020042000100300001004000020037000100300001003f00020037,
-    0x2005c000100300002004f0001003000020042000100300002003700010030,
-    0x2005c00010030000200730001003900020037000100300002006b00010032,
-    0x2008400010066]
-  kh := 4
+    0x2000f0001000c0002001e0001001c00010017000200160002001e0001001c,
+    0x1001900020016000200650001005d000200360002000f0002004800010047,
+    0x1001a0002001600010025000200220002001e0001001c0002001e0001001c,
+    0x1001b00020016000100210002001e000100200002001e0002001e0001001c,
+    0x2000f0001000c0002000f00020048000100470002000f0002001e0001001c,
+    0x200150002006500010062000200360002000f000200480001004700020010,
+    0x1001c000200220002001e0001001c0002001e0002001e0001001c00020016,
+    0x2004800010047000200310002000f0002002b00010025000200220002001e,
+    0x200360002000f0001006600020065000200360002000f000200360002000f,
+    0x20065000200360002000f00020052000200480002000f0001006700020065,
+    0x2006c]
+  kh := 5
   kφ := 0
   frees := []
   pairs := []
@@ -4763,510 +4098,515 @@ def lv1 : FLevel where
 
 /-- Level 2: the chains with 2 points. -/
 def lv2 : FLevel where
-  nl := 0x88
+  nl := 0x78
   mt := ofLimbs [
-    0x1080000410000088000021000004800001100000280000090000018000005,
-    0x140000040400010080004010000808000201000040800010100002080000810,
-    0x8008002001000420000100800040080010010002800000804000200800080100,
-    0x800080100020008008001001040000400800100080040010008800002080000,
-    0x804000100800200200040080008020001004010001001000400080100010020,
-    0x80020020004008000202000040402000100400040080010010004002001000,
-    0x1000040400008100001030000009000002200000802000200400080080020010,
-    0x4000004800001010000401000100200040040010008004001001000200400020,
-    0x800080080020010008002002000400800080200008080001020000208000041,
-    0x2001000400400080100002040000410000084000010900000220000081000020,
-    0x4020000808000102000008800001101000040200010040004008001001000400,
-    0x400010100002040000410000024000004840000200080080010020002008000,
-    0x8000082000010800000a00000160000010400004020001000200400040100008,
-    0xa000002040000804000200200080008020001008000202000040]
+    0x20200001100000101000009000000810000042000004100000220000021,
+    0x400020080002004000101000010080000808000080400004100000402000021,
+    0x4000010080001002000100100010002001000100080100008008000401000040,
+    0x10004000200400010020200002010000200200020010002000200200010010,
+    0x8040000801000080040008001000800020080001004020000400800040040004,
+    0x2010000200010020000802000040108000010080001000100100008010000400,
+    0x800008080000404040000401000040080004000100400008040000402020000,
+    0x100100010008001000010100000810000040808000080400008020000800010,
+    0x1020000082000004180000014000001200000110000010080001004000100200,
+    0x2400000220000021000002008000200400020020002001000200080020000,
+    0x400800040040004002000400100040008004000010400000840000042800,
+    0x80080000108000008800000460000005000000480000044000004200000410,
+    0x8800000840000082000008100000800800080040008002000800100080,
+    0xa0000009]
   ft := ofLimbs [
-    0x5000100050000000400010004000000030001000300000002000100020000,
-    0x9000100090000000800010008000000070001000700000006000100060000,
-    0xb0009000b0002000b0001000b0000000a0008000a0002000a0001000a0000,
-    0xd0009000d0007000d0001000d0000000c0007000c0003000c0001000c0000,
-    0xf0005000f0004000f0001000f0000000e0008000e0003000e0001000e0000,
-    0x11000300110002001100010011000000100006001000040010000100100000,
-    0x13000000120009001200080012000700120006001200050012000100120000,
-    0x13000f00130009001300080013000700130006001300050013000400130001,
-    0x14000600140005001400030014000200140001001400000013001200130010,
-    0x15000000140012001400110014000c0014000a001400090014000800140007,
-    0x15000900150008001500070015000600150005001500030015000200150001,
-    0x16000300160002001600010016000000150012001500110015000e0015000b,
-    0x16000e0016000d0016000c0016000b0016000a001600090016000800160007,
-    0x17000900170008001700070017000600170005001700040017000100170000,
-    0x18000800180007001800060018000500180004001800010018000000170012,
-    0x19000500190004001900010019000000180017001800120018000f00180009,
-    0x19001700190012001900100019000d00190009001900080019000700190006]
+    0x8000400080000000700040007000000060001000600000005000100050000,
+    0xc0004000c0003000b0003000b0002000a0004000a00010009000400090001,
+    0x10000100100000000f0004000f0003000e0004000e0002000d0003000d0002,
+    0x1100050011000400110001001100000010000a001000070010000500100004,
+    0x12000900120007001200060012000400120001001200000011000900110008,
+    0x140003001400020013000a0013000800130006001300040013000100130000,
+    0x15000d0015000c0015000400150003001500020014000f0014000b00140004,
+    0x170003001700020016000e0016000c0016000b001600040016000300160002,
+    0x18000b0018000400180003001800020017000f0017000e0017000d00170004,
+    0x1800170018001600180015001800140018000f0018000e0018000d0018000c,
+    0x19000f0019000e0019000d0019000c0019000b001900040019000300190002,
+    0x1a000b001a0004001a0003001a000200190017001900160019001500190014,
+    0x1a0017001a0016001a0015001a0014001a000f001a000e001a000d001a000c,
+    0x1b000d001b000c001b000b001b0004001b0003001b0002001a0019001a0018,
+    0x1b0019001b0018001b0017001b0016001b0015001b0014001b000f001b000e]
   hoff := ofLimbs [
-    0xd0000000c000000090000000800000005000000040000000100000000,
-    0x1500000014000000130000001200000011000000100000000f0000000e,
-    0x29000000260000001f0000001e0000001b0000001a0000001700000016,
-    0x3f0000003c000000350000003400000031000000300000002d0000002c,
-    0x550000005400000051000000500000004d0000004a0000004300000042,
-    0x650000006400000061000000600000005d0000005c0000005900000058,
-    0x6600000066000000660000006600000066000000660000006600000066,
-    0x72000000700000006e0000006c0000006a000000680000006800000066,
-    0x7700000075000000750000007500000073000000730000007200000072,
-    0x800000007f0000007f0000007f0000007f0000007d0000007b00000079,
-    0x92000000900000008e0000008c0000008a000000880000008600000080,
-    0xa30000009f000000990000009900000098000000940000009400000094,
-    0xbd000000bd000000bb000000b3000000b1000000af000000a9000000a7,
-    0xdb000000d7000000d3000000cf000000cf000000c9000000c7000000c5,
-    0xfc000000f6000000f0000000e8000000e8000000e4000000e2000000df,
-    0x126000001200000011800000116000001110000010c0000010800000102,
-    0x14b0000014600000142000001420000013e00000138000001340000012c,
-    0x150]
+    0x1100000010000000050000000400000003000000020000000100000000,
+    0x2c0000002a000000260000002600000019000000180000001700000012,
+    0x4200000042000000420000003c00000037000000320000002c0000002c,
+    0x52000000520000004e0000004e0000004e0000004e0000004e00000042,
+    0x5e0000005c0000005c0000005400000054000000540000005400000054,
+    0x7700000076000000720000006e0000006e000000680000006600000064,
+    0x920000009200000091000000900000008900000083000000830000007c,
+    0xaf000000aa000000a9000000a7000000a30000009e0000009d00000098,
+    0xc7000000c6000000c3000000c2000000bc000000bb000000b5000000b0,
+    0xd3000000d0000000cf000000ce000000cc000000c9000000c7000000c7,
+    0x107000000fb000000f2000000f1000000ea000000ea000000de000000d6,
+    0x1320000012e0000012e0000012a0000011e000001120000011000000108,
+    0x1440000014400000144000001400000013b0000013b0000013600000135,
+    0x161000001600000015b0000015b00000155000001510000014600000144,
+    0x183000001810000017b00000175000001730000016d0000016c00000166,
+    0x184]
   hent := ofLimbs [
-    0x100600002005f0002004800020047000100600002005f0002004600020045,
-    0x200230002002200020021000200200001003f0002003e0002002b0002002a,
-    0x2005400020053000200290002002800020027000200260002002500020024,
-    0x1004500020074000200560002004f0001002600020055000100600002005f,
-    0x2006600010045000200750001006700020066000100600002005f00020046,
-    0x100600002005f000200580002005700020077000200720001002800020076,
-    0x2005f00020054000100530002009d0002005a0002004d0001002400020059,
-    0x100280002009f0002008b000100240002009e000100920002009100010060,
-    0x20066000100600002005f000200460001004500020078000200a00002008f,
-    0x2007b00020070000100260002007a00020068000100470002007900010067,
-    0x200390002002c00010020000200380001003f0002003e0002003700020036,
-    0x2003d0002002e000100220002003c0001003f0002003e0002003b0002003a,
-    0x1003f0002003e0002005e0002005d000100600002005f0002005c0002005b,
-    0x100430002003e000100420002003e0002002e000100220002002c00010020,
-    0x2005f000100610002005f000100600002005f0002003e000100440002003e,
-    0x2005f000100650002005f0002004f000100260002004d0001002400010062,
-    0x20066000100450001006700020066000100600002005f0002004600010045,
-    0x1008400020080000100830002008000010082000200800002006800010047,
-    0x2007e000200660001005d0001004500020072000100280002007000010026,
-    0x100530001009200020091000100600002005f000200540001005300020080,
-    0x100240001009b000200990002005900010057000100930002009100020055,
-    0x10028000100940002009100020056000100530002004f000100260002008b,
-    0x100760001006600020055000100530002004500020091000100530002008f,
-    0x2005900010057000200470002009900010057000200970001009300020091,
-    0x20021000100a700020020000200a30001009b000200990001007a00010068,
-    0x20020000200d1000100cf000200b8000100a70001002a00020020000100a8,
-    0x20020000100b5000200b1000100a700020020000100b4000200b1000100a7,
-    0x20020000100b7000200b1000100a700020020000100b6000200b1000100a7,
-    0x100b90001003f0002003e0002002b000100b80002002a000200b1000100a7,
-    0x100c7000200c4000100b800020039000100360002002c0002002a00010020,
-    0x200b10002002a000100d3000200cf000100b8000100b4000200b10002002a,
-    0x100b8000100b6000200b10002002a000100d4000200cf000100b8000100b5,
-    0x100d6000200cf000100b8000100b7000200b10002002a000100d5000200cf,
-    0x200cf000100b8000200b10002002a000200c4000100b8000100360002002a,
-    0x100e40002009d000200cf000100b8000200a70002002a00010020000100d7,
-    0x100e50002009e0001009200020091000100600002005f0002005400010053,
-    0x2009d00010020000100ea000200e8000100e40002009d0002003c0001003a,
-    0x2003d0001003a0002002e00010022000100f6000200f3000100e4000200a7,
-    0x100e60002009f0002008b00010024000100eb000200e8000100e40002009d,
-    0x2008f00010028000100f9000200f3000100e4000100b6000200b10002009d,
-    0x200b10002009d000200e8000100e40002009d0001003a000100e7000200a0,
-    0x200f3000100e4000200a70002009d00010020000100fb000200f3000100e4]
-  kh := 8
-  kφ := 0
+    0x200020001000100020000000200020002000d0002000c0002000100020000,
+    0x10011000200100002000f0001000e0002000b0001000a0002000700010006,
+    0x2000b0002000a000100070002000600020001000100000002000900020008,
+    0x2000700010006000200050001000300020002000100010002000000020004,
+    0x2006d0002003e00010011000200100002000f0001000e0002000b0001000a,
+    0x200710002003e000100300002002c0002007e0002006e000100950002008f,
+    0x1002f000200950001008c000200720001003e0001002c0001009500020091,
+    0x200740002003e000100350002002f000200950001008e000200730001003e,
+    0x2000700010006000100030002000200010001000200000001009500020093,
+    0x200010001000000010011000200100002000f0001000e0002000b0001000a,
+    0x2000700010006000100010002000000020006000100000001000700020006,
+    0x10001000200000002000e0001000200010011000200100002000b0001000a,
+    0x100130002000d000100120002000c000200100001000a0002000700010006,
+    0x2000c000100080001001500020014000100120002000c0002000900010008,
+    0x100390001001800020016000100130002000d000100040002001400010012,
+    0x10039000200350001002f0001001b0001009500020094000200770002003e,
+    0x100930002007a00010039000200350001002f00020094000100930002007a,
+    0x20095000100910002007f0001003e000200300001002c0001001e00020094,
+    0x20095000100910002007f0001003e000200300001002c0001001d0002007c,
+    0x1003e0001002f00020081000200950001008c000200800001003e0001002c,
+    0x1007e000200950001008f000200830001003e000200950001008e00020082,
+    0x20087000200950001008c000200860001003e0001002c0002008500020084,
+    0x1003e000200300001002c000200950001008e000200880001003e0001002f,
+    0x2008b0001003e000200350001002f0002008a000200950001009100020089,
+    0x1002c0001002f000100950002008d0002003e0001002c0002009500010093,
+    0x2003e00020039000200350001002f00010095000200920002003e00020030,
+    0x2002f0001002c00020097000100950002003e00020096000100950002003e,
+    0x2003e0002002f000200d3000100d2000200c6000100c4000200a40001004c,
+    0x200c6000100c4000200a40002009900010098000100950002008c0001004c,
+    0x100d2000200c6000100c4000200a40002002f0001002c000200d3000100d2,
+    0x100c4000200a4000200500001004c0002002f0001002c0002004f000200d3,
+    0x100950002008c0001004c0002003e0002002f000200d3000100d2000200c6,
+    0x20055000200d3000100d2000200c6000100c4000200a40002009e00010098,
+    0x200d3000100d2000200c6000100c4000200a4000200590002002f0001002c,
+    0x10098000100950002008c0001004c0002003e0002002f0002005e0002004f,
+    0x2003e0002002f000200d3000100d2000200c6000100c4000200a4000200a2,
+    0x200c6000100c4000200a4000200a300010098000100950002008c0001004c,
+    0x1003e0001002f000200950001008c0001003e0001002c000200d3000100d2,
+    0x200300001002c0001007e000200950001008f0001003e000200950001008e,
+    0x20095000100930001003e000200350001002f00020095000100910001003e,
+    0x1003e0001002f000200950001003e00020095000100940001003e00020039,
+    0x200d2000100c6000200c4000100a400020098000200950001008c0002004c,
+    0x2008d0002003e0002002f000200c6000100c40002002f0001002c000100d3,
+    0x200c6000100c4000200a40002002f0001002c000200c6000100c500010095,
+    0x2003e0002002f000200c6000100c4000200a80002002f0001002c000200a7,
+    0x200a40002002f0001002c000200ad000100ca000200c60001009500020092,
+    0x100950002003e0002002f000200b6000200a7000200c6000100c4000200b1,
+    0x200c600020097000100950002003e0002002f000100ce000200c600020096,
+    0x200d2000200c60002002f000100cf]
+  kh := 0xd
+  kφ := 1
   frees := []
-  pairs := []
+  pairs := [
+    (2, ⟨[(22, 1), (23, -1), (34, -1), (35, 1)],
+      0x229801000828,
+      ofLimbs [
+        0x200000000000000000000000200000002000000000000,
+        0x200000000000000000000000000000000,
+        0x20000000000000002000000020000000000020002000000000000]⟩)]
   bcells := []
 
 /-- Level 3: the chains with 3 points. -/
 def lv3 : FLevel where
-  nl := 0xfc
+  nl := 0xdc
   mt := ofLimbs [
-    0x40280010090002808000a01000201800080500014080005010001018000405,
-    0x1040800410100100280040090008808002201000820800208100042080010810,
-    0x18020005004010801004100400480100110020088008021002004800801100,
-    0x4080401010100208040081010010804004101000880400210080028020009008,
-    0x808008102001080800410200088080021020004808001101008080402010100,
-    0x8090001022008008801002200080880010200808080201020040808010102002,
-    0xc020003004000c008003001000c002003000080c00010240100090010024000,
-    0x8204002041000420400104100022040008410000a04000241000060400014,
-    0x1002040400410050004010101004020401004100202040080410010204004041,
-    0x400500080140002050000412000804800101200020480004101080040402010,
-    0x4108000882000210800028200009080001820000505008001401000500200140,
-    0x4080200820080108008082002010800408200101080020820008108001082000,
-    0x880020220004088000822000108104002040080810008204001080280020080,
-    0x244000061000014240200090040024008009001002400200900008240001,
-    0x1010400402100100440020210008044001021000404400082100020440000a1,
-    0x800440108010040204010021004004400a001002010400802100200440050010,
-    0x848000122000044404100101002040400210100044022001008200402002100,
-    0x480020220008048001022000404800082200020480004220001048000222000,
-    0x9000021400004900001121008008401002100200840040210008084000221000,
-    0x80014000809000201400040900010140002090000814000109000041400008,
-    0x4020041004010400804100101040020410000904000140200810080104020009,
-    0x11610000180020060004018000806000101800020600004180000260000050,
-    0x201800040a000101800020a000081800010a000041800008a000021800004a00,
-    0x18040102010010804000a0100018008802002080800800a002001800080a000,
-    0xa000042800002a00000604020081004020400808100102040020810000a0400,
-    0xa100002800200a000402800080a00010280002]
+    0x2010100200220020021001041000104020010090001008100100220010021,
+    0x4100402100040202004009000400810040042004004100202100020202002011,
+    0x100108008010080801008040080410008040200801100080101008004200800,
+    0x4004040101004010080400808040080402020080202004020101002010080108,
+    0x80810008040808010080800808040100804004080200808020040404010040,
+    0x1000041008010100800810040101004004100200810020041001010100100810,
+    0x1202000120100012000101200008120000411080001100800110001011000081,
+    0x180001018000081800004140400014010001400800140001014000081400004,
+    0x420020082002004200101020010082000808200080418080001804000180200,
+    0x42108000210080021000102100008210000420080102008008200401020040,
+    0x1000240080024000102400008240000422020002201000220001022000082200,
+    0x80840008042808000280400028020002800010280000828000042404000240,
+    0x1000044008010400800840040104004004400200840020044001010400100840,
+    0x4202000420100042000104200008420000441080004100800410001041000084,
+    0x480001048000084800004440400044010004400800440001044000084400004,
+    0x50020005001000500080050000105000008500000448080004804000480200,
+    0x8006000010600000860000045800000540000052000005100000500800050040,
+    0x804680000064000006200000610000060080006004000600200060010006000,
+    0x801080080088004010800400480020088002004800101080010088000808800,
+    0x2010008200010820000882000048108000810080081000108100008810000480,
+    0x8800008880000484040008401000840080084000108400008840000482020008,
+    0x900100090008009000010900000890000048808000880400088020008800010,
+    0x10a000008a000004980000094000009200000910000090080009004000900200,
+    0xa400000a200000a100000a008000a004000a002000a001000a000800a0000,
+    0xa800]
   ft := ofLimbs [
-    0x100160014000000130011000d00130010000c001200110001001200100000,
-    0x18000a001a00190003001a0018000200170015000f00170014000e00160015,
-    0x1f001d000f001f001c000e001e001d000b001e001c000a001b0019000b001b,
-    0x500260024000400230021000d00230020000c002200210003002200200002,
-    0x280008002a00290005002a0028000400270025000700270024000600260025,
-    0x2f002d0003002f002c0002002e002d0001002e002c0000002b00290009002b,
-    0xb00340030000a003300310009003300300008003200310007003200300006,
-    0x37000400360031000f00360030000e00350031000d00350030000c00340031,
-    0x3b00380009003b00370008003a00380007003a003700060039003800050039,
-    0xf003e0037000e003d0038000d003d0037000c003c0038000b003c0037000a,
-    0x370028003f003a0027003f00390026003f00380025003f00370024003e0038,
-    0x41003800310041003700300040003b002b00400039002a0040003800290040,
-    0x41003e00360041003d00350041003c00340041003b00330041003a0032,
-    0x43000700460042000600450043000300450042000200440043000100440042,
-    0x490042000c00480043000b00480042000a0047004300090047004200080046,
-    0x12004b00430011004b00420010004a0043000f004a0042000e00490043000d,
-    0x48001b004c0045001a004c00430019004c00420018004b00490013004b0044,
-    0x4e00420030004d0045002f004d0044002e004d0043002d004d0042002c004c,
-    0x36004e00490035004e00480034004e00470033004e00460032004e00430031,
-    0x4f00060052005000030052004f00020051005000010051004f0000004e004a,
-    0x550050000b0055004f000a0054005000090054004f00080053005000070053,
-    0x150058004f001400570050000f0057004f000e00560050000d0056004f000c,
-    0x5200220059005000210059004f002000580057001700580051001600580050,
-    0x5a0052002f005a0051002e005a0050002d005a004f002c0059005600230059,
-    0x35005b00550034005b00540033005b00530032005b00500031005b004f0030,
-    0x5d0003005f005c0002005e005d0001005e005c0000005b00570036005b0056,
-    0x62005c000e0061005d000d0061005c000c0060005d000b0060005c000a005f,
-    0x140063006100130063005e00120063005d00110063005c00100062005d000f,
-    0x5d00190065005c00180064006200170064005e00160064005d00150064005c,
-    0x660060001e0066005d001d0066005c001c00650060001b0065005f001a0065,
-    0x40067006100230067005f00220067005d00210067005c002000660062001f,
-    0x690009006c00680008006b00690007006b00680006006a00690005006a0068,
-    0x6f0068000e006e0069000d006e0068000c006d0069000b006d0068000a006c,
-    0x340070006c00330070006b0032007000690031007000680030006f0069000f,
-    0x7100060073007200050073007100040070006f00360070006e00350070006d,
-    0x760072000b00760071000a0075007200090075007100080074007200070074,
-    0x2500790071002400780072000f00780071000e00770072000d00770071000c,
-    0x740032007a00720031007a0071003000790074002700790073002600790072,
-    0x7b00710068007a00780036007a00770035007a00760034007a00750033007a,
-    0x6e007b0076006d007b0075006c007b0074006b007b0073006a007b00720069,
-    0x7c0006007e007d0005007e007c0004007b007a0070007b0078006f007b0077,
-    0x81007d000b0081007c000a0080007d00090080007c0008007f007d0007007f,
-    0x1d0084007c001c0083007d000f0083007c000e0082007d000d0082007c000c,
-    0x7e002a0085007d00290085007c002800840083001f00840081001e0084007d,
-    0x86008000330086007f00320086007d00310086007c003000850080002b0085,
-    0x6a0087007d00690087007c0068008600830036008600820035008600810034,
-    0x83006f00870082006e00870081006d00870080006c0087007f006b0087007e,
-    0x87008600700087]
+    0xb001b0017000a001a00180005001a00160004001900170001001900160000,
+    0x1d00080020001e00070020001c0006001f001d0001001f001c0000001b0018,
+    0x26002400050026002200040025002300030025002200020021001e00090021,
+    0x7002c00280006002b00290003002b00280002002700240009002700230008,
+    0x2f00140031002f000d0031002e000c002d002a000b002d0029000a002c002a,
+    0x370034001100370033001000360035000f00360034000e0032003000150032,
+    0x13003d00380012003c003a000f003c0039000e003b0039000d003b0038000c,
+    0x3f00140042004000130042003e00120041003f00110041003e0010003d003a,
+    0x480046000f00480045000e00470045000d00470044000c0043004000150043,
+    0x15004b00450014004a00460013004a00440012004900450011004900440010,
+    0x4b0032004c00470031004c00460030004c0045002f004c0044002e004b0046,
+    0x4d00490037004d00480036004d00460035004d00450034004d00440033004c,
+    0x3d004e0048003c004e0047003b004e0046003a004e00450039004e00440038,
+    0x4a0042004f00490041004f00460040004f0045003f004f0044003e004e004a,
+    0x540052000f00540051000e00530051000d00530050000c004f004b0043004f,
+    0x15005700510014005600520013005600500012005500510011005500500010,
+    0x57003200580053003100580052003000580051002f00580050002e00570052,
+    0x59005500370059005400360059005200350059005100340059005000330058,
+    0x3d005a0054003c005a0053003b005a0052003a005a00510039005a00500038,
+    0x560042005b00550041005b00520040005b0051003f005b0050003e005a0056,
+    0x60005e000f0060005d000e005f005d000d005f005c000c005b00570043005b,
+    0x150063005d00140062005e00130062005c00120061005d00110061005c0010,
+    0x6300320064005f00310064005e00300064005d002f0064005c002e0063005e,
+    0x65006100370065006000360065005e00350065005d00340065005c00330064,
+    0x3d00660060003c0066005f003b0066005e003a0066005d00390066005c0038,
+    0x6200420067006100410067005e00400067005d003f0067005c003e00660062,
+    0x68005f00470068005e00460068005d00450068005c00440067006300430067,
+    0x4d00680064004c00680063004b00680062004a006800610049006800600048,
+    0x5e00520069005d00510069005c005000680067004f00680066004e00680065,
+    0x69006300570069006200560069006100550069006000540069005f00530069,
+    0xd006d006a000c00690067005b00690066005a006900650059006900640058,
+    0x6a0012006f006b0011006f006a0010006e006c000f006e006b000e006d006b,
+    0x72006b002f0072006a002e0071006c00150071006b00140070006c00130070,
+    0x350073006b00340073006a00330072007100320072006d00310072006c0030,
+    0x6c003a0074006b00390074006a00380073006f00370073006e00360073006c,
+    0x75006b003f0075006a003e00740070003d0074006e003c0074006d003b0074,
+    0x450076006a00440075007100430075007000420075006f00410075006c0040,
+    0x70004a0076006f00490076006e00480076006d00470076006c00460076006b,
+    0x760075004f00760074004e00760073004d00760072004c00760071004b0076,
+    0x550077006e00540077006d00530077006c00520077006b00510077006a0050,
+    0x74005a0077007300590077007200580077007100570077007000560077006f,
+    0x770075005b0077]
   hoff := ofLimbs [
-    0x900000008000000070000000600000003000000020000000100000000,
-    0x370000003600000013000000120000000f0000000e0000000d0000000c,
-    0x5700000056000000550000005400000051000000500000004700000046,
-    0x630000006200000061000000600000005d0000005c0000005b0000005a,
-    0x6400000064000000640000006400000064000000640000006400000064,
-    0x6600000066000000640000006400000064000000640000006400000064,
-    0x6e0000006e0000006d0000006c0000006b0000006a0000006900000068,
-    0x6e0000006e0000006e0000006e0000006e0000006e0000006e0000006e,
-    0x7000000070000000700000007000000070000000700000006f0000006e,
-    0x7600000074000000740000007300000072000000710000007000000070,
-    0x7a0000007a0000007a0000007a0000007a000000790000007800000076,
-    0x7a0000007a0000007a0000007a0000007a0000007a0000007a0000007a,
-    0x7c0000007c0000007c0000007b0000007a0000007a0000007a0000007a,
-    0x8900000088000000870000008600000085000000840000007c0000007c,
-    0x8e0000008e0000008e0000008e0000008c0000008c0000008a0000008a,
-    0x9200000092000000900000008e0000008e0000008e0000008e0000008e,
-    0x9800000097000000960000009600000096000000960000009600000096,
-    0xe0000000dc000000da000000b8000000b80000009e0000009c0000009a,
-    0xf6000000f2000000ee000000ee000000ee000000ee000000ee000000e0,
-    0x11a0000011a0000011a0000011800000118000000fc000000fc000000f6,
-    0x14400000137000001360000012e0000012e0000011e0000011a0000011a,
-    0x1500000014d0000014c0000014900000148000001450000014400000144,
-    0x15700000157000001570000015700000156000001540000015400000151,
-    0x17500000173000001630000016100000159000001570000015700000157,
-    0x1af000001ad000001a9000001a900000199000001970000018700000185,
-    0x1c8000001c7000001c6000001c5000001c4000001bf000001b0000001af,
-    0x1d7000001d7000001d7000001d7000001d7000001d4000001d4000001c8,
-    0x28d0000028b00000247000002450000021800000217000001d9000001d7,
-    0x2f1000002f1000002f1000002f1000002e1000002df000002b3000002b1,
-    0x35f0000035d00000332000003310000033100000331000002f1000002f1,
-    0x39f0000039f0000039b0000036f0000036f0000036a0000036900000364,
-    0x3ab000003ab000003a7000003a7000003a3]
+    0x0,
+    0x0,
+    0x0,
+    0x400000004000000040000000300000003000000020000000000000000,
+    0x100000000e0000000d0000000c00000009000000080000000700000005,
+    0x1900000017000000160000001600000014000000130000001200000011,
+    0x1e0000001d0000001d0000001c0000001b0000001a0000001900000019,
+    0x260000002600000025000000240000002200000021000000210000001f,
+    0x2f0000002e0000002d0000002b0000002a000000290000002800000027,
+    0x4c00000037000000340000003400000033000000320000003100000030,
+    0x6b0000006a0000006a0000005c000000500000004f0000004c0000004c,
+    0xab000000ab000000aa0000009800000081000000790000007900000070,
+    0xe7000000e6000000e5000000d0000000cd000000c3000000c2000000c1,
+    0x107000001070000010700000106000000f8000000f7000000f4000000e8,
+    0x10e0000010b0000010a0000010a0000010a0000010a0000010a00000109,
+    0x1160000011600000113000001130000011100000111000001100000010e,
+    0x11600000116000001160000011600000116000001160000011600000116,
+    0x11600000116000001160000011600000116000001160000011600000116,
+    0x11700000117000001170000011700000117000001170000011700000116,
+    0x13a0000013a000001380000012400000122000001170000011700000117,
+    0x165000001610000015e0000015e0000015e0000015e0000014b00000147,
+    0x1700000016f0000016f0000016c0000016a000001680000016500000165,
+    0x18a0000018a00000189000001850000017f0000017a0000017a00000174,
+    0x1a00000019e0000019c000001980000019500000193000001910000018f,
+    0x1ac000001ac000001ac000001ac000001a9000001a7000001a4000001a2,
+    0x1b4000001b4000001b2000001b0000001af000001af000001ae000001ad,
+    0x1ce000001c3000001c1000001c0000001c0000001c0000001b5000001b4,
+    0x1e2000001d9000001d2000001d0000001cf]
   hent := ofLimbs [
-    0x1002900010028000200250001002400010015000100140001001300010012,
-    0x100190001001800010017000100160002003d0001003c0001002b0001002a,
-    0x20018000200170001001600010015000200140001004a0002002300010022,
-    0x1002400020023000100220001001d0002001c0002001b0001001a00010019,
-    0x1003200010031000200300002002f0001002e0001002d0002002c00020025,
-    0x10048000100470002004600020041000100400001003b0002003a00020033,
-    0x200120001004c00010051000200500002004f0001004e0001004b00020049,
-    0x1003e0002003d0001003c0001002b0002002a000200290001002800010013,
-    0x1001a0001002c0001004d000200450001004400010043000200420002003f,
-    0x200330001003200010031000200300001002d0001001d0002001c0002001b,
-    0x100030001000200010001000100000002003b0001003a0001002f0001002e,
-    0x2000b0001000a000100070001000600010005000100040002000900010008,
-    0x2000b0001000a00020009000100080001001d0001001c0001001b0001001a,
-    0x2000a0002000800020011000200100002000f0002000e0002000d0002000c,
-    0x2002500010024000200230001002200020021000200200002001f0002001e,
-    0x1001d0002001c0002001b0001001a00020024000200220002002700020026,
-    0x2003700020036000200350002003400020033000100320001003100020030,
-    0x100300002001a0002003d0001003c0002003b0001003a0002003900020038,
-    0x2003c0002003a00020032000100300001001c0002001a000100310002001b,
-    0x100150002001400020046000100160002003f000100130002003e00010012,
-    0x2002c00020025000100240001001d0002001c0002001b0001001a00010016,
-    0x2003a000200330001003200010031000200300002002f0001002e0001002d,
-    0x10051000200500002004f0001004e0002004600020041000100400001003b,
-    0x2001b0001001a000100190002001800020017000100160001001500020014,
-    0x1002d0002002c000200250001002400020023000100220001001d0002001c,
-    0x1003b0002003a000200330001003200010031000200300002002f0001002e,
-    0x2004f0001004e000200490001004800010047000200460002004100010040,
-    0x2004100020025000100240001001500020040000100140001005100020050,
-    0x2003d0001003c0001002b0002002a00020029000100280001001300020012,
-    0x2002800010012000200450001004400010043000200420002003f0001003e,
-    0x2002800010012000100430002003f0002002900010013000100420002003e,
-    0x2001700010016000100150002001400020044000100420002003e0001002a,
-    0x1002d0002002c00020025000100240001001d0002001c0002001b0001001a,
-    0x1003b0002003a000200330001003200010031000200300002002f0001002e,
-    0x10051000200500002004f0001004e00010047000200460002004100010040,
-    0x10015000200140001004e000200460002002c000100160002004800010018,
-    0x1003b0002003a0002002f0001002e0002002c000200250001002400010016,
-    0x100160002001400010051000200500001004e000200460002004100010040,
-    0x200000001006a000200500001004e00020046000100400001002e0002002c,
-    0x2005e0002005d0001005c0001000900020008000200030001000200010001,
-    0x200550001005300020052000200540002006d0001006c0001006b0001005f,
-    0x2005900010053000200520002005800020057000100530002005200020056,
-    0x100020002005200010053000200520002005b00010053000200520002005a,
-    0x1005d0002005c00020009000100080001000300020001000100000002005e,
-    0x10008000100030002000200020001000100000002006e000200540002005f,
-    0x2005f0001005e0001005d0002005c00020055000100530002005200020009,
-    0x20002000200010001000000020070000200560002006f0001006d0002006c,
-    0x1005d0002005c000200570001005300020052000200090001000800010003,
-    0x100000002007200020058000200710001006d0002006c0002005f0001005e,
-    0x2005900010053000200520002000900010008000100030002000200020001,
-    0x2005a000200730001006d0002006c0002005f0001005e0001005d0002005c,
-    0x2005200020009000100080001000300020002000200010001000000020074,
-    0x1006d0002006c0002005f0001005e0001005d0002005c0002005b00010053,
-    0x200760002005c000100000001005d0002005c000200010001000000020075,
-    0x1005300020052000200090001000800010003000200020002000100010000,
-    0x20002000200770001006d0002006c0002005f0001005e0001005d0002005c,
-    0x2007c0002007b0002007a00020079000200780002006c0001005e00020052,
-    0x1005d0002005c000200090001000800010003000200020002000100010000,
-    0x100040002006c0001005e000200020001006d0002006c0002005f0001005e,
-    0x1000900020008000100040002000300010002000100010002000000020081,
-    0x2001b0001001a000100190002001800020017000100160001001500020014,
-    0x1002d0002002c000200250001002400020023000100220001001d0002001c,
-    0x1003b0002003a000200330001003200010031000200300002002f0001002e,
-    0x1004b0002004a000200490001004800010047000200460002004100010040,
-    0x1005700020056000200530001005200010051000200500002004f0001004e,
-    0x2006d0001006c0001006b0002006a0001005f0002005e0002005d0001005c,
-    0x200910001009600020095000200900001008f000200810002007e0001007d,
-    0x2001b0001001a000100190002001800020017000100160001001500020014,
-    0x1002d0002002c000200250001002400020023000100220001001d0002001c,
-    0x1003b0002003a000200330001003200010031000200300002002f0001002e,
-    0x1004b0002004a000200490001004800010047000200460002004100010040,
-    0x1005700020056000200530001005200010051000200500002004f0001004e,
-    0x2000000020083000100060001009600020095000200920002007e0001007d,
-    0x1000900020008000100070002000500010004000200030001000200010001,
-    0x1001900020018000200170001001600010015000200140002000b0001000a,
-    0x200250001002400020023000100220001001d0002001c0002001b0001001a,
-    0x200330001003200010031000200300002002f0001002e0001002d0002002c,
-    0x2004900010048000100470002004600020041000100400001003b0002003a,
-    0x200530001005200010051000200500002004f0001004e0001004b0002004a,
-    0x1006b0002006a0001005f0002005e0002005d0001005c0001005700020056,
-    0x1008f0002008400010082000200810002007e0001007d0002006d0001006c,
-    0x1001600010015000200140002007d0001004a000100960002009500020090,
-    0x100220001001d0002001c0002001b0001001a000100190002001800020017,
-    0x200300002002f0001002e0001002d0002002c000200250001002400020023,
-    0x2004600020041000100400001003b0002003a000200330001003200010031,
-    0x10051000200500002004f0001004e0001004b000200490001004800010047,
-    0x200180002001700010016000100150002001400020097000200580002007e,
-    0x1002400020023000100220001001d0002001c0002001b0001001a00010019,
-    0x1003200010031000200300002002f0001002e0001002d0002002c00020025,
-    0x10048000100470002004600020041000100400001003b0002003a00020033,
-    0x2005600010051000200500002004f0001004e0001004b0002004a00020049,
-    0x1004c0002009800010096000200950002007e0001007d0002005900010057,
-    0x1003c0001002b0002002a000200290001002800010013000200120002007f,
-    0x1004d000200450001004400010043000200420002003f0001003e0002003d,
-    0x2000800020005000100040002000300010002000100010002000000020080,
-    0x1001a00010019000200180002001700010016000100150002001400010009,
-    0x2002c000200250001002400020023000100220001001d0002001c0002001b,
-    0x2003a000200330001003200010031000200300002002f0001002e0001002d,
-    0x2004a0002004900010048000100470002004600020041000100400001003b,
-    0x20056000200530001005200010051000200500002004f0001004e0001004b,
-    0x1006c0001006b0002006a0001005f0002005e0002005d0001005c00010057,
-    0x20095000200900001008f00010082000200810002007e0001007d0002006d,
-    0x1001900020018000200170001001600010015000200140002009b00010096,
-    0x200250001002400020023000100220001001d0002001c0002001b0001001a,
-    0x200330001003200010031000200300002002f0001002e0001002d0002002c,
-    0x2004900010048000100470002004600020041000100400001003b0002003a,
-    0x100570002005600010051000200500002004f0001004e0001004b0002004a,
-    0x200060002009d000200520002009c00010096000200950002007e0001007d,
-    0x200950001007d000200560002004a0002009e000200930001008300020054,
-    0x20014000200a1000200990001007f0002005a0002004c000200a00002009f,
-    0x2001c0002001b0001001a0001001900020018000200170001001600010015,
-    0x1002e0001002d0002002c000200250001002400020023000100220001001d,
-    0x100400001003b0002003a000200330001003200010031000200300002002f,
-    0x1004e0001004b0002004a0002004900010048000100470002004600020041,
-    0x1007d0001005700020056000200530001005200010051000200500002004f,
-    0x200060002008f000100810001006a0002000400010096000200950002007e,
-    0x2004c000200950001007d000200560002004a000200930001008300020054,
-    0x200990001007f0002005a]
-  kh := 0x44
+    0x100310002003c000100300001002f0001002c0001002a0002004900010029,
+    0x200400001003600010035000100340002004e0002003f0001003300010032,
+    0x1003e0001003d000200450001003b0001003a000100390001003800010037,
+    0x100030001004700010000000100440001004300010042000100410001004e,
+    0x100500001004f000100050001004c0001004f000100060001004a0001004a,
+    0x100570001005600010055000100540002004e000100530001005200010051,
+    0x1003c0001005d0002005c0001003c0001005b0001005a0001005900010058,
+    0x2006c00020069000100670001005e0002005c0001004c0001004900020047,
+    0x200b3000100a2000200a00002009d0001009b00010093000200900001006e,
+    0x10062000100610002006000010040000200c2000100c0000100bd000200bb,
+    0x100900001007300020072000100630001005c00020053000100520002003c,
+    0x2005c0002004a000100490001003c000200c7000100c6000100a7000200a6,
+    0x200b90001009e0002009d00010099000200900001006a0002006900010064,
+    0x20069000100670002005c000100490001003c00010014000200be000100bd,
+    0x200bd000100b90002009e0001009d00020099000100900001004a00010017,
+    0x200bd000100b90002009e0001009d00020099000100900001004a000100be,
+    0x2005c0001004c0001004900020047000200400001003c0001001a000100be,
+    0x1009b00010093000200900001006f0002006c000200690001006700010060,
+    0x200c2000100c0000100bd000200bb000200b3000100a2000200a00002009d,
+    0x2009000020069000100670002005c0001004c00010049000200470001003c,
+    0x100bd000200bb000200b3000100a2000200a00002009d0001009b00010093,
+    0x1004c0001004900020047000200400001003c00010019000200c2000100c0,
+    0x10093000200900001006f0002006c0002006900010067000100600002005c,
+    0x100c0000100bd000200bb000200b3000100a2000200a00002009d0001009b,
+    0x100730001005c00020053000100520002003c0001007100010070000200c2,
+    0x100730001005c0002003c000200c7000100c6000100a7000200a600010090,
+    0x1006c00010069000200670001005c0002004c00020049000100470002003c,
+    0x200a2000100a00001009d0002009b0002009300010090000100740002006e,
+    0x100770001007600010075000100c2000200c0000200bd000100bb000100b3,
+    0x100900001007800010073000200720001005c00020053000100520002003c,
+    0x1007a000100790001006000020040000200c7000100c6000100a7000200a6,
+    0x100900001007b0002006a000100690001005c0001004a000200490002003c,
+    0x2003f0002003c000100be000200bd000100b90002009e0001009d00020099,
+    0x200450001002b000200490002003c0001002800020045000200400002004e,
+    0x1003c0001004e0002004e0002003f0001002d000200400001002e00020049,
+    0x200a7000100a60002009000020073000100720002005c0001005300020052,
+    0x1004c00010049000200470001003c0002005c0001003c000100c7000200c6,
+    0x1009b00010093000200900001006e0002006c00020069000100670002005c,
+    0x200c2000100c0000100bd000200bb000200b3000100a2000200a00002009d,
+    0x1006a000200690002005c0002004a000100490001003c0002006000010040,
+    0x1003c000200be000100bd000200b90001009e0002009d0001009900020090,
+    0x2005c0001004c00010049000200470001003c000200690002005c00010049,
+    0x200a00002009d0001009b00010093000200900002006c0002006900010067,
+    0x100900001003d000200c2000100c0000100bd000200bb000200b3000100a2,
+    0x20095000100940001004100010093000200920001004e0001003e00020091,
+    0x1007c00010099000200980001004400020097000100430002009600010042,
+    0x20099000100900001007f0001004a0001009d0002009b0001009000010047,
+    0x1004f0002009e0001009d00020099000100900001004a0002009e0001009d,
+    0x200a0000100930001004c000200a3000100a2000200940001009300010082,
+    0x10050000200a3000100a200020094000100930001004f00010081000100a2,
+    0x200a70002009000010053000200a600010052000200a500010051000200a4,
+    0x200aa00010056000200a900010055000200a800020093000100540002004e,
+    0x1005a000200ad0002009400010059000200ac00010058000200ab00010057,
+    0x20099000200940002009300020090000200af000200990001005b000200ae,
+    0x20049000100470002003c000100b0000200a2000200930002009d00020090,
+    0x200bd000100bb0001009d0002009b0001009000010069000200670001005c,
+    0x100730001005c00010055000200530002003c000200b4000100b0000200b3,
+    0x200bd000200b9000100c9000200c7000200a9000100a70001009000020075,
+    0x100a700010090000100730001005c000200530002003c000200c2000200b3,
+    0x100b0000100ad0001009400010079000100600002005900020040000200c7,
+    0x200cd000200b4]
+  kh := 0x17
   kφ := 1
   frees := []
-  pairs := [
-    (2, ⟨[(69, -1), (70, 1), (95, 1), (96, -1), (102, 1), (103, -1), (128, -1), (129, 1)],
-      0x10220aaa0000000000000404011402000aa80000000000000000000008a080,
-      ofLimbs [
-        0x2000000010000000000000000000000020000000000000000000000000000,
-        0x2000000000000,
-        0x0,
-        0x0,
-        0x0,
-        0x0,
-        0x2000000020000000200000000000000000000000000000000000000000000,
-        0x2000000020000,
-        0x1000000010000000000000000000000000000000000020000,
-        0x10000000000000000000000000000000000000002,
-        0x100000000,
-        0x0,
-        0x0,
-        0x1000000010000000100000001000000000000000000000000000000000000,
-        0x10000000000000001000000000000000000000002000000010000,
-        0x10000000000000000]⟩)]
-  bcells := []
+  pairs := []
+  bcells := [
+    ⟨[(0, -1), (1, 1), (2, -1), (3, 1), (4, 1), (5, -1), (6, 1), (7, -1), (8, -1),
+      (9, 1), (10, 1), (11, -1), (12, 1), (13, -1), (14, 1), (15, -1), (16, -1),
+      (17, 1), (18, -1), (19, 1), (20, 1), (21, -1), (22, -1), (23, 1)],
+     0x800000,
+     ofLimbs [
+       0x0,
+       0x20000000000000000000000000000]⟩]
 
 /-- Level 4: the chains with 4 points. -/
 def lv4 : FLevel where
-  nl := 0xa2
+  nl := 0xd0
   mt := ofLimbs [
-    0x3000880c00210240108090041024004809001102200880880210220048088011,
-    0x101810040503008080c020103004080c010103002080c008103001080c00410,
-    0x28120009048001812000504042081010810404028101009040140810050104,
-    0x8081402010500408140101050020814008105001081400410500088140021048,
-    0x18220005081040820410108100282040090802808200a0108020182008050500,
-    0x8240101090020824008109001082400410900088240021088002822000908800,
-    0x400a011002018400805100140840050110010184004050900808240201090040,
-    0x400910088084022011008208402081100420840108110040284010091002808,
-    0x101210020884008121001088400412100088840021101040840410110100284,
-    0x414100089040021402008900802140200490080112100808840201210040884,
-    0x2160000498000114100809040201410040904010141002090400814100109040,
-    0x1600080980020160004098001016000209800081600010980004160000898000,
-    0x8008806002082800820584020061004018400806100101840020610000984000,
-    0x1002060400428100106040022810008601004280401060100128040046002202,
-    0x106800022a000086800012a000046040202810080604010281004060400828,
-    0x82840002a100006800202a000806800102a000406800082a000206800042a0,
-    0xa100802840100a100202840040a10]
+    0x8140080412020081202004120101012010081108010110800811008081100804,
+    0x818040101804004180200818020041404010140400414010101401008140080,
+    0x82202004220101022010082108010210800821008082100804180801018080,
+    0x4004280200828020042404010240400424010102401008240080824008042202,
+    0x101042010084108010410800841008084100804280801028080082804010280,
+    0x8020044404010440400444010104401008440080844008044202008420200442,
+    0x5001010500100850008085000804480801048080084804010480400448020084,
+    0x510001051000085100004500801050080085004010500400450020085002004,
+    0x1054000085400004520200052010005200010520000852000045108000510080,
+    0x5804000580200058000105800008580000454040005401000540080054000,
+    0x8008600401060040046002008600200460010106001008600080860008045808,
+    0x1062000086200004610800061008006100010610000861000046008010600,
+    0x8000046404000640100064008006400010640000864000046202000620100062,
+    0x8108010810800881008088100804680800068040006802000680001068000086,
+    0x840400484010108401008840080884008048202008820200482010108201008,
+    0x890008089000804880801088080088804010880400488020088802004840401,
+    0x89100004900801090080089004010900400490020089002004900101090010,
+    0x4920200092010009200010920000892000049108000910080091000109100,
+    0x200098000109800008980000494040009401000940080094000109400008940,
+    0x4004a002008a002004a001010a001008a000808a0008049808000980400098,
+    0xa200004a108000a100800a100010a100008a100004a008010a008008a004010a,
+    0xa401000a400800a400010a400008a400004a202000a201000a200010a200008,
+    0xa808000a804000a802000a800010a800008a800004a40400]
   ft := ofLimbs [
-    0x390037002d001700390036002c001600380037002b001500380036002a0014,
-    0x3d003b002f001b003d003a002e001a003c003b002b0019003c003a002a0018,
-    0x41003f002f00230041003e002e00220040003f002d00210040003e002c0020,
-    0x43003f003300270043003e003200260042003f003100250042003e00300024,
-    0x5500540046000100550053004500000044003f003500290044003e00340028,
-    0x590058004800090059005700470008005600540050000300560053004f0002,
-    0x5d005c0046001d005d005b0045001c005a0058004e000b005a0057004d000a,
-    0x610060004a00210061005f00490020005e005c0048001f005e005b0047001e,
-    0x630060004e00250063005f004d002400620060004c00230062005f004b0022,
-    0x650060005200290065005f0051002800640060005000270064005f004f0026,
-    0x77007500730007007700740072000600760075006700050076007400660004,
-    0x7b007900710013007b007800700012007a007900690011007a007800680010,
-    0x7f007d0069001f007f007c0068001e007e007d0067001d007e007c0066001c,
-    0x830081006d002300830080006c002200820081006b002100820080006a0020,
-    0x85008100710027008500800070002600840081006f002500840080006e0024,
-    0x93009200880001009300910087000000860081007300290086008000720028,
-    0x97009600880005009700950087000400940092008e000300940091008d0002,
-    0x9b009a008a0009009b009900890008009800960090000700980095008f0006,
-    0x9f009e008c000d009f009d008b000c009c009a008c000b009c0099008b000a,
-    0xa300a2008a001100a300a10089001000a0009e0090000f00a0009d008f000e,
-    0xb300b200a8002100b300b100a7002000a400a2008e001300a400a1008d0012,
-    0xb500b200ac002500b500b100ab002400b400b200aa002300b400b100a90022,
-    0xb700b200b0002900b700b100af002800b600b200ae002700b600b100ad0026,
-    0xc700c500bb001700c700c400ba001600c600c500b9001500c600c400b80014,
-    0xcb00c900bd002300cb00c800bc002200ca00c900bb002100ca00c800ba0020,
-    0xcd00c900c1002700cd00c800c0002600cc00c900bf002500cc00c800be0024,
-    0xd100d000b900a600d100cf00b800a500ce00c900c3002900ce00c800c20028,
-    0xd300d000bd00aa00d300cf00bc00a900d200d000bb00a800d200cf00ba00a7,
-    0xd500d000c100ae00d500cf00c000ad00d400d000bf00ac00d400cf00be00ab,
-    0xd700d000c900b200d700cf00c800b100d600d000c300b000d600cf00c200af,
-    0xd700d500cd00b600d700d400cc00b500d700d300cb00b400d700d200ca00b3,
-    0xe700e400e2000e00e600e500df000d00e600e400de000c00d700d600ce00b7,
-    0xeb00e800dc001a00ea00e900d9001900ea00e800d8001800e700e500e3000f,
-    0xef00ec00dc002200ee00ed00db002100ee00ec00da002000eb00e900dd001b,
-    0xf100ec00e0002600f000ed00df002500f000ec00de002400ef00ed00dd0023,
-    0xf500f300d800a500f200ed00e3002900f200ec00e2002800f100ed00e10027,
-    0xf700f300dc00a900f600f400db00a800f600f300da00a700f500f400d900a6,
-    0xf900f300e000ad00f800f400df00ac00f800f300de00ab00f700f400dd00aa,
-    0xfb00f300ec00b100fa00f400e300b000fa00f300e200af00f900f400e100ae,
-    0xfb00f800f000b500fb00f700ef00b400fb00f600ee00b300fb00f400ed00b2,
-    0xfb00fa00f200b700fb00f900f100b6]
+    0x3a00380035001b003a00370034001a00390037002d001900390036002c0018,
+    0x3f003c0031001f003f003b0030001e003e003d002f001d003e003c002e001c,
+    0x440042002f002300440041002e002200430041002d002100430040002c0020,
+    0x49004700310027004900460030002600450042003300250045004000320024,
+    0x4b00480035002b004b00470034002a004a004800330029004a004600320028,
+    0x5a00580055001b005a00570054001a00590057004d001900590056004c0018,
+    0x5f005c0051001f005f005b0050001e005e005d004f001d005e005c004e001c,
+    0x640062004f002300640061004e002200630061004d002100630060004c0020,
+    0x69006700510027006900660050002600650062005300250065006000520024,
+    0x6b00680055002b006b00670054002a006a006800530029006a006600520028,
+    0x7a00780075001b007a00770074001a00790077006d001900790076006c0018,
+    0x7f007c0071001f007f007b0070001e007e007d006f001d007e007c006e001c,
+    0x840082006f002300840081006e002200830081006d002100830080006c0020,
+    0x89008700710027008900860070002600850082007300250085008000720024,
+    0x8b00880075002b008b00870074002a008a008800730029008a008600720028,
+    0x90008e006f002f0090008d006e002e008f008d006d002d008f008c006c002c,
+    0x92008e007300330092008c007200320091008d007100310091008c00700030,
+    0x94008d007700370094008c007600360093008e007500350093008d00740034,
+    0x95008c007b003b00940093007a003a0094008f007900390094008e00780038,
+    0x950091007f003f00950090007e003e0095008e007d003d0095008d007c003c,
+    0x96008f008300430096008e008200420096008d008100410096008c00800040,
+    0x97008d008700470097008c0086004600960092008500450096009000840044,
+    0x970093008b004b00970092008a004a00970091008900490097008e00880048,
+    0x9c009a006f004f009c0099006e004e009b0099006d004d009b0098006c004c,
+    0x9e009a00730053009e009800720052009d009900710051009d009800700050,
+    0xa000990077005700a0009800760056009f009a00750055009f009900740054,
+    0xa10098007b005b00a0009f007a005a00a0009b0079005900a0009a00780058,
+    0xa1009d007f005f00a1009c007e005e00a1009a007d005d00a10099007c005c,
+    0xa2009b0083006300a2009a0082006200a200990081006100a2009800800060,
+    0xa300990087006700a300980086006600a2009e0085006500a2009c00840064,
+    0xa3009f008b006b00a3009e008a006a00a3009d0089006900a3009a00880068,
+    0xb200b000ad001b00b200af00ac001a00b100af00a5001900b100ae00a40018,
+    0xb700b400a9001f00b700b300a8001e00b600b500a7001d00b600b400a6001c,
+    0xbc00ba00a7002300bc00b900a6002200bb00b900a5002100bb00b800a40020,
+    0xc100bf00a9002700c100be00a8002600bd00ba00ab002500bd00b800aa0024,
+    0xc300c000ad002b00c300bf00ac002a00c200c000ab002900c200be00aa0028,
+    0xc800c600a7002f00c800c500a6002e00c700c500a5002d00c700c400a4002c,
+    0xca00c600ab003300ca00c400aa003200c900c500a9003100c900c400a80030,
+    0xcc00c500af003700cc00c400ae003600cb00c600ad003500cb00c500ac0034,
+    0xcd00c400b3003b00cc00cb00b2003a00cc00c700b1003900cc00c600b00038,
+    0xcd00c900b7003f00cd00c800b6003e00cd00c600b5003d00cd00c500b4003c,
+    0xce00c700bb004300ce00c600ba004200ce00c500b9004100ce00c400b80040,
+    0xcf00c500bf004700cf00c400be004600ce00ca00bd004500ce00c800bc0044,
+    0xcf00cb00c3004b00cf00ca00c2004a00cf00c900c1004900cf00c600c00048,
+    0xd400d200a7004f00d400d100a6004e00d300d100a5004d00d300d000a4004c,
+    0xd600d200ab005300d600d000aa005200d500d100a9005100d500d000a80050,
+    0xd800d100af005700d800d000ae005600d700d200ad005500d700d100ac0054,
+    0xd900d000b3005b00d800d700b2005a00d800d300b1005900d800d200b00058,
+    0xd900d500b7005f00d900d400b6005e00d900d200b5005d00d900d100b4005c,
+    0xda00d300bb006300da00d200ba006200da00d100b9006100da00d000b80060,
+    0xdb00d100bf006700db00d000be006600da00d600bd006500da00d400bc0064,
+    0xdb00d700c3006b00db00d600c2006a00db00d500c1006900db00d200c00068]
   hoff := ofLimbs [
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0x0,
-    0x700000006000000050000000400000003000000020000000100000000,
-    0xa0000000a0000000a0000000a0000000a0000000a0000000900000008,
-    0xa0000000a0000000a0000000a0000000a0000000a0000000a0000000a,
-    0xa0000000a0000000a0000000a0000000a0000000a0000000a0000000a,
-    0xc0000000b0000000a0000000a0000000a0000000a0000000a0000000a,
-    0x14000000130000001200000011000000100000000f0000000e0000000d,
-    0x1400000014000000140000001400000014000000140000001400000014,
-    0x1400000014000000140000001400000014000000140000001400000014,
-    0x140000001400000014]
+    0x300000003000000030000000200000002000000010000000000000000,
+    0xb0000000a000000090000000800000007000000060000000500000004,
+    0x120000001100000010000000100000000f0000000e0000000d0000000c,
+    0x1700000016000000150000001400000013000000130000001300000012,
+    0x31000000300000002f0000002e0000002d0000002c0000002b0000002a,
+    0x5c0000005c0000005c0000005c0000005c0000005c0000005c0000005c,
+    0x5c0000005c0000005c0000005c0000005c0000005c0000005c0000005c,
+    0x5c0000005c0000005c0000005c0000005c0000005c0000005c0000005c,
+    0x5d0000005c0000005c0000005c0000005c0000005c0000005c0000005c,
+    0x60000000600000005f0000005f0000005e0000005e0000005e0000005d,
+    0x6000000060000000600000006000000060000000600000006000000060,
+    0x6000000060000000600000006000000060000000600000006000000060,
+    0xa1000000a0000000740000007400000074000000740000007400000074,
+    0xe4000000e4000000cf000000cf000000ce000000ce000000ce000000a1,
+    0xe4000000e4000000e4000000e4000000e4000000e4000000e4000000e4,
+    0xe8000000e6000000e4000000e4000000e4000000e4000000e4000000e4,
+    0xf2000000f0000000ee000000ec000000ea000000ea000000ea000000e8,
+    0x10200000100000000fe000000fc000000fa000000f8000000f6000000f4,
+    0x10400000104000001040000010400000104000001040000010400000104,
+    0x10600000106000001060000010500000105000001040000010400000104,
+    0x10800000108000001080000010800000108000001080000010700000107,
+    0x10800000108000001080000010800000108000001080000010800000108,
+    0x11c000001140000011000000110000001100000010c0000010800000108,
+    0x12600000126000001260000012500000125000001240000012400000120,
+    0x134000001340000012c0000012800000128000001280000012700000127,
+    0x17800000168000001680000015000000148000001440000014400000134,
+    0x188]
   hent := ofLimbs [
-    0x1000700010006000100050001000400010003000100020001000100010000,
-    0x1000f0001000e0001000d0001000c0001000b0001000a0001000900010008,
-    0x10013000100120001001100010010]
-  kh := 1
+    0x2000b0002000a000200090002000800020007000200040002000200020001,
+    0x200130002001200020011000200100002000f0002000e0002000d0002000c,
+    0x100010002001e0002001d0002001c0002001b000200180002001600020015,
+    0x2001e0001001d00010018000200150002000b0001000a0002000900020004,
+    0x20045000200400001003d0001003300020032000100310001002c00020029,
+    0x2002500020024000200230002002200020021000200200002004700010046,
+    0x2000f0001000e0002000d0001000c00020008000100070002000200020026,
+    0x200200001001c0002001b0001001600020013000100120001001100020010,
+    0x2002f0001002a000200260002002500010024000100230002002200010021,
+    0x2003a00020039000100380001003700020036000100350002003400010030,
+    0x2004b0001004a000200490001004800020044000100430002003e0001003b,
+    0x100050001000600010003000100000002004f0001004e0001004d0002004c,
+    0x2001d00020018000100150001000b0002000a000100090001000400020001,
+    0x2003d0002003300010032000200310002002c000100290002001f0001001e,
+    0x2000c00010008000200070001000200010047000200460001004500010040,
+    0x20016000100130002001200020011000100100001000f0002000e0001000d,
+    0x1002500020024000200230001002200020021000100200002001c0001001b,
+    0x100360002003500010034000200300001002f0002002a0002002700010026,
+    0x10044000200430001003e0002003b0001003a000100390002003800020037,
+    0x1004f0002004e0002004d0001004c0001004b0002004a0001004900020048,
+    0x1000f0002000e0001000d0002000c00010008000200070001000200010014,
+    0x2001c0001001b000100170002001600010013000200120002001100010010,
+    0x2002700010026000100250002002400020023000100220002002100010020,
+    0x2003800020037000100360002003500010034000200300001002f0002002a,
+    0x100490002004800010044000200430001003e0002003b0001003a00010039,
+    0x200010001001a0001004f0002004e0002004d0001004c0001004b0002004a,
+    0x2001d0001001900020018000100150001000b0002000a0001000900010004,
+    0x2003d0002003300010032000200310002002c000100290002001f0001001e,
+    0x1002a00020002000100290002000100010047000200460001004500010040,
+    0x100310002000900010030000200080001002f000200070001002c00020004,
+    0x100350002000d000100340002000c000100330002000b000100320002000a,
+    0x10039000200110001003800020010000100370002000f000100360002000e,
+    0x1002d0001002e0001002b000100280001003b000200130001003a00020012,
+    0x200400001002c00010018000200040002003d000100290001001500020001,
+    0x100200002001c0002000c00010008000200430001002f0001001b00020007,
+    0x2004900010035000100210002000d00020048000100440001003400020030,
+    0x10041000100420001003f0001003c0002003e0001002a0001001600020002,
+    0x2001d00010015000100090002000100010044000200300002001c00010008,
+    0x2000a000100090001000400020001000100450002003d0002003100010029,
+    0x10032000200310002002c000100290001001e0002001d0002001800010015,
+    0x1004a00020036000200220001000e0002004600010045000100400002003d,
+    0x1004b00020043000200370001002f000200230001001b0001000f00020007,
+    0x200200001001c00010011000200100001000e0002000d0001000c00020008,
+    0x2003600010035000200340001003000020025000100240002002200010021,
+    0x1004d0002004c0001004a0002004900010048000200440002003900010038,
+    0x1002400020022000200200001001c000200100001000e0001000c00020008,
+    0x2004c0001004a000100480002004400010038000200360002003400010030,
+    0x10026000200230001001b00020016000200120001000f0002000700010002,
+    0x2004e0001004b000200430001003e0001003a000200370001002f0002002a]
+  kh := 0x2d
   kφ := 1
   frees := [
-    ⟨[(0, -1), (1, 1), (2, 1), (3, -1), (4, 1), (5, -1), (6, -1), (7, 1), (8, -1),
-      (9, 1), (10, 1), (11, -1), (82, 1), (83, -1), (84, -1), (85, 1), (92, 1),
-      (93, -1), (94, -1), (95, 1), (106, -1), (107, 1), (108, 1), (109, -1), (129, -1),
-      (130, 1), (131, 1), (132, -1), (143, 1), (144, -1), (147, -1), (148, 1)],
-     0x10010000000000000000000000000000000000,
+    ⟨[(60, -1), (64, 1), (71, 1), (73, -1), (76, -1), (79, 1), (92, 1), (96, -1),
+      (103, -1), (105, 1), (108, 1), (111, -1), (144, 1), (148, -1), (155, -1),
+      (157, 1), (160, 1), (163, -1), (176, -1), (180, 1), (187, 1), (189, -1),
+      (192, -1), (195, 1)],
+     0x8808802000000000000000000120000000000000008000000000,
      ofLimbs [
        0x0,
        0x0,
+       0x20000000000000000000000000000,
+       0x0,
+       0x0,
+       0x0,
+       0x100000000000100000000000000000000,
        0x0,
        0x0,
        0x0,
        0x0,
-       0x0,
-       0x0,
-       0x200000000000000000000000000000000,
-       0x20000000000000000]⟩]
+       0x2000000000000000000000000000000000000000100000000000000000000,
+       0x1000000000000000100000000000000000000000000000002000000000000]⟩]
   pairs := []
-  bcells := [
-    ⟨[(18, -1), (19, 1), (20, 1), (21, -1), (22, -1), (23, 1), (24, 1), (25, -1),
-      (26, -1), (27, 1), (28, 1), (29, -1), (34, -1), (35, 1), (36, -1), (37, 1),
-      (40, 1), (41, -1), (42, -1), (43, 1), (44, 1), (45, -1), (46, -1), (47, 1),
-      (48, 1), (49, -1), (50, -1), (51, 1), (58, 1), (59, -1), (60, 1), (61, -1),
-      (62, 1), (63, -1), (64, -1), (65, 1), (66, -1), (67, 1), (68, 1), (69, -1),
-      (70, 1), (71, -1), (72, -1), (73, 1), (74, 1), (75, -1), (76, -1), (77, 1),
-      (78, -1), (79, 1), (80, 1), (81, -1), (86, 1), (87, -1), (90, -1), (91, 1),
-      (125, -1), (126, 1), (127, 1), (128, -1), (149, 1), (150, -1), (153, -1), (154, 1)],
-     0x400400000000000000000000000000000000000,
-     ofLimbs [
-       0x0,
-       0x0,
-       0x0,
-       0x0,
-       0x0,
-       0x0,
-       0x0,
-       0x0,
-       0x200000000000000000000000000000000000000000000000000000000,
-       0x20000000000000000000000000000000000000000]⟩]
+  bcells := []
 
 /-- Level 5: the chains with 5 points. -/
 def lv5 : FLevel where
-  nl := 0x14
+  nl := 0x50
   mt := ofLimbs [
-    0x1008098402016100409840101610020984008161001098400416100089840021,
-    0x80a840201a10040a840101a10020a840081a10010a840041a10008a8400216,
-    0xa1]
+    0x8540080452020085202004520101052010085108010510800851008085100804,
+    0x858040105804004580200858020045404010540400454010105401008540080,
+    0x86202004620101062010086108010610800861008086100804580801058080,
+    0x4004680200868020046404010640400464010106401008640080864008046202,
+    0x101092010089108010910800891008089100804680801068080086804010680,
+    0x8020049404010940400494010109401008940080894008049202008920200492,
+    0xa108010a108008a100808a100804980801098080089804010980400498020089,
+    0xa404004a401010a401008a400808a400804a202008a202004a201010a201008,
+    0xa808010a808008a804010a804004a802008a802004a40401]
   ft := ofLimbs [
-    0x5500790076006e0062005400780077006d0061005300780076006c00600052,
-    0x660058007a0077007100650057007a007600700064005600790077006f0063,
-    0x750069005b007c007600740068005a007b0077007300670059007b00760072,
-    0x9b009300870054009d009c009200860053009d009b009100850052007c0077,
-    0x9f009c0096008a0057009f009b009500890056009e009c009400880055009e,
-    0x5b00a1009b0099008d005a00a0009c0098008c005900a0009b0097008b0058,
-    0xa1009c009a008e]
+    0x3004a00470044002a000200490047003d0029000100490046003c00280000,
+    0x2e0006004e004d003f002d0005004e004c003e002c0004004a00480045002b,
+    0x3d0031000900530050003c00300008004f004c0041002f0007004f004b0040,
+    0x5000420034000c00540052003f0033000b00540051003e0032000a00530051,
+    0x59005700410037000f0059005600400036000e0055005200430035000d0055,
+    0x13005b00570044003a0012005a0058004300390011005a0056004200380010,
+    0x2a001600690067005d0029001500690066005c00280014005b00580045003b,
+    0x5f002d0019006e006c005e002c0018006a00680065002b0017006a00670064,
+    0x70005c0030001c006f006c0061002f001b006f006b0060002e001a006e006d,
+    0x740072005f0033001f00740071005e0032001e00730071005d0031001d0073,
+    0x23007900760060003600220075007200630035002100750070006200340020,
+    0x3a0026007a0078006300390025007a00760062003800240079007700610037,
+    0x91007d0001009d009a0090007c0000007b00780065003b0027007b00770064,
+    0xa0009200800004009e009c0099007f0003009e009b0098007e0002009d009b,
+    0xa300a000950083000700a3009f00940082000600a200a100930081000500a2,
+    0xb00a800a500920086000a00a700a500910085000900a700a4009000840008,
+    0x8a000e00a900a600970089000d00a900a400960088000c00a800a600930087,
+    0x97008d001100ae00aa0096008c001000ad00ab0095008b000f00ad00aa0094,
+    0xba00b0007c001400af00ac0099008f001300af00ab0098008e001200ae00ac,
+    0xbe00bc00b9007f001700be00bb00b8007e001600bd00bb00b1007d001500bd,
+    0x1b00c300bf00b40082001a00c200c100b30081001900c200c000b200800018,
+    0x86001e00c700c500b10085001d00c700c400b00084001c00c300c000b50083,
+    0xb70089002100c900c400b60088002000c800c600b30087001f00c800c500b2,
+    0xca00b6008c002400cd00cb00b5008b002300cd00ca00b4008a002200c900c6,
+    0xcf00cc00b9008f002700cf00cb00b8008e002600ce00cc00b7008d002500ce]
   hoff := 0
   hent := 0
   kh := 0
@@ -5338,37 +4678,37 @@ theorem rows_ok_0 : cert.rowsOK 0 0 1 = true :=
 
 theorem level_ok_1 : cert.levelOK 1 = true := by decide +kernel
 
-theorem rows_ok_1_0 : cert.rowsOK 1 0 26 = true := by decide +kernel
+theorem rows_ok_1_0 : cert.rowsOK 1 0 28 = true := by decide +kernel
 
-theorem rows_ok_1 : cert.rowsOK 1 0 26 = true :=
+theorem rows_ok_1 : cert.rowsOK 1 0 28 = true :=
   rows_ok_1_0
 
 theorem level_ok_2 : cert.levelOK 2 = true := by decide +kernel
 
-theorem rows_ok_2_0 : cert.rowsOK 2 0 136 = true := by decide +kernel
+theorem rows_ok_2_0 : cert.rowsOK 2 0 120 = true := by decide +kernel
 
-theorem rows_ok_2 : cert.rowsOK 2 0 136 = true :=
+theorem rows_ok_2 : cert.rowsOK 2 0 120 = true :=
   rows_ok_2_0
 
 theorem level_ok_3 : cert.levelOK 3 = true := by decide +kernel
 
-theorem rows_ok_3_0 : cert.rowsOK 3 0 252 = true := by decide +kernel
+theorem rows_ok_3_0 : cert.rowsOK 3 0 220 = true := by decide +kernel
 
-theorem rows_ok_3 : cert.rowsOK 3 0 252 = true :=
+theorem rows_ok_3 : cert.rowsOK 3 0 220 = true :=
   rows_ok_3_0
 
 theorem level_ok_4 : cert.levelOK 4 = true := by decide +kernel
 
-theorem rows_ok_4_0 : cert.rowsOK 4 0 162 = true := by decide +kernel
+theorem rows_ok_4_0 : cert.rowsOK 4 0 208 = true := by decide +kernel
 
-theorem rows_ok_4 : cert.rowsOK 4 0 162 = true :=
+theorem rows_ok_4 : cert.rowsOK 4 0 208 = true :=
   rows_ok_4_0
 
 theorem level_ok_5 : cert.levelOK 5 = true := by decide +kernel
 
-theorem rows_ok_5_0 : cert.rowsOK 5 0 20 = true := by decide +kernel
+theorem rows_ok_5_0 : cert.rowsOK 5 0 80 = true := by decide +kernel
 
-theorem rows_ok_5 : cert.rowsOK 5 0 20 = true :=
+theorem rows_ok_5 : cert.rowsOK 5 0 80 = true :=
   rows_ok_5_0
 
 theorem levels_upto_1 : allBelow 1 (fun L ↦ cert.levelOK L && cert.rowsOK L 0 (cert.lvl L).nl) =
@@ -5401,22 +4741,22 @@ theorem ok : cert.ok code = true :=
 
 theorem low_ok : lall Block.lowOK (cert.toCert code).blocks = true := by decide +kernel
 
-theorem values : HomologyValues.ofCert (cert.toCert code) = ⟨false, false, false, true⟩ := by
+theorem values : HomologyValues.ofCert (cert.toCert code) = ⟨false, false, false, false⟩ := by
   decide +kernel
 
 /-- The homology values of the space. -/
-theorem agrees : (⟨false, false, false, true⟩ : HomologyValues).Agrees code.Space :=
+theorem agrees : (⟨false, false, false, false⟩ : HomologyValues).Agrees code.Space :=
   values ▸ HomologyValues.agrees_ofCert (FCert.sound ok) low_ok
 
-end FixedPi30
+end FixedPi35
 
-namespace FixedPi38
+namespace FixedPi43
 
-end FixedPi38
+end FixedPi43
 
-namespace FixedPi46
+namespace FixedPi51
 
-end FixedPi46
+end FixedPi51
 
 end TopologyByExample.FinitePoset.HomologyCert
 
@@ -5424,612 +4764,595 @@ namespace TopologyByExample.FinitePoset.Pi1Cert.Examples
 
 open TopologyByExample.GroupCert TopologyByExample.GroupCert.Examples
 
-/-- The space: component 30. -/
-def fixedPi30Code : Code :=
+/-- The space: component 35. -/
+def fixedPi35Code : Code :=
   ⟨[
-    1, 2, 7, 11, 19, 35, 67, 131, 259, 515, 1287, 2567, 4235, 8835, 16651, 32819, 65619, 131087,
-    263139, 885747, 1447919, 2509807, 4226959, 8651763, 25461747, 42279923], by decide +kernel⟩
+    1, 2, 4, 8, 16, 35, 67, 145, 273, 530, 1042, 2060, 4120, 8204, 16404, 32792, 66739, 131891,
+    262867, 525651, 1083420, 2109468, 4216860, 8445980, 32569372, 49346588, 133232668, 200341532],
+      by decide +kernel⟩
 
-/-- A BFS spanning tree of the comparability graph of `fixedPi30Code`. -/
-def fixedPi30Tree : TreeData :=
+/-- A BFS spanning tree of the comparability graph of `fixedPi35Code`. -/
+def fixedPi35Tree : TreeData :=
   ⟨0,
   [
-    0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    0, 5, 14, 12, 7, 0, 0, 0, 0, 17, 16, 20, 4, 21, 4, 4, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4],
   [
-    0, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]⟩
+    0, 2, 4, 4, 2, 1, 1, 1, 1, 2, 2, 4, 3, 4, 3, 3, 1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3]⟩
 
-theorem fixedPi30Tree_check : fixedPi30Tree.check fixedPi30Code = true := by decide +kernel
+theorem fixedPi35Tree_check : fixedPi35Tree.check fixedPi35Code = true := by decide +kernel
 
-/-- The strictly comparable pairs of `fixedPi30Code`. -/
-def fixedPi30Pairs : List (ℕ × ℕ) :=
+/-- The strictly comparable pairs of `fixedPi35Code`. -/
+def fixedPi35Pairs : List (ℕ × ℕ) :=
   [
-    (0, 2), (1, 2), (0, 3), (1, 3), (0, 4), (1, 4), (0, 5), (1, 5), (0, 6), (1, 6), (0, 7), (1, 7),
-    (0, 8), (1, 8), (0, 9), (1, 9), (0, 10), (1, 10), (2, 10), (8, 10), (0, 11), (1, 11), (2, 11),
-    (9, 11), (0, 12), (1, 12), (3, 12), (7, 12), (0, 13), (1, 13), (7, 13), (9, 13), (0, 14),
-    (1, 14), (3, 14), (8, 14), (0, 15), (1, 15), (4, 15), (5, 15), (0, 16), (1, 16), (4, 16),
-    (6, 16), (0, 17), (1, 17), (2, 17), (3, 17), (0, 18), (1, 18), (5, 18), (6, 18), (7, 18),
-    (8, 18), (9, 18), (0, 19), (1, 19), (4, 19), (5, 19), (6, 19), (7, 19), (8, 19), (9, 19),
-    (15, 19), (16, 19), (18, 19), (0, 20), (1, 20), (2, 20), (3, 20), (5, 20), (6, 20), (7, 20),
-    (8, 20), (9, 20), (10, 20), (12, 20), (17, 20), (18, 20), (0, 21), (1, 21), (2, 21), (3, 21),
-    (5, 21), (6, 21), (7, 21), (8, 21), (9, 21), (11, 21), (14, 21), (17, 21), (18, 21), (0, 22),
-    (1, 22), (2, 22), (3, 22), (7, 22), (8, 22), (9, 22), (10, 22), (11, 22), (12, 22), (13, 22),
-    (14, 22), (0, 23), (1, 23), (4, 23), (5, 23), (6, 23), (7, 23), (8, 23), (9, 23), (18, 23),
-    (0, 24), (1, 24), (4, 24), (5, 24), (6, 24), (7, 24), (8, 24), (9, 24), (15, 24), (18, 24),
-    (23, 24), (0, 25), (1, 25), (4, 25), (5, 25), (6, 25), (7, 25), (8, 25), (9, 25), (13, 25),
-    (16, 25), (18, 25), (23, 25)]
+    (0, 5), (1, 5), (0, 6), (1, 6), (0, 7), (4, 7), (0, 8), (4, 8), (1, 9), (4, 9), (1, 10),
+    (4, 10), (2, 11), (3, 11), (3, 12), (4, 12), (2, 13), (3, 13), (2, 14), (4, 14), (3, 15),
+    (4, 15), (0, 16), (1, 16), (4, 16), (5, 16), (7, 16), (10, 16), (0, 17), (1, 17), (4, 17),
+    (5, 17), (8, 17), (9, 17), (0, 18), (1, 18), (4, 18), (6, 18), (7, 18), (9, 18), (0, 19),
+    (1, 19), (4, 19), (6, 19), (8, 19), (10, 19), (2, 20), (3, 20), (4, 20), (11, 20), (15, 20),
+    (2, 21), (3, 21), (4, 21), (12, 21), (13, 21), (2, 22), (3, 22), (4, 22), (11, 22), (12, 22),
+    (14, 22), (2, 23), (3, 23), (4, 23), (13, 23), (14, 23), (15, 23), (2, 24), (3, 24), (4, 24),
+    (11, 24), (12, 24), (13, 24), (14, 24), (15, 24), (20, 24), (21, 24), (22, 24), (23, 24),
+    (2, 25), (3, 25), (4, 25), (11, 25), (12, 25), (13, 25), (14, 25), (15, 25), (20, 25),
+    (21, 25), (22, 25), (23, 25), (2, 26), (3, 26), (4, 26), (11, 26), (12, 26), (13, 26),
+    (14, 26), (15, 26), (20, 26), (21, 26), (22, 26), (23, 26), (24, 26), (25, 26), (2, 27),
+    (3, 27), (4, 27), (11, 27), (12, 27), (13, 27), (14, 27), (15, 27), (20, 27), (21, 27),
+    (22, 27), (23, 27), (24, 27), (25, 27)]
 
-theorem fixedPi30Pairs_eq : edgeList fixedPi30Code = fixedPi30Pairs := by decide +kernel
+theorem fixedPi35Pairs_eq : edgeList fixedPi35Code = fixedPi35Pairs := by decide +kernel
 
-/-- The generator indices of `fixedPi30Pairs`, packed. -/
-def fixedPi30Index : IdxTable :=
-  ⟨8, ofChunks [
-      722834354476154880, 2603111474361536012, 7519972623614225448, 505813835978931313,
-      2096730264528816905, 5783528130336072993, 2104650077, 1590333618415206400, 50577534877696,
-      6181188, 0, 3386707065813204992, 409402146816, 0, 2738188573441261568, 7638104968976662570,
-      32371, 0, 6000547539940550400, 2138336000, 0, 4265753456733585408, 141241811489863, 0,
-      505085952, 9328763938659646516, 0, 9851624186118144, 7953733289472491520, 33399,
-      2233810703943204864, 6289908231225475072, 2205708130, 0, 0, 6488139, 0, 0, 430973124608, 0,
-      0, 28429299065290752, 0, 0, 0, 2214592614, 0, 0, 6772992, 0, 0, 34058472182005504, 0, 0,
-      1073741824, 34048, 0, 6506857036620234752, 0, 0, 4683743612465315840, 147860423203662, 0, 0,
-      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9762396617255682048]⟩
+/-- The generator indices of `fixedPi35Pairs`, packed. -/
+def fixedPi35Index : IdxTable :=
+  ⟨7, ofChunks [
+      434606160134275072, 10238370802873401344, 1288, 211655988346880, 16820944608228812864, 21132,
+      0, 79714618179584, 2901581368341299200, 3415, 180153391509405696, 10112813559386734592,
+      55158, 3047812078661568266, 5080317300411272984, 890793, 0, 63888, 0, 0, 23240638464, 0, 0,
+      2550243328, 0, 0, 6047582388224, 0, 0, 674444083200, 0, 0, 1583297196982272, 0, 0,
+      3530822107858468864, 241336836951744, 0, 0, 3896850805486000, 0, 0, 62916995651214208, 0, 0,
+      1015750052518559744, 0, 0, 16397250793373184512, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      5476377146882523136, 940332, 0, 14987979559889010688, 15177420, 0, 0, 244952398, 0, 0,
+      3953057008, 0, 0, 63786975232, 0, 0, 1029248647168]⟩
 
-theorem fixedPi30Index_check : fixedPi30Index.checkFrom fixedPi30Code.n 0 fixedPi30Pairs = true :=
+theorem fixedPi35Index_check : fixedPi35Index.checkFrom fixedPi35Code.n 0 fixedPi35Pairs = true :=
     by
   decide +kernel
 
-/-- The edge-path presentation of `fixedPi30Code`. -/
-def fixedPi30Edge : Pres :=
-  groupCert% "[136, [
-    [0, 36, 33], [0, 44, 41], [0, 92, 89], [0, 136, 133], [0, 162, 159], [0, 188, 185],
-    [2, 36, 35], [2, 44, 43], [2, 92, 91], [2, 136, 135], [2, 162, 161], [2, 188, 187],
-    [4, 52, 49], [4, 68, 65], [4, 94, 89], [4, 138, 133], [4, 164, 159], [4, 190, 185],
-    [6, 52, 51], [6, 68, 67], [6, 94, 91], [6, 138, 135], [6, 164, 161], [6, 190, 187],
-    [8, 76, 73], [8, 84, 81], [8, 114, 111], [8, 212, 209], [8, 230, 227], [8, 252, 249],
-    [10, 76, 75], [10, 84, 83], [10, 114, 113], [10, 212, 211], [10, 230, 229], [10, 252, 251],
-    [12, 78, 73], [12, 100, 97], [12, 116, 111], [12, 140, 133], [12, 166, 159], [12, 214, 209],
-    [12, 232, 227], [12, 254, 249], [14, 78, 75], [14, 100, 99], [14, 116, 113], [14, 140, 135],
-    [14, 166, 161], [14, 214, 211], [14, 232, 229], [14, 254, 251], [16, 86, 81], [16, 102, 97],
-    [16, 118, 111], [16, 142, 133], [16, 168, 159], [16, 216, 209], [16, 234, 227], [16, 256, 249],
-    [18, 86, 83], [18, 102, 99], [18, 118, 113], [18, 142, 135], [18, 168, 161], [18, 216, 211],
-    [18, 234, 229], [18, 256, 251], [20, 54, 49], [20, 60, 57], [20, 104, 97], [20, 120, 111],
-    [20, 144, 133], [20, 170, 159], [20, 192, 185], [20, 218, 209], [20, 236, 227], [20, 258, 249],
-    [22, 54, 51], [22, 60, 59], [22, 104, 99], [22, 120, 113], [22, 144, 135], [22, 170, 161],
-    [22, 192, 187], [22, 218, 211], [22, 236, 229], [22, 258, 251], [24, 38, 33], [24, 70, 65],
-    [24, 106, 97], [24, 122, 111], [24, 146, 133], [24, 172, 159], [24, 194, 185], [24, 220, 209],
-    [24, 238, 227], [24, 260, 249], [26, 38, 35], [26, 70, 67], [26, 106, 99], [26, 122, 113],
-    [26, 146, 135], [26, 172, 161], [26, 194, 187], [26, 220, 211], [26, 238, 229], [26, 260, 251],
-    [28, 46, 41], [28, 62, 57], [28, 108, 97], [28, 124, 111], [28, 148, 133], [28, 174, 159],
-    [28, 196, 185], [28, 222, 209], [28, 240, 227], [28, 262, 249], [30, 46, 43], [30, 62, 59],
-    [30, 108, 99], [30, 124, 113], [30, 148, 135], [30, 174, 161], [30, 196, 187], [30, 222, 211],
-    [30, 240, 229], [30, 262, 251], [32, 150, 133], [32, 198, 185], [34, 150, 135], [34, 198, 187],
-    [36, 150, 137], [36, 198, 189], [38, 150, 147], [38, 198, 195], [40, 176, 159], [40, 200, 185],
-    [42, 176, 161], [42, 200, 187], [44, 176, 163], [44, 200, 189], [46, 176, 175], [46, 200, 197],
-    [48, 152, 133], [48, 202, 185], [50, 152, 135], [50, 202, 187], [52, 152, 139], [52, 202, 191],
-    [54, 152, 145], [54, 202, 193], [56, 204, 185], [56, 264, 249], [58, 204, 187], [58, 264, 251],
-    [60, 204, 193], [60, 264, 259], [62, 204, 197], [62, 264, 263], [64, 178, 159], [64, 206, 185],
-    [66, 178, 161], [66, 206, 187], [68, 178, 165], [68, 206, 191], [70, 178, 173], [70, 206, 195],
-    [72, 126, 111], [72, 242, 227], [74, 126, 113], [74, 242, 229], [76, 126, 115], [76, 242, 231],
-    [78, 126, 117], [78, 242, 233], [80, 128, 111], [80, 266, 249], [82, 128, 113], [82, 266, 251],
-    [84, 128, 115], [84, 266, 253], [86, 128, 119], [86, 266, 257], [88, 154, 133], [88, 180, 159],
-    [90, 154, 135], [90, 180, 161], [92, 154, 137], [92, 180, 163], [94, 154, 139], [94, 180, 165],
-    [96, 130, 111], [96, 156, 133], [96, 182, 159], [96, 224, 209], [96, 244, 227], [96, 268, 249],
-    [98, 130, 113], [98, 156, 135], [98, 182, 161], [98, 224, 211], [98, 244, 229], [98, 268, 251],
-    [100, 130, 117], [100, 156, 141], [100, 182, 167], [100, 224, 215], [100, 244, 233],
-    [100, 268, 255], [102, 130, 119], [102, 156, 143], [102, 182, 169], [102, 224, 217],
-    [102, 244, 235], [102, 268, 257], [104, 130, 121], [104, 156, 145], [104, 182, 171],
-    [104, 224, 219], [104, 244, 237], [104, 268, 259], [106, 130, 123], [106, 156, 147],
-    [106, 182, 173], [106, 224, 221], [106, 244, 239], [106, 268, 261], [108, 130, 125],
-    [108, 156, 149], [108, 182, 175], [108, 224, 223], [108, 244, 241], [108, 268, 263],
-    [208, 246, 227], [208, 270, 249], [210, 246, 229], [210, 270, 251], [212, 246, 231],
-    [212, 270, 253], [214, 246, 233], [214, 270, 255], [216, 246, 235], [216, 270, 257],
-    [218, 246, 237], [218, 270, 259], [220, 246, 239], [220, 270, 261], [222, 246, 241],
-    [222, 270, 263], [224, 246, 245], [224, 270, 269], [2], [0], [4], [8], [12], [16], [20], [24],
-    [28], [32], [40], [48], [56], [64], [72], [80], [88], [96], [110], [132], [158], [184], [208],
-    [226], [248]]]"
+/-- The edge-path presentation of `fixedPi35Code`. -/
+def fixedPi35Edge : Pres :=
+  groupCert% "[120, [
+    [0, 50, 45], [0, 62, 57], [2, 50, 47], [2, 62, 59], [4, 74, 69], [4, 86, 81], [6, 74, 71],
+    [6, 86, 83], [8, 52, 45], [8, 76, 69], [10, 52, 49], [10, 76, 73], [12, 64, 57], [12, 88, 81],
+    [14, 64, 61], [14, 88, 85], [16, 66, 59], [16, 78, 71], [18, 66, 61], [18, 78, 73],
+    [20, 54, 47], [20, 90, 83], [22, 54, 49], [22, 90, 85], [24, 98, 93], [24, 118, 113],
+    [24, 142, 137], [24, 166, 161], [24, 190, 185], [24, 218, 213], [26, 98, 95], [26, 118, 115],
+    [26, 142, 139], [26, 166, 163], [26, 190, 187], [26, 218, 215], [28, 108, 105], [28, 120, 115],
+    [28, 144, 139], [28, 168, 163], [28, 192, 187], [28, 220, 215], [30, 108, 107], [30, 120, 117],
+    [30, 144, 141], [30, 168, 165], [30, 192, 189], [30, 220, 217], [32, 110, 103], [32, 130, 125],
+    [32, 146, 137], [32, 170, 161], [32, 194, 185], [32, 222, 213], [34, 110, 105], [34, 130, 127],
+    [34, 146, 139], [34, 170, 163], [34, 194, 187], [34, 222, 215], [36, 122, 113], [36, 132, 125],
+    [36, 148, 137], [36, 172, 161], [36, 196, 185], [36, 224, 213], [38, 122, 117], [38, 132, 129],
+    [38, 148, 141], [38, 172, 165], [38, 196, 189], [38, 224, 217], [40, 100, 95], [40, 134, 127],
+    [40, 150, 139], [40, 174, 163], [40, 198, 187], [40, 226, 215], [42, 100, 97], [42, 134, 129],
+    [42, 150, 141], [42, 174, 165], [42, 198, 189], [42, 226, 217], [92, 152, 137], [92, 176, 161],
+    [92, 200, 185], [92, 228, 213], [94, 152, 139], [94, 176, 163], [94, 200, 187], [94, 228, 215],
+    [96, 152, 141], [96, 176, 165], [96, 200, 189], [96, 228, 217], [98, 152, 143], [98, 176, 167],
+    [98, 200, 191], [98, 228, 219], [100, 152, 151], [100, 176, 175], [100, 200, 199],
+    [100, 228, 227], [102, 154, 137], [102, 178, 161], [102, 202, 185], [102, 230, 213],
+    [104, 154, 139], [104, 178, 163], [104, 202, 187], [104, 230, 215], [106, 154, 141],
+    [106, 178, 165], [106, 202, 189], [106, 230, 217], [108, 154, 145], [108, 178, 169],
+    [108, 202, 193], [108, 230, 221], [110, 154, 147], [110, 178, 171], [110, 202, 195],
+    [110, 230, 223], [112, 156, 137], [112, 180, 161], [112, 204, 185], [112, 232, 213],
+    [114, 156, 139], [114, 180, 163], [114, 204, 187], [114, 232, 215], [116, 156, 141],
+    [116, 180, 165], [116, 204, 189], [116, 232, 217], [118, 156, 143], [118, 180, 167],
+    [118, 204, 191], [118, 232, 219], [120, 156, 145], [120, 180, 169], [120, 204, 193],
+    [120, 232, 221], [122, 156, 149], [122, 180, 173], [122, 204, 197], [122, 232, 225],
+    [124, 158, 137], [124, 182, 161], [124, 206, 185], [124, 234, 213], [126, 158, 139],
+    [126, 182, 163], [126, 206, 187], [126, 234, 215], [128, 158, 141], [128, 182, 165],
+    [128, 206, 189], [128, 234, 217], [130, 158, 147], [130, 182, 171], [130, 206, 195],
+    [130, 234, 223], [132, 158, 149], [132, 182, 173], [132, 206, 197], [132, 234, 225],
+    [134, 158, 151], [134, 182, 175], [134, 206, 199], [134, 234, 227], [136, 208, 185],
+    [136, 236, 213], [138, 208, 187], [138, 236, 215], [140, 208, 189], [140, 236, 217],
+    [142, 208, 191], [142, 236, 219], [144, 208, 193], [144, 236, 221], [146, 208, 195],
+    [146, 236, 223], [148, 208, 197], [148, 236, 225], [150, 208, 199], [150, 236, 227],
+    [152, 208, 201], [152, 236, 229], [154, 208, 203], [154, 236, 231], [156, 208, 205],
+    [156, 236, 233], [158, 208, 207], [158, 236, 235], [160, 210, 185], [160, 238, 213],
+    [162, 210, 187], [162, 238, 215], [164, 210, 189], [164, 238, 217], [166, 210, 191],
+    [166, 238, 219], [168, 210, 193], [168, 238, 221], [170, 210, 195], [170, 238, 223],
+    [172, 210, 197], [172, 238, 225], [174, 210, 199], [174, 238, 227], [176, 210, 201],
+    [176, 238, 229], [178, 210, 203], [178, 238, 231], [180, 210, 205], [180, 238, 233],
+    [182, 210, 207], [182, 238, 235], [2], [36], [28], [10], [0], [4], [8], [12], [66], [54], [98],
+    [30], [110], [38], [42], [44], [56], [68], [80], [96], [106], [116], [128], [140], [164],
+    [188], [216]]]"
 
-theorem fixedPi30Edge_eq : edgePres fixedPi30Code fixedPi30Tree = fixedPi30Edge := by
-  rw [edgePres_eq_edgePresT fixedPi30Pairs_eq fixedPi30Index_check fixedPi30Tree_check]
+theorem fixedPi35Edge_eq : edgePres fixedPi35Code fixedPi35Tree = fixedPi35Edge := by
+  rw [edgePres_eq_edgePresT fixedPi35Pairs_eq fixedPi35Index_check fixedPi35Tree_check]
   exact Pres.eq_of_gens_rels (by decide +kernel) (by decide +kernel)
 
 set_option linter.longDeclaration false in
-/-- A derivation over `fixedPi30Edge`. -/
-def fixedPi30Deriv : Derivation :=
+/-- A derivation over `fixedPi35Edge`. -/
+def fixedPi35Deriv : Derivation :=
   groupCert% "[[
     [
-      [0, 36, 33], [0, 44, 41], [0, 92, 89], [0, 136, 133], [0, 162, 159], [0, 188, 185],
-      [2, 36, 35], [2, 44, 43], [2, 92, 91], [2, 136, 135], [2, 162, 161], [2, 188, 187],
-      [4, 52, 49], [4, 68, 65], [4, 94, 89], [4, 138, 133]],
+      [0, 50, 45], [0, 62, 57], [2, 50, 47], [2, 62, 59], [4, 74, 69], [4, 86, 81], [6, 74, 71],
+      [6, 86, 83], [8, 52, 45], [8, 76, 69], [10, 52, 49], [10, 76, 73], [12, 64, 57],
+      [12, 88, 81], [14, 64, 61], [14, 88, 85]],
     [
-      [4, 164, 159], [4, 190, 185], [6, 52, 51], [6, 68, 67], [6, 94, 91], [6, 138, 135],
-      [6, 164, 161], [6, 190, 187], [8, 76, 73], [8, 84, 81], [8, 114, 111], [8, 212, 209],
-      [8, 230, 227], [8, 252, 249], [10, 76, 75], [10, 84, 83]],
+      [16, 66, 59], [16, 78, 71], [18, 66, 61], [18, 78, 73], [20, 54, 47], [20, 90, 83],
+      [22, 54, 49], [22, 90, 85], [24, 98, 93], [24, 118, 113], [24, 142, 137], [24, 166, 161],
+      [24, 190, 185], [24, 218, 213], [26, 98, 95], [26, 118, 115]],
     [
-      [10, 114, 113], [10, 212, 211], [10, 230, 229], [10, 252, 251], [12, 78, 73], [12, 100, 97],
-      [12, 116, 111], [12, 140, 133], [12, 166, 159], [12, 214, 209], [12, 232, 227],
-      [12, 254, 249], [14, 78, 75], [14, 100, 99], [14, 116, 113], [14, 140, 135]],
+      [26, 142, 139], [26, 166, 163], [26, 190, 187], [26, 218, 215], [28, 108, 105],
+      [28, 120, 115], [28, 144, 139], [28, 168, 163], [28, 192, 187], [28, 220, 215],
+      [30, 108, 107], [30, 120, 117], [30, 144, 141], [30, 168, 165], [30, 192, 189],
+      [30, 220, 217]],
     [
-      [14, 166, 161], [14, 214, 211], [14, 232, 229], [14, 254, 251], [16, 86, 81], [16, 102, 97],
-      [16, 118, 111], [16, 142, 133], [16, 168, 159], [16, 216, 209], [16, 234, 227],
-      [16, 256, 249], [18, 86, 83], [18, 102, 99], [18, 118, 113], [18, 142, 135]],
+      [32, 110, 103], [32, 130, 125], [32, 146, 137], [32, 170, 161], [32, 194, 185],
+      [32, 222, 213], [34, 110, 105], [34, 130, 127], [34, 146, 139], [34, 170, 163],
+      [34, 194, 187], [34, 222, 215], [36, 122, 113], [36, 132, 125], [36, 148, 137],
+      [36, 172, 161]],
     [
-      [18, 168, 161], [18, 216, 211], [18, 234, 229], [18, 256, 251], [20, 54, 49], [20, 60, 57],
-      [20, 104, 97], [20, 120, 111], [20, 144, 133], [20, 170, 159], [20, 192, 185],
-      [20, 218, 209], [20, 236, 227], [20, 258, 249], [22, 54, 51], [22, 60, 59]],
+      [36, 196, 185], [36, 224, 213], [38, 122, 117], [38, 132, 129], [38, 148, 141],
+      [38, 172, 165], [38, 196, 189], [38, 224, 217], [40, 100, 95], [40, 134, 127],
+      [40, 150, 139], [40, 174, 163], [40, 198, 187], [40, 226, 215], [42, 100, 97], [42, 134,
+        129]],
     [
-      [22, 104, 99], [22, 120, 113], [22, 144, 135], [22, 170, 161], [22, 192, 187],
-      [22, 218, 211], [22, 236, 229], [22, 258, 251], [24, 38, 33], [24, 70, 65], [24, 106, 97],
-      [24, 122, 111], [24, 146, 133], [24, 172, 159], [24, 194, 185], [24, 220, 209]],
+      [42, 150, 141], [42, 174, 165], [42, 198, 189], [42, 226, 217], [92, 152, 137],
+      [92, 176, 161], [92, 200, 185], [92, 228, 213], [94, 152, 139], [94, 176, 163],
+      [94, 200, 187], [94, 228, 215], [96, 152, 141], [96, 176, 165], [96, 200, 189],
+      [96, 228, 217]],
     [
-      [24, 238, 227], [24, 260, 249], [26, 38, 35], [26, 70, 67], [26, 106, 99], [26, 122, 113],
-      [26, 146, 135], [26, 172, 161], [26, 194, 187], [26, 220, 211], [26, 238, 229],
-      [26, 260, 251], [28, 46, 41], [28, 62, 57], [28, 108, 97], [28, 124, 111]],
+      [98, 152, 143], [98, 176, 167], [98, 200, 191], [98, 228, 219], [100, 152, 151],
+      [100, 176, 175], [100, 200, 199], [100, 228, 227], [102, 154, 137], [102, 178, 161],
+      [102, 202, 185], [102, 230, 213], [104, 154, 139], [104, 178, 163], [104, 202, 187],
+      [104, 230, 215]],
     [
-      [28, 148, 133], [28, 174, 159], [28, 196, 185], [28, 222, 209], [28, 240, 227],
-      [28, 262, 249], [30, 46, 43], [30, 62, 59], [30, 108, 99], [30, 124, 113], [30, 148, 135],
-      [30, 174, 161], [30, 196, 187], [30, 222, 211], [30, 240, 229], [30, 262, 251]],
+      [106, 154, 141], [106, 178, 165], [106, 202, 189], [106, 230, 217], [108, 154, 145],
+      [108, 178, 169], [108, 202, 193], [108, 230, 221], [110, 154, 147], [110, 178, 171],
+      [110, 202, 195], [110, 230, 223], [112, 156, 137], [112, 180, 161], [112, 204, 185],
+      [112, 232, 213]],
     [
-      [32, 150, 133], [32, 198, 185], [34, 150, 135], [34, 198, 187], [36, 150, 137],
-      [36, 198, 189], [38, 150, 147], [38, 198, 195], [40, 176, 159], [40, 200, 185],
-      [42, 176, 161], [42, 200, 187], [44, 176, 163], [44, 200, 189], [46, 176, 175],
-      [46, 200, 197]],
+      [114, 156, 139], [114, 180, 163], [114, 204, 187], [114, 232, 215], [116, 156, 141],
+      [116, 180, 165], [116, 204, 189], [116, 232, 217], [118, 156, 143], [118, 180, 167],
+      [118, 204, 191], [118, 232, 219], [120, 156, 145], [120, 180, 169], [120, 204, 193],
+      [120, 232, 221]],
     [
-      [48, 152, 133], [48, 202, 185], [50, 152, 135], [50, 202, 187], [52, 152, 139],
-      [52, 202, 191], [54, 152, 145], [54, 202, 193], [56, 204, 185], [56, 264, 249],
-      [58, 204, 187], [58, 264, 251], [60, 204, 193], [60, 264, 259], [62, 204, 197],
-      [62, 264, 263]],
+      [122, 156, 149], [122, 180, 173], [122, 204, 197], [122, 232, 225], [124, 158, 137],
+      [124, 182, 161], [124, 206, 185], [124, 234, 213], [126, 158, 139], [126, 182, 163],
+      [126, 206, 187], [126, 234, 215], [128, 158, 141], [128, 182, 165], [128, 206, 189],
+      [128, 234, 217]],
     [
-      [64, 178, 159], [64, 206, 185], [66, 178, 161], [66, 206, 187], [68, 178, 165],
-      [68, 206, 191], [70, 178, 173], [70, 206, 195], [72, 126, 111], [72, 242, 227],
-      [74, 126, 113], [74, 242, 229], [76, 126, 115], [76, 242, 231], [78, 126, 117],
-      [78, 242, 233]],
+      [130, 158, 147], [130, 182, 171], [130, 206, 195], [130, 234, 223], [132, 158, 149],
+      [132, 182, 173], [132, 206, 197], [132, 234, 225], [134, 158, 151], [134, 182, 175],
+      [134, 206, 199], [134, 234, 227], [136, 208, 185], [136, 236, 213], [138, 208, 187],
+      [138, 236, 215]],
     [
-      [80, 128, 111], [80, 266, 249], [82, 128, 113], [82, 266, 251], [84, 128, 115],
-      [84, 266, 253], [86, 128, 119], [86, 266, 257], [88, 154, 133], [88, 180, 159],
-      [90, 154, 135], [90, 180, 161], [92, 154, 137], [92, 180, 163], [94, 154, 139],
-      [94, 180, 165]],
+      [140, 208, 189], [140, 236, 217], [142, 208, 191], [142, 236, 219], [144, 208, 193],
+      [144, 236, 221], [146, 208, 195], [146, 236, 223], [148, 208, 197], [148, 236, 225],
+      [150, 208, 199], [150, 236, 227], [152, 208, 201], [152, 236, 229], [154, 208, 203],
+      [154, 236, 231]],
     [
-      [96, 130, 111], [96, 156, 133], [96, 182, 159], [96, 224, 209], [96, 244, 227],
-      [96, 268, 249], [98, 130, 113], [98, 156, 135], [98, 182, 161], [98, 224, 211],
-      [98, 244, 229], [98, 268, 251], [100, 130, 117], [100, 156, 141], [100, 182, 167],
-      [100, 224, 215]],
+      [156, 208, 205], [156, 236, 233], [158, 208, 207], [158, 236, 235], [160, 210, 185],
+      [160, 238, 213], [162, 210, 187], [162, 238, 215], [164, 210, 189], [164, 238, 217],
+      [166, 210, 191], [166, 238, 219], [168, 210, 193], [168, 238, 221], [170, 210, 195],
+      [170, 238, 223]],
     [
-      [100, 244, 233], [100, 268, 255], [102, 130, 119], [102, 156, 143], [102, 182, 169],
-      [102, 224, 217], [102, 244, 235], [102, 268, 257], [104, 130, 121], [104, 156, 145],
-      [104, 182, 171], [104, 224, 219], [104, 244, 237], [104, 268, 259], [106, 130, 123],
-      [106, 156, 147]],
+      [172, 210, 197], [172, 238, 225], [174, 210, 199], [174, 238, 227], [176, 210, 201],
+      [176, 238, 229], [178, 210, 203], [178, 238, 231], [180, 210, 205], [180, 238, 233],
+      [182, 210, 207], [182, 238, 235], [2], [36], [28], [10]],
     [
-      [106, 182, 173], [106, 224, 221], [106, 244, 239], [106, 268, 261], [108, 130, 125],
-      [108, 156, 149], [108, 182, 175], [108, 224, 223], [108, 244, 241], [108, 268, 263],
-      [208, 246, 227], [208, 270, 249], [210, 246, 229], [210, 270, 251], [212, 246, 231],
-      [212, 270, 253]],
+      [0], [4], [8], [12], [66], [54], [98], [30], [110], [38], [42], [44], [56], [68], [80], [96]],
     [
-      [214, 246, 233], [214, 270, 255], [216, 246, 235], [216, 270, 257], [218, 246, 237],
-      [218, 270, 259], [220, 246, 239], [220, 270, 261], [222, 246, 241], [222, 270, 263],
-      [224, 246, 245], [224, 270, 269], [2], [0], [4], [8]],
+      [106], [116], [128], [140], [164], [188], [216], [50, 47], [62, 59], [122, 113], [132, 125],
+      [148, 137], [172, 161], [196, 185], [224, 213], [108, 105]],
     [
-      [12], [16], [20], [24], [28], [32], [40], [48], [56], [64], [72], [80], [88], [96], [110],
-      [132]],
+      [120, 115], [144, 139], [168, 163], [192, 187], [220, 215], [52, 49], [76, 73], [50, 45],
+      [62, 57], [74, 69], [86, 81], [52, 45], [76, 69], [64, 57], [88, 81], [16, 59]],
     [
-      [158], [184], [208], [226], [248], [36, 35], [44, 43], [92, 91], [136, 135], [162, 161],
-      [188, 187], [36, 33], [44, 41], [92, 89], [136, 133], [162, 159]],
+      [18, 61], [20, 47], [22, 49], [24, 93], [26, 95], [108, 107], [120, 117], [144, 141],
+      [168, 165], [192, 189], [220, 217], [32, 103], [34, 105], [122, 117], [132, 129], [148, 141]],
     [
-      [188, 185], [52, 49], [68, 65], [94, 89], [138, 133], [164, 159], [190, 185], [76, 73],
-      [84, 81], [114, 111], [212, 209], [230, 227], [252, 249], [78, 73], [100, 97], [116, 111]],
+      [100, 97], [134, 129], [50], [52], [47], [46], [20], [49], [48], [22], [90, 83], [62], [64],
+      [59], [58], [16]],
     [
-      [140, 133], [166, 159], [214, 209], [232, 227], [254, 249], [86, 81], [102, 97], [118, 111],
-      [142, 133], [168, 159], [216, 209], [234, 227], [256, 249], [54, 49], [60, 57], [104, 97]],
+      [14, 61], [78, 71], [74], [76], [6, 71], [73], [72], [18, 78], [86], [88], [6, 83], [14, 85],
+      [100], [40, 95], [108], [105]],
     [
-      [120, 111], [144, 133], [170, 159], [192, 185], [218, 209], [236, 227], [258, 249], [38, 33],
-      [70, 65], [106, 97], [122, 111], [146, 133], [172, 159], [194, 185], [220, 209], [238, 227]],
+      [104], [34], [130, 127], [146, 139], [120], [122], [115], [114], [26, 118], [113], [112],
+      [24, 118], [156, 137], [180, 161], [204, 185], [232, 213]],
     [
-      [260, 249], [46, 41], [62, 57], [108, 97], [124, 111], [148, 133], [174, 159], [196, 185],
-      [222, 209], [240, 227], [262, 249], [36], [38], [150, 133], [198, 185], [35]],
+      [132], [134], [125], [124], [32, 130], [158, 137], [182, 161], [206, 185], [234, 213],
+      [40, 127], [144], [148], [139], [138], [146], [40, 150]],
     [
-      [34], [26, 38], [26], [44], [46], [176, 159], [200, 185], [43], [42], [30, 46], [30],
-      [62, 59], [52], [54], [152, 133], [202, 185]],
+      [32, 137], [137], [136], [24, 142], [32], [92, 152], [102, 154], [156], [158], [208, 185],
+      [236, 213], [103], [130], [170, 161], [194, 185], [222, 213]],
     [
-      [6, 51], [22, 51], [60], [62], [204, 185], [264, 249], [22, 59], [59], [58], [22], [51],
-      [104, 99], [50], [6], [68, 67], [68]],
+      [102], [154], [178, 161], [202, 185], [230, 213], [127], [126], [40], [95], [150],
+      [174, 163], [198, 187], [226, 215], [94], [26], [118]],
     [
-      [70], [178, 159], [206, 185], [67], [66], [76], [78], [126, 111], [242, 227], [10, 75],
-      [14, 75], [84], [86], [128, 111], [266, 249], [10, 83]],
+      [166, 163], [190, 187], [218, 215], [24], [93], [142], [166, 161], [190, 185], [218, 213],
+      [92], [152], [176, 161], [200, 185], [228, 213], [168], [163]],
     [
-      [18, 83], [92], [94], [154, 133], [180, 159], [91], [90], [100], [102], [104], [106], [108],
-      [130, 111], [156, 133], [182, 159], [224, 209]],
+      [162], [166], [174], [161], [160], [170], [172], [176], [178], [180], [182], [210, 185],
+      [238, 213], [192], [187], [186]],
     [
-      [244, 227], [268, 249], [14, 99], [99], [98], [14], [75], [74], [10], [83], [114, 113],
-      [212, 211], [230, 229], [252, 251], [82], [18]],
+      [190], [198], [185], [184], [194], [196], [200], [202], [204], [206], [208], [210], [220],
+      [215], [214], [218]],
     [
-      [114], [116], [118], [120], [122], [124], [126], [128], [130], [113], [112], [136], [138],
-      [140], [142], [144]],
+      [226], [213], [212], [222], [224], [228], [230], [232], [234], [236], [238], [70, 7],
+      [78, 7], [82, 7], [90, 7], [60, 15]],
     [
-      [146], [148], [150], [152], [154], [156], [135], [134], [162], [164], [166], [168], [170],
-      [172], [174], [176]],
-    [
-      [178], [180], [182], [161], [160], [188], [190], [192], [194], [196], [198], [200], [202],
-      [204], [206], [187]],
-    [
-      [186], [212], [214], [216], [218], [220], [222], [224], [246, 227], [270, 249], [211], [210],
-      [230], [232], [234], [236]],
-    [
-      [238], [240], [242], [244], [246], [229], [228], [252], [254], [256], [258], [260], [262],
-      [264], [266], [268]],
-    [
-      [270], [251], [250]]],
+      [18, 15], [84, 15], [18, 6], [14, 6], [18, 6], [84, 6], [60, 6]]],
   [
-    [[[], 252, true], [[], 6, false]], [[[], 252, true], [[], 7, false]],
-    [[[], 252, true], [[], 8, false]], [[[], 252, true], [[], 9, false]],
-    [[[], 252, true], [[], 10, false]], [[[], 252, true], [[], 11, false]],
-    [[[], 253, true], [[], 0, false]], [[[], 253, true], [[], 1, false]],
-    [[[], 253, true], [[], 2, false]], [[[], 253, true], [[], 3, false]],
-    [[[], 253, true], [[], 4, false]], [[[], 253, true], [[], 5, false]],
-    [[[], 254, true], [[], 12, false]], [[[], 254, true], [[], 13, false]],
-    [[[], 254, true], [[], 14, false]], [[[], 254, true], [[], 15, false]],
-    [[[], 254, true], [[], 16, false]], [[[], 254, true], [[], 17, false]],
-    [[[], 255, true], [[], 24, false]], [[[], 255, true], [[], 25, false]],
-    [[[], 255, true], [[], 26, false]], [[[], 255, true], [[], 27, false]],
-    [[[], 255, true], [[], 28, false]], [[[], 255, true], [[], 29, false]],
-    [[[], 256, true], [[], 36, false]], [[[], 256, true], [[], 37, false]],
-    [[[], 256, true], [[], 38, false]], [[[], 256, true], [[], 39, false]],
-    [[[], 256, true], [[], 40, false]], [[[], 256, true], [[], 41, false]],
-    [[[], 256, true], [[], 42, false]], [[[], 256, true], [[], 43, false]],
-    [[[], 257, true], [[], 52, false]], [[[], 257, true], [[], 53, false]],
-    [[[], 257, true], [[], 54, false]], [[[], 257, true], [[], 55, false]],
-    [[[], 257, true], [[], 56, false]], [[[], 257, true], [[], 57, false]],
-    [[[], 257, true], [[], 58, false]], [[[], 257, true], [[], 59, false]],
-    [[[], 258, true], [[], 68, false]], [[[], 258, true], [[], 69, false]],
-    [[[], 258, true], [[], 70, false]], [[[], 258, true], [[], 71, false]],
-    [[[], 258, true], [[], 72, false]], [[[], 258, true], [[], 73, false]],
-    [[[], 258, true], [[], 74, false]], [[[], 258, true], [[], 75, false]],
-    [[[], 258, true], [[], 76, false]], [[[], 258, true], [[], 77, false]],
-    [[[], 259, true], [[], 88, false]], [[[], 259, true], [[], 89, false]],
-    [[[], 259, true], [[], 90, false]], [[[], 259, true], [[], 91, false]],
-    [[[], 259, true], [[], 92, false]], [[[], 259, true], [[], 93, false]],
-    [[[], 259, true], [[], 94, false]], [[[], 259, true], [[], 95, false]],
-    [[[], 259, true], [[], 96, false]], [[[], 259, true], [[], 97, false]],
-    [[[], 260, true], [[], 108, false]], [[[], 260, true], [[], 109, false]],
-    [[[], 260, true], [[], 110, false]], [[[], 260, true], [[], 111, false]],
-    [[[], 260, true], [[], 112, false]], [[[], 260, true], [[], 113, false]],
-    [[[], 260, true], [[], 114, false]], [[[], 260, true], [[], 115, false]],
-    [[[], 260, true], [[], 116, false]], [[[], 260, true], [[], 117, false]],
-    [[[36, 33], 261, false], [[], 283, false]], [[[38, 33], 261, false], [[], 327, false]],
-    [[[], 261, true], [[], 128, false]], [[[], 261, true], [[], 129, false]],
-    [[[], 347, true], [[], 277, false]], [[[], 351, true]],
-    [[[26, 38, 35], 352, false], [[], 98, false]], [[[26], 348, true], [[], 353, false]],
-    [[[44, 41], 262, false], [[], 284, false]], [[[46, 41], 262, false], [[], 337, false]],
-    [[[], 262, true], [[], 136, false]], [[[], 262, true], [[], 137, false]],
-    [[[], 355, true], [[], 278, false]], [[[], 359, true]],
-    [[[30, 46, 43], 360, false], [[], 118, false]], [[[30], 356, true], [[], 361, false]],
-    [[[], 362, true], [[], 119, false]], [[[52, 49], 263, false], [[], 289, false]],
-    [[[54, 49], 263, false], [[], 317, false]], [[[], 263, true], [[], 144, false]],
-    [[[], 263, true], [[], 145, false]], [[[6], 364, true], [[], 18, false]],
-    [[[22], 365, true], [[], 78, false]], [[[60, 57], 264, false], [[], 318, false]],
-    [[[62, 57], 264, false], [[], 338, false]], [[[], 264, true], [[], 152, false]],
-    [[[], 264, true], [[], 153, false]], [[[22], 370, true], [[], 79, false]],
-    [[[], 371, true], [[], 363, false]], [[[], 375, true]],
-    [[[22, 59], 376, false], [[], 374, false]], [[[], 377, true], [[], 369, false]],
-    [[[], 377, true], [[], 80, false]], [[[], 378, true]],
-    [[[6, 51], 380, false], [[], 368, false]], [[[], 381, true], [[], 19, false]],
-    [[[68, 65], 265, false], [[], 290, false]], [[[70, 65], 265, false], [[], 328, false]],
-    [[[], 265, true], [[], 160, false]], [[[], 265, true], [[], 161, false]],
-    [[[], 383, true], [[], 382, false]], [[[], 387, true]],
-    [[[76, 73], 266, false], [[], 295, false]], [[[78, 73], 266, false], [[], 301, false]],
-    [[[], 266, true], [[], 168, false]], [[[], 266, true], [[], 169, false]],
-    [[[10], 389, true], [[], 30, false]], [[[14], 390, true], [[], 44, false]],
-    [[[84, 81], 267, false], [[], 296, false]], [[[86, 81], 267, false], [[], 309, false]],
-    [[[], 267, true], [[], 176, false]], [[[], 267, true], [[], 177, false]],
-    [[[10], 395, true], [[], 31, false]], [[[18], 396, true], [[], 60, false]],
-    [[[92, 89], 268, false], [[], 285, false]], [[[94, 89], 268, false], [[], 291, false]],
-    [[[], 268, true], [[], 184, false]], [[[], 268, true], [[], 185, false]],
-    [[[], 401, true], [[], 279, false]], [[[], 405, true]],
-    [[[100, 97], 269, false], [[], 302, false]], [[[102, 97], 269, false], [[], 310, false]],
-    [[[104, 97], 269, false], [[], 319, false]], [[[106, 97], 269, false], [[], 329, false]],
-    [[[108, 97], 269, false], [[], 339, false]], [[[], 269, true], [[], 192, false]],
-    [[[], 269, true], [[], 193, false]], [[[], 269, true], [[], 194, false]],
-    [[[], 269, true], [[], 195, false]], [[[], 269, true], [[], 196, false]],
-    [[[], 269, true], [[], 197, false]], [[[14], 407, true], [[], 45, false]],
-    [[[], 409, true], [[], 379, false]], [[[], 419, true]],
-    [[[14, 99], 420, false], [[], 418, false]], [[[], 421, true], [[], 394, false]],
-    [[[], 422, true]], [[[10, 75], 423, false], [[], 393, false]],
-    [[[], 424, true], [[], 399, false]], [[[], 424, true], [[], 32, false]],
-    [[[], 424, true], [[], 33, false]], [[[], 424, true], [[], 34, false]],
-    [[[], 424, true], [[], 35, false]], [[[], 425, true]],
-    [[[18, 83], 430, false], [[], 400, false]], [[[114, 111], 270, false], [[], 297, false]],
-    [[[116, 111], 270, false], [[], 303, false]], [[[118, 111], 270, false], [[], 311, false]],
-    [[[120, 111], 270, false], [[], 320, false]], [[[122, 111], 270, false], [[], 330, false]],
-    [[[124, 111], 270, false], [[], 340, false]], [[[126, 111], 270, false], [[], 391, false]],
-    [[[128, 111], 270, false], [[], 397, false]], [[[130, 111], 270, false], [[], 412, false]],
-    [[[], 432, true], [[], 426, false]], [[[], 441, true]],
-    [[[136, 133], 271, false], [[], 286, false]], [[[138, 133], 271, false], [[], 292, false]],
-    [[[140, 133], 271, false], [[], 304, false]], [[[142, 133], 271, false], [[], 312, false]],
-    [[[144, 133], 271, false], [[], 321, false]], [[[146, 133], 271, false], [[], 331, false]],
-    [[[148, 133], 271, false], [[], 341, false]], [[[150, 133], 271, false], [[], 349, false]],
-    [[[152, 133], 271, false], [[], 366, false]], [[[154, 133], 271, false], [[], 403, false]],
-    [[[156, 133], 271, false], [[], 413, false]], [[[], 443, true], [[], 280, false]],
-    [[[], 454, true]], [[[162, 159], 272, false], [[], 287, false]],
-    [[[164, 159], 272, false], [[], 293, false]], [[[166, 159], 272, false], [[], 305, false]],
-    [[[168, 159], 272, false], [[], 313, false]], [[[170, 159], 272, false], [[], 322, false]],
-    [[[172, 159], 272, false], [[], 332, false]], [[[174, 159], 272, false], [[], 342, false]],
-    [[[176, 159], 272, false], [[], 357, false]], [[[178, 159], 272, false], [[], 385, false]],
-    [[[180, 159], 272, false], [[], 404, false]], [[[182, 159], 272, false], [[], 414, false]],
-    [[[], 456, true], [[], 281, false]], [[[], 467, true]],
-    [[[188, 185], 273, false], [[], 288, false]], [[[190, 185], 273, false], [[], 294, false]],
-    [[[192, 185], 273, false], [[], 323, false]], [[[194, 185], 273, false], [[], 333, false]],
-    [[[196, 185], 273, false], [[], 343, false]], [[[198, 185], 273, false], [[], 350, false]],
-    [[[200, 185], 273, false], [[], 358, false]], [[[202, 185], 273, false], [[], 367, false]],
-    [[[204, 185], 273, false], [[], 372, false]], [[[206, 185], 273, false], [[], 386, false]],
-    [[[], 469, true], [[], 282, false]], [[[], 479, true]],
-    [[[212, 209], 274, false], [[], 298, false]], [[[214, 209], 274, false], [[], 306, false]],
-    [[[216, 209], 274, false], [[], 314, false]], [[[218, 209], 274, false], [[], 324, false]],
-    [[[220, 209], 274, false], [[], 334, false]], [[[222, 209], 274, false], [[], 344, false]],
-    [[[224, 209], 274, false], [[], 415, false]], [[[], 274, true], [[], 234, false]],
-    [[[], 274, true], [[], 235, false]], [[[], 481, true], [[], 427, false]], [[[], 490, true]],
-    [[[230, 227], 275, false], [[], 299, false]], [[[232, 227], 275, false], [[], 307, false]],
-    [[[234, 227], 275, false], [[], 315, false]], [[[236, 227], 275, false], [[], 325, false]],
-    [[[238, 227], 275, false], [[], 335, false]], [[[240, 227], 275, false], [[], 345, false]],
-    [[[242, 227], 275, false], [[], 392, false]], [[[244, 227], 275, false], [[], 416, false]],
-    [[[246, 227], 275, false], [[], 488, false]], [[[], 492, true], [[], 428, false]],
-    [[[], 501, true]], [[[252, 249], 276, false], [[], 300, false]],
-    [[[254, 249], 276, false], [[], 308, false]], [[[256, 249], 276, false], [[], 316, false]],
-    [[[258, 249], 276, false], [[], 326, false]], [[[260, 249], 276, false], [[], 336, false]],
-    [[[262, 249], 276, false], [[], 346, false]], [[[264, 249], 276, false], [[], 373, false]],
-    [[[266, 249], 276, false], [[], 398, false]], [[[268, 249], 276, false], [[], 417, false]],
-    [[[270, 249], 276, false], [[], 489, false]], [[[], 503, true], [[], 429, false]],
-    [[[], 513, true]]]]"
+    [[[], 220, true], [[], 2, false]], [[[], 220, true], [[], 3, false]],
+    [[[], 221, true], [[], 60, false]], [[[], 221, true], [[], 61, false]],
+    [[[], 221, true], [[], 62, false]], [[[], 221, true], [[], 63, false]],
+    [[[], 221, true], [[], 64, false]], [[[], 221, true], [[], 65, false]],
+    [[[], 222, true], [[], 36, false]], [[[], 222, true], [[], 37, false]],
+    [[[], 222, true], [[], 38, false]], [[[], 222, true], [[], 39, false]],
+    [[[], 222, true], [[], 40, false]], [[[], 222, true], [[], 41, false]],
+    [[[], 223, true], [[], 10, false]], [[[], 223, true], [[], 11, false]],
+    [[[], 224, true], [[], 0, false]], [[[], 224, true], [[], 1, false]],
+    [[[], 225, true], [[], 4, false]], [[[], 225, true], [[], 5, false]],
+    [[[], 226, true], [[], 8, false]], [[[], 226, true], [[], 9, false]],
+    [[[], 227, true], [[], 12, false]], [[[], 227, true], [[], 13, false]],
+    [[[16], 228, true], [[], 16, false]], [[[18], 228, true], [[], 18, false]],
+    [[[20], 229, true], [[], 20, false]], [[[22], 229, true], [[], 22, false]],
+    [[[24], 230, true], [[], 24, false]], [[[26], 230, true], [[], 30, false]],
+    [[[], 231, true], [[], 42, false]], [[[], 231, true], [[], 43, false]],
+    [[[], 231, true], [[], 44, false]], [[[], 231, true], [[], 45, false]],
+    [[[], 231, true], [[], 46, false]], [[[], 231, true], [[], 47, false]],
+    [[[32], 232, true], [[], 48, false]], [[[34], 232, true], [[], 54, false]],
+    [[[], 233, true], [[], 66, false]], [[[], 233, true], [[], 67, false]],
+    [[[], 233, true], [[], 68, false]], [[[], 234, true], [[], 78, false]],
+    [[[], 234, true], [[], 79, false]], [[[50, 45], 235, false], [[], 263, false]],
+    [[[52, 45], 235, false], [[], 267, false]], [[[], 290, true], [[], 247, false]],
+    [[[], 292, true]], [[[20, 47], 293, false], [[], 273, false]],
+    [[[], 291, true], [[], 261, false]], [[[], 295, true]],
+    [[[22, 49], 296, false], [[], 274, false]], [[[], 294, true], [[], 21, false]],
+    [[[62, 57], 236, false], [[], 264, false]], [[[64, 57], 236, false], [[], 269, false]],
+    [[[], 299, true], [[], 248, false]], [[[], 301, true]],
+    [[[16, 59], 302, false], [[], 271, false]], [[[14], 300, true], [[], 14, false]],
+    [[[], 303, true], [[], 17, false]], [[[74, 69], 237, false], [[], 265, false]],
+    [[[76, 69], 237, false], [[], 268, false]], [[[6], 306, true], [[], 6, false]],
+    [[[], 307, true], [[], 262, false]], [[[], 309, true]],
+    [[[18, 78, 73], 310, false], [[], 19, false]], [[[86, 81], 238, false], [[], 266, false]],
+    [[[88, 81], 238, false], [[], 270, false]], [[[6], 312, true], [[], 7, false]],
+    [[[14], 313, true], [[], 15, false]], [[[100, 97], 239, false], [[], 288, false]],
+    [[[40], 316, true], [[], 72, false]], [[[108, 107], 240, false], [[], 277, false]],
+    [[[], 318, true], [[], 255, false]], [[[], 319, true]],
+    [[[34, 105], 320, false], [[], 284, false]], [[[], 321, true], [[], 55, false]],
+    [[[], 321, true], [[], 56, false]], [[[120, 117], 241, false], [[], 278, false]],
+    [[[122, 117], 241, false], [[], 285, false]], [[[], 324, true], [[], 256, false]],
+    [[[], 326, true]], [[[26, 118, 115], 327, false], [[], 31, false]],
+    [[[], 325, true], [[], 249, false]], [[[], 329, true]],
+    [[[24, 118, 113], 330, false], [[], 25, false]], [[[], 330, true], [[], 124, false]],
+    [[[], 330, true], [[], 125, false]], [[[], 330, true], [[], 126, false]],
+    [[[], 330, true], [[], 127, false]], [[[132, 129], 242, false], [[], 286, false]],
+    [[[134, 129], 242, false], [[], 289, false]], [[[], 336, true], [[], 250, false]],
+    [[[], 338, true]], [[[32, 130, 125], 339, false], [[], 49, false]],
+    [[[], 339, true], [[], 148, false]], [[[], 339, true], [[], 149, false]],
+    [[[], 339, true], [[], 150, false]], [[[], 339, true], [[], 151, false]],
+    [[[40], 337, true], [[], 73, false]], [[[144, 141], 243, false], [[], 279, false]],
+    [[[148, 141], 243, false], [[], 287, false]], [[[], 346, true], [[], 257, false]],
+    [[[], 348, true]], [[[146, 139], 349, false], [[], 323, false]],
+    [[[40, 150, 139], 349, false], [[], 74, false]], [[[32], 350, true], [[], 50, false]],
+    [[[], 347, true], [[], 251, false]], [[[], 353, true]],
+    [[[24, 142, 137], 354, false], [[], 26, false]], [[[32, 137], 354, false], [[], 352, false]],
+    [[[92, 152, 137], 354, false], [[], 84, false]],
+    [[[102, 154, 137], 354, false], [[], 104, false]],
+    [[[156, 137], 354, false], [[], 332, false]], [[[158, 137], 354, false], [[], 341, false]],
+    [[[], 354, true], [[], 172, false]], [[[], 354, true], [[], 173, false]],
+    [[[], 356, true], [[], 283, false]], [[[], 356, true], [[], 340, false]],
+    [[[], 356, true], [[], 51, false]], [[[], 356, true], [[], 52, false]],
+    [[[], 356, true], [[], 53, false]], [[[], 363, true]], [[[], 368, true], [[], 358, false]],
+    [[[], 368, true], [[], 105, false]], [[[], 368, true], [[], 106, false]],
+    [[[], 368, true], [[], 107, false]], [[[], 364, true], [[], 322, false]], [[[], 373, true]],
+    [[[40, 127], 374, false], [[], 345, false]], [[[], 375, true], [[], 317, false]],
+    [[[], 375, true], [[], 351, false]], [[[], 375, true], [[], 75, false]],
+    [[[], 375, true], [[], 76, false]], [[[], 375, true], [[], 77, false]], [[[], 376, true]],
+    [[[26, 95], 381, false], [[], 276, false]], [[[], 382, true], [[], 328, false]],
+    [[[], 382, true], [[], 33, false]], [[[], 382, true], [[], 34, false]],
+    [[[], 382, true], [[], 35, false]], [[[24], 383, true], [[], 331, false]],
+    [[[], 387, true], [[], 275, false]], [[[], 387, true], [[], 355, false]],
+    [[[], 387, true], [[], 27, false]], [[[], 387, true], [[], 28, false]],
+    [[[], 387, true], [[], 29, false]], [[[], 388, true]], [[[], 393, true], [[], 357, false]],
+    [[[], 393, true], [[], 85, false]], [[[], 393, true], [[], 86, false]],
+    [[[], 393, true], [[], 87, false]], [[[168, 165], 244, false], [[], 280, false]],
+    [[[], 398, true], [[], 258, false]], [[[], 399, true]],
+    [[[166, 163], 400, false], [[], 384, false]], [[[174, 163], 400, false], [[], 378, false]],
+    [[[], 401, true], [[], 390, false]], [[[], 403, true]],
+    [[[170, 161], 404, false], [[], 365, false]], [[[172, 161], 404, false], [[], 252, false]],
+    [[[176, 161], 404, false], [[], 395, false]], [[[178, 161], 404, false], [[], 370, false]],
+    [[[180, 161], 404, false], [[], 333, false]], [[[182, 161], 404, false], [[], 342, false]],
+    [[[], 404, true], [[], 196, false]], [[[], 404, true], [[], 197, false]],
+    [[[192, 189], 245, false], [[], 281, false]], [[[], 413, true], [[], 259, false]],
+    [[[], 414, true]], [[[190, 187], 415, false], [[], 385, false]],
+    [[[198, 187], 415, false], [[], 379, false]], [[[], 416, true], [[], 391, false]],
+    [[[], 418, true]], [[[194, 185], 419, false], [[], 366, false]],
+    [[[196, 185], 419, false], [[], 253, false]], [[[200, 185], 419, false], [[], 396, false]],
+    [[[202, 185], 419, false], [[], 371, false]], [[[204, 185], 419, false], [[], 334, false]],
+    [[[206, 185], 419, false], [[], 343, false]], [[[208, 185], 419, false], [[], 361, false]],
+    [[[210, 185], 419, false], [[], 411, false]], [[[220, 217], 246, false], [[], 282, false]],
+    [[[], 428, true], [[], 260, false]], [[[], 429, true]],
+    [[[218, 215], 430, false], [[], 386, false]], [[[226, 215], 430, false], [[], 380, false]],
+    [[[], 431, true], [[], 392, false]], [[[], 433, true]],
+    [[[222, 213], 434, false], [[], 367, false]], [[[224, 213], 434, false], [[], 254, false]],
+    [[[228, 213], 434, false], [[], 397, false]], [[[230, 213], 434, false], [[], 372, false]],
+    [[[232, 213], 434, false], [[], 335, false]], [[[234, 213], 434, false], [[], 344, false]],
+    [[[236, 213], 434, false], [[], 362, false]], [[[238, 213], 434, false], [[], 412, false]],
+    [[[], 308, true]], [[[78, 71], 443, false], [[], 305, false]], [[[], 314, true]],
+    [[[90, 83], 445, false], [[], 298, false]], [[[], 304, true]],
+    [[[18, 61], 447, false], [[], 272, false]], [[[], 315, true]],
+    [[[18], 444, true], [[], 311, false]], [[[], 448, true], [[], 450, false]],
+    [[[], 448, false], [[], 451, false]], [[[], 449, false], [[], 451, false]],
+    [[[], 447, false], [[], 451, false]]]]"
 
-theorem fixedPi30Deriv_check : fixedPi30Deriv.check fixedPi30Edge = true := by decide +kernel
+theorem fixedPi35Deriv_check : fixedPi35Deriv.check fixedPi35Edge = true := by decide +kernel
 
-theorem fixedPi30TargetDeriv_check : (Derivation.ofRels trivialPres).check trivialPres = true := by
+theorem fixedPi35TargetDeriv_check : (Derivation.ofRels cyclic2).check cyclic2 = true := by
   decide +kernel
 
-/-- A Tietze isomorphism from `fixedPi30Edge` to `trivialPres`. -/
-def fixedPi30Tietze : Tietze :=
+/-- A Tietze isomorphism from `fixedPi35Edge` to `cyclic2`. -/
+def fixedPi35Tietze : Tietze :=
   groupCert% "[[
+    [], [], [], [0], [], [], [], [1], [], [1], [], [], [], [], [], [], [], [], [], [], [], [], [],
+    [], [], [], [], [], [], [], [1], [], [], [], [], [0], [], [], [], [0], [], [0], [1], [], [],
+    [0], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
     [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []],
-  [],
+    [], [], [], []],
   [
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
-    [], [], [], [], [], [], [], [], [], [], [], [], []],
-  [],
+    [6]],
   [
-    [[[], 253, true]], [[[], 252, true]], [[[], 254, true]], [[[], 381, true]], [[[], 255, true]],
-    [[[], 424, true]], [[[], 256, true]], [[[], 421, true]], [[[], 257, true]], [[[], 431, true]],
-    [[[], 258, true]], [[[], 377, true]], [[[], 259, true]], [[[], 354, true]], [[[], 260, true]],
-    [[[], 362, true]], [[[], 261, true]], [[[], 352, true]], [[[], 347, true]], [[[], 348, true]],
-    [[[], 262, true]], [[[], 360, true]], [[[], 355, true]], [[[], 356, true]], [[[], 263, true]],
-    [[[], 380, true]], [[[], 364, true]], [[[], 365, true]], [[[], 264, true]], [[[], 376, true]],
-    [[[], 370, true]], [[[], 371, true]], [[[], 265, true]], [[[], 388, true]], [[[], 383, true]],
-    [[[], 384, true]], [[[], 266, true]], [[[], 423, true]], [[[], 389, true]], [[[], 390, true]],
-    [[[], 267, true]], [[[], 430, true]], [[[], 395, true]], [[[], 396, true]], [[[], 268, true]],
-    [[[], 406, true]], [[[], 401, true]], [[[], 402, true]], [[[], 269, true]], [[[], 420, true]],
-    [[[], 407, true]], [[[], 408, true]], [[[], 409, true]], [[[], 410, true]], [[[], 411, true]],
-    [[[], 270, true]], [[[], 442, true]], [[[], 432, true]], [[[], 433, true]], [[[], 434, true]],
-    [[[], 435, true]], [[[], 436, true]], [[[], 437, true]], [[[], 438, true]], [[[], 439, true]],
-    [[[], 440, true]], [[[], 271, true]], [[[], 455, true]], [[[], 443, true]], [[[], 444, true]],
-    [[[], 445, true]], [[[], 446, true]], [[[], 447, true]], [[[], 448, true]], [[[], 449, true]],
-    [[[], 450, true]], [[[], 451, true]], [[[], 452, true]], [[[], 453, true]], [[[], 272, true]],
-    [[[], 468, true]], [[[], 456, true]], [[[], 457, true]], [[[], 458, true]], [[[], 459, true]],
-    [[[], 460, true]], [[[], 461, true]], [[[], 462, true]], [[[], 463, true]], [[[], 464, true]],
-    [[[], 465, true]], [[[], 466, true]], [[[], 273, true]], [[[], 480, true]], [[[], 469, true]],
-    [[[], 470, true]], [[[], 471, true]], [[[], 472, true]], [[[], 473, true]], [[[], 474, true]],
-    [[[], 475, true]], [[[], 476, true]], [[[], 477, true]], [[[], 478, true]], [[[], 274, true]],
-    [[[], 491, true]], [[[], 481, true]], [[[], 482, true]], [[[], 483, true]], [[[], 484, true]],
-    [[[], 485, true]], [[[], 486, true]], [[[], 487, true]], [[[], 275, true]], [[[], 502, true]],
-    [[[], 492, true]], [[[], 493, true]], [[[], 494, true]], [[[], 495, true]], [[[], 496, true]],
-    [[[], 497, true]], [[[], 498, true]], [[[], 499, true]], [[[], 500, true]], [[[], 276, true]],
-    [[[], 514, true]], [[[], 503, true]], [[[], 504, true]], [[[], 505, true]], [[[], 506, true]],
-    [[[], 507, true]], [[[], 508, true]], [[[], 509, true]], [[[], 510, true]], [[[], 511, true]],
-    [[[], 512, true]]],
-  []]"
+    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
+    [[[], 0, false]], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
+    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
+    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
+    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
+    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
+    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
+    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
+    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
+    [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [],
+    [], [], [], [], [], [], [], [], [], [], [], []],
+  [
+    [[[6, 85], 453, false], [[], 446, true], [[], 297, true], [[], 23, false]]],
+  [
+    [[[], 224, true]], [[[], 220, true]], [[[], 225, true]], [], [[[], 226, true]],
+    [[[], 223, true]], [[[], 227, true]], [[[], 451, true]], [[[], 303, true]], [[[], 452, true]],
+    [[[], 294, true]], [[[], 297, true]], [[[], 387, true]], [[[], 382, true]], [[[], 222, true]],
+    [[[], 231, true]], [[[], 356, true]], [[[], 321, true]], [[[], 221, true]], [[[], 233, true]],
+    [[[], 375, true]], [[[], 234, true]], [[[], 235, true]], [[[], 293, true]], [[[], 296, true]],
+    [[[], 290, true]], [[[], 291, true]], [[[], 229, true]], [[[], 236, true]], [[[], 302, true]],
+    [[[], 454, true]], [[[], 299, true]], [[[], 300, true]], [[[], 228, true]], [[[], 237, true]],
+    [[[], 443, true]], [[[], 310, true]], [[[], 306, true]], [[[], 307, true]], [[[], 444, true]],
+    [[[], 238, true]], [[[], 445, true]], [[[], 453, true]], [[[], 312, true]], [[[], 313, true]],
+    [[[], 446, true]], [[[], 393, true]], [[[], 381, true]], [[[], 239, true]], [[[], 230, true]],
+    [[[], 316, true]], [[[], 368, true]], [[[], 320, true]], [[[], 240, true]], [[[], 318, true]],
+    [[[], 232, true]], [[[], 330, true]], [[[], 327, true]], [[[], 241, true]], [[[], 383, true]],
+    [[[], 324, true]], [[[], 325, true]], [[[], 339, true]], [[[], 374, true]], [[[], 242, true]],
+    [[[], 364, true]], [[[], 336, true]], [[[], 337, true]], [[[], 354, true]], [[[], 349, true]],
+    [[[], 243, true]], [[[], 389, true]], [[[], 346, true]], [[[], 350, true]], [[[], 347, true]],
+    [[[], 377, true]], [[[], 394, true]], [[[], 369, true]], [[[], 359, true]], [[[], 360, true]],
+    [[[], 404, true]], [[[], 400, true]], [[[], 244, true]], [[[], 401, true]], [[[], 398, true]],
+    [[[], 405, true]], [[[], 406, true]], [[[], 402, true]], [[[], 407, true]], [[[], 408, true]],
+    [[[], 409, true]], [[[], 410, true]], [[[], 419, true]], [[[], 415, true]], [[[], 245, true]],
+    [[[], 416, true]], [[[], 413, true]], [[[], 420, true]], [[[], 421, true]], [[[], 417, true]],
+    [[[], 422, true]], [[[], 423, true]], [[[], 424, true]], [[[], 425, true]], [[[], 426, true]],
+    [[[], 427, true]], [[[], 434, true]], [[[], 430, true]], [[[], 246, true]], [[[], 431, true]],
+    [[[], 428, true]], [[[], 435, true]], [[[], 436, true]], [[[], 432, true]], [[[], 437, true]],
+    [[[], 438, true]], [[[], 439, true]], [[[], 440, true]], [[[], 441, true]], [[[], 442, true]]],
+  [
+    []]]"
 
-theorem fixedPi30Tietze_check :
-    fixedPi30Tietze.check fixedPi30Edge trivialPres fixedPi30Deriv (Derivation.ofRels trivialPres)
-      = true := by
+theorem fixedPi35Tietze_check :
+    fixedPi35Tietze.check fixedPi35Edge cyclic2 fixedPi35Deriv (Derivation.ofRels cyclic2) = true
+      := by
   decide +kernel
 
-/-- The space of `fixedPi30Code` is path-connected. -/
-theorem fixedPi30_pathConnectedSpace : PathConnectedSpace fixedPi30Code.Space :=
-  pathConnectedSpace fixedPi30Tree fixedPi30Tree_check
+/-- The space of `fixedPi35Code` is path-connected. -/
+theorem fixedPi35_pathConnectedSpace : PathConnectedSpace fixedPi35Code.Space :=
+  pathConnectedSpace fixedPi35Tree fixedPi35Tree_check
 
-/-- The fundamental group of `fixedPi30Code` is presented by `trivialPres`. -/
-noncomputable def fixedPi30Pi1 :
-    FundamentalGroup fixedPi30Code.Space (fixedPi30Tree.rootPoint fixedPi30Tree_check) ≃*
-      trivialPres.Group :=
-  (fundamentalGroupMulEquiv fixedPi30Tree fixedPi30Tree_check).trans <|
-    (Pres.congrMulEquiv fixedPi30Edge_eq).trans <|
-      Tietze.mulEquiv fixedPi30Deriv_check fixedPi30TargetDeriv_check fixedPi30Tietze_check
+/-- The fundamental group of `fixedPi35Code` is presented by `cyclic2`. -/
+noncomputable def fixedPi35Pi1 :
+    FundamentalGroup fixedPi35Code.Space (fixedPi35Tree.rootPoint fixedPi35Tree_check) ≃*
+      cyclic2.Group :=
+  (fundamentalGroupMulEquiv fixedPi35Tree fixedPi35Tree_check).trans <|
+    (Pres.congrMulEquiv fixedPi35Edge_eq).trans <|
+      Tietze.mulEquiv fixedPi35Deriv_check fixedPi35TargetDeriv_check fixedPi35Tietze_check
 
-/-- The four fundamental-group coordinates of `fixedPi30Code`. -/
-theorem fixedPi30_pi1Values : (⟨true, true, true, true⟩ : Pi1Values).Agrees fixedPi30Code.Space :=
-  haveI := fixedPi30_pathConnectedSpace
-  Pi1Values.agrees_of_mulEquiv fixedPi30Pi1 _
-    (iff_of_true (subsingleton_of_trivialCheck fixedPi30TargetDeriv_check (cl := []) (by
-      decide +kernel)) rfl)
-    (iff_of_true (comm_of_subsingleton (subsingleton_of_trivialCheck fixedPi30TargetDeriv_check (cl
-      := []) (by decide +kernel))) rfl)
-    (iff_of_true (finite_of_subsingleton (subsingleton_of_trivialCheck fixedPi30TargetDeriv_check
-      (cl := []) (by decide +kernel))) rfl)
-    (iff_of_true (torsionFree_of_subsingleton (subsingleton_of_trivialCheck
-      fixedPi30TargetDeriv_check (cl := []) (by decide +kernel))) rfl)
+/-- The four fundamental-group coordinates of `fixedPi35Code`. -/
+theorem fixedPi35_pi1Values : (⟨false, true, true, false⟩ : Pi1Values).Agrees fixedPi35Code.Space :=
+  haveI := fixedPi35_pathConnectedSpace
+  Pi1Values.agrees_of_mulEquiv fixedPi35Pi1 _
+    (iff_of_false (not_subsingleton_of_card cyclic2_card.2 (by decide)) Bool.false_ne_true)
+    (iff_of_true (cyclic2_mul_comm) rfl)
+    (iff_of_true (cyclic2_card.1) rfl)
+    (iff_of_false (cyclic2_not_torsionFree) Bool.false_ne_true)
 
-/-- The nine homotopy coordinates of component 30. -/
-def fixedPi30Data : ComponentHomotopyData fixedPi30Code :=
-  .ofFast ⟨true, true, true, true⟩ false fixedPi30_pi1Values
-    (aspherical_iff_false_of_finite_pi_nonacyclic fixedPi30_pathConnectedSpace
-      (fixedPi30_pi1Values.finiteFundamentalGroup.mpr rfl)
-      HomologyCert.FixedPi30.agrees.acyclic)
-    HomologyCert.FixedPi30.ok HomologyCert.FixedPi30.low_ok
+/-- The nine homotopy coordinates of component 35. -/
+def fixedPi35Data : ComponentHomotopyData fixedPi35Code :=
+  .ofFast ⟨false, true, true, false⟩ false fixedPi35_pi1Values
+    (aspherical_iff_false_of_finite_pi_nonacyclic fixedPi35_pathConnectedSpace
+      (fixedPi35_pi1Values.finiteFundamentalGroup.mpr rfl)
+      HomologyCert.FixedPi35.agrees.acyclic)
+    HomologyCert.FixedPi35.ok HomologyCert.FixedPi35.low_ok
 
 end TopologyByExample.FinitePoset.Pi1Cert.Examples
 
-namespace TopologyByExample.FinitePoset.ReducedFixed6
+namespace TopologyByExample.FinitePoset.ReducedFixed3
 
 open MapSearch Pi1Cert.Examples
 
 /-- The core for the fixed-point argument. -/
-abbrev core30 := fixedPi30Code
+abbrev core35 := fixedPi35Code
 
-/-- The search problem `core30Problem`. -/
-def core30Problem : Problem where
-  n := 26
-  downs := ofLimbs [803027669533763915742461566501862928015873005706505355265,
-      80033436493603469436944989083307138436713900911205600527104,
-      1230507423335792695694499389301940249022741019046185501130784, 47602961794190547157244]
-  ups := ofLimbs [76115587446840961067805680750665912613988561559535755460605,
-      147502708964711061224386573502425914824636461616726343935,
-      25108407128618934027495316515678479397082534284232325349920, 37778932144432153100288]
-  edges := [(0, 2), (1, 2), (0, 3), (1, 3), (0, 4), (1, 4), (0, 5), (1, 5), (0, 6), (1, 6), (0,
-      7), (1, 7), (0, 8), (1, 8), (0, 9), (1, 9), (2, 10), (8, 10), (2, 11), (9, 11), (3, 12), (7,
-      12), (7, 13), (9, 13), (3, 14), (8, 14), (4, 15), (5, 15), (4, 16), (6, 16), (2, 17), (3,
-      17), (5, 18), (6, 18), (7, 18), (8, 18), (9, 18), (15, 19), (16, 19), (18, 19), (10, 20),
-      (12, 20), (17, 20), (18, 20), (11, 21), (14, 21), (17, 21), (18, 21), (10, 22), (11, 22),
-      (12, 22), (13, 22), (14, 22), (4, 23), (18, 23), (15, 24), (23, 24), (13, 25), (16, 25),
-      (23, 25)]
+/-- The search problem `core35Problem`. -/
+def core35Problem : Problem where
+  n := 28
+  downs := ofLimbs [100433652833863024503899688663412926816455017059122642157569,
+      125542226550284896782975150913077190142450950092987515797513,
+      10986511457033470299820873034598253990613407187160644190272,
+      18299967360548070279298115316737063670193834849776435715]
+  ups := ofLimbs [294263089363154242550985260804773186547393307614070637025,
+      6130173747877108238796336269673656808532211060133628760072,
+      369331425351533710255090465298384269015360407045793628224,
+      12259964349763074247909206399922321770823552425982489088]
+  edges := [(0, 5), (1, 5), (0, 6), (1, 6), (0, 7), (4, 7), (0, 8), (4, 8), (1, 9), (4, 9), (1,
+      10), (4, 10), (2, 11), (3, 11), (3, 12), (4, 12), (2, 13), (3, 13), (2, 14), (4, 14), (3,
+      15), (4, 15), (5, 16), (7, 16), (10, 16), (5, 17), (8, 17), (9, 17), (6, 18), (7, 18), (9,
+      18), (6, 19), (8, 19), (10, 19), (11, 20), (15, 20), (12, 21), (13, 21), (11, 22), (12, 22),
+      (14, 22), (13, 23), (14, 23), (15, 23), (20, 24), (21, 24), (22, 24), (23, 24), (20, 25),
+      (21, 25), (22, 25), (23, 25), (24, 26), (25, 26), (24, 27), (25, 27)]
   strict := false
   accepted := []
   fuel := 64
 
-theorem core30_matches : core30Problem.Matches core30 = true := by decide +kernel
+theorem core35_matches : core35Problem.Matches core35 = true := by decide +kernel
 
 /-- Search tree excluding a monotone self-map without fixed points. -/
-def core30Tokens : List ℕ := [2, 18, 2, 2, 10, 11, 0, 2, 10, 17, 0, 0, 2, 18, 3, 2, 12, 14, 0, 2,
-    12, 17, 0, 0, 2, 18, 4, 2, 15, 16, 0, 0, 2, 18, 10, 0, 2, 18, 11, 0, 2, 18, 12, 0, 2, 18, 13,
-    0, 2, 18, 14, 0, 2, 18, 15, 0, 2, 18, 17, 0, 2, 2, 3, 0, 2, 2, 7, 0, 2, 2, 8, 0, 0]
+def core35Tokens : List ℕ := [2, 4, 0, 2, 0, 1, 2, 1, 0, 0, 2, 1, 4, 2, 16, 17, 0, 0, 0, 0, 2, 4,
+    1, 2, 0, 1, 2, 1, 0, 0, 0, 2, 0, 4, 2, 1, 0, 2, 16, 17, 0, 0, 0, 2, 0, 9, 0, 0, 2, 4, 2, 2, 3,
+    2, 0, 0, 2, 4, 3, 2, 3, 2, 0, 0, 2, 4, 5, 0, 2, 4, 11, 0, 0]
 
-theorem core30_fpp : OrderFixedPointProperty core30.Space :=
-  MapSearch.Code.orderFixedPointProperty_of_run core30_matches (tokens := core30Tokens)
+theorem core35_fpp : OrderFixedPointProperty core35.Space :=
+  MapSearch.Code.orderFixedPointProperty_of_run core35_matches (tokens := core35Tokens)
     (by decide +kernel) rfl rfl
 
-/-- The witness `reduced 3344446656`, with 38 points. -/
-def w010 : Code := ⟨[1, 2, 5, 10, 19, 35, 67, 131, 259, 515, 1027, 2051, 4106, 8259, 16531, 33043,
-    66083, 132131, 262723, 526403, 1051651, 2097259, 4198275, 8405139, 16810259, 33620515,
-    67240995, 134480451, 268961859, 537922563, 1075839083, 2151731091, 4301852651, 8596623339,
-    17181904483, 34363936659, 103083429779, 171803971475], by decide +kernel⟩
+/-- The witness `reduced 2199397568`, with 50 points. -/
+def w004 : Code := ⟨[1, 2, 4, 8, 16, 32, 65, 132, 262, 518, 1058, 2082, 4132, 8228, 16408, 32816,
+    65560, 131112, 262192, 524550, 1049094, 2098210, 4196386, 8392740, 16785444, 33570840,
+    67141680, 134283288, 268566568, 537133104, 1073751334, 2147490086, 4294972966, 8589945383,
+    17180147768, 34359836728, 68719657016, 137439412280, 292058054712, 584115650616,
+    1168231284792, 2456721801272, 4535485923384, 13331578945592, 20048907845688, 39840117145656,
+    112407884578872, 180577605500984, 462052582211640, 745726582177848], by decide +kernel⟩
 
-/-- The up masks of the points of `w010`. -/
-def w010Ups : List ℕ := [274877902837, 274877906938, 4, 13960744968, 242690867216, 31241469984,
-    31544057920, 255563153536, 255571558656, 272902717952, 273339778048, 273541498880, 4096, 8192,
-    70875365376, 139603247104, 21508456448, 25837043712, 25904283648, 21743796224, 155156742144,
-    13960740864, 255554748416, 8388608, 16777216, 33554432, 67108864, 134217728, 268435456,
-    536870912, 1073741824, 2147483648, 4294967296, 8589934592, 17179869184, 240518168576,
-    68719476736, 137438953472]
+/-- The up masks of the points of `w004`. -/
+def w004Ups : List ℕ := [8589934657, 16113995522, 16132879236, 1125883163394056, 1125883499102224,
+    1125899737414688, 64, 128, 3221750016, 12885950976, 5370807296, 10741614592, 6450843648,
+    9680461824, 1111967066505216, 1112259157852160, 1124422572376064, 1125006822211584,
+    1124130917449728, 524288, 1048576, 2097152, 4194304, 8388608, 16777216, 33554432, 67108864,
+    134217728, 268435456, 536870912, 1073741824, 2147483648, 4294967296, 8589934592,
+    1110798801829888, 1111090859606016, 1111674975158272, 1123838322540544, 274877906944,
+    549755813888, 1099511627776, 653109906898944, 1103909674287104, 8796093022208, 17592186044416,
+    1090715534753792, 70368744177664, 985162418487296, 281474976710656, 562949953421312]
 
-/-- A dismantling of `w010` onto its core. -/
-def w010Steps : List (ℕ × ℕ) := [(2, 0), (3, 1), (12, 1), (13, 6), (23, 14), (24, 15), (25, 16),
-    (26, 17), (27, 18), (28, 19), (29, 20), (30, 21)]
+/-- A dismantling of `w004` onto its core. -/
+def w004Steps : List (ℕ × ℕ) := [(6, 0), (0, 33), (7, 2), (19, 8), (20, 9), (21, 10), (22, 11),
+    (23, 12), (24, 13), (25, 14), (26, 15), (27, 16), (28, 17), (29, 18), (38, 34), (39, 35), (40,
+    36), (42, 37), (43, 37), (44, 41), (47, 45), (48, 45)]
 
-theorem w010_ups : w010.upsOK w010Ups = true :=
+theorem w004_ups : w004.upsOK w004Ups = true :=
   Code.upsOK_of_transposeOK (by decide +kernel)
 
-theorem w010_dismantle : w010.checkDismantle w010Ups (2 ^ w010.n - 1) w010Steps
-    272738799603 = true := by
+theorem w004_dismantle : w004.checkDismantle w004Ups (2 ^ w004.n - 1) w004Steps
+    670975897632574 = true := by
   decide +kernel
 
-/-- The points of `w010` matching those of `core30`. -/
-def w010Emb : List ℕ := [0, 1, 5, 6, 4, 7, 8, 11, 9, 10, 16, 17, 19, 20, 18, 14, 15, 21, 22, 31,
-    32, 33, 34, 35, 36, 37]
+/-- The points of `w004` matching those of `core35`. -/
+def w004Emb : List ℕ := [1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 30, 31, 32, 33,
+    34, 35, 36, 37, 41, 45, 46, 49]
 
-/-- The search problem `w010Aut`. -/
-def w010Aut : Problem where
-  n := 38
-  downs := ofLimbs [54924640184741927508209018095901852645468231619399932444673,
-      1573872920472139078478338467756927610752782252006327713792,
-      49451416168870829054154546643883559527461562868975796224,
-      1205205070183901110136694819744980045669852266752424529765120,
-      415465719095708394479779937963892312624811189307249372168218,
-      20358821636018946051543551358915958963100192732336655188000,
-      1576897176583078366003695082527744688324657090031203844609, 10995454174424]
-  ups := ofLimbs [51602333804193113988918234529944895751656024877530114682869,
-      202438052449714718322534251953560047389428714061241886279872,
-      25157447184736624883316380204417979518787996060762522253893,
-      226761832686500318333129084888815166276270792438716630564994,
-      47890485652146139109630263301436376004851868453306368,
-      1496577676629566847175945728169337959515427920953344,
-      327376366762207324269355791886818151008796170781184, 8796093022224]
-  edges := [(0, 2), (1, 3), (0, 4), (1, 4), (0, 5), (1, 5), (0, 6), (1, 6), (0, 7), (1, 7), (0,
-      8), (1, 8), (0, 9), (1, 9), (0, 10), (1, 10), (0, 11), (1, 11), (3, 12), (6, 13), (4, 14),
-      (7, 14), (4, 15), (8, 15), (5, 16), (9, 16), (5, 17), (10, 17), (6, 18), (9, 18), (6, 19),
-      (11, 19), (10, 20), (11, 20), (3, 21), (5, 21), (6, 21), (7, 22), (8, 22), (9, 22), (10,
-      22), (11, 22), (14, 23), (15, 24), (16, 25), (17, 26), (18, 27), (19, 28), (20, 29), (21,
-      30), (14, 31), (15, 31), (22, 31), (16, 32), (19, 32), (21, 32), (22, 32), (17, 33), (18,
-      33), (21, 33), (22, 33), (16, 34), (17, 34), (18, 34), (19, 34), (20, 34), (4, 35), (22,
-      35), (14, 36), (35, 36), (15, 37), (20, 37), (35, 37)]
+/-- The search problem `w004Aut`. -/
+def w004Aut : Problem where
+  n := 50
+  downs := ofLimbs [11417981541647684119068688668515818877688479745,
+      188396695437186786696982762802280484085249867792,
+      2971529696213809813537686429861138873612614238470,
+      46836560283838800256419760918251916057875908136996,
+      748662777208911587976970080314803530001762515746840,
+      11978518800481023051704350676578583414512846359233030,
+      191655512966969995136786511953688996142279942123560996,
+      3065000270352424718827931348508318756305585340783132712,
+      49039997691791519804105635876703163062409202648196584998,
+      833677714615126963732723040818793123173577697466150731832,
+      19027465290223541209824730902103942108494028930486508896312,
+      257728970805646605124115107613064538436463908960118726180920, 839613489404107916115897204792]
+  ups := ofLimbs [1606914147210653656654397375579547845996310330665865314304065,
+      182687704666362947172749428165550241688137875472,
+      15330944642368677432049361456515806175212293636437311744,
+      1587469316735570789583739481847995799224203891914495213178880,
+      748290263318654534379448809718361258546079291473920,
+      11972621413014762022836569289277643295491075337093120,
+      191561942608236192365385108628442292727857205393489920,
+      3064991081731779077846161738055076683645715286295838720,
+      1585801865759369344512251642598272405623507434540258165784576,
+      784637716923335443928617406207274351162962865844895350784,
+      12554203470774760899432786643752800581861835458002160713728,
+      1406070788726616580302197624922237879868771807403681872084992, 633825300114114982223328313344]
+  edges := [(0, 6), (2, 7), (1, 8), (2, 8), (1, 9), (2, 9), (1, 10), (5, 10), (1, 11), (5, 11),
+      (2, 12), (5, 12), (2, 13), (5, 13), (3, 14), (4, 14), (4, 15), (5, 15), (3, 16), (4, 16),
+      (3, 17), (5, 17), (4, 18), (5, 18), (8, 19), (9, 20), (10, 21), (11, 22), (12, 23), (13,
+      24), (14, 25), (15, 26), (16, 27), (17, 28), (18, 29), (8, 30), (10, 30), (13, 30), (8, 31),
+      (11, 31), (12, 31), (9, 32), (10, 32), (12, 32), (0, 33), (9, 33), (11, 33), (13, 33), (14,
+      34), (18, 34), (15, 35), (16, 35), (14, 36), (15, 36), (17, 36), (16, 37), (17, 37), (18,
+      37), (34, 38), (35, 39), (36, 40), (34, 41), (35, 41), (36, 41), (37, 41), (37, 42), (42,
+      43), (41, 44), (34, 45), (35, 45), (36, 45), (42, 45), (41, 46), (45, 46), (45, 47), (47,
+      48), (41, 49), (47, 49)]
   strict := true
   accepted := [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
-      23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]]
+      23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45,
+      46, 47, 48, 49]]
   fuel := 64
 
-theorem w010_autMatches : w010Aut.Matches w010 = true := by decide +kernel
+theorem w004_autMatches : w004Aut.Matches w004 = true := by decide +kernel
 
-/-- The search tree for the automorphisms of `w010`. -/
-def w010AutTokens : List ℕ := [1, 0]
+/-- The search tree for the automorphisms of `w004`. -/
+def w004AutTokens : List ℕ := [1, 0]
 
-theorem w010_autRun : w010Aut.run w010Aut.degreeState w010AutTokens = true :=
+theorem w004_autRun : w004Aut.run w004Aut.degreeState w004AutTokens = true :=
   by decide +kernel
 
-theorem w010_hspace : ¬AdmitsHSpaceStructure w010.Space :=
-  Code.not_admitsHSpaceStructure_of_check w010_ups w010_dismantle (by decide +kernel)
+theorem w004_hspace : ¬AdmitsHSpaceStructure w004.Space :=
+  Code.not_admitsHSpaceStructure_of_check w004_ups w004_dismantle (by decide +kernel)
     (by decide +kernel)
 
-theorem w010_fpp : FixedPointProperty w010.Space :=
-  Code.fixedPointProperty_of_core w010_ups w010_dismantle (k := core30)
-    (emb := w010Emb) (Code.embedCheck_of_packed (by decide +kernel)) core30_fpp
+theorem w004_fpp : FixedPointProperty w004.Space :=
+  Code.fixedPointProperty_of_core w004_ups w004_dismantle (k := core35)
+    (emb := w004Emb) (Code.embedCheck_of_packed (by decide +kernel)) core35_fpp
 
-theorem w010_rigid : RigidSpace w010.Space :=
+theorem w004_rigid : RigidSpace w004.Space :=
   Code.rigidSpace_of_orderRigid
-    (MapSearch.Code.orderRigid_of_run w010_autMatches w010_autRun rfl (by decide +kernel))
+    (MapSearch.Code.orderRigid_of_run w004_autMatches w004_autRun rfl (by decide +kernel))
 
-theorem w010_abel : AbelianHomeomorphismGroup w010.Space :=
+theorem w004_abel : AbelianHomeomorphismGroup w004.Space :=
   Code.abelian_of_orderAutomorphismsCommute
-    (MapSearch.Code.orderAutomorphismsCommute_of_involutions w010_autMatches w010_autRun
+    (MapSearch.Code.orderAutomorphismsCommute_of_involutions w004_autMatches w004_autRun
       rfl (by decide +kernel))
 
-theorem w010_hfpp : HomeomorphismFixedPointProperty w010.Space :=
+theorem w004_hfpp : HomeomorphismFixedPointProperty w004.Space :=
   Code.hfpp_of_orderAutomorphismFixedPointProperty
     (MapSearch.Code.orderAutomorphismFixedPointProperty_of_run_accepted
-      w010_autMatches w010_autRun rfl (by decide +kernel))
+      w004_autMatches w004_autRun rfl (by decide +kernel))
 
-/-- The witness `reduced 3344446656` realises the row `5780672`. -/
-theorem w010_realises : w010.RealisesWord 5780672 :=
-  w010.realisesWord_of 5780672 (by decide +kernel)
-    (Code.iff_bit_of_true w010_rigid rfl)
-    (Code.iff_bit_of_true w010_abel rfl)
-    (Code.iff_bit_of_true w010_fpp rfl)
-    (Code.iff_bit_of_true w010_hfpp rfl)
-    (Code.iff_bit_of_false w010_hspace rfl)
+/-- The witness `reduced 2199397568` realises the row `5776576`. -/
+theorem w004_realises : w004.RealisesWord 5776576 :=
+  w004.realisesWord_of 5776576 (by decide +kernel)
+    (Code.iff_bit_of_true w004_rigid rfl)
+    (Code.iff_bit_of_true w004_abel rfl)
+    (Code.iff_bit_of_true w004_fpp rfl)
+    (Code.iff_bit_of_true w004_hfpp rfl)
+    (Code.iff_bit_of_false w004_hspace rfl)
     (by decide +kernel)
 
-/-- Clopen components of `w010` and their dismantlings. -/
-def row3344446656Pieces : List Piece :=
-  [⟨274877906943, [(2, 0), (3, 1), (12, 1), (13, 6), (23, 14), (24, 15), (25, 16), (26, 17), (27,
-      18), (28, 19), (29, 20), (30, 21)], 272738799603, fixedPi30Code, [0, 1, 5, 6, 4, 7, 8, 11,
-      9, 10, 16, 17, 19, 20, 18, 14, 15, 21, 22, 31, 32, 33, 34, 35, 36, 37], fixedPi30Data⟩]
+/-- Clopen components of `w004` and their dismantlings. -/
+def row2199397568Pieces : List Piece :=
+  [⟨1125899906842623, [(6, 0), (0, 33), (7, 2), (19, 8), (20, 9), (21, 10), (22, 11), (23, 12),
+      (24, 13), (25, 14), (26, 15), (27, 16), (28, 17), (29, 18), (38, 34), (39, 35), (40, 36),
+      (42, 37), (43, 37), (44, 41), (47, 45), (48, 45)], 670975897632574, fixedPi35Code, [1, 2, 3,
+      4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 30, 31, 32, 33, 34, 35, 36, 37, 41, 45, 46,
+      49], fixedPi35Data⟩]
 
-theorem row3344446656_partition : w010.piecesOK w010Ups
-    row3344446656Pieces = true :=
-  Code.piecesOK_of_packed w010_ups (by decide +kernel)
+theorem row2199397568_partition : w004.piecesOK w004Ups
+    row2199397568Pieces = true :=
+  Code.piecesOK_of_packed w004_ups (by decide +kernel)
 
-theorem row3344446656 : w010.RealisesWord32 3344446656 :=
-  w010.realisesWord32_of_realisesWord w010_realises
+theorem row2199397568 : w004.RealisesWord32 2199397568 :=
+  w004.realisesWord32_of_realisesWord w004_realises
     (by decide +kernel) (by decide +kernel)
-    (Code.agrees_of_piecesOK row3344446656_partition) (by decide +kernel)
+    (Code.agrees_of_piecesOK row2199397568_partition) (by decide +kernel)
 
-end TopologyByExample.FinitePoset.ReducedFixed6
+end TopologyByExample.FinitePoset.ReducedFixed3
 namespace TopologyByExample.FinitePoset.HomologyCert
 
 open Code

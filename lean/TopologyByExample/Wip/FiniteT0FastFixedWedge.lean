@@ -118,12 +118,17 @@ private theorem cross (h : IsOpenWedge U V p) (x : T) (hx : x ∈ U) (y : T) (hy
   exact this ▸ And.intro hxy le_rfl
 
 omit [PathConnectedSpace T] [PathConnectedSpace X] [PathConnectedSpace Y] in
-theorem fixed (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
-    (hx : FixedPointProperty X) (hy : FixedPointProperty Y) : FixedPointProperty T := by
+theorem fixed_iff (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y) :
+    FixedPointProperty T ↔ FixedPointProperty X ∧ FixedPointProperty Y := by
   have hall (x : T) : x ∈ U ∪ V := h.union_eq.symm ▸ mem_univ x
   rw [fixedPointProperty_wedge_iff h.mem_left h.mem_right hall (cross h) (cross h.symm),
-    ← fixedPointProperty_iff, ← fixedPointProperty_iff]
-  exact ⟨(Homeomorph.fixedPointProperty_iff a).mpr hx, (Homeomorph.fixedPointProperty_iff b).mpr hy⟩
+    ← fixedPointProperty_iff, ← fixedPointProperty_iff,
+    Homeomorph.fixedPointProperty_iff a, Homeomorph.fixedPointProperty_iff b]
+
+omit [PathConnectedSpace T] [PathConnectedSpace X] [PathConnectedSpace Y] in
+theorem fixed (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
+    (hx : FixedPointProperty X) (hy : FixedPointProperty Y) : FixedPointProperty T := by
+  exact (fixed_iff h a b).mpr ⟨hx, hy⟩
 
 assert_standard_axioms fixed
 assert_standard_axioms agrees

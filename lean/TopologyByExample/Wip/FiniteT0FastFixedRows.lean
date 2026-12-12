@@ -25,20 +25,21 @@ namespace TopologyByExample.FinitePoset.FixedWedge
 
 open FiniteT0 UpperBound PerfectWedge CWComplexes
 
-/-- The connected fixed-point profile with the indicated symmetry coordinates. -/
-@[expose] def profile (v : HomotopyValues) (eu rig ab semi : Bool) : Slices.Row 32 :=
+/-- The connected profile with the indicated symmetry coordinates. -/
+@[expose] def markedProfile (v : HomotopyValues) (eu rig ab semi fp hf : Bool) :
+    Slices.Row 32 :=
   ![false, false, false, false, false, false, rig, ab, false, false, semi, false,
-    false, true, false, false, false, false, false, true, true, false,
+    false, true, false, false, false, false, false, fp, hf, false,
     v.simplyConnected, v.aspherical, v.abelianFundamentalGroup, v.finiteFundamentalGroup,
     v.torsionFreeFundamentalGroup, v.acyclic, v.rationallyAcyclic, v.torsionFreeHomology,
     v.trivialFirstHomology, eu]
 
-theorem fixed_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.IsUpperSet P]
+theorem marked_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.IsUpperSet P]
     [Finite P] [PathConnectedSpace P] (hd : ¬ DimAtMostOneSpace P)
-    (hf : FixedPointProperty P) {v : HomotopyValues} (hh : v.Agrees P)
+    {fp : Bool} (hf : FixedPointProperty P ↔ fp = true) {v : HomotopyValues} (hh : v.Agrees P)
     (ns : v.simplyConnected = false) {eu : Bool}
     (he : EulerCharacteristicZeroSpace P ↔ eu = true) :
-    profile v eu true true true ∈ realisedRows := by
+    markedProfile v eu true true true fp true ∈ realisedRows := by
   classical
   have := t0Space_of_isUpperSet (α := P)
   have nh : ¬ AdmitsHSpaceStructure P := by
@@ -51,7 +52,8 @@ theorem fixed_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.IsU
   let rig := decide (RigidSpace P)
   let ab := decide (AbelianHomeomorphismGroup P)
   let semi := decide (SemiregularSpace P)
-  have hp : ∀ i, (coordinate i).holds P ↔ profile v eu rig ab semi i = true := by
+  let homeo := decide (HomeomorphismFixedPointProperty P)
+  have hp : ∀ i, (coordinate i).holds P ↔ markedProfile v eu rig ab semi fp homeo i = true := by
     intro i
     obtain ⟨n0, n1, n2, n3, n4, n5, n9, n14, n15, n16, n17, n18⟩ := FastCap.negative n8 n11
     fin_cases i
@@ -64,19 +66,31 @@ theorem fixed_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.IsU
       iff_of_false hd Bool.false_ne_true, iff_of_true (inferInstanceAs (PreconnectedSpace P)) rfl,
       iff_of_false n14 Bool.false_ne_true, iff_of_false n15 Bool.false_ne_true,
       iff_of_false n16 Bool.false_ne_true, iff_of_false n17 Bool.false_ne_true,
-      iff_of_false n18 Bool.false_ne_true, iff_of_true hf rfl,
-      iff_of_true HomeoGroups.fixedPointProperty_hfpp rfl, iff_of_false nh Bool.false_ne_true,
+      iff_of_false n18 Bool.false_ne_true, hf,
+      decide_eq_true_iff.symm, iff_of_false nh Bool.false_ne_true,
       hh.simplyConnected, hh.aspherical, hh.abelianFundamentalGroup, hh.finiteFundamentalGroup,
       hh.torsionFreeFundamentalGroup, hh.acyclic, hh.rationallyAcyclic, hh.torsionFreeHomology,
       hh.trivialFirstHomology, he]
-  have hr : profile v eu rig ab semi ∈ realisedRows :=
+  have hr : markedProfile v eu rig ab semi fp homeo ∈ realisedRows :=
     ⟨P, inferInstance, inferInstance, inferInstance, hp⟩
-  have eq : FastCap.decoratedRow (profile v eu rig ab semi) true true true true =
-      profile v eu true true true := by
+  have eq : FastCap.decoratedRow (markedProfile v eu rig ab semi fp homeo) true true true true =
+      markedProfile v eu true true true fp true := by
     funext i
     fin_cases i <;> rfl
   rw [← eq]
-  exact Rigidify.rigid_semi_mem (r := profile v eu rig ab semi) hr rfl rfl rfl
+  exact Rigidify.rigid_semi_mem (r := markedProfile v eu rig ab semi fp homeo) hr rfl rfl rfl
+
+/-- Specialisation to spaces with the fixed-point property. -/
+@[expose] def profile (v : HomotopyValues) (eu rig ab semi : Bool) : Slices.Row 32 :=
+  markedProfile v eu rig ab semi true true
+
+theorem fixed_mem {P : Type} [PartialOrder P] [TopologicalSpace P] [Topology.IsUpperSet P]
+    [Finite P] [PathConnectedSpace P] (hd : ¬ DimAtMostOneSpace P)
+    (hf : FixedPointProperty P) {v : HomotopyValues} (hh : v.Agrees P)
+    (ns : v.simplyConnected = false) {eu : Bool}
+    (he : EulerCharacteristicZeroSpace P ↔ eu = true) :
+    profile v eu true true true ∈ realisedRows := by
+  exact marked_mem hd (iff_of_true hf rfl) hh ns he
 
 private theorem connected {c : Code} {w : ℕ} (h : c.RealisesWord32 w)
     (hc : w.testBit 13 = true) (hf : w.testBit 19 = true) : PathConnectedSpace c.Space := by

@@ -175,7 +175,13 @@ def test_compact_plan():
     parts = re.findall(r"def part\d+ : List ℕ :=\s*\[([\d\s,]+)\]", text)
     assert sorted(int(w) for part in parts for w in part.split(",")) == sorted(p.words())
     coded = p.direct.keys() - gen.STRUCTURAL.keys() - gen.FIXED_WEDGES.keys()
-    assert {int(w) for w in re.findall(r"\.row(\d+)", text)} == coded
+    assert {int(w) for w in re.findall(r"\.row(\d+)", text)} == coded - gen.MARKED
+    assert {int(w) for w in re.findall(r"private theorem marked(\d+)", text)} == gen.MARKED
+    assert len(gen.MARKED_WEDGES) == 28
+    assert "FastTorsionWedges" not in text and "FastWedges" not in text
+    assert "FastExtensions" not in text
+    assert text.count("FastSum.distinct_pair") == sum(
+        x in gen.MARKED or y in gen.MARKED for x, y in p.pairs.values())
     assert {int(w) for w in re.findall(r"private theorem fixed(\d+)", text)} == gen.FIXED_WEDGES.keys()
     for x, y in gen.FIXED_WEDGES.values():
         assert f"FixedWedge.wedge_word {gen.row(p.direct[x])} {gen.row(p.direct[y])}" in text

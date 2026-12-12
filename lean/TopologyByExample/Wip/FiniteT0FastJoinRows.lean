@@ -111,7 +111,7 @@ private theorem twice : Fixed true (-1) := by
   have := h.homotopy.trivialFirstHomology.mpr rfl
   exact add start h.homotopy.trivialFirstHomology fp h.homotopy.torsionFreeHomology h.number
 
-private theorem rational_euler {Y : Type} [TopologicalSpace Y] [Finite Y] [T0Space Y]
+theorem rational_euler {Y : Type} [TopologicalSpace Y] [Finite Y] [T0Space Y]
     (hq : RationallyAcyclicSpace Y) : eulerNumber Y = 1 := by
   have := hq.pathConnected
   rw [← ratEulerSum_card_eq_eulerNumber]
