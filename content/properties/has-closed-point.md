@@ -2,6 +2,8 @@
 name: Has a closed point
 aliases: []
 role: secondary
+cross_ids:
+  pi-base: P000107
 lean: TopologyByExample.HasClosedPoint X
 lean_invariant: TopologyByExample.Homeomorph.hasClosedPoint_iff
 forms:
