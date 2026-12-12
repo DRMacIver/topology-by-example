@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4963
+resolution: proved
+date: '2026-12-12'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4963.proved
+notes: >-
+  The mapping cylinder of twice the distance to the closed sequence of dyadic
+  powers is a contractible finite CW-complex. Its base contains points with
+  arbitrarily large finite fibres. Mayer–Vietoris gives unbounded first Betti
+  numbers for their punctured complements, forcing infinitely many orbits.
