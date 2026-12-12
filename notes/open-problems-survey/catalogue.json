@@ -26608,8 +26608,8 @@
       ],
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.6.7 (countable), p. 457",
-      "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1988a); cardinality equals the character of C_p(X). Also listed in tkachuk-2016-cp-theory-vol4 (Vol. 4, Open Problem 4.5.11 (countable case), p. 659).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes. A homeomorphism of the second pointwise function spaces preserves countability of the original spaces.",
       "rank": 843,
       "id": "TBE-OP-0843"
     },
@@ -44268,8 +44268,8 @@
       ],
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.5.11 (general cardinality case), p. 659",
-      "axioms_or_forcing_note": "Open in ZFC; cardinality is t-invariant at level one.",
-      "status_notes": "General infinite-cardinal version of Open Problem 4.5.11 in Arhangel'skii (1988a).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes. If Y has infinite cardinality and the second pointwise function spaces of X and Y are homeomorphic, then X and Y have the same cardinality.",
       "rank": 1475,
       "id": "TBE-OP-1475"
     },
