@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4974
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ProjectiveWedge.proved4974
+notes: >-
+  Two real projective planes joined at a point retain the fixed-point
+  property. A loop in the pullback of the antipodal covering along the fold
+  map winds once around a circle, proving the fundamental group is infinite.
