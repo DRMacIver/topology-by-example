@@ -41,9 +41,8 @@ Baire space $\N^{\N}$ and the rationals $\Q$ (where $\mathrm{COGrp}$ fails).
 
 Table~\ref{tab:homeo-status} summarises the Version~\MonographVersion\ classification bounds, and
 Table~\ref{tab:homeo-property-coverage} breaks down candidate and verified-witness coverage across
-all twenty-three properties. Every single property is realised both positively (between $4$ and
-$50$ times) and negatively (between $12$ and $58$ times) among the \HomeoZfcCount\ Lean-verified
-$\ZFC$ witnesses. Figure~\ref{fig:homeo-hasse} displays the backbone of unconditional
+all twenty-three properties. Each property holds for some witnesses and fails for others.
+Figure~\ref{fig:homeo-hasse} displays the backbone of unconditional
 one-step implications among the four groups under $\Tzero$.
 
 \input{generated/hasse_diagram}
@@ -62,13 +61,8 @@ Two structural features stand out immediately from these strata:
   \item \textbf{The finite-$\Tzero$ and rigid strata are already tightly constrained.} Under
     $\mathrm{Fin}$, $\Homeo(X)$ is automatically finite, countable, torsion, and a discrete
     compact-open topological group with finitely many orbits, collapsing the $2^{23}$ ambient space
-    to just $20$ finite $\Tzero$ candidate profiles (of which $8$, or $40.0\%$, are already realised
-    in $\ZFC$). Similarly, $\mathrm{Rig}$ forces $\mathrm{FinH}$, $\mathrm{CntH}$, $\mathrm{AbH}$,
-    $\mathrm{TorH}$, and $\mathrm{COGrp}$, leaving only $34$ rigid candidates across all $\Tzero$
-    spaces ($9$ realised, $26.5\%$).
-  \item \textbf{Most unresolved volume lies in infinite spaces with countably infinite,
-    uncountable abelian/torsion, or non-homogeneous homeomorphism groups.} Specifically, $1{,}528$
-    candidates lie in the countably infinite stratum ($\mathrm{CntH} \land \neg\mathrm{FinH}$) and
-    $1{,}844$ lie in the uncountable abelian-or-torsion stratum, while $1{,}224$ non-metrizable
-    Hausdorff candidates await witnesses beyond the metrizable and non-Hausdorff base atlas.
+    to $14$ finite $\Tzero$ profiles, all realised in $\ZFC$.
+  \item The remaining questions concern infinite spaces. The tables below
+    distinguish constraints on the size of the homeomorphism group from
+    constraints on its action and the separation properties of the space.
 \end{itemize}

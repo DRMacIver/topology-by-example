@@ -111,6 +111,7 @@ public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.DenseFilterExpansion
@@ -167,6 +168,7 @@ public import TopologyByExample.Theorems.PolishSpacesClassic2
 public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
+public import TopologyByExample.Theorems.PowerGroups
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
@@ -194,6 +196,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
@@ -836,6 +839,9 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivi
     TopologyByExample.S2MillerRefinements.MillerTodorcevicStrongS.nontrivial required_pos_ch
 -- naturals-continuum-power
 noncomputable example : TopologicalSpace TopologyByExample.NaturalsContinuumPower := inferInstance
+-- naturals-continuum-power: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.NaturalsContinuumPower :=
+    TopologyByExample.natPower_admitsTopologicalGroupStructure
 -- naturals-continuum-power: baire = true
 example : BaireSpace TopologyByExample.NaturalsContinuumPower :=
     TopologyByExample.NaturalsContinuumPower.baireSpace
@@ -891,6 +897,9 @@ example : Nontrivial TopologyByExample.NaturalsContinuumPower :=
     inferInstance
 -- naturals-supercontinuum-power
 noncomputable example : TopologicalSpace TopologyByExample.NaturalsSupercontinuumPower := inferInstance
+-- naturals-supercontinuum-power: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.NaturalsSupercontinuumPower :=
+    TopologyByExample.natPower_admitsTopologicalGroupStructure
 -- naturals-supercontinuum-power: baire = true
 example : BaireSpace TopologyByExample.NaturalsSupercontinuumPower :=
     TopologyByExample.NaturalsSupercontinuumPower.baireSpace
@@ -1078,6 +1087,9 @@ example : CompletelyNormalSpace TopologyByExample.OmegaOneTailComb :=
 -- omega-one-tail-comb: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailComb :=
     TopologyByExample.OmegaOneTailComb.countablyCompactSpace
+-- omega-one-tail-comb: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailComb :=
+    TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-comb: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.OmegaOneTailComb) :=
     TopologyByExample.OmegaOneTailComb.not_locallyConnectedSpace
@@ -1113,6 +1125,9 @@ example : CompletelyNormalSpace TopologyByExample.OmegaOneTailIndiscretePair :=
 -- omega-one-tail-indiscrete-pair: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailIndiscretePair :=
     TopologyByExample.OmegaOneTailIndiscretePair.countablyCompactSpace
+-- omega-one-tail-indiscrete-pair: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailIndiscretePair :=
+    TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-indiscrete-pair: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.OmegaOneTailIndiscretePair :=
     TopologyByExample.OmegaOneTailIndiscretePair.locallyPathConnectedSpace
@@ -1151,6 +1166,9 @@ example : ¬(CompletelyNormalSpace TopologyByExample.OmegaOneTailKirchIndiscrete
 -- omega-one-tail-kirch-indiscrete: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailKirchIndiscrete :=
     TopologyByExample.OmegaOneTailKirchIndiscrete.countablyCompactSpace
+-- omega-one-tail-kirch-indiscrete: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailKirchIndiscrete :=
+    TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-kirch-indiscrete: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.OmegaOneTailKirchIndiscrete :=
     TopologyByExample.OmegaOneTailKirchIndiscrete.locallyConnectedSpace
@@ -1192,6 +1210,9 @@ example : CompletelyNormalSpace TopologyByExample.OmegaOneTailRationals :=
 -- omega-one-tail-rationals: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailRationals :=
     TopologyByExample.OmegaOneTailRationals.countablyCompactSpace
+-- omega-one-tail-rationals: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailRationals :=
+    TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-rationals: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.OmegaOneTailRationals) :=
     TopologyByExample.OmegaOneTailRationals.not_locallyConnectedSpace
@@ -1440,6 +1461,9 @@ example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.Ultrafil
 -- ultrafilter-corkscrew-tree-non-urysohn: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
     TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_hasDispersionPoint
+-- ultrafilter-corkscrew-tree-non-urysohn: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
+    TopologyByExample.UltrafilterCorkscrewTree.homeomorphismFixedPointProperty
 -- ultrafilter-corkscrew-tree-non-urysohn: strongly-connected = true
 example : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
     TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.stronglyConnectedSpace

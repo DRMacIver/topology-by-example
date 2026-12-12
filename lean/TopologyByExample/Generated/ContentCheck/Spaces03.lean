@@ -86,6 +86,7 @@ public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasCorkscrew
+public import TopologyByExample.Spaces.TranslationHomeoFixed
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Theorems.AlexandrovSpaces
@@ -201,6 +202,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.TriageBatch2Theorems
 public import TopologyByExample.Theorems.TriageBatch7Theorems
@@ -918,6 +920,9 @@ example : FirstCountableTopology TopologyByExample.IrrationalSlope :=
 -- irrational-slope: has-isolated-point = false
 example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.IrrationalSlope) :=
     TopologyByExample.IrrationalSlope.not_hasIsolatedPoint
+-- irrational-slope: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.IrrationalSlope) :=
+    TopologyByExample.IrrationalSlope.not_homeomorphismFixedPointProperty
 -- irrational-slope: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.IrrationalSlope) :=
     TopologyByExample.IrrationalSlope.not_locallyConnectedSpace
@@ -1288,6 +1293,9 @@ example : CompletelyNormalSpace TopologyByExample.OmegaOneTailCircle :=
 -- omega-one-tail-circle: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.OmegaOneTailCircle.countablyCompactSpace
+-- omega-one-tail-circle: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailCircle :=
+    TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-circle: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.OmegaOneTailCircle.locallyArcConnectedSpace

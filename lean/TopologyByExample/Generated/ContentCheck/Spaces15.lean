@@ -89,6 +89,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
@@ -194,6 +195,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TriageBatch8Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
@@ -398,6 +400,9 @@ example : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeP
 -- bridge-tree-deleted-corkscrew: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedCorkscrew) :=
     TopologyByExample.BridgeProfiles.DeletedCorkscrew.not_hasDispersionPoint
+-- bridge-tree-deleted-corkscrew: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrew.homeomorphismFixedPointProperty
 -- bridge-tree-deleted-corkscrew: regular = true
 example : RegularSpace TopologyByExample.BridgeProfiles.DeletedCorkscrew :=
     TopologyByExample.BridgeProfiles.DeletedCorkscrew.regularSpace
@@ -1185,6 +1190,9 @@ example : ¬(CompletelyNormalSpace TopologyByExample.OmegaOneTailPosetIndiscrete
 -- omega-one-tail-poset-indiscrete: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailPosetIndiscrete :=
     TopologyByExample.OmegaOneTailPosetIndiscrete.countablyCompactSpace
+-- omega-one-tail-poset-indiscrete: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailPosetIndiscrete :=
+    TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-poset-indiscrete: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.OmegaOneTailPosetIndiscrete :=
     TopologyByExample.OmegaOneTailPosetIndiscrete.locallyPathConnectedSpace

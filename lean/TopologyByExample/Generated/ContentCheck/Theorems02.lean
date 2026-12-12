@@ -69,6 +69,7 @@ public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CdhOrbits
 public import TopologyByExample.Theorems.CechPospisil
 public import TopologyByExample.Theorems.ChartCardinality
+public import TopologyByExample.Theorems.ClopenHomeoGroup
 public import TopologyByExample.Theorems.ClosedCountablyCompactCover
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedPPointCopies
@@ -106,6 +107,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ContinuousMapSecondCountable
 public import TopologyByExample.Theorems.ConvexLocalArcs
+public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableExtentSum
@@ -124,6 +126,7 @@ public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
+public import TopologyByExample.Theorems.DispersionHomeoFixed
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryCore
@@ -146,6 +149,7 @@ public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
+public import TopologyByExample.Theorems.FunctionHomeoFixed
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HahnMazurkiewicz
 public import TopologyByExample.Theorems.HasClosedPoint
@@ -207,9 +211,11 @@ public import TopologyByExample.Theorems.PathDispersionUltraconnected
 public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.PathlessConeLocal
 public import TopologyByExample.Theorems.PathlessConeTransfers
+public import TopologyByExample.Theorems.PathlessDegreeZero
 public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
+public import TopologyByExample.Theorems.PointwiseSeparation
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishLineCompact
 public import TopologyByExample.Theorems.PolishLineSums
@@ -227,6 +233,7 @@ public import TopologyByExample.Theorems.PolishSpacesSmallStrata
 public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 public import TopologyByExample.Theorems.PolishSpacesZeroDimClose
 public import TopologyByExample.Theorems.PortAdjunction
+public import TopologyByExample.Theorems.PowerGroups
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.ProductTransfersExtra
 public import TopologyByExample.Theorems.PrueferPart01
@@ -456,6 +463,9 @@ assert_standard_axioms TopologyByExample.CompactHausdorff.ch_separable_scattered
 -- character-small-closure-witness: Small subsets witnessing closure
 noncomputable example := @TopologyByExample.CardinalFunctions.exists_small_closure_witness
 assert_standard_axioms TopologyByExample.CardinalFunctions.exists_small_closure_witness
+-- clopen-subspace-compact-open-homeo-group: The compact-open group property passes to clopen subspaces
+noncomputable example := @TopologyByExample.HomeoGroups.compactOpenHomeoGroup_of_isClopen
+assert_standard_axioms TopologyByExample.HomeoGroups.compactOpenHomeoGroup_of_isClopen
 -- closed-countably-compact-cover: Closed countably compact covers give countable metacompactness
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_closed_countablyCompact_cover
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_closed_countablyCompact_cover
@@ -691,6 +701,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] :
 example (X : Type u) [TopologicalSpace X] [Countable X] [LocallyCompactSpace X] [T2Space X] :
     ZeroDimensionalSpace X :=
     TopologyByExample.zeroDimensionalSpace_of_countable_of_locallyCompact_of_t2
+-- countable-power-admits-compatible-group: Countable powers preserve compatible topological group structures
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.AdmitsTopologicalGroupStructure X) → (TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → X))) :=
+    TopologyByExample.admitsTopologicalGroupStructure_power (ι := ℕ)
 -- countable-power-arc-connected-locally-arc-connected: Countable powers of arc-connected locally arc-connected spaces are locally arc connected
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.ArcConnectedSpace X) → (TopologyByExample.LocallyArcConnectedSpace X) → (TopologyByExample.LocallyArcConnectedSpace (ℕ → X))) :=
@@ -730,6 +744,10 @@ assert_standard_axioms TopologyByExample.isEmbedding_const_pi_nat
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EberleinCompactSpace X] :
     TopologyByExample.EberleinCompactSpace (ℕ → X) :=
     TopologyByExample.CompactHausdorff.countablePower_eberleinCompact
+-- countable-power-hfpp-reflects: The homeomorphism fixed-point property passes from a countable power to its factor
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HomeomorphismFixedPointProperty (ℕ → X)) → (TopologyByExample.HomeomorphismFixedPointProperty X)) :=
+    TopologyByExample.power_hfpp_reflects (ι := ℕ)
 -- countable-power-homogeneous: Countable power of a homogeneous space is homogeneous
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] :
     TopologyByExample.HomogeneousSpace (ℕ → X) :=
@@ -1275,6 +1293,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
     TopologyByExample.FixedPointProperty X :=
     TopologyByExample.PolishSpaces.nonempty_subsingleton_fixedPointProperty
+-- nonempty-totally-path-disconnected-implies-not-euler-characteristic-zero: Nonempty totally path disconnected spaces cannot have vanishing Euler characteristic
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] [Nonempty X] :
+    ¬(TopologyByExample.EulerCharacteristicZeroSpace X) :=
+    TopologyByExample.TotallyPathDisconnectedSpace.not_eulerCharacteristicZeroSpace
 -- normal-product-convergent-sequence: A convergent sequence in a normal product forces countable paracompactness
 noncomputable example := @TopologyByExample.countablyParacompactSpace_of_normalSpace_prod_of_tendsto
 assert_standard_axioms TopologyByExample.countablyParacompactSpace_of_normalSpace_prod_of_tendsto
@@ -1534,6 +1556,10 @@ assert_standard_axioms TopologyByExample.alexandrovDiscrete_generateFrom
 -- point-in-every-closure-hyperconnected: A space with a point whose closure is the whole space is hyperconnected
 noncomputable example := @TopologyByExample.preirreducibleSpace_of_forall_specializes
 assert_standard_axioms TopologyByExample.preirreducibleSpace_of_forall_specializes
+-- pointwise-function-space-reflects-urysohn: A Urysohn pointwise function space on a nonempty domain has a Urysohn target
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((T25Space (TopologyByExample.PointwiseFunctionSpace X Y)) → (T25Space Y)) :=
+    TopologyByExample.PointwiseFunctionSpace.reflectT25Space
 -- pointwise-function-space-t2: Pointwise function space into a Hausdorff space is Hausdorff
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((T2Space Y) → (T2Space (TopologyByExample.PointwiseFunctionSpace X Y))) :=
@@ -2285,6 +2311,10 @@ example (X : Type u) [TopologicalSpace X] [T0Space X] [RegularSpace X] :
 example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.BiconnectedSpace X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
     TopologyByExample.totallyPathDisconnectedSpace_of_t1Space_of_biconnectedSpace
+-- t1-dispersion-implies-hfpp: Every homeomorphism of a T₁ space with a dispersion point has a fixed point
+example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.HasDispersionPoint X] :
+    TopologyByExample.HomeomorphismFixedPointProperty X :=
+    TopologyByExample.hasDispersionPoint_hfpp
 -- t1-locally-connected-biconnected-implies-hyperconnected: T₁ locally connected biconnected spaces are hyperconnected
 example (X : Type u) [TopologicalSpace X] [T1Space X] [LocallyConnectedSpace X] [TopologyByExample.BiconnectedSpace X] :
     PreirreducibleSpace X :=
@@ -2297,6 +2327,10 @@ example (X : Type u) [TopologicalSpace X] [T2Space X] [TopologyByExample.RadialS
 example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
     T1Space X :=
     inferInstance
+-- totally-path-disconnected-finitely-generated-homology-implies-finite: Totally path disconnected spaces with finitely generated total homology are finite
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] [TopologyByExample.FinitelyGeneratedHomologySpace X] :
+    Finite X :=
+    TopologyByExample.TotallyPathDisconnectedSpace.finite_of_finitelyGeneratedHomology
 -- totally-separated-implies-totally-disconnected: Totally separated spaces are totally disconnected
 example (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] :
     TotallyDisconnectedSpace X :=
@@ -2329,6 +2363,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [R0Space X] :
     IndiscreteTopology X :=
     TopologyByExample.indiscreteTopology_of_ultraconnectedSpace_of_r0Space
+-- ultrafilter-corkscrew-tree-homeomorphism-fixed-point-property: Fixed points of homeomorphisms of ultrafilter corkscrew trees
+noncomputable example := @TopologyByExample.UltrafilterCorkscrewTree.homeomorphismFixedPointProperty
+assert_standard_axioms TopologyByExample.UltrafilterCorkscrewTree.homeomorphismFixedPointProperty
 -- ultrafilter-space-extremally-disconnected: The space of ultrafilters on a set is extremally disconnected
 noncomputable example := @TopologyByExample.extremallyDisconnected_ultrafilter
 assert_standard_axioms TopologyByExample.extremallyDisconnected_ultrafilter

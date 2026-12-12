@@ -178,6 +178,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterCardinalities
@@ -932,6 +933,9 @@ example : ¬(CompletelyNormalSpace TopologyByExample.OmegaOneTailKhalimskyOmegaO
 -- omega-one-tail-khalimsky-omega-one: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne :=
     TopologyByExample.OmegaOneTailKhalimskyOmegaOne.countablyCompactSpace
+-- omega-one-tail-khalimsky-omega-one: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailKhalimskyOmegaOne :=
+    TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-khalimsky-omega-one: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne :=
     TopologyByExample.OmegaOneTailKhalimskyOmegaOne.locallyConnectedSpace

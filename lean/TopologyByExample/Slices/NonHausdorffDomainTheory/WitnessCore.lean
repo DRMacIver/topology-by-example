@@ -1391,6 +1391,14 @@ theorem «conditional_rule.compact-t2-countable-implies-scattered» (X : Type _)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X : Type _) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
+    TopologyByExample.CompactOpenHomeoGroup X :=
+  TopologyByExample.HomeoGroups.compact_t2_compactOpenHomeoGroup
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.compact-t2-implies-normal» (X : Type _) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
     NormalSpace X :=
   inferInstance
@@ -2039,14 +2047,6 @@ theorem «conditional_rule.finite-implies-finite-homeomorphism-group» (X : Type
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.finite-implies-hereditarily-paracompact» (X : Type _) [TopologicalSpace X] [Finite X] :
-    TopologyByExample.HereditarilyParacompactSpace X :=
-  TopologyByExample.finite_hereditarilyParacompactSpace
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
 theorem «conditional_rule.finite-implies-noetherian» (X : Type _) [TopologicalSpace X] [Finite X] :
     TopologicalSpace.NoetherianSpace X :=
   inferInstance
@@ -2194,14 +2194,6 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.hereditarily-paracompact-implies-paracompact» (X : Type _) [TopologicalSpace X] [TopologyByExample.HereditarilyParacompactSpace X] :
     ParacompactSpace X :=
   TopologyByExample.CompactHausdorff.hereditarilyParacompact_paracompact
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
-theorem «conditional_rule.hereditarily-paracompact-t2-implies-completely-normal» (X : Type _) [TopologicalSpace X] [TopologyByExample.HereditarilyParacompactSpace X] [T2Space X] :
-    CompletelyNormalSpace X :=
-  TopologyByExample.CompactHausdorff.hereditarilyParacompact_t2_completelyNormal
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in

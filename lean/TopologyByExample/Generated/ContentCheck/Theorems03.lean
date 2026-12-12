@@ -64,6 +64,7 @@ public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.CdhGerms
 public import TopologyByExample.Theorems.CdhStabilizers
 public import TopologyByExample.Theorems.ClopenComposition
+public import TopologyByExample.Theorems.ClopenLocalHomogeneity
 public import TopologyByExample.Theorems.ClosedExtensionObstructions
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.ClosuresMeet
@@ -88,6 +89,7 @@ public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
+public import TopologyByExample.Theorems.CompactStrongTransitivity
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
@@ -143,6 +145,7 @@ public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormalCountableParacompact
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
+public import TopologyByExample.Theorems.FunctionHomeoFixed
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HahnMazurkiewicz
 public import TopologyByExample.Theorems.HasClosedPoint
@@ -191,6 +194,7 @@ public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.PathlessConeConnected
 public import TopologyByExample.Theorems.PathlessConeLocal
 public import TopologyByExample.Theorems.PathlessConeTransfers
+public import TopologyByExample.Theorems.PathlessDegreeZero
 public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
@@ -199,6 +203,7 @@ public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneRectangle
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PlankNotNormal
+public import TopologyByExample.Theorems.PointwiseSeparation
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishCdhPunctiform
 public import TopologyByExample.Theorems.PolishGroupDispersion
@@ -496,6 +501,10 @@ assert_standard_axioms TopologyByExample.fullyT4Space_of_isClosedEmbedding
 -- closures-of-open-sets-meet: If the closures of any two nonempty open sets meet, the space is connected and is Urysohn only if it has at most one point
 noncomputable example := @TopologyByExample.preconnectedSpace_and_not_t25_of_closure_inter_closure
 assert_standard_axioms TopologyByExample.preconnectedSpace_and_not_t25_of_closure_inter_closure
+-- compact-connected-t2-slh-implies-strongly-2-homogeneous: Compact connected Hausdorff strongly locally homogeneous spaces are strongly 2-homogeneous
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] :
+    TopologyByExample.StronglyTwoHomogeneousSpace X :=
+    TopologyByExample.HomeoGroups.stronglyTwoHomogeneous_of_compact
 -- compact-implies-paracompact: Compact spaces are paracompact
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
     ParacompactSpace X :=
@@ -1396,6 +1405,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.OpenOrbitsSpace X] 
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.OpenOrbitsSpace X] [TopologyByExample.RigidSpace X] :
     Subsingleton X :=
     TopologyByExample.HomeoGroups.openOrbits_rigid_subsingleton
+-- open-orbits-zero-dimensional-implies-strongly-locally-homogeneous: Zero-dimensional spaces with open homeomorphism orbits are strongly locally homogeneous
+example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [TopologyByExample.OpenOrbitsSpace X] :
+    TopologyByExample.StronglyLocallyHomogeneousSpace X :=
+    TopologyByExample.HomeoGroups.openOrbits_zeroDimensional_slh
 -- open-sets-meet-locally-connected: Hyperconnected spaces are locally connected
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] :
     LocallyConnectedSpace X :=
@@ -1473,6 +1486,18 @@ example (X : Type u) [TopologicalSpace X] :
 -- plane-open-separation-continuum: A continuum outside two disjoint plane opens
 noncomputable example := @TopologyByExample.PlaneRectangle.exists_compact_connected_outside
 assert_standard_axioms TopologyByExample.PlaneRectangle.exists_compact_connected_outside
+-- pointwise-function-space-functionally-hausdorff: The pointwise function space with a functionally Hausdorff target is functionally Hausdorff
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.FunctionallyHausdorffSpace Y) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.PointwiseFunctionSpace X Y))) :=
+    TopologyByExample.PointwiseFunctionSpace.functionallyHausdorffSpace
+-- pointwise-function-space-hfpp-reflects: The homeomorphism fixed-point property passes from a pointwise function space to its target
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.PointwiseFunctionSpace X Y)) → (TopologyByExample.HomeomorphismFixedPointProperty Y)) :=
+    TopologyByExample.PointwiseFunctionSpace.reflectHFPP
+-- pointwise-function-space-reflects-completely-regular: A completely regular pointwise function space on a nonempty domain has a completely regular target
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((CompletelyRegularSpace (TopologyByExample.PointwiseFunctionSpace X Y)) → (CompletelyRegularSpace Y)) :=
+    TopologyByExample.PointwiseFunctionSpace.reflectCompletelyRegularSpace
 -- pointwise-function-space-t0: Pointwise function space into a $T_0$ space is $T_0$
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((T0Space Y) → (T0Space (TopologyByExample.PointwiseFunctionSpace X Y))) :=
@@ -1904,6 +1929,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSp
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
     TopologyByExample.PseudocompactSpace X :=
     inferInstance
+-- strongly-locally-homogeneous-totally-separated-implies-zero-dimensional: Totally separated strongly locally homogeneous spaces are zero-dimensional
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [TotallySeparatedSpace X] :
+    ZeroDimensionalSpace X :=
+    TopologyByExample.HomeoGroups.slh_totallySeparated_zeroDimensional
 -- submetrizable-countably-compact-implies-metrizable: Countably compact submetrizable spaces are metrizable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] [CountablyCompactSpace X] :
     TopologicalSpace.MetrizableSpace X :=
@@ -2146,6 +2175,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconne
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
     TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
     TopologyByExample.TotallyPathDisconnectedSpace.torsionFreeFundamentalGroupSpace
+-- totally-path-disconnected-implies-torsion-free-homology: Totally path disconnected spaces have torsion-free homology
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
+    TopologyByExample.TorsionFreeHomologySpace X :=
+    TopologyByExample.TotallyPathDisconnectedSpace.torsionFreeHomologySpace
 -- totally-path-disconnected-locally-path-connected-implies-discrete: Totally path disconnected, locally path connected spaces are discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] [LocallyPathConnectedSpace X] :
     DiscreteTopology X :=

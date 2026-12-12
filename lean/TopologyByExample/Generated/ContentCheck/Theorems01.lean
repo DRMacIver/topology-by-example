@@ -57,6 +57,7 @@ public import TopologyByExample.Theorems.BiconnectedT0
 public import TopologyByExample.Theorems.BingMetrization
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundingScale
+public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.BrownMonotoneUnion
 public import TopologyByExample.Theorems.CHPunctureNonnormal
 public import TopologyByExample.Theorems.CWCompact1D
@@ -74,6 +75,7 @@ public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.CdhOrbits
 public import TopologyByExample.Theorems.CdhStabilizers
 public import TopologyByExample.Theorems.ChartCardinality
+public import TopologyByExample.Theorems.ClopenComposition
 public import TopologyByExample.Theorems.ClopenLocalization
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedDiscreteNaturals
@@ -221,12 +223,14 @@ public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.PathlessConeConnected
 public import TopologyByExample.Theorems.PathlessConeTransfers
+public import TopologyByExample.Theorems.PathlessDegreeZero
 public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalCompact
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.PlankNotNormal
+public import TopologyByExample.Theorems.PointwiseSeparation
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishHomogeneousCut
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
@@ -279,7 +283,9 @@ public import TopologyByExample.Theorems.StoneCechZeroSetPresentation
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TodorcevicPart02
+public import TopologyByExample.Theorems.TorsionOrbits
 public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
 public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.TriageBatch10Theorems
@@ -432,6 +438,9 @@ assert_standard_axioms TopologyByExample.CardinalCharacteristics.isRegular_bound
 -- bounding-scales: Unbounded increasing scales
 noncomputable example := @TopologyByExample.CardinalCharacteristics.exists_bounding_scale
 assert_standard_axioms TopologyByExample.CardinalCharacteristics.exists_bounding_scale
+-- bridge-tree-homeomorphism-fixed-point-property: Fixed points of homeomorphisms of ultrafilter bridge trees
+noncomputable example := @TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
+assert_standard_axioms TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
 -- brown-monotone-union: Brown's monotone union theorem
 noncomputable example := @TopologyByExample.BrownMonotone.nonempty_homeomorph_of_open_exhaustion
 assert_standard_axioms TopologyByExample.BrownMonotone.nonempty_homeomorph_of_open_exhaustion
@@ -942,6 +951,10 @@ example (X : Type u) [TopologicalSpace X] [Finite X] [T2Space X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] [T2Space X] :
     TopologyByExample.EberleinCompactSpace X :=
     TopologyByExample.CompactHausdorff.finite_t2_eberleinCompact
+-- finite-totally-path-disconnected-implies-finitely-generated-homology: Finite totally path disconnected spaces have finitely generated total homology
+example (X : Type u) [TopologicalSpace X] [Finite X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
+    TopologyByExample.FinitelyGeneratedHomologySpace X :=
+    TopologyByExample.TotallyPathDisconnectedSpace.finitelyGeneratedHomologySpace
 -- finitely-many-orbits-rigid-implies-finite: Rigid spaces with finitely many homeomorphism orbits are finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FinitelyManyOrbitsSpace X] [TopologyByExample.RigidSpace X] :
     Finite X :=
@@ -1477,6 +1490,13 @@ assert_standard_axioms IsOpenQuotientMap.weaklyLocallyCompactSpace
 -- open-orbits-clopen-localisation: Localising a homeomorphism to a clopen neighbourhood
 noncomputable example := @TopologyByExample.HomeoGroups.localize_clopen
 assert_standard_axioms TopologyByExample.HomeoGroups.localize_clopen
+-- open-orbits-torsion-implies-r0: Open orbits and a torsion homeomorphism group imply R₀
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OpenOrbitsSpace X] [TopologyByExample.TorsionHomeomorphismGroup X] :
+    R0Space X :=
+    TopologyByExample.r0Space_of_openOrbits_torsion
+-- orbit-obstruction-compact-open-homeo-group: An orbit escaping compact sets obstructs continuity of composition
+noncomputable example := @TopologyByExample.HomeoGroups.not_compactOpenHomeoGroup_of_escaping_orbit
+assert_standard_axioms TopologyByExample.HomeoGroups.not_compactOpenHomeoGroup_of_escaping_orbit
 -- p-point-weak-p-point: P-points are weak P-points
 noncomputable example := @TopologyByExample.SpecialPoints.IsPPoint.isWeakPPoint
 assert_standard_axioms TopologyByExample.SpecialPoints.IsPPoint.isWeakPPoint
@@ -1548,6 +1568,18 @@ assert_standard_axioms TopologyByExample.not_countablyMetacompactSpace_of_plane_
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((CompletelyRegularSpace Y) → (CompletelyRegularSpace (TopologyByExample.PointwiseFunctionSpace X Y))) :=
     TopologyByExample.PointwiseFunctionSpace.completelyRegularSpace
+-- pointwise-function-space-reflects-regular: A regular pointwise function space on a nonempty domain has a regular target
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((RegularSpace (TopologyByExample.PointwiseFunctionSpace X Y)) → (RegularSpace Y)) :=
+    TopologyByExample.PointwiseFunctionSpace.reflectRegularSpace
+-- pointwise-function-space-reflects-t1: A T₁ pointwise function space on a nonempty domain has a T₁ target
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((T1Space (TopologyByExample.PointwiseFunctionSpace X Y)) → (T1Space Y)) :=
+    TopologyByExample.PointwiseFunctionSpace.reflectT1Space
+-- pointwise-function-space-urysohn: The pointwise function space with a Urysohn target is Urysohn
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((T25Space Y) → (T25Space (TopologyByExample.PointwiseFunctionSpace X Y))) :=
+    TopologyByExample.PointwiseFunctionSpace.t25Space
 -- polish-homogeneous-cds-locally-connected-implies-locally-compact: Local compactness from homogeneity, local connectedness and a countable dispersion set
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.HasCountableDispersionSet X] :
     LocallyCompactSpace X :=
@@ -1871,6 +1903,9 @@ assert_standard_axioms TopologyByExample.fullyT4Space_of_retract
 -- retract-metacompact: Retracts of metacompact spaces are metacompact
 noncomputable example := @TopologyByExample.metacompactSpace_of_retract
 assert_standard_axioms TopologyByExample.metacompactSpace_of_retract
+-- right-order-tail-homeomorphism-fixed-point-property: Right-order tail extensions have the homeomorphism fixed-point property
+noncomputable example := @TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
+assert_standard_axioms TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- rigid-implies-abelian-homeomorphism-group: Rigid spaces have an abelian homeomorphism group
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] :
     TopologyByExample.AbelianHomeomorphismGroup X :=
@@ -5246,34 +5281,35 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     R0Space X := by
   have s1 : R0Space Empty := by
-    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
-    have i_1 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
+    have v_homogeneous : TopologyByExample.HomogeneousSpace Empty := TopologyByExample.PolishSpaces.homogeneous_of_isEmpty
+    have i_1 : (TopologyByExample.HomogeneousSpace Empty) → TopologyByExample.OpenOrbitsSpace Empty := by
       intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Empty)
-    have v_t2 : T2Space Empty := (i_1 v_cw_complex)
-    have i_2 : (T2Space Empty) → T1Space Empty := by
+      exact (TopologyByExample.HomeoGroups.homogeneous_openOrbits : TopologyByExample.OpenOrbitsSpace Empty)
+    have v_open_orbits : TopologyByExample.OpenOrbitsSpace Empty := (i_1 v_homogeneous)
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_2 : (Subsingleton Empty) → TopologyByExample.TorsionHomeomorphismGroup Empty := by
       intro h1
-      exact (inferInstance : T1Space Empty)
-    have v_t1 : T1Space Empty := (i_2 v_t2)
-    have i_3 : (T1Space Empty) → R0Space Empty := by
-      intro h1
-      exact (TopologyByExample.r0Space_of_t1Space : R0Space Empty)
-    have v_r0 : R0Space Empty := (i_3 v_t1)
+      exact (TopologyByExample.HomeoGroups.subsingleton_torsionHomeomorphismGroup : TopologyByExample.TorsionHomeomorphismGroup Empty)
+    have v_torsion_homeomorphism_group : TopologyByExample.TorsionHomeomorphismGroup Empty := (i_2 v_subsingleton)
+    have i_3 : (TopologyByExample.OpenOrbitsSpace Empty) → (TopologyByExample.TorsionHomeomorphismGroup Empty) → R0Space Empty := by
+      intro h1 h2
+      exact (TopologyByExample.r0Space_of_openOrbits_torsion : R0Space Empty)
+    have v_r0 : R0Space Empty := (i_3 v_open_orbits v_torsion_homeomorphism_group)
     exact v_r0
   have s2 : R0Space Unit := by
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_1 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → TopologyByExample.OpenOrbitsSpace Unit := by
       intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_1 v_cw_complex)
-    have i_2 : (T2Space Unit) → T1Space Unit := by
+      exact (TopologyByExample.HomeoGroups.subsingleton_openOrbitsSpace : TopologyByExample.OpenOrbitsSpace Unit)
+    have v_open_orbits : TopologyByExample.OpenOrbitsSpace Unit := (i_1 v_subsingleton)
+    have i_2 : (Subsingleton Unit) → TopologyByExample.TorsionHomeomorphismGroup Unit := by
       intro h1
-      exact (inferInstance : T1Space Unit)
-    have v_t1 : T1Space Unit := (i_2 v_t2)
-    have i_3 : (T1Space Unit) → R0Space Unit := by
-      intro h1
-      exact (TopologyByExample.r0Space_of_t1Space : R0Space Unit)
-    have v_r0 : R0Space Unit := (i_3 v_t1)
+      exact (TopologyByExample.HomeoGroups.subsingleton_torsionHomeomorphismGroup : TopologyByExample.TorsionHomeomorphismGroup Unit)
+    have v_torsion_homeomorphism_group : TopologyByExample.TorsionHomeomorphismGroup Unit := (i_2 v_subsingleton)
+    have i_3 : (TopologyByExample.OpenOrbitsSpace Unit) → (TopologyByExample.TorsionHomeomorphismGroup Unit) → R0Space Unit := by
+      intro h1 h2
+      exact (TopologyByExample.r0Space_of_openOrbits_torsion : R0Space Unit)
+    have v_r0 : R0Space Unit := (i_3 v_open_orbits v_torsion_homeomorphism_group)
     exact v_r0
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.r0Space_iff h.some).2 s1

@@ -83,6 +83,7 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -180,10 +181,12 @@ public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
 public import TopologyByExample.Theorems.StoneCechConstruction
+public import TopologyByExample.Theorems.StoneCechHomeoFixed
 public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
@@ -313,6 +316,9 @@ example : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeP
 -- bridge-tree-deleted-corkscrew-balogh: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh) :=
     TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh.not_hasDispersionPoint
+-- bridge-tree-deleted-corkscrew-balogh: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh :=
+    TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh.homeomorphismFixedPointProperty
 -- bridge-tree-deleted-corkscrew-balogh: regular = true
 example : RegularSpace TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh :=
     TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh.regularSpace
@@ -339,6 +345,9 @@ example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgePr
 -- bridge-tree-plank: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank) :=
     TopologyByExample.BridgeProfiles.Plank.not_hasDispersionPoint
+-- bridge-tree-plank: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.Plank :=
+    TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
 -- bridge-tree-plank: normal = true
 example : NormalSpace TopologyByExample.BridgeProfiles.Plank :=
     TopologyByExample.BridgeProfiles.Plank.normalSpace
@@ -1227,6 +1236,9 @@ example : CompletelyNormalSpace TopologyByExample.OmegaOneTailRationalsIndiscret
 -- omega-one-tail-rationals-indiscrete: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailRationalsIndiscrete :=
     TopologyByExample.OmegaOneTailRationalsIndiscrete.countablyCompactSpace
+-- omega-one-tail-rationals-indiscrete: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailRationalsIndiscrete :=
+    TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-rationals-indiscrete: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
     TopologyByExample.OmegaOneTailRationalsIndiscrete.not_locallyConnectedSpace
@@ -1445,6 +1457,9 @@ assert_standard_axioms continuous_Prop
 -- Condition nonempty of sierpinski-space
 example : Nonempty Prop :=
     inferInstance
+-- Condition nontrivial of sierpinski-space
+example : Nontrivial Prop :=
+    inferInstance
 -- split-origin-hewitt-bernstein-tpd
 noncomputable example : TopologicalSpace TopologyByExample.SplitOriginHewittBernsteinTPD.Space := inferInstance
 -- split-origin-hewitt-bernstein-tpd: countably-metacompact = true
@@ -1523,6 +1538,9 @@ example : ¬(ExtremallyDisconnected TopologyByExample.StoneCechRemainder) :=
 -- stone-cech-remainder: f-space = true
 example : TopologyByExample.FSpace TopologyByExample.StoneCechRemainder :=
     TopologyByExample.CompactHausdorff.stoneCechRemainder_fSpace
+-- stone-cech-remainder: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.StoneCechRemainder) :=
+    TopologyByExample.HomeoGroups.stoneCechRemainder_not_homeomorphismFixedPointProperty
 -- stone-cech-remainder: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.StoneCechRemainder) :=
     TopologyByExample.StoneCechRemainder.not_scatteredSpace
