@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0284
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0284.disproved
+notes: >-
+  A. Rosłanowski and S. Shelah, Norms on possibilities II, Conclusion 3.2 (arXiv:math/9703222),
+  answer the question even with invariance under coordinate injections. For the permutation case,
+  disjoint blocks with forbidden patterns give a countable union of linked families via Hall’s
+  theorem. A compact positive set is both nowhere dense and null. Claude Opus 5.5 reviewed the Lean
+  proof.
