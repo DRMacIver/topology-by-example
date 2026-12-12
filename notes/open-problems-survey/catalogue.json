@@ -20901,8 +20901,8 @@
       ],
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.2.1, p. 541",
-      "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Bella and Yaschenko (1999).",
+      "axioms_or_forcing_note": "ZFC. No hypothesis on the value of the bounding number is required.",
+      "status_notes": "A Tychonoff space built from an unbounded scale has a Whyburn pointwise function space of uncountable tightness. This answers Bella and Yaschenko, On AP and WAP spaces (1999), Question 4.4.",
       "rank": 639,
       "id": "TBE-OP-0639"
     },
