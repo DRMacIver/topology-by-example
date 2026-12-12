@@ -4,7 +4,7 @@ status: series
 volume: 2
 title: Compact Hausdorff Spaces
 subtitle: A Classification of Twenty-Eight Properties of Compacta
-version: "0.15.1"
+version: "0.16.1"
 date: "2026-12-12"
 slice: compact-hausdorff
 summary: >-
@@ -16,10 +16,12 @@ summary: >-
   conditionally under explicit set-theoretic axioms), closing all 1,568
   combinations of size at most 2, ten complete structural layers, and every
   first-countable or Frechet-Urysohn profile outside the Corson and Eberlein
-  sector. Conditional exclusions cover all 160 candidates without witnesses.
+  sector. Conditional exclusions cover all 160 candidates without certified witnesses.
   Of these, 139 use the ordinary forcing models and 21 use the model obtained
   from a supercompact cardinal. Of the 249 conditional witnesses, 181 also
   have exclusions in certified models. Published models cover another 32,
-  leaving 36 without an exclusion. The sequence-closure
+  leaving 36 without an exclusion. Published witnesses for twelve of the 160
+  give 225 profiles with two-sided evidence and leave 148 without witnesses.
+  The sequence-closure
   argument applies the Dow–Juhász bound to separable subspaces and resolves
   the negative direction for all six non-ccc completely normal Efimov profiles.
