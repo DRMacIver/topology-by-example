@@ -51,6 +51,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
+public import TopologyByExample.Spaces.JiaDcpo
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicHomogeneous
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
@@ -918,6 +919,41 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
     TopologyByExample.FedorchukConeMeasureAlgebra.nontrivial
 -- franklin-rajagopalan-initial-plus-naturals
 noncomputable example : TopologicalSpace (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) := inferInstance
+-- jia-dcpo
+noncomputable example : TopologicalSpace TopologyByExample.JiaDcpo := inferInstance
+-- jia-dcpo: baire = false
+example : ¬(BaireSpace TopologyByExample.JiaDcpo) :=
+    TopologyByExample.JiaDcpo.not_baireSpace
+-- jia-dcpo: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.JiaDcpo) :=
+    TopologyByExample.JiaDcpo.not_coherentSpace
+-- jia-dcpo: compact = false
+example : ¬(CompactSpace TopologyByExample.JiaDcpo) :=
+    TopologyByExample.JiaDcpo.not_compactSpace
+-- jia-dcpo: countable = true
+example : Countable TopologyByExample.JiaDcpo :=
+    inferInstance
+-- jia-dcpo: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.JiaDcpo :=
+    inferInstance
+-- jia-dcpo: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.JiaDcpo :=
+    inferInstance
+-- jia-dcpo: sober = false
+example : ¬(TopologyByExample.SoberSpace TopologyByExample.JiaDcpo) :=
+    TopologyByExample.JiaDcpo.not_soberSpace
+-- jia-dcpo: t0 = true
+example : T0Space TopologyByExample.JiaDcpo :=
+    inferInstance
+-- jia-dcpo: well-filtered = true
+example : TopologyByExample.WellFilteredSpace TopologyByExample.JiaDcpo :=
+    TopologyByExample.JiaDcpo.wellFilteredSpace
+-- Condition nonempty of jia-dcpo
+example : Nonempty TopologyByExample.JiaDcpo :=
+    inferInstance
+-- Condition nontrivial of jia-dcpo
+example : Nontrivial TopologyByExample.JiaDcpo :=
+    inferInstance
 -- lex-omega1-times-int-top
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.LexOmegaOneIntTop := inferInstance
 -- lex-omega1-times-int-top: first-countable = false

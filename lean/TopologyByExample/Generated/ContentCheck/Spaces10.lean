@@ -214,6 +214,7 @@ public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
+public import TopologyByExample.OpenProblems.Solutions.CountableCofinalityOrdinals
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

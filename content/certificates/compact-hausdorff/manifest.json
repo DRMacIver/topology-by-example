@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-  "input_sha256": "95fa049a175b4aa7dc8f5b0bbcce1301e9c5160d1498f2ad91772cb21b5a1b30",
+  "input_sha256": "e09205a12d54d102a36007085841aa08b8a4f72eb12f1e8206d9ef3a0fed050d",
   "properties": [
     "finite",
     "countable",
@@ -1547,8 +1547,8 @@
     "classify": "TopologyByExample.Slices.CompactHausdorff.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "b42603591634afdbbd6885780a6ae56df5e86be547b4a6ac28eafbf90e7c24e5",
-    "CandidateCoverage.lean": "2e647d1df5690adfcb803eb60b987c536dfda4dff2aa7c14ebe1ce3cfabfd592",
+    "CandidateTable.lean": "bc8297ad8ddd716ead65f0398f7c2ea53b21a0b4b53f38e7c287074a6d02ece1",
+    "CandidateCoverage.lean": "262f0454badd8a4302b9998d1012c38882cc672fd05a4e006cdc2c8faecc8e22",
     "WitnessCore.lean": "fe0e04087dd573fd29b8d52af0ba72b72092a16b6a40e0b8fcc98c7b0a04356f",
     "WitnessShared00.lean": "7fff21eeb383deb75a9b6abe98865ac5e0f5c95225524c510e83dc15695b22fc",
     "WitnessShared01.lean": "9496370efb333f4a889c78d6fb863459a4afbe97cc953e0a8a5624a7323c9844",
@@ -1579,7 +1579,7 @@
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "55831e889cdddb91233cd0ee6407b446583ae1d721197527fc186495c246aa70"
+    "source_sha256": "74a8d8ffeee3da35598494c0f613c3ef94a49b378c82b4a5bf4bfc3da0471cf9"
   },
   "import_plan": {
     "format": 1,
@@ -1587,7 +1587,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "5f0dbbfd92fbb972c84af3cb4ec6b574b687d2f83c294277e1e2f2a1f71b03ef",
+        "body_sha256": "4f70870a4e1141cbe4d9fc64e8b19f771d5569ee4d463e20bf09507e80ce7d53",
         "imports": [
           {
             "kind": "public import",
@@ -1598,7 +1598,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactHausdorff",
-        "body_sha256": "6ea0fd000c42b88a078cf331bacd2bc5f7189abbbfb283320349aca07c8f1c16",
+        "body_sha256": "7ee4c994251d9e322d216409e5c068312d9d13bdc9de3f7e4d3cf68794676820",
         "imports": [
           {
             "kind": "public import",

@@ -742,7 +742,7 @@ private theorem fact191 : ¬(CompactSpace (sp61)) :=
   have _h421 : Nonempty TopologyByExample.ScatteredOmegaOneNatTail := condition141
   propLogic136 _ _ _ fact190 («conditional_rule.product-compact» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneNatTail)))
 private theorem fact192 : ¬(ParacompactSpace TopologyByExample.ScatteredOmegaOneNatTail) :=
-  propLogic260 _ _ _ _ _ fact159 fact149 fact147 fact166 (fun _ _ _ _ ↦ «conditional_rule.normal-paracompact-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.ScatteredOmegaOneNatTail)))
+  propLogic261 _ _ _ _ _ fact159 fact149 fact147 fact166 (fun _ _ _ _ ↦ «conditional_rule.normal-paracompact-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.ScatteredOmegaOneNatTail)))
 private theorem fact193 : ¬(ParacompactSpace (sp61)) :=
   have _h426 : Nonempty (WithTopology Bool ⊤) := condition140
   propLogic54 _ _ fact192 («conditional_rule.product-paracompact-second-factor» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneNatTail)))
@@ -2868,7 +2868,7 @@ private theorem fact1212 : ¬(TopologyByExample.SubmetrizableSpace TopologyByExa
 private theorem fact1213 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.ScottArensSquare) :=
   propLogic1 _ _ fact1212 (fun _ ↦ «conditional_rule.metrizable-implies-submetrizable» (X := (TopologyByExample.ScottArensSquare)))
 private theorem fact1214 : ¬(RegularSpace TopologyByExample.ScottArensSquare) :=
-  propLogic261 _ _ _ _ fact1201 fact1211 fact1213 (fun _ _ _ ↦ «conditional_rule.regular-t0-sigma-locally-finite-base-implies-metrizable» (X := (TopologyByExample.ScottArensSquare)))
+  propLogic262 _ _ _ _ fact1201 fact1211 fact1213 (fun _ _ _ ↦ «conditional_rule.regular-t0-sigma-locally-finite-base-implies-metrizable» (X := (TopologyByExample.ScottArensSquare)))
 private theorem fact1215 : ¬(RegularSpace (sp49)) :=
   propLogic101 _ _ _ fact1214 («conditional_rule.sum-regular» (X := (TopologyByExample.RudinDowker.Space)) (Y := (TopologyByExample.ScottArensSquare)))
 private theorem fact1216 : ¬(CompletelyRegularSpace TopologyByExample.ScottArensSquare) :=

@@ -109,6 +109,7 @@ public import TopologyByExample.Theorems.DeletedDiscArcs
 public import TopologyByExample.Theorems.DeletedRadiusMetacompact
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
+public import TopologyByExample.Theorems.DimensionOrigins
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
@@ -622,6 +623,12 @@ example : ¬(PrespectralSpace TopologyByExample.CircleTwoOrigins) :=
 -- circle-two-origins: compact = true
 example : CompactSpace TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.CircleTwoOrigins.compactSpace
+-- circle-two-origins: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.CircleTwoOrigins :=
+    TopologyByExample.CircleTwoOrigins.countableDimensional
+-- circle-two-origins: finite-dimensional = true
+example : TopologyByExample.FiniteDimensionalSpace TopologyByExample.CircleTwoOrigins :=
+    TopologyByExample.CircleTwoOrigins.finiteDimensional
 -- circle-two-origins: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.WithOrigins.locallyArcConnectedSpace

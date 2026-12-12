@@ -15,4 +15,8 @@ If the [countable power](../operators/countable-power.md) $X^{\mathbb{N}}$ has [
 
 ## Proof
 
-The diagonal embeds $X$ as a closed subspace of $X^{\mathbb{N}}$. $\blacksquare$
+Pull a finite open cover of $X$ back along the zeroth projection, shrink
+it in $X^{\mathbb N}$ with the given multiplicity bound, and take inverse
+images along the diagonal map. The composite of the diagonal and the
+projection is the identity, so this gives a shrinking of the original
+cover with the same bound. $\blacksquare$
