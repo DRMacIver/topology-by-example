@@ -70,6 +70,10 @@ closures have totally disconnected finite unions.
 The [converging cuts argument](two-core-convergent-cuts.md) extends
 this to selected countable unions and gives a single colouring of
 part of the opposite core testing visits to all sufficiently late cuts.
+The [uniform colouring argument](two-core-uniform-colours.md) iterates
+on closed remainders. It gives a single separator test on a subcandidate
+or partitions any opposite countable dispersion set into infinitely
+many dispersion sets after at most one common puncture.
 The [affine cut obstruction](two-core-affine.md) rules out bounded
 finite endpoint words and some unbounded ones in a proposed
 infinite-subspace construction for the two-piece case.
