@@ -33,7 +33,7 @@ import time
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
-TABLE = "TopologyByExample.Wip.FiniteT0Catalogue"
+TABLE = "TopologyByExample.Wip.FiniteT0Compact"
 BUILT = re.compile(r"Built (TopologyByExample[\w.]*) \(([\d.]+)(ms|s)\)")
 
 

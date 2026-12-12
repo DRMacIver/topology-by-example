@@ -1,0 +1,72 @@
+# Concrete finite T₀ catalogue
+
+Build the 32-property table and its witnesses from the repository root with the
+pinned Lean toolchain and the Mathlib cache installed.
+
+```sh
+cd lean
+lake build --wfail TopologyByExample.Wip.FiniteT0Compact
+lake lint -- --no-build TopologyByExample.Wip.FiniteT0Compact
+lake env lean --run ../tools/export_finite_t0_catalogue.lean --profiles
+```
+
+## Indexing a site
+
+The last command writes one JSON object per line. It reads the index without
+constructing the spaces. Use the unsigned decimal `word` as the key. Each
+`declaration` names a Lean definition of type `Certified word`. The `bits`
+string has 32 characters. Character zero is the **least significant** bit.
+The authoritative property order is [`coordinate`](../lean/TopologyByExample/Wip/FiniteT0FullCode.lean).
+In Python, `int(bits[::-1], 2) == word`. Enumeration positions and point
+labels may change when a construction changes.
+
+A detail page can request a size or a full order by word. For example, from
+the same directory, the following queries give the sizes of two spaces and
+the order of the second.
+
+```sh
+lake env lean --run ../tools/export_finite_t0_catalogue.lean --sizes 2776642688 2776641664
+lake env lean --run ../tools/export_finite_t0_catalogue.lean 2776641664
+```
+
+The first space has six points. The second has ten, with one new point
+above each of the original four maxima. For a space of size `n`, labels
+run from 0 to `n - 1`. The test `down[j][i] == "1"` means that `i ≤ j`,
+equivalently that point `j` specialises to point `i`. The topology consists
+of the upper sets. The order includes all reflexive and transitive comparisons.
+
+Compute sizes on demand. The size query enumerates the points, and the
+order query writes a quadratic number of characters. Some large models
+encode symmetries by repeated decorations. Even the intermediate orders
+can contain hundreds of thousands of points. Keep the lightweight index
+separate from matrix requests. The optional `--all-sizes` mode evaluates
+every construction in a single process and can require substantial memory.
+
+## What Lean checks
+
+In the namespace `TopologyByExample.FinitePoset`, the declaration
+`Catalogue.row2776641664.correct` proves the coordinate equivalences
+for the carrier of `Catalogue.row2776641664.model`. The corresponding
+statements for all positions are `Catalogue.witnessAt` and
+`Catalogue.agrees`. The theorems `Model.bijective_point`, `Model.card`,
+`Model.entry_iff` and `Model.down_eq` link the enumeration, size and order
+to that same topological space.
+
+`Catalogue.count`, `Catalogue.unique_profile` and `Catalogue.exhaustive`
+prove that all 2,260 realised profiles occur exactly once. The last proof
+uses the independent upper bound. The classification in `Compact.realised_iff`
+uses this catalogue for its lower bound. The JSON encoding and downstream
+site rendering are outside the Lean proof.
+
+## Reproducing the table
+
+From the repository root, the first command checks the generated catalogue
+and classification against the construction plan. Omit `--check` to regenerate
+both from the checked-in seed modules. The last command measures a cold build
+of the table with unrelated dependencies cached. Choose a fresh output directory.
+
+```sh
+uv run tools/gen_finite_t0_catalogue.py --check
+uv run pytest tests/test_gen_finite_t0_catalogue.py tests/test_gen_finite_t0_compact.py tests/test_lean_build_profile.py
+python3 tools/lean_build_profile.py --cold-table --threads 9 --output work/catalogue-profile
+```

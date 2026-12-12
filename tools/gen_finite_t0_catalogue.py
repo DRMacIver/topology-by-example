@@ -113,8 +113,11 @@ assert_standard_axioms exhaustive
 """
 
 
-def generate(p: compact.Plan) -> str:
+def generate(p: compact.Plan, count: int = 12) -> str:
     entries = recipes(p)
+    imports = compact.table_imports([
+        f"public import TopologyByExample.Wip.FiniteT0CompactPart{i}" for i in range(count)
+    ])
     lines = ["""/-
 Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -122,9 +125,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0Compact
-public import TopologyByExample.Wip.FiniteT0Concrete
-import TopologyByExample.Crosswalk.AssertDecl
+""" + "\n".join(imports) + """
 
 /-!
 # Concrete finite space witnesses indexed by their 32-bit profiles
@@ -174,12 +175,16 @@ def main() -> None:
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
-    text = generate(compact.plan())
-    if args.check:
-        if not args.output.exists() or args.output.read_text() != text:
-            parser.error(f"missing or stale file: {args.output}")
-    else:
-        args.output.write_text(text)
+    plan = compact.plan()
+    files = {args.output: generate(plan)}
+    if args.output == OUTPUT:
+        files[OUTPUT.with_name("FiniteT0Compact.lean")] = compact.classification(plan)
+    for path, text in files.items():
+        if args.check:
+            if not path.exists() or path.read_text() != text:
+                parser.error(f"missing or stale file: {path}")
+        else:
+            path.write_text(text)
 
 
 if __name__ == "__main__":

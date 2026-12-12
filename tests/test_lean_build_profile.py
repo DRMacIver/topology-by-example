@@ -30,12 +30,14 @@ def test_full_table_reuses_clauses_without_importing_every_projected_witness():
 
 def test_table_build_is_cold_only_for_the_table(tmp_path):
     lean = tmp_path / "lean"
-    table = "TopologyByExample.Wip.FiniteT0Catalogue"
+    table = "TopologyByExample.Wip.FiniteT0Compact"
+    catalogue = "TopologyByExample.Wip.FiniteT0Catalogue"
     helper = "TopologyByExample.Wip.Helper"
     slice_module = "TopologyByExample.Slices.FiniteT0.Code"
     base = "TopologyByExample.Base"
     sources = {
-        table: f"module\npublic import {helper}\nimport Mathlib\n",
+        table: f"module\npublic import {catalogue}\n",
+        catalogue: f"module\npublic import {helper}\nimport Mathlib\n",
         helper: f"module\nimport {slice_module}\n",
         slice_module: f"module\nimport {base}\n",
         base: "module\n",
@@ -53,7 +55,7 @@ def test_table_build_is_cold_only_for_the_table(tmp_path):
     for file in ["lean-toolchain", "lakefile.toml", "lake-manifest.json", "TopologyByExample.lean"]:
         (lean / file).touch()
     cold, warm = profile.table_inputs(lean)
-    assert cold == {table, helper, slice_module} and warm == {base}
+    assert cold == {table, catalogue, helper, slice_module} and warm == {base}
     assert profile.table_changed(lean, ["tools/gen_finite_t0_catalogue.py"])
     assert profile.table_changed(lean, ["lean/TopologyByExample/Wip/Helper.lean"])
     assert not profile.table_changed(lean, ["lean/TopologyByExample/Wip/Unrelated.lean"])
@@ -62,7 +64,7 @@ def test_table_build_is_cold_only_for_the_table(tmp_path):
     profile.stage_table(lean, target, cold, warm)
     assert (target / ".lake/packages").samefile(lean / ".lake/packages")
     assert {p.stem for p in (target / "TopologyByExample").rglob("*.lean")} == {
-        "FiniteT0Catalogue", "Helper", "Code", "Base"}
+        "FiniteT0Compact", "FiniteT0Catalogue", "Helper", "Code", "Base"}
     assert sorted(p.name for p in (target / ".lake/build").rglob("*") if p.is_file()) == [
         "Base.c", "Base.olean"]
     assert len(list((lean / ".lake/build").rglob("*.olean"))) == len(sources)

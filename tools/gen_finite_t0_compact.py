@@ -749,10 +749,10 @@ David R. MacIver, who reviews this work and is responsible for it.
 """
 
 
-def table(p: Plan, imports: list[str], body: str = "") -> str:
+def table_imports(imports: list[str]) -> list[str]:
     # Let Lake discover the long Higman and upper-bound dependency chains
     # before the independent seed proofs fill its queue.
-    return module_text(p, [
+    return [
         "public import TopologyByExample.Wip.FiniteT0FastHigman",
         "public import TopologyByExample.Wip.FiniteT0FullUpperBoundFinal",
         *imports,
@@ -769,7 +769,36 @@ def table(p: Plan, imports: list[str], body: str = "") -> str:
         "public import TopologyByExample.Wip.FiniteT0FastMarkedWedge",
         "public import TopologyByExample.Wip.FiniteT0FastMarkedPair",
         "import TopologyByExample.Crosswalk.AssertDecl",
-    ], body + "\n" + aggregate(p))
+    ]
+
+
+def table(p: Plan, imports: list[str], body: str = "") -> str:
+    return module_text(p, table_imports(imports), body + "\n" + aggregate(p))
+
+
+def classification(p: Plan) -> str:
+    """Recover the compact classification from the executable catalogue."""
+    body = f"""namespace {PREFIX}Compact
+
+/-- The packed words in catalogue order. -/
+def words : List ℕ := Catalogue.models.map Sigma.fst
+
+theorem allRealised : AllRealised32 words := by
+  intro w hw
+  obtain ⟨e, _, rfl⟩ := List.mem_map.mp hw
+  exact Catalogue.sound e
+
+theorem lowerBound : 2260 ≤ realisedRows.ncard := by
+  rw [← Catalogue.exhaustive, Set.ncard_range_of_injective Catalogue.unique_profile,
+    Nat.card_fin, Catalogue.count]
+
+assert_standard_axioms lowerBound
+{CLASSIFICATION}
+end {PREFIX}Compact"""
+    return module_text(p, [
+        "public import TopologyByExample.Wip.FiniteT0Catalogue",
+        "import TopologyByExample.Crosswalk.AssertDecl",
+    ], body)
 
 
 def generate(p: Plan, seeds: bool) -> str:
@@ -791,7 +820,13 @@ def modules(p: Plan, stem: str, count: int, prefix: str = "") -> dict[str, str]:
         child = f"{stem}Part{i}"
         result[child] = module_text(p, parents, part)
         children.append("public import " + base + child)
-    result[stem] = table(p, children)
+    if stem == "FiniteT0Compact" and prefix == "TopologyByExample.Wip":
+        from gen_finite_t0_catalogue import generate as catalogue
+
+        result["FiniteT0Catalogue"] = catalogue(p, count)
+        result[stem] = classification(p)
+    else:
+        result[stem] = table(p, children)
     return result
 
 
