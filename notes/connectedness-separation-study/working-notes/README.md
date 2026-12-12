@@ -34,6 +34,10 @@ of a candidate of least rank.
 The [affine cut obstruction](two-core-affine.md) rules out bounded
 finite endpoint words and some unbounded ones in a proposed
 infinite-subspace construction for the two-piece case.
+The [order argument](two-core-order.md) gives a singleton cut for
+the transition example that evades those tests and treats arbitrary
+rules based on the two heights and the order of alternating runs
+when ties give zero.
 
 The [attempted two-core construction](two-core-colouring.md) fails for
 every choice of its tests. Its last section gives a disconnecting
