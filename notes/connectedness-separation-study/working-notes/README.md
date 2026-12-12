@@ -67,6 +67,9 @@ The [common boundary test](two-core-boundary-orders.md) either gives
 one labelling with uncountable image closure for every separator in
 a chosen core or forces an uncountable family of open sets whose
 closures have totally disconnected finite unions.
+The [converging cuts argument](two-core-convergent-cuts.md) extends
+this to selected countable unions and gives a single colouring of
+part of the opposite core testing visits to all sufficiently late cuts.
 The [affine cut obstruction](two-core-affine.md) rules out bounded
 finite endpoint words and some unbounded ones in a proposed
 infinite-subspace construction for the two-piece case.
