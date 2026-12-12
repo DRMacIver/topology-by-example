@@ -17,7 +17,9 @@ has more predecessors than any original point. Thus every automorphism
 restricts to the original order, where it fixes every point. The new tips
 can be permuted arbitrarily, giving an abelian group for two tips and a
 nonabelian group for three. One tip destroys semiregularity. With at least two tips,
-semiregularity is equivalent to that of the original order.
+semiregularity is equivalent to that of the original order. For three tips
+the original order need not be rigid. Their common immediate predecessor
+is fixed, and their permutations already fail to commute.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -137,6 +139,22 @@ private theorem keep [Finite X] (d : Largest x) (f : Equiv.Perm (Fan x k)) (hf :
       obtain ⟨b, _, e⟩ := h (mem_Iic.mpr le_rfl)
       cases e
     exact (lt.not_ge (le.trans (d a))).elim
+
+private theorem anchorLe [Finite X] (d : Largest x) (hk : 0 < k)
+    (f : Equiv.Perm (Fan x k)) (hf : PreservesOrder f) : f (old x) ≤ old x := by
+  let i : Fin k := ⟨0, hk⟩
+  have le : f (old x) ≤ f (tip i) := (hf _ _).mpr (show x ≤ x from le_rfl)
+  have below : f (old x) ≤ old x := by
+    cases eq : f (tip i) with
+    | old a =>
+      have e := keep d _ hf.symm a
+      rw [← eq, f.symm_apply_apply] at e
+      cases e
+    | tip j =>
+      rw [eq, ← keep d f hf x] at le
+      rw [← keep d f hf x]
+      exact le
+  exact below
 
 private theorem fixOld [Finite X] (d : Largest x) (hr : OrderRigid X)
     (f : Equiv.Perm (Fan x k))
@@ -272,11 +290,11 @@ private theorem reflectED [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X
 
 theorem agrees [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X] {r : Slices.Row 32}
     (h : ∀ i, (coordinate i).holds X ↔ r i = true)
-    (rig : r 6 = true) (hn : r 8 = false) (he : r 11 = false) (hd : r 12 = false)
+    (rig : k ≠ 3 → r 6 = true) (hn : r 8 = false) (he : r 11 = false) (hd : r 12 = false)
     (mx : IsMax x) (d : Largest x) (hk : k = 1 ∨ k = 2 ∨ k = 3) :
     ∀ i, (coordinate i).holds (Fan x k) ↔
       decoratedRow r (k == 1) (k != 3) (if k = 1 then false else r 10) true i = true := by
-  have hr := rigidSpace_iff.mp ((h 6).mpr rig)
+  have hr (hk : k ≠ 3) := rigidSpace_iff.mp ((h 6).mpr (rig hk))
   refine collapse.row h ?_ ?_ ?_ ?_ ?_ ?_ (iff_of_true ?_ rfl)
   · intro n
     apply Bool.false_ne_true (hn.symm.trans ((h 8).mp ?_))
@@ -292,20 +310,24 @@ theorem agrees [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X] {r : Slic
     refine le_trans ?_ (FinitePoset.dimAtMostOneSpace_iff.mp dim (old z))
     exact ncard_le_ncard_of_injOn old (fun a ha ↦ ⟨minimal ha.1, ha.2⟩) (fun _ _ _ _ e ↦ old.inj e)
   · rcases hk with rfl | rfl | rfl
-    · exact iff_of_true (oneRigid d hr) rfl
+    · exact iff_of_true (oneRigid d (hr (by decide))) rfl
     · exact iff_of_false (notRigid (by decide)) Bool.false_ne_true
     · exact iff_of_false (notRigid (by decide)) Bool.false_ne_true
   · rcases hk with rfl | rfl | rfl
     · refine iff_of_true ?_ rfl
       intro e f he hf a
-      rw [oneRigid d hr e he, oneRigid d hr e he]
-    · exact iff_of_true (commute d hr) rfl
+      rw [oneRigid d (hr (by decide)) e he, oneRigid d (hr (by decide)) e he]
+    · exact iff_of_true (commute d (hr (by decide))) rfl
     · exact iff_of_false noncommute Bool.false_ne_true
   · split
     · subst k
       exact iff_of_false (single mx) Bool.false_ne_true
     · exact (Iff.intro (reflect mx) (fun hs ↦ semi hs (by omega))).trans (h 10)
-  · exact fun f hf ↦ ⟨old x, fixOld d hr f hf x⟩
+  · intro f hf
+    have pos : 0 < k := by omega
+    refine ⟨old x, le_antisymm (anchorLe d pos f hf) ?_⟩
+    have le := (hf _ _).mpr (anchorLe d pos _ hf.symm)
+    rwa [f.apply_symm_apply] at le
 
 
 /-- Append one or more maximal points to the enumeration. -/
@@ -336,7 +358,7 @@ theorem word_eq (w k : ℕ) (hk : k = 1 ∨ k = 2 ∨ k = 3) :
 
 /-- Use a largest ideal to distinguish all new tips from all original points. -/
 def certified {w v : ℕ} (k : ℕ) (b : Certified w)
-    (h : w.testBit 6 = true ∧ w.testBit 8 = false ∧ w.testBit 11 = false ∧
+    (h : (k ≠ 3 → w.testBit 6 = true) ∧ w.testBit 8 = false ∧ w.testBit 11 = false ∧
       w.testBit 12 = false ∧ (k = 1 ∨ k = 2 ∨ k = 3) ∧ word w k = v) : Certified v :=
   let p := FixedWedge.choosePoint b h.2.1
   ⟨model b.model p.point k, by

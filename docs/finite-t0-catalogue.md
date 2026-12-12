@@ -93,6 +93,10 @@ permuted freely. A single new point preserves rigidity and destroys
 semiregularity, since it is the unique maximum above the chosen point.
 Two or three new points preserve the semiregularity coordinate and give
 automorphism groups $S_2$ and $S_3$, respectively.
+
+Even when the input has symmetries, three new points suffice for a
+nonabelian automorphism group. Every automorphism preserves their set
+and hence fixes their greatest common lower bound.
 See [the proof](../lean/TopologyByExample/Wip/FiniteT0FastFan.lean).
 
 For products with the four-point circle or six-point sphere, the order

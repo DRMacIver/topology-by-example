@@ -150,11 +150,13 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
             # points and can omit the first set of leaves.
             size, maxima = (4 * n - m, 2 * n) if x & 8192 else (7 * n, 4 * n)
             offer(compact.rigid(x), size, maxima, result.rigid, x)
-        if x & 64 and not x & 4096 and (pair := compact.twin(x)) is not None:
-            # Two or three tips preserve the original semiregularity bit.
-            pair &= x | ~1024
-            offer(pair, n + 2, m + 1, result.fans, (x, 2))
-            offer(pair & ~128, n + 3, m + 2, result.fans, (x, 3))
+        if not x & (256 | 2048 | 4096):
+            # All automorphisms fix the common predecessor of the tips.
+            # Three tips force noncommutativity even on a nonrigid input.
+            base = (x & ~192) | 1048576
+            if x & 64:
+                offer(base | 128, n + 2, m + 1, result.fans, (x, 2))
+            offer(base, n + 3, m + 2, result.fans, (x, 3))
         offer(compact.twin(x), 3 * n, 2 * n, result.twins, x)
         # Recover the rigid second factor, or lift noncommuting automorphisms.
         if x & 1088 == 1088 or not x & 128:
