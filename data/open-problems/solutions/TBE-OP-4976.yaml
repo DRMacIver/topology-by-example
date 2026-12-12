@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4976
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ProjectiveSuspension.proved4976
+notes: >-
+  The suspension of the real projective plane has trivial first homology
+  by simple connectivity. Its second integral homology is isomorphic
+  to the first integral homology of the projective plane, of order two.
