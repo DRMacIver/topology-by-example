@@ -200,6 +200,8 @@ uv run python -m topology_by_example.remaining <space-id>      # the same for a 
 uv run python -m topology_by_example.remaining --all           # progress report over every space and source space
 uv run python -m topology_by_example.remaining --gaps [--properties p,P000022]   # π-Base theorems that would pay
 uv run tools/lean_index.py build | search | digest | resolve | harvest   # Lean signature index, dialect lookup & theorem harvester
+uv run tools/theory_pipeline.py update --audit         # recheck harvested rules, replay proofs and compare with cold SAT
+uv run tools/theory_pipeline.py prove --from dyadic,radial --want metrizable
 uv run tools/textbook_import.py audit | scaffold | check | list   # Tier-2 raw textbook imports under lean/Textbooks/
 uv run tools/neighborhood.py nearest | what-if | cross-join       # space neighbors, impact oracle & literature/Lean cross-join
 uv run tools/sharpness.py [--property P] [--search] [--sources]   # theorem sharpness & redundant-hypothesis miner
@@ -317,4 +319,5 @@ Read the ones your task touches. Most hold, unabridged, sections that used to be
 | [`docs/agents/site.md`](docs/agents/site.md) | before changing the site generator, templates or assets |
 | [`docs/agents/tools.md`](docs/agents/tools.md) | before using or changing `tools/`, `enumerate`, `frontier`, `remaining`, or the tests |
 | [`docs/knowledge-tooling.md`](docs/knowledge-tooling.md) | before searching Lean signatures, resolving dialects, mining sharpness/conjectures, or generating field guides |
+| [`docs/theory-pipeline.md`](docs/theory-pipeline.md) | before running automatic discovery, reviewing its reports or reconstructing proofs |
 | [`docs/textbook-imports.md`](docs/textbook-imports.md) | before importing, auditing, or bridging a Tier-2 raw textbook under `lean/Textbooks/` |

@@ -7,11 +7,11 @@ Topology*, with every published result proved in [Lean 4](https://lean-lang.org)
 [Mathlib](https://github.com/leanprover-community/mathlib4).
 
 What began as a formalised counterexample catalogue has grown into a multi-volume mathematical
-library and research programme spanning **598 topological spaces**, **133 properties**, **2,005
+library and research programme spanning **654 topological spaces**, **147 properties**, **2,181
 theorems**, **8 Lean-backed LaTeX monographs**, a **171,000-line countable-transitive-model
 forcing and independence library** (15 models of ZFC, including Gödel's $L$, Laver, and
 Baumgartner's $\mathsf{PFA}$ model), a **cardinal-functions classification library**, a public
-**4,830-problem formalized open-problems desk** (208 verified solutions), and **two full
+**5,892-problem formalized open-problems desk** (1,487 recorded solutions), and **two full
 formalised textbooks** (Engelking's *General Topology* and Halbeisen's *Combinatorial Set Theory*).
 
 It builds on two earlier works: Steen & Seebach's book, and [π-Base](https://topology.pi-base.org),
@@ -115,10 +115,10 @@ deployment to the site (`monographs/README.md`):
 `content/` holds our canonical definitions, space studies, theorems, axioms, operators, and
 monograph-backed classifications (schema in [`content/README.md`](content/README.md)):
 
-- **598 spaces** (559 individual spaces + 12 parameterised families covering 39 rows), **133
-  properties** (58 main, 75 supporting), **2,005 theorems**, **11 constructions/operators**,
+- **654 spaces** (615 individual spaces + 12 parameterised families covering 39 rows), **147
+  properties** (58 main, 89 supporting), **2,181 theorems**, **13 constructions/operators**,
   **21 set-theoretic axioms** (with 15 formally certified joint-consistency regimes), **10
-  in-depth grid/monograph open questions**, and **84 pinned source differences** against Steen &
+  in-depth grid/monograph open questions**, and **85 pinned source differences** against Steen &
   Seebach and π-Base.
 - Every theorem and asserted value carries a verification status (`claimed`, `proved`, or `lean`);
   the published site shows **only Lean-verified results**. Derived values are never stored; the
@@ -132,13 +132,13 @@ monograph-backed classifications (schema in [`content/README.md`](content/README
 A public, Lean-verified open-problems desk for pure topology ([browse on the
 site](https://topologybyexample.com/problems/)):
 
-- **4,830 formalized open problems** across 10 domains (set-theoretic topology, continua &
+- **5,892 formalized open problems** across 10 domains (set-theoretic topology, continua &
   dimension, $C_p$-theory, $\beta\mathbb{N}$ & ultrafilters, topological groups, cardinal
   invariants, selection principles, general & ordered topology, compacta & homogeneity, and
   automated frontier-mined conjectures) in `notes/open-problems-survey/catalogue.json` and
   `lean/TopologyByExample/OpenProblems/`.
-- **208 Lean-verified resolutions** recorded in `data/open-problems/solutions/` (164 literature
-  formalisations, 25 proved, 19 disproved), aggregated automatically onto the public leaderboard.
+- **1,487 resolutions** recorded in `data/open-problems/solutions/` (370 literature
+  formalisations, 717 proofs, 373 disproofs and 27 independence results), aggregated automatically onto the public leaderboard.
 - Built-in CLI sampler for humans and AI agents:
   ```sh
   uv run tools/pick_problem.py --bias accessible --type zfc --format prompt
@@ -268,7 +268,7 @@ uv run python -m topology_by_example.compare_pibase                  # book vs p
 ## Contributing
 
 Contributions are welcome — bug fixes, tooling improvements, new spaces, properties, theorems,
-prose improvements, and Lean 4 formalisations (including resolutions of any of the 4,830
+prose improvements, and Lean 4 formalisations (including resolutions of any of the 5,892
 formalized [open problems](https://topologybyexample.com/problems/); see the
 [Agent FAQ](https://topologybyexample.com/problems/faq.html) and
 [`data/open-problems/solutions/README.md`](data/open-problems/solutions/README.md)). Open a pull

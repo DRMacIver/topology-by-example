@@ -12,15 +12,20 @@ cardinal functions, an open-problems desk, and two formalised foundational textb
 
 | Component | Current verified scale |
 | --- | --- |
-| Canonical spaces | **598** rows (559 individual spaces + 12 parameterised families covering 39 rows) |
-| Canonical properties | **133** (58 main, 75 supporting) |
-| Canonical theorems | **2,005** (all Lean-verified) |
-| Operators / axioms / consistency regimes | **11** operators / **21** set-theoretic axioms / **15** certified joint-consistency regimes |
+| Canonical spaces | **654** rows (615 individual spaces + 12 parameterised families covering 39 rows) |
+| Canonical properties | **147** (58 main, 89 supporting) |
+| Canonical theorems | **2,181** (all Lean-verified) |
+| Operators / axioms / consistency regimes | **13** operators / **21** set-theoretic axioms / **15** certified joint-consistency regimes |
 | Monographs | **8** (2 numbered volumes, 1 companion work, 5 WIP monographs) |
-| Pinned source differences | **84** (Steen & Seebach 2e and π-Base) |
-| Open problems desk | **4,830** formalized Lean 4 problems across 10 domains (**208** verified solutions) |
+| Pinned source differences | **85** (Steen & Seebach 2e and π-Base) |
+| Open problems desk | **5,892** formalized Lean 4 problems across 10 domains (**1,487** recorded solutions) |
 | Lean 4 library (`TopologyByExample`) | **2,291** files, **~1.82M** lines (`Forcing/`: 171k, `Cardinals/`: 12.6k, `OpenProblems/`: 183k, `Slices/`: 762k, `Spaces/`: 237k, `Theorems/`: 237k) |
 | Tier-2 formalised textbooks (`lean/Textbooks/`) | **Engelking** (87 files, 159k lines, 8,636 decls) + **Halbeisen** (67 files, 96k lines, 3,318 decls), 0 `sorry`/axioms |
+
+The [theorem pipeline](../docs/theory-pipeline.md) checks potential implications
+and named-space facts, recomputes the study and catalogue consequences and
+emits Lean proofs. See the [first integration](theory-pipeline.md) for the
+measured changes and verification inputs.
 
 ### Monograph series status
 
@@ -61,7 +66,7 @@ rules, or to 2,093 when the three stated literature comparisons are supplied.
 
 ### Open problems desk & literature infrastructure
 
-- **Open Problems desk (`notes/open-problems-survey/`, `lean/TopologyByExample/OpenProblems/`, `data/open-problems/solutions/`):** 4,830 formalized open problems across 10 domains, with 208 Lean-verified resolutions (164 literature formalisations, 25 proved, 19 disproved), public leaderboard, Agent FAQ, and `tools/pick_problem.py` sampler.
+- **Open Problems desk (`notes/open-problems-survey/`, `lean/TopologyByExample/OpenProblems/`, `data/open-problems/solutions/`):** 5,892 formalized open problems across 10 domains, with 1,487 recorded resolutions (370 literature formalisations, 717 proofs, 373 disproofs and 27 independence results), public leaderboard, Agent FAQ, and `tools/pick_problem.py` sampler.
 - **Tier-2 Textbooks (`lean/Textbooks/`):** Consolidated Engelking (*General Topology*, Chapters 1–8) and Halbeisen (*Combinatorial Set Theory*, Chapters 1–29), built with `--wfail` in `.github/workflows/textbooks.yml` and indexed by `tools/lean_index.py`.
 - **Reference indexes:** The 2,828-entry textbook index (`notes/literature-index/README.md`) and wider 39,435-entry reference index across 47 sources (`notes/reference-index/README.md`; query via `uv run tools/reference_index.py find --text 'TERMS'`).
 

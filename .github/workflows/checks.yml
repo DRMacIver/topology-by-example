@@ -80,7 +80,7 @@ jobs:
       - uses: actions/checkout@v7
 
       # Branch protection requires this job by name, so we filter inside the job rather than at
-      # workflow level: on a pull request that touches no Lean files, crosswalk or workflow config,
+      # workflow level: on a pull request that touches no Lean or discovery inputs,
       # skip cache restores and Lean compilation while keeping the required status check green.
       # Pushes to main, scheduled clean builds and manual runs always execute in full.
       - name: Check whether Lean inputs changed
@@ -94,7 +94,7 @@ jobs:
             exit 0
           fi
           git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '^(lean/|data/crosswalks/steen-seebach--mathlib/|\.github/workflows/checks\.yml$)'; then
+          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '^(lean/|content/|data/crosswalks/steen-seebach--mathlib/|data/open-problems/solutions/|notes/open-problems-survey/catalogue\.json|src/topology_by_example/|tools/(theory_pipeline\.py|lean_env_export\.lean)|\.github/workflows/checks\.yml$)'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -324,6 +324,42 @@ jobs:
       - name: Mathlib Counterexamples declarations
         if: steps.scope.outputs.run == 'true'
         run: uv run pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
+
+      # Cache only the query state. Re-read the declarations and recheck the
+      # applications on this commit even when every SAT model can be reused.
+      - name: Restore theory queries
+        if: steps.scope.outputs.run == 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: work/theory/state.sqlite
+          key: theory-v1-${{ runner.os }}-${{ github.sha }}
+          restore-keys: theory-v1-${{ runner.os }}-
+
+      - name: Harvest theorems and replay consequences
+        if: steps.scope.outputs.run == 'true'
+        run: |
+          flags=()
+          if [ "$CLEAN" = true ]; then flags+=(--audit); fi
+          uv run python tools/theory_pipeline.py update "${flags[@]}"
+          cat work/theory/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload discovery report and Lean certificates
+        if: always() && steps.scope.outputs.run == 'true' && hashFiles('work/theory/rules.json') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: theory-discovery
+          path: |
+            work/theory/rules.json
+            work/theory/summary.md
+            work/theory/report.json
+            work/theory/proofs/
+
+      - name: Save theory queries
+        if: steps.scope.outputs.run == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v6
+        with:
+          path: work/theory/state.sqlite
+          key: theory-v1-${{ runner.os }}-${{ github.sha }}
 
   monograph:
     name: Monographs (LaTeX PDF builds)
