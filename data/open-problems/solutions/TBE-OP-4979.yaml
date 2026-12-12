@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.OpenProblems.Solutions.HSpaceObstruction.solve4979
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/415"
 notes: >-
   The two-sphere is simply connected and has nonzero reduced integral
   homology. Its Euler characteristic is two, ruling out an H-space

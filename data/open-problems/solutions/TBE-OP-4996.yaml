@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.OpenProblems.Solutions.HSpaceObstruction.solve4996
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/415"
 notes: >-
   The product of the circle and the two-sphere is homogeneous and has
   infinite cyclic fundamental group. A compatible topological group
