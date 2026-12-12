@@ -697,6 +697,7 @@ public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetricExamples
 public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Theorems.BoundingScale
+public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.BrownMonotoneCoherentUnion
 public import TopologyByExample.Theorems.BrownMonotoneEngulfing
 public import TopologyByExample.Theorems.BrownMonotoneExtension
