@@ -8,6 +8,8 @@ the [marked-pair argument](two-core-marked-pairs.md). The
 cores discrete while preserving every connected subset. This extends
 to [scattered sets](two-core-scattered.md) and applies to the
 [single real function construction](two-core-single-height.md).
+The [scattered descent](two-core-scattered-descent.md) covers any
+uncountable family of disjoint countable dispersion sets.
 
 The [research account](research-account.md) is the entry point: results,
 examples, unsuccessful constructions, corrected arguments, and remaining
