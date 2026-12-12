@@ -1,33 +1,33 @@
 {
   "schema_version": "2.0",
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "project": "Topology by Example",
-  "description": "Exhaustively mined, audited, deduplicated, and ranked catalogue of 4874 open problems in pure topology and project-frontier conjectures, each paired with a Lean 4 formalization in TopologyByExample.OpenProblems.* and verified bibliographic provenance.",
-  "total_problems": 5744,
-  "total_modules": 33,
+  "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
+  "total_problems": 5817,
+  "total_modules": 34,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 93,
       "A": 863,
-      "B": 3617,
+      "B": 3690,
       "C": 1171
     },
     "by_logical_type": {
-      "Type C (Consistency)": 428,
+      "Type C (Consistency)": 501,
       "Type A (ZFC)": 5186,
       "Type B (Conditional)": 130
     },
     "by_provenance": {
       "literature": 4772,
       "literature-and-frontier": 81,
-      "frontier-mined": 891
+      "frontier-mined": 964
     },
     "by_wave": {
-      "Core": 1603,
+      "Core": 1676,
       "Wave 4 (Recent Progress/EGT/HSTT)": 626,
-      "Wave 3 (Monographs)": 1012,
       "Wave 1 (OPIT I & II)": 1148,
+      "Wave 3 (Monographs)": 1012,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1355
     },
     "by_domain": {
@@ -65,7 +65,7 @@
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
-        "count": 370
+        "count": 443
       },
       "frontier-mined": {
         "label": "Project Frontier & Dataset-Mined Conjectures",
@@ -113,11 +113,6 @@
         "lean_module": "TopologyByExample.OpenProblems.EncyclopediaAndHandbook",
         "count": 147
       },
-      "PorterWoodsMonkSetTheory": {
-        "wave": "Wave 3 (Monographs)",
-        "lean_module": "TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory",
-        "count": 126
-      },
       "GeneralAndOrdered": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.GeneralAndOrdered",
@@ -127,6 +122,11 @@
         "wave": "Wave 1 (OPIT I & II)",
         "lean_module": "TopologyByExample.OpenProblems.Opit2Ch38To55",
         "count": 162
+      },
+      "PorterWoodsMonkSetTheory": {
+        "wave": "Wave 3 (Monographs)",
+        "lean_module": "TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory",
+        "count": 126
       },
       "Opit1SetTheoretic": {
         "wave": "Wave 1 (OPIT I & II)",
@@ -237,6 +237,11 @@
         "wave": "Wave 1 (OPIT I & II)",
         "lean_module": "TopologyByExample.OpenProblems.Opit2Ch57To70",
         "count": 187
+      },
+      "CompactProfiles": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+        "count": 73
       }
     }
   },
@@ -162666,6 +162671,1977 @@
       "rank": 5747,
       "id": "TBE-OP-5794",
       "follow_up_to": "TBE-OP-5046"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0000000000000000010000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 35,
+      "wave": "Core",
+      "title": "Disconnected non-ccc completely normal compacta with weight > 𝔠 and no nontrivial convergent sequence (uncountable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has weight greater than $\\mathfrak{c}$, has uncountable tightness, has no nontrivial convergent sequence, is completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0000000000000000010000000000",
+      "axioms_or_forcing_note": "Under the joint hypotheses of Model 12 every completely normal compact Hausdorff space is sequentially compact.",
+      "status_notes": "Difficulty estimate: Very hard. Under the joint hypotheses of Model 12 every completely normal compact Hausdorff space is sequentially compact. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5748,
+      "id": "TBE-OP-5795"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0000000000000000010000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 52,
+      "wave": "Core",
+      "title": "Connected non-ccc completely normal compacta with weight > 𝔠 and no nontrivial convergent sequence (uncountable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has weight greater than $\\mathfrak{c}$, has uncountable tightness, has no nontrivial convergent sequence, is completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0000000000000000010000000001",
+      "axioms_or_forcing_note": "Under the joint hypotheses of Model 12 every completely normal compact Hausdorff space is sequentially compact.",
+      "status_notes": "Difficulty estimate: Very hard. Under the joint hypotheses of Model 12 every completely normal compact Hausdorff space is sequentially compact. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5749,
+      "id": "TBE-OP-5796"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0000000000000000010010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 68,
+      "wave": "Core",
+      "title": "Zero-dimensional non-ccc completely normal compacta with weight > 𝔠 and no nontrivial convergent sequence (uncountable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has weight greater than $\\mathfrak{c}$, has uncountable tightness, has no nontrivial convergent sequence, is completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0000000000000000010010000000",
+      "axioms_or_forcing_note": "Under the joint hypotheses of Model 12 every completely normal compact Hausdorff space is sequentially compact.",
+      "status_notes": "Difficulty estimate: Very hard. Under the joint hypotheses of Model 12 every completely normal compact Hausdorff space is sequentially compact. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5750,
+      "id": "TBE-OP-5797"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0000000011111100010000000010",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 84,
+      "wave": "Core",
+      "title": "Disconnected non-ccc completely normal Corson compacta with weight > 𝔠 and a nonparacompact subspace",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has weight greater than $\\mathfrak{c}$, is not hereditarily paracompact, is completely normal, is not zero-dimensional, is not Eberlein compact, is Corson compact, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0000000011111100010000000010",
+      "axioms_or_forcing_note": "Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact.",
+      "status_notes": "Difficulty estimate: Very hard. Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5751,
+      "id": "TBE-OP-5798"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0000000011111100010000000011",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 102,
+      "wave": "Core",
+      "title": "Connected non-ccc completely normal Corson compacta with weight > 𝔠 and a nonparacompact subspace",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has weight greater than $\\mathfrak{c}$, is not hereditarily paracompact, is completely normal, is not Eberlein compact, is Corson compact, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0000000011111100010000000011",
+      "axioms_or_forcing_note": "Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact.",
+      "status_notes": "Difficulty estimate: Very hard. Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5752,
+      "id": "TBE-OP-5799"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0000000011111100010000000110",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 119,
+      "wave": "Core",
+      "title": "Disconnected non-ccc completely normal Eberlein compacta with weight > 𝔠 and a nonparacompact subspace",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has weight greater than $\\mathfrak{c}$, is not hereditarily paracompact, is completely normal, is not zero-dimensional, is Eberlein compact, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0000000011111100010000000110",
+      "axioms_or_forcing_note": "Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact.",
+      "status_notes": "Difficulty estimate: Very hard. Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5753,
+      "id": "TBE-OP-5800"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0000000011111100010000000111",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 135,
+      "wave": "Core",
+      "title": "Connected non-ccc completely normal Eberlein compacta with weight > 𝔠 and a nonparacompact subspace",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has weight greater than $\\mathfrak{c}$, is not hereditarily paracompact, is completely normal, is Eberlein compact, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0000000011111100010000000111",
+      "axioms_or_forcing_note": "Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact.",
+      "status_notes": "Difficulty estimate: Very hard. Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5754,
+      "id": "TBE-OP-5801"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0000000011111100010010000010",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 151,
+      "wave": "Core",
+      "title": "Zero-dimensional non-ccc completely normal Corson compacta with weight > 𝔠 and a nonparacompact subspace",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has weight greater than $\\mathfrak{c}$, is not hereditarily paracompact, is completely normal, is zero-dimensional, is not Eberlein compact, and is Corson compact?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0000000011111100010010000010",
+      "axioms_or_forcing_note": "Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact.",
+      "status_notes": "Difficulty estimate: Very hard. Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5755,
+      "id": "TBE-OP-5802"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0000000011111100010010000110",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 168,
+      "wave": "Core",
+      "title": "Zero-dimensional non-ccc completely normal Eberlein compacta with weight > 𝔠 and a nonparacompact subspace (not scattered)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has weight greater than $\\mathfrak{c}$, is not hereditarily paracompact, is completely normal, is not scattered, is zero-dimensional, and is Eberlein compact?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0000000011111100010010000110",
+      "axioms_or_forcing_note": "Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact.",
+      "status_notes": "Difficulty estimate: Very hard. Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5756,
+      "id": "TBE-OP-5803"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0000000011111100010110000110",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 185,
+      "wave": "Core",
+      "title": "Zero-dimensional non-ccc completely normal Eberlein compacta with weight > 𝔠 and a nonparacompact subspace (scattered)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has weight greater than $\\mathfrak{c}$, is not hereditarily paracompact, is completely normal, is scattered, and is Eberlein compact?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0000000011111100010110000110",
+      "axioms_or_forcing_note": "Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact.",
+      "status_notes": "Difficulty estimate: Very hard. Under Fleissner’s diamond for stationary systems every completely normal Corson compactum is hereditarily paracompact. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5757,
+      "id": "TBE-OP-5804"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001000000000000010000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 202,
+      "wave": "Core",
+      "title": "Disconnected non-ccc completely normal compacta with size > 𝔠 and no nontrivial convergent sequence (uncountable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, has weight at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has uncountable tightness, has no nontrivial convergent sequence, is completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001000000000000010000000000",
+      "axioms_or_forcing_note": "Under the joint hypotheses of Model 12 every completely normal compact Hausdorff space is sequentially compact.",
+      "status_notes": "Difficulty estimate: Very hard. Under the joint hypotheses of Model 12 every completely normal compact Hausdorff space is sequentially compact. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5758,
+      "id": "TBE-OP-5805"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001000000000000010000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 223,
+      "wave": "Core",
+      "title": "Connected non-ccc completely normal compacta with size > 𝔠 and no nontrivial convergent sequence (uncountable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, has weight at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has uncountable tightness, has no nontrivial convergent sequence, is completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001000000000000010000000001",
+      "axioms_or_forcing_note": "Under the joint hypotheses of Model 12 every completely normal compact Hausdorff space is sequentially compact.",
+      "status_notes": "Difficulty estimate: Very hard. Under the joint hypotheses of Model 12 every completely normal compact Hausdorff space is sequentially compact. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5759,
+      "id": "TBE-OP-5806"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001000000000000010010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 243,
+      "wave": "Core",
+      "title": "Zero-dimensional non-ccc completely normal compacta with size > 𝔠 and no nontrivial convergent sequence (uncountable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, has weight at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has uncountable tightness, has no nontrivial convergent sequence, is completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001000000000000010010000000",
+      "axioms_or_forcing_note": "Under the joint hypotheses of Model 12 every completely normal compact Hausdorff space is sequentially compact.",
+      "status_notes": "Difficulty estimate: Very hard. Under the joint hypotheses of Model 12 every completely normal compact Hausdorff space is sequentially compact. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5760,
+      "id": "TBE-OP-5807"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001000000101100000000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 263,
+      "wave": "Core",
+      "title": "Disconnected non-ccc compacta with size > 𝔠 and countable tightness (weight ≤ 𝔠, sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, has weight at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has countable tightness, is sequentially compact, is not completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001000000101100000000000000",
+      "axioms_or_forcing_note": "Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5761,
+      "id": "TBE-OP-5808"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001000000101100000000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 283,
+      "wave": "Core",
+      "title": "Connected non-ccc compacta with size > 𝔠 and countable tightness (weight ≤ 𝔠, sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, has weight at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has countable tightness, is sequentially compact, is not completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001000000101100000000000001",
+      "axioms_or_forcing_note": "Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5762,
+      "id": "TBE-OP-5809"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001000000101100000010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 303,
+      "wave": "Core",
+      "title": "Zero-dimensional non-ccc compacta with size > 𝔠 and countable tightness (weight ≤ 𝔠, sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, has weight at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has countable tightness, is sequentially compact, is not completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001000000101100000010000000",
+      "axioms_or_forcing_note": "Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5763,
+      "id": "TBE-OP-5810"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001000000101100010000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 323,
+      "wave": "Core",
+      "title": "Disconnected non-ccc completely normal compacta with size > 𝔠 and countable tightness (weight ≤ 𝔠, sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, has weight at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has countable tightness, is sequentially compact, is completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001000000101100010000000000",
+      "axioms_or_forcing_note": "Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5764,
+      "id": "TBE-OP-5811"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001000000101100010000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 343,
+      "wave": "Core",
+      "title": "Connected non-ccc completely normal compacta with size > 𝔠 and countable tightness (weight ≤ 𝔠, sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, has weight at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has countable tightness, is sequentially compact, is completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001000000101100010000000001",
+      "axioms_or_forcing_note": "Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5765,
+      "id": "TBE-OP-5812"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001000000101100010010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 363,
+      "wave": "Core",
+      "title": "Zero-dimensional non-ccc completely normal compacta with size > 𝔠 and countable tightness (weight ≤ 𝔠, sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, has weight at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has countable tightness, is sequentially compact, is completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001000000101100010010000000",
+      "axioms_or_forcing_note": "Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5766,
+      "id": "TBE-OP-5813"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000000000010000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 383,
+      "wave": "Core",
+      "title": "Disconnected nonseparable ccc completely normal compacta with size > 𝔠 and no nontrivial convergent sequence (uncountable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has uncountable tightness, has no nontrivial convergent sequence, is completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000000000010000000000",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Very hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5767,
+      "id": "TBE-OP-5814"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000000000010000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 404,
+      "wave": "Core",
+      "title": "Connected nonseparable ccc completely normal compacta with size > 𝔠 and no nontrivial convergent sequence (uncountable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has uncountable tightness, has no nontrivial convergent sequence, is completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000000000010000000001",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Very hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5768,
+      "id": "TBE-OP-5815"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000000000010010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 424,
+      "wave": "Core",
+      "title": "Zero-dimensional nonseparable ccc completely normal compacta with size > 𝔠 and no nontrivial convergent sequence (uncountable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has uncountable tightness, has no nontrivial convergent sequence, is completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000000000010010000000",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Very hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5769,
+      "id": "TBE-OP-5816"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000000100010000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 444,
+      "wave": "Core",
+      "title": "Disconnected nonseparable ccc completely normal compacta with size > 𝔠 and uncountable tightness (not sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has uncountable tightness, is not sequentially compact, has a nontrivial convergent sequence, is completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000000100010000000000",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5770,
+      "id": "TBE-OP-5817"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000000100010000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 466,
+      "wave": "Core",
+      "title": "Connected nonseparable ccc completely normal compacta with size > 𝔠 and uncountable tightness (not sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has uncountable tightness, is not sequentially compact, has a nontrivial convergent sequence, is completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000000100010000000001",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5771,
+      "id": "TBE-OP-5818"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000000100010010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 487,
+      "wave": "Core",
+      "title": "Zero-dimensional nonseparable ccc completely normal compacta with size > 𝔠 and uncountable tightness (not sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has uncountable tightness, is not sequentially compact, has a nontrivial convergent sequence, is completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000000100010010000000",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5772,
+      "id": "TBE-OP-5819"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000001100010000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 508,
+      "wave": "Core",
+      "title": "Disconnected nonseparable ccc completely normal compacta with size > 𝔠 and uncountable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has uncountable tightness, is sequentially compact, is completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000001100010000000000",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5773,
+      "id": "TBE-OP-5820"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000001100010000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 528,
+      "wave": "Core",
+      "title": "Connected nonseparable ccc completely normal compacta with size > 𝔠 and uncountable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has uncountable tightness, is sequentially compact, is completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000001100010000000001",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5774,
+      "id": "TBE-OP-5821"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000001100010010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 547,
+      "wave": "Core",
+      "title": "Zero-dimensional nonseparable ccc completely normal compacta with size > 𝔠 and uncountable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has uncountable tightness, is sequentially compact, is completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000001100010010000000",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5775,
+      "id": "TBE-OP-5822"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000100000010000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 567,
+      "wave": "Core",
+      "title": "Disconnected nonseparable ccc completely normal compacta with size > 𝔠 and no nontrivial convergent sequence (countable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has countable tightness, has no nontrivial convergent sequence, is completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000100000010000000000",
+      "axioms_or_forcing_note": "MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition.",
+      "status_notes": "Difficulty estimate: Very hard. MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5776,
+      "id": "TBE-OP-5823"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000100000010000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 588,
+      "wave": "Core",
+      "title": "Connected nonseparable ccc completely normal compacta with size > 𝔠 and no nontrivial convergent sequence (countable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has countable tightness, has no nontrivial convergent sequence, is completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000100000010000000001",
+      "axioms_or_forcing_note": "MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition.",
+      "status_notes": "Difficulty estimate: Very hard. MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5777,
+      "id": "TBE-OP-5824"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000100000010010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 608,
+      "wave": "Core",
+      "title": "Zero-dimensional nonseparable ccc completely normal compacta with size > 𝔠 and no nontrivial convergent sequence (countable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has countable tightness, has no nontrivial convergent sequence, is completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000100000010010000000",
+      "axioms_or_forcing_note": "MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition.",
+      "status_notes": "Difficulty estimate: Very hard. MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5778,
+      "id": "TBE-OP-5825"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000101100000000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 627,
+      "wave": "Core",
+      "title": "Disconnected nonseparable ccc compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has countable tightness, is sequentially compact, is not completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000101100000000000000",
+      "axioms_or_forcing_note": "MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition.",
+      "status_notes": "Difficulty estimate: Hard. MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5779,
+      "id": "TBE-OP-5826"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000101100000000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 647,
+      "wave": "Core",
+      "title": "Connected nonseparable ccc compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has countable tightness, is sequentially compact, is not completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000101100000000000001",
+      "axioms_or_forcing_note": "MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition.",
+      "status_notes": "Difficulty estimate: Hard. MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5780,
+      "id": "TBE-OP-5827"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000101100000010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 666,
+      "wave": "Core",
+      "title": "Zero-dimensional nonseparable ccc compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has countable tightness, is sequentially compact, is not completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000101100000010000000",
+      "axioms_or_forcing_note": "MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition.",
+      "status_notes": "Difficulty estimate: Hard. MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5781,
+      "id": "TBE-OP-5828"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000101100010000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 686,
+      "wave": "Core",
+      "title": "Disconnected nonseparable ccc completely normal compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has countable tightness, is sequentially compact, is completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000101100010000000000",
+      "axioms_or_forcing_note": "MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition.",
+      "status_notes": "Difficulty estimate: Hard. MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5782,
+      "id": "TBE-OP-5829"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000101100010000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 706,
+      "wave": "Core",
+      "title": "Connected nonseparable ccc completely normal compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has countable tightness, is sequentially compact, is completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000101100010000000001",
+      "axioms_or_forcing_note": "MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition.",
+      "status_notes": "Difficulty estimate: Hard. MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5783,
+      "id": "TBE-OP-5830"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001001000101100010010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 725,
+      "wave": "Core",
+      "title": "Zero-dimensional nonseparable ccc completely normal compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 82,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is not separable, satisfies the countable chain condition, has countable tightness, is sequentially compact, is completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001001000101100010010000000",
+      "axioms_or_forcing_note": "MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition.",
+      "status_notes": "Difficulty estimate: Hard. MA(ℵ₁) forces separability for countably tight compact Hausdorff spaces with the countable chain condition. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5784,
+      "id": "TBE-OP-5831"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000000000010000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 744,
+      "wave": "Core",
+      "title": "Disconnected separable completely normal compacta with size > 𝔠 and no nontrivial convergent sequence (uncountable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has uncountable tightness, has no nontrivial convergent sequence, is completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000000000010000000000",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Very hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5785,
+      "id": "TBE-OP-5832"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000000000010000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 762,
+      "wave": "Core",
+      "title": "Connected separable completely normal compacta with size > 𝔠 and no nontrivial convergent sequence (uncountable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has uncountable tightness, has no nontrivial convergent sequence, is completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000000000010000000001",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Very hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5786,
+      "id": "TBE-OP-5833"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000000000010010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 779,
+      "wave": "Core",
+      "title": "Zero-dimensional separable completely normal compacta with size > 𝔠 and no nontrivial convergent sequence (uncountable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has uncountable tightness, has no nontrivial convergent sequence, is completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000000000010010000000",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Very hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5787,
+      "id": "TBE-OP-5834"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000000100010000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 797,
+      "wave": "Core",
+      "title": "Disconnected separable completely normal compacta with size > 𝔠 and uncountable tightness (not sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has uncountable tightness, is not sequentially compact, has a nontrivial convergent sequence, is completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000000100010000000000",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5788,
+      "id": "TBE-OP-5835"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000000100010000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 816,
+      "wave": "Core",
+      "title": "Connected separable completely normal compacta with size > 𝔠 and uncountable tightness (not sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has uncountable tightness, is not sequentially compact, has a nontrivial convergent sequence, is completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000000100010000000001",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5789,
+      "id": "TBE-OP-5836"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000000100010010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 834,
+      "wave": "Core",
+      "title": "Zero-dimensional separable completely normal compacta with size > 𝔠 and uncountable tightness (not sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has uncountable tightness, is not sequentially compact, has a nontrivial convergent sequence, is completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000000100010010000000",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5790,
+      "id": "TBE-OP-5837"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000001100010000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 852,
+      "wave": "Core",
+      "title": "Disconnected separable completely normal compacta with size > 𝔠 and uncountable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has uncountable tightness, is sequentially compact, is completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000001100010000000000",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5791,
+      "id": "TBE-OP-5838"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000001100010000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 870,
+      "wave": "Core",
+      "title": "Connected separable completely normal compacta with size > 𝔠 and uncountable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has uncountable tightness, is sequentially compact, is completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000001100010000000001",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5792,
+      "id": "TBE-OP-5839"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000001100010010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 887,
+      "wave": "Core",
+      "title": "Zero-dimensional separable completely normal compacta with size > 𝔠 and uncountable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has uncountable tightness, is sequentially compact, is completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000001100010010000000",
+      "axioms_or_forcing_note": "Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness.",
+      "status_notes": "Difficulty estimate: Hard. Under CH every completely normal compact Hausdorff space satisfying the countable chain condition has countable tightness. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5793,
+      "id": "TBE-OP-5840"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000100000010000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 905,
+      "wave": "Core",
+      "title": "Disconnected separable completely normal compacta with size > 𝔠 and no nontrivial convergent sequence (countable tightness, not hereditarily separable)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has countable tightness, has no nontrivial convergent sequence, is completely normal, is not hereditarily separable, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000100000010000000000",
+      "axioms_or_forcing_note": "Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5794,
+      "id": "TBE-OP-5841"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000100000010000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 925,
+      "wave": "Core",
+      "title": "Connected separable completely normal compacta with size > 𝔠 and no nontrivial convergent sequence (countable tightness, not hereditarily separable)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has countable tightness, has no nontrivial convergent sequence, is completely normal, is not hereditarily separable, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000100000010000000001",
+      "axioms_or_forcing_note": "Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5795,
+      "id": "TBE-OP-5842"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000100000010010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 944,
+      "wave": "Core",
+      "title": "Zero-dimensional separable completely normal compacta with size > 𝔠 and no nontrivial convergent sequence (countable tightness, not hereditarily separable)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has countable tightness, has no nontrivial convergent sequence, is completely normal, is not hereditarily separable, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000100000010010000000",
+      "axioms_or_forcing_note": "Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5796,
+      "id": "TBE-OP-5843"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000101100000000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 962,
+      "wave": "Core",
+      "title": "Disconnected separable compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has countable tightness, is sequentially compact, is not completely normal, is not hereditarily separable, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000101100000000000000",
+      "axioms_or_forcing_note": "Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5797,
+      "id": "TBE-OP-5844"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000101100000000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 981,
+      "wave": "Core",
+      "title": "Connected separable compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has countable tightness, is sequentially compact, is not completely normal, is not hereditarily separable, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000101100000000000001",
+      "axioms_or_forcing_note": "Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5798,
+      "id": "TBE-OP-5845"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000101100000010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 999,
+      "wave": "Core",
+      "title": "Zero-dimensional separable compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has countable tightness, is sequentially compact, is not completely normal, is not hereditarily separable, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000101100000010000000",
+      "axioms_or_forcing_note": "Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5799,
+      "id": "TBE-OP-5846"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000101100001000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1017,
+      "wave": "Core",
+      "title": "Disconnected hereditarily separable compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 81,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is sequentially compact, is not completely normal, is hereditarily separable, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000101100001000000000",
+      "axioms_or_forcing_note": "Under MA(ℵ₁) every hereditarily separable compact Hausdorff space is perfectly normal.",
+      "status_notes": "Difficulty estimate: Hard. Under MA(ℵ₁) every hereditarily separable compact Hausdorff space is perfectly normal. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5800,
+      "id": "TBE-OP-5847"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000101100001000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1033,
+      "wave": "Core",
+      "title": "Connected hereditarily separable compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 81,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is sequentially compact, is not completely normal, is hereditarily separable, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000101100001000000001",
+      "axioms_or_forcing_note": "Under MA(ℵ₁) every hereditarily separable compact Hausdorff space is perfectly normal.",
+      "status_notes": "Difficulty estimate: Hard. Under MA(ℵ₁) every hereditarily separable compact Hausdorff space is perfectly normal. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5801,
+      "id": "TBE-OP-5848"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000101100001010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1049,
+      "wave": "Core",
+      "title": "Zero-dimensional hereditarily separable compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 81,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is sequentially compact, is not completely normal, is hereditarily separable, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000101100001010000000",
+      "axioms_or_forcing_note": "Under MA(ℵ₁) every hereditarily separable compact Hausdorff space is perfectly normal.",
+      "status_notes": "Difficulty estimate: Hard. Under MA(ℵ₁) every hereditarily separable compact Hausdorff space is perfectly normal. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5802,
+      "id": "TBE-OP-5849"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000101100010000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1065,
+      "wave": "Core",
+      "title": "Disconnected separable completely normal compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has countable tightness, is sequentially compact, is completely normal, is not hereditarily separable, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000101100010000000000",
+      "axioms_or_forcing_note": "Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5803,
+      "id": "TBE-OP-5850"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000101100010000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1084,
+      "wave": "Core",
+      "title": "Connected separable completely normal compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has countable tightness, is sequentially compact, is completely normal, is not hereditarily separable, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000101100010000000001",
+      "axioms_or_forcing_note": "Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5804,
+      "id": "TBE-OP-5851"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000101100010010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1102,
+      "wave": "Core",
+      "title": "Zero-dimensional separable completely normal compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is separable, has countable tightness, is sequentially compact, is completely normal, is not hereditarily separable, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000101100010010000000",
+      "axioms_or_forcing_note": "Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. Under PFA a countably tight compact Hausdorff space of weight at most the continuum has size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5805,
+      "id": "TBE-OP-5852"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000101100011000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1120,
+      "wave": "Core",
+      "title": "Disconnected hereditarily separable completely normal compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 81,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is sequentially compact, is completely normal, is hereditarily separable, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000101100011000000000",
+      "axioms_or_forcing_note": "Under MA(ℵ₁) every hereditarily separable compact Hausdorff space is perfectly normal.",
+      "status_notes": "Difficulty estimate: Hard. Under MA(ℵ₁) every hereditarily separable compact Hausdorff space is perfectly normal. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5806,
+      "id": "TBE-OP-5853"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000101100011000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1137,
+      "wave": "Core",
+      "title": "Connected hereditarily separable completely normal compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 81,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is sequentially compact, is completely normal, is hereditarily separable, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000101100011000000001",
+      "axioms_or_forcing_note": "Under MA(ℵ₁) every hereditarily separable compact Hausdorff space is perfectly normal.",
+      "status_notes": "Difficulty estimate: Hard. Under MA(ℵ₁) every hereditarily separable compact Hausdorff space is perfectly normal. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5807,
+      "id": "TBE-OP-5854"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0001011000101100011010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1153,
+      "wave": "Core",
+      "title": "Zero-dimensional hereditarily separable completely normal compacta with size > 𝔠 and countable tightness (sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 81,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality greater than $\\mathfrak{c}$, is sequentially compact, is completely normal, is hereditarily separable, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0001011000101100011010000000",
+      "axioms_or_forcing_note": "Under MA(ℵ₁) every hereditarily separable compact Hausdorff space is perfectly normal.",
+      "status_notes": "Difficulty estimate: Hard. Under MA(ℵ₁) every hereditarily separable compact Hausdorff space is perfectly normal. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5808,
+      "id": "TBE-OP-5855"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0011000000000000010000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1170,
+      "wave": "Core",
+      "title": "Disconnected non-ccc completely normal compacta with size ≤ 𝔠 and no nontrivial convergent sequence (uncountable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has uncountable tightness, has no nontrivial convergent sequence, is completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000000000000010000000000",
+      "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5809,
+      "id": "TBE-OP-5856"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0011000000000000010000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1189,
+      "wave": "Core",
+      "title": "Connected non-ccc completely normal compacta with size ≤ 𝔠 and no nontrivial convergent sequence (uncountable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has uncountable tightness, has no nontrivial convergent sequence, is completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000000000000010000000001",
+      "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5810,
+      "id": "TBE-OP-5857"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0011000000000000010010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1207,
+      "wave": "Core",
+      "title": "Zero-dimensional non-ccc completely normal compacta with size ≤ 𝔠 and no nontrivial convergent sequence (uncountable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has uncountable tightness, has no nontrivial convergent sequence, is completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000000000000010010000000",
+      "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5811,
+      "id": "TBE-OP-5858"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0011000000000100010000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1226,
+      "wave": "Core",
+      "title": "Disconnected non-ccc completely normal compacta with size ≤ 𝔠 and uncountable tightness (not sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has uncountable tightness, is not sequentially compact, has a nontrivial convergent sequence, is completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000000000100010000000000",
+      "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
+      "status_notes": "Difficulty estimate: Hard. CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5812,
+      "id": "TBE-OP-5859"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0011000000000100010000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1247,
+      "wave": "Core",
+      "title": "Connected non-ccc completely normal compacta with size ≤ 𝔠 and uncountable tightness (not sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has uncountable tightness, is not sequentially compact, has a nontrivial convergent sequence, is completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000000000100010000000001",
+      "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
+      "status_notes": "Difficulty estimate: Hard. CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5813,
+      "id": "TBE-OP-5860"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0011000000000100010010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1267,
+      "wave": "Core",
+      "title": "Zero-dimensional non-ccc completely normal compacta with size ≤ 𝔠 and uncountable tightness (not sequentially compact)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has uncountable tightness, is not sequentially compact, has a nontrivial convergent sequence, is completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000000000100010010000000",
+      "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
+      "status_notes": "Difficulty estimate: Hard. CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5814,
+      "id": "TBE-OP-5861"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0011000000100000000000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1286,
+      "wave": "Core",
+      "title": "Disconnected non-ccc compacta with size ≤ 𝔠 and no nontrivial convergent sequence (countable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has countable tightness, has no nontrivial convergent sequence, is not completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000000100000000000000000",
+      "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5815,
+      "id": "TBE-OP-5862"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0011000000100000000000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1305,
+      "wave": "Core",
+      "title": "Connected non-ccc compacta with size ≤ 𝔠 and no nontrivial convergent sequence (countable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has countable tightness, has no nontrivial convergent sequence, is not completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000000100000000000000001",
+      "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5816,
+      "id": "TBE-OP-5863"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0011000000100000000010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1323,
+      "wave": "Core",
+      "title": "Zero-dimensional non-ccc compacta with size ≤ 𝔠 and no nontrivial convergent sequence (countable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has countable tightness, has no nontrivial convergent sequence, is not completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000000100000000010000000",
+      "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5817,
+      "id": "TBE-OP-5864"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0011000000100000010000000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1342,
+      "wave": "Core",
+      "title": "Disconnected non-ccc completely normal compacta with size ≤ 𝔠 and no nontrivial convergent sequence (countable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has countable tightness, has no nontrivial convergent sequence, is completely normal, is not zero-dimensional, and is not connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000000100000010000000000",
+      "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5818,
+      "id": "TBE-OP-5865"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0011000000100000010000000001",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1361,
+      "wave": "Core",
+      "title": "Connected non-ccc completely normal compacta with size ≤ 𝔠 and no nontrivial convergent sequence (countable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has countable tightness, has no nontrivial convergent sequence, is completely normal, and is connected?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000000100000010000000001",
+      "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5819,
+      "id": "TBE-OP-5866"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.CompactProfiles.CompactProfile0011000000100000010010000000",
+      "lean_module": "TopologyByExample.OpenProblems.CompactProfiles",
+      "lean_file": "lean/TopologyByExample/OpenProblems/CompactProfiles.lean",
+      "lean_line": 1379,
+      "wave": "Core",
+      "title": "Zero-dimensional non-ccc completely normal compacta with size ≤ 𝔠 and no nontrivial convergent sequence (countable tightness)",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "frontier-mined",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Is it consistent with ZFC that there is a compact Hausdorff space that has cardinality at most $\\mathfrak{c}$, does not satisfy the countable chain condition, has countable tightness, has no nontrivial convergent sequence, is completely normal, and is zero-dimensional?",
+      "standing_assumptions": [
+        "Compact Hausdorff space"
+      ],
+      "origin_authors": [
+        "Topology by Example Frontier"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000000100000010010000000",
+      "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
+      "status_notes": "Difficulty estimate: Very hard. CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "rank": 5820,
+      "id": "TBE-OP-5867"
     }
   ]
 }
