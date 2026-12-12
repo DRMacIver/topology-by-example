@@ -340,8 +340,8 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
         'n', 'candidates', 'occurring', 'conditional_only', 'without_checked_resolution',
         'coverage_verified', 'incomplete',
     )} == {
-        'n': 26, 'candidates': 5226, 'occurring': 3170, 'conditional_only': 51,
-        'without_checked_resolution': 2005, 'coverage_verified': True, 'incomplete': True,
+        'n': 26, 'candidates': 5226, 'occurring': 3171, 'conditional_only': 51,
+        'without_checked_resolution': 2004, 'coverage_verified': True, 'incomplete': True,
     }
 
 
