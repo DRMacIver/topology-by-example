@@ -228,5 +228,62 @@ reproduced the link module byte for byte. The warning-free build completed
 29,990 jobs. Lint passed on the root and links module. The full suite passed
 1,634 tests with the optional π-Base clone check skipped.
 
+## How far partial understanding gets us
+
+At `3b59270d1` the default guide had [3,903 opaque IDs](theory-cohort.txt).
+Running `uv run tools/theory_pipeline.py update --audit --strict` at
+`875c52b25` reproduced the pilot's 316 signed profiles and all 1,106
+directed obligations (including reverse directions of equivalences).
+The comparison checked signs, endpoints, original declarations, file digests
+and axiom checks. Every one of the pilot's 384 IDs survived.
+
+| Evidence on that fixed population | Distinct IDs |
+| --- | ---: |
+| Exact existential descriptions of witnesses or counterexamples | 354 |
+| Endpoints of checked transfers | 192 |
+| Either of the above | 445 |
+| Necessary conditions, possibly overlapping those endpoints | 1,340 |
+| Any of the above | 1,704 |
+| Still outside | 2,199 |
+
+To repeat the count, read `cohort` in `transfers.json`. There are 3,141
+checked reductions including 1,209 profile transfers, 49 reductions of
+compound statements, 178 parameter transfers and 11 identities. Of the
+projections, 161 retain a compatible group structure and 11 require an
+extra assumption. The dictionary and construction rules have another
+20 and 27 certificates respectively.
+
+Intersect each list in `guidance.json` under `coverage` with the cohort for
+the default view. Among 3,380 Type A questions, 193 now have exact
+counterexample searches, 112 have exact positive searches, six have links
+alone and 1,168 have necessary conditions. This gives 1,479 distinct ZFC
+questions with some support. Of the 125 Type B questions, four have links
+between conditional statements. Of the 398 Type C questions, 166 have
+model-level support. The 2,254 opaque in this view include 55 with evidence
+outside the default scope. A witness satisfying a projected condition
+alone earns no answer.
+
+For example, disproving 1339 would also answer eight other classes.
+Proving 4532 would answer six. Run `uv run tools/theory_guide.py --problem
+TBE-OP-1339` to inspect the paths. The conjecture that every biconnected
+space has a countable dispersion set would answer 4853 and 4858. The run
+checked 18 direct applications of hypothetical lemmas. None of the 3,903
+questions acquired an unconditional solution. The wider study search
+retained 33 matching witnesses and 988 SAT exclusions across 11,816 active
+goals. These figures include existing results of the previous search.
+
+The remaining 2,199 split by syntactic shape into 658 without a leading
+type binder, 516 algebraic, 415 with several types, 289 with a complex
+single prefix, 173 with other types, 92 metric and 56 guarded. These are
+search hints. In particular a closed formula can still expose useful
+substatements. Further work could index maps by both endpoints and retain
+the chosen operations in comparisons between groups. Keep specialist
+combinatorics and forcing accessible by search and explicit links.
+
+Lean checked 3,910 declarations without rejection. The cold audit agreed
+on 1,920,758 queries. The Python suite passed 1,650 tests with the optional
+π-Base checkout test skipped (source tree `d9a6898d`). The Lean tree
+`bdd74e6d` is identical to the verified build above.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
