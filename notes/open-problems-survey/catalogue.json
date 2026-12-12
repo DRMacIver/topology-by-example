@@ -4519,8 +4519,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 35 (Martínez–Martínez), Problem 1, p. 319",
-      "axioms_or_forcing_note": "ZFC (the central open problem on dendroids; an affirmative answer implies FPP for C(X), 2^X, and F_n(X) of all dendroids)",
-      "status_notes": "Open in ZFC as of 2026. Posed by Knaster in the early 1960s and still the premier unsolved question in dendroid theory.",
+      "axioms_or_forcing_note": "ZFC. The bound on the diameter of every fibre is strict.",
+      "status_notes": "Knaster posed the problem in the early 1960s. In his 2007 preprint Sur l'approximation interne des dendroïdes par des arbres, Theorem 1, Cauty proposed a stronger version allowing the tree to contain a prescribed initial tree.",
       "rank": 58,
       "id": "TBE-OP-0058"
     },
