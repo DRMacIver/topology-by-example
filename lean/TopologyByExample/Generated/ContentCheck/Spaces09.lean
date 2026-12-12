@@ -25,6 +25,7 @@ public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
+public import TopologyByExample.Spaces.BranchingChains
 public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.ClosureComplementOriginal
@@ -1406,6 +1407,14 @@ example : Nonempty TopologyByExample.OmegaOneTailHalfDisc :=
 -- Condition nontrivial of omega-one-tail-half-disc
 example : Nontrivial TopologyByExample.OmegaOneTailHalfDisc :=
     TopologyByExample.OmegaOneTailHalfDisc.nontrivial
+-- open-extension-branching-chains-scott
+noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension TopologyByExample.BranchingChains.Point) := inferInstance
+-- Condition nonempty of open-extension-branching-chains-scott
+example : Nonempty (TopologyByExample.OpenExtension TopologyByExample.BranchingChains.Point) :=
+    inferInstance
+-- Condition nontrivial of open-extension-branching-chains-scott
+example : Nontrivial (TopologyByExample.OpenExtension TopologyByExample.BranchingChains.Point) :=
+    inferInstance
 -- open-rigid-dendrite
 noncomputable example : TopologicalSpace TopologyByExample.OpenRigidDendrite := inferInstance
 -- open-rigid-dendrite: compact = false

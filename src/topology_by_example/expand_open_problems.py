@@ -66,7 +66,7 @@ from .sharpness import _load_pibase_space_rows, analyze_sharpness
 DEFAULT_FRONTIER_LEAN = LEAN_DIR / "TopologyByExample" / "OpenProblems" / "FrontierMined.lean"
 DEFAULT_DEFINITIONS_LEAN = LEAN_DIR / "TopologyByExample" / "OpenProblems" / "Definitions.lean"
 FRONTIER_MODULE = "TopologyByExample.OpenProblems.FrontierMined"
-MINED_SUPPLEMENTS = ("CompactProfiles", "CompactOpenQuestions", "HomeomorphismProfiles")
+MINED_SUPPLEMENTS = ("CompactProfiles", "CompactOpenQuestions", "HomeomorphismProfiles", "DomainProfiles")
 FRONTIER_REL_PATH = "lean/TopologyByExample/OpenProblems/FrontierMined.lean"
 
 VALID_SOURCES = ("problems", "frontier", "sharpness", "implications", "transfers")
