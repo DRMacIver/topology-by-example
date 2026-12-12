@@ -77225,8 +77225,8 @@
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 1 (Arhangel'skii-van Mill), Problem 9.9, p. 39",
-      "axioms_or_forcing_note": "Proved under CH as Theorem 9.8; generalizes van Douwen's ZFC theorem that N* is not power-homogeneous.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No space containing an open copy of ℕ* is power homogeneous under the hypotheses of Problem 9.9 of Arhangel’skii and van Mill. The argument works for a T₁ ambient space.",
       "rank": 2653,
       "id": "TBE-OP-2653"
     },
