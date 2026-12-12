@@ -1,0 +1,21 @@
+---
+name: 'Strongly zero-dimensional'
+aliases: []
+role: secondary
+cross_ids:
+  pi-base: P000217
+lean: TopologyByExample.StronglyZeroDimensionalSpace X
+lean_invariant: TopologyByExample.Homeomorph.stronglyZeroDimensional_iff
+forms:
+  adjective: 'strongly zero-dimensional'
+  predicate: 'is strongly zero-dimensional'
+  negation: 'is not strongly zero-dimensional'
+  plural: 'are strongly zero-dimensional'
+  plural_negation: 'are not strongly zero-dimensional'
+---
+## Definition
+
+A space $X$ is **strongly zero-dimensional** if any two disjoint
+zero sets $A,B$ admit a clopen separator, a clopen set $U$ with
+$A \subseteq U$ and $B \subseteq X \setminus U$. A *zero set* is the
+inverse image of $\{0\}$ under a continuous real-valued function.
