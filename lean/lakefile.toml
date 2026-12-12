@@ -35,3 +35,17 @@ globs = ["TopologyByExample", "TopologyByExample.OpenProblems.Solutions.+"]
 # The imported fixed-point proof is built only as a dependency of TbeOp0074.
 [[lean_lib]]
 name = "OAI"
+
+# The infinitary Vaught counterexample uses the upstream elaboration settings
+# and Lean's default linters. Only its transitive dependencies are included.
+[[lean_lib]]
+name = "Palomar"
+srcDir = "Vaught"
+globs = ["Palomar.+", "PalomarProof.+", "VaughtConjecture.+"]
+leanOptions = { backward.privateInPublic = false, weak.linter.mathlibStandardSet = false }
+
+[[lean_lib]]
+name = "InfinitaryLogic"
+srcDir = "Vaught"
+globs = ["InfinitaryLogic.+"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, backward.privateInPublic = false, weak.linter.mathlibStandardSet = false }
