@@ -65,6 +65,8 @@ public import TopologyByExample.Spaces.ErdosDimension
 public import TopologyByExample.Spaces.ErdosNonSigmaCompact
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosSquare
+public import TopologyByExample.Spaces.FiniteRSW
+public import TopologyByExample.Spaces.FiniteRSWProfile
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.FiniteSupportSequences
 public import TopologyByExample.Spaces.FranklinRajagopalan
@@ -104,6 +106,8 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BouquetClassical
+public import TopologyByExample.Theorems.BouquetClassicalProfiles
 public import TopologyByExample.Theorems.BridgeClassical
 public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
@@ -1105,15 +1109,33 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivi
     TopologyByExample.S2MillerRefinements.KModifiedMiller.nontrivial required_pos_ch
 -- knaster-balogh-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.Balogh.Bouquet := inferInstance
+-- knaster-balogh-bouquet: baire = true
+example : BaireSpace TopologyByExample.Balogh.Bouquet :=
+    TopologyByExample.KnasterDowkerBouquet.baire
+-- knaster-balogh-bouquet: cardinality-c = true
+example : Cardinal.mk TopologyByExample.Balogh.Bouquet = Cardinal.continuum :=
+    TopologyByExample.BouquetClassical.balogh_card
+-- knaster-balogh-bouquet: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.Balogh.Bouquet, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.KnasterDowkerBouquet.closed_discrete TopologyByExample.BouquetClassical.balogh_large
 -- knaster-balogh-bouquet: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.Balogh.Bouquet :=
     inferInstance
+-- knaster-balogh-bouquet: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.Balogh.Bouquet), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    by have := TopologyByExample.BouquetClassical.balogh_un; exact TopologyByExample.KnasterDowkerBouquet.not_ccc
+-- knaster-balogh-bouquet: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.Balogh.Bouquet :=
+    TopologyByExample.KnasterDowkerBouquet.dim_zero
 -- knaster-balogh-bouquet: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Bouquet) :=
     TopologyByExample.Balogh.not_countablyMetacompactBouquet
 -- knaster-balogh-bouquet: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.Balogh.Bouquet :=
     inferInstance
+-- knaster-balogh-bouquet: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.Balogh.Bouquet :=
+    TopologyByExample.KnasterDowkerBouquet.sequence
 -- knaster-balogh-bouquet: t2 = true
 example : T2Space TopologyByExample.Balogh.Bouquet :=
     inferInstance
@@ -1125,21 +1147,45 @@ example : Nontrivial TopologyByExample.Balogh.Bouquet :=
     inferInstance
 -- knaster-tychonoff-plank-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.KnasterTychonoffPlankBouquet := inferInstance
+-- knaster-tychonoff-plank-bouquet: baire = true
+example : BaireSpace TopologyByExample.KnasterTychonoffPlankBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.baire
+-- knaster-tychonoff-plank-bouquet: cardinality-c = true
+example : Cardinal.mk TopologyByExample.KnasterTychonoffPlankBouquet = Cardinal.continuum :=
+    TopologyByExample.BouquetClassical.plank_card
 -- knaster-tychonoff-plank-bouquet: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.KnasterTychonoffPlankBouquet) :=
     TopologyByExample.KnasterTychonoffPlankBouquet.not_completelyNormalSpace
+-- knaster-tychonoff-plank-bouquet: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.KnasterTychonoffPlankBouquet), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    by have := TopologyByExample.BouquetClassical.plank_un; exact TopologyByExample.KnasterDowkerBouquet.not_ccc
+-- knaster-tychonoff-plank-bouquet: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.KnasterTychonoffPlankBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.dim_zero
+-- knaster-tychonoff-plank-bouquet: countable-extent = false
+example : ¬(∀ s : Set TopologyByExample.KnasterTychonoffPlankBouquet, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    by have := TopologyByExample.BouquetClassical.plank_un; exact TopologyByExample.KnasterDowkerBouquet.not_extent
+-- knaster-tychonoff-plank-bouquet: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.KnasterTychonoffPlankBouquet) :=
+    TopologyByExample.BouquetClassical.plank_not_tight
 -- knaster-tychonoff-plank-bouquet: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.KnasterTychonoffPlankBouquet :=
     TopologyByExample.KnasterTychonoffPlankBouquet.countablyMetacompactSpace
 -- knaster-tychonoff-plank-bouquet: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.KnasterTychonoffPlankBouquet :=
     TopologyByExample.KnasterTychonoffPlankBouquet.hasDispersionPoint
+-- knaster-tychonoff-plank-bouquet: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.KnasterTychonoffPlankBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.sequence
 -- knaster-tychonoff-plank-bouquet: normal = true
 example : NormalSpace TopologyByExample.KnasterTychonoffPlankBouquet :=
     TopologyByExample.KnasterTychonoffPlankBouquet.normalSpace
 -- knaster-tychonoff-plank-bouquet: paracompact = true
 example : ParacompactSpace TopologyByExample.KnasterTychonoffPlankBouquet :=
     TopologyByExample.CompactParacompactProfiles.knasterTychonoffPlankBouquet_paracompactSpace
+-- knaster-tychonoff-plank-bouquet: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.KnasterTychonoffPlankBouquet) :=
+    TopologyByExample.BouquetClassical.plank_not_radial
 -- knaster-tychonoff-plank-bouquet: t2 = true
 example : T2Space TopologyByExample.KnasterTychonoffPlankBouquet :=
     TopologyByExample.KnasterTychonoffPlankBouquet.t2Space
@@ -1661,6 +1707,29 @@ example : Nonempty TopologyByExample.RightOrderIntegers :=
 -- Condition nontrivial of right-order-integers
 example : Nontrivial TopologyByExample.RightOrderIntegers :=
     inferInstance
+-- rsw-two-coordinate-section
+noncomputable example : TopologicalSpace (TopologyByExample.FiniteRSW.Cut 2) := inferInstance
+-- rsw-two-coordinate-section: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.FiniteRSW.Cut 2) :=
+    inferInstance
+-- rsw-two-coordinate-section: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace (TopologyByExample.FiniteRSW.Cut 2)) :=
+    TopologyByExample.FiniteRSW.not_dimAtMostOne
+-- rsw-two-coordinate-section: finite-dimensional = true
+example : TopologyByExample.FiniteDimensionalSpace (TopologyByExample.FiniteRSW.Cut 2) :=
+    TopologyByExample.FiniteRSW.cut_two_finiteDimensional
+-- rsw-two-coordinate-section: separable = true
+example : TopologicalSpace.SeparableSpace (TopologyByExample.FiniteRSW.Cut 2) :=
+    inferInstance
+-- rsw-two-coordinate-section: totally-separated = true
+example : TotallySeparatedSpace (TopologyByExample.FiniteRSW.Cut 2) :=
+    TopologyByExample.FiniteRSW.cut_two_totallySeparated
+-- Condition nonempty of rsw-two-coordinate-section
+example : Nonempty (TopologyByExample.FiniteRSW.Cut 2) :=
+    inferInstance
+-- Condition nontrivial of rsw-two-coordinate-section
+example : Nontrivial (TopologyByExample.FiniteRSW.Cut 2) :=
+    TopologyByExample.FiniteRSW.cut_nontrivial
 -- smyth-powerdomain-rationals
 noncomputable example : TopologicalSpace (TopologyByExample.SmythPowerdomain ℚ) := inferInstance
 -- smyth-powerdomain-rationals: baire = false

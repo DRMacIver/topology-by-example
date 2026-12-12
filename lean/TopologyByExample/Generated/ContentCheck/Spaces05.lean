@@ -29,11 +29,13 @@ public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CollapsedBernstein
+public import TopologyByExample.Spaces.CollapsedSpine
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
+public import TopologyByExample.Spaces.CrossFan
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
@@ -84,6 +86,8 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BouquetClassical
+public import TopologyByExample.Theorems.BouquetClassicalProfiles
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -137,6 +141,7 @@ public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -205,6 +210,7 @@ public import TopologyByExample.Theorems.TriageBatch7Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WithTopology
@@ -470,6 +476,23 @@ example : ¬(TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.Coco
 -- cocountable-reals: weight-at-most-c = true
 example : TopologyByExample.WeightAtMostContinuum (TopologyByExample.CocountableTopology ℝ) :=
     TopologyByExample.cocountableReal_weightAtMostContinuum
+-- collapsed-spine
+noncomputable example : TopologicalSpace TopologyByExample.CollapsedSpine.Compactification := inferInstance
+-- collapsed-spine: compact = true
+example : CompactSpace TopologyByExample.CollapsedSpine.Compactification :=
+    TopologyByExample.CollapsedSpine.compactSpace
+-- collapsed-spine: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.CollapsedSpine.Compactification) :=
+    TopologyByExample.CollapsedSpine.not_countablyTightSpace
+-- collapsed-spine: kc-space = true
+example : TopologyByExample.KCSpace TopologyByExample.CollapsedSpine.Compactification :=
+    TopologyByExample.CollapsedSpine.kcSpace
+-- collapsed-spine: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CollapsedSpine.Compactification :=
+    TopologyByExample.CollapsedSpine.sequentiallyDiscreteSpace
+-- collapsed-spine: t2 = false
+example : ¬(T2Space TopologyByExample.CollapsedSpine.Compactification) :=
+    TopologyByExample.CollapsedSpine.not_t2Space
 -- comb-space
 noncomputable example : TopologicalSpace TopologyByExample.CombSpace := inferInstance
 -- comb-space: arc-connected = true
@@ -517,6 +540,20 @@ assert_standard_axioms TopologyByExample.DeletedCombSpace.not_joined_top_origin
 -- Condition nonempty of comb-space
 example : Nonempty TopologyByExample.CombSpace :=
     inferInstance
+-- cross-fan
+noncomputable example : TopologicalSpace TopologyByExample.CrossFan := inferInstance
+-- cross-fan: countably-compact = false
+example : ¬(CountablyCompactSpace TopologyByExample.CrossFan) :=
+    TopologyByExample.CrossFan.not_countablyCompactSpace
+-- cross-fan: frechet-urysohn = true
+example : FrechetUrysohnSpace TopologyByExample.CrossFan :=
+    TopologyByExample.CrossFan.instFrechetUrysohnSpace
+-- cross-fan: kc-square = true
+example : TopologyByExample.KCSquare TopologyByExample.CrossFan :=
+    TopologyByExample.CrossFan.instKCSquare
+-- cross-fan: t2 = false
+example : ¬(T2Space TopologyByExample.CrossFan) :=
+    TopologyByExample.CrossFan.not_t2Space
 -- deleted-sequence-of-intervals
 noncomputable example : TopologicalSpace TopologyByExample.DeletedSequenceOfIntervals := inferInstance
 -- deleted-sequence-of-intervals: baire = true
@@ -1008,15 +1045,36 @@ example : Nonempty TopologyByExample.IntegerBroom :=
     inferInstance
 -- knaster-omega-one-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.KnasterOmegaOneBouquet := inferInstance
+-- knaster-omega-one-bouquet: baire = true
+example : BaireSpace TopologyByExample.KnasterOmegaOneBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.baire
+-- knaster-omega-one-bouquet: cardinality-c = true
+example : Cardinal.mk TopologyByExample.KnasterOmegaOneBouquet = Cardinal.continuum :=
+    TopologyByExample.BouquetClassical.omega_card
 -- knaster-omega-one-bouquet: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.KnasterOmegaOneBouquet :=
     TopologyByExample.KnasterOmegaOneBouquet.completelyNormalSpace
+-- knaster-omega-one-bouquet: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.KnasterOmegaOneBouquet), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    by have := TopologyByExample.BouquetClassical.omega_un; exact TopologyByExample.KnasterDowkerBouquet.not_ccc
+-- knaster-omega-one-bouquet: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.KnasterOmegaOneBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.dim_zero
+-- knaster-omega-one-bouquet: countable-extent = false
+example : ¬(∀ s : Set TopologyByExample.KnasterOmegaOneBouquet, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    by have := TopologyByExample.BouquetClassical.omega_un; exact TopologyByExample.KnasterDowkerBouquet.not_extent
 -- knaster-omega-one-bouquet: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.KnasterOmegaOneBouquet :=
     TopologyByExample.KnasterOmegaOneBouquet.countablyMetacompactSpace
+-- knaster-omega-one-bouquet: first-countable = true
+example : FirstCountableTopology TopologyByExample.KnasterOmegaOneBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.first
 -- knaster-omega-one-bouquet: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.KnasterOmegaOneBouquet :=
     TopologyByExample.KnasterOmegaOneBouquet.hasDispersionPoint
+-- knaster-omega-one-bouquet: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.KnasterOmegaOneBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.sequence
 -- knaster-omega-one-bouquet: paracompact = false
 example : ¬(ParacompactSpace TopologyByExample.KnasterOmegaOneBouquet) :=
     TopologyByExample.CompactParacompactProfiles.knasterOmegaOneBouquet_not_paracompactSpace

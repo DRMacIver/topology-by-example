@@ -20,7 +20,7 @@ def fixture():
     return content
 
 
-@pytest.mark.parametrize("prefix", ["CompactProfile", "HomeomorphismProfile", "DomainProfile"])
+@pytest.mark.parametrize("prefix", ["CompactProfile", "HomeomorphismProfile", "DomainProfile", "PolishProfile"])
 def test_profile_index(tmp_path, prefix):
     from topology_by_example.expand_open_problems import ExistingOpenProblemsIndex
 

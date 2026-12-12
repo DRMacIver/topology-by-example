@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from study_certificate import render_shared_theory
 from study_certificate_bundle import generate, write_bundle, check_bundle
 from topology_by_example.content import load_content, space_requirements, space_row
-from topology_by_example.sparse_studies import selected_inventory
+from topology_by_example.sparse_studies import check_solution, selected_inventory, solution_id
 
 SHARED_THEORY = "TopologyByExample.Generated.StudyTheory"
 
@@ -45,6 +45,20 @@ def with_named_alternatives(content, inventory, ambient=()):
     return dict(inventory, rows=list(rows.values()))
 
 
+def add_solution(content, study, inventory, problem_id, pattern):
+    """Add a replayable existential source to the selected inventory."""
+    recipe = f"solution({problem_id.lower()})"
+    if solution_id(recipe) != problem_id:
+        raise ValueError(f"invalid problem ID: {problem_id}")
+    check_solution(content, problem_id, study.properties, pattern, study.ambient)
+    for row in inventory["rows"]:
+        if row["pattern"] == pattern:
+            if recipe in row["verified_witnesses"]:
+                return
+            raise ValueError(f"{study.id}/{pattern} already has a selected witness")
+    inventory["rows"].append({"pattern": pattern, "verified_witnesses": [recipe]})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
@@ -53,8 +67,18 @@ def main():
                         help="compare recipes with proved named spaces in the specified studies")
     parser.add_argument("--refresh-imports", action="store_true",
                         help="recompute import plans after changing import discovery")
+    parser.add_argument("--add-solution", action="append", metavar="STUDY:TBE-OP-NNNN:BITS", default=[],
+                        help="select an existing existential solution for an uncovered study pattern")
     args = parser.parse_args()
     content = load_content()
+    additions = {}
+    for item in args.add_solution:
+        if item.count(":") != 2:
+            parser.error("expected STUDY:TBE-OP-NNNN:BITS")
+        sid, problem_id, bits = item.split(":")
+        if sid not in content.slices or not content.slices[sid].sparse:
+            parser.error(f"unknown sparse study: {sid}")
+        additions.setdefault(sid, []).append((problem_id, bits))
     unknown = set(args.reselect_witnesses) - set(content.slices)
     if unknown:
         parser.error("unknown studies: " + ", ".join(sorted(unknown)))
@@ -63,7 +87,7 @@ def main():
     if args.check:
         if not shared_path.is_file() or shared_path.read_text() != shared:
             raise ValueError(f"stale shared theory: {shared_path}")
-    else:
+    elif not shared_path.is_file() or shared_path.read_bytes() != shared.encode("utf-8"):
         shared_path.parent.mkdir(parents=True, exist_ok=True)
         shared_path.write_text(shared)
     for study in content.slices.values():
@@ -73,6 +97,8 @@ def main():
         inventory = selected_inventory(old)
         if study.id in args.reselect_witnesses:
             inventory = with_named_alternatives(content, inventory, old.get("ambient", ()))
+        for problem_id, bits in additions.get(study.id, []):
+            add_solution(content, study, inventory, problem_id, bits)
         sources, manifest = generate(
             content, list(study.properties), inventory,
             module_prefix=old["module_prefix"],

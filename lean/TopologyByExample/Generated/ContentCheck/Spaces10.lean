@@ -58,6 +58,7 @@ public import TopologyByExample.Spaces.DispersionTailRudinDowker
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DuplicateBranchSpace
+public import TopologyByExample.Spaces.ErdosStars
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.GapGrid
 public import TopologyByExample.Spaces.Gustin
@@ -87,6 +88,7 @@ public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StrongUltrafilter
 public import TopologyByExample.Spaces.Telophase
+public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Spaces.TodorcevicStrongSResults
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
@@ -694,6 +696,32 @@ example : ZeroDimensionalSpace TopologyByExample.OpenProblemFrontierSpaces.Count
 -- Condition nonempty of countable-cofinality-ordinals-omega1-omega
 example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalityOrdinalsSpace :=
     inferInstance
+-- countable-dimensional-erdos-star
+noncomputable example : TopologicalSpace TopologyByExample.CountableErdosStar.Space := inferInstance
+-- countable-dimensional-erdos-star: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CountableErdosStar.Space :=
+    TopologyByExample.CountableErdosStar.isCompletelyMetrizableSpace
+-- countable-dimensional-erdos-star: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.CountableErdosStar.Space :=
+    TopologyByExample.CountableErdosStar.countableDimensional
+-- countable-dimensional-erdos-star: finite-dimensional = false
+example : ¬(TopologyByExample.FiniteDimensionalSpace TopologyByExample.CountableErdosStar.Space) :=
+    TopologyByExample.CountableErdosStar.not_finiteDimensional
+-- countable-dimensional-erdos-star: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.CountableErdosStar.Space :=
+    TopologyByExample.CountableErdosStar.fixedPointProperty
+-- countable-dimensional-erdos-star: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.CountableErdosStar.Space :=
+    TopologyByExample.CountableErdosStar.hasDispersionPoint
+-- countable-dimensional-erdos-star: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.CountableErdosStar.Space) :=
+    TopologyByExample.CountableErdosStar.not_rigid
+-- countable-dimensional-erdos-star: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.CountableErdosStar.Space :=
+    TopologyByExample.CountableErdosStar.separableSpace
+-- Condition nonempty of countable-dimensional-erdos-star
+example : Nonempty TopologyByExample.CountableErdosStar.Space :=
+    ⟨TopologyByExample.CountableErdosStar.tip⟩
 -- countable-limit-ordinal
 noncomputable example : TopologicalSpace (Set.Iio ((Ordinal.omega0 * 2 : Ordinal.{0}))) := inferInstance
 -- member countable-limit-ordinal of countable-ordinal-spaces: hypothesis countable, above-omega, limit; witness α := (Ordinal.omega0 * 2 : Ordinal.{0})
@@ -909,6 +937,26 @@ example : Nonempty TopologyByExample.DispersionTailRudinDowker :=
 -- Condition nontrivial of dispersion-tail-rudin-dowker
 example : Nontrivial TopologyByExample.DispersionTailRudinDowker :=
     inferInstance
+-- double-tight-novak
+noncomputable example : TopologicalSpace TopologyByExample.DoubleTightNovak.Space := inferInstance
+-- double-tight-novak: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.DoubleTightNovak.Space :=
+    TopologyByExample.DoubleTightNovak.anticompactSpace
+-- double-tight-novak: countable-tightness = true
+example : TopologyByExample.CountablyTightSpace TopologyByExample.DoubleTightNovak.Space :=
+    TopologyByExample.DoubleTightNovak.countablyTightSpace
+-- double-tight-novak: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.DoubleTightNovak.Space :=
+    TopologyByExample.DoubleTightNovak.countablyCompactSpace
+-- double-tight-novak: finite = false
+example : ¬(Finite TopologyByExample.DoubleTightNovak.Space) :=
+    TopologyByExample.DoubleTightNovak.not_finite
+-- double-tight-novak: t1 = true
+example : T1Space TopologyByExample.DoubleTightNovak.Space :=
+    TopologyByExample.DoubleTightNovak.t1Space
+-- double-tight-novak: t2 = false
+example : ¬(T2Space TopologyByExample.DoubleTightNovak.Space) :=
+    TopologyByExample.DoubleTightNovak.not_t2Space
 -- efimov-non-tight-ord-ad-prod-conn
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.EfimovNonTightOrdADProdConn.Space required_pos_diamond) := inferInstance
 -- efimov-non-tight-ord-ad-prod-conn: compact = true

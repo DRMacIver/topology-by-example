@@ -55,6 +55,7 @@ public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosProperties
 public import TopologyByExample.Spaces.ErdosSigmaCompact
 public import TopologyByExample.Spaces.ErdosSpace
+public import TopologyByExample.Spaces.ErdosStars
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
@@ -95,6 +96,7 @@ public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.TodorcevicStrongSResults
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Spaces.WheelAdditionalProperties
@@ -143,6 +145,7 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.ErdosInfinityFixed
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
@@ -716,6 +719,9 @@ example : Cardinal.mk TopologyByExample.CollapsedErdosInfinity = Cardinal.contin
 -- collapsed-erdos-dispersion-space: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.CollapsedErdosInfinity) :=
     TopologyByExample.CollapsedErdosInfinity.not_firstCountableTopology
+-- collapsed-erdos-dispersion-space: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.CollapsedErdosInfinity :=
+    TopologyByExample.CompleteErdosInfinity.collapsed_fixedPointProperty
 -- collapsed-erdos-dispersion-space: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.CollapsedErdosInfinity :=
     inferInstance
@@ -1232,6 +1238,32 @@ example : Nonempty TopologyByExample.ErdosSpace :=
 -- Condition nontrivial of erdos-space
 example : Nontrivial TopologyByExample.ErdosSpace :=
     inferInstance
+-- finite-erdos-star
+noncomputable example : TopologicalSpace TopologyByExample.FiniteErdosStar.Space := inferInstance
+-- finite-erdos-star: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.FiniteErdosStar.Space :=
+    TopologyByExample.FiniteErdosStar.isCompletelyMetrizableSpace
+-- finite-erdos-star: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.FiniteErdosStar.Space) :=
+    TopologyByExample.FiniteErdosStar.not_dimAtMostOne
+-- finite-erdos-star: finite-dimensional = true
+example : TopologyByExample.FiniteDimensionalSpace TopologyByExample.FiniteErdosStar.Space :=
+    TopologyByExample.FiniteErdosStar.finiteDimensional
+-- finite-erdos-star: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.FiniteErdosStar.Space :=
+    TopologyByExample.FiniteErdosStar.fixedPointProperty
+-- finite-erdos-star: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.FiniteErdosStar.Space :=
+    TopologyByExample.FiniteErdosStar.hasDispersionPoint
+-- finite-erdos-star: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.FiniteErdosStar.Space) :=
+    TopologyByExample.FiniteErdosStar.not_rigid
+-- finite-erdos-star: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.FiniteErdosStar.Space :=
+    TopologyByExample.FiniteErdosStar.separableSpace
+-- Condition nonempty of finite-erdos-star
+example : Nonempty TopologyByExample.FiniteErdosStar.Space :=
+    ⟨TopologyByExample.FiniteErdosStar.tip⟩
 -- franklin-rajagopalan-power
 noncomputable example : TopologicalSpace (ℕ → TopologyByExample.FranklinRajagopalan) := inferInstance
 -- franklin-rajagopalan-power: cardinality-c = true
@@ -1767,6 +1799,23 @@ example : Nonempty TopologyByExample.SwingleArensLocal :=
 -- Condition nontrivial of swingle-arens-local
 example : Nontrivial TopologyByExample.SwingleArensLocal :=
     TopologyByExample.SwingleArensLocal.nontrivial
+-- tight-novak
+noncomputable example : TopologicalSpace TopologyByExample.TightNovak.Space := inferInstance
+-- tight-novak: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.TightNovak.Space :=
+    TopologyByExample.TightNovak.anticompactSpace
+-- tight-novak: countable-tightness = true
+example : TopologyByExample.CountablyTightSpace TopologyByExample.TightNovak.Space :=
+    TopologyByExample.TightNovak.countablyTightSpace
+-- tight-novak: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.TightNovak.Space :=
+    TopologyByExample.TightNovak.countablyCompactSpace
+-- tight-novak: finite = false
+example : ¬(Finite TopologyByExample.TightNovak.Space) :=
+    TopologyByExample.TightNovak.not_finite
+-- tight-novak: t2 = true
+example : T2Space TopologyByExample.TightNovak.Space :=
+    TopologyByExample.TightNovak.t2Space
 -- ultrafilter-rudin-dowker
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterRudinDowker := inferInstance
 -- ultrafilter-rudin-dowker: biconnected = true

@@ -4,10 +4,10 @@ status: wip
 title: Other Properties
 subtitle: A Work-in-Progress Partial Classification of Twenty-Six Topological Properties
 version: "0.3.0"
-date: "2026-12-09"
+date: "2026-12-12"
 slice: other-properties
 summary: >-
   An unnumbered work-in-progress monograph merging the six earlier smaller
-  property collections into a single 26-property framework with 5,230
-  candidate profiles (3,073 realised in ZFC, 51 conditional under ST,
-  diamond, b = aleph_1, or t = aleph_1, and 2,106 unresolved).
+  property collections into a single 26-property framework with 5,226
+  candidate profiles (3,075 realised in ZFC, 51 conditional under ST,
+  diamond, b = aleph_1, or t = aleph_1, and 2,100 unresolved).

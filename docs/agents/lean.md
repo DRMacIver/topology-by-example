@@ -101,25 +101,29 @@ proofs synchronously. This reduces nested scheduling overhead. The editor's
 options remain asynchronous. The standalone study verifier uses the same build
 options, checked by `test_verifier_options_match_the_pinned_package_options`.
 
-On a large checkout, Batteries can exhaust memory when a single `lake lint`
-process loads the root and every solution module. The equivalent complete check
-used by clean CI runs the root and each solution in separate processes:
+After a complete build, reproduce the clean CI environment lint from the repository root.
 
 ```sh
 cd lean
 lake lint -- --no-build TopologyByExample || exit
-while IFS= read -r source; do
-  module=${source%.lean}
-  lake lint -- --no-build "${module//\//.}" || exit
-done < <(find TopologyByExample/OpenProblems/Solutions -name '*.lean' | sort)
+lake env python3 ../tools/lean_solution_lint.py
 ```
+
+The root runs alone. Each temporary import module collects up to 256 solution
+modules under the same `TopologyByExample` package root so Batteries checks their
+declarations and shared dependencies together. This bounds memory and avoids
+reloading the same dependencies thousands of times. Each group has a combined
+environment, so global linters such as `simpNF` can see declarations from other
+solutions. If a group fails to import, the script splits it recursively. A
+linter failure always fails the run. The script removes its temporary modules
+on exit and never modifies the library's import list.
 
 **Open-problem solutions.** `lean/lakefile.toml` configures
 `globs = ["TopologyByExample", "TopologyByExample.OpenProblems.Solutions.+"]`, so every module placed under
 `lean/TopologyByExample/OpenProblems/Solutions/` is built automatically by `lake build --wfail` without editing
 `TopologyByExample.lean` or `OpenProblems/Solutions.lean`. CI's `lake lint` step also lints every added or
 modified non-generated, non-`Wip` module on pull requests and pushes, and all solution modules
-on clean runs. For these additional modules CI runs the same Batteries driver under one
+on clean runs. On PRs and pushes each changed module keeps its own environment under one
 `lake env`, with two processes at a time and two Lean threads each. The root lint runs alone.
 
 **Slice algorithm in Lean.** `Slices/Basic.lean` and `Slices/Horn.lean` are the generic framework:

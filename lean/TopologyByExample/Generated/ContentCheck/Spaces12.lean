@@ -96,6 +96,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BouquetClassicalProfiles
 public import TopologyByExample.Theorems.BridgeClassical
 public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
@@ -729,6 +730,9 @@ example : ¬(CompletelyRegularSpace TopologyByExample.DeletedTychonoffCorkscrew.
 -- deleted-tychonoff-corkscrew: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.DeletedTychonoffCorkscrew.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.DeletedTychonoffCorkscrew.not_countableChainCondition
+-- deleted-tychonoff-corkscrew: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.DeletedTychonoffCorkscrew.Space :=
+    TopologyByExample.BouquetClassical.deleted_cork_dim
 -- deleted-tychonoff-corkscrew: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedTychonoffCorkscrew.Space :=
     TopologyByExample.DeletedTychonoffCorkscrew.countablyMetacompactSpace

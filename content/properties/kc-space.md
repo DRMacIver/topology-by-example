@@ -1,7 +1,6 @@
 ---
 name: KC
 aliases: [compact sets are closed]
-role: secondary
 cross_ids:
   pi-base: P000100
 lean: TopologyByExample.KCSpace X

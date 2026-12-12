@@ -81,6 +81,7 @@ public import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.ScottArensSquare
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SineCurves
+public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.SwingleProfiles
@@ -126,6 +127,7 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.ErdosInfinityFixed
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -443,6 +445,9 @@ example : TopologyByExample.DimAtMostOneSpace TopologyByExample.CompleteErdosInf
 -- complete-erdos-dispersion-space: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.CompleteErdosInfinity) :=
     TopologyByExample.PolishSpaces.completeErdosDispersion_not_embeddableInRealLine
+-- complete-erdos-dispersion-space: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.CompleteErdosInfinity :=
+    TopologyByExample.CompleteErdosInfinity.fixedPointProperty
 -- complete-erdos-dispersion-space: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.CompleteErdosInfinity :=
     inferInstance
@@ -515,6 +520,26 @@ noncomputable example : TopologicalSpace (ℕ → TopologyByExample.OpenProblemF
 -- countable-power-van-mill-pol-baire-space: baire = false
 example : ¬(BaireSpace (ℕ → TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace)) :=
     TopologyByExample.OpenProblemFrontierSpaces.vanMillPolBaireSpace_countablePower_not_baire
+-- double-fedorchuk-compactum
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.DoubleFedorchuk.Space required_pos_diamond) := inferInstance
+-- double-fedorchuk-compactum: coherent = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CoherentSpace (TopologyByExample.DoubleFedorchuk.Space required_pos_diamond)) :=
+    TopologyByExample.DoubleFedorchuk.not_coherentSpace required_pos_diamond
+-- double-fedorchuk-compactum: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.DoubleFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleFedorchuk.compactSpace required_pos_diamond
+-- double-fedorchuk-compactum: countable-tightness = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.DoubleFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleFedorchuk.countablyTightSpace required_pos_diamond
+-- double-fedorchuk-compactum: locally-compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyCompactSpace (TopologyByExample.DoubleFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleFedorchuk.locallyCompactSpace required_pos_diamond
+-- double-fedorchuk-compactum: sequentially-discrete = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.SequentiallyDiscreteSpace (TopologyByExample.DoubleFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleFedorchuk.sequentiallyDiscreteSpace required_pos_diamond
+-- double-fedorchuk-compactum: t1 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T1Space (TopologyByExample.DoubleFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleFedorchuk.t1Space required_pos_diamond
 -- doubled-discrete-reals
 noncomputable example : TopologicalSpace TopologyByExample.DoubledDiscreteReals.Space := inferInstance
 -- doubled-discrete-reals: locally-arc-connected = false

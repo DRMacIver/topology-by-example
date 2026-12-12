@@ -99,6 +99,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
@@ -640,6 +641,9 @@ example : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Knas
 -- knaster-kuratowski-fan: connected = true
 example : PreconnectedSpace TopologyByExample.KnasterKuratowskiFan :=
     TopologyByExample.KnasterKuratowskiFan.preconnectedSpace
+-- knaster-kuratowski-fan: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.KnasterKuratowskiFan :=
+    TopologyByExample.KnasterDowkerBouquet.fan_dimension
 -- knaster-kuratowski-fan: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.KnasterKuratowskiFan :=
     TopologyByExample.DispersionExamples.knasterKuratowski_hasDispersionPoint

@@ -8,6 +8,10 @@ library in context.
 All commands are read-only with respect to `content/` and `lean/` (except explicit
 `textbook_import.py scaffold`), never compile Mathlib, and support `--format json`.
 
+For automatic rechecking, search and proof generation use the
+[theorem pipeline](theory-pipeline.md) after building Lean. It writes JSON,
+a SQLite snapshot and replayable Lean files under `work/theory/`.
+
 ## 1. Lean signature & concept-dialect index (`tools/lean_index.py`)
 
 Indexes declarations across `canonical`, `wip`, and `textbook` tiers without requiring a

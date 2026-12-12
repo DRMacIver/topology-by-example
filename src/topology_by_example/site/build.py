@@ -52,7 +52,7 @@ from ..content import (
     space_row,
     validate_content,
 )
-from ..slices import (ImpossibleCombination, Independent, Open, Refuted, Unresolved, Witness, check_slice,
+from ..slices import (ImpossibleCombination, Independent, Open, Refuted, SolutionExpression, Unresolved, Witness, check_slice,
                       clause_theorems, conditional_results, except_rows, impossible_combinations, row_str,
                       study_clause)
 from ..content_references import ReferenceContext, RenderedReference, record_references
@@ -72,6 +72,7 @@ from ..open_problems import (
     format_agent_prompt,
     load_open_problems_catalogue,
 )
+from ..problem_links import consequences, link_proofs, negate, read_links
 from .check import check_output
 from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
@@ -648,6 +649,16 @@ class Site:
         self.pages: dict[str, str] = {}
         self.exclusions = Exclusions()
         self._load_lean()
+        self.answer_paths = {}
+        self.answer_proofs = {}
+        if self.catalogue and cat_cfg == 'auto' and self.lean_dir:
+            names = {p.id: p.lean_name for p in self.catalogue.problems}
+            report = read_links(names, (d for _, d in self.lean_decl.values()))
+            records = {s.problem_id: s.resolution for s in self.catalogue.solutions}
+            self.answer_proofs = link_proofs(report)
+            for hub in consequences(report, records)['hubs']:
+                self.answer_paths[hub['id']] = hub['if_proved']
+                self.answer_paths[negate(hub['id'])] = hub['if_disproved']
         self._compute()
         self._compute_citations()
         self._resolve_lean_links()
@@ -1558,6 +1569,8 @@ class Site:
 
     def _used_theorems(self, e: Expr) -> set[str]:
         """The theorems used at a witness's operator nodes."""
+        if isinstance(e, SolutionExpression):
+            return set()
         c = self.c
         axioms = sorted({a for x in expr_leaves(e) for a in space_requirements(self.full, x)})
         used: set[str] = set()
@@ -2426,6 +2439,10 @@ class Site:
         """A witness expression: a space by its name, linked; an argument of a construction (``arg``)
         by :meth:`arg_name` (a member by its example); sums and products infix ("A ⊔ B"), other
         constructions in words (:meth:`construction_html`), bracketed when not ``top``."""
+        if isinstance(e, SolutionExpression):
+            entry = self.catalogue.by_id.get(e.problem_id) if self.catalogue else None
+            label = Markup("the witness for {}").format(e.problem_id)
+            return Markup('<a href="{}">{}</a>').format(root + entry.page_path, label) if entry else label
         if isinstance(e, str):
             label = self.arg_name(e) if arg else None
             # a space this build does not list (an expected example) is named, not linked
@@ -3832,6 +3849,22 @@ class Site:
         assert self.catalogue is not None
         return self.catalogue.source_citation(entry.source_id).formatted(entry.locator)
 
+    def catalogue_consequences(self, pid, root):
+        """Group by the assumed answer. Each step links to the exact theorem used."""
+        groups = []
+        for seed in (pid, negate(pid)):
+            targets = []
+            for end, path in self.answer_paths.get(seed, {}).items():
+                steps = []
+                for a, b in zip(path, path[1:]):
+                    module, decl = self.lean_decl[self.answer_proofs[a, b]]
+                    steps.append((a, b, root + module.page + '#' + fragment(decl.anchor)))
+                targets.append((self.catalogue.by_id[end.lstrip('~')], end.startswith('~'),
+                                seed in self.answer_paths.get(end, {}), steps))
+            if targets:
+                groups.append((seed == pid, targets))
+        return groups
+
     def catalogue_lean_href(self, entry: OpenProblemEntry, root: str) -> str | None:
         target = self.lean_decl.get(entry.lean_name)
         if target is None:
@@ -4917,6 +4950,8 @@ def _expr_leaves_list(e: Expr) -> list[str]:
 
 
 def _expr_leaves(e: Expr) -> Iterable[str]:
+    if isinstance(e, SolutionExpression):
+        return
     if isinstance(e, str):
         yield e
     else:

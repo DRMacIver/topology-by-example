@@ -1308,3 +1308,19 @@
   year: 2013
   url: https://www.winterschool.eu/files/321-van_Mill_Uniquely_homogeneous_spaces_I.pdf
   notes: Lecture slides, Hejnice.
+
+- id: abry-dijkstra-van-mill-2007
+  kind: reference
+  authors: [M. Abry, Jan J. Dijkstra, Jan van Mill]
+  title: On one-point connectifications
+  year: 2007
+  journal: Topology and its Applications
+  volume: 154
+  number: 3
+  pages: 725–733
+  doi: 10.1016/j.topol.2006.09.004
+  url: https://doi.org/10.1016/j.topol.2006.09.004
+  notes: >-
+    The fixed-point argument was consulted in the dissertation account,
+    Chapter 3, section 3.5, Theorem 3.5.3, at
+    https://research.vu.nl/files/42181274/complete%20dissertation.pdf#page=68.
