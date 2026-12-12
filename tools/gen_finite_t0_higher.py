@@ -467,7 +467,8 @@ For a free group the obstruction is nonzero homology above degree one."""))
     return em.render()
 
 
-def emit_core_body(em: pi.gc.Emitter, cores: list[tuple[int, Order]], prefix: str) -> None:
+def emit_core_body(em: pi.gc.Emitter, cores: list[tuple[int, Order]], prefix: str,
+                   *, direct_trivial: bool = False) -> None:
     """Emit homology, group and non-asphericity certificates for indexed cores."""
     em.add("""namespace TopologyByExample.FinitePoset.HomologyCert
 
@@ -495,7 +496,15 @@ open TopologyByExample.GroupCert TopologyByExample.GroupCert.Examples
         pi.emit_body(em, cert)
         values = ", ".join(map(pi.lean_bool, tg.values))
         chain = certificates[i]
-        if target in ("trivialPres", "cyclic2"):
+        if direct_trivial and target == "trivialPres":
+            # Avoid importing the earlier table for its finite-group obstruction.
+            assert not chain.acyclic()
+            obstruction = f"""by
+      have := {name}_pi1Values.simplyConnected.mpr rfl
+      refine iff_of_false (fun ha ↦ ?_) Bool.false_ne_true
+      exact Bool.false_ne_true (HomologyCert.{prefix}{i}.agrees.acyclic.mp
+        (TopologyByExample.acyclic_of_simplyConnected_aspherical (X := {name}Code.Space) ha))"""
+        elif target in ("trivialPres", "cyclic2"):
             assert not chain.acyclic()
             obstruction = f"""aspherical_iff_false_of_finite_pi_nonacyclic {name}_pathConnectedSpace
       ({name}_pi1Values.finiteFundamentalGroup.mpr rfl)

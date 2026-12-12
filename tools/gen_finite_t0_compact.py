@@ -5,14 +5,15 @@ With --seeds, also extract the transitive dependencies of the selected declarati
 from the old build's Lean reference index. Build the old certificates once before
 extraction. The index only selects source lines. Lean checks every retained proof.
 
-From lean/ after building the original certificates and the Fast modules:
+Build the checked-in table from lean/ with
 
-    python ../tools/gen_finite_t0_compact.py ../work/Compact.lean --seeds
-    lake env lean -R ../work ../work/Compact.lean
+    lake build --wfail TopologyByExample.Wip.FiniteT0Compact
 
-For independent compilation units use --parts 8 instead of --seeds. For example,
-with output TopologyByExample/Wip/Compact.lean and --prefix TopologyByExample.Wip,
-Lake can build TopologyByExample.Wip.Compact and schedule its parts in parallel.
+To regenerate from the project root after building the original certificates, run
+the following with the project Python interpreter (append --check for comparison):
+
+    python tools/gen_finite_t0_compact.py lean/TopologyByExample/Wip/FiniteT0Compact.lean \
+        --parts 12 --prefix TopologyByExample.Wip
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ import re
 
 import gen_finite_t0_doubles as doubles
 import gen_finite_t0_extensions as extensions
+import gen_finite_t0_low_dim as low_dim
 import gen_finite_t0_torsion_wedges as torsion
 import gen_finite_t0_unions as unions
 import gen_finite_t0_wedges as wedges
@@ -64,6 +66,8 @@ TORUS_SIZE = 2 * 161 * 4 + 16
 FIXED_TORUS = TORUS_SIZE + 4 * (TORUS_SIZE + 3)
 DEGREE_SIZE = 8 * 161 + 16 + 32 + 161 + 4
 STRUCTURAL = {
+    18359488: ("FastFixedAbelian", "FixedAbelian.nonzero", symmetry_cost(28, True)),
+    2165843136: ("FastFixedAbelian", "FixedAbelian.zero", symmetry_cost(39, True)),
     2778211520: ("FastFixedCircle", "FixedCircle.witness", symmetry_cost(11, True)),
     **{word: ("FastJoinRows", f"DoubleCylinder.JoinRows.{name}", symmetry_cost(size, True))
        for word, name, size in [
@@ -222,6 +226,9 @@ def compose(direct: dict[int, doubles.Source], data: dict[int, tuple[int, int]])
 
 def sources() -> dict[int, doubles.Source]:
     base = torsion.previous_sources()
+    for i, (w, down) in enumerate(low_dim.ROWS.items()):
+        assert w not in base
+        base[w] = doubles.Source(len(down), w, f"FastLowDim{i}")
     for w, (x, y) in FIXED_WEDGES.items():
         assert w not in base
         size = base[x].points + base[y].points - 1
@@ -346,6 +353,43 @@ def proof(p: Plan, w: int) -> str:
             f"      {CHECK})")
 
 
+CLASSIFICATION = """
+open FullUpperBound
+
+/-- Exactly 2260 rows occur among finite T₀ spaces. -/
+theorem ncard_realisedRows : realisedRows.ncard = 2260 :=
+  le_antisymm ncard_realisedRows_le lowerBound
+
+/-- The rows in the upper-bound enumeration are precisely the realised rows. -/
+theorem realisedRows_eq : realisedRows = Set.range allowedRows := by
+  refine Set.eq_of_subset_of_ncard_le ?_ ?_ (Set.finite_range _)
+  · intro r hr
+    obtain ⟨j, hj⟩ := exists_eq_allowedRows r (satisfies_fullClauses hr)
+    exact ⟨j, hj.symm⟩
+  · rw [ncard_realisedRows, ← Set.image_univ]
+    exact le_trans Set.ncard_image_le (by simp)
+
+/-- Every entry has a finite T₀ witness with all 32 coordinates verified. -/
+theorem witness (j : Fin 2260) :
+    ∃ (X : Type) (_ : TopologicalSpace X), Finite X ∧ T0Space X ∧
+      ∀ i, (coordinate i).holds X ↔ allowedRows j i = true := by
+  change allowedRows j ∈ realisedRows
+  rw [realisedRows_eq]
+  exact Set.mem_range_self j
+
+/-- The clauses give a necessary and sufficient condition on a full row. -/
+theorem realised_iff (r : Slices.Row 32) :
+    r ∈ realisedRows ↔ ∀ cl ∈ fullClauses, Slices.Sparse.Satisfies cl r := by
+  refine ⟨satisfies_fullClauses, fun hr ↦ ?_⟩
+  obtain ⟨j, rfl⟩ := exists_eq_allowedRows r hr
+  exact witness j
+
+assert_standard_axioms ncard_realisedRows
+assert_standard_axioms witness
+assert_standard_axioms realised_iff
+"""
+
+
 def aggregate(p: Plan) -> str:
     """Emit adjacent source/cap pairs to avoid repeating the source proof."""
     targets = {source: target for target, source in p.caps.items()}
@@ -406,7 +450,7 @@ def aggregate(p: Plan) -> str:
             f"theorem lowerBound : {len(p.words())} ≤ realisedRows.ncard :=",
             f"  ReducedBuckets.lowerBound_of_checks allRealised {CHECK} {CHECK}",
             f"    {CHECK}", "", "assert_standard_axioms lowerBound", "",
-            f"end {PREFIX}Compact", ""]
+            CLASSIFICATION.strip(), "", f"end {PREFIX}Compact", ""]
     return "\n".join(out)
 
 
@@ -537,6 +581,11 @@ def extract(p: Plan, count: int = 0) -> tuple[list[str], list[str]]:
     order: list[str] = []
     imports: set[str] = set()
 
+    def extract_module(name: str) -> bool:
+        # The low-dimensional witnesses already import this obstruction.
+        # Keep its declarations in a single module in the combined table.
+        return name.startswith(MODULE) and name != MODULE + "FreeObstruction"
+
     def visit(module: str) -> None:
         if module in files:
             return
@@ -546,7 +595,7 @@ def extract(p: Plan, count: int = 0) -> tuple[list[str], list[str]]:
         for line in lines:
             if line.startswith(("public import ", "import ")):
                 child = line.split()[-1]
-                if child.startswith(MODULE):
+                if extract_module(child):
                     visit(child)
                 else:
                     imports.add(line)
@@ -556,7 +605,7 @@ def extract(p: Plan, count: int = 0) -> tuple[list[str], list[str]]:
             deps[decl] = set()
         refs = iter(info["references"])
         for key, ref in zip(refs, refs, strict=True):
-            if key[0] == 0 and key[1].startswith(MODULE):
+            if key[0] == 0 and extract_module(key[1]):
                 for use in ref["usages"]:
                     if len(use) > 4 and use[4] in deps:
                         deps[use[4]].add(key[2])
@@ -637,6 +686,9 @@ def table(p: Plan, imports: list[str], body: str = "") -> str:
     return module_text(p, imports + [
         *(f"public import TopologyByExample.Wip.FiniteT0{ns}"
           for ns in sorted({ns for ns, _, _ in STRUCTURAL.values()})),
+        *(f"public import TopologyByExample.Wip.FiniteT0FastLowDim{i}"
+          for i in range(len(low_dim.ROWS))),
+        "public import TopologyByExample.Wip.FiniteT0FullUpperBoundFinal",
         "public import TopologyByExample.Wip.FiniteT0FastFixedRows",
         "public import TopologyByExample.Wip.FiniteT0FastTwins",
         "public import TopologyByExample.Wip.FiniteT0FastSphereRows",
@@ -685,15 +737,24 @@ def main() -> None:
                       help="include selected seed proofs instead of importing the old build")
     mode.add_argument("--parts", type=int, help="split the selected proofs across N modules")
     parser.add_argument("--prefix", default="", help="module prefix for sibling imports")
+    parser.add_argument("--check", action="store_true", help="compare without writing")
     args = parser.parse_args()
     p = plan()
     if args.parts is not None:
         if args.parts < 1 or args.output.suffix != ".lean":
             parser.error("--parts needs a positive count and a .lean output")
-        for name, text in modules(p, args.output.stem, args.parts, args.prefix).items():
-            args.output.with_name(name + ".lean").write_text(text)
+        files = {args.output.with_name(name + ".lean"): text for name, text in
+                 modules(p, args.output.stem, args.parts, args.prefix).items()}
     else:
-        args.output.write_text(generate(p, args.seeds))
+        files = {args.output: generate(p, args.seeds)}
+    if args.check:
+        stale = [str(path) for path, text in files.items()
+                 if not path.exists() or path.read_text() != text]
+        if stale:
+            parser.error("missing or stale files: " + ", ".join(stale))
+    else:
+        for path, text in files.items():
+            path.write_text(text)
     print(f"{len(p.direct)} seeds, {len(p.copies)} doubles, {len(p.pairs)} sums, "
           f"{len(p.twins)} twins, {len(p.rigid)} rigidifications, "
           f"{len(p.spheres)} sphere products, {len(p.circles)} circle products, "

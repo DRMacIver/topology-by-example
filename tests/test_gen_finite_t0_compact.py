@@ -41,10 +41,11 @@ def test_compact_plan():
     assert spheres <= p.words() - extended
     base = gen.sources()
     old = {w: s for w, s in base.items()
-           if s.namespace not in {"FastFreeCross", "FastPerfectRows", "FastKleinRows",
+           if w not in gen.low_dim.ROWS and s.namespace not in {
+                               "FastFreeCross", "FastPerfectRows", "FastKleinRows",
                                "FastTorsionRows", "FastFixedRows", "FastAttachmentRows",
                                "FastPuncturedRows", "FastDegreeRows", "FastJoinRows",
-                               "FastFixedCircle"}}
+                               "FastFixedCircle", "FastFixedAbelian"}}
     prior = legacy(old.keys() | gen.unions.candidates(gen.unions.metrics(old)).keys())
     assert len(prior - extended - spheres) == 72
     assert prior <= p.words()
@@ -91,7 +92,13 @@ def test_compact_plan():
                    if (w >> 22 & 511) in {146, 150} and w & (1 << 19)}
     assert circle_rows <= remaining
     assert len(circle_rows) == 18
-    joins = remaining - circle_rows
+    abelian = {w for w in gen.doubles.allowed() if (w >> 22 & 511) == 4 and w & (1 << 19)}
+    assert len(abelian) == 12
+    assert abelian <= remaining
+    low = gen.closure(set(gen.low_dim.ROWS)) - prior - degree
+    assert len(low) == 11
+    assert all(w & (1 << 12) and not w & (3 << 19) for w in low)
+    joins = remaining - circle_rows - abelian - low
     assert joins == {w for w in gen.doubles.allowed()
                      if (w >> 22 & 511) in {18, 274, 402} and w & (1 << 19)}
     assert len(joins) == 36
@@ -117,12 +124,15 @@ def test_compact_plan():
     assert sum((w >> 22) & 511 == 18 for w in new) == 50
     assert sum((w >> 22) & 511 == 498 for w in new) == 6
     assert sum((w >> 22) & 511 in (272, 400, 402) for w in new) == 40
-    assert p.words() <= gen.doubles.allowed()
+    assert p.words() == gen.doubles.allowed()
     join_seeds = {2224563392, 77079744, 3835176128, 1687692480, 3298305216, 1150821568}
     assert p.direct.keys() & joins == join_seeds
     circle_seeds = {2778211520, 2761434304, 613950656}
     assert p.direct.keys() & circle_rows == circle_seeds
-    assert len(p.direct.keys() - join_seeds - circle_seeds) <= 198
+    abelian_seeds = {18359488, 2165843136}
+    assert p.direct.keys() & abelian == abelian_seeds
+    assert p.direct.keys() & low == gen.low_dim.ROWS.keys()
+    assert len(p.direct.keys() - join_seeds - circle_seeds - abelian_seeds - low) <= 198
     assert {2181047424, 33563776} <= p.spheres.keys()
     assert all(base[w] == s for w, s in p.direct.items())
     assert all(gen.doubles.double(x, connected_only=False) == w for w, x in p.copies.items())
@@ -146,6 +156,9 @@ def test_compact_plan():
         assert v in p.words() and v not in p.caps
         assert gen.unions.caps({v}) == {w: v}
     text = gen.generate(p, seeds=False)
+    assert "theorem lowerBound : 2260 ≤ realisedRows.ncard" in text
+    assert "assert_standard_axioms witness" in text
+    assert "assert_standard_axioms realised_iff" in text
     parts = re.findall(r"def part\d+ : List ℕ :=\s*\[([\d\s,]+)\]", text)
     assert sorted(int(w) for part in parts for w in part.split(",")) == sorted(p.words())
     coded = p.direct.keys() - gen.STRUCTURAL.keys() - gen.FIXED_WEDGES.keys()
