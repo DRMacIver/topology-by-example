@@ -21,6 +21,24 @@ def test_share_homology():
         a + c + "HomologyCert.A.code HomologyCert.A.agrees HomologyCert.BB.code")
 
 
+def test_compact_imports_only_used_projected_batches():
+    # Check the committed sources even on runners without the old Lean index.
+    root = gen.doubles.DIRECTORY
+    common = (root / "FiniteT0CompactCommon.lean").read_text()
+    imports = set(re.findall(r"^public import TopologyByExample\.Slices\.FiniteT0\."
+                             r"Witnesses(.*)$", common, re.M))
+    used = set()
+    for path in root.glob("FiniteT0Compact*.lean"):
+        used.update(re.findall(r"\bWitnesses\.(w\d+)", path.read_text()))
+    batches = root.parent / "Slices/FiniteT0/Witnesses"
+    expected = set()
+    for path in batches.glob("Batch*.lean"):
+        if used.intersection(re.findall(r"^def (w\d+) : Code", path.read_text(), re.M)):
+            expected.add("." + path.stem)
+    assert imports == expected
+    assert 0 < len(imports) <= 3
+
+
 def test_compact_plan():
     p = gen.plan()
     original = gen.doubles.sources()

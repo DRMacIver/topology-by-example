@@ -626,6 +626,8 @@ def extract(p: Plan, count: int = 0) -> tuple[list[str], list[str]]:
     deps: dict[str, set[str]] = {}
     order: list[str] = []
     imports: set[str] = set()
+    projected = "TopologyByExample.Slices.FiniteT0.Witnesses"
+    batches: dict[str, set[str]] = {}
 
     def extract_module(name: str) -> bool:
         # The low-dimensional witnesses already import this obstruction.
@@ -643,7 +645,7 @@ def extract(p: Plan, count: int = 0) -> tuple[list[str], list[str]]:
                 child = line.split()[-1]
                 if extract_module(child):
                     visit(child)
-                else:
+                elif child != projected:
                     imports.add(line)
         order.append(module)
         for decl, (start, _, end, *_) in info["decls"].items():
@@ -651,6 +653,11 @@ def extract(p: Plan, count: int = 0) -> tuple[list[str], list[str]]:
             deps[decl] = set()
         refs = iter(info["references"])
         for key, ref in zip(refs, refs, strict=True):
+            # The projected table imports every batch. Use the defining module
+            # of each referenced witness, including those used only in proofs.
+            if key[0] == 0 and key[1].startswith(projected + "."):
+                batches.setdefault(key[1], set()).update(
+                    use[4] for use in ref["usages"] if len(use) > 4)
             if key[0] == 0 and extract_module(key[1]):
                 for use in ref["usages"]:
                     if len(use) > 4 and use[4] in deps:
@@ -671,6 +678,8 @@ def extract(p: Plan, count: int = 0) -> tuple[list[str], list[str]]:
              if s.namespace.startswith("Reduced") and s.word not in MARKED_WEDGES]
     shared = require(PREFIX + "ReducedBuckets.lowerBound_of_checks")
     needed = shared.union(*roots)
+    imports.update("public import " + name for name, users in batches.items()
+                   if not users.isdisjoint(needed))
     groups = [needed]
     if count:
         cost = {k: sum(len(files[m][i]) for i in span)

@@ -152,6 +152,7 @@ public import TopologyByExample.Slices.FiniteT0.UpperBound
 public import TopologyByExample.Slices.FiniteT0.UpperBoundAut
 public import TopologyByExample.Slices.FiniteT0.UpperBoundBasic
 public import TopologyByExample.Slices.FiniteT0.UpperBoundBasic2
+public import TopologyByExample.Slices.FiniteT0.UpperBoundClauses
 public import TopologyByExample.Slices.FiniteT0.UpperBoundDefs
 public import TopologyByExample.Slices.FiniteT0.UpperBoundFinal
 public import TopologyByExample.Slices.FiniteT0.UpperBoundHomotopy

@@ -9,7 +9,9 @@ import TopologyByExample.Wip.FiniteT0FastLiteral
 public import TopologyByExample.Slices.FiniteT0.DismantleCode
 public import TopologyByExample.Slices.FiniteT0.Lefschetz
 public import TopologyByExample.Slices.FiniteT0.MapSearchCode
-public import TopologyByExample.Slices.FiniteT0.Witnesses
+public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch16
+public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch17
+public import TopologyByExample.Slices.FiniteT0.Witnesses.Batch19
 public import TopologyByExample.Wip.FiniteT0FastPieces
 public import TopologyByExample.Wip.FiniteT0FullAsphericalCertGraph
 public import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionFinite
