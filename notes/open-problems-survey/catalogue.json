@@ -18546,8 +18546,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 10, p. 113",
-      "axioms_or_forcing_note": "Consistency with ZFC is open in models without countable non-discrete extremally disconnected groups (Zelenyuk showed countable ones imply a P-point)",
-      "status_notes": "Open as cited in pearl-2007-open-problems-ii, Ch. 10, p. 113 (note: under CH a countable non-discrete ED group multiplied by a discrete group of size aleph_1 has size aleph_1, so Simon's refined question asks specifically about models without countable ED groups / without P-points, or minimal dispersion character aleph_1).",
+      "axioms_or_forcing_note": "A countable transitive model of ZFC with the stated group is constructed using a countably closed forcing over a model of CH. The question of existence provable in ZFC is separate.",
+      "status_notes": "Consistent for the formulation reported by Hrušák and Moore, Open Problems in Topology II, p. 113. The example here has a countable nondiscrete open subgroup. Martínez-Ranero and Ramos-García, Topology Proceedings 53 (2019), Theorem 1.1, give an example under diamond in which every countable subset is closed discrete.",
       "rank": 555,
       "id": "TBE-OP-0555"
     },
