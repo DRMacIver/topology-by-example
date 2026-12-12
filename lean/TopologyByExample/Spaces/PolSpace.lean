@@ -36,6 +36,7 @@ def initial (a : Level) : Set Space := {x | ∀ n, x.coord n < a}
 
 noncomputable section
 
+/-- The coordinate ordinals carry the discrete topology in the product. -/
 local instance : TopologicalSpace Level := ⊥
 local instance : DiscreteTopology Level := ⟨rfl⟩
 

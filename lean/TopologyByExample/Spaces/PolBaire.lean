@@ -28,6 +28,7 @@ namespace TopologyByExample.Pol
 
 noncomputable section
 
+/-- The coordinate ordinals carry the discrete topology in the product. -/
 local instance : TopologicalSpace Level := ⊥
 local instance : DiscreteTopology Level := ⟨rfl⟩
 
