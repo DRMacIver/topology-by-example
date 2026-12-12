@@ -92,6 +92,18 @@
 - slice: null
   source: grid
   kind: cell
+  subject: excluded-point-countable/anticompact
+  ours: 'true'
+  theirs: pi-base#S000012 says false, we say true
+  note: >-
+    The countable family includes both finite and countably infinite examples.
+    Our witness has three points (BasicSeparation.excludedPoint_finite), so every
+    subset is finite. π-Base S000012 uses a countably infinite set. The only open
+    neighbourhood of the excluded point is the whole space, so the whole space
+    is an infinite compact subset in that example.
+- slice: null
+  source: grid
+  kind: cell
   subject: fort-uncountable/countable-chain-condition
   ours: 'false'
   theirs: steen-seebach-2e#24 says true, we say false
@@ -2416,3 +2428,11 @@
     homeomorphism-group and dimension properties of the compact-connected-cw-complexes study have
     no pi-Base cross-id recorded here, so a full column-by-column comparison against pi-Base is not
     defined for this slice.
+- slice: weak-separation
+  source: pi-base
+  kind: columns
+  subject: weak-separation
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: The KC square property and coherence have no pi-Base cross-id recorded
+    here, so the full fifteen-property projection cannot be compared with pi-Base.

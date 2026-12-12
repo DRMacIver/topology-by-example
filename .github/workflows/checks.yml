@@ -29,7 +29,9 @@ permissions:
 # A clean run gets its own group, so that it neither cancels nor is cancelled by the checks of a push to main.
 concurrency:
   group: checks-${{ github.ref }}${{ (github.event_name == 'schedule' || inputs.clean) && '-clean' || '' }}
-  cancel-in-progress: true
+  # Let an active main build finish publishing the shared cache. During a merge
+  # burst GitHub keeps just the newest pending push behind it.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   python:
@@ -72,7 +74,8 @@ jobs:
   lean:
     name: Lean (lake build --wfail, lake lint)
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Clean runs also lint nearly 3,000 solution modules after a full build.
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.clean) && 360 || 180 }}
     env:
       # 'true' on the scheduled run and on a manual run with `clean` ticked.
       CLEAN: ${{ github.event_name == 'schedule' || inputs.clean == true }}
@@ -164,10 +167,9 @@ jobs:
 
       # Our own build output (lean/.lake/build) is cached under a prefix naming everything that
       # must discard it wholesale: toolchain, manifest, lakefile (bump v1 to discard it by hand).
-      # Each run saves under prefix + commit + run attempt (+ "-clean" for a clean run), so a
-      # re-run saves its own entry too, and restores the newest entry under the prefix: this
-      # branch's own, else main's. Lake's traces, by content hash,
-      # decide what to rebuild. Skipped on a clean run; after a toolchain, manifest or lakefile
+      # Main saves under prefix + commit + run attempt (+ "-clean" for a clean run), so
+      # reruns can publish too. Restore the newest matching entry and let Lake's content
+      # hashes decide what to rebuild. Skipped on a clean run; after a toolchain, manifest or lakefile
       # change it finds nothing, so those runs build from scratch too.
       - name: Build cache key
         id: keys
@@ -225,20 +227,22 @@ jobs:
           path: work/lean-build-profile/
           if-no-files-found: warn
 
-      # Saved even when the build failed: a module that failed has no outputs, so it is rebuilt
-      # (and fails again) next time, and a module with warnings replays them. The per-module
+      # Only main publishes. A PR-scoped ~1 GiB copy cannot serve other PRs
+      # and a handful of them can evict the shared build. Skip cleanup too
+      # on read-only runs. Keep partial progress on main even on failure.
+      # Failed modules rebuild next time and warnings replay. The per-module
       # *.setup.json files (2.3 GB) are inputs Lake writes for each compilation and does not
       # need afterwards. Nothing is saved if no module has outputs (no trace file).
       - name: Drop build-setup files before saving
         id: outputs
-        if: ${{ steps.scope.outputs.run == 'true' && !cancelled() && (steps.build.outcome == 'success' || steps.build.outcome == 'failure') }}
+        if: ${{ github.ref == 'refs/heads/main' && !cancelled() && (steps.build.outcome == 'success' || steps.build.outcome == 'failure') }}
         run: |
           find lean/.lake/build -name '*.setup.json' -delete
           if [ -n "$(find lean/.lake/build -name '*.trace' -print -quit)" ]; then
             echo "built=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Save our build
-        if: ${{ steps.scope.outputs.run == 'true' && !cancelled() && steps.outputs.outputs.built == 'true' && steps.build-cache.outputs.cache-hit != 'true' }}
+        if: ${{ github.ref == 'refs/heads/main' && !cancelled() && steps.outputs.outputs.built == 'true' && steps.build-cache.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@v6
         with:
           path: lean/.lake/build
@@ -250,8 +254,8 @@ jobs:
       # to main we also lint every added or modified non-generated, non-Wip module under
       # `lean/TopologyByExample/` (catching OpenProblems/Solutions, Forcing, Axioms, etc.
       # immediately); on scheduled/manual clean runs we lint every OpenProblems/Solutions module as
-      # well. Each extra module runs in its own `lake lint` process so Batteries' `runLinter` never
-      # accumulates multiple full Mathlib environments in memory and OOMs the runner.
+      # well. Clean runs amortize repeated imports across batches. Keep PR
+      # and push checks in each changed module's individual environment.
       - name: lake lint
         if: steps.scope.outputs.run == 'true'
         working-directory: lean
@@ -262,53 +266,40 @@ jobs:
         run: |
           if [ "$CLEAN" = true ]; then
             lake lint -- --no-build TopologyByExample
-          else
-            lake lint -- --no-build TopologyByExample.Core
+            lake env python3 ../tools/lean_solution_lint.py
+            exit 0
           fi
 
+          lake lint -- --no-build TopologyByExample.Core
           extra_mods=()
-          if [ "$CLEAN" = true ]; then
+          diff_base=""
+          if [ "$EVENT" = "pull_request" ] && [ -n "$BASE_SHA" ]; then
+            diff_base="$BASE_SHA"
+          elif [ "$EVENT" = "push" ] && [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            if git -C .. fetch --no-tags --depth=1 origin "$BEFORE_SHA" 2>/dev/null; then
+              diff_base="$BEFORE_SHA"
+            fi
+          fi
+          if [ -n "$diff_base" ]; then
             while IFS= read -r path; do
               [ -n "$path" ] || continue
-              mod="${path#./}"
+              [ -f "../$path" ] || continue
+              mod="${path#lean/}"
               mod="${mod%.lean}"
               mod="${mod//\//.}"
               extra_mods+=("$mod")
             done < <(
-              find TopologyByExample/OpenProblems/Solutions -name '*.lean' 2>/dev/null | sort || true
+              git -C .. diff --name-only --diff-filter=ACMR "$diff_base" HEAD -- 'lean/TopologyByExample/' \
+                | grep -E '^lean/TopologyByExample/.*\.lean$' \
+                | grep -Ev '^lean/TopologyByExample/(Generated|Wip)/|^lean/TopologyByExample/Core\.lean$' \
+                | sort -u || true
             )
-          else
-            diff_base=""
-            if [ "$EVENT" = "pull_request" ] && [ -n "$BASE_SHA" ]; then
-              diff_base="$BASE_SHA"
-            elif [ "$EVENT" = "push" ] && [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
-              if git -C .. fetch --no-tags --depth=1 origin "$BEFORE_SHA" 2>/dev/null; then
-                diff_base="$BEFORE_SHA"
-              fi
-            fi
-            if [ -n "$diff_base" ]; then
-              while IFS= read -r path; do
-                [ -n "$path" ] || continue
-                [ -f "../$path" ] || continue
-                mod="${path#lean/}"
-                mod="${mod%.lean}"
-                mod="${mod//\//.}"
-                extra_mods+=("$mod")
-              done < <(
-                git -C .. diff --name-only --diff-filter=ACMR "$diff_base" HEAD -- 'lean/TopologyByExample/' \
-                  | grep -E '^lean/TopologyByExample/.*\.lean$' \
-                  | grep -Ev '^lean/TopologyByExample/(Generated|Wip)/|^lean/TopologyByExample/Core\.lean$' \
-                  | sort -u || true
-              )
-            fi
           fi
 
           if [ "${#extra_mods[@]}" -gt 0 ]; then
-            echo "Linting ${#extra_mods[@]} additional module(s) one per process:"
-            for mod in "${extra_mods[@]}"; do
-              echo "  -> $mod"
-              lake lint -- --no-build "$mod"
-            done
+            echo "Linting ${#extra_mods[@]} additional module(s)"
+            printf '%s\0' "${extra_mods[@]}" | LEAN_NUM_THREADS=2 lake env \
+              xargs -0 -n 1 -P 2 .lake/packages/batteries/.lake/build/bin/runLinter --no-build
           fi
 
       # With the Mathlib sources now in lean/.lake, run the one test the Python job skips: the

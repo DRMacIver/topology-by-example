@@ -37,24 +37,28 @@ the file, directly or not (691 modules for `Theorems/CountableChainCondition.lea
 incident was not reproduced. No module reads files at elaboration time, so Lake's traces cover all
 inputs.
 
-CI (`.github/workflows/checks.yml`) therefore caches `lean/.lake/build` (without the per-module
-`*.setup.json` files, which Lake writes as compiler input and does not need again: 0.87 GB, about
-180 MB compressed), keyed on the toolchain, manifest and lakefile, and restores the newest entry for
-the branch, else main's. A run re-elaborates and kernel-checks every changed module, and a dependent
+CI (`.github/workflows/checks.yml`) caches `lean/.lake/build` without the disposable
+`*.setup.json` compiler inputs. Only main publishes project builds. In December 2026
+seven PR-specific copies of roughly 1 GiB each left no shared build alongside the
+2.86 GiB dependency cache. A PR now restores main's build and recompiles its own
+changes on each run. An active push build on main can finish saving its cache even
+when newer pushes arrive. Superseded runs on the same PR still cancel.
+
+The cache prefix depends on the toolchain, manifest and lakefile. A run re-elaborates and
+kernel-checks every changed module, and a dependent
 only when the hash of an imported artefact (its public interface) changed; everything else is
 replayed. Before building, `lake build --no-build Mathlib` confirms that every dependency comes
 prebuilt, so CI never builds Mathlib. A scheduled run every Monday builds the library from scratch,
-as does the first run in each cache scope (main, or one pull request) after a toolchain, manifest or
-lakefile change; to force one, run the Checks workflow by hand (Actions > Checks > Run workflow, or
+as does any run with no matching cache. To force one, run the Checks workflow by hand
+(Actions > Checks > Run workflow, or
 `gh workflow run checks.yml -f clean=true`). GitHub notifies a failed scheduled run to the user who
 last changed its `cron` line (or created the workflow); GitHub also disables schedules in a public
 repository after 60 days without activity.
 
 What this does not guarantee: a replayed module is not re-checked by the kernel. For unchanged
 modules the guarantee rests on Lake's trace hashes (64-bit, not cryptographic) and on the cache
-holding only what Lake wrote. A pull request's cache scope can be written by that pull request's own
-runs; main's is written only by runs on main, and each main run re-checks everything changed since
-main's own last cached state. The weekly clean build is the backstop; an independent kernel replay
+holding only what Lake wrote. Main restores only builds written on main and rechecks changes since
+that cached state. The weekly clean build is the backstop; an independent kernel replay
 of the oleans (`lake env leanchecker`) is not run, because on this library it took over 50 CPU
 minutes without finishing (2026-12-05) and needs more memory than a CI runner has. To recover from
 a bad cache entry, delete it (`gh cache list`, `gh cache delete <key>`) or, for main, run the
@@ -97,25 +101,30 @@ proofs synchronously. This reduces nested scheduling overhead. The editor's
 options remain asynchronous. The standalone study verifier uses the same build
 options, checked by `test_verifier_options_match_the_pinned_package_options`.
 
-On a large checkout, Batteries can exhaust memory when a single `lake lint`
-process loads the root and every solution module. The equivalent complete check
-used by clean CI runs the root and each solution in separate processes:
+After a complete build, reproduce the clean CI environment lint from the repository root.
 
 ```sh
 cd lean
 lake lint -- --no-build TopologyByExample || exit
-while IFS= read -r source; do
-  module=${source%.lean}
-  lake lint -- --no-build "${module//\//.}" || exit
-done < <(find TopologyByExample/OpenProblems/Solutions -name '*.lean' | sort)
+lake env python3 ../tools/lean_solution_lint.py
 ```
+
+The root runs alone. Each temporary import module collects up to 256 solution
+modules under the same `TopologyByExample` package root so Batteries checks their
+declarations and shared dependencies together. This bounds memory and avoids
+reloading the same dependencies thousands of times. Each group has a combined
+environment, so global linters such as `simpNF` can see declarations from other
+solutions. If a group fails to import, the script splits it recursively. A
+linter failure always fails the run. The script removes its temporary modules
+on exit and never modifies the library's import list.
 
 **Open-problem solutions.** `lean/lakefile.toml` configures
 `globs = ["TopologyByExample", "TopologyByExample.OpenProblems.Solutions.+"]`, so every module placed under
 `lean/TopologyByExample/OpenProblems/Solutions/` is built automatically by `lake build --wfail` without editing
 `TopologyByExample.lean` or `OpenProblems/Solutions.lean`. CI's `lake lint` step also lints every added or
-modified non-generated, non-`Wip` module on pull requests (and all `OpenProblems/Solutions/` modules on `main`
-and clean runs), batched to bound memory.
+modified non-generated, non-`Wip` module on pull requests and pushes, and all solution modules
+on clean runs. On PRs and pushes each changed module keeps its own environment under one
+`lake env`, with two processes at a time and two Lean threads each. The root lint runs alone.
 
 **Slice algorithm in Lean.** `Slices/Basic.lean` and `Slices/Horn.lean` are the generic framework:
 properties `P : Fin n → SpaceProperty`, rows `Fin n → Bool`, Horn clauses, `SliceData` (clauses in

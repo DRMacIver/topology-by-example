@@ -40,9 +40,11 @@ public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.CopiesCoherence
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeRudin
+public import TopologyByExample.Spaces.CorkscrewFunctions
 public import TopologyByExample.Spaces.CountableCoreExampleBranches
 public import TopologyByExample.Spaces.CountableCoreProfile
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+public import TopologyByExample.Spaces.DoubleNovak
 public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.DyadicSolenoid
 public import TopologyByExample.Spaces.DyadicSolenoidArcs
@@ -65,6 +67,7 @@ public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.ModifiedFort
+public import TopologyByExample.Spaces.MultiFan
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
@@ -179,6 +182,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
+public import TopologyByExample.Theorems.RealEmbeddings
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.Separation
@@ -212,6 +216,7 @@ public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
+public import TopologyByExample.OpenProblems.Solutions.TbeOp6009
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -571,6 +576,23 @@ example : ¬(TopologyByExample.FiniteDimensionalSpace (ℕ → TopologyByExample
 -- Condition nonempty of countable-power-line-two-origins
 example : Nonempty (ℕ → TopologyByExample.LineWithOrigins Bool) :=
     inferInstance
+-- double-novak
+noncomputable example : TopologicalSpace TopologyByExample.DoubleNovak.Space := inferInstance
+-- double-novak: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.DoubleNovak.Space :=
+    TopologyByExample.DoubleNovak.anticompactSpace
+-- double-novak: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.DoubleNovak.Space) :=
+    TopologyByExample.DoubleNovak.not_countablyTightSpace
+-- double-novak: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.DoubleNovak.Space :=
+    TopologyByExample.DoubleNovak.countablyCompactSpace
+-- double-novak: t1 = true
+example : T1Space TopologyByExample.DoubleNovak.Space :=
+    TopologyByExample.DoubleNovak.t1Space
+-- double-novak: t2 = false
+example : ¬(T2Space TopologyByExample.DoubleNovak.Space) :=
+    TopologyByExample.DoubleNovak.not_t2Space
 -- double-origin-plane
 noncomputable example : TopologicalSpace TopologyByExample.DoubleOriginPlane := inferInstance
 -- double-origin-plane: baire = true
@@ -770,6 +792,9 @@ example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.ClosureCo
 -- fourteen-set-original: connected = false
 example : ¬(PreconnectedSpace TopologyByExample.ClosureComplementSubsets.OriginalSpace) :=
     TopologyByExample.ClosureComplementSubsets.not_preconnected_original
+-- fourteen-set-original: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine TopologyByExample.ClosureComplementSubsets.OriginalSpace :=
+    TopologyByExample.ClosureComplementSubsets.original_embeddable
 -- fourteen-set-original: has-isolated-point = true
 example : TopologyByExample.HasIsolatedPoint TopologyByExample.ClosureComplementSubsets.OriginalSpace :=
     TopologyByExample.ClosureComplementSubsets.hasIsolatedPoint_original
@@ -1227,6 +1252,23 @@ assert_standard_axioms TopologyByExample.ModifiedFort.exists_homeomorph_onePoint
 -- Condition nonempty of modified-fort
 example : Nonempty (TopologyByExample.ModifiedFort ℝ) :=
     inferInstance
+-- multi-fan
+noncomputable example : TopologicalSpace TopologyByExample.MultiFan := inferInstance
+-- multi-fan: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.MultiFan) :=
+    TopologyByExample.MultiFan.not_coherentSpace
+-- multi-fan: compact = true
+example : CompactSpace TopologyByExample.MultiFan :=
+    TopologyByExample.MultiFan.instCompactSpace
+-- multi-fan: first-countable = true
+example : FirstCountableTopology TopologyByExample.MultiFan :=
+    TopologyByExample.MultiFan.instFirstCountableTopology
+-- multi-fan: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.MultiFan) :=
+    TopologyByExample.MultiFan.not_locallyCompactSpace
+-- multi-fan: t1 = true
+example : T1Space TopologyByExample.MultiFan :=
+    TopologyByExample.MultiFan.instT1Space
 -- nsv-gamma-n-compact-sigma-centred
 noncomputable example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_pos_sigma_2d_centred_2d_nsv_2d_tower : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologicalSpace (TopologyByExample.NsvGammaNCompactSigmaCentred.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch required_pos_sigma_2d_centred_2d_nsv_2d_tower) := inferInstance
 -- nsv-gamma-n-compact-sigma-centred: cardinality-at-most-c = true
@@ -1425,21 +1467,33 @@ example : Nonempty TopologyByExample.RealProjectiveThreeSpace :=
     inferInstance
 -- seq-compact-tychonoff-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew := inferInstance
+-- seq-compact-tychonoff-corkscrew: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew) :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp6009.disproved
 -- seq-compact-tychonoff-corkscrew: completely-regular = false
 example : ¬(CompletelyRegularSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew) :=
     TopologyByExample.OpenProblemFrontierSpaces.seqCompactTychonoffCorkscrew_not_completelyRegular
 -- seq-compact-tychonoff-corkscrew: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew) :=
     TopologyByExample.OpenProblemFrontierSpaces.seqCompactTychonoffCorkscrew_not_firstCountable
+-- seq-compact-tychonoff-corkscrew: functionally-hausdorff = false
+example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew) :=
+    TopologyByExample.CorkscrewFunctions.seq_not_functionallyHausdorff
 -- seq-compact-tychonoff-corkscrew: regular = true
 example : RegularSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew :=
     TopologyByExample.OpenProblemFrontierSpaces.seqCompactTychonoffCorkscrew_regular
+-- seq-compact-tychonoff-corkscrew: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp6009.scatteredSpace
 -- seq-compact-tychonoff-corkscrew: sequentially-compact = true
 example : SeqCompactSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew :=
     TopologyByExample.OpenProblemFrontierSpaces.seqCompactTychonoffCorkscrew_seqCompact
 -- seq-compact-tychonoff-corkscrew: t1 = true
 example : T1Space TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew :=
     inferInstance
+-- Condition nonempty of seq-compact-tychonoff-corkscrew
+example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew :=
+    by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.seqCompactTychonoffCorkscrew_not_completelyRegular)
 -- t1-core-compact-non-locally-compact
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact := inferInstance
 -- t1-core-compact-non-locally-compact: baire = false
@@ -1466,6 +1520,9 @@ example : ¬(LocallyCompactSpace TopologyByExample.OpenProblemLiteratureSpaces.T
 -- t1-core-compact-non-locally-compact: t1 = true
 example : T1Space TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact :=
     inferInstance
+-- Condition nonempty of t1-core-compact-non-locally-compact
+example : Nonempty TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact :=
+    by nonempty_of_literal (TopologyByExample.CopiesCoherence.not_compactSpace)
 -- tangora-connected-space
 noncomputable example : TopologicalSpace TopologyByExample.Tangora := inferInstance
 -- tangora-connected-space: biconnected = false

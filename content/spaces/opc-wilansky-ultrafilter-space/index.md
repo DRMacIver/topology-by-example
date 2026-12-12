@@ -3,6 +3,8 @@ name: One-point compactification of the Wilansky ultrafilter space
 construction:
   operator: one-point-compactification
   args: [wilansky-ultrafilter-space]
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: OnePoint TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space
   module: TopologyByExample.Spaces.WilanskyUltrafilterSpace

@@ -3124,4 +3124,2178 @@ def HomeomorphismProfile00111111011100001101000 : Prop :=
       ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
       ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
 
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, no HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001011101100001001000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, does
+not have a countable homeomorphism group, does not have a compact-open topological homeomorphism
+group, does not have the homeomorphism fixed-point property, is not strongly locally homogeneous,
+and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001011101100001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, no HFPP, no SLH, no CDH, no compatible group [Topology by
+Example, Homeomorphism Groups, profile 00001011101100001100000; Type A (ZFC)]. Does there exist a
+space that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is
+Hausdorff, is not connected, is not metrizable, does not have a countable homeomorphism group,
+does not have a compact-open topological homeomorphism group, does not have the homeomorphism
+fixed-point property, is not strongly locally homogeneous, is not countable dense homogeneous, and
+does not admit a topological group structure? -/
+def HomeomorphismProfile00001011101100001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, no HFPP, no SLH, no CDH, no compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001011101100001100100; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is metrizable, does not have a countable homeomorphism group, does not have a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is not countable dense homogeneous, and does not
+admit a topological group structure? -/
+def HomeomorphismProfile00001011101100001100100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, no HFPP, no SLH, no CDH, no compatible group [Topology by
+Example, Homeomorphism Groups, profile 00001011101100001101000; Type A (ZFC)]. Does there exist a
+space that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is
+Hausdorff, is connected, is not metrizable, does not have a countable homeomorphism group, does
+not have a compact-open topological homeomorphism group, does not have the homeomorphism
+fixed-point property, is not strongly locally homogeneous, is not countable dense homogeneous, and
+does not admit a topological group structure? -/
+def HomeomorphismProfile00001011101100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, no HFPP, no SLH, no CDH, no compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001011101100001101100; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is metrizable, does not have a countable homeomorphism group, does not have a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is not countable dense homogeneous, and does not
+admit a topological group structure? -/
+def HomeomorphismProfile00001011101100001101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, no HFPP, no SLH, no CDH, compatible group [Topology by
+Example, Homeomorphism Groups, profile 00001011101100011100000; Type A (ZFC)]. Does there exist a
+space that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is
+Hausdorff, is not connected, is not metrizable, does not have a countable homeomorphism group,
+does not have a compact-open topological homeomorphism group, does not have the homeomorphism
+fixed-point property, is not strongly locally homogeneous, is not countable dense homogeneous, and
+admits a topological group structure? -/
+def HomeomorphismProfile00001011101100011100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Disconnected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, no HFPP, no SLH, no CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001011101100011100100; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is metrizable, does not have a countable homeomorphism group, does not have a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is not countable dense homogeneous, and admits a
+topological group structure? -/
+def HomeomorphismProfile00001011101100011100100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, no HFPP, no SLH, no CDH, compatible group [Topology by
+Example, Homeomorphism Groups, profile 00001011101100011101000; Type A (ZFC)]. Does there exist a
+space that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is
+Hausdorff, is connected, is not metrizable, does not have a countable homeomorphism group, does
+not have a compact-open topological homeomorphism group, does not have the homeomorphism
+fixed-point property, is not strongly locally homogeneous, is not countable dense homogeneous, and
+admits a topological group structure? -/
+def HomeomorphismProfile00001011101100011101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, no HFPP, no SLH, no CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001011101100011101100; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is metrizable, does not have a countable homeomorphism group, does not have a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is not countable dense homogeneous, and admits a
+topological group structure? -/
+def HomeomorphismProfile00001011101100011101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, no HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001011101100101001000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, does
+not have a countable homeomorphism group, does not have a compact-open topological homeomorphism
+group, does not have the homeomorphism fixed-point property, is not strongly locally homogeneous,
+and is countable dense homogeneous? -/
+def HomeomorphismProfile00001011101100101001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, no HFPP, no SLH, CDH, no compatible group [Topology by
+Example, Homeomorphism Groups, profile 00001011101100101100000; Type A (ZFC)]. Does there exist a
+space that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is
+Hausdorff, is not connected, is not metrizable, does not have a countable homeomorphism group,
+does not have a compact-open topological homeomorphism group, does not have the homeomorphism
+fixed-point property, is not strongly locally homogeneous, is countable dense homogeneous, and
+does not admit a topological group structure? -/
+def HomeomorphismProfile00001011101100101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, no HFPP, no SLH, CDH, no compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001011101100101100100; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is metrizable, does not have a countable homeomorphism group, does not have a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is countable dense homogeneous, and does not admit
+a topological group structure? -/
+def HomeomorphismProfile00001011101100101100100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, no HFPP, no SLH, CDH, no compatible group [Topology by
+Example, Homeomorphism Groups, profile 00001011101100101101000; Type A (ZFC)]. Does there exist a
+space that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is
+Hausdorff, is connected, is not metrizable, does not have a countable homeomorphism group, does
+not have a compact-open topological homeomorphism group, does not have the homeomorphism
+fixed-point property, is not strongly locally homogeneous, is countable dense homogeneous, and
+does not admit a topological group structure? -/
+def HomeomorphismProfile00001011101100101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, no HFPP, no SLH, CDH, no compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001011101100101101100; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is metrizable, does not have a countable homeomorphism group, does not have a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is countable dense homogeneous, and does not admit
+a topological group structure? -/
+def HomeomorphismProfile00001011101100101101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, no HFPP, no SLH, CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001011101100111100000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is not metrizable, does not have a countable homeomorphism group, does not have
+a compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is countable dense homogeneous, and admits a
+topological group structure? -/
+def HomeomorphismProfile00001011101100111100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Disconnected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, no HFPP, no SLH, CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001011101100111100100; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is metrizable, does not have a countable homeomorphism group, does not have a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is countable dense homogeneous, and admits a
+topological group structure? -/
+def HomeomorphismProfile00001011101100111100100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, no HFPP, no SLH, CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001011101100111101000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is not metrizable, does not have a countable homeomorphism group, does not have a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is countable dense homogeneous, and admits a
+topological group structure? -/
+def HomeomorphismProfile00001011101100111101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, no HFPP, no SLH, CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001011101100111101100; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is metrizable, does not have a countable homeomorphism group, does not have a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is countable dense homogeneous, and admits a
+topological group structure? -/
+def HomeomorphismProfile00001011101100111101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, no HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001011101101001001000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, does
+not have a countable homeomorphism group, does not have a compact-open topological homeomorphism
+group, does not have the homeomorphism fixed-point property, is strongly locally homogeneous, and
+is not countable dense homogeneous? -/
+def HomeomorphismProfile00001011101101001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, no HFPP, SLH, no CDH, no compatible group [Topology by
+Example, Homeomorphism Groups, profile 00001011101101001100000; Type A (ZFC)]. Does there exist a
+space that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is
+Hausdorff, is not connected, is not metrizable, does not have a countable homeomorphism group,
+does not have a compact-open topological homeomorphism group, does not have the homeomorphism
+fixed-point property, is strongly locally homogeneous, is not countable dense homogeneous, and
+does not admit a topological group structure? -/
+def HomeomorphismProfile00001011101101001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, no HFPP, SLH, no CDH, no compatible group [Topology by
+Example, Homeomorphism Groups, profile 00001011101101001101000; Type A (ZFC)]. Does there exist a
+space that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is
+Hausdorff, is connected, is not metrizable, does not have a countable homeomorphism group, does
+not have a compact-open topological homeomorphism group, does not have the homeomorphism
+fixed-point property, is strongly locally homogeneous, is not countable dense homogeneous, and
+does not admit a topological group structure? -/
+def HomeomorphismProfile00001011101101001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, no HFPP, SLH, no CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001011101101011100000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is not metrizable, does not have a countable homeomorphism group, does not have
+a compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is strongly locally homogeneous, is not countable dense homogeneous, and admits a
+topological group structure? -/
+def HomeomorphismProfile00001011101101011100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, no HFPP, SLH, no CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001011101101011101000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is not metrizable, does not have a countable homeomorphism group, does not have a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is strongly locally homogeneous, is not countable dense homogeneous, and admits a
+topological group structure? -/
+def HomeomorphismProfile00001011101101011101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, no HFPP, SLH, CDH [Topology by Example, Homeomorphism Groups, profile
+00001011101101101001000; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, does not have a
+countable homeomorphism group, does not have a compact-open topological homeomorphism group, does
+not have the homeomorphism fixed-point property, is strongly locally homogeneous, and is countable
+dense homogeneous? -/
+def HomeomorphismProfile00001011101101101001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, no HFPP, SLH, CDH, no compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001011101101101100000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is not metrizable, does not have a countable homeomorphism group, does not have
+a compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is strongly locally homogeneous, is countable dense homogeneous, and does not admit a
+topological group structure? -/
+def HomeomorphismProfile00001011101101101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, no HFPP, SLH, CDH, no compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001011101101101101000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is not metrizable, does not have a countable homeomorphism group, does not have a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is strongly locally homogeneous, is countable dense homogeneous, and does not admit a
+topological group structure? -/
+def HomeomorphismProfile00001011101101101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, no HFPP, SLH, CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001011101101111100000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is not metrizable, does not have a countable homeomorphism group, does not have
+a compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is strongly locally homogeneous, is countable dense homogeneous, and admits a
+topological group structure? -/
+def HomeomorphismProfile00001011101101111100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, no HFPP, SLH, CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001011101101111101000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is not metrizable, does not have a countable homeomorphism group, does not have a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is strongly locally homogeneous, is countable dense homogeneous, and admits a
+topological group structure? -/
+def HomeomorphismProfile00001011101101111101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001011101110001001000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, does
+not have a countable homeomorphism group, does not have a compact-open topological homeomorphism
+group, has the homeomorphism fixed-point property, is not strongly locally homogeneous, and is not
+countable dense homogeneous? -/
+def HomeomorphismProfile00001011101110001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001011101110001100000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is not connected,
+is not metrizable, does not have a countable homeomorphism group, does not have a compact-open
+topological homeomorphism group, has the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001011101110001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001011101110001100100; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is not connected,
+is metrizable, does not have a countable homeomorphism group, does not have a compact-open
+topological homeomorphism group, has the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001011101110001100100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00001011101110001101000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is connected, is
+not metrizable, does not have a countable homeomorphism group, does not have a compact-open
+topological homeomorphism group, has the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001011101110001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001011101110001101100; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is connected, is
+metrizable, does not have a countable homeomorphism group, does not have a compact-open
+topological homeomorphism group, has the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001011101110001101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups, profile
+00001011101110101001000; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, does not have a
+countable homeomorphism group, does not have a compact-open topological homeomorphism group, has
+the homeomorphism fixed-point property, is not strongly locally homogeneous, and is countable
+dense homogeneous? -/
+def HomeomorphismProfile00001011101110101001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001011101110101100000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is not connected,
+is not metrizable, does not have a countable homeomorphism group, does not have a compact-open
+topological homeomorphism group, has the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001011101110101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups, profile
+00001011101110101100100; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is Hausdorff, is not connected, is metrizable,
+does not have a countable homeomorphism group, does not have a compact-open topological
+homeomorphism group, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001011101110101100100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001011101110101101000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is connected, is
+not metrizable, does not have a countable homeomorphism group, does not have a compact-open
+topological homeomorphism group, has the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001011101110101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups, profile
+00001011101110101101100; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is Hausdorff, is connected, is metrizable, does
+not have a countable homeomorphism group, does not have a compact-open topological homeomorphism
+group, has the homeomorphism fixed-point property, is not strongly locally homogeneous, and is
+countable dense homogeneous? -/
+def HomeomorphismProfile00001011101110101101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups, profile
+00001011101111001001000; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, does not have a
+countable homeomorphism group, does not have a compact-open topological homeomorphism group, has
+the homeomorphism fixed-point property, is strongly locally homogeneous, and is not countable
+dense homogeneous? -/
+def HomeomorphismProfile00001011101111001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001011101111001100000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is not connected,
+is not metrizable, does not have a countable homeomorphism group, does not have a compact-open
+topological homeomorphism group, has the homeomorphism fixed-point property, is strongly locally
+homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001011101111001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001011101111001101000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is connected, is
+not metrizable, does not have a countable homeomorphism group, does not have a compact-open
+topological homeomorphism group, has the homeomorphism fixed-point property, is strongly locally
+homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001011101111001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, no COG, HFPP, SLH, CDH [Topology by Example, Homeomorphism Groups, profile
+00001011101111101001000; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, does not have a
+countable homeomorphism group, does not have a compact-open topological homeomorphism group, has
+the homeomorphism fixed-point property, is strongly locally homogeneous, and is countable dense
+homogeneous? -/
+def HomeomorphismProfile00001011101111101001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, HFPP, SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001011101111101100000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is not connected,
+is not metrizable, does not have a countable homeomorphism group, does not have a compact-open
+topological homeomorphism group, has the homeomorphism fixed-point property, is strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001011101111101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, no COG, HFPP, SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001011101111101101000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is connected, is
+not metrizable, does not have a countable homeomorphism group, does not have a compact-open
+topological homeomorphism group, has the homeomorphism fixed-point property, is strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001011101111101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, no HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001111101100001001000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, does
+not have a countable homeomorphism group, has a compact-open topological homeomorphism group, does
+not have the homeomorphism fixed-point property, is not strongly locally homogeneous, and is not
+countable dense homogeneous? -/
+def HomeomorphismProfile00001111101100001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, no HFPP, no SLH, no CDH, no compatible group [Topology by
+Example, Homeomorphism Groups, profile 00001111101100001100000; Type A (ZFC)]. Does there exist a
+space that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is
+Hausdorff, is not connected, is not metrizable, does not have a countable homeomorphism group, has
+a compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is not countable dense homogeneous, and does not
+admit a topological group structure? -/
+def HomeomorphismProfile00001111101100001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, no HFPP, no SLH, no CDH, no compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101100001100100; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is metrizable, does not have a countable homeomorphism group, has a compact-open
+topological homeomorphism group, does not have the homeomorphism fixed-point property, is not
+strongly locally homogeneous, is not countable dense homogeneous, and does not admit a topological
+group structure? -/
+def HomeomorphismProfile00001111101100001100100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, no HFPP, no SLH, no CDH, no compatible group [Topology by
+Example, Homeomorphism Groups, profile 00001111101100001101000; Type A (ZFC)]. Does there exist a
+space that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is
+Hausdorff, is connected, is not metrizable, does not have a countable homeomorphism group, has a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is not countable dense homogeneous, and does not
+admit a topological group structure? -/
+def HomeomorphismProfile00001111101100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, no HFPP, no SLH, no CDH, no compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101100001101100; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is metrizable, does not have a countable homeomorphism group, has a compact-open
+topological homeomorphism group, does not have the homeomorphism fixed-point property, is not
+strongly locally homogeneous, is not countable dense homogeneous, and does not admit a topological
+group structure? -/
+def HomeomorphismProfile00001111101100001101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, no HFPP, no SLH, no CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101100011100000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is not metrizable, does not have a countable homeomorphism group, has a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is not countable dense homogeneous, and admits a
+topological group structure? -/
+def HomeomorphismProfile00001111101100011100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Disconnected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, no HFPP, no SLH, no CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101100011100100; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is metrizable, does not have a countable homeomorphism group, has a compact-open
+topological homeomorphism group, does not have the homeomorphism fixed-point property, is not
+strongly locally homogeneous, is not countable dense homogeneous, and admits a topological group
+structure? -/
+def HomeomorphismProfile00001111101100011100100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, no HFPP, no SLH, no CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101100011101000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is not metrizable, does not have a countable homeomorphism group, has a compact-open
+topological homeomorphism group, does not have the homeomorphism fixed-point property, is not
+strongly locally homogeneous, is not countable dense homogeneous, and admits a topological group
+structure? -/
+def HomeomorphismProfile00001111101100011101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, no HFPP, no SLH, no CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101100011101100; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is metrizable, does not have a countable homeomorphism group, has a compact-open
+topological homeomorphism group, does not have the homeomorphism fixed-point property, is not
+strongly locally homogeneous, is not countable dense homogeneous, and admits a topological group
+structure? -/
+def HomeomorphismProfile00001111101100011101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, no HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups, profile
+00001111101100101001000; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, does not have a
+countable homeomorphism group, has a compact-open topological homeomorphism group, does not have
+the homeomorphism fixed-point property, is not strongly locally homogeneous, and is countable
+dense homogeneous? -/
+def HomeomorphismProfile00001111101100101001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, no HFPP, no SLH, CDH, no compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101100101100000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is not metrizable, does not have a countable homeomorphism group, has a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is countable dense homogeneous, and does not admit
+a topological group structure? -/
+def HomeomorphismProfile00001111101100101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, no HFPP, no SLH, CDH, no compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101100101100100; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is metrizable, does not have a countable homeomorphism group, has a compact-open
+topological homeomorphism group, does not have the homeomorphism fixed-point property, is not
+strongly locally homogeneous, is countable dense homogeneous, and does not admit a topological
+group structure? -/
+def HomeomorphismProfile00001111101100101100100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, no HFPP, no SLH, CDH, no compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101100101101000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is not metrizable, does not have a countable homeomorphism group, has a compact-open
+topological homeomorphism group, does not have the homeomorphism fixed-point property, is not
+strongly locally homogeneous, is countable dense homogeneous, and does not admit a topological
+group structure? -/
+def HomeomorphismProfile00001111101100101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, no HFPP, no SLH, CDH, no compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101100101101100; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is metrizable, does not have a countable homeomorphism group, has a compact-open
+topological homeomorphism group, does not have the homeomorphism fixed-point property, is not
+strongly locally homogeneous, is countable dense homogeneous, and does not admit a topological
+group structure? -/
+def HomeomorphismProfile00001111101100101101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, no HFPP, no SLH, CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101100111100000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is not metrizable, does not have a countable homeomorphism group, has a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is countable dense homogeneous, and admits a
+topological group structure? -/
+def HomeomorphismProfile00001111101100111100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Disconnected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, no HFPP, no SLH, CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101100111100100; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is metrizable, does not have a countable homeomorphism group, has a compact-open
+topological homeomorphism group, does not have the homeomorphism fixed-point property, is not
+strongly locally homogeneous, is countable dense homogeneous, and admits a topological group
+structure? -/
+def HomeomorphismProfile00001111101100111100100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, no HFPP, no SLH, CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101100111101000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is not metrizable, does not have a countable homeomorphism group, has a compact-open
+topological homeomorphism group, does not have the homeomorphism fixed-point property, is not
+strongly locally homogeneous, is countable dense homogeneous, and admits a topological group
+structure? -/
+def HomeomorphismProfile00001111101100111101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, no HFPP, no SLH, CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101100111101100; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is metrizable, does not have a countable homeomorphism group, has a compact-open
+topological homeomorphism group, does not have the homeomorphism fixed-point property, is not
+strongly locally homogeneous, is countable dense homogeneous, and admits a topological group
+structure? -/
+def HomeomorphismProfile00001111101100111101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, no HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups, profile
+00001111101101001001000; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, does not have a
+countable homeomorphism group, has a compact-open topological homeomorphism group, does not have
+the homeomorphism fixed-point property, is strongly locally homogeneous, and is not countable
+dense homogeneous? -/
+def HomeomorphismProfile00001111101101001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, no HFPP, SLH, no CDH, no compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101101001100000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is not metrizable, does not have a countable homeomorphism group, has a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is strongly locally homogeneous, is not countable dense homogeneous, and does not admit
+a topological group structure? -/
+def HomeomorphismProfile00001111101101001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, no HFPP, SLH, no CDH, no compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101101001101000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is not metrizable, does not have a countable homeomorphism group, has a compact-open
+topological homeomorphism group, does not have the homeomorphism fixed-point property, is strongly
+locally homogeneous, is not countable dense homogeneous, and does not admit a topological group
+structure? -/
+def HomeomorphismProfile00001111101101001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, no HFPP, SLH, no CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101101011100000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is not metrizable, does not have a countable homeomorphism group, has a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is strongly locally homogeneous, is not countable dense homogeneous, and admits a
+topological group structure? -/
+def HomeomorphismProfile00001111101101011100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, no HFPP, SLH, no CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101101011101000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is not metrizable, does not have a countable homeomorphism group, has a compact-open
+topological homeomorphism group, does not have the homeomorphism fixed-point property, is strongly
+locally homogeneous, is not countable dense homogeneous, and admits a topological group structure?
+-/
+def HomeomorphismProfile00001111101101011101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, no HFPP, SLH, CDH [Topology by Example, Homeomorphism Groups, profile
+00001111101101101001000; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, does not have a
+countable homeomorphism group, has a compact-open topological homeomorphism group, does not have
+the homeomorphism fixed-point property, is strongly locally homogeneous, and is countable dense
+homogeneous? -/
+def HomeomorphismProfile00001111101101101001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, no HFPP, SLH, CDH, no compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101101101100000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is not metrizable, does not have a countable homeomorphism group, has a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is strongly locally homogeneous, is countable dense homogeneous, and does not admit a
+topological group structure? -/
+def HomeomorphismProfile00001111101101101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, no HFPP, SLH, CDH, no compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101101101101000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is not metrizable, does not have a countable homeomorphism group, has a compact-open
+topological homeomorphism group, does not have the homeomorphism fixed-point property, is strongly
+locally homogeneous, is countable dense homogeneous, and does not admit a topological group
+structure? -/
+def HomeomorphismProfile00001111101101101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, no HFPP, SLH, CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101101111100000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is not connected, is not metrizable, does not have a countable homeomorphism group, has a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is strongly locally homogeneous, is countable dense homogeneous, and admits a
+topological group structure? -/
+def HomeomorphismProfile00001111101101111100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, no HFPP, SLH, CDH, compatible group [Topology by Example,
+Homeomorphism Groups, profile 00001111101101111101000; Type A (ZFC)]. Does there exist a space
+that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff,
+is connected, is not metrizable, does not have a countable homeomorphism group, has a compact-open
+topological homeomorphism group, does not have the homeomorphism fixed-point property, is strongly
+locally homogeneous, is countable dense homogeneous, and admits a topological group structure? -/
+def HomeomorphismProfile00001111101101111101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      TopologyByExample.AdmitsTopologicalGroupStructure X
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups, profile
+00001111101110001001000; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, does not have a
+countable homeomorphism group, has a compact-open topological homeomorphism group, has the
+homeomorphism fixed-point property, is not strongly locally homogeneous, and is not countable
+dense homogeneous? -/
+def HomeomorphismProfile00001111101110001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001111101110001100000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is not connected,
+is not metrizable, does not have a countable homeomorphism group, has a compact-open topological
+homeomorphism group, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001111101110001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups, profile
+00001111101110001100100; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is Hausdorff, is not connected, is metrizable,
+does not have a countable homeomorphism group, has a compact-open topological homeomorphism group,
+has the homeomorphism fixed-point property, is not strongly locally homogeneous, and is not
+countable dense homogeneous? -/
+def HomeomorphismProfile00001111101110001100100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001111101110001101000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is connected, is
+not metrizable, does not have a countable homeomorphism group, has a compact-open topological
+homeomorphism group, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001111101110001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups, profile
+00001111101110001101100; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is Hausdorff, is connected, is metrizable, does
+not have a countable homeomorphism group, has a compact-open topological homeomorphism group, has
+the homeomorphism fixed-point property, is not strongly locally homogeneous, and is not countable
+dense homogeneous? -/
+def HomeomorphismProfile00001111101110001101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups, profile
+00001111101110101001000; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, does not have a
+countable homeomorphism group, has a compact-open topological homeomorphism group, has the
+homeomorphism fixed-point property, is not strongly locally homogeneous, and is countable dense
+homogeneous? -/
+def HomeomorphismProfile00001111101110101001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001111101110101100000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is not connected,
+is not metrizable, does not have a countable homeomorphism group, has a compact-open topological
+homeomorphism group, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001111101110101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups, profile
+00001111101110101100100; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is Hausdorff, is not connected, is metrizable,
+does not have a countable homeomorphism group, has a compact-open topological homeomorphism group,
+has the homeomorphism fixed-point property, is not strongly locally homogeneous, and is countable
+dense homogeneous? -/
+def HomeomorphismProfile00001111101110101100100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001111101110101101000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is connected, is
+not metrizable, does not have a countable homeomorphism group, has a compact-open topological
+homeomorphism group, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001111101110101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected metrizable noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, HFPP, no SLH, CDH [Topology by Example, Homeomorphism Groups, profile
+00001111101110101101100; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is Hausdorff, is connected, is metrizable, does
+not have a countable homeomorphism group, has a compact-open topological homeomorphism group, has
+the homeomorphism fixed-point property, is not strongly locally homogeneous, and is countable
+dense homogeneous? -/
+def HomeomorphismProfile00001111101110101101100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups, profile
+00001111101111001001000; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, does not have a
+countable homeomorphism group, has a compact-open topological homeomorphism group, has the
+homeomorphism fixed-point property, is strongly locally homogeneous, and is not countable dense
+homogeneous? -/
+def HomeomorphismProfile00001111101111001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001111101111001100000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is not connected,
+is not metrizable, does not have a countable homeomorphism group, has a compact-open topological
+homeomorphism group, has the homeomorphism fixed-point property, is strongly locally homogeneous,
+and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001111101111001100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00001111101111001101000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is connected, is
+not metrizable, does not have a countable homeomorphism group, has a compact-open topological
+homeomorphism group, has the homeomorphism fixed-point property, is strongly locally homogeneous,
+and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001111101111001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with uncountable torsion
+homeomorphism group, COG, HFPP, SLH, CDH [Topology by Example, Homeomorphism Groups, profile
+00001111101111101001000; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, does not have a
+countable homeomorphism group, has a compact-open topological homeomorphism group, has the
+homeomorphism fixed-point property, is strongly locally homogeneous, and is countable dense
+homogeneous? -/
+def HomeomorphismProfile00001111101111101001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, HFPP, SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001111101111101100000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is not connected,
+is not metrizable, does not have a countable homeomorphism group, has a compact-open topological
+homeomorphism group, has the homeomorphism fixed-point property, is strongly locally homogeneous,
+and is countable dense homogeneous? -/
+def HomeomorphismProfile00001111101111101100000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with uncountable
+torsion homeomorphism group, COG, HFPP, SLH, CDH [Topology by Example, Homeomorphism Groups,
+profile 00001111101111101101000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is connected, is
+not metrizable, does not have a countable homeomorphism group, has a compact-open topological
+homeomorphism group, has the homeomorphism fixed-point property, is strongly locally homogeneous,
+and is countable dense homogeneous? -/
+def HomeomorphismProfile00001111101111101101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with countable torsion
+homeomorphism group, no COG, no HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00101011101100001001000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, has a
+countable homeomorphism group, does not have a compact-open topological homeomorphism group, does
+not have the homeomorphism fixed-point property, is not strongly locally homogeneous, and is not
+countable dense homogeneous? -/
+def HomeomorphismProfile00101011101100001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with countable
+torsion homeomorphism group, no COG, no HFPP, no SLH, no CDH, no compatible group [Topology by
+Example, Homeomorphism Groups, profile 00101011101100001101000; Type A (ZFC)]. Does there exist a
+space that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is
+Hausdorff, is connected, is not metrizable, has a countable homeomorphism group, does not have a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is not countable dense homogeneous, and does not
+admit a topological group structure? -/
+def HomeomorphismProfile00101011101100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with countable torsion
+homeomorphism group, no COG, no HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00101011101101001001000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, has a
+countable homeomorphism group, does not have a compact-open topological homeomorphism group, does
+not have the homeomorphism fixed-point property, is strongly locally homogeneous, and is not
+countable dense homogeneous? -/
+def HomeomorphismProfile00101011101101001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with countable torsion
+homeomorphism group, no COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00101011101110001001000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, has a
+countable homeomorphism group, does not have a compact-open topological homeomorphism group, has
+the homeomorphism fixed-point property, is not strongly locally homogeneous, and is not countable
+dense homogeneous? -/
+def HomeomorphismProfile00101011101110001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with countable
+torsion homeomorphism group, no COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism
+Groups, profile 00101011101110001101000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is connected, is
+not metrizable, has a countable homeomorphism group, does not have a compact-open topological
+homeomorphism group, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00101011101110001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with countable torsion
+homeomorphism group, no COG, HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups, profile
+00101011101111001001000; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, has a countable
+homeomorphism group, does not have a compact-open topological homeomorphism group, has the
+homeomorphism fixed-point property, is strongly locally homogeneous, and is not countable dense
+homogeneous? -/
+def HomeomorphismProfile00101011101111001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with countable torsion
+homeomorphism group, COG, no HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00101111101100001001000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, has a
+countable homeomorphism group, has a compact-open topological homeomorphism group, does not have
+the homeomorphism fixed-point property, is not strongly locally homogeneous, and is not countable
+dense homogeneous? -/
+def HomeomorphismProfile00101111101100001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with countable
+torsion homeomorphism group, COG, no HFPP, no SLH, no CDH, no compatible group [Topology by
+Example, Homeomorphism Groups, profile 00101111101100001101000; Type A (ZFC)]. Does there exist a
+space that is strongly 2-homogeneous, has a torsion homeomorphism group, is not compact, is
+Hausdorff, is connected, is not metrizable, has a countable homeomorphism group, has a
+compact-open topological homeomorphism group, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, is not countable dense homogeneous, and does not
+admit a topological group structure? -/
+def HomeomorphismProfile00101111101100001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with countable torsion
+homeomorphism group, COG, no HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups, profile
+00101111101101001001000; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, has a countable
+homeomorphism group, has a compact-open topological homeomorphism group, does not have the
+homeomorphism fixed-point property, is strongly locally homogeneous, and is not countable dense
+homogeneous? -/
+def HomeomorphismProfile00101111101101001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with countable torsion
+homeomorphism group, COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups, profile
+00101111101110001001000; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, has a countable
+homeomorphism group, has a compact-open topological homeomorphism group, has the homeomorphism
+fixed-point property, is not strongly locally homogeneous, and is not countable dense homogeneous?
+-/
+def HomeomorphismProfile00101111101110001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected nonmetrizable Hausdorff noncompact strongly 2-homogeneous spaces with countable
+torsion homeomorphism group, COG, HFPP, no SLH, no CDH [Topology by Example, Homeomorphism Groups,
+profile 00101111101110001101000; Type A (ZFC)]. Does there exist a space that is strongly
+2-homogeneous, has a torsion homeomorphism group, is not compact, is Hausdorff, is connected, is
+not metrizable, has a countable homeomorphism group, has a compact-open topological homeomorphism
+group, has the homeomorphism fixed-point property, is not strongly locally homogeneous, and is not
+countable dense homogeneous? -/
+def HomeomorphismProfile00101111101110001101000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      T2Space X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected T₁ non-Hausdorff noncompact strongly 2-homogeneous spaces with countable torsion
+homeomorphism group, COG, HFPP, SLH, no CDH [Topology by Example, Homeomorphism Groups, profile
+00101111101111001001000; Type A (ZFC)]. Does there exist a space that is strongly 2-homogeneous,
+has a torsion homeomorphism group, is not compact, is not Hausdorff, is T₁, has a countable
+homeomorphism group, has a compact-open topological homeomorphism group, has the homeomorphism
+fixed-point property, is strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00101111101111001001000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(CompactSpace X) ∧
+      ¬(T2Space X) ∧
+      T1Space X ∧
+      TopologyByExample.CountableHomeomorphismGroup X ∧
+      TopologyByExample.CompactOpenHomeoGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
 end TopologyByExample.OpenProblems.HomeomorphismProfiles

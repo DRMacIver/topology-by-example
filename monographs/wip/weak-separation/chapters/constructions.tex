@@ -1,0 +1,275 @@
+\chapter{What the compact subsets can see}\label{constructions}
+
+\section{Two fans with inseparable tips}
+Start with a discrete grid $\N\times\N^{\N}$. Adjoin $p$ and $q$. An open
+set containing $p$ must contain all but finitely many points of each row.
+For $q$ impose the same requirement on columns. These are the only
+restrictions.
+
+Every neighbourhood of $p$ misses only countably many grid points in
+total. It therefore contains an entire column, so meets every
+neighbourhood of $q$. Nevertheless the space is Fr\'echet--Urysohn.
+For $p$ to lie in the closure of a set missing it, that set must meet
+some row infinitely often. Enumerate distinct points of the intersection.
+The argument at $q$ uses a column.
+
+\begin{lemma}
+The grid points of a compact subset are covered by the union of finitely
+many rows and finitely many columns.
+\end{lemma}
+\begin{proof}
+Otherwise pick successively a grid point outside all rows and columns
+already used. The points picked are isolated. The set of them is closed
+because it misses both tips and occupies at most one place in each row
+and column. An infinite closed discrete subspace contradicts compactness.
+\end{proof}
+On the compact set, separate $p$ from $q$ by omitting the chosen columns
+at $p$ and the chosen rows at $q$. Each grid point is closed and isolated.
+Thus every compact subspace is Hausdorff. This alone implies KC square by
+\cref{thm:square}. Indeed, to see that a compact set is closed, adjoin
+one further point and use closedness in the resulting Hausdorff subspace.
+
+\subsection{Making every countable set relatively compact}
+The grid also admits an infinite closed discrete diagonal, so the
+argument leaves room for a stronger question. Can every countable set
+have compact closure while two points still fail to separate and all
+compact subspaces remain Hausdorff?
+
+Use Vaughan's first countable Hausdorff space~\cite{vaughan-1979}.
+We recall the features of the construction that matter here. Its grid
+has points $(\alpha,i)$ with $\alpha<\omega_1$ and $i\in\N$, together
+with two disjoint closed sets $H,K$ of additional points. A row of fixed
+height $i$ is clopen and carries the ordinal topology. The parts of
+bounded rank, through a fixed countable ordinal and including the
+corresponding additional points, are compact. Every countable set has
+compact closure. The crucial feature of the two closed sets is that an
+open set containing either contains whole tails of unboundedly many
+columns, starting at a common finite height.
+
+Collapse $H$ and $K$ separately to $p$ and $q$. The map is closed, since
+saturating a closed set adds at most two closed sets. A closure point
+downstairs therefore lifts to a closure point of the preimage. First
+countability upstairs gives a sequence, proving the Fr\'echet--Urysohn
+property downstairs. A countable subset lifts to a countable subset
+whose compact closure has closed compact image. Thus the quotient is
+$\omega$-bounded, meaning that every countable set has compact closure.
+
+Suppose $U,V$ were disjoint open neighbourhoods of the two tips.
+Their union covers every sufficiently high row. Indeed its complement
+is countably compact and is covered by the countably many open rows.
+Choose a covered row high enough that the two unbounded sets of columns
+from the preceding property meet it inside $U$ and $V$ respectively.
+Alternately choose a larger ordinal from each set. The supremum of this
+sequence is a countable ordinal, and in the chosen row the corresponding
+point lies in both closures. It belongs to one of the two disjoint open
+sets, a contradiction.
+
+A compact subset meets each closed row in a bounded set. The countably
+many bounds have a common countable upper bound, which we can increase
+to include representatives of both tips. On this bounded compact part
+the restricted quotient is a closed surjection from a compact Hausdorff
+space. Distinct fibres have disjoint open neighbourhoods, which shrink
+to saturated ones by closedness of the map. So the image is Hausdorff.
+Again every compact subspace is Hausdorff and the square is KC.
+
+\section{What anticompactness costs}
+No separation hypothesis is needed for the next assertions.
+\begin{proposition}
+An anticompact space is Alexandrov if it is sequential or if every point
+has a compact neighbourhood. If it is sequentially compact, it is finite.
+\end{proposition}
+\begin{proof}
+Alexandrov means that arbitrary intersections of open sets are open.
+Suppose a sequence converges to a point of such an intersection.
+Its range together with its limit is compact, hence finite. Only finitely
+many different traces of the open sets on the range are possible. Taking
+one representative of each shows that the sequence eventually lies in
+the intersection. Sequentiality now suffices.
+
+Alternatively, take a compact neighbourhood at a point of the intersection.
+Use the finitely many traces on that neighbourhood, and intersect their
+representatives with its interior. This gives an open neighbourhood
+contained in the intersection.
+
+Finally, any sequence of distinct points in a sequentially compact space
+has a convergent subsequence. Its range cannot be finite.
+\end{proof}
+An Alexandrov space has a least open neighbourhood at each point. It is
+first countable and locally compact, since any open cover of such a
+neighbourhood has a member containing the whole neighbourhood.
+These observations exclude fifteen assignments left undecided by the
+more elementary implications.
+
+\subsection{Changing tightness without changing sequences}
+Let $N$ be Nov\'ak's subspace of $B=\beta\N$. Recall that $N$ contains
+the principal ultrafilters, meets every infinite closed subset of $B$,
+and has only finite compact subsets. In the usual construction pair off
+ultrafilters by the involution extending the swap of $2n$ and $2n+1$.
+For every countably infinite subset of $B$ select an accumulation point
+outside it, avoiding the principal points and all earlier choices and
+their partners. There are $2^{\mathfrak c}$ eligible accumulation points at each stage
+and fewer earlier choices. The principal and selected points constitute
+$N$. Every infinite closed set contains a selected point, by considering
+a countably infinite subset of it.
+This gives countable compactness. An infinite compact subset would have
+an infinite closed image under the involution missing every selected
+point, a contradiction.
+
+\begin{lemma}
+Every subspace of $B$ meeting every infinite closed set has uncountable
+tightness.
+\end{lemma}
+\begin{proof}
+Call the subspace $D$. Extend a dense sequence in $B^3$ to a continuous
+map $B\to B^3$. Its compact image contains the dense sequence, so it is
+onto. Write $f,g$ for the first two coordinates. Every fibre of $(f,g)$
+is infinite by the third coordinate, hence meets $D$.
+
+Choose $A\subseteq B$ and $p\in\cl A$ witnessing uncountable tightness
+in $B$. Put $E=D\cap f^{-1}(A)$. The image of $\cl E$ under $(f,g)$
+contains $\cl A\times B$ by compactness, with closures taken in $B$.
+Hence $\cl E\cap f^{-1}(p)$ is infinite and closed, and meets $D$. No
+countable subset of $E$ has such a point in its closure, by continuity
+of $f$.
+\end{proof}
+
+Now declare $F\subseteq N$ closed when it contains the old closure of
+each countable subset of $F$. In this finer topology
+\[
+   \operatorname{cl}_{\mathrm{new}} A =
+   \bigcup\{\operatorname{cl}_{\mathrm{old}} C:C\subseteq A,\ C\text{ countable}\}.
+\]
+Indeed the union contains $A$ and is closed by taking countably many
+countable witnesses together. The new space is countably tight, and
+countable sets have exactly their old closures. Even the cluster points
+of every sequence are unchanged, since they are obtained by intersecting
+the closures of all tails. Thus countable compactness survives. Compact
+subsets are still finite by continuity of the identity to the old space.
+
+Doubling a nonprincipal point works in both topologies. It is still in
+the closure of the principal points. Each doubled space is a union of
+two countably compact sheets, and compact subsets project to finite sets
+with finite fibres. The two origins are inseparable. The two versions
+differ in countable tightness, which can be tested on the open sheets.
+
+\section{Two countable grids}
+Compactness and first countability together need not give local
+compactness. Add two points $p,q$ to a discrete grid $\N^2$. At $p$
+take all rows $i\ge n$ together with $p$, and at $q$ all points
+$i+j\ge n$ together with $q$, for $n\in\N$. The latter sets are cofinite,
+giving compactness. In the complement of $q$, any neighbourhood of $p$
+contains a whole closed discrete row. No compact neighbourhood fits.
+The sequence $(i,0)$ converges to both points. Adjoining either one to
+its range gives two compact sets with noncompact intersection.
+
+For a coherent variant discard $p$ and give \emph{every} grid point the
+old neighbourhood rule at $p$, substituting the point itself. Keep the
+rule at $q$. The same row argument prevents local compactness. A subset
+is compact precisely if it contains $q$ or meets each row in finitely
+many points. Indeed in the latter case any nonempty relatively open set
+is cofinite, and an infinite intersection with a row is an obstruction
+in the absence of $q$. The two kinds of compact subsets together are
+closed under intersections. Both examples are $T_1$ and first countable.
+
+\section{Three uses of almost disjointness}
+An almost disjoint family consists of infinite sets any two distinct
+members of which intersect finitely. Maximality on an infinite set
+means that every infinite subset meets some member infinitely.
+
+\subsection{A countable nonsequential space}
+Take an infinite maximal almost disjoint family on $\N$. Adjoin $p$ and
+use the singletons and the members of the family as a closed subbasis.
+Each member inherits the cofinite topology. A nonempty open set misses
+at most a subset of finitely many members and finitely many points, so
+every subset is compact. In particular the space is coherent and locally
+compact. The naturals are dense, since no finite union of members and
+singletons covers a fresh member. Yet a sequence of naturals converging
+to $p$ would have infinite range and eventually avoid every member,
+contradicting maximality. Thus this countable $T_1$ space is not sequential.
+
+\subsection{Injective labels}
+In Van Douwen's construction many blocks have the same label. Now give
+each block a different label. On $X=\mathcal P(\N)$ take a maximal
+almost disjoint family of countably infinite blocks. There are at most
+$\mathfrak c$ blocks, by coding enumerations, so distinct labels
+$\ell(A)\in X$ are available. Declare $U$ open if
+\[
+    \ell(A)\in U\quad\Longrightarrow\quad A\setminus U
+    \text{ is finite}.
+\]
+This makes $X$ sequential, since any infinite part of a block supplies
+a sequence converging to its label. Each singleton is closed. For any
+$S\subseteq A$ the set $S\cup\{\ell(A)\}$ is closed by almost
+disjointness. Thus a sequence meeting $A$ in infinitely many distinct
+terms cannot converge to a point other than $\ell(A)$, by choosing
+$S$ to omit that point. Maximality now yields US, hence KC. It also
+gives a convergent subsequence of every sequence.
+
+Every point has a countable open neighbourhood. Start with the point
+and repeatedly add every block whose label is present. Injectivity
+keeps each stage countable. Consequently compact sets are countable and
+$X$ is noncompact.
+
+\begin{proposition}\label{active}
+A subset of $X$ has compact closure exactly when it meets only finitely
+many blocks infinitely often.
+\end{proposition}
+\begin{proof}
+Call the blocks in question active. A compact set contains the labels
+of all its active blocks by closedness. There are therefore at most
+countably many. If there are countably infinitely many, enumerate them.
+In each, pick a point of the compact set outside all earlier blocks,
+which is possible by almost disjointness. These points are distinct
+and meet every active block only finitely often. Maximality gives a
+contradiction.
+
+Conversely, finitely many active blocks cover the set up to finitely
+many points by maximality. Each block together with its label is compact
+and closed. A finite union of these and the exceptional points is a
+compact closed superset.
+\end{proof}
+
+\subsection{Infinity detects infinitely many active blocks}
+In the one-point compactification $X^*$ an open neighbourhood of infinity
+has closed compact complement in $X$. The old space is open and dense.
+No sequence from $X$ converges to infinity, since it has a subsequence
+converging in $X$ whose range and limit are compact and closed there.
+So $X^*$ fails sequentiality. Yet infinity is in the closure of a set
+of old points exactly when infinitely many blocks are active. Choosing
+countably many such blocks and taking their intersections with the set
+gives a countable witness. Countable tightness at old points follows
+from sequentiality of the open subspace $X$.
+
+To see that $X^*$ is KC, a compact set missing infinity is closed by
+the definition at infinity. For one containing infinity, test its trace
+on $X$ against each convergent sequence together with its limit. Such a
+test set is compact and closed in $X^*$, so its intersection with the
+compact set is compact and closed in $X$. This proves sequential
+closedness of the trace, hence closedness. Finally, choose a block
+containing infinitely many labels, using maximality. Every open
+neighbourhood of its label contains infinitely many labels and so has
+infinitely many active blocks. No compact neighbourhood can contain it.
+This prevents separation from infinity.
+
+\section{Two limits beyond all sequences}
+On $Y=[0,\omega_1)$ adjoin $p,q$ with basic neighbourhoods consisting
+of the point and $Y\setminus F$, where $F$ is closed with finitely many
+accumulation points in $Y$. Every such $F$ is compact. Outside a bounded
+clopen initial segment containing its accumulation points only finitely
+many points remain, by countable compactness. Thus the two open sheets
+$Y\cup\{p\}$ and $Y\cup\{q\}$ are compact and their intersection is not.
+
+Any sequence in $Y$ has a convergent subsequence. The range of that
+subsequence together with its limit is an allowed $F$, so neither tip
+can be its limit. The resulting space has US. Yet a set of ordinals
+accumulates at either tip precisely when it has infinitely many
+accumulation points in $Y$. Choose countably many and witness each by a
+sequence to obtain countable tightness.
+
+Every compact set has closed trace in $Y$, by the same convergent
+sequence test used above. A compact neighbourhood of $p$ avoiding
+$\omega^2$ would therefore omit a whole open neighbourhood of $\omega^2$.
+Such a neighbourhood contains infinitely many limit ordinals, each an
+accumulation point of the neighbourhood. This contradicts the definition
+at $p$. Thus the failure of coherence here comes with a failure of
+local compactness.

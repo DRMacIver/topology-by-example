@@ -1,6 +1,8 @@
 ---
 name: Sequentially compact Tychonoff corkscrew
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.seqCompactTychonoffCorkscrew_not_completelyRegular)"}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew
   module: TopologyByExample.Spaces.OpenProblemFrontierSpaces

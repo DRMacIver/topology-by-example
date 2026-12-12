@@ -2,6 +2,8 @@
 name: Hernández-Gutiérrez–Hrušák–van Mill non-Polish CDH metric space
 aliases: [ZFC non-completely-metrizable CDH metric space]
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.OpenProblemLiteratureSpaces.fitzpatrickZhou_not_completelyMetrizable)"}
 lean:
   type: TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric
   module: TopologyByExample.Spaces.OpenProblemLiteratureSpaces

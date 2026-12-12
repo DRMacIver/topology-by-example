@@ -3,6 +3,8 @@ name: Gap grid with finite deletions
 construction:
   operator: cofinite-refinement
   args: [gap-grid]
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨⟨⟨0, 0⟩⟩⟩"}
 lean:
   type: TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.GapGrid.X
   module: TopologyByExample.Spaces.GapGrid

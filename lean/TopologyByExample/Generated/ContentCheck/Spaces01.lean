@@ -31,6 +31,7 @@ public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Spaces.ClopenTransversalSeed
+public import TopologyByExample.Spaces.CoarseSeparation
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
@@ -43,6 +44,7 @@ public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DieudonnePlank
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DispersionDouble
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
@@ -55,6 +57,7 @@ public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongLexicographicOrder
+public import TopologyByExample.Spaces.MarkerSeparation
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
@@ -85,6 +88,7 @@ public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SharpLayeredSpace
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SolomonVariantDouble
+public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SuslinLine
 public import TopologyByExample.Spaces.SwingleProfiles
@@ -205,6 +209,7 @@ public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
+public import TopologyByExample.OpenProblems.Solutions.TbeOp5701
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -382,6 +387,24 @@ example : Nontrivial TopologyByExample.CompactUltrafilterTopology :=
     inferInstance
 -- corkscrew-dispersion-tree-non-urysohn
 noncomputable example : TopologicalSpace TopologyByExample.S1ClusterCT2NonUrysohnCM := inferInstance
+-- corkscrew-dispersion-tree-non-urysohn: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.S1ClusterCT2NonUrysohnCM ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.DispersionCardinality.dispersionTree_card
+-- Case 1 of corkscrew-dispersion-tree-non-urysohn/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.S1ClusterCT2NonUrysohnCM = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.DispersionCardinality.dispersionTree_card
+-- Case 2 of corkscrew-dispersion-tree-non-urysohn/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.S1ClusterCT2NonUrysohnCM = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.DispersionCardinality.dispersionTree_card
+-- Case 1 of corkscrew-dispersion-tree-non-urysohn/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.S1ClusterCT2NonUrysohnCM < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.DispersionCardinality.dispersionTree_card
+-- Case 2 of corkscrew-dispersion-tree-non-urysohn/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.S1ClusterCT2NonUrysohnCM < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.DispersionCardinality.dispersionTree_card
+-- corkscrew-dispersion-tree-non-urysohn: countable = false
+example : ¬(Countable TopologyByExample.S1ClusterCT2NonUrysohnCM) :=
+    TopologyByExample.DispersionCardinality.dispersionTree_not_countable
 -- corkscrew-dispersion-tree-non-urysohn: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.S1ClusterCT2NonUrysohnCM :=
     TopologyByExample.S1ClusterCT2NonUrysohnCM.countablyMetacompactSpace
@@ -400,6 +423,9 @@ example : T2Space TopologyByExample.S1ClusterCT2NonUrysohnCM :=
 -- corkscrew-dispersion-tree-non-urysohn: urysohn = false
 example : ¬(T25Space TopologyByExample.S1ClusterCT2NonUrysohnCM) :=
     TopologyByExample.S1ClusterCT2NonUrysohnCM.not_t25Space
+-- Result corkscrew-dispersion-tree-non-urysohn/cardinality: Cardinality
+noncomputable example := @TopologyByExample.DispersionCardinality.dispersionTree_card
+assert_standard_axioms TopologyByExample.DispersionCardinality.dispersionTree_card
 -- Condition nonempty of corkscrew-dispersion-tree-non-urysohn
 example : Nonempty TopologyByExample.S1ClusterCT2NonUrysohnCM :=
     inferInstance
@@ -1294,6 +1320,24 @@ noncomputable example := @TopologyByExample.PuncturedInterval.homeomorph
 assert_standard_axioms TopologyByExample.PuncturedInterval.homeomorph
 -- rational-affine-plane-co-line-space
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space := inferInstance
+-- rational-affine-plane-co-line-space: countable-homeomorphism-group = true
+example : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp5701.proved
+-- rational-affine-plane-co-line-space: countable = true
+example : Countable TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space :=
+    TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.countable
+-- rational-affine-plane-co-line-space: finite = false
+example : ¬(Finite TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space) :=
+    TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.not_finite
+-- rational-affine-plane-co-line-space: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space :=
+    TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.preirreducibleSpace
+-- rational-affine-plane-co-line-space: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space :=
+    TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.noetherianSpace
+-- rational-affine-plane-co-line-space: second-countable = true
+example : SecondCountableTopology TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space :=
+    TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.secondCountableTopology
 -- rational-affine-plane-co-line-space: strongly-2-homogeneous = true
 example : TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space :=
     TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.stronglyTwoHomogeneousSpace
@@ -1303,6 +1347,9 @@ example : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample
 -- rational-affine-plane-co-line-space: t1 = true
 example : T1Space TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space :=
     TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.t1Space
+-- Condition nonempty of rational-affine-plane-co-line-space
+example : Nonempty TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space :=
+    ⟨⟨(0,0)⟩⟩
 -- sequential-fan
 noncomputable example : TopologicalSpace TopologyByExample.SequentialFan := inferInstance
 -- sequential-fan: almost-discrete = true
@@ -1474,6 +1521,24 @@ noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCorkscrewT
 -- ultrafilter-corkscrew-tree-non-urysohn: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
     TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.biconnectedSpace
+-- ultrafilter-corkscrew-tree-non-urysohn: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.DispersionCardinality.nonUrysohnTree_card
+-- Case 1 of ultrafilter-corkscrew-tree-non-urysohn/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.DispersionCardinality.nonUrysohnTree_card
+-- Case 2 of ultrafilter-corkscrew-tree-non-urysohn/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.DispersionCardinality.nonUrysohnTree_card
+-- Case 1 of ultrafilter-corkscrew-tree-non-urysohn/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.DispersionCardinality.nonUrysohnTree_card
+-- Case 2 of ultrafilter-corkscrew-tree-non-urysohn/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.DispersionCardinality.nonUrysohnTree_card
+-- ultrafilter-corkscrew-tree-non-urysohn: countable = false
+example : ¬(Countable TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
+    TopologyByExample.DispersionCardinality.nonUrysohnTree_not_countable
 -- ultrafilter-corkscrew-tree-non-urysohn: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
     TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.countablyMetacompactSpace
@@ -1495,6 +1560,9 @@ example : T2Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
 -- ultrafilter-corkscrew-tree-non-urysohn: urysohn = false
 example : ¬(T25Space TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
     TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_t25Space
+-- Result ultrafilter-corkscrew-tree-non-urysohn/cardinality: Cardinality
+noncomputable example := @TopologyByExample.DispersionCardinality.nonUrysohnTree_card
+assert_standard_axioms TopologyByExample.DispersionCardinality.nonUrysohnTree_card
 -- Condition nonempty of ultrafilter-corkscrew-tree-non-urysohn
 example : Nonempty TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
     inferInstance
@@ -1512,6 +1580,9 @@ example : TopologyByExample.AsphericalSpace TopologyByExample.UncountableBouquet
 -- uncountable-bouquet: compact-open-homeo-group = true
 example : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.UncountableBouquet :=
     TopologyByExample.UncountableBouquet.compactOpenHomeoGroup
+-- uncountable-bouquet: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.UncountableBouquet), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.CWComplexes.uncountableBouquet_not_ccc
 -- uncountable-bouquet: cw-complex = true
 example : TopologyByExample.CWComplexSpace TopologyByExample.UncountableBouquet :=
     TopologyByExample.UncountableBouquet.cwComplexSpace
@@ -1533,6 +1604,9 @@ example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Uncountabl
 -- uncountable-bouquet: fixed-point-property = false
 example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.UncountableBouquet) :=
     TopologyByExample.UncountableBouquet.not_fixedPointProperty
+-- uncountable-bouquet: frechet-urysohn = true
+example : FrechetUrysohnSpace TopologyByExample.UncountableBouquet :=
+    TopologyByExample.CWComplexes.bouquet_frechet
 -- uncountable-bouquet: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.UncountableBouquet :=
     TopologyByExample.UncountableBouquet.homeomorphismFixedPointProperty
@@ -1632,8 +1706,26 @@ example : Nonempty TopologyByExample.WarsawCircle :=
     inferInstance
 -- wilansky-ultrafilter-space
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space := inferInstance
+-- wilansky-ultrafilter-space: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.DispersionCardinality.wilansky_le
+-- wilansky-ultrafilter-space: cardinality-at-most-c = false
+example : ¬(Cardinal.mk TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space ≤ Cardinal.continuum) :=
+    TopologyByExample.DispersionCardinality.wilansky_not_le
+-- wilansky-ultrafilter-space: compact = false
+example : ¬(CompactSpace TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space) :=
+    TopologyByExample.Spaces.WilanskyUltrafilterSpace.not_compact
+-- wilansky-ultrafilter-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space :=
+    TopologyByExample.Spaces.WilanskyUltrafilterSpace.separable
+-- wilansky-ultrafilter-space: t2 = false
+example : ¬(T2Space TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space) :=
+    TopologyByExample.Spaces.WilanskyUltrafilterSpace.not_t2
 -- wilansky-ultrafilter-space: unique-sequential-limits = true
 example : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space :=
     TopologyByExample.Spaces.WilanskyUltrafilterSpace.unique
+-- Result wilansky-ultrafilter-space/cardinality: Cardinality
+noncomputable example := @TopologyByExample.DispersionCardinality.wilansky_card
+assert_standard_axioms TopologyByExample.DispersionCardinality.wilansky_card
 
 end TopologyByExample.Generated.ContentCheck.Spaces01
