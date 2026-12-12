@@ -57,6 +57,21 @@ upper leaf at each of the $2n-m$ nonmaxima. It has $4n-m$ points and $2n$
 maxima. Disconnected inputs may have isolated points, so the construction
 first adds an upper leaf at each point. This gives $7n$ points and $4n$ maxima.
 
+A connected order can also be made rigid by putting a zigzag path under
+it. Label its peaks by a walk visiting every original point. Consecutive
+labels must have a common lower bound, which labels the intervening valley.
+Give the last valley the label of its only adjacent peak. Each path point
+lies below precisely the original points above its label. Projection to
+the labels retracts the enlarged order onto the original.
+
+The valleys are the minimal points. The peaks are the nonminimal points
+whose strict predecessors are all minimal. Every automorphism fixes the
+unique peak with just one predecessor and consequently the entire path.
+Each original point is the least original upper bound of some peak, so
+it too is fixed. With $k$ peaks, the path adds $2k$ points. Adding one
+leaf above each nonmaximum then gives a rigid semiregular order with
+$2(n+2k)-m$ points. See [the path proof](../lean/TopologyByExample/Wip/FiniteT0FastFence.lean).
+
 For two rigid semiregular summands, the planner also tries joining maxima
 with largest principal ideals. If both ideals have at least two points, the
 identified point has a strictly larger ideal than every other point. Every

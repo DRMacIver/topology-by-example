@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0FastFixedWedge
+public import TopologyByExample.Wip.FiniteT0FastFence
 public import TopologyByExample.Wip.FiniteT0FastSphereRows
 public import TopologyByExample.Slices.FiniteT0.UpperBoundHomotopy
 import TopologyByExample.Crosswalk.AssertDecl
@@ -38,15 +39,18 @@ open FiniteT0 UpperBound PerfectWedge CWComplexes
 /-- Mark all points with distinct labels and make the result semiregular. -/
 @[expose] def breakSymmetry (p : Model) : Model := Rigidify.semi p (Equiv.refl _)
 
-theorem prepared_agrees (p : Model) [PathConnectedSpace p.carrier]
+open scoped Classical in
+theorem raw_agrees (p : Model) [PathConnectedSpace p.carrier]
     (hd : ¬ DimAtMostOneSpace p.carrier)
     {fp : Bool} (hf : FixedPointProperty p.carrier ↔ fp = true)
     {v : HomotopyValues} (hh : v.Agrees p.carrier)
     (ns : v.simplyConnected = false) {eu : Bool}
     (he : EulerCharacteristicZeroSpace p.carrier ↔ eu = true)
-    (direct : Bool) (ok : direct = true → RigidSpace p.carrier ∧ SemiregularSpace p.carrier) :
-    ∀ i, (coordinate i).holds (if direct then p else breakSymmetry p).carrier ↔
-      markedProfile v eu true true true fp true i = true := by
+    : ∀ i, (coordinate i).holds p.carrier ↔
+      markedProfile v eu (decide (RigidSpace p.carrier))
+        (decide (AbelianHomeomorphismGroup p.carrier))
+        (decide (SemiregularSpace p.carrier)) fp
+        (decide (HomeomorphismFixedPointProperty p.carrier)) i = true := by
   let P := p.carrier
   classical
   have := t0Space_of_isUpperSet (α := P)
@@ -79,6 +83,46 @@ theorem prepared_agrees (p : Model) [PathConnectedSpace p.carrier]
       hh.simplyConnected, hh.aspherical, hh.abelianFundamentalGroup, hh.finiteFundamentalGroup,
       hh.torsionFreeFundamentalGroup, hh.acyclic, hh.rationallyAcyclic, hh.torsionFreeHomology,
       hh.trivialFirstHomology, he]
+  exact hp
+
+/-- Place a path under the order before making it semiregular. -/
+@[expose] def fenced (p : Model) {n : ℕ} (w : Fence.Walk p.carrier n) : Model :=
+  let q := Fence.model p w
+  q.decorate {x | ¬ IsMax x} (fun x ↦ @instDecidableNot _ (q.maxDec x))
+
+theorem fenced_agrees (p : Model) [PathConnectedSpace p.carrier]
+    (hd : ¬ DimAtMostOneSpace p.carrier)
+    {fp : Bool} (hf : FixedPointProperty p.carrier ↔ fp = true)
+    {v : HomotopyValues} (hh : v.Agrees p.carrier)
+    (ns : v.simplyConnected = false) {eu : Bool}
+    (he : EulerCharacteristicZeroSpace p.carrier ↔ eu = true)
+    {n : ℕ} (w : Fence.Walk p.carrier n) :
+    ∀ i, (coordinate i).holds (fenced p w).carrier ↔
+      markedProfile v eu true true true fp true i = true := by
+  have h := raw_agrees p hd hf hh ns he
+  have r := Fence.agrees w h rfl rfl rfl rfl
+  intro i
+  refine (r i).trans ?_
+  fin_cases i <;> rfl
+
+theorem prepared_agrees (p : Model) [PathConnectedSpace p.carrier]
+    (hd : ¬ DimAtMostOneSpace p.carrier)
+    {fp : Bool} (hf : FixedPointProperty p.carrier ↔ fp = true)
+    {v : HomotopyValues} (hh : v.Agrees p.carrier)
+    (ns : v.simplyConnected = false) {eu : Bool}
+    (he : EulerCharacteristicZeroSpace p.carrier ↔ eu = true)
+    (direct : Bool) (ok : direct = true → RigidSpace p.carrier ∧ SemiregularSpace p.carrier) :
+    ∀ i, (coordinate i).holds (if direct then p else breakSymmetry p).carrier ↔
+      markedProfile v eu true true true fp true i = true := by
+  let P := p.carrier
+  classical
+  have := t0Space_of_isUpperSet (α := P)
+  let rig := decide (RigidSpace P)
+  let ab := decide (AbelianHomeomorphismGroup P)
+  let semi := decide (SemiregularSpace P)
+  let homeo := decide (HomeomorphismFixedPointProperty P)
+  have hp : ∀ i, (coordinate i).holds P ↔ markedProfile v eu rig ab semi fp homeo i = true :=
+    raw_agrees p hd hf hh ns he
   cases direct
   case true =>
     obtain ⟨hr, hs⟩ := ok rfl

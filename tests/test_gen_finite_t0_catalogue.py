@@ -13,8 +13,8 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 1982
-    assert sum(n < 200 for n, _ in costs.values()) >= 1681
+    assert len(costs) >= 2022
+    assert sum(n < 200 for n, _ in costs.values()) >= 1693
     assert all(0 <= m <= n <= 1000 for n, m in costs.values())
     assert costs[2776642688] == (6, 4)
     assert costs[2776641664] == (10, 4)
@@ -32,7 +32,22 @@ def test_concrete_catalogue():
     seen = set()
     kinds = Counter()
     for w, term in recipes.items():
-        if w in gen.MARKED_EXTENSIONS or w in plan.rigid:
+        if w in plan.fences:
+            x = plan.fences[w]
+            assert x in seen and w == gen.rigid(x)
+            down = gen.unions.codes({x: plan.direct[x]}, projected=True)[x]
+            peaks, valleys, visits = catalogue.fence(down)
+            assert [peaks[i] for i in visits] == list(range(len(down)))
+            assert len(peaks) == len(valleys)
+            for i, j in enumerate(valleys):
+                assert down[peaks[i]] & (1 << j)
+                if i + 1 < len(peaks):
+                    assert down[peaks[i + 1]] & (1 << j)
+            base = len(down) + 2 * len(peaks)
+            assert costs[w] == (2 * base - costs[x][1], base)
+            assert term.startswith(f"Fence.certified (n := {len(peaks)}) {gen.row(plan.direct[x])}")
+            kinds["fence"] += 1
+        elif w in gen.MARKED_EXTENSIONS or w in plan.rigid:
             x = (gen.MARKED_EXTENSIONS | plan.rigid)[w]
             assert x in seen
             op = "Rigidify.completeRigid" if x & 64 else ".rigid"
@@ -124,8 +139,8 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=158, pair=306, double=421, twins=190, cap=699, rigid=34,
-                         fan=256, product=134, wedge=30, structural=32)
+    assert kinds == dict(code=158, pair=307, double=421, twins=179, cap=699, rigid=26,
+                         fan=267, fence=7, product=134, wedge=30, structural=32)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
 
@@ -156,3 +171,15 @@ def test_size_check_reads_built_models(monkeypatch, capsys):
     sizes[18] = 11
     with pytest.raises(ValueError, match="Word 18 has 11 points"):
         catalogue.check_sizes(plan)
+
+
+def test_fence_can_revisit_a_peak():
+    import pytest
+
+    # Three incomparable minima below a common maximum force a repeated visit.
+    peaks, valleys, visits = catalogue.fence((1, 2, 4, 15))
+    assert len(peaks) == len(valleys) == 5
+    assert peaks.count(3) == 2
+    assert [peaks[i] for i in visits] == list(range(4))
+    with pytest.raises(ValueError, match="components"):
+        catalogue.fence((1, 2))

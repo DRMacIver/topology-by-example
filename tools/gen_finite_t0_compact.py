@@ -86,10 +86,12 @@ ATTACHMENT_SUMMAND = 1465398464
 # Each of the N + 3 rounds subdivides two edges, adding four points.
 TORUS_SIZE = 2 * 161 * 4 + 16
 FIXED_TORUS = TORUS_SIZE + 4 * (TORUS_SIZE + 3)
+# Point and maximum counts after the certified path and upper leaves.
+FENCED_FIXED = {18359488: (158, 84), 2165843136: (221, 117), 2778211520: (63, 33)}
 STRUCTURAL = {
-    18359488: ("FastFixedAbelian", "FixedAbelian.nonzero", symmetry_cost(28, True)),
-    2165843136: ("FastFixedAbelian", "FixedAbelian.zero", symmetry_cost(39, True)),
-    2778211520: ("FastFixedCircle", "FixedCircle.witness", symmetry_cost(11, True)),
+    18359488: ("FastFixedAbelian", "FixedAbelian.nonzero", FENCED_FIXED[18359488][0]),
+    2165843136: ("FastFixedAbelian", "FixedAbelian.zero", FENCED_FIXED[2165843136][0]),
+    2778211520: ("FastFixedCircle", "FixedCircle.witness", FENCED_FIXED[2778211520][0]),
     **{word: ("FastJoinRows", f"DoubleCylinder.JoinRows.{name}", symmetry_cost(size, True))
        for word, name, size in [
            (2761434304, "circleZero", 161 + 10),
@@ -147,10 +149,11 @@ class Plan:
     spheres: dict[int, int]
     circles: dict[int, int]
     fans: dict[int, tuple[int, int]] = field(default_factory=dict)
+    fences: dict[int, int] = field(default_factory=dict)
 
     def unary(self) -> dict[int, int]:
         fans = {w: x for w, (x, _) in self.fans.items()}
-        return self.copies | self.twins | self.rigid | self.spheres | self.circles | fans
+        return self.copies | self.twins | self.rigid | self.spheres | self.circles | fans | self.fences
 
     def words(self) -> set[int]:
         return (self.direct.keys() | self.pairs.keys() | self.caps.keys() | self.unary().keys())

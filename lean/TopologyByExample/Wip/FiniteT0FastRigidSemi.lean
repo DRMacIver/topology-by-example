@@ -248,7 +248,7 @@ theorem semi_word {w v : ℕ} (hw : wordRow32 w ∈ realisedRows)
 
 assert_standard_axioms semi_word
 
-private theorem noIsolated [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X]
+theorem noIsolated [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X]
     [PreconnectedSpace X] (hn : ¬ NormalSpace X) (x : X) (hx : IsMax x) : ¬ IsMin x := by
   intro h
   have hc : IsClopen ({x} : Set X) := by

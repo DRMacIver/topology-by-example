@@ -9,6 +9,7 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+import textwrap
 
 import gen_finite_t0_compact as compact
 
@@ -46,6 +47,35 @@ def direct_wedges(p: compact.Plan) -> dict[int, tuple[int, int, int]]:
     return result
 
 
+def fence(down: tuple[int, ...]) -> tuple[list[int], list[int], list[int]]:
+    """Walk through all points, using common lower bounds to join adjacent peaks."""
+    neighbours = [{j for j, b in enumerate(down) if i != j and a & b}
+                  for i, a in enumerate(down)]
+    remaining = set(range(len(down)))
+    peaks = [min(remaining, key=lambda i: (len(neighbours[i]), i))]
+    remaining.remove(peaks[0])
+    while remaining:
+        # Seek the nearest unvisited vertex, preferring low remaining degree.
+        paths = [[peaks[-1]]]
+        seen = set(paths[0])
+        for path in paths:
+            i = path[-1]
+            options = neighbours[i] & remaining
+            if options:
+                j = min(options, key=lambda k: (len(neighbours[k] & remaining), k))
+                peaks.extend(path[1:] + [j])
+                remaining.remove(j)
+                break
+            for j in sorted(neighbours[i] - seen):
+                paths.append(path + [j])
+                seen.add(j)
+        else:
+            raise ValueError("A single path cannot visit all components")
+    valleys = [(down[i] & down[j]).bit_length() - 1 for i, j in zip(peaks, peaks[1:])]
+    valleys.append(peaks[-1])
+    return peaks, valleys, [peaks.index(i) for i in range(len(down))]
+
+
 def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, int]]]:
     """Find short derivations with known point and maximum counts.
 
@@ -58,7 +88,7 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
     codes = compact.unions.codes(sources, projected=True)
     assert codes.keys() == roots
     result = compact.Plan(**{k: v.copy() for k, v in vars(p).items()})
-    costs: dict[int, tuple[int, int]] = {}
+    costs = compact.FENCED_FIXED.copy()
     for w, down in codes.items():
         below = 0
         for i, mask in enumerate(down):
@@ -104,6 +134,11 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
         for w in compact.unions.caps({x}):
             offer(w, n + m, m, result.caps, x)
         offer(compact.doubles.double(x, connected_only=False), 2 * n, 2 * m, result.copies, x)
+        if (x in roots and x & (8192 | 4096 | 64) == 8192
+                and (target := compact.rigid(x)) is not None and target not in roots):
+            peaks, _, _ = fence(codes[x])
+            base = n + 2 * len(peaks)
+            offer(target, 2 * base - m, base, result.fences, x)
         if x & 64 and not x & 4096:
             # Rigid inputs need no orbit labels. Connected ones have no isolated
             # points and can omit the first set of leaves.
@@ -156,6 +191,14 @@ def recipes(p: compact.Plan) -> dict[int, str]:
             else:
                 assert term == "DoubleCylinder.KleinAttachment.asphericalRow"
                 entries[w] = "DoubleCylinder.KleinAttachment.asphericalModel"
+    orders = compact.unions.codes({x: p.direct[x] for x in p.fences.values()}, projected=True)
+    for w, x in sorted(p.fences.items()):
+        peaks, valleys, visits = fence(orders[x])
+        data = ",\n      ".join(textwrap.fill(str(xs), width=92, subsequent_indent="        ")
+                                 for xs in (peaks, valleys, visits))
+        entries[w] = (f"Fence.certified (n := {len(peaks)}) {compact.row(p.direct[x])}\n"
+                      f"    ⟨{data}⟩\n    {compact.CHECK} {compact.CHECK}\n"
+                      f"    {compact.CHECK} {compact.CHECK} {compact.CHECK}")
     direct = direct_wedges(p)
     rigid = {w: x for w, x in compact.MARKED_EXTENSIONS.items() if w in p.direct} | p.rigid
     assert all(w & 1024 for w in rigid)
@@ -270,6 +313,7 @@ def generate(p: compact.Plan, count: int = 12) -> str:
     imports = compact.table_imports([
         f"public import TopologyByExample.Wip.FiniteT0CompactPart{i}" for i in range(count)
     ])
+    imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFence")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFan")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastProductLayers")
     lines = ["""/-
@@ -327,9 +371,8 @@ set_option Elab.async true
 def check_sizes(p: compact.Plan) -> None:
     """Compare the planner with the built Lean enumerations, avoiding unbounded expansions."""
     plan, costs = smaller_plan(p)
-    # Small structural examples outside the planner. Include their first
-    # derivatives to check where these families cross the size limit.
-    extra = {75506688, 75505664, 2778211520, 2778210496, 1057984}
+    # Check the Klein example and its cap outside the planner.
+    extra = {75506688, 75505664}
     words = costs.keys() | extra
     lean = compact.doubles.DIRECTORY.parents[1]
     export = lean.parent / "tools/export_finite_t0_catalogue.lean"

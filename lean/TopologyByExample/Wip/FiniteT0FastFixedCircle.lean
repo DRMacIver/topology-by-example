@@ -99,9 +99,17 @@ theorem number : eulerNumber C = 0 := by
   rw [Code.eulerNumber_space]
   decide +kernel
 
-/-- The marked finite order for profile 2778211520. -/
+/-- A path visiting every point of the 11-point order. -/
+@[expose] def path2 : Fence.Walk fppCircleElevenCode.Space 11 :=
+  Fence.Data.walk
+    ⟨[0, 4, 2, 6, 1, 7, 3, 5, 8, 9, 10],
+    [0, 2, 2, 1, 1, 3, 3, 5, 5, 7, 10],
+    [0, 4, 2, 6, 1, 7, 3, 5, 8, 9, 10]⟩
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+/-- The rigid finite order for profile 2778211520. -/
 @[expose] def witnessModel : Certified 2778211520 := by
-  refine ⟨FixedWedge.breakSymmetry (.ofCode fppCircleElevenCode), ?_⟩
+  refine ⟨FixedWedge.fenced (.ofCode fppCircleElevenCode) path2, ?_⟩
   unfold Model.Realises
   have := fppCircleEleven_pathConnectedSpace
   have eq : FixedWedge.profile data true true true true = wordRow32 2778211520 := by
@@ -110,9 +118,9 @@ theorem number : eulerNumber C = 0 := by
   rw [← eq]
   have : PathConnectedSpace (Model.ofCode fppCircleElevenCode).carrier :=
     fppCircleEleven_pathConnectedSpace
-  exact FixedWedge.marked_agrees (.ofCode fppCircleElevenCode) wide
+  exact FixedWedge.fenced_agrees (.ofCode fppCircleElevenCode) wide
     (iff_of_true fppCircleEleven_fixedPointProperty rfl) agrees rfl
-    (iff_of_true ((eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero C).mpr number) rfl)
+    (iff_of_true ((eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero C).mpr number) rfl) path2
 
 theorem witness : wordRow32 2778211520 ∈ realisedRows := witnessModel.mem
 
