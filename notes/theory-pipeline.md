@@ -6,7 +6,7 @@ discovery and how to read each kind of evidence. The
 
 ## First integration
 
-Starting with the seven sparse manifests on `e7b10382`, we removed the twelve
+Starting with the seven sparse manifests on `9a05ddd56`, we removed the twelve
 promoted implications from a scratch copy of the integrated theory and checked
 that every old candidate was still consistent. We inserted just those twelve
 clauses and compared the excluded set with the actual difference between
@@ -62,16 +62,26 @@ named witnesses. These results remain in the discovery report for review.
 
 ## Reproduction inputs
 
-The integrated tree at `c32537eb5` has Lean tree `86aad4de`, content tree
+The first 12,362-goal scan used the mathematical inputs at `c32537eb5`,
+with Lean tree `86aad4de`, content tree
 `e25c7c80`, solution tree `465f4c27` and catalogue blob `6fb22073`.
 The ordinary library build checks the promoted implications, classifications
 and witness. Discovery generates its own proof files under `work/theory/`.
 
-The warning-free build completed 27,702 jobs. Lint covered the root, the
-changed hand-written modules and an import bundle containing the solution
-modules. The full Python run passed 1,616 tests, skipped the optional π-Base
-clone check and timed out on one Lean fixture. That fixture passed on a
-serial rerun. The final 47 focused tests included a regression for a carrier
+After integrating compactness implying ω-boundedness and the updated
+compact monograph, we reran the strict audit at `995d18d93` (Lean
+`160e62f8`, content `773d306d`, same solution records and catalogue).
+The expanded solver reused 60,593 queries and solved 8,707. The cold
+audit agreed again. Although 208 source profiles acquired facts, the
+gains over the baseline, study matches, exclusions and reconstructed
+proof records were unchanged.
+
+The warning-free build completed 27,708 jobs. Lint covered the root,
+the changed hand-written modules and an import bundle containing the solution
+modules. The full Python run on the combined studies passed 1,618 tests and skipped
+the optional π-Base clone check. Another 160 checks passed after integrating
+the updated family and prose tests. A separate run of 47 focused tests included
+a regression for a carrier
 with an existing partial order. For construction proofs the preorder in
 the order topology now comes explicitly from the quantified complete linear
 order. On the double arrow, the proof can supply the order and its topology
