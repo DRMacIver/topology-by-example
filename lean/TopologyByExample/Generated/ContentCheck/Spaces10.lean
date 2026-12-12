@@ -11,6 +11,7 @@ public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
@@ -30,6 +31,7 @@ public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CofiniteChains
+public import TopologyByExample.Spaces.CofinitePointExamples
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
@@ -38,9 +40,12 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 public import TopologyByExample.Spaces.CompactHausdorffBatch8Fedorchuk77
 public import TopologyByExample.Spaces.CompactUncountableStar
+public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeIrregularLatticeRudin
 public import TopologyByExample.Spaces.CountableCofinalityTopology
+public import TopologyByExample.Spaces.CountableCoreExampleBranches
+public import TopologyByExample.Spaces.CountableCoreProfile
 public import TopologyByExample.Spaces.DeletedOrdinalCompactification
 public import TopologyByExample.Spaces.DeletedOrdinalFunctions
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
@@ -49,6 +54,7 @@ public import TopologyByExample.Spaces.DieudonnePlankCardinality
 public import TopologyByExample.Spaces.DispersionTailRudinDowker
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
+public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.Gustin
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
@@ -427,6 +433,14 @@ example : Nonempty TopologyByExample.CofiniteNatChain :=
 -- Condition nontrivial of cofinite-nat-chain
 example : Nontrivial TopologyByExample.CofiniteNatChain :=
     inferInstance
+-- cofinite-point-duplicate-countable-branch-space
+noncomputable example : TopologicalSpace (TopologyByExample.CofinitePoint (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point)) := inferInstance
+-- Condition nonempty of cofinite-point-duplicate-countable-branch-space
+example : Nonempty (TopologyByExample.CofinitePoint (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point)) :=
+    inferInstance
+-- Condition nontrivial of cofinite-point-duplicate-countable-branch-space
+example : Nontrivial (TopologyByExample.CofinitePoint (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point)) :=
+    TopologyByExample.CountableCoreExample.duplicate_extension_nontrivial
 -- compact-uncountable-star
 noncomputable example : TopologicalSpace TopologyByExample.CompactUncountableStar := inferInstance
 -- compact-uncountable-star: arc-connected = true

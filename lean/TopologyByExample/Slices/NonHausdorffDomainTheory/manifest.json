@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.NonHausdorffDomainTheory",
-  "input_sha256": "47e060df3683c92a3b8d700d65dfc82445c213d1230ade6acb674ff344da0a77",
+  "input_sha256": "f1b3607d18f4349d7f30fa737468952a7d15ad5166208b54016d5772e05d40ca",
   "properties": [
     "t-d",
     "t1",
@@ -275,8 +275,6 @@
     "00000000100000000000111",
     "00000000100000000001000",
     "00000000100000000001001",
-    "00000000100000000001110",
-    "00000000100000000001111",
     "00000000100000010000000",
     "00000000100000010000001",
     "00000000100000010000100",
@@ -285,8 +283,6 @@
     "00000000100000010000111",
     "00000000100000010001000",
     "00000000100000010001001",
-    "00000000100000010001110",
-    "00000000100000010001111",
     "00000000100010000000000",
     "00000000100010000000001",
     "00000000100010000000100",
@@ -295,8 +291,6 @@
     "00000000100010000000111",
     "00000000100010000001000",
     "00000000100010000001001",
-    "00000000100010000001110",
-    "00000000100010000001111",
     "00000000100010010000000",
     "00000000100010010000001",
     "00000000100010010000100",
@@ -305,24 +299,18 @@
     "00000000100010010000111",
     "00000000100010010001000",
     "00000000100010010001001",
-    "00000000100010010001110",
-    "00000000100010010001111",
     "00000000100100000000000",
     "00000000100100000000001",
     "00000000100100000000100",
     "00000000100100000000101",
     "00000000100100000000110",
     "00000000100100000000111",
-    "00000000100100000001110",
-    "00000000100100000001111",
     "00000000100100010000000",
     "00000000100100010000001",
     "00000000100100010000100",
     "00000000100100010000101",
     "00000000100100010000110",
     "00000000100100010000111",
-    "00000000100100010001110",
-    "00000000100100010001111",
     "00000000100101000000000",
     "00000000100101000000001",
     "00000000100101000000100",
@@ -361,16 +349,12 @@
     "00000000100110000000101",
     "00000000100110000000110",
     "00000000100110000000111",
-    "00000000100110000001110",
-    "00000000100110000001111",
     "00000000100110010000000",
     "00000000100110010000001",
     "00000000100110010000100",
     "00000000100110010000101",
     "00000000100110010000110",
     "00000000100110010000111",
-    "00000000100110010001110",
-    "00000000100110010001111",
     "00000000100111000000000",
     "00000000100111000000001",
     "00000000100111000000100",
@@ -535,10 +519,6 @@
     "00001000000100010000101",
     "00001000000100010000110",
     "00001000000100010000111",
-    "00001000000100010001000",
-    "00001000000100010001001",
-    "00001000000100010001110",
-    "00001000000100010001111",
     "00001000000101000000000",
     "00001000000101000000001",
     "00001000000101000000100",
@@ -595,10 +575,6 @@
     "00001000000110010000101",
     "00001000000110010000110",
     "00001000000110010000111",
-    "00001000000110010001000",
-    "00001000000110010001001",
-    "00001000000110010001110",
-    "00001000000110010001111",
     "00001000000111000000000",
     "00001000000111000000001",
     "00001000000111000000100",
@@ -653,8 +629,6 @@
     "00001000100000000000111",
     "00001000100000000001000",
     "00001000100000000001001",
-    "00001000100000000001110",
-    "00001000100000000001111",
     "00001000100000010000000",
     "00001000100000010000001",
     "00001000100000010000100",
@@ -663,8 +637,6 @@
     "00001000100000010000111",
     "00001000100000010001000",
     "00001000100000010001001",
-    "00001000100000010001110",
-    "00001000100000010001111",
     "00001000100010000000000",
     "00001000100010000000001",
     "00001000100010000000100",
@@ -673,8 +645,6 @@
     "00001000100010000000111",
     "00001000100010000001000",
     "00001000100010000001001",
-    "00001000100010000001110",
-    "00001000100010000001111",
     "00001000100010010000000",
     "00001000100010010000001",
     "00001000100010010000100",
@@ -683,108 +653,80 @@
     "00001000100010010000111",
     "00001000100010010001000",
     "00001000100010010001001",
-    "00001000100010010001110",
-    "00001000100010010001111",
     "00001000100100000000000",
     "00001000100100000000001",
     "00001000100100000000100",
     "00001000100100000000101",
     "00001000100100000000110",
     "00001000100100000000111",
-    "00001000100100000001110",
-    "00001000100100000001111",
     "00001000100100010000000",
     "00001000100100010000001",
     "00001000100100010000100",
     "00001000100100010000101",
     "00001000100100010000110",
     "00001000100100010000111",
-    "00001000100100010001110",
-    "00001000100100010001111",
     "00001000100101000000000",
     "00001000100101000000001",
     "00001000100101000000100",
     "00001000100101000000101",
     "00001000100101000000110",
     "00001000100101000000111",
-    "00001000100101000001110",
-    "00001000100101000001111",
     "00001000100101010000000",
     "00001000100101010000001",
     "00001000100101010000100",
     "00001000100101010000101",
     "00001000100101010000110",
     "00001000100101010000111",
-    "00001000100101010001110",
-    "00001000100101010001111",
     "00001000100101100000000",
     "00001000100101100000001",
     "00001000100101100000100",
     "00001000100101100000101",
     "00001000100101100000110",
     "00001000100101100000111",
-    "00001000100101100001110",
-    "00001000100101100001111",
     "00001000100101110000000",
     "00001000100101110000001",
     "00001000100101110000100",
     "00001000100101110000101",
     "00001000100101110000110",
     "00001000100101110000111",
-    "00001000100101110001110",
-    "00001000100101110001111",
     "00001000100110000000000",
     "00001000100110000000001",
     "00001000100110000000100",
     "00001000100110000000101",
     "00001000100110000000110",
     "00001000100110000000111",
-    "00001000100110000001110",
-    "00001000100110000001111",
     "00001000100110010000000",
     "00001000100110010000001",
     "00001000100110010000100",
     "00001000100110010000101",
     "00001000100110010000110",
     "00001000100110010000111",
-    "00001000100110010001110",
-    "00001000100110010001111",
     "00001000100111000000000",
     "00001000100111000000001",
     "00001000100111000000100",
     "00001000100111000000101",
     "00001000100111000000110",
     "00001000100111000000111",
-    "00001000100111000001110",
-    "00001000100111000001111",
     "00001000100111010000000",
     "00001000100111010000001",
     "00001000100111010000100",
     "00001000100111010000101",
     "00001000100111010000110",
     "00001000100111010000111",
-    "00001000100111010001110",
-    "00001000100111010001111",
     "00001000100111100000000",
     "00001000100111100000001",
     "00001000100111100000100",
     "00001000100111100000101",
     "00001000100111100000110",
     "00001000100111100000111",
-    "00001000100111100001110",
-    "00001000100111100001111",
     "00001000100111110000000",
     "00001000100111110000001",
     "00001000100111110000100",
     "00001000100111110000101",
     "00001000100111110000110",
     "00001000100111110000111",
-    "00001000100111110001110",
-    "00001000100111110001111",
     "00001000100111111000000",
     "00001000100111111000001",
-    "00001000100111111001110",
-    "00001000100111111001111",
     "00001100000000000000000",
     "00001100000000000000001",
     "00001100000000000001000",
@@ -895,8 +837,6 @@
     "00001110100000000000111",
     "00001110100000000001000",
     "00001110100000000001001",
-    "00001110100000000001110",
-    "00001110100000000001111",
     "00001110100000010000000",
     "00001110100000010000001",
     "00001110100000010000100",
@@ -905,8 +845,6 @@
     "00001110100000010000111",
     "00001110100000010001000",
     "00001110100000010001001",
-    "00001110100000010001110",
-    "00001110100000010001111",
     "00001110100010000000000",
     "00001110100010000000001",
     "00001110100010000000100",
@@ -915,8 +853,6 @@
     "00001110100010000000111",
     "00001110100010000001000",
     "00001110100010000001001",
-    "00001110100010000001110",
-    "00001110100010000001111",
     "00001110100010010000000",
     "00001110100010010000001",
     "00001110100010010000100",
@@ -925,8 +861,6 @@
     "00001110100010010000111",
     "00001110100010010001000",
     "00001110100010010001001",
-    "00001110100010010001110",
-    "00001110100010010001111",
     "00001110100101000000001",
     "00001110100101000000101",
     "00001110100101000000111",
@@ -1251,10 +1185,6 @@
     "10001000000100010000101",
     "10001000000100010000110",
     "10001000000100010000111",
-    "10001000000100010001000",
-    "10001000000100010001001",
-    "10001000000100010001110",
-    "10001000000100010001111",
     "10001000000101000000000",
     "10001000000101000000001",
     "10001000000101000000100",
@@ -1311,10 +1241,6 @@
     "10001000000110010000101",
     "10001000000110010000110",
     "10001000000110010000111",
-    "10001000000110010001000",
-    "10001000000110010001001",
-    "10001000000110010001110",
-    "10001000000110010001111",
     "10001000000111000000000",
     "10001000000111000000001",
     "10001000000111000000100",
@@ -1510,10 +1436,6 @@
     "11001000000100010000101",
     "11001000000100010000110",
     "11001000000100010000111",
-    "11001000000100010001000",
-    "11001000000100010001001",
-    "11001000000100010001110",
-    "11001000000100010001111",
     "11001000000101000000000",
     "11001000000101000000001",
     "11001000000101000000100",
@@ -1570,10 +1492,6 @@
     "11001000000110010000101",
     "11001000000110010000110",
     "11001000000110010000111",
-    "11001000000110010001000",
-    "11001000000110010001001",
-    "11001000000110010001110",
-    "11001000000110010001111",
     "11001000000111000000000",
     "11001000000111000000001",
     "11001000000111000000100",
@@ -1797,9 +1715,39 @@
       "proof_index": 12
     },
     {
+      "pattern": "00001100100000000000000",
+      "recipe": "sum(smyth-powerdomain-rationals, uncountable-johnstone-dcpo)",
+      "proof_index": 1137
+    },
+    {
+      "pattern": "00001110100000000000000",
+      "recipe": "sum(sum(omega-one-succ-scott, smyth-powerdomain-rationals), poset-two-zeros)",
+      "proof_index": 1170
+    },
+    {
       "pattern": "00000000000100000000000",
       "recipe": "sum(spec-reals, product(telophase, hofmann-lawson-space))",
       "proof_index": 13
+    },
+    {
+      "pattern": "10000000000100000000000",
+      "recipe": "sum(sum(long-circle, product(line-two-origins, nat-upper-alexandrov)), product(sum(line-two-origins, t1-core-compact-non-locally-compact), almost-disjoint-noetherian-nat))",
+      "proof_index": 1187
+    },
+    {
+      "pattern": "00001000000100000000000",
+      "recipe": "sum(sum(spec-reals, product(line-two-origins, almost-disjoint-noetherian-nat)), product(sum(line-two-origins, t1-core-compact-non-locally-compact), almost-disjoint-noetherian-nat))",
+      "proof_index": 1168
+    },
+    {
+      "pattern": "10001000000100000000000",
+      "recipe": "sum(sum(plane, product(poset-two-zeros, almost-disjoint-noetherian-nat)), product(sum(line-two-origins, t1-core-compact-non-locally-compact), almost-disjoint-noetherian-nat))",
+      "proof_index": 1188
+    },
+    {
+      "pattern": "11001000000100000000000",
+      "recipe": "product(sum(line-two-origins, t1-core-compact-non-locally-compact), almost-disjoint-noetherian-nat)",
+      "proof_index": 1141
     },
     {
       "pattern": "00000000000010000000000",
@@ -1837,6 +1785,11 @@
       "proof_index": 20
     },
     {
+      "pattern": "11001100000010000000000",
+      "recipe": "sum(product(opc-rationals, cantor-two-origins), van-douwen-space)",
+      "proof_index": 1205
+    },
+    {
       "pattern": "00001110000010000000000",
       "recipe": "sum(spec-reals, product(opc-rationals, cantor-two-origins))",
       "proof_index": 21
@@ -1862,9 +1815,39 @@
       "proof_index": 25
     },
     {
+      "pattern": "00001100100010000000000",
+      "recipe": "sum(closed-extension(open-extension(uncountable-johnstone-dcpo)), open-extension(smyth-powerdomain-rationals))",
+      "proof_index": 1169
+    },
+    {
+      "pattern": "00001110100010000000000",
+      "recipe": "sum(open-extension(smyth-powerdomain-rationals), sum(poset-two-zeros, two-omega-one-top-scott))",
+      "proof_index": 1177
+    },
+    {
       "pattern": "00000000000110000000000",
       "recipe": "open-extension(sum(spec-reals, product(telophase, hofmann-lawson-space)))",
       "proof_index": 26
+    },
+    {
+      "pattern": "10000000000110000000000",
+      "recipe": "sum(sum(telophase, product(cofinite-reals, nat-upper-alexandrov)), cofinite-point-countable-branch-space)",
+      "proof_index": 1218
+    },
+    {
+      "pattern": "00001000000110000000000",
+      "recipe": "sum(sum(telophase, product(cofinite-naturals, spec-reals)), cofinite-point-countable-branch-space)",
+      "proof_index": 1214
+    },
+    {
+      "pattern": "10001000000110000000000",
+      "recipe": "sum(open-extension(product(telophase, almost-disjoint-noetherian-nat)), cofinite-point-countable-branch-space)",
+      "proof_index": 1222
+    },
+    {
+      "pattern": "11001000000110000000000",
+      "recipe": "sum(cofinite-point-countable-branch-space, circle)",
+      "proof_index": 1227
     },
     {
       "pattern": "00000000000101000000000",
@@ -2107,6 +2090,11 @@
       "proof_index": 74
     },
     {
+      "pattern": "00001110100000010000000",
+      "recipe": "sum(omega-one-succ-scott, smyth-powerdomain-rationals)",
+      "proof_index": 1139
+    },
+    {
       "pattern": "00000000000100010000000",
       "recipe": "sum(spec-reals, hofmann-lawson-space)",
       "proof_index": 75
@@ -2147,6 +2135,16 @@
       "proof_index": 82
     },
     {
+      "pattern": "11001100000010010000000",
+      "recipe": "sum(sum(opc-arens-fort, one-point-compactification(erdos-space)), van-douwen-space)",
+      "proof_index": 1207
+    },
+    {
+      "pattern": "11101100000010010000000",
+      "recipe": "sum(van-douwen-space, circle)",
+      "proof_index": 1209
+    },
+    {
       "pattern": "00001110000010010000000",
       "recipe": "sum(spec-reals, opc-rationals)",
       "proof_index": 83
@@ -2175,6 +2173,11 @@
       "pattern": "00001000100010010000000",
       "recipe": "open-extension(sum(either-or, johnstone-dcpo))",
       "proof_index": 88
+    },
+    {
+      "pattern": "00001110100010010000000",
+      "recipe": "sum(open-extension(smyth-powerdomain-rationals), omega-one-succ-scott)",
+      "proof_index": 1183
     },
     {
       "pattern": "00000000000110010000000",
@@ -2452,6 +2455,31 @@
       "proof_index": 143
     },
     {
+      "pattern": "00000000000100000001000",
+      "recipe": "sum(sum(sum(sum(opc-discrete-naturals-plus-discrete-naturals, right-order-rational-unit-interval), almost-disjoint-noetherian-nat), poset-two-zeros), countable-branch-space)",
+      "proof_index": 1192
+    },
+    {
+      "pattern": "10000000000100000001000",
+      "recipe": "sum(countable-branch-space, nat-upper-alexandrov)",
+      "proof_index": 1198
+    },
+    {
+      "pattern": "00001000000100000001000",
+      "recipe": "sum(countable-branch-space, nat-top-scott)",
+      "proof_index": 1195
+    },
+    {
+      "pattern": "10001000000100000001000",
+      "recipe": "sum(countable-branch-space, pseudocircle)",
+      "proof_index": 1201
+    },
+    {
+      "pattern": "11001000000100000001000",
+      "recipe": "countable-branch-space",
+      "proof_index": 1189
+    },
+    {
       "pattern": "00000000000010000001000",
       "recipe": "open-extension(sum(johnstone-dcpo, product(two-limit-sequence, nat-upper-alexandrov)))",
       "proof_index": 144
@@ -2487,6 +2515,11 @@
       "proof_index": 150
     },
     {
+      "pattern": "11001100000010000001000",
+      "recipe": "sum(sum(opc-rationals, two-limit-sequence), van-douwen-space)",
+      "proof_index": 1206
+    },
+    {
       "pattern": "00001110000010000001000",
       "recipe": "sum(nat-top-scott, product(opc-rationals, non-coherent-alexandrov))",
       "proof_index": 151
@@ -2510,6 +2543,41 @@
       "pattern": "00001000100010000001000",
       "recipe": "open-extension(sum(johnstone-dcpo, poset-two-zeros))",
       "proof_index": 155
+    },
+    {
+      "pattern": "00000000000110000001000",
+      "recipe": "sum(product(product(almost-disjoint-noetherian-nat, right-order-rational-unit-interval), non-coherent-alexandrov), cofinite-point-countable-branch-space)",
+      "proof_index": 1212
+    },
+    {
+      "pattern": "10000000000110000001000",
+      "recipe": "sum(cofinite-point-countable-branch-space, nat-upper-alexandrov)",
+      "proof_index": 1220
+    },
+    {
+      "pattern": "00001000000110000001000",
+      "recipe": "sum(cofinite-point-countable-branch-space, nat-top-scott)",
+      "proof_index": 1216
+    },
+    {
+      "pattern": "10001000000110000001000",
+      "recipe": "sum(cofinite-point-countable-branch-space, pseudocircle)",
+      "proof_index": 1224
+    },
+    {
+      "pattern": "11001000000110000001000",
+      "recipe": "cofinite-point-countable-branch-space",
+      "proof_index": 1210
+    },
+    {
+      "pattern": "00000000000101000001000",
+      "recipe": "sum(sum(sum(opc-discrete-naturals-plus-discrete-naturals, right-order-rational-unit-interval), almost-disjoint-noetherian-nat), poset-two-zeros)",
+      "proof_index": 1142
+    },
+    {
+      "pattern": "00000000000111000001000",
+      "recipe": "product(product(almost-disjoint-noetherian-nat, right-order-rational-unit-interval), non-coherent-alexandrov)",
+      "proof_index": 1127
     },
     {
       "pattern": "00000000000101100001000",
@@ -2677,6 +2745,16 @@
       "proof_index": 188
     },
     {
+      "pattern": "11001100000010010001000",
+      "recipe": "sum(van-douwen-space, opc-arens-fort)",
+      "proof_index": 1208
+    },
+    {
+      "pattern": "11101100000010010001000",
+      "recipe": "van-douwen-space",
+      "proof_index": 1191
+    },
+    {
       "pattern": "00001110000010010001000",
       "recipe": "sum(nat-top-scott, opc-rationals)",
       "proof_index": 189
@@ -2705,6 +2783,16 @@
       "pattern": "00001000100010010001000",
       "recipe": "open-extension(johnstone-dcpo)",
       "proof_index": 194
+    },
+    {
+      "pattern": "00000000000101010001000",
+      "recipe": "sum(sum(opc-discrete-naturals-plus-discrete-naturals, right-order-rational-unit-interval), almost-disjoint-noetherian-nat)",
+      "proof_index": 1124
+    },
+    {
+      "pattern": "00000000000111010001000",
+      "recipe": "sum(almost-disjoint-noetherian-nat, right-order-rational-unit-interval)",
+      "proof_index": 1130
     },
     {
       "pattern": "00000000000101110001000",
@@ -2827,6 +2915,16 @@
       "proof_index": 218
     },
     {
+      "pattern": "00000000100000000000100",
+      "recipe": "sum(sum(omega-one-two-copies-alexandrov, smyth-powerdomain-rationals), poset-two-zeros)",
+      "proof_index": 1154
+    },
+    {
+      "pattern": "00001110100000000000100",
+      "recipe": "sum(sum(non-coherent-alexandrov, smyth-powerdomain-rationals), either-or)",
+      "proof_index": 1172
+    },
+    {
       "pattern": "00000000000100000000100",
       "recipe": "sum(long-ray, product(telophase, hofmann-lawson-space))",
       "proof_index": 219
@@ -2852,6 +2950,11 @@
       "proof_index": 223
     },
     {
+      "pattern": "11001000000010000000100",
+      "recipe": "sum(sum(cofinite-point(arens-square), countable-power-cofinite-naturals), helly-space)",
+      "proof_index": 1232
+    },
+    {
       "pattern": "00001110000010000000100",
       "recipe": "open-extension(sum(nat-top-scott, product(tangora-connected-space, cantor-two-origins)))",
       "proof_index": 224
@@ -2860,6 +2963,16 @@
       "pattern": "10001110000010000000100",
       "recipe": "open-extension(product(tangora-connected-space, cantor-two-origins))",
       "proof_index": 225
+    },
+    {
+      "pattern": "00000000100010000000100",
+      "recipe": "sum(open-extension(sum(real-scott, sum(two-chains-top-scott, product(poset-two-zeros, discrete-reals)))), open-extension(smyth-powerdomain-rationals))",
+      "proof_index": 1160
+    },
+    {
+      "pattern": "00001110100010000000100",
+      "recipe": "sum(open-extension(smyth-powerdomain-rationals), product(either-or, non-coherent-alexandrov))",
+      "proof_index": 1179
     },
     {
       "pattern": "00000000000110000000100",
@@ -3087,6 +3200,16 @@
       "proof_index": 270
     },
     {
+      "pattern": "00000000100000010000100",
+      "recipe": "sum(omega-one-two-copies-alexandrov, smyth-powerdomain-rationals)",
+      "proof_index": 1135
+    },
+    {
+      "pattern": "00001110100000010000100",
+      "recipe": "sum(discrete-ordinal-limit-successors, smyth-powerdomain-rationals)",
+      "proof_index": 1140
+    },
+    {
       "pattern": "00000000000100010000100",
       "recipe": "sum(long-ray, hofmann-lawson-space)",
       "proof_index": 271
@@ -3120,6 +3243,16 @@
       "pattern": "10001110000010010000100",
       "recipe": "open-extension(tangora-connected-space)",
       "proof_index": 277
+    },
+    {
+      "pattern": "00000000100010010000100",
+      "recipe": "sum(open-extension(sum(either-or, sum(real-scott, two-chains-top-scott))), open-extension(smyth-powerdomain-rationals))",
+      "proof_index": 1164
+    },
+    {
+      "pattern": "00001110100010010000100",
+      "recipe": "sum(open-extension(smyth-powerdomain-rationals), either-or)",
+      "proof_index": 1185
     },
     {
       "pattern": "00000000000110010000100",
@@ -3387,6 +3520,16 @@
       "proof_index": 330
     },
     {
+      "pattern": "00000000100000000000110",
+      "recipe": "sum(sum(nat-two-tops-alexandrov, smyth-powerdomain-rationals), poset-two-zeros)",
+      "proof_index": 1156
+    },
+    {
+      "pattern": "00001110100000000000110",
+      "recipe": "sum(non-coherent-alexandrov, smyth-powerdomain-rationals)",
+      "proof_index": 1138
+    },
+    {
       "pattern": "00000000000100000000110",
       "recipe": "product(telophase, hofmann-lawson-space)",
       "proof_index": 331
@@ -3412,6 +3555,11 @@
       "proof_index": 335
     },
     {
+      "pattern": "11001000000010000000110",
+      "recipe": "sum(cofinite-point(arens-square), countable-power-cofinite-naturals)",
+      "proof_index": 1231
+    },
+    {
       "pattern": "00001110000010000000110",
       "recipe": "open-extension(sum(rationals, product(telophase, nat-top-scott)))",
       "proof_index": 336
@@ -3420,6 +3568,16 @@
       "pattern": "10001110000010000000110",
       "recipe": "open-extension(product(telophase, rationals))",
       "proof_index": 337
+    },
+    {
+      "pattern": "00000000100010000000110",
+      "recipe": "sum(open-extension(sum(real-scott, sum(poset-two-zeros, two-chains-top-scott))), open-extension(smyth-powerdomain-rationals))",
+      "proof_index": 1162
+    },
+    {
+      "pattern": "00001110100010000000110",
+      "recipe": "sum(open-extension(smyth-powerdomain-rationals), poset-two-zeros)",
+      "proof_index": 1181
     },
     {
       "pattern": "00000000000110000000110",
@@ -3627,6 +3785,11 @@
       "proof_index": 378
     },
     {
+      "pattern": "00000000100000010000110",
+      "recipe": "sum(nat-two-tops-alexandrov, smyth-powerdomain-rationals)",
+      "proof_index": 1136
+    },
+    {
       "pattern": "00001110100000010000110",
       "recipe": "smyth-powerdomain-rationals",
       "proof_index": 1117
@@ -3665,6 +3828,11 @@
       "pattern": "10001110000010010000110",
       "recipe": "open-extension(erdos-space)",
       "proof_index": 385
+    },
+    {
+      "pattern": "00000000100010010000110",
+      "recipe": "sum(open-extension(sum(real-scott, two-chains-top-scott)), open-extension(smyth-powerdomain-rationals))",
+      "proof_index": 1166
     },
     {
       "pattern": "00001110100010010000110",
@@ -3912,6 +4080,26 @@
       "proof_index": 433
     },
     {
+      "pattern": "00000000000101000001110",
+      "recipe": "product(product(right-order-rational-unit-interval, two-limit-sequence), gao-space)",
+      "proof_index": 1123
+    },
+    {
+      "pattern": "00000000001101000001110",
+      "recipe": "sum(sum(sum(closed-ray-bounded-rationals, right-order-rational-unit-interval), nat-upper-alexandrov), product(khalimsky-line, non-coherent-alexandrov))",
+      "proof_index": 1148
+    },
+    {
+      "pattern": "00000000000111000001110",
+      "recipe": "product(product(cofinite-naturals, right-order-rational-unit-interval), non-coherent-alexandrov)",
+      "proof_index": 1128
+    },
+    {
+      "pattern": "00000000001111000001110",
+      "recipe": "sum(sum(sum(closed-ray-bounded-rationals, right-order-rational-unit-interval), nat-upper-alexandrov), poset-two-zeros)",
+      "proof_index": 1152
+    },
+    {
       "pattern": "00000000000101100001110",
       "recipe": "sum(nat-top-scott, sum(khalimsky-line, product(two-limit-sequence, nat-upper-alexandrov)))",
       "proof_index": 434
@@ -4080,6 +4268,26 @@
       "pattern": "10001110000010010001110",
       "recipe": "rationals-open-extension",
       "proof_index": 467
+    },
+    {
+      "pattern": "00000000000101010001110",
+      "recipe": "sum(sum(opc-discrete-naturals-plus-discrete-naturals, right-order-rational-unit-interval), cofinite-naturals)",
+      "proof_index": 1125
+    },
+    {
+      "pattern": "00000000001101010001110",
+      "recipe": "sum(sum(sum(closed-ray-bounded-rationals, right-order-rational-unit-interval), nat-upper-alexandrov), khalimsky-line)",
+      "proof_index": 1150
+    },
+    {
+      "pattern": "00000000000111010001110",
+      "recipe": "sum(cofinite-naturals, right-order-rational-unit-interval)",
+      "proof_index": 1131
+    },
+    {
+      "pattern": "00000000001111010001110",
+      "recipe": "sum(sum(closed-ray-bounded-rationals, right-order-rational-unit-interval), nat-upper-alexandrov)",
+      "proof_index": 1133
     },
     {
       "pattern": "00000000000101110001110",
@@ -4307,9 +4515,34 @@
       "proof_index": 1118
     },
     {
+      "pattern": "00001110100000000000001",
+      "recipe": "sum(sum(discrete-reals, sum(two-omega-one-top-scott, product(poset-two-zeros, unit-interval-scott))), closed-extension(smyth-powerdomain-rationals))",
+      "proof_index": 1171
+    },
+    {
       "pattern": "00000000000100000000001",
       "recipe": "closed-extension(sum(spec-reals, product(telophase, hofmann-lawson-space)))",
       "proof_index": 512
+    },
+    {
+      "pattern": "10000000000100000000001",
+      "recipe": "sum(closed-extension(sum(long-circle, product(line-two-origins, nat-upper-alexandrov))), duplicate-countable-branch-space)",
+      "proof_index": 1197
+    },
+    {
+      "pattern": "00001000000100000000001",
+      "recipe": "sum(closed-extension(sum(spec-reals, product(line-two-origins, almost-disjoint-noetherian-nat))), duplicate-countable-branch-space)",
+      "proof_index": 1194
+    },
+    {
+      "pattern": "10001000000100000000001",
+      "recipe": "sum(closed-extension(sum(plane, product(cofinite-reals, cantor-two-origins))), duplicate-countable-branch-space)",
+      "proof_index": 1200
+    },
+    {
+      "pattern": "11001000000100000000001",
+      "recipe": "sum(duplicate-countable-branch-space, plane)",
+      "proof_index": 1204
     },
     {
       "pattern": "00000000000010000000001",
@@ -4377,9 +4610,34 @@
       "proof_index": 1119
     },
     {
+      "pattern": "00001110100010000000001",
+      "recipe": "sum(sum(two-omega-one-top-scott, product(poset-two-zeros, unit-interval-scott)), closed-extension(open-extension(smyth-powerdomain-rationals)))",
+      "proof_index": 1178
+    },
+    {
       "pattern": "00000000000110000000001",
       "recipe": "closed-extension(open-extension(sum(spec-reals, product(telophase, hofmann-lawson-space))))",
       "proof_index": 525
+    },
+    {
+      "pattern": "10000000000110000000001",
+      "recipe": "sum(closed-extension(sum(telophase, product(cofinite-reals, nat-upper-alexandrov))), cofinite-point-duplicate-countable-branch-space)",
+      "proof_index": 1219
+    },
+    {
+      "pattern": "00001000000110000000001",
+      "recipe": "sum(sum(telophase, product(cofinite-reals, spec-reals)), cofinite-point-duplicate-countable-branch-space)",
+      "proof_index": 1215
+    },
+    {
+      "pattern": "10001000000110000000001",
+      "recipe": "sum(closed-extension(product(telophase, almost-disjoint-noetherian-nat)), cofinite-point-duplicate-countable-branch-space)",
+      "proof_index": 1223
+    },
+    {
+      "pattern": "11001000000110000000001",
+      "recipe": "sum(cofinite-point-duplicate-countable-branch-space, circle)",
+      "proof_index": 1228
     },
     {
       "pattern": "00000000000101000000001",
@@ -4722,6 +4980,11 @@
       "proof_index": 593
     },
     {
+      "pattern": "00001110100000010000001",
+      "recipe": "sum(closed-extension(smyth-powerdomain-rationals), omega-one-succ-scott)",
+      "proof_index": 1175
+    },
+    {
       "pattern": "00000000000100010000001",
       "recipe": "closed-extension(sum(spec-reals, hofmann-lawson-space))",
       "proof_index": 594
@@ -4790,6 +5053,11 @@
       "pattern": "00001000100010010000001",
       "recipe": "closed-extension(open-extension(sum(either-or, johnstone-dcpo)))",
       "proof_index": 607
+    },
+    {
+      "pattern": "00001110100010010000001",
+      "recipe": "sum(sum(unit-interval-scott, two-omega-one-top-scott), closed-extension(open-extension(smyth-powerdomain-rationals)))",
+      "proof_index": 1184
     },
     {
       "pattern": "00000000000110010000001",
@@ -5137,6 +5405,11 @@
       "proof_index": 676
     },
     {
+      "pattern": "11001000000000000001001",
+      "recipe": "sum(duplicate-countable-branch-space, metric-fan)",
+      "proof_index": 1203
+    },
+    {
       "pattern": "00001100000000000001001",
       "recipe": "closed-extension(sum(free-ultrafilter-topology, product(poset-two-zeros, nat-top-scott)))",
       "proof_index": 677
@@ -5172,6 +5445,31 @@
       "proof_index": 683
     },
     {
+      "pattern": "00000000000100000001001",
+      "recipe": "sum(sum(closed-extension(sum(nat-top-scott, sum(product(khalimsky-line, non-coherent-alexandrov), product(almost-disjoint-noetherian-nat, nat-upper-alexandrov)))), sum(closed-extension(right-order-rational-unit-interval), two-limit-sequence)), duplicate-countable-branch-space)",
+      "proof_index": 1193
+    },
+    {
+      "pattern": "10000000000100000001001",
+      "recipe": "sum(duplicate-countable-branch-space, nat-two-tops-alexandrov)",
+      "proof_index": 1199
+    },
+    {
+      "pattern": "00001000000100000001001",
+      "recipe": "sum(duplicate-countable-branch-space, nat-top-scott)",
+      "proof_index": 1196
+    },
+    {
+      "pattern": "10001000000100000001001",
+      "recipe": "sum(duplicate-countable-branch-space, pseudocircle)",
+      "proof_index": 1202
+    },
+    {
+      "pattern": "11001000000100000001001",
+      "recipe": "duplicate-countable-branch-space",
+      "proof_index": 1190
+    },
+    {
       "pattern": "00000000000010000001001",
       "recipe": "closed-extension(open-extension(sum(johnstone-dcpo, product(two-limit-sequence, nat-upper-alexandrov))))",
       "proof_index": 684
@@ -5190,6 +5488,11 @@
       "pattern": "10001000000010000001001",
       "recipe": "closed-extension(sum(opc-rationals, product(cofinite-naturals, non-coherent-alexandrov)))",
       "proof_index": 687
+    },
+    {
+      "pattern": "11001000000010000001001",
+      "recipe": "sum(cofinite-point-duplicate-countable-branch-space, opc-arens-fort)",
+      "proof_index": 1226
     },
     {
       "pattern": "00001100000010000001001",
@@ -5227,6 +5530,41 @@
       "proof_index": 694
     },
     {
+      "pattern": "00000000000110000001001",
+      "recipe": "sum(sum(closed-extension(sum(product(poset-two-zeros, nat-top-scott), product(almost-disjoint-noetherian-nat, nat-upper-alexandrov))), sum(closed-extension(right-order-rational-unit-interval), two-limit-sequence)), cofinite-point-duplicate-countable-branch-space)",
+      "proof_index": 1213
+    },
+    {
+      "pattern": "10000000000110000001001",
+      "recipe": "sum(cofinite-point-duplicate-countable-branch-space, nat-two-tops-alexandrov)",
+      "proof_index": 1221
+    },
+    {
+      "pattern": "00001000000110000001001",
+      "recipe": "sum(cofinite-point-duplicate-countable-branch-space, nat-top-scott)",
+      "proof_index": 1217
+    },
+    {
+      "pattern": "10001000000110000001001",
+      "recipe": "sum(cofinite-point-duplicate-countable-branch-space, pseudocircle)",
+      "proof_index": 1225
+    },
+    {
+      "pattern": "11001000000110000001001",
+      "recipe": "cofinite-point-duplicate-countable-branch-space",
+      "proof_index": 1211
+    },
+    {
+      "pattern": "00000000000101000001001",
+      "recipe": "sum(closed-extension(sum(nat-top-scott, sum(product(khalimsky-line, non-coherent-alexandrov), product(almost-disjoint-noetherian-nat, nat-upper-alexandrov)))), sum(closed-extension(right-order-rational-unit-interval), two-limit-sequence))",
+      "proof_index": 1143
+    },
+    {
+      "pattern": "00000000000111000001001",
+      "recipe": "sum(closed-extension(sum(product(poset-two-zeros, nat-top-scott), product(almost-disjoint-noetherian-nat, nat-upper-alexandrov))), sum(closed-extension(right-order-rational-unit-interval), two-limit-sequence))",
+      "proof_index": 1146
+    },
+    {
       "pattern": "00000000000101100001001",
       "recipe": "closed-extension(sum(nat-top-scott, sum(product(khalimsky-line, non-coherent-alexandrov), product(almost-disjoint-noetherian-nat, nat-upper-alexandrov))))",
       "proof_index": 695
@@ -5247,6 +5585,11 @@
       "proof_index": 698
     },
     {
+      "pattern": "11001000000101100001001",
+      "recipe": "sum(alexandroff-duplicate(almost-disjoint-noetherian-nat), column-limit-grid)",
+      "proof_index": 1229
+    },
+    {
       "pattern": "00000000000111100001001",
       "recipe": "closed-extension(sum(product(poset-two-zeros, nat-top-scott), product(almost-disjoint-noetherian-nat, nat-upper-alexandrov)))",
       "proof_index": 699
@@ -5265,6 +5608,11 @@
       "pattern": "10001000000111100001001",
       "recipe": "closed-extension(product(poset-two-zeros, almost-disjoint-noetherian-nat))",
       "proof_index": 702
+    },
+    {
+      "pattern": "11001000000111100001001",
+      "recipe": "sum(alexandroff-duplicate(almost-disjoint-noetherian-nat), two-limit-sequence)",
+      "proof_index": 1230
     },
     {
       "pattern": "00000000000000010001001",
@@ -5392,6 +5740,16 @@
       "proof_index": 727
     },
     {
+      "pattern": "00000000000101010001001",
+      "recipe": "sum(closed-extension(sum(nat-top-scott, sum(khalimsky-line, product(almost-disjoint-noetherian-nat, nat-upper-alexandrov)))), sum(closed-extension(right-order-rational-unit-interval), opc-discrete-naturals-plus-discrete-naturals))",
+      "proof_index": 1145
+    },
+    {
+      "pattern": "00000000000111010001001",
+      "recipe": "sum(closed-extension(sum(closed-ray-bounded-rationals, product(almost-disjoint-noetherian-nat, nat-top-scott))), sum(closed-extension(right-order-rational-unit-interval), opc-discrete-naturals))",
+      "proof_index": 1147
+    },
+    {
       "pattern": "00000000000101110001001",
       "recipe": "closed-extension(sum(nat-top-scott, sum(khalimsky-line, product(almost-disjoint-noetherian-nat, nat-upper-alexandrov))))",
       "proof_index": 728
@@ -5492,6 +5850,16 @@
       "proof_index": 747
     },
     {
+      "pattern": "00000000100000000000101",
+      "recipe": "sum(sum(sum(discrete-reals, two-chains-top-scott), sum(nat-two-tops-alexandrov, product(poset-two-zeros, unit-interval-scott))), closed-extension(smyth-powerdomain-rationals))",
+      "proof_index": 1155
+    },
+    {
+      "pattern": "00001110100000000000101",
+      "recipe": "sum(closed-extension(smyth-powerdomain-rationals), product(poset-two-zeros, discrete-reals))",
+      "proof_index": 1173
+    },
+    {
       "pattern": "00000000000100000000101",
       "recipe": "closed-extension(sum(long-ray, product(telophase, hofmann-lawson-space)))",
       "proof_index": 748
@@ -5525,6 +5893,16 @@
       "pattern": "10001110000010000000101",
       "recipe": "open-extension(product(half-disc, cantor-two-origins))",
       "proof_index": 754
+    },
+    {
+      "pattern": "00000000100010000000101",
+      "recipe": "sum(sum(two-chains-top-scott, sum(omega-one-two-copies-alexandrov, product(poset-two-zeros, unit-interval-scott))), closed-extension(open-extension(smyth-powerdomain-rationals)))",
+      "proof_index": 1161
+    },
+    {
+      "pattern": "00001110100010000000101",
+      "recipe": "sum(closed-extension(open-extension(smyth-powerdomain-rationals)), product(either-or, non-coherent-alexandrov))",
+      "proof_index": 1180
     },
     {
       "pattern": "00000000000110000000101",
@@ -5837,6 +6215,16 @@
       "proof_index": 816
     },
     {
+      "pattern": "00000000100000010000101",
+      "recipe": "sum(sum(sum(discrete-reals, unit-interval-scott), sum(two-chains-top-scott, nat-two-tops-alexandrov)), closed-extension(smyth-powerdomain-rationals))",
+      "proof_index": 1158
+    },
+    {
+      "pattern": "00001110100000010000101",
+      "recipe": "sum(closed-extension(smyth-powerdomain-rationals), either-or)",
+      "proof_index": 1176
+    },
+    {
       "pattern": "00000000000100010000101",
       "recipe": "closed-extension(sum(long-ray, hofmann-lawson-space))",
       "proof_index": 817
@@ -5870,6 +6258,16 @@
       "pattern": "10001110000010010000101",
       "recipe": "open-extension(half-disc)",
       "proof_index": 823
+    },
+    {
+      "pattern": "00000000100010010000101",
+      "recipe": "sum(sum(unit-interval-scott, sum(two-chains-top-scott, omega-one-two-copies-alexandrov)), closed-extension(open-extension(smyth-powerdomain-rationals)))",
+      "proof_index": 1165
+    },
+    {
+      "pattern": "00001110100010010000101",
+      "recipe": "sum(closed-extension(open-extension(smyth-powerdomain-rationals)), either-or)",
+      "proof_index": 1186
     },
     {
       "pattern": "00000000000110010000101",
@@ -6227,6 +6625,16 @@
       "proof_index": 894
     },
     {
+      "pattern": "00000000100000000000111",
+      "recipe": "sum(sum(sum(khalimsky-line, two-chains-top-scott), sum(nat-two-tops-alexandrov, product(poset-two-zeros, unit-interval-scott))), closed-extension(smyth-powerdomain-rationals))",
+      "proof_index": 1157
+    },
+    {
+      "pattern": "00001110100000000000111",
+      "recipe": "sum(closed-extension(smyth-powerdomain-rationals), poset-two-zeros)",
+      "proof_index": 1174
+    },
+    {
       "pattern": "00000000000100000000111",
       "recipe": "closed-extension(product(telophase, hofmann-lawson-space))",
       "proof_index": 895
@@ -6260,6 +6668,16 @@
       "pattern": "10001110000010000000111",
       "recipe": "open-extension(product(metric-fan, cantor-two-origins))",
       "proof_index": 901
+    },
+    {
+      "pattern": "00000000100010000000111",
+      "recipe": "sum(sum(two-chains-top-scott, sum(nat-two-tops-alexandrov, product(poset-two-zeros, unit-interval-scott))), closed-extension(open-extension(smyth-powerdomain-rationals)))",
+      "proof_index": 1163
+    },
+    {
+      "pattern": "00001110100010000000111",
+      "recipe": "sum(closed-extension(open-extension(smyth-powerdomain-rationals)), poset-two-zeros)",
+      "proof_index": 1182
     },
     {
       "pattern": "00000000000110000000111",
@@ -6542,6 +6960,11 @@
       "proof_index": 957
     },
     {
+      "pattern": "00000000100000010000111",
+      "recipe": "sum(sum(sum(khalimsky-line, unit-interval-scott), sum(two-chains-top-scott, nat-two-tops-alexandrov)), closed-extension(smyth-powerdomain-rationals))",
+      "proof_index": 1159
+    },
+    {
       "pattern": "00001110100000010000111",
       "recipe": "closed-extension(smyth-powerdomain-rationals)",
       "proof_index": 1120
@@ -6580,6 +7003,11 @@
       "pattern": "10001110000010010000111",
       "recipe": "open-extension(k-topology)",
       "proof_index": 964
+    },
+    {
+      "pattern": "00000000100010010000111",
+      "recipe": "sum(sum(unit-interval-scott, sum(two-chains-top-scott, nat-two-tops-alexandrov)), closed-extension(open-extension(smyth-powerdomain-rationals)))",
+      "proof_index": 1167
     },
     {
       "pattern": "00001110100010010000111",
@@ -6902,6 +7330,26 @@
       "proof_index": 1027
     },
     {
+      "pattern": "00000000000101000001111",
+      "recipe": "sum(sum(closed-extension(right-order-rational-unit-interval), two-limit-sequence), khalimsky-line)",
+      "proof_index": 1144
+    },
+    {
+      "pattern": "00000000001101000001111",
+      "recipe": "sum(sum(closed-extension(right-order-rational-unit-interval), closed-ray-bounded-rationals), product(khalimsky-line, non-coherent-alexandrov))",
+      "proof_index": 1149
+    },
+    {
+      "pattern": "00000000000111000001111",
+      "recipe": "sum(closed-extension(right-order-rational-unit-interval), two-limit-sequence)",
+      "proof_index": 1129
+    },
+    {
+      "pattern": "00000000001111000001111",
+      "recipe": "sum(sum(closed-extension(right-order-rational-unit-interval), closed-ray-bounded-rationals), poset-two-zeros)",
+      "proof_index": 1153
+    },
+    {
       "pattern": "00000000000101100001111",
       "recipe": "closed-extension(sum(nat-top-scott, sum(khalimsky-line, product(two-limit-sequence, nat-upper-alexandrov))))",
       "proof_index": 1028
@@ -7115,6 +7563,26 @@
       "pattern": "10001110000010010001111",
       "recipe": "open-extension(metric-fan)",
       "proof_index": 1070
+    },
+    {
+      "pattern": "00000000000101010001111",
+      "recipe": "sum(closed-extension(right-order-rational-unit-interval), opc-discrete-naturals-plus-discrete-naturals)",
+      "proof_index": 1126
+    },
+    {
+      "pattern": "00000000001101010001111",
+      "recipe": "sum(sum(closed-extension(right-order-rational-unit-interval), closed-ray-bounded-rationals), khalimsky-line)",
+      "proof_index": 1151
+    },
+    {
+      "pattern": "00000000000111010001111",
+      "recipe": "sum(closed-extension(right-order-rational-unit-interval), opc-discrete-naturals)",
+      "proof_index": 1132
+    },
+    {
+      "pattern": "00000000001111010001111",
+      "recipe": "sum(closed-extension(right-order-rational-unit-interval), closed-ray-bounded-rationals)",
+      "proof_index": 1134
     },
     {
       "pattern": "00000000000101110001111",
@@ -7347,9 +7815,9 @@
       "proof_index": 1116
     }
   ],
-  "candidate_count": 1700,
-  "witness_count": 1123,
-  "unresolved_candidate_count": 577,
+  "candidate_count": 1618,
+  "witness_count": 1233,
+  "unresolved_candidate_count": 385,
   "lean": {
     "module": "TopologyByExample.Slices.NonHausdorffDomainTheory.StudyClassification",
     "correctness": "TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.classify_correct",
@@ -7364,37 +7832,37 @@
     "classify": "TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "0a1afc847c9f85c2a2132a300225eaf81017a8380b3d5e63cf596d699322b255",
-    "CandidateCoverage.lean": "28c3f2a75bd23a4de507f35c8cfd69a4e95e218bbed4b80f3ec75c608fa0bf80",
-    "WitnessCore.lean": "b83e8bc43a62ba2d1c8edc3ba89369b9bb5f8ca77d7ede360c93665ef57a69a6",
-    "WitnessShared00.lean": "baf7aa767aa063cd8353efe57dd07e59a5c08f5a8309204fd18ad423b631ce5f",
-    "WitnessShared01.lean": "e62ebc93a41f745ef28a8699ec8fa2570669f082088a4acd13dbdfedeb4f253b",
-    "WitnessShared02.lean": "d9ea2dce96fd65692ee941b8f055a7be668f608d5684d716aa565dd82b25d807",
-    "WitnessShared03.lean": "de9edc62742ba952c20a9b1fe77cc0daecf46055756533bff0ce1fa851ef6ca1",
-    "WitnessShard00.lean": "81fa3867f741ae73ac15825294e4ed372a19a6db68103e823f192c44c6945c71",
-    "WitnessShard01.lean": "fd04f53fd3df687c73be552ca3e6ebc3778494f3dbe3adfc919ef0d530c99218",
-    "WitnessShard02.lean": "809ef1057de48a19fe01f45efba4c239c6ea8f54a36714ea799a832c345d4d86",
-    "WitnessShard03.lean": "6c910e15b71f051bc27fe48cef97906dddc2dab8c2b4b4db0da6e38cd39ac969",
-    "WitnessShard04.lean": "b6d38bc3f23a5a662527adb0f2ab0443714120dab7e83c94fce862b28f30df46",
-    "WitnessShard05.lean": "977529a782b079cfd910547b674c79a48fc8f3fc8aee92ed43bcf4120eebb706",
-    "WitnessShard06.lean": "7076f7f27cd430b4dffadf73909ffbb1d7cb0d3346eae832c81a193f6b6e197b",
-    "WitnessShard07.lean": "1bc3fd68a012bb1c60ebbd80368149f8eb7799ed7fe66b5151b2b6ace0035415",
-    "WitnessShard08.lean": "8c29cb59cd034b993a657dbce55d9a7a51358e20e4959787feb7e89a72e15e00",
-    "WitnessShard09.lean": "a7752f59d30bf5956889b2ac3cf09373c5a9d9476d303a4114e1fe9168fa0227",
-    "WitnessShard10.lean": "ce3d7543fab60f025dac53a3794aa6e96a5d433be4d4040a75c54a49081dd814",
-    "WitnessShard11.lean": "75699c5a3e2e9cb3c85f2863ed1d809c1e17b5bc910d4a2d0a6e767ef10b3dcd",
-    "WitnessShard12.lean": "c01bdd81c08c3578f52a7832625f7181f645d057f6cf3635b410385d2efb0419",
-    "WitnessShard13.lean": "c4f0d959ae4bec08a25edf248fa3a7f9ed5b7efc2558fa692495a992e7c719f8",
-    "WitnessShard14.lean": "25a433c0aa503d6b96b48aaf497ad2330d4f9009e7a613024d79b91cb17e7f51",
-    "WitnessShard15.lean": "72b753f91ac4161bcf3de0a209008c234cb46ba69389f992e80c8ac651cdfe21",
-    "AllWitnessRows.lean": "0fe2f165372fd6143973742d975550c965af0c7d482f6eeed3b407efea1bf2ba",
-    "StudyClassification.lean": "57f95a576f74eef2a56bfcda94702ec799c62c7e2e5e957a0aad7c1eb366d7cb"
+    "CandidateTable.lean": "1ab5a156523fed5cc4e7674f1e0764faade99553ddbaa7009a69df7ffd497518",
+    "CandidateCoverage.lean": "8d30d9d5abbf128c36fa35118bbc731545af2f11d053b2ae1a7efffe6d749c86",
+    "WitnessCore.lean": "a30a0e52dcca9575c84ecee92e3a43dacb7bfc8b18de354247028245b1deb5ef",
+    "WitnessShared00.lean": "a0d13e59b5074ecaa4d0957775dfab38e0b4eba27a5ebaae7bdeeab9ef56b74b",
+    "WitnessShared01.lean": "c14f4ba68322896712c85856f0d2291159d84063b9b7fa6f8456afc6100b5610",
+    "WitnessShared02.lean": "b41433b07812eed6f3eab6e6ae504192e4bf025b57aeb6368aa15d3f5e5bbe71",
+    "WitnessShared03.lean": "cddc383466d840d3907009fdfbea47fe66a20a173e1ef323b10b6b4d59eaf298",
+    "WitnessShard00.lean": "4013dd7e8fad8936261aa478ea3709a08ac70cb23b55ff418ba2353832ed6d1d",
+    "WitnessShard01.lean": "95f24f699870dd3659d24ed32f04bdcef013a0567be40f57e5cf094691d8e466",
+    "WitnessShard02.lean": "65fa02f77c52919ed54fa1f768f18343304faae29682a134d47702de01871431",
+    "WitnessShard03.lean": "c187058fdcde876df5e412fef6a2f5548d4636782f2580d0c29e566b739c1773",
+    "WitnessShard04.lean": "eaf9d1ba975fe73b8b8bc96ef95fca26b87c2d9acd47bee8a1fd63a79d1458e8",
+    "WitnessShard05.lean": "d09698f96a9685bf71ec6583fa397a36e2fcac6fc96f1357ecdd68df1edab33d",
+    "WitnessShard06.lean": "745e3f4df46114dfdebaf5cb2d41bac4d19202c67dbf286e3741ccb1e0574725",
+    "WitnessShard07.lean": "1d993868368b486d891918d77f83f5e4b90d9bb16b1811cd96c6d195fd484391",
+    "WitnessShard08.lean": "364cb6cefcf1eb554700a781592fb6934e42541047a889654f6f9d1d5d4e28d9",
+    "WitnessShard09.lean": "d0ea601ebc069e58f0ab43a1870b67a36e776dea03090f7f07400256843c33d2",
+    "WitnessShard10.lean": "51d1e6f2c214e2389e5786b5623080d411fbb90ac4f274fb91e30e091c922f74",
+    "WitnessShard11.lean": "4dce532f1a2431001a8f5541358a3459b9bff1a5efe0f686370512401e1e3862",
+    "WitnessShard12.lean": "d78803c1ad33bf2655741263ad62fc7e1ba0bc89318ed20c79bd75e5c4f6a06f",
+    "WitnessShard13.lean": "5f8575e70ca8c598baf2d94bd4a5541ee72b7461035473a6deb72be6074f14b7",
+    "WitnessShard14.lean": "d7f8c1b15b6df3ab779bb32230888f89332e0422c4ee22680d96b53d7d3d7336",
+    "WitnessShard15.lean": "b11b5a3742399e834367f8e4040bb02f0c0cfbc686235e2c0c563830ec20be5d",
+    "AllWitnessRows.lean": "6bcf7adb91553464e8855a248898969a080f8a314d88a1502ece2e82f6c11bd0",
+    "StudyClassification.lean": "58301f8c0eaefc35325d0fa8d0e9fbf3c7e179948ac76731e9d673b9e4bd65fd"
   },
   "ambient": [
     "t0"
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "1abead6589a1119c630c64a71497c4327c2de5f2474f879c10c971873456c975"
+    "source_sha256": "560af266bf628bedb5d7281f6705914a20056709d5481e2e211e0d058344b1fb"
   }
 }

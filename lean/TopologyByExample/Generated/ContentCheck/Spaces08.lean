@@ -46,6 +46,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.HewittCondensedBernsteinCone
 public import TopologyByExample.Spaces.HewittCondensedLongPlank
 public import TopologyByExample.Spaces.HewittStarIndiscreteTail
+public import TopologyByExample.Spaces.HighDimDispersionPartition
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.MichaelLine
@@ -608,6 +609,9 @@ example : TopologyByExample.HasDispersionPoint TopologyByExample.Spaces.HighDimD
 -- high-dim-dispersion-polish-space: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.HighDimDispersionPolishSpace.Space :=
     TopologyByExample.Spaces.HighDimDispersionPolishSpace.separableSpace
+-- high-dim-dispersion-polish-space: weakly-infinite-dimensional = false
+example : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.Spaces.HighDimDispersionPolishSpace.Space) :=
+    TopologyByExample.Spaces.HighDimDispersionPolishSpace.not_weaklyInfiniteDimensional
 -- ivanov-conn-square
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.IvanovConnSquare.Space required_pos_diamond) := inferInstance
 -- ivanov-conn-square: cardinality-at-most-c = false

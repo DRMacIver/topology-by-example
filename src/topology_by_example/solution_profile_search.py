@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from functools import lru_cache
 from itertools import product
 from typing import Iterable
 
@@ -50,19 +51,33 @@ def profile_search(content: Content, goals, *, deeper=48, near_limit=50,
             raise ValueError(f"contradictory profile for {expr_str(expr)}")
         return bits.of(content, row.subject, row, "claimed")
 
-    def scan(state, expr, depth):
-        if state in states:
-            return
-        states[state] = expr
+    # States differing only outside the queries have identical matches and gaps.
+    # Keep their full states for deeper compositions and tie-breaking.
+    relevant = 0
+    for pid, mask in masks.items():
+        relevant |= mask | opposites[pid]
+
+    @lru_cache(maxsize=8192)
+    def projected_gaps(state):
+        exact = []
         gaps = defaultdict(list)
         for pid, goal in masks.items():
             if state & opposites[pid]:
                 continue
             missing = goal & ~state
             if not missing:
-                matches.setdefault(pid, expr)
+                exact.append(pid)
             elif missing.bit_count() <= 2:
                 gaps[missing].append(pid)
+        return exact, gaps
+
+    def scan(state, expr, depth):
+        if state in states:
+            return
+        states[state] = expr
+        exact, gaps = projected_gaps(state & relevant)
+        for pid in exact:
+            matches.setdefault(pid, expr)
         if gaps:
             for missing, ids in gaps.items():
                 # Include the depth in the rank to prefer named witnesses on ties.
