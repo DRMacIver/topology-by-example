@@ -2,9 +2,9 @@
 \label{chap:exclusions}
 
 Between Version~0.1.0 and Version~\MonographVersion, the Lean~4 implication library for Polish
-spaces expanded from $49$ foundational theorems ($13{,}566$ candidates) to $81$ direct $\ZFC$
+spaces expanded from $49$ foundational theorems ($13{,}566$ candidates) to $82$ direct $\ZFC$
 implication theorems inside the 31-property alphabet (together with auxiliary implications passing
-through separation, countability, and Baire category), reducing the candidate cover by $78.1\%$ to
+through separation, countability, and Baire category), reducing the candidate cover by $78.4\%$ to
 \PolishCandCount\ profiles. Every result stated as a Theorem in this chapter is machine-checked in
 Lean~4 without axioms beyond $\ZFC$ (and compiled into the sparse candidate certificate
 \texttt{Topology\allowbreak{}ByExample.\allowbreak{}Slices.\allowbreak{}PolishSpaces.\allowbreak{}CandidateCoverage});
@@ -393,3 +393,33 @@ homogeneity would make it nowhere locally compact. By (2) it would be
 punctiform, hence totally path disconnected. Again it would be discrete,
 contradicting the absence of compact neighbourhoods. Thus each point has
 a compact neighbourhood in its open orbit and hence in $X$. $\blacksquare$
+
+\begin{theorem}
+A homogeneous locally connected Polish space with a countable dispersion
+set is locally compact.
+\end{theorem}
+
+\noindent\emph{Proof.}
+Suppose otherwise. Homogeneity makes $X$ nowhere locally compact. Hence
+there are no isolated points and the complement of a countable dispersion
+set $D$ is dense by the Baire category theorem.
+
+Take a component $U$, open by local connectedness. Separate the dense,
+totally disconnected set $U\setminus D$ into two nonempty relatively
+clopen sets. Their closures in $U$ cover $U$ and meet in a nonempty
+closed subset of $U$ contained in $D$. This countable completely
+metrizable intersection has an isolated point $x$. A connected open
+neighbourhood $V$ of $x$ inside $U$ meeting the intersection only at
+$x$ is disconnected by removal of $x$, since both closures meet
+$V\setminus\{x\}$ and separate it. By homogeneity every point has such
+a neighbourhood.
+
+Now choose a countable base and a countable dense set. In each basic open
+set choose a path for each pair of points of the dense set that can be
+joined there. For any $x$ and $V$ as above, take a basic neighbourhood
+inside $V$. By local path connectedness it contains a path-connected
+open neighbourhood of $x$. This meets both sides of the separation of
+$V\setminus\{x\}$, so it contains a point of the dense set on each side.
+The path chosen for these two points in the basic neighbourhood passes
+through $x$. Thus countably many compact path images cover $X$, a
+contradiction by the Baire category theorem. $\blacksquare$
