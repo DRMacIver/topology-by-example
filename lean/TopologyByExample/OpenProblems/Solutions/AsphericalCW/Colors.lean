@@ -106,7 +106,7 @@ private theorem local_color [LocallyPathConnectedSpace X] [ContinuousConstVAdd G
 /-- A free cyclic action over a compact locally path-connected base admits
 a finite family of equivariant colourings. At every point of the covering,
 some member of the family is locally constant. -/
-theorem exists_colors [CompactSpace X] [LocallyPathConnectedSpace X] {p : ℕ} [NeZero p]
+theorem exists_colors [CompactSpace X] [LocallyPathConnectedSpace X] {p : ℕ}
     [AddAction (ZMod p) E] [IsCancelVAdd (ZMod p) E] [ContinuousConstVAdd (ZMod p) E]
     {q : E → X} (hq : IsCoveringMap q) (hov : ∀ (k : ZMod p) (e : E), q (k +ᵥ e) = q e) :
     ∃ (ι : Type) (_ : Finite ι) (c : ι → E → ZMod p),
