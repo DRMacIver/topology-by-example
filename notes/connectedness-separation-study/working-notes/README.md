@@ -77,6 +77,9 @@ many dispersion sets after at most one common puncture.
 The [two-cover grid](two-core-grid.md) combines both colourings
 when the separator alternative fails. Choosing one row colour
 independently in each column gives a dispersion set missing both cores.
+The [dispersion point argument](two-core-persistent-point.md)
+refines the separator test to preserve candidacy or identifies
+a puncture with arbitrarily thin closed dispersion sets.
 The [affine cut obstruction](two-core-affine.md) rules out bounded
 finite endpoint words and some unbounded ones in a proposed
 infinite-subspace construction for the two-piece case.
