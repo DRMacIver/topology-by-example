@@ -254,9 +254,8 @@ jobs:
       # to main we also lint every added or modified non-generated, non-Wip module under
       # `lean/TopologyByExample/` (catching OpenProblems/Solutions, Forcing, Axioms, etc.
       # immediately); on scheduled/manual clean runs we lint every OpenProblems/Solutions module as
-      # well. The root lint above the loop builds the pinned Batteries driver.
-      # Share Lake startup across the extra modules, keeping one environment per
-      # process and two workers on the four-CPU runner. xargs propagates failures.
+      # well. Clean runs amortize repeated imports across batches. Keep PR
+      # and push checks in each changed module's individual environment.
       - name: lake lint
         if: steps.scope.outputs.run == 'true'
         working-directory: lean
@@ -267,45 +266,34 @@ jobs:
         run: |
           if [ "$CLEAN" = true ]; then
             lake lint -- --no-build TopologyByExample
-          else
-            lake lint -- --no-build TopologyByExample.Core
+            lake env python3 ../tools/lean_solution_lint.py
+            exit 0
           fi
 
+          lake lint -- --no-build TopologyByExample.Core
           extra_mods=()
-          if [ "$CLEAN" = true ]; then
+          diff_base=""
+          if [ "$EVENT" = "pull_request" ] && [ -n "$BASE_SHA" ]; then
+            diff_base="$BASE_SHA"
+          elif [ "$EVENT" = "push" ] && [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            if git -C .. fetch --no-tags --depth=1 origin "$BEFORE_SHA" 2>/dev/null; then
+              diff_base="$BEFORE_SHA"
+            fi
+          fi
+          if [ -n "$diff_base" ]; then
             while IFS= read -r path; do
               [ -n "$path" ] || continue
-              mod="${path#./}"
+              [ -f "../$path" ] || continue
+              mod="${path#lean/}"
               mod="${mod%.lean}"
               mod="${mod//\//.}"
               extra_mods+=("$mod")
             done < <(
-              find TopologyByExample/OpenProblems/Solutions -name '*.lean' 2>/dev/null | sort || true
+              git -C .. diff --name-only --diff-filter=ACMR "$diff_base" HEAD -- 'lean/TopologyByExample/' \
+                | grep -E '^lean/TopologyByExample/.*\.lean$' \
+                | grep -Ev '^lean/TopologyByExample/(Generated|Wip)/|^lean/TopologyByExample/Core\.lean$' \
+                | sort -u || true
             )
-          else
-            diff_base=""
-            if [ "$EVENT" = "pull_request" ] && [ -n "$BASE_SHA" ]; then
-              diff_base="$BASE_SHA"
-            elif [ "$EVENT" = "push" ] && [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
-              if git -C .. fetch --no-tags --depth=1 origin "$BEFORE_SHA" 2>/dev/null; then
-                diff_base="$BEFORE_SHA"
-              fi
-            fi
-            if [ -n "$diff_base" ]; then
-              while IFS= read -r path; do
-                [ -n "$path" ] || continue
-                [ -f "../$path" ] || continue
-                mod="${path#lean/}"
-                mod="${mod%.lean}"
-                mod="${mod//\//.}"
-                extra_mods+=("$mod")
-              done < <(
-                git -C .. diff --name-only --diff-filter=ACMR "$diff_base" HEAD -- 'lean/TopologyByExample/' \
-                  | grep -E '^lean/TopologyByExample/.*\.lean$' \
-                  | grep -Ev '^lean/TopologyByExample/(Generated|Wip)/|^lean/TopologyByExample/Core\.lean$' \
-                  | sort -u || true
-              )
-            fi
           fi
 
           if [ "${#extra_mods[@]}" -gt 0 ]; then
