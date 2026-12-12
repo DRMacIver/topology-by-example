@@ -368,7 +368,7 @@ theorem not_subpara_of_common_point [T1Space X] {p q : X} (hpq : p ≠ q)
     (h : ∀ A B : ℕ → Set X, (∀ n, A n ∈ 𝓝 p) → (∀ n, B n ∈ 𝓝 q) →
       ∃ x, ∀ n, x ∈ A n ∩ B n) : ¬ SubparacompactSpace X := by
   intro hs
-  let U : Set (Set X) := {{p}ᶜ, {q}ᶜ}
+  let U : Set (Set X) := {({p} : Set X)ᶜ, {q}ᶜ}
   have hc : ⋃₀ U = univ := by
     simp [U, ← compl_inter, disjoint_iff_inter_eq_empty.mp (disjoint_singleton.mpr hpq)]
   obtain ⟨V, hv, hp⟩ := hs.refineCover U (by

@@ -20,6 +20,7 @@ public import TopologyByExample.Spaces.NaturalsContinuumPower
 public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.SmallClasses
+import TopologyByExample.Theorems.ClosedRetracts
 
 /-!
 # Compact tests for closed sets and the diagonal
@@ -65,7 +66,7 @@ class KOmega (haus : Bool) (X : Type*) [TopologicalSpace X] : Prop where
     (haus = true → ∀ n, T2Space (K n)) ∧ (⋃ n, K n) = univ ∧
     ∀ A : Set X, (∀ n, IsClosed ((Subtype.val : K n → X) ⁻¹' A)) → IsClosed A
 
-variable {X Y : Type u} [τ : TopologicalSpace X] [TopologicalSpace Y] {b : Bool}
+variable {X : Type u} {Y : Type*} [τ : TopologicalSpace X] [TopologicalSpace Y] {b : Bool}
 
 private theorem coherent_map (e : X ≃ₜ Y) [CompactlyCoherentSpace X] :
     CompactlyCoherentSpace Y := by
@@ -104,8 +105,10 @@ theorem k1h_iff (e : X ≃ₜ Y) : KOneHausdorff X ↔ KOneHausdorff Y :=
 private theorem k2h_map (e : X ≃ₜ Y) [h : KTwoHausdorff Y] : KTwoHausdorff X := by
   constructor
   intro K _ _ _ f g hf hg
-  simpa only [comp_apply, e.injective.eq_iff] using
-    h.out K _ _ (e.continuous.comp hf) (e.continuous.comp hg)
+  have hc : IsClosed ((fun x ↦ (e (f x), e (g x))) ⁻¹' diagonal Y) :=
+    isClosed_preimage_of_compact_tests (s := diagonal Y) (fun A _ _ _ k hk ↦
+      h.out A _ _ hk.fst hk.snd) ((e.continuous.comp hf).prodMk (e.continuous.comp hg))
+  simpa only [diagonal, preimage_ofPred_eq, e.injective.eq_iff] using hc
 
 /-- The coincidence set test is invariant under homeomorphism. -/
 theorem k2h_iff (e : X ≃ₜ Y) : KTwoHausdorff X ↔ KTwoHausdorff Y :=

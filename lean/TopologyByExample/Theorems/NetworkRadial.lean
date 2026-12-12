@@ -70,7 +70,7 @@ theorem sigmaLocallyFiniteNetwork : SigmaLocallyFiniteNetwork RadialInterval := 
   apply (SigmaLocallyFiniteNetwork.invariant homeomorphWedge).mpr
   obtain ⟨b, hb⟩ := exists_seq_basis ℝ
   let L := fun n ↦ if 0 ∈ closure (b n) then ∅ else range fun d ↦ branch d '' b n
-  let C := fun n ↦ Nat.casesOn (motive := fun _ ↦ Set (Set Wedge)) n {{vertex}} L
+  let C := fun n ↦ Nat.casesOn (motive := fun _ ↦ Set (Set Wedge)) n {({vertex} : Set Wedge)} L
   refine ⟨⟨C, ?_, ?_⟩⟩
   · intro q U ho hx
     obtain ⟨⟨t, d⟩, rfl⟩ := surjective_mk q
@@ -90,7 +90,7 @@ theorem sigmaLocallyFiniteNetwork : SigmaLocallyFiniteNetwork RadialInterval := 
     rw [show L n = _ from ite_eq_right hz]
     exact mem_range_self d
   · rintro (_ | n)
-    · change LocallyFinite (fun b : ({{vertex}} : Set (Set Wedge)) ↦ b.val)
+    · change LocallyFinite (fun b : ({({vertex} : Set Wedge)} : Set (Set Wedge)) ↦ b.val)
       exact locallyFinite_of_finite _
     · change LocallyFinite (fun b : L n ↦ b.val)
       by_cases hz : 0 ∈ closure (b n)
