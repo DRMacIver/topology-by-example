@@ -11,6 +11,7 @@ import argparse
 import json
 from pathlib import Path
 
+from study_sum_search import study_sums
 from row_transfers import Theory, load_content, row_catalogue
 from topology_by_example.expand_open_problems import ExistingOpenProblemsIndex
 from topology_by_example.slices import row_str
@@ -102,6 +103,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("study")
     parser.add_argument("--require", default="", help="comma-separated study literals, ~ for false")
+    parser.add_argument("--sums", action="store_true",
+                        help="close the witness inventory under finite sums (requires iff-all transfers)")
     parser.add_argument("--deeper", type=int, default=12)
     parser.add_argument("-o", "--output", type=Path, required=True)
     args = parser.parse_args()
@@ -116,6 +119,15 @@ def main():
     goals, excluded = screen(content, study, required)
     operators = [k for k, op in content.operators.items() if not op.stub and op.arity in (1, 2)]
     result = profile_search(content, goals, operators=operators, deeper=args.deeper) if goals else {}
+    if args.sums and goals:
+        found = result["candidates"]
+        extras = study_sums(content, study, {k: v["recipe"] for k, v in found.items()},
+                            sorted(goals.keys() - found.keys()))
+        result["finite_sum_hits"] = len(extras)
+        found.update({k: {"recipe": v, "value": True} for k, v in extras.items()})
+        for gap in result["near_misses"]:
+            gap["targets"] = [k for k in gap["targets"] if k not in extras]
+        result["near_misses"] = [gap for gap in result["near_misses"] if gap["targets"]]
     report = dict(study=args.study, unverified=True, queries=goals, excluded=excluded, search=result)
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
 

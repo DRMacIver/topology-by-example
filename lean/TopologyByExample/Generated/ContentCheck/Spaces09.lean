@@ -9,6 +9,7 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
@@ -29,6 +30,7 @@ public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CocountableFibreProperties
 public import TopologyByExample.Spaces.CocountableFibreSpace
+public import TopologyByExample.Spaces.CofinitePointExamples
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompactCantorBiconnected
@@ -44,6 +46,8 @@ public import TopologyByExample.Spaces.CompleteErdos
 public import TopologyByExample.Spaces.CompleteErdosInfinity
 public import TopologyByExample.Spaces.CompleteErdosTruncation
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohnRudin
+public import TopologyByExample.Spaces.CountableCoreExampleBranches
+public import TopologyByExample.Spaces.CountableCoreProfile
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
@@ -462,6 +466,14 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.CocountableFibre.RealSp
     TopologyByExample.CocountableFibre.not_weaklyLocallyCompactSpace (ℝ ⊕ ℝ)
 -- Condition nonempty of cocountable-fibre-attachment
 example : Nonempty TopologyByExample.CocountableFibre.RealSpace :=
+    inferInstance
+-- cofinite-point-countable-branch-space
+noncomputable example : TopologicalSpace (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point) := inferInstance
+-- Condition nonempty of cofinite-point-countable-branch-space
+example : Nonempty (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point) :=
+    inferInstance
+-- Condition nontrivial of cofinite-point-countable-branch-space
+example : Nontrivial (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point) :=
     inferInstance
 -- compact-dispersion-cantor
 noncomputable example : TopologicalSpace TopologyByExample.CompactDispersionCantor := inferInstance

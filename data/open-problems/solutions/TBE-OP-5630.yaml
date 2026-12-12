@@ -1,0 +1,9 @@
+problem_id: TBE-OP-5630
+resolution: disproved
+date: "2026-12-12"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5630.disproved
+notes: "The space contains a closed copy of the Rubin–Schori–Walsh space. Weak infinite dimensionality passes to closed subspaces."
