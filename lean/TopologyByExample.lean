@@ -319,6 +319,7 @@ public import TopologyByExample.Spaces.EllentuckCompactness
 public import TopologyByExample.Spaces.EllentuckNormality
 public import TopologyByExample.Spaces.ErdosCardinality
 public import TopologyByExample.Spaces.ErdosClopen
+public import TopologyByExample.Spaces.ErdosHomogeneity
 public import TopologyByExample.Spaces.ErdosNormExtension
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosProperties
