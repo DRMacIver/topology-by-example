@@ -15,27 +15,36 @@ def test_compact_plan():
     previous = gen.unions.OUTPUT.read_text()
     additions = previous.split("def additional : List ℕ :=", 1)[1].split("]", 1)[0]
     known.update(map(int, re.findall(r"\d+", additions)))
-    earlier = gen.closure(known, connected_only=True)
+
+    def legacy(words, *, connected_only=False):
+        return gen.closure(words, connected_only=connected_only, rigidify=False)
+
+    earlier = legacy(known, connected_only=True)
     assert len(earlier) == 1617
     assert earlier <= p.words()
     previous = gen.torsion.previous_sources()
     base = {w: s for w, s in previous.items() if not s.namespace.startswith("FastExtensions")}
     before = {w: s for w, s in base.items() if not s.namespace.startswith("FastWedges")}
-    prev = gen.closure(before.keys() | gen.unions.candidates(gen.unions.metrics(before)).keys(),
-                       connected_only=True)
+    prev = legacy(before.keys() | gen.unions.candidates(gen.unions.metrics(before)).keys(),
+                  connected_only=True)
     assert prev <= p.words()
-    wedges = gen.closure(base.keys() | gen.unions.candidates(gen.unions.metrics(base)).keys(),
-                         connected_only=True)
+    wedges = legacy(base.keys() | gen.unions.candidates(gen.unions.metrics(base)).keys(),
+                    connected_only=True)
     assert wedges <= p.words()
-    returns = gen.closure(base.keys() | gen.unions.candidates(gen.unions.metrics(base)).keys())
+    returns = legacy(base.keys() | gen.unions.candidates(gen.unions.metrics(base)).keys())
     assert len(returns - wedges) == 41
     assert returns <= p.words()
-    extended = gen.closure(previous.keys() | gen.unions.candidates(gen.unions.metrics(previous)).keys())
+    extended = legacy(previous.keys() | gen.unions.candidates(gen.unions.metrics(previous)).keys())
     assert len(extended - returns) == 10
     assert extended <= p.words()
     spheres = {3833594880, 3833593856}
     assert spheres <= p.words() - extended
-    assert len(p.words() - extended - spheres) == 72
+    base = gen.sources()
+    prior = legacy(base.keys() | gen.unions.candidates(gen.unions.metrics(base)).keys())
+    assert len(prior - extended - spheres) == 72
+    assert prior <= p.words()
+    assert len(p.words() - prior) == 6
+    assert all(w >> 22 & 511 == 402 for w in p.words() - prior)
     extra = wedges - prev
     assert len(extra) == 94
     assert all((w >> 22) & 511 in (272, 336, 400) for w in extra)
@@ -46,11 +55,12 @@ def test_compact_plan():
     assert sum((w >> 22) & 511 in (272, 400, 402) for w in new) == 40
     assert p.words() <= gen.doubles.allowed()
     assert len(p.direct) <= 206
-    base = gen.sources()
     assert all(base[w] == s for w, s in p.direct.items())
     assert all(gen.doubles.double(x, connected_only=False) == w for w, x in p.copies.items())
     assert all(gen.twin(x) == w for w, x in p.twins.items())
-    edges = p.caps | p.copies | p.twins
+    assert all(gen.rigid(x) == w for w, x in p.rigid.items())
+    assert not (prior & p.rigid.keys())
+    edges = p.caps | p.copies | p.twins | p.rigid
     for w in p.words():
         path = set()
         while w not in p.direct and w not in p.pairs:
