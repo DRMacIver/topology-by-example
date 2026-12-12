@@ -27160,7 +27160,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.12, Open Problem 9.12.3, p. 691",
       "axioms_or_forcing_note": "ZFC (every Tychonoff space embeds closed in a pseudocompact abelian group by Problem 9.11.C).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Disproved in ZFC. A countably compact subspace of βℕ has two sequences with complementary sets of free ultrafilters along which they converge. This precludes a closed embedding into a countably compact group.",
       "rank": 864,
       "id": "TBE-OP-0864"
     },
@@ -82075,8 +82075,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 1B.9 (?499), p. 325",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Comfort noted an affirmative answer would produce a ZFC countably compact homogeneous space with non-countably-compact square.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Disproved in ZFC. The example for TBE-OP-0864 admits no closed embedding into any countably compact Hausdorff group.",
       "rank": 2828,
       "id": "TBE-OP-2828"
     },
@@ -82104,8 +82104,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 1B.8 (part 1, ?498), p. 325",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. By contrast, Comfort and van Mill (1988) proved no nonempty space admits a free (PAG, PAG)-group.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Disproved in ZFC. No nonempty Tychonoff space admits a free countably compact abelian group with this universal property.",
       "rank": 2829,
       "id": "TBE-OP-2829"
     },
@@ -94121,8 +94121,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 1B.8 (part 2, ?498), p. 325",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Disproved in ZFC. Already the one-point space has no such free group, by the obstruction for all nonempty spaces in TBE-OP-2829.",
       "rank": 3261,
       "id": "TBE-OP-3261"
     },
