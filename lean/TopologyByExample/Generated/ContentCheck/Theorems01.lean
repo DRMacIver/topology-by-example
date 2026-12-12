@@ -4999,6 +4999,39 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.normalSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.normalSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ omega-bounded
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    ∀ s : Set X, s.Countable → IsCompact (closure s) := by
+  have s1 : ∀ s : Set Empty, s.Countable → IsCompact (closure s) := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → CompactSpace Empty := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Empty)
+    have v_compact : CompactSpace Empty := (i_2 v_finite)
+    have i_3 : (CompactSpace Empty) → ∀ s : Set Empty, s.Countable → IsCompact (closure s) := by
+      intro h1
+      exact (fun _ _ ↦ isClosed_closure.isCompact : ∀ s : Set Empty, s.Countable → IsCompact (closure s))
+    have v_omega_bounded : ∀ s : Set Empty, s.Countable → IsCompact (closure s) := (i_3 v_compact)
+    exact v_omega_bounded
+  have s2 : ∀ s : Set Unit, s.Countable → IsCompact (closure s) := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
+    have i_2 : (CompactSpace Unit) → ∀ s : Set Unit, s.Countable → IsCompact (closure s) := by
+      intro h1
+      exact (fun _ _ ↦ isClosed_closure.isCompact : ∀ s : Set Unit, s.Countable → IsCompact (closure s))
+    have v_omega_bounded : ∀ s : Set Unit, s.Countable → IsCompact (closure s) := (i_2 v_compact)
+    exact v_omega_bounded
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.omegaBounded_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.omegaBounded_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ open-orbits
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.OpenOrbitsSpace X := by

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.CompactProfiles
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.OpenProblems.BetaNatAndUltrafilters
 public import TopologyByExample.OpenProblems.SelectionAndReals
@@ -44,17 +45,17 @@ public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
 /-!
 # Open Problems in Topology
 
-Root import module for the formalized catalogue of 4,830 open problems in pure topology and
+Root import module for the formalized catalogue of open problems in pure topology and
 project-frontier conjectures, paired with the ranked bibliographic metadata and source coverage
 ledger under `notes/open-problems-survey/`.
 
 The shared predicates, cardinal invariants, selection principles, function spaces, topological
 group properties, continuum predicates, and dimension predicates live in
 `TopologyByExample.OpenProblems.Definitions` and `TopologyByExample.OpenProblems.DefinitionsExt`.
-The 33 problem modules cover both the ten core thematic modules and the exhaustive four-wave
+The problem modules cover the core modules and the four-wave
 sweep of the project's reference collection:
 
-* **Core thematic modules (10):** `FrontierMined`, `SetTheoreticFlagship`,
+* **Core modules (11):** `CompactProfiles`, `FrontierMined`, `SetTheoreticFlagship`,
   `BetaNatAndUltrafilters`, `SelectionAndReals`, `CompactaAndHomogeneity`, `GeneralAndOrdered`,
   `CpTheoryAndFunctionSpaces`, `TopologicalGroups`, `ContinuaAndDimension`, and
   `CardinalInvariantsAndPartitions`.
