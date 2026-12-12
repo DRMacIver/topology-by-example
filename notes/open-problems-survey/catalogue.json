@@ -21456,7 +21456,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.3.7 (Tychonoff), Sec. 5.3, p. 316",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Every nonempty space is an open continuous image of a Hausdorff Boolean topological group.",
       "rank": 660,
       "id": "TBE-OP-0660"
     },
@@ -34560,7 +34560,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.3.7 (regular), Sec. 5.3, p. 316",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "The construction for TBE-OP-0660 applies to every nonempty space.",
       "rank": 1129,
       "id": "TBE-OP-1129"
     },
@@ -57071,7 +57071,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.3.7 (Hausdorff), Sec. 5.3, p. 316",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "The construction for TBE-OP-0660 applies to every nonempty space.",
       "rank": 1934,
       "id": "TBE-OP-1934"
     },
