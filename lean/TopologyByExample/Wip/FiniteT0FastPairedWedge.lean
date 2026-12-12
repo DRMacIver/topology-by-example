@@ -39,14 +39,14 @@ structure Piece (X : Type) [TopologicalSpace X] [Finite X]
   number : eulerNumber X = χ
   wide : ¬ DimAtMostOneSpace X
 
-private def axes (x : X) (y : Y) : Set (X × Y) := {z | z.2 = y ∨ z.1 = x}
+/-- Two axes meeting at the chosen points. -/
+@[expose] def axes (x : X) (y : Y) : Set (X × Y) := {z | z.2 = y ∨ z.1 = x}
 
-private theorem attach (a : Piece X l m perfect) (b : Piece Y r n perfect) {x : X} {y : Y}
-    (hx : IsMax x) (hy : IsMax y) : Piece (axes x y) (l && r) (m + n - 1) perfect := by
-  have := a.connected
-  have := b.connected
-  have := t0Space_of_isUpperSet (α := X)
-  have := t0Space_of_isUpperSet (α := Y)
+theorem axes_data [PathConnectedSpace X] [PathConnectedSpace Y] {x : X} {y : Y}
+    (hx : IsMax x) (hy : IsMax y) (hd : ¬ DimAtMostOneSpace X) :
+    PathConnectedSpace (axes x y) ∧ ¬ DimAtMostOneSpace (axes x y) ∧
+      ∃ (A B : Set (axes x y)) (p : axes x y), IsOpenWedge A B p ∧
+        Nonempty (A ≃ₜ X) ∧ Nonempty (B ≃ₜ Y) := by
   let A : Set (axes x y) := {z | z.val.2 = y}
   let B : Set (axes x y) := {z | z.val.1 = x}
   let p : axes x y := ⟨(x, y), Or.inl rfl⟩
@@ -81,9 +81,9 @@ private theorem attach (a : Piece X l m perfect) (b : Piece Y r n perfect) {x : 
     (g.symm.surjective.pathConnectedSpace g.symm.continuous)
   have ht : PathConnectedSpace (axes x y) :=
     pathConnectedSpace_iff_univ.mpr (h.union_eq ▸ ha.union hb ⟨p, h.mem_inter⟩)
-  refine ⟨ht, agrees h f g a.homotopy b.homotopy, by rw [euler h f g, a.number, b.number], ?_⟩
-  intro hd
-  apply a.wide
+  refine ⟨ht, ?_, A, B, p, h, ⟨f⟩, ⟨g⟩⟩
+  intro hdim
+  apply hd
   apply FinitePoset.dimAtMostOneSpace_iff.mpr
   intro z
   by_cases mz : IsMin z
@@ -91,7 +91,7 @@ private theorem attach (a : Piece X l m perfect) (b : Piece Y r n perfect) {x : 
       (le_antisymm hu.2 (mz hu.2)).trans (le_antisymm (mz hv.2) hv.2)
     exact (ncard_le_one_iff_subsingleton.mpr hs).trans (by decide)
   let embed (u : X) : axes x y := ⟨(u, y), Or.inl rfl⟩
-  refine le_trans ?_ (FinitePoset.dimAtMostOneSpace_iff.mp hd (embed z))
+  refine le_trans ?_ (FinitePoset.dimAtMostOneSpace_iff.mp hdim (embed z))
   refine ncard_le_ncard_of_injOn embed (fun u hu ↦ ⟨?_, hu.2, le_rfl⟩)
     (fun u _ v _ e ↦ congrArg (fun t : axes x y ↦ t.val.1) e)
   intro v hv
@@ -99,6 +99,15 @@ private theorem attach (a : Piece X l m perfect) (b : Piece Y r n perfect) {x : 
   · exact ⟨hu.1 hv.1, le_of_eq (Eq.symm k)⟩
   · have hxu : x ≤ u := (le_of_eq (Eq.symm k)).trans hv.1
     exact (mz ((le_antisymm hu.2 ((hx (hxu.trans hu.2)).trans hxu)) ▸ hu.1)).elim
+
+private theorem attach (a : Piece X l m perfect) (b : Piece Y r n perfect) {x : X} {y : Y}
+    (hx : IsMax x) (hy : IsMax y) : Piece (axes x y) (l && r) (m + n - 1) perfect := by
+  have := a.connected
+  have := b.connected
+  have := t0Space_of_isUpperSet (α := X)
+  have := t0Space_of_isUpperSet (α := Y)
+  obtain ⟨ht, hd, A, B, p, h, ⟨f⟩, ⟨g⟩⟩ := axes_data hx hy a.wide
+  exact ⟨ht, agrees h f g a.homotopy b.homotopy, by rw [euler h f g, a.number, b.number], hd⟩
 
 /-- Existence of a space with the indicated invariants and a free involution. -/
 @[expose] def Free (tf : Bool) (χ : ℤ) (perfect : Bool := true) : Prop :=

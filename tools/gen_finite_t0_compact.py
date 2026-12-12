@@ -50,6 +50,13 @@ def symmetry_cost(n: int, abelian: bool) -> int:
     return n << (n.bit_length() + 4) if abelian else 3 * n
 
 
+# A maximum of each summand is identified before rigid marking.
+FIXED_WEDGES = {
+    2216174784: (2753044672, 1465398464),
+    270017728: (2090345664, 320349376),
+}
+
+
 STRUCTURAL = {
     **{word + (128 if ab else 0): (
         "FastTorsionRows", f"(PerfectWedge.torsion{name} {str(eu).lower()} {str(ab).lower()})",
@@ -188,6 +195,10 @@ def compose(direct: dict[int, doubles.Source], data: dict[int, tuple[int, int]])
 
 def sources() -> dict[int, doubles.Source]:
     base = torsion.previous_sources()
+    for w, (x, y) in FIXED_WEDGES.items():
+        assert w not in base
+        size = base[x].points + base[y].points - 1
+        base[w] = doubles.Source(symmetry_cost(size, True), w, "FastFixedRows")
     for w, (namespace, _, points) in STRUCTURAL.items():
         assert w not in base
         base[w] = doubles.Source(points, w, namespace)
@@ -218,7 +229,8 @@ def plan() -> Plan:
     required.update(extensions.PATHS)
     required.update(torsion.SITES)
     required.add(torsion.LEFT)
-    seeds.update(required, STRUCTURAL)
+    required.update(w for pair in FIXED_WEDGES.values() for w in pair)
+    seeds.update(required, STRUCTURAL, FIXED_WEDGES)
     mandatory = seeds - {w for w in seeds - required
                          if base[w].namespace.startswith("Reduced") and rigid(w) == w}
     primary = {w: data[w] for w in sorted(seeds & data.keys())}
@@ -280,6 +292,8 @@ def row(source: doubles.Source) -> str:
 
 def proof(p: Plan, w: int) -> str:
     if w in p.direct:
+        if w in FIXED_WEDGES:
+            return f"fixed{w}"
         if w in STRUCTURAL:
             return STRUCTURAL[w][1]
         return row(p.direct[w]) + ".mem"
@@ -322,6 +336,10 @@ def aggregate(p: Plan) -> str:
             ns = p.direct[v].namespace
             out.extend([f"private theorem derived{v} : {ns}.w{v}.RealisesWord32 {v} :=",
                         f"  {ns}.row{v} {extra}{row(p.direct[w])}", ""])
+    for w, (x, y) in FIXED_WEDGES.items():
+        out.extend([f"private theorem fixed{w} : wordRow32 {w} ∈ realisedRows :=",
+                    f"  FixedWedge.wedge_word {row(p.direct[x])} {row(p.direct[y])}",
+                    f"    {CHECK} {CHECK}", ""])
     shared = set()
     unary = p.unary()
     def share(w: int) -> None:
@@ -589,6 +607,7 @@ def table(p: Plan, imports: list[str], body: str = "") -> str:
     return module_text(p, imports + [
         *(f"public import TopologyByExample.Wip.FiniteT0{ns}"
           for ns in sorted({ns for ns, _, _ in STRUCTURAL.values()})),
+        "public import TopologyByExample.Wip.FiniteT0FastFixedRows",
         "public import TopologyByExample.Wip.FiniteT0FastTwins",
         "public import TopologyByExample.Wip.FiniteT0FastSphereRows",
         "public import TopologyByExample.Wip.FiniteT0FastRigidSemi",

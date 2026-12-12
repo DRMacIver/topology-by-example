@@ -38,7 +38,8 @@ perfectness of π₁. -/
 @[expose] def values (tf : Bool) (perfect : Bool := true) : HomotopyValues :=
   ⟨false, true, false, false, true, false, false, tf, perfect⟩
 
-private noncomputable def split (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
+/-- Positive homology of a wedge, expressed in terms of the original summands. -/
+noncomputable def split (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
     (R : Type) [CommRing R] (n : ℕ) :
     SingularHomology R T (n + 1) ≃ₗ[R]
       SingularHomology R X (n + 1) × SingularHomology R Y (n + 1) :=
@@ -48,7 +49,7 @@ private noncomputable def split (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V 
 
 variable [PathConnectedSpace T] [PathConnectedSpace X] [PathConnectedSpace Y]
 
-private theorem torsion (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y) :
+theorem torsion (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y) :
     TorsionFreeHomologySpace T ↔ TorsionFreeHomologySpace X ∧ TorsionFreeHomologySpace Y := by
   let e := split h a b ℤ
   have zero (Z : Type) [TopologicalSpace Z] [PathConnectedSpace Z]

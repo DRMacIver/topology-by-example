@@ -42,7 +42,7 @@ def test_compact_plan():
     base = gen.sources()
     old = {w: s for w, s in base.items()
            if s.namespace not in {"FastFreeCross", "FastPerfectRows", "FastKleinRows",
-                               "FastTorsionRows"}}
+                               "FastTorsionRows", "FastFixedRows"}}
     prior = legacy(old.keys() | gen.unions.candidates(gen.unions.metrics(old)).keys())
     assert len(prior - extended - spheres) == 72
     assert prior <= p.words()
@@ -75,7 +75,12 @@ def test_compact_plan():
     assert all(w >> 22 == 18 and w & 8192 for w in klein - paired)
     torsion = {w for w in gen.doubles.allowed() if (w >> 22 & 511) == 274 and not w & (1 << 19)}
     assert len(torsion) == 60
-    assert p.words() - klein == torsion
+    assert torsion <= p.words() - klein
+    fixed = p.words() - klein - torsion
+    assert len(fixed) == 12
+    assert all(w & (1 << 19) and (w >> 22) in {528, 64} for w in fixed)
+    assert fixed == gen.closure(set(gen.FIXED_WEDGES)) - klein - torsion
+    assert all(w in p.direct for pair in gen.FIXED_WEDGES.values() for w in pair)
     assert len(torsion & p.direct.keys()) == 8
     assert all(w & (1 << 19) or w & (1 << 12) for w in gen.doubles.allowed() - p.words())
     assert {75506688, 75506816} <= p.direct.keys()
@@ -92,7 +97,7 @@ def test_compact_plan():
     assert sum((w >> 22) & 511 == 498 for w in new) == 6
     assert sum((w >> 22) & 511 in (272, 400, 402) for w in new) == 40
     assert p.words() <= gen.doubles.allowed()
-    assert len(p.direct) <= 192
+    assert len(p.direct) <= 194
     assert {2181047424, 33563776} <= p.spheres.keys()
     assert all(base[w] == s for w, s in p.direct.items())
     assert all(gen.doubles.double(x, connected_only=False) == w for w, x in p.copies.items())
@@ -118,7 +123,11 @@ def test_compact_plan():
     text = gen.generate(p, seeds=False)
     parts = re.findall(r"def part\d+ : List ℕ :=\s*\[([\d\s,]+)\]", text)
     assert sorted(int(w) for part in parts for w in part.split(",")) == sorted(p.words())
-    assert {int(w) for w in re.findall(r"\.row(\d+)", text)} == p.direct.keys() - gen.STRUCTURAL.keys()
+    coded = p.direct.keys() - gen.STRUCTURAL.keys() - gen.FIXED_WEDGES.keys()
+    assert {int(w) for w in re.findall(r"\.row(\d+)", text)} == coded
+    assert {int(w) for w in re.findall(r"private theorem fixed(\d+)", text)} == gen.FIXED_WEDGES.keys()
+    for x, y in gen.FIXED_WEDGES.values():
+        assert f"FixedWedge.wedge_word {gen.row(p.direct[x])} {gen.row(p.direct[y])}" in text
     assert "withCap HigmanAspherical.double_twins" in text
 
 
