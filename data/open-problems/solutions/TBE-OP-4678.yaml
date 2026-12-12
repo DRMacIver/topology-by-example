@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.OpenProblems.CoverTests.tbe_op_4678
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/587"
 notes: >-
   Fedorchuk, Weakly infinite-dimensional spaces (2007), Proposition 1.32.
   Extend the finite families of closed sets by taking ambient closures.

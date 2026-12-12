@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.OpenProblems.CoverTests.tbe_op_4023
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/587"
 notes: >-
   A stability result of Fedorchuk and Osipov (2008). Merge two closed
   sets and adjoin the frontier of a separating neighborhood to a third.
