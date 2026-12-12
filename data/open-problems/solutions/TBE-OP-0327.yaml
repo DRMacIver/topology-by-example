@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0327
+resolution: disproved
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0327.not_comfortNonAbelianPseudocompactProperDenseSubgroup
+notes: >-
+  No. Use the countable-support subgroup of a power of the discrete group A₅ indexed by the real
+  numbers. It is countably compact and has uncountable weight. Any dense pseudocompact subgroup
+  projects onto every countable set of coordinates. Two successive lifts reproduce each commutator
+  in the subgroup, and perfectness of A₅ then forces equality with the whole group. Claude Opus 5.5
+  reviewed the Lean proof.

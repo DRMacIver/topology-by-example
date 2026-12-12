@@ -12117,8 +12117,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 2B.1, p. 327; also pearl-2007-open-problems-ii, Ch. 40, Question 4.1, p. 382",
-      "axioms_or_forcing_note": "Solved affirmatively for abelian groups by Comfort-van Mill (2007); the non-abelian case remains open.",
-      "status_notes": "Open in the non-abelian case; abelian case resolved affirmatively by Comfort and van Mill (2007).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The countable-support subgroup of an uncountable power of the alternating group on five letters is a counterexample. Comfort and van Mill (2007) give a positive answer for abelian groups.",
       "rank": 327,
       "id": "TBE-OP-0327"
     },
