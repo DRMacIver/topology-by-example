@@ -220,8 +220,8 @@ def test_front_page_lists(built, content):
             assert "160 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == POLISH_SPACES_STUDY:
-            assert "228 combinations have examples in ZFC" in block
-            assert "2749 candidates remain unresolved" in block
+            assert "230 combinations have examples in ZFC" in block
+            assert "2697 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == HOMEO_GROUPS_STUDY:
             assert "62 combinations have examples in ZFC" in block

@@ -101,7 +101,7 @@ deployment to the site (`monographs/README.md`):
     6 complete layers), formalising Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC,
     Day–Kelly exponentiability, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
   - ***Polish Spaces*** (`polish-spaces`, v0.4.3): 31 properties under the ambient Polish
-    hypothesis (2,977 candidates, 228 ZFC witnesses across all 6 dimension strata), formalising
+    hypothesis (2,927 candidates, 230 ZFC witnesses across all 6 dimension strata), formalising
     Herrlich's orderability, Brouwer & Alexandroff–Urysohn characterisations, Hurewicz–Tumarkin,
     Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's homogeneity of the Hilbert cube, Bing's
     homogeneity of the pseudo-arc, Rubin–Schori–Walsh, and Pol's compactum.

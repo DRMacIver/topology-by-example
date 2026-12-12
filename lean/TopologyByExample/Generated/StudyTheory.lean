@@ -160,6 +160,7 @@ import TopologyByExample.Theorems.PolishBiconnectedDispersion
 import TopologyByExample.Theorems.PolishCdhDispersion
 import TopologyByExample.Theorems.PolishCdhPunctiform
 import TopologyByExample.Theorems.PolishGroupDispersion
+import TopologyByExample.Theorems.PolishHomogeneousCut
 import TopologyByExample.Theorems.PolishHomogeneousDispersion
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PolishSpacesCompactDim
@@ -6422,2066 +6423,2066 @@ theorem satisfies545 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨24, of_d
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) h)) (clause545 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule546 (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologicalSpace.SeparableSpace X] [LocallyCompactSpace X] [LocallyConnectedSpace X] (h5 : ¬(CompactSpace X)) :
+private theorem rule546 (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.HasCountableDispersionSet X] :
+    LocallyCompactSpace X :=
+    TopologyByExample.PolishSpaces.locallyCompact_of_homogeneous_locallyConnected_cds
+private theorem clause546 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.IsCompletelyMetrizableSpace X) ∨ ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(LocallyConnectedSpace X) ∨ ¬(TopologyByExample.HomogeneousSpace X) ∨ ¬(TopologyByExample.HasCountableDispersionSet X) ∨ (LocallyCompactSpace X) :=
+  (Classical.em (TopologicalSpace.IsCompletelyMetrizableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (LocallyConnectedSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.HomogeneousSpace X)).elim (fun h3 ↦ Or.inr ((Classical.em (TopologyByExample.HasCountableDispersionSet X)).elim (fun h4 ↦ Or.inr (@rule546 X ‹TopologicalSpace X› h0 h1 h2 h3 h4)) Or.inl)) Or.inl)) Or.inl)) Or.inl)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies546 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨24, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) h)) (clause546 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule547 (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologicalSpace.SeparableSpace X] [LocallyCompactSpace X] [LocallyConnectedSpace X] (h5 : ¬(CompactSpace X)) :
     ¬(TopologyByExample.FixedPointProperty X) :=
     TopologyByExample.PolishSpaces.not_fixedPointProperty_of_locallyCompact_locallyConnected_noncompact h5
-private theorem clause546 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.IsCompletelyMetrizableSpace X) ∨ ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(LocallyCompactSpace X) ∨ ¬(LocallyConnectedSpace X) ∨ (CompactSpace X) ∨ ¬(TopologyByExample.FixedPointProperty X) :=
-  (Classical.em (TopologicalSpace.IsCompletelyMetrizableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (LocallyCompactSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (LocallyConnectedSpace X)).elim (fun h3 ↦ Or.inr ((Classical.em (CompactSpace X)).elim Or.inl (fun h4 ↦ Or.inr (@rule546 X ‹TopologicalSpace X› h0 h1 h2 h3 h4)))) Or.inl)) Or.inl)) Or.inl)) Or.inl
+private theorem clause547 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.IsCompletelyMetrizableSpace X) ∨ ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(LocallyCompactSpace X) ∨ ¬(LocallyConnectedSpace X) ∨ (CompactSpace X) ∨ ¬(TopologyByExample.FixedPointProperty X) :=
+  (Classical.em (TopologicalSpace.IsCompletelyMetrizableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (LocallyCompactSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (LocallyConnectedSpace X)).elim (fun h3 ↦ Or.inr ((Classical.em (CompactSpace X)).elim Or.inl (fun h4 ↦ Or.inr (@rule547 X ‹TopologicalSpace X› h0 h1 h2 h3 h4)))) Or.inl)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies546 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨24, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true), (⟨61, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) h)) h)) h)) h)) (clause546 X))
+theorem satisfies547 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨24, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true), (⟨61, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) h)) h)) h)) h)) (clause547 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule547 (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [TopologyByExample.PseudocompactSpace X] [TopologyByExample.CountablyParacompactSpace X] :
+private theorem rule548 (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [TopologyByExample.PseudocompactSpace X] [TopologyByExample.CountablyParacompactSpace X] :
     CountablyCompactSpace X :=
     TopologyByExample.countablyCompactSpace_of_pseudocompact_of_countablyParacompact
-private theorem clause547 (X : Type u) [TopologicalSpace X] : ¬(CompletelyRegularSpace X) ∨ ¬(TopologyByExample.PseudocompactSpace X) ∨ ¬(TopologyByExample.CountablyParacompactSpace X) ∨ (CountablyCompactSpace X) :=
-  (Classical.em (CompletelyRegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.PseudocompactSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.CountablyParacompactSpace X)).elim (fun h2 ↦ Or.inr (@rule547 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem clause548 (X : Type u) [TopologicalSpace X] : ¬(CompletelyRegularSpace X) ∨ ¬(TopologyByExample.PseudocompactSpace X) ∨ ¬(TopologyByExample.CountablyParacompactSpace X) ∨ (CountablyCompactSpace X) :=
+  (Classical.em (CompletelyRegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.PseudocompactSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.CountablyParacompactSpace X)).elim (fun h2 ↦ Or.inr (@rule548 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies547 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨26, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause547 X))
+theorem satisfies548 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨26, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause548 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule548 (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] :
+private theorem rule549 (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
     TopologyByExample.PolishSpaces.punctiform_totallyPathDisconnected
-private theorem clause548 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.PunctiformSpace X) ∨ (TopologyByExample.TotallyPathDisconnectedSpace X) :=
-  (Classical.em (TopologyByExample.PunctiformSpace X)).elim (fun h0 ↦ Or.inr (@rule548 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause549 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.PunctiformSpace X) ∨ (TopologyByExample.TotallyPathDisconnectedSpace X) :=
+  (Classical.em (TopologyByExample.PunctiformSpace X)).elim (fun h0 ↦ Or.inr (@rule549 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies548 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨101, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause548 X))
+theorem satisfies549 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨101, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause549 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule549 (X : Type u) [TopologicalSpace X] [R0Space X] [T0Space X] :
+private theorem rule550 (X : Type u) [TopologicalSpace X] [R0Space X] [T0Space X] :
     T1Space X :=
     inferInstance
-private theorem clause549 (X : Type u) [TopologicalSpace X] : ¬(R0Space X) ∨ ¬(T0Space X) ∨ (T1Space X) :=
-  (Classical.em (R0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h1 ↦ Or.inr (@rule549 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause550 (X : Type u) [TopologicalSpace X] : ¬(R0Space X) ∨ ¬(T0Space X) ∨ (T1Space X) :=
+  (Classical.em (R0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h1 ↦ Or.inr (@rule550 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies549 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨102, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause549 X))
+theorem satisfies550 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨102, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause550 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule550 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialSpace X] [CompactSpace X] [T2Space X] :
+private theorem rule551 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialSpace X] [CompactSpace X] [T2Space X] :
     SeqCompactSpace X :=
     TopologyByExample.CompactHausdorff.radial_compact_t2_seqCompact
-private theorem clause550 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RadialSpace X) ∨ ¬(CompactSpace X) ∨ ¬(T2Space X) ∨ (SeqCompactSpace X) :=
-  (Classical.em (TopologyByExample.RadialSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (CompactSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h2 ↦ Or.inr (@rule550 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem clause551 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RadialSpace X) ∨ ¬(CompactSpace X) ∨ ¬(T2Space X) ∨ (SeqCompactSpace X) :=
+  (Classical.em (TopologyByExample.RadialSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (CompactSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h2 ↦ Or.inr (@rule551 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies550 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨103, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause550 X))
+theorem satisfies551 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨103, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause551 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule551 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialSpace X] [TopologyByExample.CountablyTightSpace X] :
+private theorem rule552 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialSpace X] [TopologyByExample.CountablyTightSpace X] :
     FrechetUrysohnSpace X :=
     TopologyByExample.CompactHausdorff.radial_countablyTight_frechetUrysohn
-private theorem clause551 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RadialSpace X) ∨ ¬(TopologyByExample.CountablyTightSpace X) ∨ (FrechetUrysohnSpace X) :=
-  (Classical.em (TopologyByExample.RadialSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CountablyTightSpace X)).elim (fun h1 ↦ Or.inr (@rule551 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause552 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RadialSpace X) ∨ ¬(TopologyByExample.CountablyTightSpace X) ∨ (FrechetUrysohnSpace X) :=
+  (Classical.em (TopologyByExample.RadialSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CountablyTightSpace X)).elim (fun h1 ↦ Or.inr (@rule552 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies551 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨103, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause551 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule552 (X : Type u) [TopologicalSpace X] [TopologyByExample.RationallyAcyclicSpace X] :
-    PreconnectedSpace X :=
-    TopologyByExample.CWComplexes.rationallyAcyclic_connected
-private theorem clause552 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RationallyAcyclicSpace X) ∨ (PreconnectedSpace X) :=
-  (Classical.em (TopologyByExample.RationallyAcyclicSpace X)).elim (fun h0 ↦ Or.inr (@rule552 X ‹TopologicalSpace X› h0)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies552 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨104, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause552 X))
+theorem satisfies552 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨103, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause552 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule553 (X : Type u) [TopologicalSpace X] [TopologyByExample.RationallyAcyclicSpace X] :
-    ¬(TopologyByExample.EulerCharacteristicZeroSpace X) :=
-    TopologyByExample.CWComplexes.rationallyAcyclic_not_eulerCharacteristicZero
-private theorem clause553 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RationallyAcyclicSpace X) ∨ ¬(TopologyByExample.EulerCharacteristicZeroSpace X) :=
+    PreconnectedSpace X :=
+    TopologyByExample.CWComplexes.rationallyAcyclic_connected
+private theorem clause553 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RationallyAcyclicSpace X) ∨ (PreconnectedSpace X) :=
   (Classical.em (TopologyByExample.RationallyAcyclicSpace X)).elim (fun h0 ↦ Or.inr (@rule553 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies553 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨104, of_decide_eq_true rfl⟩, false), (⟨49, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) (clause553 X))
+theorem satisfies553 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨104, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause553 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule554 (X : Type u) [TopologicalSpace X] [TopologyByExample.RationallyAcyclicSpace X] [TopologyByExample.TorsionFreeHomologySpace X] :
+private theorem rule554 (X : Type u) [TopologicalSpace X] [TopologyByExample.RationallyAcyclicSpace X] :
+    ¬(TopologyByExample.EulerCharacteristicZeroSpace X) :=
+    TopologyByExample.CWComplexes.rationallyAcyclic_not_eulerCharacteristicZero
+private theorem clause554 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RationallyAcyclicSpace X) ∨ ¬(TopologyByExample.EulerCharacteristicZeroSpace X) :=
+  (Classical.em (TopologyByExample.RationallyAcyclicSpace X)).elim (fun h0 ↦ Or.inr (@rule554 X ‹TopologicalSpace X› h0)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies554 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨104, of_decide_eq_true rfl⟩, false), (⟨49, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) (clause554 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule555 (X : Type u) [TopologicalSpace X] [TopologyByExample.RationallyAcyclicSpace X] [TopologyByExample.TorsionFreeHomologySpace X] :
     TopologyByExample.AcyclicSpace X :=
     TopologyByExample.CWComplexes.rationallyAcyclic_torsionFreeHomology_acyclic
-private theorem clause554 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RationallyAcyclicSpace X) ∨ ¬(TopologyByExample.TorsionFreeHomologySpace X) ∨ (TopologyByExample.AcyclicSpace X) :=
-  (Classical.em (TopologyByExample.RationallyAcyclicSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.TorsionFreeHomologySpace X)).elim (fun h1 ↦ Or.inr (@rule554 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause555 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RationallyAcyclicSpace X) ∨ ¬(TopologyByExample.TorsionFreeHomologySpace X) ∨ (TopologyByExample.AcyclicSpace X) :=
+  (Classical.em (TopologyByExample.RationallyAcyclicSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.TorsionFreeHomologySpace X)).elim (fun h1 ↦ Or.inr (@rule555 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies554 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨104, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, false), (⟨2, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause554 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule555 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] :
-    CompletelyRegularSpace X :=
-    inferInstance
-private theorem clause555 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RealcompactSpace X) ∨ (CompletelyRegularSpace X) :=
-  (Classical.em (TopologyByExample.RealcompactSpace X)).elim (fun h0 ↦ Or.inr (@rule555 X ‹TopologicalSpace X› h0)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies555 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨105, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause555 X))
+theorem satisfies555 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨104, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, false), (⟨2, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause555 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule556 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] :
-    T2Space X :=
+    CompletelyRegularSpace X :=
     inferInstance
-private theorem clause556 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RealcompactSpace X) ∨ (T2Space X) :=
+private theorem clause556 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RealcompactSpace X) ∨ (CompletelyRegularSpace X) :=
   (Classical.em (TopologyByExample.RealcompactSpace X)).elim (fun h0 ↦ Or.inr (@rule556 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies556 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨105, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies556 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨105, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause556 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule557 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] [TopologyByExample.PseudocompactSpace X] :
-    CompactSpace X :=
-    TopologyByExample.RealcompactSpace.compactSpace
-private theorem clause557 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RealcompactSpace X) ∨ ¬(TopologyByExample.PseudocompactSpace X) ∨ (CompactSpace X) :=
-  (Classical.em (TopologyByExample.RealcompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.PseudocompactSpace X)).elim (fun h1 ↦ Or.inr (@rule557 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule557 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] :
+    T2Space X :=
+    inferInstance
+private theorem clause557 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RealcompactSpace X) ∨ (T2Space X) :=
+  (Classical.em (TopologyByExample.RealcompactSpace X)).elim (fun h0 ↦ Or.inr (@rule557 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies557 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨105, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause557 X))
+theorem satisfies557 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨105, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause557 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule558 (X : Type u) [TopologicalSpace X] [RegularSpace X] [HereditarilyLindelofSpace X] :
-    PerfectlyNormalSpace X :=
-    TopologyByExample.perfectlyNormalSpace_of_regularSpace_of_hereditarilyLindelofSpace
-private theorem clause558 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(HereditarilyLindelofSpace X) ∨ (PerfectlyNormalSpace X) :=
-  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (HereditarilyLindelofSpace X)).elim (fun h1 ↦ Or.inr (@rule558 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule558 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] [TopologyByExample.PseudocompactSpace X] :
+    CompactSpace X :=
+    TopologyByExample.RealcompactSpace.compactSpace
+private theorem clause558 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RealcompactSpace X) ∨ ¬(TopologyByExample.PseudocompactSpace X) ∨ (CompactSpace X) :=
+  (Classical.em (TopologyByExample.RealcompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.PseudocompactSpace X)).elim (fun h1 ↦ Or.inr (@rule558 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies558 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies558 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨105, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause558 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule559 (X : Type u) [TopologicalSpace X] [RegularSpace X] :
-    R0Space X :=
-    TopologyByExample.r0Space_of_regularSpace
-private theorem clause559 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ (R0Space X) :=
-  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr (@rule559 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem rule559 (X : Type u) [TopologicalSpace X] [RegularSpace X] [HereditarilyLindelofSpace X] :
+    PerfectlyNormalSpace X :=
+    TopologyByExample.perfectlyNormalSpace_of_regularSpace_of_hereditarilyLindelofSpace
+private theorem clause559 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(HereditarilyLindelofSpace X) ∨ (PerfectlyNormalSpace X) :=
+  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (HereditarilyLindelofSpace X)).elim (fun h1 ↦ Or.inr (@rule559 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies559 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause559 X))
+theorem satisfies559 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause559 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule560 (X : Type u) [TopologicalSpace X] [RegularSpace X] :
-    TopologyByExample.SemiregularSpace X :=
-    inferInstance
-private theorem clause560 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ (TopologyByExample.SemiregularSpace X) :=
+    R0Space X :=
+    TopologyByExample.r0Space_of_regularSpace
+private theorem clause560 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ (R0Space X) :=
   (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr (@rule560 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies560 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies560 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause560 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule561 (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
-    NormalSpace X :=
+private theorem rule561 (X : Type u) [TopologicalSpace X] [RegularSpace X] :
+    TopologyByExample.SemiregularSpace X :=
     inferInstance
-private theorem clause561 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(LindelofSpace X) ∨ (NormalSpace X) :=
-  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (LindelofSpace X)).elim (fun h1 ↦ Or.inr (@rule561 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause561 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ (TopologyByExample.SemiregularSpace X) :=
+  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr (@rule561 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies561 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause561 X))
+theorem satisfies561 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause561 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule562 (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
-    ParacompactSpace X :=
-    TopologyByExample.paracompactSpace_of_regularSpace_of_lindelofSpace
-private theorem clause562 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(LindelofSpace X) ∨ (ParacompactSpace X) :=
+    NormalSpace X :=
+    inferInstance
+private theorem clause562 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(LindelofSpace X) ∨ (NormalSpace X) :=
   (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (LindelofSpace X)).elim (fun h1 ↦ Or.inr (@rule562 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies562 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, false), (⟨97, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies562 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause562 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule563 (X : Type u) [TopologicalSpace X] [RegularSpace X] [NormalSpace X] [TopologyByExample.FiniteCantorBendixsonRankSpace X] :
-    ZeroDimensionalSpace X :=
-    TopologyByExample.zeroDimensionalSpace_of_regularSpace_of_normalSpace_of_finiteCBRank
-private theorem clause563 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(NormalSpace X) ∨ ¬(TopologyByExample.FiniteCantorBendixsonRankSpace X) ∨ (ZeroDimensionalSpace X) :=
-  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (NormalSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.FiniteCantorBendixsonRankSpace X)).elim (fun h2 ↦ Or.inr (@rule563 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem rule563 (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
+    ParacompactSpace X :=
+    TopologyByExample.paracompactSpace_of_regularSpace_of_lindelofSpace
+private theorem clause563 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(LindelofSpace X) ∨ (ParacompactSpace X) :=
+  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (LindelofSpace X)).elim (fun h1 ↦ Or.inr (@rule563 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies563 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause563 X))
+theorem satisfies563 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, false), (⟨97, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause563 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule564 (X : Type u) [TopologicalSpace X] [RegularSpace X] [NormalSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
-    PerfectlyNormalSpace X :=
-    TopologyByExample.perfectlyNormalSpace_of_regularSpace_of_normalSpace_of_sigmaLocallyFiniteBase
-private theorem clause564 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(NormalSpace X) ∨ ¬(TopologyByExample.SigmaLocallyFiniteBase X) ∨ (PerfectlyNormalSpace X) :=
-  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (NormalSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.SigmaLocallyFiniteBase X)).elim (fun h2 ↦ Or.inr (@rule564 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem rule564 (X : Type u) [TopologicalSpace X] [RegularSpace X] [NormalSpace X] [TopologyByExample.FiniteCantorBendixsonRankSpace X] :
+    ZeroDimensionalSpace X :=
+    TopologyByExample.zeroDimensionalSpace_of_regularSpace_of_normalSpace_of_finiteCBRank
+private theorem clause564 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(NormalSpace X) ∨ ¬(TopologyByExample.FiniteCantorBendixsonRankSpace X) ∨ (ZeroDimensionalSpace X) :=
+  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (NormalSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.FiniteCantorBendixsonRankSpace X)).elim (fun h2 ↦ Or.inr (@rule564 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies564 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨119, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies564 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause564 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule565 (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
-    TopologyByExample.ArcConnectedSpace X :=
-    TopologyByExample.arcConnectedSpace_of_regular_pathPreconnected_locallyArcConnected
-private theorem clause565 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(TopologyByExample.PathPreconnectedSpace X) ∨ ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
-  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.PathPreconnectedSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h2 ↦ Or.inr (@rule565 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem rule565 (X : Type u) [TopologicalSpace X] [RegularSpace X] [NormalSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
+    PerfectlyNormalSpace X :=
+    TopologyByExample.perfectlyNormalSpace_of_regularSpace_of_normalSpace_of_sigmaLocallyFiniteBase
+private theorem clause565 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(NormalSpace X) ∨ ¬(TopologyByExample.SigmaLocallyFiniteBase X) ∨ (PerfectlyNormalSpace X) :=
+  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (NormalSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.SigmaLocallyFiniteBase X)).elim (fun h2 ↦ Or.inr (@rule565 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies565 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies565 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨119, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause565 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule566 (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
-    TopologyByExample.CountablyParacompactSpace X :=
-    TopologyByExample.countablyParacompactSpace_of_regularSpace_of_sigmaLocallyFiniteBase
-private theorem clause566 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(TopologyByExample.SigmaLocallyFiniteBase X) ∨ (TopologyByExample.CountablyParacompactSpace X) :=
-  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.SigmaLocallyFiniteBase X)).elim (fun h1 ↦ Or.inr (@rule566 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule566 (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
+    TopologyByExample.ArcConnectedSpace X :=
+    TopologyByExample.arcConnectedSpace_of_regular_pathPreconnected_locallyArcConnected
+private theorem clause566 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(TopologyByExample.PathPreconnectedSpace X) ∨ ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
+  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.PathPreconnectedSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h2 ↦ Or.inr (@rule566 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies566 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨119, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause566 X))
+theorem satisfies566 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause566 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule567 (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
-    NormalSpace X :=
-    TopologyByExample.normalSpace_of_sigmaLocallyFiniteBase
-private theorem clause567 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(TopologyByExample.SigmaLocallyFiniteBase X) ∨ (NormalSpace X) :=
+    TopologyByExample.CountablyParacompactSpace X :=
+    TopologyByExample.countablyParacompactSpace_of_regularSpace_of_sigmaLocallyFiniteBase
+private theorem clause567 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(TopologyByExample.SigmaLocallyFiniteBase X) ∨ (TopologyByExample.CountablyParacompactSpace X) :=
   (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.SigmaLocallyFiniteBase X)).elim (fun h1 ↦ Or.inr (@rule567 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies567 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨119, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies567 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨119, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause567 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule568 (X : Type u) [TopologicalSpace X] [RegularSpace X] [T0Space X] [TopologyByExample.SigmaLocallyFiniteBase X] :
-    TopologicalSpace.MetrizableSpace X :=
-    TopologyByExample.metrizableSpace_of_sigmaLocallyFiniteBase
-private theorem clause568 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(T0Space X) ∨ ¬(TopologyByExample.SigmaLocallyFiniteBase X) ∨ (TopologicalSpace.MetrizableSpace X) :=
-  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.SigmaLocallyFiniteBase X)).elim (fun h2 ↦ Or.inr (@rule568 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem rule568 (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
+    NormalSpace X :=
+    TopologyByExample.normalSpace_of_sigmaLocallyFiniteBase
+private theorem clause568 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(TopologyByExample.SigmaLocallyFiniteBase X) ∨ (NormalSpace X) :=
+  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.SigmaLocallyFiniteBase X)).elim (fun h1 ↦ Or.inr (@rule568 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies568 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨119, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause568 X))
+theorem satisfies568 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨119, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause568 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule569 (X : Type u) [TopologicalSpace X] [RegularSpace X] [T2Space X] [SecondCountableTopology X] :
+private theorem rule569 (X : Type u) [TopologicalSpace X] [RegularSpace X] [T0Space X] [TopologyByExample.SigmaLocallyFiniteBase X] :
     TopologicalSpace.MetrizableSpace X :=
-    inferInstance
-private theorem clause569 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(T2Space X) ∨ ¬(SecondCountableTopology X) ∨ (TopologicalSpace.MetrizableSpace X) :=
-  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (SecondCountableTopology X)).elim (fun h2 ↦ Or.inr (@rule569 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+    TopologyByExample.metrizableSpace_of_sigmaLocallyFiniteBase
+private theorem clause569 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(T0Space X) ∨ ¬(TopologyByExample.SigmaLocallyFiniteBase X) ∨ (TopologicalSpace.MetrizableSpace X) :=
+  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.SigmaLocallyFiniteBase X)).elim (fun h2 ↦ Or.inr (@rule569 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies569 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies569 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨119, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause569 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule570 (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
-    BaireSpace X :=
-    TopologyByExample.baireSpace_of_regularSpace_of_weaklyLocallyCompactSpace
-private theorem clause570 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(WeaklyLocallyCompactSpace X) ∨ (BaireSpace X) :=
-  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (WeaklyLocallyCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule570 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule570 (X : Type u) [TopologicalSpace X] [RegularSpace X] [T2Space X] [SecondCountableTopology X] :
+    TopologicalSpace.MetrizableSpace X :=
+    inferInstance
+private theorem clause570 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(T2Space X) ∨ ¬(SecondCountableTopology X) ∨ (TopologicalSpace.MetrizableSpace X) :=
+  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (SecondCountableTopology X)).elim (fun h2 ↦ Or.inr (@rule570 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies570 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause570 X))
+theorem satisfies570 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause570 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule571 (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
-    CompletelyRegularSpace X :=
-    TopologyByExample.completelyRegularSpace_of_regularSpace_of_weaklyLocallyCompactSpace
-private theorem clause571 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(WeaklyLocallyCompactSpace X) ∨ (CompletelyRegularSpace X) :=
+    BaireSpace X :=
+    TopologyByExample.baireSpace_of_regularSpace_of_weaklyLocallyCompactSpace
+private theorem clause571 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(WeaklyLocallyCompactSpace X) ∨ (BaireSpace X) :=
   (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (WeaklyLocallyCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule571 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies571 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies571 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause571 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule572 (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
-    LocallyCompactSpace X :=
-    TopologyByExample.locallyCompactSpace_of_regularSpace_of_weaklyLocallyCompactSpace
-private theorem clause572 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(WeaklyLocallyCompactSpace X) ∨ (LocallyCompactSpace X) :=
+    CompletelyRegularSpace X :=
+    TopologyByExample.completelyRegularSpace_of_regularSpace_of_weaklyLocallyCompactSpace
+private theorem clause572 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(WeaklyLocallyCompactSpace X) ∨ (CompletelyRegularSpace X) :=
   (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (WeaklyLocallyCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule572 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies572 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies572 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause572 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule573 (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
-    TopologyByExample.LocallyRelativelyCompactSpace X :=
-    TopologyByExample.LocallyRelativelyCompactSpace.of_weaklyLocallyCompactSpace_of_regularSpace
-private theorem clause573 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(WeaklyLocallyCompactSpace X) ∨ (TopologyByExample.LocallyRelativelyCompactSpace X) :=
+    LocallyCompactSpace X :=
+    TopologyByExample.locallyCompactSpace_of_regularSpace_of_weaklyLocallyCompactSpace
+private theorem clause573 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(WeaklyLocallyCompactSpace X) ∨ (LocallyCompactSpace X) :=
   (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (WeaklyLocallyCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule573 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies573 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies573 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause573 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule574 (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] :
-    TopologyByExample.AbelianHomeomorphismGroup X :=
-    TopologyByExample.HomeoGroups.rigid_abelianHomeomorphismGroup
-private theorem clause574 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RigidSpace X) ∨ (TopologyByExample.AbelianHomeomorphismGroup X) :=
-  (Classical.em (TopologyByExample.RigidSpace X)).elim (fun h0 ↦ Or.inr (@rule574 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem rule574 (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
+    TopologyByExample.LocallyRelativelyCompactSpace X :=
+    TopologyByExample.LocallyRelativelyCompactSpace.of_weaklyLocallyCompactSpace_of_regularSpace
+private theorem clause574 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(WeaklyLocallyCompactSpace X) ∨ (TopologyByExample.LocallyRelativelyCompactSpace X) :=
+  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (WeaklyLocallyCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule574 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies574 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨107, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause574 X))
+theorem satisfies574 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause574 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule575 (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] :
-    TopologyByExample.CompactOpenHomeoGroup X :=
-    TopologyByExample.HomeoGroups.rigid_compactOpenHomeoGroup
-private theorem clause575 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RigidSpace X) ∨ (TopologyByExample.CompactOpenHomeoGroup X) :=
+    TopologyByExample.AbelianHomeomorphismGroup X :=
+    TopologyByExample.HomeoGroups.rigid_abelianHomeomorphismGroup
+private theorem clause575 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RigidSpace X) ∨ (TopologyByExample.AbelianHomeomorphismGroup X) :=
   (Classical.em (TopologyByExample.RigidSpace X)).elim (fun h0 ↦ Or.inr (@rule575 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies575 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨107, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies575 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨107, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause575 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule576 (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] :
-    TopologyByExample.FiniteHomeomorphismGroup X :=
-    TopologyByExample.HomeoGroups.rigid_finiteHomeomorphismGroup
-private theorem clause576 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RigidSpace X) ∨ (TopologyByExample.FiniteHomeomorphismGroup X) :=
+    TopologyByExample.CompactOpenHomeoGroup X :=
+    TopologyByExample.HomeoGroups.rigid_compactOpenHomeoGroup
+private theorem clause576 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RigidSpace X) ∨ (TopologyByExample.CompactOpenHomeoGroup X) :=
   (Classical.em (TopologyByExample.RigidSpace X)).elim (fun h0 ↦ Or.inr (@rule576 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies576 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨107, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies576 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨107, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause576 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule577 (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] :
-    T0Space X :=
-    TopologyByExample.rigid_t0Space
-private theorem clause577 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RigidSpace X) ∨ (T0Space X) :=
+    TopologyByExample.FiniteHomeomorphismGroup X :=
+    TopologyByExample.HomeoGroups.rigid_finiteHomeomorphismGroup
+private theorem clause577 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RigidSpace X) ∨ (TopologyByExample.FiniteHomeomorphismGroup X) :=
   (Classical.em (TopologyByExample.RigidSpace X)).elim (fun h0 ↦ Or.inr (@rule577 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies577 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨107, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies577 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨107, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause577 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule578 (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] (h2 : ¬(TopologyByExample.HomeomorphismFixedPointProperty X)) :
-    ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
-    TopologyByExample.HomeoGroups.rigid_not_hfpp_not_admitsGroup h2
-private theorem clause578 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RigidSpace X) ∨ (TopologyByExample.HomeomorphismFixedPointProperty X) ∨ ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
-  (Classical.em (TopologyByExample.RigidSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HomeomorphismFixedPointProperty X)).elim Or.inl (fun h1 ↦ Or.inr (@rule578 X ‹TopologicalSpace X› h0 h1)))) Or.inl
+private theorem rule578 (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] :
+    T0Space X :=
+    TopologyByExample.rigid_t0Space
+private theorem clause578 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RigidSpace X) ∨ (T0Space X) :=
+  (Classical.em (TopologyByExample.RigidSpace X)).elim (fun h0 ↦ Or.inr (@rule578 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies578 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨107, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true), (⟨3, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) h)) (clause578 X))
+theorem satisfies578 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨107, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause578 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule579 (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] (h2 : ¬(TopologyByExample.HomeomorphismFixedPointProperty X)) :
-    Subsingleton X :=
-    TopologyByExample.HomeoGroups.rigid_not_hfpp_subsingleton h2
-private theorem clause579 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RigidSpace X) ∨ (TopologyByExample.HomeomorphismFixedPointProperty X) ∨ (Subsingleton X) :=
+    ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
+    TopologyByExample.HomeoGroups.rigid_not_hfpp_not_admitsGroup h2
+private theorem clause579 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RigidSpace X) ∨ (TopologyByExample.HomeomorphismFixedPointProperty X) ∨ ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
   (Classical.em (TopologyByExample.RigidSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HomeomorphismFixedPointProperty X)).elim Or.inl (fun h1 ↦ Or.inr (@rule579 X ‹TopologicalSpace X› h0 h1)))) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies579 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨107, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause579 X))
+theorem satisfies579 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨107, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true), (⟨3, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) h)) (clause579 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule580 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
+private theorem rule580 (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] (h2 : ¬(TopologyByExample.HomeomorphismFixedPointProperty X)) :
+    Subsingleton X :=
+    TopologyByExample.HomeoGroups.rigid_not_hfpp_subsingleton h2
+private theorem clause580 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RigidSpace X) ∨ (TopologyByExample.HomeomorphismFixedPointProperty X) ∨ (Subsingleton X) :=
+  (Classical.em (TopologyByExample.RigidSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HomeomorphismFixedPointProperty X)).elim Or.inl (fun h1 ↦ Or.inr (@rule580 X ‹TopologicalSpace X› h0 h1)))) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies580 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨107, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause580 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule581 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     TopologicalSpace.SeparableSpace X :=
     TopologyByExample.CompactHausdorff.scattered_ccc_separable h2
-private theorem clause580 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ ¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∨ (TopologicalSpace.SeparableSpace X) :=
-  (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)).elim (fun h1 ↦ Or.inr (@rule580 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause581 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ ¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∨ (TopologicalSpace.SeparableSpace X) :=
+  (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)).elim (fun h1 ↦ Or.inr (@rule581 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies580 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause580 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule581 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
-    BaireSpace X :=
-    TopologyByExample.baireSpace_of_scatteredSpace
-private theorem clause581 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ (BaireSpace X) :=
-  (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr (@rule581 X ‹TopologicalSpace X› h0)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies581 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause581 X))
+theorem satisfies581 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause581 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule582 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
-    T0Space X :=
-    inferInstance
-private theorem clause582 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ (T0Space X) :=
+    BaireSpace X :=
+    TopologyByExample.baireSpace_of_scatteredSpace
+private theorem clause582 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ (BaireSpace X) :=
   (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr (@rule582 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies582 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies582 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause582 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule583 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologicalSpace.MetrizableSpace X] :
-    TopologicalSpace.IsCompletelyMetrizableSpace X :=
-    TopologyByExample.isCompletelyMetrizableSpace_of_scatteredSpace
-private theorem clause583 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ ¬(TopologicalSpace.MetrizableSpace X) ∨ (TopologicalSpace.IsCompletelyMetrizableSpace X) :=
-  (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologicalSpace.MetrizableSpace X)).elim (fun h1 ↦ Or.inr (@rule583 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule583 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
+    T0Space X :=
+    inferInstance
+private theorem clause583 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ (T0Space X) :=
+  (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr (@rule583 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies583 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause583 X))
+theorem satisfies583 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause583 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule584 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologicalSpace.MetrizableSpace X] :
-    ZeroDimensionalSpace X :=
-    TopologyByExample.zeroDimensionalSpace_of_scatteredSpace_of_metrizableSpace
-private theorem clause584 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ ¬(TopologicalSpace.MetrizableSpace X) ∨ (ZeroDimensionalSpace X) :=
+    TopologicalSpace.IsCompletelyMetrizableSpace X :=
+    TopologyByExample.isCompletelyMetrizableSpace_of_scatteredSpace
+private theorem clause584 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ ¬(TopologicalSpace.MetrizableSpace X) ∨ (TopologicalSpace.IsCompletelyMetrizableSpace X) :=
   (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologicalSpace.MetrizableSpace X)).elim (fun h1 ↦ Or.inr (@rule584 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies584 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies584 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause584 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule585 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
-    ¬(ContractibleSpace X) :=
-    TopologyByExample.PolishSpaces.scattered_no_isolated_not_contractible h2
-private theorem clause585 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ (TopologyByExample.HasIsolatedPoint X) ∨ ¬(ContractibleSpace X) :=
-  (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasIsolatedPoint X)).elim Or.inl (fun h1 ↦ Or.inr (@rule585 X ‹TopologicalSpace X› h0 h1)))) Or.inl
+private theorem rule585 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologicalSpace.MetrizableSpace X] :
+    ZeroDimensionalSpace X :=
+    TopologyByExample.zeroDimensionalSpace_of_scatteredSpace_of_metrizableSpace
+private theorem clause585 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ ¬(TopologicalSpace.MetrizableSpace X) ∨ (ZeroDimensionalSpace X) :=
+  (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologicalSpace.MetrizableSpace X)).elim (fun h1 ↦ Or.inr (@rule585 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies585 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨29, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) h)) (clause585 X))
+theorem satisfies585 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause585 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule586 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
-    ¬(TopologyByExample.HasDispersionPoint X) :=
-    TopologyByExample.PolishSpaces.scattered_no_isolated_not_hasDispersionPoint h2
-private theorem clause586 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ (TopologyByExample.HasIsolatedPoint X) ∨ ¬(TopologyByExample.HasDispersionPoint X) :=
+    ¬(ContractibleSpace X) :=
+    TopologyByExample.PolishSpaces.scattered_no_isolated_not_contractible h2
+private theorem clause586 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ (TopologyByExample.HasIsolatedPoint X) ∨ ¬(ContractibleSpace X) :=
   (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasIsolatedPoint X)).elim Or.inl (fun h1 ↦ Or.inr (@rule586 X ‹TopologicalSpace X› h0 h1)))) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies586 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨69, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+theorem satisfies586 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨29, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) h)) (clause586 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule587 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
-    ¬(TopologyByExample.FixedPointProperty X) :=
-    TopologyByExample.PolishSpaces.scattered_no_isolated_not_fixedPointProperty h2
-private theorem clause587 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ (TopologyByExample.HasIsolatedPoint X) ∨ ¬(TopologyByExample.FixedPointProperty X) :=
+    ¬(TopologyByExample.HasDispersionPoint X) :=
+    TopologyByExample.PolishSpaces.scattered_no_isolated_not_hasDispersionPoint h2
+private theorem clause587 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ (TopologyByExample.HasIsolatedPoint X) ∨ ¬(TopologyByExample.HasDispersionPoint X) :=
   (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasIsolatedPoint X)).elim Or.inl (fun h1 ↦ Or.inr (@rule587 X ‹TopologicalSpace X› h0 h1)))) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies587 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨61, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+theorem satisfies587 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨69, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) h)) (clause587 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule588 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
-    ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
-    TopologyByExample.PolishSpaces.scattered_no_isolated_not_admitsTopologicalGroupStructure h2
-private theorem clause588 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ (TopologyByExample.HasIsolatedPoint X) ∨ ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
+    ¬(TopologyByExample.FixedPointProperty X) :=
+    TopologyByExample.PolishSpaces.scattered_no_isolated_not_fixedPointProperty h2
+private theorem clause588 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ (TopologyByExample.HasIsolatedPoint X) ∨ ¬(TopologyByExample.FixedPointProperty X) :=
   (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasIsolatedPoint X)).elim Or.inl (fun h1 ↦ Or.inr (@rule588 X ‹TopologicalSpace X› h0 h1)))) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies588 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨3, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+theorem satisfies588 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨61, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) h)) (clause588 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule589 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
-    TopologyByExample.NowhereLocallyCompactSpace X :=
-    TopologyByExample.PolishSpaces.scattered_no_isolated_nowhereLocallyCompact h2
-private theorem clause589 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ (TopologyByExample.HasIsolatedPoint X) ∨ (TopologyByExample.NowhereLocallyCompactSpace X) :=
+    ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
+    TopologyByExample.PolishSpaces.scattered_no_isolated_not_admitsTopologicalGroupStructure h2
+private theorem clause589 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ (TopologyByExample.HasIsolatedPoint X) ∨ ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
   (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasIsolatedPoint X)).elim Or.inl (fun h1 ↦ Or.inr (@rule589 X ‹TopologicalSpace X› h0 h1)))) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies589 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨93, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause589 X))
+theorem satisfies589 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨3, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) h)) (clause589 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule590 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
-    Subsingleton X :=
-    TopologyByExample.subsingleton_of_scatteredSpace_of_not_hasIsolatedPoint h2
-private theorem clause590 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ (TopologyByExample.HasIsolatedPoint X) ∨ (Subsingleton X) :=
+    TopologyByExample.NowhereLocallyCompactSpace X :=
+    TopologyByExample.PolishSpaces.scattered_no_isolated_nowhereLocallyCompact h2
+private theorem clause590 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ (TopologyByExample.HasIsolatedPoint X) ∨ (TopologyByExample.NowhereLocallyCompactSpace X) :=
   (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasIsolatedPoint X)).elim Or.inl (fun h1 ↦ Or.inr (@rule590 X ‹TopologicalSpace X› h0 h1)))) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies590 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies590 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨93, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause590 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule591 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
-    DiscreteTopology X :=
-    TopologyByExample.PolishSpaces.scattered_secondCountable_cdh_discrete
-private theorem clause591 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ ¬(TopologyByExample.ScatteredSpace X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ (DiscreteTopology X) :=
-  (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h2 ↦ Or.inr (@rule591 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem rule591 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
+    Subsingleton X :=
+    TopologyByExample.subsingleton_of_scatteredSpace_of_not_hasIsolatedPoint h2
+private theorem clause591 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ (TopologyByExample.HasIsolatedPoint X) ∨ (Subsingleton X) :=
+  (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasIsolatedPoint X)).elim Or.inl (fun h1 ↦ Or.inr (@rule591 X ‹TopologicalSpace X› h0 h1)))) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies591 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause591 X))
+theorem satisfies591 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨70, of_decide_eq_true rfl⟩, true), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause591 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule592 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.ScatteredSpace X] :
-    Countable X :=
-    TopologyByExample.PolishSpaces.scattered_secondCountable_countable
-private theorem clause592 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ ¬(TopologyByExample.ScatteredSpace X) ∨ (Countable X) :=
-  (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h1 ↦ Or.inr (@rule592 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule592 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.PolishSpaces.scattered_secondCountable_cdh_discrete
+private theorem clause592 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ ¬(TopologyByExample.ScatteredSpace X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ (DiscreteTopology X) :=
+  (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h2 ↦ Or.inr (@rule592 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies592 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause592 X))
+theorem satisfies592 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause592 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule593 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.ScatteredSpace X] :
-    SigmaCompactSpace X :=
-    TopologyByExample.PolishSpaces.scattered_secondCountable_sigmaCompact
-private theorem clause593 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ ¬(TopologyByExample.ScatteredSpace X) ∨ (SigmaCompactSpace X) :=
+    Countable X :=
+    TopologyByExample.PolishSpaces.scattered_secondCountable_countable
+private theorem clause593 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ ¬(TopologyByExample.ScatteredSpace X) ∨ (Countable X) :=
   (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h1 ↦ Or.inr (@rule593 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies593 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies593 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause593 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule594 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] :
-    TotallyDisconnectedSpace X :=
-    inferInstance
-private theorem clause594 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ ¬(T1Space X) ∨ (TotallyDisconnectedSpace X) :=
-  (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T1Space X)).elim (fun h1 ↦ Or.inr (@rule594 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule594 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.ScatteredSpace X] :
+    SigmaCompactSpace X :=
+    TopologyByExample.PolishSpaces.scattered_secondCountable_sigmaCompact
+private theorem clause594 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ ¬(TopologyByExample.ScatteredSpace X) ∨ (SigmaCompactSpace X) :=
+  (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h1 ↦ Or.inr (@rule594 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies594 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies594 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause594 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule595 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] [TopologyByExample.RigidSpace X] :
-    DiscreteTopology X :=
-    TopologyByExample.PolishSpaces.scattered_t1_rigid_discrete
-private theorem clause595 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ ¬(T1Space X) ∨ ¬(TopologyByExample.RigidSpace X) ∨ (DiscreteTopology X) :=
-  (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T1Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.RigidSpace X)).elim (fun h2 ↦ Or.inr (@rule595 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem rule595 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] :
+    TotallyDisconnectedSpace X :=
+    inferInstance
+private theorem clause595 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ ¬(T1Space X) ∨ (TotallyDisconnectedSpace X) :=
+  (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T1Space X)).elim (fun h1 ↦ Or.inr (@rule595 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies595 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause595 X))
+theorem satisfies595 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause595 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule596 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] [TopologyByExample.RigidSpace X] :
-    Subsingleton X :=
-    TopologyByExample.PolishSpaces.scattered_t1_rigid_subsingleton
-private theorem clause596 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ ¬(T1Space X) ∨ ¬(TopologyByExample.RigidSpace X) ∨ (Subsingleton X) :=
+    DiscreteTopology X :=
+    TopologyByExample.PolishSpaces.scattered_t1_rigid_discrete
+private theorem clause596 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ ¬(T1Space X) ∨ ¬(TopologyByExample.RigidSpace X) ∨ (DiscreteTopology X) :=
   (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T1Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.RigidSpace X)).elim (fun h2 ↦ Or.inr (@rule596 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies596 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies596 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause596 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule597 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.WeightAtMostContinuum X] :
-    Cardinal.mk X ≤ Cardinal.continuum :=
-    TopologyByExample.CompactHausdorff.scattered_weightAtMostContinuum_cardAtMostContinuum
-private theorem clause597 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ ¬(TopologyByExample.WeightAtMostContinuum X) ∨ (Cardinal.mk X ≤ Cardinal.continuum) :=
-  (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.WeightAtMostContinuum X)).elim (fun h1 ↦ Or.inr (@rule597 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule597 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] [TopologyByExample.RigidSpace X] :
+    Subsingleton X :=
+    TopologyByExample.PolishSpaces.scattered_t1_rigid_subsingleton
+private theorem clause597 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ ¬(T1Space X) ∨ ¬(TopologyByExample.RigidSpace X) ∨ (Subsingleton X) :=
+  (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T1Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.RigidSpace X)).elim (fun h2 ↦ Or.inr (@rule597 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies597 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause597 X))
+theorem satisfies597 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause597 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule598 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
-    TopologyByExample.OpenOrbitsSpace X :=
-    TopologyByExample.OpenProblemTheorems.openOrbitsSpace_of_secondCountable_cdh
-private theorem clause598 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ (TopologyByExample.OpenOrbitsSpace X) :=
-  (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h1 ↦ Or.inr (@rule598 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule598 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.WeightAtMostContinuum X] :
+    Cardinal.mk X ≤ Cardinal.continuum :=
+    TopologyByExample.CompactHausdorff.scattered_weightAtMostContinuum_cardAtMostContinuum
+private theorem clause598 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ScatteredSpace X) ∨ ¬(TopologyByExample.WeightAtMostContinuum X) ∨ (Cardinal.mk X ≤ Cardinal.continuum) :=
+  (Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.WeightAtMostContinuum X)).elim (fun h1 ↦ Or.inr (@rule598 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies598 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies598 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause598 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule599 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
-    FirstCountableTopology X :=
-    inferInstance
-private theorem clause599 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ (FirstCountableTopology X) :=
-  (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr (@rule599 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem rule599 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+    TopologyByExample.OpenOrbitsSpace X :=
+    TopologyByExample.OpenProblemTheorems.openOrbitsSpace_of_secondCountable_cdh
+private theorem clause599 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ (TopologyByExample.OpenOrbitsSpace X) :=
+  (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h1 ↦ Or.inr (@rule599 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies599 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause599 X))
+theorem satisfies599 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause599 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule600 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
-    HereditarilyLindelofSpace X :=
+    FirstCountableTopology X :=
     inferInstance
-private theorem clause600 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ (HereditarilyLindelofSpace X) :=
+private theorem clause600 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ (FirstCountableTopology X) :=
   (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr (@rule600 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies600 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies600 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause600 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule601 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
-    TopologyByExample.HereditarilySeparableSpace X :=
-    TopologyByExample.CompactHausdorff.secondCountable_hereditarilySeparable
-private theorem clause601 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ (TopologyByExample.HereditarilySeparableSpace X) :=
+    HereditarilyLindelofSpace X :=
+    inferInstance
+private theorem clause601 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ (HereditarilyLindelofSpace X) :=
   (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr (@rule601 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies601 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies601 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause601 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule602 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
-    LindelofSpace X :=
-    inferInstance
-private theorem clause602 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ (LindelofSpace X) :=
+    TopologyByExample.HereditarilySeparableSpace X :=
+    TopologyByExample.CompactHausdorff.secondCountable_hereditarilySeparable
+private theorem clause602 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ (TopologyByExample.HereditarilySeparableSpace X) :=
   (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr (@rule602 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies602 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies602 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause602 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule603 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
-    TopologicalSpace.SeparableSpace X :=
+    LindelofSpace X :=
     inferInstance
-private theorem clause603 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ (TopologicalSpace.SeparableSpace X) :=
+private theorem clause603 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ (LindelofSpace X) :=
   (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr (@rule603 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies603 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies603 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause603 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule604 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
-    TopologyByExample.SigmaLocallyFiniteBase X :=
+    TopologicalSpace.SeparableSpace X :=
     inferInstance
-private theorem clause604 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ (TopologyByExample.SigmaLocallyFiniteBase X) :=
+private theorem clause604 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ (TopologicalSpace.SeparableSpace X) :=
   (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr (@rule604 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies604 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨119, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies604 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause604 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule605 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
-    TopologyByExample.WeightAtMostContinuum X :=
-    TopologyByExample.CompactHausdorff.secondCountable_weightAtMostContinuum
-private theorem clause605 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ (TopologyByExample.WeightAtMostContinuum X) :=
+    TopologyByExample.SigmaLocallyFiniteBase X :=
+    inferInstance
+private theorem clause605 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ (TopologyByExample.SigmaLocallyFiniteBase X) :=
   (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr (@rule605 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies605 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies605 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨119, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause605 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule606 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
-    TopologyByExample.EmbeddableInRealLine X :=
-    TopologyByExample.PolishSpaces.secondCountable_linearlyOrderable_embeddableInRealLine h2
-private theorem clause606 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ ¬(∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∨ (TopologyByExample.EmbeddableInRealLine X) :=
-  (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder)).elim (fun h1 ↦ Or.inr (@rule606 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule606 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
+    TopologyByExample.WeightAtMostContinuum X :=
+    TopologyByExample.CompactHausdorff.secondCountable_weightAtMostContinuum
+private theorem clause606 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ (TopologyByExample.WeightAtMostContinuum X) :=
+  (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr (@rule606 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies606 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause606 X))
+theorem satisfies606 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause606 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule607 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T0Space X] :
-    Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
-    TopologyByExample.cardinalityAtMostTwoToContinuum_of_secondCountable_t0
-private theorem clause607 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ ¬(T0Space X) ∨ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :=
-  (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h1 ↦ Or.inr (@rule607 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule607 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    TopologyByExample.EmbeddableInRealLine X :=
+    TopologyByExample.PolishSpaces.secondCountable_linearlyOrderable_embeddableInRealLine h2
+private theorem clause607 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ ¬(∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∨ (TopologyByExample.EmbeddableInRealLine X) :=
+  (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder)).elim (fun h1 ↦ Or.inr (@rule607 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies607 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies607 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause607 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule608 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T0Space X] :
-    Cardinal.mk X ≤ Cardinal.continuum :=
-    TopologyByExample.CompactHausdorff.secondCountable_t0_cardinalityAtMostContinuum
-private theorem clause608 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ ¬(T0Space X) ∨ (Cardinal.mk X ≤ Cardinal.continuum) :=
+    Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.cardinalityAtMostTwoToContinuum_of_secondCountable_t0
+private theorem clause608 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ ¬(T0Space X) ∨ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :=
   (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h1 ↦ Or.inr (@rule608 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies608 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies608 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause608 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule609 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T0Space X] (h3 : ¬(Cardinal.mk X < Cardinal.continuum)) :
+private theorem rule609 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T0Space X] :
+    Cardinal.mk X ≤ Cardinal.continuum :=
+    TopologyByExample.CompactHausdorff.secondCountable_t0_cardinalityAtMostContinuum
+private theorem clause609 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ ¬(T0Space X) ∨ (Cardinal.mk X ≤ Cardinal.continuum) :=
+  (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h1 ↦ Or.inr (@rule609 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies609 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause609 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule610 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T0Space X] (h3 : ¬(Cardinal.mk X < Cardinal.continuum)) :
     Cardinal.mk X = Cardinal.continuum :=
     TopologyByExample.cardinalityContinuum_of_secondCountable_t0_not_less h3
-private theorem clause609 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ ¬(T0Space X) ∨ (Cardinal.mk X < Cardinal.continuum) ∨ (Cardinal.mk X = Cardinal.continuum) :=
-  (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (Cardinal.mk X < Cardinal.continuum)).elim Or.inl (fun h2 ↦ Or.inr (@rule609 X ‹TopologicalSpace X› h0 h1 h2)))) Or.inl)) Or.inl
+private theorem clause610 (X : Type u) [TopologicalSpace X] : ¬(SecondCountableTopology X) ∨ ¬(T0Space X) ∨ (Cardinal.mk X < Cardinal.continuum) ∨ (Cardinal.mk X = Cardinal.continuum) :=
+  (Classical.em (SecondCountableTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (Cardinal.mk X < Cardinal.continuum)).elim Or.inl (fun h2 ↦ Or.inr (@rule610 X ‹TopologicalSpace X› h0 h1 h2)))) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies609 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, true), (⟨16, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause609 X))
+theorem satisfies610 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, true), (⟨16, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause610 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule610 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] :
+private theorem rule611 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] :
     Countable X :=
     TopologyByExample.HomeoGroups.separable_cdh_abelian_countable
-private theorem clause610 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∨ (Countable X) :=
-  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.AbelianHomeomorphismGroup X)).elim (fun h2 ↦ Or.inr (@rule610 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem clause611 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∨ (Countable X) :=
+  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.AbelianHomeomorphismGroup X)).elim (fun h2 ↦ Or.inr (@rule611 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies610 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause610 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule611 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.CountableHomeomorphismGroup X] :
-    Countable X :=
-    TopologyByExample.HomeoGroups.separable_cdh_countableHomeo_countable
-private theorem clause611 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ ¬(TopologyByExample.CountableHomeomorphismGroup X) ∨ (Countable X) :=
-  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.CountableHomeomorphismGroup X)).elim (fun h2 ↦ Or.inr (@rule611 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies611 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies611 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause611 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule612 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+private theorem rule612 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.CountableHomeomorphismGroup X] :
+    Countable X :=
+    TopologyByExample.HomeoGroups.separable_cdh_countableHomeo_countable
+private theorem clause612 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ ¬(TopologyByExample.CountableHomeomorphismGroup X) ∨ (Countable X) :=
+  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.CountableHomeomorphismGroup X)).elim (fun h2 ↦ Or.inr (@rule612 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies612 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause612 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule613 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
     T0Space X :=
     TopologyByExample.separable_cdh_t0Space
-private theorem clause612 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ (T0Space X) :=
-  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h1 ↦ Or.inr (@rule612 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause613 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ (T0Space X) :=
+  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h1 ↦ Or.inr (@rule613 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies612 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause612 X))
+theorem satisfies613 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause613 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule613 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] :
+private theorem rule614 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] :
     DiscreteTopology X :=
     TopologyByExample.HomeoGroups.separable_cdh_uniquelyHomogeneous_discrete
-private theorem clause613 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∨ (DiscreteTopology X) :=
-  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.UniquelyHomogeneousSpace X)).elim (fun h2 ↦ Or.inr (@rule613 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem clause614 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∨ (DiscreteTopology X) :=
+  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.UniquelyHomogeneousSpace X)).elim (fun h2 ↦ Or.inr (@rule614 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies613 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause613 X))
+theorem satisfies614 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause614 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule614 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.FullyT4Space X] :
+private theorem rule615 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.FullyT4Space X] :
     LindelofSpace X :=
     TopologyByExample.lindelofSpace_of_separableSpace_of_fullyT4Space
-private theorem clause614 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(TopologyByExample.FullyT4Space X) ∨ (LindelofSpace X) :=
-  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.FullyT4Space X)).elim (fun h1 ↦ Or.inr (@rule614 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause615 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(TopologyByExample.FullyT4Space X) ∨ (LindelofSpace X) :=
+  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.FullyT4Space X)).elim (fun h1 ↦ Or.inr (@rule615 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies614 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause614 X))
+theorem satisfies615 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause615 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule615 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
+private theorem rule616 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
     TopologyByExample.countableChainCondition_of_separableSpace
-private theorem clause615 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
-  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr (@rule615 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause616 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr (@rule616 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies615 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause615 X))
+theorem satisfies616 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause616 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule616 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.MetacompactSpace X] :
+private theorem rule617 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.MetacompactSpace X] :
     LindelofSpace X :=
     TopologyByExample.lindelofSpace_of_separableSpace_of_metacompactSpace
-private theorem clause616 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(TopologyByExample.MetacompactSpace X) ∨ (LindelofSpace X) :=
-  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.MetacompactSpace X)).elim (fun h1 ↦ Or.inr (@rule616 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause617 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(TopologyByExample.MetacompactSpace X) ∨ (LindelofSpace X) :=
+  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.MetacompactSpace X)).elim (fun h1 ↦ Or.inr (@rule617 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies616 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause616 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule617 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.SeparableSpace X] :
-    SecondCountableTopology X :=
-    letI := TopologicalSpace.pseudoMetrizableSpaceUniformity X; haveI := TopologicalSpace.pseudoMetrizableSpaceUniformity_countably_generated X; UniformSpace.secondCountable_of_separable X
-private theorem clause617 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.MetrizableSpace X) ∨ ¬(TopologicalSpace.SeparableSpace X) ∨ (SecondCountableTopology X) :=
-  (Classical.em (TopologicalSpace.MetrizableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h1 ↦ Or.inr (@rule617 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies617 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨90, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies617 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause617 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule618 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] (h2 : ∀ s : Set X, s.Countable → IsCompact (closure s)) :
-    CompactSpace X :=
-    TopologyByExample.compactSpace_of_separableSpace_of_omegaBounded h2
-private theorem clause618 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(∀ s : Set X, s.Countable → IsCompact (closure s)) ∨ (CompactSpace X) :=
-  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (∀ s : Set X, s.Countable → IsCompact (closure s))).elim (fun h1 ↦ Or.inr (@rule618 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule618 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.SeparableSpace X] :
+    SecondCountableTopology X :=
+    letI := TopologicalSpace.pseudoMetrizableSpaceUniformity X; haveI := TopologicalSpace.pseudoMetrizableSpaceUniformity_countably_generated X; UniformSpace.secondCountable_of_separable X
+private theorem clause618 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.MetrizableSpace X) ∨ ¬(TopologicalSpace.SeparableSpace X) ∨ (SecondCountableTopology X) :=
+  (Classical.em (TopologicalSpace.MetrizableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h1 ↦ Or.inr (@rule618 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies618 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies618 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨90, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause618 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule619 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [RegularSpace X] :
-    TopologyByExample.WeightAtMostContinuum X :=
-    TopologyByExample.CompactHausdorff.separable_regular_weightAtMostContinuum
-private theorem clause619 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(RegularSpace X) ∨ (TopologyByExample.WeightAtMostContinuum X) :=
-  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (RegularSpace X)).elim (fun h1 ↦ Or.inr (@rule619 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule619 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] (h2 : ∀ s : Set X, s.Countable → IsCompact (closure s)) :
+    CompactSpace X :=
+    TopologyByExample.compactSpace_of_separableSpace_of_omegaBounded h2
+private theorem clause619 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(∀ s : Set X, s.Countable → IsCompact (closure s)) ∨ (CompactSpace X) :=
+  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (∀ s : Set X, s.Countable → IsCompact (closure s))).elim (fun h1 ↦ Or.inr (@rule619 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies619 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies619 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨94, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause619 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule620 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [T1Space X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.TorsionHomeomorphismGroup X] :
+private theorem rule620 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [RegularSpace X] :
+    TopologyByExample.WeightAtMostContinuum X :=
+    TopologyByExample.CompactHausdorff.separable_regular_weightAtMostContinuum
+private theorem clause620 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(RegularSpace X) ∨ (TopologyByExample.WeightAtMostContinuum X) :=
+  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (RegularSpace X)).elim (fun h1 ↦ Or.inr (@rule620 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies620 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause620 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule621 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [T1Space X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.TorsionHomeomorphismGroup X] :
     DiscreteTopology X :=
     TopologyByExample.HomeoGroups.separable_t1_cdh_torsion_discrete
-private theorem clause620 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(T1Space X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∨ (DiscreteTopology X) :=
-  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T1Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.TorsionHomeomorphismGroup X)).elim (fun h3 ↦ Or.inr (@rule620 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
+private theorem clause621 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(T1Space X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∨ (DiscreteTopology X) :=
+  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T1Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.TorsionHomeomorphismGroup X)).elim (fun h3 ↦ Or.inr (@rule621 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies620 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause620 X))
+theorem satisfies621 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause621 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule621 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [T2Space X] :
+private theorem rule622 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [T2Space X] :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.cardinalityAtMostTwoToContinuum_of_separable_t2
-private theorem clause621 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(T2Space X) ∨ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :=
-  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h1 ↦ Or.inr (@rule621 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause622 (X : Type u) [TopologicalSpace X] : ¬(TopologicalSpace.SeparableSpace X) ∨ ¬(T2Space X) ∨ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :=
+  (Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h1 ↦ Or.inr (@rule622 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies621 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause621 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule622 (X : Type u) [TopologicalSpace X] [SequentialSpace X] [CountablyCompactSpace X] :
-    SeqCompactSpace X :=
-    inferInstance
-private theorem clause622 (X : Type u) [TopologicalSpace X] : ¬(SequentialSpace X) ∨ ¬(CountablyCompactSpace X) ∨ (SeqCompactSpace X) :=
-  (Classical.em (SequentialSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (CountablyCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule622 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies622 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨114, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies622 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause622 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule623 (X : Type u) [TopologicalSpace X] [SequentialSpace X] :
+private theorem rule623 (X : Type u) [TopologicalSpace X] [SequentialSpace X] [CountablyCompactSpace X] :
+    SeqCompactSpace X :=
+    inferInstance
+private theorem clause623 (X : Type u) [TopologicalSpace X] : ¬(SequentialSpace X) ∨ ¬(CountablyCompactSpace X) ∨ (SeqCompactSpace X) :=
+  (Classical.em (SequentialSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (CountablyCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule623 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies623 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨114, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause623 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule624 (X : Type u) [TopologicalSpace X] [SequentialSpace X] :
     TopologyByExample.CountablyTightSpace X :=
     TopologyByExample.CompactHausdorff.sequential_countablyTight
-private theorem clause623 (X : Type u) [TopologicalSpace X] : ¬(SequentialSpace X) ∨ (TopologyByExample.CountablyTightSpace X) :=
-  (Classical.em (SequentialSpace X)).elim (fun h0 ↦ Or.inr (@rule623 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause624 (X : Type u) [TopologicalSpace X] : ¬(SequentialSpace X) ∨ (TopologyByExample.CountablyTightSpace X) :=
+  (Classical.em (SequentialSpace X)).elim (fun h0 ↦ Or.inr (@rule624 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies623 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨114, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause623 X))
+theorem satisfies624 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨114, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause624 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule624 (X : Type u) [TopologicalSpace X] [SequentialSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
+private theorem rule625 (X : Type u) [TopologicalSpace X] [SequentialSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
     DiscreteTopology X :=
     TopologyByExample.discreteTopology_of_sequentialSpace_of_sequentiallyDiscreteSpace
-private theorem clause624 (X : Type u) [TopologicalSpace X] : ¬(SequentialSpace X) ∨ ¬(TopologyByExample.SequentiallyDiscreteSpace X) ∨ (DiscreteTopology X) :=
-  (Classical.em (SequentialSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.SequentiallyDiscreteSpace X)).elim (fun h1 ↦ Or.inr (@rule624 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause625 (X : Type u) [TopologicalSpace X] : ¬(SequentialSpace X) ∨ ¬(TopologyByExample.SequentiallyDiscreteSpace X) ∨ (DiscreteTopology X) :=
+  (Classical.em (SequentialSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.SequentiallyDiscreteSpace X)).elim (fun h1 ↦ Or.inr (@rule625 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies624 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨114, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause624 X))
+theorem satisfies625 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨114, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause625 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule625 (X : Type u) [TopologicalSpace X] [SeqCompactSpace X] :
+private theorem rule626 (X : Type u) [TopologicalSpace X] [SeqCompactSpace X] :
     CountablyCompactSpace X :=
     inferInstance
-private theorem clause625 (X : Type u) [TopologicalSpace X] : ¬(SeqCompactSpace X) ∨ (CountablyCompactSpace X) :=
-  (Classical.em (SeqCompactSpace X)).elim (fun h0 ↦ Or.inr (@rule625 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause626 (X : Type u) [TopologicalSpace X] : ¬(SeqCompactSpace X) ∨ (CountablyCompactSpace X) :=
+  (Classical.em (SeqCompactSpace X)).elim (fun h0 ↦ Or.inr (@rule626 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies625 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨115, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause625 X))
+theorem satisfies626 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨115, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause626 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule626 (X : Type u) [TopologicalSpace X] [SeqCompactSpace X] (h2 : ¬(Finite X)) :
+private theorem rule627 (X : Type u) [TopologicalSpace X] [SeqCompactSpace X] (h2 : ¬(Finite X)) :
     TopologyByExample.HasNontrivialConvergentSequence X :=
     TopologyByExample.CompactHausdorff.seqCompact_infinite_hasNontrivialConvergentSequence h2
-private theorem clause626 (X : Type u) [TopologicalSpace X] : ¬(SeqCompactSpace X) ∨ (Finite X) ∨ (TopologyByExample.HasNontrivialConvergentSequence X) :=
-  (Classical.em (SeqCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (Finite X)).elim Or.inl (fun h1 ↦ Or.inr (@rule626 X ‹TopologicalSpace X› h0 h1)))) Or.inl
+private theorem clause627 (X : Type u) [TopologicalSpace X] : ¬(SeqCompactSpace X) ∨ (Finite X) ∨ (TopologyByExample.HasNontrivialConvergentSequence X) :=
+  (Classical.em (SeqCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (Finite X)).elim Or.inl (fun h1 ↦ Or.inr (@rule627 X ‹TopologicalSpace X› h0 h1)))) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies626 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨115, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true), (⟨71, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause626 X))
+theorem satisfies627 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨115, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true), (⟨71, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause627 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule627 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [FrechetUrysohnSpace X] :
+private theorem rule628 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [FrechetUrysohnSpace X] :
     DiscreteTopology X :=
     TopologyByExample.SequentiallyDiscreteSpace.discreteTopology
-private theorem clause627 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SequentiallyDiscreteSpace X) ∨ ¬(FrechetUrysohnSpace X) ∨ (DiscreteTopology X) :=
-  (Classical.em (TopologyByExample.SequentiallyDiscreteSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (FrechetUrysohnSpace X)).elim (fun h1 ↦ Or.inr (@rule627 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause628 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SequentiallyDiscreteSpace X) ∨ ¬(FrechetUrysohnSpace X) ∨ (DiscreteTopology X) :=
+  (Classical.em (TopologyByExample.SequentiallyDiscreteSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (FrechetUrysohnSpace X)).elim (fun h1 ↦ Or.inr (@rule628 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies627 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨116, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause627 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule628 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
-    ¬(TopologyByExample.HasNontrivialConvergentSequence X) :=
-    TopologyByExample.CompactHausdorff.sequentiallyDiscrete_not_hasNontrivialConvergentSequence
-private theorem clause628 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SequentiallyDiscreteSpace X) ∨ ¬(TopologyByExample.HasNontrivialConvergentSequence X) :=
-  (Classical.em (TopologyByExample.SequentiallyDiscreteSpace X)).elim (fun h0 ↦ Or.inr (@rule628 X ‹TopologicalSpace X› h0)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies628 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨116, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) (clause628 X))
+theorem satisfies628 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨116, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause628 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule629 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
-    TopologyByExample.TotallyPathDisconnectedSpace X :=
-    TopologyByExample.SequentiallyDiscreteSpace.totallyPathDisconnectedSpace
-private theorem clause629 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SequentiallyDiscreteSpace X) ∨ (TopologyByExample.TotallyPathDisconnectedSpace X) :=
+    ¬(TopologyByExample.HasNontrivialConvergentSequence X) :=
+    TopologyByExample.CompactHausdorff.sequentiallyDiscrete_not_hasNontrivialConvergentSequence
+private theorem clause629 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SequentiallyDiscreteSpace X) ∨ ¬(TopologyByExample.HasNontrivialConvergentSequence X) :=
   (Classical.em (TopologyByExample.SequentiallyDiscreteSpace X)).elim (fun h0 ↦ Or.inr (@rule629 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies629 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨116, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause629 X))
+theorem satisfies629 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨116, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) (clause629 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule630 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [SeqCompactSpace X] :
+private theorem rule630 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
+    TopologyByExample.TotallyPathDisconnectedSpace X :=
+    TopologyByExample.SequentiallyDiscreteSpace.totallyPathDisconnectedSpace
+private theorem clause630 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SequentiallyDiscreteSpace X) ∨ (TopologyByExample.TotallyPathDisconnectedSpace X) :=
+  (Classical.em (TopologyByExample.SequentiallyDiscreteSpace X)).elim (fun h0 ↦ Or.inr (@rule630 X ‹TopologicalSpace X› h0)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies630 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨116, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause630 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule631 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [SeqCompactSpace X] :
     Finite X :=
     TopologyByExample.SequentiallyDiscreteSpace.finite
-private theorem clause630 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SequentiallyDiscreteSpace X) ∨ ¬(SeqCompactSpace X) ∨ (Finite X) :=
-  (Classical.em (TopologyByExample.SequentiallyDiscreteSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (SeqCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule630 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause631 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SequentiallyDiscreteSpace X) ∨ ¬(SeqCompactSpace X) ∨ (Finite X) :=
+  (Classical.em (TopologyByExample.SequentiallyDiscreteSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (SeqCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule631 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies630 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨116, of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause630 X))
+theorem satisfies631 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨116, of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause631 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule631 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
+private theorem rule632 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
     LindelofSpace X :=
     inferInstance
-private theorem clause631 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X) ∨ (LindelofSpace X) :=
-  (Classical.em (SigmaCompactSpace X)).elim (fun h0 ↦ Or.inr (@rule631 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause632 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X) ∨ (LindelofSpace X) :=
+  (Classical.em (SigmaCompactSpace X)).elim (fun h0 ↦ Or.inr (@rule632 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies631 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause631 X))
+theorem satisfies632 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause632 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule632 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [RegularSpace X] [T1Space X] [TopologyByExample.HasCountableDispersionSet X] :
+private theorem rule633 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [RegularSpace X] [T1Space X] [TopologyByExample.HasCountableDispersionSet X] :
     TopologyByExample.DimAtMostOneSpace X :=
     TopologyByExample.PolishSpaces.sigmaCompact_regular_t1_hasCountableDispersionSet_dimAtMostOne
-private theorem clause632 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X) ∨ ¬(RegularSpace X) ∨ ¬(T1Space X) ∨ ¬(TopologyByExample.HasCountableDispersionSet X) ∨ (TopologyByExample.DimAtMostOneSpace X) :=
-  (Classical.em (SigmaCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (RegularSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (T1Space X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.HasCountableDispersionSet X)).elim (fun h3 ↦ Or.inr (@rule632 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
+private theorem clause633 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X) ∨ ¬(RegularSpace X) ∨ ¬(T1Space X) ∨ ¬(TopologyByExample.HasCountableDispersionSet X) ∨ (TopologyByExample.DimAtMostOneSpace X) :=
+  (Classical.em (SigmaCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (RegularSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (T1Space X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.HasCountableDispersionSet X)).elim (fun h3 ↦ Or.inr (@rule633 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies632 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause632 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule633 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [RegularSpace X] [T1Space X] [TopologyByExample.PunctiformSpace X] :
-    ZeroDimensionalSpace X :=
-    TopologyByExample.PolishSpaces.sigmaCompact_regular_t1_punctiform_zeroDimensional
-private theorem clause633 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X) ∨ ¬(RegularSpace X) ∨ ¬(T1Space X) ∨ ¬(TopologyByExample.PunctiformSpace X) ∨ (ZeroDimensionalSpace X) :=
-  (Classical.em (SigmaCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (RegularSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (T1Space X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.PunctiformSpace X)).elim (fun h3 ↦ Or.inr (@rule633 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies633 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies633 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause633 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule634 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [SecondCountableTopology X] [T2Space X] [BaireSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+private theorem rule634 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [RegularSpace X] [T1Space X] [TopologyByExample.PunctiformSpace X] :
+    ZeroDimensionalSpace X :=
+    TopologyByExample.PolishSpaces.sigmaCompact_regular_t1_punctiform_zeroDimensional
+private theorem clause634 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X) ∨ ¬(RegularSpace X) ∨ ¬(T1Space X) ∨ ¬(TopologyByExample.PunctiformSpace X) ∨ (ZeroDimensionalSpace X) :=
+  (Classical.em (SigmaCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (RegularSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (T1Space X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.PunctiformSpace X)).elim (fun h3 ↦ Or.inr (@rule634 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies634 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause634 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule635 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [SecondCountableTopology X] [T2Space X] [BaireSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
     LocallyCompactSpace X :=
     TopologyByExample.PolishSpaces.sigmaCompact_secondCountable_t2_baire_cdh_locallyCompact
-private theorem clause634 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X) ∨ ¬(SecondCountableTopology X) ∨ ¬(T2Space X) ∨ ¬(BaireSpace X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ (LocallyCompactSpace X) :=
-  (Classical.em (SigmaCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (SecondCountableTopology X)).elim (fun h1 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h2 ↦ Or.inr ((Classical.em (BaireSpace X)).elim (fun h3 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h4 ↦ Or.inr (@rule634 X ‹TopologicalSpace X› h0 h1 h2 h3 h4)) Or.inl)) Or.inl)) Or.inl)) Or.inl)) Or.inl
+private theorem clause635 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X) ∨ ¬(SecondCountableTopology X) ∨ ¬(T2Space X) ∨ ¬(BaireSpace X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ (LocallyCompactSpace X) :=
+  (Classical.em (SigmaCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (SecondCountableTopology X)).elim (fun h1 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h2 ↦ Or.inr ((Classical.em (BaireSpace X)).elim (fun h3 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h4 ↦ Or.inr (@rule635 X ‹TopologicalSpace X› h0 h1 h2 h3 h4)) Or.inl)) Or.inl)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies634 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) h)) (clause634 X))
+theorem satisfies635 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) h)) (clause635 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule635 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [SecondCountableTopology X] [T2Space X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+private theorem rule636 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [SecondCountableTopology X] [T2Space X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
     LocallyCompactSpace X :=
     TopologyByExample.OpenProblemTheorems.locallyCompactSpace_of_sigmaCompact_secondCountable_t2_cdh
-private theorem clause635 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X) ∨ ¬(SecondCountableTopology X) ∨ ¬(T2Space X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ (LocallyCompactSpace X) :=
-  (Classical.em (SigmaCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (SecondCountableTopology X)).elim (fun h1 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h3 ↦ Or.inr (@rule635 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
+private theorem clause636 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X) ∨ ¬(SecondCountableTopology X) ∨ ¬(T2Space X) ∨ ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∨ (LocallyCompactSpace X) :=
+  (Classical.em (SigmaCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (SecondCountableTopology X)).elim (fun h1 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.CountableDenseHomogeneousSpace X)).elim (fun h3 ↦ Or.inr (@rule636 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies635 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause635 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule636 (X : Type u) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
-    ¬(ContractibleSpace X) :=
-    TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_not_contractible
-private theorem clause636 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(BaireSpace X) ∨ ¬(SigmaCompactSpace X) ∨ ¬(TopologyByExample.NowhereLocallyCompactSpace X) ∨ ¬(ContractibleSpace X) :=
-  (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (BaireSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (SigmaCompactSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.NowhereLocallyCompactSpace X)).elim (fun h3 ↦ Or.inr (@rule636 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies636 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) h)) h)) h)) (clause636 X))
+theorem satisfies636 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause636 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule637 (X : Type u) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
-    ¬(TopologyByExample.FixedPointProperty X) :=
-    TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_not_fixedPointProperty
-private theorem clause637 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(BaireSpace X) ∨ ¬(SigmaCompactSpace X) ∨ ¬(TopologyByExample.NowhereLocallyCompactSpace X) ∨ ¬(TopologyByExample.FixedPointProperty X) :=
+    ¬(ContractibleSpace X) :=
+    TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_not_contractible
+private theorem clause637 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(BaireSpace X) ∨ ¬(SigmaCompactSpace X) ∨ ¬(TopologyByExample.NowhereLocallyCompactSpace X) ∨ ¬(ContractibleSpace X) :=
   (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (BaireSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (SigmaCompactSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.NowhereLocallyCompactSpace X)).elim (fun h3 ↦ Or.inr (@rule637 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies637 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨61, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+theorem satisfies637 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) h)) h)) h)) (clause637 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule638 (X : Type u) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
-    ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
-    TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_not_admitsTopologicalGroupStructure
-private theorem clause638 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(BaireSpace X) ∨ ¬(SigmaCompactSpace X) ∨ ¬(TopologyByExample.NowhereLocallyCompactSpace X) ∨ ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
+    ¬(TopologyByExample.FixedPointProperty X) :=
+    TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_not_fixedPointProperty
+private theorem clause638 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(BaireSpace X) ∨ ¬(SigmaCompactSpace X) ∨ ¬(TopologyByExample.NowhereLocallyCompactSpace X) ∨ ¬(TopologyByExample.FixedPointProperty X) :=
   (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (BaireSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (SigmaCompactSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.NowhereLocallyCompactSpace X)).elim (fun h3 ↦ Or.inr (@rule638 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies638 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+theorem satisfies638 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨61, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) h)) h)) h)) (clause638 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule639 (X : Type u) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
-    ¬(TopologyByExample.HasDispersionPoint X) :=
-    TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_not_hasDispersionPoint
-private theorem clause639 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(BaireSpace X) ∨ ¬(SigmaCompactSpace X) ∨ ¬(TopologyByExample.NowhereLocallyCompactSpace X) ∨ ¬(TopologyByExample.HasDispersionPoint X) :=
+    ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
+    TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_not_admitsTopologicalGroupStructure
+private theorem clause639 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(BaireSpace X) ∨ ¬(SigmaCompactSpace X) ∨ ¬(TopologyByExample.NowhereLocallyCompactSpace X) ∨ ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
   (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (BaireSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (SigmaCompactSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.NowhereLocallyCompactSpace X)).elim (fun h3 ↦ Or.inr (@rule639 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies639 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+theorem satisfies639 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) h)) h)) h)) (clause639 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule640 (X : Type u) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
-    Subsingleton X :=
-    TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_subsingleton
-private theorem clause640 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(BaireSpace X) ∨ ¬(SigmaCompactSpace X) ∨ ¬(TopologyByExample.NowhereLocallyCompactSpace X) ∨ (Subsingleton X) :=
+    ¬(TopologyByExample.HasDispersionPoint X) :=
+    TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_not_hasDispersionPoint
+private theorem clause640 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(BaireSpace X) ∨ ¬(SigmaCompactSpace X) ∨ ¬(TopologyByExample.NowhereLocallyCompactSpace X) ∨ ¬(TopologyByExample.HasDispersionPoint X) :=
   (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (BaireSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (SigmaCompactSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.NowhereLocallyCompactSpace X)).elim (fun h3 ↦ Or.inr (@rule640 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies640 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause640 X))
+theorem satisfies640 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) h)) h)) h)) (clause640 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule641 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [T2Space X] :
+private theorem rule641 (X : Type u) [TopologicalSpace X] [T2Space X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
+    Subsingleton X :=
+    TopologyByExample.PolishSpaces.sigmaCompact_t2_baire_nowhereLocallyCompact_subsingleton
+private theorem clause641 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(BaireSpace X) ∨ ¬(SigmaCompactSpace X) ∨ ¬(TopologyByExample.NowhereLocallyCompactSpace X) ∨ (Subsingleton X) :=
+  (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (BaireSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (SigmaCompactSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.NowhereLocallyCompactSpace X)).elim (fun h3 ↦ Or.inr (@rule641 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies641 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, false), (⟨93, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause641 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule642 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [T2Space X] :
     TopologyByExample.MetacompactSpace X :=
     TopologyByExample.metacompactSpace_of_sigmaCompactSpace_of_t2Space
-private theorem clause641 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X) ∨ ¬(T2Space X) ∨ (TopologyByExample.MetacompactSpace X) :=
-  (Classical.em (SigmaCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h1 ↦ Or.inr (@rule641 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause642 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X) ∨ ¬(T2Space X) ∨ (TopologyByExample.MetacompactSpace X) :=
+  (Classical.em (SigmaCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h1 ↦ Or.inr (@rule642 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies641 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause641 X))
+theorem satisfies642 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause642 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule642 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [T2Space X] [NormalSpace X] [TopologyByExample.BiconnectedSpace X] :
+private theorem rule643 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [T2Space X] [NormalSpace X] [TopologyByExample.BiconnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_sigmaCompactSpace_of_t2Space_of_normalSpace_of_biconnectedSpace
-private theorem clause642 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X) ∨ ¬(T2Space X) ∨ ¬(NormalSpace X) ∨ ¬(TopologyByExample.BiconnectedSpace X) ∨ (Subsingleton X) :=
-  (Classical.em (SigmaCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (NormalSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.BiconnectedSpace X)).elim (fun h3 ↦ Or.inr (@rule642 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
+private theorem clause643 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X) ∨ ¬(T2Space X) ∨ ¬(NormalSpace X) ∨ ¬(TopologyByExample.BiconnectedSpace X) ∨ (Subsingleton X) :=
+  (Classical.em (SigmaCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (NormalSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.BiconnectedSpace X)).elim (fun h3 ↦ Or.inr (@rule643 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies642 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause642 X))
+theorem satisfies643 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause643 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule643 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [WeaklyLocallyCompactSpace X] :
+private theorem rule644 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [WeaklyLocallyCompactSpace X] :
     SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X :=
     TopologyByExample.sigmaLocallyCompact_of_sigmaCompactSpace_of_weaklyLocallyCompactSpace
-private theorem clause643 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X) ∨ ¬(WeaklyLocallyCompactSpace X) ∨ (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) :=
-  (Classical.em (SigmaCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (WeaklyLocallyCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule643 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause644 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X) ∨ ¬(WeaklyLocallyCompactSpace X) ∨ (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) :=
+  (Classical.em (SigmaCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (WeaklyLocallyCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule644 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies643 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause643 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule644 (X : Type u) [TopologicalSpace X] (h1 : SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) :
-    SigmaCompactSpace X :=
-    TopologyByExample.sigmaCompactSpace_of_sigmaLocallyCompact h1
-private theorem clause644 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) ∨ (SigmaCompactSpace X) :=
-  (Classical.em (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)).elim (fun h0 ↦ Or.inr (@rule644 X ‹TopologicalSpace X› h0)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies644 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨118, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause644 X))
+theorem satisfies644 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause644 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule645 (X : Type u) [TopologicalSpace X] (h1 : SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) :
-    WeaklyLocallyCompactSpace X :=
-    TopologyByExample.weaklyLocallyCompactSpace_of_sigmaLocallyCompact h1
-private theorem clause645 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) ∨ (WeaklyLocallyCompactSpace X) :=
+    SigmaCompactSpace X :=
+    TopologyByExample.sigmaCompactSpace_of_sigmaLocallyCompact h1
+private theorem clause645 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) ∨ (SigmaCompactSpace X) :=
   (Classical.em (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)).elim (fun h0 ↦ Or.inr (@rule645 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies645 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨118, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies645 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨118, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause645 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule646 (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
-    FirstCountableTopology X :=
-    inferInstance
-private theorem clause646 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SigmaLocallyFiniteBase X) ∨ (FirstCountableTopology X) :=
-  (Classical.em (TopologyByExample.SigmaLocallyFiniteBase X)).elim (fun h0 ↦ Or.inr (@rule646 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem rule646 (X : Type u) [TopologicalSpace X] (h1 : SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) :
+    WeaklyLocallyCompactSpace X :=
+    TopologyByExample.weaklyLocallyCompactSpace_of_sigmaLocallyCompact h1
+private theorem clause646 (X : Type u) [TopologicalSpace X] : ¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) ∨ (WeaklyLocallyCompactSpace X) :=
+  (Classical.em (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)).elim (fun h0 ↦ Or.inr (@rule646 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies646 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨119, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies646 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨118, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause646 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule647 (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
-    TopologyByExample.AbelianFundamentalGroupSpace X :=
-    TopologyByExample.CWComplexes.simplyConnected_abelianFundamentalGroup
-private theorem clause647 (X : Type u) [TopologicalSpace X] : ¬(SimplyConnectedSpace X) ∨ (TopologyByExample.AbelianFundamentalGroupSpace X) :=
-  (Classical.em (SimplyConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule647 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem rule647 (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
+    FirstCountableTopology X :=
+    inferInstance
+private theorem clause647 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SigmaLocallyFiniteBase X) ∨ (FirstCountableTopology X) :=
+  (Classical.em (TopologyByExample.SigmaLocallyFiniteBase X)).elim (fun h0 ↦ Or.inr (@rule647 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies647 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨120, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies647 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨119, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause647 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule648 (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
-    PreconnectedSpace X :=
-    TopologyByExample.CWComplexes.simplyConnected_connected
-private theorem clause648 (X : Type u) [TopologicalSpace X] : ¬(SimplyConnectedSpace X) ∨ (PreconnectedSpace X) :=
+    TopologyByExample.AbelianFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.simplyConnected_abelianFundamentalGroup
+private theorem clause648 (X : Type u) [TopologicalSpace X] : ¬(SimplyConnectedSpace X) ∨ (TopologyByExample.AbelianFundamentalGroupSpace X) :=
   (Classical.em (SimplyConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule648 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies648 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨120, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies648 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨120, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause648 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule649 (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
-    TopologyByExample.FiniteFundamentalGroupSpace X :=
-    TopologyByExample.CWComplexes.simplyConnected_finiteFundamentalGroup
-private theorem clause649 (X : Type u) [TopologicalSpace X] : ¬(SimplyConnectedSpace X) ∨ (TopologyByExample.FiniteFundamentalGroupSpace X) :=
+    PreconnectedSpace X :=
+    TopologyByExample.CWComplexes.simplyConnected_connected
+private theorem clause649 (X : Type u) [TopologicalSpace X] : ¬(SimplyConnectedSpace X) ∨ (PreconnectedSpace X) :=
   (Classical.em (SimplyConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule649 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies649 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨120, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies649 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨120, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause649 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule650 (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
-    TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X :=
-    TopologyByExample.CWComplexes.simplyConnected_finitelyGeneratedFundamentalGroup
-private theorem clause650 (X : Type u) [TopologicalSpace X] : ¬(SimplyConnectedSpace X) ∨ (TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X) :=
+    TopologyByExample.FiniteFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.simplyConnected_finiteFundamentalGroup
+private theorem clause650 (X : Type u) [TopologicalSpace X] : ¬(SimplyConnectedSpace X) ∨ (TopologyByExample.FiniteFundamentalGroupSpace X) :=
   (Classical.em (SimplyConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule650 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies650 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨120, of_decide_eq_true rfl⟩, false), (⟨57, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies650 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨120, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause650 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule651 (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
-    TopologyByExample.PathPreconnectedSpace X :=
-    TopologyByExample.CWComplexes.simplyConnected_pathPreconnected
-private theorem clause651 (X : Type u) [TopologicalSpace X] : ¬(SimplyConnectedSpace X) ∨ (TopologyByExample.PathPreconnectedSpace X) :=
+    TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.simplyConnected_finitelyGeneratedFundamentalGroup
+private theorem clause651 (X : Type u) [TopologicalSpace X] : ¬(SimplyConnectedSpace X) ∨ (TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X) :=
   (Classical.em (SimplyConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule651 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies651 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨120, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies651 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨120, of_decide_eq_true rfl⟩, false), (⟨57, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause651 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule652 (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
-    TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
-    TopologyByExample.CWComplexes.simplyConnected_torsionFreeFundamentalGroup
-private theorem clause652 (X : Type u) [TopologicalSpace X] : ¬(SimplyConnectedSpace X) ∨ (TopologyByExample.TorsionFreeFundamentalGroupSpace X) :=
+    TopologyByExample.PathPreconnectedSpace X :=
+    TopologyByExample.CWComplexes.simplyConnected_pathPreconnected
+private theorem clause652 (X : Type u) [TopologicalSpace X] : ¬(SimplyConnectedSpace X) ∨ (TopologyByExample.PathPreconnectedSpace X) :=
   (Classical.em (SimplyConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule652 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies652 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨120, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies652 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨120, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause652 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule653 (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
-    TopologyByExample.TrivialFirstHomologySpace X :=
-    TopologyByExample.simplyConnected_trivialFirstHomology
-private theorem clause653 (X : Type u) [TopologicalSpace X] : ¬(SimplyConnectedSpace X) ∨ (TopologyByExample.TrivialFirstHomologySpace X) :=
+    TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.simplyConnected_torsionFreeFundamentalGroup
+private theorem clause653 (X : Type u) [TopologicalSpace X] : ¬(SimplyConnectedSpace X) ∨ (TopologyByExample.TorsionFreeFundamentalGroupSpace X) :=
   (Classical.em (SimplyConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule653 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies653 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨120, of_decide_eq_true rfl⟩, false), (⟨137, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies653 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨120, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause653 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule654 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] [T0Space X] :
+private theorem rule654 (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
+    TopologyByExample.TrivialFirstHomologySpace X :=
+    TopologyByExample.simplyConnected_trivialFirstHomology
+private theorem clause654 (X : Type u) [TopologicalSpace X] : ¬(SimplyConnectedSpace X) ∨ (TopologyByExample.TrivialFirstHomologySpace X) :=
+  (Classical.em (SimplyConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule654 X ‹TopologicalSpace X› h0)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies654 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨120, of_decide_eq_true rfl⟩, false), (⟨137, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause654 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule655 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] [T0Space X] :
     DiscreteTopology X :=
     TopologyByExample.HomeoGroups.slh_abelian_t0_discrete
-private theorem clause654 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∨ ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∨ ¬(T0Space X) ∨ (DiscreteTopology X) :=
-  (Classical.em (TopologyByExample.StronglyLocallyHomogeneousSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.AbelianHomeomorphismGroup X)).elim (fun h1 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h2 ↦ Or.inr (@rule654 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem clause655 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∨ ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∨ ¬(T0Space X) ∨ (DiscreteTopology X) :=
+  (Classical.em (TopologyByExample.StronglyLocallyHomogeneousSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.AbelianHomeomorphismGroup X)).elim (fun h1 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h2 ↦ Or.inr (@rule655 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies654 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨124, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause654 X))
+theorem satisfies655 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨124, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause655 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule655 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] :
+private theorem rule656 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] :
     TopologyByExample.OpenOrbitsSpace X :=
     TopologyByExample.HomeoGroups.slh_openOrbits
-private theorem clause655 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∨ (TopologyByExample.OpenOrbitsSpace X) :=
-  (Classical.em (TopologyByExample.StronglyLocallyHomogeneousSpace X)).elim (fun h0 ↦ Or.inr (@rule655 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause656 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∨ (TopologyByExample.OpenOrbitsSpace X) :=
+  (Classical.em (TopologyByExample.StronglyLocallyHomogeneousSpace X)).elim (fun h0 ↦ Or.inr (@rule656 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies655 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨124, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause655 X))
+theorem satisfies656 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨124, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause656 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule656 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [T1Space X] [PreconnectedSpace X] (h4 : ¬(TopologyByExample.TotallyPathDisconnectedSpace X)) :
+private theorem rule657 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [T1Space X] [PreconnectedSpace X] (h4 : ¬(TopologyByExample.TotallyPathDisconnectedSpace X)) :
     TopologyByExample.PathPreconnectedSpace X :=
     TopologyByExample.HomeoGroups.slh_t1_connected_not_totallyPathDisconnected_pathPreconnected h4
-private theorem clause656 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∨ ¬(T1Space X) ∨ ¬(PreconnectedSpace X) ∨ (TopologyByExample.TotallyPathDisconnectedSpace X) ∨ (TopologyByExample.PathPreconnectedSpace X) :=
-  (Classical.em (TopologyByExample.StronglyLocallyHomogeneousSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T1Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (PreconnectedSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.TotallyPathDisconnectedSpace X)).elim Or.inl (fun h3 ↦ Or.inr (@rule656 X ‹TopologicalSpace X› h0 h1 h2 h3)))) Or.inl)) Or.inl)) Or.inl
+private theorem clause657 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∨ ¬(T1Space X) ∨ ¬(PreconnectedSpace X) ∨ (TopologyByExample.TotallyPathDisconnectedSpace X) ∨ (TopologyByExample.PathPreconnectedSpace X) :=
+  (Classical.em (TopologyByExample.StronglyLocallyHomogeneousSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T1Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (PreconnectedSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.TotallyPathDisconnectedSpace X)).elim Or.inl (fun h3 ↦ Or.inr (@rule657 X ‹TopologicalSpace X› h0 h1 h2 h3)))) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies656 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨124, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause656 X))
+theorem satisfies657 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨124, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true), (⟨98, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause657 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule657 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] [T0Space X] :
+private theorem rule658 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] [T0Space X] :
     DiscreteTopology X :=
     TopologyByExample.HomeoGroups.slh_uniquelyHomogeneous_t0_discrete
-private theorem clause657 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∨ ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∨ ¬(T0Space X) ∨ (DiscreteTopology X) :=
-  (Classical.em (TopologyByExample.StronglyLocallyHomogeneousSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.UniquelyHomogeneousSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h2 ↦ Or.inr (@rule657 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem clause658 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∨ ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∨ ¬(T0Space X) ∨ (DiscreteTopology X) :=
+  (Classical.em (TopologyByExample.StronglyLocallyHomogeneousSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.UniquelyHomogeneousSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h2 ↦ Or.inr (@rule658 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies657 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨124, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause657 X))
+theorem satisfies658 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨124, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause658 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule658 (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] [TopologyByExample.CoreCompactSpace X] :
+private theorem rule659 (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] [TopologyByExample.CoreCompactSpace X] :
     LocallyCompactSpace X :=
     TopologyByExample.locallyCompactSpace_of_sober_of_coreCompact
-private theorem clause658 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SoberSpace X) ∨ ¬(TopologyByExample.CoreCompactSpace X) ∨ (LocallyCompactSpace X) :=
-  (Classical.em (TopologyByExample.SoberSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CoreCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule658 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause659 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SoberSpace X) ∨ ¬(TopologyByExample.CoreCompactSpace X) ∨ (LocallyCompactSpace X) :=
+  (Classical.em (TopologyByExample.SoberSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CoreCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule659 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies658 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨121, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause658 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule659 (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] :
-    T0Space X :=
-    inferInstance
-private theorem clause659 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SoberSpace X) ∨ (T0Space X) :=
-  (Classical.em (TopologyByExample.SoberSpace X)).elim (fun h0 ↦ Or.inr (@rule659 X ‹TopologicalSpace X› h0)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies659 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨121, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause659 X))
+theorem satisfies659 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨121, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause659 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule660 (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] :
-    TopologyByExample.WellFilteredSpace X :=
-    TopologyByExample.wellFilteredSpace_of_soberSpace
-private theorem clause660 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SoberSpace X) ∨ (TopologyByExample.WellFilteredSpace X) :=
+    T0Space X :=
+    inferInstance
+private theorem clause660 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SoberSpace X) ∨ (T0Space X) :=
   (Classical.em (TopologyByExample.SoberSpace X)).elim (fun h0 ↦ Or.inr (@rule660 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies660 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨121, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies660 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨121, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause660 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule661 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] [T0Space X] :
+private theorem rule661 (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] :
+    TopologyByExample.WellFilteredSpace X :=
+    TopologyByExample.wellFilteredSpace_of_soberSpace
+private theorem clause661 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SoberSpace X) ∨ (TopologyByExample.WellFilteredSpace X) :=
+  (Classical.em (TopologyByExample.SoberSpace X)).elim (fun h0 ↦ Or.inr (@rule661 X ‹TopologicalSpace X› h0)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies661 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨121, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause661 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule662 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] [T0Space X] :
     DiscreteTopology X :=
     TopologyByExample.HomeoGroups.stronglyTwoHomogeneous_abelian_t0_discrete
-private theorem clause661 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∨ ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∨ ¬(T0Space X) ∨ (DiscreteTopology X) :=
-  (Classical.em (TopologyByExample.StronglyTwoHomogeneousSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.AbelianHomeomorphismGroup X)).elim (fun h1 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h2 ↦ Or.inr (@rule661 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem clause662 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∨ ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∨ ¬(T0Space X) ∨ (DiscreteTopology X) :=
+  (Classical.em (TopologyByExample.StronglyTwoHomogeneousSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.AbelianHomeomorphismGroup X)).elim (fun h1 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h2 ↦ Or.inr (@rule662 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies661 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨122, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause661 X))
+theorem satisfies662 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨122, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause662 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule662 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] :
+private theorem rule663 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] :
     TopologyByExample.BihomogeneousSpace X :=
     TopologyByExample.HomeoGroups.stronglyTwoHomogeneous_bihomogeneous
-private theorem clause662 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∨ (TopologyByExample.BihomogeneousSpace X) :=
-  (Classical.em (TopologyByExample.StronglyTwoHomogeneousSpace X)).elim (fun h0 ↦ Or.inr (@rule662 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause663 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∨ (TopologyByExample.BihomogeneousSpace X) :=
+  (Classical.em (TopologyByExample.StronglyTwoHomogeneousSpace X)).elim (fun h0 ↦ Or.inr (@rule663 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies662 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨122, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause662 X))
+theorem satisfies663 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨122, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause663 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule663 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] (h2 : ¬(PreconnectedSpace X)) :
+private theorem rule664 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] (h2 : ¬(PreconnectedSpace X)) :
     TotallySeparatedSpace X :=
     TopologyByExample.HomeoGroups.stronglyTwoHomogeneous_not_connected_totallySeparated h2
-private theorem clause663 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∨ (PreconnectedSpace X) ∨ (TotallySeparatedSpace X) :=
-  (Classical.em (TopologyByExample.StronglyTwoHomogeneousSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (PreconnectedSpace X)).elim Or.inl (fun h1 ↦ Or.inr (@rule663 X ‹TopologicalSpace X› h0 h1)))) Or.inl
+private theorem clause664 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∨ (PreconnectedSpace X) ∨ (TotallySeparatedSpace X) :=
+  (Classical.em (TopologyByExample.StronglyTwoHomogeneousSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (PreconnectedSpace X)).elim Or.inl (fun h1 ↦ Or.inr (@rule664 X ‹TopologicalSpace X› h0 h1)))) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies663 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨122, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true), (⟨136, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause663 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule664 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] (h2 : ¬(TopologyByExample.PathPreconnectedSpace X)) :
-    TopologyByExample.TotallyPathDisconnectedSpace X :=
-    TopologyByExample.HomeoGroups.stronglyTwoHomogeneous_not_pathPreconnected_totallyPathDisconnected h2
-private theorem clause664 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∨ (TopologyByExample.PathPreconnectedSpace X) ∨ (TopologyByExample.TotallyPathDisconnectedSpace X) :=
-  (Classical.em (TopologyByExample.StronglyTwoHomogeneousSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.PathPreconnectedSpace X)).elim Or.inl (fun h1 ↦ Or.inr (@rule664 X ‹TopologicalSpace X› h0 h1)))) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies664 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨122, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true), (⟨135, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies664 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨122, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true), (⟨136, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause664 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule665 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] [T0Space X] :
+private theorem rule665 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] (h2 : ¬(TopologyByExample.PathPreconnectedSpace X)) :
+    TopologyByExample.TotallyPathDisconnectedSpace X :=
+    TopologyByExample.HomeoGroups.stronglyTwoHomogeneous_not_pathPreconnected_totallyPathDisconnected h2
+private theorem clause665 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∨ (TopologyByExample.PathPreconnectedSpace X) ∨ (TopologyByExample.TotallyPathDisconnectedSpace X) :=
+  (Classical.em (TopologyByExample.StronglyTwoHomogeneousSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.PathPreconnectedSpace X)).elim Or.inl (fun h1 ↦ Or.inr (@rule665 X ‹TopologicalSpace X› h0 h1)))) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies665 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨122, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true), (⟨135, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause665 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule666 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] [T0Space X] :
     DiscreteTopology X :=
     TopologyByExample.HomeoGroups.stronglyTwoHomogeneous_uniquelyHomogeneous_t0_discrete
-private theorem clause665 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∨ ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∨ ¬(T0Space X) ∨ (DiscreteTopology X) :=
-  (Classical.em (TopologyByExample.StronglyTwoHomogeneousSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.UniquelyHomogeneousSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h2 ↦ Or.inr (@rule665 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem clause666 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∨ ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∨ ¬(T0Space X) ∨ (DiscreteTopology X) :=
+  (Classical.em (TopologyByExample.StronglyTwoHomogeneousSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.UniquelyHomogeneousSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h2 ↦ Or.inr (@rule666 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies665 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨122, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause665 X))
+theorem satisfies666 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨122, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause666 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule666 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] [CompletelyRegularSpace X] :
+private theorem rule667 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] [CompletelyRegularSpace X] :
     IndiscreteTopology X :=
     TopologyByExample.indiscreteTopology_of_stronglyConnectedSpace_of_completelyRegularSpace
-private theorem clause666 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyConnectedSpace X) ∨ ¬(CompletelyRegularSpace X) ∨ (IndiscreteTopology X) :=
-  (Classical.em (TopologyByExample.StronglyConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (CompletelyRegularSpace X)).elim (fun h1 ↦ Or.inr (@rule666 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause667 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyConnectedSpace X) ∨ ¬(CompletelyRegularSpace X) ∨ (IndiscreteTopology X) :=
+  (Classical.em (TopologyByExample.StronglyConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (CompletelyRegularSpace X)).elim (fun h1 ↦ Or.inr (@rule667 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies666 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨123, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause666 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule667 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] :
-    Subsingleton X :=
-    TopologyByExample.subsingleton_of_stronglyConnectedSpace_of_functionallyHausdorffSpace
-private theorem clause667 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyConnectedSpace X) ∨ ¬(TopologyByExample.FunctionallyHausdorffSpace X) ∨ (Subsingleton X) :=
-  (Classical.em (TopologyByExample.StronglyConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.FunctionallyHausdorffSpace X)).elim (fun h1 ↦ Or.inr (@rule667 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies667 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨123, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies667 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨123, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause667 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule668 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
-    PreconnectedSpace X :=
-    inferInstance
-private theorem clause668 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyConnectedSpace X) ∨ (PreconnectedSpace X) :=
-  (Classical.em (TopologyByExample.StronglyConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule668 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem rule668 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] :
+    Subsingleton X :=
+    TopologyByExample.subsingleton_of_stronglyConnectedSpace_of_functionallyHausdorffSpace
+private theorem clause668 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyConnectedSpace X) ∨ ¬(TopologyByExample.FunctionallyHausdorffSpace X) ∨ (Subsingleton X) :=
+  (Classical.em (TopologyByExample.StronglyConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.FunctionallyHausdorffSpace X)).elim (fun h1 ↦ Or.inr (@rule668 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies668 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨123, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause668 X))
+theorem satisfies668 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨123, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause668 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule669 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
-    TopologyByExample.FSpace X :=
-    TopologyByExample.stronglyConnected_fSpace
-private theorem clause669 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyConnectedSpace X) ∨ (TopologyByExample.FSpace X) :=
+    PreconnectedSpace X :=
+    inferInstance
+private theorem clause669 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyConnectedSpace X) ∨ (PreconnectedSpace X) :=
   (Classical.em (TopologyByExample.StronglyConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule669 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies669 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨123, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies669 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨123, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause669 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule670 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
-    TopologyByExample.PseudocompactSpace X :=
-    inferInstance
-private theorem clause670 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyConnectedSpace X) ∨ (TopologyByExample.PseudocompactSpace X) :=
+    TopologyByExample.FSpace X :=
+    TopologyByExample.stronglyConnected_fSpace
+private theorem clause670 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyConnectedSpace X) ∨ (TopologyByExample.FSpace X) :=
   (Classical.em (TopologyByExample.StronglyConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule670 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies670 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨123, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies670 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨123, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause670 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule671 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] [CompletelyRegularSpace X] (h3 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
+private theorem rule671 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
+    TopologyByExample.PseudocompactSpace X :=
+    inferInstance
+private theorem clause671 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.StronglyConnectedSpace X) ∨ (TopologyByExample.PseudocompactSpace X) :=
+  (Classical.em (TopologyByExample.StronglyConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule671 X ‹TopologicalSpace X› h0)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies671 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨123, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause671 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule672 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] [CompletelyRegularSpace X] (h3 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
     TopologyByExample.RealcompactSpace X :=
     TopologyByExample.realcompactSpace_of_submetrizableSpace_of_completelyRegularSpace_of_mk_le_two_pow_continuum h3
-private theorem clause671 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SubmetrizableSpace X) ∨ ¬(CompletelyRegularSpace X) ∨ ¬(Cardinal.mk X ≤ 2 ^ Cardinal.continuum) ∨ (TopologyByExample.RealcompactSpace X) :=
-  (Classical.em (TopologyByExample.SubmetrizableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (CompletelyRegularSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (Cardinal.mk X ≤ 2 ^ Cardinal.continuum)).elim (fun h2 ↦ Or.inr (@rule671 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem clause672 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SubmetrizableSpace X) ∨ ¬(CompletelyRegularSpace X) ∨ ¬(Cardinal.mk X ≤ 2 ^ Cardinal.continuum) ∨ (TopologyByExample.RealcompactSpace X) :=
+  (Classical.em (TopologyByExample.SubmetrizableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (CompletelyRegularSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (Cardinal.mk X ≤ 2 ^ Cardinal.continuum)).elim (fun h2 ↦ Or.inr (@rule672 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies671 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨125, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, false), (⟨105, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause671 X))
+theorem satisfies672 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨125, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, false), (⟨105, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause672 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule672 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] [CountablyCompactSpace X] :
+private theorem rule673 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] [CountablyCompactSpace X] :
     TopologicalSpace.MetrizableSpace X :=
     TopologyByExample.metrizableSpace_of_submetrizableSpace_of_countablyCompactSpace
-private theorem clause672 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SubmetrizableSpace X) ∨ ¬(CountablyCompactSpace X) ∨ (TopologicalSpace.MetrizableSpace X) :=
-  (Classical.em (TopologyByExample.SubmetrizableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (CountablyCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule672 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause673 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SubmetrizableSpace X) ∨ ¬(CountablyCompactSpace X) ∨ (TopologicalSpace.MetrizableSpace X) :=
+  (Classical.em (TopologyByExample.SubmetrizableSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (CountablyCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule673 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies672 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨125, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause672 X))
+theorem satisfies673 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨125, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause673 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule673 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] :
+private theorem rule674 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] :
     TopologyByExample.FunctionallyHausdorffSpace X :=
     TopologyByExample.SubmetrizableSpace.functionallyHausdorffSpace
-private theorem clause673 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SubmetrizableSpace X) ∨ (TopologyByExample.FunctionallyHausdorffSpace X) :=
-  (Classical.em (TopologyByExample.SubmetrizableSpace X)).elim (fun h0 ↦ Or.inr (@rule673 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause674 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.SubmetrizableSpace X) ∨ (TopologyByExample.FunctionallyHausdorffSpace X) :=
+  (Classical.em (TopologyByExample.SubmetrizableSpace X)).elim (fun h0 ↦ Or.inr (@rule674 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies673 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨125, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause673 X))
+theorem satisfies674 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨125, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause674 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule674 (X : Type u) [TopologicalSpace X] [Subsingleton X] [TopologyByExample.AcyclicSpace X] :
+private theorem rule675 (X : Type u) [TopologicalSpace X] [Subsingleton X] [TopologyByExample.AcyclicSpace X] :
     ContractibleSpace X :=
     TopologyByExample.CWComplexes.subsingleton_acyclic_contractible
-private theorem clause674 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.AcyclicSpace X) ∨ (ContractibleSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.AcyclicSpace X)).elim (fun h1 ↦ Or.inr (@rule674 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause675 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.AcyclicSpace X) ∨ (ContractibleSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.AcyclicSpace X)).elim (fun h1 ↦ Or.inr (@rule675 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies674 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨2, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause674 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule675 (X : Type u) [TopologicalSpace X] [Subsingleton X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
-    TopologyByExample.HomeomorphismFixedPointProperty X :=
-    TopologyByExample.HomeoGroups.subsingleton_admitsGroup_hfpp
-private theorem clause675 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) ∨ (TopologyByExample.HomeomorphismFixedPointProperty X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.AdmitsTopologicalGroupStructure X)).elim (fun h1 ↦ Or.inr (@rule675 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies675 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies675 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨2, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause675 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule676 (X : Type u) [TopologicalSpace X] [Subsingleton X] [TopologyByExample.AdmitsHSpaceStructure X] :
-    ContractibleSpace X :=
-    TopologyByExample.CWComplexes.subsingleton_admitsHSpaceStructure_contractible
-private theorem clause676 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.AdmitsHSpaceStructure X) ∨ (ContractibleSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.AdmitsHSpaceStructure X)).elim (fun h1 ↦ Or.inr (@rule676 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule676 (X : Type u) [TopologicalSpace X] [Subsingleton X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
+    TopologyByExample.HomeomorphismFixedPointProperty X :=
+    TopologyByExample.HomeoGroups.subsingleton_admitsGroup_hfpp
+private theorem clause676 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) ∨ (TopologyByExample.HomeomorphismFixedPointProperty X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.AdmitsTopologicalGroupStructure X)).elim (fun h1 ↦ Or.inr (@rule676 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies676 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨66, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies676 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause676 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule677 (X : Type u) [TopologicalSpace X] [Subsingleton X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
-    TopologyByExample.AdmitsTopologicalGroupStructure X :=
-    TopologyByExample.HomeoGroups.subsingleton_hfpp_admitsGroup
-private theorem clause677 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∨ (TopologyByExample.AdmitsTopologicalGroupStructure X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HomeomorphismFixedPointProperty X)).elim (fun h1 ↦ Or.inr (@rule677 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule677 (X : Type u) [TopologicalSpace X] [Subsingleton X] [TopologyByExample.AdmitsHSpaceStructure X] :
+    ContractibleSpace X :=
+    TopologyByExample.CWComplexes.subsingleton_admitsHSpaceStructure_contractible
+private theorem clause677 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.AdmitsHSpaceStructure X) ∨ (ContractibleSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.AdmitsHSpaceStructure X)).elim (fun h1 ↦ Or.inr (@rule677 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies677 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies677 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨66, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause677 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule678 (X : Type u) [TopologicalSpace X] [Subsingleton X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
-    ContractibleSpace X :=
-    TopologyByExample.CWComplexes.subsingleton_hfpp_contractible
-private theorem clause678 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∨ (ContractibleSpace X) :=
+    TopologyByExample.AdmitsTopologicalGroupStructure X :=
+    TopologyByExample.HomeoGroups.subsingleton_hfpp_admitsGroup
+private theorem clause678 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∨ (TopologyByExample.AdmitsTopologicalGroupStructure X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HomeomorphismFixedPointProperty X)).elim (fun h1 ↦ Or.inr (@rule678 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies678 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies678 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause678 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule679 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.AbelianFundamentalGroupSpace X :=
-    TopologyByExample.CWComplexes.subsingleton_abelianFundamentalGroup
-private theorem clause679 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.AbelianFundamentalGroupSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule679 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem rule679 (X : Type u) [TopologicalSpace X] [Subsingleton X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
+    ContractibleSpace X :=
+    TopologyByExample.CWComplexes.subsingleton_hfpp_contractible
+private theorem clause679 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∨ (ContractibleSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HomeomorphismFixedPointProperty X)).elim (fun h1 ↦ Or.inr (@rule679 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies679 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause679 X))
+theorem satisfies679 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause679 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule680 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.AbelianHomeomorphismGroup X :=
-    TopologyByExample.HomeoGroups.subsingleton_abelianHomeomorphismGroup
-private theorem clause680 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.AbelianHomeomorphismGroup X) :=
+    TopologyByExample.AbelianFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.subsingleton_abelianFundamentalGroup
+private theorem clause680 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.AbelianFundamentalGroupSpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule680 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies680 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies680 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause680 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule681 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.ArcConnectedSpace X :=
-    inferInstance
-private theorem clause681 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
+    TopologyByExample.AbelianHomeomorphismGroup X :=
+    TopologyByExample.HomeoGroups.subsingleton_abelianHomeomorphismGroup
+private theorem clause681 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.AbelianHomeomorphismGroup X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule681 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies681 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies681 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause681 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule682 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.AsphericalSpace X :=
-    TopologyByExample.CWComplexes.subsingleton_aspherical
-private theorem clause682 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.AsphericalSpace X) :=
+    TopologyByExample.ArcConnectedSpace X :=
+    inferInstance
+private theorem clause682 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule682 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies682 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨8, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies682 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause682 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule683 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.BiconnectedSpace X :=
-    inferInstance
-private theorem clause683 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.BiconnectedSpace X) :=
+    TopologyByExample.AsphericalSpace X :=
+    TopologyByExample.CWComplexes.subsingleton_aspherical
+private theorem clause683 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.AsphericalSpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule683 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies683 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies683 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨8, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause683 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule684 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.CompactOpenHomeoGroup X :=
-    TopologyByExample.HomeoGroups.subsingleton_compactOpenHomeoGroup
-private theorem clause684 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CompactOpenHomeoGroup X) :=
+    TopologyByExample.BiconnectedSpace X :=
+    inferInstance
+private theorem clause684 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.BiconnectedSpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule684 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies684 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies684 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause684 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule685 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.CountableHomeomorphismGroup X :=
-    TopologyByExample.HomeoGroups.subsingleton_countableHomeomorphismGroup
-private theorem clause685 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CountableHomeomorphismGroup X) :=
+    TopologyByExample.CompactOpenHomeoGroup X :=
+    TopologyByExample.HomeoGroups.subsingleton_compactOpenHomeoGroup
+private theorem clause685 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CompactOpenHomeoGroup X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule685 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies685 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies685 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause685 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule686 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    DiscreteTopology X :=
-    inferInstance
-private theorem clause686 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (DiscreteTopology X) :=
+    TopologyByExample.CountableHomeomorphismGroup X :=
+    TopologyByExample.HomeoGroups.subsingleton_countableHomeomorphismGroup
+private theorem clause686 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CountableHomeomorphismGroup X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule686 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies686 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies686 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause686 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule687 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.FiniteFundamentalGroupSpace X :=
-    TopologyByExample.CWComplexes.subsingleton_finiteFundamentalGroup
-private theorem clause687 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FiniteFundamentalGroupSpace X) :=
+    DiscreteTopology X :=
+    inferInstance
+private theorem clause687 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (DiscreteTopology X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule687 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies687 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies687 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause687 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule688 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.FiniteHomeomorphismGroup X :=
-    TopologyByExample.HomeoGroups.subsingleton_finiteHomeomorphismGroup
-private theorem clause688 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FiniteHomeomorphismGroup X) :=
+    TopologyByExample.FiniteFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.subsingleton_finiteFundamentalGroup
+private theorem clause688 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FiniteFundamentalGroupSpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule688 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies688 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies688 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause688 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule689 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    Finite X :=
-    inferInstance
-private theorem clause689 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (Finite X) :=
+    TopologyByExample.FiniteHomeomorphismGroup X :=
+    TopologyByExample.HomeoGroups.subsingleton_finiteHomeomorphismGroup
+private theorem clause689 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FiniteHomeomorphismGroup X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule689 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies689 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies689 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause689 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule690 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.FinitelyGeneratedHomologySpace X :=
-    TopologyByExample.CWComplexes.subsingleton_finitelyGeneratedHomology
-private theorem clause690 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FinitelyGeneratedHomologySpace X) :=
+    Finite X :=
+    inferInstance
+private theorem clause690 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (Finite X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule690 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies690 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies690 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause690 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule691 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.FinitelyManyOrbitsSpace X :=
-    TopologyByExample.HomeoGroups.subsingleton_finitelyManyOrbitsSpace
-private theorem clause691 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FinitelyManyOrbitsSpace X) :=
+    TopologyByExample.FinitelyGeneratedHomologySpace X :=
+    TopologyByExample.CWComplexes.subsingleton_finitelyGeneratedHomology
+private theorem clause691 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FinitelyGeneratedHomologySpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule691 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies691 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies691 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause691 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule692 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    IndiscreteTopology X :=
-    inferInstance
-private theorem clause692 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (IndiscreteTopology X) :=
+    TopologyByExample.FinitelyManyOrbitsSpace X :=
+    TopologyByExample.HomeoGroups.subsingleton_finitelyManyOrbitsSpace
+private theorem clause692 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FinitelyManyOrbitsSpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule692 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies692 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies692 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause692 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule693 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.OpenOrbitsSpace X :=
-    TopologyByExample.HomeoGroups.subsingleton_openOrbitsSpace
-private theorem clause693 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.OpenOrbitsSpace X) :=
+    IndiscreteTopology X :=
+    inferInstance
+private theorem clause693 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (IndiscreteTopology X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule693 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies693 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies693 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause693 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule694 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.StronglyTwoHomogeneousSpace X :=
-    TopologyByExample.HomeoGroups.subsingleton_stronglyTwoHomogeneousSpace
-private theorem clause694 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.StronglyTwoHomogeneousSpace X) :=
+    TopologyByExample.OpenOrbitsSpace X :=
+    TopologyByExample.HomeoGroups.subsingleton_openOrbitsSpace
+private theorem clause694 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.OpenOrbitsSpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule694 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies694 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies694 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause694 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule695 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.StronglyLocallyHomogeneousSpace X :=
-    TopologyByExample.HomeoGroups.subsingleton_stronglyLocallyHomogeneousSpace
-private theorem clause695 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.StronglyLocallyHomogeneousSpace X) :=
+    TopologyByExample.StronglyTwoHomogeneousSpace X :=
+    TopologyByExample.HomeoGroups.subsingleton_stronglyTwoHomogeneousSpace
+private theorem clause695 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.StronglyTwoHomogeneousSpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule695 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies695 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies695 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause695 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule696 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
-    TopologyByExample.CWComplexes.subsingleton_torsionFreeFundamentalGroup
-private theorem clause696 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TorsionFreeFundamentalGroupSpace X) :=
+    TopologyByExample.StronglyLocallyHomogeneousSpace X :=
+    TopologyByExample.HomeoGroups.subsingleton_stronglyLocallyHomogeneousSpace
+private theorem clause696 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.StronglyLocallyHomogeneousSpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule696 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies696 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies696 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause696 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule697 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.TorsionFreeHomologySpace X :=
-    TopologyByExample.CWComplexes.subsingleton_torsionFreeHomology
-private theorem clause697 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TorsionFreeHomologySpace X) :=
+    TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.subsingleton_torsionFreeFundamentalGroup
+private theorem clause697 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TorsionFreeFundamentalGroupSpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule697 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies697 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies697 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause697 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule698 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.TorsionHomeomorphismGroup X :=
-    TopologyByExample.HomeoGroups.subsingleton_torsionHomeomorphismGroup
-private theorem clause698 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TorsionHomeomorphismGroup X) :=
+    TopologyByExample.TorsionFreeHomologySpace X :=
+    TopologyByExample.CWComplexes.subsingleton_torsionFreeHomology
+private theorem clause698 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TorsionFreeHomologySpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule698 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies698 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies698 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause698 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule699 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.TrivialFirstHomologySpace X :=
-    TopologyByExample.CWComplexes.subsingleton_trivialFirstHomology
-private theorem clause699 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TrivialFirstHomologySpace X) :=
+    TopologyByExample.TorsionHomeomorphismGroup X :=
+    TopologyByExample.HomeoGroups.subsingleton_torsionHomeomorphismGroup
+private theorem clause699 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TorsionHomeomorphismGroup X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule699 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies699 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨137, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies699 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause699 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule700 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.UniquelyHomogeneousSpace X :=
-    TopologyByExample.HomeoGroups.subsingleton_uniquelyHomogeneousSpace
-private theorem clause700 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.UniquelyHomogeneousSpace X) :=
+    TopologyByExample.TrivialFirstHomologySpace X :=
+    TopologyByExample.CWComplexes.subsingleton_trivialFirstHomology
+private theorem clause700 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TrivialFirstHomologySpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule700 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies700 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies700 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨137, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause700 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule701 (X : Type u) [TopologicalSpace X] [Subsingleton X] (h2 : ¬(ContractibleSpace X)) :
+private theorem rule701 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.UniquelyHomogeneousSpace X :=
+    TopologyByExample.HomeoGroups.subsingleton_uniquelyHomogeneousSpace
+private theorem clause701 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.UniquelyHomogeneousSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule701 X ‹TopologicalSpace X› h0)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies701 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause701 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule702 (X : Type u) [TopologicalSpace X] [Subsingleton X] (h2 : ¬(ContractibleSpace X)) :
     TopologyByExample.EulerCharacteristicZeroSpace X :=
     TopologyByExample.CWComplexes.subsingleton_not_contractible_eulerCharacteristicZero h2
-private theorem clause701 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (ContractibleSpace X) ∨ (TopologyByExample.EulerCharacteristicZeroSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr ((Classical.em (ContractibleSpace X)).elim Or.inl (fun h1 ↦ Or.inr (@rule701 X ‹TopologicalSpace X› h0 h1)))) Or.inl
+private theorem clause702 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (ContractibleSpace X) ∨ (TopologyByExample.EulerCharacteristicZeroSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr ((Classical.em (ContractibleSpace X)).elim Or.inl (fun h1 ↦ Or.inr (@rule702 X ‹TopologicalSpace X› h0 h1)))) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies701 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true), (⟨49, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause701 X))
+theorem satisfies702 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true), (⟨49, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause702 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule702 (X : Type u) [TopologicalSpace X] [Subsingleton X] [TopologyByExample.RationallyAcyclicSpace X] :
+private theorem rule703 (X : Type u) [TopologicalSpace X] [Subsingleton X] [TopologyByExample.RationallyAcyclicSpace X] :
     ContractibleSpace X :=
     TopologyByExample.CWComplexes.subsingleton_rationallyAcyclic_contractible
-private theorem clause702 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.RationallyAcyclicSpace X) ∨ (ContractibleSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.RationallyAcyclicSpace X)).elim (fun h1 ↦ Or.inr (@rule702 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause703 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.RationallyAcyclicSpace X) ∨ (ContractibleSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.RationallyAcyclicSpace X)).elim (fun h1 ↦ Or.inr (@rule703 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies702 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨104, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause702 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule703 (X : Type u) [TopologicalSpace X] [Subsingleton X] [SimplyConnectedSpace X] :
-    ContractibleSpace X :=
-    TopologyByExample.CWComplexes.subsingleton_simplyConnected_contractible
-private theorem clause703 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(SimplyConnectedSpace X) ∨ (ContractibleSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr ((Classical.em (SimplyConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule703 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies703 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies703 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨104, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause703 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule704 (X : Type u) [TopologicalSpace X] [TopologyByExample.TDSpace X] [TopologyByExample.CSpace X] :
-    AlexandrovDiscrete X :=
-    TopologyByExample.alexandrovDiscrete_of_tdSpace_of_cSpace
-private theorem clause704 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.TDSpace X) ∨ ¬(TopologyByExample.CSpace X) ∨ (AlexandrovDiscrete X) :=
-  (Classical.em (TopologyByExample.TDSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CSpace X)).elim (fun h1 ↦ Or.inr (@rule704 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule704 (X : Type u) [TopologicalSpace X] [Subsingleton X] [SimplyConnectedSpace X] :
+    ContractibleSpace X :=
+    TopologyByExample.CWComplexes.subsingleton_simplyConnected_contractible
+private theorem clause704 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(SimplyConnectedSpace X) ∨ (ContractibleSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr ((Classical.em (SimplyConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule704 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies704 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨127, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies704 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨120, of_decide_eq_true rfl⟩, false), (⟨29, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause704 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule705 (X : Type u) [TopologicalSpace X] [TopologyByExample.TDSpace X] :
+private theorem rule705 (X : Type u) [TopologicalSpace X] [TopologyByExample.TDSpace X] [TopologyByExample.CSpace X] :
+    AlexandrovDiscrete X :=
+    TopologyByExample.alexandrovDiscrete_of_tdSpace_of_cSpace
+private theorem clause705 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.TDSpace X) ∨ ¬(TopologyByExample.CSpace X) ∨ (AlexandrovDiscrete X) :=
+  (Classical.em (TopologyByExample.TDSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CSpace X)).elim (fun h1 ↦ Or.inr (@rule705 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies705 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨127, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause705 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule706 (X : Type u) [TopologicalSpace X] [TopologyByExample.TDSpace X] :
     T0Space X :=
     TopologyByExample.t0Space_of_tdSpace
-private theorem clause705 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.TDSpace X) ∨ (T0Space X) :=
-  (Classical.em (TopologyByExample.TDSpace X)).elim (fun h0 ↦ Or.inr (@rule705 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause706 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.TDSpace X) ∨ (T0Space X) :=
+  (Classical.em (TopologyByExample.TDSpace X)).elim (fun h0 ↦ Or.inr (@rule706 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies705 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨127, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause705 X))
+theorem satisfies706 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨127, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause706 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule706 (X : Type u) [TopologicalSpace X] [TopologyByExample.TDSpace X] [TopologyByExample.ScottTopologySpace X] :
+private theorem rule707 (X : Type u) [TopologicalSpace X] [TopologyByExample.TDSpace X] [TopologyByExample.ScottTopologySpace X] :
     AlexandrovDiscrete X :=
     TopologyByExample.alexandrovDiscrete_of_tdSpace_of_scott
-private theorem clause706 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.TDSpace X) ∨ ¬(TopologyByExample.ScottTopologySpace X) ∨ (AlexandrovDiscrete X) :=
-  (Classical.em (TopologyByExample.TDSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.ScottTopologySpace X)).elim (fun h1 ↦ Or.inr (@rule706 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause707 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.TDSpace X) ∨ ¬(TopologyByExample.ScottTopologySpace X) ∨ (AlexandrovDiscrete X) :=
+  (Classical.em (TopologyByExample.TDSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.ScottTopologySpace X)).elim (fun h1 ↦ Or.inr (@rule707 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies706 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨127, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause706 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule707 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
-    T2Space X :=
-    TopologyByExample.HomeoGroups.t0_admitsGroup_t2
-private theorem clause707 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) ∨ (T2Space X) :=
-  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.AdmitsTopologicalGroupStructure X)).elim (fun h1 ↦ Or.inr (@rule707 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies707 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies707 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨127, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause707 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule708 (X : Type u) [TopologicalSpace X] [T0Space X] [AlexandrovDiscrete X] [SecondCountableTopology X] :
+private theorem rule708 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
+    T2Space X :=
+    TopologyByExample.HomeoGroups.t0_admitsGroup_t2
+private theorem clause708 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) ∨ (T2Space X) :=
+  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.AdmitsTopologicalGroupStructure X)).elim (fun h1 ↦ Or.inr (@rule708 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies708 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨3, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause708 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule709 (X : Type u) [TopologicalSpace X] [T0Space X] [AlexandrovDiscrete X] [SecondCountableTopology X] :
     Countable X :=
     TopologyByExample.countable_of_alexandrovDiscrete_of_secondCountableTopology
-private theorem clause708 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(AlexandrovDiscrete X) ∨ ¬(SecondCountableTopology X) ∨ (Countable X) :=
-  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (AlexandrovDiscrete X)).elim (fun h1 ↦ Or.inr ((Classical.em (SecondCountableTopology X)).elim (fun h2 ↦ Or.inr (@rule708 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem clause709 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(AlexandrovDiscrete X) ∨ ¬(SecondCountableTopology X) ∨ (Countable X) :=
+  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (AlexandrovDiscrete X)).elim (fun h1 ↦ Or.inr ((Classical.em (SecondCountableTopology X)).elim (fun h2 ↦ Or.inr (@rule709 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies708 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause708 X))
+theorem satisfies709 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause709 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule709 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.BihomogeneousSpace X] :
+private theorem rule710 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.BihomogeneousSpace X] :
     T1Space X :=
     TopologyByExample.t0_bihomogeneous_t1
-private theorem clause709 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(TopologyByExample.BihomogeneousSpace X) ∨ (T1Space X) :=
-  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.BihomogeneousSpace X)).elim (fun h1 ↦ Or.inr (@rule709 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause710 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(TopologyByExample.BihomogeneousSpace X) ∨ (T1Space X) :=
+  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.BihomogeneousSpace X)).elim (fun h1 ↦ Or.inr (@rule710 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies709 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause709 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule710 (X : Type u) [TopologicalSpace X] [T0Space X] [NormalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
-    CompletelyNormalSpace X :=
-    TopologyByExample.completelyNormalSpace_of_t0_normal_hasDispersionPoint_locallyConnected
-private theorem clause710 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(NormalSpace X) ∨ ¬(TopologyByExample.HasDispersionPoint X) ∨ ¬(LocallyConnectedSpace X) ∨ (CompletelyNormalSpace X) :=
-  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (NormalSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.HasDispersionPoint X)).elim (fun h2 ↦ Or.inr ((Classical.em (LocallyConnectedSpace X)).elim (fun h3 ↦ Or.inr (@rule710 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies710 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause710 X))
+theorem satisfies710 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause710 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule711 (X : Type u) [TopologicalSpace X] [T0Space X] [NormalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
-    TopologyByExample.CountablyMetacompactSpace X :=
-    TopologyByExample.countablyMetacompactSpace_of_t0_normal_hasDispersionPoint_locallyConnected
-private theorem clause711 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(NormalSpace X) ∨ ¬(TopologyByExample.HasDispersionPoint X) ∨ ¬(LocallyConnectedSpace X) ∨ (TopologyByExample.CountablyMetacompactSpace X) :=
+    CompletelyNormalSpace X :=
+    TopologyByExample.completelyNormalSpace_of_t0_normal_hasDispersionPoint_locallyConnected
+private theorem clause711 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(NormalSpace X) ∨ ¬(TopologyByExample.HasDispersionPoint X) ∨ ¬(LocallyConnectedSpace X) ∨ (CompletelyNormalSpace X) :=
   (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (NormalSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.HasDispersionPoint X)).elim (fun h2 ↦ Or.inr ((Classical.em (LocallyConnectedSpace X)).elim (fun h3 ↦ Or.inr (@rule711 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies711 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies711 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause711 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule712 (X : Type u) [TopologicalSpace X] [T0Space X] [NormalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
-    TopologyByExample.ScatteredSpace X :=
-    TopologyByExample.scatteredSpace_of_t0_normal_hasDispersionPoint_locallyConnected
-private theorem clause712 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(NormalSpace X) ∨ ¬(TopologyByExample.HasDispersionPoint X) ∨ ¬(LocallyConnectedSpace X) ∨ (TopologyByExample.ScatteredSpace X) :=
+    TopologyByExample.CountablyMetacompactSpace X :=
+    TopologyByExample.countablyMetacompactSpace_of_t0_normal_hasDispersionPoint_locallyConnected
+private theorem clause712 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(NormalSpace X) ∨ ¬(TopologyByExample.HasDispersionPoint X) ∨ ¬(LocallyConnectedSpace X) ∨ (TopologyByExample.CountablyMetacompactSpace X) :=
   (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (NormalSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.HasDispersionPoint X)).elim (fun h2 ↦ Or.inr ((Classical.em (LocallyConnectedSpace X)).elim (fun h3 ↦ Or.inr (@rule712 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies712 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies712 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause712 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule713 (X : Type u) [TopologicalSpace X] [T0Space X] [RegularSpace X] :
-    T25Space X :=
-    TopologyByExample.t25Space_of_t0Space_of_regularSpace
-private theorem clause713 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(RegularSpace X) ∨ (T25Space X) :=
-  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (RegularSpace X)).elim (fun h1 ↦ Or.inr (@rule713 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule713 (X : Type u) [TopologicalSpace X] [T0Space X] [NormalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
+    TopologyByExample.ScatteredSpace X :=
+    TopologyByExample.scatteredSpace_of_t0_normal_hasDispersionPoint_locallyConnected
+private theorem clause713 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(NormalSpace X) ∨ ¬(TopologyByExample.HasDispersionPoint X) ∨ ¬(LocallyConnectedSpace X) ∨ (TopologyByExample.ScatteredSpace X) :=
+  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (NormalSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.HasDispersionPoint X)).elim (fun h2 ↦ Or.inr ((Classical.em (LocallyConnectedSpace X)).elim (fun h3 ↦ Or.inr (@rule713 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies713 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause713 X))
+theorem satisfies713 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause713 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule714 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.BiconnectedSpace X] :
-    TopologyByExample.TotallyPathDisconnectedSpace X :=
-    TopologyByExample.totallyPathDisconnectedSpace_of_t1Space_of_biconnectedSpace
-private theorem clause714 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ ¬(TopologyByExample.BiconnectedSpace X) ∨ (TopologyByExample.TotallyPathDisconnectedSpace X) :=
-  (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.BiconnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule714 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule714 (X : Type u) [TopologicalSpace X] [T0Space X] [RegularSpace X] :
+    T25Space X :=
+    TopologyByExample.t25Space_of_t0Space_of_regularSpace
+private theorem clause714 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(RegularSpace X) ∨ (T25Space X) :=
+  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (RegularSpace X)).elim (fun h1 ↦ Or.inr (@rule714 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies714 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies714 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause714 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule715 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.HasDispersionPoint X] :
+private theorem rule715 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.BiconnectedSpace X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
-    TopologyByExample.totallyPathDisconnectedSpace_of_t1Space_of_hasDispersionPoint
-private theorem clause715 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ ¬(TopologyByExample.HasDispersionPoint X) ∨ (TopologyByExample.TotallyPathDisconnectedSpace X) :=
-  (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasDispersionPoint X)).elim (fun h1 ↦ Or.inr (@rule715 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+    TopologyByExample.totallyPathDisconnectedSpace_of_t1Space_of_biconnectedSpace
+private theorem clause715 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ ¬(TopologyByExample.BiconnectedSpace X) ∨ (TopologyByExample.TotallyPathDisconnectedSpace X) :=
+  (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.BiconnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule715 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies715 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies715 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause715 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule716 (X : Type u) [TopologicalSpace X] [T1Space X] [FirstCountableTopology X] [TopologyByExample.AlmostDiscreteSpace X] :
-    TopologicalSpace.IsCompletelyMetrizableSpace X :=
-    TopologyByExample.isCompletelyMetrizableSpace_of_almostDiscreteSpace
-private theorem clause716 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ ¬(FirstCountableTopology X) ∨ ¬(TopologyByExample.AlmostDiscreteSpace X) ∨ (TopologicalSpace.IsCompletelyMetrizableSpace X) :=
-  (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (FirstCountableTopology X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.AlmostDiscreteSpace X)).elim (fun h2 ↦ Or.inr (@rule716 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem rule716 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.HasDispersionPoint X] :
+    TopologyByExample.TotallyPathDisconnectedSpace X :=
+    TopologyByExample.totallyPathDisconnectedSpace_of_t1Space_of_hasDispersionPoint
+private theorem clause716 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ ¬(TopologyByExample.HasDispersionPoint X) ∨ (TopologyByExample.TotallyPathDisconnectedSpace X) :=
+  (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasDispersionPoint X)).elim (fun h1 ↦ Or.inr (@rule716 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies716 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause716 X))
+theorem satisfies716 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause716 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule717 (X : Type u) [TopologicalSpace X] [T1Space X] :
-    TopologyByExample.DSpace X :=
-    TopologyByExample.dSpace_of_t1Space
-private theorem clause717 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ (TopologyByExample.DSpace X) :=
-  (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr (@rule717 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem rule717 (X : Type u) [TopologicalSpace X] [T1Space X] [FirstCountableTopology X] [TopologyByExample.AlmostDiscreteSpace X] :
+    TopologicalSpace.IsCompletelyMetrizableSpace X :=
+    TopologyByExample.isCompletelyMetrizableSpace_of_almostDiscreteSpace
+private theorem clause717 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ ¬(FirstCountableTopology X) ∨ ¬(TopologyByExample.AlmostDiscreteSpace X) ∨ (TopologicalSpace.IsCompletelyMetrizableSpace X) :=
+  (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (FirstCountableTopology X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.AlmostDiscreteSpace X)).elim (fun h2 ↦ Or.inr (@rule717 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies717 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause717 X))
+theorem satisfies717 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause717 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule718 (X : Type u) [TopologicalSpace X] [T1Space X] :
-    R0Space X :=
-    TopologyByExample.r0Space_of_t1Space
-private theorem clause718 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ (R0Space X) :=
+    TopologyByExample.DSpace X :=
+    TopologyByExample.dSpace_of_t1Space
+private theorem clause718 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ (TopologyByExample.DSpace X) :=
   (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr (@rule718 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies718 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies718 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause718 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule719 (X : Type u) [TopologicalSpace X] [T1Space X] :
-    TopologyByExample.TDSpace X :=
-    TopologyByExample.tdSpace_of_t1Space
-private theorem clause719 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ (TopologyByExample.TDSpace X) :=
+    R0Space X :=
+    TopologyByExample.r0Space_of_t1Space
+private theorem clause719 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ (R0Space X) :=
   (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr (@rule719 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies719 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies719 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause719 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule720 (X : Type u) [TopologicalSpace X] [T1Space X] :
-    T0Space X :=
-    inferInstance
-private theorem clause720 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ (T0Space X) :=
+    TopologyByExample.TDSpace X :=
+    TopologyByExample.tdSpace_of_t1Space
+private theorem clause720 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ (TopologyByExample.TDSpace X) :=
   (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr (@rule720 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies720 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies720 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause720 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule721 (X : Type u) [TopologicalSpace X] [T1Space X] (h2 : ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :
+private theorem rule721 (X : Type u) [TopologicalSpace X] [T1Space X] :
+    T0Space X :=
+    inferInstance
+private theorem clause721 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ (T0Space X) :=
+  (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr (@rule721 X ‹TopologicalSpace X› h0)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies721 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause721 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule722 (X : Type u) [TopologicalSpace X] [T1Space X] (h2 : ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :
     CountablyCompactSpace X :=
     TopologyByExample.countablyCompactSpace_of_limitPointCompact h2
-private theorem clause721 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ ¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) ∨ (CountablyCompactSpace X) :=
-  (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))).elim (fun h1 ↦ Or.inr (@rule721 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause722 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ ¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) ∨ (CountablyCompactSpace X) :=
+  (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))).elim (fun h1 ↦ Or.inr (@rule722 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies721 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause721 X))
+theorem satisfies722 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause722 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule722 (X : Type u) [TopologicalSpace X] [T1Space X] [LocallyConnectedSpace X] [TopologyByExample.BiconnectedSpace X] :
+private theorem rule723 (X : Type u) [TopologicalSpace X] [T1Space X] [LocallyConnectedSpace X] [TopologyByExample.BiconnectedSpace X] :
     PreirreducibleSpace X :=
     TopologyByExample.preirreducibleSpace_of_t1Space_of_locallyConnectedSpace_of_biconnectedSpace
-private theorem clause722 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ ¬(LocallyConnectedSpace X) ∨ ¬(TopologyByExample.BiconnectedSpace X) ∨ (PreirreducibleSpace X) :=
-  (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (LocallyConnectedSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.BiconnectedSpace X)).elim (fun h2 ↦ Or.inr (@rule722 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem clause723 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ ¬(LocallyConnectedSpace X) ∨ ¬(TopologyByExample.BiconnectedSpace X) ∨ (PreirreducibleSpace X) :=
+  (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (LocallyConnectedSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.BiconnectedSpace X)).elim (fun h2 ↦ Or.inr (@rule723 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies722 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause722 X))
+theorem satisfies723 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause723 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule723 (X : Type u) [TopologicalSpace X] [T1Space X] [Nonempty X] :
+private theorem rule724 (X : Type u) [TopologicalSpace X] [T1Space X] [Nonempty X] :
     TopologyByExample.HasClosedPoint X :=
     TopologyByExample.hasClosedPoint_of_t1Space
-private theorem clause723 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ (TopologyByExample.HasClosedPoint X) ∨ ¬(Nonempty X) :=
-  (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasClosedPoint X)).elim Or.inl (fun h1 ↦ Or.inr ((Classical.em (Nonempty X)).elim (fun h2 ↦ False.elim (h1 (@rule723 X ‹TopologicalSpace X› h0 h2))) id)))) Or.inl
+private theorem clause724 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ (TopologyByExample.HasClosedPoint X) ∨ ¬(Nonempty X) :=
+  (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasClosedPoint X)).elim Or.inl (fun h1 ↦ Or.inr ((Classical.em (Nonempty X)).elim (fun h2 ↦ False.elim (h1 (@rule724 X ‹TopologicalSpace X› h0 h2))) id)))) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies723 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨67, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) h)) (clause723 X))
+theorem satisfies724 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨67, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) h)) (clause724 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule724 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoherentSpace X] [LocallyCompactSpace X] :
+private theorem rule725 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoherentSpace X] [LocallyCompactSpace X] :
     T2Space X :=
     TopologyByExample.t2Space_of_t1_of_wellFiltered_of_coherent_of_locallyCompact
-private theorem clause724 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ ¬(TopologyByExample.WellFilteredSpace X) ∨ ¬(TopologyByExample.CoherentSpace X) ∨ ¬(LocallyCompactSpace X) ∨ (T2Space X) :=
-  (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.WellFilteredSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.CoherentSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (LocallyCompactSpace X)).elim (fun h3 ↦ Or.inr (@rule724 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
+private theorem clause725 (X : Type u) [TopologicalSpace X] : ¬(T1Space X) ∨ ¬(TopologyByExample.WellFilteredSpace X) ∨ ¬(TopologyByExample.CoherentSpace X) ∨ ¬(LocallyCompactSpace X) ∨ (T2Space X) :=
+  (Classical.em (T1Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.WellFilteredSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.CoherentSpace X)).elim (fun h2 ↦ Or.inr ((Classical.em (LocallyCompactSpace X)).elim (fun h3 ↦ Or.inr (@rule725 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies724 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause724 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule725 (X : Type u) [TopologicalSpace X] [T2Space X] :
-    TopologyByExample.KCSpace X :=
-    TopologyByExample.kcSpace_of_t2Space
-private theorem clause725 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ (TopologyByExample.KCSpace X) :=
-  (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr (@rule725 X ‹TopologicalSpace X› h0)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies725 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause725 X))
+theorem satisfies725 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause725 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule726 (X : Type u) [TopologicalSpace X] [T2Space X] :
-    TopologyByExample.SoberSpace X :=
-    TopologyByExample.soberSpace_of_t2Space
-private theorem clause726 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ (TopologyByExample.SoberSpace X) :=
+    TopologyByExample.KCSpace X :=
+    TopologyByExample.kcSpace_of_t2Space
+private theorem clause726 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ (TopologyByExample.KCSpace X) :=
   (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr (@rule726 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies726 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies726 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause726 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule727 (X : Type u) [TopologicalSpace X] [T2Space X] :
-    T1Space X :=
-    inferInstance
-private theorem clause727 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ (T1Space X) :=
+    TopologyByExample.SoberSpace X :=
+    TopologyByExample.soberSpace_of_t2Space
+private theorem clause727 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ (TopologyByExample.SoberSpace X) :=
   (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr (@rule727 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies727 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies727 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause727 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule728 (X : Type u) [TopologicalSpace X] [T2Space X] [TopologyByExample.RadialSpace X] [TopologicalSpace.SeparableSpace X] :
-    Cardinal.mk X ≤ Cardinal.continuum :=
-    TopologyByExample.CompactHausdorff.t2_radial_separable_cardAtMostContinuum
-private theorem clause728 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(TopologyByExample.RadialSpace X) ∨ ¬(TopologicalSpace.SeparableSpace X) ∨ (Cardinal.mk X ≤ Cardinal.continuum) :=
-  (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.RadialSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h2 ↦ Or.inr (@rule728 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem rule728 (X : Type u) [TopologicalSpace X] [T2Space X] :
+    T1Space X :=
+    inferInstance
+private theorem clause728 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ (T1Space X) :=
+  (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr (@rule728 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies728 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨103, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause728 X))
+theorem satisfies728 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause728 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule729 (X : Type u) [TopologicalSpace X] [T2Space X] [SequentialSpace X] [TopologyByExample.WeightAtMostContinuum X] :
+private theorem rule729 (X : Type u) [TopologicalSpace X] [T2Space X] [TopologyByExample.RadialSpace X] [TopologicalSpace.SeparableSpace X] :
     Cardinal.mk X ≤ Cardinal.continuum :=
-    TopologyByExample.CompactHausdorff.t2_sequential_weightAtMostContinuum_cardAtMostContinuum
-private theorem clause729 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(SequentialSpace X) ∨ ¬(TopologyByExample.WeightAtMostContinuum X) ∨ (Cardinal.mk X ≤ Cardinal.continuum) :=
-  (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (SequentialSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.WeightAtMostContinuum X)).elim (fun h2 ↦ Or.inr (@rule729 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+    TopologyByExample.CompactHausdorff.t2_radial_separable_cardAtMostContinuum
+private theorem clause729 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(TopologyByExample.RadialSpace X) ∨ ¬(TopologicalSpace.SeparableSpace X) ∨ (Cardinal.mk X ≤ Cardinal.continuum) :=
+  (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.RadialSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologicalSpace.SeparableSpace X)).elim (fun h2 ↦ Or.inr (@rule729 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies729 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies729 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨103, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause729 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule730 (X : Type u) [TopologicalSpace X] [T2Space X] [TotallyDisconnectedSpace X] [WeaklyLocallyCompactSpace X] :
-    ZeroDimensionalSpace X :=
-    inferInstance
-private theorem clause730 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(TotallyDisconnectedSpace X) ∨ ¬(WeaklyLocallyCompactSpace X) ∨ (ZeroDimensionalSpace X) :=
-  (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TotallyDisconnectedSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (WeaklyLocallyCompactSpace X)).elim (fun h2 ↦ Or.inr (@rule730 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem rule730 (X : Type u) [TopologicalSpace X] [T2Space X] [SequentialSpace X] [TopologyByExample.WeightAtMostContinuum X] :
+    Cardinal.mk X ≤ Cardinal.continuum :=
+    TopologyByExample.CompactHausdorff.t2_sequential_weightAtMostContinuum_cardAtMostContinuum
+private theorem clause730 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(SequentialSpace X) ∨ ¬(TopologyByExample.WeightAtMostContinuum X) ∨ (Cardinal.mk X ≤ Cardinal.continuum) :=
+  (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (SequentialSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.WeightAtMostContinuum X)).elim (fun h2 ↦ Or.inr (@rule730 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies730 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies730 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause730 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule731 (X : Type u) [TopologicalSpace X] [T2Space X] [WeaklyLocallyCompactSpace X] :
-    RegularSpace X :=
+private theorem rule731 (X : Type u) [TopologicalSpace X] [T2Space X] [TotallyDisconnectedSpace X] [WeaklyLocallyCompactSpace X] :
+    ZeroDimensionalSpace X :=
     inferInstance
-private theorem clause731 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(WeaklyLocallyCompactSpace X) ∨ (RegularSpace X) :=
-  (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (WeaklyLocallyCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule731 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause731 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(TotallyDisconnectedSpace X) ∨ ¬(WeaklyLocallyCompactSpace X) ∨ (ZeroDimensionalSpace X) :=
+  (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TotallyDisconnectedSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (WeaklyLocallyCompactSpace X)).elim (fun h2 ↦ Or.inr (@rule731 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies731 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause731 X))
+theorem satisfies731 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause731 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule732 (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
-    TopologyByExample.HasCountableDispersionSet X :=
+private theorem rule732 (X : Type u) [TopologicalSpace X] [T2Space X] [WeaklyLocallyCompactSpace X] :
+    RegularSpace X :=
     inferInstance
-private theorem clause732 (X : Type u) [TopologicalSpace X] : ¬(TotallyDisconnectedSpace X) ∨ (TopologyByExample.HasCountableDispersionSet X) :=
-  (Classical.em (TotallyDisconnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule732 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause732 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(WeaklyLocallyCompactSpace X) ∨ (RegularSpace X) :=
+  (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (WeaklyLocallyCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule732 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies732 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨134, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause732 X))
+theorem satisfies732 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause732 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule733 (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
     TopologyByExample.HasCountableDispersionSet X :=
-    TopologyByExample.PolishSpaces.totallyDisconnected_hasCountableDispersionSet
+    inferInstance
 private theorem clause733 (X : Type u) [TopologicalSpace X] : ¬(TotallyDisconnectedSpace X) ∨ (TopologyByExample.HasCountableDispersionSet X) :=
   (Classical.em (TotallyDisconnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule733 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
@@ -8491,457 +8492,468 @@ theorem satisfies733 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨134, of_
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule734 (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
-    TopologyByExample.PunctiformSpace X :=
-    TopologyByExample.PolishSpaces.totallyDisconnected_punctiform
-private theorem clause734 (X : Type u) [TopologicalSpace X] : ¬(TotallyDisconnectedSpace X) ∨ (TopologyByExample.PunctiformSpace X) :=
+    TopologyByExample.HasCountableDispersionSet X :=
+    TopologyByExample.PolishSpaces.totallyDisconnected_hasCountableDispersionSet
+private theorem clause734 (X : Type u) [TopologicalSpace X] : ¬(TotallyDisconnectedSpace X) ∨ (TopologyByExample.HasCountableDispersionSet X) :=
   (Classical.em (TotallyDisconnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule734 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies734 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨134, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies734 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨134, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause734 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule735 (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
-    T1Space X :=
-    inferInstance
-private theorem clause735 (X : Type u) [TopologicalSpace X] : ¬(TotallyDisconnectedSpace X) ∨ (T1Space X) :=
+    TopologyByExample.PunctiformSpace X :=
+    TopologyByExample.PolishSpaces.totallyDisconnected_punctiform
+private theorem clause735 (X : Type u) [TopologicalSpace X] : ¬(TotallyDisconnectedSpace X) ∨ (TopologyByExample.PunctiformSpace X) :=
   (Classical.em (TotallyDisconnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule735 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies735 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨134, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies735 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨134, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause735 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule736 (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
-    TopologyByExample.TotallyPathDisconnectedSpace X :=
+    T1Space X :=
     inferInstance
-private theorem clause736 (X : Type u) [TopologicalSpace X] : ¬(TotallyDisconnectedSpace X) ∨ (TopologyByExample.TotallyPathDisconnectedSpace X) :=
+private theorem clause736 (X : Type u) [TopologicalSpace X] : ¬(TotallyDisconnectedSpace X) ∨ (T1Space X) :=
   (Classical.em (TotallyDisconnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule736 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies736 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨134, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies736 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨134, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause736 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule737 (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
-    T1Space X :=
+private theorem rule737 (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
+    TopologyByExample.TotallyPathDisconnectedSpace X :=
     inferInstance
-private theorem clause737 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.TotallyPathDisconnectedSpace X) ∨ (T1Space X) :=
-  (Classical.em (TopologyByExample.TotallyPathDisconnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule737 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause737 (X : Type u) [TopologicalSpace X] : ¬(TotallyDisconnectedSpace X) ∨ (TopologyByExample.TotallyPathDisconnectedSpace X) :=
+  (Classical.em (TotallyDisconnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule737 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies737 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨135, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies737 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨134, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause737 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule738 (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] [LocallyPathConnectedSpace X] :
-    DiscreteTopology X :=
-    TopologyByExample.TotallyPathDisconnectedSpace.discreteTopology
-private theorem clause738 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.TotallyPathDisconnectedSpace X) ∨ ¬(LocallyPathConnectedSpace X) ∨ (DiscreteTopology X) :=
-  (Classical.em (TopologyByExample.TotallyPathDisconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (LocallyPathConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule738 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule738 (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
+    T1Space X :=
+    inferInstance
+private theorem clause738 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.TotallyPathDisconnectedSpace X) ∨ (T1Space X) :=
+  (Classical.em (TopologyByExample.TotallyPathDisconnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule738 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies738 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨135, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause738 X))
+theorem satisfies738 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨135, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause738 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule739 (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] [TopologyByExample.PathPreconnectedSpace X] :
-    Subsingleton X :=
-    TopologyByExample.TotallyPathDisconnectedSpace.subsingleton
-private theorem clause739 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.TotallyPathDisconnectedSpace X) ∨ ¬(TopologyByExample.PathPreconnectedSpace X) ∨ (Subsingleton X) :=
-  (Classical.em (TopologyByExample.TotallyPathDisconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.PathPreconnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule739 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule739 (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] [LocallyPathConnectedSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.TotallyPathDisconnectedSpace.discreteTopology
+private theorem clause739 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.TotallyPathDisconnectedSpace X) ∨ ¬(LocallyPathConnectedSpace X) ∨ (DiscreteTopology X) :=
+  (Classical.em (TopologyByExample.TotallyPathDisconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (LocallyPathConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule739 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies739 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨135, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies739 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨135, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause739 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule740 (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] :
-    TopologyByExample.FunctionallyHausdorffSpace X :=
-    inferInstance
-private theorem clause740 (X : Type u) [TopologicalSpace X] : ¬(TotallySeparatedSpace X) ∨ (TopologyByExample.FunctionallyHausdorffSpace X) :=
-  (Classical.em (TotallySeparatedSpace X)).elim (fun h0 ↦ Or.inr (@rule740 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem rule740 (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] [TopologyByExample.PathPreconnectedSpace X] :
+    Subsingleton X :=
+    TopologyByExample.TotallyPathDisconnectedSpace.subsingleton
+private theorem clause740 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.TotallyPathDisconnectedSpace X) ∨ ¬(TopologyByExample.PathPreconnectedSpace X) ∨ (Subsingleton X) :=
+  (Classical.em (TopologyByExample.TotallyPathDisconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.PathPreconnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule740 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies740 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨136, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause740 X))
+theorem satisfies740 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨135, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause740 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule741 (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] :
-    T2Space X :=
+    TopologyByExample.FunctionallyHausdorffSpace X :=
     inferInstance
-private theorem clause741 (X : Type u) [TopologicalSpace X] : ¬(TotallySeparatedSpace X) ∨ (T2Space X) :=
+private theorem clause741 (X : Type u) [TopologicalSpace X] : ¬(TotallySeparatedSpace X) ∨ (TopologyByExample.FunctionallyHausdorffSpace X) :=
   (Classical.em (TotallySeparatedSpace X)).elim (fun h0 ↦ Or.inr (@rule741 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies741 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨136, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies741 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨136, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause741 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule742 (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] :
-    TotallyDisconnectedSpace X :=
+    T2Space X :=
     inferInstance
-private theorem clause742 (X : Type u) [TopologicalSpace X] : ¬(TotallySeparatedSpace X) ∨ (TotallyDisconnectedSpace X) :=
+private theorem clause742 (X : Type u) [TopologicalSpace X] : ¬(TotallySeparatedSpace X) ∨ (T2Space X) :=
   (Classical.em (TotallySeparatedSpace X)).elim (fun h0 ↦ Or.inr (@rule742 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies742 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨136, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies742 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨136, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause742 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule743 (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] :
-    T25Space X :=
+    TotallyDisconnectedSpace X :=
     inferInstance
-private theorem clause743 (X : Type u) [TopologicalSpace X] : ¬(TotallySeparatedSpace X) ∨ (T25Space X) :=
+private theorem clause743 (X : Type u) [TopologicalSpace X] : ¬(TotallySeparatedSpace X) ∨ (TotallyDisconnectedSpace X) :=
   (Classical.em (TotallySeparatedSpace X)).elim (fun h0 ↦ Or.inr (@rule743 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies743 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨136, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies743 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨136, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause743 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule744 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.BiconnectedSpace X] (h3 : ¬(TopologyByExample.HasDispersionPoint X)) :
-    CompletelyNormalSpace X :=
-    TopologyByExample.completelyNormalSpace_of_ultraconnected_biconnected_not_dispersion h3
-private theorem clause744 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(TopologyByExample.BiconnectedSpace X) ∨ (TopologyByExample.HasDispersionPoint X) ∨ (CompletelyNormalSpace X) :=
-  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.BiconnectedSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.HasDispersionPoint X)).elim Or.inl (fun h2 ↦ Or.inr (@rule744 X ‹TopologicalSpace X› h0 h1 h2)))) Or.inl)) Or.inl
+private theorem rule744 (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] :
+    T25Space X :=
+    inferInstance
+private theorem clause744 (X : Type u) [TopologicalSpace X] : ¬(TotallySeparatedSpace X) ∨ (T25Space X) :=
+  (Classical.em (TotallySeparatedSpace X)).elim (fun h0 ↦ Or.inr (@rule744 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies744 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨25, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause744 X))
+theorem satisfies744 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨136, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause744 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule745 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.BiconnectedSpace X] (h3 : ¬(TopologyByExample.HasDispersionPoint X)) :
-    Finite X :=
-    TopologyByExample.finite_of_ultraconnected_biconnected_not_dispersion h3
-private theorem clause745 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(TopologyByExample.BiconnectedSpace X) ∨ (TopologyByExample.HasDispersionPoint X) ∨ (Finite X) :=
+    CompletelyNormalSpace X :=
+    TopologyByExample.completelyNormalSpace_of_ultraconnected_biconnected_not_dispersion h3
+private theorem clause745 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(TopologyByExample.BiconnectedSpace X) ∨ (TopologyByExample.HasDispersionPoint X) ∨ (CompletelyNormalSpace X) :=
   (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.BiconnectedSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.HasDispersionPoint X)).elim Or.inl (fun h2 ↦ Or.inr (@rule745 X ‹TopologicalSpace X› h0 h1 h2)))) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies745 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨56, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies745 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨25, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause745 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule746 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.CountablyMetacompactSpace X] :
-    CountablyCompactSpace X :=
-    TopologyByExample.countablyCompactSpace_of_ultraconnectedSpace_of_countablyMetacompactSpace
-private theorem clause746 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(TopologyByExample.CountablyMetacompactSpace X) ∨ (CountablyCompactSpace X) :=
-  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CountablyMetacompactSpace X)).elim (fun h1 ↦ Or.inr (@rule746 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule746 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.BiconnectedSpace X] (h3 : ¬(TopologyByExample.HasDispersionPoint X)) :
+    Finite X :=
+    TopologyByExample.finite_of_ultraconnected_biconnected_not_dispersion h3
+private theorem clause746 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(TopologyByExample.BiconnectedSpace X) ∨ (TopologyByExample.HasDispersionPoint X) ∨ (Finite X) :=
+  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.BiconnectedSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.HasDispersionPoint X)).elim Or.inl (fun h2 ↦ Or.inr (@rule746 X ‹TopologicalSpace X› h0 h1 h2)))) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies746 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause746 X))
+theorem satisfies746 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, true), (⟨56, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause746 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule747 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasDispersionPoint X] :
-    CompactSpace X :=
-    TopologyByExample.compactSpace_of_ultraconnectedSpace_of_hasDispersionPoint
-private theorem clause747 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(TopologyByExample.HasDispersionPoint X) ∨ (CompactSpace X) :=
-  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasDispersionPoint X)).elim (fun h1 ↦ Or.inr (@rule747 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule747 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.CountablyMetacompactSpace X] :
+    CountablyCompactSpace X :=
+    TopologyByExample.countablyCompactSpace_of_ultraconnectedSpace_of_countablyMetacompactSpace
+private theorem clause747 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(TopologyByExample.CountablyMetacompactSpace X) ∨ (CountablyCompactSpace X) :=
+  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CountablyMetacompactSpace X)).elim (fun h1 ↦ Or.inr (@rule747 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies747 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies747 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause747 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule748 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasClosedPoint X] :
+private theorem rule748 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasDispersionPoint X] :
     CompactSpace X :=
-    TopologyByExample.compactSpace_of_ultraconnectedSpace_of_hasClosedPoint
-private theorem clause748 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(TopologyByExample.HasClosedPoint X) ∨ (CompactSpace X) :=
-  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasClosedPoint X)).elim (fun h1 ↦ Or.inr (@rule748 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+    TopologyByExample.compactSpace_of_ultraconnectedSpace_of_hasDispersionPoint
+private theorem clause748 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(TopologyByExample.HasDispersionPoint X) ∨ (CompactSpace X) :=
+  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasDispersionPoint X)).elim (fun h1 ↦ Or.inr (@rule748 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies748 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨67, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies748 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨69, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause748 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule749 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] :
-    ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
-    TopologyByExample.limitPointCompact_of_ultraconnectedSpace
-private theorem clause749 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
-  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule749 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem rule749 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasClosedPoint X] :
+    CompactSpace X :=
+    TopologyByExample.compactSpace_of_ultraconnectedSpace_of_hasClosedPoint
+private theorem clause749 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(TopologyByExample.HasClosedPoint X) ∨ (CompactSpace X) :=
+  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasClosedPoint X)).elim (fun h1 ↦ Or.inr (@rule749 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies749 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause749 X))
+theorem satisfies749 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨67, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause749 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule750 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] :
-    NormalSpace X :=
-    inferInstance
-private theorem clause750 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ (NormalSpace X) :=
+    ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
+    TopologyByExample.limitPointCompact_of_ultraconnectedSpace
+private theorem clause750 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
   (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule750 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies750 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies750 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause750 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule751 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] :
-    TopologyByExample.PathPreconnectedSpace X :=
+    NormalSpace X :=
     inferInstance
-private theorem clause751 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ (TopologyByExample.PathPreconnectedSpace X) :=
+private theorem clause751 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ (NormalSpace X) :=
   (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule751 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies751 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies751 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause751 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule752 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] :
-    TopologyByExample.StronglyConnectedSpace X :=
+    TopologyByExample.PathPreconnectedSpace X :=
     inferInstance
-private theorem clause752 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ (TopologyByExample.StronglyConnectedSpace X) :=
+private theorem clause752 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ (TopologyByExample.PathPreconnectedSpace X) :=
   (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule752 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies752 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨123, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies752 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause752 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule753 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
-    TopologyByExample.ArcConnectedSpace X :=
-    TopologyByExample.arcConnectedSpace_of_ultraconnected_locallyArcConnected
-private theorem clause753 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
-  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule753 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule753 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] :
+    TopologyByExample.StronglyConnectedSpace X :=
+    inferInstance
+private theorem clause753 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ (TopologyByExample.StronglyConnectedSpace X) :=
+  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule753 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies753 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause753 X))
+theorem satisfies753 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨123, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause753 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule754 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.MetacompactSpace X] :
-    CompactSpace X :=
-    TopologyByExample.compactSpace_of_ultraconnectedSpace_of_metacompactSpace
-private theorem clause754 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(TopologyByExample.MetacompactSpace X) ∨ (CompactSpace X) :=
-  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.MetacompactSpace X)).elim (fun h1 ↦ Or.inr (@rule754 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule754 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
+    TopologyByExample.ArcConnectedSpace X :=
+    TopologyByExample.arcConnectedSpace_of_ultraconnected_locallyArcConnected
+private theorem clause754 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
+  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule754 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies754 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies754 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause754 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule755 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [R0Space X] :
-    IndiscreteTopology X :=
-    TopologyByExample.indiscreteTopology_of_ultraconnectedSpace_of_r0Space
-private theorem clause755 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(R0Space X) ∨ (IndiscreteTopology X) :=
-  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (R0Space X)).elim (fun h1 ↦ Or.inr (@rule755 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule755 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.MetacompactSpace X] :
+    CompactSpace X :=
+    TopologyByExample.compactSpace_of_ultraconnectedSpace_of_metacompactSpace
+private theorem clause755 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(TopologyByExample.MetacompactSpace X) ∨ (CompactSpace X) :=
+  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.MetacompactSpace X)).elim (fun h1 ↦ Or.inr (@rule755 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies755 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies755 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause755 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule756 (X : Type u) [TopologicalSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+private theorem rule756 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [R0Space X] :
+    IndiscreteTopology X :=
+    TopologyByExample.indiscreteTopology_of_ultraconnectedSpace_of_r0Space
+private theorem clause756 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(R0Space X) ∨ (IndiscreteTopology X) :=
+  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (R0Space X)).elim (fun h1 ↦ Or.inr (@rule756 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies756 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause756 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule757 (X : Type u) [TopologicalSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
     T1Space X :=
     TopologyByExample.t1Space_of_uniqueSequentialLimitsSpace
-private theorem clause756 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UniqueSequentialLimitsSpace X) ∨ (T1Space X) :=
-  (Classical.em (TopologyByExample.UniqueSequentialLimitsSpace X)).elim (fun h0 ↦ Or.inr (@rule756 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause757 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UniqueSequentialLimitsSpace X) ∨ (T1Space X) :=
+  (Classical.em (TopologyByExample.UniqueSequentialLimitsSpace X)).elim (fun h0 ↦ Or.inr (@rule757 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies756 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨139, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause756 X))
+theorem satisfies757 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨139, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause757 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule757 (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
+private theorem rule758 (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
     Subsingleton X :=
     TopologyByExample.HomeoGroups.uniquelyHomogeneous_hfpp_subsingleton
-private theorem clause757 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∨ ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∨ (Subsingleton X) :=
-  (Classical.em (TopologyByExample.UniquelyHomogeneousSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HomeomorphismFixedPointProperty X)).elim (fun h1 ↦ Or.inr (@rule757 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause758 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∨ ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∨ (Subsingleton X) :=
+  (Classical.em (TopologyByExample.UniquelyHomogeneousSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HomeomorphismFixedPointProperty X)).elim (fun h1 ↦ Or.inr (@rule758 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies757 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨140, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause757 X))
+theorem satisfies758 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨140, of_decide_eq_true rfl⟩, false), (⟨76, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause758 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule758 (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] :
+private theorem rule759 (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] :
     TopologyByExample.HomogeneousSpace X :=
     TopologyByExample.HomeoGroups.uniquelyHomogeneous_homogeneous
-private theorem clause758 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∨ (TopologyByExample.HomogeneousSpace X) :=
-  (Classical.em (TopologyByExample.UniquelyHomogeneousSpace X)).elim (fun h0 ↦ Or.inr (@rule758 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause759 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∨ (TopologyByExample.HomogeneousSpace X) :=
+  (Classical.em (TopologyByExample.UniquelyHomogeneousSpace X)).elim (fun h0 ↦ Or.inr (@rule759 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies758 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨140, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause758 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule759 (X : Type u) [TopologicalSpace X] [T25Space X] :
-    T2Space X :=
-    inferInstance
-private theorem clause759 (X : Type u) [TopologicalSpace X] : ¬(T25Space X) ∨ (T2Space X) :=
-  (Classical.em (T25Space X)).elim (fun h0 ↦ Or.inr (@rule759 X ‹TopologicalSpace X› h0)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies759 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨141, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies759 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨140, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause759 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule760 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [PerfectlyNormalSpace X] :
+private theorem rule760 (X : Type u) [TopologicalSpace X] [T25Space X] :
+    T2Space X :=
+    inferInstance
+private theorem clause760 (X : Type u) [TopologicalSpace X] : ¬(T25Space X) ∨ (T2Space X) :=
+  (Classical.em (T25Space X)).elim (fun h0 ↦ Or.inr (@rule760 X ‹TopologicalSpace X› h0)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies760 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨141, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause760 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule761 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [PerfectlyNormalSpace X] :
     FirstCountableTopology X :=
     TopologyByExample.firstCountableTopology_of_weaklyLocallyCompactSpace_of_perfectlyNormalSpace
-private theorem clause760 (X : Type u) [TopologicalSpace X] : ¬(WeaklyLocallyCompactSpace X) ∨ ¬(PerfectlyNormalSpace X) ∨ (FirstCountableTopology X) :=
-  (Classical.em (WeaklyLocallyCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (PerfectlyNormalSpace X)).elim (fun h1 ↦ Or.inr (@rule760 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause761 (X : Type u) [TopologicalSpace X] : ¬(WeaklyLocallyCompactSpace X) ∨ ¬(PerfectlyNormalSpace X) ∨ (FirstCountableTopology X) :=
+  (Classical.em (WeaklyLocallyCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (PerfectlyNormalSpace X)).elim (fun h1 ↦ Or.inr (@rule761 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies760 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨143, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause760 X))
+theorem satisfies761 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨143, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause761 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule761 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [T2Space X] [TopologyByExample.BiconnectedSpace X] :
+private theorem rule762 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [T2Space X] [TopologyByExample.BiconnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_weaklyLocallyCompactSpace_of_t2Space_of_biconnectedSpace
-private theorem clause761 (X : Type u) [TopologicalSpace X] : ¬(WeaklyLocallyCompactSpace X) ∨ ¬(T2Space X) ∨ ¬(TopologyByExample.BiconnectedSpace X) ∨ (Subsingleton X) :=
-  (Classical.em (WeaklyLocallyCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.BiconnectedSpace X)).elim (fun h2 ↦ Or.inr (@rule761 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem clause762 (X : Type u) [TopologicalSpace X] : ¬(WeaklyLocallyCompactSpace X) ∨ ¬(T2Space X) ∨ ¬(TopologyByExample.BiconnectedSpace X) ∨ (Subsingleton X) :=
+  (Classical.em (WeaklyLocallyCompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.BiconnectedSpace X)).elim (fun h2 ↦ Or.inr (@rule762 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies761 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨143, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause761 X))
+theorem satisfies762 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨143, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, false), (⟨126, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause762 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule762 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.WeightAtMostContinuum X] :
+private theorem rule763 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.WeightAtMostContinuum X] :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.weightAtMostContinuum_t0_cardinalityAtMostTwoToContinuum
-private theorem clause762 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(TopologyByExample.WeightAtMostContinuum X) ∨ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :=
-  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.WeightAtMostContinuum X)).elim (fun h1 ↦ Or.inr (@rule762 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause763 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(TopologyByExample.WeightAtMostContinuum X) ∨ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :=
+  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.WeightAtMostContinuum X)).elim (fun h1 ↦ Or.inr (@rule763 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies762 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause762 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule763 (X : Type u) [TopologicalSpace X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoreCompactSpace X] :
-    LocallyCompactSpace X :=
-    TopologyByExample.locallyCompactSpace_of_wellFiltered_of_coreCompact
-private theorem clause763 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.WellFilteredSpace X) ∨ ¬(TopologyByExample.CoreCompactSpace X) ∨ (LocallyCompactSpace X) :=
-  (Classical.em (TopologyByExample.WellFilteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CoreCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule763 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies763 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨145, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies763 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause763 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule764 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoreCompactSpace X] :
-    TopologyByExample.SoberSpace X :=
-    TopologyByExample.soberSpace_of_wellFiltered_of_coreCompact
-private theorem clause764 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(TopologyByExample.WellFilteredSpace X) ∨ ¬(TopologyByExample.CoreCompactSpace X) ∨ (TopologyByExample.SoberSpace X) :=
-  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.WellFilteredSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.CoreCompactSpace X)).elim (fun h2 ↦ Or.inr (@rule764 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem rule764 (X : Type u) [TopologicalSpace X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoreCompactSpace X] :
+    LocallyCompactSpace X :=
+    TopologyByExample.locallyCompactSpace_of_wellFiltered_of_coreCompact
+private theorem clause764 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.WellFilteredSpace X) ∨ ¬(TopologyByExample.CoreCompactSpace X) ∨ (LocallyCompactSpace X) :=
+  (Classical.em (TopologyByExample.WellFilteredSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CoreCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule764 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies764 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause764 X))
+theorem satisfies764 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨145, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause764 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule765 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.WellFilteredSpace X] [LocallyCompactSpace X] :
+private theorem rule765 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoreCompactSpace X] :
     TopologyByExample.SoberSpace X :=
-    TopologyByExample.soberSpace_of_wellFiltered_of_locallyCompact
-private theorem clause765 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(TopologyByExample.WellFilteredSpace X) ∨ ¬(LocallyCompactSpace X) ∨ (TopologyByExample.SoberSpace X) :=
-  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.WellFilteredSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (LocallyCompactSpace X)).elim (fun h2 ↦ Or.inr (@rule765 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+    TopologyByExample.soberSpace_of_wellFiltered_of_coreCompact
+private theorem clause765 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(TopologyByExample.WellFilteredSpace X) ∨ ¬(TopologyByExample.CoreCompactSpace X) ∨ (TopologyByExample.SoberSpace X) :=
+  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.WellFilteredSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.CoreCompactSpace X)).elim (fun h2 ↦ Or.inr (@rule765 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies765 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies765 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause765 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule766 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.WellFilteredSpace X] :
+private theorem rule766 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.WellFilteredSpace X] [LocallyCompactSpace X] :
+    TopologyByExample.SoberSpace X :=
+    TopologyByExample.soberSpace_of_wellFiltered_of_locallyCompact
+private theorem clause766 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(TopologyByExample.WellFilteredSpace X) ∨ ¬(LocallyCompactSpace X) ∨ (TopologyByExample.SoberSpace X) :=
+  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.WellFilteredSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (LocallyCompactSpace X)).elim (fun h2 ↦ Or.inr (@rule766 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies766 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause766 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule767 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.WellFilteredSpace X] :
     TopologyByExample.DSpace X :=
     TopologyByExample.dSpace_of_wellFilteredSpace
-private theorem clause766 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(TopologyByExample.WellFilteredSpace X) ∨ (TopologyByExample.DSpace X) :=
-  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.WellFilteredSpace X)).elim (fun h1 ↦ Or.inr (@rule766 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause767 (X : Type u) [TopologicalSpace X] : ¬(T0Space X) ∨ ¬(TopologyByExample.WellFilteredSpace X) ∨ (TopologyByExample.DSpace X) :=
+  (Classical.em (T0Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.WellFilteredSpace X)).elim (fun h1 ↦ Or.inr (@rule767 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies766 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause766 X))
+theorem satisfies767 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause767 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule767 (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [SecondCountableTopology X] [TopologyByExample.RigidSpace X] :
+private theorem rule768 (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [SecondCountableTopology X] [TopologyByExample.RigidSpace X] :
     DiscreteTopology X :=
     TopologyByExample.PolishSpaces.zeroDimensional_polish_rigid_discrete
-private theorem clause767 (X : Type u) [TopologicalSpace X] : ¬(ZeroDimensionalSpace X) ∨ ¬(TopologicalSpace.IsCompletelyMetrizableSpace X) ∨ ¬(SecondCountableTopology X) ∨ ¬(TopologyByExample.RigidSpace X) ∨ (DiscreteTopology X) :=
-  (Classical.em (ZeroDimensionalSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologicalSpace.IsCompletelyMetrizableSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (SecondCountableTopology X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.RigidSpace X)).elim (fun h3 ↦ Or.inr (@rule767 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
+private theorem clause768 (X : Type u) [TopologicalSpace X] : ¬(ZeroDimensionalSpace X) ∨ ¬(TopologicalSpace.IsCompletelyMetrizableSpace X) ∨ ¬(SecondCountableTopology X) ∨ ¬(TopologyByExample.RigidSpace X) ∨ (DiscreteTopology X) :=
+  (Classical.em (ZeroDimensionalSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologicalSpace.IsCompletelyMetrizableSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (SecondCountableTopology X)).elim (fun h2 ↦ Or.inr ((Classical.em (TopologyByExample.RigidSpace X)).elim (fun h3 ↦ Or.inr (@rule768 X ‹TopologicalSpace X› h0 h1 h2 h3)) Or.inl)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies767 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause767 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule768 (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] :
-    CompletelyRegularSpace X :=
-    inferInstance
-private theorem clause768 (X : Type u) [TopologicalSpace X] : ¬(ZeroDimensionalSpace X) ∨ (CompletelyRegularSpace X) :=
-  (Classical.em (ZeroDimensionalSpace X)).elim (fun h0 ↦ Or.inr (@rule768 X ‹TopologicalSpace X› h0)) Or.inl
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies768 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause768 X))
+theorem satisfies768 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) h)) (clause768 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule769 (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] :
-    TopologyByExample.CountableDimensionalSpace X :=
-    TopologyByExample.PolishSpaces.zeroDimensional_countableDimensional
-private theorem clause769 (X : Type u) [TopologicalSpace X] : ¬(ZeroDimensionalSpace X) ∨ (TopologyByExample.CountableDimensionalSpace X) :=
+    CompletelyRegularSpace X :=
+    inferInstance
+private theorem clause769 (X : Type u) [TopologicalSpace X] : ¬(ZeroDimensionalSpace X) ∨ (CompletelyRegularSpace X) :=
   (Classical.em (ZeroDimensionalSpace X)).elim (fun h0 ↦ Or.inr (@rule769 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies769 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies769 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause769 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule770 (X : Type u) [TopologicalSpace X] [LindelofSpace X] [ZeroDimensionalSpace X] :
-    TopologyByExample.DimAtMostOneSpace X :=
-    TopologyByExample.PolishSpaces.zeroDimensional_lindelof_dimAtMostOne
-private theorem clause770 (X : Type u) [TopologicalSpace X] : ¬(LindelofSpace X) ∨ ¬(ZeroDimensionalSpace X) ∨ (TopologyByExample.DimAtMostOneSpace X) :=
-  (Classical.em (LindelofSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (ZeroDimensionalSpace X)).elim (fun h1 ↦ Or.inr (@rule770 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule770 (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] :
+    TopologyByExample.CountableDimensionalSpace X :=
+    TopologyByExample.PolishSpaces.zeroDimensional_countableDimensional
+private theorem clause770 (X : Type u) [TopologicalSpace X] : ¬(ZeroDimensionalSpace X) ∨ (TopologyByExample.CountableDimensionalSpace X) :=
+  (Classical.em (ZeroDimensionalSpace X)).elim (fun h0 ↦ Or.inr (@rule770 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies770 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨82, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause770 X))
+theorem satisfies770 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause770 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule771 (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [LocallyCompactSpace X] :
-    PrespectralSpace X :=
-    TopologyByExample.prespectralSpace_of_zeroDimensional_of_locallyCompact
-private theorem clause771 (X : Type u) [TopologicalSpace X] : ¬(ZeroDimensionalSpace X) ∨ ¬(LocallyCompactSpace X) ∨ (PrespectralSpace X) :=
-  (Classical.em (ZeroDimensionalSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (LocallyCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule771 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule771 (X : Type u) [TopologicalSpace X] [LindelofSpace X] [ZeroDimensionalSpace X] :
+    TopologyByExample.DimAtMostOneSpace X :=
+    TopologyByExample.PolishSpaces.zeroDimensional_lindelof_dimAtMostOne
+private theorem clause771 (X : Type u) [TopologicalSpace X] : ¬(LindelofSpace X) ∨ ¬(ZeroDimensionalSpace X) ∨ (TopologyByExample.DimAtMostOneSpace X) :=
+  (Classical.em (LindelofSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (ZeroDimensionalSpace X)).elim (fun h1 ↦ Or.inr (@rule771 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies771 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies771 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨82, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause771 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule772 (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [SecondCountableTopology X] [T1Space X] :
-    TopologyByExample.EmbeddableInRealLine X :=
-    TopologyByExample.PolishSpaces.zeroDimensional_secondCountable_t1_embeddableInRealLine
-private theorem clause772 (X : Type u) [TopologicalSpace X] : ¬(ZeroDimensionalSpace X) ∨ ¬(SecondCountableTopology X) ∨ ¬(T1Space X) ∨ (TopologyByExample.EmbeddableInRealLine X) :=
-  (Classical.em (ZeroDimensionalSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (SecondCountableTopology X)).elim (fun h1 ↦ Or.inr ((Classical.em (T1Space X)).elim (fun h2 ↦ Or.inr (@rule772 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem rule772 (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [LocallyCompactSpace X] :
+    PrespectralSpace X :=
+    TopologyByExample.prespectralSpace_of_zeroDimensional_of_locallyCompact
+private theorem clause772 (X : Type u) [TopologicalSpace X] : ¬(ZeroDimensionalSpace X) ∨ ¬(LocallyCompactSpace X) ∨ (PrespectralSpace X) :=
+  (Classical.em (ZeroDimensionalSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (LocallyCompactSpace X)).elim (fun h1 ↦ Or.inr (@rule772 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies772 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause772 X))
+theorem satisfies772 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause772 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule773 (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [SecondCountableTopology X] [T1Space X] :
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
-    TopologyByExample.PolishSpaces.zeroDimensional_secondCountable_t1_linearlyOrderable
-private theorem clause773 (X : Type u) [TopologicalSpace X] : ¬(ZeroDimensionalSpace X) ∨ ¬(SecondCountableTopology X) ∨ ¬(T1Space X) ∨ (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :=
+    TopologyByExample.EmbeddableInRealLine X :=
+    TopologyByExample.PolishSpaces.zeroDimensional_secondCountable_t1_embeddableInRealLine
+private theorem clause773 (X : Type u) [TopologicalSpace X] : ¬(ZeroDimensionalSpace X) ∨ ¬(SecondCountableTopology X) ∨ ¬(T1Space X) ∨ (TopologyByExample.EmbeddableInRealLine X) :=
   (Classical.em (ZeroDimensionalSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (SecondCountableTopology X)).elim (fun h1 ↦ Or.inr ((Classical.em (T1Space X)).elim (fun h2 ↦ Or.inr (@rule773 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies773 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies773 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause773 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule774 (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [T0Space X] :
-    TotallySeparatedSpace X :=
-    inferInstance
-private theorem clause774 (X : Type u) [TopologicalSpace X] : ¬(ZeroDimensionalSpace X) ∨ ¬(T0Space X) ∨ (TotallySeparatedSpace X) :=
-  (Classical.em (ZeroDimensionalSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h1 ↦ Or.inr (@rule774 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule774 (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [SecondCountableTopology X] [T1Space X] :
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
+    TopologyByExample.PolishSpaces.zeroDimensional_secondCountable_t1_linearlyOrderable
+private theorem clause774 (X : Type u) [TopologicalSpace X] : ¬(ZeroDimensionalSpace X) ∨ ¬(SecondCountableTopology X) ∨ ¬(T1Space X) ∨ (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :=
+  (Classical.em (ZeroDimensionalSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (SecondCountableTopology X)).elim (fun h1 ↦ Or.inr ((Classical.em (T1Space X)).elim (fun h2 ↦ Or.inr (@rule774 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies774 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause774 X))
+theorem satisfies774 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause774 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule775 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule775 (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [T0Space X] :
+    TotallySeparatedSpace X :=
+    inferInstance
+private theorem clause775 (X : Type u) [TopologicalSpace X] : ¬(ZeroDimensionalSpace X) ∨ ¬(T0Space X) ∨ (TotallySeparatedSpace X) :=
+  (Classical.em (ZeroDimensionalSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T0Space X)).elim (fun h1 ↦ Or.inr (@rule775 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies775 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause775 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule776 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.AbelianFundamentalGroupSpace X := by
   have s1 : TopologyByExample.AbelianFundamentalGroupSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -8960,15 +8972,15 @@ private theorem rule775 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff h.some).2 s2
-private theorem clause775 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.AbelianFundamentalGroupSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule775 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause776 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.AbelianFundamentalGroupSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule776 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies775 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause775 X))
+theorem satisfies776 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨0, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause776 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule776 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule777 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.AbelianHomeomorphismGroup X := by
   have s1 : TopologyByExample.AbelianHomeomorphismGroup Empty := by
     have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
@@ -8987,15 +8999,15 @@ private theorem rule776 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.abelianHomeomorphismGroup_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.abelianHomeomorphismGroup_iff h.some).2 s2
-private theorem clause776 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.AbelianHomeomorphismGroup X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule776 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause777 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.AbelianHomeomorphismGroup X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule777 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies776 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause776 X))
+theorem satisfies777 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨1, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause777 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule777 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule778 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     AlexandrovDiscrete X := by
   have s1 : AlexandrovDiscrete Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -9028,15 +9040,15 @@ private theorem rule777 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.alexandrovDiscrete_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.alexandrovDiscrete_iff h.some).2 s2
-private theorem clause777 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (AlexandrovDiscrete X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule777 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause778 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (AlexandrovDiscrete X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule778 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies777 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause777 X))
+theorem satisfies778 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨4, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause778 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule778 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule779 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ¬(TopologyByExample.AlmostDiscreteSpace X) := by
   have s1 : ¬(TopologyByExample.AlmostDiscreteSpace Empty) := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -9063,15 +9075,15 @@ private theorem rule778 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.almostDiscreteSpace_iff h.some).1 hx)
   · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.almostDiscreteSpace_iff h.some).1 hx)
-private theorem clause778 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.AlmostDiscreteSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule778 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause779 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.AlmostDiscreteSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule779 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies778 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) (clause778 X))
+theorem satisfies779 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨5, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) (clause779 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule779 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule780 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.AnticompactSpace X := by
   have s1 : TopologyByExample.AnticompactSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -9124,15 +9136,15 @@ private theorem rule779 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.anticompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.anticompactSpace_iff h.some).2 s2
-private theorem clause779 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.AnticompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule779 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause780 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.AnticompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule780 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies779 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause779 X))
+theorem satisfies780 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨6, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause780 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule780 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule781 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.ArcConnectedSpace X := by
   have s1 : TopologyByExample.ArcConnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -9151,15 +9163,15 @@ private theorem rule780 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.arcConnectedSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.arcConnectedSpace_iff h.some).2 s2
-private theorem clause780 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule780 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause781 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule781 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies780 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause780 X))
+theorem satisfies781 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨7, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause781 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule781 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule782 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.AsphericalSpace X := by
   have s1 : TopologyByExample.AsphericalSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -9178,15 +9190,15 @@ private theorem rule781 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.asphericalSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.asphericalSpace_iff h.some).2 s2
-private theorem clause781 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.AsphericalSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule781 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause782 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.AsphericalSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule782 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies781 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨8, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause781 X))
+theorem satisfies782 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨8, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause782 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule782 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule783 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.BSpace X := by
   have s1 : TopologyByExample.BSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -9227,15 +9239,15 @@ private theorem rule782 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.bSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.bSpace_iff h.some).2 s2
-private theorem clause782 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.BSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule782 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause783 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.BSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule783 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies782 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause782 X))
+theorem satisfies783 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨9, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause783 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule783 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule784 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     BaireSpace X := by
   have s1 : BaireSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -9270,15 +9282,15 @@ private theorem rule783 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.baireSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.baireSpace_iff h.some).2 s2
-private theorem clause783 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (BaireSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule783 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause784 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (BaireSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule784 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies783 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause783 X))
+theorem satisfies784 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨10, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause784 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule784 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule785 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.BiconnectedSpace X := by
   have s1 : TopologyByExample.BiconnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -9297,15 +9309,15 @@ private theorem rule784 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.biconnectedSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.biconnectedSpace_iff h.some).2 s2
-private theorem clause784 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.BiconnectedSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule784 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause785 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.BiconnectedSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule785 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies784 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause784 X))
+theorem satisfies785 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨11, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause785 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule785 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule786 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.BihomogeneousSpace X := by
   have s1 : TopologyByExample.BihomogeneousSpace Empty := by
     have v_bihomogeneous : TopologyByExample.BihomogeneousSpace Empty := TopologyByExample.PolishSpaces.bihomogeneous_of_isEmpty
@@ -9320,15 +9332,15 @@ private theorem rule785 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.bihomogeneousSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.bihomogeneousSpace_iff h.some).2 s2
-private theorem clause785 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.BihomogeneousSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule785 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause786 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.BihomogeneousSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule786 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies785 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause785 X))
+theorem satisfies786 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨12, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause786 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule786 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule787 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CSpace X := by
   have s1 : TopologyByExample.CSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -9377,15 +9389,15 @@ private theorem rule786 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.cSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.cSpace_iff h.some).2 s2
-private theorem clause786 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule786 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause787 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule787 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies786 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause786 X))
+theorem satisfies787 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨13, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause787 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule787 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule788 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum := by
   have s1 : Cardinal.mk Empty ≤ 2 ^ Cardinal.continuum := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -9422,15 +9434,15 @@ private theorem rule787 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.cardinalityAtMostTwoToContinuum_iff h.some).2 s1
   · exact (TopologyByExample.cardinalityAtMostTwoToContinuum_iff h.some).2 s2
-private theorem clause787 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule787 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause788 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule788 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies787 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause787 X))
+theorem satisfies788 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨14, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause788 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule788 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule789 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     Cardinal.mk X ≤ Cardinal.continuum := by
   have s1 : Cardinal.mk Empty ≤ Cardinal.continuum := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -9467,15 +9479,15 @@ private theorem rule788 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.cardinalityAtMostContinuum_iff h.some).2 s1
   · exact (TopologyByExample.cardinalityAtMostContinuum_iff h.some).2 s2
-private theorem clause788 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (Cardinal.mk X ≤ Cardinal.continuum) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule788 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause789 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (Cardinal.mk X ≤ Cardinal.continuum) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule789 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies788 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause788 X))
+theorem satisfies789 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause789 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule789 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule790 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ¬(Cardinal.mk X = Cardinal.continuum) := by
   have s1 : ¬(Cardinal.mk Empty = Cardinal.continuum) := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -9518,15 +9530,15 @@ private theorem rule789 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact fun hx ↦ s1 ((TopologyByExample.cardinalityContinuum_iff h.some).1 hx)
   · exact fun hx ↦ s2 ((TopologyByExample.cardinalityContinuum_iff h.some).1 hx)
-private theorem clause789 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(Cardinal.mk X = Cardinal.continuum) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule789 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause790 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(Cardinal.mk X = Cardinal.continuum) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule790 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies789 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) (clause789 X))
+theorem satisfies790 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨16, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) (clause790 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule790 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule791 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     Cardinal.mk X < Cardinal.continuum := by
   have s1 : Cardinal.mk Empty < Cardinal.continuum := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -9561,15 +9573,15 @@ private theorem rule790 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.cardinalityLessThanContinuum_iff h.some).2 s1
   · exact (TopologyByExample.cardinalityLessThanContinuum_iff h.some).2 s2
-private theorem clause790 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (Cardinal.mk X < Cardinal.continuum) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule790 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause791 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (Cardinal.mk X < Cardinal.continuum) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule791 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies790 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause790 X))
+theorem satisfies791 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨17, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause791 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule791 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule792 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ¬(∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := by
   have s1 : ¬(∃ s : Set Empty, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -9631,15 +9643,15 @@ private theorem rule791 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.exists_closed_discrete_continuum_le_iff h.some).1 hx)
   · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.exists_closed_discrete_continuum_le_iff h.some).1 hx)
-private theorem clause791 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule791 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause792 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule792 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies791 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨18, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) (clause791 X))
+theorem satisfies792 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨18, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) (clause792 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule792 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule793 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CoherentSpace X := by
   have s1 : TopologyByExample.CoherentSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -9674,15 +9686,15 @@ private theorem rule792 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.coherentSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.coherentSpace_iff h.some).2 s2
-private theorem clause792 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CoherentSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule792 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause793 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CoherentSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule793 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies792 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause792 X))
+theorem satisfies793 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨19, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause793 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule793 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule794 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     PrespectralSpace X := by
   have s1 : PrespectralSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -9717,15 +9729,15 @@ private theorem rule793 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.prespectralSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.prespectralSpace_iff h.some).2 s2
-private theorem clause793 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (PrespectralSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule793 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause794 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (PrespectralSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule794 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies793 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause793 X))
+theorem satisfies794 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨20, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause794 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule794 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule795 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CompactOpenHomeoGroup X := by
   have s1 : TopologyByExample.CompactOpenHomeoGroup Empty := by
     have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
@@ -9744,15 +9756,15 @@ private theorem rule794 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.compactOpenHomeoGroup_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.compactOpenHomeoGroup_iff h.some).2 s2
-private theorem clause794 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CompactOpenHomeoGroup X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule794 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause795 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CompactOpenHomeoGroup X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule795 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies794 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause794 X))
+theorem satisfies795 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨21, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause795 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule795 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule796 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     CompactSpace X := by
   have s1 : CompactSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -9776,15 +9788,15 @@ private theorem rule795 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.compactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.compactSpace_iff h.some).2 s2
-private theorem clause795 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (CompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule795 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause796 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (CompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule796 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies795 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause795 X))
+theorem satisfies796 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨22, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause796 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule796 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule797 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologicalSpace.IsCompletelyMetrizableSpace X := by
   have s1 : TopologicalSpace.IsCompletelyMetrizableSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -9811,15 +9823,15 @@ private theorem rule796 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.isCompletelyMetrizableSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.isCompletelyMetrizableSpace_iff h.some).2 s2
-private theorem clause796 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologicalSpace.IsCompletelyMetrizableSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule796 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause797 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologicalSpace.IsCompletelyMetrizableSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule797 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies796 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause796 X))
+theorem satisfies797 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨24, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause797 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule797 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule798 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     CompletelyNormalSpace X := by
   have s1 : CompletelyNormalSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -9860,15 +9872,15 @@ private theorem rule797 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.completelyNormalSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.completelyNormalSpace_iff h.some).2 s2
-private theorem clause797 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (CompletelyNormalSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule797 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause798 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (CompletelyNormalSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule798 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies797 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause797 X))
+theorem satisfies798 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨25, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause798 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule798 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule799 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     CompletelyRegularSpace X := by
   have s1 : CompletelyRegularSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -9900,15 +9912,15 @@ private theorem rule798 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.completelyRegularSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.completelyRegularSpace_iff h.some).2 s2
-private theorem clause798 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (CompletelyRegularSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule798 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause799 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (CompletelyRegularSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule799 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies798 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause798 X))
+theorem satisfies799 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨26, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause799 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule799 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule800 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     PreconnectedSpace X := by
   have s1 : PreconnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -9931,15 +9943,15 @@ private theorem rule799 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.preconnectedSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.preconnectedSpace_iff h.some).2 s2
-private theorem clause799 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (PreconnectedSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule799 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause800 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (PreconnectedSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule800 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies799 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause799 X))
+theorem satisfies800 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨27, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause800 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule800 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule801 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ¬(TopologyByExample.ContainsBetaNat X) := by
   have s1 : ¬(TopologyByExample.ContainsBetaNat Empty) := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -9984,15 +9996,15 @@ private theorem rule800 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.containsBetaNat_iff h.some).1 hx)
   · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.containsBetaNat_iff h.some).1 hx)
-private theorem clause800 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.ContainsBetaNat X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule800 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause801 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.ContainsBetaNat X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule801 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies800 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨28, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) (clause800 X))
+theorem satisfies801 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨28, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) (clause801 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule801 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule802 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CoreCompactSpace X := by
   have s1 : TopologyByExample.CoreCompactSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -10030,15 +10042,15 @@ private theorem rule801 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.coreCompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.coreCompactSpace_iff h.some).2 s2
-private theorem clause801 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CoreCompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule801 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause802 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CoreCompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule802 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies801 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause801 X))
+theorem satisfies802 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨30, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause802 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule802 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule803 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CorsonCompactSpace X := by
   have s1 : TopologyByExample.CorsonCompactSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -10083,15 +10095,15 @@ private theorem rule802 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.corsonCompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.corsonCompactSpace_iff h.some).2 s2
-private theorem clause802 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CorsonCompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule802 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause803 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CorsonCompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule803 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies802 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨31, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause802 X))
+theorem satisfies803 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨31, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause803 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule803 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule804 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
   have s1 : ∀ S : Set (Set Empty), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -10126,15 +10138,15 @@ private theorem rule803 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.countableChainCondition_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.countableChainCondition_iff h.some).2 s2
-private theorem clause803 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule803 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause804 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule804 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies803 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause803 X))
+theorem satisfies804 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨32, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause804 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule804 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule805 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CountableDenseHomogeneousSpace X := by
   have s1 : TopologyByExample.CountableDenseHomogeneousSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -10161,15 +10173,15 @@ private theorem rule804 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.countableDenseHomogeneousSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.countableDenseHomogeneousSpace_iff h.some).2 s2
-private theorem clause804 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CountableDenseHomogeneousSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule804 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause805 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CountableDenseHomogeneousSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule805 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies804 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause804 X))
+theorem satisfies805 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause805 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule805 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule806 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CountableDimensionalSpace X := by
   have s1 : TopologyByExample.CountableDimensionalSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -10188,15 +10200,15 @@ private theorem rule805 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.countableDimensionalSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.countableDimensionalSpace_iff h.some).2 s2
-private theorem clause805 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CountableDimensionalSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule805 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause806 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CountableDimensionalSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule806 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies805 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause805 X))
+theorem satisfies806 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨34, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause806 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule806 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule807 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
   have s1 : ∀ s : Set Empty, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -10231,15 +10243,15 @@ private theorem rule806 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.countableExtent_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.countableExtent_iff h.some).2 s2
-private theorem clause806 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule806 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause807 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule807 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies806 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨35, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause806 X))
+theorem satisfies807 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨35, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause807 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule807 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule808 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CountableHomeomorphismGroup X := by
   have s1 : TopologyByExample.CountableHomeomorphismGroup Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -10258,15 +10270,15 @@ private theorem rule807 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.countableHomeomorphismGroup_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.countableHomeomorphismGroup_iff h.some).2 s2
-private theorem clause807 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CountableHomeomorphismGroup X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule807 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause808 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CountableHomeomorphismGroup X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule808 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies807 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause807 X))
+theorem satisfies808 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨36, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause808 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule808 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule809 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CountablyTightSpace X := by
   have s1 : TopologyByExample.CountablyTightSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -10301,15 +10313,15 @@ private theorem rule808 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.countablyTightSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.countablyTightSpace_iff h.some).2 s2
-private theorem clause808 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CountablyTightSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule808 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause809 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CountablyTightSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule809 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies808 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause808 X))
+theorem satisfies809 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨37, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause809 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule809 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule810 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     Countable X := by
   have s1 : Countable Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -10336,15 +10348,15 @@ private theorem rule809 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.countable_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.countable_iff h.some).2 s2
-private theorem clause809 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (Countable X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule809 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause810 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (Countable X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule810 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies809 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause809 X))
+theorem satisfies810 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨38, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause810 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule810 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule811 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     CountablyCompactSpace X := by
   have s1 : CountablyCompactSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -10376,15 +10388,15 @@ private theorem rule810 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.countablyCompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.countablyCompactSpace_iff h.some).2 s2
-private theorem clause810 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (CountablyCompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule810 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause811 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (CountablyCompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule811 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies810 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause810 X))
+theorem satisfies811 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨39, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause811 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule811 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule812 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CountablyMetacompactSpace X := by
   have s1 : TopologyByExample.CountablyMetacompactSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -10450,15 +10462,15 @@ private theorem rule811 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.countablyMetacompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.countablyMetacompactSpace_iff h.some).2 s2
-private theorem clause811 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CountablyMetacompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule811 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause812 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CountablyMetacompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule812 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies811 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause811 X))
+theorem satisfies812 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨40, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause812 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule812 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule813 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CountablyParacompactSpace X := by
   have s1 : TopologyByExample.CountablyParacompactSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -10499,15 +10511,15 @@ private theorem rule812 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.countablyParacompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.countablyParacompactSpace_iff h.some).2 s2
-private theorem clause812 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CountablyParacompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule812 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause813 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CountablyParacompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule813 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies812 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause812 X))
+theorem satisfies813 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨41, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause813 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule813 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule814 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CWComplexSpace X := by
   have s1 : TopologyByExample.CWComplexSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -10518,15 +10530,15 @@ private theorem rule813 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.cwComplexSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.cwComplexSpace_iff h.some).2 s2
-private theorem clause813 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CWComplexSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule813 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause814 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.CWComplexSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule814 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies813 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨42, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause813 X))
+theorem satisfies814 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨42, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause814 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule814 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule815 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.DSpace X := by
   have s1 : TopologyByExample.DSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -10561,15 +10573,15 @@ private theorem rule814 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.dSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.dSpace_iff h.some).2 s2
-private theorem clause814 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.DSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule814 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause815 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.DSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule815 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies814 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause814 X))
+theorem satisfies815 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨43, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause815 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule815 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule816 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.DimAtMostOneSpace X := by
   have s1 : TopologyByExample.DimAtMostOneSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -10588,15 +10600,15 @@ private theorem rule815 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff h.some).2 s2
-private theorem clause815 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.DimAtMostOneSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule815 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause816 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.DimAtMostOneSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule816 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies815 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause815 X))
+theorem satisfies816 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨44, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause816 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule816 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule817 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     DiscreteTopology X := by
   have s1 : DiscreteTopology Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -10615,15 +10627,15 @@ private theorem rule816 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.discreteTopology_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.discreteTopology_iff h.some).2 s2
-private theorem clause816 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (DiscreteTopology X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule816 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause817 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (DiscreteTopology X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule817 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies816 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause816 X))
+theorem satisfies817 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause817 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule817 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule818 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.DyadicSpace X := by
   have s1 : TopologyByExample.DyadicSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -10660,15 +10672,15 @@ private theorem rule817 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.dyadicSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.dyadicSpace_iff h.some).2 s2
-private theorem clause817 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.DyadicSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule817 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause818 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.DyadicSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule818 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies817 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨46, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause817 X))
+theorem satisfies818 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨46, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause818 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule818 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule819 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.EberleinCompactSpace X := by
   have s1 : TopologyByExample.EberleinCompactSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -10705,15 +10717,15 @@ private theorem rule818 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.eberleinCompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.eberleinCompactSpace_iff h.some).2 s2
-private theorem clause818 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.EberleinCompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule818 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause819 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.EberleinCompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule819 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies818 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause818 X))
+theorem satisfies819 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨47, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause819 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule819 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule820 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.EmbeddableInRealLine X := by
   have s1 : TopologyByExample.EmbeddableInRealLine Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -10724,15 +10736,15 @@ private theorem rule819 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.embeddableInRealLine_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.embeddableInRealLine_iff h.some).2 s2
-private theorem clause819 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.EmbeddableInRealLine X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule819 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause820 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.EmbeddableInRealLine X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule820 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies819 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause819 X))
+theorem satisfies820 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨48, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause820 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule820 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule821 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ExtremallyDisconnected X := by
   have s1 : ExtremallyDisconnected Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -10759,15 +10771,15 @@ private theorem rule820 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.extremallyDisconnected_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.extremallyDisconnected_iff h.some).2 s2
-private theorem clause820 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (ExtremallyDisconnected X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule820 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause821 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (ExtremallyDisconnected X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule821 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies820 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨50, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause820 X))
+theorem satisfies821 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨50, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause821 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule821 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule822 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.FSpace X := by
   have s1 : TopologyByExample.FSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -10794,15 +10806,15 @@ private theorem rule821 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.fSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.fSpace_iff h.some).2 s2
-private theorem clause821 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule821 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause822 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule822 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies821 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause821 X))
+theorem satisfies822 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨51, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause822 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule822 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule823 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.FiniteCantorBendixsonRankSpace X := by
   have s1 : TopologyByExample.FiniteCantorBendixsonRankSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -10829,15 +10841,15 @@ private theorem rule822 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.finiteCantorBendixsonRankSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.finiteCantorBendixsonRankSpace_iff h.some).2 s2
-private theorem clause822 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FiniteCantorBendixsonRankSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule822 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause823 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FiniteCantorBendixsonRankSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule823 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies822 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause822 X))
+theorem satisfies823 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨52, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause823 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule823 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule824 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.FiniteDimensionalSpace X := by
   have s1 : TopologyByExample.FiniteDimensionalSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -10864,15 +10876,15 @@ private theorem rule823 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.finiteDimensionalSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.finiteDimensionalSpace_iff h.some).2 s2
-private theorem clause823 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FiniteDimensionalSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule823 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause824 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FiniteDimensionalSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule824 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies823 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause823 X))
+theorem satisfies824 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨53, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause824 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule824 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule825 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.FiniteFundamentalGroupSpace X := by
   have s1 : TopologyByExample.FiniteFundamentalGroupSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -10891,15 +10903,15 @@ private theorem rule824 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff h.some).2 s2
-private theorem clause824 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FiniteFundamentalGroupSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule824 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause825 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FiniteFundamentalGroupSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule825 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies824 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause824 X))
+theorem satisfies825 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨54, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause825 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule825 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule826 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.FiniteHomeomorphismGroup X := by
   have s1 : TopologyByExample.FiniteHomeomorphismGroup Empty := by
     have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
@@ -10918,15 +10930,15 @@ private theorem rule825 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.finiteHomeomorphismGroup_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.finiteHomeomorphismGroup_iff h.some).2 s2
-private theorem clause825 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FiniteHomeomorphismGroup X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule825 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause826 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FiniteHomeomorphismGroup X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule826 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies825 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause825 X))
+theorem satisfies826 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨55, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause826 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule826 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule827 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     Finite X := by
   have s1 : Finite Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -10945,15 +10957,15 @@ private theorem rule826 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.finite_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.finite_iff h.some).2 s2
-private theorem clause826 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (Finite X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule826 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause827 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (Finite X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule827 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies826 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause826 X))
+theorem satisfies827 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨56, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause827 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule827 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule828 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X := by
   have s1 : TopologyByExample.FinitelyGeneratedFundamentalGroupSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -10980,15 +10992,15 @@ private theorem rule827 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.finitelyGeneratedFundamentalGroupSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.finitelyGeneratedFundamentalGroupSpace_iff h.some).2 s2
-private theorem clause827 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule827 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause828 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule828 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies827 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨57, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause827 X))
+theorem satisfies828 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨57, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause828 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule828 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule829 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.FinitelyGeneratedHomologySpace X := by
   have s1 : TopologyByExample.FinitelyGeneratedHomologySpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -11007,15 +11019,15 @@ private theorem rule828 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.finitelyGeneratedHomologySpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.finitelyGeneratedHomologySpace_iff h.some).2 s2
-private theorem clause828 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FinitelyGeneratedHomologySpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule828 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause829 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FinitelyGeneratedHomologySpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule829 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies828 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause828 X))
+theorem satisfies829 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨58, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause829 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule829 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule830 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.FinitelyManyOrbitsSpace X := by
   have s1 : TopologyByExample.FinitelyManyOrbitsSpace Empty := by
     have v_homogeneous : TopologyByExample.HomogeneousSpace Empty := TopologyByExample.PolishSpaces.homogeneous_of_isEmpty
@@ -11034,15 +11046,15 @@ private theorem rule829 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff h.some).2 s2
-private theorem clause829 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FinitelyManyOrbitsSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule829 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause830 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FinitelyManyOrbitsSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule830 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies829 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause829 X))
+theorem satisfies830 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨59, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause830 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule830 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule831 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     FirstCountableTopology X := by
   have s1 : FirstCountableTopology Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -11069,15 +11081,15 @@ private theorem rule830 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.firstCountableTopology_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.firstCountableTopology_iff h.some).2 s2
-private theorem clause830 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (FirstCountableTopology X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule830 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause831 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (FirstCountableTopology X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule831 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies830 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause830 X))
+theorem satisfies831 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨60, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause831 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule831 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule832 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     FrechetUrysohnSpace X := by
   have s1 : FrechetUrysohnSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -11112,15 +11124,15 @@ private theorem rule831 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.frechetUrysohnSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.frechetUrysohnSpace_iff h.some).2 s2
-private theorem clause831 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (FrechetUrysohnSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule831 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause832 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (FrechetUrysohnSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule832 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies831 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause831 X))
+theorem satisfies832 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨62, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause832 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule832 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule833 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.FullyT4Space X ∧ T1Space X := by
   have s1 : TopologyByExample.FullyT4Space Empty ∧ T1Space Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -11173,15 +11185,15 @@ private theorem rule832 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.fullyNormalSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.fullyNormalSpace_iff h.some).2 s2
-private theorem clause832 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FullyT4Space X ∧ T1Space X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule832 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause833 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FullyT4Space X ∧ T1Space X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule833 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies832 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨63, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause832 X))
+theorem satisfies833 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨63, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause833 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule833 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule834 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.FullyT4Space X := by
   have s1 : TopologyByExample.FullyT4Space Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -11208,15 +11220,15 @@ private theorem rule833 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.fullyT4Space_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.fullyT4Space_iff h.some).2 s2
-private theorem clause833 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FullyT4Space X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule833 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause834 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FullyT4Space X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule834 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies833 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause833 X))
+theorem satisfies834 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨64, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause834 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule834 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule835 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.FunctionallyHausdorffSpace X := by
   have s1 : TopologyByExample.FunctionallyHausdorffSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -11266,15 +11278,15 @@ private theorem rule834 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.functionallyHausdorffSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.functionallyHausdorffSpace_iff h.some).2 s2
-private theorem clause834 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FunctionallyHausdorffSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule834 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause835 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.FunctionallyHausdorffSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule835 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies834 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause834 X))
+theorem satisfies835 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨65, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause835 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule835 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule836 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.HasCountableDispersionSet X := by
   have s1 : TopologyByExample.HasCountableDispersionSet Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -11293,15 +11305,15 @@ private theorem rule835 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.hasCountableDispersionSet_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.hasCountableDispersionSet_iff h.some).2 s2
-private theorem clause835 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.HasCountableDispersionSet X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule835 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause836 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.HasCountableDispersionSet X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule836 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies835 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause835 X))
+theorem satisfies836 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨68, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause836 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule836 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule837 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ¬(TopologyByExample.HasNontrivialConvergentSequence X) := by
   have s1 : ¬(TopologyByExample.HasNontrivialConvergentSequence Empty) := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -11328,15 +11340,15 @@ private theorem rule836 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.hasNontrivialConvergentSequence_iff h.some).1 hx)
   · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.hasNontrivialConvergentSequence_iff h.some).1 hx)
-private theorem clause836 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.HasNontrivialConvergentSequence X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule836 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause837 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ ¬(TopologyByExample.HasNontrivialConvergentSequence X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule837 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies836 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) (clause836 X))
+theorem satisfies837 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨71, of_decide_eq_true rfl⟩, false)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_false (P := proposition X)) (clause837 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule837 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule838 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.HereditarilyConnectedSpace X := by
   have s1 : TopologyByExample.HereditarilyConnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -11398,15 +11410,15 @@ private theorem rule837 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.hereditarilyConnectedSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.hereditarilyConnectedSpace_iff h.some).2 s2
-private theorem clause837 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.HereditarilyConnectedSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule837 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause838 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.HereditarilyConnectedSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule838 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies837 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨72, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause837 X))
+theorem satisfies838 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨72, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause838 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule838 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule839 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     HereditarilyLindelofSpace X := by
   have s1 : HereditarilyLindelofSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -11433,15 +11445,15 @@ private theorem rule838 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.hereditarilyLindelofSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.hereditarilyLindelofSpace_iff h.some).2 s2
-private theorem clause838 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (HereditarilyLindelofSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule838 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause839 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (HereditarilyLindelofSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule839 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies838 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause838 X))
+theorem satisfies839 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨73, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause839 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule839 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule840 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.HereditarilyParacompactSpace X := by
   have s1 : TopologyByExample.HereditarilyParacompactSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -11468,15 +11480,15 @@ private theorem rule839 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.hereditarilyParacompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.hereditarilyParacompactSpace_iff h.some).2 s2
-private theorem clause839 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.HereditarilyParacompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule839 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause840 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.HereditarilyParacompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule840 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies839 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause839 X))
+theorem satisfies840 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨74, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause840 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule840 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule841 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.HereditarilySeparableSpace X := by
   have s1 : TopologyByExample.HereditarilySeparableSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -11503,15 +11515,15 @@ private theorem rule840 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.hereditarilySeparableSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.hereditarilySeparableSpace_iff h.some).2 s2
-private theorem clause840 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.HereditarilySeparableSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule840 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause841 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.HereditarilySeparableSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule841 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies840 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause840 X))
+theorem satisfies841 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨75, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause841 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule841 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule842 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.HomogeneousSpace X := by
   have s1 : TopologyByExample.HomogeneousSpace Empty := by
     have v_homogeneous : TopologyByExample.HomogeneousSpace Empty := TopologyByExample.PolishSpaces.homogeneous_of_isEmpty
@@ -11530,15 +11542,15 @@ private theorem rule841 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.homogeneousSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.homogeneousSpace_iff h.some).2 s2
-private theorem clause841 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.HomogeneousSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule841 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause842 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.HomogeneousSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule842 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies841 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause841 X))
+theorem satisfies842 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨77, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause842 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule842 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule843 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     PreirreducibleSpace X := by
   have s1 : PreirreducibleSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -11565,15 +11577,15 @@ private theorem rule842 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.preirreducibleSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.preirreducibleSpace_iff h.some).2 s2
-private theorem clause842 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (PreirreducibleSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule842 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause843 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (PreirreducibleSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule843 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies842 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause842 X))
+theorem satisfies843 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨78, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause843 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule843 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule844 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     IndiscreteTopology X := by
   have s1 : IndiscreteTopology Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -11592,15 +11604,15 @@ private theorem rule843 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.indiscreteTopology_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.indiscreteTopology_iff h.some).2 s2
-private theorem clause843 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (IndiscreteTopology X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule843 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause844 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (IndiscreteTopology X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule844 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies843 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause843 X))
+theorem satisfies844 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨79, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause844 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule844 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule845 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.KCSpace X := by
   have s1 : TopologyByExample.KCSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -11627,15 +11639,15 @@ private theorem rule844 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.kcSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.kcSpace_iff h.some).2 s2
-private theorem clause844 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.KCSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule844 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause845 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.KCSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule845 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies844 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause844 X))
+theorem satisfies845 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨80, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause845 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule845 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule846 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) := by
   have s1 : ∀ s : Set Empty, s.Infinite → ∃ x, AccPt x (𝓟 s) := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -11671,15 +11683,15 @@ private theorem rule845 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.limitPointCompact_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.limitPointCompact_iff h.some).2 s2
-private theorem clause845 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule845 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause846 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule846 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies845 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause845 X))
+theorem satisfies846 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨81, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause846 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule846 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule847 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     LindelofSpace X := by
   have s1 : LindelofSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -11706,15 +11718,15 @@ private theorem rule846 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.lindelofSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.lindelofSpace_iff h.some).2 s2
-private theorem clause846 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (LindelofSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule846 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause847 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (LindelofSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule847 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies846 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause846 X))
+theorem satisfies847 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨82, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause847 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule847 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule848 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder := by
   have s1 : ∃ o : LinearOrder Empty, @OrderTopology Empty _ o.toPreorder := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -11741,15 +11753,15 @@ private theorem rule847 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.linearlyOrderable_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.linearlyOrderable_iff h.some).2 s2
-private theorem clause847 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule847 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause848 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule848 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies847 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause847 X))
+theorem satisfies848 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause848 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule848 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule849 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.LocallyArcConnectedSpace X := by
   have s1 : TopologyByExample.LocallyArcConnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -11776,15 +11788,15 @@ private theorem rule848 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.locallyArcConnectedSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.locallyArcConnectedSpace_iff h.some).2 s2
-private theorem clause848 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.LocallyArcConnectedSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule848 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause849 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.LocallyArcConnectedSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule849 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies848 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause848 X))
+theorem satisfies849 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨84, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause849 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule849 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule850 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     LocallyCompactSpace X := by
   have s1 : LocallyCompactSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -11814,15 +11826,15 @@ private theorem rule849 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.locallyCompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.locallyCompactSpace_iff h.some).2 s2
-private theorem clause849 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (LocallyCompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule849 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause850 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (LocallyCompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule850 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies849 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause849 X))
+theorem satisfies850 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨85, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause850 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule850 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule851 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     LocallyConnectedSpace X := by
   have s1 : LocallyConnectedSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -11841,15 +11853,15 @@ private theorem rule850 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.locallyConnectedSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.locallyConnectedSpace_iff h.some).2 s2
-private theorem clause850 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (LocallyConnectedSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule850 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause851 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (LocallyConnectedSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule851 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies850 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause850 X))
+theorem satisfies851 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨86, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause851 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule851 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule852 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     LocallyPathConnectedSpace X := by
   have s1 : LocallyPathConnectedSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -11868,15 +11880,15 @@ private theorem rule851 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.locallyPathConnectedSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.locallyPathConnectedSpace_iff h.some).2 s2
-private theorem clause851 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (LocallyPathConnectedSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule851 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause852 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (LocallyPathConnectedSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule852 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies851 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause851 X))
+theorem satisfies852 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨87, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause852 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule852 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule853 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.LocallyRelativelyCompactSpace X := by
   have s1 : TopologyByExample.LocallyRelativelyCompactSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -11908,15 +11920,15 @@ private theorem rule852 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.locallyRelativelyCompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.locallyRelativelyCompactSpace_iff h.some).2 s2
-private theorem clause852 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.LocallyRelativelyCompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule852 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause853 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.LocallyRelativelyCompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule853 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies852 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause852 X))
+theorem satisfies853 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨88, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause853 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule853 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule854 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.MetacompactSpace X := by
   have s1 : TopologyByExample.MetacompactSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -11958,15 +11970,15 @@ private theorem rule853 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.metacompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.metacompactSpace_iff h.some).2 s2
-private theorem clause853 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.MetacompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule853 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause854 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.MetacompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule854 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies853 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause853 X))
+theorem satisfies854 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨89, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause854 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule854 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule855 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologicalSpace.MetrizableSpace X := by
   have s1 : TopologicalSpace.MetrizableSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -11993,15 +12005,15 @@ private theorem rule854 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.metrizableSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.metrizableSpace_iff h.some).2 s2
-private theorem clause854 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologicalSpace.MetrizableSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule854 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause855 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologicalSpace.MetrizableSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule855 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies854 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause854 X))
+theorem satisfies855 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨90, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause855 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule855 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule856 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologicalSpace.NoetherianSpace X := by
   have s1 : TopologicalSpace.NoetherianSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -12028,15 +12040,15 @@ private theorem rule855 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.noetherianSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.noetherianSpace_iff h.some).2 s2
-private theorem clause855 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologicalSpace.NoetherianSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule855 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause856 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologicalSpace.NoetherianSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule856 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies855 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause855 X))
+theorem satisfies856 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause856 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule856 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule857 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     NormalSpace X := by
   have s1 : NormalSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -12073,15 +12085,15 @@ private theorem rule856 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.normalSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.normalSpace_iff h.some).2 s2
-private theorem clause856 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (NormalSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule856 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause857 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (NormalSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule857 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies856 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause856 X))
+theorem satisfies857 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨92, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause857 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule857 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule858 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.OpenOrbitsSpace X := by
   have s1 : TopologyByExample.OpenOrbitsSpace Empty := by
     have v_homogeneous : TopologyByExample.HomogeneousSpace Empty := TopologyByExample.PolishSpaces.homogeneous_of_isEmpty
@@ -12100,15 +12112,15 @@ private theorem rule857 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.openOrbitsSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.openOrbitsSpace_iff h.some).2 s2
-private theorem clause857 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.OpenOrbitsSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule857 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause858 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.OpenOrbitsSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule858 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies857 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause857 X))
+theorem satisfies858 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨95, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause858 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule858 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule859 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.PSpace X := by
   have s1 : TopologyByExample.PSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -12135,15 +12147,15 @@ private theorem rule858 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.pSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.pSpace_iff h.some).2 s2
-private theorem clause858 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.PSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule858 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause859 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.PSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule859 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies858 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause858 X))
+theorem satisfies859 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨96, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause859 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule859 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule860 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ParacompactSpace X := by
   have s1 : ParacompactSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -12177,15 +12189,15 @@ private theorem rule859 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.paracompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.paracompactSpace_iff h.some).2 s2
-private theorem clause859 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (ParacompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule859 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause860 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (ParacompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule860 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies859 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨97, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause859 X))
+theorem satisfies860 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨97, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause860 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule860 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule861 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.PathPreconnectedSpace X := by
   have s1 : TopologyByExample.PathPreconnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -12208,15 +12220,15 @@ private theorem rule860 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.pathPreconnectedSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.pathPreconnectedSpace_iff h.some).2 s2
-private theorem clause860 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.PathPreconnectedSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule860 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause861 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.PathPreconnectedSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule861 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies860 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause860 X))
+theorem satisfies861 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨98, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause861 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule861 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule862 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     PerfectlyNormalSpace X := by
   have s1 : PerfectlyNormalSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -12249,15 +12261,15 @@ private theorem rule861 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.perfectlyNormalSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.perfectlyNormalSpace_iff h.some).2 s2
-private theorem clause861 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (PerfectlyNormalSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule861 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause862 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (PerfectlyNormalSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule862 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies861 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause861 X))
+theorem satisfies862 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨99, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause862 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule862 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule863 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.PseudocompactSpace X := by
   have s1 : TopologyByExample.PseudocompactSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -12298,15 +12310,15 @@ private theorem rule862 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.pseudocompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.pseudocompactSpace_iff h.some).2 s2
-private theorem clause862 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.PseudocompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule862 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause863 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.PseudocompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule863 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies862 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause862 X))
+theorem satisfies863 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨100, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause863 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule863 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule864 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.PunctiformSpace X := by
   have s1 : TopologyByExample.PunctiformSpace Empty := by
     have v_punctiform : TopologyByExample.PunctiformSpace Empty := TopologyByExample.PolishSpaces.punctiform_of_isEmpty
@@ -12322,15 +12334,15 @@ private theorem rule863 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.punctiformSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.punctiformSpace_iff h.some).2 s2
-private theorem clause863 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.PunctiformSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule863 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause864 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.PunctiformSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule864 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies863 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause863 X))
+theorem satisfies864 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨101, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause864 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule864 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule865 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     R0Space X := by
   have s1 : R0Space Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -12365,15 +12377,15 @@ private theorem rule864 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.r0Space_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.r0Space_iff h.some).2 s2
-private theorem clause864 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (R0Space X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule864 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause865 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (R0Space X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule865 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies864 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause864 X))
+theorem satisfies865 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨102, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause865 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule865 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule866 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.RadialSpace X := by
   have s1 : TopologyByExample.RadialSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -12408,15 +12420,15 @@ private theorem rule865 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.radialSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.radialSpace_iff h.some).2 s2
-private theorem clause865 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.RadialSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule865 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause866 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.RadialSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule866 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies865 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨103, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause865 X))
+theorem satisfies866 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨103, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause866 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule866 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule867 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.RealcompactSpace X := by
   have s1 : TopologyByExample.RealcompactSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -12458,15 +12470,15 @@ private theorem rule866 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.realcompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.realcompactSpace_iff h.some).2 s2
-private theorem clause866 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.RealcompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule866 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause867 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.RealcompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule867 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies866 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨105, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause866 X))
+theorem satisfies867 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨105, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause867 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule867 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule868 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     RegularSpace X := by
   have s1 : RegularSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -12502,15 +12514,15 @@ private theorem rule867 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.regularSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.regularSpace_iff h.some).2 s2
-private theorem clause867 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (RegularSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule867 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause868 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (RegularSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule868 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies867 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause867 X))
+theorem satisfies868 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause868 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule868 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule869 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.RigidSpace X := by
   have s1 : TopologyByExample.RigidSpace Empty := by
     have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
@@ -12521,15 +12533,15 @@ private theorem rule868 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.rigidSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.rigidSpace_iff h.some).2 s2
-private theorem clause868 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.RigidSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule868 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause869 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.RigidSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule869 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies868 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause868 X))
+theorem satisfies869 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨107, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause869 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule869 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule870 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.ScatteredSpace X := by
   have s1 : TopologyByExample.ScatteredSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -12556,15 +12568,15 @@ private theorem rule869 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.scatteredSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.scatteredSpace_iff h.some).2 s2
-private theorem clause869 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.ScatteredSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule869 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause870 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.ScatteredSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule870 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies869 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause869 X))
+theorem satisfies870 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨108, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause870 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule870 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule871 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.ScottTopologySpace X := by
   have s1 : TopologyByExample.ScottTopologySpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -12591,15 +12603,15 @@ private theorem rule870 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.scottTopologySpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.scottTopologySpace_iff h.some).2 s2
-private theorem clause870 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.ScottTopologySpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule870 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause871 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.ScottTopologySpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule871 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies870 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause870 X))
+theorem satisfies871 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨109, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause871 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule871 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule872 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     SecondCountableTopology X := by
   have s1 : SecondCountableTopology Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -12618,15 +12630,15 @@ private theorem rule871 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.secondCountableTopology_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.secondCountableTopology_iff h.some).2 s2
-private theorem clause871 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (SecondCountableTopology X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule871 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause872 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (SecondCountableTopology X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule872 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies871 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause871 X))
+theorem satisfies872 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨111, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause872 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule872 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule873 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.SemiregularSpace X := by
   have s1 : TopologyByExample.SemiregularSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -12670,15 +12682,15 @@ private theorem rule872 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.semiregularSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.semiregularSpace_iff h.some).2 s2
-private theorem clause872 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.SemiregularSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule872 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause873 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.SemiregularSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule873 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies872 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause872 X))
+theorem satisfies873 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨112, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause873 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule873 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule874 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologicalSpace.SeparableSpace X := by
   have s1 : TopologicalSpace.SeparableSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -12705,15 +12717,15 @@ private theorem rule873 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.separableSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.separableSpace_iff h.some).2 s2
-private theorem clause873 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologicalSpace.SeparableSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule873 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause874 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologicalSpace.SeparableSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule874 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies873 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause873 X))
+theorem satisfies874 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨113, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause874 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule874 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule875 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     SequentialSpace X := by
   have s1 : SequentialSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -12756,15 +12768,15 @@ private theorem rule874 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.sequentialSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.sequentialSpace_iff h.some).2 s2
-private theorem clause874 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (SequentialSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule874 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause875 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (SequentialSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule875 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies874 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause874 X))
+theorem satisfies875 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨114, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause875 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule875 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule876 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     SeqCompactSpace X := by
   have s1 : SeqCompactSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -12791,15 +12803,15 @@ private theorem rule875 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.seqCompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.seqCompactSpace_iff h.some).2 s2
-private theorem clause875 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (SeqCompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule875 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause876 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (SeqCompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule876 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies875 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause875 X))
+theorem satisfies876 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨115, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause876 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule876 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule877 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.SequentiallyDiscreteSpace X := by
   have s1 : TopologyByExample.SequentiallyDiscreteSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -12844,15 +12856,15 @@ private theorem rule876 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.sequentiallyDiscreteSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.sequentiallyDiscreteSpace_iff h.some).2 s2
-private theorem clause876 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.SequentiallyDiscreteSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule876 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause877 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.SequentiallyDiscreteSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule877 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies876 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause876 X))
+theorem satisfies877 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨116, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause877 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule877 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule878 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     SigmaCompactSpace X := by
   have s1 : SigmaCompactSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -12884,15 +12896,15 @@ private theorem rule877 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.sigmaCompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.sigmaCompactSpace_iff h.some).2 s2
-private theorem clause877 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (SigmaCompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule877 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause878 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (SigmaCompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule878 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies877 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause877 X))
+theorem satisfies878 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨117, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause878 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule878 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule879 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X := by
   have s1 : SigmaCompactSpace Empty ∧ WeaklyLocallyCompactSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -12944,15 +12956,15 @@ private theorem rule878 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.sigmaLocallyCompact_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.sigmaLocallyCompact_iff h.some).2 s2
-private theorem clause878 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule878 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause879 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule879 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies878 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause878 X))
+theorem satisfies879 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨118, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause879 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule879 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule880 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.SigmaLocallyFiniteBase X := by
   have s1 : TopologyByExample.SigmaLocallyFiniteBase Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -12979,15 +12991,15 @@ private theorem rule879 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.sigmaLocallyFiniteBase_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.sigmaLocallyFiniteBase_iff h.some).2 s2
-private theorem clause879 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.SigmaLocallyFiniteBase X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule879 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause880 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.SigmaLocallyFiniteBase X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule880 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies879 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨119, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause879 X))
+theorem satisfies880 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨119, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause880 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule880 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule881 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.SoberSpace X := by
   have s1 : TopologyByExample.SoberSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -13014,15 +13026,15 @@ private theorem rule880 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.soberSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.soberSpace_iff h.some).2 s2
-private theorem clause880 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.SoberSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule880 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause881 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.SoberSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule881 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies880 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause880 X))
+theorem satisfies881 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨121, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause881 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule881 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule882 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.StronglyTwoHomogeneousSpace X := by
   have s1 : TopologyByExample.StronglyTwoHomogeneousSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -13041,15 +13053,15 @@ private theorem rule881 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.stronglyTwoHomogeneousSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.stronglyTwoHomogeneousSpace_iff h.some).2 s2
-private theorem clause881 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.StronglyTwoHomogeneousSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule881 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause882 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.StronglyTwoHomogeneousSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule882 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies881 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause881 X))
+theorem satisfies882 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨122, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause882 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule882 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule883 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.StronglyConnectedSpace X := by
   have s1 : TopologyByExample.StronglyConnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -13086,15 +13098,15 @@ private theorem rule882 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.stronglyConnectedSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.stronglyConnectedSpace_iff h.some).2 s2
-private theorem clause882 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.StronglyConnectedSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule882 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause883 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.StronglyConnectedSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule883 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies882 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨123, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause882 X))
+theorem satisfies883 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨123, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause883 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule883 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule884 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.StronglyLocallyHomogeneousSpace X := by
   have s1 : TopologyByExample.StronglyLocallyHomogeneousSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -13113,15 +13125,15 @@ private theorem rule883 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.stronglyLocallyHomogeneousSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.stronglyLocallyHomogeneousSpace_iff h.some).2 s2
-private theorem clause883 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.StronglyLocallyHomogeneousSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule883 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause884 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.StronglyLocallyHomogeneousSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule884 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies883 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause883 X))
+theorem satisfies884 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨124, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause884 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule884 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule885 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.SubmetrizableSpace X := by
   have s1 : TopologyByExample.SubmetrizableSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -13156,15 +13168,15 @@ private theorem rule884 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.submetrizableSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.submetrizableSpace_iff h.some).2 s2
-private theorem clause884 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.SubmetrizableSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule884 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause885 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.SubmetrizableSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule885 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies884 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨125, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause884 X))
+theorem satisfies885 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨125, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause885 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule885 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule886 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.TDSpace X := by
   have s1 : TopologyByExample.TDSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -13199,15 +13211,15 @@ private theorem rule885 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.tdSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.tdSpace_iff h.some).2 s2
-private theorem clause885 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TDSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule885 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause886 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TDSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule886 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies885 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause885 X))
+theorem satisfies886 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨127, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause886 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule886 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule887 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     T0Space X := by
   have s1 : T0Space Empty := by
     have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
@@ -13226,15 +13238,15 @@ private theorem rule886 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.t0Space_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.t0Space_iff h.some).2 s2
-private theorem clause886 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (T0Space X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule886 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause887 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (T0Space X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule887 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies886 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause886 X))
+theorem satisfies887 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨128, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause887 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule887 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule888 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     T1Space X := by
   have s1 : T1Space Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -13261,15 +13273,15 @@ private theorem rule887 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.t1Space_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.t1Space_iff h.some).2 s2
-private theorem clause887 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (T1Space X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule887 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause888 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (T1Space X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule888 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies887 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause887 X))
+theorem satisfies888 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨129, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause888 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule888 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule889 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     T2Space X := by
   have s1 : T2Space Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -13288,15 +13300,15 @@ private theorem rule888 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.t2Space_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.t2Space_iff h.some).2 s2
-private theorem clause888 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (T2Space X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule888 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause889 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (T2Space X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule889 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies888 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause888 X))
+theorem satisfies889 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨130, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause889 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule889 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule890 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.TorsionFreeFundamentalGroupSpace X := by
   have s1 : TopologyByExample.TorsionFreeFundamentalGroupSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -13315,15 +13327,15 @@ private theorem rule889 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff h.some).2 s2
-private theorem clause889 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TorsionFreeFundamentalGroupSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule889 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause890 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TorsionFreeFundamentalGroupSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule890 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies889 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause889 X))
+theorem satisfies890 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨131, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause890 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule890 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule891 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.TorsionFreeHomologySpace X := by
   have s1 : TopologyByExample.TorsionFreeHomologySpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -13342,15 +13354,15 @@ private theorem rule890 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff h.some).2 s2
-private theorem clause890 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TorsionFreeHomologySpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule890 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause891 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TorsionFreeHomologySpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule891 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies890 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause890 X))
+theorem satisfies891 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨132, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause891 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule891 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule892 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.TorsionHomeomorphismGroup X := by
   have s1 : TopologyByExample.TorsionHomeomorphismGroup Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -13369,15 +13381,15 @@ private theorem rule891 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.torsionHomeomorphismGroup_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.torsionHomeomorphismGroup_iff h.some).2 s2
-private theorem clause891 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TorsionHomeomorphismGroup X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule891 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause892 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TorsionHomeomorphismGroup X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule892 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies891 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause891 X))
+theorem satisfies892 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨133, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause892 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule892 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule893 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TotallyDisconnectedSpace X := by
   have s1 : TotallyDisconnectedSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -13408,15 +13420,15 @@ private theorem rule892 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.totallyDisconnectedSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.totallyDisconnectedSpace_iff h.some).2 s2
-private theorem clause892 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TotallyDisconnectedSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule892 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause893 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TotallyDisconnectedSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule893 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies892 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause892 X))
+theorem satisfies893 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨134, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause893 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule893 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule894 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.TotallyPathDisconnectedSpace X := by
   have s1 : TopologyByExample.TotallyPathDisconnectedSpace Empty := by
     have v_punctiform : TopologyByExample.PunctiformSpace Empty := TopologyByExample.PolishSpaces.punctiform_of_isEmpty
@@ -13444,15 +13456,15 @@ private theorem rule893 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.totallyPathDisconnectedSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.totallyPathDisconnectedSpace_iff h.some).2 s2
-private theorem clause893 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TotallyPathDisconnectedSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule893 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause894 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TotallyPathDisconnectedSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule894 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies893 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause893 X))
+theorem satisfies894 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨135, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause894 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule894 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule895 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TotallySeparatedSpace X := by
   have s1 : TotallySeparatedSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -13494,15 +13506,15 @@ private theorem rule894 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.totallySeparatedSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.totallySeparatedSpace_iff h.some).2 s2
-private theorem clause894 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TotallySeparatedSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule894 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause895 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TotallySeparatedSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule895 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies894 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause894 X))
+theorem satisfies895 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨136, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause895 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule895 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule896 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.TrivialFirstHomologySpace X := by
   have s1 : TopologyByExample.TrivialFirstHomologySpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -13521,15 +13533,15 @@ private theorem rule895 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff h.some).2 s2
-private theorem clause895 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TrivialFirstHomologySpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule895 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause896 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.TrivialFirstHomologySpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule896 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies895 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨137, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause895 X))
+theorem satisfies896 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨137, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause896 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule896 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule897 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.UltraconnectedSpace X := by
   have s1 : TopologyByExample.UltraconnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -13556,15 +13568,15 @@ private theorem rule896 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.ultraconnectedSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.ultraconnectedSpace_iff h.some).2 s2
-private theorem clause896 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.UltraconnectedSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule896 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause897 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.UltraconnectedSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule897 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies896 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨138, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause896 X))
+theorem satisfies897 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨138, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause897 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule897 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule898 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.UniqueSequentialLimitsSpace X := by
   have s1 : TopologyByExample.UniqueSequentialLimitsSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -13599,15 +13611,15 @@ private theorem rule897 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.uniqueSequentialLimitsSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.uniqueSequentialLimitsSpace_iff h.some).2 s2
-private theorem clause897 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.UniqueSequentialLimitsSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule897 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause898 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.UniqueSequentialLimitsSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule898 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies897 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨139, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause897 X))
+theorem satisfies898 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨139, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause898 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule898 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule899 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.UniquelyHomogeneousSpace X := by
   have s1 : TopologyByExample.UniquelyHomogeneousSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -13626,15 +13638,15 @@ private theorem rule898 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.uniquelyHomogeneousSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.uniquelyHomogeneousSpace_iff h.some).2 s2
-private theorem clause898 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.UniquelyHomogeneousSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule898 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause899 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.UniquelyHomogeneousSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule899 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies898 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause898 X))
+theorem satisfies899 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨140, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause899 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule899 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule900 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     T25Space X := by
   have s1 : T25Space Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -13684,15 +13696,15 @@ private theorem rule899 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.t25Space_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.t25Space_iff h.some).2 s2
-private theorem clause899 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (T25Space X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule899 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause900 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (T25Space X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule900 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies899 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause899 X))
+theorem satisfies900 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨141, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause900 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule900 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule901 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.WeaklyInfiniteDimensionalSpace X := by
   have s1 : TopologyByExample.WeaklyInfiniteDimensionalSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -13758,15 +13770,15 @@ private theorem rule900 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.weaklyInfiniteDimensionalSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.weaklyInfiniteDimensionalSpace_iff h.some).2 s2
-private theorem clause900 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.WeaklyInfiniteDimensionalSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule900 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause901 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.WeaklyInfiniteDimensionalSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule901 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies900 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨142, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause900 X))
+theorem satisfies901 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨142, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause901 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule901 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule902 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     WeaklyLocallyCompactSpace X := by
   have s1 : WeaklyLocallyCompactSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
@@ -13794,15 +13806,15 @@ private theorem rule901 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.weaklyLocallyCompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.weaklyLocallyCompactSpace_iff h.some).2 s2
-private theorem clause901 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (WeaklyLocallyCompactSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule901 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause902 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (WeaklyLocallyCompactSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule902 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies901 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause901 X))
+theorem satisfies902 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨143, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause902 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule902 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule903 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.WeightAtMostContinuum X := by
   have s1 : TopologyByExample.WeightAtMostContinuum Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -13829,15 +13841,15 @@ private theorem rule902 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.weightAtMostContinuum_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.weightAtMostContinuum_iff h.some).2 s2
-private theorem clause902 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.WeightAtMostContinuum X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule902 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause903 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.WeightAtMostContinuum X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule903 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies902 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause902 X))
+theorem satisfies903 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨144, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause903 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule903 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule904 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.WellFilteredSpace X := by
   have s1 : TopologyByExample.WellFilteredSpace Empty := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
@@ -13872,15 +13884,15 @@ private theorem rule903 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.wellFilteredSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.wellFilteredSpace_iff h.some).2 s2
-private theorem clause903 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.WellFilteredSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule903 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause904 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.WellFilteredSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule904 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies903 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause903 X))
+theorem satisfies904 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨145, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause904 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule904 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule905 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ZeroDimensionalSpace X := by
   have s1 : ZeroDimensionalSpace Empty := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
@@ -13904,960 +13916,960 @@ private theorem rule904 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.zeroDimensionalSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.zeroDimensionalSpace_iff h.some).2 s2
-private theorem clause904 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (ZeroDimensionalSpace X) :=
-  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule904 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause905 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (ZeroDimensionalSpace X) :=
+  (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule905 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies904 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause904 X))
+theorem satisfies905 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨126, of_decide_eq_true rfl⟩, false), (⟨146, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause905 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule905 (X : Type u) [TopologicalSpace X] : (¬(FirstCountableTopology X)) → (Nonempty X) :=
+private theorem rule906 (X : Type u) [TopologicalSpace X] : (¬(FirstCountableTopology X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause905 (X : Type u) [TopologicalSpace X] : (FirstCountableTopology X) ∨ (Nonempty X) :=
-  (Classical.em (FirstCountableTopology X)).elim Or.inl (fun h0 ↦ Or.inr (@rule905 X ‹TopologicalSpace X› h0))
+private theorem clause906 (X : Type u) [TopologicalSpace X] : (FirstCountableTopology X) ∨ (Nonempty X) :=
+  (Classical.em (FirstCountableTopology X)).elim Or.inl (fun h0 ↦ Or.inr (@rule906 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies905 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨60, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause905 X))
--- Retain the uniform rule signature, including topology instances for cardinality rules.
-@[nolint unusedArguments]
-private theorem rule906 (X : Type u) [TopologicalSpace X] : (¬(SecondCountableTopology X)) → (Nonempty X) :=
-  fun h ↦ by nonempty_of_literal h
-private theorem clause906 (X : Type u) [TopologicalSpace X] : (SecondCountableTopology X) ∨ (Nonempty X) :=
-  (Classical.em (SecondCountableTopology X)).elim Or.inl (fun h0 ↦ Or.inr (@rule906 X ‹TopologicalSpace X› h0))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies906 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies906 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨60, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause906 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule907 (X : Type u) [TopologicalSpace X] : (¬(TopologicalSpace.SeparableSpace X)) → (Nonempty X) :=
+private theorem rule907 (X : Type u) [TopologicalSpace X] : (¬(SecondCountableTopology X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause907 (X : Type u) [TopologicalSpace X] : (TopologicalSpace.SeparableSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TopologicalSpace.SeparableSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule907 X ‹TopologicalSpace X› h0))
+private theorem clause907 (X : Type u) [TopologicalSpace X] : (SecondCountableTopology X) ∨ (Nonempty X) :=
+  (Classical.em (SecondCountableTopology X)).elim Or.inl (fun h0 ↦ Or.inr (@rule907 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies907 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies907 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause907 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule908 (X : Type u) [TopologicalSpace X] : (¬(LindelofSpace X)) → (Nonempty X) :=
+private theorem rule908 (X : Type u) [TopologicalSpace X] : (¬(TopologicalSpace.SeparableSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause908 (X : Type u) [TopologicalSpace X] : (LindelofSpace X) ∨ (Nonempty X) :=
-  (Classical.em (LindelofSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule908 X ‹TopologicalSpace X› h0))
+private theorem clause908 (X : Type u) [TopologicalSpace X] : (TopologicalSpace.SeparableSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TopologicalSpace.SeparableSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule908 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies908 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨82, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies908 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause908 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule909 (X : Type u) [TopologicalSpace X] : (¬(TopologicalSpace.MetrizableSpace X)) → (Nonempty X) :=
+private theorem rule909 (X : Type u) [TopologicalSpace X] : (¬(LindelofSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause909 (X : Type u) [TopologicalSpace X] : (TopologicalSpace.MetrizableSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TopologicalSpace.MetrizableSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule909 X ‹TopologicalSpace X› h0))
+private theorem clause909 (X : Type u) [TopologicalSpace X] : (LindelofSpace X) ∨ (Nonempty X) :=
+  (Classical.em (LindelofSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule909 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies909 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨90, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies909 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨82, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause909 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule910 (X : Type u) [TopologicalSpace X] : (¬(T2Space X)) → (Nonempty X) :=
+private theorem rule910 (X : Type u) [TopologicalSpace X] : (¬(TopologicalSpace.MetrizableSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause910 (X : Type u) [TopologicalSpace X] : (T2Space X) ∨ (Nonempty X) :=
-  (Classical.em (T2Space X)).elim Or.inl (fun h0 ↦ Or.inr (@rule910 X ‹TopologicalSpace X› h0))
+private theorem clause910 (X : Type u) [TopologicalSpace X] : (TopologicalSpace.MetrizableSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TopologicalSpace.MetrizableSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule910 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies910 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies910 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨90, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause910 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule911 (X : Type u) [TopologicalSpace X] : (¬(CompactSpace X)) → (Nonempty X) :=
+private theorem rule911 (X : Type u) [TopologicalSpace X] : (¬(T2Space X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause911 (X : Type u) [TopologicalSpace X] : (CompactSpace X) ∨ (Nonempty X) :=
-  (Classical.em (CompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule911 X ‹TopologicalSpace X› h0))
+private theorem clause911 (X : Type u) [TopologicalSpace X] : (T2Space X) ∨ (Nonempty X) :=
+  (Classical.em (T2Space X)).elim Or.inl (fun h0 ↦ Or.inr (@rule911 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies911 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨22, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies911 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause911 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule912 (X : Type u) [TopologicalSpace X] : (¬(SigmaCompactSpace X)) → (Nonempty X) :=
+private theorem rule912 (X : Type u) [TopologicalSpace X] : (¬(CompactSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause912 (X : Type u) [TopologicalSpace X] : (SigmaCompactSpace X) ∨ (Nonempty X) :=
-  (Classical.em (SigmaCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule912 X ‹TopologicalSpace X› h0))
+private theorem clause912 (X : Type u) [TopologicalSpace X] : (CompactSpace X) ∨ (Nonempty X) :=
+  (Classical.em (CompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule912 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies912 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies912 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨22, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause912 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule913 (X : Type u) [TopologicalSpace X] : (¬(CountablyCompactSpace X)) → (Nonempty X) :=
+private theorem rule913 (X : Type u) [TopologicalSpace X] : (¬(SigmaCompactSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause913 (X : Type u) [TopologicalSpace X] : (CountablyCompactSpace X) ∨ (Nonempty X) :=
-  (Classical.em (CountablyCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule913 X ‹TopologicalSpace X› h0))
+private theorem clause913 (X : Type u) [TopologicalSpace X] : (SigmaCompactSpace X) ∨ (Nonempty X) :=
+  (Classical.em (SigmaCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule913 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies913 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨39, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies913 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause913 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule914 (X : Type u) [TopologicalSpace X] : (¬(SeqCompactSpace X)) → (Nonempty X) :=
+private theorem rule914 (X : Type u) [TopologicalSpace X] : (¬(CountablyCompactSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause914 (X : Type u) [TopologicalSpace X] : (SeqCompactSpace X) ∨ (Nonempty X) :=
-  (Classical.em (SeqCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule914 X ‹TopologicalSpace X› h0))
+private theorem clause914 (X : Type u) [TopologicalSpace X] : (CountablyCompactSpace X) ∨ (Nonempty X) :=
+  (Classical.em (CountablyCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule914 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies914 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨115, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies914 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨39, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause914 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule915 (X : Type u) [TopologicalSpace X] : (¬(WeaklyLocallyCompactSpace X)) → (Nonempty X) :=
+private theorem rule915 (X : Type u) [TopologicalSpace X] : (¬(SeqCompactSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause915 (X : Type u) [TopologicalSpace X] : (WeaklyLocallyCompactSpace X) ∨ (Nonempty X) :=
-  (Classical.em (WeaklyLocallyCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule915 X ‹TopologicalSpace X› h0))
+private theorem clause915 (X : Type u) [TopologicalSpace X] : (SeqCompactSpace X) ∨ (Nonempty X) :=
+  (Classical.em (SeqCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule915 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies915 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨143, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies915 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨115, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause915 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule916 (X : Type u) [TopologicalSpace X] : (¬(T0Space X)) → (Nonempty X) :=
+private theorem rule916 (X : Type u) [TopologicalSpace X] : (¬(WeaklyLocallyCompactSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause916 (X : Type u) [TopologicalSpace X] : (T0Space X) ∨ (Nonempty X) :=
-  (Classical.em (T0Space X)).elim Or.inl (fun h0 ↦ Or.inr (@rule916 X ‹TopologicalSpace X› h0))
+private theorem clause916 (X : Type u) [TopologicalSpace X] : (WeaklyLocallyCompactSpace X) ∨ (Nonempty X) :=
+  (Classical.em (WeaklyLocallyCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule916 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies916 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies916 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨143, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause916 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule917 (X : Type u) [TopologicalSpace X] : (¬(T1Space X)) → (Nonempty X) :=
+private theorem rule917 (X : Type u) [TopologicalSpace X] : (¬(T0Space X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause917 (X : Type u) [TopologicalSpace X] : (T1Space X) ∨ (Nonempty X) :=
-  (Classical.em (T1Space X)).elim Or.inl (fun h0 ↦ Or.inr (@rule917 X ‹TopologicalSpace X› h0))
+private theorem clause917 (X : Type u) [TopologicalSpace X] : (T0Space X) ∨ (Nonempty X) :=
+  (Classical.em (T0Space X)).elim Or.inl (fun h0 ↦ Or.inr (@rule917 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies917 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies917 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause917 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule918 (X : Type u) [TopologicalSpace X] : (¬(T25Space X)) → (Nonempty X) :=
+private theorem rule918 (X : Type u) [TopologicalSpace X] : (¬(T1Space X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause918 (X : Type u) [TopologicalSpace X] : (T25Space X) ∨ (Nonempty X) :=
-  (Classical.em (T25Space X)).elim Or.inl (fun h0 ↦ Or.inr (@rule918 X ‹TopologicalSpace X› h0))
+private theorem clause918 (X : Type u) [TopologicalSpace X] : (T1Space X) ∨ (Nonempty X) :=
+  (Classical.em (T1Space X)).elim Or.inl (fun h0 ↦ Or.inr (@rule918 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies918 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨141, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies918 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause918 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule919 (X : Type u) [TopologicalSpace X] : (¬(RegularSpace X)) → (Nonempty X) :=
+private theorem rule919 (X : Type u) [TopologicalSpace X] : (¬(T25Space X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause919 (X : Type u) [TopologicalSpace X] : (RegularSpace X) ∨ (Nonempty X) :=
-  (Classical.em (RegularSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule919 X ‹TopologicalSpace X› h0))
+private theorem clause919 (X : Type u) [TopologicalSpace X] : (T25Space X) ∨ (Nonempty X) :=
+  (Classical.em (T25Space X)).elim Or.inl (fun h0 ↦ Or.inr (@rule919 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies919 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies919 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨141, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause919 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule920 (X : Type u) [TopologicalSpace X] : (¬(CompletelyRegularSpace X)) → (Nonempty X) :=
+private theorem rule920 (X : Type u) [TopologicalSpace X] : (¬(RegularSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause920 (X : Type u) [TopologicalSpace X] : (CompletelyRegularSpace X) ∨ (Nonempty X) :=
-  (Classical.em (CompletelyRegularSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule920 X ‹TopologicalSpace X› h0))
+private theorem clause920 (X : Type u) [TopologicalSpace X] : (RegularSpace X) ∨ (Nonempty X) :=
+  (Classical.em (RegularSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule920 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies920 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨26, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies920 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause920 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule921 (X : Type u) [TopologicalSpace X] : (¬(NormalSpace X)) → (Nonempty X) :=
+private theorem rule921 (X : Type u) [TopologicalSpace X] : (¬(CompletelyRegularSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause921 (X : Type u) [TopologicalSpace X] : (NormalSpace X) ∨ (Nonempty X) :=
-  (Classical.em (NormalSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule921 X ‹TopologicalSpace X› h0))
+private theorem clause921 (X : Type u) [TopologicalSpace X] : (CompletelyRegularSpace X) ∨ (Nonempty X) :=
+  (Classical.em (CompletelyRegularSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule921 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies921 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨92, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies921 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨26, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause921 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule922 (X : Type u) [TopologicalSpace X] : (¬(CompletelyNormalSpace X)) → (Nonempty X) :=
+private theorem rule922 (X : Type u) [TopologicalSpace X] : (¬(NormalSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause922 (X : Type u) [TopologicalSpace X] : (CompletelyNormalSpace X) ∨ (Nonempty X) :=
-  (Classical.em (CompletelyNormalSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule922 X ‹TopologicalSpace X› h0))
+private theorem clause922 (X : Type u) [TopologicalSpace X] : (NormalSpace X) ∨ (Nonempty X) :=
+  (Classical.em (NormalSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule922 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies922 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨25, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies922 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨92, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause922 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule923 (X : Type u) [TopologicalSpace X] : (¬(PerfectlyNormalSpace X)) → (Nonempty X) :=
+private theorem rule923 (X : Type u) [TopologicalSpace X] : (¬(CompletelyNormalSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause923 (X : Type u) [TopologicalSpace X] : (PerfectlyNormalSpace X) ∨ (Nonempty X) :=
-  (Classical.em (PerfectlyNormalSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule923 X ‹TopologicalSpace X› h0))
+private theorem clause923 (X : Type u) [TopologicalSpace X] : (CompletelyNormalSpace X) ∨ (Nonempty X) :=
+  (Classical.em (CompletelyNormalSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule923 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies923 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨99, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies923 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨25, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause923 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule924 (X : Type u) [TopologicalSpace X] : (¬(PreconnectedSpace X)) → (Nonempty X) :=
+private theorem rule924 (X : Type u) [TopologicalSpace X] : (¬(PerfectlyNormalSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause924 (X : Type u) [TopologicalSpace X] : (PreconnectedSpace X) ∨ (Nonempty X) :=
-  (Classical.em (PreconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule924 X ‹TopologicalSpace X› h0))
+private theorem clause924 (X : Type u) [TopologicalSpace X] : (PerfectlyNormalSpace X) ∨ (Nonempty X) :=
+  (Classical.em (PerfectlyNormalSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule924 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies924 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨27, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies924 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨99, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause924 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule925 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.PathPreconnectedSpace X)) → (Nonempty X) :=
+private theorem rule925 (X : Type u) [TopologicalSpace X] : (¬(PreconnectedSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause925 (X : Type u) [TopologicalSpace X] : (TopologyByExample.PathPreconnectedSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TopologyByExample.PathPreconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule925 X ‹TopologicalSpace X› h0))
+private theorem clause925 (X : Type u) [TopologicalSpace X] : (PreconnectedSpace X) ∨ (Nonempty X) :=
+  (Classical.em (PreconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule925 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies925 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨98, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies925 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨27, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause925 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule926 (X : Type u) [TopologicalSpace X] : (¬(LocallyConnectedSpace X)) → (Nonempty X) :=
+private theorem rule926 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.PathPreconnectedSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause926 (X : Type u) [TopologicalSpace X] : (LocallyConnectedSpace X) ∨ (Nonempty X) :=
-  (Classical.em (LocallyConnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule926 X ‹TopologicalSpace X› h0))
+private theorem clause926 (X : Type u) [TopologicalSpace X] : (TopologyByExample.PathPreconnectedSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TopologyByExample.PathPreconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule926 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies926 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨86, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies926 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨98, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause926 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule927 (X : Type u) [TopologicalSpace X] : (¬(LocallyPathConnectedSpace X)) → (Nonempty X) :=
+private theorem rule927 (X : Type u) [TopologicalSpace X] : (¬(LocallyConnectedSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause927 (X : Type u) [TopologicalSpace X] : (LocallyPathConnectedSpace X) ∨ (Nonempty X) :=
-  (Classical.em (LocallyPathConnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule927 X ‹TopologicalSpace X› h0))
+private theorem clause927 (X : Type u) [TopologicalSpace X] : (LocallyConnectedSpace X) ∨ (Nonempty X) :=
+  (Classical.em (LocallyConnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule927 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies927 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨87, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies927 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨86, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause927 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule928 (X : Type u) [TopologicalSpace X] : (¬(TotallyDisconnectedSpace X)) → (Nonempty X) :=
+private theorem rule928 (X : Type u) [TopologicalSpace X] : (¬(LocallyPathConnectedSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause928 (X : Type u) [TopologicalSpace X] : (TotallyDisconnectedSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TotallyDisconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule928 X ‹TopologicalSpace X› h0))
+private theorem clause928 (X : Type u) [TopologicalSpace X] : (LocallyPathConnectedSpace X) ∨ (Nonempty X) :=
+  (Classical.em (LocallyPathConnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule928 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies928 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨134, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies928 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨87, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause928 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule929 (X : Type u) [TopologicalSpace X] : (¬(TotallySeparatedSpace X)) → (Nonempty X) :=
+private theorem rule929 (X : Type u) [TopologicalSpace X] : (¬(TotallyDisconnectedSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause929 (X : Type u) [TopologicalSpace X] : (TotallySeparatedSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TotallySeparatedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule929 X ‹TopologicalSpace X› h0))
+private theorem clause929 (X : Type u) [TopologicalSpace X] : (TotallyDisconnectedSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TotallyDisconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule929 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies929 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨136, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies929 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨134, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause929 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule930 (X : Type u) [TopologicalSpace X] : (¬(ZeroDimensionalSpace X)) → (Nonempty X) :=
+private theorem rule930 (X : Type u) [TopologicalSpace X] : (¬(TotallySeparatedSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause930 (X : Type u) [TopologicalSpace X] : (ZeroDimensionalSpace X) ∨ (Nonempty X) :=
-  (Classical.em (ZeroDimensionalSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule930 X ‹TopologicalSpace X› h0))
+private theorem clause930 (X : Type u) [TopologicalSpace X] : (TotallySeparatedSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TotallySeparatedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule930 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies930 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies930 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨136, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause930 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule931 (X : Type u) [TopologicalSpace X] : (¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))) → (Nonempty X) :=
+private theorem rule931 (X : Type u) [TopologicalSpace X] : (¬(ZeroDimensionalSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause931 (X : Type u) [TopologicalSpace X] : (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) ∨ (Nonempty X) :=
-  (Classical.em (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))).elim Or.inl (fun h0 ↦ Or.inr (@rule931 X ‹TopologicalSpace X› h0))
+private theorem clause931 (X : Type u) [TopologicalSpace X] : (ZeroDimensionalSpace X) ∨ (Nonempty X) :=
+  (Classical.em (ZeroDimensionalSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule931 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies931 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨81, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies931 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause931 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule932 (X : Type u) [TopologicalSpace X] : (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) → (Nonempty X) :=
+private theorem rule932 (X : Type u) [TopologicalSpace X] : (¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause932 (X : Type u) [TopologicalSpace X] : (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∨ (Nonempty X) :=
-  (Classical.em (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)).elim Or.inl (fun h0 ↦ Or.inr (@rule932 X ‹TopologicalSpace X› h0))
+private theorem clause932 (X : Type u) [TopologicalSpace X] : (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) ∨ (Nonempty X) :=
+  (Classical.em (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))).elim Or.inl (fun h0 ↦ Or.inr (@rule932 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies932 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨32, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies932 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨81, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause932 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule933 (X : Type u) [TopologicalSpace X] : (¬(DiscreteTopology X)) → (Nonempty X) :=
+private theorem rule933 (X : Type u) [TopologicalSpace X] : (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause933 (X : Type u) [TopologicalSpace X] : (DiscreteTopology X) ∨ (Nonempty X) :=
-  (Classical.em (DiscreteTopology X)).elim Or.inl (fun h0 ↦ Or.inr (@rule933 X ‹TopologicalSpace X› h0))
+private theorem clause933 (X : Type u) [TopologicalSpace X] : (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∨ (Nonempty X) :=
+  (Classical.em (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)).elim Or.inl (fun h0 ↦ Or.inr (@rule933 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies933 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨45, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies933 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨32, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause933 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule934 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.FunctionallyHausdorffSpace X)) → (Nonempty X) :=
+private theorem rule934 (X : Type u) [TopologicalSpace X] : (¬(DiscreteTopology X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause934 (X : Type u) [TopologicalSpace X] : (TopologyByExample.FunctionallyHausdorffSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TopologyByExample.FunctionallyHausdorffSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule934 X ‹TopologicalSpace X› h0))
+private theorem clause934 (X : Type u) [TopologicalSpace X] : (DiscreteTopology X) ∨ (Nonempty X) :=
+  (Classical.em (DiscreteTopology X)).elim Or.inl (fun h0 ↦ Or.inr (@rule934 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies934 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨65, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies934 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨45, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause934 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule935 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.SemiregularSpace X)) → (Nonempty X) :=
+private theorem rule935 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.FunctionallyHausdorffSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause935 (X : Type u) [TopologicalSpace X] : (TopologyByExample.SemiregularSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TopologyByExample.SemiregularSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule935 X ‹TopologicalSpace X› h0))
+private theorem clause935 (X : Type u) [TopologicalSpace X] : (TopologyByExample.FunctionallyHausdorffSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TopologyByExample.FunctionallyHausdorffSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule935 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies935 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨112, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies935 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨65, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause935 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule936 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.PseudocompactSpace X)) → (Nonempty X) :=
+private theorem rule936 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.SemiregularSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause936 (X : Type u) [TopologicalSpace X] : (TopologyByExample.PseudocompactSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TopologyByExample.PseudocompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule936 X ‹TopologicalSpace X› h0))
+private theorem clause936 (X : Type u) [TopologicalSpace X] : (TopologyByExample.SemiregularSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TopologyByExample.SemiregularSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule936 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies936 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨100, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies936 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨112, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause936 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule937 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.LocallyRelativelyCompactSpace X)) → (Nonempty X) :=
+private theorem rule937 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.PseudocompactSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause937 (X : Type u) [TopologicalSpace X] : (TopologyByExample.LocallyRelativelyCompactSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TopologyByExample.LocallyRelativelyCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule937 X ‹TopologicalSpace X› h0))
+private theorem clause937 (X : Type u) [TopologicalSpace X] : (TopologyByExample.PseudocompactSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TopologyByExample.PseudocompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule937 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies937 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨88, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies937 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨100, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause937 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule938 (X : Type u) [TopologicalSpace X] : (¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)) → (Nonempty X) :=
+private theorem rule938 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.LocallyRelativelyCompactSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause938 (X : Type u) [TopologicalSpace X] : (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) ∨ (Nonempty X) :=
-  (Classical.em (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule938 X ‹TopologicalSpace X› h0))
+private theorem clause938 (X : Type u) [TopologicalSpace X] : (TopologyByExample.LocallyRelativelyCompactSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TopologyByExample.LocallyRelativelyCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule938 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies938 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨118, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies938 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨88, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause938 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule939 (X : Type u) [TopologicalSpace X] : (¬(ParacompactSpace X)) → (Nonempty X) :=
+private theorem rule939 (X : Type u) [TopologicalSpace X] : (¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause939 (X : Type u) [TopologicalSpace X] : (ParacompactSpace X) ∨ (Nonempty X) :=
-  (Classical.em (ParacompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule939 X ‹TopologicalSpace X› h0))
+private theorem clause939 (X : Type u) [TopologicalSpace X] : (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) ∨ (Nonempty X) :=
+  (Classical.em (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule939 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies939 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨97, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies939 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨118, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause939 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule940 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.CountablyParacompactSpace X)) → (Nonempty X) :=
+private theorem rule940 (X : Type u) [TopologicalSpace X] : (¬(ParacompactSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause940 (X : Type u) [TopologicalSpace X] : (TopologyByExample.CountablyParacompactSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TopologyByExample.CountablyParacompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule940 X ‹TopologicalSpace X› h0))
+private theorem clause940 (X : Type u) [TopologicalSpace X] : (ParacompactSpace X) ∨ (Nonempty X) :=
+  (Classical.em (ParacompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule940 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies940 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨41, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies940 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨97, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause940 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule941 (X : Type u) [TopologicalSpace X] : (¬(PreirreducibleSpace X)) → (Nonempty X) :=
+private theorem rule941 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.CountablyParacompactSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause941 (X : Type u) [TopologicalSpace X] : (PreirreducibleSpace X) ∨ (Nonempty X) :=
-  (Classical.em (PreirreducibleSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule941 X ‹TopologicalSpace X› h0))
+private theorem clause941 (X : Type u) [TopologicalSpace X] : (TopologyByExample.CountablyParacompactSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TopologyByExample.CountablyParacompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule941 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies941 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨78, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies941 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨41, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause941 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule942 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.UltraconnectedSpace X)) → (Nonempty X) :=
+private theorem rule942 (X : Type u) [TopologicalSpace X] : (¬(PreirreducibleSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause942 (X : Type u) [TopologicalSpace X] : (TopologyByExample.UltraconnectedSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule942 X ‹TopologicalSpace X› h0))
+private theorem clause942 (X : Type u) [TopologicalSpace X] : (PreirreducibleSpace X) ∨ (Nonempty X) :=
+  (Classical.em (PreirreducibleSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule942 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies942 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies942 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨78, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause942 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule943 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.StronglyConnectedSpace X)) → (Nonempty X) :=
+private theorem rule943 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.UltraconnectedSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause943 (X : Type u) [TopologicalSpace X] : (TopologyByExample.StronglyConnectedSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TopologyByExample.StronglyConnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule943 X ‹TopologicalSpace X› h0))
+private theorem clause943 (X : Type u) [TopologicalSpace X] : (TopologyByExample.UltraconnectedSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule943 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies943 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨123, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies943 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause943 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule944 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.TotallyPathDisconnectedSpace X)) → (Nonempty X) :=
+private theorem rule944 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.StronglyConnectedSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause944 (X : Type u) [TopologicalSpace X] : (TopologyByExample.TotallyPathDisconnectedSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TopologyByExample.TotallyPathDisconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule944 X ‹TopologicalSpace X› h0))
+private theorem clause944 (X : Type u) [TopologicalSpace X] : (TopologyByExample.StronglyConnectedSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TopologyByExample.StronglyConnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule944 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies944 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨135, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies944 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨123, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause944 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule945 (X : Type u) [TopologicalSpace X] : (¬(ExtremallyDisconnected X)) → (Nonempty X) :=
+private theorem rule945 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.TotallyPathDisconnectedSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause945 (X : Type u) [TopologicalSpace X] : (ExtremallyDisconnected X) ∨ (Nonempty X) :=
-  (Classical.em (ExtremallyDisconnected X)).elim Or.inl (fun h0 ↦ Or.inr (@rule945 X ‹TopologicalSpace X› h0))
+private theorem clause945 (X : Type u) [TopologicalSpace X] : (TopologyByExample.TotallyPathDisconnectedSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TopologyByExample.TotallyPathDisconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule945 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies945 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨50, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies945 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨135, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause945 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule946 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.ScatteredSpace X)) → (Nonempty X) :=
+private theorem rule946 (X : Type u) [TopologicalSpace X] : (¬(ExtremallyDisconnected X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause946 (X : Type u) [TopologicalSpace X] : (TopologyByExample.ScatteredSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TopologyByExample.ScatteredSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule946 X ‹TopologicalSpace X› h0))
+private theorem clause946 (X : Type u) [TopologicalSpace X] : (ExtremallyDisconnected X) ∨ (Nonempty X) :=
+  (Classical.em (ExtremallyDisconnected X)).elim Or.inl (fun h0 ↦ Or.inr (@rule946 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies946 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies946 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨50, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause946 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule947 (X : Type u) [TopologicalSpace X] : (¬(TopologicalSpace.IsCompletelyMetrizableSpace X)) → (Nonempty X) :=
+private theorem rule947 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.ScatteredSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause947 (X : Type u) [TopologicalSpace X] : (TopologicalSpace.IsCompletelyMetrizableSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TopologicalSpace.IsCompletelyMetrizableSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule947 X ‹TopologicalSpace X› h0))
+private theorem clause947 (X : Type u) [TopologicalSpace X] : (TopologyByExample.ScatteredSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TopologyByExample.ScatteredSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule947 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies947 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨24, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies947 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause947 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule948 (X : Type u) [TopologicalSpace X] : ((¬ IsMeagre (Set.univ : Set X))) → (Nonempty X) :=
+private theorem rule948 (X : Type u) [TopologicalSpace X] : (¬(TopologicalSpace.IsCompletelyMetrizableSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause948 (X : Type u) [TopologicalSpace X] : ¬(¬ IsMeagre (Set.univ : Set X)) ∨ (Nonempty X) :=
-  (Classical.em (¬ IsMeagre (Set.univ : Set X))).elim (fun h0 ↦ Or.inr (@rule948 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause948 (X : Type u) [TopologicalSpace X] : (TopologicalSpace.IsCompletelyMetrizableSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TopologicalSpace.IsCompletelyMetrizableSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule948 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies948 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨110, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause948 X))
+theorem satisfies948 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨24, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause948 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule949 (X : Type u) [TopologicalSpace X] : (¬(AlexandrovDiscrete X)) → (Nonempty X) :=
+private theorem rule949 (X : Type u) [TopologicalSpace X] : ((¬ IsMeagre (Set.univ : Set X))) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause949 (X : Type u) [TopologicalSpace X] : (AlexandrovDiscrete X) ∨ (Nonempty X) :=
-  (Classical.em (AlexandrovDiscrete X)).elim Or.inl (fun h0 ↦ Or.inr (@rule949 X ‹TopologicalSpace X› h0))
+private theorem clause949 (X : Type u) [TopologicalSpace X] : ¬(¬ IsMeagre (Set.univ : Set X)) ∨ (Nonempty X) :=
+  (Classical.em (¬ IsMeagre (Set.univ : Set X))).elim (fun h0 ↦ Or.inr (@rule949 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies949 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨4, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause949 X))
+theorem satisfies949 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨110, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause949 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule950 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.HereditarilyConnectedSpace X)) → (Nonempty X) :=
+private theorem rule950 (X : Type u) [TopologicalSpace X] : (¬(AlexandrovDiscrete X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause950 (X : Type u) [TopologicalSpace X] : (TopologyByExample.HereditarilyConnectedSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TopologyByExample.HereditarilyConnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule950 X ‹TopologicalSpace X› h0))
+private theorem clause950 (X : Type u) [TopologicalSpace X] : (AlexandrovDiscrete X) ∨ (Nonempty X) :=
+  (Classical.em (AlexandrovDiscrete X)).elim Or.inl (fun h0 ↦ Or.inr (@rule950 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies950 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨72, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies950 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨4, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause950 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule951 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.AnticompactSpace X)) → (Nonempty X) :=
+private theorem rule951 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.HereditarilyConnectedSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause951 (X : Type u) [TopologicalSpace X] : (TopologyByExample.AnticompactSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TopologyByExample.AnticompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule951 X ‹TopologicalSpace X› h0))
+private theorem clause951 (X : Type u) [TopologicalSpace X] : (TopologyByExample.HereditarilyConnectedSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TopologyByExample.HereditarilyConnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule951 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies951 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨6, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies951 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨72, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause951 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule952 (X : Type u) [TopologicalSpace X] : ((TopologyByExample.AlmostDiscreteSpace X)) → (Nonempty X) :=
+private theorem rule952 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.AnticompactSpace X)) → (Nonempty X) :=
   fun h ↦ by nonempty_of_literal h
-private theorem clause952 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.AlmostDiscreteSpace X) ∨ (Nonempty X) :=
-  (Classical.em (TopologyByExample.AlmostDiscreteSpace X)).elim (fun h0 ↦ Or.inr (@rule952 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause952 (X : Type u) [TopologicalSpace X] : (TopologyByExample.AnticompactSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TopologyByExample.AnticompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule952 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies952 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨5, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause952 X))
+theorem satisfies952 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨6, of_decide_eq_true rfl⟩, true), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause952 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule953 (X : Type u) [TopologicalSpace X] : (¬(FirstCountableTopology X)) → (Nontrivial X) :=
-  fun h ↦ by nontrivial_of_literal h
-private theorem clause953 (X : Type u) [TopologicalSpace X] : (FirstCountableTopology X) ∨ (Nontrivial X) :=
-  (Classical.em (FirstCountableTopology X)).elim Or.inl (fun h0 ↦ Or.inr (@rule953 X ‹TopologicalSpace X› h0))
+private theorem rule953 (X : Type u) [TopologicalSpace X] : ((TopologyByExample.AlmostDiscreteSpace X)) → (Nonempty X) :=
+  fun h ↦ by nonempty_of_literal h
+private theorem clause953 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.AlmostDiscreteSpace X) ∨ (Nonempty X) :=
+  (Classical.em (TopologyByExample.AlmostDiscreteSpace X)).elim (fun h0 ↦ Or.inr (@rule953 X ‹TopologicalSpace X› h0)) Or.inl
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies953 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨60, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause953 X))
+theorem satisfies953 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨5, of_decide_eq_true rfl⟩, false), (⟨147, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause953 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule954 (X : Type u) [TopologicalSpace X] : (¬(SecondCountableTopology X)) → (Nontrivial X) :=
+private theorem rule954 (X : Type u) [TopologicalSpace X] : (¬(FirstCountableTopology X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause954 (X : Type u) [TopologicalSpace X] : (SecondCountableTopology X) ∨ (Nontrivial X) :=
-  (Classical.em (SecondCountableTopology X)).elim Or.inl (fun h0 ↦ Or.inr (@rule954 X ‹TopologicalSpace X› h0))
+private theorem clause954 (X : Type u) [TopologicalSpace X] : (FirstCountableTopology X) ∨ (Nontrivial X) :=
+  (Classical.em (FirstCountableTopology X)).elim Or.inl (fun h0 ↦ Or.inr (@rule954 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies954 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies954 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨60, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause954 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule955 (X : Type u) [TopologicalSpace X] : (¬(TopologicalSpace.SeparableSpace X)) → (Nontrivial X) :=
+private theorem rule955 (X : Type u) [TopologicalSpace X] : (¬(SecondCountableTopology X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause955 (X : Type u) [TopologicalSpace X] : (TopologicalSpace.SeparableSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TopologicalSpace.SeparableSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule955 X ‹TopologicalSpace X› h0))
+private theorem clause955 (X : Type u) [TopologicalSpace X] : (SecondCountableTopology X) ∨ (Nontrivial X) :=
+  (Classical.em (SecondCountableTopology X)).elim Or.inl (fun h0 ↦ Or.inr (@rule955 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies955 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies955 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨111, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause955 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule956 (X : Type u) [TopologicalSpace X] : (¬(LindelofSpace X)) → (Nontrivial X) :=
+private theorem rule956 (X : Type u) [TopologicalSpace X] : (¬(TopologicalSpace.SeparableSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause956 (X : Type u) [TopologicalSpace X] : (LindelofSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (LindelofSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule956 X ‹TopologicalSpace X› h0))
+private theorem clause956 (X : Type u) [TopologicalSpace X] : (TopologicalSpace.SeparableSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TopologicalSpace.SeparableSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule956 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies956 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨82, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies956 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨113, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause956 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule957 (X : Type u) [TopologicalSpace X] : (¬(TopologicalSpace.MetrizableSpace X)) → (Nontrivial X) :=
+private theorem rule957 (X : Type u) [TopologicalSpace X] : (¬(LindelofSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause957 (X : Type u) [TopologicalSpace X] : (TopologicalSpace.MetrizableSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TopologicalSpace.MetrizableSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule957 X ‹TopologicalSpace X› h0))
+private theorem clause957 (X : Type u) [TopologicalSpace X] : (LindelofSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (LindelofSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule957 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies957 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨90, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies957 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨82, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause957 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule958 (X : Type u) [TopologicalSpace X] : (¬(T2Space X)) → (Nontrivial X) :=
+private theorem rule958 (X : Type u) [TopologicalSpace X] : (¬(TopologicalSpace.MetrizableSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause958 (X : Type u) [TopologicalSpace X] : (T2Space X) ∨ (Nontrivial X) :=
-  (Classical.em (T2Space X)).elim Or.inl (fun h0 ↦ Or.inr (@rule958 X ‹TopologicalSpace X› h0))
+private theorem clause958 (X : Type u) [TopologicalSpace X] : (TopologicalSpace.MetrizableSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TopologicalSpace.MetrizableSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule958 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies958 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies958 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨90, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause958 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule959 (X : Type u) [TopologicalSpace X] : (¬(CompactSpace X)) → (Nontrivial X) :=
+private theorem rule959 (X : Type u) [TopologicalSpace X] : (¬(T2Space X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause959 (X : Type u) [TopologicalSpace X] : (CompactSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (CompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule959 X ‹TopologicalSpace X› h0))
+private theorem clause959 (X : Type u) [TopologicalSpace X] : (T2Space X) ∨ (Nontrivial X) :=
+  (Classical.em (T2Space X)).elim Or.inl (fun h0 ↦ Or.inr (@rule959 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies959 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨22, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies959 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨130, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause959 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule960 (X : Type u) [TopologicalSpace X] : (¬(SigmaCompactSpace X)) → (Nontrivial X) :=
+private theorem rule960 (X : Type u) [TopologicalSpace X] : (¬(CompactSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause960 (X : Type u) [TopologicalSpace X] : (SigmaCompactSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (SigmaCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule960 X ‹TopologicalSpace X› h0))
+private theorem clause960 (X : Type u) [TopologicalSpace X] : (CompactSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (CompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule960 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies960 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies960 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨22, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause960 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule961 (X : Type u) [TopologicalSpace X] : (¬(CountablyCompactSpace X)) → (Nontrivial X) :=
+private theorem rule961 (X : Type u) [TopologicalSpace X] : (¬(SigmaCompactSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause961 (X : Type u) [TopologicalSpace X] : (CountablyCompactSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (CountablyCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule961 X ‹TopologicalSpace X› h0))
+private theorem clause961 (X : Type u) [TopologicalSpace X] : (SigmaCompactSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (SigmaCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule961 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies961 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨39, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies961 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨117, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause961 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule962 (X : Type u) [TopologicalSpace X] : (¬(SeqCompactSpace X)) → (Nontrivial X) :=
+private theorem rule962 (X : Type u) [TopologicalSpace X] : (¬(CountablyCompactSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause962 (X : Type u) [TopologicalSpace X] : (SeqCompactSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (SeqCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule962 X ‹TopologicalSpace X› h0))
+private theorem clause962 (X : Type u) [TopologicalSpace X] : (CountablyCompactSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (CountablyCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule962 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies962 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨115, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies962 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨39, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause962 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule963 (X : Type u) [TopologicalSpace X] : (¬(WeaklyLocallyCompactSpace X)) → (Nontrivial X) :=
+private theorem rule963 (X : Type u) [TopologicalSpace X] : (¬(SeqCompactSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause963 (X : Type u) [TopologicalSpace X] : (WeaklyLocallyCompactSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (WeaklyLocallyCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule963 X ‹TopologicalSpace X› h0))
+private theorem clause963 (X : Type u) [TopologicalSpace X] : (SeqCompactSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (SeqCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule963 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies963 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨143, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies963 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨115, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause963 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule964 (X : Type u) [TopologicalSpace X] : (¬(T0Space X)) → (Nontrivial X) :=
+private theorem rule964 (X : Type u) [TopologicalSpace X] : (¬(WeaklyLocallyCompactSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause964 (X : Type u) [TopologicalSpace X] : (T0Space X) ∨ (Nontrivial X) :=
-  (Classical.em (T0Space X)).elim Or.inl (fun h0 ↦ Or.inr (@rule964 X ‹TopologicalSpace X› h0))
+private theorem clause964 (X : Type u) [TopologicalSpace X] : (WeaklyLocallyCompactSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (WeaklyLocallyCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule964 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies964 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies964 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨143, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause964 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule965 (X : Type u) [TopologicalSpace X] : (¬(T1Space X)) → (Nontrivial X) :=
+private theorem rule965 (X : Type u) [TopologicalSpace X] : (¬(T0Space X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause965 (X : Type u) [TopologicalSpace X] : (T1Space X) ∨ (Nontrivial X) :=
-  (Classical.em (T1Space X)).elim Or.inl (fun h0 ↦ Or.inr (@rule965 X ‹TopologicalSpace X› h0))
+private theorem clause965 (X : Type u) [TopologicalSpace X] : (T0Space X) ∨ (Nontrivial X) :=
+  (Classical.em (T0Space X)).elim Or.inl (fun h0 ↦ Or.inr (@rule965 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies965 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies965 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨128, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause965 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule966 (X : Type u) [TopologicalSpace X] : (¬(T25Space X)) → (Nontrivial X) :=
+private theorem rule966 (X : Type u) [TopologicalSpace X] : (¬(T1Space X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause966 (X : Type u) [TopologicalSpace X] : (T25Space X) ∨ (Nontrivial X) :=
-  (Classical.em (T25Space X)).elim Or.inl (fun h0 ↦ Or.inr (@rule966 X ‹TopologicalSpace X› h0))
+private theorem clause966 (X : Type u) [TopologicalSpace X] : (T1Space X) ∨ (Nontrivial X) :=
+  (Classical.em (T1Space X)).elim Or.inl (fun h0 ↦ Or.inr (@rule966 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies966 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨141, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies966 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨129, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause966 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule967 (X : Type u) [TopologicalSpace X] : (¬(RegularSpace X)) → (Nontrivial X) :=
+private theorem rule967 (X : Type u) [TopologicalSpace X] : (¬(T25Space X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause967 (X : Type u) [TopologicalSpace X] : (RegularSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (RegularSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule967 X ‹TopologicalSpace X› h0))
+private theorem clause967 (X : Type u) [TopologicalSpace X] : (T25Space X) ∨ (Nontrivial X) :=
+  (Classical.em (T25Space X)).elim Or.inl (fun h0 ↦ Or.inr (@rule967 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies967 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies967 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨141, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause967 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule968 (X : Type u) [TopologicalSpace X] : (¬(CompletelyRegularSpace X)) → (Nontrivial X) :=
+private theorem rule968 (X : Type u) [TopologicalSpace X] : (¬(RegularSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause968 (X : Type u) [TopologicalSpace X] : (CompletelyRegularSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (CompletelyRegularSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule968 X ‹TopologicalSpace X› h0))
+private theorem clause968 (X : Type u) [TopologicalSpace X] : (RegularSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (RegularSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule968 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies968 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨26, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies968 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨106, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause968 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule969 (X : Type u) [TopologicalSpace X] : (¬(NormalSpace X)) → (Nontrivial X) :=
+private theorem rule969 (X : Type u) [TopologicalSpace X] : (¬(CompletelyRegularSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause969 (X : Type u) [TopologicalSpace X] : (NormalSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (NormalSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule969 X ‹TopologicalSpace X› h0))
+private theorem clause969 (X : Type u) [TopologicalSpace X] : (CompletelyRegularSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (CompletelyRegularSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule969 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies969 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨92, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies969 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨26, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause969 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule970 (X : Type u) [TopologicalSpace X] : (¬(CompletelyNormalSpace X)) → (Nontrivial X) :=
+private theorem rule970 (X : Type u) [TopologicalSpace X] : (¬(NormalSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause970 (X : Type u) [TopologicalSpace X] : (CompletelyNormalSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (CompletelyNormalSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule970 X ‹TopologicalSpace X› h0))
+private theorem clause970 (X : Type u) [TopologicalSpace X] : (NormalSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (NormalSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule970 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies970 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨25, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies970 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨92, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause970 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule971 (X : Type u) [TopologicalSpace X] : (¬(PerfectlyNormalSpace X)) → (Nontrivial X) :=
+private theorem rule971 (X : Type u) [TopologicalSpace X] : (¬(CompletelyNormalSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause971 (X : Type u) [TopologicalSpace X] : (PerfectlyNormalSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (PerfectlyNormalSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule971 X ‹TopologicalSpace X› h0))
+private theorem clause971 (X : Type u) [TopologicalSpace X] : (CompletelyNormalSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (CompletelyNormalSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule971 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies971 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨99, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies971 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨25, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause971 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule972 (X : Type u) [TopologicalSpace X] : (¬(PreconnectedSpace X)) → (Nontrivial X) :=
+private theorem rule972 (X : Type u) [TopologicalSpace X] : (¬(PerfectlyNormalSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause972 (X : Type u) [TopologicalSpace X] : (PreconnectedSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (PreconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule972 X ‹TopologicalSpace X› h0))
+private theorem clause972 (X : Type u) [TopologicalSpace X] : (PerfectlyNormalSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (PerfectlyNormalSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule972 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies972 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨27, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies972 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨99, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause972 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule973 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.PathPreconnectedSpace X)) → (Nontrivial X) :=
+private theorem rule973 (X : Type u) [TopologicalSpace X] : (¬(PreconnectedSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause973 (X : Type u) [TopologicalSpace X] : (TopologyByExample.PathPreconnectedSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TopologyByExample.PathPreconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule973 X ‹TopologicalSpace X› h0))
+private theorem clause973 (X : Type u) [TopologicalSpace X] : (PreconnectedSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (PreconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule973 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies973 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨98, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies973 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨27, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause973 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule974 (X : Type u) [TopologicalSpace X] : (¬(LocallyConnectedSpace X)) → (Nontrivial X) :=
+private theorem rule974 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.PathPreconnectedSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause974 (X : Type u) [TopologicalSpace X] : (LocallyConnectedSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (LocallyConnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule974 X ‹TopologicalSpace X› h0))
+private theorem clause974 (X : Type u) [TopologicalSpace X] : (TopologyByExample.PathPreconnectedSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TopologyByExample.PathPreconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule974 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies974 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨86, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies974 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨98, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause974 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule975 (X : Type u) [TopologicalSpace X] : (¬(LocallyPathConnectedSpace X)) → (Nontrivial X) :=
+private theorem rule975 (X : Type u) [TopologicalSpace X] : (¬(LocallyConnectedSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause975 (X : Type u) [TopologicalSpace X] : (LocallyPathConnectedSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (LocallyPathConnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule975 X ‹TopologicalSpace X› h0))
+private theorem clause975 (X : Type u) [TopologicalSpace X] : (LocallyConnectedSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (LocallyConnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule975 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies975 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨87, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies975 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨86, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause975 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule976 (X : Type u) [TopologicalSpace X] : (¬(TotallyDisconnectedSpace X)) → (Nontrivial X) :=
+private theorem rule976 (X : Type u) [TopologicalSpace X] : (¬(LocallyPathConnectedSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause976 (X : Type u) [TopologicalSpace X] : (TotallyDisconnectedSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TotallyDisconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule976 X ‹TopologicalSpace X› h0))
+private theorem clause976 (X : Type u) [TopologicalSpace X] : (LocallyPathConnectedSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (LocallyPathConnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule976 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies976 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨134, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies976 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨87, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause976 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule977 (X : Type u) [TopologicalSpace X] : (¬(TotallySeparatedSpace X)) → (Nontrivial X) :=
+private theorem rule977 (X : Type u) [TopologicalSpace X] : (¬(TotallyDisconnectedSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause977 (X : Type u) [TopologicalSpace X] : (TotallySeparatedSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TotallySeparatedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule977 X ‹TopologicalSpace X› h0))
+private theorem clause977 (X : Type u) [TopologicalSpace X] : (TotallyDisconnectedSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TotallyDisconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule977 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies977 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨136, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies977 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨134, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause977 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule978 (X : Type u) [TopologicalSpace X] : (¬(ZeroDimensionalSpace X)) → (Nontrivial X) :=
+private theorem rule978 (X : Type u) [TopologicalSpace X] : (¬(TotallySeparatedSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause978 (X : Type u) [TopologicalSpace X] : (ZeroDimensionalSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (ZeroDimensionalSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule978 X ‹TopologicalSpace X› h0))
+private theorem clause978 (X : Type u) [TopologicalSpace X] : (TotallySeparatedSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TotallySeparatedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule978 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies978 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies978 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨136, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause978 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule979 (X : Type u) [TopologicalSpace X] : (¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))) → (Nontrivial X) :=
+private theorem rule979 (X : Type u) [TopologicalSpace X] : (¬(ZeroDimensionalSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause979 (X : Type u) [TopologicalSpace X] : (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) ∨ (Nontrivial X) :=
-  (Classical.em (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))).elim Or.inl (fun h0 ↦ Or.inr (@rule979 X ‹TopologicalSpace X› h0))
+private theorem clause979 (X : Type u) [TopologicalSpace X] : (ZeroDimensionalSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (ZeroDimensionalSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule979 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies979 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨81, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies979 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨146, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause979 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule980 (X : Type u) [TopologicalSpace X] : (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) → (Nontrivial X) :=
+private theorem rule980 (X : Type u) [TopologicalSpace X] : (¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause980 (X : Type u) [TopologicalSpace X] : (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∨ (Nontrivial X) :=
-  (Classical.em (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)).elim Or.inl (fun h0 ↦ Or.inr (@rule980 X ‹TopologicalSpace X› h0))
+private theorem clause980 (X : Type u) [TopologicalSpace X] : (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) ∨ (Nontrivial X) :=
+  (Classical.em (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))).elim Or.inl (fun h0 ↦ Or.inr (@rule980 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies980 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨32, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies980 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨81, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause980 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule981 (X : Type u) [TopologicalSpace X] : (¬(DiscreteTopology X)) → (Nontrivial X) :=
+private theorem rule981 (X : Type u) [TopologicalSpace X] : (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause981 (X : Type u) [TopologicalSpace X] : (DiscreteTopology X) ∨ (Nontrivial X) :=
-  (Classical.em (DiscreteTopology X)).elim Or.inl (fun h0 ↦ Or.inr (@rule981 X ‹TopologicalSpace X› h0))
+private theorem clause981 (X : Type u) [TopologicalSpace X] : (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∨ (Nontrivial X) :=
+  (Classical.em (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)).elim Or.inl (fun h0 ↦ Or.inr (@rule981 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies981 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨45, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies981 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨32, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause981 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule982 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.FunctionallyHausdorffSpace X)) → (Nontrivial X) :=
+private theorem rule982 (X : Type u) [TopologicalSpace X] : (¬(DiscreteTopology X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause982 (X : Type u) [TopologicalSpace X] : (TopologyByExample.FunctionallyHausdorffSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TopologyByExample.FunctionallyHausdorffSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule982 X ‹TopologicalSpace X› h0))
+private theorem clause982 (X : Type u) [TopologicalSpace X] : (DiscreteTopology X) ∨ (Nontrivial X) :=
+  (Classical.em (DiscreteTopology X)).elim Or.inl (fun h0 ↦ Or.inr (@rule982 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies982 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨65, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies982 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨45, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause982 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule983 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.SemiregularSpace X)) → (Nontrivial X) :=
+private theorem rule983 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.FunctionallyHausdorffSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause983 (X : Type u) [TopologicalSpace X] : (TopologyByExample.SemiregularSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TopologyByExample.SemiregularSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule983 X ‹TopologicalSpace X› h0))
+private theorem clause983 (X : Type u) [TopologicalSpace X] : (TopologyByExample.FunctionallyHausdorffSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TopologyByExample.FunctionallyHausdorffSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule983 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies983 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨112, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies983 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨65, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause983 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule984 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.PseudocompactSpace X)) → (Nontrivial X) :=
+private theorem rule984 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.SemiregularSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause984 (X : Type u) [TopologicalSpace X] : (TopologyByExample.PseudocompactSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TopologyByExample.PseudocompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule984 X ‹TopologicalSpace X› h0))
+private theorem clause984 (X : Type u) [TopologicalSpace X] : (TopologyByExample.SemiregularSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TopologyByExample.SemiregularSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule984 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies984 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨100, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies984 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨112, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause984 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule985 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.LocallyRelativelyCompactSpace X)) → (Nontrivial X) :=
+private theorem rule985 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.PseudocompactSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause985 (X : Type u) [TopologicalSpace X] : (TopologyByExample.LocallyRelativelyCompactSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TopologyByExample.LocallyRelativelyCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule985 X ‹TopologicalSpace X› h0))
+private theorem clause985 (X : Type u) [TopologicalSpace X] : (TopologyByExample.PseudocompactSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TopologyByExample.PseudocompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule985 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies985 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨88, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies985 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨100, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause985 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule986 (X : Type u) [TopologicalSpace X] : (¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)) → (Nontrivial X) :=
+private theorem rule986 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.LocallyRelativelyCompactSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause986 (X : Type u) [TopologicalSpace X] : (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule986 X ‹TopologicalSpace X› h0))
+private theorem clause986 (X : Type u) [TopologicalSpace X] : (TopologyByExample.LocallyRelativelyCompactSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TopologyByExample.LocallyRelativelyCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule986 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies986 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨118, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies986 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨88, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause986 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule987 (X : Type u) [TopologicalSpace X] : (¬(ParacompactSpace X)) → (Nontrivial X) :=
+private theorem rule987 (X : Type u) [TopologicalSpace X] : (¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause987 (X : Type u) [TopologicalSpace X] : (ParacompactSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (ParacompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule987 X ‹TopologicalSpace X› h0))
+private theorem clause987 (X : Type u) [TopologicalSpace X] : (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule987 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies987 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨97, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies987 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨118, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause987 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule988 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.CountablyParacompactSpace X)) → (Nontrivial X) :=
+private theorem rule988 (X : Type u) [TopologicalSpace X] : (¬(ParacompactSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause988 (X : Type u) [TopologicalSpace X] : (TopologyByExample.CountablyParacompactSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TopologyByExample.CountablyParacompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule988 X ‹TopologicalSpace X› h0))
+private theorem clause988 (X : Type u) [TopologicalSpace X] : (ParacompactSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (ParacompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule988 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies988 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨41, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies988 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨97, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause988 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule989 (X : Type u) [TopologicalSpace X] : (¬(PreirreducibleSpace X)) → (Nontrivial X) :=
+private theorem rule989 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.CountablyParacompactSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause989 (X : Type u) [TopologicalSpace X] : (PreirreducibleSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (PreirreducibleSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule989 X ‹TopologicalSpace X› h0))
+private theorem clause989 (X : Type u) [TopologicalSpace X] : (TopologyByExample.CountablyParacompactSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TopologyByExample.CountablyParacompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule989 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies989 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨78, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies989 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨41, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause989 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule990 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.UltraconnectedSpace X)) → (Nontrivial X) :=
+private theorem rule990 (X : Type u) [TopologicalSpace X] : (¬(PreirreducibleSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause990 (X : Type u) [TopologicalSpace X] : (TopologyByExample.UltraconnectedSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule990 X ‹TopologicalSpace X› h0))
+private theorem clause990 (X : Type u) [TopologicalSpace X] : (PreirreducibleSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (PreirreducibleSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule990 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies990 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies990 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨78, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause990 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule991 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.StronglyConnectedSpace X)) → (Nontrivial X) :=
+private theorem rule991 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.UltraconnectedSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause991 (X : Type u) [TopologicalSpace X] : (TopologyByExample.StronglyConnectedSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TopologyByExample.StronglyConnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule991 X ‹TopologicalSpace X› h0))
+private theorem clause991 (X : Type u) [TopologicalSpace X] : (TopologyByExample.UltraconnectedSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule991 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies991 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨123, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies991 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨138, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause991 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule992 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.TotallyPathDisconnectedSpace X)) → (Nontrivial X) :=
+private theorem rule992 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.StronglyConnectedSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause992 (X : Type u) [TopologicalSpace X] : (TopologyByExample.TotallyPathDisconnectedSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TopologyByExample.TotallyPathDisconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule992 X ‹TopologicalSpace X› h0))
+private theorem clause992 (X : Type u) [TopologicalSpace X] : (TopologyByExample.StronglyConnectedSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TopologyByExample.StronglyConnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule992 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies992 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨135, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies992 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨123, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause992 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule993 (X : Type u) [TopologicalSpace X] : (¬(ExtremallyDisconnected X)) → (Nontrivial X) :=
+private theorem rule993 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.TotallyPathDisconnectedSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause993 (X : Type u) [TopologicalSpace X] : (ExtremallyDisconnected X) ∨ (Nontrivial X) :=
-  (Classical.em (ExtremallyDisconnected X)).elim Or.inl (fun h0 ↦ Or.inr (@rule993 X ‹TopologicalSpace X› h0))
+private theorem clause993 (X : Type u) [TopologicalSpace X] : (TopologyByExample.TotallyPathDisconnectedSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TopologyByExample.TotallyPathDisconnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule993 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies993 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨50, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies993 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨135, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause993 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule994 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.ScatteredSpace X)) → (Nontrivial X) :=
+private theorem rule994 (X : Type u) [TopologicalSpace X] : (¬(ExtremallyDisconnected X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause994 (X : Type u) [TopologicalSpace X] : (TopologyByExample.ScatteredSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TopologyByExample.ScatteredSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule994 X ‹TopologicalSpace X› h0))
+private theorem clause994 (X : Type u) [TopologicalSpace X] : (ExtremallyDisconnected X) ∨ (Nontrivial X) :=
+  (Classical.em (ExtremallyDisconnected X)).elim Or.inl (fun h0 ↦ Or.inr (@rule994 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies994 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies994 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨50, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause994 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule995 (X : Type u) [TopologicalSpace X] : (¬(TopologicalSpace.IsCompletelyMetrizableSpace X)) → (Nontrivial X) :=
+private theorem rule995 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.ScatteredSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause995 (X : Type u) [TopologicalSpace X] : (TopologicalSpace.IsCompletelyMetrizableSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TopologicalSpace.IsCompletelyMetrizableSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule995 X ‹TopologicalSpace X› h0))
+private theorem clause995 (X : Type u) [TopologicalSpace X] : (TopologyByExample.ScatteredSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TopologyByExample.ScatteredSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule995 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies995 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨24, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies995 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨108, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause995 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule996 (X : Type u) [TopologicalSpace X] : (¬(AlexandrovDiscrete X)) → (Nontrivial X) :=
+private theorem rule996 (X : Type u) [TopologicalSpace X] : (¬(TopologicalSpace.IsCompletelyMetrizableSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause996 (X : Type u) [TopologicalSpace X] : (AlexandrovDiscrete X) ∨ (Nontrivial X) :=
-  (Classical.em (AlexandrovDiscrete X)).elim Or.inl (fun h0 ↦ Or.inr (@rule996 X ‹TopologicalSpace X› h0))
+private theorem clause996 (X : Type u) [TopologicalSpace X] : (TopologicalSpace.IsCompletelyMetrizableSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TopologicalSpace.IsCompletelyMetrizableSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule996 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies996 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨4, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies996 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨24, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause996 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule997 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.HereditarilyConnectedSpace X)) → (Nontrivial X) :=
+private theorem rule997 (X : Type u) [TopologicalSpace X] : (¬(AlexandrovDiscrete X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause997 (X : Type u) [TopologicalSpace X] : (TopologyByExample.HereditarilyConnectedSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TopologyByExample.HereditarilyConnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule997 X ‹TopologicalSpace X› h0))
+private theorem clause997 (X : Type u) [TopologicalSpace X] : (AlexandrovDiscrete X) ∨ (Nontrivial X) :=
+  (Classical.em (AlexandrovDiscrete X)).elim Or.inl (fun h0 ↦ Or.inr (@rule997 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies997 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨72, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies997 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨4, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause997 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule998 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.AnticompactSpace X)) → (Nontrivial X) :=
+private theorem rule998 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.HereditarilyConnectedSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause998 (X : Type u) [TopologicalSpace X] : (TopologyByExample.AnticompactSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TopologyByExample.AnticompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule998 X ‹TopologicalSpace X› h0))
+private theorem clause998 (X : Type u) [TopologicalSpace X] : (TopologyByExample.HereditarilyConnectedSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TopologyByExample.HereditarilyConnectedSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule998 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies998 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨6, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+theorem satisfies998 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨72, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause998 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule999 (X : Type u) [TopologicalSpace X] : ((TopologyByExample.AlmostDiscreteSpace X)) → (Nontrivial X) :=
+private theorem rule999 (X : Type u) [TopologicalSpace X] : (¬(TopologyByExample.AnticompactSpace X)) → (Nontrivial X) :=
   fun h ↦ by nontrivial_of_literal h
-private theorem clause999 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.AlmostDiscreteSpace X) ∨ (Nontrivial X) :=
-  (Classical.em (TopologyByExample.AlmostDiscreteSpace X)).elim (fun h0 ↦ Or.inr (@rule999 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause999 (X : Type u) [TopologicalSpace X] : (TopologyByExample.AnticompactSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TopologyByExample.AnticompactSpace X)).elim Or.inl (fun h0 ↦ Or.inr (@rule999 X ‹TopologicalSpace X› h0))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem satisfies999 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨5, of_decide_eq_true rfl⟩, false), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
-  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause999 X))
+theorem satisfies999 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨6, of_decide_eq_true rfl⟩, true), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause999 X))
+-- Retain the uniform rule signature, including topology instances for cardinality rules.
+@[nolint unusedArguments]
+private theorem rule1000 (X : Type u) [TopologicalSpace X] : ((TopologyByExample.AlmostDiscreteSpace X)) → (Nontrivial X) :=
+  fun h ↦ by nontrivial_of_literal h
+private theorem clause1000 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.AlmostDiscreteSpace X) ∨ (Nontrivial X) :=
+  (Classical.em (TopologyByExample.AlmostDiscreteSpace X)).elim (fun h0 ↦ Or.inr (@rule1000 X ‹TopologicalSpace X› h0)) Or.inl
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem satisfies1000 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨5, of_decide_eq_true rfl⟩, false), (⟨148, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+  Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause1000 X))
 end TopologyByExample.Generated.StudyTheory
