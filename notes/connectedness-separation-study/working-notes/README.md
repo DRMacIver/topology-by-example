@@ -1,6 +1,9 @@
 # Conjecture 5 working notes
 
-For the two-core question start with the [working synthesis](two-core-synthesis.md),
+For the two-core question start with the [equivalence to unrestricted
+Polish existence](two-core-equivalence.md) and the
+[countable graph refinement](two-core-countable-graph.md).
+See also the [working synthesis](two-core-synthesis.md),
 including the colouring audit, the [shift construction](two-core-shift.md),
 its [extension to Polish carriers](two-core-carrier-shift.md) and
 the [marked-pair argument](two-core-marked-pairs.md). The

@@ -14,18 +14,15 @@ The [formal proof index](formal-proof-index.md) records the Lean results.
 In particular, finite deletions preserve connectedness in a candidate.
 The reductions below and the model calculation are informal.
 
-**We can assume both cores are closed discrete.** The
-[graph refinement](two-core-discrete-graph.md) makes their union
-closed discrete on the same points while preserving exactly the
-connected subsets and the topology off the union. Thus the
-accumulation structure of the original cores can be set aside.
-Even two disjoint [scattered dispersion sets](two-core-scattered.md)
-suffice. This covers the [single real function case](two-core-single-height.md)
-where all fibres are totally disconnected and only countably many
-are uncountable. More generally [scattered descent](two-core-scattered-descent.md)
-shows that any candidate with uncountably many pairwise disjoint
-countable dispersion sets would yield a positive answer after a
-change of topology preserving every connected subset.
+**This is equivalent to unrestricted Polish existence.** The
+[equivalence proof](two-core-equivalence.md) has two cases.
+Two disjoint countable dispersion sets anywhere on a subcandidate
+can be made closed discrete by the [countable graph](two-core-countable-graph.md).
+Otherwise a punctured candidate has a countable set on which
+every two nondegenerate connected subsets meet, and the strip
+construction applies. The graph preserves connectedness of all
+originally connected Polish subspaces. For [scattered marked sets](two-core-scattered.md)
+we can preserve every connected subset, even a non-Polish one.
 
 **One sufficient lemma to aim for.** In a nontrivial Polish space
 with two disjoint closed discrete dispersion sets and connected after every
