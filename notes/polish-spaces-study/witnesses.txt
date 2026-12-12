@@ -2,11 +2,14 @@ baire-space
 bucket-handle
 cantor-set
 circle
+closed-annulus
 closed-half-plane
 closed-infinite-broom
 closed-interval-two-points
+closed-square
 closed-topologists-sine-curve
 closure-fourteen-set-example
+comb-space
 compact-cubes
 countable-power(dyadic-solenoid)
 discrete-naturals
@@ -29,6 +32,8 @@ one-point-space
 open-rigid-dendrite
 plane
 pol-compactum
+product(arcless-hereditarily-decomposable-continuum, discrete-naturals)
+product(arcless-hereditarily-decomposable-continuum, metric-fan)
 product(baire-space, hilbert-cube-with-tail)
 product(bucket-handle, rigid-real-power)
 product(cantor-set, comb-space)
@@ -42,9 +47,11 @@ product(circle, rigid-real-power)
 product(closed-half-plane, rigid-real-power)
 product(closed-infinite-broom, rigid-real-power)
 product(complete-erdos-dispersion-space, product(baire-space, rsw-space))
+product(countable-power-pseudo-arc, metric-fan)
 product(discrete-naturals, complete-erdos-dispersion-space)
 product(discrete-naturals, hilbert-cube-with-tail)
 product(discrete-naturals, rational-tangent-disc)
+product(discrete-naturals, real-power)
 product(extended-topologists-sine-curve, rigid-real-power)
 product(finite-discrete, hilbert-cube-with-tail)
 product(finite-discrete, plane)
@@ -59,11 +66,14 @@ product(product(product(hilbert-cube, rational-tangent-disc), torus), comb-space
 product(rigid-dendrite, discrete-naturals)
 product(rigid-dendrite, finite-discrete)
 product(sum(cantor-set, discrete-naturals), hilbert-cube-with-tail)
+punctured-open-interval
 rational-tangent-disc
 real-line
 real-line-plus-point
 real-power
 real-projective-plane
+reciprocal-deletion-plus-interval
+reciprocal-deletion-plus-point
 reciprocal-sequence-and-interval
 rigid-dendrite
 rigid-hilbert-cube
@@ -71,6 +81,15 @@ rigid-real-power
 rigid-square
 rsw-space
 sphere
+sum(arcless-hereditarily-decomposable-continuum, baire-space)
+sum(arcless-hereditarily-decomposable-continuum, cantor-set)
+sum(arcless-hereditarily-decomposable-continuum, countable-power-pseudo-arc)
+sum(arcless-hereditarily-decomposable-continuum, discrete-naturals)
+sum(arcless-hereditarily-decomposable-continuum, discrete-rational-extension)
+sum(arcless-hereditarily-decomposable-continuum, disjoint-cubes)
+sum(arcless-hereditarily-decomposable-continuum, finite-discrete)
+sum(arcless-hereditarily-decomposable-continuum, metric-fan)
+sum(arcless-hereditarily-decomposable-continuum, rsw-space)
 sum(baire-space, closed-half-plane)
 sum(baire-space, compact-cubes)
 sum(baire-space, finite-discrete)
@@ -101,6 +120,7 @@ sum(circle, discrete-rational-extension)
 sum(circle, finite-discrete)
 sum(circle, metric-fan)
 sum(circle, rsw-space)
+sum(clopen-dispersion-tree, rsw-space)
 sum(closed-half-plane, discrete-naturals)
 sum(closed-interval-two-points, rational-tangent-disc)
 sum(comb-space, baire-space)
@@ -111,6 +131,9 @@ sum(compact-cubes, discrete-naturals)
 sum(compact-cubes, finite-discrete)
 sum(complete-erdos-dispersion-space, sum(one-point-compactification(discrete-naturals), discrete-naturals))
 sum(complete-erdos-space, sum(one-point-compactification(discrete-naturals), discrete-naturals))
+sum(countable-power-pseudo-arc, finite-discrete)
+sum(countable-power-pseudo-arc, metric-fan)
+sum(discrete-naturals, countable-power-pseudo-arc)
 sum(discrete-naturals, hilbert-cube)
 sum(discrete-naturals, hilbert-cube-with-tail)
 sum(discrete-rational-extension, pseudo-arc)
@@ -121,6 +144,8 @@ sum(disjoint-cubes, rational-tangent-disc)
 sum(finite-discrete, hilbert-cube)
 sum(finite-discrete, hilbert-cube-with-tail)
 sum(finite-discrete, rigid-square)
+sum(half-open-interval, baire-space)
+sum(half-open-interval, product(cantor-set, discrete-naturals))
 sum(hilbert-cube, infinite-cage)
 sum(hilbert-cube, product(cantor-set, discrete-naturals))
 sum(hilbert-cube, rational-tangent-disc)
@@ -154,6 +179,19 @@ sum(product(cantor-set, discrete-naturals), rigid-square)
 sum(product(cantor-set, metric-fan), pseudo-arc)
 sum(product(complete-erdos-dispersion-space, product(baire-space, rsw-space)), sum(cantor-set, pseudo-arc))
 sum(pseudo-arc, rsw-space)
+sum(real-line, cantor-set)
+sum(real-line, closed-interval-two-points)
+sum(real-line, discrete-naturals)
+sum(real-line, metric-fan)
+sum(real-line, product(cantor-set, discrete-naturals))
+sum(real-line, product(metric-fan, cantor-set))
+sum(real-line, sum(baire-space, metric-fan))
+sum(real-line, sum(cantor-set, discrete-naturals))
+sum(real-line, sum(cantor-set, one-point-space))
+sum(real-line, sum(cantor-set, unit-interval))
+sum(real-line, sum(one-point-compactification(discrete-naturals), discrete-naturals))
+sum(real-line, sum(one-point-space, one-point-compactification(discrete-naturals)))
+sum(real-line, unit-interval)
 sum(real-power, baire-space)
 sum(real-power, closed-interval-two-points)
 sum(real-power, finite-discrete)
@@ -179,13 +217,16 @@ sum(sum(one-point-compactification(discrete-naturals), discrete-naturals), real-
 sum(sum(plane, baire-space), finite-discrete)
 sum(sum(plane, cantor-set), finite-discrete)
 sum(sum(product(cantor-set, comb-space), baire-space), finite-discrete)
+sum(sum(product(cantor-set, discrete-naturals), pseudo-arc), sum(arcless-hereditarily-decomposable-continuum, countable-power-pseudo-arc))
 sum(sum(torus, cantor-set), finite-discrete)
 sum(torus, cantor-set)
 sum(torus, finite-discrete)
 three-closed-intervals
 topologists-sine-curve
 torus
+two-closed-intervals
 two-closed-rays-and-interval
+two-open-rigid-dendrites
 unit-interval
 warsaw-circle
 wedge(cantor-set, baire-space)

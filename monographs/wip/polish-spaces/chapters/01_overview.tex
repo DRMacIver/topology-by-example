@@ -54,7 +54,7 @@ invariants, yielding thirty-one properties organised into five groups:
 
 \Cref{tab:polish-status} and \Cref{tab:polish-property-coverage} summarise the machine-checked
 state of the classification in Version~\MonographVersion. From $2^{31} = 2{,}147{,}483{,}648$
-combinatorial assignments, the canonical $\ZFC$ implication library eliminates $99.99984\%$ of the
+combinatorial assignments, the canonical $\ZFC$ implication library eliminates $99.99986\%$ of the
 cube, leaving a tight cover of \PolishCandCount\ candidate profiles. Of these, \PolishZfcCount\
 are realised by Lean-verified $\ZFC$ constructions, and \PolishUnresCount\ remain unresolved.
 
@@ -80,24 +80,24 @@ Three structural features stand out immediately from these tables:
 \begin{itemize}
   \item \textbf{Complete closure of the zero-dimensional, scattered, and discrete strata.}
     Every single discrete ($4/4$), scattered ($7/7$), and zero-dimensional ($20/20$) Polish
-    profile is now completely classified in $\ZFC$ with zero unresolved candidates! Nearby in
-    low dimension and orderability, linearly orderable Polish spaces are down to $41$ candidates
-    ($32$ realised, $78.0\%$) and real-line embeddable spaces to $52$ ($33$ realised, $63.5\%$).
+    profile is now completely classified in $\ZFC$ with zero unresolved candidates! All $41$ linearly orderable profiles have witnesses.
+    Of the $52$ profiles embeddable in the real line, $50$ have witnesses.
+    The other two fail both linear orderability and $\sigma$-compactness.
     Every classical theorem in those regimes (Herrlich, Brouwer, Alexandroff--Urysohn, rigid
     zero-dimensional discreteness, and the $\mathrm{CDH}$ isolated-point clopen theorem) is active
     in Lean~4.
   \item \textbf{Complete population of all six dimension strata.} Beyond $\dim{\le}1$, the four
     higher-dimensional strata ($\mathrm{FD} \land \dim > 1$, $\mathrm{CD} \land \neg\mathrm{FD}$,
     $\mathrm{WID} \land \neg\mathrm{CD}$, and $\neg\mathrm{WID}$) each carry an identical count
-    of $630$ candidates (reflecting the uniformity of higher-dimensional implications), and for
+    of $555$ candidates (reflecting the uniformity of higher-dimensional implications), and for
     the first time all six dimension strata are populated by Lean-verified $\ZFC$ witnesses:
-    $20$, $69$, $32$, $13$, $4$ (via Pol's compactum), and $53$ respectively.
+    $20$, $94$, $34$, $14$, $4$ (via Pol's compactum), and $62$ respectively.
   \item \textbf{Concentration of unresolved candidates.} Among the six symmetry strata, only
-    Kuperberg's $\mathrm{Hom} \land \neg\mathrm{BiH}$ stratum ($604$ candidates) still lacks a
-    formalised witness. Together with $\mathrm{WID} \land \neg\mathrm{CD}$ ($626$ unresolved),
-    $\mathrm{BiH} \land \neg\mathrm{Grp}$ ($637$ unresolved, now populated by $S^2$, $\R P^2$,
+    Kuperberg's $\mathrm{Hom} \land \neg\mathrm{BiH}$ stratum ($455$ candidates) still lacks a
+    formalised witness. Together with $\mathrm{WID} \land \neg\mathrm{CD}$ ($551$ unresolved),
+    $\mathrm{BiH} \land \neg\mathrm{Grp}$ ($488$ unresolved, now populated by $S^2$, $\R P^2$,
     and $[0,1]^{\N}$), nontrivial $\mathrm{Rig}$ ($732$ unresolved, now populated by $10$
-    witnesses), and non-zero-dimensional $\mathrm{NLC}$ spaces ($1{,}515$ unresolved), these
+    witnesses), and non-zero-dimensional $\mathrm{NLC}$ spaces ($1{,}159$ unresolved), these
     sectors account for the bulk of the remaining \PolishUnresCount\ unresolved profiles
     (\Cref{chap:frontier}).
 \end{itemize}

@@ -153,7 +153,6 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesClassic2
 public import TopologyByExample.Theorems.PolishSpacesClassic3
 public import TopologyByExample.Theorems.PolishSpacesGlue
@@ -1109,9 +1108,6 @@ example : Nonempty TopologyByExample.RationalTangentDisc :=
     inferInstance
 -- real-line-plus-point
 noncomputable example : TopologicalSpace (ℝ ⊕ Unit) := inferInstance
--- real-line-plus-point: linearly-orderable = false
-example : ¬(∃ o : LinearOrder (ℝ ⊕ Unit), @OrderTopology (ℝ ⊕ Unit) _ o.toPreorder) :=
-    TopologyByExample.PolishSpaces.realLinePlusPoint_not_linearlyOrderable
 -- rigid-nowhere-locally-compact-polish
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.Space := inferInstance
 -- rigid-nowhere-locally-compact-polish: completely-metrizable = true

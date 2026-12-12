@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.NonHausdorffDomainTheory",
-  "input_sha256": "2638ddf62b6ad55d6ae32fc9be0f37ab122bad05595bfdf598461f5f636c651b",
+  "input_sha256": "da71e3fbf3f1baea174f77c54c5561a441027af253379b467031549b2fc27dfe",
   "properties": [
     "t-d",
     "t1",
@@ -7432,8 +7432,8 @@
     "classify": "TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "7521ba7315bfa8a8a74e852c672ec2d5c8406b1f2583c001f527187a0a6ae1fa",
-    "CandidateCoverage.lean": "13d229f0824141cf098ae5e3911fdbfa0f245396ce25a47df54696315bb119ba",
+    "CandidateTable.lean": "6f5045f43bc59dd9bdf216f0a620282f49c673d3d48c24d9942a30ba36c8a8dd",
+    "CandidateCoverage.lean": "04225bbcaafc8ba6cb10ec56db43f09f321b675c5d4aac843c2426b2616e243e",
     "WitnessCore.lean": "b08993b9394c1d136ad001136f4602071774e93f9bd579d3f43087d610499137",
     "WitnessShared00.lean": "76cae6edf63fb5a1deec5cbd48baf0057e2f0fa59f614d377881420a6232616f",
     "WitnessShared01.lean": "48c512ef1280839f51df6fec34ec61918c5857d451c0fb04797584de335fec85",
@@ -7463,6 +7463,6 @@
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "104ff4af3de5de2bd384a417d3861927407eaf04414744c19c90be57e3cb1c7c"
+    "source_sha256": "1aab6a791863df6b2aa24eae88d20885bda578fc5a30cca8b08af95912cf92f9"
   }
 }

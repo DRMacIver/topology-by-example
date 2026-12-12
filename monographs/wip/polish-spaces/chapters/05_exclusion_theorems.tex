@@ -2,9 +2,9 @@
 \label{chap:exclusions}
 
 Between Version~0.1.0 and Version~\MonographVersion, the Lean~4 implication library for Polish
-spaces expanded from $49$ foundational theorems ($13{,}566$ candidates) to $76$ direct $\ZFC$
+spaces expanded from $49$ foundational theorems ($13{,}566$ candidates) to $81$ direct $\ZFC$
 implication theorems inside the 31-property alphabet (together with auxiliary implications passing
-through separation, countability, and Baire category), reducing the candidate cover by $74.8\%$ to
+through separation, countability, and Baire category), reducing the candidate cover by $78.1\%$ to
 \PolishCandCount\ profiles. Every result stated as a Theorem in this chapter is machine-checked in
 Lean~4 without axioms beyond $\ZFC$ (and compiled into the sparse candidate certificate
 \texttt{Topology\allowbreak{}ByExample.\allowbreak{}Slices.\allowbreak{}PolishSpaces.\allowbreak{}CandidateCoverage});
@@ -247,11 +247,11 @@ S_F$ into countably many zero-dimensional subspaces $S_F$. $\blacksquare$
 \section{Small-Strata Closures, Fixed-Point Obstructions, and Effros--Ungar Theory}
 \label{sec:small-strata-closures}
 
-Version~\MonographVersion\ adds two further exclusion modules,
+Version~0.3.0 added two further exclusion modules,
 \texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesSmallStrata}
 and \texttt{PolishSpacesExclusionsV3} (together with the $\mathrm{CDH}$ isolated-point theorem in
 \texttt{Spaces.RigidAttachments}), shrinking the candidate cover by an additional $427$ profiles
-($3{,}847 \to \PolishCandCount$) and completely closing the discrete, scattered, and
+($3{,}847 \to 3{,}420$) and completely closing the discrete, scattered, and
 zero-dimensional Polish sectors.
 
 \begin{theorem}[Zero-Dimensional Rigidity, Isolated Points in $\mathrm{CDH}$, and Orderability]
@@ -332,3 +332,64 @@ $d(x, y) < \delta$ admits $h \in \mathrm{Homeo}(X)$ with $h(x) = y$ and $d(h, \m
 $\mathrm{Homeo}(X)$ \cite{ungar-1975,ungar-1978}, any two points in a connected component can be
 exchanged by an autohomeomorphism (yielding bihomogeneity), and the connected components of a small
 neighbourhood are open (yielding local connectedness). $\blacksquare$
+
+\section{Countable dispersion sets and symmetry}
+
+\begin{theorem}
+Let $X$ be a Polish space with a countable dispersion set $D$.
+\begin{enumerate}
+  \item If $X$ is homogeneous and contains a nondegenerate continuum, then
+    $X$ is locally connected.
+  \item If $X$ is nowhere locally compact and countable dense homogeneous,
+    then $X$ is punctiform.
+  \item If $X$ is nowhere locally compact and admits a compatible group
+    structure, then $X$ is punctiform.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Proof.}
+For (1), homogeneity puts a nondegenerate continuum $K$ through every
+point $x$. Each open neighbourhood $V$ of $x$ contains a nondegenerate
+connected subset through $x$. Indeed, if $K$ extends outside $V$, take
+an open set $W$ containing $K\setminus V$ with $x\notin\overline W$.
+The component of $x$ in $K\setminus W$ meets $\overline W$ by boundary
+bumping. Thus in either case the component of $x$ in $V$ meets $D$.
+
+Take the closures of all components meeting $D$ in each member of a
+countable base. There are only countably many such closures. By the Baire
+property some point avoids all their boundaries. Each neighbourhood of
+this point contains the closure of a basic neighbourhood, and hence the
+closure of the corresponding component through the point. The latter
+is a connected neighbourhood since the point avoids its boundary.
+Homogeneity now gives local connectedness everywhere.
+
+For (2) and (3), let $K$ be a compact connected subset of $X$.
+It is closed with empty interior. In (2), for a countable dense set $S$,
+both $S\cup D$ and $S\setminus K$ are countable and dense. A homeomorphism
+taking the former to the latter pulls $K$ back into $X\setminus D$.
+In (3), the Baire property gives $a$ outside every translate $dK$ for
+$d\in D$. Then $aK^{-1}$ misses $D$. In both cases a homeomorphic copy of
+$K$ lies in the totally disconnected complement of $D$, so $K$ has at
+most one point. $\blacksquare$
+
+\begin{corollary}
+Let $X$ be a countable dense homogeneous Polish space with a countable
+dispersion set. If $X$ is totally path disconnected, then $X$ is
+punctiform. If $X$ is locally connected, then $X$ is locally compact.
+\end{corollary}
+
+\noindent\emph{Proof.}
+The homeomorphism orbits of $X$ are clopen, homogeneous and countable
+dense homogeneous. Each orbit is Polish and inherits a countable dispersion
+set by intersection.
+
+Suppose $X$ is totally path disconnected. Any nondegenerate continuum
+lies in a single orbit. By (1) this orbit would be locally connected,
+hence locally path connected and therefore discrete, a contradiction.
+
+Suppose instead that $X$ is locally connected. Each orbit is locally
+connected because it is open. If an orbit were not locally compact,
+homogeneity would make it nowhere locally compact. By (2) it would be
+punctiform, hence totally path disconnected. Again it would be discrete,
+contradicting the absence of compact neighbourhoods. Thus each point has
+a compact neighbourhood in its open orbit and hence in $X$. $\blacksquare$
