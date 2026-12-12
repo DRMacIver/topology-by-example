@@ -24,8 +24,8 @@ theorems in two stages:
     two-sided results (\cref{tab:strict-independence}).
   \item \textbf{\Cref{sec:frontier-size2}:} the complete resolution of all
     $1{,}568$ literal combinations of size $\le 2$ ($0$ remaining), the
-    accounting of the $160$ Lean-verified conditional
-    refutations, and the seven minimal unresolved size-$3$ triples
+    accounting of the $136$ Lean-verified conditional
+    refutations, and the six minimal unresolved size-$3$ triples
     (\cref{tab:ch-frontier-size2}), handing off to
     \cref{ch:open-problems-lineage} for the complete historical and structural
     study of every remaining open problem.
@@ -260,10 +260,10 @@ $2^{\aleph_1} > \cont$.
 
 \Cref{thm:not-two-pow-ccc-t5-tight} strictly strengthens
 \cref{thm:arhangelskii-jones-t5} from separable to arbitrary $\mathrm{ccc}$
-compacta: across the $160$ unresolved candidates it refutes $39$ rows in total
+compacta: across the $136$ unresolved candidates it refutes $39$ rows in total
 ($20$ separable plus all $13$ previously unrefuted non-separable $\mathrm{ccc}$
 $\Tfive \land \neg(t\le\omega)$ rows and $6$ overlapping small rows), and across
-the $249$ conditional-only profiles it hits all $5$ $\mathrm{ccc}$ $\Tfive$
+the $273$ conditional-only profiles it hits all $5$ $\mathrm{ccc}$ $\Tfive$
 uncountable-tightness witnesses---certifying the two Model~6b Suslin--NSV sums
 $S \oplus \Opc{\gamma\N_\sigma}$ and $D_S \oplus \Opc{\gamma\N_\sigma}$ as
 covered in both directions.
@@ -499,9 +499,9 @@ Szentmikl\'ossy's complete duality: under $\mathsf{MA}(\aleph_1)$, a compact
 Hausdorff space is hereditarily separable \emph{if and only if} it is perfectly
 normal ($\mathrm{hSep} \iff \Tsix$). Because the entire $\Tsix$ layer is
 $100\%$ resolved ($25/25$), \cref{thm:ma-szentmiklossy-s} implies that every
-one of the $18$ remaining unresolved $\mathrm{hSep}$ candidates (all of which
+one of the $12$ remaining unresolved $\mathrm{hSep}$ candidates (all of which
 satisfy $\mathrm{hSep} \land \neg\Tsix$) is formally refuted under
-$\mathsf{MA}(\aleph_1)$---so none can admit a $\ZFC$ witness, and all $38$
+$\mathsf{MA}(\aleph_1)$---so none can admit a $\ZFC$ witness, and all $44$
 conditional $\mathrm{hSep}$ witnesses under $\mathfrak{b}=\aleph_1$, $\CH$, and
 $\Diam$ are covered in both directions.
 
@@ -855,35 +855,17 @@ closures are disjoint by Step~2. Thus $(x_\delta)_{\delta < \omega_1}$ is an
 $\omega_1$-free sequence in $X$, the desired contradiction.
 \end{proof}
 
-\Cref{thm:pfa-dow-juhasz}(2) has an immediate, decisive impact on the $598$-row
-compact Hausdorff classification:
-\begin{itemize}
-  \item Across the $160$ unresolved candidates, \cref{thm:pfa-dow-juhasz}(2)
-    refutes $30$ candidates in total, of which \textbf{$15$ are newly refuted}
-    (untouched by any of our earlier $\mathfrak{t}=\cont$, $2^{\aleph_1}>\cont$,
-    $\mathsf{MA}(\aleph_1)$, $\diamondsuit_{\mathrm{stat}}$, or pure
-    $\mathsf{OCA}$ exclusions): all $6$ non-$\mathrm{ccc}$ $\mathrm{SeqC}$ rows,
-    all $3$ separable $\Tfive$ non-$\mathrm{SeqC}$ rows, and all $6$ separable
-    $\mathrm{SeqC}$ rows in
-    $t\le\omega \land w\le\cont \land \neg(|X|\le\cont)$. This raises
-    Lean-verified conditional refutations of the $160$ unresolved candidates
-    from $139/160$ ($86.9\%$, pure $\mathrm{Con}(\ZFC)$) to
-    \textbf{$154/160$ ($96.2\%$)}, closing every single remaining large
-    countably tight non-sequential unresolved row.
-  \item Across the $249$ conditional-only profiles,
-    \cref{thm:pfa-dow-juhasz}(2) hits $42$ profiles, establishing
-    \textbf{$21$ additional opposing exclusions} (spanning Fedorchuk
-    partial-duplicate, Parovi\v{c}enko, sum, product, and wedge compacta
-    realised under $\Diam$ with $t\le\omega \land w\le\cont \land |X| > \cont$),
-    bringing the total count of two-sided
-    conditional witnesses to $131/249$ before the following exclusions.
-\end{itemize}
+\Cref{thm:pfa-dow-juhasz}(2) excludes six profiles without certified
+witnesses, all completely normal Efimov profiles. The three nonseparable
+ones also have exclusions under $\mathsf{MA}(\aleph_1)$. Among the $273$
+conditional witnesses the same bound excludes $66$, including the
+twenty-four of \cref{sec:terminal}.
 
 \begin{remark}[Comparison with Balogh's theorem]
 \label{rem:dj-vs-balogh}
 Balogh~\cite{balogh-1989} obtained sequentiality of countably tight compact
 Hausdorff spaces from $\mathsf{PFA}$ alone. The cardinal bound above suffices
-for the fifteen exclusions just counted. To recover sequentiality in Model~12
+for the three additional exclusions just counted. To recover sequentiality in Model~12
 we shall combine a variant of the same forcing with $\mathfrak{t}=\cont$
 (\cref{thm:compact-sequentiality}).
 \end{remark}
@@ -1044,7 +1026,7 @@ each profile once. It records two-sided evidence without claiming formal
 syntactic independence proofs for the individual topological sentences.
 \begin{table}[htbp]
 \centering
-\caption{Conditional witnesses with opposing exclusions ($181$ of $249$).
+\caption{Conditional witnesses with opposing exclusions ($205$ of $273$).
 The groups overlap. See \cref{app:conditional} for the disjoint index.}
 \label{tab:strict-independence}
 \scriptsize
@@ -1055,14 +1037,14 @@ Profile family & Consistent witness (axiom) & Refutation theorem (axiom) \\
 \midrule
 $\mathrm{LO} \land \mathrm{ccc} \land \neg\mathrm{Sep}$ (Suslin compacta, $3$ profiles) & $S$, $S \oplus \Cset$, $D_S$ ($\ST$, \cref{thm:suslin-spaces}) & \cref{thm:ma-suslin-elim} ($\mathsf{MA}(\aleph_1)$) \\
 $\Tsix \land \neg\mathrm{hSep}$ (compact $L$-spaces, $12$ profiles) & $S$, $X_{\mathrm{SC}}$, $D_S$, $\N \cup K_T$, $\N \cup S$, $K_{\mathrm{Kun}}$ ($\ST$/$\CH$) & \cref{thm:ma-szentmiklossy} ($\mathsf{MA}(\aleph_1)$) \\
-$\mathrm{hSep} \land \neg\Tsix$ (compact $S$-spaces, $38$ profiles) & $X_{\mathrm{S}}^*$, $K_{\mathrm{S}}$, $K_{\mathrm{Luz}}$, $K_{\mathrm{Lcomb}}$, $O^*$, $F_{\Diam}$ ($\mathfrak{b}=\aleph_1$/$\CH$/$\Diam$) & \cref{thm:ma-szentmiklossy-s} ($\mathsf{MA}(\aleph_1)$) \\
+$\mathrm{hSep} \land \neg\Tsix$ (compact $S$-spaces, $44$ profiles) & $X_{\mathrm{S}}^*$, $K_{\mathrm{S}}$, $K_{\mathrm{Luz}}$, $K_{\mathrm{Lcomb}}$, $O^*$, $F_{\Diam}$ ($\mathfrak{b}=\aleph_1$/$\CH$/$\Diam$) & \cref{thm:ma-szentmiklossy-s} ($\mathsf{MA}(\aleph_1)$) \\
 $\mathrm{Cor} \land \mathrm{ccc} \land \neg\mathrm{Met}$ ($9$ profiles) & $K_{\mathrm{Kun}}$, $K_{\mathrm{Kun}}^3$, $(K_{\mathrm{Kun}}^2/\Delta)\times(\omega+1)$ ($\CH$, \cref{thm:kunen-corson}) & \cref{thm:ma-corson-ccc} ($\mathsf{MA}(\aleph_1)$) \\
 $\mathrm{ccc} \land t\le\omega \land \neg\mathrm{Sep}$ & $S$, $K_{\mathrm{Kun}}$, measure Fedorchuk ($\ST$/$\CH$/$\Diam$) & \cref{thm:ma-sapirovskii-sep} ($\mathsf{MA}(\aleph_1)$) \\
 $|X|\le\cont \land \neg\mathrm{SeqC}$ (small non-$\mathrm{SeqC}$ / Efimov) & $\{0, 1\}^{\omega_1}$, $F_{77}$ family ($\mathfrak{s}=\aleph_1 \land 2^{\aleph_1}=\cont$, \cref{thm:cubes-omega1,subsec:fedorchuk-77}) & \cref{cor:ch-card-seqc} ($\mathfrak{t}=\cont$, $\mathfrak{p}=\cont$, $\mathsf{MA}(\sigma\text{-centred})$, $2^{\aleph_1}>\cont$, or $\CH$) \\
 $\mathrm{ED} \land w\le\cont \land \neg\mathrm{ccc}$ ($1$ profile) & $\beta D(\omega_1)$ ($2^{\aleph_1}=\cont$, \cref{prop:beta-omega1}) & \cref{thm:ch-ed-weight-ccc} ($\CH$ / $2^{\aleph_1}>\cont$) \\
 $\mathrm{Sep} \land \mathrm{Sc} \land \Tfive \land \neg\mathrm{hSep}$ & $\Opc{\Psi(\mathcal{A}_Q)}$, $K_{\mathrm{NSV}}$ ($\mathsf{MA}(\sigma\text{-centred})+\neg\CH$ / $\mathsf{MA}(\aleph_1)+\mathsf{NSV}$) & \cref{thm:jones-scattered-hsep} ($2^{\aleph_1}>\cont$ / $\CH$) \\
 $\mathrm{ccc} \land \neg(t\le\omega) \land \Tfive$ ($5$ profiles: $3$ separable, $2$ non-separable) & $K_{\mathrm{NSV}}$, $\Opc{\gamma\N_\sigma}$, $S \oplus \Opc{\gamma\N_\sigma}$, $D_S \oplus \Opc{\gamma\N_\sigma}$ (Models~6 and~6b, \cref{thm:nsv-gamma-n,thm:suslin-nsv}) & \cref{thm:not-two-pow-ccc-t5-tight} ($2^{\aleph_1}>\cont$ / $\CH$); \cref{thm:oca-sep-t5-tight} (pure $\mathsf{OCA}$, separable cases) \\
-$t\le\omega \land w\le\cont \land |X|>\cont$ ($42$ conditional profiles; $21$ newly independent) & Fedorchuk compactum, partial/stalk duplicates, Parovi\v{c}enko and wedge variants ($\Diam$, \cref{ch:diamond-efimov}) & \cref{thm:pfa-dow-juhasz} ($\mathsf{PFA}$, Dow--Juh\'asz~$2023$, Model~12) \\
+$t\le\omega \land w\le\cont \land |X|>\cont$ ($66$ conditional profiles) & Fedorchuk compactum, partial/stalk duplicates, Parovi\v{c}enko and wedge variants ($\Diam$, \cref{ch:diamond-efimov}) & \cref{thm:pfa-dow-juhasz} ($\mathsf{PFA}$, Dow--Juh\'asz~$2023$, Model~12) \\
 $\mathrm{Dy}\land\neg\mathrm{Met}\land\neg\beta\N$ & Cube, sum and cone (\cref{thm:cubes-omega1}) & \cref{cor:dyadic-ch} ($\CH$) \\
 $(t\le\omega\lor\Tfive)\land\neg\mathrm{SeqC}$ & Fedorchuk compacta and variants ($\Diam$) & \cref{thm:sequence-closure} (Model~12) \\
 $t\le\omega\land\neg\mathrm{Seq}$ & Ostaszewski compacta and variants ($\Diam$) & \cref{thm:compact-sequentiality} (Model~12) \\
@@ -1071,7 +1053,7 @@ $t\le\omega\land\neg\mathrm{Seq}$ & Ostaszewski compacta and variants ($\Diam$) 
 \end{table}
 
 % ============================================================================
-\section{Resolution of the Size-\texorpdfstring{$\le 2$}{<= 2} Frontier and the Seven Remaining Size-\texorpdfstring{$3$}{3} Triples}
+\section{Resolution of the Size-\texorpdfstring{$\le 2$}{<= 2} Frontier and the Six Remaining Size-\texorpdfstring{$3$}{3} Triples}
 \label{sec:frontier-size2}
 % ============================================================================
 
@@ -1079,14 +1061,14 @@ Across the twenty-eight properties there are $28 \times 2 = 56$ single-property
 literals and $\binom{28}{2} \times 4 = 1{,}512$ signed pairs of literals, for a
 total of $1{,}568$ literal combinations of size $\le 2$. \textbf{All $1{,}568$
 combinations of size $\le 2$ are $100\%$ resolved ($0$ remaining)}: every one
-is either realised by one of our $438$ verified witnesses ($189$ in $\ZFC$ plus
-$249$ conditional) or excluded by the $\ZFC$ theorems of
+is either realised by one of our $462$ verified witnesses ($189$ in $\ZFC$ plus
+$273$ conditional) or excluded by the $\ZFC$ theorems of
 Part~\ref{part:theorems}.
 
-All $160$ candidates without certified witnesses have conditional exclusions.
-Of these, $139$ use the ordinary models and $21$ use Model~12.
+All $136$ candidates without certified witnesses have conditional exclusions.
+Of these, $127$ use the ordinary models and $9$ use Model~12.
 Within this inventory the minimal unresolved frontier consists
-of just \textbf{$7$ size-$3$ literal triples}.
+of just \textbf{$6$ size-$3$ literal triples}.
 Every small-cardinality Efimov triple, the non-countably-tight Efimov triple
 $\neg(t\le\omega) \land \neg\mathrm{Conv} \land \neg\beta\N$, and both
 completely normal uncountable-tightness triples
@@ -1094,14 +1076,15 @@ $\mathrm{ccc} \land \neg(t\le\omega) \land \Tfive$ and
 $\mathrm{Sep} \land \neg(t\le\omega) \land \Tfive$ (eliminated by
 $K_{\mathrm{NSV}}$ and $S \oplus \Opc{\gamma\N_\sigma}$ in
 \cref{sec:nsv-gamma-n}) are completely closed.
-\Cref{tab:ch-frontier-size2} displays the complete list of all $7$ remaining
+\Cref{tab:ch-frontier-size2} displays the complete list of all $6$ remaining
 minimal size-$3$ triples.
 
 \input{generated/frontier_table}
 
 Counting published forcing arguments as well, Triples~1 and~5 have
-witnesses by \cref{sec:small-tight}. Five triples still lack witnesses.
-Two concern complete normality and convergence (Triples~2 and~4), two
+witnesses by \cref{sec:small-tight}. Four triples still lack witnesses.
+Two concern complete normality and convergence (Triples~2 and~4), and two
 concern hereditary paracompactness of completely normal Corson or Eberlein
-compacta (Triples~3 and~6), and one asks for a large hereditarily separable
+compacta (Triples~3 and~6). The earlier Triple~7 has a witness by
+\cref{sec:terminal}, a large hereditarily separable
 sequentially compact space (Triple~7).

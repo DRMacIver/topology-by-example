@@ -565,6 +565,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.Em
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.EmbeddableInRealLine X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
     TopologyByExample.PolishSpaces.compact_embeddableInRealLine_linearlyOrderable
+-- compact-implies-omega-bounded: Compact spaces are ω-bounded
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
+    ∀ s : Set X, s.Countable → IsCompact (closure s) :=
+    fun _ _ ↦ isClosed_closure.isCompact
 -- compact-metric-no-separated-sequence: Compact metric sets contain no infinite uniformly separated sequence
 noncomputable example := @TopologyByExample.CompleteErdos.no_compact_separated_sequence
 assert_standard_axioms TopologyByExample.CompleteErdos.no_compact_separated_sequence
