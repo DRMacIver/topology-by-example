@@ -14713,8 +14713,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 17 (Michael), Question 2.1, p. 274; pearl-2007-open-problems-ii, Ch. 4, p. 24",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. One of the central open problems in the theory of generalized metric spaces and mapping characterizations (Gruenhage, Lin, Tanaka).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Chen (1999) answered the Michael–Nagami question negatively. The counterexample here is a quotient with two-point fibers.",
       "rank": 419,
       "id": "TBE-OP-0419"
     },
@@ -89072,8 +89072,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 68 (Lin), Question 2(a), p. 732",
-      "axioms_or_forcing_note": "ZFC (Chen 1999 gave a non-regular Hausdorff counterexample, and Chen 2003 gave a regular counterexample assuming a sigma'-set for s-images).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The example for TBE-OP-0419 is regular and has two-point fibers, yet has no compact-covering representation even with separable fibers.",
       "rank": 3078,
       "id": "TBE-OP-3078"
     },
@@ -89101,7 +89101,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 68 (Lin), Question 2(b), p. 732",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "The regular Hausdorff space in TBE-OP-0419 is a quotient by a map with two-point fibers and is no compact-covering s-image of a metrizable space.",
       "rank": 3079,
       "id": "TBE-OP-3079"
     },
