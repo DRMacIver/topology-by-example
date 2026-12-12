@@ -45,7 +45,7 @@ variable {X : Type*} [TopologicalSpace X] [T1Space X] [Nontrivial X] [Biconnecte
 
 /-- An open set whose boundary is controlled by `T`, and whose closure is
 totally disconnected away from an exceptional set `F`. -/
-private structure Piece (T F H : Set X) : Prop where
+structure Piece (T F H : Set X) : Prop where
   op : IsOpen H
   ne : H.Nonempty
   away : Disjoint H F
@@ -95,7 +95,9 @@ private theorem Piece.split (h : Piece T F H) :
   exact (hab ⟨closure_mono inter_subset_right hz, hf⟩).elim
     (disjoint_left.mp hcb hz') (disjoint_left.mp hca hz)
 
-private theorem Piece.sequence (h : Piece T F H) (htclosed : IsClosed T) (ht : T.Countable) :
+/-- Split an open piece repeatedly. The closures meet pairwise only on the exceptional
+set. Their traces on the closed countable set are locally finite off that set of exceptions. -/
+theorem Piece.sequence (h : Piece T F H) (htclosed : IsClosed T) (ht : T.Countable) :
     ∃ U : ℕ → Set X, (∀ n, Piece T F (U n)) ∧
       (∀ i j, i < j → closure (U i) ∩ closure (U j) ⊆ F) ∧
       ∀ x ∉ F, ∃ A ∈ 𝓝 x, {n | ((closure (U n) ∩ T) ∩ A).Nonempty}.Finite := by
