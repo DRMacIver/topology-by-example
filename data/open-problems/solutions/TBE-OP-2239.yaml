@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2239
+resolution: literature_resolution
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CantorOrbit.not_2239
+notes: >-
+  Dranishnikov's product of antipodal double covers (1990, Theorem 1)
+  has Cantor fibers. Every continuous real function is constant on at
+  least one of them. Two disjoint closed sets meeting all fibers would
+  give a separating function contradicting this property.
