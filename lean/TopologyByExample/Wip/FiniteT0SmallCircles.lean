@@ -64,19 +64,22 @@ def projectCircle : bundle.Space →o circle4Code.Space :=
 
 theorem split : ∀ i, projectCircle (bundleCircle i) = i := by decide +kernel
 
-theorem bundleCircle_injective (x : circle4Code.Space) :
-    Function.Injective (FundamentalGroup.map (continuousMap bundleCircle) x) := by
-  let i := continuousMap bundleCircle
-  let p := continuousMap projectCircle
-  have hi : p.comp i = ContinuousMap.id _ := ContinuousMap.ext split
+theorem injective_of_split {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (i : C(X, Y)) (p : C(Y, X)) (hi : p.comp i = ContinuousMap.id _) (x : X) :
+    Function.Injective (FundamentalGroup.map i x) := by
   have hc : FundamentalGroupoid.map i ⋙ FundamentalGroupoid.map p =
-      𝟭 (FundamentalGroupoid circle4Code.Space) := by
+      𝟭 (FundamentalGroupoid X) := by
     rw [← FundamentalGroupoid.map_comp, hi, FundamentalGroupoid.map_id]
   have hf : (FundamentalGroupoid.map i ⋙ FundamentalGroupoid.map p).Faithful :=
-    hc.symm ▸ inferInstanceAs (𝟭 (FundamentalGroupoid circle4Code.Space)).Faithful
+    hc.symm ▸ inferInstanceAs (𝟭 (FundamentalGroupoid X)).Faithful
   intro u v huv
   have he := congrArg (FundamentalGroup.map p (i x)) huv
   exact CategoryTheory.End.ext (hf.map_injective (congrArg CategoryTheory.End.asHom he))
+
+theorem bundleCircle_injective (x : circle4Code.Space) :
+    Function.Injective (FundamentalGroup.map (continuousMap bundleCircle) x) :=
+  injective_of_split (continuousMap bundleCircle) (continuousMap projectCircle)
+    (ContinuousMap.ext split) x
 
 /-- A split map on the right lets the cylinder retract onto the left target. -/
 def retractLeft {A X Y : Type} [PartialOrder A] [PartialOrder X] [PartialOrder Y]

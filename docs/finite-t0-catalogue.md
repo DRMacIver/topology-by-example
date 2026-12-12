@@ -171,8 +171,8 @@ each agreement theorem.
 ```sh
 uv run tools/gen_finite_t0_small_cores.py --check --homology work/small-check
 cd lean
-lake build --wfail TopologyByExample.Wip.FiniteT0SmallCircles TopologyByExample.Wip.FiniteT0FullHomologyCertValues
-lake lint -- --no-build TopologyByExample.Wip.FiniteT0SmallCircles TopologyByExample.Wip.FiniteT0SmallOrders
+lake build --wfail TopologyByExample.Wip.FiniteT0SmallHolonomy TopologyByExample.Wip.FiniteT0FullHomologyCertValues
+lake lint -- --no-build TopologyByExample.Wip.FiniteT0SmallHolonomy TopologyByExample.Wip.FiniteT0SmallCircles TopologyByExample.Wip.FiniteT0SmallOrders
 lake env lean ../work/small-check/Free80.lean
 lake env lean ../work/small-check/Bundle70.lean
 ```
@@ -206,16 +206,26 @@ facts alone do not identify either model up to homotopy.
 
 The 154-point double mapping cylinder retains the four-point seam. It
 retracts onto the 80-point side and fails the fixed point property.
-`SmallOrders.joined_aspherical` requires asphericity of both orders and
-a nontrivial image of a loop on the 80-point side. Asphericity implies
-torsion-freeness here, so detecting the loop in a finite quotient suffices.
-The historical cell moves and finite quotient calculation still need
-proofs. The archived 146-point gluing identifies the circles directly.
+The certificate in `FiniteT0SmallHolonomy` assigns a permutation of eight
+sheets to every strict comparable pair and checks composition along every
+three-point chain. The marked loop through points 2, 63, 7, 10 and the
+loop through 2, 75, 7, 10 have noncommuting images. This proves the marked
+loop is nontrivial and the fundamental groups of the 80-point order and
+the cylinder are nonabelian. These conclusions hold without asphericity.
+
+`SmallOrders.Sheets.aspherical_of_cores` reduces asphericity of the
+cylinder to asphericity of both orders. Asphericity implies torsion-freeness
+here, so the nontrivial loop would have infinite order. Proving asphericity
+of the two cores remains open in this development. The historical cell
+moves are still unchecked in Lean.
+
+The archived 146-point gluing identifies the circles directly.
 Transport to that order, the tree identifications and the remaining
 profile coordinates require additional checks.
 
 With cached imports, Lake reported 1.6 s for the orders and 2.2 s for the
-marked maps and cylinder. In separate synchronous declaration profiles,
+marked maps and cylinder. The additional permutation and loop proofs took
+3.8 s. In separate synchronous declaration profiles,
 the largest individual checks were the degree-two chain identities
 `rows_ok_3_2` on the 80-point side (3.70 s) and `rows_ok_3_1` on the
 70-point side (2.76 s). Reuse the homology of each core across gluings
