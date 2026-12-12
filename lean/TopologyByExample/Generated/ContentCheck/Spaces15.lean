@@ -90,6 +90,7 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalArithmeticCases
+public import TopologyByExample.Theorems.CardinalityAlephOne
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CardinalityTransfers
@@ -110,6 +111,7 @@ public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DenseTraceBiconnected
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -132,6 +134,7 @@ public import TopologyByExample.Theorems.FinalTopologyArcs
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
@@ -145,6 +148,7 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
@@ -197,6 +201,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -273,6 +278,10 @@ example (X : Type u) [LinearOrder X] (h_countable_bounded : ∀ s : Set X, s.Cou
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) :
     CompactSpace (Topology.WithUpperSet X) :=
     TopologyByExample.ClosedRayTopologies.compactSpace h_has_bot
+-- Family value closed-ray-topologies/has-generic-point: has-generic-point = true when has-top
+example (X : Type u) [LinearOrder X] (h_has_top : ∃ x : X, IsTop x) :
+    TopologyByExample.HasGenericPoint (Topology.WithUpperSet X) :=
+    TopologyByExample.ClosedRayTopologies.hasGenericPoint h_has_top
 -- Family value closed-ray-topologies/hereditarily-connected: hereditarily-connected = true
 example (X : Type u) [LinearOrder X] :
     TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpperSet X) :=
@@ -281,6 +290,10 @@ example (X : Type u) [LinearOrder X] :
 example (X : Type u) [LinearOrder X] [h_nonempty : Nonempty X] :
     Nonempty (Topology.WithUpperSet X) :=
     inferInstance
+-- Family value closed-ray-topologies/not-has-generic-point: has-generic-point = false when no-top
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] :
+    ¬(TopologyByExample.HasGenericPoint (Topology.WithUpperSet X)) :=
+    TopologyByExample.ClosedRayTopologies.not_hasGenericPoint
 -- Family value closed-ray-topologies/not-scattered: scattered = false when not-reverse-well-ordered
 example (X : Type u) [LinearOrder X] (h_not_reverse_well_ordered : ¬WellFoundedGT X) :
     ¬(TopologyByExample.ScatteredSpace (Topology.WithUpperSet X)) :=
@@ -575,6 +588,10 @@ example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) [h_countable : Countable X] :
     CompactSpace (Topology.WithUpperSet X) := by
   exact TopologyByExample.ClosedRayTopologies.compactSpace h_has_bot
+-- closed-ray-bounded-rationals: has-generic-point = true, from closed-ray-topologies/has-generic-point, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) [h_countable : Countable X] :
+    TopologyByExample.HasGenericPoint (Topology.WithUpperSet X) := by
+  exact TopologyByExample.ClosedRayTopologies.hasGenericPoint h_has_top
 -- closed-ray-bounded-rationals: hereditarily-connected = true, from closed-ray-topologies/hereditarily-connected, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) [h_countable : Countable X] :
     TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpperSet X) := by
@@ -639,6 +656,10 @@ example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top 
     Nonempty (Topology.WithUpperSet X) := by
   have h_nonempty : Nonempty X := ⟨h_has_bot.choose⟩
   exact inferInstance
+-- closed-ray-omega-one: has-generic-point = false, from closed-ray-topologies/not-has-generic-point, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    ¬(TopologyByExample.HasGenericPoint (Topology.WithUpperSet X)) := by
+  exact TopologyByExample.ClosedRayTopologies.not_hasGenericPoint
 -- closed-ray-omega-one: separable = false, from closed-ray-topologies/not-separable, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
     ¬(TopologicalSpace.SeparableSpace (Topology.WithUpperSet X)) := by
@@ -650,6 +671,9 @@ example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top 
 -- closed-ray-omega-one: arc-connected = false
 example : ¬(TopologyByExample.ArcConnectedSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
     TopologyByExample.OrdinalRayArcs.closedRay.1
+-- closed-ray-omega-one: cardinality-aleph-one = true
+example : Cardinal.mk (Topology.WithUpperSet TopologyByExample.OmegaOne) = Cardinal.aleph 1 :=
+    TopologyByExample.OrdinalCardinalities.closedRay
 -- closed-ray-omega-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk (Topology.WithUpperSet TopologyByExample.OmegaOne) ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CardinalityBoundCoverage.closedRayOmegaOne
@@ -688,6 +712,9 @@ example : BaireSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
 -- cofinite-right-ray-omega-one-plus-one: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne) :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.not_biconnected
+-- cofinite-right-ray-omega-one-plus-one: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.CofiniteRightRayOmegaOnePlusOne = Cardinal.aleph 1 :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.cardinality
 -- cofinite-right-ray-omega-one-plus-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.CofiniteRightRayOmegaOnePlusOne ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.atMost
@@ -930,6 +957,9 @@ example : TopologyByExample.AnticompactSpace TopologyByExample.LexicographicInte
 -- lexicographic-integer-omega-one: baire = true
 example : BaireSpace TopologyByExample.LexicographicIntegerOmegaOne :=
     TopologyByExample.LexicographicIntegerOmegaOne.instBaireSpace
+-- lexicographic-integer-omega-one: cardinality-aleph-one = false
+example : ¬(Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne = Cardinal.aleph 1) :=
+    TopologyByExample.CardinalityAlephOne.ne_of_power TopologyByExample.LexicographicIntegerOmegaOne.cardinality_eq
 -- lexicographic-integer-omega-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.LexicographicIntegerOmegaOne.cardinality_atMost
@@ -1079,6 +1109,9 @@ example : Nonempty TopologyByExample.NatTwoTopsAlexSpace :=
     inferInstance
 -- omega-one
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOne := inferInstance
+-- omega-one: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.aleph 1 :=
+    TopologyByExample.OrdinalCardinalities.omegaOne
 -- omega-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.OmegaOne ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.omegaOne_cardinalityAtMostTwoToContinuum
@@ -1109,6 +1142,9 @@ example : FirstCountableTopology TopologyByExample.OmegaOne :=
 -- omega-one: linearly-orderable = true
 example : ∃ o : LinearOrder TopologyByExample.OmegaOne, @OrderTopology TopologyByExample.OmegaOne _ o.toPreorder :=
     TopologyByExample.OmegaOne.exists_linearOrder_orderTopology
+-- omega-one: locally-countable = true
+example : TopologyByExample.LocallyCountableSpace TopologyByExample.OmegaOne :=
+    TopologyByExample.OmegaOne.locallyCountable
 -- omega-one: omega-bounded = true
 example : ∀ s : Set TopologyByExample.OmegaOne, s.Countable → IsCompact (closure s) :=
     TopologyByExample.OmegaOne.omegaBounded
@@ -1118,6 +1154,9 @@ example : ¬(PerfectlyNormalSpace TopologyByExample.OmegaOne) :=
 -- omega-one: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOne :=
     TopologyByExample.OmegaOne.scatteredSpace
+-- omega-one: weakly-lindelof = false
+example : ¬(TopologyByExample.WeaklyLindelofSpace TopologyByExample.OmegaOne) :=
+    TopologyByExample.WeaklyLindelofSpace.not_of_bounded TopologyByExample.OmegaOne.bddAbove_of_countable
 -- omega-one: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOne :=
     TopologyByExample.OmegaOne.instWeaklyLocallyCompactSpace
@@ -1250,12 +1289,18 @@ example : PreconnectedSpace TopologyByExample.PointedRationalExtension :=
 -- pointed-rational-extension: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.PointedRationalExtension :=
     TopologyByExample.PointedRationalExtension.countablyMetacompactSpace
+-- pointed-rational-extension: cut-point-space = true
+example : TopologyByExample.CutPointSpace TopologyByExample.PointedRationalExtension :=
+    TopologyByExample.PointedExtension.cutPointSpace
 -- pointed-rational-extension: first-countable = true
 example : FirstCountableTopology TopologyByExample.PointedRationalExtension :=
     TopologyByExample.PointedRationalExtension.firstCountableTopology
 -- pointed-rational-extension: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.PointedRationalExtension) :=
     TopologyByExample.PointedRationalExtension.not_locallyConnectedSpace
+-- pointed-rational-extension: locally-countable = true
+example : TopologyByExample.LocallyCountableSpace TopologyByExample.PointedRationalExtension :=
+    TopologyByExample.PointedRationalExtension.locallyCountable
 -- pointed-rational-extension: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.PointedRationalExtension) :=
     TopologyByExample.PointedRationalExtension.not_pseudocompactSpace

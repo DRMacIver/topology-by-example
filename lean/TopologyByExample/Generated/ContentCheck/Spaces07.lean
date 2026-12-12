@@ -69,11 +69,13 @@ public import TopologyByExample.Spaces.NovakCompactSets
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakNotNormal
 public import TopologyByExample.Spaces.NovakPair
+public import TopologyByExample.Spaces.NovakPartition
 public import TopologyByExample.Spaces.NovakProducts
 public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.NovakScattered
 public import TopologyByExample.Spaces.NovakSpace
 public import TopologyByExample.Spaces.NovakSquare
+public import TopologyByExample.Spaces.NovakTightness
 public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne
@@ -82,6 +84,9 @@ public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatKhalimskyOmegaOne
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.PolBaire
+public import TopologyByExample.Spaces.PolLocalMetric
+public import TopologyByExample.Spaces.PolSpace
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
@@ -121,6 +126,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.DeletedDiameterMetacompact
 public import TopologyByExample.Theorems.DeletedDiscArcs
 public import TopologyByExample.Theorems.DenseFilterExpansion
@@ -157,6 +163,7 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
@@ -216,6 +223,7 @@ public import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -416,6 +424,9 @@ example : Nontrivial TopologyByExample.CofiniteWithDiscreteTail :=
     inferInstance
 -- cohen-modified-plank
 noncomputable example : TopologicalSpace TopologyByExample.CohenModifiedPlank := inferInstance
+-- cohen-modified-plank: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.CohenModifiedPlank = Cardinal.aleph 1 :=
+    TopologyByExample.CohenModifiedPlank.cardinality
 -- cohen-modified-plank: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.CohenModifiedPlank ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CohenModifiedPlank.cardinalityAtMostTwoToContinuum
@@ -470,6 +481,9 @@ example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.Cohen
 -- cohen-modified-plank: t2 = true
 example : T2Space TopologyByExample.CohenModifiedPlank :=
     inferInstance
+-- cohen-modified-plank: weakly-lindelof = false
+example : ¬(TopologyByExample.WeaklyLindelofSpace TopologyByExample.CohenModifiedPlank) :=
+    TopologyByExample.CohenModifiedPlank.not_weaklyLindelof
 -- cohen-modified-plank: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.CohenModifiedPlank) :=
     TopologyByExample.CohenModifiedPlank.not_weaklyLocallyCompactSpace
@@ -900,6 +914,9 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivi
     TopologyByExample.MillerPowerDeletedCorkscrewBlowUp.nontrivial required_pos_ch
 -- misra-subspace
 noncomputable example : TopologicalSpace TopologyByExample.MisraSubspace := inferInstance
+-- misra-subspace: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.MisraSubspace = Cardinal.aleph 1 :=
+    TopologyByExample.MisraSubspace.cardinality
 -- misra-subspace: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.MisraSubspace ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.MisraSubspace.cardinality
@@ -972,6 +989,9 @@ noncomputable example := @TopologyByExample.nonempty_homeomorph_nestedIntervalTo
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_nestedIntervalTopology
 -- novak-space
 noncomputable example : TopologicalSpace TopologyByExample.NovakSpace.Carrier := inferInstance
+-- novak-space: cardinality-2-to-c = true
+example : Cardinal.mk TopologyByExample.NovakSpace.Carrier = 2 ^ Cardinal.continuum :=
+    TopologyByExample.NovakSpace.cardinal_carrier
 -- novak-space: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.NovakSpace.Carrier ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.NovakSpace.cardinalityAtMostTwoToContinuum
@@ -987,6 +1007,12 @@ example : ¬(CompletelyNormalSpace TopologyByExample.NovakSpace.Carrier) :=
 -- novak-space: completely-regular = true
 example : CompletelyRegularSpace TopologyByExample.NovakSpace.Carrier :=
     inferInstance
+-- novak-space: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread TopologyByExample.NovakSpace.Carrier) :=
+    TopologyByExample.NovakSpace.not_countableSpread
+-- novak-space: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.NovakSpace.Carrier) :=
+    TopologyByExample.NovakSpace.not_countablyTightSpace
 -- novak-space: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.NovakSpace.Carrier :=
     inferInstance
@@ -1029,6 +1055,9 @@ assert_standard_axioms TopologyByExample.NovakSpace.exists_discrete_continuum
 -- Result novak-space/novak-terasaka-pair: The Novák–Terasaka pair
 noncomputable example := @TopologyByExample.NovakSpace.exists_countablyCompact_pair
 assert_standard_axioms TopologyByExample.NovakSpace.exists_countablyCompact_pair
+-- Result novak-space/partition: A partition of the Stone–Čech remainder
+noncomputable example := @TopologyByExample.NovakSpace.partition_selection
+assert_standard_axioms TopologyByExample.NovakSpace.partition_selection
 -- Result novak-space/selection: Size of the eligible sets
 noncomputable example := @TopologyByExample.NovakAccumulation.cardinal_eligible
 assert_standard_axioms TopologyByExample.NovakAccumulation.cardinal_eligible
@@ -1092,6 +1121,9 @@ example : Nontrivial (OnePoint TopologyByExample.OmegaOne) :=
     inferInstance
 -- omega-one-plus-one-doubled-endpoint
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint := inferInstance
+-- omega-one-plus-one-doubled-endpoint: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.OmegaOnePlusOneDoubledEndpoint = Cardinal.aleph 1 :=
+    TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint
 -- omega-one-plus-one-doubled-endpoint: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.OmegaOnePlusOneDoubledEndpoint ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint
@@ -1221,6 +1253,38 @@ example : Nonempty TopologyByExample.OpenNatKhalimskyOmegaOne :=
 -- Condition nontrivial of open-nat-khalimsky-omega-one
 example : Nontrivial TopologyByExample.OpenNatKhalimskyOmegaOne :=
     TopologyByExample.OpenNatKhalimskyOmegaOne.nontrivial
+-- pol-space
+noncomputable example : TopologicalSpace TopologyByExample.Pol.Space := inferInstance
+-- pol-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.Pol.Space = Cardinal.continuum :=
+    TopologyByExample.Pol.cardinality
+-- pol-space: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.Pol.Space :=
+    TopologyByExample.Pol.isolated
+-- pol-space: locally-countable = false
+example : ¬(TopologyByExample.LocallyCountableSpace TopologyByExample.Pol.Space) :=
+    TopologyByExample.Pol.not_locallyCountableSpace
+-- pol-space: locally-metrizable = true
+example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.Pol.Space :=
+    TopologyByExample.Pol.locallyMetrizable
+-- pol-space: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.Pol.Space) :=
+    TopologyByExample.Pol.not_scatteredSpace
+-- pol-space: submetrizable = true
+example : TopologyByExample.SubmetrizableSpace TopologyByExample.Pol.Space :=
+    TopologyByExample.Pol.submetrizable
+-- pol-space: weakly-lindelof = false
+example : ¬(TopologyByExample.WeaklyLindelofSpace TopologyByExample.Pol.Space) :=
+    TopologyByExample.Pol.not_weaklyLindelof
+-- pol-space: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.Pol.Space) :=
+    TopologyByExample.Pol.not_weaklyLocallyCompactSpace
+-- Result pol-space/closed-baire-space: A closed copy of Baire space
+noncomputable example := @TopologyByExample.Pol.isClosedEmbedding_baire
+assert_standard_axioms TopologyByExample.Pol.isClosedEmbedding_baire
+-- Result pol-space/metrizable-initial-segments: Metrizability of the bounded subspaces
+noncomputable example := @TopologyByExample.Pol.metrizable_initial
+assert_standard_axioms TopologyByExample.Pol.metrizable_initial
 -- rational-sequence-compactification
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.RationalSequence) := inferInstance
 -- rational-sequence-compactification: first-countable = false
@@ -1551,6 +1615,9 @@ example : TopologyByExample.ScatteredSpace TopologyByExample.ThomasPlank :=
 -- thomas-plank: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.ThomasPlank :=
     TopologyByExample.ThomasPlank.totallySeparatedSpace
+-- thomas-plank: weakly-lindelof = true
+example : TopologyByExample.WeaklyLindelofSpace TopologyByExample.ThomasPlank :=
+    TopologyByExample.WeaklyLindelofSpace.deleted_plank OnePoint.infty
 -- thomas-plank: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank :=
     TopologyByExample.ThomasPlank.weaklyLocallyCompactSpace

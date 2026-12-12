@@ -128,6 +128,7 @@ public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableExtentEmbeddings
+public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.DenseTraceBiconnected
@@ -147,13 +148,16 @@ public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.EllentuckMetacompact
 public import TopologyByExample.Theorems.EllentuckVanDouwen
+public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FinalTopologyArcs
+public import TopologyByExample.Theorems.FixedPointProperty
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittRealcompactification
@@ -212,6 +216,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SorgenfreyPerfectPlane
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
@@ -287,6 +292,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     AlexandrovDiscrete (TopologyByExample.ClosedExtension X) :=
     inferInstance
+-- Family value particular-point-topologies/at-least-three-points: at-least-three-points = true when nontrivial
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    3 ≤ Cardinal.mk (TopologyByExample.ClosedExtension X) :=
+    TopologyByExample.SmallCardinalities.three_option (X := X)
 -- Family value particular-point-topologies/countable: countable = true when countable
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] :
     Countable (TopologyByExample.ClosedExtension X) :=
@@ -295,6 +304,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] :
     Finite (TopologyByExample.ClosedExtension X) :=
     inferInstance
+-- Family value particular-point-topologies/fixed-point-property: fixed-point-property = true
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.FixedPointProperty (TopologyByExample.ClosedExtension X) :=
+    TopologyByExample.ClosedExtension.fixedPointProperty
 -- Family value particular-point-topologies/has-dispersion-point: has-dispersion-point = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X) :=
@@ -856,6 +869,9 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Infinit
 -- infinite-cage: connected = true
 example : PreconnectedSpace TopologyByExample.InfiniteCage :=
     TopologyByExample.InfiniteCage.preconnectedSpace
+-- infinite-cage: embeddable-in-euclidean-space = true
+example : TopologyByExample.EuclideanEmbeddable TopologyByExample.InfiniteCage :=
+    TopologyByExample.EuclideanEmbeddable.spatial
 -- infinite-cage: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.InfiniteCage) :=
     TopologyByExample.InfiniteCage.not_locallyConnectedSpace
@@ -1143,6 +1159,9 @@ example : CompactSpace TopologyByExample.OverlappingInterval :=
 -- overlapping-interval: countable = false
 example : ¬(Countable TopologyByExample.OverlappingInterval) :=
     TopologyByExample.OverlappingInterval.not_countable
+-- overlapping-interval: has-generic-point = true
+example : TopologyByExample.HasGenericPoint TopologyByExample.OverlappingInterval :=
+    TopologyByExample.OverlappingInterval.hasGenericPoint
 -- overlapping-interval: hyperconnected = true
 example : PreirreducibleSpace TopologyByExample.OverlappingInterval :=
     TopologyByExample.OverlappingInterval.instPreirreducibleSpace
@@ -1190,6 +1209,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     Countable (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
+-- particular-point-countable: fixed-point-property = true, from particular-point-topologies/fixed-point-property, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
+    TopologyByExample.FixedPointProperty (TopologyByExample.ClosedExtension X) := by
+  exact TopologyByExample.ClosedExtension.fixedPointProperty
 -- particular-point-countable: has-dispersion-point = true, from particular-point-topologies/has-dispersion-point, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X) := by
@@ -1240,10 +1263,18 @@ example : Nontrivial Bool :=
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
     AlexandrovDiscrete (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
+-- particular-point-finite: at-least-three-points = true, from particular-point-topologies/at-least-three-points, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    3 ≤ Cardinal.mk (TopologyByExample.ClosedExtension X) := by
+  exact TopologyByExample.SmallCardinalities.three_option (X := X)
 -- particular-point-finite: finite = true, from particular-point-topologies/finite, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
     Finite (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
+-- particular-point-finite: fixed-point-property = true, from particular-point-topologies/fixed-point-property, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    TopologyByExample.FixedPointProperty (TopologyByExample.ClosedExtension X) := by
+  exact TopologyByExample.ClosedExtension.fixedPointProperty
 -- particular-point-finite: has-dispersion-point = true, from particular-point-topologies/has-dispersion-point, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
     TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X) := by
@@ -1264,6 +1295,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finit
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
     TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
+-- particular-point-finite: at-least-four-points = false
+example : ¬(4 ≤ Cardinal.mk (TopologyByExample.ClosedExtension Bool)) :=
+    TopologyByExample.SmallCardinalities.not_four (TopologyByExample.SmallCardinalities.option_three Cardinal.mk_bool)
 -- particular-point-uncountable
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension (WithDiscreteTopology ℝ)) := inferInstance
 -- member particular-point-uncountable of particular-point-topologies: hypothesis uncountable; witness X := WithDiscreteTopology ℝ
@@ -1275,6 +1309,10 @@ example : Uncountable (WithDiscreteTopology ℝ) :=
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     AlexandrovDiscrete (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
+-- particular-point-uncountable: fixed-point-property = true, from particular-point-topologies/fixed-point-property, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    TopologyByExample.FixedPointProperty (TopologyByExample.ClosedExtension X) := by
+  exact TopologyByExample.ClosedExtension.fixedPointProperty
 -- particular-point-uncountable: has-dispersion-point = true, from particular-point-topologies/has-dispersion-point, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X) := by
@@ -1344,6 +1382,9 @@ example : PreconnectedSpace TopologyByExample.PointedIrrationalExtension :=
 -- pointed-irrational-extension: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.PointedIrrationalExtension) :=
     TopologyByExample.PointedIrrationalExtension.not_countablyMetacompactSpace
+-- pointed-irrational-extension: cut-point-space = true
+example : TopologyByExample.CutPointSpace TopologyByExample.PointedIrrationalExtension :=
+    TopologyByExample.PointedExtension.cutPointSpace
 -- pointed-irrational-extension: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.PointedIrrationalExtension) :=
     TopologyByExample.PointedIrrationalExtension.not_locallyConnectedSpace
@@ -1391,6 +1432,9 @@ example : CompactSpace (PrimeSpectrum ℤ) :=
 -- prime-ideal-topology: countable = true
 example : Countable (PrimeSpectrum ℤ) :=
     TopologyByExample.CardinalitySpaceCoverage.primeIdeal_countable
+-- prime-ideal-topology: has-generic-point = true
+example : TopologyByExample.HasGenericPoint (PrimeSpectrum ℤ) :=
+    TopologyByExample.PrimeIdealTopology.hasGenericPoint
 -- prime-ideal-topology: has-isolated-point = false
 example : ¬(TopologyByExample.HasIsolatedPoint (PrimeSpectrum ℤ)) :=
     TopologyByExample.PrimeIdealTopology.not_hasIsolatedPoint
@@ -1702,6 +1746,9 @@ noncomputable example := @TopologyByExample.SorgenfreyLine.isGδ_of_isClosed_pro
 assert_standard_axioms TopologyByExample.SorgenfreyLine.isGδ_of_isClosed_prod
 -- special-luzin-set
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.SpecialLuzinSpace := inferInstance
+-- special-luzin-set: cardinality-aleph-one = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.SpecialLuzinSpace = Cardinal.aleph 1 :=
+    (TopologyByExample.SpecialLuzinSpace.cardinalityContinuum required_pos_ch).trans required_pos_ch
 -- special-luzin-set: cardinality-c = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.SpecialLuzinSpace = Cardinal.continuum :=
     TopologyByExample.SpecialLuzinSpace.cardinalityContinuum required_pos_ch

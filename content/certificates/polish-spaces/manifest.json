@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-  "input_sha256": "03800173a862b9e50aca76c062810a888a1423428f72deccec5141be9ebdf08b",
+  "input_sha256": "4aa0c66dfa39083f844733ddabc3813cf821894a3b88a01478893446cb1add6d",
   "properties": [
     "connected",
     "path-connected",
@@ -4134,29 +4134,29 @@
     "classify": "TopologyByExample.Slices.PolishSpaces.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "c19c79c2aa1f1f8e878418062a616cfff634e3e5dddb66c563727be5f171064d",
-    "CandidateCoverage.lean": "a53189937478a5a7a674a492a3705e74cbe97809c6860ff035b8275553d7b4d5",
-    "WitnessCore.lean": "e19f037251799aa2549f4486bdccb429b41c374b49ae9a457d3911e0cc64b76c",
+    "CandidateTable.lean": "c14ed9e3c185236cc04ce0088210f58a271284bd75cd6423efb0e2e75150ad4a",
+    "CandidateCoverage.lean": "62ffa38b5c52513b54b00421d91126b9901becaf9073ce49e202d4cbbe146329",
+    "WitnessCore.lean": "1d390a4ce612149b02229e8e4c7581ab2057c07dfe209396da944cc1a6faef2d",
     "WitnessShared00.lean": "7235342556f9274ed46e1ee94e3dccc52f959e438866c04eeb20ed6ea7dbb70f",
     "WitnessShared01.lean": "5f02bd30f806e6c9f0937965e7db48a7ec2a32c40b30febf7de35316dd1fadba",
     "WitnessShared02.lean": "bcdf65c111146fd605b6b844bb6d8ceb60f8b23d6cc161522e4973f5c42ea098",
     "WitnessShared03.lean": "ddc651493a7c181436e9a17b2c602cd6767a1eab1788f69aae407b26ed954a56",
     "WitnessShard00.lean": "18a9d3dcca46c6c56d134784de4cccc3540c73a8338f6df8d82bba771bb4c1f8",
     "WitnessShard01.lean": "f44975fca132f787524a6057514c82d4d1695f822d71451cdbd8efee2d24fe10",
-    "WitnessShard02.lean": "e980278748ba1a184456f97eddf6d9051f2050f80ba16ba4e8a1b0b27a4fad6e",
-    "WitnessShard03.lean": "6f31f56e8e7c74b0415b6cb7175b03efa494430b997a184b3a8d1b79bef1c9b7",
+    "WitnessShard02.lean": "42ec4eb0eb3d8f62eba9ec8aa032da6c559e85862326892c3a0e03490e851416",
+    "WitnessShard03.lean": "0463bad71259249a2e45280b3f28bedb45f69cda1a7f5892f612ef83640cfaba",
     "WitnessShard04.lean": "e77529086466a1020c4d9c0b797deec470665c1d35fe2f156e3114ee5573e095",
     "WitnessShard05.lean": "ea1071b41dd15e740d83e0831494dce1ae0d212b27995f2a3313ce06af837bb3",
-    "WitnessShard06.lean": "5a35d4fdce29bd5137d7e3fc3638068a0d133f05d9bdeac9d2d3115cafe48e9f",
+    "WitnessShard06.lean": "157982da478c1d66c5bcf5fd0da7ea6119dfedccda223de077b3f1e054a856ec",
     "WitnessShard07.lean": "cc9cdf706d7d8580e7c4c654cf674eb3c56d2579da0da0c059f3888445a01f23",
-    "WitnessShard08.lean": "6254b9a3f31091a9029c5cf65ed404013c566e870cb0d8bcb19667e8259e4ac5",
+    "WitnessShard08.lean": "025b1106f634d00ce3fe474abcebb331e5016f05eb0148a831ab2bf6272fe89a",
     "WitnessShard09.lean": "1e336147197ff7e2d3d413742f71e0718eb3cd1bd49cb786fe9559c0d546e6f2",
     "WitnessShard10.lean": "46d9f0b21050a284186141bcf1af6a592963ed61251ff5c6f23dd98a00580bf0",
     "WitnessShard11.lean": "f14b09a64e1e82581c9a1b26312f8297fcf5f38fc519ec4172a76f62b686139a",
     "WitnessShard12.lean": "fad1353b77d562e8512769810c2bad65f6e3afc76ba3709f76bed455d48003a8",
     "WitnessShard13.lean": "ac65582974300520dbc76a6c6c0362e43d34b7b0e33a51c6a1e1b3e6cffa1fe0",
-    "WitnessShard14.lean": "c97fc197a452e4b6d4cc568dc40abf3d046210aeb9b007ca93c5aa0a31d823a9",
-    "WitnessShard15.lean": "5671f11c7ed3c5a65ea6aa2711cc84ad5bd20ebee79727505d3a443e56fab56c",
+    "WitnessShard14.lean": "2181b91cefcf1e5ec67319f32ccf81c71e8dd6e98ce8cd3c9c4d2435e4e6812d",
+    "WitnessShard15.lean": "d0beb080dd6e8da3321d6c8d4c4f7a94295bfdbb1b14ea9716806215a1b97920",
     "AllWitnessRows.lean": "571c96799c35491259a94612d4b16cccc1c2c1b0aa950071e495b11971880b52",
     "StudyClassification.lean": "72e36a2367a8ed38b65a6ed06a039a8604d156d8411caad32bc5ad59b3ae235b"
   },
@@ -4166,7 +4166,7 @@
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "d62cc393bc924f032f9225cddcbae36a64593484c0382b9e33d0fd12e2c67f94"
+    "source_sha256": "52292a1451bdedafdfb3e0a8ec5521513239b05f679e5a42b1e1cd7bc6a84643"
   },
   "import_plan": {
     "format": 1,
@@ -4174,7 +4174,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "c6705b9aa7625ca8599c545faa39f2ce9810776caad24d112d34e556c318d8dc",
+        "body_sha256": "9549534244cf459a34537677b6b5ac917449239f11cea9b0b9cf340108deb07e",
         "imports": [
           {
             "kind": "public import",
@@ -4185,7 +4185,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "b194d484351323091f619f7cdb899574311afbcfc67ad30f5e3fd75771cadf5f",
+        "body_sha256": "2e883084260379ceb6aeee2dbcd57a6a5a1a00e3cff459142ea21d4ad72a5679",
         "imports": [
           {
             "kind": "public import",
@@ -4212,7 +4212,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "38ac5bbe0a7d16d28966789d3eb03502e5a9752f5c68af43961b5d7f6e26624f",
+        "body_sha256": "a8304e831fe566f7e66e4b5ba58f19e68f937b827f2d4554b26b55dda6e3b27e",
         "imports": [
           {
             "kind": "public import",
@@ -4481,6 +4481,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.EuclideanEmbedding"
           },
           {
             "kind": "import",
@@ -8153,7 +8157,7 @@
       "WitnessShard02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "b973609bd45b5e849d58c9e8e6f91179f2acae23788436d05d2a6aa8d27c8581",
+        "body_sha256": "9b10309f8fd8b30e4d016fe34607d88c7fc3c22fa57b83ce662580a7350f5d0f",
         "imports": [
           {
             "kind": "public import",
@@ -8473,6 +8477,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.EuclideanEmbedding"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -8752,7 +8760,7 @@
       "WitnessShard03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "61b7b4f1a67390796fe246ef9215d3e0bc39fffeeb31fc44c09fd65f32abb468",
+        "body_sha256": "7e91580ae9b2021603fae0fc7e2d26ec115d1df79737cc351b6f88cf61ee7dc2",
         "imports": [
           {
             "kind": "public import",
@@ -9013,6 +9021,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.EuclideanEmbedding"
           },
           {
             "kind": "import",
@@ -10357,7 +10369,7 @@
       "WitnessShard06.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "c57e1eb71ddbb6ca76af6822bf88087c8673628f40e10fa9c784f4deccf35f39",
+        "body_sha256": "2956288ad72d0a8b5e3e45e3e13c68d7515b3d40a9ed2c33b17ce6b4e0616f44",
         "imports": [
           {
             "kind": "public import",
@@ -10666,6 +10678,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.EarringArcs"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.EuclideanEmbedding"
           },
           {
             "kind": "import",
@@ -11451,7 +11467,7 @@
       "WitnessShard08.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "9f657b6b473d158bb2d3b56b86d579332ac41c20a8c203b646b52062986ae1bf",
+        "body_sha256": "67d54810d7b716c2c5eba51c303b9e1b68224590dbefaab00feb3464bb8e3a8d",
         "imports": [
           {
             "kind": "public import",
@@ -11768,6 +11784,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.EuclideanEmbedding"
           },
           {
             "kind": "import",
@@ -14729,7 +14749,7 @@
       "WitnessShard14.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "42ca52778a1fecbf1d8a236d7bbdb15771ee9cfdc3c08c90e82658712004f99f",
+        "body_sha256": "3b5e321ddef10aafe9bf69f5747066c30d8a35eaffa8278acaa71c222fdd7fd2",
         "imports": [
           {
             "kind": "public import",
@@ -15013,6 +15033,10 @@
           },
           {
             "kind": "import",
+            "module": "TopologyByExample.Theorems.EuclideanEmbedding"
+          },
+          {
+            "kind": "import",
             "module": "TopologyByExample.Theorems.ExcludedPointTopologies"
           },
           {
@@ -15276,7 +15300,7 @@
       "WitnessShard15.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "e19f3b5164dcd37eb929825fc3afd7ff07ff0842e78e9b64cdb90bb148d9b316",
+        "body_sha256": "456b5f4c099349dd4344d29f92f2b7732b88ce1e4cca172bb2a910c48392ad1b",
         "imports": [
           {
             "kind": "public import",
@@ -15581,6 +15605,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.DowkerAlephTwo.Topology"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.EuclideanEmbedding"
           },
           {
             "kind": "import",

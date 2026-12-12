@@ -84,6 +84,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CardinalityAlephOne
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -172,6 +173,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SpaceProperties.SorgenfreyPowerBaire
@@ -541,6 +543,9 @@ example : Nonempty (ℕ → TopologyByExample.SorgenfreyLine) :=
     inferInstance
 -- deleted-tychonoff-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.DeletedTychonoffCorkscrew.Space := inferInstance
+-- deleted-tychonoff-corkscrew: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.DeletedTychonoffCorkscrew.Space = Cardinal.aleph 1 :=
+    TopologyByExample.DeletedTychonoffCorkscrew.cardinality
 -- deleted-tychonoff-corkscrew: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.DeletedTychonoffCorkscrew.Space ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.DeletedTychonoffCorkscrew.cardinality
@@ -1334,6 +1339,9 @@ example : ∀ s : Set (Topology.WithUpper ℝ × WithDiscreteTopology ℝ), s.In
     TopologyByExample.RightOrderRealsTimesDiscreteReals.limitPointCompact
 -- rudin-dowker-space
 noncomputable example : TopologicalSpace TopologyByExample.RudinDowker.Space := inferInstance
+-- rudin-dowker-space: cardinality-aleph-one = false
+example : ¬(Cardinal.mk TopologyByExample.RudinDowker.Space = Cardinal.aleph 1) :=
+    TopologyByExample.CardinalityAlephOne.ne_of_sequences TopologyByExample.RudinDowker.cardinality
 -- Case 1 of rudin-dowker-space/cardinality-at-most-2-to-c: power-continuum-at-least-aleph-omega → cardinality-at-most-2-to-c = true
 example : (Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum) → (Cardinal.mk TopologyByExample.RudinDowker.Space ≤ 2 ^ Cardinal.continuum) :=
     TopologyByExample.RudinDowker.cardinalityAtMostPowerContinuum_of_alephOmega_le
@@ -1408,6 +1416,9 @@ example : Nontrivial TopologyByExample.RudinDowker.Space :=
     inferInstance
 -- sierpinski-space
 noncomputable example : TopologicalSpace Prop := inferInstance
+-- sierpinski-space: at-least-three-points = false
+example : ¬(3 ≤ Cardinal.mk Prop) :=
+    TopologyByExample.SmallCardinalities.not_three Cardinal.mk_Prop
 -- sierpinski-space: completely-normal = true
 example : CompletelyNormalSpace Prop :=
     inferInstance

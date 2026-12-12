@@ -125,6 +125,7 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
@@ -143,6 +144,7 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
@@ -179,6 +181,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.StationaryGraphTail
@@ -193,6 +196,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -719,6 +723,9 @@ example : Nontrivial TopologyByExample.DeletedCorkscrewBernsteinSpace :=
     inferInstance
 -- deleted-dieudonne-plank
 noncomputable example : TopologicalSpace TopologyByExample.DeletedDieudonnePlank := inferInstance
+-- deleted-dieudonne-plank: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.DeletedDieudonnePlank = Cardinal.aleph 1 :=
+    TopologyByExample.OrdinalCardinalities.deletedDieudonne
 -- deleted-dieudonne-plank: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.DeletedDieudonnePlank ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.OrdinalCardinalities.deletedDieudonne
@@ -761,6 +768,9 @@ example : ¬(SequentialSpace TopologyByExample.DeletedDieudonnePlank) :=
 -- deleted-dieudonne-plank: sequentially-discrete = false
 example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.DeletedDieudonnePlank) :=
     TopologyByExample.DeletedDieudonnePlank.not_sequentiallyDiscreteSpace
+-- deleted-dieudonne-plank: weakly-lindelof = true
+example : TopologyByExample.WeaklyLindelofSpace TopologyByExample.DeletedDieudonnePlank :=
+    TopologyByExample.WeaklyLindelofSpace.deleted_plank TopologyByExample.Fortissimo.point
 -- deleted-dieudonne-plank: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.DeletedDieudonnePlank) :=
     TopologyByExample.DeletedDieudonnePlank.not_weaklyLocallyCompactSpace
@@ -1013,6 +1023,9 @@ noncomputable example : TopologicalSpace TopologyByExample.ErdosSpace := inferIn
 -- erdos-space: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ErdosSpace = Cardinal.continuum :=
     TopologyByExample.ErdosSpace.cardinalityContinuum
+-- erdos-space: embeddable-in-euclidean-space = true
+example : TopologyByExample.EuclideanEmbeddable TopologyByExample.ErdosSpace :=
+    TopologyByExample.EuclideanEmbeddable.erdos
 -- erdos-space: has-isolated-point = false
 example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.ErdosSpace) :=
     TopologyByExample.ErdosSpace.not_hasIsolatedPoint
@@ -1406,6 +1419,12 @@ example : Nontrivial TopologyByExample.OpenNatTychonoffPlank :=
     TopologyByExample.OpenNatTychonoffPlank.nontrivial
 -- point-plus-indiscrete-pair
 noncomputable example : TopologicalSpace (Unit ⊕ WithTopology Bool ⊤) := inferInstance
+-- point-plus-indiscrete-pair: at-least-four-points = false
+example : ¬(4 ≤ Cardinal.mk (Unit ⊕ WithTopology Bool ⊤)) :=
+    TopologyByExample.SmallCardinalities.not_four (TopologyByExample.SmallCardinalities.sum_three TopologyByExample.SmallCardinalities.pair)
+-- point-plus-indiscrete-pair: at-least-three-points = true
+example : 3 ≤ Cardinal.mk (Unit ⊕ WithTopology Bool ⊤) :=
+    (TopologyByExample.SmallCardinalities.sum_three TopologyByExample.SmallCardinalities.pair).ge
 -- point-plus-indiscrete-pair: countable = true
 example : Countable (Unit ⊕ WithTopology Bool ⊤) :=
     inferInstance
@@ -1461,6 +1480,9 @@ example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.Rational
 -- rational-extension-plane: first-countable = true
 example : FirstCountableTopology TopologyByExample.RationalExtensionPlane :=
     TopologyByExample.RationalExtensionPlane.firstCountableTopology
+-- rational-extension-plane: locally-countable = true
+example : TopologyByExample.LocallyCountableSpace TopologyByExample.RationalExtensionPlane :=
+    TopologyByExample.RationalExtensionPlane.locallyCountable
 -- rational-extension-plane: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RationalExtensionPlane) :=
     TopologyByExample.RationalExtensionPlane.not_pseudocompactSpace

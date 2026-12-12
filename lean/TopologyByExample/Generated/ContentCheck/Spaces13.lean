@@ -119,6 +119,7 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.EverywhereDoubledArcs
 public import TopologyByExample.Theorems.EverywhereDoubledMetacompact
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -141,6 +142,8 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalCountabilityObstructions
+public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.ManifoldArcs
 public import TopologyByExample.Theorems.Metacompactness
@@ -197,6 +200,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -316,6 +320,9 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ClosedT
 -- closed-topologists-sine-curve: connected = true
 example : PreconnectedSpace TopologyByExample.ClosedTopologistsSineCurve :=
     TopologyByExample.ClosedTopologistsSineCurve.preconnectedSpace
+-- closed-topologists-sine-curve: embeddable-in-euclidean-space = true
+example : TopologyByExample.EuclideanEmbeddable TopologyByExample.ClosedTopologistsSineCurve :=
+    TopologyByExample.EuclideanEmbeddable.planar
 -- closed-topologists-sine-curve: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.PolishSpaces.closedSineCurve_not_embeddableInRealLine
@@ -661,6 +668,9 @@ example : TopologyByExample.AlmostDiscreteSpace TopologyByExample.FortissimoSier
 -- fortissimo-sierpinski: anticompact = true
 example : TopologyByExample.AnticompactSpace TopologyByExample.FortissimoSierpinski :=
     TopologyByExample.FortissimoSierpinski.anticompactSpace
+-- fortissimo-sierpinski: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.FortissimoSierpinski = Cardinal.aleph 1 :=
+    TopologyByExample.OrdinalCardinalityRemainder.fortissimoSierpinski
 -- fortissimo-sierpinski: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.FortissimoSierpinski ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.OrdinalCardinalityRemainder.fortissimoSierpinski
@@ -1080,6 +1090,9 @@ example : FirstCountableTopology TopologyByExample.MysiorPlane :=
 -- mysior-plane: has-isolated-point = true
 example : TopologyByExample.HasIsolatedPoint TopologyByExample.MysiorPlane :=
     TopologyByExample.MysiorPlane.hasIsolatedPoint
+-- mysior-plane: locally-countable = false
+example : ¬(TopologyByExample.LocallyCountableSpace TopologyByExample.MysiorPlane) :=
+    TopologyByExample.MysiorPlane.not_locallyCountable
 -- mysior-plane: metacompact = true
 example : TopologyByExample.MetacompactSpace TopologyByExample.MysiorPlane :=
     inferInstance
@@ -1095,6 +1108,9 @@ example : TopologyByExample.ScatteredSpace TopologyByExample.MysiorPlane :=
 -- mysior-plane: t1 = true
 example : T1Space TopologyByExample.MysiorPlane :=
     inferInstance
+-- mysior-plane: weakly-lindelof = false
+example : ¬(TopologyByExample.WeaklyLindelofSpace TopologyByExample.MysiorPlane) :=
+    TopologyByExample.MysiorPlane.not_weaklyLindelof
 -- mysior-plane: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.MysiorPlane) :=
     TopologyByExample.MysiorPlane.not_weaklyLocallyCompactSpace
@@ -1561,6 +1577,9 @@ noncomputable example : TopologicalSpace TopologyByExample.WheelDetachedSpokes :
 -- wheel-detached-spokes: connected = true
 example : PreconnectedSpace TopologyByExample.WheelDetachedSpokes :=
     TopologyByExample.WheelDetachedSpokes.preconnectedSpace
+-- wheel-detached-spokes: embeddable-in-euclidean-space = true
+example : TopologyByExample.EuclideanEmbeddable TopologyByExample.WheelDetachedSpokes :=
+    TopologyByExample.EuclideanEmbeddable.planar
 -- wheel-detached-spokes: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.WheelDetachedSpokes) :=
     TopologyByExample.WheelDetachedSpokes.not_locallyConnectedSpace

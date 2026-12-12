@@ -62,6 +62,7 @@ public import TopologyByExample.Theorems.CWComplexOperators
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
+public import TopologyByExample.Theorems.CardinalityAlephOne
 public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
@@ -109,7 +110,11 @@ public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableExtentSum
 public import TopologyByExample.Theorems.CountableRemainderMetacompact
+public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CountablyCompactFullNormality
+public import TopologyByExample.Theorems.CozeroComplements
+public import TopologyByExample.Theorems.CutPointProduct
+public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DeletedProduct
 public import TopologyByExample.Theorems.DendriteTreeRepresentation
 public import TopologyByExample.Theorems.DendriteUniversality
@@ -137,14 +142,17 @@ public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.DowkerCompactProduct
 public import TopologyByExample.Theorems.DowkerProduct
 public import TopologyByExample.Theorems.EngelkingIntegration
+public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FinalTopologyArcs
+public import TopologyByExample.Theorems.FixedPointProperty
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
+public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HahnMazurkiewicz
 public import TopologyByExample.Theorems.HasClosedPoint
@@ -168,6 +176,7 @@ public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalArcCardinality
+public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.MengerNotHurewicz
 public import TopologyByExample.Theorems.Metacompactness
@@ -202,6 +211,7 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.ParacompactScattered
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PartitionTopology
+public import TopologyByExample.Theorems.PathClasses
 public import TopologyByExample.Theorems.PathDispersionUltraconnected
 public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.PathlessConeLocal
@@ -228,6 +238,7 @@ public import TopologyByExample.Theorems.PolishSpacesZeroDimClose
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.ProductTransfersExtra
+public import TopologyByExample.Theorems.PropertyCombinations
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.PseudocompactCovers
 public import TopologyByExample.Theorems.RayExtensions
@@ -241,6 +252,7 @@ public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
 public import TopologyByExample.Theorems.SelectionCardinalResults
 public import TopologyByExample.Theorems.SelectionCovers
+public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -253,6 +265,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineResolutionAtomic
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SpecializationPairs
@@ -287,6 +300,7 @@ public import TopologyByExample.Theorems.UniformConeCovering
 public import TopologyByExample.Theorems.UniformConeLocalProperties
 public import TopologyByExample.Theorems.UniformConeTransfers
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
@@ -381,6 +395,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X
 -- arc-like-continua-planar: Arc-like continua are planar
 noncomputable example := @TopologyByExample.ArcLike.HasIntervalMaps.exists_plane_embedding
 assert_standard_axioms TopologyByExample.ArcLike.HasIntervalMaps.exists_plane_embedding
+-- basically-disconnected-implies-cozero-complemented: Basically disconnected spaces are cozero complemented
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnectedSpace X] :
+    TopologyByExample.CozeroComplementedSpace X :=
+    TopologyByExample.basicallyDisconnected_cozeroComplemented
 -- biconnected-continuous-images-real-functions: Real functions on images of locally connected spaces in biconnected spaces
 noncomputable example := @TopologyByExample.BiconnectedSpace.eq_comp_of_continuous
 assert_standard_axioms TopologyByExample.BiconnectedSpace.eq_comp_of_continuous
@@ -419,6 +437,10 @@ assert_standard_axioms TopologyByExample.ScaleSets.concentrated_withFiniteSuppor
 -- branching-dendrite-universality: A universality criterion for dendrites
 noncomputable example := @TopologyByExample.DendriteSpace.exists_embedding_into_branching
 assert_standard_axioms TopologyByExample.DendriteSpace.exists_embedding_into_branching
+-- cardinality-aleph-one-implies-uncountable: A space of cardinality $\aleph_1$ is uncountable
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph 1) :
+    ¬(Countable X) :=
+    TopologyByExample.CardinalityAlephOne.not_countable h1
 -- cardinality-at-most-c-not-less-implies-cardinality-c: Every space of cardinality at most $\mathfrak{c}$ and not smaller than $\mathfrak{c}$ has cardinality $\mathfrak{c}$
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ Cardinal.continuum) (h2 : ¬(Cardinal.mk X < Cardinal.continuum)) :
     Cardinal.mk X = Cardinal.continuum :=
@@ -491,10 +513,18 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CountablyTightSpace X) → (TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedExtension X))) :=
     TopologyByExample.closedExtension_countablyTightSpace
+-- closed-extension-fixed-point-property: The closed extension of a T₁ space has the fixed-point property
+example (X : Type u) [TopologicalSpace X] :
+    ((T1Space X) → (TopologyByExample.FixedPointProperty (TopologyByExample.ClosedExtension X))) :=
+    fun h ↦ let _ := h; TopologyByExample.ClosedExtension.fixedPointProperty
 -- closed-extension-has-closed-point: Closed extensions preserve having a closed point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasClosedPoint X] :
     TopologyByExample.HasClosedPoint (TopologyByExample.ClosedExtension X) :=
     TopologyByExample.hasClosedPoint_closedExtension
+-- closed-extension-has-generic-point: A closed extension has a generic point
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HasGenericPoint (TopologyByExample.ClosedExtension X))) :=
+    TopologyByExample.ClosedExtension.hasGenericPoint
 -- closed-extension-lindelof: A closed extension is Lindelöf iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (LindelofSpace (TopologyByExample.ClosedExtension X)) ↔ (LindelofSpace X) :=
@@ -527,6 +557,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (SeqCompactSpace (TopologyByExample.ClosedExtension X)) ↔ (SeqCompactSpace X) :=
     TopologyByExample.ClosedExtension.seqCompactSpace_iff
+-- closed-extension-small-cardinalities: Three and four points in a closed extension
+example (X : Type u) [TopologicalSpace X] :
+    ((Subsingleton X) ∨ (3 ≤ Cardinal.mk (TopologyByExample.ClosedExtension X))) ∧ ((4 ≤ Cardinal.mk (TopologyByExample.ClosedExtension X)) → (3 ≤ Cardinal.mk X)) ∧ ((3 ≤ Cardinal.mk X) → (4 ≤ Cardinal.mk (TopologyByExample.ClosedExtension X))) :=
+    TopologyByExample.SmallCardinalities.extension (X := X)
 -- closed-extension-sober: A closed extension is sober iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.SoberSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.SoberSpace X) :=
@@ -586,6 +620,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [FrechetU
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.RadialSpace X] (h4 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.compact_t2_radial_ccc_cardAtMostContinuum h4
+-- compact-ultraconnected-implies-has-focal-point: Every nonempty compact ultraconnected space has a focal point
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.UltraconnectedSpace X] [Nonempty X] :
+    TopologyByExample.HasFocalPoint X :=
+    TopologyByExample.HasFocalPoint.of_compact
 -- compact-zero-dim-2nd-t1-no-iso-nonempty-implies-group: Nonempty compact crowded zero-dimensional second-countable T1 spaces admit a group structure
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [ZeroDimensionalSpace X] [SecondCountableTopology X] [T1Space X] (h5 : ¬(TopologyByExample.HasIsolatedPoint X)) [Nonempty X] :
     TopologyByExample.AdmitsTopologicalGroupStructure X :=
@@ -607,6 +645,18 @@ example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [T0Space X]
 -- composants-dense: Composants of continua are dense
 noncomputable example := @TopologyByExample.dense_composant
 assert_standard_axioms TopologyByExample.dense_composant
+-- conditions-imply-polish: A space that is separable and completely metrizable is Polish
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] :
+    TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X :=
+    TopologyByExample.PropertyCombinations.Polish.intro
+-- conditions-imply-stone-space: A space that is compact, Hausdorff, and totally disconnected is a Stone space
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TotallyDisconnectedSpace X] :
+    CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X :=
+    TopologyByExample.PropertyCombinations.StoneSpace.intro
+-- conditions-imply-tychonoff: A space that is completely regular and Hausdorff is Tychonoff
+example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [T2Space X] :
+    CompletelyRegularSpace X ∧ T2Space X :=
+    TopologyByExample.PropertyCombinations.Tychonoff.intro
 -- connected-countable-implies-strongly-connected: Countable connected spaces are strongly connected
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [Countable X] :
     TopologyByExample.StronglyConnectedSpace X :=
@@ -647,6 +697,10 @@ assert_standard_axioms TopologyByExample.continuousMap_secondCountable_separable
 -- continuum-aleph-two-implies-not-ch: If $\mathfrak c=\aleph_2$, then CH fails.
 noncomputable example := @TopologyByExample.CardinalArithmeticCases.aleph_two_implies_not_ch
 assert_standard_axioms TopologyByExample.CardinalArithmeticCases.aleph_two_implies_not_ch
+-- continuum-space-implies-t2: Every space that is a continuum is Hausdorff
+example (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) :
+    T2Space X :=
+    TopologyByExample.PropertyCombinations.ContinuumSpace.toT2 h1
 -- contractible-implies-acyclic: Contractible spaces are acyclic
 example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
     TopologyByExample.AcyclicSpace X :=
@@ -786,6 +840,10 @@ assert_standard_axioms TopologyByExample.seqCompactSpace_pi
 example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.SoberSpace X] [LocallyCompactSpace X] [TopologyByExample.CoherentSpace X] :
     SecondCountableTopology X :=
     TopologyByExample.countable_sober_locallyCompact_coherent_secondCountable
+-- countable-spread-implies-countable-extent: Countable spread implies countable extent
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSpread X] :
+    ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
+    TopologyByExample.countableExtent_of_countableSpread
 -- countable-t1-paths-constant: In a countable T₁ space only equal points are joined by a path
 noncomputable example := @Joined.eq_of_countable
 assert_standard_axioms Joined.eq_of_countable
@@ -808,6 +866,10 @@ assert_standard_axioms TopologyByExample.countablyParacompactSpace_iff_exists_op
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyParacompactSpace X] [PreirreducibleSpace X] :
     CountablyCompactSpace X :=
     TopologyByExample.countablyCompactSpace_of_countablyParacompactSpace_of_preirreducibleSpace
+-- cut-point-space-implies-has-cut-point: Cut-point spaces have a cut point
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
+    TopologyByExample.HasCutPoint X :=
+    TopologyByExample.CutPointSpace.hasCutPoint
 -- cw-compact-connected-dim1-euler-zero-implies-abelian-pi1: Compact connected one-dimensional CW-complexes with vanishing Euler characteristic have abelian fundamental group
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] [TopologyByExample.EulerCharacteristicZeroSpace X] :
     TopologyByExample.AbelianFundamentalGroupSpace X :=
@@ -884,6 +946,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.FiniteCantorBendixsonRankSpace X :=
     TopologyByExample.finiteCantorBendixsonRankSpace_of_discreteTopology
+-- discrete-implies-locally-finite: Discrete spaces are locally finite
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.LocallyFiniteSpace X :=
+    TopologyByExample.LocallyFiniteSpace.of_discrete
 -- discrete-implies-p-space: Discrete spaces are P-spaces
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.PSpace X :=
@@ -953,6 +1019,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLin
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.HomogeneousSpace X] (h3 : ¬(TotallyDisconnectedSpace X)) :
     LocallyConnectedSpace X :=
     TopologyByExample.PolishSpaces.embeddableInRealLine_homogeneous_not_totallyDisconnected_locallyConnected h3
+-- embeddable-in-real-line-implies-embeddable-in-euclidean-space: Spaces embeddable in the real line embed in Euclidean space
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] :
+    TopologyByExample.EuclideanEmbeddable X :=
+    TopologyByExample.EuclideanEmbeddable.of_real_line
 -- extremally-disconnected-connected-implies-hyperconnected: Connected extremally disconnected spaces are hyperconnected
 example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [PreconnectedSpace X] :
     PreirreducibleSpace X :=
@@ -1025,6 +1095,26 @@ assert_standard_axioms TopologyByExample.GoodDowker.ordinal_initial_segments
 -- hahn-mazurkiewicz: Hahn–Mazurkiewicz theorem
 noncomputable example := @TopologyByExample.Peano.hahn_mazurkiewicz
 assert_standard_axioms TopologyByExample.Peano.hahn_mazurkiewicz
+-- has-cut-point-implies-at-least-three-points: A space with a cut point has at least three points
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCutPoint X] :
+    3 ≤ Cardinal.mk X :=
+    TopologyByExample.SmallCardinalities.three_of_hasCutPoint
+-- has-cut-point-implies-connected: Spaces with a cut point are connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCutPoint X] :
+    PreconnectedSpace X :=
+    inferInstance
+-- has-focal-point-homogeneous-implies-indiscrete: Every homogeneous space with a focal point is indiscrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] [TopologyByExample.HomogeneousSpace X] :
+    IndiscreteTopology X :=
+    TopologyByExample.HasFocalPoint.indiscrete_of_homogeneous
+-- has-generic-point-implies-locally-path-connected: Every space with a generic point is locally path connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] :
+    LocallyPathConnectedSpace X :=
+    TopologyByExample.HasGenericPoint.locally_path_connected
+-- has-generic-point-implies-separable: Every space with a generic point is separable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] :
+    TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.HasGenericPoint.separable
 -- hausdorff-alexandroff: Hausdorff–Alexandroff theorem
 noncomputable example := @TopologyByExample.Peano.exists_cantor_surjection
 assert_standard_axioms TopologyByExample.Peano.exists_cantor_surjection
@@ -1224,9 +1314,25 @@ example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X] [T
 -- locally-connected-nested-subcontinua-degenerate: Local connectedness and nested subcontinua
 noncomputable example := @TopologyByExample.HasNestedSubcontinua.subsingleton_of_locallyConnected
 assert_standard_axioms TopologyByExample.HasNestedSubcontinua.subsingleton_of_locallyConnected
+-- locally-countable-first-countable-regular-t2-implies-locally-metrizable: Locally countable first countable regular Hausdorff spaces are locally metrizable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [FirstCountableTopology X] [RegularSpace X] [T2Space X] :
+    TopologyByExample.LocallyMetrizableSpace X :=
+    TopologyByExample.LocallyMetrizableSpace.of_locally_countable
+-- locally-finite-implies-alexandrov: Locally finite spaces are Alexandrov
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] :
+    AlexandrovDiscrete X :=
+    TopologyByExample.LocallyFiniteSpace.alexandrov
+-- locally-hausdorff-implies-quasi-sober: Locally Hausdorff spaces are quasi-sober
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyHausdorffSpace X] :
+    QuasiSober X :=
+    TopologyByExample.LocallyHausdorffSpace.quasiSober
 -- locally-injective-final-locally-arc-connected: Local arc connectedness for final topologies given by locally injective maps
 noncomputable example := @TopologyByExample.locallyArcConnectedSpace_of_final
 assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_final
+-- locally-metrizable-implies-first-countable: Locally metrizable spaces are first countable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyMetrizableSpace X] :
+    FirstCountableTopology X :=
+    TopologyByExample.LocallyMetrizableSpace.first_countable
 -- lower-set-completely-normal: A lower set topology on a linear order is completely normal
 noncomputable example := @Topology.IsLowerSet.completelyNormalSpace
 assert_standard_axioms Topology.IsLowerSet.completelyNormalSpace
@@ -1273,6 +1379,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
     TopologyByExample.FixedPointProperty X :=
     TopologyByExample.PolishSpaces.nonempty_subsingleton_fixedPointProperty
+-- nonempty-unique-path-class-implies-simply-connected: A nonempty space with a unique path class for each pair of points is simply connected
+example (X : Type u) [TopologicalSpace X] (h1 : IsEmpty X ∨ SimplyConnectedSpace X) (h2 : ¬(IsEmpty X)) :
+    SimplyConnectedSpace X :=
+    TopologyByExample.simplyConnectedSpace_of_uniquePathClass h1 h2
 -- normal-product-convergent-sequence: A convergent sequence in a normal product forces countable paracompactness
 noncomputable example := @TopologyByExample.countablyParacompactSpace_of_normalSpace_prod_of_tendsto
 assert_standard_axioms TopologyByExample.countablyParacompactSpace_of_normalSpace_prod_of_tendsto
@@ -1380,6 +1490,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (FirstCountableTopology (TopologyByExample.OpenExtension X)) ↔ (FirstCountableTopology X) :=
     TopologyByExample.OpenExtension.firstCountableTopology_iff
+-- open-extension-fixed-point-property: The open extension of a T₁ space has the fixed-point property
+example (X : Type u) [TopologicalSpace X] :
+    ((T1Space X) → (TopologyByExample.FixedPointProperty (TopologyByExample.OpenExtension X))) :=
+    fun h ↦ let _ := h; TopologyByExample.OpenExtension.fixedPointProperty
 -- open-extension-hyperconnected: An open extension is hyperconnected iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (PreirreducibleSpace (TopologyByExample.OpenExtension X)) ↔ (PreirreducibleSpace X) :=
@@ -1523,6 +1637,10 @@ example (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
 example (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
     R0Space X :=
     TopologyByExample.r0Space_of_perfectlyNormalSpace
+-- perfectly-normal-t1-implies-perfectly-normal: Every space that is perfectly normal T₁ is perfectly normal
+example (X : Type u) [TopologicalSpace X] (h1 : PerfectlyNormalSpace X ∧ T1Space X) :
+    PerfectlyNormalSpace X :=
+    TopologyByExample.PropertyCombinations.PerfectlyNormalT1.toPerfectlyNormal h1
 -- pfa-implies-ma-aleph-one: The Proper Forcing Axiom implies Martin’s axiom at $\aleph_1$
 noncomputable example := @TopologyByExample.SetTheory.martinsAxiomKappa_alephOne_of_pfa
 assert_standard_axioms TopologyByExample.SetTheory.martinsAxiomKappa_alephOne_of_pfa
@@ -1571,6 +1689,14 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.CSpace X] [TopologyByExample.CSpace Y] :
     TopologyByExample.CSpace (X × Y) :=
     inferInstance
+-- product-cardinality-aleph-one-countable: A nonempty countable second factor preserves cardinality $\aleph_1$
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((Cardinal.mk X = Cardinal.aleph 1) → (Countable Y) → (IsEmpty Y) ∨ (Cardinal.mk (X × Y) = Cardinal.aleph 1)) :=
+    TopologyByExample.CardinalityAlephOne.prod_countable
+-- product-cardinality-aleph-one: A product of two spaces of cardinality $\aleph_1$ has cardinality $\aleph_1$
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X = Cardinal.aleph 1) (h2 : Cardinal.mk Y = Cardinal.aleph 1) :
+    Cardinal.mk (X × Y) = Cardinal.aleph 1 :=
+    TopologyByExample.CardinalityAlephOne.prod h1 h2
 -- product-cardinality-less-than-c: Finite products preserve cardinality smaller than continuum
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X < Cardinal.continuum) (h2 : Cardinal.mk Y < Cardinal.continuum) :
     Cardinal.mk (X × Y) < Cardinal.continuum :=
@@ -1667,6 +1793,14 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.FunctionallyHausdorffSpace X] [TopologyByExample.FunctionallyHausdorffSpace Y] :
     TopologyByExample.FunctionallyHausdorffSpace (X × Y) :=
     inferInstance
+-- product-has-cut-point-subsingleton-factor: A product with a cut point has a one-point factor
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.HasCutPoint (X × Y)) → (Subsingleton X) ∨ (Subsingleton Y)) :=
+    TopologyByExample.subsingleton_factor_of_hasCutPoint
+-- product-has-focal-point: A product has a focal point iff both factors do
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.HasFocalPoint (X × Y)) ↔ (TopologyByExample.HasFocalPoint X) ∧ (TopologyByExample.HasFocalPoint Y) :=
+    TopologyByExample.HasFocalPoint.prod_iff
 -- product-has-isolated-point: A product has an isolated point iff both factors do
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.HasIsolatedPoint (X × Y)) ↔ (TopologyByExample.HasIsolatedPoint X) ∧ (TopologyByExample.HasIsolatedPoint Y) :=
@@ -1834,6 +1968,10 @@ example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [TopologyBy
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
     TopologyByExample.PolishSpaces.punctiform_totallyPathDisconnected
+-- quasi-sober-hyperconnected-implies-has-generic-point: Every nonempty quasi-sober hyperconnected space has a generic point
+example (X : Type u) [TopologicalSpace X] [QuasiSober X] [PreirreducibleSpace X] [Nonempty X] :
+    TopologyByExample.HasGenericPoint X :=
+    TopologyByExample.HasGenericPoint.of_quasi_sober
 -- real-ultrafilter-criterion: An ultrafilter criterion for realcompactness
 noncomputable example := @TopologyByExample.RealcompactSpace.of_real_ultrafilters
 assert_standard_axioms TopologyByExample.RealcompactSpace.of_real_ultrafilters
@@ -1969,6 +2107,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     SecondCountableTopology (TopologyByExample.SmythPowerdomain X) :=
     TopologyByExample.SmythPowerdomain.secondCountableTopology
+-- sober-implies-quasi-sober: Sober spaces are quasi-sober
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] :
+    QuasiSober X :=
+    inferInstance
 -- sober-implies-well-filtered: Sober spaces are well-filtered
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] :
     TopologyByExample.WellFilteredSpace X :=
@@ -1982,6 +2124,10 @@ assert_standard_axioms TopologyByExample.StoneCechConstruction.existsUnique_home
 -- stone-cech-evaluation-extension: The universal extension property of the evaluation compactification
 noncomputable example := @TopologyByExample.StoneCechConstruction.existsUnique_extension
 assert_standard_axioms TopologyByExample.StoneCechConstruction.existsUnique_extension
+-- stonean-implies-compact: Every space that is Stonean is compact
+example (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ ExtremallyDisconnected X) :
+    CompactSpace X :=
+    TopologyByExample.PropertyCombinations.Stonean.toCompact h1
 -- strongly-2-homogeneous-abelian-t0-implies-discrete: Strongly 2-homogeneous T0 spaces with an abelian homeomorphism group are discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] [T0Space X] :
     DiscreteTopology X :=
@@ -1994,6 +2140,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSp
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
     TopologyByExample.FSpace X :=
     TopologyByExample.stronglyConnected_fSpace
+-- submetrizable-lindelof-implies-separable-compression: Lindelöf submetrizable spaces have a separable metrizable compression
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] [LindelofSpace X] :
+    TopologyByExample.SeparableCompression X :=
+    TopologyByExample.SeparableCompression.of_lindelof
 -- subsingleton-hfpp-implies-contractible: Subsingleton spaces with the homeomorphism fixed-point property are contractible
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
     ContractibleSpace X :=
@@ -2394,6 +2544,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
     Subsingleton X :=
     TopologyByExample.HomeoGroups.uniquelyHomogeneous_hfpp_subsingleton
+-- weakly-lindelof-paracompact-implies-lindelof: Weakly Lindelöf paracompact spaces are Lindelöf
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.WeaklyLindelofSpace X] [ParacompactSpace X] :
+    LindelofSpace X :=
+    TopologyByExample.WeaklyLindelofSpace.lindelof
 -- weakly-locally-compact-perfectly-normal-implies-first-countable: Weakly locally compact perfectly normal spaces are first countable
 example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [PerfectlyNormalSpace X] :
     FirstCountableTopology X :=

@@ -103,6 +103,8 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CountableSpread
+public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
@@ -117,6 +119,7 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -180,6 +183,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineCurveArcs
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SplittingNumber
@@ -194,6 +198,7 @@ public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
@@ -420,6 +425,9 @@ example : SeqCompactSpace TopologyByExample.AlteredLongRay :=
 -- altered-long-ray: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.AlteredLongRay) :=
     TopologyByExample.AlteredLongRay.not_totallyPathDisconnectedSpace
+-- altered-long-ray: weakly-lindelof = true
+example : TopologyByExample.WeaklyLindelofSpace TopologyByExample.AlteredLongRay :=
+    TopologyByExample.AlteredLongRay.weaklyLindelof
 -- Result altered-long-ray/not-regular-at-infinity: Not regular at the added point
 noncomputable example := @TopologyByExample.AlteredLongRay.not_regular_at_infty
 assert_standard_axioms TopologyByExample.AlteredLongRay.not_regular_at_infty
@@ -775,6 +783,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     ¬(Countable X) := by
   exact not_countable
+-- discrete-power-set-reals: cardinality-2-to-c = true
+example : Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.PowerSetReals = 2 ^ Cardinal.continuum :=
+    TopologyByExample.DiscreteSourceCardinalities.powerSetReals_cardinal
 -- discrete-power-set-reals: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.PowerSetReals ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.DiscreteSourceCardinalities.powerSetReals_atMost
@@ -856,6 +867,37 @@ example : TopologyByExample.AdmitsTopologicalGroupStructure (WithDiscreteTopolog
 -- discrete-reals: cardinality-c = true
 example : Cardinal.mk (WithDiscreteTopology ℝ) = Cardinal.continuum :=
     TopologyByExample.discreteReals_cardinalityContinuum
+-- discrete-three
+noncomputable example : TopologicalSpace (Fin 3) := inferInstance
+-- member discrete-three of discrete-spaces: hypothesis finite, nontrivial; witness X := Fin 3
+noncomputable example : TopologicalSpace (Fin 3) := inferInstance
+noncomputable example : DiscreteTopology (Fin 3) := inferInstance
+example : Finite (Fin 3) :=
+    inferInstance
+example : Nontrivial (Fin 3) :=
+    inferInstance
+-- discrete-three: discrete = true, from discrete-spaces/discrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    DiscreteTopology X := by
+  exact inferInstance
+-- discrete-three: finite = true, from discrete-spaces/finite, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    Finite X := by
+  exact inferInstance
+-- discrete-three: nonempty = true, from discrete-spaces/nonempty-nontrivial, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    Nonempty X := by
+  exact inferInstance
+-- discrete-three: subsingleton = false, from discrete-spaces/nontrivial, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    ¬(Subsingleton X) := by
+  exact not_subsingleton X
+-- discrete-three: at-least-four-points = false
+example : ¬(4 ≤ Cardinal.mk (Fin 3)) :=
+    TopologyByExample.SmallCardinalities.not_four (TopologyByExample.SmallCardinalities.fin_three)
+-- discrete-three: at-least-three-points = true
+example : 3 ≤ Cardinal.mk (Fin 3) :=
+    (TopologyByExample.SmallCardinalities.fin_three).ge
 -- extended-topologists-sine-curve
 noncomputable example : TopologicalSpace TopologyByExample.ExtendedTopologistsSineCurve := inferInstance
 -- extended-topologists-sine-curve: arc-connected = true
@@ -870,6 +912,9 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Extende
 -- extended-topologists-sine-curve: contractible = false
 example : ¬(ContractibleSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
     TopologyByExample.PolishSpaces.extendedSineCurve_not_contractible
+-- extended-topologists-sine-curve: embeddable-in-euclidean-space = true
+example : TopologyByExample.EuclideanEmbeddable TopologyByExample.ExtendedTopologistsSineCurve :=
+    TopologyByExample.EuclideanEmbeddable.planar
 -- extended-topologists-sine-curve: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.ExtendedTopologistsSineCurve) :=
     TopologyByExample.PolishSpaces.extendedSineCurve_not_embeddableInRealLine
@@ -998,6 +1043,9 @@ example : TopologyByExample.AbelianHomeomorphismGroup Bool :=
 -- finite-discrete: admits-topological-group-structure = true
 example : TopologyByExample.AdmitsTopologicalGroupStructure Bool :=
     TopologyByExample.PolishSpaces.bool_admitsTopologicalGroupStructure
+-- finite-discrete: at-least-three-points = false
+example : ¬(3 ≤ Cardinal.mk Bool) :=
+    TopologyByExample.SmallCardinalities.not_three Cardinal.mk_bool
 -- finite-discrete: embeddable-in-real-line = true
 example : TopologyByExample.EmbeddableInRealLine Bool :=
     TopologyByExample.PolishSpaces.bool_embeddableInRealLine
@@ -1207,6 +1255,9 @@ example : BaireSpace TopologyByExample.KTopology :=
 -- k-topology: connected = true
 example : PreconnectedSpace TopologyByExample.KTopology :=
     TopologyByExample.KTopology.preconnectedSpace
+-- k-topology: cut-point-space = true
+example : TopologyByExample.CutPointSpace TopologyByExample.KTopology :=
+    TopologyByExample.KTopology.cutPointSpace
 -- k-topology: functionally-hausdorff = true
 example : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KTopology :=
     TopologyByExample.KTopology.functionallyHausdorffSpace
@@ -1454,6 +1505,9 @@ example (I : Type u) [h_uncountable : Uncountable I] :
 example (I : Type u) [h_uncountable : Uncountable I] :
     T1Space (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.t1Space
+-- line-power-set-many-origins: cardinality-2-to-c = true
+example : Cardinal.mk (TopologyByExample.LineWithOrigins (Set ℝ)) = 2 ^ Cardinal.continuum :=
+    TopologyByExample.ManyOriginsCardinality.cardinal
 -- line-power-set-many-origins: cardinality-at-most-2-to-c = true
 example : Cardinal.mk (TopologyByExample.LineWithOrigins (Set ℝ)) ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.ManyOriginsCardinality.atMost
@@ -1633,6 +1687,9 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Topology
 -- miller-biconnected-set: completely-metrizable = false
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.MillerBiconnectedSet) :=
     TopologyByExample.MillerBiconnectedSet.not_isCompletelyMetrizableSpace required_pos_ch
+-- miller-biconnected-set: embeddable-in-euclidean-space = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.EuclideanEmbeddable TopologyByExample.MillerBiconnectedSet :=
+    TopologyByExample.EuclideanEmbeddable.planar_subspace
 -- miller-biconnected-set: has-dispersion-point = false
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.MillerBiconnectedSet) :=
     TopologyByExample.MillerBiconnectedSet.not_hasDispersionPoint required_pos_ch
@@ -1891,6 +1948,9 @@ noncomputable example : TopologicalSpace TopologyByExample.SolomonScattered := i
 -- solomon-scattered: completely-regular = true
 example : CompletelyRegularSpace TopologyByExample.SolomonScattered :=
     TopologyByExample.SolomonScattered.completelyRegularSpace
+-- solomon-scattered: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread TopologyByExample.SolomonScattered) :=
+    TopologyByExample.SolomonScattered.not_countableSpread
 -- solomon-scattered: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.SolomonScattered) :=
     TopologyByExample.SolomonScattered.not_countablyMetacompactSpace
@@ -2212,6 +2272,9 @@ example : Nonempty TopologyByExample.TwoOmegaOneTopScottSpace :=
     inferInstance
 -- tychonoff-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.TychonoffCorkscrew.Space := inferInstance
+-- tychonoff-corkscrew: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.TychonoffCorkscrew.Space = Cardinal.aleph 1 :=
+    TopologyByExample.TychonoffCorkscrew.cardinality
 -- tychonoff-corkscrew: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.TychonoffCorkscrew.Space ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.TychonoffCorkscrew.cardinality
@@ -2254,6 +2317,9 @@ example : RegularSpace TopologyByExample.TychonoffCorkscrew.Space :=
 -- tychonoff-corkscrew: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.TychonoffCorkscrew.Space :=
     TopologyByExample.TychonoffCorkscrew.scatteredSpace
+-- tychonoff-corkscrew: weakly-lindelof = true
+example : TopologyByExample.WeaklyLindelofSpace TopologyByExample.TychonoffCorkscrew.Space :=
+    TopologyByExample.TychonoffCorkscrew.weaklyLindelof
 -- Result tychonoff-corkscrew/closed-plank: The closed plank quadrants
 noncomputable example := @TopologyByExample.TychonoffCorkscrew.closedEmbedding_chart
 assert_standard_axioms TopologyByExample.TychonoffCorkscrew.closedEmbedding_chart
