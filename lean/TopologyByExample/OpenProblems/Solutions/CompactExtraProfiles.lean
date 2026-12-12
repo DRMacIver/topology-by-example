@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.CompactHausdorff.StudyClassification
+import TopologyByExample.OpenProblems.Solutions.CompactOscillation
+import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 import TopologyByExample.OpenProblems.Solutions.SlowRay
 import TopologyByExample.OpenProblems.Solutions.CorsonTree
 import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
@@ -23,10 +25,11 @@ import TopologyByExample.Operators.Sum
 import TopologyByExample.OpenProblems.Solutions.Sweep29E1Witnesses
 
 /-!
-# Seven additional compact Hausdorff profiles
+# Ten additional compact Hausdorff profiles
 
 The Higson compactification changes zero-dimensionality in three sums.
 The product of the double arrow square and Cantor space gives the fourth profile.
+Pointed cones over the ray partners give three connected analogues.
 The filled tree and its wedges supply three connected Corson profiles.
 Candidate coverage determines the remaining coordinates in each case.
 
@@ -108,6 +111,62 @@ The summands are the zero-dimensional witnesses numbered 45 through 47 (zero bas
 theorem ray_profiles : bits 16448 ∈ realisedRows ∧ bits 16456 ∈ realisedRows ∧
     bits 16488 ∈ realisedRows :=
   ⟨add_ray 45 rfl rfl rfl rfl, add_ray 46 rfl rfl rfl rfl, add_ray 47 rfl rfl rfl rfl⟩
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 2000000 in
+-- The kernel checks connectedness and the three other flags on all 598 candidates.
+private theorem cone_unique : ∀ i : Fin 598,
+    Candidates.candidates i 6 = true → Candidates.candidates i 13 = false →
+    Candidates.candidates i 14 = true → Candidates.candidates i 27 = true →
+    Candidates.rowValue i = 134234176 ∨ Candidates.rowValue i = 134234184 ∨
+      Candidates.rowValue i = 134234216 := by decide +kernel
+
+private theorem add_cone (i : Fin 179) (h6 : witnessRows i 6 = true)
+    (h13 : witnessRows i 13 = false) (h14 : witnessRows i 14 = true) :
+    bits (if witnessRows i 5 then 134234216 else if witnessRows i 3 then 134234184
+      else 134234176) ∈ realisedRows := by
+  obtain ⟨X, t, ⟨hc, ht⟩, hr⟩ := witnessRows_realised i
+  have hβ : ContainsBetaNat X := (coord hr 14).mpr h14
+  obtain ⟨e, _⟩ := hβ.out
+  have : Nonempty X := ⟨e (pure 0)⟩
+  have := Oscillation.connected
+  have := Oscillation.separable
+  have := Oscillation.nontrivial
+  obtain ⟨u,v,huv⟩ := exists_pair_ne Oscillation.Limit
+  let Z := PointedCone X Oscillation.Limit v
+  have : CompactSpace Z := PointedCone.compactSpace
+  have : T2Space Z := PointedCone.t2Space
+  have : WeightAtMostContinuum Oscillation.Limit := separable_regular_weightAtMostContinuum
+  obtain ⟨j, hj⟩ := Classification.topology_cover Z inferInstance inferInstance
+  have h3 : Candidates.candidates j 3 = witnessRows i 3 := by
+    apply Bool.eq_iff_iff.mpr
+    rw [← coord hj, ← coord hr]
+    change WeightAtMostContinuum Z ↔ WeightAtMostContinuum X
+    exact ⟨fun h ↦ Classical.byContradiction fun hn ↦
+      PointedCone.not_weightAtMostContinuum hn u huv h, fun _ ↦ PointedCone.weightAtMostContinuum⟩
+  have h5 : Candidates.candidates j 5 = witnessRows i 5 := by
+    apply Bool.eq_iff_iff.mpr
+    rw [← coord hj, ← coord hr]
+    change SeparableSpace Z ↔ SeparableSpace X
+    exact ⟨fun h ↦ Classical.byContradiction fun hn ↦
+      PointedCone.not_separableSpace hn u huv h, fun _ ↦ PointedCone.separableSpace⟩
+  have hns : ¬HasNontrivialConvergentSequence X := fun h ↦
+    Bool.eq_false_iff.mp h13 ((coord hr 13).mp h)
+  have h := cone_unique j ((coord hj 6).mp (PointedCone.ccc ((coord hr 6).mpr h6)))
+    (Bool.eq_false_iff.mpr fun h ↦
+      PointedCone.not_hasNontrivialConvergentSequence hns Oscillation.no_sequence
+        ((coord hj 13).mpr h))
+    ((coord hj 14).mp (PointedCone.containsBetaNat u huv))
+    ((coord hj 27).mp PointedCone.preconnectedSpace)
+  refine ⟨Z, inferInstance, ⟨inferInstance, inferInstance⟩, hj.trans ?_⟩
+  rw [← h3, ← h5]
+  unfold Candidates.candidates
+  rcases h with h | h | h <;> rw [h] <;> rfl
+
+/-- Connected analogues of the three disconnected ray profiles. -/
+theorem cone_profiles : bits 134234176 ∈ realisedRows ∧ bits 134234184 ∈ realisedRows ∧
+    bits 134234216 ∈ realisedRows :=
+  ⟨add_cone 45 rfl rfl rfl, add_cone 46 rfl rfl rfl, add_cone 47 rfl rfl rfl⟩
 
 open DoubleArrow
 
@@ -259,15 +318,17 @@ theorem tree_profiles : bits 201539468 ∈ realisedRows ∧ bits 201539340 ∈ r
       CompactSupercontinuumStar.not_firstCountableTopology
       false (iff_of_false CompactSupercontinuumStar.not_cardinalityAtMostContinuum (by decide))
 
-private def extra : Fin 7 → Nat := ![16448, 16456, 16488, 1064940, 201539468, 201539340, 201539328]
+private def extra : Fin 10 → Nat :=
+  ![16448, 16456, 16488, 1064940, 201539468, 201539340, 201539328,
+    134234176, 134234184, 134234216]
 
 set_option maxRecDepth 8192 in
-private theorem disjoint_words : ∀ i : Fin 179, ∀ j : Fin 7, witnessWord i ≠ extra j := by
+private theorem disjoint_words : ∀ i : Fin 179, ∀ j : Fin 10, witnessWord i ≠ extra j := by
   decide +kernel
 
 /-- Improved unconditional lower bound for the 28-property classification. -/
-theorem lower_bound : 186 ≤ realisedRows.ncard := by
-  let w : Fin (179 + 7) → Nat := Fin.append witnessWord extra
+theorem lower_bound : 189 ≤ realisedRows.ncard := by
+  let w : Fin (179 + 10) → Nat := Fin.append witnessWord extra
   have hb : ∀ i, w i < 2 ^ 28 := by
     intro i
     refine Fin.addCases (fun j ↦ ?_) (fun j ↦ ?_) i
@@ -299,5 +360,8 @@ theorem lower_bound : 186 ≤ realisedRows.ncard := by
     · exact tree_profiles.1
     · exact tree_profiles.2.1
     · exact tree_profiles.2.2
+    · exact cone_profiles.1
+    · exact cone_profiles.2.1
+    · exact cone_profiles.2.2
 
 end TopologyByExample.OpenProblems.Solutions.CompactExtraProfiles

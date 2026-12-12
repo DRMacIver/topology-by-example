@@ -46,7 +46,8 @@ derived from them (`docs/agents/design.md`).
   to [`content/STYLE.md`](content/STYLE.md): no project-internal framing (slices, base spaces, rows,
   "asserted"/"derived"), no inline citations (they go in each record's `references`, shown at the bottom of the
   page), no talk of Lean or Mathlib (the site links each item to its Lean), definitions stated straight with no
-  disclaimers, all in our own words. The prose lint (run by `content check`) enforces much of this. Prose is
+  disclaimers, all in our own words. Use mathematical terms such as "slice", "base space", "instance" and "derived set"
+  freely in their mathematical senses. The lint checks code, π-Base IDs and typesetting. Prose is
   written or polished in one pass and its mathematical content checked in a separate, independent pass by the
   strongest model available; a prose rewrite never touches front matter, and never overwrites the owner's own
   edits to a page.
@@ -108,8 +109,8 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   generator was written by Claude under his direction. A file adapted from someone else's code keeps the
   original copyright and authors in its header as well (the Sorgenfrey files, adapted from Mathlib; see
   `LICENSING.md`). Notes and briefs under `notes/` end with the same kind of disclosure paragraph. The Lean
-  stub that `tools/new_space.py` writes names Claude and David R. MacIver: agents working under another model
-  or contributor must correct that header and disclosure in the files they write.
+  stub from `tools/new_space.py` defaults to the owner's header. Check the human author and
+  replace the disclosure placeholder with the appropriate credit before integration.
 - **Upstream contributions** are submitted by the owner, never by an agent. None is planned at
   present (the owner wants to talk to the Lean community first); the rules below say how one
   would be made.

@@ -20,7 +20,8 @@ site links each page to its Lean proof). Reader-facing prose is written or polis
 its mathematical content is checked in a separate, independent pass by the strongest model
 available; a prose rewrite never touches the front matter. The
 prose lint (`topology_by_example.content_lint`, run by `content check` and the data tests)
-enforces the forbidden categories; rare exemptions go in `lint-exemptions.yaml` with a reason.
+checks Lean and Mathlib mentions, code, π-Base IDs and typesetting. Other wording is reviewed in context.
+Rare exemptions go in `lint-exemptions.yaml` with a reason.
 Names, aliases, forms, axiom labels and reference notes may carry inline TeX (`$G_\delta$`): the
 site typesets it wherever they are shown and derives a plain-text form for tab titles and hover
 text. The lint checks them, and the bodies, for mathematics written outside TeX (`G_δ`,
@@ -607,7 +608,8 @@ its progress at any time. From start to finish:
    number filled in from the π-Base id or the other way through the crosswalk, construction, Lean
    type and module, a description marked `TODO-NEW-SPACE` to write; the tool prints what it filled in
    and why: check each is the same space, and give `--book N`, or `--book ''` for none, to override) and a Lean stub
-   `lean/TopologyByExample/Wip/<Name>.lean` with the project header and disclosure. The references the
+   `lean/TopologyByExample/Wip/<Name>.lean` with the project header. Check the human author and
+   fill in the disclosure placeholder as described in `AGENTS.md`. The references the
    cross-ids imply are added on the site; add only others.
 3. **Write.** The definition and description (to `STYLE.md`), one value file per value to assert
    (prefer the suggested set; record facts of secondary properties where they factor the proofs),
@@ -1074,7 +1076,7 @@ featured:
 - `title` (the link text) and `blurb` are one-line strings, which may carry inline TeX and no
   links. Every featured item is a fact about the page it links to, so it lives here, never in a
   template.
-- The body and every title and blurb are prose: the lint applies (no "we" for the project, no Lean,
+- The body and every title and blurb are prose: the style guide applies (no "we" for the project, no Lean,
   no inline citations, no project vocabulary), and the body's links resolve like any body's.
 - A **publishing build drops** an item whose page it does not show (not yet verified in Lean) and
   reports it with the other exclusions (`featured`); a link to a page that does not exist fails

@@ -53,7 +53,14 @@ established):
    disconnected, non-zero-dimensional, completely normal, countably tight, non-`ccc` Efimov
    compactum of weight at most `𝔠`.
 
-This file was written by Gemini (Google's AI model) working under the direction of
+In the sequential variant, each splitting reserves the midpoint
+which is never split again. Both endpoints remain available for
+the binary tree. Any sequence without a constant subsequence clusters
+on an entire projection fibre, thus at a point determined by countably
+many coordinates. This gives a convergent subsequence.
+
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's
+AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
 -/
 
@@ -530,6 +537,8 @@ private theorem continuousAt_annulusMap {a b : ℕ → ℝ} {v : ℕ → UnitI}
 tagged `ω₁ × ω₁`-arrays of points in `[0, 1]`, a cofinal point-scheduling function, and stage
 enumerations of all partial projections. -/
 private structure FedorchukData where
+  /-- Reserve a terminal child at every split. -/
+  freeze : Bool
   /-- The underlying diamond guessing sequence on `StageOrd`. -/
   d : DiamondSequence
   /-- Bijection coding tagged coordinates into `StageOrd`. -/
@@ -607,7 +616,7 @@ private theorem exists_fedorchukData (h : Diamond) : Nonempty FedorchukData := b
     obtain ⟨g⟩ := (Cardinal.le_def _ _).1 hle'
     exact ⟨Function.invFun g, Function.invFun_surjective g.injective⟩
   choose enumProj henumProj using henum
-  exact ⟨⟨d, code, fun α ↦ (eSched α).1, hsched_cof, enumProj, henumProj⟩⟩
+  exact ⟨⟨false, d, code, fun α ↦ (eSched α).1, hsched_cof, enumProj, henumProj⟩⟩
 
 /-- The `b`-tagged countable set decoded from `D.d.guess β`, saturated below `β`. -/
 private def decodeSet (D : FedorchukData) (b : Bool) (β : StageOrd) : Set Ambient :=
@@ -1088,49 +1097,84 @@ private def IsSingletonFiber {α : StageOrd}
     (F : ∀ β, β < α → Ambient × (Ambient → UnitI)) (β : StageOrd) (p : Ambient) : Prop :=
   ∀ z ∈ partialX F α le_rfl, Agree β z p → Agree α z p
 
-/-- Helper for `chooseSplitPoint` parameterized explicitly by `(β, γ)`. -/
-private def chooseSplitPointAux (D : FedorchukData) {α : StageOrd}
-    (F : ∀ β, β < α → Ambient × (Ambient → UnitI)) (hV : ValidBefore F)
-    (β γ : StageOrd) : Ambient := by
-  classical
-  let q := D.enumProj β γ
-  exact if h : ∃ (hβα : β ≤ α) (y : Ambient), y ∈ partialX F β hβα ∧ proj β y = q then
-    Classical.choose (partialX_surj hV (Classical.choose h) le_rfl
-      (Classical.choose_spec (Classical.choose_spec h)).1)
-  else (nonempty_partialX hV le_rfl).some
+/-- The terminal child lies strictly between the two endpoints. -/
+private def terminal : UnitI := ⟨1/2, by constructor <;> norm_num⟩
 
-/-- Choice of the split point `p_α ∈ partialX F α` following `D.sched α`. -/
+private theorem left_ne_terminal : (0 : UnitI) ≠ terminal := by
+  intro h
+  have he : (0 : ℝ) = 1/2 := congrArg Subtype.val h
+  norm_num at he
+
+private def Active (D : FedorchukData) {α : StageOrd}
+    (F : ∀ β, β < α → Ambient × (Ambient → UnitI)) (β : StageOrd) (h : β ≤ α)
+    (x : Ambient) : Prop :=
+  D.freeze = true → ∀ γ (hg : γ < β), Agree γ x (F γ (hg.trans_le h)).1 → x γ ≠ terminal
+
+private theorem active_extend (D : FedorchukData) {α : StageOrd}
+    {F : ∀ β, β < α → Ambient × (Ambient → UnitI)} (hV : ValidBefore F)
+    {β : StageOrd} (hβα : β ≤ α) {y : Ambient} (hy : y ∈ partialX F β hβα)
+    (ha : Active D F β hβα y) :
+    ∃ x ∈ partialX F α le_rfl, Active D F α le_rfl x ∧ Agree β x y := by
+  classical
+  let step (γ : StageOrd) (f : ∀ δ : StageOrd, δ < γ → UnitI) : UnitI :=
+    let w : Ambient := fun δ ↦ if h : δ < γ then f δ h else terminal
+    if γ < β then y γ else if h : γ < α then
+      if Agree γ w (F γ h).1 then 0 else (F γ h).2 w
+    else terminal
+  let x : Ambient := wellFounded_lt.fix step
+  have he (γ : StageOrd) : x γ = step γ (fun δ _ ↦ x δ) := wellFounded_lt.fix_eq step γ
+  have hag : Agree β x y := fun γ hg ↦ by rw [he]; simp [step, hg]
+  have hs (γ : StageOrd) (hg : γ < α) (hb : ¬ γ < β) :
+      x γ = if Agree γ x (F γ hg).1 then 0 else (F γ hg).2 x := by
+    let w : Ambient := fun δ ↦ if δ < γ then x δ else terminal
+    have hw : Agree γ w x := fun δ hd ↦ ite_eq_left hd
+    have hi : Agree γ w (F γ hg).1 ↔ Agree γ x (F γ hg).1 :=
+      ⟨agree_trans (agree_symm hw), agree_trans hw⟩
+    rw [he]
+    simp only [step, ite_eq_right hb, dite_eq_left hg]
+    change (if Agree γ w _ then _ else _) = _
+    exact if_congr hi rfl (hV.g_sat γ hg w x hw)
+  refine ⟨x, ?_, ?_, hag⟩
+  · intro γ hg
+    by_cases hb : γ < β
+    · exact ((satBelow_partialX hV hβα hag).2 hy) γ hb
+    by_cases h : Agree γ x (F γ hg).1
+    · exact Or.inl h
+    exact Or.inr ((hs γ hg hb).trans (ite_eq_right h))
+  · intro hd γ hg h
+    by_cases hb : γ < β
+    · rw [hag γ hb]
+      exact ha hd γ hb (agree_trans (agree_symm (agree_mono hb.le hag)) h)
+    rw [hs γ hg hb, ite_eq_left h]
+    exact left_ne_terminal
+
+private theorem exists_active_split (D : FedorchukData) {α : StageOrd}
+    (F : ∀ β, β < α → Ambient × (Ambient → UnitI)) (hV : ValidBefore F) :
+    ∃ x ∈ partialX F α le_rfl, Active D F α le_rfl x ∧
+      ∀ {β γ} (hb : β ≤ α), D.sched α = (β, γ) →
+        ∀ y ∈ partialX F β hb, Active D F β hb y →
+          proj β y = D.enumProj β γ → Agree β x y := by
+  by_cases h : ∃ β γ, ∃ hb : β ≤ α, D.sched α = (β, γ) ∧
+      ∃ y ∈ partialX F β hb, Active D F β hb y ∧ proj β y = D.enumProj β γ
+  · obtain ⟨β, γ, hb, he, y, hy, ha, hp⟩ := h
+    obtain ⟨x, hx, hax, hag⟩ := active_extend D hV hb hy ha
+    refine ⟨x, hx, hax, ?_⟩
+    intro β' γ' _ he' z _ _ hz
+    obtain ⟨rfl, rfl⟩ := Prod.mk.inj (he.symm.trans he')
+    exact agree_trans hag (agree_iff_proj_eq.mpr (hp.trans hz.symm))
+  · obtain ⟨y, hy⟩ := nonempty_partialX hV (bot_le : (⊥ : StageOrd) ≤ α)
+    obtain ⟨x, hx, ha, _⟩ := active_extend D hV bot_le hy
+      (fun _ _ hg ↦ (not_lt_bot hg).elim)
+    exact ⟨x, hx, ha, fun hb he y hy ha hp ↦ (h ⟨_, _, hb, he, y, hy, ha, hp⟩).elim⟩
+
 private def chooseSplitPoint (D : FedorchukData) {α : StageOrd}
     (F : ∀ β, β < α → Ambient × (Ambient → UnitI)) (hV : ValidBefore F) : Ambient :=
-  chooseSplitPointAux D F hV (D.sched α).1 (D.sched α).2
+  (exists_active_split D F hV).choose
 
 private theorem chooseSplitPoint_mem (D : FedorchukData) {α : StageOrd}
     (F : ∀ β, β < α → Ambient × (Ambient → UnitI)) (hV : ValidBefore F) :
-    chooseSplitPoint D F hV ∈ partialX F α le_rfl := by
-  classical
-  dsimp only [chooseSplitPoint, chooseSplitPointAux]
-  split_ifs with h
-  · exact (Classical.choose_spec (partialX_surj hV (Classical.choose h) le_rfl
-      (Classical.choose_spec (Classical.choose_spec h)).1)).1
-  · exact (nonempty_partialX hV le_rfl).some_mem
-
-private theorem chooseSplitPoint_spec (D : FedorchukData) {α : StageOrd}
-    (F : ∀ β, β < α → Ambient × (Ambient → UnitI)) (hV : ValidBefore F)
-    {β γ : StageOrd} (hβα : β ≤ α) (hsched : D.sched α = (β, γ))
-    {y : Ambient} (hy : y ∈ partialX F β hβα) (hyq : proj β y = D.enumProj β γ) :
-    Agree β (chooseSplitPoint D F hV) y := by
-  classical
-  dsimp only [chooseSplitPoint]
-  rw [hsched]
-  dsimp only [chooseSplitPointAux]
-  have hex : ∃ (h1 : β ≤ α) (y' : Ambient),
-      y' ∈ partialX F β h1 ∧ proj β y' = D.enumProj β γ := ⟨hβα, y, hy, hyq⟩
-  rw [dite_eq_left_of_eq_true (eq_true hex)]
-  have h1 := (Classical.choose_spec (partialX_surj hV (Classical.choose hex) le_rfl
-    (Classical.choose_spec (Classical.choose_spec hex)).1)).2
-  have h2 := (Classical.choose_spec (Classical.choose_spec hex)).2
-  rw [agree_iff_proj_eq] at h1 ⊢
-  exact (h1.trans h2).trans hyq.symm
+    chooseSplitPoint D F hV ∈ partialX F α le_rfl :=
+  (exists_active_split D F hV).choose_spec.1
 
 /-- Task type at stage `α > ⊥`: either a Type 1 task `(b, β)` with `β ≤ α` or a Type 2 task
 `δ < α`. -/
@@ -1562,9 +1606,23 @@ private theorem XSet_surj (D : FedorchukData) (α : StageOrd) {y : Ambient}
   exact (mem_iInter.1 hx ⟨γ, mem_Ici.2 (le_max_left _ _)⟩).1 β
     ((Order.lt_succ β).trans_le (le_max_right _ _))
 
-/-- Every point of `XStage D β` is eventually split at some stage `α ≥ β`. -/
+private def Live (D : FedorchukData) (β : StageOrd) (x : Ambient) : Prop :=
+  D.freeze = true → ∀ γ < β, Agree γ x (splitPt D γ) → x γ ≠ terminal
+
+private theorem split_live (D : FedorchukData) (α : StageOrd) : Live D α (splitPt D α) := by
+  have hV := validBefore_stage D α
+  have hpt : splitPt D α = chooseSplitPoint D (fun ξ _ ↦ stage D ξ) hV := by
+    dsimp only [splitPt]
+    rw [stage_eq_buildStep]
+    dsimp only [buildStep]
+    rw [dite_eq_left_of_eq_true (eq_true hV)]
+    split_ifs <;> rfl
+  rw [hpt]
+  exact (exists_active_split D _ hV).choose_spec.2.1
+
+/-- Every live point of `XStage D β` is eventually split at some stage `α ≥ β`. -/
 private theorem exists_split_above (D : FedorchukData) {β : StageOrd} {y : Ambient}
-    (hy : y ∈ XStage D β) : ∃ α ≥ β, Agree β (splitPt D α) y := by
+    (hy : y ∈ XStage D β) (ha : Live D β y) : ∃ α ≥ β, Agree β (splitPt D α) y := by
   obtain ⟨γ, hγ⟩ := D.enumProj_surj β (proj β y)
   obtain ⟨α, hβα, hsched⟩ := D.sched_cofinal β γ β
   refine ⟨α, hβα.le, ?_⟩
@@ -1577,7 +1635,7 @@ private theorem exists_split_above (D : FedorchukData) {β : StageOrd} {y : Ambi
     rw [dite_eq_left_of_eq_true (eq_true hV)]
     split_ifs <;> rfl
   rw [hpt]
-  exact chooseSplitPoint_spec D (fun ξ _ ↦ stage D ξ) hV hβα.le hsched hy hγ.symm
+  exact (exists_active_split D _ hV).choose_spec.2.2 hβα.le hsched y hy ha hγ.symm
 
 private theorem splitMap_spec1 (D : FedorchukData) {α : StageOrd} (hα : ⊥ < α)
     {tag : Bool} {β : StageOrd} (hβα : β ≤ α)
@@ -1936,6 +1994,46 @@ private theorem exists_split_box_below {γ β : StageOrd} (hγβ : CovBy γ β) 
   · exact hzU ⟨ξ.val, hξlt⟩ (Finset.mem_biUnion.2
       ⟨⟨ξ, hξ⟩, Finset.mem_attach _ _, by simp [hξlt]⟩)
 
+private theorem eq_of_no_split (D : FedorchukData) {lam : StageOrd} {x y : XSet D}
+    (hag : Agree lam x.val y.val)
+    (hn : ¬ ∃ α ≥ lam, Agree lam (splitPt D α) y.val) : x = y := by
+  apply Subtype.ext
+  funext ξ
+  refine wellFounded_lt.induction (C := fun ξ ↦ x.val ξ = y.val ξ) ξ fun γ ih ↦ ?_
+  rcases lt_or_ge γ lam with h | h
+  · exact hag γ h
+  have hy : ¬ Agree γ y.val (splitPt D γ) :=
+    fun he ↦ hn ⟨γ, h, agree_mono h (agree_symm he)⟩
+  have hx : ¬ Agree γ x.val (splitPt D γ) := fun he ↦ hy (agree_trans (agree_symm ih) he)
+  exact ((x.property γ).resolve_left hx).trans
+    ((splitMap_sat D γ ih).trans ((y.property γ).resolve_left hy).symm)
+
+private theorem unsplit_fiber_closure (D : FedorchukData)
+    {C : Set (XSet D)} {b : Bool} {lam : StageOrd}
+    (hdec : ∀ x ∈ decodeSet D b lam ∩ XStage D lam, ∃ c ∈ C, Agree lam x c.val)
+    {y : Ambient}
+    (hexSplit : ¬ ∃ α ≥ lam, Agree lam (splitPt D α) y)
+    (hyAcc : IsAccBelow lam (decodeSet D b lam ∩ XStage D lam) y) :
+    {x : XSet D | Agree lam x.val y} ⊆ closure C := by
+  classical
+  intro x hx
+  let π : XSet D → (Iio lam → UnitI) := fun z ↦ proj lam z.val
+  have hp : Continuous π := (continuous_proj lam).comp continuous_subtypeVal
+  have : CompactSpace (XSet D) := isCompact_iff_compactSpace.mp (isClosed_XSet D).isCompact
+  have hc := hp.isClosedMap (closure C) isClosed_closure
+  by_cases h : π x ∈ π '' closure C
+  · obtain ⟨z, hz, he⟩ := h
+    have heq : z = x := eq_of_no_split D (agree_iff_proj_eq.mpr he)
+      (fun ⟨α, hα, ha⟩ ↦ hexSplit ⟨α, hα, agree_trans ha hx⟩)
+    exact heq ▸ hz
+  have hy : proj lam y ∈ (π '' closure C)ᶜ := by
+    rw [← agree_iff_proj_eq.mp (show Agree lam x.val y from hx)]
+    exact h
+  obtain ⟨u, ⟨hu, hd⟩, _⟩ := hyAcc _ (hc.isOpen_compl.preimage (continuous_proj lam))
+    (fun _ _ ha ↦ by simp only [mem_preimage, agree_iff_proj_eq.mp ha]) hy
+  obtain ⟨c, hc, hag⟩ := hdec u hd
+  exact (hu ⟨c, subset_closure hc, (agree_iff_proj_eq.mp hag).symm⟩).elim
+
 /-- If a subset `C ⊆ XSet D` has its `lam`-projection captured by `decodeSet D b lam`, then for
 every accumulation point `y ∈ XStage D lam` of `C` below `lam`, the entire `lam`-fibre over `y`
 lies in `closure C`. -/
@@ -1946,8 +2044,10 @@ private theorem fiber_subset_closure_of_decode (D : FedorchukData)
     (hyAcc : IsAccBelow lam (decodeSet D b lam ∩ XStage D lam) y) :
     {x : XSet D | Agree lam x.val y} ⊆ closure C := by
   classical
-  have hexSplit : ({α : StageOrd | lam ≤ α ∧ Agree lam (splitPt D α) y}).Nonempty :=
-    exists_split_above D hyX
+  by_cases hexSplit : ∃ α ≥ lam, Agree lam (splitPt D α) y
+  case neg =>
+    exact unsplit_fiber_closure D hdec hexSplit hyAcc
+  change ({α : StageOrd | lam ≤ α ∧ Agree lam (splitPt D α) y}).Nonempty at hexSplit
   let α₀ : StageOrd := wellFounded_lt.min {α | lam ≤ α ∧ Agree lam (splitPt D α) y} hexSplit
   have hα₀_mem : lam ≤ α₀ ∧ Agree lam (splitPt D α₀) y := wellFounded_lt.min_mem _ hexSplit
   have hα₀_min : ∀ β < α₀, ¬ (lam ≤ β ∧ Agree lam (splitPt D β) y) := fun β hβ hmem ↦
@@ -2080,7 +2180,7 @@ private theorem fiber_subset_closure_of_decode (D : FedorchukData)
       B hBo hBsat (fun ξ hξ ↦ (hu ξ hξ).2)
   exact ⟨c, hIu hcB, hcC⟩
 
-/-! ### Every fibre has cardinality at least `2 ^ ℵ₁` -/
+/-! ### Every live fibre has cardinality at least `2 ^ ℵ₁` -/
 
 /-- Tree recursion state along `s : StageOrd → Bool` inside a fibre over `y ∈ XStage D lam`. -/
 private structure BranchState (D : FedorchukData) (lam : StageOrd) (y : Ambient) where
@@ -2127,9 +2227,9 @@ private theorem boolToUnitI_injective : Injective boolToUnitI := by
 private def branchStep (D : FedorchukData) {lam : StageOrd} {y : Ambient}
     (st : BranchState D lam y) (b : Bool) : BranchState D lam y := by
   classical
-  exact if h : st.pt ∈ XStage D st.ord then
+  exact if h : st.pt ∈ XStage D st.ord ∧ Live D st.ord st.pt then
     let hex : ({α : StageOrd | st.ord ≤ α ∧ Agree st.ord (splitPt D α) st.pt}).Nonempty :=
-      exists_split_above D h
+      exists_split_above D h.1 h.2
     let α := wellFounded_lt.min {α | st.ord ≤ α ∧ Agree st.ord (splitPt D α) st.pt} hex
     ⟨Order.succ α, Function.update (splitPt D α) α (boolToUnitI b)⟩
   else st
@@ -2193,21 +2293,23 @@ private theorem branchRec_covBy (D : FedorchukData) (lam : StageOrd) (y : Ambien
   · exact congrArg s (huniq _)
 
 private theorem branchRec_inv (D : FedorchukData) {lam : StageOrd} {y : Ambient}
-    (hy : y ∈ XStage D lam) (s : StageOrd → Bool) (ξ : StageOrd) :
+    (hy : y ∈ XStage D lam) (ha : Live D lam y) (s : StageOrd → Bool) (ξ : StageOrd) :
     lam ≤ (branchRec D lam y s ξ).ord ∧
-    (branchRec D lam y s ξ).pt ∈ XStage D (branchRec D lam y s ξ).ord ∧
+    ((branchRec D lam y s ξ).pt ∈ XStage D (branchRec D lam y s ξ).ord ∧
+      Live D (branchRec D lam y s ξ).ord (branchRec D lam y s ξ).pt) ∧
     (∀ τ < ξ, (branchRec D lam y s τ).ord < (branchRec D lam y s ξ).ord ∧
       Agree (branchRec D lam y s τ).ord (branchRec D lam y s ξ).pt (branchRec D lam y s τ).pt) := by
   refine wellFounded_lt.induction
     (C := fun ξ ↦ lam ≤ (branchRec D lam y s ξ).ord ∧
-      (branchRec D lam y s ξ).pt ∈ XStage D (branchRec D lam y s ξ).ord ∧
+      ((branchRec D lam y s ξ).pt ∈ XStage D (branchRec D lam y s ξ).ord ∧
+      Live D (branchRec D lam y s ξ).ord (branchRec D lam y s ξ).pt) ∧
       (∀ τ < ξ, (branchRec D lam y s τ).ord < (branchRec D lam y s ξ).ord ∧
         Agree (branchRec D lam y s τ).ord (branchRec D lam y s ξ).pt
           (branchRec D lam y s τ).pt)) ξ fun ξ ih ↦ ?_
   by_cases hbot : ξ = ⊥
   · subst hbot
     rw [branchRec_bot]
-    exact ⟨le_rfl, hy, fun τ hτ ↦ (not_lt_bot hτ).elim⟩
+    exact ⟨le_rfl, ⟨hy, ha⟩, fun τ hτ ↦ (not_lt_bot hτ).elim⟩
   · by_cases hlim : IsSuccLimit ξ
     · rw [branchRec_limit D lam y s hlim]
       dsimp only
@@ -2230,7 +2332,7 @@ private theorem branchRec_inv (D : FedorchukData) {lam : StageOrd} {y : Ambient}
             exact fun x ⟨hxX, hxA⟩ ↦
               ⟨XStage_anti D hord.le hxX, agree_trans (agree_mono hord.le hxA) hcoh⟩
       have hKne : ∀ τ : Iio ξ, (Fk τ).Nonempty := fun τ ↦
-        ⟨(branchRec D lam y s τ.val).pt, (ih τ.val τ.property).2.1, agree_refl _ _⟩
+        ⟨(branchRec D lam y s τ.val).pt, (ih τ.val τ.property).2.1.1, agree_refl _ _⟩
       have hKclosed : ∀ τ : Iio ξ, IsClosed (Fk τ) := fun τ ↦
         (isClosed_XStage D _).inter (isClosed_agree _ _)
       have : Nonempty (Iio ξ) := ⟨⟨⊥, hlim.bot_lt⟩⟩
@@ -2242,13 +2344,22 @@ private theorem branchRec_inv (D : FedorchukData) {lam : StageOrd} {y : Ambient}
       refine ⟨(ih ⊥ hlim.bot_lt).1.trans
           (le_omegaSup (fun τ : Iio ξ ↦ (branchRec D lam y s τ.val).ord) ⟨⊥, hlim.bot_lt⟩),
         ?_, fun τ hτ ↦ ?_⟩
-      · intro β hβμ
-        have hexτ : ∃ τ : Iio ξ, β < (branchRec D lam y s τ.val).ord := by
+      · have hexτ : ∀ β < omegaSup (fun τ : Iio ξ ↦ (branchRec D lam y s τ.val).ord),
+            ∃ τ : Iio ξ, β < (branchRec D lam y s τ.val).ord := by
+          intro β hβμ
           by_contra hall
           push Not at hall
           exact not_le_of_gt hβμ (omegaSup_le fun τ ↦ hall τ)
-        obtain ⟨τ, hτβ⟩ := hexτ
-        exact (hmem τ).1 β hτβ
+        constructor
+        · intro β hβμ
+          obtain ⟨τ, hτβ⟩ := hexτ β hβμ
+          exact (hmem τ).1 β hτβ
+        · intro hd β hb hag
+          obtain ⟨τ, hτβ⟩ := hexτ β hb
+          have he := (hmem τ).2
+          rw [he β hτβ]
+          exact (ih τ.val τ.property).2.1.2 hd β hτβ
+            (agree_trans (agree_symm (agree_mono hτβ.le he)) hag)
       · have hsucc : Order.succ τ < ξ := hlim.succ_lt hτ
         have hlt := ((ih (Order.succ τ) hsucc).2.2 τ (Order.lt_succ τ)).1
         exact ⟨lt_of_lt_of_le hlt
@@ -2264,7 +2375,7 @@ private theorem branchRec_inv (D : FedorchukData) {lam : StageOrd} {y : Ambient}
       rw [dite_eq_left_of_eq_true (eq_true hτX)]
       have hexS : ({α : StageOrd | (branchRec D lam y s τ).ord ≤ α ∧
           Agree (branchRec D lam y s τ).ord (splitPt D α) (branchRec D lam y s τ).pt}).Nonempty :=
-        exists_split_above D hτX
+        exists_split_above D hτX.1 hτX.2
       let α := wellFounded_lt.min {α | (branchRec D lam y s τ).ord ≤ α ∧
         Agree (branchRec D lam y s τ).ord (splitPt D α) (branchRec D lam y s τ).pt} hexS
       have hα_mem : (branchRec D lam y s τ).ord ≤ α ∧
@@ -2278,7 +2389,18 @@ private theorem branchRec_inv (D : FedorchukData) {lam : StageOrd} {y : Ambient}
         rcases eq_or_lt_of_le (Order.le_of_lt_succ hθ) with rfl | hθα
         · exact Or.inl hupdAg
         · exact (satBelow_XStage D α hupdAg).2 (splitPt_mem D α) θ hθα
-      refine ⟨hτlam.trans (hα_mem.1.trans (Order.lt_succ α).le), hupdX, fun θ hθ ↦ ?_⟩
+      have hl : Live D (Order.succ α) (Function.update (splitPt D α) α (boolToUnitI (s τ))) := by
+        intro hd β hb hag
+        rcases eq_or_lt_of_le (Order.le_of_lt_succ hb) with rfl | hlt
+        · rw [Function.update_self]
+          cases s τ
+          · exact left_ne_terminal
+          · intro h
+            have he : (1 : ℝ) = 1/2 := congrArg Subtype.val h
+            norm_num at he
+        rw [hupdAg β hlt]
+        exact split_live D α hd β hlt (agree_trans (agree_symm (agree_mono hlt.le hupdAg)) hag)
+      refine ⟨hτlam.trans (hα_mem.1.trans (Order.lt_succ α).le), ⟨hupdX, hl⟩, fun θ hθ ↦ ?_⟩
       rcases eq_or_lt_of_le (hτξ.le_of_lt hθ) with rfl | hθτ
       · exact ⟨lt_of_le_of_lt hα_mem.1 (Order.lt_succ α),
           agree_trans (agree_mono hα_mem.1 hupdAg) hα_mem.2⟩
@@ -2323,10 +2445,10 @@ private theorem branchRec_loc (D : FedorchukData) (lam : StageOrd) (y : Ambient)
       rw [branchRec_covBy D lam y s₁ hτξ, branchRec_covBy D lam y s₂ hτξ,
         ih τ hτξ.lt (fun θ hθ ↦ hs θ (hθ.trans hτξ.lt)), hs τ hτξ.lt]
 
-/-- Every fibre `{x : XSet D | Agree lam x.val y}` (`y ∈ XStage D lam`) has cardinality at least
+/-- Every live fibre over a point of `XStage D lam` has cardinality at least
 `2 ^ ℵ₁`. -/
 private theorem two_pow_aleph_one_le_mk_fiber (D : FedorchukData) {lam : StageOrd}
-    {y : Ambient} (hy : y ∈ XStage D lam) :
+    {y : Ambient} (hy : y ∈ XStage D lam) (ha : Live D lam y) :
     (2 : Cardinal.{0}) ^ ℵ₁ ≤ #{x : XSet D | Agree lam x.val y} := by
   classical
   have hexLim : ∀ s : StageOrd → Bool, ∃ x : XSet D,
@@ -2336,19 +2458,20 @@ private theorem two_pow_aleph_one_le_mk_fiber (D : FedorchukData) {lam : StageOr
       XSet D ∩ {x : Ambient | Agree (branchRec D lam y s ξ).ord x (branchRec D lam y s ξ).pt}
     have hKclosed : ∀ ξ, IsClosed (K ξ) := fun ξ ↦ (isClosed_XSet D).inter (isClosed_agree _ _)
     have hKne : ∀ ξ, (K ξ).Nonempty := fun ξ ↦ by
-      obtain ⟨x, hxX, hxA⟩ := XSet_surj D (branchRec D lam y s ξ).ord (branchRec_inv D hy s ξ).2.1
+      obtain ⟨x, hxX, hxA⟩ :=
+        XSet_surj D (branchRec D lam y s ξ).ord (branchRec_inv D hy ha s ξ).2.1.1
       exact ⟨x, hxX, hxA⟩
     have hdir : Directed (· ⊇ ·) K := fun ξ₁ ξ₂ ↦ by
       rcases le_total ξ₁ ξ₂ with hle | hle
       · refine ⟨ξ₂, ?_, Subset.rfl⟩
         rcases eq_or_lt_of_le hle with rfl | hlt
         · exact Subset.rfl
-        · obtain ⟨hord, hcoh⟩ := (branchRec_inv D hy s ξ₂).2.2 ξ₁ hlt
+        · obtain ⟨hord, hcoh⟩ := (branchRec_inv D hy ha s ξ₂).2.2 ξ₁ hlt
           exact fun x ⟨hxX, hxA⟩ ↦ ⟨hxX, agree_trans (agree_mono hord.le hxA) hcoh⟩
       · refine ⟨ξ₁, Subset.rfl, ?_⟩
         rcases eq_or_lt_of_le hle with rfl | hlt
         · exact Subset.rfl
-        · obtain ⟨hord, hcoh⟩ := (branchRec_inv D hy s ξ₁).2.2 ξ₂ hlt
+        · obtain ⟨hord, hcoh⟩ := (branchRec_inv D hy ha s ξ₁).2.2 ξ₂ hlt
           exact fun x ⟨hxX, hxA⟩ ↦ ⟨hxX, agree_trans (agree_mono hord.le hxA) hcoh⟩
     obtain ⟨x, hx⟩ :=
       IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed K hdir hKne
@@ -2372,11 +2495,11 @@ private theorem two_pow_aleph_one_le_mk_fiber (D : FedorchukData) {lam : StageOr
       by_contra fun h ↦ wellFounded_lt.not_lt_min _ h hτ
     have hstEq : branchRec D lam y s₁ ξ₀ = branchRec D lam y s₂ ξ₀ :=
       branchRec_loc D lam y s₁ s₂ ξ₀ hagree
-    have hX := (branchRec_inv D hy s₁ ξ₀).2.1
+    have hX := (branchRec_inv D hy ha s₁ ξ₀).2.1
     have hexS : ({α : StageOrd | (branchRec D lam y s₁ ξ₀).ord ≤ α ∧
         Agree (branchRec D lam y s₁ ξ₀).ord (splitPt D α)
           (branchRec D lam y s₁ ξ₀).pt}).Nonempty :=
-      exists_split_above D hX
+      exists_split_above D hX.1 hX.2
     let α := wellFounded_lt.min {α | (branchRec D lam y s₁ ξ₀).ord ≤ α ∧
       Agree (branchRec D lam y s₁ ξ₀).ord (splitPt D α) (branchRec D lam y s₁ ξ₀).pt} hexS
     have hval1 : (Φ s₁).val α = boolToUnitI (s₁ ξ₀) := by
@@ -2726,7 +2849,8 @@ private theorem completelyNormalSpace_XSet (D : FedorchukData) :
 
 /-- `XSet D` has no nontrivial convergent sequence: the closure of any countably infinite subset
 contains a full fibre of cardinality at least `2 ^ ℵ₁`. -/
-private theorem not_hasNontrivialConvergentSequence_XSet (D : FedorchukData) :
+private theorem not_hasNontrivialConvergentSequence_XSet (D : FedorchukData)
+    (hd : D.freeze = false) :
     ¬ HasNontrivialConvergentSequence (XSet D) := by
   rintro ⟨f, x, hfinj, htend⟩
   let C : Set (XSet D) := range f \ {x}
@@ -2785,7 +2909,8 @@ private theorem not_hasNontrivialConvergentSequence_XSet (D : FedorchukData) :
   have hfib_cnt : ({z : XSet D | Agree lam z.val x.val}).Countable :=
     ((countable_range f).insert x).mono (hfib_sub.trans hcl_sub)
   have hle : (2 : Cardinal.{0}) ^ ℵ₁ ≤ ℵ₀ :=
-    (two_pow_aleph_one_le_mk_fiber D (XSet_subset_XStage D lam x.property)).trans
+    (two_pow_aleph_one_le_mk_fiber D (XSet_subset_XStage D lam x.property)
+      (by simp [Live, hd])).trans
       (Cardinal.mk_le_aleph0_iff.2 hfib_cnt.to_subtype)
   have hlt : (ℵ₀ : Cardinal.{0}) < 2 ^ ℵ₁ :=
     Cardinal.aleph0_lt_aleph_one.trans (Cardinal.cantor ℵ₁)
@@ -2793,9 +2918,102 @@ private theorem not_hasNontrivialConvergentSequence_XSet (D : FedorchukData) :
 
 /-! ### Connected Fedorchuk compactum (`Type 0`) and all 28 Compact Hausdorff properties -/
 
+/-- Each fibre has an extension which no later splitting can touch. -/
+private theorem terminal_extension (D : FedorchukData) (hd : D.freeze = true)
+    (lam : StageOrd) (x : XSet D) :
+    ∃ y : XSet D, Agree lam y.val x.val ∧
+      ∃ μ : StageOrd, ¬ ∃ α ≥ μ, Agree μ (splitPt D α) y.val := by
+  by_cases h : ∃ α ≥ lam, Agree lam (splitPt D α) x.val
+  · obtain ⟨α, hα, ha⟩ := h
+    let z := Function.update (splitPt D α) α terminal
+    have hz : Agree α z (splitPt D α) := fun β hb ↦ Function.update_of_ne hb.ne _ _
+    have hzX : z ∈ XStage D (Order.succ α) := by
+      intro β hb
+      rcases eq_or_lt_of_le (Order.le_of_lt_succ hb) with rfl | hlt
+      · exact Or.inl hz
+      exact (satBelow_XStage D α hz).2 (splitPt_mem D α) β hlt
+    obtain ⟨y, hy, hag⟩ := XSet_surj D _ hzX
+    refine ⟨⟨y, hy⟩, agree_trans (agree_mono hα
+      (agree_trans (agree_mono (Order.lt_succ α).le hag) hz)) ha, Order.succ α, ?_⟩
+    rintro ⟨β, hβ, hb⟩
+    have he := agree_trans hb hag
+    apply split_live D β hd α ((Order.lt_succ α).trans_le hβ)
+      (agree_trans (agree_mono (Order.lt_succ α).le he) hz)
+    exact (he α (Order.lt_succ α)).trans (Function.update_self _ _ _)
+  exact ⟨x, agree_refl _ _, lam, h⟩
+
+private theorem seqCompact_XSet (D : FedorchukData) (hd : D.freeze = true) :
+    SeqCompactSpace (XSet D) := by
+  classical
+  have : CompactSpace (XSet D) := isCompact_iff_compactSpace.mp (isClosed_XSet D).isCompact
+  apply isSeqCompact_univ_iff.mp
+  intro f _
+  obtain ⟨x, _, hx⟩ := isCompact_univ.exists_mapClusterPt_of_frequently
+    (show ∃ᶠ n in atTop, f n ∈ univ from Frequently.of_forall fun _ ↦ trivial)
+  by_cases hf : ∃ᶠ n in atTop, f n = x
+  · obtain ⟨φ, hφ, he⟩ := extraction_of_frequently_atTop hf
+    exact ⟨x, trivial, φ, hφ, tendsto_const_nhds.congr (fun n ↦ (he n).symm)⟩
+  have hne := not_frequently.mp hf
+  let C : Set (XSet D) := range f \ {x}
+  have hCc : C.Countable := (countable_range f).mono sdiff_subset
+  obtain ⟨n, hn⟩ := hne.exists
+  have hCne : C.Nonempty := ⟨f n, mem_range_self _, hn⟩
+  have hsepX : ∀ c : C, ∃ ξ : StageOrd, c.val.val ξ ≠ x.val ξ := fun c ↦ by
+    by_contra hall
+    push Not at hall
+    exact c.property.2 (Subtype.ext (funext hall))
+  choose sepX hsepX using hsepX
+  have : Countable C := hCc.to_subtype
+  obtain ⟨μ, hμ⟩ := exists_bound_of_countable (countable_range sepX)
+  obtain ⟨lam, hlamgt, hdecC, _⟩ := exists_stage_decode_countable_pair D
+    (hCc.image Subtype.val) (hCne.image Subtype.val)
+    (hCc.image Subtype.val) (hCne.image Subtype.val) μ
+  have hdecC' : ∀ z ∈ decodeSet D false lam ∩ XStage D lam, ∃ c ∈ C, Agree lam z c.val := by
+    intro z ⟨hzD, _⟩
+    rw [hdecC] at hzD
+    rcases hzD with ⟨_, ⟨c, hcC, rfl⟩, hag⟩
+    exact ⟨c, hcC, hag⟩
+  have hxneC : ∀ c ∈ C, ¬ Agree lam c.val x.val := fun c hc hag ↦
+    hsepX ⟨c, hc⟩ (hag (sepX ⟨c, hc⟩) ((hμ (mem_range_self _)).trans hlamgt))
+  have hxAcc : IsAccBelow lam (decodeSet D false lam ∩ XStage D lam) x.val := by
+    intro U hUo _ hxU
+    have hUsub : Subtype.val ⁻¹' U ∈ 𝓝 x := (hUo.preimage continuous_subtypeVal).mem_nhds hxU
+    obtain ⟨m, hm, hmx⟩ := ((mapClusterPt_iff_frequently.mp hx _ hUsub).and_eventually hne).exists
+    refine ⟨(f m).val, ⟨hm, ?_, XSet_subset_XStage D lam (f m).property⟩,
+      hxneC (f m) ⟨mem_range_self _, hmx⟩⟩
+    rw [hdecC]
+    exact ⟨(f m).val, ⟨f m, ⟨mem_range_self _, hmx⟩, rfl⟩, agree_refl _ _⟩
+  obtain ⟨y, hag, ν, hns⟩ := terminal_extension D hd lam x
+  have hy : y ∈ closure C :=
+    fiber_subset_closure_of_decode D hdecC' (XSet_subset_XStage D lam x.property) hxAcc hag
+  have hycl : MapClusterPt y atTop f := by
+    apply mapClusterPt_iff_frequently.mpr
+    intro U hU
+    apply frequently_atTop.mpr
+    intro N
+    have hf : y ∉ C ∩ (f '' Iio N) := fun h ↦ hxneC y h.1 hag
+    have ho := ((finite_Iio N).image f).inter_of_right C
+    obtain ⟨z, ⟨hz, hz'⟩, hc⟩ := mem_closure_iff_nhds.mp hy _
+      (inter_mem hU (ho.isClosed.isOpen_compl.mem_nhds hf))
+    obtain ⟨m, rfl⟩ := hc.1
+    exact ⟨m, le_of_not_gt fun h ↦ hz' ⟨hc, m, h, rfl⟩, hz⟩
+  let π : XSet D → (Iio ν → UnitI) := fun z ↦ proj ν z.val
+  have hp : Continuous π := (continuous_proj ν).comp continuous_subtypeVal
+  let : Countable (Iio ν) := (countable_Iio_stageOrd ν).to_subtype
+  obtain ⟨φ, hφ, ht⟩ := (hycl.continuousAt_comp hp.continuousAt).tendsto_subseq
+  refine ⟨y, trivial, φ, hφ, ?_⟩
+  apply tendsto_nhds.mpr
+  intro U hU hyU
+  have ho := (hp.isClosedMap _ hU.isClosed_compl).isOpen_compl
+  have hm : π y ∈ (π '' Uᶜ)ᶜ := by
+    rintro ⟨z, hz, he⟩
+    exact hz ((eq_of_no_split D (agree_iff_proj_eq.mpr he) hns).symm ▸ hyU)
+  filter_upwards [ht (ho.mem_nhds hm)] with m h
+  exact by_contra fun hn ↦ h ⟨_, hn, rfl⟩
+
 /-- Fixed `FedorchukData` extracted from `Diamond`. -/
 private def chosenData (h : Diamond) : FedorchukData :=
-  Classical.choice (exists_fedorchukData h)
+  { Classical.choice (exists_fedorchukData h) with freeze := false }
 
 /-- Connected Fedorchuk compactum (`Type 0`), defined under `OrdinalCombinatorics.Diamond` as a
 closed connected subspace of `OrdinalCombinatorics.OmegaOne → [0, 1]`. -/
@@ -2858,7 +3076,8 @@ theorem two_pow_continuum_le_cardinal {h : Diamond} :
   have h0 : (fun _ ↦ (0 : UnitI) : Ambient) ∈ XStage (chosenData h) ⊥ :=
     fun β hβ ↦ (not_lt_bot hβ).elim
   rw [hCH]
-  exact (two_pow_aleph_one_le_mk_fiber (chosenData h) h0).trans (Cardinal.mk_subtype_le _)
+  exact (two_pow_aleph_one_le_mk_fiber (chosenData h) h0
+    (fun _ _ hb ↦ (not_lt_bot hb).elim)).trans (Cardinal.mk_subtype_le _)
 
 /-- `Space h` does not have cardinality at most `𝔠` (property 3: false). -/
 theorem not_cardinalityAtMostContinuum {h : Diamond} : ¬ #(Space h) ≤ 𝔠 := fun hle ↦
@@ -2923,7 +3142,7 @@ theorem countablyTightSpace {h : Diamond} : CountablyTightSpace (Space h) :=
 /-- `Space h` has no nontrivial convergent sequence (property 14: false). -/
 theorem not_hasNontrivialConvergentSequence {h : Diamond} :
     ¬ HasNontrivialConvergentSequence (Space h) :=
-  not_hasNontrivialConvergentSequence_XSet (chosenData h)
+  not_hasNontrivialConvergentSequence_XSet (chosenData h) rfl
 
 /-- `Space h` is not sequentially compact (property 13: false). -/
 theorem not_seqCompactSpace {h : Diamond} : ¬ SeqCompactSpace (Space h) := fun _ ↦
@@ -3017,6 +3236,25 @@ theorem not_corsonCompactSpace {h : Diamond} : ¬ CorsonCompactSpace (Space h) :
 /-- `Space h` is not Eberlein compact (property 26: false). -/
 theorem not_eberleinCompactSpace {h : Diamond} : ¬ EberleinCompactSpace (Space h) := fun _ ↦
   not_corsonCompactSpace (h := h) CompactHausdorff.eberleinCompact_corsonCompact
+
+/-- Under diamond, reserving one terminal point in each new interval fibre gives
+a large hereditarily separable sequentially compact space. -/
+theorem exists_large_seqCompact (h : Diamond) :
+    ∃ (X : Type) (_ : TopologicalSpace X), CompactSpace X ∧ T2Space X ∧
+      PreconnectedSpace X ∧ HereditarilySeparableSpace X ∧ CompletelyNormalSpace X ∧
+      SeqCompactSpace X ∧ ¬ #X ≤ 𝔠 := by
+  let D : FedorchukData := { chosenData h with freeze := true }
+  refine ⟨XSet D, inferInstance, isCompact_iff_compactSpace.mp (isClosed_XSet D).isCompact,
+    inferInstance, Subtype.preconnectedSpace (isPreconnected_XSet D),
+    hereditarilySeparableSpace_XSet D,
+    completelyNormalSpace_XSet D, seqCompact_XSet D rfl, ?_⟩
+  have h0 : (fun _ ↦ 0 : Ambient) ∈ XStage D ⊥ :=
+    fun β hβ ↦ (not_lt_bot hβ).elim
+  have hbig : (2 : Cardinal.{0}) ^ ℵ₁ ≤ #(XSet D) :=
+    (two_pow_aleph_one_le_mk_fiber D h0 (fun _ _ hb ↦ (not_lt_bot hb).elim)).trans
+      (Cardinal.mk_subtype_le _)
+  rw [Diamond.continuum_hypothesis h]
+  exact fun he ↦ (Cardinal.cantor ℵ₁).not_ge (hbig.trans he)
 
 end TopologyByExample.ConnectedFedorchuk
 

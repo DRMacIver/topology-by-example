@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0075
+resolution: proved
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0075.pavlovRegularConnectedIrresolvable
+notes: >-
+  We adapt the coordinate modification in Lipin's proof of Theorem 3.3
+  (arXiv:2308.01259v2). A transfinite recursion produces a dense subspace of
+  a cube in which each two-colouring is constant on a nonempty open set.
+  Its countable projections contain those of an auxiliary connected dense
+  set. The literature search for connected regular and Tychonoff irresolvable
+  spaces found no proof of this conclusion that we could verify. No priority
+  is claimed.

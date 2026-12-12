@@ -2,20 +2,22 @@
 \label{ch:open-problems-lineage}
 
 \begin{summarybox}[Chapter Roadmap]
-Using only the models certified in Lean, of the $598$ candidates, $186$ have unconditional witnesses and $181$ have
-both a conditional witness and a conditional exclusion. The other $231$
-divide into $71$ with a witness only and $160$ with an exclusion only.
+Using only the models certified in Lean, of the $598$ candidates, $189$ have unconditional witnesses and $205$ have
+both a conditional witness and a conditional exclusion. The other $204$
+divide into $68$ with a witness only and $136$ with an exclusion only.
 The latter count uses Model~12 relative to a supercompact cardinal.
-Published models supply exclusions for another $32$ witnesses
-(\cref{prop:dow-radial,prop:dow-tall,thm:t5-radial}). We trace these questions in
+Published models supply exclusions for another $41$ witnesses
+(\cref{prop:dow-radial,prop:dow-tall,thm:t5-radial,prop:dow-cohen}).
+Published models supply witnesses for $14$ of the $136$ in the other direction
+(\cref{sec:small-tight}). We trace these questions in
 seven sections:
 \begin{enumerate}
   \item \textbf{\Cref{sec:anatomy-160}:} the five-tier epistemic stratification
     of all $598$ profiles (\cref{tab:epistemic-598}), the pure-$\mathrm{Con}(\ZFC)$
-    versus large-cardinal boundary, and the exclusion anatomy of all $160$
+    versus large-cardinal boundary, and the exclusion anatomy of all $136$
     unresolved rows (\cref{tab:anatomy-160}).
   \item \textbf{\Cref{sec:onesided-yes-frontier}:} the one-sided YES frontier
-    ($71$ conditional witnesses without formal exclusions).
+    ($68$ conditional witnesses without formal exclusions).
   \item \textbf{\Cref{sec:lineage-efimov}:} Efimov's problem~(1969) and its
     structured subfrontiers (Triples~1, 2, 4, and~5).
   \item \textbf{\Cref{sec:lineage-moore-mrowka}:} the Moore--Mr\'owka
@@ -34,7 +36,7 @@ seven sections:
 \end{summarybox}
 
 % ============================================================================
-\section{Epistemic Stratification of All 598 Profiles and Anatomy of the 160 Unresolved Candidates}
+\section{Epistemic Stratification of All 598 Profiles and Anatomy of the 136 Unresolved Candidates}
 \label{sec:anatomy-160}
 % ============================================================================
 
@@ -45,8 +47,8 @@ $\beta\N$ ($47/47$), perfectly normal ($25/25$), hereditarily paracompact
 disconnected ($7/7$), and $F$-space ($13/13$)---all $1{,}568$ literal
 combinations of size at most~$2$ are settled ($0$ remaining), every
 first-countable or Fr\'echet--Urysohn profile outside $\mathrm{Cor} \land
-\Tfive \land \neg\mathrm{hPar}$ is resolved, and $438$ of the $598$ candidates
-($73.2\%$) carry Lean-verified witnesses.
+\Tfive \land \neg\mathrm{hPar}$ is resolved, and $462$ of the $598$ candidates
+($77.3\%$) carry Lean-verified witnesses.
 
 \Cref{tab:epistemic-598} classifies profiles by the evidence in this volume.
 The model certificates and the implications they support are separate
@@ -61,40 +63,40 @@ proofs, as explained in \cref{ch:exclusions-frontier}.
 \toprule
 Tier & Evidence & Profiles & Share \\
 \midrule
-I. Unconditional & Witness in $\ZFC$ & $186$ & $31.1\%$ \\
-II. Two-sided & Conditional witness and exclusion & $181$ & $30.3\%$ \\
-III. One-sided YES & Conditional witness only & $71$ & $11.9\%$ \\
-IV. One-sided NO & Conditional exclusion only & $160$ & $26.8\%$ \\
+I. Unconditional & Witness in $\ZFC$ & $189$ & $31.6\%$ \\
+II. Two-sided & Conditional witness and exclusion & $205$ & $34.3\%$ \\
+III. One-sided YES & Conditional witness only & $68$ & $11.4\%$ \\
+IV. One-sided NO & Conditional exclusion only & $136$ & $22.7\%$ \\
 V. Doubly open & Neither direction covered & $0$ & $0.0\%$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The first two tiers account for $367/598$ profiles, or $61.4\%$.
+The first two tiers account for $394/598$ profiles, or $65.9\%$.
 For a profile in Tier~III the missing step is either an unconditional
 construction or a consistent obstruction. For one in Tier~IV it is either
 a consistent construction or an unconditional obstruction.
 
-Among the $160$ profiles in Tier~IV, $139$ have exclusions in Models~1, 4,
-5a, 7a or~8. The other $21$ use Model~12. Dow--Juh\'asz applies directly
-to $15$, and \cref{thm:sequence-closure} covers the six non-$\mathrm{ccc}$
+Among the $136$ profiles in Tier~IV, $127$ have exclusions in Models~1, 4,
+5a, 7a or~8. The other $9$ use Model~12. Dow--Juh\'asz applies directly
+to $3$, and \cref{thm:sequence-closure} covers the six non-$\mathrm{ccc}$
 completely normal Efimov profiles. In the published
         literature, Todor\v{c}evi\'c~\cite{todorcevic-1989-partition} showed
         that the Moore--Mr\'owka property ($t\le\omega \implies \mathrm{Seq}$)
         and the $\mathsf{OCA}$ consequences of \cref{thm:oca-sep-t5-tight} can
         be obtained without a supercompact cardinal (relative to pure
-        $\mathrm{Con}(\ZFC)$), so the large-cardinal assumption on those $21$
+        $\mathrm{Con}(\ZFC)$), so the large-cardinal assumption on those $9$
         rows is a feature of our $\mathsf{PFA}$ route rather than a known
         large-cardinal necessity.
 
-\Cref{tab:anatomy-160} decomposes all $160$ unresolved candidates by our
+\Cref{tab:anatomy-160} decomposes all $136$ unresolved candidates by our
 conditional exclusion theorems from Chapters~\ref{ch:cardinals-ma-forcing}
 and~\ref{ch:exclusions-frontier}. A profile can violate several implications,
 so the counts in the table overlap.
 
 \begin{table}[htbp]
 \centering
-\caption{Conditional exclusions for all $160$ candidates without witnesses. The last two lines count distinct profiles.}
+\caption{Conditional exclusions for all $136$ candidates without witnesses. The last two lines count distinct profiles.}
 \label{tab:anatomy-160}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -104,16 +106,16 @@ Conditional exclusion (Lean~4) & Axiom regime (certified model) & Unres.\ hit & 
 \midrule
 $|X|\le\cont \implies \mathrm{SeqC}$ (\cref{cor:ch-card-seqc}) & $\mathfrak{t}=\cont$, $\mathfrak{p}=\cont$, $\mathsf{MA}(\sigma\text{-centred})$, $2^{\aleph_1}>\cont$, or $\CH$ (Models~1, 4, 5a, 7a, 12) & $70$ & Closes Triples~1, 2, 5 (small non-$\mathrm{SeqC}$ / Efimov sector) \\
 $\mathrm{ccc} \land \Tfive \implies t\le\omega$ (\cref{thm:not-two-pow-ccc-t5-tight}) & $2^{\aleph_1}>\cont$ / $\CH$ (Models~1, 5a; pure $\mathrm{Con}(\ZFC)$) & $39$ & All $20$ separable plus all $19$ non-separable $\mathrm{ccc}$ $\Tfive$ non-tight rows ($13$ newly refuted) \\
-$t\le\omega \land w\le\cont \implies |X|\le\cont$ (\cref{thm:pfa-dow-juhasz}) & $\mathsf{PFA}$ via Dow--Juh\'asz~$2023$ (Model~12, from supercompact) & $30$ ($15$ new) & Closes all $15$ remaining large countably tight non-$\mathrm{Seq}$ rows; also hits Triple~7 \\
-$\mathrm{ccc} \land t\le\omega \implies \mathrm{Sep}$ (\cref{thm:ma-sapirovskii-sep}) & $\mathsf{MA}(\aleph_1)$ (\v{S}apirovski\u{\i}, Model~4) & $27$ & Non-separable $\mathrm{ccc}$ countably tight compacta \\
+$t\le\omega \land w\le\cont \implies |X|\le\cont$ (\cref{thm:pfa-dow-juhasz}) & $\mathsf{PFA}$ via Dow--Juh\'asz~$2023$ (Model~12, from supercompact) & $6$ ($3$ new) & Large countably tight completely normal Efimov compacta \\
+$\mathrm{ccc} \land t\le\omega \implies \mathrm{Sep}$ (\cref{thm:ma-sapirovskii-sep}) & $\mathsf{MA}(\aleph_1)$ (\v{S}apirovski\u{\i}, Model~4) & $21$ & Non-separable $\mathrm{ccc}$ countably tight compacta \\
 $\mathrm{Cor}/\mathrm{Eb} \land \Tfive \implies \mathrm{hPar}$ (\cref{thm:watson-fleissner-corson}) & $\diamondsuit_{\mathrm{stat}}$ in $L$ (Fleissner--Watson, Model~1) & $26$ & Closes all $26$ rows of Triples~3 and~6 (Corson/Eberlein $\Tfive$) \\
 $\mathrm{Sep} \land \Tfive \implies t\le\omega$ (\cref{thm:arhangelskii-jones-t5,thm:oca-sep-t5-tight}) & Pure $\mathsf{OCA}$ (Model~8) and $2^{\aleph_1}>\cont$ / $\CH$ (Models~1, 5a) & $20$ & All separable $\Tfive$ non-countably-tight compacta \\
-$\mathrm{hSep} \implies \Tsix$ (\cref{thm:ma-szentmiklossy-s}) & $\mathsf{MA}(\aleph_1)$ (Szentmikl\'ossy, Model~4) & $18$ & All remaining compact $S$-spaces, including Triple~7 ($6$) and Triple~5 ($12$) \\
+$\mathrm{hSep} \implies \Tsix$ (\cref{thm:ma-szentmiklossy-s}) & $\mathsf{MA}(\aleph_1)$ (Szentmikl\'ossy, Model~4) & $12$ & All candidates of Triple~5 \\
 $\mathrm{Sep} \land \mathrm{Sc} \land \Tfive \implies \mathrm{hSep}$ (\cref{thm:jones-scattered-hsep}) & $2^{\aleph_1}>\cont$ / $\CH$ (Jones, Models~1, 5a) & $2$ & Both remaining non-Corson scattered candidates \\
 $\Tfive \implies \mathrm{SeqC}$ (\cref{thm:sequence-closure}) & Model~12 & $66$ ($6$ new) & Includes all six non-$\mathrm{ccc}$ completely normal Efimov profiles \\
 \midrule
-\textbf{Pure-$\mathrm{Con}(\ZFC)$ Lean refutations} & \textbf{Models~1, 4, 5a, 7a, 8} & \textbf{$139$} ($86.9\%$) & \textbf{One-sided NO from pure $\mathrm{Con}(\ZFC)$} \\
-\textbf{All exclusions} & \textbf{Including Model~12} & \textbf{$160$} ($100\%$) & \textbf{One-sided NO} \\
+\textbf{Pure-$\mathrm{Con}(\ZFC)$ Lean refutations} & \textbf{Models~1, 4, 5a, 7a, 8} & \textbf{$127$} ($93.4\%$) & \textbf{One-sided NO from pure $\mathrm{Con}(\ZFC)$} \\
+\textbf{All exclusions} & \textbf{Including Model~12} & \textbf{$136$} ($100\%$) & \textbf{One-sided NO} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -123,7 +125,7 @@ $\Tfive \implies \mathrm{SeqC}$ (\cref{thm:sequence-closure}) & Model~12 & $66$ 
 \label{sec:onesided-yes-frontier}
 % ============================================================================
 
-Of the $71$ witnesses in Tier~III, $32$ have opposing exclusions using
+Of the $68$ witnesses in Tier~III, $41$ have opposing exclusions using
 published models. The Lean modules \texttt{CompactModelReductions} and
 \texttt{CompactRadiality} verify the topological deductions from explicit
 hypotheses. The model constructions
@@ -240,17 +242,172 @@ for TBE-OP-1341 are recorded in
 \texttt{CompactRadiality} as \texttt{radialitySplit}. This excludes
 another $11$ profiles in Tier~III, all of uncountable tightness.
 
-Counting these three groups separately from the forcing
-certificates gives $213$ profiles with two-sided evidence and $39$
-conditional witnesses still lacking an exclusion. These $39$ consist of
-$12$ large Efimov profiles, $15$ other large profiles failing sequential
-compactness, and $12$ sequentially compact profiles of uncountable
+\begin{proposition}[Dow's Cohen model]
+\label{prop:dow-cohen}
+After adding $\aleph_2$ Cohen reals over a model of GCH, every separable
+compact Hausdorff space larger than $\cont$ contains a copy of $\beta\N$.
+\end{proposition}
+\begin{proof}
+We use the proof of Dow's result~\cite{dow-cohen-1990} by Juh\'asz,
+Soukup and Szentmikl\'ossy~\cite[Lemma~4.9 and Theorem~4.11]{jss-cohen}.
+The model supplies $2^{\aleph_1}=\cont=\aleph_2$ and their principle
+$D(\cont)$. Its two-column consequence concerns pairs
+$(A_i,B_i)$ of subsets of $\omega$, indexed by $i<\cont$. Suppose
+the sets $E$ containing either $A_i$ or $B_i$ for cofinally many $i$
+form a centred family. There are then $\cont$ indices such that any
+finite choice of one entry at each of distinct selected indices has
+nonempty intersection. Indeed, repeat the two columns to make an
+$\omega$-column matrix and apply $D(\cont)$.
+
+Let $d\colon\omega\to X$ have dense range. Enumerate the subsets of
+$\omega$ in order type $\cont$, and write $C_i$ for the first $i$ entries.
+At a point $x$ record the family $L_x$ of sets containing the inverse image
+under $d$ of a neighbourhood of $x$. This is a proper filter by density.
+There are at most $\cont$ possible codes $(i,L_x\cap C_i)$, since
+$|C_i|\le\aleph_1$. Hence some point $x$ is never uniquely identified by
+a code. For each $i$ choose $y_i\ne x$ with the same code at $i$, and take
+disjoint closed neighbourhoods $U_i,V_i$ of $x,y_i$ respectively.
+
+Set $A_i=d^{-1}(U_i)$ and $B_i=d^{-1}(V_i)$. If $E$ contains one of
+these entries cofinally often, take such an $i$ with $E\in C_i$.
+Then $E\in L_x$, since membership in $L_{y_i}$ also suffices at that
+stage. Thus the centredness hypothesis holds. The selected pairs of
+closed sets are independent. Relabel them by subsets $S$ of $\omega$.
+By compactness choose a point $x_n$ lying on the first side of each
+pair with $n\in S$ and on the second side otherwise. The extension of
+$n\mapsto x_n$ to $\beta\N$ separates distinct ultrafilters by a pair
+on which they disagree, so is an embedding.
+\end{proof}
+
+The model input is external. The proof from the coding bound and the
+two-column principle is \texttt{Cohen.containsBetaNat} in
+\texttt{CompactCohen}. It excludes nine further profiles. Each is
+separable, has size greater than $\cont$, and omits $\beta\N$. Three
+contain no nontrivial convergent sequence, three contain one but fail
+sequential compactness, and three are sequentially compact.
+
+Counting these four groups separately from the forcing
+certificates gives $246$ profiles with two-sided evidence and $27$
+conditional witnesses still lacking an exclusion. These $27$ consist of
+nine large Efimov profiles, nine other large profiles failing sequential
+compactness, and nine sequentially compact profiles of uncountable
 tightness. The disjoint index in \cref{app:conditional} identifies the
 constructions in each exclusion group.
 
-The five sections that follow trace the historical origins, landmark partial
-results, forcing-axiom boundaries, and exact candidate footprints of every
-open problem underlying the $160$ unresolved profiles (Tiers~IV and~V).
+\subsection{Small compacta from a binary tree}
+\label{sec:small-tight}
+
+Triples~1 and~5 of \cref{tab:ch-frontier-size2} ask for a compactum
+of size at most $\cont$ failing sequential compactness, with countable
+tightness in the first case and hereditary separability in the second.
+The same space answers both questions. The size estimate depends on the
+height of the tree in Dow's construction.
+
+Start in the constructible universe and add $\aleph_2$ Cohen reals.
+Then $\kappa=\cont=2^{\aleph_1}=\aleph_2$. Over this model add $\kappa$
+random reals as in Dow's Theorem~4.4~\cite{dow-update}. Both steps are
+$\mathrm{ccc}$ and preserve cardinals. At each step the forcing has size
+at most $\aleph_2$ and $(\aleph_2)^{\aleph_1}=\aleph_2$ in its ground
+model. Indeed the random algebra has representatives coded on countable
+sets of coordinates. Nice names for subsets of $\omega_1$ use just
+$\aleph_1$ countable antichains, so the upper bound on $2^{\aleph_1}$
+survives each step. The Cohen reals give the matching lower bound on $\cont$.
+
+Dow constructs a $T$-algebra $B\subseteq\mathcal P(\omega)$ indexed by
+$2^{<\omega_1}$. Its Stone space $X$ is infinite, compact Hausdorff and
+zero-dimensional. Evaluations at the integers form a countable dense set.
+Each ultrafilter chooses a branch, since siblings give complementary
+generators and the generator at a limit is the unit. The branch generates
+the ultrafilter by Proposition~4.2 of the same paper. Thus
+$|X|\le 2^{\aleph_1}=\cont$. Theorem~4.4 gives countable tightness and
+the absence of nontrivial convergent sequences. We also use the stronger
+conclusion drawn by Dow from the second claim in its proof, that $X$ is
+hereditarily separable. Indeed, every $\omega_1$-sequence of points lies
+in the closure of a countable initial segment, precluding a left-separated
+sequence of length $\omega_1$. An injective sequence in $X$ has no
+convergent subsequence. Conversely, \cref{cor:ch-card-seqc} rules out both
+triples under $\CH$.
+
+For the nonseparable $\mathrm{ccc}$ examples we also need a binary Suslin
+tree. One exists in the constructible universe and survives both steps.
+Each forcing is Knaster, meaning that every uncountable set of conditions
+has an uncountable pairwise compatible subset. For Cohen forcing this
+follows by thinning the finite supports to a $\Delta$-system and fixing
+the values on the root. For random forcing, approximate the conditions by finite
+unions of basic cylinders within $\epsilon^2/16$ in measure, after thinning to a common
+lower bound. Thin the supports to a $\Delta$-system and fix the truth table and the positions of the root coordinates.
+Two approximants are conditionally independent given the root, with the
+same conditional probability $p$. Their intersection has measure
+$\mathbb E(p^2)\ge(\mathbb E p)^2\ge\epsilon^2/4$, more than the two
+errors combined. Finally, conditions naming distinct members of an
+uncountable tree antichain would yield such an antichain in the ground
+model by Knaster thinning. A cofinal branch would also give an uncountable
+antichain by taking the unused siblings.
+
+\paragraph{Twelve complete profiles.}
+All entries of \cref{tab:small-tight} have size at most $\cont$, countable
+tightness and a nontrivial convergent sequence. All fail sequential
+compactness and complete normality. To obtain the first two rows, take
+sums of $X$ with the unconditional witnesses of indices $5,34$ and $6,35$
+respectively (zero-based in the Lean witness list). These partners supply
+a convergent sequence and failures of complete normality and hereditary
+separability. Add the Suslin double arrow to the separable sums for the
+third row. In each row take the uniform cone on the mixed sum for the
+connected example.
+
+For the last row take products of $X$ with the sum of two tori and with
+Cantor space, and take the uniform cone on $X$. The metric factors
+preserve hereditary separability. Perfect normality of $X$ would imply
+first countability and hence sequential compactness. Thus Kat\v{e}tov's
+product obstruction applies, also inside the cone away from its vertex.
+These operations fix all the flags needed to distinguish the twelve
+profiles without assuming complete normality or its failure for $X$.
+
+The forcing argument and Dow's construction are external.
+In \texttt{SmallTightProfiles}, \texttt{branch\_reduction} and
+\texttt{exclude} prove the implications for TBE-OP-4522 and TBE-OP-4836.
+The theorems \texttt{nine} and \texttt{three} verify the full profiles
+from the stated inputs.
+
+\paragraph{Two profiles without convergent sequences.}
+To remove the convergent sequences while retaining failure of complete
+normality and hereditary separability, put
+$D=\mathrm{DA}^2\times 2^\omega$, where $\mathrm{DA}$ is the double
+arrow. This separable first countable compactum fails both properties.
+The pairs consisting of the lower and upper copies of each interior point
+form an uncountable discrete subspace in the square. The square is not
+perfectly normal, so Kat\v{e}tov's theorem applies to its product with
+Cantor space. Forgetting the sides of the split points gives a continuous
+finite-to-one map $q\colon D\to [0,1]^2\times 2^\omega$.
+
+Some closed subspace $K$ of $X$ maps continuously onto Cantor space.
+Indeed, $X$ cannot be scattered, since scattered compacta are sequentially
+compact. Inside a nonempty perfect kernel recursively split each perfect
+set into two disjoint nonempty perfect subsets. Take the union of the
+branch intersections. The relation between branches and points of their
+intersections is closed in $2^\omega\times X$, and each point in its
+second projection determines a unique branch. Compactness gives the
+required continuous surjection. Composing with a Cantor surjection gives
+$f\colon K\to [0,1]^2\times 2^\omega$.
+
+Choose a dense sequence $(d_n)$ in $D$ and $x_n\in K$ with
+$f(x_n)=q(d_n)$. The closure $Y$ of the pairs $(x_n,d_n)$ in
+$K\times D$ still satisfies $f(x)=q(d)$ at each of its points $(x,d)$.
+Its projection onto $D$ is surjective by compactness. Both complete
+normality and hereditary separability pass to compact Hausdorff images,
+so $Y$ fails both. Its projection to $K$ has finite fibres. A convergent
+sequence in $Y$ must therefore be eventually constant, since its first
+coordinate is eventually constant. The compact product has countable
+tightness, and $Y$ is separable and zero-dimensional of size at most
+$\cont$. This gives profile $1049708$. Its Alexandroff duplicate gives
+profile $1049612$, with uncountably many isolated points and the same
+absence of nontrivial convergent sequences. The theorem
+\texttt{SmallEfimov.branch} verifies both profiles from the same
+branch hypotheses.
+
+Adding all fourteen witnesses to the preceding count gives
+$260$ two-sided profiles, $27$ with only a witness and $122$ with only an
+exclusion, alongside the $189$ unconditional examples.
 
 % ============================================================================
 \section{Efimov's Problem (1969) and Its Structured Subfrontiers}
@@ -300,41 +457,28 @@ Six landmarks define the half-century trajectory of Efimov's problem:
   \item \textbf{Hart and van Mill~(2025)~\cite{hart-van-mill-2025}:} in a
     comprehensive survey of Efimov's problem, Hart and van Mill summarise all
     known consistent constructions (inverse limits, $T$-algebras, random-real
-    and $\mathsf{MA}$ constructions) and emphasise that the existence of an
-    Efimov space in $\ZFC$---equivalently, the consistency of ``no Efimov
-    space exists''---remains completely open.
+    and $\mathsf{MA}$ constructions) and emphasise that both the existence of an
+    Efimov space in $\ZFC$ and the consistency of ``no Efimov
+    space exists'' remain completely open.
 \end{enumerate}
 
 \subsection*{Exact Footprint in Volume~2: Triples~1, 2, 4, and~5}
 
-Inside our $28$-property classification, broad Efimov diversity is already
-realised conditionally under $\Diam$ and $\mathfrak{s} = \aleph_1 \land
-2^{\aleph_1} = \cont$ (including $\neg\mathrm{Conv} \land \neg\beta\N$ across
-both $t\le\omega$ and $\neg(t\le\omega)$, both $|X| \le \cont$ and $|X| > \cont$,
-both $w \le \cont$ and $w > \cont$, and $\mathrm{ZD}$, $\mathrm{C}$, and
-mixed). Four of the seven minimal unresolved size-$3$ triples in
-\cref{tab:ch-frontier-size2} capture the exact structured Efimov subfrontiers
-that remain open:
+Among the six triples absent from the certified witness inventory,
+Triples~1, 2, 4 and~5 concern convergence. \Cref{sec:small-tight} supplies
+witnesses for Triples~1 and~5. Of the $48$ candidates for Triple~1 it
+covers $14$, including three of the $12$ candidates for Triple~5.
+The twelve in \cref{tab:small-tight} all contain nontrivial convergent
+sequences. The final two examples have none.
 
-\begin{openproblem}[Efimov's Problem and Its Four Structured Subfrontiers (Triples~1, 2, 4, 5)]
+\begin{openproblem}[Complete normality and Efimov spaces]
 \label{oq:efimov-frontier}
 \leavevmode
 \begin{enumerate}
-  \item \emph{Small-cardinality countably tight, $\Tfive$, or $\mathrm{hSep}$
-    non-$\mathrm{SeqC}$ compacta (Triples~1, 2, and~5):}
-    $|X|\le\cont \land t\le\omega \land \neg\mathrm{SeqC}$ ($48$ unresolved
-    candidates), $|X|\le\cont \land \neg\mathrm{SeqC} \land \Tfive$ ($42$
-    candidates), and $|X|\le\cont \land \neg\mathrm{SeqC} \land \mathrm{hSep}$
-    ($12$ candidates). \textbf{Epistemic status: Tier~IV (One-sided NO,
-    Lean-verified from pure $\mathrm{Con}(\ZFC)$).} Every candidate in
-    Triples~1, 2, and~5 is formally refuted in Lean~4 under all five
-    hypotheses $\mathfrak{t} = \cont$, $\mathfrak{p} = \cont$,
-    $\mathsf{MA}(\sigma\text{-centred})$, $2^{\aleph_1} > \cont$, and $\CH$
-    (\cref{cor:ch-card-seqc}), and Triple~5 is additionally refuted under
-    $\mathsf{MA}(\aleph_1)$ (\cref{thm:ma-szentmiklossy-s}). Thus no $\ZFC$
-    witness can exist; whether any model with $\mathfrak{t} < \cont$ and
-    $2^{\aleph_1} = \cont$ realises them (making them independent rather than
-    $\ZFC$-impossible) remains open~\cite{dow-fremlin-2007,hart-van-mill-2025}.
+  \item \emph{Small completely normal compacta failing sequential compactness
+    (Triple~2).} All $42$ candidates are excluded under $\CH$
+    (\cref{cor:ch-card-seqc}). The constructions of \cref{sec:small-tight}
+    leave consistent existence with complete normality undecided.
   \item \emph{Completely normal non-countably-tight Efimov compacta
     (Triple~4):} $\neg(t\le\omega) \land \neg\mathrm{Conv} \land \Tfive$ ($21$
     unresolved candidates). All $21$ belong to Tier~IV. Nine small candidates are excluded
@@ -360,10 +504,11 @@ that remain open:
     consistent realisation open.
   \item \emph{Overarching $\ZFC$ question (Tier~III, One-sided YES):} whether
     \emph{any} Efimov space exists in $\ZFC$ remains
-    open~\cite{hart-van-mill-2025}; in our classification, every realised
+    open~\cite{hart-van-mill-2025}; in the certified inventory, every
     Efimov witness uses $\Diam$ or $\mathfrak{s} = \aleph_1 \land
     2^{\aleph_1} = \cont$ (with $12$ large non-$\Tfive$ Efimov profiles sitting
-    in Tier~III even beyond $\mathsf{PFA}$).
+    in Tier~III). The Cohen model excludes three of those twelve by
+    \cref{prop:dow-cohen}.
 \end{enumerate}
 \end{openproblem}
 
@@ -429,49 +574,12 @@ topology:
 
 In Volume~2, all \emph{small-cardinality} ($|X| \le \cont$) countably tight
 sequentially compact non-sequential profiles are already resolved under $\Diam$
-(using Ostaszewski's $O^*$ and its sums, cones and wedges). Across
-the $160$ unresolved candidates, exactly $30$ candidates lie in the large
-countably tight non-sequential sector
-$|X| > \cont \land w \le \cont \land t \le \omega \land \neg\mathrm{Seq}$:
-\begin{itemize}
-  \item $6$ candidates in $\mathrm{hSep} \land \mathrm{SeqC}$ (Triple~7,
-    refuted from pure $\mathrm{Con}(\ZFC)$ under $\mathsf{MA}(\aleph_1)$ and
-    also under $\mathsf{PFA}$; \cref{sec:lineage-dow-juhasz});
-  \item $3$ candidates in $\mathrm{ccc} \land \neg\mathrm{Sep} \land \Tfive
-    \land \neg\mathrm{SeqC}$ (refuted from pure $\mathrm{Con}(\ZFC)$ under
-    $\mathsf{MA}(\aleph_1)$ and also under $\mathsf{PFA}$);
-  \item $6$ candidates in $\mathrm{ccc} \land \neg\mathrm{Sep} \land
-    \neg\mathrm{hSep} \land \mathrm{SeqC}$ (refuted from pure
-    $\mathrm{Con}(\ZFC)$ under $\mathsf{MA}(\aleph_1)$ and also under
-    $\mathsf{PFA}$);
-  \item \textbf{$15$ candidates refuted in Lean~4 exclusively by
-    Dow--Juh\'asz~(2023) under $\mathsf{PFA}$ (\cref{thm:pfa-dow-juhasz}):}
-    $6$ non-$\mathrm{ccc}$ $\mathrm{SeqC}$ candidates ($3$ non-$\Tfive$, $3$
-    $\Tfive$), $3$ separable $\Tfive$ non-$\mathrm{SeqC}$ Efimov candidates,
-    and $6$ separable $\neg\mathrm{hSep}$ $\mathrm{SeqC}$ candidates ($3$
-    non-$\Tfive$, $3$ $\Tfive$).
-\end{itemize}
-
-\begin{openproblem}[Large Countably Tight Non-Sequential Sequentially Compact Spaces]
-\label{oq:moore-mrowka-large}
-\textbf{Epistemic status: Tier~IV (One-sided NO in Lean~4: $15$ rows from pure
-$\mathrm{Con}(\ZFC)$ via $\mathsf{MA}(\aleph_1)$, and $15$ rows from
-$\mathrm{Con}(\ZFC + \exists\text{ supercompact})$ via $\mathsf{PFA}$).}
-By \cref{thm:pfa-dow-juhasz}, all $30$ unresolved candidates in
-$|X| > \cont \land w \le \cont \land t \le \omega \land \neg\mathrm{Seq}$ are
-formally refuted in Lean~4 under $\mathsf{PFA}$ (Model~12), including
-$15$ previously unrefuted profiles. The stronger conclusion of
-\cref{thm:compact-sequentiality} uses $\mathfrak{t}=\cont$ as well.
-On the consistency side, whether
-the $18$ non-$\mathrm{hSep}$ sequentially compact rows in
-$|X| > \cont \land w \le \cont \land t \le \omega \land \neg\mathrm{Seq} \land
-\mathrm{SeqC}$ are independent of $\ZFC$ (consistently realisable) or
-provably impossible in $\ZFC$ remains open: taking a disjoint sum of
-Ostaszewski's $O^*$ with a large compactum fails unless the partner is itself
-countably tight, sequentially compact, and of cardinality $> \cont$ with weight
-$\le \cont$, bringing the question into direct contact with the large
-hereditarily separable sequentially compact problem below.
-\end{openproblem}
+(using Ostaszewski's $O^*$ and its sums, cones and wedges). Among the large countably tight non-sequential
+candidates of weight at most $\cont$, six lack certified witnesses.
+All six are completely normal Efimov profiles, three separable and three
+nonseparable with the countable chain condition. All are excluded by
+\cref{thm:pfa-dow-juhasz}. The twenty-four sequentially compact cases
+in this sector are realised under $\Diam$ by the constructions below.
 
 % ============================================================================
 \section{Large Hereditarily Separable Sequentially Compact Spaces}
@@ -507,25 +615,109 @@ $2^{\cont}$ and is hereditarily separable, but is anti-sequentially-compact,
 whereas Ostaszewski's~$O^*$ is sequentially compact and hereditarily separable,
 but has cardinality $\aleph_1 \le \cont$.
 
-\subsection*{Exact Footprint in Volume~2: Triple~7}
-
-\begin{openproblem}[Large Hereditarily Separable Sequentially Compact Spaces (Triple~7)]
+\subsection{A terminal point in each Cantor fibre}
+\label{sec:terminal}
 \label{oq:dow-juhasz}
-\textbf{Epistemic status: Tier~IV (One-sided NO, Lean-verified from pure
-$\mathrm{Con}(\ZFC)$).} Triple~7
-($\neg(|X|\le\cont) \land \mathrm{SeqC} \land \mathrm{hSep}$) of
-\cref{tab:ch-frontier-size2} consists of exactly $6$ unresolved candidates, all
-sharing $w \le \cont$, $\mathrm{Sep}$, $\mathrm{ccc}$, $t \le \omega$,
-$\mathrm{SeqC}$, $\mathrm{Conv}$, $\mathrm{hSep}$, and $|X| > \cont$,
-stratified by $\Tfive \in \{\mathrm{T}, \mathrm{F}\}$ and the three
-connectedness/zero-dimensionality flavours ($\mathrm{ZD}$, $\mathrm{C}$, and
-$\neg\mathrm{ZD} \land \neg\mathrm{C}$). All $6$ candidates are formally
-refuted in Lean~4 under \emph{both} $\mathsf{MA}(\aleph_1)$ (Szentmikl\'ossy,
-\cref{thm:ma-szentmiklossy-s}, pure $\mathrm{Con}(\ZFC)$) and $\mathsf{PFA}$
-(Dow--Juh\'asz~$2023$, \cref{thm:pfa-dow-juhasz}), so none can exist in $\ZFC$.
-Whether any model of $\ZFC$ admits a space realising Triple~7 (independence) or
-whether $\ZFC$ itself refutes Triple~7 remains open.
-\end{openproblem}
+
+\begin{theorem}
+Under $\Diam$ there is a zero-dimensional completely normal compact
+Hausdorff space $H$ of cardinality $2^{\cont}$ which is hereditarily
+separable and sequentially compact. There is also a connected example
+$J$ with all these properties except zero-dimensionality. Under $\mathsf{MA}(\aleph_1)$ no
+hereditarily separable compactum has cardinality greater than $\cont$.
+\end{theorem}
+
+\begin{proof}
+Use the inverse system of Fedorchuk's compactum, with one change to
+the choice of split points. At stage $\alpha<\omega_1$ a single point
+is replaced by a copy of $2^\omega$. Declare the child indexed by
+the characteristic function of $\{0\}$ terminal. No projection of a
+later split point may be this child. Call a point live if its history
+contains no terminal choice.
+
+Every live point has a live lift to every later stage. At each split
+above it take the constant zero child, and at limit stages use the
+coherent projections. Use $\CH$ to list the points of each countable
+stage in length $\omega_1$. Schedule each pair of stage and index
+cofinally often. For a scheduled live point split a live lift, and
+otherwise split any live point. Thus above every live point there
+is eventually a split. Both constant children are live, so the binary
+tree obtained by choosing between them at successive splits has
+$2^{\aleph_1}=2^\cont$ distinct branches. Compactness supplies the
+branch limits. The ambient cube gives the reverse bound.
+
+Recall the closure argument in the diamond construction. When a set
+is guessed at a countable stage $\lambda$, the full fibre over each
+accumulation point of the guessed projection is contained in the closure
+of the set. At the first subsequent split over that point the prescribed
+oscillations put the entire Cantor fibre in the projected closure.
+At later splits the same requirement on earlier split fibres propagates
+this inclusion. Limit stages follow by compactness. These requirements
+still apply to the whole Cantor fibre, including its terminal child.
+If there is no subsequent split, the fibre is a singleton and the claim
+follows because the projection is closed. Thus the same closure argument
+for an uncountable left-separated sequence and for two separated sets
+gives hereditary separability and complete normality, respectively.
+
+To check sequential compactness, let $(x_n)$ have cluster point $x$.
+We may assume $x$ occurs only finitely often. Put
+$C=\{x_n:n\in\omega\}\setminus\{x\}$. Choose a stage $\lambda$ guessing
+$C$ above countably many coordinates distinguishing $x$ from each point
+of $C$. The projection of $x$ is an accumulation point of the projected
+set. Hence its full fibre lies in $\overline C$ and misses $C$.
+Every point of the fibre is a cluster point of the sequence, since a
+neighbourhood can be shrunk to miss any finite subset of $C$.
+
+If this fibre ever splits, choose the terminal child at the first such
+split and let $y$ be its unique lift. Otherwise take $y=x$. Either way
+some countable-stage projection has singleton fibre at $y$. In that
+metrizable projection take a subsequence converging to the image of $y$.
+The subsequence converges to $y$ itself, since the projection is closed.
+
+For $J$ use the connected Fedorchuk system with interval fibres.
+Reserve the midpoint of each new interval and use the two endpoints
+for branching. The same projection and closure arguments apply.
+The bonding projections have connected fibres, so the stages and their
+inverse limit remain connected.
+The negative assertion follows from \cref{thm:ma-szentmiklossy-s,thm:arhangelskii}.
+\end{proof}
+
+This answers the earlier Triple~7 (TBE-OP-4844) in opposite directions.
+The construction is formalised in \texttt{Fedorchuk.exists\_large\_seqCompact}
+and the two implications in \texttt{LargeSequentialProfiles.split}.
+As in the other independence arguments, the certificates for the joint
+hypotheses are separate from the topological deductions.
+
+\paragraph{Twenty-four profiles.}
+Use either $H$ or $H\times 2^\omega$. The latter is still hereditarily
+separable and sequentially compact, but fails complete normality by
+Kat\v{e}tov's theorem since $H$ cannot be perfectly normal.
+Take the sum with one of four zero-dimensional compacta:
+the one-point compactification of an uncountable discrete space of
+size $\aleph_1$, the Suslin double arrow, the zero-dimensional
+Suslin--Parovi\v{c}enko compactification, or Cantor space. These give,
+respectively, failure of the countable chain condition, nonseparability
+with the countable chain condition, separability without hereditary
+separability, and hereditary separability. Each partner is completely
+normal, and $\Diam$ supplies the required Suslin tree.
+Adding an interval as another summand gives eight further profiles.
+Finally take uniform cones on the four zero-dimensional sums using $H$.
+They are connected and fail complete normality.
+
+For the four completely normal connected profiles take a wedge of
+$J$ with the compact uncountable star, the compact Suslin interval,
+the cone on the interval Suslin--Parovi\v{c}enko compactification,
+or the unit interval. These partners give the same four density patterns
+in the same order. The two closed summands meet at one point, so the
+wedge is completely normal and sequentially compact.
+
+All twenty-four spaces have weight at most $\cont$, countable tightness
+and cardinality greater than $\cont$. Thus \cref{thm:pfa-dow-juhasz}
+excludes them under $\mathsf{PFA}$. The theorems \texttt{twenty} and
+\texttt{four} in \texttt{LargeSequentialProfiles} verify the full
+profiles. The theorem \texttt{sector} combines the opposing implications
+for every candidate satisfying the four common hypotheses.
+In particular all six possibilities for Triple~7 occur.
 
 % ============================================================================
 \section{The Arkhangel'ski\u{\i}--Tall Problem for Completely Normal Corson and Eberlein Compacta}
@@ -613,7 +805,7 @@ problem~\cite{pearl-2007-open-problems-ii}.
 
 \subsection*{How the Non-Separable $\mathrm{ccc}$ Sector Moves to One-Sided NO}
 
-Among the $160$ unresolved candidates, exactly $19$ lie outside our other
+Among the $136$ unresolved candidates, exactly $19$ lie outside our other
 conditional exclusions (before applying \cref{thm:not-two-pow-ccc-t5-tight})
 and share the conjunction
 \[

@@ -70,6 +70,8 @@ public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Spaces.OpcHewittCondensations
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
+public import TopologyByExample.Spaces.PolishLineGap
+public import TopologyByExample.Spaces.PolishLineGapCompact
 public import TopologyByExample.Spaces.PosetTwoZeros
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
@@ -1328,6 +1330,11 @@ example : Nonempty TopologyByExample.RealProjectivePlane :=
 -- Condition nontrivial of real-projective-plane
 example : Nontrivial TopologyByExample.RealProjectivePlane :=
     TopologyByExample.RealProjectivePlane.nontrivial
+-- reciprocal-deletion-plus-point
+noncomputable example : TopologicalSpace (TopologyByExample.PolishLineGap.Space ⊕ Unit) := inferInstance
+-- reciprocal-deletion-plus-point: linearly-orderable = false
+example : ¬(∃ o : LinearOrder (TopologyByExample.PolishLineGap.Space ⊕ Unit), @OrderTopology (TopologyByExample.PolishLineGap.Space ⊕ Unit) _ o.toPreorder) :=
+    TopologyByExample.PolishLineGap.sumCompact_not_linearlyOrderable
 -- rigid-real-power
 noncomputable example : TopologicalSpace TopologyByExample.RigidRealPower := inferInstance
 -- rigid-real-power: completely-metrizable = true

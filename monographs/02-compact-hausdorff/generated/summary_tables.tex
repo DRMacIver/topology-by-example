@@ -8,56 +8,56 @@
 Category & Profiles & Share of candidates \\
 \midrule
 Candidate cover (after $\ZFC$ exclusion theorems) & 598 & 100.0\% \\
-Realised in $\ZFC$ (verified in Lean~4) & 186 & 31.1\% \\
-Realised conditionally only ($\diamondsuit$: 133, $\mathfrak{s}/2^{\aleph_1}$: 44, $\CH$: 29, $\ST$: 19, $\mathfrak{b}=\aleph_1$: 11, $\mathsf{MA}(\sigma\text{-centred})+\neg\CH$: 11, $\mathsf{NSV}/\mathsf{NSV}_{\sigma}$: 5) & 252 & 42.1\% \\
+Realised in $\ZFC$ (verified in Lean~4) & 189 & 31.6\% \\
+Realised conditionally only ($\diamondsuit$: 154, $\mathfrak{s}/2^{\aleph_1}$: 44, $\CH$: 29, $\ST$: 19, $\mathfrak{b}=\aleph_1$: 11, $\mathsf{MA}(\sigma\text{-centred})+\neg\CH$: 11, $\mathsf{NSV}/\mathsf{NSV}_{\sigma}$: 5) & 273 & 45.7\% \\
 \midrule
-Total resolved profiles & 438 & 73.2\% \\
-Remaining unresolved candidates & 160 & 26.8\% \\
+Total resolved profiles & 462 & 77.3\% \\
+Remaining unresolved candidates & 136 & 22.7\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Per-property distribution across the 598 candidates, 186 $\ZFC$ witnesses, and 252 conditional-only witnesses.}
+\caption{Per-property distribution across the 598 candidates, 189 $\ZFC$ witnesses, and 273 conditional-only witnesses.}
 \label{tab:ch-property-coverage}
 \scriptsize
 \begin{tabular}{@{}l c r r r r r r@{}}
 \toprule
 Property & Sym. & Cand.\ T & Cand.\ F & $\ZFC$ T & $\ZFC$ F & Cond.\ T & Cond.\ F \\
 \midrule
-Finite & $\mathrm{Fin}$ & 2 & 596 & 2 & 184 & 0 & 252 \\
-Countable & $\mathrm{Cnt}$ & 3 & 595 & 3 & 183 & 0 & 252 \\
-Cardinality at most $\mathfrak{c}$ & $|X|\le\mathfrak{c}$ & 322 & 276 & 90 & 96 & 133 & 119 \\
-Weight at most $\mathfrak{c}$ & $w\le\mathfrak{c}$ & 490 & 108 & 126 & 60 & 214 & 38 \\
-Metrizable & $\mathrm{Met}$ & 8 & 590 & 8 & 178 & 0 & 252 \\
-Separable & $\mathrm{Sep}$ & 196 & 402 & 37 & 149 & 97 & 155 \\
-Countable chain condition & $\mathrm{ccc}$ & 327 & 271 & 52 & 134 & 165 & 87 \\
+Finite & $\mathrm{Fin}$ & 2 & 596 & 2 & 187 & 0 & 273 \\
+Countable & $\mathrm{Cnt}$ & 3 & 595 & 3 & 186 & 0 & 273 \\
+Cardinality at most $\mathfrak{c}$ & $|X|\le\mathfrak{c}$ & 322 & 276 & 90 & 99 & 133 & 140 \\
+Weight at most $\mathfrak{c}$ & $w\le\mathfrak{c}$ & 490 & 108 & 128 & 61 & 236 & 37 \\
+Metrizable & $\mathrm{Met}$ & 8 & 590 & 8 & 181 & 0 & 273 \\
+Separable & $\mathrm{Sep}$ & 196 & 402 & 38 & 151 & 108 & 165 \\
+Countable chain condition & $\mathrm{ccc}$ & 327 & 271 & 55 & 134 & 180 & 93 \\
 \midrule
-First countable & $\mathrm{C}_1$ & 79 & 519 & 37 & 149 & 33 & 219 \\
-Fr\'echet--Urysohn & $\mathrm{FU}$ & 171 & 427 & 83 & 103 & 62 & 190 \\
-Sequential & $\mathrm{Seq}$ & 190 & 408 & 95 & 91 & 69 & 183 \\
-Countable tightness & $t\le\omega$ & 360 & 238 & 95 & 91 & 160 & 92 \\
-Radial & $\mathrm{Rad}$ & 218 & 380 & 116 & 70 & 74 & 178 \\
-Sequentially compact & $\mathrm{SeqC}$ & 353 & 245 & 143 & 43 & 144 & 108 \\
-Has a nontrivial convergent sequence & $\mathrm{Conv}$ & 474 & 124 & 162 & 24 & 207 & 45 \\
-Contains a copy of $\beta\mathbb{N}$ & $\beta\mathbb{N}$ & 47 & 551 & 43 & 143 & 4 & 248 \\
+First countable & $\mathrm{C}_1$ & 79 & 519 & 37 & 152 & 33 & 240 \\
+Fr\'echet--Urysohn & $\mathrm{FU}$ & 171 & 427 & 83 & 106 & 62 & 211 \\
+Sequential & $\mathrm{Seq}$ & 190 & 408 & 95 & 94 & 69 & 204 \\
+Countable tightness & $t\le\omega$ & 360 & 238 & 95 & 94 & 184 & 89 \\
+Radial & $\mathrm{Rad}$ & 218 & 380 & 116 & 73 & 74 & 199 \\
+Sequentially compact & $\mathrm{SeqC}$ & 353 & 245 & 143 & 46 & 168 & 105 \\
+Has a nontrivial convergent sequence & $\mathrm{Conv}$ & 474 & 124 & 162 & 27 & 231 & 42 \\
+Contains a copy of $\beta\mathbb{N}$ & $\beta\mathbb{N}$ & 47 & 551 & 46 & 143 & 1 & 272 \\
 \midrule
-Perfectly normal & $T_6^*$ & 25 & 573 & 13 & 173 & 12 & 240 \\
-Hereditarily paracompact & $\mathrm{hPar}$ & 57 & 541 & 45 & 141 & 12 & 240 \\
-Completely normal & $T_5^*$ & 294 & 304 & 67 & 119 & 107 & 145 \\
-Hereditarily separable & $\mathrm{hSep}$ & 69 & 529 & 13 & 173 & 38 & 214 \\
+Perfectly normal & $T_6^*$ & 25 & 573 & 13 & 176 & 12 & 261 \\
+Hereditarily paracompact & $\mathrm{hPar}$ & 57 & 541 & 45 & 144 & 12 & 261 \\
+Completely normal & $T_5^*$ & 294 & 304 & 67 & 122 & 119 & 154 \\
+Hereditarily separable & $\mathrm{hSep}$ & 69 & 529 & 13 & 176 & 44 & 229 \\
 \midrule
-Scattered & $\mathrm{Sc}$ & 43 & 555 & 22 & 164 & 17 & 235 \\
-Zero-dimensional & $\mathrm{ZD}$ & 231 & 367 & 80 & 106 & 97 & 155 \\
-Extremally disconnected & $\mathrm{ED}$ & 7 & 591 & 6 & 180 & 1 & 251 \\
-F-space & $F$ & 13 & 585 & 12 & 174 & 1 & 251 \\
-Linearly orderable & $\mathrm{LO}$ & 25 & 573 & 22 & 164 & 3 & 249 \\
-Dyadic & $\mathrm{Dy}$ & 26 & 572 & 14 & 172 & 12 & 240 \\
-Eberlein compact & $\mathrm{Eb}$ & 41 & 557 & 30 & 156 & 0 & 252 \\
-Corson compact & $\mathrm{Cor}$ & 83 & 515 & 48 & 138 & 9 & 243 \\
+Scattered & $\mathrm{Sc}$ & 43 & 555 & 22 & 167 & 17 & 256 \\
+Zero-dimensional & $\mathrm{ZD}$ & 231 & 367 & 80 & 109 & 105 & 168 \\
+Extremally disconnected & $\mathrm{ED}$ & 7 & 591 & 6 & 183 & 1 & 272 \\
+F-space & $F$ & 13 & 585 & 12 & 177 & 1 & 272 \\
+Linearly orderable & $\mathrm{LO}$ & 25 & 573 & 22 & 167 & 3 & 270 \\
+Dyadic & $\mathrm{Dy}$ & 26 & 572 & 14 & 175 & 12 & 261 \\
+Eberlein compact & $\mathrm{Eb}$ & 41 & 557 & 30 & 159 & 0 & 273 \\
+Corson compact & $\mathrm{Cor}$ & 83 & 515 & 48 & 141 & 9 & 264 \\
 \midrule
-Connected & $\mathrm{C}$ & 184 & 414 & 52 & 134 & 78 & 174 \\
+Connected & $\mathrm{C}$ & 184 & 414 & 55 & 134 & 83 & 190 \\
 \bottomrule
 \end{tabular}
 \end{table}

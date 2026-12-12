@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0081
+resolution: disproved
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.TierS.Op0081.not_arhangelskiiCountableNetworkGroupIndEqDim
+notes: >-
+  We use Lucas Wiman's formalization of Charalambous's construction
+  (TBE-OP-1242) and Evgenii Pavlov's formalization of the countable closed
+  sum theorem. A selection on planar graphs gives a space with a countable
+  network and small inductive dimension greater than one whose finite powers
+  all have covering dimension at most one. Integer sums of evaluation maps
+  give a Hausdorff abelian group retaining the dimension gap. A search for
+  coincidence of dimensions in groups with a countable network found the
+  question in Leibo (arXiv:2608.21257, Question 1) and no verified answer.
+  No priority is claimed.

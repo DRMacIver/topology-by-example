@@ -25,6 +25,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CHScatteredQuotients
 public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
@@ -64,6 +65,8 @@ public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.ParacompactCantorChains
+public import TopologyByExample.Spaces.PolishLineGap
+public import TopologyByExample.Spaces.PolishLineGapCompact
 public import TopologyByExample.Spaces.PostOfficeMetric
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.RayExtensionRudinArc
@@ -77,8 +80,10 @@ public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.SwingleProfiles
+public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
+public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
@@ -1296,6 +1301,11 @@ example : Nonempty TopologyByExample.RealsContinuumPower :=
 -- Condition nontrivial of reals-continuum-power
 example : Nontrivial TopologyByExample.RealsContinuumPower :=
     inferInstance
+-- reciprocal-deletion-plus-interval
+noncomputable example : TopologicalSpace (TopologyByExample.PolishLineGap.Space ⊕ unitInterval) := inferInstance
+-- reciprocal-deletion-plus-interval: linearly-orderable = false
+example : ¬(∃ o : LinearOrder (TopologyByExample.PolishLineGap.Space ⊕ unitInterval), @OrderTopology (TopologyByExample.PolishLineGap.Space ⊕ unitInterval) _ o.toPreorder) :=
+    TopologyByExample.PolishLineGap.sumCompact_not_linearlyOrderable
 -- scattered-plane-line-quotient
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHScattered.Single required_pos_ch) := inferInstance
 -- scattered-plane-line-quotient: perfectly-normal = true

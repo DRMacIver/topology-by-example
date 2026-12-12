@@ -238,9 +238,10 @@ def test_real_catalogue_and_solutions_load():
     assert "TBE-OP-0001" in cat.by_id
     assert len(cat.by_domain) == 10
     solved_by = {r.contributor: r.solved for r in cat.contributor_leaderboard()}
-    assert solved_by["deklanw"] == 3
+    for login, name in [("deklanw", "Deklan Webster"), ("lucaswiman", "Lucas Wiman")]:
+        assert login not in solved_by
+        assert solved_by[name] == sum(e.get("github") == login for e in entries)
     assert solved_by["David R. MacIver"] >= 39
-    assert solved_by["lucaswiman"] >= 17
     assert sum(solved_by.values()) == cat.solved_count
     assert {e.id for e in cat.follow_ups("TBE-OP-2409")} >= {"TBE-OP-4949", "TBE-OP-4950"}
     assert {e.id for e in cat.follow_ups("TBE-OP-4780")} >= {"TBE-OP-4951", "TBE-OP-4952"}
@@ -291,6 +292,24 @@ def test_history_explains_automated_frontier_methods(tmp_path):
 
     h_lit = describe_history_and_significance(cat.by_id["TBE-OP-0001"], cat.source_citation("pearl-2007-open-problems-ii"))
     assert "Efimov" in h_lit["origin_summary"]
+
+
+def test_handle_only_credit_uses_unique_name_for_same_account(tmp_path):
+    cat_path, sol_dir = _make_fixture_catalogue(tmp_path)
+    path = sol_dir / "TBE-OP-0003.yaml"
+    path.write_text(path.read_text().replace("Ada Lovelace", "Ada").replace('"ada"', '"ADA"'))
+    cat = load_open_problems_catalogue(cat_path, sol_dir)
+    assert [(r.contributor, r.solved) for r in cat.contributor_leaderboard()] == [
+        ("Ada Lovelace", 2)
+    ]
+    assert cat.by_id["TBE-OP-0003"].solution.github == "ADA"
+
+    # A second explicit name leaves the ambiguous handle alone.
+    (sol_dir / "TBE-OP-0001.yaml").write_text(
+        path.read_text().replace("0003", "0001").replace('"Ada"', '"A. Lovelace"')
+    )
+    cat = load_open_problems_catalogue(cat_path, sol_dir)
+    assert cat.by_id["TBE-OP-0003"].solution.contributor == "Ada"
 
 
 def test_leaderboard_aggregation_and_filtering(tmp_path):

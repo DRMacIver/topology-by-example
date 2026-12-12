@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4988
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.Presentation.tbe_op_4988
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/417"
+notes: >-
+  In the five-sheeted cover of the acyclic complex for a² = b³ = (b⁻¹a)⁵,
+  one lifted face has a boundary that already contracts using the other
+  faces. Gluing the two fillings gives an essential sphere, detected by
+  mapping only the chosen face onto an essential double loop. Asphericity
+  would pass to the cover.

@@ -182,8 +182,8 @@ def test_scaffold_check_promote(content, tmp_path):
     files = S.scaffold("toy-new", "Toy new", "S000004", [4], "ToyNew", content=content, staging=staging, wip=wip)
     assert [f.name for f in files] == ["index.md", "ToyNew.lean"]
     lean = files[1].read_text()
-    assert "Authors: David R. MacIver" in lean and "Claude" not in lean.split("-/")[0]
-    assert "This file was written by Claude (Anthropic's AI model)" in lean
+    assert "Authors: David R. MacIver" in lean.split("-/")[0]
+    assert "Claude" not in lean and "AI disclosure" in lean
     with pytest.raises(ValueError):
         S.scaffold("toy-new", "again", content=content, staging=staging, wip=None)
     # the content loader ignores the staging directory; tools load it on top
