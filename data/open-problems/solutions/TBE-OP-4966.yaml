@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4966
+resolution: proved
+date: '2026-12-12'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp4966.proved
+notes: >-
+  The Klein bottle is a compact connected aspherical CW-complex with torsion-free
+  fundamental group. The horizontal translation has order two in the abelianization,
+  giving a nonzero element of order two in first integral homology.
