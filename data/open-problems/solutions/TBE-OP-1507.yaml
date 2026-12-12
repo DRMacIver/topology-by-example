@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1507
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0473.not_o_tightness_formula
+notes: >-
+  Apply the proposed formula to two copies of the group of TBE-OP-0473. Both factors have
+  o-tightness ℵ₀ under the least infinite cardinal convention. Their cardinal product is ℵ₀, whereas
+  the square fails countable o-tightness. Claude Opus 5.5 reviewed the Lean proof.
