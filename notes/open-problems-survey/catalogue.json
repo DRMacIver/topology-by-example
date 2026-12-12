@@ -21458,8 +21458,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.3.6 (Tychonoff), Sec. 5.3, p. 316",
-      "axioms_or_forcing_note": "ZFC (true for every regular second-countable space by van Mill, Problem 5.3.M).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The one-point compactification of an uncountable discrete space gives a negative answer in the Tychonoff case of Arhangel’skii and Tkachenko, Open Problem 5.3.6.",
       "rank": 659,
       "id": "TBE-OP-0659"
     },
@@ -34565,7 +34565,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.3.6 (regular), Sec. 5.3, p. 316",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "The one-point compactification of an uncountable discrete space gives a negative answer in the regular T₁ case of Arhangel’skii and Tkachenko, Open Problem 5.3.6.",
       "rank": 1128,
       "id": "TBE-OP-1128"
     },
@@ -57078,7 +57078,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.3.6 (Hausdorff), Sec. 5.3, p. 316",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "The one-point compactification of an uncountable discrete space gives a negative answer in the Hausdorff case of Arhangel’skii and Tkachenko, Open Problem 5.3.6.",
       "rank": 1933,
       "id": "TBE-OP-1933"
     },
