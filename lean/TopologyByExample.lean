@@ -326,6 +326,7 @@ public import TopologyByExample.Spaces.ErdosSigmaCompact
 public import TopologyByExample.Spaces.ErdosSpace
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.FilippovDisk
+public import TopologyByExample.Spaces.FiniteOrbitExamples
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.FiniteSupportSequences
