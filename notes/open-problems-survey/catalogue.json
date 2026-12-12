@@ -24405,9 +24405,9 @@
         "S. M. Srivastava"
       ],
       "source_id": "srivastava-1998-borel-sets",
-      "locator": "Ch. 4, p. 153",
-      "axioms_or_forcing_note": "Open in ZFC; holds for analytic subsets of R (and under projective determinacy / large cardinals for coanalytic sets), open in ZFC alone.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "locator": "§4.3, p. 144, after Corollary 4.3.9",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes. Fremlin, Hansell and Junnila’s bounded-class argument applies to every subspace of the real line. The coanalytic hypothesis is unnecessary.",
       "rank": 764,
       "id": "TBE-OP-0764"
     },
