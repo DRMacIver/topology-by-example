@@ -788,6 +788,7 @@ public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactLimits
+public import TopologyByExample.Theorems.CompactOpenHomeoProducts
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
@@ -1241,6 +1242,7 @@ public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RetractMetacompactness
 public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderOmegaOneTail
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.RightRayArcs
@@ -1250,6 +1252,7 @@ public import TopologyByExample.Theorems.Sapirovskii.Dyadic
 public import TopologyByExample.Theorems.Sapirovskii.Mapping
 public import TopologyByExample.Theorems.Sapirovskii.PiCharacterTightness
 public import TopologyByExample.Theorems.Sapirovskii.Splitting
+public import TopologyByExample.Theorems.ScatteredAnticompact
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredObstructions
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
