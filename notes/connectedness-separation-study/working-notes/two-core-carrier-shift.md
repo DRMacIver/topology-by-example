@@ -28,6 +28,10 @@ it has no dispersion point. This applies conditionally to the
 a Polish candidate without specified closed cores, since two members
 of the resulting ultrafilter intersect.
 
+The [marked-pair argument](two-core-marked-pairs.md) also handles
+a closed countable set meeting pairs of Polish subcandidates, with
+a separate construction when two centres survive outside it.
+
 No such carrier is supplied here. The intersection assumption already
 requires biconnectedness downstairs. The point of the construction
 is that even within the shift model the fixed-port separator problem
