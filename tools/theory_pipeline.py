@@ -164,12 +164,21 @@ def refutations(content, checker, extra, requests):
 
 def check_conjectures(guide, content, rows, names, extra, checker, questions, projections=None):
     """Check the payoff of a hypothetical lemma, without assuming it in discovery."""
+    leads = guide['conjectures']
+    _check_variants([(i, lead, lead['goals']) for i, lead in enumerate(leads)], 'Conjectures',
+                    content, rows, names, extra, checker, questions, projections)
+    variants = [(i, lead['specialization'], lead['goals']) for i, lead in enumerate(leads)
+                if 'specialization' in lead]
+    _check_variants(variants, 'Specializations', content, rows, names, extra, checker, questions, projections)
+
+
+def _check_variants(variants, stem, content, rows, names, extra, checker, questions, projections):
     batch = []
-    for i, lead in enumerate(guide['conjectures']):
+    for i, lead, goals in variants:
         lead['proofs'] = {}
         forbidden = parse_assignment(content, ','.join(lead['forbid']))
-        for key in lead['goals']:
-            label = f'conjecture-{i}-{key}'
+        for key in goals:
+            label = f'{stem.removesuffix("s").lower()}-{i}-{key}'
             try:
                 question = questions[key]
                 row = rows[key] if key in rows else question['facts']
@@ -182,13 +191,15 @@ def check_conjectures(guide, content, rows, names, extra, checker, questions, pr
                 continue
             batch.append(cert)
             lead['proofs'][key] = dict(label=label, dependencies=deps)
-    checker.check(batch, 'Conjectures')
-    for lead in guide['conjectures']:
+    checker.check(batch, stem)
+    for _, lead, goals in variants:
         for item in lead['proofs'].values():
             if 'label' in item:
                 item['certificate'] = checker.files.get(item['label'])
                 if not item['certificate']:
                     item['error'] = checker.errors[item['label']]
+        lead['applications_checked'] = bool(goals) and all(
+            lead['proofs'][k].get('certificate') for k in goals)
 
 
 def build_guide(out, models, profiles, goals, cells, known, view, content, rows, extra, checker):
@@ -324,6 +335,11 @@ def update(content, enriched, cells, checker, extra, args, catalogue, known):
     for lead in guide['conjectures'][:5]:
         summary.append(f"- Ruling out `{','.join(lead['forbid'])}` would settle "
                        f"{lead['distinct_questions']} distinct question classes.")
+        if variant := lead.get('specialization'):
+            h = lead['shared_hypotheses'][0]
+            status = 'Lean checked' if variant['applications_checked'] else 'SAT predicts'
+            summary.append(f"  {status} the same applications with `{h['literal']}` added "
+                           f"({h['explicit']} explicit, {h['inferred']} inferred).")
     (out / 'summary.md').write_text('\n'.join(summary) + '\n')
     print('\n'.join(summary[:7]))
 

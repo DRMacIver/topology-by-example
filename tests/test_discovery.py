@@ -201,3 +201,25 @@ def test_link_statement_direction_must_agree_with_catalogue():
     assert consequences(report, {a: 'independent'})['new_consequences'] == {}
     with pytest.raises(ValueError):
         read_links({a: 'Q', b: 'P'}, [d])
+
+
+def test_restricted_conjecture_requires_its_own_replay(monkeypatch, tmp_path):
+    from theory_pipeline import check_conjectures
+
+    content = load_content(Path(__file__).parent / 'fixtures' / 'content')
+    lead = dict(forbid=['beta'], goals=['P', 'Q'], specialization=dict(forbid=['beta', 'alpha']))
+    rows = {'P': [('beta', True), ('alpha', True)], 'Q': [('beta', True)]}
+    checker = Checker(tmp_path)
+
+    def accept(batch, stem):
+        for cert in batch:
+            checker.files[cert.label] = {'file': stem + '.lean'}
+
+    monkeypatch.setattr(checker, 'check', accept)
+    check_conjectures({'conjectures': [lead]}, content, rows, {'P': 'P', 'Q': 'Q'},
+                      [], checker, {key: {} for key in rows})
+    assert lead['applications_checked']
+    extra = lead['specialization']
+    assert not extra['applications_checked']
+    assert extra['proofs']['P']['certificate']['file'] == 'Specializations.lean'
+    assert 'No reconstruction' in extra['proofs']['Q']['error']
