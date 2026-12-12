@@ -28,6 +28,7 @@ variable {X S : Type} [TopologicalSpace X]
 
 /-- An increasing sequence of open sets covering the space. -/
 structure Sweep (X : Type) [TopologicalSpace X] where
+  /-- The member at each index of the cover. -/
   sets : ℕ → Set X
   opened : ∀ n, IsOpen (sets n)
   mono : Monotone sets
