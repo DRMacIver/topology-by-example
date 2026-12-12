@@ -166,6 +166,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GammaSelections
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.HSpaceProducts
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.HereditaryUnicoherence
@@ -213,6 +214,7 @@ public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OpenRefinementMetacompact
+public import TopologyByExample.Theorems.OrderHSpace
 public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.PSpaces
@@ -263,6 +265,7 @@ public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
+public import TopologyByExample.Theorems.SharpOrbits
 public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
@@ -625,6 +628,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [Topology
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.UltraconnectedSpace X] :
     SeqCompactSpace X :=
     TopologyByExample.seqCompactSpace_of_compactSpace_of_ultraconnectedSpace
+-- complete-linearly-orderable-implies-h-space: Completely linearly orderable spaces admit H-space structures
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
+    TopologyByExample.AdmitsHSpaceStructure X :=
+    TopologyByExample.completeLinearlyOrderable_admitsHSpace h1
 -- complete-linearly-orderable-implies-linearly-orderable: Completely linearly orderable spaces are linearly orderable
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
@@ -746,6 +753,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
     TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → X) :=
     TopologyByExample.PolishSpaces.piNat_admitsTopologicalGroupStructure
+-- countable-power-h-space: A countable power admits an H-space structure iff the space does
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.AdmitsHSpaceStructure (ℕ → X)) ↔ (TopologyByExample.AdmitsHSpaceStructure X) :=
+    TopologyByExample.countablePower_admitsHSpaceStructure_iff
 -- countable-power-locally-connected: A countable power is locally connected iff the space is locally connected and connected
 example (X : Type u) [TopologicalSpace X] :
     ((LocallyConnectedSpace (ℕ → X)) → (LocallyConnectedSpace X)) ∧ ((LocallyConnectedSpace (ℕ → X)) → (PreconnectedSpace X)) ∧ ((LocallyConnectedSpace X) → (PreconnectedSpace X) → (LocallyConnectedSpace (ℕ → X))) :=
@@ -2375,6 +2386,10 @@ assert_standard_axioms IsSeqCompact.union
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
     T1Space X :=
     TopologyByExample.t1Space_of_uniqueSequentialLimitsSpace
+-- uniquely-homogeneous-bihomogeneous-implies-abelian-homeo: Uniquely homogeneous bihomogeneous spaces have abelian homeomorphism groups
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] [TopologyByExample.BihomogeneousSpace X] :
+    TopologyByExample.AbelianHomeomorphismGroup X :=
+    TopologyByExample.HomeoGroups.uniquelyHomogeneous_bihomogeneous_abelian
 -- urysohn-implies-t2: Urysohn spaces are Hausdorff
 example (X : Type u) [TopologicalSpace X] [T25Space X] :
     T2Space X :=

@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-  "input_sha256": "e62b0d4cf0119c154184e5f0f08b25b2a574d817c0eaf82afb07bcdce1c3e432",
+  "input_sha256": "996dfd0614935fd081de6c7b61731823e18fccb7700af8ea2072b86c17326ac2",
   "properties": [
     "connected",
     "path-connected",
@@ -4134,8 +4134,8 @@
     "classify": "TopologyByExample.Slices.PolishSpaces.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "f1d167da7054fc9f11fda6789b9062a73c008027a7c0e8bf66877742d843edac",
-    "CandidateCoverage.lean": "036664341c06d94f675ad53672534ea47d6490c83dd309e84dc3ad3c69f09fcf",
+    "CandidateTable.lean": "269f38ac8785f33c594bf3367fcbc29f1819f1ea42161efed366aea91d9429b3",
+    "CandidateCoverage.lean": "657b7a294db2e049d9c013367e5c54e0393bf3c8d21b27757e43d3fff095dfac",
     "WitnessCore.lean": "2cc0ea8c9a7aa5939e8f53ff1073cf2cbbf0dba016c62353a0c78a7b65e8dba4",
     "WitnessShared00.lean": "127b5c9ee362d49fb08b32c4d7fc58ea48c7cb639e06bd53b706818ecaf042e9",
     "WitnessShared01.lean": "4586629bb1a7c7bc997b6f5d8575f830b9981fd7998740592c68ebb10a2bc919",
@@ -4166,7 +4166,7 @@
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "12707a556dc4fd7d7f025d74fab21a158f670955de2e861206b5565470d95acd"
+    "source_sha256": "8735dd191271aa4e0d0ef499523b036fa279efd164b88c4deed87d3d4b3db49d"
   },
   "import_plan": {
     "format": 1,
@@ -4174,7 +4174,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "43aa812c9f7314a84b69e17686a6ef97b333189600d70c3eabd4565e8470b993",
+        "body_sha256": "cb00fcbd6b1554ffe71dee0831876c4103134f4f4afa4e348c4389e1d3464cc3",
         "imports": [
           {
             "kind": "public import",
@@ -4185,7 +4185,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.PolishSpaces",
-        "body_sha256": "9e191ab2b0841b5b2375659b391c3b0f1aeb630244f7ae949534f87818c47aa6",
+        "body_sha256": "8b900e456c98d012b3c3e1bdc21be011a50c81773c824789b56515014ce11c6c",
         "imports": [
           {
             "kind": "public import",

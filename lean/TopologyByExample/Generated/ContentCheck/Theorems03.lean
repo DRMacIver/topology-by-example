@@ -137,6 +137,7 @@ public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionBiconnected
 public import TopologyByExample.Theorems.ExtensionDispersion
+public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FiniteArcCovers
 public import TopologyByExample.Theorems.FiniteSupportKernel
@@ -147,6 +148,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.FunctionHomeoFixed
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.HSpaceProducts
 public import TopologyByExample.Theorems.HahnMazurkiewicz
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
@@ -442,6 +444,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((DiscreteTopology X) → (TopologyByExample.CompactOpenHomeoGroup (TopologyByExample.ClosedExtension X))) :=
     fun h ↦ let _ := h; TopologyByExample.HomeoGroups.closedExtension_compactOpenHomeoGroup_of_discrete
+-- closed-extension-h-space: Every closed extension admits an H-space structure
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.AdmitsHSpaceStructure (TopologyByExample.ClosedExtension X))) :=
+    TopologyByExample.closedExtension_admitsHSpace
 -- closed-extension-has-countable-dispersion-set: A closed extension preserves having a countable dispersion set
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasCountableDispersionSet X) → (TopologyByExample.HasCountableDispersionSet (TopologyByExample.ClosedExtension X))) :=
@@ -2059,6 +2065,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (ExtremallyDisconnected (X ⊕ Y)) ↔ (ExtremallyDisconnected X) ∧ (ExtremallyDisconnected Y) :=
     TopologyByExample.extremallyDisconnected_sum_iff
+-- sum-h-space: A disjoint sum admits an H-space structure iff at least one summand does
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.AdmitsHSpaceStructure (X ⊕ Y)) → (TopologyByExample.AdmitsHSpaceStructure X) ∨ (TopologyByExample.AdmitsHSpaceStructure Y)) ∧ ((TopologyByExample.AdmitsHSpaceStructure X) → (TopologyByExample.AdmitsHSpaceStructure (X ⊕ Y))) ∧ ((TopologyByExample.AdmitsHSpaceStructure Y) → (TopologyByExample.AdmitsHSpaceStructure (X ⊕ Y))) :=
+    ⟨TopologyByExample.sum_admitsHSpaceStructure_iff.mp, fun h ↦ TopologyByExample.sum_admitsHSpaceStructure_iff.mpr (.inl h), fun h ↦ TopologyByExample.sum_admitsHSpaceStructure_iff.mpr (.inr h)⟩
 -- sum-has-isolated-point-clauses: A disjoint sum has an isolated point iff at least one summand does
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasIsolatedPoint X) → (TopologyByExample.HasIsolatedPoint (X ⊕ Y))) ∧ ((TopologyByExample.HasIsolatedPoint Y) → (TopologyByExample.HasIsolatedPoint (X ⊕ Y))) ∧ ((TopologyByExample.HasIsolatedPoint (X ⊕ Y)) → (TopologyByExample.HasIsolatedPoint X) ∨ (TopologyByExample.HasIsolatedPoint Y)) :=
