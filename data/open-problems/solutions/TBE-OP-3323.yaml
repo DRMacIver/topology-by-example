@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3323
+resolution: literature_resolution
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PolLight.proved
+notes: >-
+  The existence result is attributed to Dranishnikov and Uspenskij by
+  Uspenskij (arXiv:math/0004135, p. 1). A clopen subset of a fiber and
+  a continuous function on the target separate two prescribed points
+  while taking at most two values on each fiber. TBE-OP-2091 gives the
+  category version.
