@@ -87,7 +87,7 @@ def main():
     if args.check:
         if not shared_path.is_file() or shared_path.read_text() != shared:
             raise ValueError(f"stale shared theory: {shared_path}")
-    else:
+    elif not shared_path.is_file() or shared_path.read_bytes() != shared.encode("utf-8"):
         shared_path.parent.mkdir(parents=True, exist_ok=True)
         shared_path.write_text(shared)
     for study in content.slices.values():
