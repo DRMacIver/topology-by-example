@@ -190,6 +190,7 @@ public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.HomogeneousMore
+public import TopologyByExample.Theorems.HomogeneousMoreArithmetic
 public import TopologyByExample.Theorems.HomogeneousMoreNegative
 public import TopologyByExample.Theorems.HomotopyMore
 public import TopologyByExample.Theorems.IndependentLinkedMatrix

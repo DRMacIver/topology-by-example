@@ -90,6 +90,7 @@ import TopologyByExample.Spaces.IrrationalCoordinateArcs
 import TopologyByExample.Spaces.IrrationalCoordinatePlane
 import TopologyByExample.Spaces.IrregularLattice
 import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
+import TopologyByExample.Spaces.KatetovSubspace
 import TopologyByExample.Spaces.KhalimskyLine
 import TopologyByExample.Spaces.KhalimskyOmegaOne
 import TopologyByExample.Spaces.KirchSpace
