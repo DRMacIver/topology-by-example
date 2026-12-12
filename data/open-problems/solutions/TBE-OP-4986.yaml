@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4986
+resolution: proved
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.ComplexPlane.tbe_op_4986
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/443"
+notes: >-
+  Yes. Invertible complex linear maps act transitively on the complex
+  projective plane. Its second rational homology has rank one, and its
+  Lefschetz number calculation gives a fixed point for every continuous
+  self-map, in particular for every homeomorphism.
