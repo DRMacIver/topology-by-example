@@ -1367,6 +1367,7 @@ public import TopologyByExample.Theorems.ThinFibreSurjection
 public import TopologyByExample.Theorems.ThomasMetacompact
 public import TopologyByExample.Theorems.TodorcevicPart01
 public import TopologyByExample.Theorems.TodorcevicPart02
+public import TopologyByExample.Theorems.TorsionOrbits
 public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.Towers
