@@ -45,6 +45,7 @@ public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
 public import TopologyByExample.Spaces.KnasterNyikosBouquet
 public import TopologyByExample.Spaces.LongLine
+public import TopologyByExample.Spaces.LongOrderBounds
 public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.MisraPart02
 public import TopologyByExample.Spaces.MisraPart03
@@ -157,6 +158,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -176,6 +178,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterCardinalities
@@ -718,6 +721,9 @@ example : ∃ o : LinearOrder TopologyByExample.LongLine, @OrderTopology Topolog
 -- long-line: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongLine :=
     TopologyByExample.LongLine.locallyArcConnectedSpace
+-- long-line: omega-bounded = true
+example : ∀ s : Set TopologyByExample.LongLine, s.Countable → IsCompact (closure s) :=
+    TopologyByExample.LongLine.omegaBounded
 -- long-line: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.LongLine :=
     TopologyByExample.LongLine.instPathPreconnectedSpace
@@ -927,12 +933,18 @@ example : ¬(CompletelyNormalSpace TopologyByExample.OmegaOneTailKhalimskyOmegaO
 -- omega-one-tail-khalimsky-omega-one: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne :=
     TopologyByExample.OmegaOneTailKhalimskyOmegaOne.countablyCompactSpace
+-- omega-one-tail-khalimsky-omega-one: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailKhalimskyOmegaOne :=
+    TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-khalimsky-omega-one: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne :=
     TopologyByExample.OmegaOneTailKhalimskyOmegaOne.locallyConnectedSpace
 -- omega-one-tail-khalimsky-omega-one: locally-path-connected = false
 example : ¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) :=
     TopologyByExample.OmegaOneTailKhalimskyOmegaOne.not_locallyPathConnectedSpace
+-- omega-one-tail-khalimsky-omega-one: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailKhalimskyOmegaOne, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-khalimsky-omega-one: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne :=
     TopologyByExample.OmegaOneTailKhalimskyOmegaOne.scatteredSpace

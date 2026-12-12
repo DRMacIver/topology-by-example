@@ -107,9 +107,11 @@ public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.ClopenHomeoGroup
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
@@ -159,6 +161,7 @@ public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
@@ -299,6 +302,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finit
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X) :=
     TopologyByExample.ClosedExtension.hasDispersionPoint_iff.mpr inferInstance
+-- Family value particular-point-topologies/homeomorphism-fixed-point-property: homeomorphism-fixed-point-property = true
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.ClosedExtension X) :=
+    TopologyByExample.HomeoGroups.closedExtension_hfpp
 -- Family value particular-point-topologies/hyperconnected: hyperconnected = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     PreirreducibleSpace (TopologyByExample.ClosedExtension X) :=
@@ -493,6 +500,9 @@ example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Bridg
 -- bridge-tree-deleted-plank-balogh: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
     TopologyByExample.BridgeProfiles.DeletedPlankBalogh.not_hasDispersionPoint
+-- bridge-tree-deleted-plank-balogh: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.DeletedPlankBalogh :=
+    TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
 -- bridge-tree-deleted-plank-balogh: normal = false
 example : ¬(NormalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh) :=
     TopologyByExample.BridgeProfiles.DeletedPlankBalogh.not_normalSpace
@@ -789,6 +799,9 @@ noncomputable example : TopologicalSpace TopologyByExample.ClosureComplementSubs
 -- fourteen-set-complement: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ClosureComplementSubsets.ComplementSpace = Cardinal.continuum :=
     TopologyByExample.ClosureComplementSubsets.cardinality_complement
+-- fourteen-set-complement: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.ClosureComplementSubsets.ComplementSpace) :=
+    TopologyByExample.HomeoGroups.complement_not_compactOpenHomeoGroup
 -- fourteen-set-complement: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ClosureComplementSubsets.ComplementSpace :=
     TopologyByExample.ClosureComplementSubsets.completelyMetrizable_complement
@@ -1194,6 +1207,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X) := by
   exact TopologyByExample.ClosedExtension.hasDispersionPoint_iff.mpr inferInstance
+-- particular-point-countable: homeomorphism-fixed-point-property = true, from particular-point-topologies/homeomorphism-fixed-point-property, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
+    TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.ClosedExtension X) := by
+  exact TopologyByExample.HomeoGroups.closedExtension_hfpp
 -- particular-point-countable: hyperconnected = true, from particular-point-topologies/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     PreirreducibleSpace (TopologyByExample.ClosedExtension X) := by
@@ -1248,6 +1265,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finit
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
     TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X) := by
   exact TopologyByExample.ClosedExtension.hasDispersionPoint_iff.mpr inferInstance
+-- particular-point-finite: homeomorphism-fixed-point-property = true, from particular-point-topologies/homeomorphism-fixed-point-property, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.ClosedExtension X) := by
+  exact TopologyByExample.HomeoGroups.closedExtension_hfpp
 -- particular-point-finite: hyperconnected = true, from particular-point-topologies/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
     PreirreducibleSpace (TopologyByExample.ClosedExtension X) := by
@@ -1279,6 +1300,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X) := by
   exact TopologyByExample.ClosedExtension.hasDispersionPoint_iff.mpr inferInstance
+-- particular-point-uncountable: homeomorphism-fixed-point-property = true, from particular-point-topologies/homeomorphism-fixed-point-property, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    TopologyByExample.HomeomorphismFixedPointProperty (TopologyByExample.ClosedExtension X) := by
+  exact TopologyByExample.HomeoGroups.closedExtension_hfpp
 -- particular-point-uncountable: hyperconnected = true, from particular-point-topologies/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     PreirreducibleSpace (TopologyByExample.ClosedExtension X) := by

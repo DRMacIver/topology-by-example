@@ -65,6 +65,7 @@ public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OscillatoryGraph
+public import TopologyByExample.Spaces.OscillatoryHomeoFixed
 public import TopologyByExample.Spaces.ReverseNatExtensionBernstein
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidAttachments
@@ -543,6 +544,9 @@ example : Nonempty TopologyByExample.AlexandroffPlank :=
     inferInstance
 -- arens-fort-space
 noncomputable example : TopologicalSpace TopologyByExample.ArensFort := inferInstance
+-- arens-fort-space: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.ArensFort :=
+    ⟨fun _ h ↦ TopologyByExample.ArensFort.finite_of_isCompact h⟩
 -- arens-fort-space: countable = true
 example : Countable TopologyByExample.ArensFort :=
     inferInstance
@@ -1570,6 +1574,9 @@ example : PreconnectedSpace TopologyByExample.OscillatoryGraph.Space :=
 -- oscillatory-punctiform-graph: has-countable-dispersion-set = true
 example : TopologyByExample.HasCountableDispersionSet TopologyByExample.OscillatoryGraph.Space :=
     inferInstance
+-- oscillatory-punctiform-graph: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OscillatoryGraph.Space) :=
+    TopologyByExample.OscillatoryGraph.not_homeomorphismFixedPointProperty
 -- oscillatory-punctiform-graph: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.OscillatoryGraph.Space) :=
     TopologyByExample.OscillatoryGraph.not_pseudocompactSpace

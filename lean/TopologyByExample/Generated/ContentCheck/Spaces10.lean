@@ -40,6 +40,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch8Fedorchuk77
 public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeIrregularLatticeRudin
+public import TopologyByExample.Spaces.CountableCofinalityTopology
 public import TopologyByExample.Spaces.DeletedOrdinalCompactification
 public import TopologyByExample.Spaces.DeletedOrdinalFunctions
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
@@ -88,6 +89,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -106,6 +108,7 @@ public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.DenseFilterExpansion
@@ -137,6 +140,7 @@ public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.IsolatedComposition
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -174,6 +178,7 @@ public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.RealSubspaceEmbeddings
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -194,6 +199,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TodorcevicPart02
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
@@ -329,6 +335,9 @@ example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgePr
 -- bridge-tree-deleted-plank: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank) :=
     TopologyByExample.BridgeProfiles.DeletedPlank.not_hasDispersionPoint
+-- bridge-tree-deleted-plank: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.DeletedPlank :=
+    TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
 -- bridge-tree-deleted-plank: normal = false
 example : ¬(NormalSpace TopologyByExample.BridgeProfiles.DeletedPlank) :=
     TopologyByExample.BridgeProfiles.DeletedPlank.not_normalSpace
@@ -349,6 +358,9 @@ example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Po
 -- bridge-tree-point: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point) :=
     TopologyByExample.BridgeProfiles.Point.not_hasDispersionPoint
+-- bridge-tree-point: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.Point :=
+    TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
 -- bridge-tree-point: metrizable = false
 example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Point) :=
     TopologyByExample.BridgeProfiles.Point.not_metrizableSpace
@@ -572,6 +584,12 @@ noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSp
 -- countable-cofinality-ordinals-omega1-omega: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalityOrdinalsSpace :=
     inferInstance
+-- countable-cofinality-ordinals-omega1-omega: first-countable = true
+example : FirstCountableTopology TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalityOrdinalsSpace :=
+    TopologyByExample.OpenProblems.Solutions.CountableCofinalityOrdinals.firstCountableTopology
+-- countable-cofinality-ordinals-omega1-omega: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalityOrdinalsSpace :=
+    TopologyByExample.OpenProblems.Solutions.CountableCofinalityOrdinals.scatteredSpace
 -- countable-cofinality-ordinals-omega1-omega: sequentially-compact = true
 example : SeqCompactSpace TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalityOrdinalsSpace :=
     inferInstance
@@ -1133,6 +1151,9 @@ example : BaireSpace TopologyByExample.MichaelLine :=
 -- michael-line: cardinality-c = true
 example : Cardinal.mk TopologyByExample.MichaelLine = Cardinal.continuum :=
     Cardinal.mk_real
+-- michael-line: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.MichaelLine) :=
+    TopologyByExample.HomeoGroups.michaelLine_not_compactOpenHomeoGroup
 -- michael-line: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.MichaelLine :=
     TopologyByExample.MichaelLine.instCompletelyNormalSpace
@@ -1345,12 +1366,18 @@ example : CompletelyNormalSpace TopologyByExample.OmegaOneTailLongCircle :=
 -- omega-one-tail-long-circle: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailLongCircle :=
     TopologyByExample.OmegaOneTailLongCircle.countablyCompactSpace
+-- omega-one-tail-long-circle: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailLongCircle :=
+    TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-long-circle: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.OmegaOneTailLongCircle :=
     TopologyByExample.OmegaOneTailLongCircle.locallyConnectedSpace
 -- omega-one-tail-long-circle: locally-path-connected = false
 example : ¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailLongCircle) :=
     TopologyByExample.OmegaOneTailLongCircle.not_locallyPathConnectedSpace
+-- omega-one-tail-long-circle: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailLongCircle, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-long-circle: t0 = true
 example : T0Space TopologyByExample.OmegaOneTailLongCircle :=
     TopologyByExample.OmegaOneTailLongCircle.t0Space
@@ -1996,6 +2023,9 @@ example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Ultra
 -- ultrafilter-corkscrew-tree-irregular-lattice-rudin: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin) :=
     TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin.not_hasDispersionPoint
+-- ultrafilter-corkscrew-tree-irregular-lattice-rudin: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin :=
+    TopologyByExample.UltrafilterCorkscrewTree.homeomorphismFixedPointProperty
 -- ultrafilter-corkscrew-tree-irregular-lattice-rudin: regular = false
 example : ¬(RegularSpace TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin) :=
     TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin.not_regularSpace
@@ -2025,6 +2055,9 @@ example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Ultra
 -- ultrafilter-corkscrew-tree-non-urysohn-rudin: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin) :=
     TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin.not_hasDispersionPoint
+-- ultrafilter-corkscrew-tree-non-urysohn-rudin: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin :=
+    TopologyByExample.UltrafilterCorkscrewTree.homeomorphismFixedPointProperty
 -- ultrafilter-corkscrew-tree-non-urysohn-rudin: strongly-connected = true
 example : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin :=
     TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin.stronglyConnectedSpace
@@ -2086,6 +2119,9 @@ example : Nontrivial TopologyByExample.UncountablePetalBouquet :=
     TopologyByExample.UncountablePetalBouquet.nontrivial
 -- weak-hilbert-space
 noncomputable example : TopologicalSpace TopologyByExample.WeakHilbert.Space := inferInstance
+-- weak-hilbert-space: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.WeakHilbert.Space :=
+    TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_addGroup
 -- weak-hilbert-space: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.WeakHilbert.Space :=
     TopologyByExample.WeakHilbert.arcConnectedSpace

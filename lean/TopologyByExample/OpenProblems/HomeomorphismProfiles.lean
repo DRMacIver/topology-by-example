@@ -1,0 +1,1299 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.OpenProblems.FrontierMined
+
+/-!
+# Compact spaces with prescribed homeomorphism actions
+
+The digits in each name give the 23 truth values in the order of the
+homeomorphism group study. Each conjunction uses a subset of the properties
+that distinguishes that profile under the recorded implications.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+
+open Set Filter Topology TopologicalSpace
+open scoped Cardinal
+
+namespace TopologyByExample.OpenProblems.HomeomorphismProfiles
+
+/-- Connected nonmetrizable compact Hausdorff spaces with nontorsion homeomorphism group,
+homogeneous, HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile
+00000110001110001111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that does not have a torsion homeomorphism group, is homogeneous, is not
+bihomogeneous, has the homeomorphism fixed-point property, and is not countable dense homogeneous?
+-/
+def HomeomorphismProfile00000110001110001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.HomogeneousSpace X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected compact metrizable spaces with nontorsion homeomorphism group, homogeneous, HFPP,
+not CDH [Topology by Example, Homeomorphism Groups, profile 00000110001110001111100; Type A
+(ZFC)]. Does there exist a connected compact metrizable space that does not have a torsion
+homeomorphism group, is homogeneous, is not bihomogeneous, and has the homeomorphism fixed-point
+property? -/
+def HomeomorphismProfile00000110001110001111100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.HomogeneousSpace X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X
+
+/-- Connected nonmetrizable compact Hausdorff spaces with nontorsion homeomorphism group,
+homogeneous, HFPP, CDH [Topology by Example, Homeomorphism Groups, profile
+00000110001110101111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that does not have a torsion homeomorphism group, is homogeneous, is not
+bihomogeneous, has the homeomorphism fixed-point property, and is countable dense homogeneous? -/
+def HomeomorphismProfile00000110001110101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.HomogeneousSpace X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected nonmetrizable compact Hausdorff spaces with nontorsion homeomorphism group, strongly
+2-homogeneous, no HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile
+00000111101100001111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that does not have a torsion homeomorphism group, is strongly 2-homogeneous, does
+not have the homeomorphism fixed-point property, is not strongly locally homogeneous, is not
+countable dense homogeneous, and does not admit a topological group structure? -/
+def HomeomorphismProfile00000111101100001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable compact Hausdorff spaces with nontorsion homeomorphism group, strongly
+2-homogeneous, no HFPP, CDH [Topology by Example, Homeomorphism Groups, profile
+00000111101100101111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that does not have a torsion homeomorphism group, is strongly 2-homogeneous, does
+not have the homeomorphism fixed-point property, is not strongly locally homogeneous, is countable
+dense homogeneous, and does not admit a topological group structure? -/
+def HomeomorphismProfile00000111101100101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable compact Hausdorff spaces with nontorsion homeomorphism group, strongly
+2-homogeneous, HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile
+00000111101110001111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that does not have a torsion homeomorphism group, is strongly 2-homogeneous, has
+the homeomorphism fixed-point property, is not strongly locally homogeneous, and is not countable
+dense homogeneous? -/
+def HomeomorphismProfile00000111101110001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected nonmetrizable compact Hausdorff spaces with nontorsion homeomorphism group, strongly
+2-homogeneous, HFPP, CDH [Topology by Example, Homeomorphism Groups, profile
+00000111101110101111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that does not have a torsion homeomorphism group, is strongly 2-homogeneous, has
+the homeomorphism fixed-point property, is not strongly locally homogeneous, and is countable
+dense homogeneous? -/
+def HomeomorphismProfile00000111101110101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, a
+nonopen orbit, no HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile
+00001100001000001110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that does not have an abelian homeomorphism group, has a torsion homeomorphism
+group, has finitely many homeomorphism orbits, does not have open homeomorphism orbits, does not
+have the homeomorphism fixed-point property, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100001000001110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected compact metrizable spaces with torsion homeomorphism group, a nonopen orbit, no
+HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile 00001100001000001110100; Type A
+(ZFC)]. Does there exist a disconnected compact metrizable space that does not have a countable
+homeomorphism group, does not have an abelian homeomorphism group, has a torsion homeomorphism
+group, has finitely many homeomorphism orbits, does not have open homeomorphism orbits, and does
+not have the homeomorphism fixed-point property? -/
+def HomeomorphismProfile00001100001000001110100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X)
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, a nonopen
+orbit, no HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile
+00001100001000001111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that does not have an abelian homeomorphism group, has a torsion homeomorphism
+group, has finitely many homeomorphism orbits, does not have open homeomorphism orbits, does not
+have the homeomorphism fixed-point property, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100001000001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected compact metrizable spaces with torsion homeomorphism group, a nonopen orbit, no
+HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile 00001100001000001111100; Type A
+(ZFC)]. Does there exist a connected compact metrizable space that does not have an abelian
+homeomorphism group, has a torsion homeomorphism group, has finitely many homeomorphism orbits,
+does not have open homeomorphism orbits, and does not have the homeomorphism fixed-point property?
+-/
+def HomeomorphismProfile00001100001000001111100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X)
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, a
+nonopen orbit, no HFPP, CDH [Topology by Example, Homeomorphism Groups, profile
+00001100001000101110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that does not have an abelian homeomorphism group, has a torsion homeomorphism
+group, has finitely many homeomorphism orbits, does not have open homeomorphism orbits, does not
+have the homeomorphism fixed-point property, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100001000101110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, a nonopen
+orbit, no HFPP, CDH [Topology by Example, Homeomorphism Groups, profile 00001100001000101111000;
+Type A (ZFC)]. Does there exist a connected nonmetrizable compact Hausdorff space that does not
+have an abelian homeomorphism group, has a torsion homeomorphism group, has finitely many
+homeomorphism orbits, does not have open homeomorphism orbits, does not have the homeomorphism
+fixed-point property, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100001000101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, a
+nonopen orbit, HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile
+00001100001010001110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that does not have an abelian homeomorphism group, has a torsion homeomorphism
+group, has finitely many homeomorphism orbits, does not have open homeomorphism orbits, has the
+homeomorphism fixed-point property, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100001010001110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected compact metrizable spaces with torsion homeomorphism group, a nonopen orbit,
+HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile 00001100001010001110100; Type A
+(ZFC)]. Does there exist a disconnected compact metrizable space that does not have a countable
+homeomorphism group, does not have an abelian homeomorphism group, has a torsion homeomorphism
+group, has finitely many homeomorphism orbits, does not have open homeomorphism orbits, and has
+the homeomorphism fixed-point property? -/
+def HomeomorphismProfile00001100001010001110100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, a nonopen
+orbit, HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile 00001100001010001111000;
+Type A (ZFC)]. Does there exist a connected nonmetrizable compact Hausdorff space that does not
+have an abelian homeomorphism group, has a torsion homeomorphism group, has finitely many
+homeomorphism orbits, does not have open homeomorphism orbits, has the homeomorphism fixed-point
+property, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100001010001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected compact metrizable spaces with torsion homeomorphism group, a nonopen orbit, HFPP,
+not CDH [Topology by Example, Homeomorphism Groups, profile 00001100001010001111100; Type A
+(ZFC)]. Does there exist a connected compact metrizable space that does not have an abelian
+homeomorphism group, has a torsion homeomorphism group, has finitely many homeomorphism orbits,
+does not have open homeomorphism orbits, and has the homeomorphism fixed-point property? -/
+def HomeomorphismProfile00001100001010001111100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, a
+nonopen orbit, HFPP, CDH [Topology by Example, Homeomorphism Groups, profile
+00001100001010101110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that does not have an abelian homeomorphism group, has a torsion homeomorphism
+group, has finitely many homeomorphism orbits, does not have open homeomorphism orbits, has the
+homeomorphism fixed-point property, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100001010101110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, a nonopen
+orbit, HFPP, CDH [Topology by Example, Homeomorphism Groups, profile 00001100001010101111000; Type
+A (ZFC)]. Does there exist a connected nonmetrizable compact Hausdorff space that does not have an
+abelian homeomorphism group, has a torsion homeomorphism group, has finitely many homeomorphism
+orbits, does not have open homeomorphism orbits, has the homeomorphism fixed-point property, and
+is countable dense homogeneous? -/
+def HomeomorphismProfile00001100001010101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, open
+orbits, no HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile
+00001100001100001110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that does not have an abelian homeomorphism group, has a torsion homeomorphism
+group, is not homogeneous, has open homeomorphism orbits, does not have the homeomorphism
+fixed-point property, is not strongly locally homogeneous, and is not countable dense homogeneous?
+-/
+def HomeomorphismProfile00001100001100001110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected compact metrizable spaces with torsion homeomorphism group, open orbits, no HFPP,
+not CDH [Topology by Example, Homeomorphism Groups, profile 00001100001100001110100; Type A
+(ZFC)]. Does there exist a disconnected compact metrizable space that does not have an abelian
+homeomorphism group, has a torsion homeomorphism group, is not homogeneous, has open homeomorphism
+orbits, does not have the homeomorphism fixed-point property, and is not strongly locally
+homogeneous? -/
+def HomeomorphismProfile00001100001100001110100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X)
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, open
+orbits, no HFPP, CDH [Topology by Example, Homeomorphism Groups, profile 00001100001100101110000;
+Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact Hausdorff space that does not
+have an abelian homeomorphism group, has a torsion homeomorphism group, is not homogeneous, has
+open homeomorphism orbits, does not have the homeomorphism fixed-point property, is not strongly
+locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100001100101110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, open
+orbits, no HFPP, not CDH, SLH [Topology by Example, Homeomorphism Groups, profile
+00001100001101001110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is not homogeneous, does not have the
+homeomorphism fixed-point property, is strongly locally homogeneous, and is not countable dense
+homogeneous? -/
+def HomeomorphismProfile00001100001101001110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, open
+orbits, no HFPP, CDH, SLH [Topology by Example, Homeomorphism Groups, profile
+00001100001101101110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is not homogeneous, does not have the
+homeomorphism fixed-point property, is strongly locally homogeneous, and is countable dense
+homogeneous? -/
+def HomeomorphismProfile00001100001101101110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, open
+orbits, HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile 00001100001110001110000;
+Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact Hausdorff space that does not
+have an abelian homeomorphism group, has a torsion homeomorphism group, is not homogeneous, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100001110001110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected compact metrizable spaces with torsion homeomorphism group, open orbits, HFPP,
+not CDH [Topology by Example, Homeomorphism Groups, profile 00001100001110001110100; Type A
+(ZFC)]. Does there exist a disconnected compact metrizable space that does not have an abelian
+homeomorphism group, has a torsion homeomorphism group, is not homogeneous, has open homeomorphism
+orbits, has the homeomorphism fixed-point property, and is not strongly locally homogeneous? -/
+def HomeomorphismProfile00001100001110001110100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X)
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, open
+orbits, HFPP, CDH [Topology by Example, Homeomorphism Groups, profile 00001100001110101110000;
+Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact Hausdorff space that does not
+have an abelian homeomorphism group, has a torsion homeomorphism group, is not homogeneous, has
+open homeomorphism orbits, has the homeomorphism fixed-point property, is not strongly locally
+homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100001110101110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.AbelianHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.OpenOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, open
+orbits, HFPP, not CDH, SLH [Topology by Example, Homeomorphism Groups, profile
+00001100001111001110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is not homogeneous, has the homeomorphism
+fixed-point property, is strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001100001111001110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, open
+orbits, HFPP, CDH, SLH [Topology by Example, Homeomorphism Groups, profile
+00001100001111101110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is not homogeneous, has the homeomorphism
+fixed-point property, is strongly locally homogeneous, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001100001111101110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.HomogeneousSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group,
+homogeneous, no HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile
+00001110001100001110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is homogeneous, is not bihomogeneous, is
+not uniquely homogeneous, does not have the homeomorphism fixed-point property, and is not
+countable dense homogeneous? -/
+def HomeomorphismProfile00001110001100001110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.HomogeneousSpace X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected compact metrizable spaces with torsion homeomorphism group, homogeneous, no HFPP,
+not CDH [Topology by Example, Homeomorphism Groups, profile 00001110001100001110100; Type A
+(ZFC)]. Does there exist a disconnected compact metrizable space that has a torsion homeomorphism
+group, is homogeneous, is not bihomogeneous, is not uniquely homogeneous, and does not have the
+homeomorphism fixed-point property? -/
+def HomeomorphismProfile00001110001100001110100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.HomogeneousSpace X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X)
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group,
+homogeneous, no HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile
+00001110001100001111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is homogeneous, is not bihomogeneous, is
+not uniquely homogeneous, does not have the homeomorphism fixed-point property, and is not
+countable dense homogeneous? -/
+def HomeomorphismProfile00001110001100001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.HomogeneousSpace X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected compact metrizable spaces with torsion homeomorphism group, homogeneous, no HFPP,
+not CDH [Topology by Example, Homeomorphism Groups, profile 00001110001100001111100; Type A
+(ZFC)]. Does there exist a connected compact metrizable space that has a torsion homeomorphism
+group, is homogeneous, is not bihomogeneous, is not uniquely homogeneous, and does not have the
+homeomorphism fixed-point property? -/
+def HomeomorphismProfile00001110001100001111100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.HomogeneousSpace X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X)
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group,
+homogeneous, no HFPP, CDH [Topology by Example, Homeomorphism Groups, profile
+00001110001100101110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is homogeneous, is not bihomogeneous, is
+not uniquely homogeneous, does not have the homeomorphism fixed-point property, and is countable
+dense homogeneous? -/
+def HomeomorphismProfile00001110001100101110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.HomogeneousSpace X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group,
+homogeneous, no HFPP, CDH [Topology by Example, Homeomorphism Groups, profile
+00001110001100101111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is homogeneous, is not bihomogeneous, is
+not uniquely homogeneous, does not have the homeomorphism fixed-point property, and is countable
+dense homogeneous? -/
+def HomeomorphismProfile00001110001100101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.HomogeneousSpace X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group,
+homogeneous, HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile
+00001110001110001111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is homogeneous, is not bihomogeneous, has
+the homeomorphism fixed-point property, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001110001110001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.HomogeneousSpace X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected compact metrizable spaces with torsion homeomorphism group, homogeneous, HFPP, not
+CDH [Topology by Example, Homeomorphism Groups, profile 00001110001110001111100; Type A (ZFC)].
+Does there exist a connected compact metrizable space that has a torsion homeomorphism group, is
+homogeneous, is not bihomogeneous, and has the homeomorphism fixed-point property? -/
+def HomeomorphismProfile00001110001110001111100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.HomogeneousSpace X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group,
+homogeneous, HFPP, CDH [Topology by Example, Homeomorphism Groups, profile
+00001110001110101111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is homogeneous, is not bihomogeneous, has
+the homeomorphism fixed-point property, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001110001110101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.HomogeneousSpace X ∧
+      ¬(TopologyByExample.BihomogeneousSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group,
+bihomogeneous, no HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile
+00001111001100001110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is bihomogeneous, is not uniquely
+homogeneous, does not have the homeomorphism fixed-point property, is not strongly locally
+homogeneous, is not countable dense homogeneous, and does not admit a topological group structure?
+-/
+def HomeomorphismProfile00001111001100001110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected compact metrizable spaces with torsion homeomorphism group, bihomogeneous, no
+HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile 00001111001100001110100; Type A
+(ZFC)]. Does there exist a disconnected compact metrizable space that has a torsion homeomorphism
+group, is bihomogeneous, is not uniquely homogeneous, does not have the homeomorphism fixed-point
+property, is not strongly locally homogeneous, and does not admit a topological group structure?
+-/
+def HomeomorphismProfile00001111001100001110100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group,
+bihomogeneous, no HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile
+00001111001100001111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is bihomogeneous, is not strongly
+2-homogeneous, is not uniquely homogeneous, does not have the homeomorphism fixed-point property,
+is not countable dense homogeneous, and does not admit a topological group structure? -/
+def HomeomorphismProfile00001111001100001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∧
+      ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected compact metrizable spaces with torsion homeomorphism group, bihomogeneous, no HFPP,
+not CDH [Topology by Example, Homeomorphism Groups, profile 00001111001100001111100; Type A
+(ZFC)]. Does there exist a connected compact metrizable space that has a torsion homeomorphism
+group, is bihomogeneous, is not strongly 2-homogeneous, is not uniquely homogeneous, does not have
+the homeomorphism fixed-point property, and does not admit a topological group structure? -/
+def HomeomorphismProfile00001111001100001111100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∧
+      ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group,
+bihomogeneous, no HFPP, CDH [Topology by Example, Homeomorphism Groups, profile
+00001111001100101110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is bihomogeneous, is not uniquely
+homogeneous, does not have the homeomorphism fixed-point property, is not strongly locally
+homogeneous, is countable dense homogeneous, and does not admit a topological group structure? -/
+def HomeomorphismProfile00001111001100101110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group,
+bihomogeneous, no HFPP, CDH [Topology by Example, Homeomorphism Groups, profile
+00001111001100101111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is bihomogeneous, is not strongly
+2-homogeneous, is not uniquely homogeneous, does not have the homeomorphism fixed-point property,
+is countable dense homogeneous, and does not admit a topological group structure? -/
+def HomeomorphismProfile00001111001100101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∧
+      ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group,
+bihomogeneous, no HFPP, not CDH, SLH [Topology by Example, Homeomorphism Groups, profile
+00001111001101001110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is bihomogeneous, is not strongly
+2-homogeneous, does not have the homeomorphism fixed-point property, is strongly locally
+homogeneous, is not countable dense homogeneous, and does not admit a topological group structure?
+-/
+def HomeomorphismProfile00001111001101001110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group,
+bihomogeneous, no HFPP, CDH, SLH [Topology by Example, Homeomorphism Groups, profile
+00001111001101101110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is bihomogeneous, is not strongly
+2-homogeneous, does not have the homeomorphism fixed-point property, is strongly locally
+homogeneous, is countable dense homogeneous, and does not admit a topological group structure? -/
+def HomeomorphismProfile00001111001101101110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group,
+bihomogeneous, HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile
+00001111001110001111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is bihomogeneous, is not strongly
+2-homogeneous, has the homeomorphism fixed-point property, and is not countable dense homogeneous?
+-/
+def HomeomorphismProfile00001111001110001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected compact metrizable spaces with torsion homeomorphism group, bihomogeneous, HFPP, not
+CDH [Topology by Example, Homeomorphism Groups, profile 00001111001110001111100; Type A (ZFC)].
+Does there exist a connected compact metrizable space that has a torsion homeomorphism group, is
+bihomogeneous, is not strongly 2-homogeneous, and has the homeomorphism fixed-point property? -/
+def HomeomorphismProfile00001111001110001111100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group,
+bihomogeneous, HFPP, CDH [Topology by Example, Homeomorphism Groups, profile
+00001111001110101111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is bihomogeneous, is not strongly
+2-homogeneous, has the homeomorphism fixed-point property, and is countable dense homogeneous? -/
+def HomeomorphismProfile00001111001110101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.BihomogeneousSpace X ∧
+      ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, strongly
+2-homogeneous, no HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile
+00001111101100001111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is strongly 2-homogeneous, does not have
+the homeomorphism fixed-point property, is not strongly locally homogeneous, is not countable
+dense homogeneous, and does not admit a topological group structure? -/
+def HomeomorphismProfile00001111101100001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected compact metrizable spaces with torsion homeomorphism group, strongly 2-homogeneous,
+no HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile 00001111101100001111100; Type
+A (ZFC)]. Does there exist a connected compact metrizable space that has a torsion homeomorphism
+group, is strongly 2-homogeneous, does not have the homeomorphism fixed-point property, is not
+strongly locally homogeneous, and does not admit a topological group structure? -/
+def HomeomorphismProfile00001111101100001111100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, strongly
+2-homogeneous, no HFPP, CDH [Topology by Example, Homeomorphism Groups, profile
+00001111101100101111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is strongly 2-homogeneous, does not have
+the homeomorphism fixed-point property, is not strongly locally homogeneous, is countable dense
+homogeneous, and does not admit a topological group structure? -/
+def HomeomorphismProfile00001111101100101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, strongly
+2-homogeneous, no HFPP, not CDH, SLH [Topology by Example, Homeomorphism Groups, profile
+00001111101101001110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is strongly 2-homogeneous, does not have
+the homeomorphism fixed-point property, is not countable dense homogeneous, and does not admit a
+topological group structure? -/
+def HomeomorphismProfile00001111101101001110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, strongly
+2-homogeneous, no HFPP, not CDH, SLH [Topology by Example, Homeomorphism Groups, profile
+00001111101101001111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, does not have the homeomorphism
+fixed-point property, is strongly locally homogeneous, is not countable dense homogeneous, and
+does not admit a topological group structure? -/
+def HomeomorphismProfile00001111101101001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, strongly
+2-homogeneous, no HFPP, CDH, SLH [Topology by Example, Homeomorphism Groups, profile
+00001111101101101110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is strongly 2-homogeneous, does not have
+the homeomorphism fixed-point property, is countable dense homogeneous, and does not admit a
+topological group structure? -/
+def HomeomorphismProfile00001111101101101110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, strongly
+2-homogeneous, no HFPP, CDH, SLH [Topology by Example, Homeomorphism Groups, profile
+00001111101101101111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that does not have a countable homeomorphism group, has a torsion homeomorphism
+group, does not have the homeomorphism fixed-point property, is strongly locally homogeneous, is
+countable dense homogeneous, and does not admit a topological group structure? -/
+def HomeomorphismProfile00001111101101101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X ∧
+      ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, strongly
+2-homogeneous, HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile
+00001111101110001111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is strongly 2-homogeneous, has the
+homeomorphism fixed-point property, is not strongly locally homogeneous, and is not countable
+dense homogeneous? -/
+def HomeomorphismProfile00001111101110001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected compact metrizable spaces with torsion homeomorphism group, strongly 2-homogeneous,
+HFPP, not CDH [Topology by Example, Homeomorphism Groups, profile 00001111101110001111100; Type A
+(ZFC)]. Does there exist a connected compact metrizable space that has a torsion homeomorphism
+group, is strongly 2-homogeneous, has the homeomorphism fixed-point property, and is not strongly
+locally homogeneous? -/
+def HomeomorphismProfile00001111101110001111100 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      TopologicalSpace.MetrizableSpace X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X)
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, strongly
+2-homogeneous, HFPP, CDH [Topology by Example, Homeomorphism Groups, profile
+00001111101110101111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, is strongly 2-homogeneous, has the
+homeomorphism fixed-point property, is not strongly locally homogeneous, and is countable dense
+homogeneous? -/
+def HomeomorphismProfile00001111101110101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, strongly
+2-homogeneous, HFPP, not CDH, SLH [Topology by Example, Homeomorphism Groups, profile
+00001111101111001111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has a torsion homeomorphism group, has the homeomorphism fixed-point
+property, is strongly locally homogeneous, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00001111101111001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, strongly
+2-homogeneous, HFPP, CDH, SLH [Topology by Example, Homeomorphism Groups, profile
+00001111101111101111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that does not have a countable homeomorphism group, has a torsion homeomorphism
+group, has the homeomorphism fixed-point property, is strongly locally homogeneous, and is
+countable dense homogeneous? -/
+def HomeomorphismProfile00001111101111101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.StronglyLocallyHomogeneousSpace X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, a
+nonopen orbit, no HFPP, not CDH, abelian [Topology by Example, Homeomorphism Groups, profile
+00011100001000001110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that has an abelian homeomorphism group, has a torsion homeomorphism group, has
+finitely many homeomorphism orbits, does not have open homeomorphism orbits, does not have the
+homeomorphism fixed-point property, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011100001000001110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, a nonopen
+orbit, no HFPP, not CDH, abelian [Topology by Example, Homeomorphism Groups, profile
+00011100001000001111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has an abelian homeomorphism group, has a torsion homeomorphism group, has
+finitely many homeomorphism orbits, does not have open homeomorphism orbits, does not have the
+homeomorphism fixed-point property, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011100001000001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, a
+nonopen orbit, no HFPP, CDH, abelian [Topology by Example, Homeomorphism Groups, profile
+00011100001000101110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that has an abelian homeomorphism group, has a torsion homeomorphism group, has
+finitely many homeomorphism orbits, does not have open homeomorphism orbits, does not have the
+homeomorphism fixed-point property, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011100001000101110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, a nonopen
+orbit, no HFPP, CDH, abelian [Topology by Example, Homeomorphism Groups, profile
+00011100001000101111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has an abelian homeomorphism group, has a torsion homeomorphism group, has
+finitely many homeomorphism orbits, does not have open homeomorphism orbits, does not have the
+homeomorphism fixed-point property, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011100001000101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      ¬(TopologyByExample.HomeomorphismFixedPointProperty X) ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, a
+nonopen orbit, HFPP, not CDH, abelian [Topology by Example, Homeomorphism Groups, profile
+00011100001010001110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that has an abelian homeomorphism group, has a torsion homeomorphism group, has
+finitely many homeomorphism orbits, does not have open homeomorphism orbits, has the homeomorphism
+fixed-point property, and is not countable dense homogeneous? -/
+def HomeomorphismProfile00011100001010001110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, a nonopen
+orbit, HFPP, not CDH, abelian [Topology by Example, Homeomorphism Groups, profile
+00011100001010001111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has an abelian homeomorphism group, has a torsion homeomorphism group, has
+finitely many homeomorphism orbits, has the homeomorphism fixed-point property, and is not
+countable dense homogeneous? -/
+def HomeomorphismProfile00011100001010001111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
+
+/-- Disconnected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, a
+nonopen orbit, HFPP, CDH, abelian [Topology by Example, Homeomorphism Groups, profile
+00011100001010101110000; Type A (ZFC)]. Does there exist a disconnected nonmetrizable compact
+Hausdorff space that has an abelian homeomorphism group, has a torsion homeomorphism group, has
+finitely many homeomorphism orbits, does not have open homeomorphism orbits, has the homeomorphism
+fixed-point property, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011100001010101110000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      ¬(PreconnectedSpace X) ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+/-- Connected nonmetrizable compact Hausdorff spaces with torsion homeomorphism group, a nonopen
+orbit, HFPP, CDH, abelian [Topology by Example, Homeomorphism Groups, profile
+00011100001010101111000; Type A (ZFC)]. Does there exist a connected nonmetrizable compact
+Hausdorff space that has an abelian homeomorphism group, has a torsion homeomorphism group, has
+finitely many homeomorphism orbits, does not have open homeomorphism orbits, has the homeomorphism
+fixed-point property, and is countable dense homogeneous? -/
+def HomeomorphismProfile00011100001010101111000 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+      T2Space X ∧
+      CompactSpace X ∧
+      PreconnectedSpace X ∧
+      ¬(TopologicalSpace.MetrizableSpace X) ∧
+      TopologyByExample.AbelianHomeomorphismGroup X ∧
+      TopologyByExample.TorsionHomeomorphismGroup X ∧
+      TopologyByExample.FinitelyManyOrbitsSpace X ∧
+      ¬(TopologyByExample.OpenOrbitsSpace X) ∧
+      TopologyByExample.HomeomorphismFixedPointProperty X ∧
+      TopologyByExample.CountableDenseHomogeneousSpace X
+
+end TopologyByExample.OpenProblems.HomeomorphismProfiles

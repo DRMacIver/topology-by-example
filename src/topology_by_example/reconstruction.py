@@ -15,7 +15,7 @@ import re
 from . import REPO_ROOT
 from .content import Content, Literal
 from .content_lean import _implication, _lit, needed_hand_written_modules
-from .expand_open_problems import synthesize_existence_prop, synthesize_space_property_prop
+from .expand_open_problems import MINED_SUPPLEMENTS, synthesize_existence_prop, synthesize_space_property_prop
 from .open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions
 
 CELL = re.compile(r"Partial-match space cell \(([\w-]+) / ([\w-]+)\)")
@@ -260,7 +260,7 @@ def failed_literal(content, seed, goal, extra):
 def generated_targets(content, problems, directory=REPO_ROOT / "lean/TopologyByExample/OpenProblems"):
     """Read generated problems in their own modules so short names cannot collide."""
     rows, cells, skipped = {}, {}, []
-    for module in ("FrontierMined", "CompactProfiles"):
+    for module in ("FrontierMined", *MINED_SUPPLEMENTS):
         subset = [p for p in problems if p["lean_module"] == f"TopologyByExample.OpenProblems.{module}"]
         if subset:
             found, named, rest = targets(content, subset, (directory / f"{module}.lean").read_text())
