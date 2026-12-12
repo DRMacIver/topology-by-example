@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0891
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0891.solution
+notes: >-
+  Hrušák and Shibakov, Convergent sequences in groups and ideals, QAGT 41 (2023), pp. 30 and 41,
+  assume Hausdorff spaces and include the regular first-countable alternative in Question 20(c). Use
+  the deleted rational Bernstein–Niemytzki corkscrew from MillerCorkscrewAttachments, as in
+  TBE-OP-4868. It fails complete regularity, a property inherited by all subspaces of topological
+  groups. Claude Opus 5.5 reviewed the Lean proof.

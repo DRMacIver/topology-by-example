@@ -27958,8 +27958,8 @@
       ],
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 20(c), p. 13",
-      "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes for the regular first-countable variant as printed. The witness is not completely regular, so the normal first-countable variant remains separate.",
       "rank": 891,
       "id": "TBE-OP-0891"
     },
