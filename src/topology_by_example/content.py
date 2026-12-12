@@ -137,7 +137,7 @@ CONSISTENCY_NOTE = "consistency"
 NEGATION_CONSISTENCY_NOTE = "consistency of the negation"
 THEOREM_KEYS = frozenset(
     {"name", "kind", "hypotheses", "conclusion", "operator", "property", "rule", "clauses",
-     "conditions", "forward_lean", "concerns", "axiom_implication", "axioms", "status", "lean", "lean_proof",
+     "conditions", "forward_lean", "lean_universe", "concerns", "axiom_implication", "axioms", "status", "lean", "lean_proof",
      "cross_ids", "sources", "references", "spaces"}
 )
 THEOREM_XIDS = frozenset({"pi-base", "mathlib"})
@@ -666,6 +666,7 @@ class Theorem:
     #: for an implication induced by a characterisation (:func:`induced_clauses`): its id (equal to
     #: ``id``); None for a theorem of the content
     induced_by: str | None = None
+    shared_universe: bool = False
 
     @property
     def zfc(self) -> bool:
@@ -1225,6 +1226,10 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             _mapping(meta, "cross_ids", THEOREM_XIDS), _sources(meta), body, path,
             references=_references(meta),
         )
+        if "lean_universe" in meta:
+            if kind != "transfer" or meta["lean_universe"] != "shared":
+                raise _Bad("'lean_universe' must be 'shared' on a transfer theorem")
+            t.shared_universe = True
         raw_conds = meta.get("conditions") or []
         if not isinstance(raw_conds, list) or not all(isinstance(x, str) and x for x in raw_conds):
             raise _Bad("'conditions' must be a list of condition ids (argN.<id> or result.<id> for a transfer)")

@@ -3,6 +3,8 @@ name: Square of the cofinite extension of Novák's space
 construction:
   operator: product
   args: [novak-cofinite-extension, novak-cofinite-extension]
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space"
   module: TopologyByExample.Spaces.NovakCofiniteExtension

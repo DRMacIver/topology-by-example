@@ -45,7 +45,9 @@ public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
 public import TopologyByExample.Spaces.DiamondScatteredInterval
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
+public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DomainTheorySpaces
+public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -172,6 +174,7 @@ public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderTopologies
+public import TopologyByExample.Theorems.SeparatedActions
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -628,6 +631,9 @@ noncomputable example : TopologicalSpace (ℕ → TopologyByExample.SorgenfreyLi
 -- countable-power-sorgenfrey-line: baire = true
 example : BaireSpace (ℕ → TopologyByExample.SorgenfreyLine) :=
     TopologyByExample.SpaceProperties.SorgenfreyPowerBaire.baireSpace
+-- countable-power-sorgenfrey-line: closed-discrete-continuum = true
+example : ∃ s : Set (ℕ → TopologyByExample.SorgenfreyLine), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.SorgenfreyLine.closedDiscrete_countablePower
 -- countable-power-sorgenfrey-line: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace (ℕ → TopologyByExample.SorgenfreyLine)) :=
     TopologyByExample.OpenProblemSpaceProperties.countablePower_sorgenfreyLine_not_countablyParacompact
@@ -724,6 +730,9 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
     inferInstance
 -- dispersion-cantor-chain
 noncomputable example : TopologicalSpace TopologyByExample.DispersionCantorChain := inferInstance
+-- dispersion-cantor-chain: cardinality-c = true
+example : Cardinal.mk TopologyByExample.DispersionCantorChain = Cardinal.continuum :=
+    TopologyByExample.DispersionCardinality.dispersionCantor_card
 -- dispersion-cantor-chain: compact = false
 example : ¬(CompactSpace TopologyByExample.DispersionCantorChain) :=
     TopologyByExample.DispersionCantorChain.not_compactSpace
@@ -1006,6 +1015,12 @@ assert_standard_axioms TopologyByExample.FranklinRajagopalan.exists_forall_le_of
 -- Result franklin-rajagopalan-space/coordinates-avoiding-compact-set: Coordinates outside a compact set lie in one basic set
 noncomputable example := @TopologyByExample.FranklinRajagopalan.exists_isCompact_forall_exists_mem_basic
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.exists_isCompact_forall_exists_mem_basic
+-- Condition nonempty of franklin-rajagopalan-space
+example : Nonempty TopologyByExample.FranklinRajagopalan :=
+    inferInstance
+-- Condition nontrivial of franklin-rajagopalan-space
+example : Nontrivial TopologyByExample.FranklinRajagopalan :=
+    by nontrivial_of_literal TopologyByExample.FranklinRajagopalan.not_compactSpace
 -- gruenhage-nyikos-non-zd
 noncomputable example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologicalSpace (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) := inferInstance
 -- gruenhage-nyikos-non-zd: cardinality-at-most-c = true
@@ -1385,6 +1400,9 @@ noncomputable example : TopologicalSpace TopologyByExample.Spaces.RationalInterv
 -- rational-intervals-upper-set-space: compact-open-homeo-group = true
 example : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.RationalIntervalsUpperSetSpace.Interval :=
     TopologyByExample.Spaces.RationalIntervalsUpperSetSpace.compact_open
+-- rational-intervals-upper-set-space: countable = true
+example : Countable TopologyByExample.Spaces.RationalIntervalsUpperSetSpace.Interval :=
+    TopologyByExample.ExtensionCardinality.rational_intervals
 -- rational-intervals-upper-set-space: homogeneous = true
 example : TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.RationalIntervalsUpperSetSpace.Interval :=
     TopologyByExample.Spaces.RationalIntervalsUpperSetSpace.homogeneous
@@ -1413,6 +1431,9 @@ example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.ReverseNatExte
 -- reverse-nat-extension-omega-one: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.ReverseNatExtensionOmegaOne :=
     TopologyByExample.ReverseNatExtensionOmegaOne.completelyNormalSpace
+-- reverse-nat-extension-omega-one: countable = false
+example : ¬(Countable TopologyByExample.ReverseNatExtensionOmegaOne) :=
+    TopologyByExample.ExtensionCardinality.reverse_ordinal
 -- reverse-nat-extension-omega-one: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.ReverseNatExtensionOmegaOne) :=
     TopologyByExample.ReverseNatExtensionOmegaOne.not_countablyMetacompactSpace
@@ -1585,6 +1606,9 @@ example : Nontrivial Prop :=
     inferInstance
 -- split-origin-hewitt-bernstein-tpd
 noncomputable example : TopologicalSpace TopologyByExample.SplitOriginHewittBernsteinTPD.Space := inferInstance
+-- split-origin-hewitt-bernstein-tpd: cardinality-c = true
+example : Cardinal.mk TopologyByExample.SplitOriginHewittBernsteinTPD.Space = Cardinal.continuum :=
+    TopologyByExample.ExtensionCardinality.split
 -- split-origin-hewitt-bernstein-tpd: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SplitOriginHewittBernsteinTPD.Space :=
     TopologyByExample.SplitOriginHewittBernsteinTPD.countablyMetacompactSpace

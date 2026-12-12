@@ -39,6 +39,7 @@ public import TopologyByExample.Spaces.CompleteErdosInfinity
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
+public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DispersionDouble
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DoubledDiscreteReals
@@ -80,6 +81,7 @@ public import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.ScottArensSquare
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SineCurves
+public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.SwingleProfiles
@@ -94,6 +96,7 @@ public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.ClopenExamples
 public import TopologyByExample.Theorems.ClopenPiBaseObstruction
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountablePointMetacompact
@@ -287,6 +290,9 @@ example : Nonempty TopologyByExample.ArensSquare :=
     ⟨⟨TopologyByExample.ArensPlane.mk 0 0, TopologyByExample.ArensSquare.isArensSet.left_mem⟩⟩
 -- attached-dispersion-cantor-chain
 noncomputable example : TopologicalSpace TopologyByExample.AttachedDispersionCantorChain := inferInstance
+-- attached-dispersion-cantor-chain: cardinality-c = true
+example : Cardinal.mk TopologyByExample.AttachedDispersionCantorChain = Cardinal.continuum :=
+    TopologyByExample.DispersionCardinality.attachedCantor_card
 -- attached-dispersion-cantor-chain: compact = false
 example : ¬(CompactSpace TopologyByExample.AttachedDispersionCantorChain) :=
     TopologyByExample.AttachedDispersionCantorChain.not_compactSpace
@@ -481,6 +487,26 @@ noncomputable example : TopologicalSpace (ℕ → TopologyByExample.OpenProblemF
 -- countable-power-van-mill-pol-baire-space: baire = false
 example : ¬(BaireSpace (ℕ → TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace)) :=
     TopologyByExample.OpenProblemFrontierSpaces.vanMillPolBaireSpace_countablePower_not_baire
+-- double-fedorchuk-compactum
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.DoubleFedorchuk.Space required_pos_diamond) := inferInstance
+-- double-fedorchuk-compactum: coherent = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CoherentSpace (TopologyByExample.DoubleFedorchuk.Space required_pos_diamond)) :=
+    TopologyByExample.DoubleFedorchuk.not_coherentSpace required_pos_diamond
+-- double-fedorchuk-compactum: compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace (TopologyByExample.DoubleFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleFedorchuk.compactSpace required_pos_diamond
+-- double-fedorchuk-compactum: countable-tightness = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.DoubleFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleFedorchuk.countablyTightSpace required_pos_diamond
+-- double-fedorchuk-compactum: locally-compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyCompactSpace (TopologyByExample.DoubleFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleFedorchuk.locallyCompactSpace required_pos_diamond
+-- double-fedorchuk-compactum: sequentially-discrete = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.SequentiallyDiscreteSpace (TopologyByExample.DoubleFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleFedorchuk.sequentiallyDiscreteSpace required_pos_diamond
+-- double-fedorchuk-compactum: t1 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T1Space (TopologyByExample.DoubleFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.DoubleFedorchuk.t1Space required_pos_diamond
 -- doubled-discrete-reals
 noncomputable example : TopologicalSpace TopologyByExample.DoubledDiscreteReals.Space := inferInstance
 -- doubled-discrete-reals: locally-arc-connected = false
@@ -500,6 +526,9 @@ example : NormalSpace TopologyByExample.OpenProblemLiteratureSpaces.DowVanMillEx
 -- dow-van-mill-extremally-disconnected-dowker: t2 = true
 example : T2Space TopologyByExample.OpenProblemLiteratureSpaces.DowVanMillExtremallyDisconnectedDowker :=
     inferInstance
+-- Condition nonempty of dow-van-mill-extremally-disconnected-dowker
+example : Nonempty TopologyByExample.OpenProblemLiteratureSpaces.DowVanMillExtremallyDisconnectedDowker :=
+    by nonempty_of_literal (TopologyByExample.OpenProblemLiteratureSpaces.dowVanMillEDDowker_not_countablyParacompact)
 -- fitzpatrick-zhou-cdh-non-polish-metric
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric := inferInstance
 -- fitzpatrick-zhou-cdh-non-polish-metric: completely-metrizable = false
@@ -514,6 +543,12 @@ example : TopologicalSpace.MetrizableSpace TopologyByExample.OpenProblemLiteratu
 -- fitzpatrick-zhou-cdh-non-polish-metric: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric :=
     inferInstance
+-- fitzpatrick-zhou-cdh-non-polish-metric: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric :=
+    TopologyByExample.cdhMetric_zeroDimensional
+-- Condition nonempty of fitzpatrick-zhou-cdh-non-polish-metric
+example : Nonempty TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric :=
+    by nonempty_of_literal (TopologyByExample.OpenProblemLiteratureSpaces.fitzpatrickZhou_not_completelyMetrizable)
 -- hewitt-condensed-bernstein-cone
 noncomputable example : TopologicalSpace TopologyByExample.HewittCondensedBernsteinCone := inferInstance
 -- hewitt-condensed-bernstein-cone: countably-metacompact = true
@@ -624,6 +659,9 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.HighDimDisper
 -- high-dim-dispersion-polish-space: weakly-infinite-dimensional = false
 example : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.Spaces.HighDimDispersionPolishSpace.Space) :=
     TopologyByExample.Spaces.HighDimDispersionPolishSpace.not_weaklyInfiniteDimensional
+-- Condition nonempty of high-dim-dispersion-polish-space
+example : Nonempty TopologyByExample.Spaces.HighDimDispersionPolishSpace.Space :=
+    ⟨TopologyByExample.Spaces.HighDimDispersionPolishSpace.hasDispersionPoint.exists_point.choose⟩
 -- ivanov-conn-square
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.IvanovConnSquare.Space required_pos_diamond) := inferInstance
 -- ivanov-conn-square: cardinality-at-most-c = false
@@ -1482,6 +1520,9 @@ assert_standard_axioms TopologyByExample.StoneCechNaturals.exists_discreteTopolo
 -- Result stone-cech-naturals/cardinality: Cardinality
 noncomputable example := @TopologyByExample.UltrafilterCardinalities.stoneCech
 assert_standard_axioms TopologyByExample.UltrafilterCardinalities.stoneCech
+-- Condition nonempty of stone-cech-naturals
+example : Nonempty (Ultrafilter ℕ) :=
+    inferInstance
 -- swingle-power-local
 noncomputable example : TopologicalSpace TopologyByExample.SwinglePowerLocal := inferInstance
 -- swingle-power-local: biconnected = true

@@ -1,6 +1,8 @@
 ---
 name: Rigid nowhere locally compact Polish space
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.not_discreteTopology)"}
 lean:
   type: TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish.Space
   module: TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish

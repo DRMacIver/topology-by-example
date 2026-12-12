@@ -1,6 +1,8 @@
 ---
 name: Topologist's sine curve chain
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.Spaces.TopologistsSineCurveChain.not_compact)"}
 lean:
   type: TopologyByExample.Spaces.TopologistsSineCurveChain.Space
   module: TopologyByExample.Spaces.TopologistsSineCurveChain

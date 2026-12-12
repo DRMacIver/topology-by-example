@@ -1,7 +1,6 @@
 ---
 name: Fréchet–Urysohn
 aliases: [Fréchet, Frechet-Urysohn]
-role: secondary
 cross_ids:
   pi-base: P000080
 lean: FrechetUrysohnSpace X

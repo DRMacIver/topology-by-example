@@ -33,6 +33,7 @@ import TopologyByExample.Generated.SliceCheckSparsePolishSpaces00
 import TopologyByExample.Generated.SliceCheckSparsePolishSpaces01
 import TopologyByExample.Generated.SliceCheckSparsePolishSpaces02
 import TopologyByExample.Generated.SliceCheckSparsePolishSpaces03
+import TopologyByExample.Generated.SliceCheckSparseWeakSeparation
 
 /-!
 # Sparse study slice-check aggregator
