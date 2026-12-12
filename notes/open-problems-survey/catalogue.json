@@ -21152,8 +21152,8 @@
       ],
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.7.7, p. 663",
-      "axioms_or_forcing_note": "Open in ZFC; true for Gul'ko compacta in ZFC and for Corson compacta under MA + not-CH.",
-      "status_notes": "Published in Tkachuk (2013b). Also listed in qagt-v35n1-p1-tkachuk (Problem 12, p. 12).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Every monotonically monolithic compact Hausdorff space with the countable chain condition is metrizable. See Tkachuk, Lifting the Collins–Roscoe Property by Condensations, Question 4.10. This also answers Problem 12 in Tkachuk’s 2017 survey.",
       "rank": 648,
       "id": "TBE-OP-0648"
     },
@@ -26825,8 +26825,8 @@
       ],
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.7.6, p. 663",
-      "axioms_or_forcing_note": "Open in ZFC; true for Gul'ko compacta in ZFC and for Corson compacta under MA + not-CH (Gruenhage 2012 showed monotonically monolithic compacta are Corson compact).",
-      "status_notes": "Published in Tkachuk (2013b).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Every monotonically monolithic compact Hausdorff space contains a dense metrizable subspace. See Tkachuk, Lifting the Collins–Roscoe Property by Condensations, Question 4.9.",
       "rank": 851,
       "id": "TBE-OP-0851"
     },
@@ -53095,8 +53095,8 @@
       ],
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 11, p. 12",
-      "axioms_or_forcing_note": "ZFC. True for Gul'ko compacta; monotonically monolithic compacta sit strictly between Gul'ko and Corson compacta.",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Every monotonically monolithic compact Hausdorff space contains a dense metrizable subspace. See Tkachuk, Lifting the Collins–Roscoe Property by Condensations, Question 4.9.",
       "rank": 1791,
       "id": "TBE-OP-1791"
     },
@@ -64453,8 +64453,8 @@
       ],
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 18, p. 15",
-      "axioms_or_forcing_note": "ZFC. Weakening of Problem 11; Tkachuk built compact Collins-Roscoe spaces that are not Gul'ko.",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Every Collins–Roscoe compact Hausdorff space contains a dense metrizable subspace. See Tkachuk, Lifting the Collins–Roscoe Property by Condensations, Question 4.8.",
       "rank": 2197,
       "id": "TBE-OP-2197"
     },

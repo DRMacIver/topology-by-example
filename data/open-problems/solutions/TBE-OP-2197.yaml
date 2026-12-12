@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2197
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0648.collinsRoscoe_dense_metrizable
+notes: >-
+  Choose pairwise disjoint open refinements with dense union at each stage. Mark a point in each
+  open set. Child closures decide a growing list of closed network sets indexed by finite subsets of
+  ancestral marks. Compactness and the network at a cluster point of those marks force the
+  intersection along each branch to be a singleton. On the dense intersection of the level unions,
+  the unique choices of open sets at the successive levels give an embedding into a countable
+  product of discrete spaces. The Collins–Roscoe assignment supplies the network families at
+  singletons. Claude Opus 5.5 reviewed the Lean proof.
