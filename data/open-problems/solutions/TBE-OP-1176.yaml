@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1176
+resolution: disproved
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.SingularFibers.not_1176
+notes: >-
+  Complete Erdős space lifts to the compactum as a one-dimensional
+  subspace. A continuum crossing a singular height contains a
+  nontrivial connected set in the corresponding fiber. This forces
+  every weakly infinite-dimensional compact subspace to be totally
+  disconnected, ruling out one-dimensional subcompacta.
