@@ -56,6 +56,7 @@ public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicHomogeneous
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
@@ -86,7 +87,6 @@ public import TopologyByExample.Spaces.TopologistsSineCurveChain
 public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
-public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.ArcTransfers
@@ -94,14 +94,12 @@ public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalArithmeticCases
-public import TopologyByExample.Theorems.CardinalityAlephOne
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
 public import TopologyByExample.Theorems.ClosedRayTopologies
-public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
@@ -116,11 +114,8 @@ public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.CutMore
-public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DenseTraceBiconnected
-public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
@@ -130,24 +125,17 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
-public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
-public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FinalTopologyArcs
-public import TopologyByExample.Theorems.FixedFree
-public import TopologyByExample.Theorems.FixedOrders
-public import TopologyByExample.Theorems.FixedPlanes
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.GDeltaProperties
-public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
@@ -161,29 +149,21 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
-public import TopologyByExample.Theorems.LocalOrder
-public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.MoreCompressions
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
 public import TopologyByExample.Theorems.Morita.Balogh.Setup
 public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
-public import TopologyByExample.Theorems.NetworkExtensions
-public import TopologyByExample.Theorems.NetworkRadial
-public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
-public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
@@ -193,12 +173,10 @@ public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
-public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -225,10 +203,12 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
 public import TopologyByExample.Theorems.UniformCone
-public import TopologyByExample.Theorems.WeaklyLindelof
+public import TopologyByExample.Theorems.WeightBounds
+public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
+public import TopologyByExample.OpenProblems.Solutions.TbeOp5131
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -302,10 +282,6 @@ example (X : Type u) [LinearOrder X] (h_countable_bounded : ∀ s : Set X, s.Cou
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) :
     CompactSpace (Topology.WithUpperSet X) :=
     TopologyByExample.ClosedRayTopologies.compactSpace h_has_bot
--- Family value closed-ray-topologies/has-generic-point: has-generic-point = true when has-top
-example (X : Type u) [LinearOrder X] (h_has_top : ∃ x : X, IsTop x) :
-    TopologyByExample.HasGenericPoint (Topology.WithUpperSet X) :=
-    TopologyByExample.ClosedRayTopologies.hasGenericPoint h_has_top
 -- Family value closed-ray-topologies/hereditarily-connected: hereditarily-connected = true
 example (X : Type u) [LinearOrder X] :
     TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpperSet X) :=
@@ -314,10 +290,6 @@ example (X : Type u) [LinearOrder X] :
 example (X : Type u) [LinearOrder X] [h_nonempty : Nonempty X] :
     Nonempty (Topology.WithUpperSet X) :=
     inferInstance
--- Family value closed-ray-topologies/not-has-generic-point: has-generic-point = false when no-top
-example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] :
-    ¬(TopologyByExample.HasGenericPoint (Topology.WithUpperSet X)) :=
-    TopologyByExample.ClosedRayTopologies.not_hasGenericPoint
 -- Family value closed-ray-topologies/not-scattered: scattered = false when not-reverse-well-ordered
 example (X : Type u) [LinearOrder X] (h_not_reverse_well_ordered : ¬WellFoundedGT X) :
     ¬(TopologyByExample.ScatteredSpace (Topology.WithUpperSet X)) :=
@@ -371,9 +343,6 @@ noncomputable example : TopologicalSpace TopologyByExample.BingExampleH.Space :=
 -- bing-example-h: cardinality-at-most-2-to-c = false
 example : ¬(Cardinal.mk TopologyByExample.BingExampleH.Space ≤ 2 ^ Cardinal.continuum) :=
     TopologyByExample.BingExampleH.not_cardinality_atMost
--- bing-example-h: collectionwise-normal = false
-example : ¬(TopologyByExample.CollectionwiseNormalSpace TopologyByExample.BingExampleH.Space) :=
-    TopologyByExample.BingExampleH.not_collectionwiseNormalSpace
 -- bing-example-h: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.BingExampleH.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.BingExampleH.not_countableChainCondition
@@ -539,18 +508,12 @@ example : TopologyByExample.FinitelyGeneratedHomologySpace Circle :=
 -- circle: has-countable-dispersion-set = true
 example : TopologyByExample.HasCountableDispersionSet Circle :=
     TopologyByExample.PolishSpaces.circle_hasCountableDispersionSet
--- circle: has-cut-point = false
-example : ¬(TopologyByExample.HasCutPoint Circle) :=
-    TopologyByExample.CutMore.circle
 -- circle: linearly-orderable = false
 example : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) :=
     TopologyByExample.CompactHausdorff.circle_not_linearlyOrderable
 -- circle: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace Circle :=
     TopologyByExample.locallyArcConnectedSpace_circle
--- circle: locally-one-euclidean = true
-example : TopologyByExample.LocalModels.Charts Circle ℝ :=
-    TopologyByExample.LocalModels.circle
 -- circle: metrizable = true
 example : TopologicalSpace.MetrizableSpace Circle :=
     TopologyByExample.Circle.metrizableSpace
@@ -624,10 +587,6 @@ example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) [h_countable : Countable X] :
     CompactSpace (Topology.WithUpperSet X) := by
   exact TopologyByExample.ClosedRayTopologies.compactSpace h_has_bot
--- closed-ray-bounded-rationals: has-generic-point = true, from closed-ray-topologies/has-generic-point, for every parameter of the hypothesis
-example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) [h_countable : Countable X] :
-    TopologyByExample.HasGenericPoint (Topology.WithUpperSet X) := by
-  exact TopologyByExample.ClosedRayTopologies.hasGenericPoint h_has_top
 -- closed-ray-bounded-rationals: hereditarily-connected = true, from closed-ray-topologies/hereditarily-connected, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) [h_countable : Countable X] :
     TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpperSet X) := by
@@ -655,9 +614,6 @@ example : TopologyByExample.CoherentSpace (Topology.WithUpperSet (Set.Icc (0 : �
 -- closed-ray-bounded-rationals: d-space = false
 example : ¬(TopologyByExample.DSpace (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) :=
     TopologyByExample.DomainTheorySeedValues.closedRayBoundedRationals_not_dSpace
--- closed-ray-bounded-rationals: fixed-point-property = false
-example : ¬(TopologyByExample.FixedPointProperty (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) :=
-    TopologyByExample.FixedOrders.closedRational
 -- closed-ray-bounded-rationals: noetherian = false
 example : ¬(TopologicalSpace.NoetherianSpace (Topology.WithUpperSet (Set.Icc (0 : ℚ) 1))) :=
     TopologyByExample.DomainTheorySeedValues.closedRayBoundedRationals_not_noetherianSpace
@@ -695,10 +651,6 @@ example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top 
     Nonempty (Topology.WithUpperSet X) := by
   have h_nonempty : Nonempty X := ⟨h_has_bot.choose⟩
   exact inferInstance
--- closed-ray-omega-one: has-generic-point = false, from closed-ray-topologies/not-has-generic-point, for every parameter of the hypothesis
-example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
-    ¬(TopologyByExample.HasGenericPoint (Topology.WithUpperSet X)) := by
-  exact TopologyByExample.ClosedRayTopologies.not_hasGenericPoint
 -- closed-ray-omega-one: separable = false, from closed-ray-topologies/not-separable, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
     ¬(TopologicalSpace.SeparableSpace (Topology.WithUpperSet X)) := by
@@ -710,12 +662,12 @@ example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top 
 -- closed-ray-omega-one: arc-connected = false
 example : ¬(TopologyByExample.ArcConnectedSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
     TopologyByExample.OrdinalRayArcs.closedRay.1
--- closed-ray-omega-one: cardinality-aleph-one = true
-example : Cardinal.mk (Topology.WithUpperSet TopologyByExample.OmegaOne) = Cardinal.aleph 1 :=
-    TopologyByExample.OrdinalCardinalities.closedRay
 -- closed-ray-omega-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk (Topology.WithUpperSet TopologyByExample.OmegaOne) ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CardinalityBoundCoverage.closedRayOmegaOne
+-- closed-ray-omega-one: cardinality-at-most-c = true
+example : Cardinal.mk (Topology.WithUpperSet TopologyByExample.OmegaOne) ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.OrdinalCardinalities.closedRay
 -- Case 1 of closed-ray-omega-one/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk (Topology.WithUpperSet TopologyByExample.OmegaOne) = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.closedRay
@@ -731,9 +683,6 @@ example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk (Topo
 -- closed-ray-omega-one: d-space = false
 example : ¬(TopologyByExample.DSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
     TopologyByExample.DomainTheorySeedValues.closedRayOmegaOne_not_dSpace
--- closed-ray-omega-one: fixed-point-property = false
-example : ¬(TopologyByExample.FixedPointProperty (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
-    TopologyByExample.FixedOrders.ordinal_free
 -- closed-ray-omega-one: locally-arc-connected = false
 example : ¬(TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
     TopologyByExample.OrdinalRayArcs.closedRay.2
@@ -743,9 +692,6 @@ example : TopologicalSpace.NoetherianSpace (Topology.WithUpperSet TopologyByExam
 -- closed-ray-omega-one: scott = false
 example : ¬(TopologyByExample.ScottTopologySpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
     TopologyByExample.DomainTheorySeedValues.closedRayOmegaOne_not_scottTopologySpace
--- closed-ray-omega-one: toronto = true
-example : TopologyByExample.TorontoSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
-    TopologyByExample.ClosedRayTopologies.omegaOne_toronto
 -- Result closed-ray-omega-one/cardinality: Cardinality
 noncomputable example := @TopologyByExample.OrdinalCardinalities.closedRay
 assert_standard_axioms TopologyByExample.OrdinalCardinalities.closedRay
@@ -757,12 +703,12 @@ example : BaireSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
 -- cofinite-right-ray-omega-one-plus-one: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne) :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.not_biconnected
--- cofinite-right-ray-omega-one-plus-one: cardinality-aleph-one = true
-example : Cardinal.mk TopologyByExample.CofiniteRightRayOmegaOnePlusOne = Cardinal.aleph 1 :=
-    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.cardinality
 -- cofinite-right-ray-omega-one-plus-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.CofiniteRightRayOmegaOnePlusOne ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.atMost
+-- cofinite-right-ray-omega-one-plus-one: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.CofiniteRightRayOmegaOnePlusOne ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.CofiniteRightRayOmegaOnePlusOne.cardinality
 -- Case 1 of cofinite-right-ray-omega-one-plus-one/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.CofiniteRightRayOmegaOnePlusOne = Cardinal.continuum) :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.continuum_of_ch
@@ -775,18 +721,12 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk Topolo
 -- Case 2 of cofinite-right-ray-omega-one-plus-one/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.CofiniteRightRayOmegaOnePlusOne < Cardinal.continuum) :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.less_of_not_ch
--- cofinite-right-ray-omega-one-plus-one: closed-retracts = false
-example : ¬(TopologyByExample.ClosedRetracts TopologyByExample.CofiniteRightRayOmegaOnePlusOne) :=
-    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.not_closedRetracts
 -- cofinite-right-ray-omega-one-plus-one: compact = true
 example : CompactSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.compactSpace
 -- cofinite-right-ray-omega-one-plus-one: hyperconnected = true
 example : PreirreducibleSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.preirreducible
--- cofinite-right-ray-omega-one-plus-one: k2-space = false
-example : ¬(CompactlyGeneratedSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne) :=
-    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.not_compactlyGenerated
 -- cofinite-right-ray-omega-one-plus-one: separable = false
 example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne) :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.not_separable
@@ -799,6 +739,9 @@ example : SeqCompactSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
 -- cofinite-right-ray-omega-one-plus-one: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.totallyPathDisconnected
+-- cofinite-right-ray-omega-one-plus-one: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.weightAtMostContinuum
 -- Result cofinite-right-ray-omega-one-plus-one/open-tails: Tails in open sets
 noncomputable example := @TopologyByExample.CofiniteRightRayOmegaOnePlusOne.contains_tail
 assert_standard_axioms TopologyByExample.CofiniteRightRayOmegaOnePlusOne.contains_tail
@@ -1043,9 +986,6 @@ example : TopologyByExample.AnticompactSpace TopologyByExample.LexicographicInte
 -- lexicographic-integer-omega-one: baire = true
 example : BaireSpace TopologyByExample.LexicographicIntegerOmegaOne :=
     TopologyByExample.LexicographicIntegerOmegaOne.instBaireSpace
--- lexicographic-integer-omega-one: cardinality-aleph-one = false
-example : ¬(Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne = Cardinal.aleph 1) :=
-    TopologyByExample.CardinalityAlephOne.ne_of_power TopologyByExample.LexicographicIntegerOmegaOne.cardinality_eq
 -- lexicographic-integer-omega-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.LexicographicIntegerOmegaOne.cardinality_atMost
@@ -1070,9 +1010,6 @@ example : TopologyByExample.HomogeneousSpace TopologyByExample.LexicographicInte
 -- lexicographic-integer-omega-one: linearly-orderable = true
 example : ∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, @OrderTopology TopologyByExample.LexicographicIntegerOmegaOne _ o.toPreorder :=
     TopologyByExample.LexicographicIntegerOmegaOne.linearlyOrderable
--- lexicographic-integer-omega-one: p-space = true
-example : TopologyByExample.PSpace TopologyByExample.LexicographicIntegerOmegaOne :=
-    TopologyByExample.LexicographicIntegerOmegaOne.pSpace
 -- lexicographic-integer-omega-one: paracompact = true
 example : ParacompactSpace TopologyByExample.LexicographicIntegerOmegaOne :=
     TopologyByExample.LexicographicIntegerOmegaOne.instParacompactSpace
@@ -1082,15 +1019,9 @@ example : ¬(PerfectlyNormalSpace TopologyByExample.LexicographicIntegerOmegaOne
 -- lexicographic-integer-omega-one: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.LexicographicIntegerOmegaOne) :=
     TopologyByExample.LexicographicIntegerOmegaOne.not_scattered
--- lexicographic-integer-omega-one: strongly-choquet = true
-example : TopologyByExample.StronglyChoquetSpace TopologyByExample.LexicographicIntegerOmegaOne :=
-    TopologyByExample.StronglyChoquetSpace.lex
 -- lexicographic-integer-omega-one: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.LexicographicIntegerOmegaOne) :=
     TopologyByExample.LexicographicIntegerOmegaOne.not_weaklyLocallyCompact
--- lexicographic-integer-omega-one: well-based = true
-example : TopologyByExample.RadialMore.WellBased TopologyByExample.LexicographicIntegerOmegaOne :=
-    TopologyByExample.RadialMore.lex
 -- lexicographic-integer-omega-one: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.LexicographicIntegerOmegaOne :=
     TopologyByExample.LexicographicIntegerOmegaOne.instZeroDimensionalSpace
@@ -1150,6 +1081,38 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of luzin-compact-s-space
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.LuzinCompactS.Space required_pos_ch) :=
     TopologyByExample.LuzinCompactS.nontrivial
+-- many-chains-top-scott
+noncomputable example : TopologicalSpace TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop := inferInstance
+-- many-chains-top-scott: baire = true
+example : BaireSpace TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.baire
+-- many-chains-top-scott: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.coherent
+-- many-chains-top-scott: compact = false
+example : ¬(CompactSpace TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop) :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.not_compact
+-- many-chains-top-scott: core-compact = false
+example : ¬(TopologyByExample.CoreCompactSpace TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop) :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.not_coreCompactSpace
+-- many-chains-top-scott: countable = true
+example : Countable TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop :=
+    inferInstance
+-- many-chains-top-scott: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.hyperconnected
+-- many-chains-top-scott: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.scottTopologySpace
+-- many-chains-top-scott: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop :=
+    TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop.sober
+-- Condition nonempty of many-chains-top-scott
+example : Nonempty TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop :=
+    inferInstance
+-- Condition nontrivial of many-chains-top-scott
+example : Nontrivial TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop :=
+    inferInstance
 -- metric-port-bouquet-balogh
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHBouquet.BaloghOnly required_pos_ch) := inferInstance
 -- metric-port-bouquet-balogh: biconnected = true
@@ -1207,12 +1170,12 @@ example : Nonempty TopologyByExample.NatTwoTopsAlexSpace :=
     inferInstance
 -- omega-one
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOne := inferInstance
--- omega-one: cardinality-aleph-one = true
-example : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.aleph 1 :=
-    TopologyByExample.OrdinalCardinalities.omegaOne
 -- omega-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.OmegaOne ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.omegaOne_cardinalityAtMostTwoToContinuum
+-- omega-one: cardinality-at-most-c = true
+example : Cardinal.mk TopologyByExample.OmegaOne ≤ Cardinal.continuum :=
+    TopologyByExample.cardAtMostContinuum_of_aleph_one TopologyByExample.OrdinalCardinalities.omegaOne
 -- Case 1 of omega-one/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne
@@ -1231,9 +1194,6 @@ example : ¬(CompactSpace TopologyByExample.OmegaOne) :=
 -- omega-one: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.OmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.OmegaOne.not_countableChainCondition
--- omega-one: embeds-in-w-group = true
-example : TopologyByExample.EmbedsInWGroup TopologyByExample.OmegaOne :=
-    TopologyByExample.PointGames.omegaOne.2
 -- omega-one: finitely-many-orbits = false
 example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.OmegaOne) :=
     TopologyByExample.omegaOne_not_finitelyManyOrbits
@@ -1243,27 +1203,15 @@ example : FirstCountableTopology TopologyByExample.OmegaOne :=
 -- omega-one: linearly-orderable = true
 example : ∃ o : LinearOrder TopologyByExample.OmegaOne, @OrderTopology TopologyByExample.OmegaOne _ o.toPreorder :=
     TopologyByExample.OmegaOne.exists_linearOrder_orderTopology
--- omega-one: locally-countable = true
-example : TopologyByExample.LocallyCountableSpace TopologyByExample.OmegaOne :=
-    TopologyByExample.OmegaOne.locallyCountable
 -- omega-one: omega-bounded = true
 example : ∀ s : Set TopologyByExample.OmegaOne, s.Countable → IsCompact (closure s) :=
     TopologyByExample.OmegaOne.omegaBounded
--- omega-one: ordinal-space = true
-example : TopologyByExample.OrdinalTopologySpace TopologyByExample.OmegaOne :=
-    TopologyByExample.OmegaOne.ordinalTopology
 -- omega-one: perfectly-normal = false
 example : ¬(PerfectlyNormalSpace TopologyByExample.OmegaOne) :=
     TopologyByExample.OmegaOne.not_perfectlyNormalSpace
--- omega-one: proximal = true
-example : TopologyByExample.ProximalSpace TopologyByExample.OmegaOne :=
-    TopologyByExample.PointGames.omegaOne.1
 -- omega-one: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOne :=
     TopologyByExample.OmegaOne.scatteredSpace
--- omega-one: weakly-lindelof = false
-example : ¬(TopologyByExample.WeaklyLindelofSpace TopologyByExample.OmegaOne) :=
-    TopologyByExample.WeaklyLindelofSpace.not_of_bounded TopologyByExample.OmegaOne.bddAbove_of_countable
 -- omega-one: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOne :=
     TopologyByExample.OmegaOne.instWeaklyLocallyCompactSpace
@@ -1373,9 +1321,6 @@ example : TopologyByExample.FiniteDimensionalSpace (ℝ × ℝ) :=
 -- plane: has-countable-dispersion-set = false
 example : ¬(TopologyByExample.HasCountableDispersionSet (ℝ × ℝ)) :=
     TopologyByExample.PolishSpaces.plane_not_hasCountableDispersionSet
--- plane: locally-orderable = false
-example : ¬(TopologyByExample.LocallyOrderableSpace (ℝ × ℝ)) :=
-    TopologyByExample.LocalOrder.plane
 -- plane: strongly-locally-homogeneous = true
 example : TopologyByExample.StronglyLocallyHomogeneousSpace (ℝ × ℝ) :=
     TopologyByExample.HomeoGroups.plane_slh
@@ -1405,24 +1350,12 @@ example : PreconnectedSpace TopologyByExample.PointedRationalExtension :=
 -- pointed-rational-extension: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.PointedRationalExtension :=
     TopologyByExample.PointedRationalExtension.countablyMetacompactSpace
--- pointed-rational-extension: cut-point-space = true
-example : TopologyByExample.CutPointSpace TopologyByExample.PointedRationalExtension :=
-    TopologyByExample.PointedExtension.cutPointSpace
--- pointed-rational-extension: developable = true
-example : TopologyByExample.Develop.Developable TopologyByExample.PointedRationalExtension :=
-    TopologyByExample.Develop.pointed
 -- pointed-rational-extension: first-countable = true
 example : FirstCountableTopology TopologyByExample.PointedRationalExtension :=
     TopologyByExample.PointedRationalExtension.firstCountableTopology
--- pointed-rational-extension: fixed-point-property = false
-example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.PointedRationalExtension) :=
-    TopologyByExample.PointedRationalExtension.not_fixedPointProperty
 -- pointed-rational-extension: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.PointedRationalExtension) :=
     TopologyByExample.PointedRationalExtension.not_locallyConnectedSpace
--- pointed-rational-extension: locally-countable = true
-example : TopologyByExample.LocallyCountableSpace TopologyByExample.PointedRationalExtension :=
-    TopologyByExample.PointedRationalExtension.locallyCountable
 -- pointed-rational-extension: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.PointedRationalExtension) :=
     TopologyByExample.PointedRationalExtension.not_pseudocompactSpace
@@ -1435,12 +1368,6 @@ example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.PointedRationa
 -- pointed-rational-extension: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.PointedRationalExtension :=
     TopologyByExample.PointedRationalExtension.separableSpace
--- pointed-rational-extension: sigma-connected = false
-example : ¬(TopologyByExample.RadialMore.SigmaConnected TopologyByExample.PointedRationalExtension) :=
-    TopologyByExample.RadialMore.pointed
--- pointed-rational-extension: sigma-locally-finite-k-network = true
-example : TopologyByExample.SigmaLocallyFiniteKNetwork TopologyByExample.PointedRationalExtension :=
-    TopologyByExample.PointedExtension.sigmaLocallyFiniteKNetwork
 -- pointed-rational-extension: submetrizable = true
 example : TopologyByExample.SubmetrizableSpace TopologyByExample.PointedRationalExtension :=
     TopologyByExample.PointedRationalExtension.submetrizableSpace
@@ -1458,9 +1385,6 @@ example : Nonempty TopologyByExample.PointedRationalExtension :=
     inferInstance
 -- radial-interval
 noncomputable example : TopologicalSpace TopologyByExample.RadialInterval := inferInstance
--- radial-interval: alpha-4 = false
-example : ¬(TopologyByExample.Alpha.Space .four TopologyByExample.RadialInterval) :=
-    TopologyByExample.Alpha.radial
 -- radial-interval: baire = true
 example : BaireSpace TopologyByExample.RadialInterval :=
     inferInstance
@@ -1470,15 +1394,9 @@ example : Cardinal.mk TopologyByExample.RadialInterval = Cardinal.continuum :=
 -- radial-interval: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.RadialInterval, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.RadialInterval.exists_closed_discrete_continuum_le
--- radial-interval: cut-point-space = true
-example : TopologyByExample.CutPointSpace TopologyByExample.RadialInterval :=
-    TopologyByExample.CutMore.interval
 -- radial-interval: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.RadialInterval) :=
     TopologyByExample.RadialInterval.not_firstCountableTopology
--- radial-interval: fixed-point-property = false
-example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.RadialInterval) :=
-    TopologyByExample.RadialInterval.not_fixedPointProperty
 -- radial-interval: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RadialInterval :=
     TopologyByExample.RadialInterval.locallyArcConnectedSpace
@@ -1491,18 +1409,6 @@ example : TopologyByExample.PathPreconnectedSpace TopologyByExample.RadialInterv
 -- radial-interval: perfectly-normal = true
 example : PerfectlyNormalSpace TopologyByExample.RadialInterval :=
     inferInstance
--- radial-interval: separable-compression = true
-example : TopologyByExample.SeparableCompression TopologyByExample.RadialInterval :=
-    TopologyByExample.SeparableCompression.interval
--- radial-interval: sigma-locally-finite-k-network = false
-example : ¬(TopologyByExample.SigmaLocallyFiniteKNetwork TopologyByExample.RadialInterval) :=
-    TopologyByExample.RadialInterval.not_sigmaLocallyFiniteKNetwork
--- radial-interval: sigma-locally-finite-network = true
-example : TopologyByExample.SigmaLocallyFiniteNetwork TopologyByExample.RadialInterval :=
-    TopologyByExample.RadialInterval.sigmaLocallyFiniteNetwork
--- radial-interval: strongly-choquet = true
-example : TopologyByExample.StronglyChoquetSpace TopologyByExample.RadialInterval :=
-    TopologyByExample.StronglyChoquetSpace.radial
 -- radial-interval: t1 = true
 example : T1Space TopologyByExample.RadialInterval :=
     inferInstance

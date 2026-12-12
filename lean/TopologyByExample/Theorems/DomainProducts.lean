@@ -74,7 +74,7 @@ theorem wellFilteredSpace_of_retract (s : X → Y) (r : Y → X) (hs : Continuou
 
 /-- Minimality among closed sets meeting every member of a filtered family of compact
 saturated sets. -/
-private def rudinClosed (A : Set X) : Prop :=
+@[expose] def rudinClosed (A : Set X) : Prop :=
   ∃ 𝒦 : Set (Set X), 𝒦.Nonempty ∧ DirectedOn (· ⊇ ·) 𝒦 ∧
     (∀ K ∈ 𝒦, IsCompact K ∧ IsSaturated K) ∧
     Minimal (fun B ↦ IsClosed B ∧ ∀ K ∈ 𝒦, (K ∩ B).Nonempty) A
@@ -120,7 +120,7 @@ private theorem generic_image_of_rudinClosed {A : Set X} (ha : rudinClosed A)
     (closure_minimal (image_subset_iff.mpr hall) isClosed_closure)⟩
 
 /-- For well-filteredness it suffices to find generic points for minimal closed transversals. -/
-private theorem wellFiltered_of_generic
+theorem wellFiltered_of_generic
     (h : ∀ A : Set X, rudinClosed A → IsIrreducible A → IsClosed A → ∃ x, IsGenericPoint x A) :
     WellFilteredSpace X where
   exists_subset_of_sInter_subset 𝒦 hn hd hk U ho hu := by
