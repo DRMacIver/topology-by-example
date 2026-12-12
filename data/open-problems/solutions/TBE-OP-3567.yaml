@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3567
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3567.action_kr
+notes: >-
+  The argument works for every complete Hausdorff uniform target. Extend each orbit using continuous
+  pseudometrics. Density gives the action law for right factors in the original group and joint
+  continuity at the identity. Translation by a suitably chosen element of the dense subgroup gives
+  continuity everywhere. The group structure on the completion is supplied in the statement. See
+  Antonyan and Sanchis (2002), Theorem 3 for the first-countable case and Question 2 for the related
+  b_f-space problem. Claude Opus 5.5 reviewed the Lean proof.
