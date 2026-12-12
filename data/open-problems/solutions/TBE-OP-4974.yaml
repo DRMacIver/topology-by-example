@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.OpenProblems.Solutions.ProjectiveWedge.proved4974
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/416"
 notes: >-
   Two real projective planes joined at a point retain the fixed-point
   property. A loop in the pullback of the antipodal covering along the fold

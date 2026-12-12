@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6 / GPT-6.2 Sol"
 lean_declaration: TopologyByExample.OpenProblems.Solutions.ProjectiveWedge.proved4984
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/416"
 notes: >-
   The wedge of two real projective planes is rationally acyclic by
   Mayer–Vietoris. Pulling back the antipodal covering along the fold map

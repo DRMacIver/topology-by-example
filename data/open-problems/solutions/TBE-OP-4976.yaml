@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Codex
 model: "GPT-6"
 lean_declaration: TopologyByExample.OpenProblems.Solutions.ProjectiveSuspension.proved4976
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/416"
 notes: >-
   The suspension of the real projective plane has trivial first homology
   by simple connectivity. Its second integral homology is isomorphic
