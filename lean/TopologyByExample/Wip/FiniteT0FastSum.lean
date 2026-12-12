@@ -151,11 +151,11 @@ private theorem doubled_homotopy {X : Type} [TopologicalSpace X] [Nonempty X]
     ⟨h 22, h 23, h 24, h 25, h 26, h 27, h 28, h 29, h 30⟩
   simpa only [combine, Bool.and_self] using agrees_sum ha ha
 
-theorem double_mem {r : Slices.Row 32} (hr : r ∈ realisedRows)
-    (hd : r 0 = false) : doubleRow r ∈ realisedRows := by
-  obtain ⟨A, _, _, _, h⟩ := hr
-  let : PartialOrder A := specializationOrder A
-  let : Topology.IsUpperSet A := FiniteT0.isUpperSet_specializationOrder A
+theorem double_agrees {A : Type} [PartialOrder A] [TopologicalSpace A]
+    [Topology.IsUpperSet A] [Finite A] [T0Space A] {r : Slices.Row 32}
+    (h : ∀ i, (coordinate i).holds A ↔ r i = true)
+    (hd : r 0 = false) :
+    ∀ i, (coordinate i).holds (A ⊕ A) ↔ doubleRow r i = true := by
   have hn : ¬ DiscreteTopology A := fun d ↦ Bool.false_ne_true (hd.symm.trans ((h 0).mp d))
   rw [FiniteT0.discreteTopology_iff_le_eq] at hn
   push Not at hn
@@ -172,7 +172,7 @@ theorem double_mem {r : Slices.Row 32} (hr : r ∈ realisedRows)
   have ns : ¬ Subsingleton (A ⊕ A) := fun hs ↦ inl_ne_inr (hs.elim (inl x) (inr x))
   have nc : ¬ PreconnectedSpace (A ⊕ A) := not_preconnectedSpace_sum
   have hh := doubled_homotopy h
-  refine ⟨A ⊕ A, inferInstance, inferInstance, inferInstance, fun i ↦ ?_⟩
+  intro i
   fin_cases i
   exacts [iff_of_false nd Bool.false_ne_true,
     iff_of_false (fun h ↦ ns (FiniteT0.indiscreteTopology_iff_subsingleton.mp h))
@@ -202,6 +202,14 @@ theorem double_mem {r : Slices.Row 32} (hr : r ∈ realisedRows)
     hh.simplyConnected, hh.aspherical, hh.abelianFundamentalGroup, hh.finiteFundamentalGroup,
     hh.torsionFreeFundamentalGroup, hh.acyclic, hh.rationallyAcyclic, hh.torsionFreeHomology,
     hh.trivialFirstHomology, doubled_euler.trans (h 31)]
+
+theorem double_mem {r : Slices.Row 32} (hr : r ∈ realisedRows)
+    (hd : r 0 = false) : doubleRow r ∈ realisedRows := by
+  obtain ⟨A, _, _, _, h⟩ := hr
+  let : PartialOrder A := specializationOrder A
+  let : Topology.IsUpperSet A := FiniteT0.isUpperSet_specializationOrder A
+  exact ⟨A ⊕ A, inferInstance, inferInstance, inferInstance,
+    double_agrees h hd⟩
 
 theorem double_word {w v : ℕ} (hw : wordRow32 w ∈ realisedRows)
     (_hc : w.testBit 13 = true) (hd : w.testBit 0 = false)

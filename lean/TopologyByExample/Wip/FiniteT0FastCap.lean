@@ -354,20 +354,27 @@ theorem decorated {A : Type} [PartialOrder A] [TopologicalSpace A] [Topology.IsU
 /-- The cap leaves the symmetry coordinates unchanged. -/
 def capRow (r : Slices.Row 32) := decoratedRow r (r 6) (r 7) false (r 20)
 
+theorem cap_agrees {A : Type} [PartialOrder A] [TopologicalSpace A]
+    [Topology.IsUpperSet A] [Finite A] {r : Slices.Row 32}
+    (h : ∀ i, (coordinate i).holds A ↔ r i = true) (hn : r 8 = false)
+    (he : r 11 = false) :
+    ∀ i, (coordinate i).holds (Cap A) ↔ capRow r i = true := by
+  have : Nonempty A := by
+    by_contra! hem
+    exact Bool.false_ne_true (hn.symm.trans ((h 8).mp (inferInstanceAs (NormalSpace A))))
+  exact decorated (r := r) h hn he
+      (rigid_iff.trans (rigidSpace_iff.symm.trans (h 6)))
+      (abelian_iff.trans (abelianHomeomorphismGroup_iff.symm.trans (h 7)))
+      (iff_of_false not_semiregular Bool.false_ne_true)
+      (hfpp_iff.trans (homeomorphismFixedPointProperty_iff.symm.trans (h 20)))
+
 theorem cap_mem {r : Slices.Row 32} (hr : r ∈ realisedRows) (hn : r 8 = false)
     (he : r 11 = false) : capRow r ∈ realisedRows := by
   obtain ⟨A, _, _, _, h⟩ := hr
   let : PartialOrder A := specializationOrder A
   let : Topology.IsUpperSet A := FiniteT0.isUpperSet_specializationOrder A
-  have : Nonempty A := by
-    by_contra! hem
-    exact Bool.false_ne_true (hn.symm.trans ((h 8).mp (inferInstanceAs (NormalSpace A))))
   exact ⟨Cap A, inferInstance, inferInstance, inferInstance,
-    decorated (r := r) h hn he
-      (rigid_iff.trans (rigidSpace_iff.symm.trans (h 6)))
-      (abelian_iff.trans (abelianHomeomorphismGroup_iff.symm.trans (h 7)))
-      (iff_of_false not_semiregular Bool.false_ne_true)
-      (hfpp_iff.trans (homeomorphismFixedPointProperty_iff.symm.trans (h 20)))⟩
+    cap_agrees h hn he⟩
 
 theorem cap_word {w v : ℕ} (hw : wordRow32 w ∈ realisedRows)
     (hn : w.testBit 8 = false) (he : w.testBit 11 = false)

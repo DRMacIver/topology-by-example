@@ -202,6 +202,23 @@ private theorem eulerCheck_correct {a b : Code} {w v : ℕ}
     omega
   · rw [Code.eulerNumber_space, Code.eulerNumber_space, decide_eq_true_eq]
 
+theorem pair_word_agrees {a b : Code} {w v t : ℕ}
+    (h : a.RealisesWord32 w) (k : b.RealisesWord32 v)
+    (hd : w.testBit 0 = false ∧ v.testBit 0 = false)
+    (hm : (w.testBit 13 = true ∧ b.n < a.n) ∨
+      ((w.testBit 7 && v.testBit 7) = false ∧ (w.testBit 20 || v.testBit 20) = false))
+    (he : eulerCheck a b w v = t.testBit 31)
+    (ht : ∀ i, pairRow (wordRow32 w) (wordRow32 v) (t.testBit 31) i = wordRow32 t i) :
+    ∀ i, (coordinate i).holds (a.Space ⊕ b.Space) ↔ wordRow32 t i = true := by
+  rw [← funext ht]
+  refine pair_agrees (r := wordRow32 w) (s := wordRow32 v) h k hd ?_ ?_
+  · rcases hm with ⟨hc, hl⟩ | hn
+    · have : PreconnectedSpace a.Space := (h 13).mpr hc
+      exact .inl (invariant_of_larger (by rw [Code.natCard_space, Code.natCard_space]; exact hl))
+    · exact .inr hn
+  · rw [← he]
+    exact eulerCheck_correct h k
+
 theorem pair_word {a b : Code} {w v t : ℕ}
     (h : a.RealisesWord32 w) (k : b.RealisesWord32 v)
     (hd : w.testBit 0 = false ∧ v.testBit 0 = false)
@@ -209,15 +226,8 @@ theorem pair_word {a b : Code} {w v t : ℕ}
       ((w.testBit 7 && v.testBit 7) = false ∧ (w.testBit 20 || v.testBit 20) = false))
     (he : eulerCheck a b w v = t.testBit 31)
     (ht : ∀ i, pairRow (wordRow32 w) (wordRow32 v) (t.testBit 31) i = wordRow32 t i) :
-    wordRow32 t ∈ realisedRows := by
-  rw [← funext ht]
-  refine ⟨a.Space ⊕ b.Space, inferInstance, inferInstance, inferInstance,
-    pair_agrees (r := wordRow32 w) (s := wordRow32 v) h k hd ?_ ?_⟩
-  · rcases hm with ⟨hc, hl⟩ | hn
-    · have : PreconnectedSpace a.Space := (h 13).mpr hc
-      exact .inl (invariant_of_larger (by rw [Code.natCard_space, Code.natCard_space]; exact hl))
-    · exact .inr hn
-  · rw [← he]
-    exact eulerCheck_correct h k
+    wordRow32 t ∈ realisedRows :=
+  ⟨a.Space ⊕ b.Space, inferInstance, inferInstance, inferInstance,
+    pair_word_agrees h k hd hm he ht⟩
 
 end TopologyByExample.FinitePoset.FastSum

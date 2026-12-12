@@ -233,19 +233,18 @@ theorem hfpp_iff : OrderAutomorphismFixedPointProperty (Space X) ↔
 /-- The new group is abelian precisely when the old group is trivial. -/
 def twinRow (r : Slices.Row 32) := decoratedRow r false (r 6) true (r 20)
 
-theorem twin_mem {r : Slices.Row 32} (hr : r ∈ realisedRows) (hn : r 8 = false)
-    (he : r 11 = false) : twinRow r ∈ realisedRows := by
+theorem twin_agrees {A : Type} [PartialOrder A] [TopologicalSpace A]
+    [Topology.IsUpperSet A] [Finite A] {r : Slices.Row 32}
+    (h : ∀ i, (coordinate i).holds A ↔ r i = true) (hn : r 8 = false)
+    (he : r 11 = false) :
+    ∀ i, (coordinate i).holds (Space A) ↔ twinRow r i = true := by
   classical
-  obtain ⟨A, _, _, _, h⟩ := hr
-  let : PartialOrder A := specializationOrder A
-  let : Topology.IsUpperSet A := FiniteT0.isUpperSet_specializationOrder A
   have : Nonempty A := by
     by_contra! hem
     exact Bool.false_ne_true (hn.symm.trans ((h 8).mp (inferInstanceAs (NormalSpace A))))
   have mid := decorated (S := Set.univ) (r := r) h hn he
     decide_eq_true_iff.symm decide_eq_true_iff.symm
     decide_eq_true_iff.symm decide_eq_true_iff.symm
-  refine ⟨Space A, inferInstance, inferInstance, inferInstance, ?_⟩
   have result := decorated (S := {y : First A | ¬ IsMax y}) (rig := false) (ab := r 6)
     (semi := true) (hf := r 20) mid rfl rfl
     (iff_of_false not_rigid Bool.false_ne_true)
@@ -253,6 +252,14 @@ theorem twin_mem {r : Slices.Row 32} (hr : r ∈ realisedRows) (hn : r 8 = false
     (iff_of_true (Decoration.semiregularSpace fun _ ↦ Iff.rfl) rfl)
     (hfpp_iff.trans (homeomorphismFixedPointProperty_iff.symm.trans (h 20)))
   exact result
+
+theorem twin_mem {r : Slices.Row 32} (hr : r ∈ realisedRows) (hn : r 8 = false)
+    (he : r 11 = false) : twinRow r ∈ realisedRows := by
+  obtain ⟨A, _, _, _, h⟩ := hr
+  let : PartialOrder A := specializationOrder A
+  let : Topology.IsUpperSet A := FiniteT0.isUpperSet_specializationOrder A
+  exact ⟨Space A, inferInstance, inferInstance, inferInstance,
+    twin_agrees h hn he⟩
 
 /-- Preserve the invariant coordinates, shift the rigidity bit and set semiregularity. -/
 def word (w : ℕ) := 1024 ||| (4294455296 &&& w ||| 128 &&& (w <<< 1))
