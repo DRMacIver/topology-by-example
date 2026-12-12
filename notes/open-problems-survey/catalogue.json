@@ -21287,7 +21287,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.2.5 (countable tightness), Sec. 4.2, p. 230",
       "axioms_or_forcing_note": "ZFC (extension of Problem 4.1.1 to countably compact groups).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Disproved in ZFC by an ω-bounded Boolean group with no dense subspace of countable tightness.",
       "rank": 654,
       "id": "TBE-OP-0654"
     },
@@ -26906,7 +26906,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.2.5 (sequential), Sec. 4.2, p. 230",
       "axioms_or_forcing_note": "ZFC (extension of Problem 4.1.2 to countably compact groups).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Negative in ZFC, by the countably compact groups without nontrivial convergent sequences of Hrušák, van Mill, Ramos-García and Shelah (2021) or Fraga and Rodrigues (2026).",
       "rank": 855,
       "id": "TBE-OP-0855"
     },

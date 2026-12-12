@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0855
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0855.disproved
+notes: >-
+  A dense sequential subspace would be discrete and would force an isolated point in the ambient
+  group. This is impossible in an infinite countably compact group. The argument applies to the
+  published example of Hrušák, van Mill, Ramos-García and Shelah (Trans. Amer. Math. Soc. 374, 2021,
+  Theorem 4.1). The formal witness is the free abelian group of Fraga and Rodrigues
+  (arXiv:2608.17317, Theorem 1.1). Claude Opus 5.5 reviewed the Lean proof.
