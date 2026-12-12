@@ -10948,8 +10948,8 @@
       ],
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 20, Question 1.27, p. 874",
-      "axioms_or_forcing_note": "Open in ZFC; landmark question on the uniqueness of category and measure as invariant ccc sigma-ideals on the Cantor space.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "A ccc σ-ideal with a Borel basis invariant under translations and coordinate permutations on Cantor space can differ from the meagre ideal, the null ideal and their intersection.",
       "rank": 284,
       "id": "TBE-OP-0284"
     },
