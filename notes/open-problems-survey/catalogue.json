@@ -18709,8 +18709,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems C52, p. 19",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems C52, p. 19; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "Two countable transitive models of ZFC disagree on the cube-image sentence. The positive model satisfies CH. The negative model is the random-real model with 𝔰 = ℵ₁ and 2^ℵ₁ = 𝔠 > ℵ₁.",
+      "status_notes": "Šapirovskiĭ’s trilemma holds under CH and fails when 𝔰 = ℵ₁ and CH fails. The independence certificate uses a closed sentence about Cantor cube images, proved equivalent to the trilemma in the ambient universe.",
       "rank": 562,
       "id": "TBE-OP-0562"
     },
