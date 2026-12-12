@@ -19,7 +19,9 @@
   <div class="op-badges">
     <span class="op-pill op-pill-id">{{ p.id }}</span>
     <span class="op-pill op-pill-status op-status-{{ p.status }}">{{ "Solved" if p.is_solved else "Open" }}</span>
-    <span class="op-pill op-pill-tier op-tier-{{ p.tier|lower }}">Tier {{ p.tier }} · {{ p.importance_score }}/100</span>
+    <span class="op-pill op-pill-tier op-tier-{{ p.tier|lower }}">Importance {{ p.tier }}</span>
+    <span class="op-pill">Difficulty {{ p.difficulty if p.difficulty != "unknown" else "unrated" }}</span>
+    <a class="op-pill" href="{{ root }}problems/faq.html#ratings">{{ p.points }} points{% if p.is_solved and p.legacy_points is not none %} (original award){% endif %}</a>
     <span class="op-pill op-pill-type">{{ p.logical_type }}</span>
     <span class="op-pill op-pill-prov">{{ p.provenance_label }}</span>
   </div>
@@ -53,7 +55,9 @@
   <h2 id="statement-h">Mathematical statement</h2>
   <p class="op-statement-prose">{{ p.statement_prose|notation }}</p>
   <dl class="facts">
-    <div><dt>Rank</dt><dd>#{{ "{:,}".format(p.rank) }} of {{ "{:,}".format(site.catalogue.total) }} (Tier {{ p.tier }}, score {{ p.importance_score }}/100)</dd></div>
+    {% if p.difficulty_reason %}
+    <div><dt>Difficulty estimate</dt><dd>{{ p.difficulty_reason|notation }}</dd></div>
+    {% endif %}
     <div><dt>Domain</dt><dd><a href="{{ root }}problems/domain/{{ p.domain }}.html">{{ p.domain_label|notation }}</a></dd></div>
     <div><dt>Logical type</dt><dd>{{ p.logical_type }}{% if p.axioms_or_forcing_note %} — {{ p.axioms_or_forcing_note|notation }}{% endif %}</dd></div>
     {% if p.standing_assumptions %}
@@ -148,8 +152,8 @@ theorem {{ p.short_lean_name }}_disproved :
   </details>
 </section>
 
-<nav class="op-pager-nav" aria-label="Adjacent problems by rank">
-  <div>{% if prev_e %}<a href="{{ root }}{{ prev_e.page_path }}">← #{{ prev_e.rank }} {{ prev_e.id }}: {{ prev_e.title|notation }}</a>{% endif %}</div>
-  <div>{% if next_e %}<a href="{{ root }}{{ next_e.page_path }}">#{{ next_e.rank }} {{ next_e.id }}: {{ next_e.title|notation }} →</a>{% endif %}</div>
+<nav class="op-pager-nav" aria-label="Adjacent catalogue problems">
+  <div>{% if prev_e %}<a href="{{ root }}{{ prev_e.page_path }}">← {{ prev_e.id }}: {{ prev_e.title|notation }}</a>{% endif %}</div>
+  <div>{% if next_e %}<a href="{{ root }}{{ next_e.page_path }}">{{ next_e.id }}: {{ next_e.title|notation }} →</a>{% endif %}</div>
 </nav>
 {% endblock %}
