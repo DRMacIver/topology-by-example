@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0587
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0587.disproved
+notes: >-
+  For Question 5.1 in Banakh, Bokalo, Guran, Radul and Zarichnyi, Problems from the Lviv topological
+  seminar, use two nonempty compact sets with countably many marked points in their intersection.
+  The two compact sets lift separately through the characteristic map of a bicommutative square, and
+  each pair of corresponding marks lifts to a shared point. Identifying two points in a three-point
+  discrete space enlarges the intersection of the images. An open singleton then has nonisolated
+  image. Claude Opus 5.5 reviewed the Lean proof.

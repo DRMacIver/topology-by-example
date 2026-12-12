@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3044
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0587.disproved3044
+notes: >-
+  For Question 5.2 in Banakh, Bokalo, Guran, Radul and Zarichnyi, Problems from the Lviv topological
+  seminar, take one nonempty compact set with a sequence of marks in it. The construction preserves
+  open surjections. In the product of two discrete two-point spaces, fixing the compact set to be
+  the diagonal gives an open condition. Its joint image under the two projections requires every
+  pair of corresponding marks to agree. No basic neighborhood can enforce this for all the marks.
+  Claude Opus 5.5 reviewed the Lean proof.
