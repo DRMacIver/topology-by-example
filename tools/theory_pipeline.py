@@ -36,7 +36,8 @@ from topology_by_example.problem_links import library_links
 from topology_by_example.problem_transfers import activate, scan
 from topology_by_example.problem_dictionary import check_dictionary, extend
 from topology_by_example.problem_constructions import check_constructions
-from topology_by_example.theory_engine import guidance, guarded_profiles, snapshot
+from topology_by_example.portfolios import attach_evidence, portfolio
+from topology_by_example.theory_engine import Engine, guidance, guarded_profiles, snapshot
 from topology_by_example.reconstruction import (
     canonical_rules, catalogue_targets, _solution, failed_literal, propagate,
 )
@@ -228,6 +229,12 @@ def build_guide(out, models, profiles, goals, cells, known, view, content, rows,
     guide['transfer_counts'] = {k: v for k, v in report['cohort'].items() if k != 'outside'}
     projections = {i['key']: i['lemma'] for i in report['items'] if i['kind'] == 'projection'}
     check_conjectures(guide, vocabulary, rows, names, extra, checker, data['questions'], projections)
+    selection = guide['portfolio'] = portfolio(Engine.load(data), guide)
+    existing = {tuple(c['forbid']) for c in guide['conjectures']}
+    new = [(i, c, c['goals']) for i, c in enumerate(selection['selected'])
+           if tuple(c['forbid']) not in existing]
+    _check_variants(new, 'Portfolios', vocabulary, rows, names, extra, checker, data['questions'], projections)
+    attach_evidence(selection, guide, data['links'])
     path = out / 'engine.json.gz'
     tmp = out / 'engine.tmp'
     tmp.write_bytes(gzip.compress(json.dumps(data, separators=(',', ':')).encode(), compresslevel=3, mtime=0))
@@ -340,6 +347,16 @@ def update(content, enriched, cells, checker, extra, args, catalogue, known):
             status = 'Lean checked' if variant['applications_checked'] else 'SAT predicts'
             summary.append(f"  {status} the same applications with `{h['literal']}` added "
                            f"({h['explicit']} explicit, {h['inferred']} inferred).")
+    group = guide['portfolio']
+    search = group['search']
+    summary += ['', '## Conjectures with complementary coverage', '',
+                f"Up to {group['budget']} exclusions cover {search['score']} distinct question classes "
+                f"among {group['eligible']} candidate exclusions. The upper bound is {search['upper_bound']}.",
+                'Lean checked the applications.' if group['applications_checked'] else
+                'Some applications lack certificates. Treat the score as exploratory.', '']
+    for lead in group['selected']:
+        summary.append(f"- `{','.join(lead['forbid'])}` adds {len(lead['marginal'])} classes, "
+                       f"including {len(lead['unique'])} covered by this lead alone.")
     (out / 'summary.md').write_text('\n'.join(summary) + '\n')
     print('\n'.join(summary[:7]))
 
