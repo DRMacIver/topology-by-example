@@ -10323,8 +10323,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Classic Problem IV, Related (3), p. 82",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Classic Problem IV, Related (3), p. 82; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The conclusion follows from the outer-base theorem of Mizokami (2004) and the preservation result of Kao (1983).",
       "rank": 263,
       "id": "TBE-OP-0263"
     },

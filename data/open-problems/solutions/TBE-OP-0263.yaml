@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0263
+resolution: literature_resolution
+date: '2026-12-11'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Op0263.proved
+notes: >-
+  Yes. See K.-S. Kao, Pacific J. Math. 108 (1983), 121–128, and T. Mizokami, Topology Appl. 141
+  (2004), 197–206. The Lean proof constructs closure-preserving outer bases directly and transfers
+  them along the closed irreducible map using the sets of points whose entire fiber lies in a given
+  open set. Claude Opus 5.5 reviewed the Lean proof.
