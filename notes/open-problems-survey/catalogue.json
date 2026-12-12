@@ -19864,8 +19864,8 @@
       ],
       "source_id": "todorcevic-1997-topics-in-topology",
       "locator": "Ch. I-II, pp. 1-40",
-      "axioms_or_forcing_note": "True under MA(aleph_1) (Todorcevic); open in ZFC whether a non-separable ccc Rosenthal compactum can exist.",
-      "status_notes": "Classic open problem on Rosenthal compacta. Literature check 2026-12-09: reported resolved (yes, in ZFC) by S. Todorcevic, Compact subsets of the first Baire class, J. Amer. Math. Soc. 12 (1999), no. 4, 1179-1212, DOI 10.1090/S0894-0347-99-00312-4 (theorem: every Rosenthal compactum has a dense metrizable subspace); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Every subspace of countable cellularity in a Rosenthal compactum is separable. This applies in particular to the whole compactum.",
       "rank": 602,
       "id": "TBE-OP-0602"
     },
@@ -64404,8 +64404,8 @@
       ],
       "source_id": "todorcevic-1997-topics-in-topology",
       "locator": "Ch. I-II, pp. 1-40",
-      "axioms_or_forcing_note": "Todorcevic showed Suslin lines are not Rosenthal compacta; general countable-spread Rosenthal compacta remain open in ZFC.",
-      "status_notes": "Surviving open problem.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Countable spread gives countable cellularity in every subspace, so the separability theorem for subspaces of Rosenthal compacta gives hereditary separability.",
       "rank": 2195,
       "id": "TBE-OP-2195"
     },

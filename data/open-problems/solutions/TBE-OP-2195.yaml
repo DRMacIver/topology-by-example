@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2195
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0602.countable_spread_hereditary
+notes: >-
+  This also follows from the dense metrizability theorem of Todorčević and the Fréchet–Urysohn
+  theorem of Bourgain, Fremlin and Talagrand. The closure of each subspace has countable cellularity
+  and is separable. Approximating a countable dense set in that closure by sequences from the
+  subspace gives a countable dense set in the subspace itself. The formal argument proves the
+  required subspace theorem directly. Claude Opus 5.5 reviewed the Lean proof.
