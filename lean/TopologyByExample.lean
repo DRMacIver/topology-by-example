@@ -799,6 +799,7 @@ public import TopologyByExample.Theorems.BoundedMetricExamples
 public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Theorems.BoundingScale
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
+public import TopologyByExample.Theorems.BroomOrbits
 public import TopologyByExample.Theorems.BrownMonotoneCoherentUnion
 public import TopologyByExample.Theorems.BrownMonotoneEngulfing
 public import TopologyByExample.Theorems.BrownMonotoneExtension
@@ -913,6 +914,8 @@ public import TopologyByExample.Theorems.CompactLimits
 public import TopologyByExample.Theorems.CompactLocalInfiniteOrder
 public import TopologyByExample.Theorems.CompactMinimalTrace
 public import TopologyByExample.Theorems.CompactOpenHomeoProducts
+public import TopologyByExample.Theorems.CompactOrbitCounts
+public import TopologyByExample.Theorems.CompactOrbitExamples
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
@@ -1077,6 +1080,7 @@ public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.FanCardinality
+public import TopologyByExample.Theorems.FewOrbitActions
 public import TopologyByExample.Theorems.FinalTopologyArcs
 public import TopologyByExample.Theorems.FiniteArcCovers
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
@@ -1188,7 +1192,9 @@ public import TopologyByExample.Theorems.MathiasEnvelope
 public import TopologyByExample.Theorems.MathiasSigma
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricCrookedChains
+public import TopologyByExample.Theorems.MetricIsolatedActions
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
+public import TopologyByExample.Theorems.MetricOrbitCounts
 public import TopologyByExample.Theorems.MetricSigmaBasis
 public import TopologyByExample.Theorems.MichaelProductDiscreteGraph
 public import TopologyByExample.Theorems.MichaelProductMetacompact
@@ -1322,6 +1328,8 @@ public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderTopologyIllustrations
 public import TopologyByExample.Theorems.OrderedCCC
 public import TopologyByExample.Theorems.OrderedCovering
+public import TopologyByExample.Theorems.OrderedOrbitCounts
+public import TopologyByExample.Theorems.OrderedOrbitCountsPlus
 public import TopologyByExample.Theorems.OrderedPaths
 public import TopologyByExample.Theorems.OrderedPerfectNormal
 public import TopologyByExample.Theorems.OrdinalCardinalities
@@ -1475,6 +1483,7 @@ public import TopologyByExample.Theorems.SimplifiedArensArcs
 public import TopologyByExample.Theorems.SimultaneousSineResolution
 public import TopologyByExample.Theorems.SimultaneousSineResolutionAtomic
 public import TopologyByExample.Theorems.SineCurveArcs
+public import TopologyByExample.Theorems.SineOrbits
 public import TopologyByExample.Theorems.SineResolution
 public import TopologyByExample.Theorems.SineResolutionAtomic
 public import TopologyByExample.Theorems.SineResolutionCovers
@@ -1538,6 +1547,7 @@ public import TopologyByExample.Theorems.SuslinTreeOrder
 public import TopologyByExample.Theorems.SwingleComposants
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
 public import TopologyByExample.Theorems.T1BiconnectedTPD
+public import TopologyByExample.Theorems.TailActions
 public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TangentDiscArcs
 public import TopologyByExample.Theorems.ThinFibreSurjection

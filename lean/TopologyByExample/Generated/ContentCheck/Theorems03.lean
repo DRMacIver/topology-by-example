@@ -100,6 +100,7 @@ public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactInterior
+public import TopologyByExample.Theorems.CompactOrbitCounts
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
@@ -216,6 +217,7 @@ public import TopologyByExample.Theorems.OrderEndpoints
 public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderJumps
 public import TopologyByExample.Theorems.OrderTopology
+public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -368,6 +370,10 @@ namespace TopologyByExample.Generated.ContentCheck.Theorems03
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
     TopologyByExample.FinitelyGeneratedHomologySpace X :=
     TopologyByExample.CWComplexes.acyclic_finitelyGeneratedHomology
+-- alexandroff-duplicate-abelian-homeomorphism-group: Commutativity of the homeomorphism group descends from the Alexandroff duplicate
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.AbelianHomeomorphismGroup X)) :=
+    (TopologyByExample.HomeoGroups.duplicateExtension X).abelian
 -- alexandroff-duplicate-compact-open-basis: Compact open bases and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (PrespectralSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (PrespectralSpace X) :=
@@ -388,6 +394,14 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CountableDimensionalSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.CountableDimensionalSpace X) :=
     TopologyByExample.AlexandroffDuplicate.countableDimensional_iff
+-- alexandroff-duplicate-finite-homeomorphism-group: Finiteness of the homeomorphism group descends from the Alexandroff duplicate
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.FiniteHomeomorphismGroup X)) :=
+    (TopologyByExample.HomeoGroups.duplicateExtension X).finiteGroup
+-- alexandroff-duplicate-finitely-many-orbits: Finite orbit counts pass to the Alexandroff duplicate
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FinitelyManyOrbitsSpace X] :
+    TopologyByExample.FinitelyManyOrbitsSpace (TopologyByExample.AlexandroffDuplicate X) :=
+    TopologyByExample.AlexandroffDuplicate.finiteOrbits
 -- alexandroff-duplicate-has-nontrivial-convergent-sequence: Nontrivial convergent sequences and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.HasNontrivialConvergentSequence X) :=
@@ -1546,6 +1560,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] 
 example (X : Type u) [TopologicalSpace X] :
     ((ExtremallyDisconnected (OnePoint X)) → (ExtremallyDisconnected X)) :=
     fun _ ↦ TopologyByExample.extremallyDisconnected_of_onePoint
+-- one-point-compactification-finite-cantor-bendixson-rank: Finite Cantor–Bendixson rank and the one-point compactification
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.FiniteCantorBendixsonRankSpace (OnePoint X)) ↔ (TopologyByExample.FiniteCantorBendixsonRankSpace X) :=
+    TopologyByExample.onePoint_finiteRank_iff
 -- one-point-compactification-first-countable: If a one-point compactification is first countable, so is the space
 example (X : Type u) [TopologicalSpace X] :
     ((FirstCountableTopology (OnePoint X)) → (FirstCountableTopology X)) :=
@@ -1581,6 +1599,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [SeqCompactSpace X] :
     SeqCompactSpace (OnePoint X) :=
     TopologyByExample.seqCompactSpace_onePoint
+-- one-point-compactification-torsion-homeomorphism-group: The torsion property of the homeomorphism group descends from the one-point compactification
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.TorsionHomeomorphismGroup (OnePoint X)) → (TopologyByExample.TorsionHomeomorphismGroup X)) :=
+    (TopologyByExample.HomeoGroups.onePointExtension X).torsion
 -- one-point-compactification-totally-separated: If a one-point compactification is totally separated, so is the space
 example (X : Type u) [TopologicalSpace X] :
     ((TotallySeparatedSpace (OnePoint X)) → (TotallySeparatedSpace X)) :=

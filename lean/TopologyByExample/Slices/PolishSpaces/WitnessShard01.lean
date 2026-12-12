@@ -186,25 +186,25 @@ private theorem fact4 : ¬(LocallyConnectedSpace ((Circle) ⊕ (ℕ → ℕ))) :
 private theorem fact5 : ¬(TopologyByExample.BiconnectedSpace ((Circle) ⊕ (ℕ → ℕ))) :=
   propLogic6 _ _ fact2 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := ((Circle) ⊕ (ℕ → ℕ))))
 private theorem fact6 : T1Space ((Circle) ⊕ (ℕ → ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact373 Shared03.fact30 («conditional_rule.sum-t1» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic67 _ _ _ Shared02.fact375 Shared03.fact30 («conditional_rule.sum-t1» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact7 : ¬(TopologyByExample.TotallyPathDisconnectedSpace ((Circle) ⊕ (ℕ → ℕ))) :=
-  propLogic69 _ _ _ Shared02.fact380 («conditional_rule.sum-totally-path-disconnected» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic69 _ _ _ Shared02.fact382 («conditional_rule.sum-totally-path-disconnected» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact8 : ¬(TopologyByExample.HasDispersionPoint ((Circle) ⊕ (ℕ → ℕ))) :=
   propLogic20 _ _ _ fact6 fact7 (fun _ _ ↦ «conditional_rule.t1-dispersion-point-implies-totally-path-disconnected» (X := ((Circle) ⊕ (ℕ → ℕ))))
 private theorem fact9 : ¬(TotallyDisconnectedSpace ((Circle) ⊕ (ℕ → ℕ))) :=
-  propLogic69 _ _ _ Shared02.fact376 («conditional_rule.sum-totally-disconnected» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic69 _ _ _ Shared02.fact378 («conditional_rule.sum-totally-disconnected» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact10 : ¬(TotallySeparatedSpace ((Circle) ⊕ (ℕ → ℕ))) :=
-  propLogic69 _ _ _ Shared02.fact382 («conditional_rule.sum-totally-separated» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic69 _ _ _ Shared02.fact384 («conditional_rule.sum-totally-separated» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact11 : ¬(ZeroDimensionalSpace ((Circle) ⊕ (ℕ → ℕ))) :=
-  propLogic69 _ _ _ Shared02.fact390 («conditional_rule.sum-zero-dimensional» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic69 _ _ _ Shared02.fact392 («conditional_rule.sum-zero-dimensional» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact12 : ¬(TopologyByExample.ScatteredSpace ((Circle) ⊕ (ℕ → ℕ))) :=
   propLogic68 _ _ _ Shared03.fact49 («conditional_rule.sum-scattered» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact13 : ¬(DiscreteTopology ((Circle) ⊕ (ℕ → ℕ))) :=
   propLogic68 _ _ _ Shared03.fact27 («conditional_rule.sum-discrete» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact14 : ¬(TopologyByExample.PunctiformSpace ((Circle) ⊕ (ℕ → ℕ))) :=
-  propLogic69 _ _ _ Shared02.fact361 («conditional_rule.sum-punctiform» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic69 _ _ _ Shared02.fact363 («conditional_rule.sum-punctiform» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact15 : TopologyByExample.HasCountableDispersionSet ((Circle) ⊕ (ℕ → ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact343 Shared03.fact40 («conditional_rule.sum-has-countable-dispersion-set» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic67 _ _ _ Shared02.fact345 Shared03.fact40 («conditional_rule.sum-has-countable-dispersion-set» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact16 : ¬(ContractibleSpace ((Circle) ⊕ (ℕ → ℕ))) :=
   propLogic6 _ _ fact3 (fun _ ↦ «conditional_rule.contractible-implies-path-connected» (X := ((Circle) ⊕ (ℕ → ℕ))))
 private theorem fact17 : ¬(TopologyByExample.FixedPointProperty ((Circle) ⊕ (ℕ → ℕ))) :=
@@ -218,7 +218,7 @@ private theorem fact20 : ¬(SigmaCompactSpace ((Circle) ⊕ (ℕ → ℕ))) :=
 private theorem fact21 : ¬(TopologyByExample.NowhereLocallyCompactSpace ((Circle) ⊕ (ℕ → ℕ))) :=
   propLogic69 _ _ _ Shared01.fact37 («conditional_rule.sum-nowhere-locally-compact» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact22 : ¬(TopologyByExample.HasIsolatedPoint ((Circle) ⊕ (ℕ → ℕ))) :=
-  propLogic72 _ _ _ Shared02.fact351 Shared03.fact42 («conditional_rule.sum-has-isolated-point-clauses» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic72 _ _ _ Shared02.fact353 Shared03.fact42 («conditional_rule.sum-has-isolated-point-clauses» (X := (Circle)) (Y := (ℕ → ℕ)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition23 : Nontrivial Circle := by
@@ -227,19 +227,19 @@ private theorem condition23 : Nontrivial Circle := by
 private theorem fact24 : ¬(TopologyByExample.HomogeneousSpace ((Circle) ⊕ (ℕ → ℕ))) :=
   have _h51 : Nontrivial Circle := condition23
   have _h52 : Nonempty (ℕ → ℕ) := condition1
-  propLogic138 _ _ _ _ _ _ _ _ _ _ _ Shared01.fact11 Shared03.fact39 («conditional_rule.sum-connected-td-symmetry» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic137 _ _ _ _ _ _ _ _ _ _ _ Shared01.fact11 Shared03.fact39 («conditional_rule.sum-connected-td-symmetry» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact25 : ¬(TopologyByExample.BihomogeneousSpace ((Circle) ⊕ (ℕ → ℕ))) :=
   propLogic6 _ _ fact24 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := ((Circle) ⊕ (ℕ → ℕ))))
 private theorem fact26 : TopologyByExample.CountableDenseHomogeneousSpace ((Circle) ⊕ (ℕ → ℕ)) :=
-  propLogic1 _ _ _ Shared02.fact321 Shared03.fact18 (fun _ _ ↦ «conditional_rule.sum-countable-dense-homogeneous» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic1 _ _ _ Shared02.fact323 Shared03.fact18 (fun _ _ ↦ «conditional_rule.sum-countable-dense-homogeneous» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact27 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure ((Circle) ⊕ (ℕ → ℕ))) :=
   propLogic6 _ _ fact25 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := ((Circle) ⊕ (ℕ → ℕ))))
 private theorem fact28 : ¬(TopologyByExample.RigidSpace ((Circle) ⊕ (ℕ → ℕ))) :=
   propLogic74 _ _ _ Shared03.fact48 («conditional_rule.sum-not-rigid-clauses» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact29 : SecondCountableTopology ((Circle) ⊕ (ℕ → ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact329 Shared03.fact24 («conditional_rule.sum-second-countable» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic67 _ _ _ Shared02.fact331 Shared03.fact24 («conditional_rule.sum-second-countable» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact30 : ¬(TopologyByExample.EmbeddableInRealLine ((Circle) ⊕ (ℕ → ℕ))) :=
-  propLogic69 _ _ _ Shared02.fact339 («conditional_rule.sum-embeddable-in-real-line» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic69 _ _ _ Shared02.fact341 («conditional_rule.sum-embeddable-in-real-line» (X := (Circle)) (Y := (ℕ → ℕ)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact31 : ¬(∃ o : LinearOrder ((Circle) ⊕ (ℕ → ℕ)), @OrderTopology ((Circle) ⊕ (ℕ → ℕ)) _ o.toPreorder) := by
@@ -254,17 +254,17 @@ private theorem fact31 : ¬(∃ o : LinearOrder ((Circle) ⊕ (ℕ → ℕ)), @O
   have h62 : ¬(∃ o : LinearOrder ((Circle) ⊕ (ℕ → ℕ)), @OrderTopology ((Circle) ⊕ (ℕ → ℕ)) _ o.toPreorder) := propLogic24 (TopologyByExample.EmbeddableInRealLine ((Circle) ⊕ (ℕ → ℕ))) (∃ o : LinearOrder ((Circle) ⊕ (ℕ → ℕ)), @OrderTopology ((Circle) ⊕ (ℕ → ℕ)) _ o.toPreorder) (SecondCountableTopology ((Circle) ⊕ (ℕ → ℕ))) fact29 fact30 h67
   exact h62
 private theorem fact32 : TopologyByExample.DimAtMostOneSpace ((Circle) ⊕ (ℕ → ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact325 Shared03.fact26 («conditional_rule.sum-dim-at-most-one» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic67 _ _ _ Shared02.fact327 Shared03.fact26 («conditional_rule.sum-dim-at-most-one» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact33 : TopologyByExample.FiniteDimensionalSpace ((Circle) ⊕ (ℕ → ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact326 Shared03.fact32 («conditional_rule.sum-finite-dimensional» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic67 _ _ _ Shared02.fact328 Shared03.fact32 («conditional_rule.sum-finite-dimensional» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact34 : TopologyByExample.CountableDimensionalSpace ((Circle) ⊕ (ℕ → ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact331 Shared03.fact21 («conditional_rule.sum-countable-dimensional» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic67 _ _ _ Shared02.fact333 Shared03.fact21 («conditional_rule.sum-countable-dimensional» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact35 : TopologyByExample.WeaklyInfiniteDimensionalSpace ((Circle) ⊕ (ℕ → ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact385 Shared03.fact58 («conditional_rule.sum-weakly-infinite-dimensional» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic67 _ _ _ Shared02.fact387 Shared03.fact58 («conditional_rule.sum-weakly-infinite-dimensional» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact36 : TopologicalSpace.IsCompletelyMetrizableSpace ((Circle) ⊕ (ℕ → ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact318 Shared03.fact6 («conditional_rule.sum-completely-metrizable» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic67 _ _ _ Shared02.fact320 Shared03.fact6 («conditional_rule.sum-completely-metrizable» (X := (Circle)) (Y := (ℕ → ℕ)))
 private theorem fact37 : TopologicalSpace.SeparableSpace ((Circle) ⊕ (ℕ → ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact328 Shared03.fact52 («conditional_rule.sum-separable» (X := (Circle)) (Y := (ℕ → ℕ)))
+  propLogic67 _ _ _ Shared02.fact330 Shared03.fact52 («conditional_rule.sum-separable» (X := (Circle)) (Y := (ℕ → ℕ)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition38 : Nonempty (ℕ → Bool) := by
@@ -281,7 +281,7 @@ private theorem fact40 : ¬(TopologyByExample.PathPreconnectedSpace ((Circle) �
 private theorem fact41 : ¬(TopologyByExample.BiconnectedSpace ((Circle) ⊕ (ℕ → Bool))) :=
   propLogic6 _ _ fact39 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := ((Circle) ⊕ (ℕ → Bool))))
 private theorem fact42 : ¬(TopologyByExample.HasDispersionPoint ((Circle) ⊕ (ℕ → Bool))) :=
-  propLogic20 _ _ _ Shared02.fact375 Shared02.fact381 (fun _ _ ↦ «conditional_rule.t1-dispersion-point-implies-totally-path-disconnected» (X := ((Circle) ⊕ (ℕ → Bool))))
+  propLogic20 _ _ _ Shared02.fact377 Shared02.fact383 (fun _ _ ↦ «conditional_rule.t1-dispersion-point-implies-totally-path-disconnected» (X := ((Circle) ⊕ (ℕ → Bool))))
 private theorem fact43 : ¬(ContractibleSpace ((Circle) ⊕ (ℕ → Bool))) :=
   propLogic6 _ _ fact40 (fun _ ↦ «conditional_rule.contractible-implies-path-connected» (X := ((Circle) ⊕ (ℕ → Bool))))
 private theorem fact44 : ¬(TopologyByExample.FixedPointProperty ((Circle) ⊕ (ℕ → Bool))) :=
@@ -291,7 +291,7 @@ private theorem fact45 : ¬(TopologyByExample.NowhereLocallyCompactSpace ((Circl
 private theorem fact46 : ¬(TopologyByExample.HomogeneousSpace ((Circle) ⊕ (ℕ → Bool))) :=
   have _h100 : Nontrivial Circle := condition23
   have _h101 : Nonempty (ℕ → Bool) := condition38
-  propLogic138 _ _ _ _ _ _ _ _ _ _ _ Shared01.fact11 Shared01.fact449 («conditional_rule.sum-connected-td-symmetry» (X := (Circle)) (Y := (ℕ → Bool)))
+  propLogic137 _ _ _ _ _ _ _ _ _ _ _ Shared01.fact11 Shared01.fact449 («conditional_rule.sum-connected-td-symmetry» (X := (Circle)) (Y := (ℕ → Bool)))
 private theorem fact47 : ¬(TopologyByExample.BihomogeneousSpace ((Circle) ⊕ (ℕ → Bool))) :=
   propLogic6 _ _ fact46 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := ((Circle) ⊕ (ℕ → Bool))))
 private theorem fact48 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure ((Circle) ⊕ (ℕ → Bool))) :=
@@ -360,11 +360,11 @@ private theorem fact70 : ¬(SigmaCompactSpace (sp2)) :=
 private theorem fact71 : ¬(TopologyByExample.NowhereLocallyCompactSpace (sp2)) :=
   propLogic68 _ _ _ Shared02.fact64 («conditional_rule.sum-nowhere-locally-compact» (X := ((Circle) ⊕ (ℕ → ℕ))) (Y := (Bool)))
 private theorem fact72 : TopologyByExample.HasIsolatedPoint (sp2) :=
-  propLogic117 _ _ _ Shared02.fact54 («conditional_rule.sum-has-isolated-point-clauses» (X := ((Circle) ⊕ (ℕ → ℕ))) (Y := (Bool)))
+  propLogic116 _ _ _ Shared02.fact54 («conditional_rule.sum-has-isolated-point-clauses» (X := ((Circle) ⊕ (ℕ → ℕ))) (Y := (Bool)))
 private theorem fact73 : ¬(TopologyByExample.HomogeneousSpace (sp2)) :=
   have _h160 : Nonempty ((Circle) ⊕ (ℕ → ℕ)) := condition50
   have _h161 : Nonempty Bool := condition51
-  propLogic148 _ _ _ fact4 Shared02.fact59 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := ((Circle) ⊕ (ℕ → ℕ))) (Y := (Bool)))
+  propLogic147 _ _ _ fact4 Shared02.fact59 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := ((Circle) ⊕ (ℕ → ℕ))) (Y := (Bool)))
 private theorem fact74 : ¬(TopologyByExample.BihomogeneousSpace (sp2)) :=
   propLogic6 _ _ fact73 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp2)))
 private theorem fact75 : TopologyByExample.CountableDenseHomogeneousSpace (sp2) :=
@@ -428,29 +428,29 @@ private theorem fact90 : ¬(TopologyByExample.PathPreconnectedSpace (sp1)) :=
   have _h199 : Nonempty ℕ := condition88
   propLogic79 _ («conditional_rule.sum-not-path-connected» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact91 : ¬(LocallyConnectedSpace (sp1)) :=
-  propLogic69 _ _ _ Shared02.fact360 («conditional_rule.sum-locally-connected» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact362 («conditional_rule.sum-locally-connected» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact92 : ¬(TopologyByExample.BiconnectedSpace (sp1)) :=
   propLogic6 _ _ fact89 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp1)))
 private theorem fact93 : T1Space (sp1) :=
-  propLogic67 _ _ _ Shared02.fact375 Shared03.fact29 («conditional_rule.sum-t1» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact377 Shared03.fact29 («conditional_rule.sum-t1» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact94 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp1)) :=
-  propLogic69 _ _ _ Shared02.fact381 («conditional_rule.sum-totally-path-disconnected» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact383 («conditional_rule.sum-totally-path-disconnected» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact95 : ¬(TopologyByExample.HasDispersionPoint (sp1)) :=
   propLogic20 _ _ _ fact93 fact94 (fun _ _ ↦ «conditional_rule.t1-dispersion-point-implies-totally-path-disconnected» (X := (sp1)))
 private theorem fact96 : ¬(TotallyDisconnectedSpace (sp1)) :=
-  propLogic69 _ _ _ Shared02.fact377 («conditional_rule.sum-totally-disconnected» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact379 («conditional_rule.sum-totally-disconnected» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact97 : ¬(TotallySeparatedSpace (sp1)) :=
-  propLogic69 _ _ _ Shared02.fact383 («conditional_rule.sum-totally-separated» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact385 («conditional_rule.sum-totally-separated» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact98 : ¬(ZeroDimensionalSpace (sp1)) :=
-  propLogic69 _ _ _ Shared02.fact391 («conditional_rule.sum-zero-dimensional» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact393 («conditional_rule.sum-zero-dimensional» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact99 : ¬(TopologyByExample.ScatteredSpace (sp1)) :=
-  propLogic69 _ _ _ Shared02.fact364 («conditional_rule.sum-scattered» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact366 («conditional_rule.sum-scattered» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact100 : ¬(DiscreteTopology (sp1)) :=
-  propLogic69 _ _ _ Shared02.fact338 («conditional_rule.sum-discrete» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact340 («conditional_rule.sum-discrete» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact101 : ¬(TopologyByExample.PunctiformSpace (sp1)) :=
-  propLogic69 _ _ _ Shared02.fact362 («conditional_rule.sum-punctiform» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact364 («conditional_rule.sum-punctiform» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact102 : TopologyByExample.HasCountableDispersionSet (sp1) :=
-  propLogic67 _ _ _ Shared02.fact345 Shared03.fact388 («conditional_rule.sum-has-countable-dispersion-set» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact347 Shared03.fact388 («conditional_rule.sum-has-countable-dispersion-set» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact103 : ¬(ContractibleSpace (sp1)) :=
   propLogic6 _ _ fact90 (fun _ ↦ «conditional_rule.contractible-implies-path-connected» (X := (sp1)))
 private theorem fact104 : ¬(TopologyByExample.FixedPointProperty (sp1)) :=
@@ -458,29 +458,29 @@ private theorem fact104 : ¬(TopologyByExample.FixedPointProperty (sp1)) :=
 private theorem fact105 : ¬(CompactSpace (sp1)) :=
   propLogic68 _ _ _ Shared03.fact2 («conditional_rule.sum-compact» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact106 : LocallyCompactSpace (sp1) :=
-  propLogic67 _ _ _ Shared02.fact358 Shared03.fact404 («conditional_rule.sum-locally-compact» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact360 Shared03.fact404 («conditional_rule.sum-locally-compact» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact107 : SigmaCompactSpace (sp1) :=
-  propLogic67 _ _ _ Shared02.fact371 Shared03.fact422 («conditional_rule.sum-sigma-compact» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact373 Shared03.fact422 («conditional_rule.sum-sigma-compact» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact108 : ¬(TopologyByExample.NowhereLocallyCompactSpace (sp1)) :=
   propLogic68 _ _ _ Shared03.fact414 («conditional_rule.sum-nowhere-locally-compact» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact109 : TopologyByExample.HasIsolatedPoint (sp1) :=
-  propLogic117 _ _ _ Shared03.fact392 («conditional_rule.sum-has-isolated-point-clauses» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic116 _ _ _ Shared03.fact392 («conditional_rule.sum-has-isolated-point-clauses» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact110 : ¬(TopologyByExample.HomogeneousSpace (sp1)) :=
   have _h240 : Nonempty ((Circle) ⊕ (ℕ → Bool)) := condition87
   have _h241 : Nonempty ℕ := condition88
-  propLogic148 _ _ _ Shared02.fact360 Shared03.fact403 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic147 _ _ _ Shared02.fact362 Shared03.fact403 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact111 : ¬(TopologyByExample.BihomogeneousSpace (sp1)) :=
   propLogic6 _ _ fact110 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp1)))
 private theorem fact112 : TopologyByExample.CountableDenseHomogeneousSpace (sp1) :=
-  propLogic1 _ _ _ Shared02.fact324 Shared01.fact409 (fun _ _ ↦ «conditional_rule.sum-countable-dense-homogeneous» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic1 _ _ _ Shared02.fact326 Shared01.fact409 (fun _ _ ↦ «conditional_rule.sum-countable-dense-homogeneous» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact113 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp1)) :=
   propLogic6 _ _ fact111 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp1)))
 private theorem fact114 : ¬(TopologyByExample.RigidSpace (sp1)) :=
-  propLogic74 _ _ _ Shared00.fact152 («conditional_rule.sum-not-rigid-clauses» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic74 _ _ _ Shared02.fact124 («conditional_rule.sum-not-rigid-clauses» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact115 : SecondCountableTopology (sp1) :=
-  propLogic67 _ _ _ Shared02.fact366 Shared03.fact23 («conditional_rule.sum-second-countable» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact368 Shared03.fact23 («conditional_rule.sum-second-countable» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact116 : ¬(TopologyByExample.EmbeddableInRealLine (sp1)) :=
-  propLogic69 _ _ _ Shared02.fact340 («conditional_rule.sum-embeddable-in-real-line» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact342 («conditional_rule.sum-embeddable-in-real-line» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact117 : ¬(∃ o : LinearOrder (sp1), @OrderTopology (sp1) _ o.toPreorder) := by
@@ -495,17 +495,17 @@ private theorem fact117 : ¬(∃ o : LinearOrder (sp1), @OrderTopology (sp1) _ o
   have h251 : ¬(∃ o : LinearOrder (sp1), @OrderTopology (sp1) _ o.toPreorder) := propLogic24 (TopologyByExample.EmbeddableInRealLine (sp1)) (∃ o : LinearOrder (sp1), @OrderTopology (sp1) _ o.toPreorder) (SecondCountableTopology (sp1)) fact115 fact116 h256
   exact h251
 private theorem fact118 : TopologyByExample.DimAtMostOneSpace (sp1) :=
-  propLogic67 _ _ _ Shared02.fact336 Shared03.fact379 («conditional_rule.sum-dim-at-most-one» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact338 Shared03.fact379 («conditional_rule.sum-dim-at-most-one» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact119 : TopologyByExample.FiniteDimensionalSpace (sp1) :=
-  propLogic67 _ _ _ Shared02.fact342 Shared03.fact385 («conditional_rule.sum-finite-dimensional» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact344 Shared03.fact385 («conditional_rule.sum-finite-dimensional» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact120 : TopologyByExample.CountableDimensionalSpace (sp1) :=
-  propLogic67 _ _ _ Shared02.fact334 Shared03.fact375 («conditional_rule.sum-countable-dimensional» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact336 Shared03.fact375 («conditional_rule.sum-countable-dimensional» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact121 : TopologyByExample.WeaklyInfiniteDimensionalSpace (sp1) :=
-  propLogic67 _ _ _ Shared02.fact389 Shared03.fact433 («conditional_rule.sum-weakly-infinite-dimensional» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact391 Shared03.fact433 («conditional_rule.sum-weakly-infinite-dimensional» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact122 : TopologicalSpace.IsCompletelyMetrizableSpace (sp1) :=
-  propLogic67 _ _ _ Shared02.fact320 Shared03.fact5 («conditional_rule.sum-completely-metrizable» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact322 Shared03.fact5 («conditional_rule.sum-completely-metrizable» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact123 : TopologicalSpace.SeparableSpace (sp1) :=
-  propLogic67 _ _ _ Shared02.fact368 Shared03.fact51 («conditional_rule.sum-separable» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact370 Shared03.fact51 («conditional_rule.sum-separable» (X := ((Circle) ⊕ (ℕ → Bool))) (Y := (ℕ)))
 private theorem fact124 : ¬(PreconnectedSpace ((Circle) ⊕ (ℕ))) :=
   have _h270 : Nonempty Circle := condition0
   have _h271 : Nonempty ℕ := condition88
@@ -519,25 +519,25 @@ private theorem fact126 : LocallyConnectedSpace ((Circle) ⊕ (ℕ)) :=
 private theorem fact127 : ¬(TopologyByExample.BiconnectedSpace ((Circle) ⊕ (ℕ))) :=
   propLogic6 _ _ fact124 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := ((Circle) ⊕ (ℕ))))
 private theorem fact128 : T1Space ((Circle) ⊕ (ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact373 Shared03.fact29 («conditional_rule.sum-t1» (X := (Circle)) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact375 Shared03.fact29 («conditional_rule.sum-t1» (X := (Circle)) (Y := (ℕ)))
 private theorem fact129 : ¬(TopologyByExample.TotallyPathDisconnectedSpace ((Circle) ⊕ (ℕ))) :=
-  propLogic69 _ _ _ Shared02.fact380 («conditional_rule.sum-totally-path-disconnected» (X := (Circle)) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact382 («conditional_rule.sum-totally-path-disconnected» (X := (Circle)) (Y := (ℕ)))
 private theorem fact130 : ¬(TopologyByExample.HasDispersionPoint ((Circle) ⊕ (ℕ))) :=
   propLogic20 _ _ _ fact128 fact129 (fun _ _ ↦ «conditional_rule.t1-dispersion-point-implies-totally-path-disconnected» (X := ((Circle) ⊕ (ℕ))))
 private theorem fact131 : ¬(TotallyDisconnectedSpace ((Circle) ⊕ (ℕ))) :=
-  propLogic69 _ _ _ Shared02.fact376 («conditional_rule.sum-totally-disconnected» (X := (Circle)) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact378 («conditional_rule.sum-totally-disconnected» (X := (Circle)) (Y := (ℕ)))
 private theorem fact132 : ¬(TotallySeparatedSpace ((Circle) ⊕ (ℕ))) :=
-  propLogic69 _ _ _ Shared02.fact382 («conditional_rule.sum-totally-separated» (X := (Circle)) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact384 («conditional_rule.sum-totally-separated» (X := (Circle)) (Y := (ℕ)))
 private theorem fact133 : ¬(ZeroDimensionalSpace ((Circle) ⊕ (ℕ))) :=
-  propLogic69 _ _ _ Shared02.fact390 («conditional_rule.sum-zero-dimensional» (X := (Circle)) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact392 («conditional_rule.sum-zero-dimensional» (X := (Circle)) (Y := (ℕ)))
 private theorem fact134 : ¬(TopologyByExample.ScatteredSpace ((Circle) ⊕ (ℕ))) :=
   propLogic69 _ _ _ Shared01.fact41 («conditional_rule.sum-scattered» (X := (Circle)) (Y := (ℕ)))
 private theorem fact135 : ¬(DiscreteTopology ((Circle) ⊕ (ℕ))) :=
-  propLogic69 _ _ _ Shared02.fact350 («conditional_rule.sum-discrete» (X := (Circle)) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact352 («conditional_rule.sum-discrete» (X := (Circle)) (Y := (ℕ)))
 private theorem fact136 : ¬(TopologyByExample.PunctiformSpace ((Circle) ⊕ (ℕ))) :=
-  propLogic69 _ _ _ Shared02.fact361 («conditional_rule.sum-punctiform» (X := (Circle)) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact363 («conditional_rule.sum-punctiform» (X := (Circle)) (Y := (ℕ)))
 private theorem fact137 : TopologyByExample.HasCountableDispersionSet ((Circle) ⊕ (ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact343 Shared03.fact388 («conditional_rule.sum-has-countable-dispersion-set» (X := (Circle)) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact345 Shared03.fact388 («conditional_rule.sum-has-countable-dispersion-set» (X := (Circle)) (Y := (ℕ)))
 private theorem fact138 : ¬(ContractibleSpace ((Circle) ⊕ (ℕ))) :=
   propLogic6 _ _ fact125 (fun _ ↦ «conditional_rule.contractible-implies-path-connected» (X := ((Circle) ⊕ (ℕ))))
 private theorem fact139 : ¬(TopologyByExample.FixedPointProperty ((Circle) ⊕ (ℕ))) :=
@@ -545,29 +545,29 @@ private theorem fact139 : ¬(TopologyByExample.FixedPointProperty ((Circle) ⊕ 
 private theorem fact140 : ¬(CompactSpace ((Circle) ⊕ (ℕ))) :=
   propLogic68 _ _ _ Shared03.fact2 («conditional_rule.sum-compact» (X := (Circle)) (Y := (ℕ)))
 private theorem fact141 : LocallyCompactSpace ((Circle) ⊕ (ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact356 Shared03.fact404 («conditional_rule.sum-locally-compact» (X := (Circle)) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact358 Shared03.fact404 («conditional_rule.sum-locally-compact» (X := (Circle)) (Y := (ℕ)))
 private theorem fact142 : SigmaCompactSpace ((Circle) ⊕ (ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact369 Shared03.fact422 («conditional_rule.sum-sigma-compact» (X := (Circle)) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact371 Shared03.fact422 («conditional_rule.sum-sigma-compact» (X := (Circle)) (Y := (ℕ)))
 private theorem fact143 : ¬(TopologyByExample.NowhereLocallyCompactSpace ((Circle) ⊕ (ℕ))) :=
   propLogic69 _ _ _ Shared01.fact37 («conditional_rule.sum-nowhere-locally-compact» (X := (Circle)) (Y := (ℕ)))
 private theorem fact144 : TopologyByExample.HasIsolatedPoint ((Circle) ⊕ (ℕ)) :=
-  propLogic117 _ _ _ Shared03.fact392 («conditional_rule.sum-has-isolated-point-clauses» (X := (Circle)) (Y := (ℕ)))
+  propLogic116 _ _ _ Shared03.fact392 («conditional_rule.sum-has-isolated-point-clauses» (X := (Circle)) (Y := (ℕ)))
 private theorem fact145 : ¬(TopologyByExample.HomogeneousSpace ((Circle) ⊕ (ℕ))) :=
   have _h316 : Nontrivial Circle := condition23
   have _h317 : Nonempty ℕ := condition88
-  propLogic138 _ _ _ _ _ _ _ _ _ _ _ Shared01.fact11 Shared03.fact38 («conditional_rule.sum-connected-td-symmetry» (X := (Circle)) (Y := (ℕ)))
+  propLogic137 _ _ _ _ _ _ _ _ _ _ _ Shared01.fact11 Shared03.fact38 («conditional_rule.sum-connected-td-symmetry» (X := (Circle)) (Y := (ℕ)))
 private theorem fact146 : ¬(TopologyByExample.BihomogeneousSpace ((Circle) ⊕ (ℕ))) :=
   propLogic6 _ _ fact145 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := ((Circle) ⊕ (ℕ))))
 private theorem fact147 : TopologyByExample.CountableDenseHomogeneousSpace ((Circle) ⊕ (ℕ)) :=
-  propLogic1 _ _ _ Shared02.fact321 Shared01.fact409 (fun _ _ ↦ «conditional_rule.sum-countable-dense-homogeneous» (X := (Circle)) (Y := (ℕ)))
+  propLogic1 _ _ _ Shared02.fact323 Shared01.fact409 (fun _ _ ↦ «conditional_rule.sum-countable-dense-homogeneous» (X := (Circle)) (Y := (ℕ)))
 private theorem fact148 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure ((Circle) ⊕ (ℕ))) :=
   propLogic6 _ _ fact146 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := ((Circle) ⊕ (ℕ))))
 private theorem fact149 : ¬(TopologyByExample.RigidSpace ((Circle) ⊕ (ℕ))) :=
-  propLogic119 _ _ _ Shared01.fact40 («conditional_rule.sum-not-rigid-clauses» (X := (Circle)) (Y := (ℕ)))
+  propLogic118 _ _ _ Shared01.fact40 («conditional_rule.sum-not-rigid-clauses» (X := (Circle)) (Y := (ℕ)))
 private theorem fact150 : SecondCountableTopology ((Circle) ⊕ (ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact329 Shared03.fact23 («conditional_rule.sum-second-countable» (X := (Circle)) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact331 Shared03.fact23 («conditional_rule.sum-second-countable» (X := (Circle)) (Y := (ℕ)))
 private theorem fact151 : ¬(TopologyByExample.EmbeddableInRealLine ((Circle) ⊕ (ℕ))) :=
-  propLogic69 _ _ _ Shared02.fact339 («conditional_rule.sum-embeddable-in-real-line» (X := (Circle)) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact341 («conditional_rule.sum-embeddable-in-real-line» (X := (Circle)) (Y := (ℕ)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact152 : ¬(∃ o : LinearOrder ((Circle) ⊕ (ℕ)), @OrderTopology ((Circle) ⊕ (ℕ)) _ o.toPreorder) := by
@@ -582,17 +582,17 @@ private theorem fact152 : ¬(∃ o : LinearOrder ((Circle) ⊕ (ℕ)), @OrderTop
   have h327 : ¬(∃ o : LinearOrder ((Circle) ⊕ (ℕ)), @OrderTopology ((Circle) ⊕ (ℕ)) _ o.toPreorder) := propLogic24 (TopologyByExample.EmbeddableInRealLine ((Circle) ⊕ (ℕ))) (∃ o : LinearOrder ((Circle) ⊕ (ℕ)), @OrderTopology ((Circle) ⊕ (ℕ)) _ o.toPreorder) (SecondCountableTopology ((Circle) ⊕ (ℕ))) fact150 fact151 h332
   exact h327
 private theorem fact153 : TopologyByExample.DimAtMostOneSpace ((Circle) ⊕ (ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact325 Shared03.fact379 («conditional_rule.sum-dim-at-most-one» (X := (Circle)) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact327 Shared03.fact379 («conditional_rule.sum-dim-at-most-one» (X := (Circle)) (Y := (ℕ)))
 private theorem fact154 : TopologyByExample.FiniteDimensionalSpace ((Circle) ⊕ (ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact326 Shared03.fact385 («conditional_rule.sum-finite-dimensional» (X := (Circle)) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact328 Shared03.fact385 («conditional_rule.sum-finite-dimensional» (X := (Circle)) (Y := (ℕ)))
 private theorem fact155 : TopologyByExample.CountableDimensionalSpace ((Circle) ⊕ (ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact331 Shared03.fact375 («conditional_rule.sum-countable-dimensional» (X := (Circle)) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact333 Shared03.fact375 («conditional_rule.sum-countable-dimensional» (X := (Circle)) (Y := (ℕ)))
 private theorem fact156 : TopologyByExample.WeaklyInfiniteDimensionalSpace ((Circle) ⊕ (ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact385 Shared03.fact433 («conditional_rule.sum-weakly-infinite-dimensional» (X := (Circle)) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact387 Shared03.fact433 («conditional_rule.sum-weakly-infinite-dimensional» (X := (Circle)) (Y := (ℕ)))
 private theorem fact157 : TopologicalSpace.IsCompletelyMetrizableSpace ((Circle) ⊕ (ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact318 Shared03.fact5 («conditional_rule.sum-completely-metrizable» (X := (Circle)) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact320 Shared03.fact5 («conditional_rule.sum-completely-metrizable» (X := (Circle)) (Y := (ℕ)))
 private theorem fact158 : TopologicalSpace.SeparableSpace ((Circle) ⊕ (ℕ)) :=
-  propLogic67 _ _ _ Shared02.fact328 Shared03.fact51 («conditional_rule.sum-separable» (X := (Circle)) (Y := (ℕ)))
+  propLogic67 _ _ _ Shared02.fact330 Shared03.fact51 («conditional_rule.sum-separable» (X := (Circle)) (Y := (ℕ)))
 private theorem fact159 : ¬(PreconnectedSpace ((Circle) ⊕ (Bool))) :=
   have _h346 : Nonempty Circle := condition0
   have _h347 : Nonempty Bool := condition51
@@ -606,35 +606,35 @@ private theorem fact161 : LocallyConnectedSpace ((Circle) ⊕ (Bool)) :=
 private theorem fact162 : ¬(TopologyByExample.BiconnectedSpace ((Circle) ⊕ (Bool))) :=
   propLogic6 _ _ fact159 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := ((Circle) ⊕ (Bool))))
 private theorem fact163 : T1Space ((Circle) ⊕ (Bool)) :=
-  propLogic59 _ _ _ Shared02.fact373 Shared02.fact74 («conditional_rule.sum-t1» (X := (Circle)) (Y := (Bool)))
+  propLogic59 _ _ _ Shared02.fact375 Shared02.fact74 («conditional_rule.sum-t1» (X := (Circle)) (Y := (Bool)))
 private theorem fact164 : ¬(TopologyByExample.TotallyPathDisconnectedSpace ((Circle) ⊕ (Bool))) :=
-  propLogic51 _ _ _ Shared02.fact380 («conditional_rule.sum-totally-path-disconnected» (X := (Circle)) (Y := (Bool)))
+  propLogic51 _ _ _ Shared02.fact382 («conditional_rule.sum-totally-path-disconnected» (X := (Circle)) (Y := (Bool)))
 private theorem fact165 : ¬(TopologyByExample.HasDispersionPoint ((Circle) ⊕ (Bool))) :=
   propLogic20 _ _ _ fact163 fact164 (fun _ _ ↦ «conditional_rule.t1-dispersion-point-implies-totally-path-disconnected» (X := ((Circle) ⊕ (Bool))))
 private theorem fact166 : ¬(TotallyDisconnectedSpace ((Circle) ⊕ (Bool))) :=
-  propLogic51 _ _ _ Shared02.fact376 («conditional_rule.sum-totally-disconnected» (X := (Circle)) (Y := (Bool)))
+  propLogic51 _ _ _ Shared02.fact378 («conditional_rule.sum-totally-disconnected» (X := (Circle)) (Y := (Bool)))
 private theorem fact167 : ¬(TotallySeparatedSpace ((Circle) ⊕ (Bool))) :=
-  propLogic51 _ _ _ Shared02.fact382 («conditional_rule.sum-totally-separated» (X := (Circle)) (Y := (Bool)))
+  propLogic51 _ _ _ Shared02.fact384 («conditional_rule.sum-totally-separated» (X := (Circle)) (Y := (Bool)))
 private theorem fact168 : ¬(ZeroDimensionalSpace ((Circle) ⊕ (Bool))) :=
-  propLogic51 _ _ _ Shared02.fact390 («conditional_rule.sum-zero-dimensional» (X := (Circle)) (Y := (Bool)))
+  propLogic51 _ _ _ Shared02.fact392 («conditional_rule.sum-zero-dimensional» (X := (Circle)) (Y := (Bool)))
 private theorem fact169 : ¬(TopologyByExample.ScatteredSpace ((Circle) ⊕ (Bool))) :=
   propLogic51 _ _ _ Shared01.fact41 («conditional_rule.sum-scattered» (X := (Circle)) (Y := (Bool)))
 private theorem fact170 : ¬(DiscreteTopology ((Circle) ⊕ (Bool))) :=
-  propLogic51 _ _ _ Shared02.fact350 («conditional_rule.sum-discrete» (X := (Circle)) (Y := (Bool)))
+  propLogic51 _ _ _ Shared02.fact352 («conditional_rule.sum-discrete» (X := (Circle)) (Y := (Bool)))
 private theorem fact171 : ¬(TopologyByExample.PunctiformSpace ((Circle) ⊕ (Bool))) :=
-  propLogic51 _ _ _ Shared02.fact361 («conditional_rule.sum-punctiform» (X := (Circle)) (Y := (Bool)))
+  propLogic51 _ _ _ Shared02.fact363 («conditional_rule.sum-punctiform» (X := (Circle)) (Y := (Bool)))
 private theorem fact172 : TopologyByExample.HasCountableDispersionSet ((Circle) ⊕ (Bool)) :=
-  propLogic59 _ _ _ Shared02.fact343 Shared02.fact52 («conditional_rule.sum-has-countable-dispersion-set» (X := (Circle)) (Y := (Bool)))
+  propLogic59 _ _ _ Shared02.fact345 Shared02.fact52 («conditional_rule.sum-has-countable-dispersion-set» (X := (Circle)) (Y := (Bool)))
 private theorem fact173 : ¬(ContractibleSpace ((Circle) ⊕ (Bool))) :=
   propLogic6 _ _ fact160 (fun _ ↦ «conditional_rule.contractible-implies-path-connected» (X := ((Circle) ⊕ (Bool))))
 private theorem fact174 : ¬(TopologyByExample.FixedPointProperty ((Circle) ⊕ (Bool))) :=
   propLogic7 _ _ fact159 (fun _ ↦ «conditional_rule.fixed-point-property-implies-connected» (X := ((Circle) ⊕ (Bool))))
 private theorem fact175 : CompactSpace ((Circle) ⊕ (Bool)) :=
-  propLogic59 _ _ _ Shared02.fact313 Shared03.fact350 («conditional_rule.sum-compact» (X := (Circle)) (Y := (Bool)))
+  propLogic59 _ _ _ Shared02.fact315 Shared03.fact350 («conditional_rule.sum-compact» (X := (Circle)) (Y := (Bool)))
 private theorem fact176 : LocallyCompactSpace ((Circle) ⊕ (Bool)) :=
-  propLogic59 _ _ _ Shared02.fact356 Shared03.fact349 («conditional_rule.sum-locally-compact» (X := (Circle)) (Y := (Bool)))
+  propLogic59 _ _ _ Shared02.fact358 Shared03.fact349 («conditional_rule.sum-locally-compact» (X := (Circle)) (Y := (Bool)))
 private theorem fact177 : SigmaCompactSpace ((Circle) ⊕ (Bool)) :=
-  propLogic59 _ _ _ Shared02.fact369 Shared02.fact71 («conditional_rule.sum-sigma-compact» (X := (Circle)) (Y := (Bool)))
+  propLogic59 _ _ _ Shared02.fact371 Shared02.fact71 («conditional_rule.sum-sigma-compact» (X := (Circle)) (Y := (Bool)))
 private theorem fact178 : ¬(TopologyByExample.NowhereLocallyCompactSpace ((Circle) ⊕ (Bool))) :=
   propLogic51 _ _ _ Shared01.fact37 («conditional_rule.sum-nowhere-locally-compact» (X := (Circle)) (Y := (Bool)))
 private theorem fact179 : TopologyByExample.HasIsolatedPoint ((Circle) ⊕ (Bool)) :=
@@ -642,31 +642,31 @@ private theorem fact179 : TopologyByExample.HasIsolatedPoint ((Circle) ⊕ (Bool
 private theorem fact180 : ¬(TopologyByExample.HomogeneousSpace ((Circle) ⊕ (Bool))) :=
   have _h392 : Nontrivial Circle := condition23
   have _h393 : Nonempty Bool := condition51
-  propLogic124 _ _ _ _ _ _ _ _ _ _ _ Shared01.fact11 Shared03.fact364 («conditional_rule.sum-connected-td-symmetry» (X := (Circle)) (Y := (Bool)))
+  propLogic123 _ _ _ _ _ _ _ _ _ _ _ Shared01.fact11 Shared03.fact364 («conditional_rule.sum-connected-td-symmetry» (X := (Circle)) (Y := (Bool)))
 private theorem fact181 : ¬(TopologyByExample.BihomogeneousSpace ((Circle) ⊕ (Bool))) :=
   propLogic6 _ _ fact180 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := ((Circle) ⊕ (Bool))))
 private theorem fact182 : TopologyByExample.CountableDenseHomogeneousSpace ((Circle) ⊕ (Bool)) :=
-  propLogic44 _ _ _ Shared02.fact321 Shared03.fact363 (fun _ _ ↦ «conditional_rule.sum-countable-dense-homogeneous» (X := (Circle)) (Y := (Bool)))
+  propLogic44 _ _ _ Shared02.fact323 Shared03.fact363 (fun _ _ ↦ «conditional_rule.sum-countable-dense-homogeneous» (X := (Circle)) (Y := (Bool)))
 private theorem fact183 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure ((Circle) ⊕ (Bool))) :=
   propLogic6 _ _ fact181 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := ((Circle) ⊕ (Bool))))
 private theorem fact184 : ¬(TopologyByExample.RigidSpace ((Circle) ⊕ (Bool))) :=
   propLogic53 _ _ _ Shared01.fact40 («conditional_rule.sum-not-rigid-clauses» (X := (Circle)) (Y := (Bool)))
 private theorem fact185 : ¬(∃ o : LinearOrder ((Circle) ⊕ (Bool)), @OrderTopology ((Circle) ⊕ (Bool)) _ o.toPreorder) :=
-  propLogic143 _ _ _ _ _ Shared02.fact313 Shared03.fact350 Shared02.fact349 («conditional_rule.sum-linearly-orderable-compact» (X := (Circle)) (Y := (Bool)))
+  propLogic142 _ _ _ _ _ Shared02.fact315 Shared03.fact350 Shared02.fact351 («conditional_rule.sum-linearly-orderable-compact» (X := (Circle)) (Y := (Bool)))
 private theorem fact186 : ¬(TopologyByExample.EmbeddableInRealLine ((Circle) ⊕ (Bool))) :=
-  propLogic51 _ _ _ Shared02.fact339 («conditional_rule.sum-embeddable-in-real-line» (X := (Circle)) (Y := (Bool)))
+  propLogic51 _ _ _ Shared02.fact341 («conditional_rule.sum-embeddable-in-real-line» (X := (Circle)) (Y := (Bool)))
 private theorem fact187 : TopologyByExample.DimAtMostOneSpace ((Circle) ⊕ (Bool)) :=
-  propLogic59 _ _ _ Shared02.fact325 Shared02.fact48 («conditional_rule.sum-dim-at-most-one» (X := (Circle)) (Y := (Bool)))
+  propLogic59 _ _ _ Shared02.fact327 Shared02.fact48 («conditional_rule.sum-dim-at-most-one» (X := (Circle)) (Y := (Bool)))
 private theorem fact188 : TopologyByExample.FiniteDimensionalSpace ((Circle) ⊕ (Bool)) :=
-  propLogic59 _ _ _ Shared02.fact326 Shared02.fact49 («conditional_rule.sum-finite-dimensional» (X := (Circle)) (Y := (Bool)))
+  propLogic59 _ _ _ Shared02.fact328 Shared02.fact49 («conditional_rule.sum-finite-dimensional» (X := (Circle)) (Y := (Bool)))
 private theorem fact189 : TopologyByExample.CountableDimensionalSpace ((Circle) ⊕ (Bool)) :=
-  propLogic59 _ _ _ Shared02.fact331 Shared02.fact47 («conditional_rule.sum-countable-dimensional» (X := (Circle)) (Y := (Bool)))
+  propLogic59 _ _ _ Shared02.fact333 Shared02.fact47 («conditional_rule.sum-countable-dimensional» (X := (Circle)) (Y := (Bool)))
 private theorem fact190 : TopologyByExample.WeaklyInfiniteDimensionalSpace ((Circle) ⊕ (Bool)) :=
-  propLogic59 _ _ _ Shared02.fact385 Shared02.fact77 («conditional_rule.sum-weakly-infinite-dimensional» (X := (Circle)) (Y := (Bool)))
+  propLogic59 _ _ _ Shared02.fact387 Shared02.fact77 («conditional_rule.sum-weakly-infinite-dimensional» (X := (Circle)) (Y := (Bool)))
 private theorem fact191 : TopologicalSpace.IsCompletelyMetrizableSpace ((Circle) ⊕ (Bool)) :=
-  propLogic59 _ _ _ Shared02.fact318 Shared03.fact336 («conditional_rule.sum-completely-metrizable» (X := (Circle)) (Y := (Bool)))
+  propLogic59 _ _ _ Shared02.fact320 Shared03.fact336 («conditional_rule.sum-completely-metrizable» (X := (Circle)) (Y := (Bool)))
 private theorem fact192 : TopologicalSpace.SeparableSpace ((Circle) ⊕ (Bool)) :=
-  propLogic59 _ _ _ Shared02.fact328 Shared03.fact360 («conditional_rule.sum-separable» (X := (Circle)) (Y := (Bool)))
+  propLogic59 _ _ _ Shared02.fact330 Shared03.fact360 («conditional_rule.sum-separable» (X := (Circle)) (Y := (Bool)))
 private theorem fact193 : ¬(PreconnectedSpace ((Circle) × (ℕ))) :=
   have _h420 : Nonempty Circle := condition0
   have _h421 : Nonempty ℕ := condition88
@@ -678,88 +678,88 @@ private theorem fact194 : ¬(TopologyByExample.PathPreconnectedSpace ((Circle) �
 private theorem fact195 : LocallyConnectedSpace ((Circle) × (ℕ)) :=
   propLogic1 _ _ _ Shared01.fact34 Shared03.fact403 (fun _ _ ↦ «conditional_rule.product-locally-connected.forward» (X := (Circle)) (Y := (ℕ)))
 private theorem fact196 : ¬(TopologyByExample.BiconnectedSpace ((Circle) × (ℕ))) :=
-  propLogic118 _ _ _ Shared01.fact27 Shared03.fact11 («conditional_rule.biconnected-product-has-subsingleton-factor» (X := (Circle)) (Y := (ℕ)))
+  propLogic117 _ _ _ Shared01.fact27 Shared03.fact11 («conditional_rule.biconnected-product-has-subsingleton-factor» (X := (Circle)) (Y := (ℕ)))
 private theorem fact197 : ¬(TopologyByExample.HasDispersionPoint ((Circle) × (ℕ))) :=
   propLogic7 _ _ fact196 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := ((Circle) × (ℕ))))
 private theorem fact198 : ¬(TopologyByExample.TotallyPathDisconnectedSpace ((Circle) × (ℕ))) :=
   have _h434 : Nonempty Circle := condition0
   have _h435 : Nonempty ℕ := condition88
-  propLogic69 _ _ _ Shared02.fact380 («conditional_rule.product-totally-path-disconnected» (X := (Circle)) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact382 («conditional_rule.product-totally-path-disconnected» (X := (Circle)) (Y := (ℕ)))
 private theorem fact199 : ¬(TotallyDisconnectedSpace ((Circle) × (ℕ))) :=
   have _h438 : Nonempty Circle := condition0
   have _h439 : Nonempty ℕ := condition88
-  propLogic69 _ _ _ Shared02.fact376 («conditional_rule.product-totally-disconnected» (X := (Circle)) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact378 («conditional_rule.product-totally-disconnected» (X := (Circle)) (Y := (ℕ)))
 private theorem fact200 : ¬(TotallySeparatedSpace ((Circle) × (ℕ))) :=
   have _h442 : Nonempty Circle := condition0
   have _h443 : Nonempty ℕ := condition88
-  propLogic69 _ _ _ Shared02.fact382 («conditional_rule.product-totally-separated» (X := (Circle)) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact384 («conditional_rule.product-totally-separated» (X := (Circle)) (Y := (ℕ)))
 private theorem fact201 : ¬(ZeroDimensionalSpace ((Circle) × (ℕ))) :=
   have _h446 : Nonempty Circle := condition0
   have _h447 : Nonempty ℕ := condition88
-  propLogic69 _ _ _ Shared02.fact390 («conditional_rule.product-zero-dimensional» (X := (Circle)) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact392 («conditional_rule.product-zero-dimensional» (X := (Circle)) (Y := (ℕ)))
 private theorem fact202 : ¬(TopologyByExample.ScatteredSpace ((Circle) × (ℕ))) :=
   have _h450 : Nonempty Circle := condition0
   have _h451 : Nonempty ℕ := condition88
   propLogic69 _ _ _ Shared01.fact41 («conditional_rule.product-scattered» (X := (Circle)) (Y := (ℕ)))
 private theorem fact203 : ¬(DiscreteTopology ((Circle) × (ℕ))) :=
   have _h454 : Nonempty ℕ := condition88
-  propLogic48 _ _ Shared02.fact350 («conditional_rule.product-discrete-first-factor» (X := (Circle)) (Y := (ℕ)))
+  propLogic48 _ _ Shared02.fact352 («conditional_rule.product-discrete-first-factor» (X := (Circle)) (Y := (ℕ)))
 private theorem fact204 : ¬(TopologyByExample.PunctiformSpace ((Circle) × (ℕ))) :=
   have _h457 : Nonempty Circle := condition0
   have _h458 : Nonempty ℕ := condition88
-  propLogic119 _ _ _ Shared02.fact361 («conditional_rule.product-punctiform-reflects» (X := (Circle)) (Y := (ℕ)))
+  propLogic118 _ _ _ Shared02.fact363 («conditional_rule.product-punctiform-reflects» (X := (Circle)) (Y := (ℕ)))
 private theorem fact205 : TopologyByExample.HasCountableDispersionSet ((Circle) × (ℕ)) :=
   have _h461 : Nonempty Circle := condition0
   have _h462 : Nonempty ℕ := condition88
-  propLogic140 _ _ _ _ _ _ _ _ _ _ _ _ _ Shared02.fact343 Shared03.fact50 Shared03.fact38 («conditional_rule.product-cds-polish-clauses» (X := (Circle)) (Y := (ℕ)))
+  propLogic139 _ _ _ _ _ _ _ _ _ _ _ _ _ Shared02.fact345 Shared03.fact50 Shared03.fact38 («conditional_rule.product-cds-polish-clauses» (X := (Circle)) (Y := (ℕ)))
 private theorem fact206 : ¬(ContractibleSpace ((Circle) × (ℕ))) :=
   propLogic69 _ _ _ Shared01.fact12 («conditional_rule.product-contractible» (X := (Circle)) (Y := (ℕ)))
 private theorem fact207 : ¬(TopologyByExample.FixedPointProperty ((Circle) × (ℕ))) :=
-  propLogic119 _ _ _ Shared01.fact28 («conditional_rule.product-not-fixed-point-property-clauses» (X := (Circle)) (Y := (ℕ)))
+  propLogic118 _ _ _ Shared01.fact28 («conditional_rule.product-not-fixed-point-property-clauses» (X := (Circle)) (Y := (ℕ)))
 private theorem fact208 : ¬(CompactSpace ((Circle) × (ℕ))) :=
   have _h469 : Nonempty Circle := condition0
   have _h470 : Nonempty ℕ := condition88
   propLogic68 _ _ _ Shared03.fact2 («conditional_rule.product-compact» (X := (Circle)) (Y := (ℕ)))
 private theorem fact209 : LocallyCompactSpace ((Circle) × (ℕ)) :=
-  propLogic1 _ _ _ Shared02.fact356 Shared03.fact404 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (Circle)) (Y := (ℕ)))
+  propLogic1 _ _ _ Shared02.fact358 Shared03.fact404 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (Circle)) (Y := (ℕ)))
 private theorem fact210 : SigmaCompactSpace ((Circle) × (ℕ)) :=
-  propLogic1 _ _ _ Shared02.fact369 Shared03.fact422 (fun _ _ ↦ «conditional_rule.product-sigma-compact.forward» (X := (Circle)) (Y := (ℕ)))
+  propLogic1 _ _ _ Shared02.fact371 Shared03.fact422 (fun _ _ ↦ «conditional_rule.product-sigma-compact.forward» (X := (Circle)) (Y := (ℕ)))
 private theorem fact211 : ¬(TopologyByExample.NowhereLocallyCompactSpace ((Circle) × (ℕ))) :=
   propLogic72 _ _ _ Shared01.fact37 Shared03.fact414 («conditional_rule.product-nowhere-locally-compact-clauses» (X := (Circle)) (Y := (ℕ)))
 private theorem fact212 : ¬(TopologyByExample.HasIsolatedPoint ((Circle) × (ℕ))) :=
-  propLogic69 _ _ _ Shared02.fact351 («conditional_rule.product-has-isolated-point» (X := (Circle)) (Y := (ℕ)))
+  propLogic69 _ _ _ Shared02.fact353 («conditional_rule.product-has-isolated-point» (X := (Circle)) (Y := (ℕ)))
 private theorem fact213 : TopologyByExample.HomogeneousSpace ((Circle) × (ℕ)) :=
-  propLogic1 _ _ _ Shared02.fact348 Shared00.fact136 (fun _ _ ↦ «conditional_rule.product-homogeneous» (X := (Circle)) (Y := (ℕ)))
+  propLogic1 _ _ _ Shared02.fact350 Shared00.fact136 (fun _ _ ↦ «conditional_rule.product-homogeneous» (X := (Circle)) (Y := (ℕ)))
 private theorem fact214 : TopologyByExample.BihomogeneousSpace ((Circle) × (ℕ)) :=
-  propLogic1 _ _ _ Shared02.fact347 Shared00.fact112 (fun _ _ ↦ «conditional_rule.product-bihomogeneous» (X := (Circle)) (Y := (ℕ)))
+  propLogic1 _ _ _ Shared02.fact349 Shared00.fact112 (fun _ _ ↦ «conditional_rule.product-bihomogeneous» (X := (Circle)) (Y := (ℕ)))
 private theorem fact215 : TopologyByExample.CountableDenseHomogeneousSpace ((Circle) × (ℕ)) :=
-  propLogic149 _ _ _ _ _ Shared02.fact321 Shared03.fact0 («conditional_rule.product-discrete-cdh» (X := (Circle)) (Y := (ℕ)))
+  propLogic148 _ _ _ _ _ Shared02.fact323 Shared03.fact0 («conditional_rule.product-discrete-cdh» (X := (Circle)) (Y := (ℕ)))
 private theorem fact216 : TopologyByExample.AdmitsTopologicalGroupStructure ((Circle) × (ℕ)) :=
-  propLogic1 _ _ _ Shared02.fact346 Shared03.fact391 (fun _ _ ↦ «conditional_rule.product-admits-topological-group-structure» (X := (Circle)) (Y := (ℕ)))
+  propLogic1 _ _ _ Shared02.fact348 Shared03.fact391 (fun _ _ ↦ «conditional_rule.product-admits-topological-group-structure» (X := (Circle)) (Y := (ℕ)))
 private theorem fact217 : ¬(TopologyByExample.RigidSpace ((Circle) × (ℕ))) :=
   have _h489 : Nonempty Circle := condition0
   have _h490 : Nonempty ℕ := condition88
-  propLogic119 _ _ _ Shared01.fact40 («conditional_rule.product-rigid-reflects» (X := (Circle)) (Y := (ℕ)))
+  propLogic118 _ _ _ Shared01.fact40 («conditional_rule.product-rigid-reflects» (X := (Circle)) (Y := (ℕ)))
 private theorem fact218 : ¬(∃ o : LinearOrder ((Circle) × (ℕ)), @OrderTopology ((Circle) × (ℕ)) _ o.toPreorder) :=
   have _h493 : Nonempty Circle := condition0
   have _h494 : Nonempty ℕ := condition88
-  propLogic123 _ _ _ _ _ Shared02.fact313 Shared02.fact349 («conditional_rule.product-linearly-orderable-compact-factors» (X := (Circle)) (Y := (ℕ)))
+  propLogic122 _ _ _ _ _ Shared02.fact315 Shared02.fact351 («conditional_rule.product-linearly-orderable-compact-factors» (X := (Circle)) (Y := (ℕ)))
 private theorem fact219 : ¬(TopologyByExample.EmbeddableInRealLine ((Circle) × (ℕ))) :=
   have _h497 : Nonempty Circle := condition0
   have _h498 : Nonempty ℕ := condition88
-  propLogic119 _ _ _ Shared02.fact339 («conditional_rule.product-embeddable-in-real-line-reflects» (X := (Circle)) (Y := (ℕ)))
+  propLogic118 _ _ _ Shared02.fact341 («conditional_rule.product-embeddable-in-real-line-reflects» (X := (Circle)) (Y := (ℕ)))
 private theorem fact220 : RegularSpace ((Circle) × (ℕ)) :=
-  propLogic1 _ _ _ Shared02.fact330 Shared00.fact151 (fun _ _ ↦ «conditional_rule.product-regular.forward» (X := (Circle)) (Y := (ℕ)))
+  propLogic1 _ _ _ Shared02.fact332 Shared00.fact151 (fun _ _ ↦ «conditional_rule.product-regular.forward» (X := (Circle)) (Y := (ℕ)))
 private theorem fact221 : T1Space ((Circle) × (ℕ)) :=
-  propLogic1 _ _ _ Shared02.fact373 Shared03.fact29 (fun _ _ ↦ «conditional_rule.product-t1.forward» (X := (Circle)) (Y := (ℕ)))
+  propLogic1 _ _ _ Shared02.fact375 Shared03.fact29 (fun _ _ ↦ «conditional_rule.product-t1.forward» (X := (Circle)) (Y := (ℕ)))
 private theorem fact222 : TopologyByExample.DimAtMostOneSpace ((Circle) × (ℕ)) :=
   propLogic4 _ _ _ _ _ fact210 fact220 fact221 fact205 (fun _ _ _ _ ↦ «conditional_rule.sigma-compact-regular-t1-cds-implies-dim-at-most-one» (X := ((Circle) × (ℕ))))
 private theorem fact223 : TopologyByExample.FiniteDimensionalSpace ((Circle) × (ℕ)) :=
   propLogic0 _ _ fact222 (fun _ ↦ «conditional_rule.dim-at-most-one-implies-finite-dimensional» (X := ((Circle) × (ℕ))))
 private theorem fact224 : TopologyByExample.CountableDimensionalSpace ((Circle) × (ℕ)) :=
-  propLogic1 _ _ _ Shared02.fact331 Shared03.fact375 (fun _ _ ↦ «conditional_rule.product-countable-dimensional-preserves» (X := (Circle)) (Y := (ℕ)))
+  propLogic1 _ _ _ Shared02.fact333 Shared03.fact375 (fun _ _ ↦ «conditional_rule.product-countable-dimensional-preserves» (X := (Circle)) (Y := (ℕ)))
 private theorem fact225 : SecondCountableTopology ((Circle) × (ℕ)) :=
-  propLogic1 _ _ _ Shared02.fact329 Shared03.fact23 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (Circle)) (Y := (ℕ)))
+  propLogic1 _ _ _ Shared02.fact331 Shared03.fact23 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (Circle)) (Y := (ℕ)))
 private theorem fact226 : CompletelyNormalSpace Circle :=
   propLogic3 _ _ Shared01.fact38 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (Circle)))
 private theorem fact227 : CompletelyNormalSpace ((Circle) × (ℕ)) :=
@@ -768,9 +768,9 @@ private theorem fact227 : CompletelyNormalSpace ((Circle) × (ℕ)) :=
 private theorem fact228 : TopologyByExample.WeaklyInfiniteDimensionalSpace ((Circle) × (ℕ)) :=
   propLogic32 _ _ _ _ fact225 fact227 fact224 (fun _ _ _ ↦ «conditional_rule.countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional» (X := ((Circle) × (ℕ))))
 private theorem fact229 : TopologicalSpace.IsCompletelyMetrizableSpace ((Circle) × (ℕ)) :=
-  propLogic1 _ _ _ Shared02.fact318 Shared03.fact5 (fun _ _ ↦ «conditional_rule.product-completely-metrizable.forward» (X := (Circle)) (Y := (ℕ)))
+  propLogic1 _ _ _ Shared02.fact320 Shared03.fact5 (fun _ _ ↦ «conditional_rule.product-completely-metrizable.forward» (X := (Circle)) (Y := (ℕ)))
 private theorem fact230 : TopologicalSpace.SeparableSpace ((Circle) × (ℕ)) :=
-  propLogic1 _ _ _ Shared02.fact328 Shared03.fact51 (fun _ _ ↦ «conditional_rule.product-separable» (X := (Circle)) (Y := (ℕ)))
+  propLogic1 _ _ _ Shared02.fact330 Shared03.fact51 (fun _ _ ↦ «conditional_rule.product-separable» (X := (Circle)) (Y := (ℕ)))
 private theorem fact231 : ¬(PreconnectedSpace ((Circle) × (Bool))) :=
   have _h524 : Nonempty Circle := condition0
   have _h525 : Nonempty Bool := condition51
@@ -788,56 +788,56 @@ private theorem fact235 : ¬(TopologyByExample.HasDispersionPoint ((Circle) × (
 private theorem fact236 : ¬(TopologyByExample.TotallyPathDisconnectedSpace ((Circle) × (Bool))) :=
   have _h538 : Nonempty Circle := condition0
   have _h539 : Nonempty Bool := condition51
-  propLogic51 _ _ _ Shared02.fact380 («conditional_rule.product-totally-path-disconnected» (X := (Circle)) (Y := (Bool)))
+  propLogic51 _ _ _ Shared02.fact382 («conditional_rule.product-totally-path-disconnected» (X := (Circle)) (Y := (Bool)))
 private theorem fact237 : ¬(TotallyDisconnectedSpace ((Circle) × (Bool))) :=
   have _h542 : Nonempty Circle := condition0
   have _h543 : Nonempty Bool := condition51
-  propLogic51 _ _ _ Shared02.fact376 («conditional_rule.product-totally-disconnected» (X := (Circle)) (Y := (Bool)))
+  propLogic51 _ _ _ Shared02.fact378 («conditional_rule.product-totally-disconnected» (X := (Circle)) (Y := (Bool)))
 private theorem fact238 : ¬(TotallySeparatedSpace ((Circle) × (Bool))) :=
   have _h546 : Nonempty Circle := condition0
   have _h547 : Nonempty Bool := condition51
-  propLogic51 _ _ _ Shared02.fact382 («conditional_rule.product-totally-separated» (X := (Circle)) (Y := (Bool)))
+  propLogic51 _ _ _ Shared02.fact384 («conditional_rule.product-totally-separated» (X := (Circle)) (Y := (Bool)))
 private theorem fact239 : ¬(ZeroDimensionalSpace ((Circle) × (Bool))) :=
   have _h550 : Nonempty Circle := condition0
   have _h551 : Nonempty Bool := condition51
-  propLogic51 _ _ _ Shared02.fact390 («conditional_rule.product-zero-dimensional» (X := (Circle)) (Y := (Bool)))
+  propLogic51 _ _ _ Shared02.fact392 («conditional_rule.product-zero-dimensional» (X := (Circle)) (Y := (Bool)))
 private theorem fact240 : ¬(TopologyByExample.ScatteredSpace ((Circle) × (Bool))) :=
   have _h554 : Nonempty Circle := condition0
   have _h555 : Nonempty Bool := condition51
   propLogic51 _ _ _ Shared01.fact41 («conditional_rule.product-scattered» (X := (Circle)) (Y := (Bool)))
 private theorem fact241 : ¬(DiscreteTopology ((Circle) × (Bool))) :=
   have _h558 : Nonempty Bool := condition51
-  propLogic48 _ _ Shared02.fact350 («conditional_rule.product-discrete-first-factor» (X := (Circle)) (Y := (Bool)))
+  propLogic48 _ _ Shared02.fact352 («conditional_rule.product-discrete-first-factor» (X := (Circle)) (Y := (Bool)))
 private theorem fact242 : ¬(TopologyByExample.PunctiformSpace ((Circle) × (Bool))) :=
   have _h561 : Nonempty Circle := condition0
   have _h562 : Nonempty Bool := condition51
-  propLogic53 _ _ _ Shared02.fact361 («conditional_rule.product-punctiform-reflects» (X := (Circle)) (Y := (Bool)))
+  propLogic53 _ _ _ Shared02.fact363 («conditional_rule.product-punctiform-reflects» (X := (Circle)) (Y := (Bool)))
 private theorem fact243 : TopologyByExample.HasCountableDispersionSet ((Circle) × (Bool)) :=
   have _h565 : Nonempty Circle := condition0
   have _h566 : Nonempty Bool := condition51
-  propLogic50 _ _ _ _ _ _ _ _ _ _ _ _ _ Shared02.fact343 Shared02.fact44 Shared03.fact364 («conditional_rule.product-cds-polish-clauses» (X := (Circle)) (Y := (Bool)))
+  propLogic50 _ _ _ _ _ _ _ _ _ _ _ _ _ Shared02.fact345 Shared02.fact44 Shared03.fact364 («conditional_rule.product-cds-polish-clauses» (X := (Circle)) (Y := (Bool)))
 private theorem fact244 : ¬(ContractibleSpace ((Circle) × (Bool))) :=
   propLogic51 _ _ _ Shared01.fact12 («conditional_rule.product-contractible» (X := (Circle)) (Y := (Bool)))
 private theorem fact245 : ¬(TopologyByExample.FixedPointProperty ((Circle) × (Bool))) :=
   propLogic53 _ _ _ Shared01.fact28 («conditional_rule.product-not-fixed-point-property-clauses» (X := (Circle)) (Y := (Bool)))
 private theorem fact246 : CompactSpace ((Circle) × (Bool)) :=
-  propLogic44 _ _ _ Shared02.fact313 Shared03.fact350 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (Circle)) (Y := (Bool)))
+  propLogic44 _ _ _ Shared02.fact315 Shared03.fact350 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (Circle)) (Y := (Bool)))
 private theorem fact247 : LocallyCompactSpace ((Circle) × (Bool)) :=
-  propLogic44 _ _ _ Shared02.fact356 Shared03.fact349 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (Circle)) (Y := (Bool)))
+  propLogic44 _ _ _ Shared02.fact358 Shared03.fact349 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (Circle)) (Y := (Bool)))
 private theorem fact248 : SigmaCompactSpace ((Circle) × (Bool)) :=
-  propLogic44 _ _ _ Shared02.fact369 Shared02.fact71 (fun _ _ ↦ «conditional_rule.product-sigma-compact.forward» (X := (Circle)) (Y := (Bool)))
+  propLogic44 _ _ _ Shared02.fact371 Shared02.fact71 (fun _ _ ↦ «conditional_rule.product-sigma-compact.forward» (X := (Circle)) (Y := (Bool)))
 private theorem fact249 : ¬(TopologyByExample.NowhereLocallyCompactSpace ((Circle) × (Bool))) :=
   propLogic52 _ _ _ Shared01.fact37 Shared02.fact64 («conditional_rule.product-nowhere-locally-compact-clauses» (X := (Circle)) (Y := (Bool)))
 private theorem fact250 : ¬(TopologyByExample.HasIsolatedPoint ((Circle) × (Bool))) :=
-  propLogic51 _ _ _ Shared02.fact351 («conditional_rule.product-has-isolated-point» (X := (Circle)) (Y := (Bool)))
+  propLogic51 _ _ _ Shared02.fact353 («conditional_rule.product-has-isolated-point» (X := (Circle)) (Y := (Bool)))
 private theorem fact251 : TopologyByExample.HomogeneousSpace ((Circle) × (Bool)) :=
-  propLogic44 _ _ _ Shared02.fact348 Shared03.fact341 (fun _ _ ↦ «conditional_rule.product-homogeneous» (X := (Circle)) (Y := (Bool)))
+  propLogic44 _ _ _ Shared02.fact350 Shared03.fact341 (fun _ _ ↦ «conditional_rule.product-homogeneous» (X := (Circle)) (Y := (Bool)))
 private theorem fact252 : TopologyByExample.BihomogeneousSpace ((Circle) × (Bool)) :=
-  propLogic44 _ _ _ Shared02.fact347 Shared03.fact340 (fun _ _ ↦ «conditional_rule.product-bihomogeneous» (X := (Circle)) (Y := (Bool)))
+  propLogic44 _ _ _ Shared02.fact349 Shared03.fact340 (fun _ _ ↦ «conditional_rule.product-bihomogeneous» (X := (Circle)) (Y := (Bool)))
 private theorem fact253 : TopologyByExample.CountableDenseHomogeneousSpace ((Circle) × (Bool)) :=
-  propLogic46 _ _ _ _ _ Shared02.fact321 Shared03.fact335 («conditional_rule.product-discrete-cdh» (X := (Circle)) (Y := (Bool)))
+  propLogic46 _ _ _ _ _ Shared02.fact323 Shared03.fact335 («conditional_rule.product-discrete-cdh» (X := (Circle)) (Y := (Bool)))
 private theorem fact254 : TopologyByExample.AdmitsTopologicalGroupStructure ((Circle) × (Bool)) :=
-  propLogic44 _ _ _ Shared02.fact346 Shared03.fact339 (fun _ _ ↦ «conditional_rule.product-admits-topological-group-structure» (X := (Circle)) (Y := (Bool)))
+  propLogic44 _ _ _ Shared02.fact348 Shared03.fact339 (fun _ _ ↦ «conditional_rule.product-admits-topological-group-structure» (X := (Circle)) (Y := (Bool)))
 private theorem fact255 : ¬(TopologyByExample.RigidSpace ((Circle) × (Bool))) :=
   have _h591 : Nonempty Circle := condition0
   have _h592 : Nonempty Bool := condition51
@@ -845,38 +845,38 @@ private theorem fact255 : ¬(TopologyByExample.RigidSpace ((Circle) × (Bool))) 
 private theorem fact256 : ¬(∃ o : LinearOrder ((Circle) × (Bool)), @OrderTopology ((Circle) × (Bool)) _ o.toPreorder) :=
   have _h595 : Nonempty Circle := condition0
   have _h596 : Nonempty Bool := condition51
-  propLogic146 _ _ _ _ _ Shared02.fact313 Shared02.fact349 («conditional_rule.product-linearly-orderable-compact-factors» (X := (Circle)) (Y := (Bool)))
+  propLogic145 _ _ _ _ _ Shared02.fact315 Shared02.fact351 («conditional_rule.product-linearly-orderable-compact-factors» (X := (Circle)) (Y := (Bool)))
 private theorem fact257 : ¬(TopologyByExample.EmbeddableInRealLine ((Circle) × (Bool))) :=
   have _h599 : Nonempty Circle := condition0
   have _h600 : Nonempty Bool := condition51
-  propLogic53 _ _ _ Shared02.fact339 («conditional_rule.product-embeddable-in-real-line-reflects» (X := (Circle)) (Y := (Bool)))
+  propLogic53 _ _ _ Shared02.fact341 («conditional_rule.product-embeddable-in-real-line-reflects» (X := (Circle)) (Y := (Bool)))
 private theorem fact258 : RegularSpace ((Circle) × (Bool)) :=
-  propLogic44 _ _ _ Shared02.fact330 Shared02.fact67 (fun _ _ ↦ «conditional_rule.product-regular.forward» (X := (Circle)) (Y := (Bool)))
+  propLogic44 _ _ _ Shared02.fact332 Shared02.fact67 (fun _ _ ↦ «conditional_rule.product-regular.forward» (X := (Circle)) (Y := (Bool)))
 private theorem fact259 : T1Space ((Circle) × (Bool)) :=
-  propLogic44 _ _ _ Shared02.fact373 Shared02.fact74 (fun _ _ ↦ «conditional_rule.product-t1.forward» (X := (Circle)) (Y := (Bool)))
+  propLogic44 _ _ _ Shared02.fact375 Shared02.fact74 (fun _ _ ↦ «conditional_rule.product-t1.forward» (X := (Circle)) (Y := (Bool)))
 private theorem fact260 : TopologyByExample.DimAtMostOneSpace ((Circle) × (Bool)) :=
   propLogic4 _ _ _ _ _ fact248 fact258 fact259 fact243 (fun _ _ _ _ ↦ «conditional_rule.sigma-compact-regular-t1-cds-implies-dim-at-most-one» (X := ((Circle) × (Bool))))
 private theorem fact261 : TopologyByExample.CWComplexSpace Bool :=
   propLogic3 _ _ Shared03.fact335 (fun _ ↦ «conditional_rule.discrete-implies-cw-complex» (X := (Bool)))
 private theorem fact262 : TopologyByExample.CWComplexSpace ((Circle) × (Bool)) :=
-  propLogic150 _ _ _ _ _ Shared02.fact327 fact261 Shared02.fact356 («conditional_rule.product-cw-complex-locally-compact» (X := (Circle)) (Y := (Bool)))
+  propLogic149 _ _ _ _ _ Shared02.fact329 fact261 Shared02.fact358 («conditional_rule.product-cw-complex-locally-compact» (X := (Circle)) (Y := (Bool)))
 private theorem fact263 : TopologyByExample.FiniteDimensionalSpace ((Circle) × (Bool)) :=
   propLogic17 _ _ _ fact262 fact246 (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-finite-dimensional» (X := ((Circle) × (Bool))))
 private theorem fact264 : TopologyByExample.CountableDimensionalSpace ((Circle) × (Bool)) :=
-  propLogic44 _ _ _ Shared02.fact331 Shared02.fact47 (fun _ _ ↦ «conditional_rule.product-countable-dimensional-preserves» (X := (Circle)) (Y := (Bool)))
+  propLogic44 _ _ _ Shared02.fact333 Shared02.fact47 (fun _ _ ↦ «conditional_rule.product-countable-dimensional-preserves» (X := (Circle)) (Y := (Bool)))
 private theorem fact265 : SecondCountableTopology ((Circle) × (Bool)) :=
-  propLogic44 _ _ _ Shared02.fact329 Shared03.fact359 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (Circle)) (Y := (Bool)))
+  propLogic44 _ _ _ Shared02.fact331 Shared03.fact359 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (Circle)) (Y := (Bool)))
 private theorem fact266 : CompletelyNormalSpace ((Circle) × (Bool)) :=
   have _h620 : Nonempty Bool := condition51
   propLogic45 _ _ _ Shared03.fact335 fact226 («conditional_rule.product-with-discrete-second-factor-completely-normal» (X := (Circle)) (Y := (Bool)))
 private theorem fact267 : TopologyByExample.WeaklyInfiniteDimensionalSpace ((Circle) × (Bool)) :=
   propLogic32 _ _ _ _ fact265 fact266 fact264 (fun _ _ _ ↦ «conditional_rule.countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional» (X := ((Circle) × (Bool))))
 private theorem fact268 : TopologicalSpace.IsCompletelyMetrizableSpace ((Circle) × (Bool)) :=
-  propLogic44 _ _ _ Shared02.fact318 Shared03.fact336 (fun _ _ ↦ «conditional_rule.product-completely-metrizable.forward» (X := (Circle)) (Y := (Bool)))
+  propLogic44 _ _ _ Shared02.fact320 Shared03.fact336 (fun _ _ ↦ «conditional_rule.product-completely-metrizable.forward» (X := (Circle)) (Y := (Bool)))
 private theorem fact269 : TopologicalSpace.SeparableSpace ((Circle) × (Bool)) :=
-  propLogic44 _ _ _ Shared02.fact328 Shared03.fact360 (fun _ _ ↦ «conditional_rule.product-separable» (X := (Circle)) (Y := (Bool)))
+  propLogic44 _ _ _ Shared02.fact330 Shared03.fact360 (fun _ _ ↦ «conditional_rule.product-separable» (X := (Circle)) (Y := (Bool)))
 private theorem fact270 : ¬(TopologyByExample.BiconnectedSpace Circle) :=
-  propLogic16 _ _ _ Shared02.fact372 Shared02.fact380 (fun _ _ ↦ «conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := (Circle)))
+  propLogic16 _ _ _ Shared02.fact374 Shared02.fact382 (fun _ _ ↦ «conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := (Circle)))
 private theorem fact271 : ¬(TopologyByExample.HasDispersionPoint Circle) :=
   propLogic7 _ _ fact270 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (Circle)))
 set_option maxHeartbeats 0 in
@@ -895,55 +895,55 @@ private theorem fact274 : ¬(TopologyByExample.PathPreconnectedSpace (sp0)) :=
   have _h639 : Nonempty ((OnePoint (ℕ)) ⊕ (ℕ)) := condition272
   propLogic79 _ («conditional_rule.sum-not-path-connected» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact275 : ¬(LocallyConnectedSpace (sp0)) :=
-  propLogic151 _ _ _ Shared03.fact463 («conditional_rule.sum-locally-connected» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic150 _ _ _ Shared03.fact463 («conditional_rule.sum-locally-connected» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact276 : ¬(TopologyByExample.BiconnectedSpace (sp0)) :=
   propLogic6 _ _ fact273 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp0)))
 private theorem fact277 : ¬(TopologyByExample.HasDispersionPoint (sp0)) :=
   propLogic7 _ _ fact276 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp0)))
 private theorem fact278 : TopologyByExample.TotallyPathDisconnectedSpace (sp0) :=
-  propLogic152 _ _ _ Shared03.fact366 Shared03.fact427 («conditional_rule.sum-totally-path-disconnected» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared03.fact366 Shared03.fact427 («conditional_rule.sum-totally-path-disconnected» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact279 : TotallyDisconnectedSpace (sp0) :=
-  propLogic152 _ _ _ Shared01.fact449 Shared03.fact424 («conditional_rule.sum-totally-disconnected» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared01.fact449 Shared03.fact424 («conditional_rule.sum-totally-disconnected» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact280 : TotallySeparatedSpace (sp0) :=
-  propLogic152 _ _ _ Shared00.fact106 Shared03.fact430 («conditional_rule.sum-totally-separated» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared00.fact106 Shared03.fact430 («conditional_rule.sum-totally-separated» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact281 : ZeroDimensionalSpace (sp0) :=
-  propLogic152 _ _ _ Shared01.fact179 Shared03.fact395 («conditional_rule.sum-zero-dimensional» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared01.fact179 Shared03.fact395 («conditional_rule.sum-zero-dimensional» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact282 : ¬(TopologyByExample.ScatteredSpace (sp0)) :=
-  propLogic151 _ _ _ Shared03.fact467 («conditional_rule.sum-scattered» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic150 _ _ _ Shared03.fact467 («conditional_rule.sum-scattered» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact283 : ¬(DiscreteTopology (sp0)) :=
-  propLogic151 _ _ _ Shared03.fact344 («conditional_rule.sum-discrete» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic150 _ _ _ Shared03.fact344 («conditional_rule.sum-discrete» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact284 : TopologyByExample.PunctiformSpace (sp0) :=
-  propLogic152 _ _ _ Shared00.fact81 Shared03.fact417 («conditional_rule.sum-punctiform» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared00.fact81 Shared03.fact417 («conditional_rule.sum-punctiform» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact285 : TopologyByExample.HasCountableDispersionSet (sp0) :=
-  propLogic152 _ _ _ Shared02.fact344 Shared03.fact390 («conditional_rule.sum-has-countable-dispersion-set» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared02.fact346 Shared03.fact390 («conditional_rule.sum-has-countable-dispersion-set» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact286 : ¬(ContractibleSpace (sp0)) :=
   propLogic6 _ _ fact274 (fun _ ↦ «conditional_rule.contractible-implies-path-connected» (X := (sp0)))
 private theorem fact287 : ¬(TopologyByExample.FixedPointProperty (sp0)) :=
   propLogic7 _ _ fact273 (fun _ ↦ «conditional_rule.fixed-point-property-implies-connected» (X := (sp0)))
 private theorem fact288 : ¬(CompactSpace (sp0)) :=
-  propLogic153 _ _ _ Shared03.fact368 («conditional_rule.sum-compact» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic152 _ _ _ Shared03.fact368 («conditional_rule.sum-compact» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact289 : LocallyCompactSpace (sp0) :=
-  propLogic152 _ _ _ Shared03.fact351 Shared03.fact408 («conditional_rule.sum-locally-compact» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared03.fact351 Shared03.fact408 («conditional_rule.sum-locally-compact» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact290 : SigmaCompactSpace (sp0) :=
-  propLogic152 _ _ _ Shared03.fact474 Shared03.fact423 («conditional_rule.sum-sigma-compact» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared03.fact474 Shared03.fact423 («conditional_rule.sum-sigma-compact» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact291 : ¬(TopologyByExample.NowhereLocallyCompactSpace (sp0)) :=
-  propLogic151 _ _ _ Shared03.fact355 («conditional_rule.sum-nowhere-locally-compact» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic150 _ _ _ Shared03.fact355 («conditional_rule.sum-nowhere-locally-compact» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact292 : TopologyByExample.HasIsolatedPoint (sp0) :=
-  propLogic154 _ _ _ Shared03.fact393 («conditional_rule.sum-has-isolated-point-clauses» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic153 _ _ _ Shared03.fact393 («conditional_rule.sum-has-isolated-point-clauses» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact293 : ¬(TopologyByExample.HomogeneousSpace (sp0)) :=
-  propLogic155 _ _ _ _ _ _ _ _ _ _ _ _ _ Shared03.fact344 Shared03.fact393 («conditional_rule.sum-discrete-crowded-symmetry» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic154 _ _ _ _ _ _ _ _ _ _ _ _ _ Shared03.fact344 Shared03.fact393 («conditional_rule.sum-discrete-crowded-symmetry» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact294 : ¬(TopologyByExample.BihomogeneousSpace (sp0)) :=
   propLogic6 _ _ fact293 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp0)))
 private theorem fact295 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp0)) :=
-  propLogic147 _ _ _ _ _ _ _ Shared03.fact489 Shared03.fact397 Shared03.fact418 Shared03.fact383 («conditional_rule.sum-not-cdh-scattered-not-discrete» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic146 _ _ _ _ _ _ _ Shared03.fact489 Shared03.fact397 Shared03.fact418 Shared03.fact383 («conditional_rule.sum-not-cdh-scattered-not-discrete» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact296 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp0)) :=
   propLogic6 _ _ fact294 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp0)))
 private theorem fact297 : ¬(TopologyByExample.RigidSpace (sp0)) :=
-  propLogic156 _ _ _ Shared00.fact89 («conditional_rule.sum-not-rigid-clauses» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic155 _ _ _ Shared00.fact89 («conditional_rule.sum-not-rigid-clauses» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact298 : SecondCountableTopology (sp0) :=
-  propLogic152 _ _ _ Shared03.fact489 Shared03.fact397 («conditional_rule.sum-second-countable» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared03.fact489 Shared03.fact397 («conditional_rule.sum-second-countable» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact299 : T1Space (sp0) :=
-  propLogic152 _ _ _ Shared02.fact374 Shared03.fact399 («conditional_rule.sum-t1» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared02.fact376 Shared03.fact399 («conditional_rule.sum-t1» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact300 : ∃ o : LinearOrder (sp0), @OrderTopology (sp0) _ o.toPreorder := by
@@ -962,25 +962,25 @@ private theorem fact300 : ∃ o : LinearOrder (sp0), @OrderTopology (sp0) _ o.to
     have h687 : ∃ o : LinearOrder (sp0), @OrderTopology (sp0) _ o.toPreorder := propLogic49 (∃ o : LinearOrder (sp0), @OrderTopology (sp0) _ o.toPreorder) (SecondCountableTopology (sp0)) (T1Space (sp0)) (ZeroDimensionalSpace (sp0)) fact281 fact298 fact299 h692
     exact h687
 private theorem fact301 : TopologyByExample.EmbeddableInRealLine (sp0) :=
-  propLogic152 _ _ _ Shared03.fact445 Shared03.fact384 («conditional_rule.sum-embeddable-in-real-line» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared03.fact445 Shared03.fact384 («conditional_rule.sum-embeddable-in-real-line» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact302 : TopologyByExample.DimAtMostOneSpace (sp0) :=
-  propLogic152 _ _ _ Shared03.fact454 Shared03.fact381 («conditional_rule.sum-dim-at-most-one» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared03.fact454 Shared03.fact381 («conditional_rule.sum-dim-at-most-one» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact303 : TopologyByExample.FiniteDimensionalSpace (sp0) :=
-  propLogic152 _ _ _ Shared03.fact455 Shared03.fact387 («conditional_rule.sum-finite-dimensional» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared03.fact455 Shared03.fact387 («conditional_rule.sum-finite-dimensional» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact304 : TopologyByExample.CountableDimensionalSpace (sp0) :=
-  propLogic152 _ _ _ Shared03.fact446 Shared03.fact377 («conditional_rule.sum-countable-dimensional» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared03.fact446 Shared03.fact377 («conditional_rule.sum-countable-dimensional» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact305 : TopologyByExample.WeaklyInfiniteDimensionalSpace (sp0) :=
-  propLogic152 _ _ _ Shared03.fact492 Shared03.fact435 («conditional_rule.sum-weakly-infinite-dimensional» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared03.fact492 Shared03.fact435 («conditional_rule.sum-weakly-infinite-dimensional» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact306 : TopologicalSpace.IsCompletelyMetrizableSpace (sp0) :=
-  propLogic152 _ _ _ Shared03.fact337 Shared03.fact374 («conditional_rule.sum-completely-metrizable» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared03.fact337 Shared03.fact374 («conditional_rule.sum-completely-metrizable» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact307 : TopologicalSpace.SeparableSpace (sp0) :=
-  propLogic152 _ _ _ Shared03.fact361 Shared03.fact420 («conditional_rule.sum-separable» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic151 _ _ _ Shared03.fact361 Shared03.fact420 («conditional_rule.sum-separable» (X := (ℕ → Bool)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact308 : TotallyDisconnectedSpace (sp3) :=
   propLogic59 _ _ _ Shared01.fact449 Shared03.fact410 («conditional_rule.sum-totally-disconnected» (X := (ℕ → Bool)) (Y := (OnePoint (ℕ))))
 private theorem fact309 : ¬(DiscreteTopology (sp3)) :=
   propLogic51 _ _ _ Shared03.fact344 («conditional_rule.sum-discrete» (X := (ℕ → Bool)) (Y := (OnePoint (ℕ))))
 private theorem fact310 : ¬(PreconnectedSpace (sp3)) :=
-  propLogic113 _ _ _ fact308 fact309 (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (sp3)))
+  propLogic112 _ _ _ fact308 fact309 (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (sp3)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact311 : ∃ o : LinearOrder (sp3), @OrderTopology (sp3) _ o.toPreorder := by
@@ -993,10 +993,10 @@ private theorem fact311 : ∃ o : LinearOrder (sp3), @OrderTopology (sp3) _ o.to
       let X : Type _ := ℕ → Bool
       let Y : Type _ := OnePoint (ℕ)
       exact («conditional_rule.sum-linearly-orderable-compact» (X := X) (Y := Y) : ((CompactSpace (ℕ → Bool)) → (CompactSpace (OnePoint (ℕ))) → (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) → (∃ o : LinearOrder (OnePoint (ℕ)), @OrderTopology (OnePoint (ℕ)) _ o.toPreorder) → (∃ o : LinearOrder (sp3), @OrderTopology (sp3) _ o.toPreorder)) ∧ ((CompactSpace (ℕ → Bool)) → (CompactSpace (OnePoint (ℕ))) → (∃ o : LinearOrder (sp3), @OrderTopology (sp3) _ o.toPreorder) → (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder)) ∧ ((CompactSpace (ℕ → Bool)) → (CompactSpace (OnePoint (ℕ))) → (∃ o : LinearOrder (sp3), @OrderTopology (sp3) _ o.toPreorder) → (∃ o : LinearOrder (OnePoint (ℕ)), @OrderTopology (OnePoint (ℕ)) _ o.toPreorder)))
-    have h714 : ∃ o : LinearOrder (sp3), @OrderTopology (sp3) _ o.toPreorder := propLogic157 (CompactSpace (OnePoint (ℕ))) (CompactSpace (ℕ → Bool)) (∃ o : LinearOrder (sp3), @OrderTopology (sp3) _ o.toPreorder) (∃ o : LinearOrder (OnePoint (ℕ)), @OrderTopology (OnePoint (ℕ)) _ o.toPreorder) (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) Shared02.fact314 Shared03.fact371 Shared03.fact490 Shared02.fact116 h715
+    have h714 : ∃ o : LinearOrder (sp3), @OrderTopology (sp3) _ o.toPreorder := propLogic156 (CompactSpace (OnePoint (ℕ))) (CompactSpace (ℕ → Bool)) (∃ o : LinearOrder (sp3), @OrderTopology (sp3) _ o.toPreorder) (∃ o : LinearOrder (OnePoint (ℕ)), @OrderTopology (OnePoint (ℕ)) _ o.toPreorder) (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) Shared02.fact316 Shared03.fact371 Shared03.fact490 Shared02.fact116 h715
     exact h714
 private theorem fact312 : ¬(LocallyPathConnectedSpace (ℕ → Bool)) :=
-  propLogic158 _ _ _ Shared02.fact42 («conditional_rule.countable-power-locally-path-connected» (X := (Bool)))
+  propLogic157 _ _ _ Shared02.fact42 («conditional_rule.countable-power-locally-path-connected» (X := (Bool)))
 private theorem fact313 : ¬(LocallyPathConnectedSpace (sp3)) :=
   propLogic51 _ _ _ fact312 («conditional_rule.sum-locally-path-connected» (X := (ℕ → Bool)) (Y := (OnePoint (ℕ))))
 set_option maxHeartbeats 0 in
@@ -1015,7 +1015,7 @@ private theorem fact314 : ¬(TopologyByExample.PathPreconnectedSpace (sp3)) := b
 private theorem fact315 : ¬(LocallyConnectedSpace (sp3)) :=
   propLogic51 _ _ _ Shared03.fact463 («conditional_rule.sum-locally-connected» (X := (ℕ → Bool)) (Y := (OnePoint (ℕ))))
 private theorem fact316 : CompactSpace (sp3) :=
-  propLogic59 _ _ _ Shared02.fact314 Shared03.fact371 («conditional_rule.sum-compact» (X := (ℕ → Bool)) (Y := (OnePoint (ℕ))))
+  propLogic59 _ _ _ Shared02.fact316 Shared03.fact371 («conditional_rule.sum-compact» (X := (ℕ → Bool)) (Y := (OnePoint (ℕ))))
 private theorem fact317 : NormalSpace (ℕ → Bool) :=
   propLogic0 _ _ Shared03.fact491 (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (ℕ → Bool)))
 private theorem fact318 : NormalSpace (sp3) :=
@@ -1027,7 +1027,7 @@ private theorem fact320 : ¬(TopologyByExample.StronglyConnectedSpace (ℕ → B
 private theorem fact321 : ¬(TopologyByExample.StronglyConnectedSpace (sp3)) :=
   propLogic53 _ _ _ fact320 («conditional_rule.sum-strongly-connected-summands» (X := (ℕ → Bool)) (Y := (OnePoint (ℕ))))
 private theorem fact322 : ¬(TopologyByExample.BiconnectedSpace (sp3)) :=
-  propLogic159 _ _ _ _ fact316 fact318 fact321 (fun _ _ _ ↦ «conditional_rule.compact-normal-biconnected-implies-strongly-connected» (X := (sp3)))
+  propLogic158 _ _ _ _ fact316 fact318 fact321 (fun _ _ _ ↦ «conditional_rule.compact-normal-biconnected-implies-strongly-connected» (X := (sp3)))
 private theorem fact323 : ¬(TopologyByExample.HasDispersionPoint (sp3)) :=
   propLogic7 _ _ fact322 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp3)))
 private theorem fact324 : TopologyByExample.TotallyPathDisconnectedSpace (sp3) :=
@@ -1041,7 +1041,7 @@ private theorem fact327 : ¬(TopologyByExample.ScatteredSpace (sp3)) :=
 private theorem fact328 : TopologyByExample.PunctiformSpace (sp3) :=
   propLogic59 _ _ _ Shared00.fact81 Shared03.fact416 («conditional_rule.sum-punctiform» (X := (ℕ → Bool)) (Y := (OnePoint (ℕ))))
 private theorem fact329 : TopologyByExample.HasCountableDispersionSet (sp3) :=
-  propLogic59 _ _ _ Shared02.fact344 Shared03.fact389 («conditional_rule.sum-has-countable-dispersion-set» (X := (ℕ → Bool)) (Y := (OnePoint (ℕ))))
+  propLogic59 _ _ _ Shared02.fact346 Shared03.fact389 («conditional_rule.sum-has-countable-dispersion-set» (X := (ℕ → Bool)) (Y := (OnePoint (ℕ))))
 private theorem fact330 : ¬(ContractibleSpace (sp3)) :=
   propLogic6 _ _ fact314 (fun _ ↦ «conditional_rule.contractible-implies-path-connected» (X := (sp3)))
 private theorem fact331 : ¬(TopologyByExample.FixedPointProperty (sp3)) :=
@@ -1055,11 +1055,11 @@ private theorem fact334 : ¬(TopologyByExample.NowhereLocallyCompactSpace (sp3))
 private theorem fact335 : TopologyByExample.HasIsolatedPoint (sp3) :=
   propLogic60 _ _ _ Shared02.fact115 («conditional_rule.sum-has-isolated-point-clauses» (X := (ℕ → Bool)) (Y := (OnePoint (ℕ))))
 private theorem fact336 : ¬(TopologyByExample.HomogeneousSpace (sp3)) :=
-  propLogic160 _ _ _ _ _ _ _ _ _ _ _ _ _ Shared03.fact344 Shared02.fact115 («conditional_rule.sum-discrete-crowded-symmetry» (X := (ℕ → Bool)) (Y := (OnePoint (ℕ))))
+  propLogic159 _ _ _ _ _ _ _ _ _ _ _ _ _ Shared03.fact344 Shared02.fact115 («conditional_rule.sum-discrete-crowded-symmetry» (X := (ℕ → Bool)) (Y := (OnePoint (ℕ))))
 private theorem fact337 : ¬(TopologyByExample.BihomogeneousSpace (sp3)) :=
   propLogic6 _ _ fact336 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp3)))
 private theorem fact338 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp3)) :=
-  propLogic147 _ _ _ _ _ _ _ Shared03.fact489 Shared03.fact396 Shared03.fact409 Shared03.fact382 («conditional_rule.sum-not-cdh-scattered-not-discrete» (X := (ℕ → Bool)) (Y := (OnePoint (ℕ))))
+  propLogic146 _ _ _ _ _ _ _ Shared03.fact489 Shared03.fact396 Shared03.fact409 Shared03.fact382 («conditional_rule.sum-not-cdh-scattered-not-discrete» (X := (ℕ → Bool)) (Y := (OnePoint (ℕ))))
 private theorem fact339 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp3)) :=
   propLogic6 _ _ fact337 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp3)))
 private theorem fact340 : ¬(TopologyByExample.RigidSpace (sp3)) :=
@@ -1083,7 +1083,7 @@ private theorem fact348 : ¬(TopologyByExample.BiconnectedSpace ((ℕ → Bool) 
 private theorem fact349 : ¬(TopologyByExample.HomeomorphismFixedPointProperty ((ℕ → Bool) ⊕ (ℕ))) :=
   propLogic57 _ _ _ Shared00.fact69 Shared00.fact135 («conditional_rule.sum-hfpp-reflects» (X := (ℕ → Bool)) (Y := (ℕ)))
 private theorem fact350 : ¬(TopologyByExample.HasDispersionPoint ((ℕ → Bool) ⊕ (ℕ))) :=
-  propLogic112 _ _ _ Shared01.fact433 fact349 (fun _ _ ↦ «conditional_rule.t1-dispersion-implies-hfpp» (X := ((ℕ → Bool) ⊕ (ℕ))))
+  propLogic111 _ _ _ Shared01.fact433 fact349 (fun _ _ ↦ «conditional_rule.t1-dispersion-implies-hfpp» (X := ((ℕ → Bool) ⊕ (ℕ))))
 private theorem fact351 : TopologyByExample.TotallyPathDisconnectedSpace ((ℕ → Bool) ⊕ (ℕ)) :=
   propLogic59 _ _ _ Shared03.fact366 Shared03.fact56 («conditional_rule.sum-totally-path-disconnected» (X := (ℕ → Bool)) (Y := (ℕ)))
 private theorem fact352 : TotallySeparatedSpace ((ℕ → Bool) ⊕ (ℕ)) :=
@@ -1095,7 +1095,7 @@ private theorem fact354 : TopologyByExample.PunctiformSpace ((ℕ → Bool) ⊕ 
 private theorem fact355 : ¬(TopologyByExample.HomogeneousSpace ((ℕ → Bool) ⊕ (ℕ))) :=
   have _h802 : Nonempty (ℕ → Bool) := condition38
   have _h803 : Nonempty ℕ := condition88
-  propLogic137 _ _ _ Shared03.fact463 Shared03.fact403 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℕ → Bool)) (Y := (ℕ)))
+  propLogic136 _ _ _ Shared03.fact463 Shared03.fact403 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℕ → Bool)) (Y := (ℕ)))
 private theorem fact356 : ¬(TopologyByExample.BihomogeneousSpace ((ℕ → Bool) ⊕ (ℕ))) :=
   propLogic6 _ _ fact355 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := ((ℕ → Bool) ⊕ (ℕ))))
 private theorem fact357 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure ((ℕ → Bool) ⊕ (ℕ))) :=
@@ -1134,7 +1134,7 @@ private theorem fact371 : TopologyByExample.AdmitsTopologicalGroupStructure ((�
 private theorem fact372 : ¬(TopologyByExample.BiconnectedSpace (ℕ → Bool)) :=
   propLogic6 _ _ Shared00.fact49 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (ℕ → Bool)))
 private theorem fact373 : ¬(TopologyByExample.HasDispersionPoint (ℕ → Bool)) :=
-  propLogic112 _ _ _ Shared02.fact374 Shared00.fact69 (fun _ _ ↦ «conditional_rule.t1-dispersion-implies-hfpp» (X := (ℕ → Bool)))
+  propLogic111 _ _ _ Shared02.fact376 Shared00.fact69 (fun _ _ ↦ «conditional_rule.t1-dispersion-implies-hfpp» (X := (ℕ → Bool)))
 -- 0000000000001000000000100001111: sum(circle, baire-space)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -1150,15 +1150,15 @@ theorem existsRow142 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X
 -- 0000000000001001110000100001111: sum(circle, cantor-set)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness144 : (¬(PreconnectedSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(LocallyConnectedSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TotallyDisconnectedSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TotallySeparatedSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(ZeroDimensionalSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.ScatteredSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(DiscreteTopology ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.PunctiformSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (TopologyByExample.HasCountableDispersionSet ((Circle) ⊕ (ℕ → Bool))) ∧ (¬(ContractibleSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.FixedPointProperty ((Circle) ⊕ (ℕ → Bool)))) ∧ (CompactSpace ((Circle) ⊕ (ℕ → Bool))) ∧ (LocallyCompactSpace ((Circle) ⊕ (ℕ → Bool))) ∧ (SigmaCompactSpace ((Circle) ⊕ (ℕ → Bool))) ∧ (¬(TopologyByExample.NowhereLocallyCompactSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.HasIsolatedPoint ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.HomogeneousSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.BihomogeneousSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (TopologyByExample.CountableDenseHomogeneousSpace ((Circle) ⊕ (ℕ → Bool))) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.RigidSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(∃ o : LinearOrder ((Circle) ⊕ (ℕ → Bool)), @OrderTopology ((Circle) ⊕ (ℕ → Bool)) _ o.toPreorder)) ∧ (¬(TopologyByExample.EmbeddableInRealLine ((Circle) ⊕ (ℕ → Bool)))) ∧ (TopologyByExample.DimAtMostOneSpace ((Circle) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.FiniteDimensionalSpace ((Circle) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.CountableDimensionalSpace ((Circle) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.WeaklyInfiniteDimensionalSpace ((Circle) ⊕ (ℕ → Bool))) := ⟨fact39, fact40, Shared02.fact360, fact41, fact42, Shared02.fact381, Shared02.fact377, Shared02.fact383, Shared02.fact391, Shared02.fact364, Shared02.fact338, Shared02.fact362, Shared02.fact345, fact43, fact44, Shared02.fact315, Shared02.fact358, Shared02.fact371, fact45, Shared02.fact354, fact46, fact47, Shared02.fact324, fact48, fact49, Shared02.fact355, Shared02.fact340, Shared02.fact336, Shared02.fact342, Shared02.fact334, Shared02.fact389⟩
+theorem witness144 : (¬(PreconnectedSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(LocallyConnectedSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TotallyDisconnectedSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TotallySeparatedSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(ZeroDimensionalSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.ScatteredSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(DiscreteTopology ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.PunctiformSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (TopologyByExample.HasCountableDispersionSet ((Circle) ⊕ (ℕ → Bool))) ∧ (¬(ContractibleSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.FixedPointProperty ((Circle) ⊕ (ℕ → Bool)))) ∧ (CompactSpace ((Circle) ⊕ (ℕ → Bool))) ∧ (LocallyCompactSpace ((Circle) ⊕ (ℕ → Bool))) ∧ (SigmaCompactSpace ((Circle) ⊕ (ℕ → Bool))) ∧ (¬(TopologyByExample.NowhereLocallyCompactSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.HasIsolatedPoint ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.HomogeneousSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.BihomogeneousSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (TopologyByExample.CountableDenseHomogeneousSpace ((Circle) ⊕ (ℕ → Bool))) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(TopologyByExample.RigidSpace ((Circle) ⊕ (ℕ → Bool)))) ∧ (¬(∃ o : LinearOrder ((Circle) ⊕ (ℕ → Bool)), @OrderTopology ((Circle) ⊕ (ℕ → Bool)) _ o.toPreorder)) ∧ (¬(TopologyByExample.EmbeddableInRealLine ((Circle) ⊕ (ℕ → Bool)))) ∧ (TopologyByExample.DimAtMostOneSpace ((Circle) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.FiniteDimensionalSpace ((Circle) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.CountableDimensionalSpace ((Circle) ⊕ (ℕ → Bool))) ∧ (TopologyByExample.WeaklyInfiniteDimensionalSpace ((Circle) ⊕ (ℕ → Bool))) := ⟨fact39, fact40, Shared02.fact362, fact41, fact42, Shared02.fact383, Shared02.fact379, Shared02.fact385, Shared02.fact393, Shared02.fact366, Shared02.fact340, Shared02.fact364, Shared02.fact347, fact43, fact44, Shared02.fact317, Shared02.fact360, Shared02.fact373, fact45, Shared02.fact356, fact46, fact47, Shared02.fact326, fact48, fact49, Shared02.fact357, Shared02.fact342, Shared02.fact338, Shared02.fact344, Shared02.fact336, Shared02.fact391⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises144 : Core.studyRow ((Circle) ⊕ (ℕ → Bool)) = (fun i ↦ (2017693696 : Nat).testBit i.val) :=
-  Core.mk_realises 2017693696 (dec_false fact39) (dec_false fact40) (dec_false Shared02.fact360) (dec_false fact41) (dec_false fact42) (dec_false Shared02.fact381) (dec_false Shared02.fact377) (dec_false Shared02.fact383) (dec_false Shared02.fact391) (dec_false Shared02.fact364) (dec_false Shared02.fact338) (dec_false Shared02.fact362) (dec_true Shared02.fact345) (dec_false fact43) (dec_false fact44) (dec_true Shared02.fact315) (dec_true Shared02.fact358) (dec_true Shared02.fact371) (dec_false fact45) (dec_false Shared02.fact354) (dec_false fact46) (dec_false fact47) (dec_true Shared02.fact324) (dec_false fact48) (dec_false fact49) (dec_false Shared02.fact355) (dec_false Shared02.fact340) (dec_true Shared02.fact336) (dec_true Shared02.fact342) (dec_true Shared02.fact334) (dec_true Shared02.fact389)
+  Core.mk_realises 2017693696 (dec_false fact39) (dec_false fact40) (dec_false Shared02.fact362) (dec_false fact41) (dec_false fact42) (dec_false Shared02.fact383) (dec_false Shared02.fact379) (dec_false Shared02.fact385) (dec_false Shared02.fact393) (dec_false Shared02.fact366) (dec_false Shared02.fact340) (dec_false Shared02.fact364) (dec_true Shared02.fact347) (dec_false fact43) (dec_false fact44) (dec_true Shared02.fact317) (dec_true Shared02.fact360) (dec_true Shared02.fact373) (dec_false fact45) (dec_false Shared02.fact356) (dec_false fact46) (dec_false fact47) (dec_true Shared02.fact326) (dec_false fact48) (dec_false fact49) (dec_false Shared02.fact357) (dec_false Shared02.fact342) (dec_true Shared02.fact338) (dec_true Shared02.fact344) (dec_true Shared02.fact336) (dec_true Shared02.fact391)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow144 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (2017693696 : Nat).testBit i.val) :=
-  ⟨((Circle) ⊕ (ℕ → Bool)), inferInstance, ⟨Shared02.fact320, Shared02.fact368⟩, realises144⟩
+  ⟨((Circle) ⊕ (ℕ → Bool)), inferInstance, ⟨Shared02.fact322, Shared02.fact370⟩, realises144⟩
 -- 0000000000001000000100100001111: sum(sum(circle, baire-space), finite-discrete)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -1234,15 +1234,15 @@ theorem existsRow152 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X
 -- 1110000000001001110011110001111: circle
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness153 : (PreconnectedSpace Circle) ∧ (TopologyByExample.PathPreconnectedSpace Circle) ∧ (LocallyConnectedSpace Circle) ∧ (¬(TopologyByExample.BiconnectedSpace Circle)) ∧ (¬(TopologyByExample.HasDispersionPoint Circle)) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace Circle)) ∧ (¬(TotallyDisconnectedSpace Circle)) ∧ (¬(TotallySeparatedSpace Circle)) ∧ (¬(ZeroDimensionalSpace Circle)) ∧ (¬(TopologyByExample.ScatteredSpace Circle)) ∧ (¬(DiscreteTopology Circle)) ∧ (¬(TopologyByExample.PunctiformSpace Circle)) ∧ (TopologyByExample.HasCountableDispersionSet Circle) ∧ (¬(ContractibleSpace Circle)) ∧ (¬(TopologyByExample.FixedPointProperty Circle)) ∧ (CompactSpace Circle) ∧ (LocallyCompactSpace Circle) ∧ (SigmaCompactSpace Circle) ∧ (¬(TopologyByExample.NowhereLocallyCompactSpace Circle)) ∧ (¬(TopologyByExample.HasIsolatedPoint Circle)) ∧ (TopologyByExample.HomogeneousSpace Circle) ∧ (TopologyByExample.BihomogeneousSpace Circle) ∧ (TopologyByExample.CountableDenseHomogeneousSpace Circle) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure Circle) ∧ (¬(TopologyByExample.RigidSpace Circle)) ∧ (¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder)) ∧ (¬(TopologyByExample.EmbeddableInRealLine Circle)) ∧ (TopologyByExample.DimAtMostOneSpace Circle) ∧ (TopologyByExample.FiniteDimensionalSpace Circle) ∧ (TopologyByExample.CountableDimensionalSpace Circle) ∧ (TopologyByExample.WeaklyInfiniteDimensionalSpace Circle) := ⟨Shared01.fact11, Shared01.fact10, Shared01.fact34, fact270, fact271, Shared02.fact380, Shared02.fact376, Shared02.fact382, Shared02.fact390, Shared01.fact41, Shared02.fact350, Shared02.fact361, Shared02.fact343, Shared01.fact12, Shared01.fact28, Shared02.fact313, Shared02.fact356, Shared02.fact369, Shared01.fact37, Shared02.fact351, Shared02.fact348, Shared02.fact347, Shared02.fact321, Shared02.fact346, Shared01.fact40, Shared02.fact349, Shared02.fact339, Shared02.fact325, Shared02.fact326, Shared02.fact331, Shared02.fact385⟩
+theorem witness153 : (PreconnectedSpace Circle) ∧ (TopologyByExample.PathPreconnectedSpace Circle) ∧ (LocallyConnectedSpace Circle) ∧ (¬(TopologyByExample.BiconnectedSpace Circle)) ∧ (¬(TopologyByExample.HasDispersionPoint Circle)) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace Circle)) ∧ (¬(TotallyDisconnectedSpace Circle)) ∧ (¬(TotallySeparatedSpace Circle)) ∧ (¬(ZeroDimensionalSpace Circle)) ∧ (¬(TopologyByExample.ScatteredSpace Circle)) ∧ (¬(DiscreteTopology Circle)) ∧ (¬(TopologyByExample.PunctiformSpace Circle)) ∧ (TopologyByExample.HasCountableDispersionSet Circle) ∧ (¬(ContractibleSpace Circle)) ∧ (¬(TopologyByExample.FixedPointProperty Circle)) ∧ (CompactSpace Circle) ∧ (LocallyCompactSpace Circle) ∧ (SigmaCompactSpace Circle) ∧ (¬(TopologyByExample.NowhereLocallyCompactSpace Circle)) ∧ (¬(TopologyByExample.HasIsolatedPoint Circle)) ∧ (TopologyByExample.HomogeneousSpace Circle) ∧ (TopologyByExample.BihomogeneousSpace Circle) ∧ (TopologyByExample.CountableDenseHomogeneousSpace Circle) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure Circle) ∧ (¬(TopologyByExample.RigidSpace Circle)) ∧ (¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder)) ∧ (¬(TopologyByExample.EmbeddableInRealLine Circle)) ∧ (TopologyByExample.DimAtMostOneSpace Circle) ∧ (TopologyByExample.FiniteDimensionalSpace Circle) ∧ (TopologyByExample.CountableDimensionalSpace Circle) ∧ (TopologyByExample.WeaklyInfiniteDimensionalSpace Circle) := ⟨Shared01.fact11, Shared01.fact10, Shared01.fact34, fact270, fact271, Shared02.fact382, Shared02.fact378, Shared02.fact384, Shared02.fact392, Shared01.fact41, Shared02.fact352, Shared02.fact363, Shared02.fact345, Shared01.fact12, Shared01.fact28, Shared02.fact315, Shared02.fact358, Shared02.fact371, Shared01.fact37, Shared02.fact353, Shared02.fact350, Shared02.fact349, Shared02.fact323, Shared02.fact348, Shared01.fact40, Shared02.fact351, Shared02.fact341, Shared02.fact327, Shared02.fact328, Shared02.fact333, Shared02.fact387⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises153 : Core.studyRow (Circle) = (fun i ↦ (2029228039 : Nat).testBit i.val) :=
-  Core.mk_realises 2029228039 (dec_true Shared01.fact11) (dec_true Shared01.fact10) (dec_true Shared01.fact34) (dec_false fact270) (dec_false fact271) (dec_false Shared02.fact380) (dec_false Shared02.fact376) (dec_false Shared02.fact382) (dec_false Shared02.fact390) (dec_false Shared01.fact41) (dec_false Shared02.fact350) (dec_false Shared02.fact361) (dec_true Shared02.fact343) (dec_false Shared01.fact12) (dec_false Shared01.fact28) (dec_true Shared02.fact313) (dec_true Shared02.fact356) (dec_true Shared02.fact369) (dec_false Shared01.fact37) (dec_false Shared02.fact351) (dec_true Shared02.fact348) (dec_true Shared02.fact347) (dec_true Shared02.fact321) (dec_true Shared02.fact346) (dec_false Shared01.fact40) (dec_false Shared02.fact349) (dec_false Shared02.fact339) (dec_true Shared02.fact325) (dec_true Shared02.fact326) (dec_true Shared02.fact331) (dec_true Shared02.fact385)
+  Core.mk_realises 2029228039 (dec_true Shared01.fact11) (dec_true Shared01.fact10) (dec_true Shared01.fact34) (dec_false fact270) (dec_false fact271) (dec_false Shared02.fact382) (dec_false Shared02.fact378) (dec_false Shared02.fact384) (dec_false Shared02.fact392) (dec_false Shared01.fact41) (dec_false Shared02.fact352) (dec_false Shared02.fact363) (dec_true Shared02.fact345) (dec_false Shared01.fact12) (dec_false Shared01.fact28) (dec_true Shared02.fact315) (dec_true Shared02.fact358) (dec_true Shared02.fact371) (dec_false Shared01.fact37) (dec_false Shared02.fact353) (dec_true Shared02.fact350) (dec_true Shared02.fact349) (dec_true Shared02.fact323) (dec_true Shared02.fact348) (dec_false Shared01.fact40) (dec_false Shared02.fact351) (dec_false Shared02.fact341) (dec_true Shared02.fact327) (dec_true Shared02.fact328) (dec_true Shared02.fact333) (dec_true Shared02.fact387)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow153 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (2029228039 : Nat).testBit i.val) :=
-  ⟨(Circle), inferInstance, ⟨Shared02.fact318, Shared02.fact328⟩, realises153⟩
+  ⟨(Circle), inferInstance, ⟨Shared02.fact320, Shared02.fact330⟩, realises153⟩
 -- 0000011110011000110100000111111: sum(cantor-set, sum(one-point-compactification(discrete-naturals), discrete-naturals))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -1282,23 +1282,23 @@ theorem existsRow180 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X
 -- 0000011110011000110011110111111: product(cantor-set, discrete-naturals)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness183 : (¬(PreconnectedSpace ((ℕ → Bool) × (ℕ)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((ℕ → Bool) × (ℕ)))) ∧ (¬(LocallyConnectedSpace ((ℕ → Bool) × (ℕ)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((ℕ → Bool) × (ℕ)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((ℕ → Bool) × (ℕ)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((ℕ → Bool) × (ℕ))) ∧ (TotallyDisconnectedSpace ((ℕ → Bool) × (ℕ))) ∧ (TotallySeparatedSpace ((ℕ → Bool) × (ℕ))) ∧ (ZeroDimensionalSpace ((ℕ → Bool) × (ℕ))) ∧ (¬(TopologyByExample.ScatteredSpace ((ℕ → Bool) × (ℕ)))) ∧ (¬(DiscreteTopology ((ℕ → Bool) × (ℕ)))) ∧ (TopologyByExample.PunctiformSpace ((ℕ → Bool) × (ℕ))) ∧ (TopologyByExample.HasCountableDispersionSet ((ℕ → Bool) × (ℕ))) ∧ (¬(ContractibleSpace ((ℕ → Bool) × (ℕ)))) ∧ (¬(TopologyByExample.FixedPointProperty ((ℕ → Bool) × (ℕ)))) ∧ (¬(CompactSpace ((ℕ → Bool) × (ℕ)))) ∧ (LocallyCompactSpace ((ℕ → Bool) × (ℕ))) ∧ (SigmaCompactSpace ((ℕ → Bool) × (ℕ))) ∧ (¬(TopologyByExample.NowhereLocallyCompactSpace ((ℕ → Bool) × (ℕ)))) ∧ (¬(TopologyByExample.HasIsolatedPoint ((ℕ → Bool) × (ℕ)))) ∧ (TopologyByExample.HomogeneousSpace ((ℕ → Bool) × (ℕ))) ∧ (TopologyByExample.BihomogeneousSpace ((ℕ → Bool) × (ℕ))) ∧ (TopologyByExample.CountableDenseHomogeneousSpace ((ℕ → Bool) × (ℕ))) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure ((ℕ → Bool) × (ℕ))) ∧ (¬(TopologyByExample.RigidSpace ((ℕ → Bool) × (ℕ)))) ∧ (∃ o : LinearOrder ((ℕ → Bool) × (ℕ)), @OrderTopology ((ℕ → Bool) × (ℕ)) _ o.toPreorder) ∧ (TopologyByExample.EmbeddableInRealLine ((ℕ → Bool) × (ℕ))) ∧ (TopologyByExample.DimAtMostOneSpace ((ℕ → Bool) × (ℕ))) ∧ (TopologyByExample.FiniteDimensionalSpace ((ℕ → Bool) × (ℕ))) ∧ (TopologyByExample.CountableDimensionalSpace ((ℕ → Bool) × (ℕ))) ∧ (TopologyByExample.WeaklyInfiniteDimensionalSpace ((ℕ → Bool) × (ℕ))) := ⟨fact359, fact360, Shared00.fact295, fact361, fact362, Shared02.fact420, Shared00.fact301, fact363, Shared00.fact284, Shared00.fact298, Shared00.fact286, fact364, Shared00.fact291, fact365, fact366, Shared02.fact394, Shared02.fact405, Shared02.fact413, Shared00.fact296, Shared02.fact399, fact367, fact370, Shared00.fact281, fact371, Shared00.fact297, Shared00.fact293, Shared00.fact289, Shared00.fact285, Shared00.fact290, Shared00.fact282, Shared00.fact303⟩
+theorem witness183 : (¬(PreconnectedSpace ((ℕ → Bool) × (ℕ)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((ℕ → Bool) × (ℕ)))) ∧ (¬(LocallyConnectedSpace ((ℕ → Bool) × (ℕ)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((ℕ → Bool) × (ℕ)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((ℕ → Bool) × (ℕ)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((ℕ → Bool) × (ℕ))) ∧ (TotallyDisconnectedSpace ((ℕ → Bool) × (ℕ))) ∧ (TotallySeparatedSpace ((ℕ → Bool) × (ℕ))) ∧ (ZeroDimensionalSpace ((ℕ → Bool) × (ℕ))) ∧ (¬(TopologyByExample.ScatteredSpace ((ℕ → Bool) × (ℕ)))) ∧ (¬(DiscreteTopology ((ℕ → Bool) × (ℕ)))) ∧ (TopologyByExample.PunctiformSpace ((ℕ → Bool) × (ℕ))) ∧ (TopologyByExample.HasCountableDispersionSet ((ℕ → Bool) × (ℕ))) ∧ (¬(ContractibleSpace ((ℕ → Bool) × (ℕ)))) ∧ (¬(TopologyByExample.FixedPointProperty ((ℕ → Bool) × (ℕ)))) ∧ (¬(CompactSpace ((ℕ → Bool) × (ℕ)))) ∧ (LocallyCompactSpace ((ℕ → Bool) × (ℕ))) ∧ (SigmaCompactSpace ((ℕ → Bool) × (ℕ))) ∧ (¬(TopologyByExample.NowhereLocallyCompactSpace ((ℕ → Bool) × (ℕ)))) ∧ (¬(TopologyByExample.HasIsolatedPoint ((ℕ → Bool) × (ℕ)))) ∧ (TopologyByExample.HomogeneousSpace ((ℕ → Bool) × (ℕ))) ∧ (TopologyByExample.BihomogeneousSpace ((ℕ → Bool) × (ℕ))) ∧ (TopologyByExample.CountableDenseHomogeneousSpace ((ℕ → Bool) × (ℕ))) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure ((ℕ → Bool) × (ℕ))) ∧ (¬(TopologyByExample.RigidSpace ((ℕ → Bool) × (ℕ)))) ∧ (∃ o : LinearOrder ((ℕ → Bool) × (ℕ)), @OrderTopology ((ℕ → Bool) × (ℕ)) _ o.toPreorder) ∧ (TopologyByExample.EmbeddableInRealLine ((ℕ → Bool) × (ℕ))) ∧ (TopologyByExample.DimAtMostOneSpace ((ℕ → Bool) × (ℕ))) ∧ (TopologyByExample.FiniteDimensionalSpace ((ℕ → Bool) × (ℕ))) ∧ (TopologyByExample.CountableDimensionalSpace ((ℕ → Bool) × (ℕ))) ∧ (TopologyByExample.WeaklyInfiniteDimensionalSpace ((ℕ → Bool) × (ℕ))) := ⟨fact359, fact360, Shared00.fact295, fact361, fact362, Shared02.fact422, Shared00.fact301, fact363, Shared00.fact284, Shared00.fact298, Shared00.fact286, fact364, Shared00.fact291, fact365, fact366, Shared02.fact396, Shared02.fact407, Shared02.fact415, Shared00.fact296, Shared02.fact401, fact367, fact370, Shared00.fact281, fact371, Shared00.fact297, Shared00.fact293, Shared00.fact289, Shared00.fact285, Shared00.fact290, Shared00.fact282, Shared00.fact303⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises183 : Core.studyRow ((ℕ → Bool) × (ℕ)) = (fun i ↦ (2129861088 : Nat).testBit i.val) :=
-  Core.mk_realises 2129861088 (dec_false fact359) (dec_false fact360) (dec_false Shared00.fact295) (dec_false fact361) (dec_false fact362) (dec_true Shared02.fact420) (dec_true Shared00.fact301) (dec_true fact363) (dec_true Shared00.fact284) (dec_false Shared00.fact298) (dec_false Shared00.fact286) (dec_true fact364) (dec_true Shared00.fact291) (dec_false fact365) (dec_false fact366) (dec_false Shared02.fact394) (dec_true Shared02.fact405) (dec_true Shared02.fact413) (dec_false Shared00.fact296) (dec_false Shared02.fact399) (dec_true fact367) (dec_true fact370) (dec_true Shared00.fact281) (dec_true fact371) (dec_false Shared00.fact297) (dec_true Shared00.fact293) (dec_true Shared00.fact289) (dec_true Shared00.fact285) (dec_true Shared00.fact290) (dec_true Shared00.fact282) (dec_true Shared00.fact303)
+  Core.mk_realises 2129861088 (dec_false fact359) (dec_false fact360) (dec_false Shared00.fact295) (dec_false fact361) (dec_false fact362) (dec_true Shared02.fact422) (dec_true Shared00.fact301) (dec_true fact363) (dec_true Shared00.fact284) (dec_false Shared00.fact298) (dec_false Shared00.fact286) (dec_true fact364) (dec_true Shared00.fact291) (dec_false fact365) (dec_false fact366) (dec_false Shared02.fact396) (dec_true Shared02.fact407) (dec_true Shared02.fact415) (dec_false Shared00.fact296) (dec_false Shared02.fact401) (dec_true fact367) (dec_true fact370) (dec_true Shared00.fact281) (dec_true fact371) (dec_false Shared00.fact297) (dec_true Shared00.fact293) (dec_true Shared00.fact289) (dec_true Shared00.fact285) (dec_true Shared00.fact290) (dec_true Shared00.fact282) (dec_true Shared00.fact303)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow183 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (2129861088 : Nat).testBit i.val) :=
-  ⟨((ℕ → Bool) × (ℕ)), inferInstance, ⟨Shared02.fact397, Shared02.fact410⟩, realises183⟩
+  ⟨((ℕ → Bool) × (ℕ)), inferInstance, ⟨Shared02.fact399, Shared02.fact412⟩, realises183⟩
 -- 0000011110011001110011110111111: cantor-set
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness185 : (¬(PreconnectedSpace (ℕ → Bool))) ∧ (¬(TopologyByExample.PathPreconnectedSpace (ℕ → Bool))) ∧ (¬(LocallyConnectedSpace (ℕ → Bool))) ∧ (¬(TopologyByExample.BiconnectedSpace (ℕ → Bool))) ∧ (¬(TopologyByExample.HasDispersionPoint (ℕ → Bool))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace (ℕ → Bool)) ∧ (TotallyDisconnectedSpace (ℕ → Bool)) ∧ (TotallySeparatedSpace (ℕ → Bool)) ∧ (ZeroDimensionalSpace (ℕ → Bool)) ∧ (¬(TopologyByExample.ScatteredSpace (ℕ → Bool))) ∧ (¬(DiscreteTopology (ℕ → Bool))) ∧ (TopologyByExample.PunctiformSpace (ℕ → Bool)) ∧ (TopologyByExample.HasCountableDispersionSet (ℕ → Bool)) ∧ (¬(ContractibleSpace (ℕ → Bool))) ∧ (¬(TopologyByExample.FixedPointProperty (ℕ → Bool))) ∧ (CompactSpace (ℕ → Bool)) ∧ (LocallyCompactSpace (ℕ → Bool)) ∧ (SigmaCompactSpace (ℕ → Bool)) ∧ (¬(TopologyByExample.NowhereLocallyCompactSpace (ℕ → Bool))) ∧ (¬(TopologyByExample.HasIsolatedPoint (ℕ → Bool))) ∧ (TopologyByExample.HomogeneousSpace (ℕ → Bool)) ∧ (TopologyByExample.BihomogeneousSpace (ℕ → Bool)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace (ℕ → Bool)) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → Bool)) ∧ (¬(TopologyByExample.RigidSpace (ℕ → Bool))) ∧ (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) ∧ (TopologyByExample.EmbeddableInRealLine (ℕ → Bool)) ∧ (TopologyByExample.DimAtMostOneSpace (ℕ → Bool)) ∧ (TopologyByExample.FiniteDimensionalSpace (ℕ → Bool)) ∧ (TopologyByExample.CountableDimensionalSpace (ℕ → Bool)) ∧ (TopologyByExample.WeaklyInfiniteDimensionalSpace (ℕ → Bool)) := ⟨Shared00.fact49, Shared00.fact51, Shared03.fact463, fact372, fact373, Shared03.fact366, Shared01.fact449, Shared00.fact106, Shared01.fact179, Shared03.fact467, Shared03.fact344, Shared00.fact81, Shared02.fact344, Shared00.fact52, Shared00.fact62, Shared02.fact314, Shared03.fact351, Shared03.fact474, Shared03.fact355, Shared03.fact345, Shared03.fact342, fact369, Shared03.fact442, fact368, Shared00.fact89, Shared03.fact490, Shared03.fact445, Shared03.fact454, Shared03.fact455, Shared03.fact446, Shared03.fact492⟩
+theorem witness185 : (¬(PreconnectedSpace (ℕ → Bool))) ∧ (¬(TopologyByExample.PathPreconnectedSpace (ℕ → Bool))) ∧ (¬(LocallyConnectedSpace (ℕ → Bool))) ∧ (¬(TopologyByExample.BiconnectedSpace (ℕ → Bool))) ∧ (¬(TopologyByExample.HasDispersionPoint (ℕ → Bool))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace (ℕ → Bool)) ∧ (TotallyDisconnectedSpace (ℕ → Bool)) ∧ (TotallySeparatedSpace (ℕ → Bool)) ∧ (ZeroDimensionalSpace (ℕ → Bool)) ∧ (¬(TopologyByExample.ScatteredSpace (ℕ → Bool))) ∧ (¬(DiscreteTopology (ℕ → Bool))) ∧ (TopologyByExample.PunctiformSpace (ℕ → Bool)) ∧ (TopologyByExample.HasCountableDispersionSet (ℕ → Bool)) ∧ (¬(ContractibleSpace (ℕ → Bool))) ∧ (¬(TopologyByExample.FixedPointProperty (ℕ → Bool))) ∧ (CompactSpace (ℕ → Bool)) ∧ (LocallyCompactSpace (ℕ → Bool)) ∧ (SigmaCompactSpace (ℕ → Bool)) ∧ (¬(TopologyByExample.NowhereLocallyCompactSpace (ℕ → Bool))) ∧ (¬(TopologyByExample.HasIsolatedPoint (ℕ → Bool))) ∧ (TopologyByExample.HomogeneousSpace (ℕ → Bool)) ∧ (TopologyByExample.BihomogeneousSpace (ℕ → Bool)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace (ℕ → Bool)) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → Bool)) ∧ (¬(TopologyByExample.RigidSpace (ℕ → Bool))) ∧ (∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder) ∧ (TopologyByExample.EmbeddableInRealLine (ℕ → Bool)) ∧ (TopologyByExample.DimAtMostOneSpace (ℕ → Bool)) ∧ (TopologyByExample.FiniteDimensionalSpace (ℕ → Bool)) ∧ (TopologyByExample.CountableDimensionalSpace (ℕ → Bool)) ∧ (TopologyByExample.WeaklyInfiniteDimensionalSpace (ℕ → Bool)) := ⟨Shared00.fact49, Shared00.fact51, Shared03.fact463, fact372, fact373, Shared03.fact366, Shared01.fact449, Shared00.fact106, Shared01.fact179, Shared03.fact467, Shared03.fact344, Shared00.fact81, Shared02.fact346, Shared00.fact52, Shared00.fact62, Shared02.fact316, Shared03.fact351, Shared03.fact474, Shared03.fact355, Shared03.fact345, Shared03.fact342, fact369, Shared03.fact442, fact368, Shared00.fact89, Shared03.fact490, Shared03.fact445, Shared03.fact454, Shared03.fact455, Shared03.fact446, Shared03.fact492⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises185 : Core.studyRow (ℕ → Bool) = (fun i ↦ (2129893856 : Nat).testBit i.val) :=
-  Core.mk_realises 2129893856 (dec_false Shared00.fact49) (dec_false Shared00.fact51) (dec_false Shared03.fact463) (dec_false fact372) (dec_false fact373) (dec_true Shared03.fact366) (dec_true Shared01.fact449) (dec_true Shared00.fact106) (dec_true Shared01.fact179) (dec_false Shared03.fact467) (dec_false Shared03.fact344) (dec_true Shared00.fact81) (dec_true Shared02.fact344) (dec_false Shared00.fact52) (dec_false Shared00.fact62) (dec_true Shared02.fact314) (dec_true Shared03.fact351) (dec_true Shared03.fact474) (dec_false Shared03.fact355) (dec_false Shared03.fact345) (dec_true Shared03.fact342) (dec_true fact369) (dec_true Shared03.fact442) (dec_true fact368) (dec_false Shared00.fact89) (dec_true Shared03.fact490) (dec_true Shared03.fact445) (dec_true Shared03.fact454) (dec_true Shared03.fact455) (dec_true Shared03.fact446) (dec_true Shared03.fact492)
+  Core.mk_realises 2129893856 (dec_false Shared00.fact49) (dec_false Shared00.fact51) (dec_false Shared03.fact463) (dec_false fact372) (dec_false fact373) (dec_true Shared03.fact366) (dec_true Shared01.fact449) (dec_true Shared00.fact106) (dec_true Shared01.fact179) (dec_false Shared03.fact467) (dec_false Shared03.fact344) (dec_true Shared00.fact81) (dec_true Shared02.fact346) (dec_false Shared00.fact52) (dec_false Shared00.fact62) (dec_true Shared02.fact316) (dec_true Shared03.fact351) (dec_true Shared03.fact474) (dec_false Shared03.fact355) (dec_false Shared03.fact345) (dec_true Shared03.fact342) (dec_true fact369) (dec_true Shared03.fact442) (dec_true fact368) (dec_false Shared00.fact89) (dec_true Shared03.fact490) (dec_true Shared03.fact445) (dec_true Shared03.fact454) (dec_true Shared03.fact455) (dec_true Shared03.fact446) (dec_true Shared03.fact492)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow185 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (2129893856 : Nat).testBit i.val) :=

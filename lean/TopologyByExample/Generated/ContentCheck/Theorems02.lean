@@ -116,6 +116,7 @@ public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactLocalInfiniteOrder
 public import TopologyByExample.Theorems.CompactOpenHomeoProducts
+public import TopologyByExample.Theorems.CompactOrbitCounts
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
@@ -174,6 +175,7 @@ public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionHSpace
+public import TopologyByExample.Theorems.FewOrbitActions
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FinalTopologyArcs
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
@@ -238,6 +240,7 @@ public import TopologyByExample.Theorems.OrderScott
 public import TopologyByExample.Theorems.OrderSeqCompact
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderTopologyIllustrations
+public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.PPointHomogeneity
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -409,6 +412,18 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGr
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
     TopologyByExample.BihomogeneousSpace X :=
     TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_bihomogeneous
+-- alexandroff-duplicate-cardinality-at-most-2-to-c: Alexandroff duplicates and cardinality at most $2^{\mathfrak c}$
+example (X : Type u) [TopologicalSpace X] :
+    (Cardinal.mk (TopologyByExample.AlexandroffDuplicate X) ≤ 2 ^ Cardinal.continuum) ↔ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.AlexandroffDuplicate.lePowerContinuum_iff
+-- alexandroff-duplicate-cardinality-at-most-c: Alexandroff duplicates and cardinality at most $\mathfrak c$
+example (X : Type u) [TopologicalSpace X] :
+    (Cardinal.mk (TopologyByExample.AlexandroffDuplicate X) ≤ Cardinal.continuum) ↔ (Cardinal.mk X ≤ Cardinal.continuum) :=
+    TopologyByExample.AlexandroffDuplicate.leContinuum_iff
+-- alexandroff-duplicate-cardinality-c: Alexandroff duplicates and cardinality equal to $\mathfrak c$
+example (X : Type u) [TopologicalSpace X] :
+    (Cardinal.mk (TopologyByExample.AlexandroffDuplicate X) = Cardinal.continuum) ↔ (Cardinal.mk X = Cardinal.continuum) :=
+    TopologyByExample.AlexandroffDuplicate.eqContinuum_iff
 -- alexandroff-duplicate-completely-normal: Complete normality and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (CompletelyNormalSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (CompletelyNormalSpace X) :=
@@ -417,6 +432,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CoreCompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.CoreCompactSpace X) :=
     TopologyByExample.AlexandroffDuplicate.coreCompactSpace_iff
+-- alexandroff-duplicate-countable-homeomorphism-group: Countability of the homeomorphism group descends from the Alexandroff duplicate
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountableHomeomorphismGroup (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.CountableHomeomorphismGroup X)) :=
+    (TopologyByExample.HomeoGroups.duplicateExtension X).countableGroup
 -- alexandroff-duplicate-countably-compact: Countable compactness and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (CountablyCompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (CountablyCompactSpace X) :=
@@ -449,6 +468,10 @@ example (X : Type u) [TopologicalSpace X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TopologyByExample.HasIsolatedPoint (TopologyByExample.AlexandroffDuplicate X))) :=
     TopologyByExample.AlexandroffDuplicate.hasIsolatedPoint
+-- alexandroff-duplicate-open-orbits: An Alexandroff duplicate of a T₁ space with open orbits has discrete base
+example (X : Type u) [TopologicalSpace X] :
+    ((T1Space X) → (TopologyByExample.OpenOrbitsSpace (TopologyByExample.AlexandroffDuplicate X)) → (DiscreteTopology X)) :=
+    TopologyByExample.AlexandroffDuplicate.discrete_of_openOrbits
 -- alexandroff-duplicate-paracompact: Paracompactness and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (ParacompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (ParacompactSpace X) :=
@@ -457,6 +480,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.SoberSpace (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.SoberSpace X)) :=
     TopologyByExample.AlexandroffDuplicate.reflectSoberSpace
+-- alexandroff-duplicate-rigid: Rigidity descends from the Alexandroff duplicate
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.RigidSpace (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.RigidSpace X)) :=
+    (TopologyByExample.HomeoGroups.duplicateExtension X).rigid
 -- alexandroff-duplicate-sequentially-compact: Sequential compactness and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (SeqCompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (SeqCompactSpace X) :=
@@ -465,6 +492,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (T0Space (TopologyByExample.AlexandroffDuplicate X)) ↔ (T0Space X) :=
     TopologyByExample.AlexandroffDuplicate.t0Space_iff
+-- alexandroff-duplicate-torsion-homeomorphism-group: The torsion property of the homeomorphism group descends from the Alexandroff duplicate
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.TorsionHomeomorphismGroup X)) :=
+    (TopologyByExample.HomeoGroups.duplicateExtension X).torsion
 -- alexandroff-duplicate-well-filtered: An Alexandroff duplicate is well-filtered iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.WellFilteredSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.WellFilteredSpace X) :=
@@ -846,6 +877,10 @@ example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [T0Space X]
 -- composants-dense: Composants of continua are dense
 noncomputable example := @TopologyByExample.dense_composant
 assert_standard_axioms TopologyByExample.dense_composant
+-- connected-complete-linearly-orderable-implies-fixed-point-property: Connected completely linearly orderable spaces have the fixed-point property
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
+    TopologyByExample.FixedPointProperty X :=
+    TopologyByExample.fixedPointProperty_of_connected_completeLinearlyOrderable h2
 -- connected-countable-implies-strongly-connected: Countable connected spaces are strongly connected
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [Countable X] :
     TopologyByExample.StronglyConnectedSpace X :=
@@ -1263,6 +1298,10 @@ assert_standard_axioms TopologyByExample.extremallyDisconnected_of_isDenseInduci
 example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [T2Space X] :
     TotallySeparatedSpace X :=
     TopologyByExample.ExtremallyDisconnected.totallySeparatedSpace
+-- finite-cantor-bendixson-rank-countable-extent-implies-lindelof: Countable extent implies the Lindelöf property in finite Cantor–Bendixson rank
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteCantorBendixsonRankSpace X] (h2 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :
+    LindelofSpace X :=
+    TopologyByExample.lindelofSpace_of_finiteRank_countableExtent h2
 -- finite-dimensional-second-countable-regular-implies-countable-dimensional: Finite-dimensional second-countable regular spaces are countable-dimensional
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteDimensionalSpace X] [SecondCountableTopology X] [RegularSpace X] :
     TopologyByExample.CountableDimensionalSpace X :=
@@ -1645,6 +1684,14 @@ example (X : Type u) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExampl
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Countable → IsCompact (closure s)) :
     CountablyCompactSpace X :=
     TopologyByExample.countablyCompactSpace_of_omegaBounded h1
+-- one-point-compactification-abelian-homeomorphism-group: Commutativity of the homeomorphism group descends from the one-point compactification
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.AbelianHomeomorphismGroup (OnePoint X)) → (TopologyByExample.AbelianHomeomorphismGroup X)) :=
+    (TopologyByExample.HomeoGroups.onePointExtension X).abelian
+-- one-point-compactification-almost-discrete: The one-point compactification of an infinite discrete space is almost discrete
+example (X : Type u) [TopologicalSpace X] :
+    ((DiscreteTopology X) → (Finite X) ∨ (TopologyByExample.AlmostDiscreteSpace (OnePoint X))) :=
+    fun hd ↦ or_iff_not_imp_left.mpr (TopologyByExample.OnePointActions.almostDiscrete hd)
 -- one-point-compactification-completely-normal: If a one-point compactification is completely normal, so is the space
 example (X : Type u) [TopologicalSpace X] :
     ((CompletelyNormalSpace (OnePoint X)) → (CompletelyNormalSpace X)) :=
@@ -1665,6 +1712,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.RadialSpace (OnePoint X)) → (TopologyByExample.RadialSpace X)) :=
     fun _ ↦ TopologyByExample.CompactHausdorff.onePoint_radial_reflection
+-- one-point-compactification-rigid: Rigidity descends from the one-point compactification
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.RigidSpace (OnePoint X)) → (TopologyByExample.RigidSpace X)) :=
+    (TopologyByExample.HomeoGroups.onePointExtension X).rigid
 -- one-point-compactification-second-countable: If a one-point compactification is second countable, so is the space
 example (X : Type u) [TopologicalSpace X] :
     ((SecondCountableTopology (OnePoint X)) → (SecondCountableTopology X)) :=
@@ -2013,6 +2064,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     ((TopologyByExample.FSpace (X × Y)) → (TopologyByExample.FSpace X)) ∧ ((TopologyByExample.FSpace (X × Y)) → (TopologyByExample.FSpace Y)) :=
     ⟨fun h ↦ by let := h; exact TopologyByExample.CompactHausdorff.product_fSpace_left (Y := Y), fun h ↦ by let := h; exact TopologyByExample.CompactHausdorff.product_fSpace_right (X := X)⟩
+-- product-finite-cantor-bendixson-rank: Finite Cantor–Bendixson rank of a product
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    (TopologyByExample.FiniteCantorBendixsonRankSpace (X × Y)) ↔ (TopologyByExample.FiniteCantorBendixsonRankSpace X) ∧ (TopologyByExample.FiniteCantorBendixsonRankSpace Y) :=
+    TopologyByExample.product_finiteRank_iff
 -- product-finite: A product of two nonempty spaces is finite iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (Finite (X × Y)) ↔ (Finite X) ∧ (Finite Y) :=
@@ -2957,5 +3012,9 @@ assert_standard_axioms TopologyByExample.exists_isLUB_and_exists_isGLB_of_wellFo
 example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [SecondCountableTopology X] [T1Space X] :
     TopologyByExample.EmbeddableInRealLine X :=
     TopologyByExample.PolishSpaces.zeroDimensional_secondCountable_t1_embeddableInRealLine
+-- zero-dimensional-t2-few-orbits-countable-homeo-implies-finite: Zero-dimensional Hausdorff spaces with few orbits and countably many homeomorphisms are finite
+example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [T2Space X] [TopologyByExample.FinitelyManyOrbitsSpace X] [TopologyByExample.CountableHomeomorphismGroup X] :
+    Finite X :=
+    TopologyByExample.HomeoGroups.finite_of_zeroDimensional_fewOrbits
 
 end TopologyByExample.Generated.ContentCheck.Theorems02

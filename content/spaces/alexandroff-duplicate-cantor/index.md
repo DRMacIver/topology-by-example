@@ -1,7 +1,9 @@
 ---
 name: Alexandroff duplicate of the Cantor set
 aliases: ['Alexandroff double of the Cantor set']
-construction: base
+construction:
+  operator: alexandroff-duplicate
+  args: [cantor-set]
 conditions:
   - condition: nonempty
     status: lean

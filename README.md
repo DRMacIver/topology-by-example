@@ -7,11 +7,11 @@ Topology*, with every published result proved in [Lean 4](https://lean-lang.org)
 [Mathlib](https://github.com/leanprover-community/mathlib4).
 
 What began as a formalised counterexample catalogue has grown into a multi-volume mathematical
-library and research programme spanning **714 topological spaces**, **148 properties**, **2,551
+library and research programme spanning **714 topological spaces**, **148 properties**, **2,578
 theorems**, **10 Lean-backed LaTeX monographs**, a **171,000-line countable-transitive-model
 forcing and independence library** (15 models of ZFC, including Gödel's $L$, Laver, and
 Baumgartner's $\mathsf{PFA}$ model), a **cardinal-functions classification library**, a public
-**6,316-problem formalized open-problems desk** (1,549 recorded solutions), and **two full
+**6,416-problem formalized open-problems desk** (1,549 recorded solutions), and **two full
 formalised textbooks** (Engelking's *General Topology* and Halbeisen's *Combinatorial Set Theory*).
 
 It builds on two earlier works: Steen & Seebach's book, and [π-Base](https://topology.pi-base.org),
@@ -100,14 +100,14 @@ deployment to the site (`monographs/README.md`):
     properties of $T_0$ spaces (1,426 / 1,510 candidates witnessed in ZFC, 0 unresolved pairs,
     6 complete layers), formalising Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC,
     Day–Kelly exponentiability, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
-  - ***Polish Spaces*** (`polish-spaces`, v0.4.4): 31 properties under the ambient Polish
+  - ***Polish Spaces*** (`polish-spaces`, v0.4.5): 31 properties under the ambient Polish
     hypothesis (2,917 candidates, 230 ZFC witnesses across all 6 dimension strata), formalising
     Herrlich's orderability, Brouwer & Alexandroff–Urysohn characterisations, Hurewicz–Tumarkin,
     Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's homogeneity of the Hilbert cube, Bing's
     homogeneity of the pseudo-arc, Rubin–Schori–Walsh, and Pol's compactum.
-  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.10.0): 23 properties of
+  - ***Homeomorphism Groups*** (`homeomorphism-groups`, v0.11.1): 23 properties of
     $\mathrm{Homeo}(X)$ for $T_0$ spaces (Arens's compact-open group theorems, Ford's strong
-    local homogeneity, CDH orbit and stabiliser obstructions, 85 ZFC witnesses among 3,302 candidates).
+    local homogeneity, CDH orbit and stabiliser obstructions, 92 ZFC witnesses among 3,286 candidates).
   - ***[Weak Separation and Compact Subsets](monographs/wip/weak-separation/)*** (v0.2.0)
     studies 15 properties of arbitrary spaces. All 420 signed pairs are decided.
     Of 249 candidate profiles, 218 have ZFC constructions. Diamond supplies all 31 others,
@@ -121,7 +121,7 @@ deployment to the site (`monographs/README.md`):
 monograph-backed classifications (schema in [`content/README.md`](content/README.md)):
 
 - **714 spaces** (670 individual spaces + 13 parameterised families covering 44 rows), **148
-  properties** (68 main, 80 supporting), **2,551 theorems**, **16 constructions/operators**,
+  properties** (68 main, 80 supporting), **2,578 theorems**, **16 constructions/operators**,
   **21 set-theoretic axioms** (with 16 formally certified joint-consistency regimes), **10
   in-depth grid/monograph open questions**, and **86 pinned source differences** against Steen &
   Seebach and π-Base.
@@ -137,7 +137,7 @@ monograph-backed classifications (schema in [`content/README.md`](content/README
 A public, Lean-verified open-problems desk for pure topology ([browse on the
 site](https://topologybyexample.com/problems/)):
 
-- **6,316 formalized open problems** across 10 domains (set-theoretic topology, continua &
+- **6,416 formalized open problems** across 10 domains (set-theoretic topology, continua &
   dimension, $C_p$-theory, $\beta\mathbb{N}$ & ultrafilters, topological groups, cardinal
   invariants, selection principles, general & ordered topology, compacta & homogeneity, and
   automated frontier-mined conjectures) in `notes/open-problems-survey/catalogue.json` and
@@ -273,7 +273,7 @@ uv run python -m topology_by_example.compare_pibase                  # book vs p
 ## Contributing
 
 Contributions are welcome — bug fixes, tooling improvements, new spaces, properties, theorems,
-prose improvements, and Lean 4 formalisations (including resolutions of any of the 6,316
+prose improvements, and Lean 4 formalisations (including resolutions of any of the 6,416
 formalized [open problems](https://topologybyexample.com/problems/); see the
 [Agent FAQ](https://topologybyexample.com/problems/faq.html) and
 [`data/open-problems/solutions/README.md`](data/open-problems/solutions/README.md)). Open a pull
