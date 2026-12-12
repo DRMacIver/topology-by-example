@@ -47,6 +47,10 @@ def symmetry_cost(n: int, abelian: bool) -> int:
 
 
 STRUCTURAL = {
+    **{75506688 + (128 if ab else 0): ("FastKleinRows",
+                                      f"(PerfectWedge.kleinRow {str(ab).lower()})",
+                                      symmetry_cost(3 * 16 - 2, ab))
+       for ab in (False, True)},
     **{word + (128 if ab else 0): ("FastPerfectRows",
                                    f"(PerfectWedge.{name} {str(ab).lower()})",
                                    symmetry_cost(size, ab))

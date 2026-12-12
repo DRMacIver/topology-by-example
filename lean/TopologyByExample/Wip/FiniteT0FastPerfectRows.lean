@@ -25,22 +25,20 @@ namespace TopologyByExample.FinitePoset.PerfectWedge
 open FiniteT0 UpperBound FastSum SphereProduct Sum
 
 private theorem constraints {X : Type} [PartialOrder X] [TopologicalSpace X]
-    [Topology.IsUpperSet X] [Finite X] {tf : Bool} {n : ℤ} (a : Piece X tf n) :
+    [Topology.IsUpperSet X] [Finite X] {tf perfect : Bool} {n : ℤ} (a : Piece X tf n perfect) :
     ¬ NormalSpace X ∧ ¬ ExtremallyDisconnected X ∧ ¬ DimAtMostOneSpace X := by
   have := t0Space_of_isUpperSet (α := X)
   have := a.connected
-  have := a.homotopy.trivialFirstHomology.mpr rfl
   have na : ¬ AbelianFundamentalGroupSpace X :=
     fun h ↦ Bool.false_ne_true (a.homotopy.abelianFundamentalGroup.mp h)
   have nh : ¬ AdmitsHSpaceStructure X := fun _ ↦
     na CWComplexes.pathPreconnected_admitsHSpaceStructure_abelianFundamentalGroup
   exact ⟨fun _ ↦ nh admitsHSpaceStructure_of_normalSpace,
     fun _ ↦ nh admitsHSpaceStructure_of_extremallyDisconnected,
-    fun _ ↦ na (dimAtMostOneSpace_trivialFirstHomology_abelianFundamentalGroup
-      doubleOverlapCoverFreeFundamentalGroup)⟩
+    a.wide⟩
 
-theorem Free.connected_mem {tf : Bool} {n : ℤ} (f : Free tf n) (ab : Bool) :
-    profile (values tf) (decide (n = 0)) ab true ∈ realisedRows := by
+theorem Free.connected_mem {tf perfect : Bool} {n : ℤ} (f : Free tf n perfect) (ab : Bool) :
+    profile (values tf perfect) (decide (n = 0)) ab true ∈ realisedRows := by
   obtain ⟨X, _, _, _, _, e, a, ho, hf, ht⟩ := f
   have := t0Space_of_isUpperSet (α := X)
   have := a.connected

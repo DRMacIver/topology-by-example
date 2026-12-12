@@ -102,7 +102,13 @@ theorem block : PerfectWedge.Piece unionSpace true 0 := by
   have := acyclic
   have hq : RationallyAcyclicSpace Model := acyclic_rationallyAcyclic
   have eu := sphere_euler (T := unionSpace) (homology hq.vanish)
-  exact ⟨inferInstance, hv, (FiniteT0.eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero _).mp eu⟩
+  have := hv.trivialFirstHomology.mpr rfl
+  have dim : ¬ DimAtMostOneSpace unionSpace := fun _ ↦
+    Bool.false_ne_true (hv.abelianFundamentalGroup.mp
+      (dimAtMostOneSpace_trivialFirstHomology_abelianFundamentalGroup
+        doubleOverlapCoverFreeFundamentalGroup))
+  exact ⟨inferInstance, hv,
+    (FiniteT0.eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero _).mp eu, dim⟩
 
 theorem freeBlock : Free true 0 := by
   let e : Equiv.Perm unionSpace := ⟨rotate, rotate, twice, twice⟩
@@ -114,11 +120,7 @@ theorem witness (ab : Bool) :
     wordRow32 (if ab then 3833603200 else 3833603072) ∈ realisedRows := by
   have hv := block.homotopy
   have eu := (FiniteT0.eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero _).mpr block.number
-  have := hv.trivialFirstHomology.mpr rfl
-  have dim : ¬ DimAtMostOneSpace unionSpace := fun _ ↦
-    Bool.false_ne_true (hv.abelianFundamentalGroup.mp
-      (dimAtMostOneSpace_trivialFirstHomology_abelianFundamentalGroup
-        doubleOverlapCoverFreeFundamentalGroup))
+  have dim := block.wide
   have hn : ¬ NormalSpace unionSpace := fun _ ↦ not_eulerCharacteristicZeroSpace_of_normalSpace eu
   have he : ¬ ExtremallyDisconnected unionSpace := fun _ ↦
     not_eulerCharacteristicZeroSpace_of_extremallyDisconnected eu

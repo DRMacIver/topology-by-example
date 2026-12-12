@@ -12,7 +12,7 @@ public import TopologyByExample.Slices.FiniteT0.Euler
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
-# Wedges of finite aspherical spaces with perfect fundamental groups
+# Wedges of finite aspherical spaces with infinite nonabelian fundamental groups
 
 Positive-degree homology splits across an open wedge. The degree-zero
 contribution occurs only once. An infinite nonabelian subgroup in one
@@ -32,10 +32,11 @@ open Wedge CWComplexes FiniteT0 Module
 variable {T X Y : Type} [TopologicalSpace T] [TopologicalSpace X] [TopologicalSpace Y]
     {U V : Set T} {p : T}
 
-/-- An aspherical space with infinite perfect group and nontrivial rational
-homology in positive degree. The parameter records torsion-freeness. -/
-@[expose] def values (tf : Bool) : HomotopyValues :=
-  ⟨false, true, false, false, true, false, false, tf, true⟩
+/-- An aspherical space with infinite nonabelian group and nontrivial rational
+homology in positive degree. Record torsion-freeness of homology and
+perfectness of π₁. -/
+@[expose] def values (tf : Bool) (perfect : Bool := true) : HomotopyValues :=
+  ⟨false, true, false, false, true, false, false, tf, perfect⟩
 
 private noncomputable def split (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
     (R : Type) [CommRing R] (n : ℕ) :
@@ -87,8 +88,8 @@ private theorem torsion (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y
 variable [Finite T] [T0Space T]
 
 theorem agrees (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
-    {l r : Bool} (hx : (values l).Agrees X) (hy : (values r).Agrees Y) :
-    (values (l && r)).Agrees T := by
+    {l r perfect : Bool} (hx : (values l perfect).Agrees X) (hy : (values r perfect).Agrees Y) :
+    (values (l && r) perfect).Agrees T := by
   have hu := hx.of_homotopyEquiv a.toHomotopyEquiv
   have hv := hy.of_homotopyEquiv b.toHomotopyEquiv
   have ha := h.asphericalSpace_iff_finite.mpr
@@ -107,7 +108,16 @@ theorem agrees (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
     have := (split h a b ℚ m).symm.toEquiv.subsingleton
     exact ⟨fun x y ↦ congrArg Prod.fst (Subsingleton.elim
       ((x, 0) : SingularHomology ℚ X (m + 1) × SingularHomology ℚ Y (m + 1)) (y, 0))⟩
-  have h1 : TrivialFirstHomologySpace T := by
+  have h1 : TrivialFirstHomologySpace T ↔ perfect = true := by
+    constructor
+    · intro ht
+      apply hx.trivialFirstHomology.mp
+      have := ht.out
+      have := (split h a b ℤ 0).symm.toEquiv.subsingleton
+      exact ⟨⟨fun x y ↦ congrArg Prod.fst (Subsingleton.elim
+        ((x, 0) : SingularHomology ℤ X 1 × SingularHomology ℤ Y 1) (y, 0))⟩⟩
+    intro he
+    subst perfect
     have := (hx.trivialFirstHomology.mpr rfl).out
     have := (hy.trivialFirstHomology.mpr rfl).out
     exact ⟨(split h a b ℤ 0).toEquiv.subsingleton⟩
@@ -117,7 +127,7 @@ theorem agrees (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y)
     iff_of_false (fun _ ↦ nq acyclic_rationallyAcyclic) Bool.false_ne_true,
     iff_of_false nq Bool.false_ne_true,
     (torsion h a b).trans ((and_congr hx.torsionFreeHomology hy.torsionFreeHomology).trans
-      (by simp [values])), iff_of_true h1 rfl⟩
+      (by simp [values])), h1⟩
 
 theorem euler [Finite X] [Finite Y] [T0Space X] [T0Space Y]
     (h : IsOpenWedge U V p) (a : U ≃ₜ X) (b : V ≃ₜ Y) :

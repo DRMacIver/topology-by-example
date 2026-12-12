@@ -40,7 +40,8 @@ def test_compact_plan():
     spheres = {3833594880, 3833593856}
     assert spheres <= p.words() - extended
     base = gen.sources()
-    old = {w: s for w, s in base.items() if s.namespace not in {"FastFreeCross", "FastPerfectRows"}}
+    old = {w: s for w, s in base.items()
+           if s.namespace not in {"FastFreeCross", "FastPerfectRows", "FastKleinRows"}}
     prior = legacy(old.keys() | gen.unions.candidates(gen.unions.metrics(old)).keys())
     assert len(prior - extended - spheres) == 72
     assert prior <= p.words()
@@ -62,9 +63,14 @@ def test_compact_plan():
     assert free <= p.words()
     assert len(free - circles) == 10
     assert all(w >> 22 == 914 and w & 8192 for w in free - circles)
-    assert len(p.words() - free) == 20
-    assert {(w >> 22, bool(w & (1 << 21))) for w in p.words() - free} == {
+    paired = gen.closure(free | {1686119424, 1686119552, 3835692032, 3835692160})
+    assert paired <= p.words()
+    assert len(paired - free) == 20
+    assert {(w >> 22, bool(w & (1 << 21))) for w in paired - free} == {
         (402, False), (914, True)}
+    assert len(p.words() - paired) == 10
+    assert all(w >> 22 == 18 and w & 8192 for w in p.words() - paired)
+    assert {75506688, 75506816} <= p.direct.keys()
     assert {3833603072, 3833603200} <= p.direct.keys()
     assert all(gen.circle(x, bool(w & 128)) == w for w, x in p.circles.items())
     assert all(gen.sphere(x, bool(w & 128)) == w for w, x in p.spheres.items())
@@ -78,7 +84,7 @@ def test_compact_plan():
     assert sum((w >> 22) & 511 == 498 for w in new) == 6
     assert sum((w >> 22) & 511 in (272, 400, 402) for w in new) == 40
     assert p.words() <= gen.doubles.allowed()
-    assert len(p.direct) <= 182
+    assert len(p.direct) <= 184
     assert {2181047424, 33563776} <= p.spheres.keys()
     assert all(base[w] == s for w, s in p.direct.items())
     assert all(gen.doubles.double(x, connected_only=False) == w for w, x in p.copies.items())
