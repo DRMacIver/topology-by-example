@@ -15476,8 +15476,8 @@
       ],
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.7.2, p. 663",
-      "axioms_or_forcing_note": "Open in ZFC; compacta X exist whose C_p(X) fails to be meta-Lindelof.",
-      "status_notes": "Published in Arhangel'skii (1997).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. For the Stone–Čech compactification of the discrete space of ordinals below ω₂, the pointwise function space is not submeta-Lindelöf.",
       "rank": 445,
       "id": "TBE-OP-0445"
     },
