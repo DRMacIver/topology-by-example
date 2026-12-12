@@ -28991,8 +28991,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 20, Question 8 (?446), p. 307",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Open even for dendroids (already tracked separately); here posed for all tree-like continua.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. Illanes (2008) gives a tree-like continuum whose hyperspace of subcontinua admits a fixed-point-free map.",
       "rank": 928,
       "id": "TBE-OP-0928"
     },
@@ -49299,8 +49299,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 109, p. 176",
-      "axioms_or_forcing_note": "ZFC (strictly between Knaster's general C(X) FPP problem and the dendroid case)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether C(X) has the fixed-point property for every tree-like continuum X.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. The triod and winding ray of Illanes (2008) also refute this formulation of the fixed-point problem for subcontinua.",
       "rank": 1655,
       "id": "TBE-OP-1655"
     },
