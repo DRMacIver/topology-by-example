@@ -14,8 +14,9 @@ public import TopologyByExample.Wip.Conj5Restoration
 
 One piece projects onto a space of pairs and the other onto the space of
 their entries. The two coordinate projections give different rules for
-matching the distinguished points. Density forces every binary colouring
-to descend through both rules at once.
+matching the distinguished points. Density forces every continuous binary
+colouring to descend through both rules at once. It suffices that every
+continuous binary function agreeing on all pairs is constant on each fiber.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
 -/
@@ -95,7 +96,8 @@ include J in
 /-- The two dense families of matched labels force connectedness of the union. -/
 theorem preconnected_join [PreconnectedSpace Y] (hq : IsQuotientMap q)
     (ha : Continuous a) (hb : Continuous b)
-    (hall : ∀ u v, q u = q v → ∃ x, a x = u ∧ b x = v)
+    (hall : ∀ g : R → Bool, Continuous g → (∀ x, g (a x) = g (b x)) →
+      ∀ u v, q u = q v → g u = g v)
     (h₁ : Dense (l '' {k | a (l k) = r k})) (h₂ : Dense (l '' {k | b (l k) = r k})) :
     PreconnectedSpace W := by
   apply preconnectedSpace_of_forall_constant
@@ -119,8 +121,7 @@ theorem preconnected_join [PreconnectedSpace Y] (hq : IsQuotientMap q)
   choose s hs using hq.surjective
   have he : (h ∘ s) ∘ q = h := by
     ext z
-    obtain ⟨x, hx, hy⟩ := hall _ z (hs (q z))
-    exact (congrArg h hx.symm).trans ((congrFun (hga.symm.trans hgb) x).trans (congrArg h hy))
+    exact hall h hh (fun x ↦ congrFun (hga.symm.trans hgb) x) _ _ (hs (q z))
   have hc : Continuous (h ∘ s) := hq.continuous_iff.mpr (by rw [he]; exact hh)
   have const (z w : R) : h z = h w :=
     (congrFun he z).symm.trans ((isPreconnected_univ.constant hc.continuousOn

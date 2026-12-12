@@ -13,8 +13,9 @@ public import TopologyByExample.Wip.Conj5BridgePair
 Every nondegenerate connected set passes through two different labels.
 Their positions in the original space differ by construction. Common marked
 points therefore lift back to common labels, and any dispersion subset of
-the marked set lifts to a dispersion set. The exceptions to each of the two
-coordinate rules give two more dispersion sets.
+the marked set lifts to a dispersion set. The labels where two continuous
+maps into a totally disconnected space disagree yield further dispersion
+sets if the maps distinguish the matched labels.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
 -/
@@ -35,24 +36,28 @@ variable {L R Y K A B W : Type} [TopologicalSpace L] [TopologicalSpace R]
 include J in
 /-- A continuous rule to a totally disconnected space can fail to agree across
 the identifications only on a dispersion set, provided it distinguishes the labels. -/
-theorem exceptions_disperse [TotallyDisconnectedSpace R] {p : L → R}
-    (hp : Continuous p) (hi : Function.Injective r) :
-    IsTotallyDisconnected (J.port '' {k | p (l k) ≠ r k})ᶜ := by
+theorem exceptions_disperse {Z : Type} [TopologicalSpace Z] [TotallyDisconnectedSpace Z]
+    {p : L → Z} {s : R → Z} (hp : Continuous p) (hs : Continuous s)
+    (hi : Function.Injective (s ∘ r)) :
+    IsTotallyDisconnected (J.port '' {k | p (l k) ≠ s (r k)})ᶜ := by
   intro C hC hc
   apply not_nontrivial_iff.mp
   intro hn
-  have he (k) (hk : J.port k ∈ C) : (p ∘ F.π) (F.mark k) = G.π (G.mark k) := by
-    rw [Function.comp_apply, F.at_mark, G.at_mark]
+  have he (k) (hk : J.port k ∈ C) : (p ∘ F.π) (F.mark k) = (s ∘ G.π) (G.mark k) := by
+    rw [Function.comp_apply, F.at_mark, Function.comp_apply, G.at_mark]
     exact by_contra fun h ↦ hC hk ⟨k, h, rfl⟩
-  have hs := (J.track_preconnected hc (hp.comp F.continuous) G.continuous he).subsingleton
+  have ht :=
+    (J.track_preconnected hc (hp.comp F.continuous) (hs.comp G.continuous) he).subsingleton
   obtain ⟨i, h₁, j, h₂, hij⟩ := J.two_ports hc hn
   apply hij
   apply hi
+  simp only [Function.comp_apply]
   rw [← G.at_mark i, ← G.at_mark j]
-  have aux (k) (h : J.port k ∈ C) : G.π (G.mark k) ∈ J.track C (p ∘ F.π) G.π := by
+  have aux (k) (h : J.port k ∈ C) :
+      s (G.π (G.mark k)) ∈ J.track C (p ∘ F.π) (s ∘ G.π) := by
     rw [J.port_right] at h
     exact Or.inr ⟨G.mark k, h, rfl⟩
-  exact hs (aux i h₁) (aux j h₂)
+  exact ht (aux i h₁) (aux j h₂)
 
 include J in
 /-- Singleton marked fibers and distinct base points for the labels let us lift common

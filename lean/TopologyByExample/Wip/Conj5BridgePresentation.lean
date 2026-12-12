@@ -14,8 +14,7 @@ import Mathlib.Topology.MetricSpace.PiNat
 A sequence of labels chooses a member of each of a sequence of shrinking covers.
 At a marked point all labels are determined. Elsewhere each cover member has
 infinitely many repeated labels. This gives an open projection from a
-zero-dimensional nowhere locally compact Polish space, as well as its two-fold
-fiber product.
+zero-dimensional nowhere locally compact Polish space.
 
 This file was written by Codex (OpenAI's AI model) working under the direction
 of Lucas Wiman.
@@ -45,7 +44,9 @@ private theorem dense_compl_marked {Y : Type} [TopologicalSpace Y] [T1Space Y]
   obtain ⟨x, hxy⟩ := exists_ne y
   exact hxy (show x ∈ ({y} : Set Y) from (hc.eq_univ (singleton_nonempty _)).symm ▸ mem_univ x)
 
-private theorem exists_right {Y : Type} [TopologicalSpace Y] [PolishSpace Y]
+/-- An open presentation by a zero-dimensional nowhere locally compact Polish
+space, with singleton fibers over the marked points. -/
+theorem exists_right {Y : Type} [TopologicalSpace Y] [PolishSpace Y]
     [PreconnectedSpace Y] [Nontrivial Y] (T : Set Y) (hTc : IsClosed T) (hTd : IsDiscrete T) :
     ∃ (R : Type) (_ : TopologicalSpace R), PolishSpace R ∧ ZeroDimensionalSpace R ∧
       NowhereLocallyCompactSpace R ∧ ∃ q : R → Y, Continuous q ∧ IsOpenMap q ∧ Surjective q ∧
@@ -202,57 +203,5 @@ private theorem exists_right {Y : Type} [TopologicalSpace Y] [PolishSpace Y]
   apply Subtype.ext
   refine Prod.ext (hr.trans hs.symm) (funext fun n ↦ ?_)
   exact (huniq n hy (hr ▸ r.property n)).trans (huniq n hy (hs ▸ s.property n)).symm
-
-/-- Open presentations by zero-dimensional nowhere locally compact Polish spaces,
-with singleton fibers over the marked closed discrete set. -/
-theorem exists_presentation {Y : Type} [TopologicalSpace Y] [PolishSpace Y]
-    [PreconnectedSpace Y] [Nontrivial Y] (T : Set Y) (hTc : IsClosed T) (hTd : IsDiscrete T) :
-    ∃ (L R : Type) (_ : TopologicalSpace L) (_ : TopologicalSpace R),
-      PolishSpace L ∧ ZeroDimensionalSpace L ∧ NowhereLocallyCompactSpace L ∧
-      PolishSpace R ∧ ZeroDimensionalSpace R ∧ NowhereLocallyCompactSpace R ∧
-      ∃ (q : R → Y) (a b : L → R), Continuous q ∧ IsOpenMap q ∧ Function.Surjective q ∧
-        Continuous a ∧ Continuous b ∧ IsOpenMap (q ∘ a) ∧ q ∘ a = q ∘ b ∧
-        (∀ r s, q r = q s → ∃ l, a l = r ∧ b l = s) ∧
-        (∀ y ∈ T, (q ⁻¹' {y}).Subsingleton ∧ ((q ∘ a) ⁻¹' {y}).Subsingleton) := by
-  obtain ⟨R, _, hRpol, hRzero, hRnlc, q, hq, hqOpen, hqSurj, hqT⟩ := exists_right T hTc hTd
-  let S : Set (R × R) := {z | q z.1 = q z.2}
-  let L := ↥S
-  let a : L → R := fun z ↦ z.val.1
-  let b : L → R := fun z ↦ z.val.2
-  have ha : Continuous a := continuous_fst.comp continuous_subtypeVal
-  have hb : Continuous b := continuous_snd.comp continuous_subtypeVal
-  have hS : IsClosed S := isClosed_eq (hq.comp continuous_fst) (hq.comp continuous_snd)
-  have hLpol : PolishSpace L := hS.polishSpace
-  have hLzero : ZeroDimensionalSpace L := zeroDimensionalSpace_of_isInducing IsInducing.subtypeVal
-  have hOpena : IsOpenMap a := by
-    intro O hO
-    apply isOpen_iff_mem_nhds.mpr
-    rintro _ ⟨z, hz, rfl⟩
-    obtain ⟨V, hVo, hVO⟩ := isOpen_induced_iff.mp hO
-    have hzV : z.val ∈ V := by
-      change z ∈ Subtype.val ⁻¹' V
-      rwa [hVO]
-    obtain ⟨A, B, hAo, hzA, hBo, hzB, hAB⟩ := mem_nhds_prod_iff'.mp (hVo.mem_nhds hzV)
-    have hxn : a z ∈ A ∩ q ⁻¹' (q '' B) := ⟨hzA, b z, hzB, z.property.symm⟩
-    refine mem_of_superset ((hAo.inter ((hqOpen B hBo).preimage hq)).mem_nhds hxn) ?_
-    rintro x ⟨hxA, y, hyB, he⟩
-    refine ⟨⟨(x, y), he.symm⟩, ?_, rfl⟩
-    exact hVO ▸ hAB (show (x, y) ∈ A ×ˢ B from ⟨hxA, hyB⟩)
-  have hLnlc : NowhereLocallyCompactSpace L := by
-    refine ⟨fun K hK ↦ eq_empty_iff_forall_notMem.mpr fun z hz ↦ ?_⟩
-    have hz' : a z ∈ interior (a '' K) :=
-      interior_maximal (image_mono interior_subset) (hOpena _ isOpen_interior)
-        (mem_image_of_mem a hz)
-    rw [hRnlc.out _ (hK.image ha)] at hz'
-    exact hz'
-  refine ⟨L, R, inferInstance, inferInstance, hLpol, hLzero, hLnlc, hRpol, hRzero, hRnlc,
-    q, a, b, hq, hqOpen, hqSurj, ha, hb, hqOpen.comp hOpena, funext fun z ↦ z.property, ?_, ?_⟩
-  · exact fun r s hrs ↦ ⟨⟨(r, s), hrs⟩, rfl, rfl⟩
-  · intro y hy
-    refine ⟨hqT y hy, ?_⟩
-    intro r hr s hs
-    apply Subtype.ext
-    exact Prod.ext (hqT y hy hr hs)
-      (hqT y hy (r.property.symm.trans hr) (s.property.symm.trans hs))
 
 end TopologyByExample.Conj5Bridge

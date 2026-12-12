@@ -14,15 +14,15 @@ public import TopologyByExample.Wip.Conj5BridgeLinked
 /-!
 # Arbitrarily many disjoint closed discrete dispersion sets
 
-If a given size is attainable but its successor is not, the finite
-packing argument yields a Polish subcandidate where one of the sets
-meets every pair of nondegenerate connected subsets in at least two points.
-Mark the entire union. After the graph refinement, the two-coordinate
-construction carries all the old sets along and gives a further one
-disjoint from them. This contradicts the bound.
+Fix a candidate. Either its Polish subcandidates admit arbitrarily large
+finite families, or the finite packing argument gives a subcandidate with
+a countable set meeting each pair of nondegenerate connected subsets in
+at least two points. In the latter case the construction on words produces
+a single witness with countably infinitely many disjoint dispersion sets.
 
-The witness may depend on the requested size. This does not construct a
-single space with infinitely many disjoint countable dispersion sets.
+Consequently, for each prescribed finite size there is a witness with that
+many disjoint dispersion sets whose union is closed discrete. The witness
+may depend on the requested size.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
 -/
@@ -37,7 +37,7 @@ namespace TopologyByExample.Conj5Bridge
 open Conj5Spikes Conj5Restoration OpenProblems.FrontierMined
 
 variable {X : Type} [TopologicalSpace X] [PolishSpace X] [BiconnectedSpace X]
-  [Nontrivial X] {n : ℕ} {d : Fin n → Set X}
+  [Nontrivial X] {n : ℕ}
 
 private theorem good_univ (hd : ¬HasDispersionPoint X) : Good (univ : Set X) := by
   refine ⟨IsGδ.univ, isPreconnected_univ, ?_⟩
@@ -56,53 +56,65 @@ private theorem Shared.pull {T : Set X} (hm : Shared T)
   obtain ⟨_, ⟨x, hx, rfl⟩, _, ⟨y, hy, rfl⟩, hxy⟩ := h
   exact ⟨x, hx, y, hy, fun e ↦ hxy (congrArg f e)⟩
 
-/-- If the union carries all pairwise intersections in at least two points,
-one can change the witness and enlarge the family. -/
-theorem enlarge_of_shared (hnd : ¬HasDispersionPoint X)
-    (hp : Pairwise fun i j ↦ Disjoint (d i) (d j))
-    (hd : ∀ i, (d i).Countable ∧ IsTotallyDisconnected (d i)ᶜ)
-    (hm : Shared (⋃ i, d i)) : HasPacking (n + 1) := by
-  have hc := countable_iUnion fun i ↦ (hd i).1
-  obtain ⟨Y, _, _, _, _, _, f, hf, hb, hcl, hdis, _, ht⟩ :=
-    refine_family hnd d hc fun i ↦ (hd i).2
-  obtain ⟨W, _, _, _, _, S, P, Q, hcnt, _, _, hsep, _, hw, hP, _, g, hg, hgd, hgt⟩ :=
-    exists_three_sets (hc.preimage hb.injective) hcl hdis (hm.pull hf hb.injective)
-  have : BiconnectedSpace W := hw.biconnected
-  let e : Fin n → Set W := fun i ↦ g (f ⁻¹' d i)
-  have hs : S ⊆ S ∪ P ∪ Q := subset_union_left.trans subset_union_left
-  have hps : P ⊆ S ∪ P ∪ Q := subset_union_right.trans subset_union_left
-  have hed (i) : (e i).Countable ∧ IsTotallyDisconnected (univ \ e i) := by
-    rw [← compl_eq_univ_sdiff]
-    exact ⟨hcnt.mono ((hg _).trans hs),
-      hgt _ (preimage_mono (subset_iUnion d i)) (ht i).1⟩
-  refine pack_cons (good_univ hw.no_dispersion)
-    (fun i j h ↦ hgd _ _ ((hp h).preimage f)) hed (hcnt.mono hps)
-    (fun i ↦ hsep.symm.mono subset_union_left (hg _)) ?_
-  rwa [← compl_eq_univ_sdiff]
+/-- A single witness carrying infinitely many disjoint dispersion sets
+with closed discrete union. -/
+def InfiniteDiscrete : Prop :=
+  ∃ (Y : Type) (_ : TopologicalSpace Y), PolishSpace Y ∧ Nontrivial Y ∧
+    BiconnectedSpace Y ∧ ¬HasDispersionPoint Y ∧ ∃ D : ℕ → Set Y,
+      Pairwise (fun i j ↦ Disjoint (D i) (D j)) ∧ (⋃ i, D i).Countable ∧
+      IsClosed (⋃ i, D i) ∧ IsDiscrete (⋃ i, D i) ∧ ∀ i, IsTotallyDisconnected (D i)ᶜ
 
-/-- There is no last attainable finite size. -/
-theorem HasPacking.succ (h : HasPacking n) : HasPacking (n + 1) := by
-  obtain ⟨Y, _, _, _, _, hy, D, hp, hd⟩ := h
-  by_contra hno
-  obtain ⟨i, Z, _, hz, hpair⟩ :=
-    linked_index (d := D) (good_univ hy)
-      (fun A B _ _ ↦ packing_link hno hp hd A B)
-      (fun j _ _ hg ↦ packing_split hno hp hd j hg)
+/-- If a countable set contains two common points of every pair of
+nondegenerate connected sets, a single witness with a countably infinite
+family can be constructed. -/
+theorem infinite_of_shared {T : Set X} (hc : T.Countable) (hm : Shared T) :
+    InfiniteDiscrete := by
+  have ht : IsTotallyDisconnected Tᶜ := by
+    intro A ha hpre
+    apply not_nontrivial_iff.mp
+    intro hn
+    obtain ⟨_, ⟨hx, _⟩, hT⟩ := (hm A A hpre hn hpre hn).nonempty
+    exact ha hx hT
+  obtain ⟨Y, _, _, _, _, _, f, hf, hb, _, hcl, hdis⟩ :=
+    refine_dispersion hm.no_dispersion hc ht
+  obtain ⟨W, _, _, _, _, S, D, hcnt, hclosed, hdisc, _, hp, hw, htd, _⟩ :=
+    exists_countable_family (hc.preimage hb.injective) hcl hdis (hm.pull hf hb.injective)
+  obtain ⟨V, hV, he⟩ := isDiscrete_iff_forall_mem_exists_isClosed.mp hdisc _
+    subset_union_right
+  exact ⟨W, inferInstance, inferInstance, inferInstance, hw.biconnected, hw.no_dispersion,
+    D, hp, hcnt.mono subset_union_right, he ▸ hV.inter hclosed, hdisc.mono subset_union_right, htd⟩
+
+omit [Nontrivial X] in
+/-- If n is the last attainable size on Polish subcandidates of X, a
+different space can carry a countably infinite family. -/
+theorem infinite_of_maximal (h : HasPacking X n) (hno : ¬HasPacking X (n + 1)) :
+    InfiniteDiscrete := by
+  obtain ⟨Y, hy, D, hp, hd⟩ := h
+  have split (j) (A : Set X) (ha : A ⊆ Y) :=
+    packing_split hno hp (fun i ↦ ⟨(hd i).1, totallyDisconnected_mono (hd i).2
+      (sdiff_subset_sdiff_left ha)⟩) j
+  obtain ⟨i, Z, hzY, hz, hpair⟩ := linked_index hy (packing_link hno hp hd) split
   have ht : IsTotallyDisconnected (Z \ D i) :=
-    totallyDisconnected_mono (hd i).2 fun _ hx ↦ hx.2
-  obtain ⟨C, _, hc, hshare⟩ :=
-    shared_of_linked hz (hd i).1 ht hpair (fun _ _ hg ↦ packing_split hno hp hd i hg)
-  obtain ⟨_, hconn, hn, hnd⟩ := hc.profile
+    totallyDisconnected_mono (hd i).2 (sdiff_subset_sdiff_left hzY)
+  obtain ⟨C, _, hc, hshare⟩ := shared_of_linked hz (hd i).1 ht hpair
+    (fun A ha ↦ split i A (ha.trans hzY))
+  obtain ⟨_, hconn, hn, _⟩ := hc.profile
   have : Nontrivial C := hn.coe_sort
   have : BiconnectedSpace C := biconnectedSpace_of_isPreconnected hconn.isPreconnected
-  let e : Fin n → Set C := fun j ↦ Subtype.val ⁻¹' D j
-  have he (j) : (e j).Countable ∧ IsTotallyDisconnected (e j)ᶜ :=
-    ⟨(hd j).1.preimage Subtype.val_injective,
-      dispersion_subtype (totallyDisconnected_mono (hd j).2 fun _ hx ↦ hx.2)⟩
-  apply hno
-  apply enlarge_of_shared hnd (fun _ _ h ↦ (hp h).preimage Subtype.val) he
-  intro M N hm hmn hn hnn
-  exact (hshare M N hm hmn hn hnn).mono (inter_subset_inter_right _ (subset_iUnion e i))
+  exact infinite_of_shared ((hd i).1.preimage Subtype.val_injective) hshare
+
+/-- Either the original space has Polish subcandidates carrying arbitrarily
+many disjoint countable dispersion sets, or there is a witness with a
+countably infinite family whose union is closed discrete. -/
+theorem finite_or_infinite (hnd : ¬HasDispersionPoint X) :
+    (∀ m, HasPacking X m) ∨ InfiniteDiscrete := by
+  by_cases hi : InfiniteDiscrete
+  · exact Or.inr hi
+  left
+  intro m
+  induction m with
+  | zero => exact ⟨univ, good_univ hnd, Fin.elim0, fun i ↦ Fin.elim0 i, fun i ↦ Fin.elim0 i⟩
+  | succ _ ih => exact by_contra fun h ↦ hi (infinite_of_maximal ih h)
 
 /-- An affirmative answer to TBE-OP-0169 is equivalent to the existence, for
 each finite size, of a witness with that many disjoint dispersion sets whose
@@ -115,22 +127,27 @@ theorem lipham_iff_finite_discrete : LiphamPolishBiconnectedNoDispersion ↔
         ∀ i, IsTotallyDisconnected (D i)ᶜ := by
   constructor
   · rintro ⟨Y, _, _, _, _, _, hy⟩ k
-    have h (m : ℕ) : HasPacking m := by
-      induction m with
-      | zero =>
-        exact ⟨Y, inferInstance, inferInstance, inferInstance, inferInstance, hy,
-          Fin.elim0, fun i ↦ Fin.elim0 i, fun i ↦ Fin.elim0 i⟩
-      | succ _ ih => exact ih.succ
-    obtain ⟨W, _, _, _, _, hw, D, hp, hd⟩ := h k
-    have hc := countable_iUnion fun i ↦ (hd i).1
-    obtain ⟨V, _, _, _, _, hv, f, _, hb, hcl, hdis, _, ht⟩ :=
-      refine_family hw D hc fun i ↦ (hd i).2
-    refine ⟨V, inferInstance, inferInstance, inferInstance, inferInstance, hv, fun i ↦ f ⁻¹' D i,
-      fun _ _ h ↦ (hp h).preimage f, ?_, ?_, ?_, fun i ↦ (ht i).1⟩
-    · rw [← preimage_iUnion]
-      exact hc.preimage hb.injective
-    · rwa [← preimage_iUnion]
-    · rwa [← preimage_iUnion]
+    rcases finite_or_infinite hy with h | ⟨W, _, _, _, _, hw, D, hp, hc, hcl, hd, ht⟩
+    · obtain ⟨Z, hz, d, hp, hd⟩ := h k
+      obtain ⟨_, hconn, hn, hnd⟩ := hz.profile
+      have : Nontrivial Z := hn.coe_sort
+      have : BiconnectedSpace Z := biconnectedSpace_of_isPreconnected hconn.isPreconnected
+      let D : Fin k → Set Z := fun i ↦ Subtype.val ⁻¹' d i
+      have hc : (⋃ i, D i).Countable :=
+        countable_iUnion fun i ↦ (hd i).1.preimage Subtype.val_injective
+      obtain ⟨V, _, _, _, _, hv, f, _, hb, hcl, hdis, _, ht⟩ :=
+        refine_family hnd D hc fun i ↦ dispersion_subtype (hd i).2
+      refine ⟨V, inferInstance, inferInstance, inferInstance, inferInstance, hv, fun i ↦ f ⁻¹' D i,
+        fun _ _ h ↦ ((hp h).preimage Subtype.val).preimage f, ?_, ?_, ?_, fun i ↦ (ht i).1⟩
+      · rw [← preimage_iUnion]
+        exact hc.preimage hb.injective
+      · rwa [← preimage_iUnion]
+      · rwa [← preimage_iUnion]
+    · have hs : (⋃ i : Fin k, D i.val) ⊆ ⋃ i, D i := iUnion_subset fun i ↦ subset_iUnion D i.val
+      obtain ⟨V, hV, he⟩ := isDiscrete_iff_forall_mem_exists_isClosed.mp hd _ hs
+      exact ⟨W, inferInstance, inferInstance, inferInstance, inferInstance, hw, fun i ↦ D i.val,
+        fun _ _ h ↦ hp (Fin.val_injective.ne h), hc.mono hs, he ▸ hV.inter hcl, hd.mono hs,
+        fun i ↦ ht i.val⟩
   · intro h
     obtain ⟨Y, _, _, hn, hb, hd, _⟩ := h 1
     exact ⟨Y, inferInstance, hn, inferInstance, inferInstance, hb, hd⟩

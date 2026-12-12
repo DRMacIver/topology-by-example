@@ -11,8 +11,8 @@ public import TopologyByExample.Wip.Conj5BridgeFinite
 # Two disjoint closed discrete dispersion sets in Lipham's existence question
 
 Specialize the finite packing theorem to a pair of sets, obtaining the
-two-core equivalence from the connectedness study. The two-coordinate
-construction can change the space. Neither existence nor nonexistence
+two-core equivalence from the connectedness study. The construction
+on words can change the space. Neither existence nor nonexistence
 is asserted.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.

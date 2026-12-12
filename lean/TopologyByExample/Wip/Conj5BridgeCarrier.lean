@@ -7,23 +7,26 @@ module
 
 public import TopologyByExample.Wip.Conj5BridgeLift
 public import TopologyByExample.Wip.Conj5BridgeLabels
-public import TopologyByExample.Wip.Conj5BridgePresentation
+public import TopologyByExample.Wip.Conj5BridgeWords
+public import TopologyByExample.Wip.Conj5BridgeEdges
+public import TopologyByExample.Wip.Conj5BridgeChanges
 
 /-!
-# Making two disjoint dispersion sets over a marked space
+# Countably many disjoint dispersion sets over a marked space
 
-Suppose that any two nondegenerate connected subsets of a connected Polish
+Suppose any two nondegenerate connected subsets of a connected Polish
 space have at least two common points on a closed discrete set. Use an open
-presentation by a zero-dimensional space. Over each point take all pairs
-of names for it. Match labels using either entry of the pair, making each
-rule dense and using distinct base points for all pairs of matched labels.
+presentation by a zero-dimensional space. A word is a sequence of names
+for a single point. Match pairs of words differing in at most one letter
+to one or the other endpoint, making each rule dense. Continuous binary
+colourings respect all one-letter changes and hence are constant over
+each point.
 
-The resulting Polish space retains the intersection condition and has
-two further disjoint closed discrete dispersion sets. Each dispersion set
-contained in the original marked set lifts to a dispersion set among the
-shared points. The intersection condition itself rules out dispersion points.
-This is a two-coordinate variant of the carrier argument in the
-connectedness study.
+For every position the matches that change that letter disperse the space.
+These exceptional sets are pairwise disjoint. The construction retains the
+intersection condition and lifts all dispersion subsets of the marked set.
+This is a version of the countable construction in the connectedness
+study using one-letter changes in place of adjacent swaps.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Lucas Wiman.
 -/
@@ -35,26 +38,41 @@ open Set Topology TopologicalSpace Function
 
 namespace TopologyByExample.Conj5Bridge
 
-/-- The marked carrier construction. The last two sets disperse the space
-and the first meets every pair of nondegenerate connected sets in at least
-two points. All three sit in one closed discrete set. Dispersion subsets of the
-original marked set lift to dispersion subsets of the first set. -/
-theorem exists_three_sets {Y : Type} [TopologicalSpace Y] [PolishSpace Y]
+/-- Over a shared closed discrete set there is a carrier with a countably
+infinite family of pairwise disjoint dispersion sets. All these sets and
+the lifts of all marked dispersion sets fit into one closed discrete set. -/
+theorem exists_countable_family {Y : Type} [TopologicalSpace Y] [PolishSpace Y]
     [PreconnectedSpace Y] [Nontrivial Y] {T : Set Y} (ht : T.Countable)
     (hc : IsClosed T) (hd : IsDiscrete T) (hm : Shared T) :
     ∃ (W : Type) (_ : TopologicalSpace W), PolishSpace W ∧ Nontrivial W ∧
-      PreconnectedSpace W ∧ ∃ S D E : Set W, (S ∪ D ∪ E).Countable ∧
-        IsClosed (S ∪ D ∪ E) ∧ IsDiscrete (S ∪ D ∪ E) ∧
-        Disjoint S (D ∪ E) ∧ Disjoint D E ∧ Shared S ∧
-        IsTotallyDisconnected Dᶜ ∧ IsTotallyDisconnected Eᶜ ∧
+      PreconnectedSpace W ∧ ∃ (S : Set W) (D : ℕ → Set W),
+        (S ∪ ⋃ i, D i).Countable ∧ IsClosed (S ∪ ⋃ i, D i) ∧ IsDiscrete (S ∪ ⋃ i, D i) ∧
+        Disjoint S (⋃ i, D i) ∧ Pairwise (fun i j ↦ Disjoint (D i) (D j)) ∧ Shared S ∧
+        (∀ i, IsTotallyDisconnected (D i)ᶜ) ∧
         ∃ g : Set Y → Set W, (∀ A, g A ⊆ S) ∧
           (∀ A B, Disjoint A B → Disjoint (g A) (g B)) ∧
           ∀ A, A ⊆ T → IsTotallyDisconnected Aᶜ → IsTotallyDisconnected (g A)ᶜ := by
-  obtain ⟨L, R, _, _, _, _, _, _, _, _, q, a, b, hq, hqo, hqs, ha, hb,
-    ho, he, all, hu⟩ := exists_presentation T hc hd
-  have sa : Surjective a := fun r ↦ by
-    obtain ⟨x, hx, _⟩ := all r r rfl
-    exact ⟨x, hx⟩
+  obtain ⟨Z, _, _, _, _, p, hpc, hpo, hps, hpt⟩ := exists_right T hc hd
+  let R := {x : ℕ → Z // ∀ i, p (x i) = p (x 0)}
+  let q : R → Y := fun x ↦ p (x.val 0)
+  let L := {w : R × R // q w.1 = q w.2 ∧ ∃ i : ℕ, ∀ j, j ≠ i → w.1.val j = w.2.val j}
+  let a : L → R := fun x ↦ x.val.1
+  let b : L → R := fun x ↦ x.val.2
+  obtain ⟨hR, hRz, hRn, hq, hqo, hqs⟩ := word_space hpc hpo hps
+  obtain ⟨hL, hLz, hLn, hoa⟩ := @edge_space Z Y _ _ _ _ p hpc hpo hR hRz hRn
+  have ha : Continuous a := continuous_fst.comp continuous_subtypeVal
+  have hb : Continuous b := continuous_snd.comp continuous_subtypeVal
+  have he : q ∘ a = q ∘ b := funext fun x ↦ x.property.1
+  have ho : IsOpenMap (q ∘ a) := hqo.comp hoa
+  have sa : Surjective a := fun x ↦ ⟨⟨(x, x), rfl, 0, fun _ _ ↦ rfl⟩, rfl⟩
+  have all (g : R → Bool) (hg : Continuous g) (heq : ∀ x, g (a x) = g (b x)) :
+      ∀ u v, q u = q v → g u = g v :=
+    constant_on_words p g hg (fun x y h i hi ↦ heq ⟨(x, y), h, i, hi⟩)
+  have hu (y) (hy : y ∈ T) : (q ⁻¹' {y}).Subsingleton ∧ ((q ∘ a) ⁻¹' {y}).Subsingleton := by
+    have hr : (q ⁻¹' {y}).Subsingleton := fun x hx z hz ↦
+      Subtype.ext (funext fun i ↦ hpt _ hy ((x.property i).trans hx) ((z.property i).trans hz))
+    exact ⟨hr, fun x hx z hz ↦ Subtype.ext (Prod.ext (hr hx hz)
+      (hr (x.property.1.symm.trans hx) (z.property.1.symm.trans hz)))⟩
   have : Nontrivial R := hqs.nontrivial
   have : Nontrivial L := sa.nontrivial
   obtain ⟨K, _, l, r, hi, hev, hs, hcases, h₁, h₂⟩ := exists_labels ht ho he (hqs.comp sa) hu
@@ -79,35 +97,44 @@ theorem exists_three_sets {Y : Type} [TopologicalSpace Y] [PolishSpace Y]
   have : Nontrivial A := F.surj.nontrivial
   have hw := preconnected_join F G J (hqo.isQuotientMap hq hqs) ha hb all h₁ h₂
   let P := (q ∘ a ∘ l) ⁻¹' T
-  let U := {k | a (l k) ≠ r k}
-  let V := {k | b (l k) ≠ r k}
-  have hp : Disjoint P (U ∪ V) := by
-    refine disjoint_left.mpr fun k hk h ↦ ?_
-    have hsub := (hu _ hk).1
-    rcases h with h | h
-    · exact h (hsub rfl (hev k).symm)
-    exact h (hsub (congrFun he (l k)).symm (hev k).symm)
-  have huv : Disjoint U V :=
-    disjoint_left.mpr fun i hi hj ↦ (hcases i).elim hi hj
+  let ev (i : ℕ) (v : R) := v.val i
+  let U (i : ℕ) := {k | ev i (a (l k)) ≠ ev i (r k)}
+  have hp (i) : Disjoint P (U i) := by
+    refine disjoint_left.mpr fun k hk h ↦ h (congrArg (ev i) ?_)
+    exact (hu _ hk).1 rfl (hev k).symm
+  have huv : Pairwise fun i j ↦ Disjoint (U i) (U j) := by
+    intro i j hij
+    refine disjoint_left.mpr fun k hi hj ↦ ?_
+    rcases hcases k with h | h
+    · exact hi (congrArg (ev i) h)
+    obtain ⟨m, hm⟩ := (l k).property.2
+    have aux (n) (hn : k ∈ U n) : n = m :=
+      by_contra fun hne ↦ hn ((hm n hne).trans (congrArg (ev n) h))
+    exact hij ((aux i hi).trans (aux j hj).symm)
   have inj : Injective J.port := J.hl.injective.comp iF
   have hport : IsClosed (range J.port) ∧ IsDiscrete (range J.port) := by
     change IsClosed (range (J.left ∘ F.mark)) ∧ IsDiscrete (range (J.left ∘ F.mark))
     rw [range_comp]
     exact ⟨J.hl.isClosedMap _ F.closed, F.discrete.image J.hl.isEmbedding.isInducing⟩
-  let M := J.port '' P ∪ J.port '' U ∪ J.port '' V
-  have hM : M ⊆ range J.port := by
-    simp only [M, ← image_union]
-    exact image_subset_range _ _
-  obtain ⟨Z, hZ, hz⟩ := isDiscrete_iff_forall_mem_exists_isClosed.mp hport.2 M hM
+  let D (i : ℕ) := J.port '' U i
+  let M := J.port '' P ∪ ⋃ i, D i
+  have hM : M ⊆ range J.port :=
+    union_subset (image_subset_range _ _) (iUnion_subset fun _ ↦ image_subset_range _ _)
+  obtain ⟨V, hV, hv⟩ := isDiscrete_iff_forall_mem_exists_isClosed.mp hport.2 M hM
   obtain ⟨hshared, hdisp⟩ := shared_join F G J hm hq ha hi hev hs hu
   let g (A : Set Y) : Set W := J.port '' (P ∩ (q ∘ a ∘ l) ⁻¹' A)
   refine ⟨W, inferInstance, inferInstance, J.hl.injective.nontrivial, hw,
-    J.port '' P, J.port '' U, J.port '' V, (countable_range J.port).mono hM,
-    show IsClosed M by rw [← hz]; exact hZ.inter hport.1, hport.2.mono hM,
-    ?_, disjoint_image_of_injective inj huv, hshared,
-    exceptions_disperse F G J ha ir, exceptions_disperse F G J hb ir, ?_⟩
-  · rw [← image_union]
-    exact disjoint_image_of_injective inj hp
+    J.port '' P, D, (countable_range J.port).mono hM,
+    show IsClosed M by rw [← hv]; exact hV.inter hport.1, hport.2.mono hM,
+    disjoint_iUnion_right.mpr (fun i ↦ disjoint_image_of_injective inj (hp i)),
+    (fun _ _ h ↦ disjoint_image_of_injective inj (huv h)), hshared, ?_, ?_⟩
+  · intro i
+    have hc : Continuous (ev i) := (continuous_apply i).comp continuous_subtypeVal
+    apply exceptions_disperse F G J (hc.comp ha) hc
+    intro j k h
+    apply hi
+    exact (hev j).trans (((r j).property i).symm.trans
+      ((congrArg p h).trans (((r k).property i).trans (hev k).symm)))
   · refine ⟨g, fun _ ↦ image_mono inter_subset_left, ?_, hdisp⟩
     intro A B hAB
     exact disjoint_image_of_injective inj (disjoint_left.mpr fun k hk hk' ↦

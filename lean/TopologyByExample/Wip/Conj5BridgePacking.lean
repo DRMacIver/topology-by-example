@@ -11,8 +11,8 @@ public import TopologyByExample.Wip.Conj5Restoration
 # Consequences of a bound on disjoint dispersion sets
 
 Consider a family of n disjoint countable dispersion sets on a candidate
-in Lipham's question. If no candidate admits n + 1 such sets, then any
-two Polish subcandidates intersect on the union of the family. Moreover,
+in Lipham's question. If none of its Polish subcandidates has n + 1 such
+sets, any two Polish subcandidates intersect on the union of the family. Moreover,
 for every partition of one member of the family, each Polish subcandidate
 has a further one meeting only one side. These are the two maximality
 arguments of the finite packing note in the connectedness study.
@@ -29,12 +29,12 @@ namespace TopologyByExample.Conj5Bridge
 
 open Conj5Restoration
 
-/-- A witness with n disjoint countable dispersion sets. -/
-def HasPacking (n : ℕ) : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X), PolishSpace X ∧ Nontrivial X ∧
-    BiconnectedSpace X ∧ ¬HasDispersionPoint X ∧ ∃ d : Fin n → Set X,
-      Pairwise (fun i j ↦ Disjoint (d i) (d j)) ∧
-      ∀ i, (d i).Countable ∧ IsTotallyDisconnected (d i)ᶜ
+/-- Some Polish subcandidate carries n disjoint countable dispersion
+sets, specified by their traces from the ambient space. -/
+def HasPacking (X : Type) [TopologicalSpace X] (n : ℕ) : Prop :=
+  ∃ Z : Set X, Good Z ∧ ∃ d : Fin n → Set X,
+    Pairwise (fun i j ↦ Disjoint (d i) (d j)) ∧
+    ∀ i, (d i).Countable ∧ IsTotallyDisconnected (Z \ d i)
 
 variable {X : Type} [TopologicalSpace X] [PolishSpace X] [BiconnectedSpace X]
   {n : ℕ} {d : Fin n → Set X} {Z : Set X}
@@ -47,15 +47,14 @@ theorem dispersion_subtype {D : Set X} (h : IsTotallyDisconnected (Z \ D)) :
     image_preimage_eq_inter_range, Subtype.range_coe, inter_comm, ← sdiff_eq]
   exact h
 
+omit [PolishSpace X] [BiconnectedSpace X] in
 /-- Adjoin one further dispersion set. Only its restriction and the
 restrictions of the original family to the same subspace need disperse. -/
 theorem pack_cons (hZ : Good Z)
     (hp : Pairwise fun i j ↦ Disjoint (d i) (d j))
     (hd : ∀ i, (d i).Countable ∧ IsTotallyDisconnected (Z \ d i))
     {E : Set X} (he : E.Countable) (hs : ∀ i, Disjoint E (d i))
-    (ht : IsTotallyDisconnected (Z \ E)) : HasPacking (n + 1) := by
-  obtain ⟨_, hc, hn, hnd⟩ := hZ.profile
-  have : BiconnectedSpace Z := biconnectedSpace_of_isPreconnected hc.isPreconnected
+    (ht : IsTotallyDisconnected (Z \ E)) : HasPacking X (n + 1) := by
   let e : Fin (n + 1) → Set X := Fin.cons E d
   have pair : Pairwise fun i j ↦ Disjoint (e i) (e j) := by
     rw [pairwise_fin_succ_iff]
@@ -65,15 +64,15 @@ theorem pack_cons (hZ : Good Z)
     cases i using Fin.cases with
     | zero => exact ⟨he, ht⟩
     | succ i => simpa only [e, Fin.cons_succ] using hd i
-  exact ⟨Z, inferInstance, inferInstance, hn.coe_sort, inferInstance, hnd,
-    fun i ↦ Subtype.val ⁻¹' e i, fun _ _ h ↦ (pair h).preimage _,
-    fun i ↦ ⟨(one i).1.preimage Subtype.val_injective, dispersion_subtype (one i).2⟩⟩
+  exact ⟨Z, hZ, e, pair, one⟩
 
-/-- Two Polish subcandidates cannot meet only outside a maximal family. -/
-theorem packing_link (hno : ¬HasPacking (n + 1))
+/-- Two Polish subcandidates cannot meet only outside a family attaining
+the maximum size across all Polish subcandidates. -/
+theorem packing_link (hno : ¬HasPacking X (n + 1))
     (hp : Pairwise fun i j ↦ Disjoint (d i) (d j))
-    (hd : ∀ i, (d i).Countable ∧ IsTotallyDisconnected (d i)ᶜ)
-    (A B : Set X) (ha : Good A) (hb : Good B) : (A ∩ B ∩ ⋃ i, d i).Nonempty := by
+    (hd : ∀ i, (d i).Countable ∧ IsTotallyDisconnected (Z \ d i))
+    (A B : Set X) (haz : A ⊆ Z) (hbz : B ⊆ Z)
+    (ha : Good A) (hb : Good B) : (A ∩ B ∩ ⋃ i, d i).Nonempty := by
   by_contra h
   have : PolishSpace A := ha.1.polishSpace
   have : PolishSpace B := hb.1.polishSpace
@@ -81,16 +80,17 @@ theorem packing_link (hno : ¬HasPacking (n + 1))
     exists_countable_dispersion_subset_inter_of_polish_biconnected ha.2.1 hb.2.1
   have hdis (i) : Disjoint E (d i) :=
     disjoint_left.mpr fun x hx hy ↦ h ⟨x, hs hx, mem_iUnion.mpr ⟨i, hy⟩⟩
-  have aux (C : Set X) (i) : (d i).Countable ∧ IsTotallyDisconnected (C \ d i) :=
-    ⟨(hd i).1, totallyDisconnected_mono (hd i).2 fun _ hx ↦ hx.2⟩
-  exact hno (ht.elim (pack_cons ha hp (aux A) he hdis) (pack_cons hb hp (aux B) he hdis))
+  have aux (C : Set X) (hz : C ⊆ Z) (i) : (d i).Countable ∧ IsTotallyDisconnected (C \ d i) :=
+    ⟨(hd i).1, totallyDisconnected_mono (hd i).2 fun _ hx ↦ ⟨hz hx.1, hx.2⟩⟩
+  exact hno (ht.elim (pack_cons ha hp (aux A haz) he hdis) (pack_cons hb hp (aux B hbz) he hdis))
 
-/-- In a maximal family, splitting one member cannot give two dispersion
+/-- In a family of maximum size across all Polish subcandidates,
+splitting one member cannot give two dispersion
 sets even after passing to a Polish subcandidate and deleting finitely
 many points. Thus a subcandidate can be found on one side. -/
-theorem packing_split (hno : ¬HasPacking (n + 1))
+theorem packing_split (hno : ¬HasPacking X (n + 1))
     (hp : Pairwise fun i j ↦ Disjoint (d i) (d j))
-    (hd : ∀ i, (d i).Countable ∧ IsTotallyDisconnected (d i)ᶜ)
+    (hd : ∀ i, (d i).Countable ∧ IsTotallyDisconnected (Z \ d i))
     (i : Fin n) (hZ : Good Z) (P : Set X) :
     ∃ A : Set X, A ⊆ Z ∧ Good A ∧ (A ∩ d i ⊆ P ∨ Disjoint (A ∩ d i) P) := by
   let L := d i ∩ P
@@ -127,7 +127,7 @@ theorem packing_split (hno : ¬HasPacking (n + 1))
       exact totallyDisconnected_mono hF fun _ hx ↦
         ⟨⟨hx.1.1, hx.2⟩, fun ha ↦ hx.1.2 (Or.inl ha)⟩
     rw [show e j = d j from ite_eq_right h]
-    exact totallyDisconnected_mono (hd j).2 fun _ hx ↦ hx.2
+    exact totallyDisconnected_mono (hd j).2 fun _ hx ↦ ⟨hx.1.1, hx.2⟩
   have hdis (j) : Disjoint R (e j) := by
     by_cases h : j = i
     · rw [show e j = L from ite_eq_left h]
