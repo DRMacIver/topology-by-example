@@ -80,6 +80,9 @@ independently in each column gives a dispersion set missing both cores.
 The [dispersion point argument](two-core-persistent-point.md)
 refines the separator test to preserve candidacy or identifies
 a puncture with arbitrarily thin closed dispersion sets.
+The [dense subspace argument](two-core-dense-point.md) gives a
+separator test on every countable set avoiding a dispersion point
+of a dense connected subspace and proves uniqueness in the exceptional case.
 The [affine cut obstruction](two-core-affine.md) rules out bounded
 finite endpoint words and some unbounded ones in a proposed
 infinite-subspace construction for the two-piece case.
