@@ -518,7 +518,29 @@ def _check_values(row, assignment, recipe):
             raise ValueError(f'witness value is not verified: {recipe}/{prop}={bit}')
 
 
-def render_witnesses(content: Content, witnesses, *, assume=()) -> tuple[str, dict[str, Any]]:
+def discovery_view(content, checked_rules):
+    """Add local implication templates without changing the publication layer."""
+    view = lean_only_content(content)
+    # Checked discovery rules are confined to this scratch copy. Let the ordinary
+    # implication renderer handle their instance binders and contrapositives.
+    from .content import Theorem
+    from .content_lean import _binder
+    templates = {}
+    for i, rule in enumerate(checked_rules):
+        key = f'discovery.{i}'
+        if key in view.theorems:
+            raise ValueError(f'duplicate discovery rule: {key}')
+        tag = f'DiscoveryRule{i}'
+        args = ['inferInstance' if _binder(view, *lit, 'X', j).startswith('[') else f'h{j}'
+                for j, lit in enumerate(rule.premises, 1)]
+        view.theorems[key] = Theorem(key, rule.source, 'implication', (), 'lean', tag,
+                                     ' '.join([tag, '_', *args]), {}, (), '', content.root,
+                                     hypotheses=rule.premises, conclusion=rule.conclusion)
+        templates[key] = rule, tag
+    return view, templates
+
+
+def render_witnesses(content: Content, witnesses, *, assume=(), checked_rules=(), cell_modules=None) -> tuple[str, dict[str, Any]]:
     """Render partial-query conjunctions and actual-space existence proofs.
 
     ``witnesses`` is an iterable of mappings with a unique nonnegative integer
@@ -536,7 +558,7 @@ def render_witnesses(content: Content, witnesses, *, assume=()) -> tuple[str, di
         if content.axioms[axiom.removeprefix('~')].lean is None:
             raise ValueError(f'axiom lacks a Lean statement: {axiom}')
     assumptions = tuple(dict.fromkeys(supplied_assumptions))
-    view = lean_only_content(content)
+    view, templates = discovery_view(content, checked_rules)
     closure = axiom_closure(view, assumptions)
     if any('~' + a in closure for a in closure if not a.startswith('~')):
         raise ValueError('contradictory axiom assumptions')
@@ -608,6 +630,18 @@ def render_witnesses(content: Content, witnesses, *, assume=()) -> tuple[str, di
         lines[0] = lines[0].replace('(X : Type u)', '{X : Type _}')
         induced.append('\n'.join(lines))
     imports = ['Mathlib', 'TopologyByExample.Crosswalk.AssertDecl', *hand_written_modules()]
+    if cell_modules:
+        imports.extend(sorted({cell_modules[key] for key in prover.done if key in cell_modules}))
+    # An induced proof can itself use a harvested template on a different
+    # concrete carrier. Declare these dependencies before the induced proofs.
+    nested = '\n'.join(induced)
+    adapters = []
+    for key, (rule, tag) in templates.items():
+        if key not in prover.rules and tag + ' ' not in nested:
+            continue
+        imports.extend(rule.imports)
+        adapters.append('section\nuniverse u\nopen TopologicalSpace\n' +
+                       rule.render(view, tag) + 'end')
     header = '''/-
 Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -637,7 +671,7 @@ set_option linter.unusedVariables false
 set_option Elab.async false
 '''
     source = header + f'namespace {NAMESPACE}\n\n'
-    source += '\n\n'.join(induced + context + render_rules(view, prover.rules)
+    source += '\n\n'.join(adapters + induced + context + render_rules(view, prover.rules)
                           + render_logic_pool(prover.logic_pool)
                           + prover.declarations + bodies)
     source += f'\nend {NAMESPACE}\n'

@@ -585,7 +585,11 @@ def test_solution_witness_roundtrip_and_site(tmp_path, monkeypatch):
     s = c.slices["toy"]
     inventory = sparse.selected_inventory(old)
     facts = [('alpha', False), ('beta', False), ('gamma', True)]
-    monkeypatch.setattr(reconstruction, '_solution', lambda c, p: (facts, 'Example.result'))
+    from types import SimpleNamespace
+
+    record = SimpleNamespace(resolution='proved', lean_declaration='Example.result')
+    monkeypatch.setattr(reconstruction, 'catalogue_rows',
+                        lambda c: ({'TBE-OP-0001': facts}, {'TBE-OP-0001': record}))
     monkeypatch.setattr(reconstruction, 'solution_module', lambda d: 'Example')
     add_solution(c, s, inventory, "TBE-OP-0001", "001")
     add_solution(c, s, inventory, "TBE-OP-0001", "001")

@@ -247,3 +247,21 @@ def test_unused_induced_rules_are_not_reconstructed(toy, monkeypatch):
     assert 'construction_induced' not in source
     empty, _ = render_witnesses(toy, [])
     assert 'construction_induced' not in empty
+
+
+def test_discovered_rules_and_named_facts_are_scoped_to_one_replay(toy):
+    from topology_by_example.reconstruction import Rule
+
+    del toy.spaces['s001'].values['beta']
+    edge = Rule('toy', (('alpha', True),), ('beta', False), 'Toy.other h0', ('Toy.Other',))
+    request = [witness(assignment=(('beta', False),))]
+    source, _ = render_witnesses(toy, request, checked_rules=[edge],
+                                 cell_modules={('s001', 'alpha'): 'Toy.Solved',
+                                               ('s011', 'alpha'): 'Toy.Unused'})
+    assert 'import Toy.Solved' in source
+    assert 'import Toy.Other' in source
+    assert 'Toy.Unused' not in source
+    assert 'DiscoveryRule0 _ inferInstance' in source
+    assert 'discovery.0' not in toy.theorems
+    with pytest.raises(ValueError):
+        render_witnesses(toy, request)

@@ -122,7 +122,7 @@ def conjunction(content, wanted):
     return ' ∧\n    '.join(f"({_lit(content, *l, 'X')})" for l in wanted)
 
 
-def reconstruct(content, seed, wanted, *, extra=(), name='deriveProfile'):
+def reconstruct(content, seed, wanted, *, extra=(), name='deriveProfile', universe=''):
     """Produce a self-contained implication, its imports and dependency list.
 
     Explicit arguments to wrappers avoid depending on unrelated local instances.
@@ -132,7 +132,10 @@ def reconstruct(content, seed, wanted, *, extra=(), name='deriveProfile'):
     names = {lit: f'h{i}' for i, lit in enumerate(seed)}
     helpers, steps, modules = {}, [], set()
 
+    used = set()
+
     def prove(lit):
+        used.add(lit)
         if lit in names:
             return names[lit]
         rule = facts.get(lit)
@@ -161,25 +164,33 @@ def reconstruct(content, seed, wanted, *, extra=(), name='deriveProfile'):
         return names[lit]
 
     terms = _tuple([prove(lit) for lit in wanted])
-    args = ' '.join(f"(h{i} : {_lit(content, *l, 'X')})" for i, l in enumerate(seed))
+    # The caller supplies the original profile in catalogue order. A smaller
+    # conclusion may use only part of it, leaving some binders intentionally unused.
+    args = ' '.join(f"({'' if l in used else '_'}h{i} : {_lit(content, *l, 'X')})"
+                    for i, l in enumerate(seed))
     body = '\n'.join(decl for _, decl in helpers.values())
-    body += f'\ntheorem {name} (X : Type) [t : TopologicalSpace X] {args} :\n'
+    body += f'\ntheorem {name} (X : Type{universe}) [t : TopologicalSpace X] {args} :\n'
     body += f'    {conjunction(content, wanted)} := by\n'
     body += '\n'.join(steps) + f'\n  exact {terms}\n'
     modules.update(needed_hand_written_modules(body))
     return sorted(modules), body, [r.source for r in helpers]
 
 
-def catalogue_rows(content):
+def catalogue_targets(content):
     problems = json.loads(DEFAULT_CATALOGUE_PATH.read_text())['problems']
     source = (REPO_ROOT / 'lean/TopologyByExample/OpenProblems/FrontierMined.lean').read_text()
-    rows, _, _ = targets(content, problems, source)
-    records = {r.problem_id: r for r in load_solutions(DEFAULT_SOLUTIONS_PATH) if r.problem_id in rows}
-    return rows, records
+    rows, cells, skipped = targets(content, problems, source)
+    records = {r.problem_id: r for r in load_solutions(DEFAULT_SOLUTIONS_PATH)}
+    return rows, cells, records, skipped
 
 
-def _solution(content, problem_id):
-    rows, records = catalogue_rows(content)
+def catalogue_rows(content):
+    rows, _, records, _ = catalogue_targets(content)
+    return rows, {k: records[k] for k in rows if k in records}
+
+
+def _solution(content, problem_id, catalogue=None):
+    rows, records = catalogue or catalogue_rows(content)
     record = records.get(problem_id)
     if record is None or record.resolution != 'proved':
         raise ValueError(f'{problem_id} is not a proved single-carrier existence row')
@@ -210,9 +221,9 @@ def solution_module(declaration):
     return next(iter(matches))
 
 
-def existence_proof(content, problem_id, wanted, *, extra=()):
+def existence_proof(content, problem_id, wanted, *, extra=(), catalogue=None):
     """Return module names, helper declarations and a proof of the requested existential."""
-    seed, declaration = _solution(content, problem_id)
+    seed, declaration = _solution(content, problem_id, catalogue)
     imports, body, _ = reconstruct(content, seed, wanted, extra=extra)
     imports = sorted(set(imports) | {solution_module(declaration)})
     variables = [f'a{i}' for i in range(len(seed))]

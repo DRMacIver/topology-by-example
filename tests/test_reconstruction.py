@@ -43,3 +43,8 @@ def test_row_recognition_keeps_ambient_and_rejects_unknown_tail(toy):
     rows, _, _ = targets(toy, items, body)
     assert rows == {'q': [('alpha', True), ('beta', False)]}
     assert targets(toy, items, body + ' ∧ Hidden X')[2] == ['q']
+
+
+def test_partial_profile_retains_unused_inputs_in_catalogue_order(toy):
+    _, proof, _ = reconstruct(toy, [('gamma', False), ('alpha', True)], [('beta', True)])
+    assert '(_h0 :' in proof and '(h1 :' in proof and ' X t h1)' in proof
