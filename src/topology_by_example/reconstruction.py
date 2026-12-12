@@ -50,7 +50,7 @@ def targets(content, problems, source):
                     synthesize_space_property_prop(content, sid, prop) or ""):
                 cells[pid] = (sid, prop)
                 continue
-        elif "RowMUA" in name or name.startswith("CompactProfile"):
+        elif "RowMUA" in name or name.startswith(("CompactProfile", "HomeomorphismProfile")):
             parts = token.findall(body)
             if parts and body == EXISTS + " ∧ ".join(parts):
                 rows[pid] = [literals[p] for p in parts]
