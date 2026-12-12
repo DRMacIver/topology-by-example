@@ -942,7 +942,7 @@ def rational_proof(name: str, cert: str) -> str:
 
 
 def wedge_proof(name: str, c: Order, v: int, a: list[int], b: list[int],
-                *, known: str | None = None) -> str:
+                *, known: str | None = None, cert: str | None = None) -> str:
     p = fixed.projected
     left, right = name + "Small", name + "Large"
     mask_a, mask_b = (sum(1 << x for x in side) for side in (a, b))
@@ -954,9 +954,10 @@ def wedge_proof(name: str, c: Order, v: int, a: list[int], b: list[int],
         description = "The previously certified summand."
         code = known
     else:
-        right_proof = rational_proof(right, right)
+        cert = cert or right
+        right_proof = rational_proof(right, cert)
         description = "The rationally acyclic summand."
-        code = f"HomologyCert.{right}.code"
+        code = f"HomologyCert.{cert}.code"
     return "\n".join([p.wrap(f"""/-- The smaller summand of the wedge. -/
 def {left} : Code := ⟨{p.nat_list(sub)}, by decide +kernel⟩
 
@@ -985,6 +986,41 @@ theorem {name}_fpp : OrderFixedPointProperty {name}.Space := by
 """)])
 
 
+def fixed_proofs(em: gc.Emitter, chunk: list[tuple[int, Order]], positive: set[int],
+                 prefix: str) -> tuple[list[fixed.projected.CoreClass], list[str]]:
+    """Certify fixed points by rational acyclicity, splitting off a wedge if needed."""
+    proofs = []
+    body = []
+    for i, c in chunk:
+        if i not in positive:
+            continue
+        core = fixed.projected.CoreClass(i, c)
+        proofs.append(core)
+        body.append(f"""/-- Core for a fixed-point argument. -/
+abbrev {core.name} := {prefix[0].lower() + prefix[1:]}{i}Code
+""")
+        if higher.hom.FastCertificate(c, 500).cert.acyclic(rational=True):
+            body.append(rational_proof(core.name, f"{prefix}{i}"))
+        else:
+            v, a, b = split_wedge(c)
+            # The certificate lives in the shared HomologyCert namespace.
+            # Preserve the original names for the regular-action batch.
+            cert = (core.name if prefix == "RegularPi" else f"{prefix}{i}") + "Large"
+            text, _ = higher.hom.lean_fast_certificate(
+                cert, fixed.projected.restrict(c, b), "A summand of a wedge.")
+            em.add(f"""namespace TopologyByExample.FinitePoset.HomologyCert
+
+open Code
+
+set_option linter.longDeclaration false
+
+{text}
+end TopologyByExample.FinitePoset.HomologyCert
+""")
+            body.append(wedge_proof(core.name, c, v, a, b, cert=cert))
+    return proofs, body
+
+
 def generate_part(index: int, cores: list[Order], labels: dict[int, int]) -> str:
     chunk = list(enumerate(cores))[index::PARTS]
     words = [w for w, i in labels.items() if i % PARTS == index]
@@ -996,32 +1032,7 @@ def generate_part(index: int, cores: list[Order], labels: dict[int, int]) -> str
     em.add(header(imports, f"Finite nonabelian groups, part {index + 1}",
                   "Torsion in a fundamental group rules out asphericity."))
     positive = {labels[w] for w in words if w >> 19 & 1}
-    proofs = []
-    body = []
-    for i, c in chunk:
-        if i not in positive:
-            continue
-        core = fixed.projected.CoreClass(i, c)
-        proofs.append(core)
-        body.append(f"""/-- Core for a fixed-point argument. -/
-abbrev {core.name} := regularPi{i}Code
-""")
-        if higher.hom.FastCertificate(c, 500).cert.acyclic(rational=True):
-            body.append(rational_proof(core.name, f"RegularPi{i}"))
-        else:
-            v, a, b = split_wedge(c)
-            text, _ = higher.hom.lean_fast_certificate(
-                core.name + "Large", fixed.projected.restrict(c, b), "A summand of a wedge.")
-            em.add(f"""namespace TopologyByExample.FinitePoset.HomologyCert
-
-open Code
-
-set_option linter.longDeclaration false
-
-{text}
-end TopologyByExample.FinitePoset.HomologyCert
-""")
-            body.append(wedge_proof(core.name, c, v, a, b))
+    proofs, body = fixed_proofs(em, chunk, positive, "RegularPi")
     torsion.emit_components(em, chunk, "RegularPi", target)
     namespace = f"TopologyByExample.FinitePoset.{PREFIX}{index}"
     body = [em.render(), f"""namespace {namespace}
