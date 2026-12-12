@@ -86,6 +86,9 @@ of a dense connected subspace and proves uniqueness in the exceptional case.
 The [two-centre argument](two-core-centres.md) shows that in the
 grid case at most two points can disperse any nondegenerate connected
 subset, counting all such subsets together.
+After these punctures the [compact deletion argument](two-core-compact-traces.md)
+preserves connectedness on every nondegenerate connected subset after
+deleting any countable compact subset of the original space.
 The [affine cut obstruction](two-core-affine.md) rules out bounded
 finite endpoint words and some unbounded ones in a proposed
 infinite-subspace construction for the two-piece case.
