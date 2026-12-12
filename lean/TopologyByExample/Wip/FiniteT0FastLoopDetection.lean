@@ -67,40 +67,14 @@ theorem of_equiv (e : ContinuousMap.HomotopyEquiv Y X)
   have hi := hh.homotopic e.right_inv
   rwa [FundamentalGroupoid.map_id, Functor.id_comp] at hi
 
-private theorem inside {S : Set X} {r : X} (hr : r ∈ S)
-    (h : TrivialOnLoops (FundamentalGroupoid.map (incl S) ⋙ F))
-    (γ : Path r r) (hγ : range γ ⊆ S) :
-    loopHom F r (.of (FundamentalGroupoid.fromPath (Path.Homotopic.Quotient.mk γ))) = 1 := by
-  let p : Path (⟨r, hr⟩ : S) ⟨r, hr⟩ := {
-    toFun t := ⟨γ t, hγ ⟨t, rfl⟩⟩
-    continuous_toFun := by fun_prop
-    source' := Subtype.ext γ.source
-    target' := Subtype.ext γ.target }
-  exact h ⟨r, hr⟩ (.of (FundamentalGroupoid.fromPath (Path.Homotopic.Quotient.mk p)))
-
 theorem union [PathConnectedSpace X] {U V : Set X}
     [PathConnectedSpace U] [PathConnectedSpace V] [PathConnectedSpace (U ∩ V : Set X)]
     (hu : IsOpen U) (hv : IsOpen V) (hc : U ∪ V = univ)
     (a : TrivialOnLoops (FundamentalGroupoid.map (incl U) ⋙ F))
     (b : TrivialOnLoops (FundamentalGroupoid.map (incl V) ⋙ F)) : TrivialOnLoops F := by
   let r : ↥(U ∩ V) := Classical.arbitrary _
-  have path {S : Set X} [PathConnectedSpace S] (hr : r.val ∈ S) {x : X} (hx : x ∈ S) :
-      ∃ γ : Path r.val x, range γ ⊆ S := by
-    let p := PathConnectedSpace.somePath (⟨r.val, hr⟩ : S) ⟨x, hx⟩
-    exact ⟨p.map continuous_subtypeVal, by rintro _ ⟨t, rfl⟩; exact (p t).property⟩
-  have route (x : X) : ∃ γ : Path r.val x, (x ∈ U → range γ ⊆ U) ∧
-      (x ∈ V → range γ ⊆ V) := by
-    by_cases h : x ∈ U ∩ V
-    · obtain ⟨γ, hγ⟩ := path r.property h
-      exact ⟨γ, fun _ ↦ hγ.trans inter_subset_left, fun _ ↦ hγ.trans inter_subset_right⟩
-    have hx : x ∈ U ∪ V := hc.symm ▸ mem_univ x
-    rcases hx with hx | hx
-    · obtain ⟨γ, hγ⟩ := path r.property.1 hx
-      exact ⟨γ, fun _ ↦ hγ, fun k ↦ (h ⟨hx, k⟩).elim⟩
-    obtain ⟨γ, hγ⟩ := path r.property.2 hx
-    exact ⟨γ, fun k ↦ (h ⟨k, hx⟩).elim, fun _ ↦ hγ⟩
-  have eq := fundamentalGroup_hom_ext_of_cover hu hv hc route (loopHom F r.val) 1
-    (inside r.property.1 a) (inside r.property.2 b)
+  have eq := unique_loops hu hv hc r (loopHom F r.val) 1
+    (MonoidHom.ext (fun p ↦ a _ p)) (MonoidHom.ext (fun p ↦ b _ p))
   exact of_point r.val fun p ↦ DFunLike.congr_fun eq p
 
 end TrivialOnLoops
