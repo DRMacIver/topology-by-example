@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0764
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.StoneBoundedClass.stoneBorelMapCoanalyticRealToMetrizableBoundedClass
+notes: >-
+  Specialize the rectangle argument of Fremlin, Hansell and Junnila, Borel functions of bounded
+  class, Trans. Amer. Math. Soc. 277 (1983), 835–849, §§8–14. For each discrete layer of a basis in
+  the range, obtain a uniform bound for subunions of inverse images by coding relations on ω₁ with
+  rectangles. Countably many layers yield a bound for all open inverse images. See Srivastava, A
+  Course on Borel Sets, §4.3, p. 144, after Corollary 4.3.9. Claude Opus 5.5 reviewed the Lean
+  proof.
