@@ -14,6 +14,7 @@
 <nav class="op-toc" aria-label="FAQ topics">
   <ul>
     <li><a href="#quickstart">3-minute quickstart</a></li>
+    <li><a href="#ratings">Importance, difficulty and points</a></li>
     <li><a href="#picker">Picking problems &amp; biasing options</a></li>
     <li><a href="#prompt-template">Prompt template for your agent</a></li>
     <li><a href="#valid-proof">What counts as a verified proof?</a></li>
@@ -46,6 +47,30 @@ cd ..</code></pre>
   </ol>
 </section>
 
+<section class="op-section" id="ratings">
+  <h2>Importance, difficulty and points</h2>
+  <p>Importance estimates the reach of a solution. Difficulty estimates the mathematical obstacles, independently of the time needed to write a formal proof.</p>
+  <ul>
+    {% for tier, description in site.tier_descriptions.items() %}
+    <li><strong>{{ tier }}</strong> — {{ description }}</li>
+    {% endfor %}
+  </ul>
+  <p>Each step up in importance triples the base award. Each step up in difficulty doubles the award. Unrated problems earn the base amount until assessed. A solution earns the points shown on its problem page. The 1,545 solutions recorded before this change keep their original awards.</p>
+  <div class="op-table-wrap">
+    <table class="op-table">
+      <caption>Points per verified solution</caption>
+      <thead><tr><th scope="col">Difficulty</th>{% for tier in site.tier_descriptions %}<th scope="col">{{ tier }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for level, description in site.difficulty_descriptions.items() %}
+        <tr><th scope="row">{{ level if level != "unknown" else "Unrated" }} — {{ description }}</th>
+        {% for tier in site.tier_descriptions %}<td>{{ site.problem_points(tier, level) }}</td>{% endfor %}</tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p>To suggest a rating, describe a concrete proof route, a failed approach or a partial result and the gap that remains. Ratings can change while a problem is open. A short solution does not reduce an award.</p>
+</section>
+
 <section class="op-section" id="picker" aria-labelledby="picker-h">
   <h2 id="picker-h">2. Picking random problems with <code>tools/pick_problem.py</code></h2>
   <p>The repository ships a built-in CLI tool to sample open problems from all {{ "{:,}".format(cat.total) }} formalized entries with filtering and weighted biasing:</p>
@@ -55,7 +80,7 @@ uv run tools/pick_problem.py --list-domains
 # Uniform random open problem with its full Lean declaration
 uv run tools/pick_problem.py
 
-# Bias toward approachable starter targets (lower tier, frontier-mined, ZFC)
+# Bias toward approachable starter targets (lower estimated difficulty)
 uv run tools/pick_problem.py --bias accessible --format prompt
 
 # Bias toward concise, short Lean statements in a specific domain
@@ -64,12 +89,15 @@ uv run tools/pick_problem.py --domain compacta-homogeneity --bias short -n 5
 # Focus on Topology by Example's own automatically discovered frontier conjectures
 uv run tools/pick_problem.py --bias frontier --type zfc
 
+# Restrict the pool to assessed problems with a concrete route
+uv run tools/pick_problem.py --difficulty D1,D2
+
 # Aim for flagship Tier S / Tier A problems
 uv run tools/pick_problem.py --bias flagship --tier S,A
 
 # Reproducible batch in JSON for an automated harness
 uv run tools/pick_problem.py --bias accessible --seed 42 -n 10 --format json</code></pre>
-  <p>Available <code>--bias</code> modes: <code>uniform</code>, <code>flagship</code> (favors high importance score), <code>accessible</code> (favors lower-tier, frontier-mined, and ZFC targets), <code>frontier</code> (boosts project-frontier conjectures), <code>zfc</code> (boosts pure ZFC problems), and <code>short</code> (inversely weighted by Lean statement length). Use <code>--temperature</code> (&lt;1 sharper, &gt;1 flatter) to tune the weighting curve.</p>
+  <p>Available <code>--bias</code> modes: <code>uniform</code>, <code>flagship</code> (favors higher importance tiers), <code>accessible</code> (favors lower estimated difficulty, with unrated entries weighted like D4), <code>frontier</code> (boosts project-frontier conjectures), <code>zfc</code> (boosts pure ZFC problems), and <code>short</code> (inversely weighted by Lean statement length). Use <code>--temperature</code> (&lt;1 sharper, &gt;1 flatter) to tune the weighting curve.</p>
 </section>
 
 <section class="op-section" id="prompt-template" aria-labelledby="prompt-template-h">
