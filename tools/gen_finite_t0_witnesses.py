@@ -530,11 +530,30 @@ def isomorphism(a: Order, b: Order) -> list[int] | None:
     n = len(a)
     if n != len(b):
         return None
+    if a == b:
+        return list(range(n))
     ua, ub = ups_of(a), ups_of(b)
     sig_a = [(a[x].bit_count(), ua[x].bit_count()) for x in range(n)]
     sig_b = [(b[x].bit_count(), ub[x].bit_count()) for x in range(n)]
     if sorted(sig_a) != sorted(sig_b):
         return None
+    # Refine the degree classes jointly. Any isomorphism must preserve
+    # the multisets of colours above and below each point. This prunes
+    # large symmetric examples without changing the first valid labelling.
+    if n >= 20:
+        def signatures(down, up, colours):
+            return [(colours[x], tuple(sorted(colours[i] for i in bits(down[x]))),
+                     tuple(sorted(colours[i] for i in bits(up[x])))) for x in range(n)]
+
+        while True:
+            palette = {s: i for i, s in enumerate(sorted(set(sig_a)))}
+            sa = signatures(a, ua, [palette[s] for s in sig_a])
+            sb = signatures(b, ub, [palette[s] for s in sig_b])
+            if sorted(sa) != sorted(sb):
+                return None
+            sig_a, sig_b = sa, sb
+            if len(set(sa)) == len(palette):
+                break
     image: list[int] = []
     used = 0
 
@@ -785,7 +804,7 @@ class Generator:
         return core, kept
 
     def emit(self, index: int, w: Witness, *, direct_maps: bool = False,
-             try_squares: bool = False) -> Emitted:
+             try_squares: bool = False, reuse_free_aut: bool = False) -> Emitted:
         n = f"w{index:03d}"
         p = cert.Poset(w.downs)
         ups = ups_of(w.downs)
@@ -841,6 +860,12 @@ class Generator:
                     f"Code.fixedPointProperty_of_core {n}_ups {n}_dismantle (k := {core.name})",
                     f"  (emb := {n}Emb) {DK} {core.name}_fpp"])
                 cost += len(emb) ** 2
+        elif reuse_free_aut and not w.value("homeomorphism-fixed-point-property"):
+            # The automorphism below already supplies a monotone self-map.
+            prove("fpp", "FixedPointProperty", False, [
+                "Code.not_fpp_of_not_orderFixedPointProperty",
+                f"  (Code.not_orderFixedPointProperty_of_lists (g := {n}FreeAut) {DK}",
+                f"    {DK} {DK})"])
         else:
             kept = bits(t)
             g = cert.fixed_point_free_map(cert.Poset(restrict(w.downs, kept)))

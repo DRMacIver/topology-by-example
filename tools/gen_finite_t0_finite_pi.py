@@ -774,7 +774,7 @@ open MapSearch Pi1Cert.Examples
 
 def row_body(body: list[str], namespace: str, cores: list[tuple[str, Order]],
              rows: dict[int, Order], words: list[int], *, try_squares: bool = False,
-             fixed: tuple[projected.CoreClass, ...] = ()) -> str:
+             fixed: tuple[projected.CoreClass, ...] = (), reuse_free_aut: bool = False) -> str:
     claims = []
     gen = projected.Generator([])
     gen.cores.extend(fixed)
@@ -782,7 +782,7 @@ def row_body(body: list[str], namespace: str, cores: list[tuple[str, Order]],
         down = rows[word]
         u = word % (1 << 22) + ((word >> 31) << 22)
         item = gen.emit(i, projected.Witness(u, f"reduced {word}", down),
-                        direct_maps=True, try_squares=try_squares)
+                        direct_maps=True, try_squares=try_squares, reuse_free_aut=reuse_free_aut)
         assert len(gen.cores) == len(fixed), f"missing fixed-point core for {word}"
         # Packed search tables can span hundreds of lines.
         body.append("\n\n".join(pi.gc.no_long_decl(block) for block in item.text.split("\n\n")))
