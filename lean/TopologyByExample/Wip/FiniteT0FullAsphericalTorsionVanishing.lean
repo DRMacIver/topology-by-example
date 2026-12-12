@@ -25,8 +25,8 @@ For finite spaces the bound also follows from McCord's theorem and the dimension
 complex (Barmak, *Algebraic Topology of Finite Topological Spaces and Applications*, §1.4; not
 checked against the source).
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 
 @[expose] public section
@@ -219,6 +219,37 @@ private theorem exists_chain_subtype {X : Type u} [TopologicalSpace X] (R : Type
   obtain ⟨c', -, hc'⟩ := hmem
   exact ⟨c', hc'⟩
 
+/-- It suffices to fill cycles carried by finite subspaces when each point has a finite
+open neighbourhood. The filling itself can use points outside the subspace. -/
+theorem subsingleton_of_finite_cycles {X : Type u} [TopologicalSpace X]
+    (hfin : ∀ x : X, ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ V.Finite)
+    (R : Type) [CommRing R] (n : ℕ)
+    (fill : ∀ (W : Set X) [Finite W] (c : ConcreteChain R W (n + 1)),
+      concreteBoundary R W n c = 0 → ∃ b : ConcreteChain R X (n + 2),
+        concreteBoundary R X (n + 1) b =
+          concreteMapChain R ⟨Subtype.val, continuous_subtypeVal⟩ (n + 1) c) :
+    Subsingleton (SingularHomology R X (n + 1)) := by
+  classical
+  refine subsingleton_of_forall_exists_boundary R n fun c hc ↦ ?_
+  choose V hVo hxV hVf using hfin
+  let K := ⋃ s ∈ c.support, range s
+  have hK : IsCompact K :=
+    c.support.isCompact_biUnion fun s _ ↦ isCompact_range s.continuous
+  obtain ⟨t, ht⟩ := hK.elim_finite_subcover V hVo fun y _ ↦ mem_iUnion.mpr ⟨y, hxV y⟩
+  let W := ⋃ y ∈ t, V y
+  let : Finite W := (t.finite_toSet.biUnion fun y _ ↦ hVf y).to_subtype
+  let i : C(W, X) := ⟨Subtype.val, continuous_subtypeVal⟩
+  obtain ⟨c', rfl⟩ := exists_chain_subtype R W c fun s hs _ hz ↦
+    ht (mem_iUnion₂.mpr ⟨s, hs, hz⟩)
+  have hinj : Function.Injective (concreteMapChain R i n) :=
+    Finsupp.mapDomain_injective fun s s' h ↦ ContinuousMap.ext fun t ↦
+      Subtype.val_injective (DFunLike.congr_fun h t)
+  have hc' : concreteBoundary R W n c' = 0 := by
+    apply hinj
+    rw [map_zero, ← LinearMap.comp_apply, ← concreteBoundary_comp_mapChain]
+    exact hc
+  exact fill W c' hc'
+
 /-- A T₀ space in which every point has a finite open neighbourhood and with no chain of
 specializations of length `k` has no singular homology in degrees at least `k`. -/
 theorem singularHomology_subsingleton_of_finite_nhds {X : Type u} [TopologicalSpace X]
@@ -234,24 +265,9 @@ theorem singularHomology_subsingleton_of_finite_nhds {X : Type u} [TopologicalSp
       rcases k with _ | k
       · exact (hX.isEmpty.false x).elim
       · exact ⟨n - 1, by omega⟩
-    refine subsingleton_of_forall_exists_boundary R n fun c hc ↦ ?_
-    choose V hVo hxV hVf using hfin
-    let K := ⋃ s ∈ c.support, range s
-    have hK : IsCompact K :=
-      c.support.isCompact_biUnion fun s _ ↦ isCompact_range s.continuous
-    obtain ⟨t, ht⟩ := hK.elim_finite_subcover V hVo fun y _ ↦ mem_iUnion.mpr ⟨y, hxV y⟩
-    let W := ⋃ y ∈ t, V y
-    let : Finite W := (t.finite_toSet.biUnion fun y _ ↦ hVf y).to_subtype
+    refine subsingleton_of_finite_cycles hfin R n ?_
+    intro W _ c' hc'
     let i : C(W, X) := ⟨Subtype.val, continuous_subtypeVal⟩
-    obtain ⟨c', rfl⟩ := exists_chain_subtype R W c fun s hs _ hz ↦
-      ht (mem_iUnion₂.mpr ⟨s, hs, hz⟩)
-    have hinj : Function.Injective (concreteMapChain R i n) :=
-      Finsupp.mapDomain_injective fun s s' h ↦ ContinuousMap.ext fun t ↦
-        Subtype.val_injective (DFunLike.congr_fun h t)
-    have hc' : concreteBoundary R W n c' = 0 := by
-      apply hinj
-      rw [map_zero, ← LinearMap.comp_apply, ← concreteBoundary_comp_mapChain]
-      exact hc
     let : Subsingleton (SingularHomology R W (n + 1)) :=
       singularHomology_subsingleton_of_noSpecializationChain R (hX.subtype W) hn
     obtain ⟨b, hb⟩ := exists_boundary_of_subsingleton R n c' hc'
