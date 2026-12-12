@@ -985,6 +985,7 @@ public import TopologyByExample.Theorems.InverseApproximationLimit
 public import TopologyByExample.Theorems.InverseApproximationMaps
 public import TopologyByExample.Theorems.InverseLimitConjugacy
 public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
+public import TopologyByExample.Theorems.IsolatedComposition
 public import TopologyByExample.Theorems.KappaDowker
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
