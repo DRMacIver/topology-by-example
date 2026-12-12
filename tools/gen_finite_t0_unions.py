@@ -21,7 +21,8 @@ def metrics(base: dict[int, doubles.Source]) -> dict[int, tuple[int, int]]:
         text = (doubles.DIRECTORY / f"FiniteT0{ns}.lean").read_text()
         codes = {name: tuple(map(int, rows.split(","))) for name, rows in
                  re.findall(r"def (w\d+) : Code := ⟨\[([\d\s,]+)\]", text)}
-        pattern = r"theorem row(\d+)(?: \(h : right\d+\.RealisesWord32 \d+\))? :\s+(w\d+)\.RealisesWord32"
+        pattern = (r"theorem row(\d+)(?: \(a : base\.RealisesWord32 \d+\))?"
+                   r"(?:\s+\(h : right\d+\.RealisesWord32 \d+\))? :\s+(w\d+)\.RealisesWord32")
         for word, name in re.findall(pattern, text):
             w = int(word)
             if w in base and name in codes and not w & 1:

@@ -18,7 +18,8 @@ def test_compact_plan():
     earlier = gen.closure(known, connected_only=True)
     assert len(earlier) == 1617
     assert earlier <= p.words()
-    base = {w: s for w, s in gen.sources().items() if not s.namespace.startswith("FastExtensions")}
+    previous = gen.torsion.previous_sources()
+    base = {w: s for w, s in previous.items() if not s.namespace.startswith("FastExtensions")}
     before = {w: s for w, s in base.items() if not s.namespace.startswith("FastWedges")}
     prev = gen.closure(before.keys() | gen.unions.candidates(gen.unions.metrics(before)).keys(),
                        connected_only=True)
@@ -29,7 +30,10 @@ def test_compact_plan():
     returns = gen.closure(base.keys() | gen.unions.candidates(gen.unions.metrics(base)).keys())
     assert len(returns - wedges) == 41
     assert returns <= p.words()
-    assert len(p.words() - returns) == 10
+    extended = gen.closure(previous.keys() | gen.unions.candidates(gen.unions.metrics(previous)).keys())
+    assert len(extended - returns) == 10
+    assert extended <= p.words()
+    assert len(p.words() - extended) == 72
     extra = wedges - prev
     assert len(extra) == 94
     assert all((w >> 22) & 511 in (272, 336, 400) for w in extra)
@@ -39,7 +43,7 @@ def test_compact_plan():
     assert sum((w >> 22) & 511 == 498 for w in new) == 6
     assert sum((w >> 22) & 511 in (272, 400, 402) for w in new) == 40
     assert p.words() <= gen.doubles.allowed()
-    assert len(p.direct) <= 193
+    assert len(p.direct) <= 205
     base = gen.sources()
     assert all(base[w] == s for w, s in p.direct.items())
     assert all(gen.doubles.double(x, connected_only=False) == w for w, x in p.copies.items())

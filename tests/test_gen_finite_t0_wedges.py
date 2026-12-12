@@ -17,7 +17,7 @@ def test_wedges():
     assert len({gen.target(w) for w in words}) == 9
     for w in words:
         b = gen.source_code(sources[w])
-        down, i, j = gen.glue(a, b)
+        down, i, j = gen.glue(a, b, gen.SITES.get(w))
         assert len(down) == len(a) + len(b) - 1
         assert set(i) & set(j) == {len(down) - 1}
         for part, emb in ((a, i), (b, j)):
