@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-  "input_sha256": "5a7bd534391669265ebf73af6502f2a7bbfe79f6f966af9082c27bc52faab461",
+  "input_sha256": "000307115d286ff7b05ed9d6816a0e6dc86cfbd54426d7ae6ce6e0070e650a75",
   "properties": [
     "rigid",
     "finite-homeomorphism-group",
@@ -4966,8 +4966,8 @@
     "classify": "TopologyByExample.Slices.HomeomorphismGroups.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "92bc33cbc59479a11edcb003677f1389ff8be45ce73a06827671ba7da2583add",
-    "CandidateCoverage.lean": "b70e8ab68a42e8201f2a54283a1d48da50a12c63f1fcac145f31a9524bc3d01e",
+    "CandidateTable.lean": "497178f31af567fb252ed29989367500984477eb05a414e869c017941ba6255d",
+    "CandidateCoverage.lean": "ade182328f06cb7338a73ccbf1b897ad542f8ce6a4d682a3b6b3f4e12fca9b78",
     "WitnessCore.lean": "98b040ccc37e48baa4f4f527ab439d20b05c86406cba5193c9123ba6c09f675f",
     "WitnessShared00.lean": "803ab1e0729591def3d15e8945b29357136ab975dd265099af3c897a0a28db98",
     "WitnessShared01.lean": "b3844c45906d41b6267aa659cae51feb447f38aac46155f82eb1b54e4bfd98a4",
@@ -4997,7 +4997,7 @@
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "6d736e320972f8ab119159c5f3bacf3b62e0365cd252ee7a86b3387fbbc636d6"
+    "source_sha256": "fd9f810aef000bb6f7d1eea1ee4e5ff5eab43fa94abf0fb32ca8cae0eeee88b2"
   },
   "import_plan": {
     "format": 1,
@@ -5005,7 +5005,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "24e64457438c8ac6659267fb29f18f127fb2a3337985cb4361383e63a344ec69",
+        "body_sha256": "0ac847726e515cd63bc23b8f3a46f9e60b312c7843be178647c53f04ff45368c",
         "imports": [
           {
             "kind": "public import",
@@ -5016,7 +5016,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-        "body_sha256": "72ce598e02aaad35bf2896da00675d934450d99f4e451b85626dc2e85cfa8c89",
+        "body_sha256": "dcd8c406e24f875f4aab84863875d9dd7dad08e36f83bc6fede7a29fb8bfa094",
         "imports": [
           {
             "kind": "public import",

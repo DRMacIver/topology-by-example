@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "5a7bd534391669265ebf73af6502f2a7bbfe79f6f966af9082c27bc52faab461",
+  "input_sha256": "000307115d286ff7b05ed9d6816a0e6dc86cfbd54426d7ae6ce6e0070e650a75",
   "properties": [
     "t0",
     "t1",
@@ -8763,8 +8763,8 @@
     "classify": "TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "d0c75cc3b2a2acc0e9643608948eb88110bf8b98b70c7c8188ad77f1d2611d4c",
-    "CandidateCoverage.lean": "000b171bb655bb6a32790a462292e6c4f738865956d65f2746b6cfbfdfd6c758",
+    "CandidateTable.lean": "24f862720559a2b600167ee40d183965ff70f75277ea0dc40b286ecfa173da1d",
+    "CandidateCoverage.lean": "0a1e2826b19e13263e6ae555bf063e380487a4b3205f6e1081ccef22a2b59866",
     "WitnessCore.lean": "4cd0d280e9db08fb55df1e593cbf9e59855021272d87b146359125d94df4adc1",
     "WitnessShared00.lean": "0913187b24e24d5a378c01a86448fd3c62cd2409388597c88630711e04c34d6a",
     "WitnessShared01.lean": "9b66d70dfd0d64b9ea45c4f193a847db695c0647fd446f45f82fb42351ed437e",
@@ -8791,7 +8791,7 @@
   },
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "6d736e320972f8ab119159c5f3bacf3b62e0365cd252ee7a86b3387fbbc636d6"
+    "source_sha256": "fd9f810aef000bb6f7d1eea1ee4e5ff5eab43fa94abf0fb32ca8cae0eeee88b2"
   },
   "import_plan": {
     "format": 1,
@@ -8799,7 +8799,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "03ad502f5ac54c4d6dedd7f1325d0cb3b06d091444bba05aa8cefeeb877c3781",
+        "body_sha256": "66bf9607983425d22aa32620ce35b566e36f8c9cc6cd6d217a67bcbdcadd8334",
         "imports": [
           {
             "kind": "public import",
@@ -8810,7 +8810,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "5cd64a33039c1b839a1172395329ea8b823954ba4fadf5b502e444703a87b1d8",
+        "body_sha256": "5089d326a50a8e636930be737425dfc6819ca7ce869d31e77b4123843f4dcaf0",
         "imports": [
           {
             "kind": "public import",
