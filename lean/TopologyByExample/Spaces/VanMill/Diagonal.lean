@@ -13,8 +13,9 @@ public import Mathlib.Algebra.Group.Subgroup.Lattice
 
 The recursion of J. van Mill, *A topological group having no homeomorphisms other than
 translations* (1983), §3.2, separated from its topological applications. Each step hits
-a prescribed large set and deals with a function. The only functions carrying the final
-subgroup into itself take either a value or a displacement in a fixed small set.
+a prescribed large set and deals with a function. For each prescribed function carrying
+the final subgroup into itself, a fixed small set contains its value or its displacement
+at every point.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

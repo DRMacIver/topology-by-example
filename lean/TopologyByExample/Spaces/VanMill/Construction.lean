@@ -20,7 +20,7 @@ David R. MacIver, who reviews it and is responsible for it.
 open Set Topology TopologicalSpace Cardinal
 namespace TopologyByExample.VanMill
 
-/-- The path-connected factor in the ambient square. -/
+/-- The path-connected group used in each coordinate. -/
 def Factor : Type := exists_ambient.choose
 
 instance : AddCommGroup Factor := exists_ambient.choose_spec.choose
@@ -38,11 +38,12 @@ instance : PathConnectedSpace Factor := factor_spec.2.2.2.1
 instance : LocallyPathConnectedSpace Factor := factor_spec.2.2.2.2.1
 
 /-- The square allows countable obstructions to be bypassed by coordinate lines. -/
-abbrev Plane := Factor × Factor
+abbrev Plane := (ℕ → Factor) × (ℕ → Factor)
 
 /-- The ambient group is Boolean. -/
 theorem twice (x : Plane) : x + x = 0 :=
-  Prod.ext (factor_spec.2.2.2.2.2 _) (factor_spec.2.2.2.2.2 _)
+  Prod.ext (funext fun i ↦ factor_spec.2.2.2.2.2 (x.1 i))
+    (funext fun i ↦ factor_spec.2.2.2.2.2 (x.2 i))
 
 /-- The ambient square has cardinality continuum. -/
 theorem size_plane : #Plane = 𝔠 := by
