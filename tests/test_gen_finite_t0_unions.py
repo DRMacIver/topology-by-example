@@ -17,6 +17,11 @@ def test_mixed_coverage():
     pairs = gen.candidates(data)
     assert pairs.keys() <= gen.doubles.allowed()
     assert len(pairs.keys() - known) == 29
+    known.update(pairs)
+    caps = gen.caps(set(base))
+    assert caps.keys() <= gen.doubles.allowed()
+    assert len(caps.keys() - known) == 12
+    assert gen.caps(known).keys() - known == caps.keys() - known
     assert gen.OUTPUT.read_text() == gen.generate()
 
 
@@ -30,3 +35,12 @@ def test_symmetry_and_euler():
         (1 << 31) | fixed | abelian: (7, x, abelian)}
     assert not gen.candidates({abelian: (3, 1), connected | abelian: (3, 2)})
     assert gen.candidates({0: (4, 1), abelian: (3, 2)}) == {0: (7, 0, abelian)}
+
+
+def test_caps():
+    normal, semi, extremal = 1 << 8, 1 << 10, 1 << 11
+    assert not gen.caps({0, normal | semi, semi | extremal})
+    for target, source in gen.caps(gen.doubles.allowed()).items():
+        assert target & semi == 0
+        assert source == target | semi
+        assert not source & (normal | extremal)
