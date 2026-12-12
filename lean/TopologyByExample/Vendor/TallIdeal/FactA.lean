@@ -5,7 +5,7 @@ Authors: Mira, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.TallIdeal.ResidualSelection
+public import TopologyByExample.Vendor.TallIdeal.ResidualSelection
 public import Mathlib.Topology.Baire.BaireMeasurable
 public import Mathlib.Topology.Constructions
 public import Mathlib.Data.List.OfFn
@@ -19,7 +19,7 @@ nonmeagre. Off a meagre exception, membership in the closed set for a
 prefix implies membership in one of the closed sets for its children.
 
 Adapted from Mira's *No tall analytic ideal is Ramsey*. The original code
-is MIT-licensed (see Theorems/TallIdeal/MIT.txt and LICENSING.md).
+is MIT-licensed (see Vendor/TallIdeal/MIT.txt and LICENSING.md).
 
 This file was adapted by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

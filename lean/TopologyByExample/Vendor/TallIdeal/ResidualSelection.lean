@@ -17,7 +17,7 @@ constant on a dense open set. This applies to arbitrary index types, as
 needed in both category arguments of §2 of the analytic obstruction.
 
 Adapted from Mira's *No tall analytic ideal is Ramsey*. The original code
-is MIT-licensed (see Theorems/TallIdeal/MIT.txt and LICENSING.md).
+is MIT-licensed (see Vendor/TallIdeal/MIT.txt and LICENSING.md).
 
 This file was adapted by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

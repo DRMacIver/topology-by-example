@@ -5,7 +5,7 @@ Authors: Mira, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.TallIdeal.Basic
+public import TopologyByExample.Vendor.TallIdeal.Basic
 
 /-!
 # Finite covering modulo an ideal
@@ -14,7 +14,7 @@ The ultrafilter argument is carried out directly via a filter consisting
 of sets containing a finite-cover remainder modulo the ideal.
 
 Adapted from Mira's *No tall analytic ideal is Ramsey*. The original code
-is MIT-licensed (see Theorems/TallIdeal/MIT.txt and LICENSING.md).
+is MIT-licensed (see Vendor/TallIdeal/MIT.txt and LICENSING.md).
 
 This file was adapted by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

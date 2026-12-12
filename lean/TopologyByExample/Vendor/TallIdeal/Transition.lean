@@ -5,11 +5,11 @@ Authors: Mira, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.TallIdeal.State
-public import TopologyByExample.Theorems.TallIdeal.Tower
-public import TopologyByExample.Theorems.TallIdeal.Cover
-public import TopologyByExample.Theorems.TallIdeal.FactA
-public import TopologyByExample.Theorems.TallIdeal.FactB
+public import TopologyByExample.Vendor.TallIdeal.State
+public import TopologyByExample.Vendor.TallIdeal.Tower
+public import TopologyByExample.Vendor.TallIdeal.Cover
+public import TopologyByExample.Vendor.TallIdeal.FactA
+public import TopologyByExample.Vendor.TallIdeal.FactB
 
 /-!
 # Advancing the residual invariant
@@ -20,7 +20,7 @@ pin its first unrestricted tower letter. All small subsets of this level
 are admissible, giving a new reservoir accepted by the ultrafilter.
 
 Adapted from Mira's *No tall analytic ideal is Ramsey*. The original code
-is MIT-licensed (see Theorems/TallIdeal/MIT.txt and LICENSING.md).
+is MIT-licensed (see Vendor/TallIdeal/MIT.txt and LICENSING.md).
 
 This file was adapted by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

@@ -181,8 +181,8 @@ their text is not reproduced.
 
 - **Mira, [No tall analytic ideal is Ramsey](https://github.com/Mira-Cult/math/tree/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/set-theory/tall-analytic-ideals/lean)**.
   Copyright (c) 2026 Mira and the respective contributors. The 14 proof modules in
-  [TallIdeal](lean/TopologyByExample/Theorems/TallIdeal/) incorporate the original Lean
-  source under the [MIT licence](lean/TopologyByExample/Theorems/TallIdeal/MIT.txt).
+  [TallIdeal](lean/TopologyByExample/Vendor/TallIdeal/) incorporate the original Lean
+  source under the [MIT licence](lean/TopologyByExample/Vendor/TallIdeal/MIT.txt).
   Our changes relocate imports, rename the entry module, update the analytic-set,
   induction and closed-set proofs for the pinned Mathlib, and adjust formatting.
   The application in [SelectiveAvoidance.lean](lean/TopologyByExample/Theorems/SelectiveAvoidance.lean)

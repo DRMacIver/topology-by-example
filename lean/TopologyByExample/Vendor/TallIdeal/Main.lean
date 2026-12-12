@@ -5,9 +5,9 @@ Authors: Mira, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.TallIdeal.Pairs
-public import TopologyByExample.Theorems.TallIdeal.Path
-public import TopologyByExample.Theorems.TallIdeal.Transition
+public import TopologyByExample.Vendor.TallIdeal.Pairs
+public import TopologyByExample.Vendor.TallIdeal.Path
+public import TopologyByExample.Vendor.TallIdeal.Transition
 
 /-!
 # No tall Borel ideal is Ramsey on every positive set
@@ -17,7 +17,7 @@ the nonexistence applies to analytic ideals, including Borel ideals under
 characteristic-function coding. No definability of the coideal is assumed.
 
 Adapted from Mira's *No tall analytic ideal is Ramsey*. The original code
-is MIT-licensed (see Theorems/TallIdeal/MIT.txt and LICENSING.md).
+is MIT-licensed (see Vendor/TallIdeal/MIT.txt and LICENSING.md).
 
 This file was adapted by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
