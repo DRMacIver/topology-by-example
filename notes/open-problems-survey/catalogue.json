@@ -15946,8 +15946,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 44 (Pestov), Question 4, p. 440",
-      "axioms_or_forcing_note": "ZFC open; generalizes Veech's theorem that every locally compact group acts freely on a compact space.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC. This asks for an extension of Veech's theorem on locally compact groups.",
+      "status_notes": "Negative in ZFC. The Boolean group for TBE-OP-0878 also answers this question. Codenotti and Lupini give a different counterexample using SU(∞).",
       "rank": 463,
       "id": "TBE-OP-0463"
     },
@@ -27554,8 +27554,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 44 (Pestov), Question 5, p. 440",
-      "axioms_or_forcing_note": "ZFC open; an affirmative answer implies an affirmative answer to Glasner's Question 1 because Z admits minimally almost periodic k_omega group topologies.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Disproved in ZFC by the pointed free Boolean group on the unit interval with the final topology from finite words.",
       "rank": 878,
       "id": "TBE-OP-0878"
     },

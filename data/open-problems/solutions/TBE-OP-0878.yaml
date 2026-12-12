@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0878
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0463.disproved_abelian
+notes: >-
+  For Pestov's Question 5 use the abelian example from TBE-OP-0463. The finite word spaces exhibit
+  the group as a Hausdorff kω-group. A parity argument on faces of a finite cube gives two equally
+  colored points whose difference is a prescribed product up to a bounded number of factors.
+  Subdividing a path into small increments then precludes a free action on a nonempty compact
+  Hausdorff space. Claude Opus 5.5 reviewed the Lean proof.
