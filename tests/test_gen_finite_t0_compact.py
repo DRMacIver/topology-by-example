@@ -47,8 +47,9 @@ def test_compact_plan():
     assert len(marked - prior) == 8
     assert {3834643648, 3833595008} <= marked - prior
     assert all(w >> 22 & 511 == 402 for w in marked - prior)
-    assert len(p.words() - marked) == 42
-    assert all(gen.sphere(x) == w for w, x in p.spheres.items())
+    assert sum(bool(w & 128) for w in p.words() - marked) == 45
+    assert len(p.words() - marked) == 87
+    assert all(gen.sphere(x, bool(w & 128)) == w for w, x in p.spheres.items())
     assert all(w & (1 << 13) and not w & (3 << 19) for w in p.words() - marked)
     extra = wedges - prev
     assert len(extra) == 94
@@ -59,7 +60,8 @@ def test_compact_plan():
     assert sum((w >> 22) & 511 == 498 for w in new) == 6
     assert sum((w >> 22) & 511 in (272, 400, 402) for w in new) == 40
     assert p.words() <= gen.doubles.allowed()
-    assert len(p.direct) <= 190
+    assert len(p.direct) <= 178
+    assert {2181047424, 33563776} <= p.spheres.keys()
     assert all(base[w] == s for w, s in p.direct.items())
     assert all(gen.doubles.double(x, connected_only=False) == w for w, x in p.copies.items())
     assert all(gen.twin(x) == w for w, x in p.twins.items())

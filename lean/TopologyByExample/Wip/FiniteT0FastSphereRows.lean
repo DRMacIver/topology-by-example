@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Wip.FiniteT0FastSphereValues
 public import TopologyByExample.Wip.FiniteT0FastTwins
+public import TopologyByExample.Wip.FiniteT0FastRigidSemi
 public import TopologyByExample.Wip.FiniteT0FullAsphericalCertProduct
 public import TopologyByExample.Slices.FiniteT0.UpperBoundHomotopy
 import TopologyByExample.Crosswalk.AssertDecl
@@ -17,7 +18,8 @@ import TopologyByExample.Crosswalk.AssertDecl
 Exchanging the two points at each height induces a fixed-point-free
 involution of the product. The sphere supplies two minimal points below
 a common upper bound, and the second factor supplies two more choices
-for the second coordinate.
+for the second coordinate. Label the orbits to obtain an abelian
+automorphism group, or add twins to obtain a nonabelian one.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -151,24 +153,33 @@ theorem product_row {r : Slices.Row 32} (h : ∀ i, (coordinate i).holds Y ↔ r
 
 /-- Coordinates inherited from the second factor, together with connectedness and
 semiregularity. -/
-@[expose] def word (w : ℕ) := 9216 ||| (3879731200 &&& w)
+@[expose] def word (abelian : Bool) (w : ℕ) :=
+  (if abelian then 9344 else 9216) ||| (3879731200 &&& w)
 
-theorem twice {w v : ℕ} (hw : wordRow32 w ∈ realisedRows)
-    (hc : w.testBit 8 = false ∧ w.testBit 13 = true ∧ w.testBit 23 = false ∧ word w = v) :
+theorem twice (abelian : Bool) {w v : ℕ} (hw : wordRow32 w ∈ realisedRows)
+    (hc : w.testBit 8 = false ∧ w.testBit 13 = true ∧ w.testBit 23 = false ∧
+      word abelian w = v) :
     wordRow32 v ∈ realisedRows := by
   obtain ⟨Y, _, _, _, h⟩ := hw
   let : PartialOrder Y := specializationOrder Y
   let : Topology.IsUpperSet Y := FiniteT0.isUpperSet_specializationOrder Y
   obtain ⟨ab, semi, hp⟩ := product_row h hc.1 hc.2.1 hc.2.2.1
-  have hr : row (wordRow32 w) ab semi ∈ realisedRows :=
-    ⟨sphereCode.Space × Y, inferInstance, inferInstance, inferInstance, hp⟩
-  have eq : Twins.twinRow (row (wordRow32 w) ab semi) = wordRow32 (word w) := by
+  have eq : FastCap.decoratedRow (row (wordRow32 w) ab semi) false abelian true false =
+      wordRow32 (word abelian w) := by
     funext i
     unfold word wordRow32
     rw [Nat.testBit_or, Nat.testBit_and]
-    fin_cases i <;> rfl
+    cases abelian <;> fin_cases i <;> rfl
   rw [← hc.2.2.2, ← eq]
-  exact Twins.twin_mem hr rfl rfl
+  cases abelian with
+  | false =>
+    have hr : row (wordRow32 w) ab semi ∈ realisedRows :=
+      ⟨sphereCode.Space × Y, inferInstance, inferInstance, inferInstance, hp⟩
+    exact Twins.twin_mem (r := row (wordRow32 w) ab semi) hr rfl rfl
+  | true =>
+    exact Rigidify.marked_semi_mem (r := row (wordRow32 w) ab semi) (b := false)
+      hp rfl rfl rfl (turn Y) turn_order
+      turn_twice (fun x ↦ iff_of_false (turn_free x) Bool.false_ne_true)
 
 assert_standard_axioms twice
 

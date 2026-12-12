@@ -72,11 +72,11 @@ def rigid(w: int) -> int | None:
     return (w & 4293406720) | 192 | (1 << 20) | (0 if w & 4096 else 1024)
 
 
-def sphere(w: int) -> int | None:
+def sphere(w: int, abelian: bool) -> int | None:
     """Multiply a connected nonnormal nonaspherical space by the six-point sphere."""
     if w & ((1 << 8) | (1 << 13) | (1 << 23)) != 1 << 13:
         return None
-    return 9216 | (3879731200 & w)
+    return (9344 if abelian else 9216) | (3879731200 & w)
 
 
 def closure(words: set[int], *, connected_only: bool = False, rigidify: bool = True) -> set[int]:
@@ -128,12 +128,15 @@ def compose(direct: dict[int, doubles.Source], data: dict[int, tuple[int, int]])
     expand(sorted(reached), mark=True)
     # Use products only after the smaller representatives. Multiplication
     # by the sphere preserves the Euler bit and is idempotent on these rows.
-    for w in sorted(reached, key=lambda x: (x not in direct, direct[x].points if x in direct else 0, x)):
-        child = sphere(w)
-        if child is not None and child not in reached:
-            p.spheres[child] = w
-            reached.add(child)
-            expand([child], mark=True)
+    parents = sorted(reached, key=lambda x: (x not in direct,
+                                              direct[x].points if x in direct else 0, x))
+    for w in parents:
+        for abelian in (False, True):
+            child = sphere(w, abelian)
+            if child is not None and child not in reached:
+                p.spheres[child] = w
+                reached.add(child)
+                expand([child], mark=True)
     p.caps = {w: v for w, v in unions.caps(reached).items() if w not in reached}
     return p
 
@@ -199,9 +202,24 @@ def plan() -> Plan:
         pairs = unions.candidates({v: data[v] for v in sorted(rest & data.keys())})
         if target <= closure(rest | pairs.keys()):
             seeds = rest
-    result = compose({w: base[w] for w in sorted(seeds)}, data)
-    sphere_rows = {v for w in target if (v := sphere(w)) is not None}
-    assert result.words() == closure(target | sphere_rows)
+    # Some free actions are already represented by individual certificates.
+    # A product may replace one only if all dependent sums can still be proved.
+    sphere_rows = {v for w in target for ab in (False, True)
+                   if (v := sphere(w, ab)) is not None}
+    expected = closure(target | sphere_rows)
+
+    def build(words: set[int]) -> Plan:
+        return compose({w: base[w] for w in sorted(words)}, data)
+
+    result = build(seeds)
+    replaceable = {w for w in seeds - required if (w | 1024) in sphere_rows
+                   and base[w].namespace.startswith("Reduced")}
+    for w in sorted(replaceable, key=lambda v: (-base[v].points, v)):
+        candidate = build(seeds - {w})
+        if candidate.words() == expected:
+            seeds.remove(w)
+            result = candidate
+    assert result.words() == expected
     assert result.words() <= doubles.allowed()
     return result
 
@@ -221,7 +239,8 @@ def proof(p: Plan, w: int) -> str:
         if w in p.copies:
             op, x = "double_word", p.copies[w]
         elif w in p.spheres:
-            op, x = "SphereProduct.twice", p.spheres[w]
+            op = "SphereProduct.twice " + ("true" if w & 128 else "false")
+            x = p.spheres[w]
         elif w in p.rigid:
             op = "Rigidify.semi_word" if w & 1024 else "Rigidify.rigid_word"
             x = p.rigid[w]

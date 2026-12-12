@@ -8,12 +8,13 @@ module
 public import TopologyByExample.Wip.FiniteT0FastRigidify
 
 /-!
-# Rigid semiregular representatives
+# Semiregular representatives with prescribed symmetry
 
 An extra leaf below every point makes each non-isolated maximum cease to be
 a down beat point. We can then add leaves above the nonmaximal points. These
 new leaves are precisely the maximal down beat points, so automorphisms
 preserve the old space. The second step gives semiregularity.
+Both steps preserve the orbit labels of the marked space.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -66,9 +67,6 @@ private def project : ComparableRetraction (Below X) X where
   fix _ := rfl
   comparable := Or.inr (casesBelow (fun _ ↦ le_rfl) (fun _ ↦ leaf_le.mpr le_rfl))
 
-private theorem rigid_dual (hr : OrderRigid X) : OrderRigid Xᵒᵈ :=
-  fun e he ↦ hr e (fun x y ↦ he y x)
-
 private theorem noBeat (hn : ∀ x : X, IsMax x → ¬ IsMin x) :
     ∀ y : Below X, IsMax y → ¬ IsDownBeatPoint y := by
   apply casesBelow
@@ -93,8 +91,8 @@ private theorem noBeat (hn : ∀ x : X, IsMax x → ¬ IsMin x) :
 private theorem belowRow [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X]
     {r : Slices.Row 32} (h : ∀ i, (coordinate i).holds X ↔ r i = true)
     (hn : r 8 = false) (he : r 11 = false) (hd : r 12 = false)
-    (hr : OrderRigid X) (hm : ∀ x : X, IsMax x → ¬ IsMin x) :
-    decoratedRow r true true true true ∈ realisedRows := by
+    {b : Bool} (m : Marking X b []) (hm : ∀ x : X, IsMax x → ¬ IsMin x) :
+    decoratedRow r b true true b ∈ realisedRows := by
   classical
   let : TopologicalSpace (Below X) := Topology.upperSet _
   let : Topology.IsUpperSet (Below X) := ⟨rfl⟩
@@ -124,32 +122,51 @@ private theorem belowRow [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X]
   have mid := (project (X := X)).row h nn ne (iff_of_false nd (by simp [hd]))
     decide_eq_true_iff.symm decide_eq_true_iff.symm decide_eq_true_iff.symm decide_eq_true_iff.symm
   let s := {x : Below X | ¬ IsMax x}
-  have rig : OrderRigid (Decoration (Below X) s) :=
-    semi_rigid (rigid_dual (all_rigid (rigid_dual hr))) (noBeat hm)
-  have ab : OrderAutomorphismsCommute (Decoration (Below X) s) := by
-    intro f g hf hg x
-    rw [rig f hf, rig g hg, rig g hg, rig f hf]
-  have fp : OrderAutomorphismFixedPointProperty (Decoration (Below X) s) := by
-    have : Nonempty X := by
-      by_contra! hem
-      exact Bool.false_ne_true (hn.symm.trans ((h 8).mp (inferInstanceAs (NormalSpace X))))
-    exact fun f hf ↦ ⟨of (base (Classical.arbitrary X)), rig f hf _⟩
-  have result := decorated (S := s) (rig := true) (ab := true) (semi := true) (hf := true)
-    mid rfl rfl (iff_of_true rig rfl) (iff_of_true ab rfl)
-    (iff_of_true (Decoration.semiregularSpace fun _ ↦ Iff.rfl) rfl) (iff_of_true fp rfl)
+  let lower : Marking (Below X) b [] := m.dual.all.dual
+  let final := lower.semi (noBeat hm)
+  have : Nonempty X := by
+    by_contra! hem
+    exact Bool.false_ne_true (hn.symm.trans ((h 8).mp (inferInstanceAs (NormalSpace X))))
+  let z : Decoration (Below X) s := of (base (Classical.arbitrary X))
+  have rig : OrderRigid (Decoration (Below X) s) ↔ b = true := by
+    refine ⟨fun h ↦ (final.fixed z).mp (h _ final.order z), fun hb f hf x ↦ ?_⟩
+    exact (final.orbit f hf (by simp) x).elim id (fun h ↦ h.trans ((final.fixed x).mpr hb))
+  have fp : OrderAutomorphismFixedPointProperty (Decoration (Below X) s) ↔ b = true := by
+    constructor
+    · intro hf
+      obtain ⟨x, hx⟩ := hf _ final.order
+      exact (final.fixed x).mp hx
+    · exact fun hb f hf ↦ ⟨z, rig.mpr hb f hf z⟩
+  have result := decorated (S := s) (ab := true) (semi := true)
+    mid rfl rfl rig (iff_of_true final.commutes rfl)
+    (iff_of_true (Decoration.semiregularSpace fun _ ↦ Iff.rfl) rfl) fp
   exact ⟨Decoration (Below X) s, inferInstance, inferInstance, inferInstance, result⟩
+
+theorem marked_semi_mem [Finite X] [TopologicalSpace X] [Topology.IsUpperSet X]
+    {r : Slices.Row 32} (h : ∀ i, (coordinate i).holds X ↔ r i = true)
+    (hn : r 8 = false) (he : r 11 = false) (hd : r 12 = false)
+    {b : Bool} (e : Equiv.Perm X) (ho : PreservesOrder e) (ht : ∀ x, e (e x) = x)
+    (hb : ∀ x, e x = x ↔ b = true) :
+    decoratedRow r b true true b ∈ realisedRows := by
+  obtain ⟨Y, _, _, steps, ⟨m⟩⟩ := exists_marked X e ho ht hb
+  obtain ⟨_, _, _, s, hs, h8, h11, eq⟩ := transfer h hn he (steps.add univ)
+  have hm : ∀ x : Decoration Y univ, IsMax x → ¬ IsMin x := by
+    rintro (x | t) hx
+    · exact (not_top_le_of ⟨x, trivial⟩ x (hx (of_le_top.mpr (le_refl x)))).elim
+    · exact not_isMin_top t
+  have d : s 12 = false := (congrFun eq 12).trans hd
+  have changeRow := congrArg (fun t ↦ decoratedRow t b true true b) eq
+  exact (show decoratedRow s b true true b = decoratedRow r b true true b from changeRow) ▸
+    belowRow hs h8 h11 d m.all hm
 
 theorem rigid_semi_mem {r : Slices.Row 32} (hr : r ∈ realisedRows) (hn : r 8 = false)
     (he : r 11 = false) (hd : r 12 = false) :
     decoratedRow r true true true true ∈ realisedRows := by
-  obtain ⟨A, _, _, h⟩ := exists_capped hr hn he
-  have hy : OrderRigid (Cap A) := rigidSpace_iff.mp ((h 6).mpr rfl)
-  have hm : ∀ x : Cap A, IsMax x → ¬ IsMin x := by
-    rintro (x | t) hx
-    · have mx : IsMax x := fun _ he ↦ of_le_of.mp (hx (of_le_of.mpr he))
-      exact (not_top_le_of ⟨x, mx⟩ x (hx (of_le_top.mpr (le_refl x)))).elim
-    · exact not_isMin_top t
-  exact belowRow (r := rigidRow r) h rfl rfl hd hy hm
+  obtain ⟨A, _, _, _, h⟩ := hr
+  let : PartialOrder A := specializationOrder A
+  let : Topology.IsUpperSet A := FiniteT0.isUpperSet_specializationOrder A
+  exact marked_semi_mem h hn he hd (Equiv.refl A) (fun _ _ ↦ Iff.rfl)
+    (fun _ ↦ rfl) (fun _ ↦ iff_of_true rfl rfl)
 
 assert_standard_axioms rigid_semi_mem
 

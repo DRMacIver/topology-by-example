@@ -15,7 +15,9 @@ Start with one leaf above every point. At each subsequent stage add one leaf
 above each maximal point and each original point with a given bit set in its
 label. Automorphisms restrict to the previous stage preserving the selected
 nonmaximal points. After a logarithmic number of stages the bits distinguish
-all original points, which also determines every leaf.
+all original points, which also determines every leaf. Alternatively we
+give the same label to both points in each orbit of a free involution.
+Every automorphism then acts within these pairs, so they all commute.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -66,7 +68,7 @@ private theorem restrict
       ∀ x : X, ∃ y : X, g (of x) = of y)
     {e : Equiv.Perm (Decoration X S)} (he : PreservesOrder e) :
     ∃ f : Equiv.Perm X, PreservesOrder f ∧ (∀ x, e (of x) = of (f x)) ∧
-      (∀ x, f x ∈ S ↔ x ∈ S) ∧ ((∀ x, f x = x) → ∀ y, e y = y) := by
+      (∀ x, f x ∈ S ↔ x ∈ S) := by
   choose g hg using h he
   choose j hj using h he.symm
   let f : Equiv.Perm X := ⟨g, j,
@@ -77,31 +79,22 @@ private theorem restrict
     change g x ≤ g y ↔ x ≤ y
     rw [← of_le_of (S := S), ← hg, ← hg, he, of_le_of]
   have ht := leaves he hf hg
-  refine ⟨f, hf, hg, ?_, ?_⟩
-  · intro x
-    constructor
-    · intro hx
-      have hi : ∀ y, e.symm (of y) = of (f.symm y) := by
-        intro y
-        apply e.injective
-        rw [e.apply_symm_apply, show e (of (f.symm y)) = of (f (f.symm y)) from hg _,
-          f.apply_symm_apply]
-      obtain ⟨u, _, hu⟩ := leaves he.symm hf.symm hi ⟨f x, hx⟩
-      change f.symm (f x) = u.val at hu
-      rw [f.symm_apply_apply] at hu
-      exact hu.symm ▸ u.property
-    intro hx
-    obtain ⟨u, _, hu⟩ := ht ⟨x, hx⟩
+  refine ⟨f, hf, hg, ?_⟩
+  intro x
+  constructor
+  · intro hx
+    have hi : ∀ y, e.symm (of y) = of (f.symm y) := by
+      intro y
+      apply e.injective
+      rw [e.apply_symm_apply, show e (of (f.symm y)) = of (f (f.symm y)) from hg _,
+        f.apply_symm_apply]
+    obtain ⟨u, _, hu⟩ := leaves he.symm hf.symm hi ⟨f x, hx⟩
+    change f.symm (f x) = u.val at hu
+    rw [f.symm_apply_apply] at hu
     exact hu.symm ▸ u.property
-  · rintro fix (x | t)
-    · exact (hg x).trans (congrArg of (fix x))
-    · obtain ⟨u, hu, hf'⟩ := ht t
-      exact hu.trans (congrArg top (Subtype.ext (hf'.symm.trans (fix t))))
-
-theorem all_rigid (hr : OrderRigid X) : OrderRigid (Decoration X univ) := by
-  intro e he
-  obtain ⟨f, hf, _, _, h⟩ := restrict (maps_old fun _ _ ↦ trivial) he
-  exact h (hr f hf)
+  intro hx
+  obtain ⟨u, _, hu⟩ := ht ⟨x, hx⟩
+  exact hu.symm ▸ u.property
 
 private theorem beat {e : Equiv.Perm X} (he : PreservesOrder e) {x : X}
     (h : IsDownBeatPoint (e x)) : IsDownBeatPoint x := by
@@ -110,28 +103,116 @@ private theorem beat {e : Equiv.Perm X} (he : PreservesOrder e) {x : X}
   have lt (z : X) : e z < e x ↔ z < x := by rw [lt_iff_le_not_ge, he, he, lt_iff_le_not_ge]
   exact ⟨y, (lt y).mp ha, fun z hz ↦ (he _ _).mp (hmax _ ((lt z).mpr hz))⟩
 
-theorem semi_rigid (hr : OrderRigid X) (hb : ∀ x : X, IsMax x → ¬ IsDownBeatPoint x) :
-    OrderRigid (Decoration X {x | ¬ IsMax x}) := by
-  let S := {x : X | ¬ IsMax x}
-  have keep {g : Equiv.Perm (Decoration X S)} (hg : PreservesOrder g) (x : X) :
-      ∃ y : X, g (of x) = of y := by
-    cases hy : g (of x) with
-    | of y => exact ⟨y, rfl⟩
-    | top t =>
-      have mx := (isMax_apply_iff_of_preservesOrder hg _).mp (hy.symm ▸ isMax_top t)
-      have h := beat hg (x := of x) (hy.symm ▸ isDownBeatPoint_top t)
-      exfalso
-      apply hb x (fun _ h ↦ of_le_of.mp (mx (of_le_of.mpr h)))
-      obtain ⟨y, hlt, greatest⟩ := h
-      cases y with
-      | top u => exact (not_top_le_of _ _ hlt.le).elim
-      | of y =>
-        refine ⟨y, lt_of_le_not_ge (of_le_of.mp hlt.le) (fun h ↦ hlt.not_ge (of_le_of.mpr h)),
-          fun z hz ↦ of_le_of.mp (greatest (of z) ?_)⟩
-        exact lt_of_le_not_ge (of_le_of.mpr hz.le) (fun h ↦ hz.not_ge (of_le_of.mp h))
-  intro e he
-  obtain ⟨f, hf, _, _, h⟩ := restrict keep he
-  exact h (hr f hf)
+private theorem semi_old (hb : ∀ x : X, IsMax x → ¬ IsDownBeatPoint x)
+    {g : Equiv.Perm (Decoration X {x | ¬ IsMax x})} (hg : PreservesOrder g) (x : X) :
+    ∃ y : X, g (of x) = of y := by
+  cases hy : g (of x) with
+  | of y => exact ⟨y, rfl⟩
+  | top t =>
+    have mx := (isMax_apply_iff_of_preservesOrder hg _).mp (hy.symm ▸ isMax_top t)
+    have h := beat hg (x := of x) (hy.symm ▸ isDownBeatPoint_top t)
+    exfalso
+    apply hb x (fun _ h ↦ of_le_of.mp (mx (of_le_of.mpr h)))
+    obtain ⟨y, hlt, greatest⟩ := h
+    cases y with
+    | top u => exact (not_top_le_of _ _ hlt.le).elim
+    | of y =>
+      refine ⟨y, lt_of_le_not_ge (of_le_of.mp hlt.le) (fun h ↦ hlt.not_ge (of_le_of.mpr h)),
+        fun z hz ↦ of_le_of.mp (greatest (of z) ?_)⟩
+      exact lt_of_le_not_ge (of_le_of.mpr hz.le) (fun h ↦ hz.not_ge (of_le_of.mp h))
+
+/-- A symmetry, either trivial or free, whose orbits are preserved by every
+automorphism respecting the remaining labels. -/
+structure Marking (X : Type) [PartialOrder X] (b : Bool) (s : List (Set X)) where
+  /-- The involution defining the pairs. -/
+  e : Equiv.Perm X
+  order : PreservesOrder e
+  twice : ∀ x, e (e x) = x
+  fixed : ∀ x, e x = x ↔ b = true
+  keeps : ∀ t ∈ s, ∀ x, e x ∈ t ↔ x ∈ t
+  orbit : ∀ f : Equiv.Perm X, PreservesOrder f →
+    (∀ t ∈ s, ∀ x, f x ∈ t ↔ x ∈ t) → ∀ x, f x = x ∨ f x = e x
+
+variable {b : Bool} {s : List (Set X)}
+
+private def Marking.add (m : Marking X b s) (t : List (Set X))
+    (keep : ∀ {g : Equiv.Perm (Decoration X S)}, PreservesOrder g →
+      ∀ x : X, ∃ y : X, g (of x) = of y)
+    (hs : ∀ x, m.e x ∈ S ↔ x ∈ S)
+    (ht : ∀ u ∈ t, u ∈ s)
+    (recover : ∀ f : Equiv.Perm X, PreservesOrder f → (∀ x, f x ∈ S ↔ x ∈ S) →
+      (∀ u ∈ t, ∀ x, f x ∈ u ↔ x ∈ u) → ∀ u ∈ s, ∀ x, f x ∈ u ↔ x ∈ u) :
+    Marking (Decoration X S) b (t.map fun u ↦ of '' u) where
+  e := extend m.e hs
+  order := preservesOrder_extend _ m.order
+  twice := by
+    rintro (x | u)
+    · exact congrArg of (m.twice x)
+    · exact congrArg top (Subtype.ext (m.twice u))
+  fixed := by
+    rintro (x | u)
+    · exact of_injective.eq_iff.trans (m.fixed x)
+    · rw [← m.fixed u.val]
+      exact
+        ⟨fun h ↦ congrArg Subtype.val (top.inj h),
+          fun h ↦ congrArg top (Subtype.ext h)⟩
+  keeps := by
+    intro u hu x
+    obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hu
+    cases x with
+    | of x => simpa only [extend_of, of_injective.mem_set_image] using m.keeps v (ht v hv) x
+    | top u => simp [Set.mem_image]
+  orbit := by
+    intro g hg hfix
+    obtain ⟨f, hf, ho, hu⟩ := restrict keep hg
+    have orbits := m.orbit f hf (recover f hf hu (by
+      intro v hv x
+      have h := hfix (of '' v) (List.mem_map.mpr ⟨v, hv, rfl⟩) (of x)
+      rw [ho, of_injective.mem_set_image, of_injective.mem_set_image] at h
+      exact h))
+    rintro (x | u)
+    · rw [ho]
+      exact (orbits x).imp (congrArg of) (congrArg of)
+    · obtain ⟨v, hv, he⟩ := leaves hg hf ho u
+      rw [hv]
+      exact (orbits u).imp (fun h ↦ congrArg top (Subtype.ext (he.symm.trans h)))
+        (fun h ↦ congrArg top (Subtype.ext (he.symm.trans h)))
+
+/-- Extend the symmetry to a new leaf above every point. -/
+def Marking.all (m : Marking X b s) :
+    Marking (Decoration X univ) b (s.map fun u ↦ of '' u) :=
+  m.add s (maps_old fun _ _ ↦ trivial) (fun _ ↦ Iff.rfl) (fun _ h ↦ h) (fun _ _ _ h ↦ h)
+
+/-- Extend the symmetry to the semiregular decoration. -/
+def Marking.semi (m : Marking X b []) (hb : ∀ x : X, IsMax x → ¬ IsDownBeatPoint x) :
+    Marking (Decoration X {x | ¬ IsMax x}) b [] :=
+  m.add [] (semi_old hb) (fun x ↦ not_congr (isMax_apply_iff_of_preservesOrder m.order x))
+    (fun _ h ↦ h) (fun _ _ _ h ↦ h)
+
+/-- Reverse the order after all the labels have been encoded. -/
+def Marking.dual (m : Marking X b []) : Marking Xᵒᵈ b [] where
+  e := m.e
+  order := fun x y ↦ m.order y x
+  twice := m.twice
+  fixed := m.fixed
+  keeps := by simp
+  orbit := fun f hf _ ↦ m.orbit f (fun x y ↦ hf y x) (by simp)
+
+theorem Marking.commutes (m : Marking X b []) : OrderAutomorphismsCommute X := by
+  have eq (f : Equiv.Perm X) (hf : PreservesOrder f) (x : X) : f (m.e x) = m.e (f x) := by
+    have h := m.orbit f hf (by simp)
+    rcases h x with h1 | h1 <;> rw [h1]
+    · rcases h (m.e x) with h2 | h2
+      · exact h2
+      · rw [f.injective (h2.trans ((m.twice x).trans h1.symm)), h1]
+    · rcases h (m.e x) with h2 | h2
+      · rw [f.injective (h2.trans h1.symm)]
+        exact h1
+      · exact h2
+  intro f g hf hg x
+  rcases m.orbit g hg (by simp) x with h | h <;>
+    rcases m.orbit f hf (by simp) x with k | k <;> rw [h, k] <;>
+      simp only [eq f hf, eq g hg, h, k]
 
 /-- A finite sequence of decorations, viewed as operations on orders. -/
 inductive Steps (A : Type) [PartialOrder A] : (B : Type) → [PartialOrder B] → Prop
@@ -141,13 +222,12 @@ inductive Steps (A : Type) [PartialOrder A] : (B : Type) → [PartialOrder B] �
 private theorem mark {A : Type} [PartialOrder A] (n : ℕ) (s : List (Set X))
     (hs : s.length = n) (ha : Steps A X) [Finite X]
     (hn : ∀ t ∈ s, ∀ x ∈ t, ¬ IsMax x)
-    (fix : ∀ f : Equiv.Perm X, PreservesOrder f →
-      (∀ t ∈ s, ∀ x, f x ∈ t ↔ x ∈ t) → ∀ y, f y = y) :
-    ∃ (Y : Type) (_ : PartialOrder Y), Finite Y ∧ Steps A Y ∧ OrderRigid Y := by
+    (m : Marking X b s) :
+    ∃ (Y : Type) (_ : PartialOrder Y), Finite Y ∧ Steps A Y ∧ Nonempty (Marking Y b []) := by
   induction n generalizing X with
   | zero =>
-    rw [List.length_eq_zero_iff.mp hs] at fix
-    exact ⟨X, inferInstance, inferInstance, ha, fun f hf ↦ fix f hf (by simp)⟩
+    rw [List.length_eq_zero_iff.mp hs] at m
+    exact ⟨X, inferInstance, inferInstance, ha, ⟨m⟩⟩
   | succ n ih =>
     cases s with
     | nil => simp at hs
@@ -159,11 +239,10 @@ private theorem mark {A : Type} [PartialOrder A] (n : ℕ) (s : List (Set X))
       · obtain ⟨t, _, rfl⟩ := List.mem_map.mp ht
         obtain ⟨y, _, rfl⟩ := hx
         exact old hm y
-      intro e he hfix
-      obtain ⟨f, hf, ho, hu, hend⟩ := restrict (maps_old hm) he
-      apply hend
-      apply fix f hf
-      intro t ht x
+      refine m.add s (maps_old hm) (fun x ↦ or_congr
+        (isMax_apply_iff_of_preservesOrder m.order x) (m.keeps a (by simp) x))
+        (fun _ h ↦ List.mem_cons_of_mem _ h) ?_
+      intro f hf hu hfix t ht x
       rcases List.mem_cons.mp ht with rfl | ht
       · have h := hu x
         change IsMax (f x) ∨ f x ∈ t ↔ IsMax x ∨ x ∈ t at h
@@ -172,40 +251,56 @@ private theorem mark {A : Type} [PartialOrder A] (n : ℕ) (s : List (Set X))
         · exact iff_of_false (fun hh ↦ hn t (by simp) _ hh
             ((isMax_apply_iff_of_preservesOrder hf _).mpr hx)) (fun hh ↦ hn t (by simp) x hh hx)
         simpa [hx] using h
-      · have h := hfix (of '' t) (List.mem_map.mpr ⟨t, ht, rfl⟩) (of x)
-        rw [ho, of_injective.mem_set_image, of_injective.mem_set_image] at h
-        exact h
+      · exact hfix t ht x
 
-theorem exists_rigid (A : Type) [PartialOrder A] [Finite A] :
-    ∃ (Y : Type) (_ : PartialOrder Y), Finite Y ∧ Steps A Y ∧ OrderRigid Y := by
+theorem exists_marked (A : Type) [PartialOrder A] [Finite A] (e : Equiv.Perm A)
+    (he : PreservesOrder e) (ht : ∀ x, e (e x) = x) (hb : ∀ x, e x = x ↔ b = true) :
+    ∃ (Y : Type) (_ : PartialOrder Y), Finite Y ∧ Steps A Y ∧ Nonempty (Marking Y b []) := by
   classical
   let := Fintype.ofFinite A
   let l := Fintype.equivFin A
+  let label (x : A) := min (l x).val (l (e x)).val
   let n := Nat.size (Fintype.card A)
-  let bit (i : ℕ) := (of (S := univ)) '' {x : A | (l x).val.testBit i = true}
-  have hm : ∀ x : A, IsMax x → x ∈ (univ : Set A) := fun _ _ ↦ trivial
-  refine mark n ((List.range n).map bit) (by simp) (Steps.refl.add univ) ?_ ?_
-  · intro t ht x hx
-    obtain ⟨i, _, rfl⟩ := List.mem_map.mp ht
-    obtain ⟨y, _, rfl⟩ := hx
-    exact old hm y
-  intro e he hfix
-  obtain ⟨f, _, ho, _, hend⟩ := restrict (maps_old hm) he
-  apply hend
-  intro x
-  apply l.injective
-  apply Fin.ext
-  apply Nat.eq_of_testBit_eq
-  intro i
-  by_cases hi : i < n
-  · have h := hfix (bit i) (List.mem_map.mpr ⟨i, List.mem_range.mpr hi, rfl⟩) (of x)
-    unfold bit at h
-    rw [ho, of_injective.mem_set_image, of_injective.mem_set_image] at h
-    exact Bool.eq_iff_iff.mpr h
-  have lt (y : A) : (l y).val < 2 ^ i :=
-    (l y).isLt.trans ((Nat.lt_size_self _).trans_le
-      (Nat.pow_le_pow_right (by decide) (le_of_not_gt hi)))
-  rw [Nat.testBit_lt_two_pow (lt _), Nat.testBit_lt_two_pow (lt _)]
+  let bit (i : ℕ) := {x : A | (label x).testBit i = true}
+  let s := (List.range n).map bit
+  have inv : ∀ u ∈ s, ∀ x, e x ∈ u ↔ x ∈ u := by
+    intro u hu x
+    obtain ⟨i, _, rfl⟩ := List.mem_map.mp hu
+    simp [bit, label, ht, min_comm]
+  have orbit : ∀ f : Equiv.Perm A, PreservesOrder f →
+      (∀ t ∈ s, ∀ x, f x ∈ t ↔ x ∈ t) → ∀ x, f x = x ∨ f x = e x := by
+    intro f _ hfix x
+    have eq : label (f x) = label x := by
+      apply Nat.eq_of_testBit_eq
+      intro i
+      by_cases hi : i < n
+      · exact Bool.eq_iff_iff.mpr (hfix (bit i)
+          (List.mem_map.mpr ⟨i, List.mem_range.mpr hi, rfl⟩) x)
+      have lt (y : A) : label y < 2 ^ i :=
+        lt_of_le_of_lt (min_le_left _ _) ((l y).isLt.trans ((Nat.lt_size_self _).trans_le
+          (Nat.pow_le_pow_right (by decide) (le_of_not_gt hi))))
+      rw [Nat.testBit_lt_two_pow (lt _), Nat.testBit_lt_two_pow (lt _)]
+    have inj {x y : A} (h : (l x).val = (l y).val) := l.injective (Fin.ext h)
+    unfold label at eq
+    rcases min_choice (l (f x)).val (l (e (f x))).val with h | h <;>
+      rcases min_choice (l x).val (l (e x)).val with k | k <;> rw [h, k] at eq
+    · exact Or.inl (inj eq)
+    · exact Or.inr (inj eq)
+    · exact Or.inr (e.injective ((inj eq).trans (ht x).symm))
+    · exact Or.inl (e.injective (inj eq))
+  let m : Marking A b s := ⟨e, he, ht, hb, inv, orbit⟩
+  refine mark n _ (by simp [s]) (Steps.refl.add univ) ?_ m.all
+  intro t ht x hx
+  obtain ⟨t, _, rfl⟩ := List.mem_map.mp ht
+  obtain ⟨y, _, rfl⟩ := hx
+  exact old (fun _ _ ↦ trivial) y
+
+theorem exists_rigid (A : Type) [PartialOrder A] [Finite A] :
+    ∃ (Y : Type) (_ : PartialOrder Y), Finite Y ∧ Steps A Y ∧ OrderRigid Y := by
+  obtain ⟨Y, _, _, h, ⟨m⟩⟩ := exists_marked (b := true) A (Equiv.refl A)
+    (fun _ _ ↦ Iff.rfl) (fun _ ↦ rfl) (fun _ ↦ iff_of_true rfl rfl)
+  refine ⟨Y, inferInstance, inferInstance, h, fun f hf x ↦ ?_⟩
+  exact (m.orbit f hf (by simp) x).elim id (fun h ↦ h.trans ((m.fixed x).mpr rfl))
 
 assert_standard_axioms exists_rigid
 
@@ -215,7 +310,7 @@ open FastCap
 The final cap ensures failure of semiregularity. -/
 @[expose] def rigidRow (r : Slices.Row 32) := decoratedRow r true true false true
 
-private theorem transfer {A : Type} [PartialOrder A] [TopologicalSpace A]
+theorem transfer {A : Type} [PartialOrder A] [TopologicalSpace A]
     [Topology.IsUpperSet A] [Finite A] {r : Slices.Row 32}
     (h : ∀ i, (coordinate i).holds A ↔ r i = true) (hn : r 8 = false) (he : r 11 = false)
     (steps : Steps A X) :
