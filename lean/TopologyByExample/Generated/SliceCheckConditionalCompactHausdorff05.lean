@@ -5429,174 +5429,173 @@ theorem fact17 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
 theorem fact18 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) :=
   propLogic112 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact1 branchAxiom1) (fact6 branchAxiom1) («conditional_rule.wedge-t1» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact19 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.LocallyArcConnectedSpace Circle := TopologyByExample.locallyArcConnectedSpace_circle
+theorem fact19 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.FiniteFundamentalGroupSpace Circle) := TopologyByExample.CWManifolds.circle_not_finiteFundamentalGroup
 @[nolint unusedArguments]
-theorem fact20 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyPathConnectedSpace Circle :=
-  propLogic4 _ _ (fact19 branchAxiom1) (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (Circle)))
+theorem fact20 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.TotallyPathDisconnectedSpace Circle) :=
+  propLogic8 _ _ (fact19 branchAxiom1) (fun _ ↦ «conditional_rule.totally-path-disconnected-implies-finite-fundamental-group» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact21 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) := TopologyByExample.CompactHausdorff.circle_not_linearlyOrderable
+theorem fact21 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
+  propLogic113 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact20 branchAxiom1) («conditional_rule.wedge-totally-path-disconnected» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact22 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology Circle) :=
-  propLogic11 _ _ (fact21 branchAxiom1) (fun _ ↦ «conditional_rule.discrete-implies-linearly-orderable» (X := (Circle)))
+theorem fact22 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Countable (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
+  propLogic33 _ _ _ (fact18 branchAxiom1) (fact21 branchAxiom1) (fun _ _ ↦ «conditional_rule.countable-t1-implies-totally-path-disconnected» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))))
 @[nolint unusedArguments]
-theorem fact23 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.TotallyPathDisconnectedSpace Circle) :=
-  propLogic22 _ _ _ (fact20 branchAxiom1) (fact22 branchAxiom1) (fun _ _ ↦ «conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := (Circle)))
-@[nolint unusedArguments]
-theorem fact24 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
-  propLogic113 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact23 branchAxiom1) («conditional_rule.wedge-totally-path-disconnected» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
-@[nolint unusedArguments]
-theorem fact25 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Countable (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
-  propLogic33 _ _ _ (fact18 branchAxiom1) (fact24 branchAxiom1) (fun _ _ ↦ «conditional_rule.countable-t1-implies-totally-path-disconnected» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))))
-@[nolint unusedArguments]
-theorem fact26 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Cardinal.mk (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) ≤ Cardinal.continuum) :=
+theorem fact23 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Cardinal.mk (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) ≤ Cardinal.continuum) :=
   propLogic119 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact13 branchAxiom1) («conditional_rule.wedge-cardinality-at-most-c» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact27 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) := TopologyByExample.ConnectedFedorchuk.weightAtMostContinuum
+theorem fact24 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) := TopologyByExample.ConnectedFedorchuk.weightAtMostContinuum
 @[nolint unusedArguments]
-theorem fact28 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CWComplexSpace Circle := TopologyByExample.CWManifolds.circle_cwComplexSpace
+theorem fact25 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CWComplexSpace Circle := TopologyByExample.CWManifolds.circle_cwComplexSpace
 @[nolint unusedArguments]
-theorem fact29 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace.SeparableSpace Circle :=
-  propLogic15 _ _ _ (fact28 branchAxiom1) (fact10 branchAxiom1) (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-separable» (X := (Circle)))
+theorem fact26 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace.SeparableSpace Circle :=
+  propLogic15 _ _ _ (fact25 branchAxiom1) (fact10 branchAxiom1) (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-separable» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact30 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : RegularSpace Circle :=
+theorem fact27 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : RegularSpace Circle :=
   propLogic4 _ _ (fact4 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact31 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum Circle :=
-  propLogic15 _ _ _ (fact29 branchAxiom1) (fact30 branchAxiom1) (fun _ _ ↦ «conditional_rule.separable-regular-implies-weight-at-most-c» (X := (Circle)))
+theorem fact28 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum Circle :=
+  propLogic15 _ _ _ (fact26 branchAxiom1) (fact27 branchAxiom1) (fun _ _ ↦ «conditional_rule.separable-regular-implies-weight-at-most-c» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact32 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) :=
-  propLogic112 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact27 branchAxiom1) (fact31 branchAxiom1) («conditional_rule.wedge-weight-at-most-c» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
+theorem fact29 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.WeightAtMostContinuum (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) :=
+  propLogic112 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact24 branchAxiom1) (fact28 branchAxiom1) («conditional_rule.wedge-weight-at-most-c» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact33 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
+theorem fact30 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
   propLogic8 _ _ (fact14 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact34 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
-  propLogic116 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact33 branchAxiom1) («conditional_rule.wedge-metrizable» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
+theorem fact31 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
+  propLogic116 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact30 branchAxiom1) («conditional_rule.wedge-metrizable» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact35 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) := TopologyByExample.ConnectedFedorchuk.hereditarilySeparableSpace
+theorem fact32 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) := TopologyByExample.ConnectedFedorchuk.hereditarilySeparableSpace
 @[nolint unusedArguments]
-theorem fact36 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace.SeparableSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) :=
-  propLogic4 _ _ (fact35 branchAxiom1) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-separable» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
+theorem fact33 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace.SeparableSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) :=
+  propLogic4 _ _ (fact32 branchAxiom1) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-separable» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact37 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace.SeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) :=
-  propLogic112 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact36 branchAxiom1) (fact29 branchAxiom1) («conditional_rule.wedge-separable» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
+theorem fact34 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace.SeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) :=
+  propLogic112 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact33 branchAxiom1) (fact26 branchAxiom1) («conditional_rule.wedge-separable» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact38 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ∀ S : Set (Set (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
-  propLogic3 _ _ (fact36 branchAxiom1) (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
+theorem fact35 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ∀ S : Set (Set (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+  propLogic3 _ _ (fact33 branchAxiom1) (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact39 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ∀ S : Set (Set Circle), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
-  propLogic3 _ _ (fact29 branchAxiom1) (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (Circle)))
+theorem fact36 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ∀ S : Set (Set Circle), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+  propLogic3 _ _ (fact26 branchAxiom1) (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact40 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ∀ S : Set (Set (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
-  propLogic111 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact38 branchAxiom1) (fact39 branchAxiom1) («conditional_rule.wedge-countable-chain-condition» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
+theorem fact37 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ∀ S : Set (Set (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+  propLogic111 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact35 branchAxiom1) (fact36 branchAxiom1) («conditional_rule.wedge-countable-chain-condition» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact41 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
+theorem fact38 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
   propLogic119 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact14 branchAxiom1) («conditional_rule.wedge-first-countable» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact42 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(SequentialSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
-  propLogic88 _ _ _ _ (fact0 branchAxiom1) (fact27 branchAxiom1) (fact13 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.t2-sequential-weight-at-most-c-implies-cardinality-at-most-c» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
+theorem fact39 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(SequentialSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
+  propLogic88 _ _ _ _ (fact0 branchAxiom1) (fact24 branchAxiom1) (fact13 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.t2-sequential-weight-at-most-c-implies-cardinality-at-most-c» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact43 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(FrechetUrysohnSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
-  propLogic11 _ _ (fact42 branchAxiom1) (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
+theorem fact40 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(FrechetUrysohnSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
+  propLogic11 _ _ (fact39 branchAxiom1) (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact44 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(FrechetUrysohnSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
-  propLogic119 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact43 branchAxiom1) («conditional_rule.wedge-frechet-urysohn» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
+theorem fact41 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(FrechetUrysohnSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
+  propLogic119 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact40 branchAxiom1) («conditional_rule.wedge-frechet-urysohn» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact45 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(SequentialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
-  propLogic116 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact42 branchAxiom1) («conditional_rule.wedge-sequential» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
+theorem fact42 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(SequentialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
+  propLogic116 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact39 branchAxiom1) («conditional_rule.wedge-sequential» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact46 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) :=
-  propLogic3 _ _ (fact35 branchAxiom1) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-countable-tightness» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
+theorem fact43 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) :=
+  propLogic3 _ _ (fact32 branchAxiom1) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-countable-tightness» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact47 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : SecondCountableTopology Circle :=
-  propLogic12 _ _ _ (fact4 branchAxiom1) (fact29 branchAxiom1) (fun _ _ ↦ «conditional_rule.separable-metrizable-implies-second-countable» (X := (Circle)))
+theorem fact44 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : SecondCountableTopology Circle :=
+  propLogic12 _ _ _ (fact4 branchAxiom1) (fact26 branchAxiom1) (fun _ _ ↦ «conditional_rule.separable-metrizable-implies-second-countable» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact48 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HereditarilySeparableSpace Circle :=
-  propLogic3 _ _ (fact47 branchAxiom1) (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-separable» (X := (Circle)))
+theorem fact45 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HereditarilySeparableSpace Circle :=
+  propLogic3 _ _ (fact44 branchAxiom1) (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-separable» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact49 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace Circle :=
-  propLogic3 _ _ (fact48 branchAxiom1) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-countable-tightness» (X := (Circle)))
+theorem fact46 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace Circle :=
+  propLogic3 _ _ (fact45 branchAxiom1) (fun _ ↦ «conditional_rule.hereditarily-separable-implies-countable-tightness» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact50 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) :=
-  propLogic111 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact46 branchAxiom1) (fact49 branchAxiom1) («conditional_rule.wedge-countable-tightness» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
+theorem fact47 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) :=
+  propLogic111 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact43 branchAxiom1) (fact46 branchAxiom1) («conditional_rule.wedge-countable-tightness» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact51 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.RadialSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
-  propLogic90 _ _ _ _ (fact0 branchAxiom1) (fact36 branchAxiom1) (fact13 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.t2-radial-separable-implies-cardinality-at-most-c» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
+theorem fact48 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.RadialSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
+  propLogic90 _ _ _ _ (fact0 branchAxiom1) (fact33 branchAxiom1) (fact13 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.t2-radial-separable-implies-cardinality-at-most-c» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact52 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.RadialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
-  propLogic116 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact51 branchAxiom1) («conditional_rule.wedge-radial» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
+theorem fact49 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.RadialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
+  propLogic116 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact48 branchAxiom1) («conditional_rule.wedge-radial» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact53 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Finite (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
+theorem fact50 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Finite (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
   propLogic11 _ _ (fact15 branchAxiom1) (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact54 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) := TopologyByExample.ConnectedFedorchuk.not_hasNontrivialConvergentSequence
+theorem fact51 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) := TopologyByExample.ConnectedFedorchuk.not_hasNontrivialConvergentSequence
 @[nolint unusedArguments]
-theorem fact55 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(SeqCompactSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
-  propLogic91 _ _ _ (fact53 branchAxiom1) (fact54 branchAxiom1) (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (h2 := h2))
+theorem fact52 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(SeqCompactSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
+  propLogic91 _ _ _ (fact50 branchAxiom1) (fact51 branchAxiom1) (fun _ h2 ↦ «conditional_rule.sequentially-compact-infinite-implies-has-nontrivial-convergent-sequence» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (h2 := h2))
 @[nolint unusedArguments]
-theorem fact56 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(SeqCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
-  propLogic116 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact55 branchAxiom1) («conditional_rule.wedge-sequentially-compact» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
+theorem fact53 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(SeqCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
+  propLogic116 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact52 branchAxiom1) («conditional_rule.wedge-sequentially-compact» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact57 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.DyadicSpace Circle :=
+theorem fact54 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.DyadicSpace Circle :=
   propLogic12 _ _ _ (fact10 branchAxiom1) (fact4 branchAxiom1) (fun _ _ ↦ «conditional_rule.compact-metrizable-implies-dyadic» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact58 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Finite Circle) := TopologyByExample.Circle.not_finite
+theorem fact55 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Finite Circle) := TopologyByExample.Circle.not_finite
 @[nolint unusedArguments]
-theorem fact59 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasNontrivialConvergentSequence Circle :=
-  propLogic96 _ _ _ (fact57 branchAxiom1) (fact58 branchAxiom1) (fun _ h2 ↦ «conditional_rule.dyadic-infinite-implies-has-nontrivial-convergent-sequence» (X := (Circle)) (h2 := h2))
+theorem fact56 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasNontrivialConvergentSequence Circle :=
+  propLogic96 _ _ _ (fact54 branchAxiom1) (fact55 branchAxiom1) (fun _ h2 ↦ «conditional_rule.dyadic-infinite-implies-has-nontrivial-convergent-sequence» (X := (Circle)) (h2 := h2))
 @[nolint unusedArguments]
-theorem fact60 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) :=
-  propLogic117 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact59 branchAxiom1) («conditional_rule.wedge-has-nontrivial-convergent-sequence» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
+theorem fact57 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) :=
+  propLogic117 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact56 branchAxiom1) («conditional_rule.wedge-has-nontrivial-convergent-sequence» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact61 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) := TopologyByExample.ConnectedFedorchuk.completelyNormalSpace
+theorem fact58 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) := TopologyByExample.ConnectedFedorchuk.completelyNormalSpace
 @[nolint unusedArguments]
-theorem fact62 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
-  propLogic27 _ _ (fact61 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
+theorem fact59 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
+  propLogic27 _ _ (fact58 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact63 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : PerfectlyNormalSpace Circle :=
+theorem fact60 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : PerfectlyNormalSpace Circle :=
   propLogic4 _ _ (fact4 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact64 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace Circle :=
-  propLogic3 _ _ (fact63 branchAxiom1) (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (Circle)))
+theorem fact61 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace Circle :=
+  propLogic3 _ _ (fact60 branchAxiom1) (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact65 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat Circle) :=
-  propLogic27 _ _ (fact64 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (Circle)))
+theorem fact62 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat Circle) :=
+  propLogic27 _ _ (fact61 branchAxiom1) (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact66 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
-  propLogic118 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact62 branchAxiom1) (fact65 branchAxiom1) («conditional_rule.wedge-contains-beta-nat» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
+theorem fact63 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ContainsBetaNat (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
+  propLogic118 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact59 branchAxiom1) (fact62 branchAxiom1) («conditional_rule.wedge-contains-beta-nat» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact67 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CountablyCompactSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) :=
+theorem fact64 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CountablyCompactSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) :=
   propLogic4 _ _ (fact9 branchAxiom1) (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact68 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PerfectlyNormalSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
-  propLogic32 _ _ _ (fact67 branchAxiom1) (fact14 branchAxiom1) (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
+theorem fact65 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PerfectlyNormalSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
+  propLogic32 _ _ _ (fact64 branchAxiom1) (fact14 branchAxiom1) (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact69 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
-  propLogic116 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact68 branchAxiom1) («conditional_rule.wedge-perfectly-normal» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
+theorem fact66 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
+  propLogic116 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact65 branchAxiom1) («conditional_rule.wedge-perfectly-normal» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact70 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : NormalSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) :=
-  propLogic4 _ _ (fact61 branchAxiom1) (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
+theorem fact67 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : NormalSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) :=
+  propLogic4 _ _ (fact58 branchAxiom1) (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact71 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
-  propLogic94 _ _ _ _ _ (fact38 branchAxiom1) (fact70 branchAxiom1) (fact1 branchAxiom1) (fact68 branchAxiom1) (fun _ h2 _ _ ↦ «conditional_rule.hereditarily-paracompact-ccc-normal-t1-implies-perfectly-normal» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (h2 := h2))
+theorem fact68 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
+  propLogic94 _ _ _ _ _ (fact35 branchAxiom1) (fact67 branchAxiom1) (fact1 branchAxiom1) (fact65 branchAxiom1) (fun _ h2 _ _ ↦ «conditional_rule.hereditarily-paracompact-ccc-normal-t1-implies-perfectly-normal» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (h2 := h2))
 @[nolint unusedArguments]
-theorem fact72 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
-  propLogic116 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact71 branchAxiom1) («conditional_rule.wedge-hereditarily-paracompact» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
+theorem fact69 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
+  propLogic116 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact68 branchAxiom1) («conditional_rule.wedge-hereditarily-paracompact» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact73 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) :=
-  propLogic111 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact61 branchAxiom1) (fact64 branchAxiom1) («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
+theorem fact70 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) :=
+  propLogic111 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact58 branchAxiom1) (fact61 branchAxiom1) («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
-theorem fact74 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) :=
-  propLogic112 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact35 branchAxiom1) (fact48 branchAxiom1) («conditional_rule.wedge-hereditarily-separable» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
+theorem fact71 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) :=
+  propLogic112 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact32 branchAxiom1) (fact45 branchAxiom1) («conditional_rule.wedge-hereditarily-separable» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
+@[nolint unusedArguments]
+theorem fact72 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.LocallyArcConnectedSpace Circle := TopologyByExample.locallyArcConnectedSpace_circle
+@[nolint unusedArguments]
+theorem fact73 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) := TopologyByExample.CompactHausdorff.circle_not_linearlyOrderable
+@[nolint unusedArguments]
+theorem fact74 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology Circle) :=
+  propLogic11 _ _ (fact73 branchAxiom1) (fun _ ↦ «conditional_rule.discrete-implies-linearly-orderable» (X := (Circle)))
 @[nolint unusedArguments]
 theorem fact75 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace Circle) :=
-  propLogic45 _ _ _ (fact19 branchAxiom1) (fact22 branchAxiom1) (fun _ _ ↦ «conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := (Circle)))
+  propLogic45 _ _ _ (fact72 branchAxiom1) (fact74 branchAxiom1) (fun _ _ ↦ «conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := (Circle)))
 @[nolint unusedArguments]
 theorem fact76 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
   propLogic113 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact75 branchAxiom1) («conditional_rule.wedge-scattered» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
 theorem fact77 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace Circle) :=
-  propLogic134 _ _ _ _ _ (fact10 branchAxiom1) (fact5 branchAxiom1) (fact4 branchAxiom1) (fact21 branchAxiom1) (fun _ _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (Circle)))
+  propLogic134 _ _ _ _ _ (fact10 branchAxiom1) (fact5 branchAxiom1) (fact4 branchAxiom1) (fact73 branchAxiom1) (fun _ _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (Circle)))
 @[nolint unusedArguments]
 theorem fact78 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
   propLogic113 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact77 branchAxiom1) («conditional_rule.wedge-zero-dimensional» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
@@ -5619,30 +5618,30 @@ theorem fact84 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic4 _ _ (fact10 branchAxiom1) (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (Circle)))
 @[nolint unusedArguments]
 theorem fact85 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyRegularSpace Circle :=
-  propLogic5 _ _ _ (fact30 branchAxiom1) (fact84 branchAxiom1) (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-completely-regular» (X := (Circle)))
+  propLogic5 _ _ _ (fact27 branchAxiom1) (fact84 branchAxiom1) (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-completely-regular» (X := (Circle)))
 @[nolint unusedArguments]
 theorem fact86 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.FSpace Circle) :=
-  propLogic67 _ _ _ _ (fact85 branchAxiom1) (fact5 branchAxiom1) (fact59 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence» (X := (Circle)))
+  propLogic67 _ _ _ _ (fact85 branchAxiom1) (fact5 branchAxiom1) (fact56 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence» (X := (Circle)))
 @[nolint unusedArguments]
 theorem fact87 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.FSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
   propLogic120 _ _ _ _ _ (fact3 branchAxiom1) (fact8 branchAxiom1) (fact86 branchAxiom1) («conditional_rule.wedge-f-space-reflection» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) (Y := (Circle)))
 @[nolint unusedArguments]
 theorem fact88 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∃ o : LinearOrder (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)), @OrderTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) _ o.toPreorder) := by
-  have h150 : (∃ o : LinearOrder (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)), @OrderTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) _ o.toPreorder) → (∀ S : Set (Set (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) := by
+  have h148 : (∃ o : LinearOrder (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)), @OrderTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) _ o.toPreorder) → (∀ S : Set (Set (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) := by
     clear * -
     let X : Type _ := TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)
     intro h1 h2
     first
     | exact («conditional_rule.linearly-orderable-ccc-implies-first-countable» (X := X) (h1 := h1) (h2 := h2) : FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))
     | exact («conditional_rule.linearly-orderable-ccc-implies-first-countable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) (h2 := h2) : FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))
-  have h149 : ¬(∃ o : LinearOrder (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)), @OrderTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) _ o.toPreorder) := propLogic75 (∀ S : Set (Set (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) (∃ o : LinearOrder (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)), @OrderTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) _ o.toPreorder) (fact40 branchAxiom1) (fact41 branchAxiom1) h150
-  exact h149
+  have h147 : ¬(∃ o : LinearOrder (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)), @OrderTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) _ o.toPreorder) := propLogic75 (∀ S : Set (Set (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) (∃ o : LinearOrder (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)), @OrderTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) _ o.toPreorder) (fact37 branchAxiom1) (fact38 branchAxiom1) h148
+  exact h147
 @[nolint unusedArguments]
 theorem fact89 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.DyadicSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
-  propLogic39 _ _ _ (fact73 branchAxiom1) (fact34 branchAxiom1) (fun _ _ ↦ «conditional_rule.dyadic-completely-normal-implies-metrizable» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))))
+  propLogic39 _ _ _ (fact70 branchAxiom1) (fact31 branchAxiom1) (fun _ _ ↦ «conditional_rule.dyadic-completely-normal-implies-metrizable» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))))
 @[nolint unusedArguments]
 theorem fact90 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
-  propLogic38 _ _ _ (fact27 branchAxiom1) (fact13 branchAxiom1) (fun _ _ ↦ «conditional_rule.corson-compact-weight-at-most-c-implies-cardinality-at-most-c» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
+  propLogic38 _ _ _ (fact24 branchAxiom1) (fact13 branchAxiom1) (fun _ _ ↦ «conditional_rule.corson-compact-weight-at-most-c-implies-cardinality-at-most-c» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
 theorem fact91 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)) :=
   propLogic8 _ _ (fact90 branchAxiom1) (fun _ ↦ «conditional_rule.eberlein-compact-implies-corson-compact» (X := (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1)))
@@ -5668,7 +5667,7 @@ theorem fact98 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
 end conditionalProof141
 open conditionalProof141 in
 theorem conditionalWitness141 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (CompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) ∧ (T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) ∧ (¬(Finite (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (¬(Countable (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (¬(Cardinal.mk (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) ≤ Cardinal.continuum)) ∧ (TopologyByExample.WeightAtMostContinuum (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (TopologicalSpace.SeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) ∧ (∀ S : Set (Set (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (¬(FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (¬(FrechetUrysohnSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (¬(SequentialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) ∧ (¬(TopologyByExample.RadialSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (¬(SeqCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) ∧ (¬(TopologyByExample.ContainsBetaNat (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (¬(TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) ∧ (TopologyByExample.HereditarilySeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (¬(ExtremallyDisconnected (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (¬(TopologyByExample.FSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (¬(∃ o : LinearOrder (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)), @OrderTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)) _ o.toPreorder)) ∧ (¬(TopologyByExample.DyadicSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (¬(TopologyByExample.EberleinCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (¬(TopologyByExample.CorsonCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle)))) ∧ (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedFedorchuk.Space branchAxiom1) (Circle))) :=
-  ⟨(fact11 branchAxiom1), (fact12 branchAxiom1), (fact17 branchAxiom1), (fact25 branchAxiom1), (fact26 branchAxiom1), (fact32 branchAxiom1), (fact34 branchAxiom1), (fact37 branchAxiom1), (fact40 branchAxiom1), (fact41 branchAxiom1), (fact44 branchAxiom1), (fact45 branchAxiom1), (fact50 branchAxiom1), (fact52 branchAxiom1), (fact56 branchAxiom1), (fact60 branchAxiom1), (fact66 branchAxiom1), (fact69 branchAxiom1), (fact72 branchAxiom1), (fact73 branchAxiom1), (fact74 branchAxiom1), (fact76 branchAxiom1), (fact78 branchAxiom1), (fact83 branchAxiom1), (fact87 branchAxiom1), (fact88 branchAxiom1), (fact89 branchAxiom1), (fact92 branchAxiom1), (fact93 branchAxiom1), (fact98 branchAxiom1)⟩
+  ⟨(fact11 branchAxiom1), (fact12 branchAxiom1), (fact17 branchAxiom1), (fact22 branchAxiom1), (fact23 branchAxiom1), (fact29 branchAxiom1), (fact31 branchAxiom1), (fact34 branchAxiom1), (fact37 branchAxiom1), (fact38 branchAxiom1), (fact41 branchAxiom1), (fact42 branchAxiom1), (fact47 branchAxiom1), (fact49 branchAxiom1), (fact53 branchAxiom1), (fact57 branchAxiom1), (fact63 branchAxiom1), (fact66 branchAxiom1), (fact69 branchAxiom1), (fact70 branchAxiom1), (fact71 branchAxiom1), (fact76 branchAxiom1), (fact78 branchAxiom1), (fact83 branchAxiom1), (fact87 branchAxiom1), (fact88 branchAxiom1), (fact89 branchAxiom1), (fact92 branchAxiom1), (fact93 branchAxiom1), (fact98 branchAxiom1)⟩
 
 theorem conditional145_contextAxiom0 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.SuslinLine.ExistsBinarySouslinTree := by
   classical

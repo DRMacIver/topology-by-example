@@ -173,6 +173,7 @@ public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.RealSubspaceEmbeddings
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -1350,6 +1351,9 @@ example : LocallyConnectedSpace TopologyByExample.OmegaOneTailLongCircle :=
 -- omega-one-tail-long-circle: locally-path-connected = false
 example : ¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailLongCircle) :=
     TopologyByExample.OmegaOneTailLongCircle.not_locallyPathConnectedSpace
+-- omega-one-tail-long-circle: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailLongCircle, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-long-circle: t0 = true
 example : T0Space TopologyByExample.OmegaOneTailLongCircle :=
     TopologyByExample.OmegaOneTailLongCircle.t0Space

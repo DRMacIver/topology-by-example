@@ -56,6 +56,7 @@ public import TopologyByExample.Spaces.IndecomposableExamples
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
 public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.LongOrderBounds
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.MetricFan
@@ -169,6 +170,7 @@ public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -963,6 +965,9 @@ example : ∃ o : LinearOrder TopologyByExample.LongRay, @OrderTopology Topology
 -- long-ray: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongRay :=
     TopologyByExample.LongRay.locallyArcConnectedSpace
+-- long-ray: omega-bounded = true
+example : ∀ s : Set TopologyByExample.LongRay, s.Countable → IsCompact (closure s) :=
+    TopologyByExample.LongRay.omegaBounded
 -- long-ray: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.LongRay :=
     TopologyByExample.LongRay.instPathPreconnectedSpace
@@ -1217,6 +1222,9 @@ example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaO
 -- omega-one-tail-sierpinski-circle: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.OmegaOneTailSierpinskiCircle :=
     TopologyByExample.OmegaOneTailSierpinskiCircle.locallyPathConnectedSpace
+-- omega-one-tail-sierpinski-circle: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailSierpinskiCircle, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-sierpinski-circle: t0 = true
 example : T0Space TopologyByExample.OmegaOneTailSierpinskiCircle :=
     TopologyByExample.OmegaOneTailSierpinskiCircle.t0Space

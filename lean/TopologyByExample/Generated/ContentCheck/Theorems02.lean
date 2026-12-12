@@ -92,6 +92,7 @@ public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
+public import TopologyByExample.Theorems.CompactOpenHomeoProducts
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
@@ -234,6 +235,7 @@ public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.RealUltrafilters
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RetractMetacompactness
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.ScaleRealExamples
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
@@ -1577,6 +1579,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     ((BaireSpace X) → (T1Space X) → (TopologyByExample.HasCountableDispersionSet (X × Y)) → (TopologyByExample.HasIsolatedPoint X) ∨ (TotallyDisconnectedSpace Y)) ∧ ((BaireSpace Y) → (T1Space Y) → (TopologyByExample.HasCountableDispersionSet (X × Y)) → (TotallyDisconnectedSpace X) ∨ (TopologyByExample.HasIsolatedPoint Y)) ∧ ((Countable X) → (TotallyDisconnectedSpace X) → (TopologyByExample.HasCountableDispersionSet Y) → (TopologyByExample.HasCountableDispersionSet (X × Y))) ∧ ((TopologyByExample.HasCountableDispersionSet X) → (Countable Y) → (TotallyDisconnectedSpace Y) → (TopologyByExample.HasCountableDispersionSet (X × Y))) :=
     ⟨fun h1 h2 h3 ↦ by let := h1; let := h2; exact (Classical.em (TopologyByExample.HasIsolatedPoint X)).imp id fun hX ↦ by_contra fun hY ↦ TopologyByExample.PolishSpaces.prod_not_hasCountableDispersionSet_of_baire_noIsolatedPoint_not_td hX hY h3, fun h1 h2 h3 ↦ by let := h1; let := h2; exact (Classical.em (TotallyDisconnectedSpace X)).imp id fun hX ↦ by_contra fun hY ↦ TopologyByExample.PolishSpaces.prod_not_hasCountableDispersionSet_of_not_td_baire_noIsolatedPoint hX hY h3, fun h1 h2 h3 ↦ by let := h1; let := h2; let := h3; exact TopologyByExample.PolishSpaces.prod_hasCountableDispersionSet_of_countable_td_cds, fun h1 h2 h3 ↦ by let := h1; let := h2; let := h3; exact TopologyByExample.PolishSpaces.prod_hasCountableDispersionSet_of_cds_countable_td⟩
+-- product-compact-open-homeo-group-second-factor: The compact-open group property passes to the second factor of a Hausdorff product with nonempty first factor
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((T2Space X) → (T2Space Y) → (TopologyByExample.CompactOpenHomeoGroup (X × Y)) → (TopologyByExample.CompactOpenHomeoGroup Y)) :=
+    fun _ _ _ ↦ TopologyByExample.HomeoGroups.prod_compactOpenHomeoGroup_right (X := X)
 -- product-compact: A product of two nonempty spaces is compact iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (CompactSpace (X × Y)) ↔ (CompactSpace X) ∧ (CompactSpace Y) :=
@@ -1853,6 +1859,9 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [NormalSpace X] [Topo
 -- retract-countably-metacompact: Retracts of countably metacompact spaces are countably metacompact
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_retract
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_retract
+-- right-order-tail-not-omega-bounded: A right-order tail extension is never ω-bounded
+noncomputable example := @TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
+assert_standard_axioms TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- rigid-implies-compact-open-homeo-group: Rigid spaces have a compact-open topological homeomorphism group
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] :
     TopologyByExample.CompactOpenHomeoGroup X :=

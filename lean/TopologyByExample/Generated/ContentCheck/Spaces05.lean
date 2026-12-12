@@ -72,6 +72,7 @@ public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
+public import TopologyByExample.Spaces.SorgenfreyHomogeneous
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.ThomasPlank
@@ -166,6 +167,7 @@ public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
@@ -1028,6 +1030,9 @@ example : LocallyConnectedSpace TopologyByExample.OmegaOneTailKirch :=
 -- omega-one-tail-kirch: locally-path-connected = false
 example : ¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailKirch) :=
     TopologyByExample.OmegaOneTailKirch.not_locallyPathConnectedSpace
+-- omega-one-tail-kirch: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailKirch, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-kirch: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailKirch) :=
     TopologyByExample.OmegaOneTailKirch.not_scatteredSpace
@@ -1225,6 +1230,9 @@ example : FirstCountableTopology TopologyByExample.SorgenfreyLine :=
 -- sorgenfrey-line: hereditarily-lindelof = true
 example : HereditarilyLindelofSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instHereditarilyLindelofSpace
+-- sorgenfrey-line: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.SorgenfreyLine :=
+    TopologyByExample.SorgenfreyLine.homogeneousSpace
 -- sorgenfrey-line: lindelof = true
 example : LindelofSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instLindelofSpace

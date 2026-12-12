@@ -42,6 +42,7 @@ public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
 public import TopologyByExample.Spaces.KnasterNyikosBouquet
 public import TopologyByExample.Spaces.LongLine
+public import TopologyByExample.Spaces.LongOrderBounds
 public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.MisraPart02
 public import TopologyByExample.Spaces.MisraPart03
@@ -152,6 +153,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -708,6 +710,9 @@ example : ∃ o : LinearOrder TopologyByExample.LongLine, @OrderTopology Topolog
 -- long-line: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongLine :=
     TopologyByExample.LongLine.locallyArcConnectedSpace
+-- long-line: omega-bounded = true
+example : ∀ s : Set TopologyByExample.LongLine, s.Countable → IsCompact (closure s) :=
+    TopologyByExample.LongLine.omegaBounded
 -- long-line: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.LongLine :=
     TopologyByExample.LongLine.instPathPreconnectedSpace
@@ -923,6 +928,9 @@ example : LocallyConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne 
 -- omega-one-tail-khalimsky-omega-one: locally-path-connected = false
 example : ¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) :=
     TopologyByExample.OmegaOneTailKhalimskyOmegaOne.not_locallyPathConnectedSpace
+-- omega-one-tail-khalimsky-omega-one: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailKhalimskyOmegaOne, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-khalimsky-omega-one: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne :=
     TopologyByExample.OmegaOneTailKhalimskyOmegaOne.scatteredSpace

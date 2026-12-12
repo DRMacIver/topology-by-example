@@ -82,6 +82,7 @@ public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorem
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactLimits
+public import TopologyByExample.Theorems.CompactOpenHomeoProducts
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactSupportBounds
@@ -263,6 +264,7 @@ public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
+public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.TriageBatch10Theorems
 public import TopologyByExample.Theorems.TriageBatch2Theorems
@@ -766,6 +768,10 @@ assert_standard_axioms TopologyByExample.DendriteTheory.exists_interval_homeomor
 example (X : Type u) [TopologicalSpace X] [Countable X] [LocallyCompactSpace X] [T2Space X] :
     SecondCountableTopology X :=
     TopologyByExample.secondCountableTopology_of_countable_of_locallyCompact_of_t2
+-- countable-power-compact-open-homeo-group: The compact-open group property passes from the countable power of a Hausdorff space to the space
+example (X : Type u) [TopologicalSpace X] :
+    ((T2Space X) → (TopologyByExample.CompactOpenHomeoGroup (ℕ → X)) → (TopologyByExample.CompactOpenHomeoGroup X)) :=
+    fun _ _ ↦ TopologyByExample.HomeoGroups.power_compactOpenHomeoGroup (ι := ℕ)
 -- countable-power-compact: A countable power is compact iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (CompactSpace (ℕ → X)) ↔ (CompactSpace X) :=
@@ -2321,6 +2327,10 @@ example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
 example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
     TopologyByExample.PunctiformSpace X :=
     TopologyByExample.PolishSpaces.totallyDisconnected_punctiform
+-- totally-path-disconnected-implies-finite-fundamental-group: Totally path disconnected spaces have finite fundamental groups
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
+    TopologyByExample.FiniteFundamentalGroupSpace X :=
+    TopologyByExample.TotallyPathDisconnectedSpace.finiteFundamentalGroupSpace
 -- totally-separated-implies-functionally-hausdorff: Totally separated spaces are functionally Hausdorff
 example (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] :
     TopologyByExample.FunctionallyHausdorffSpace X :=

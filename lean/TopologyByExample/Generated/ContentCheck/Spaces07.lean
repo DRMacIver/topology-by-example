@@ -188,6 +188,7 @@ public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
@@ -1160,6 +1161,9 @@ example : LocallyConnectedSpace TopologyByExample.OmegaOneTailBernstein :=
 -- omega-one-tail-bernstein: locally-path-connected = false
 example : ¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailBernstein) :=
     TopologyByExample.OmegaOneTailBernstein.not_locallyPathConnectedSpace
+-- omega-one-tail-bernstein: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailBernstein, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-bernstein: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailBernstein) :=
     TopologyByExample.OmegaOneTailBernstein.not_scatteredSpace

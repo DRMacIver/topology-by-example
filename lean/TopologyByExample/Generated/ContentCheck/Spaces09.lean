@@ -173,6 +173,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -1322,6 +1323,9 @@ example : CountablyCompactSpace TopologyByExample.OmegaOneTailCirclePlusPoint :=
 -- omega-one-tail-circle-plus-point: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.OmegaOneTailCirclePlusPoint :=
     TopologyByExample.OmegaOneTailCirclePlusPoint.locallyPathConnectedSpace
+-- omega-one-tail-circle-plus-point: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailCirclePlusPoint, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-circle-plus-point: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailCirclePlusPoint) :=
     TopologyByExample.OmegaOneTailCirclePlusPoint.not_scatteredSpace
@@ -1357,6 +1361,9 @@ example : CountablyCompactSpace TopologyByExample.OmegaOneTailHalfDisc :=
 -- omega-one-tail-half-disc: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOneTailHalfDisc :=
     TopologyByExample.OmegaOneTailHalfDisc.locallyArcConnectedSpace
+-- omega-one-tail-half-disc: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailHalfDisc, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-half-disc: t0 = true
 example : T0Space TopologyByExample.OmegaOneTailHalfDisc :=
     TopologyByExample.OmegaOneTailHalfDisc.t0Space

@@ -170,6 +170,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -1128,6 +1129,9 @@ example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaO
 -- omega-one-tail-open-nat-hewitt-star: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.OmegaOneTailOpenNatHewittStar :=
     TopologyByExample.OmegaOneTailOpenNatHewittStar.locallyPathConnectedSpace
+-- omega-one-tail-open-nat-hewitt-star: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailOpenNatHewittStar, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-open-nat-hewitt-star: t0 = true
 example : T0Space TopologyByExample.OmegaOneTailOpenNatHewittStar :=
     TopologyByExample.OmegaOneTailOpenNatHewittStar.t0Space

@@ -162,6 +162,7 @@ public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
@@ -1229,6 +1230,9 @@ example : CountablyCompactSpace TopologyByExample.OmegaOneTailRationalsIndiscret
 -- omega-one-tail-rationals-indiscrete: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
     TopologyByExample.OmegaOneTailRationalsIndiscrete.not_locallyConnectedSpace
+-- omega-one-tail-rationals-indiscrete: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailRationalsIndiscrete, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-rationals-indiscrete: regular = false
 example : ¬(RegularSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
     TopologyByExample.OmegaOneTailRationalsIndiscrete.not_regularSpace

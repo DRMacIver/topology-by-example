@@ -93,6 +93,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.CompactOpenHomeoProducts
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
@@ -158,6 +159,7 @@ public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealLineBiconnectedObstruction
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -943,6 +945,9 @@ example : CountablyCompactSpace TopologyByExample.OmegaOneTailHalfDiscPlusPoint 
 -- omega-one-tail-half-disc-plus-point: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.OmegaOneTailHalfDiscPlusPoint :=
     TopologyByExample.OmegaOneTailHalfDiscPlusPoint.locallyPathConnectedSpace
+-- omega-one-tail-half-disc-plus-point: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailHalfDiscPlusPoint, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-half-disc-plus-point: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailHalfDiscPlusPoint) :=
     TopologyByExample.OmegaOneTailHalfDiscPlusPoint.not_scatteredSpace
@@ -981,6 +986,9 @@ example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaO
 -- omega-one-tail-hewitt-star-indiscrete-loop: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop :=
     TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop.locallyPathConnectedSpace
+-- omega-one-tail-hewitt-star-indiscrete-loop: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-hewitt-star-indiscrete-loop: regular = false
 example : ¬(RegularSpace TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop) :=
     TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop.not_regularSpace
@@ -1016,6 +1024,9 @@ example : CountablyCompactSpace TopologyByExample.OmegaOneTailNovak :=
 -- omega-one-tail-novak: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.OmegaOneTailNovak) :=
     TopologyByExample.OmegaOneTailNovak.not_locallyConnectedSpace
+-- omega-one-tail-novak: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailNovak, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-novak: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailNovak) :=
     TopologyByExample.OmegaOneTailNovak.not_scatteredSpace
@@ -1048,6 +1059,9 @@ example : CountablyCompactSpace TopologyByExample.OmegaOneTailOmegaOne :=
 -- omega-one-tail-omega-one: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.OmegaOneTailOmegaOne) :=
     TopologyByExample.OmegaOneTailOmegaOne.not_locallyConnectedSpace
+-- omega-one-tail-omega-one: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailOmegaOne, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-omega-one: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailOmegaOne :=
     TopologyByExample.OmegaOneTailOmegaOne.scatteredSpace
@@ -1243,6 +1257,9 @@ example : BaireSpace TopologyByExample.RealsContinuumPower :=
 -- reals-continuum-power: cardinality-c = false
 example : ¬(Cardinal.mk TopologyByExample.RealsContinuumPower = Cardinal.continuum) :=
     TopologyByExample.RealsContinuumPower.not_cardinalityContinuum
+-- reals-continuum-power: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.RealsContinuumPower) :=
+    TopologyByExample.HomeoGroups.realsContinuumPower_not_compactOpenHomeoGroup
 -- reals-continuum-power: completely-regular = true
 example : CompletelyRegularSpace TopologyByExample.RealsContinuumPower :=
     inferInstance

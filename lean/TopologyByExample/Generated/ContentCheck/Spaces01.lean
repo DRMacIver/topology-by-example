@@ -105,6 +105,7 @@ public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.CompactOpenHomeoProducts
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -172,6 +173,7 @@ public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealIntervalOperations
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -846,6 +848,9 @@ example : ¬(Cardinal.mk TopologyByExample.NaturalsContinuumPower < Cardinal.con
 -- naturals-continuum-power: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.NaturalsContinuumPower, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.NaturalsContinuumPower.closedDiscreteContinuum
+-- naturals-continuum-power: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.NaturalsContinuumPower) :=
+    TopologyByExample.HomeoGroups.naturalsContinuumPower_not_compactOpenHomeoGroup
 -- naturals-continuum-power: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.NaturalsContinuumPower) :=
     TopologyByExample.NaturalsPowerMetacompact.not_countablyMetacompactContinuum
@@ -892,6 +897,9 @@ example : BaireSpace TopologyByExample.NaturalsSupercontinuumPower :=
 -- naturals-supercontinuum-power: cardinality-at-most-2-to-c = false
 example : ¬(Cardinal.mk TopologyByExample.NaturalsSupercontinuumPower ≤ 2 ^ Cardinal.continuum) :=
     TopologyByExample.NaturalsSupercontinuumPower.not_cardinalityAtMostTwoToContinuum
+-- naturals-supercontinuum-power: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.NaturalsSupercontinuumPower) :=
+    TopologyByExample.HomeoGroups.naturalsSupercontinuumPower_not_compactOpenHomeoGroup
 -- naturals-supercontinuum-power: countable-chain-condition = true
 example : ∀ S : Set (Set TopologyByExample.NaturalsSupercontinuumPower), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
     TopologyByExample.NaturalsSupercontinuumPower.countableChainCondition
@@ -1073,6 +1081,9 @@ example : CountablyCompactSpace TopologyByExample.OmegaOneTailComb :=
 -- omega-one-tail-comb: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.OmegaOneTailComb) :=
     TopologyByExample.OmegaOneTailComb.not_locallyConnectedSpace
+-- omega-one-tail-comb: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailComb, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-comb: t0 = true
 example : T0Space TopologyByExample.OmegaOneTailComb :=
     TopologyByExample.OmegaOneTailComb.t0Space
@@ -1105,6 +1116,9 @@ example : CountablyCompactSpace TopologyByExample.OmegaOneTailIndiscretePair :=
 -- omega-one-tail-indiscrete-pair: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.OmegaOneTailIndiscretePair :=
     TopologyByExample.OmegaOneTailIndiscretePair.locallyPathConnectedSpace
+-- omega-one-tail-indiscrete-pair: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailIndiscretePair, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-indiscrete-pair: regular = false
 example : ¬(RegularSpace TopologyByExample.OmegaOneTailIndiscretePair) :=
     TopologyByExample.OmegaOneTailIndiscretePair.not_regularSpace
@@ -1143,6 +1157,9 @@ example : LocallyConnectedSpace TopologyByExample.OmegaOneTailKirchIndiscrete :=
 -- omega-one-tail-kirch-indiscrete: locally-path-connected = false
 example : ¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailKirchIndiscrete) :=
     TopologyByExample.OmegaOneTailKirchIndiscrete.not_locallyPathConnectedSpace
+-- omega-one-tail-kirch-indiscrete: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailKirchIndiscrete, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-kirch-indiscrete: regular = false
 example : ¬(RegularSpace TopologyByExample.OmegaOneTailKirchIndiscrete) :=
     TopologyByExample.OmegaOneTailKirchIndiscrete.not_regularSpace
@@ -1178,6 +1195,9 @@ example : CountablyCompactSpace TopologyByExample.OmegaOneTailRationals :=
 -- omega-one-tail-rationals: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.OmegaOneTailRationals) :=
     TopologyByExample.OmegaOneTailRationals.not_locallyConnectedSpace
+-- omega-one-tail-rationals: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailRationals, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-rationals: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailRationals) :=
     TopologyByExample.OmegaOneTailRationals.not_scatteredSpace

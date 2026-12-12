@@ -52,6 +52,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.LeftRay
+public import TopologyByExample.Spaces.LexicographicHomogeneous
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.MisraPart03
@@ -171,6 +172,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
@@ -948,6 +950,9 @@ example : ∃ s : Set TopologyByExample.LexicographicIntegerOmegaOne, IsClosed s
 -- lexicographic-integer-omega-one: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected TopologyByExample.LexicographicIntegerOmegaOne) :=
     TopologyByExample.LexicographicIntegerOmegaOne.not_extremallyDisconnected
+-- lexicographic-integer-omega-one: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.LexicographicIntegerOmegaOne :=
+    TopologyByExample.LexicographicIntegerOmegaOne.homogeneousSpace
 -- lexicographic-integer-omega-one: linearly-orderable = true
 example : ∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, @OrderTopology TopologyByExample.LexicographicIntegerOmegaOne _ o.toPreorder :=
     TopologyByExample.LexicographicIntegerOmegaOne.linearlyOrderable
@@ -1183,6 +1188,9 @@ example : CountablyCompactSpace TopologyByExample.OmegaOneTailPosetIndiscrete :=
 -- omega-one-tail-poset-indiscrete: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.OmegaOneTailPosetIndiscrete :=
     TopologyByExample.OmegaOneTailPosetIndiscrete.locallyPathConnectedSpace
+-- omega-one-tail-poset-indiscrete: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailPosetIndiscrete, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-poset-indiscrete: regular = false
 example : ¬(RegularSpace TopologyByExample.OmegaOneTailPosetIndiscrete) :=
     TopologyByExample.OmegaOneTailPosetIndiscrete.not_regularSpace

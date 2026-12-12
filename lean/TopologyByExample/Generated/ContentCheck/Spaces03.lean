@@ -178,6 +178,7 @@ public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RightOrderLeftRay
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -1266,6 +1267,9 @@ example : CountablyCompactSpace TopologyByExample.OmegaOneTailCircle :=
 -- omega-one-tail-circle: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.OmegaOneTailCircle.locallyArcConnectedSpace
+-- omega-one-tail-circle: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.OmegaOneTailCircle, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 -- omega-one-tail-circle: t0 = true
 example : T0Space TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.OmegaOneTailCircle.t0Space

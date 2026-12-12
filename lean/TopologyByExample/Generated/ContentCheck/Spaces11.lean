@@ -543,6 +543,9 @@ example : Nonempty TopologyByExample.AlexandroffPlank :=
     inferInstance
 -- arens-fort-space
 noncomputable example : TopologicalSpace TopologyByExample.ArensFort := inferInstance
+-- arens-fort-space: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.ArensFort :=
+    ⟨fun _ h ↦ TopologyByExample.ArensFort.finite_of_isCompact h⟩
 -- arens-fort-space: countable = true
 example : Countable TopologyByExample.ArensFort :=
     inferInstance
