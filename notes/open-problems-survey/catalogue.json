@@ -13712,8 +13712,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 1 (Dow), Question 1, p. 7; Porter-Woods 1988, Section 4.4",
-      "axioms_or_forcing_note": "Every non-pseudocompact space of countable pi-weight has remote points (van Douwen, Chae-Smith); van Douwen, van Mill, and Dow built non-pseudocompact spaces without remote points of uncountable cellularity. Open for ccc spaces.",
-      "status_notes": "Open (Dow Question 1; Porter-Woods 1988).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "There is a ccc nonpseudocompact Tychonoff space with no remote points. It can be taken to be a countable disjoint union of copies of a compact space.",
       "rank": 382,
       "id": "TBE-OP-0382"
     },
@@ -63257,8 +63257,8 @@
       ],
       "source_id": "porter-woods-1988-extensions-absolutes",
       "locator": "Sec. 4AH, p. 339; Notes, p. 769",
-      "axioms_or_forcing_note": "Known for countable pi-weight; open for Lindelof spaces of uncountable pi-weight.",
-      "status_notes": "Surviving open problem.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "A countable disjoint union of compact spaces can be noncompact and have no remote points. Such a union is Lindelöf.",
       "rank": 2153,
       "id": "TBE-OP-2153"
     },

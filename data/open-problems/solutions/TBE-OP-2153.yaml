@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2153
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0382.not_lindelof_noncompact_has_remote
+notes: >-
+  The negative answer follows already from E. K. van Douwen and J. van Mill, Spaces without remote
+  points, Pacific J. Math. 105 (1983), examples on p. 70. Here it follows from the ccc example for
+  TBE-OP-0382, which is also σ-compact. Claude Opus 5.5 reviewed the Lean proof.
