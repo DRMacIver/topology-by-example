@@ -123,6 +123,7 @@ public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableSpread
+public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
 public import TopologyByExample.Theorems.CutMore
@@ -173,10 +174,14 @@ public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalHomotopy
+public import TopologyByExample.Theorems.LocalMoreMetric
+public import TopologyByExample.Theorems.LocalMoreThin
+public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MichaelLocal
+public import TopologyByExample.Theorems.MiscMoreEmbedding
 public import TopologyByExample.Theorems.MoreCompressions
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -189,6 +194,7 @@ public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OrderExtra
+public import TopologyByExample.Theorems.OrderMore
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -723,6 +729,9 @@ example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega
 example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_limit : (Order.IsSuccLimit α)) :
     WeaklyLocallyCompactSpace (Set.Iio α) := by
   exact TopologyByExample.OrdinalSpace.weaklyLocallyCompactSpace
+-- countable-limit-ordinal: almost-discrete = true
+example : TopologyByExample.AlmostDiscreteSpace (Set.Iio ((Ordinal.omega0 * 2 : Ordinal.{0}))) :=
+    TopologyByExample.OrdinalSpace.almost_limit
 -- Result countable-limit-ordinal/alternating-enumeration: A cluster point that is not a limit of the enumeration
 noncomputable example := @TopologyByExample.BookIllustrations.alternating_sequence
 assert_standard_axioms TopologyByExample.BookIllustrations.alternating_sequence
@@ -767,6 +776,9 @@ example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega
 example (α : Ordinal.{0}) (h_countable : Countable (Set.Iio α)) (h_above_omega : Ordinal.omega0 < α) (h_successor : ¬Order.IsSuccLimit α) :
     WeaklyLocallyCompactSpace (Set.Iio α) := by
   exact TopologyByExample.OrdinalSpace.weaklyLocallyCompactSpace
+-- countable-successor-ordinal: almost-discrete = true
+example : TopologyByExample.AlmostDiscreteSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) :=
+    TopologyByExample.OrdinalSpace.almost_succ
 -- countable-successor-ordinal: embeddable-in-real-line = true
 example : TopologyByExample.EmbeddableInRealLine (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) :=
     TopologyByExample.PolishSpaces.countableSuccessorOrdinal_embeddableInRealLine
@@ -1141,6 +1153,9 @@ example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.Gustin) :=
 -- gustin-sequence-space: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.Gustin) :=
     TopologyByExample.Gustin.not_locallyConnected
+-- gustin-sequence-space: locally-metrizable = true
+example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.Gustin :=
+    TopologyByExample.LocalMore.gustin
 -- gustin-sequence-space: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.Gustin) :=
     TopologyByExample.Gustin.not_semiregular
@@ -1263,6 +1278,9 @@ example : BaireSpace TopologyByExample.MichaelLine :=
 -- michael-line: cardinality-c = true
 example : Cardinal.mk TopologyByExample.MichaelLine = Cardinal.continuum :=
     Cardinal.mk_real
+-- michael-line: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.MichaelLine, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.CoverMore.michael
 -- michael-line: compact-open-homeo-group = false
 example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.MichaelLine) :=
     TopologyByExample.HomeoGroups.michaelLine_not_compactOpenHomeoGroup
@@ -1445,6 +1463,9 @@ example : ¬(PreconnectedSpace TopologyByExample.NestedRectangles) :=
 -- nested-rectangles: embeddable-in-euclidean-space = true
 example : TopologyByExample.EuclideanEmbeddable TopologyByExample.NestedRectangles :=
     TopologyByExample.EuclideanEmbeddable.planar
+-- nested-rectangles: embeddable-in-real-line = false
+example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.NestedRectangles) :=
+    TopologyByExample.NestedRectangles.noRealLine
 -- nested-rectangles: has-isolated-point = false
 example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.NestedRectangles) :=
     TopologyByExample.IsolatedMore.nested
@@ -1454,6 +1475,9 @@ example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.NestedRectangl
 -- nested-rectangles: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.NestedRectangles) :=
     TopologyByExample.NestedRectangles.not_locallyConnectedSpace
+-- nested-rectangles: locally-orderable = false
+example : ¬(TopologyByExample.LocallyOrderableSpace TopologyByExample.NestedRectangles) :=
+    TopologyByExample.LocalMore.nested
 -- nested-rectangles: semilocally-simply-connected = true
 example : TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.NestedRectangles) :=
     TopologyByExample.HomotopyMore.nested

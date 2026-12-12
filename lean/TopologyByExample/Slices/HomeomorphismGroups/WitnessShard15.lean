@@ -174,7 +174,7 @@ private theorem fact5 : TopologyByExample.FiniteHomeomorphismGroup (sp2) := Topo
 private theorem fact6 : TopologyByExample.CompactOpenHomeoGroup (sp2) :=
   propLogic0 _ _ fact5 (fun _ ↦ «conditional_rule.finite-homeomorphism-group-implies-compact-open-homeo-group» (X := (sp2)))
 private theorem fact7 : ¬(TopologyByExample.HasIsolatedPoint (sp2)) :=
-  propLogic146 _ _ Shared01.fact74 Shared01.fact74 («conditional_rule.sum-has-isolated-point-clauses» (X := (TopologyByExample.RigidDendrite)) (Y := (TopologyByExample.RigidDendrite)))
+  propLogic147 _ _ Shared01.fact74 Shared01.fact74 («conditional_rule.sum-has-isolated-point-clauses» (X := (TopologyByExample.RigidDendrite)) (Y := (TopologyByExample.RigidDendrite)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition8 : Nonempty TopologyByExample.RigidDendrite := by
@@ -206,7 +206,7 @@ private theorem fact12 : ¬(TotallyDisconnectedSpace (sp2)) :=
 private theorem fact13 : ¬(TopologyByExample.HomogeneousSpace (sp1)) :=
   have _h27 : Nonempty (sp2) := condition9
   have _h28 : Nonempty ℕ := condition10
-  propLogic147 _ _ _ _ _ fact12 Shared02.fact78 («conditional_rule.sum-mismatch-not-homogeneous» (X := (sp2)) (Y := (ℕ)))
+  propLogic148 _ _ _ _ _ fact12 Shared02.fact78 («conditional_rule.sum-mismatch-not-homogeneous» (X := (sp2)) (Y := (ℕ)))
 private theorem fact14 : ¬(TopologyByExample.BihomogeneousSpace (sp1)) :=
   propLogic3 _ _ fact13 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp1)))
 private theorem fact15 : ¬(PreconnectedSpace (sp1)) :=
@@ -247,7 +247,7 @@ private theorem fact30 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (s
 private theorem fact31 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp2)) :=
   propLogic99 _ _ _ Shared01.fact102 fact26 (fun _ _ ↦ «conditional_rule.second-countable-cdh-implies-open-orbits» (X := (sp2)))
 private theorem fact32 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp1)) :=
-  propLogic148 _ _ _ _ _ _ _ _ _ _ Shared01.fact103 Shared02.fact71 fact7 Shared02.fact50 fact31 («conditional_rule.sum-crowded-discrete-symmetry» (X := (sp2)) (Y := (ℕ)))
+  propLogic149 _ _ _ _ _ _ _ _ _ _ Shared01.fact103 Shared02.fact71 fact7 Shared02.fact50 fact31 («conditional_rule.sum-crowded-discrete-symmetry» (X := (sp2)) (Y := (ℕ)))
 private theorem fact33 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (sp1)) :=
   propLogic3 _ _ fact14 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp1)))
 private theorem fact34 : T1Space (sp1) :=
@@ -295,7 +295,7 @@ private theorem fact51 : TopologyByExample.CompactOpenHomeoGroup ((Unit) ⊕ (un
 private theorem fact52 : ¬(TopologyByExample.HomogeneousSpace ((Unit) ⊕ (unitInterval))) :=
   have _h105 : Nonempty Unit := condition49
   have _h106 : Nonempty unitInterval := condition50
-  propLogic149 _ _ _ _ _ Shared00.fact50 Shared02.fact112 («conditional_rule.sum-mismatch-not-homogeneous» (X := (Unit)) (Y := (unitInterval)))
+  propLogic150 _ _ _ _ _ Shared00.fact50 Shared02.fact112 («conditional_rule.sum-mismatch-not-homogeneous» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact53 : ¬(TopologyByExample.BihomogeneousSpace ((Unit) ⊕ (unitInterval))) :=
   propLogic3 _ _ fact52 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := ((Unit) ⊕ (unitInterval))))
 private theorem fact54 : ¬(PreconnectedSpace ((Unit) ⊕ (unitInterval))) :=
@@ -321,7 +321,7 @@ private theorem fact61 : TopologyByExample.HomeomorphismFixedPointProperty ((Uni
 private theorem fact62 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace ((Unit) ⊕ (unitInterval))) :=
   propLogic2 _ _ fact60 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := ((Unit) ⊕ (unitInterval))))
 private theorem fact63 : ¬(TopologyByExample.CountableDenseHomogeneousSpace ((Unit) ⊕ (unitInterval))) :=
-  propLogic150 _ _ _ _ _ _ _ _ _ _ _ _ _ Shared00.fact44 Shared02.fact110 Shared00.fact32 Shared02.fact105 Shared02.fact100 («conditional_rule.sum-discrete-crowded-symmetry» (X := (Unit)) (Y := (unitInterval)))
+  propLogic151 _ _ _ _ _ _ _ _ _ _ _ _ _ Shared00.fact44 Shared02.fact110 Shared00.fact32 Shared02.fact105 Shared02.fact100 («conditional_rule.sum-discrete-crowded-symmetry» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact64 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure ((Unit) ⊕ (unitInterval))) :=
   propLogic3 _ _ fact53 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := ((Unit) ⊕ (unitInterval))))
 private theorem fact65 : T1Space ((Unit) ⊕ (unitInterval)) :=

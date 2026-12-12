@@ -168,9 +168,15 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalMoreCircle
+public import TopologyByExample.Theorems.LocalMoreCompact
+public import TopologyByExample.Theorems.LocalMoreMetric
+public import TopologyByExample.Theorems.LocalMorePlanks
+public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.MengerErdos
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MoreCompressions
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
@@ -185,6 +191,7 @@ public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OrderExtra
+public import TopologyByExample.Theorems.OrderMore
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -841,6 +848,9 @@ example : ¬(TopologyByExample.CompactTests.KThree TopologyByExample.CompactComp
 -- compact-complement: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactComplement :=
     TopologyByExample.CompactComplement.locallyArcConnectedSpace
+-- compact-complement: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.CompactComplement :=
+    TopologyByExample.LocalMore.compact_complement
 -- compact-complement: locally-embedded-arc-connected = false
 example : ¬(TopologyByExample.EmbeddedArcs.Local TopologyByExample.CompactComplement) :=
     TopologyByExample.EmbeddedArcs.compactComplement_local
@@ -984,6 +994,9 @@ example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.Delet
 -- deleted-dieudonne-plank: k1-space = false
 example : ¬(CompactlyCoherentSpace TopologyByExample.DeletedDieudonnePlank) :=
     TopologyByExample.CompactTests.deleted
+-- deleted-dieudonne-plank: locally-orderable = true
+example : TopologyByExample.LocallyOrderableSpace TopologyByExample.DeletedDieudonnePlank :=
+    TopologyByExample.LocalMore.dieudonne
 -- deleted-dieudonne-plank: metacompact = true
 example : TopologyByExample.MetacompactSpace TopologyByExample.DeletedDieudonnePlank :=
     TopologyByExample.DeletedDieudonnePlank.metacompactSpace
@@ -1234,6 +1247,9 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
     TopologyByExample.EfimovNonTightOrdProdConn.nontrivial
 -- either-or
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := inferInstance
+-- either-or: almost-discrete = true
+example : TopologyByExample.AlmostDiscreteSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) :=
+    TopologyByExample.EitherOr.almost
 -- either-or: coherent = true
 example : TopologyByExample.CoherentSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) :=
     TopologyByExample.DomainTheorySeedValues.eitherOr_coherentSpace
@@ -1283,6 +1299,9 @@ example : TopologyByExample.EuclideanEmbeddable TopologyByExample.ErdosSpace :=
 -- erdos-space: has-isolated-point = false
 example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.ErdosSpace) :=
     TopologyByExample.ErdosSpace.not_hasIsolatedPoint
+-- erdos-space: menger = false
+example : ¬(TopologyByExample.CoverGames.Wins .point .fin .sequence TopologyByExample.ErdosSpace) :=
+    TopologyByExample.MengerMore.erdos
 -- erdos-space: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.ErdosSpace :=
     inferInstance
@@ -1482,6 +1501,9 @@ example : ¬(TopologyByExample.HereditarilyRealcompactSpace (OnePoint TopologyBy
 -- long-circle: locally-connected = true
 example : LocallyConnectedSpace (OnePoint TopologyByExample.OpenLongRay) :=
     TopologyByExample.LongCircle.locallyConnectedSpace
+-- long-circle: locally-orderable = true
+example : TopologyByExample.LocallyOrderableSpace (OnePoint TopologyByExample.OpenLongRay) :=
+    TopologyByExample.LocalMore.circle
 -- long-circle: locally-path-connected = false
 example : ¬(LocallyPathConnectedSpace (OnePoint TopologyByExample.OpenLongRay)) :=
     TopologyByExample.LongCircle.not_locallyPathConnectedSpace
@@ -1758,6 +1780,9 @@ example : FirstCountableTopology TopologyByExample.RationalExtensionPlane :=
 -- rational-extension-plane: locally-countable = true
 example : TopologyByExample.LocallyCountableSpace TopologyByExample.RationalExtensionPlane :=
     TopologyByExample.RationalExtensionPlane.locallyCountable
+-- rational-extension-plane: locally-metrizable = true
+example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.RationalExtensionPlane :=
+    TopologyByExample.LocalMore.rational_plane
 -- rational-extension-plane: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RationalExtensionPlane) :=
     TopologyByExample.RationalExtensionPlane.not_pseudocompactSpace

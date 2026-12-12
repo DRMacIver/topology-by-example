@@ -1962,11 +1962,11 @@ private theorem fact766 : ¬(ParacompactSpace (sp54)) :=
   have _h1549 : Nonempty (WithTopology Bool ⊤) := condition731
   propLogic38 _ _ fact56 («conditional_rule.product-paracompact-first-factor» (X := (TopologyByExample.CorkscrewDispersionTreeRudin)) (Y := (WithTopology Bool ⊤)))
 private theorem fact767 : T0Space (sp38) :=
-  propLogic128 _ _ _ _ _ Shared03.fact1205 fact2 Shared03.fact1180 fact10 («conditional_rule.wedge-t0» (X := (Prop)) (Y := (TopologyByExample.CorkscrewDispersionTreeRudin)))
+  propLogic128 _ _ _ _ _ Shared03.fact1205 fact2 Shared03.fact1191 fact10 («conditional_rule.wedge-t0» (X := (Prop)) (Y := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact768 : ¬(T1Space (sp38)) :=
-  propLogic129 _ _ _ _ _ Shared03.fact1205 fact2 Shared03.fact1182 («conditional_rule.wedge-t1» (X := (Prop)) (Y := (TopologyByExample.CorkscrewDispersionTreeRudin)))
+  propLogic129 _ _ _ _ _ Shared03.fact1205 fact2 Shared03.fact1186 («conditional_rule.wedge-t1» (X := (Prop)) (Y := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact769 : ¬(T2Space (sp38)) :=
-  propLogic129 _ _ _ _ _ Shared03.fact1205 fact2 Shared03.fact1188 («conditional_rule.wedge-t2» (X := (Prop)) (Y := (TopologyByExample.CorkscrewDispersionTreeRudin)))
+  propLogic129 _ _ _ _ _ Shared03.fact1205 fact2 Shared03.fact1187 («conditional_rule.wedge-t2» (X := (Prop)) (Y := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact770 : ¬(T25Space (sp38)) :=
   propLogic129 _ _ _ _ _ Shared03.fact1205 fact2 Shared03.fact1202 («conditional_rule.wedge-urysohn» (X := (Prop)) (Y := (TopologyByExample.CorkscrewDispersionTreeRudin)))
 private theorem fact771 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp38)) :=

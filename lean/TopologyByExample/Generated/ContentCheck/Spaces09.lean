@@ -172,6 +172,7 @@ public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
+public import TopologyByExample.Theorems.MiscMoreEmbedding
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
 public import TopologyByExample.Theorems.Morita.Balogh.Setup
@@ -1584,6 +1585,9 @@ example : ContractibleSpace (ℕ → ℝ) :=
 -- real-power: countable-dense-homogeneous = true
 example : TopologyByExample.CountableDenseHomogeneousSpace (ℕ → ℝ) :=
     TopologyByExample.PolishSpaces.realPower_countableDenseHomogeneous
+-- real-power: embeddable-in-euclidean-space = false
+example : ¬(TopologyByExample.EuclideanEmbeddable (ℕ → ℝ)) :=
+    TopologyByExample.EuclideanEmbeddable.noRealPower
 -- real-power: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine (ℕ → ℝ)) :=
     TopologyByExample.PolishSpaces.realPower_not_embeddableInRealLine

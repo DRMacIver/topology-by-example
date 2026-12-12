@@ -2123,7 +2123,7 @@ private theorem fact883 : NormalSpace (sp27) :=
 private theorem fact884 : CompletelyNormalSpace (sp54) :=
   propLogic57 _ _ _ Shared02.fact545 Shared02.fact533 («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact885 : CompletelyNormalSpace (sp27) :=
-  propLogic126 _ _ _ _ _ Shared03.fact1205 fact869 Shared03.fact1191 fact884 («conditional_rule.wedge-completely-normal» (X := (Prop)) (Y := (sp54)))
+  propLogic126 _ _ _ _ _ Shared03.fact1205 fact869 Shared03.fact1190 fact884 («conditional_rule.wedge-completely-normal» (X := (Prop)) (Y := (sp54)))
 private theorem fact886 : ¬(PerfectlyNormalSpace (sp27)) :=
   propLogic129 _ _ _ _ _ Shared03.fact1205 fact869 Shared03.fact1209 («conditional_rule.wedge-perfectly-normal» (X := (Prop)) (Y := (sp54)))
 private theorem fact887 : PreconnectedSpace (sp54) :=
@@ -2219,25 +2219,25 @@ private theorem fact929 : ¬(ParacompactSpace (sp27)) :=
 private theorem fact930 : T0Space (sp43) :=
   propLogic128 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1027 Shared02.fact542 («conditional_rule.wedge-t0» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact931 : ¬(T1Space (sp43)) :=
-  propLogic129 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1039 («conditional_rule.wedge-t1» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
+  propLogic129 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1038 («conditional_rule.wedge-t1» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact932 : ¬(T2Space (sp43)) :=
-  propLogic129 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1040 («conditional_rule.wedge-t2» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
+  propLogic129 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1039 («conditional_rule.wedge-t2» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact933 : ¬(T25Space (sp43)) :=
   propLogic129 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1041 («conditional_rule.wedge-urysohn» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact934 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp43)) :=
   propLogic154 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1026 («conditional_rule.wedge-functionally-hausdorff» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact935 : ¬(RegularSpace (sp43)) :=
-  propLogic129 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1013 («conditional_rule.wedge-regular» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
+  propLogic129 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1014 («conditional_rule.wedge-regular» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact936 : ¬(CompletelyRegularSpace (sp43)) :=
-  propLogic154 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1014 («conditional_rule.wedge-completely-regular» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
+  propLogic154 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1015 («conditional_rule.wedge-completely-regular» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact937 : NormalSpace (sp43) :=
   propLogic128 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1029 Shared02.fact534 («conditional_rule.wedge-normal» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact938 : CompletelyNormalSpace (sp43) :=
-  propLogic126 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1011 Shared02.fact533 («conditional_rule.wedge-completely-normal» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
+  propLogic126 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1012 Shared02.fact533 («conditional_rule.wedge-completely-normal» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact939 : ¬(PerfectlyNormalSpace (sp43)) :=
   propLogic129 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1037 («conditional_rule.wedge-perfectly-normal» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact940 : PreconnectedSpace (sp43) :=
-  propLogic126 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1017 Shared02.fact537 («conditional_rule.wedge-connected» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
+  propLogic126 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1018 Shared02.fact537 («conditional_rule.wedge-connected» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact941 : ¬(TopologyByExample.PathPreconnectedSpace (sp43)) :=
   propLogic130 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared02.fact553 («conditional_rule.wedge-path-connected» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact942 : ¬(TopologyByExample.ArcConnectedSpace (sp43)) :=
@@ -2255,13 +2255,13 @@ private theorem condition946 : Nontrivial TopologyByExample.KnasterBingHBouquet 
   exact h1898
 private theorem fact947 : ¬(TopologyByExample.BiconnectedSpace (sp43)) :=
   have _h1899 : Nontrivial TopologyByExample.KnasterBingHBouquet := condition946
-  propLogic152 _ _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1017 Shared02.fact537 Shared00.fact1033 («conditional_rule.wedge-not-biconnected-left» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
+  propLogic152 _ _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1018 Shared02.fact537 Shared00.fact1033 («conditional_rule.wedge-not-biconnected-left» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact948 : ¬(TopologyByExample.HasDispersionPoint (sp43)) :=
   propLogic5 _ _ fact947 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp43)))
 private theorem fact949 : ¬(TopologyByExample.StronglyConnectedSpace (sp43)) :=
   propLogic130 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared02.fact552 («conditional_rule.wedge-strongly-connected» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact950 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp43)) :=
-  propLogic129 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1038 («conditional_rule.wedge-totally-path-disconnected» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
+  propLogic129 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared00.fact1040 («conditional_rule.wedge-totally-path-disconnected» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact951 : ¬(TotallyDisconnectedSpace (sp43)) :=
   propLogic130 _ _ _ _ _ Shared00.fact1028 Shared02.fact545 Shared02.fact555 («conditional_rule.wedge-totally-disconnected» (X := (Topology.WithUpper ℕ)) (Y := (TopologyByExample.KnasterBingHBouquet)))
 private theorem fact952 : ¬(TotallySeparatedSpace (sp43)) :=

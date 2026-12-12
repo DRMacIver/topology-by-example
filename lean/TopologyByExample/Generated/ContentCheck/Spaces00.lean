@@ -141,6 +141,8 @@ public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableEndomorphisms
 public import TopologyByExample.Theorems.CountableExtentEmbeddings
 public import TopologyByExample.Theorems.CoverGames
+public import TopologyByExample.Theorems.CoverMore
+public import TopologyByExample.Theorems.CoverMorePara
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
 public import TopologyByExample.Theorems.CutMore
@@ -202,9 +204,15 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalMoreCompact
+public import TopologyByExample.Theorems.LocalMoreMetric
+public import TopologyByExample.Theorems.LocalMoreRays
 public import TopologyByExample.Theorems.LocalOrder
+public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.MiscMoreEmbedding
+public import TopologyByExample.Theorems.MiscMoreOrder
 public import TopologyByExample.Theorems.MoreCompressions
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -219,6 +227,7 @@ public import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OrderMoreUpper
 public import TopologyByExample.Theorems.OverlappingIntervalArcs
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -509,6 +518,9 @@ example : Nontrivial TopologyByExample.AttachedKnasterOmegaOneTychonoffBouquet :
     TopologyByExample.AttachedKnasterOmegaOneTychonoffBouquet.nontrivial
 -- baire-metric-c
 noncomputable example : TopologicalSpace (ℕ → WithDiscreteTopology ℝ) := inferInstance
+-- baire-metric-c: closed-discrete-continuum = true
+example : ∃ s : Set (ℕ → WithDiscreteTopology ℝ), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.CoverMore.baire
 -- baire-metric-c: countable-extent = false
 example : ¬(∀ s : Set (ℕ → WithDiscreteTopology ℝ), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.BaireMetricC.not_countableExtent
@@ -957,6 +969,9 @@ example : ContractibleSpace (ℕ → unitInterval) :=
 -- hilbert-cube: countable-dense-homogeneous = true
 example : TopologyByExample.CountableDenseHomogeneousSpace (ℕ → unitInterval) :=
     TopologyByExample.PolishSpaces.hilbertCube_countableDenseHomogeneous
+-- hilbert-cube: embeddable-in-euclidean-space = false
+example : ¬(TopologyByExample.EuclideanEmbeddable (ℕ → unitInterval)) :=
+    TopologyByExample.EuclideanEmbeddable.noCube
 -- hilbert-cube: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine (ℕ → unitInterval)) :=
     TopologyByExample.PolishSpaces.hilbertCube_not_embeddableInRealLine
@@ -1173,6 +1188,9 @@ example : TopologyByExample.CozeroComplementedSpace TopologyByExample.ModifiedTe
 -- modified-telophase: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.ModifiedTelophase) :=
     TopologyByExample.ModifiedTelophase.not_locallyConnectedSpace
+-- modified-telophase: locally-orderable = true
+example : TopologyByExample.LocallyOrderableSpace TopologyByExample.ModifiedTelophase :=
+    TopologyByExample.LocalMore.modified_telo
 -- modified-telophase: path-connected = false
 example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.ModifiedTelophase) :=
     TopologyByExample.ModifiedTelophase.not_pathPreconnectedSpace
@@ -1238,6 +1256,9 @@ example : ¬(TopologyByExample.HasCutPoint TopologyByExample.Niemytzki) :=
 -- niemytzki-plane: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Niemytzki :=
     TopologyByExample.Niemytzki.locallyArcConnectedSpace
+-- niemytzki-plane: locally-metrizable = true
+example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.Niemytzki :=
+    TopologyByExample.LocalMore.niemytzki
 -- niemytzki-plane: nowhere-locally-compact = false
 example : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.Niemytzki) :=
     TopologyByExample.Niemytzki.not_nowhere
@@ -1325,6 +1346,9 @@ example : Countable (OnePoint ℚ × OnePoint ℚ) :=
 -- opc-rationals-square: fixed-point-property = true
 example : TopologyByExample.FixedPointProperty (OnePoint ℚ × OnePoint ℚ) :=
     TopologyByExample.OpcRationals.fixedPointProperty_square
+-- opc-rationals-square: hereditarily-paracompact = false
+example : ¬(TopologyByExample.HereditarilyParacompactSpace (OnePoint ℚ × OnePoint ℚ)) :=
+    TopologyByExample.CoverMore.square
 -- opc-rationals-square: homogeneous = false
 example : ¬(TopologyByExample.HomogeneousSpace (OnePoint ℚ × OnePoint ℚ)) :=
     TopologyByExample.OpcRationals.not_homogeneous_square
@@ -1406,6 +1430,9 @@ example : PreirreducibleSpace TopologyByExample.OverlappingInterval :=
 -- overlapping-interval: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OverlappingInterval :=
     TopologyByExample.OverlappingInterval.locallyArcConnectedSpace
+-- overlapping-interval: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.OverlappingInterval :=
+    TopologyByExample.LocalMore.overlapping
 -- overlapping-interval: markov-rothberger = true
 example : TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.OverlappingInterval :=
     TopologyByExample.CoverGames.overlapping
@@ -1415,6 +1442,9 @@ example : ¬(R0Space TopologyByExample.OverlappingInterval) :=
 -- overlapping-interval: second-countable = true
 example : SecondCountableTopology TopologyByExample.OverlappingInterval :=
     TopologyByExample.OverlappingInterval.instSecondCountableTopology
+-- overlapping-interval: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.OverlappingInterval :=
+    TopologyByExample.OverlappingInterval.sober
 -- overlapping-interval: spectral = false
 example : ¬(SpectralSpace TopologyByExample.OverlappingInterval) :=
     TopologyByExample.OverlappingInterval.not_spectral
@@ -1627,6 +1657,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 -- particular-point-uncountable: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.ClosedExtension (WithDiscreteTopology ℝ)) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.option TopologyByExample.RealCardinalities.withTopology_real
+-- particular-point-uncountable: closed-discrete-continuum = true
+example : ∃ s : Set (TopologyByExample.ClosedExtension (WithDiscreteTopology ℝ)), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.CoverMore.particular
 -- particular-point-uncountable: coherent = true
 example : TopologyByExample.CoherentSpace (TopologyByExample.ClosedExtension (WithDiscreteTopology ℝ)) :=
     TopologyByExample.DomainTheorySeedValues.particularPointUncountable_coherentSpace
@@ -1769,9 +1802,15 @@ example : Nonempty (ℕ → ℚ) :=
     inferInstance
 -- rationals-times-discrete-reals
 noncomputable example : TopologicalSpace (ℚ × WithDiscreteTopology ℝ) := inferInstance
+-- rationals-times-discrete-reals: closed-discrete-continuum = true
+example : ∃ s : Set (ℚ × WithDiscreteTopology ℝ), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.CoverMore.rationals
 -- rationals-times-discrete-reals: countable-extent = false
 example : ¬(∀ s : Set (ℚ × WithDiscreteTopology ℝ), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.not_countableExtent_rationals_discrete_reals
+-- rationals-times-discrete-reals: linearly-orderable = true
+example : ∃ o : LinearOrder (ℚ × WithDiscreteTopology ℝ), @OrderTopology (ℚ × WithDiscreteTopology ℝ) _ o.toPreorder :=
+    TopologyByExample.BlockOrders.rationalSum
 -- real-direct-sum
 noncomputable example : TopologicalSpace TopologyByExample.RealDirectSum := inferInstance
 -- real-direct-sum: admits-topological-group-structure = true

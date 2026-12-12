@@ -4275,9 +4275,9 @@ private theorem fact1768 : ¬(CompactSpace (sp27)) :=
 private theorem fact1769 : ParacompactSpace (sp27) :=
   propLogic128 _ _ _ _ _ Shared01.fact170 Shared00.fact398 Shared01.fact177 Shared00.fact383 («conditional_rule.wedge-paracompact» (X := (CofiniteTopology ℝ)) (Y := (TopologyByExample.DispersionCantorChain)))
 private theorem fact1770 : T0Space (sp32) :=
-  propLogic128 _ _ _ _ _ Shared03.fact1205 Shared00.fact398 Shared03.fact1180 Shared00.fact410 («conditional_rule.wedge-t0» (X := (Prop)) (Y := (TopologyByExample.DispersionCantorChain)))
+  propLogic128 _ _ _ _ _ Shared03.fact1205 Shared00.fact398 Shared03.fact1191 Shared00.fact410 («conditional_rule.wedge-t0» (X := (Prop)) (Y := (TopologyByExample.DispersionCantorChain)))
 private theorem fact1771 : ¬(T1Space (sp32)) :=
-  propLogic129 _ _ _ _ _ Shared03.fact1205 Shared00.fact398 Shared03.fact1182 («conditional_rule.wedge-t1» (X := (Prop)) (Y := (TopologyByExample.DispersionCantorChain)))
+  propLogic129 _ _ _ _ _ Shared03.fact1205 Shared00.fact398 Shared03.fact1186 («conditional_rule.wedge-t1» (X := (Prop)) (Y := (TopologyByExample.DispersionCantorChain)))
 private theorem fact1772 : ¬(T2Space (sp32)) :=
   propLogic130 _ _ _ _ _ Shared03.fact1205 Shared00.fact398 Shared00.fact405 («conditional_rule.wedge-t2» (X := (Prop)) (Y := (TopologyByExample.DispersionCantorChain)))
 private theorem fact1773 : ¬(T25Space (sp32)) :=
@@ -6492,11 +6492,11 @@ private theorem fact2776 : CompactSpace (sp47) :=
 private theorem fact2777 : ParacompactSpace (sp47) :=
   propLogic124 _ _ _ Shared00.fact465 Shared02.fact971 («conditional_rule.sum-paracompact» (X := (sp74)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact2778 : T0Space (sp70) :=
-  propLogic124 _ _ _ Shared00.fact457 Shared03.fact1180 («conditional_rule.sum-t0» (X := (sp74)) (Y := (Prop)))
+  propLogic124 _ _ _ Shared00.fact457 Shared03.fact1191 («conditional_rule.sum-t0» (X := (sp74)) (Y := (Prop)))
 private theorem fact2779 : ¬(T1Space (sp70)) :=
-  propLogic72 _ _ _ Shared03.fact1182 («conditional_rule.sum-t1» (X := (sp74)) (Y := (Prop)))
+  propLogic72 _ _ _ Shared03.fact1186 («conditional_rule.sum-t1» (X := (sp74)) (Y := (Prop)))
 private theorem fact2780 : ¬(T2Space (sp70)) :=
-  propLogic72 _ _ _ Shared03.fact1188 («conditional_rule.sum-t2» (X := (sp74)) (Y := (Prop)))
+  propLogic72 _ _ _ Shared03.fact1187 («conditional_rule.sum-t2» (X := (sp74)) (Y := (Prop)))
 private theorem fact2781 : ¬(T25Space (sp70)) :=
   propLogic72 _ _ _ Shared03.fact1202 («conditional_rule.sum-urysohn» (X := (sp74)) (Y := (Prop)))
 private theorem fact2782 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp70)) :=
@@ -6508,7 +6508,7 @@ private theorem fact2784 : ¬(CompletelyRegularSpace (sp70)) :=
 private theorem fact2785 : NormalSpace (sp70) :=
   propLogic124 _ _ _ Shared00.fact464 Shared03.fact1197 («conditional_rule.sum-normal» (X := (sp74)) (Y := (Prop)))
 private theorem fact2786 : CompletelyNormalSpace (sp70) :=
-  propLogic124 _ _ _ Shared00.fact446 Shared03.fact1191 («conditional_rule.sum-completely-normal» (X := (sp74)) (Y := (Prop)))
+  propLogic124 _ _ _ Shared00.fact446 Shared03.fact1190 («conditional_rule.sum-completely-normal» (X := (sp74)) (Y := (Prop)))
 private theorem fact2787 : ¬(PerfectlyNormalSpace (sp70)) :=
   propLogic75 _ _ _ Shared00.fact461 («conditional_rule.sum-perfectly-normal» (X := (sp74)) (Y := (Prop)))
 set_option maxHeartbeats 0 in
@@ -6549,7 +6549,7 @@ private theorem fact2800 : ¬(TotallySeparatedSpace (sp70)) :=
 private theorem fact2801 : ¬(ZeroDimensionalSpace (sp70)) :=
   propLogic72 _ _ _ Shared03.fact1215 («conditional_rule.sum-zero-dimensional» (X := (sp74)) (Y := (Prop)))
 private theorem fact2802 : TopologyByExample.ScatteredSpace (sp70) :=
-  propLogic124 _ _ _ Shared00.fact459 Shared03.fact1181 («conditional_rule.sum-scattered» (X := (sp74)) (Y := (Prop)))
+  propLogic124 _ _ _ Shared00.fact459 Shared03.fact1180 («conditional_rule.sum-scattered» (X := (sp74)) (Y := (Prop)))
 private theorem fact2803 : ¬(DiscreteTopology (sp70)) :=
   propLogic75 _ _ _ Shared00.fact453 («conditional_rule.sum-discrete» (X := (sp74)) (Y := (Prop)))
 private theorem fact2804 : ¬(TopologicalSpace.MetrizableSpace (sp70)) :=
@@ -6559,7 +6559,7 @@ private theorem fact2805 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp70
 private theorem fact2806 : TopologyByExample.CountablyMetacompactSpace (sp70) :=
   propLogic124 _ _ _ Shared00.fact451 Shared03.fact1201 («conditional_rule.sum-countably-metacompact» (X := (sp74)) (Y := (Prop)))
 private theorem fact2807 : CompactSpace (sp70) :=
-  propLogic124 _ _ _ Shared00.fact442 Shared03.fact1187 («conditional_rule.sum-compact» (X := (sp74)) (Y := (Prop)))
+  propLogic124 _ _ _ Shared00.fact442 Shared03.fact1185 («conditional_rule.sum-compact» (X := (sp74)) (Y := (Prop)))
 private theorem fact2808 : ParacompactSpace (sp70) :=
   propLogic124 _ _ _ Shared00.fact465 Shared03.fact1208 («conditional_rule.sum-paracompact» (X := (sp74)) (Y := (Prop)))
 private theorem fact2809 : T0Space (sp33) :=

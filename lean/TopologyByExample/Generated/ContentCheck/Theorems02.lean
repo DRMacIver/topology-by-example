@@ -217,6 +217,7 @@ public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LocalHomotopy
+public import TopologyByExample.Theorems.LocalMoreObstructions
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
@@ -247,6 +248,7 @@ public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OrdConnectedCofinal
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderIntervals
+public import TopologyByExample.Theorems.OrderMoreCozero
 public import TopologyByExample.Theorems.OrderRefinement
 public import TopologyByExample.Theorems.OrderScott
 public import TopologyByExample.Theorems.OrderSeqCompact
@@ -1556,6 +1558,9 @@ assert_standard_axioms TopologyByExample.CutMore.meeting
 -- isolated-or-cocountable-weight: Weight bound from cocountable neighbourhoods at non-isolated points
 noncomputable example := @TopologyByExample.weightAtMostContinuum_of_isolated_or_cocountable
 assert_standard_axioms TopologyByExample.weightAtMostContinuum_of_isolated_or_cocountable
+-- isolated-sequence-not-basically-disconnected: A convergent sequence of distinct isolated points prevents basic disconnectedness
+noncomputable example := @TopologyByExample.not_basic_of_isolated
+assert_standard_axioms TopologyByExample.not_basic_of_isolated
 -- iterated-fractional-metrics: Iterating fractional compression of a metric
 noncomputable example := @TopologyByExample.BookIllustrations.iterated_metrics
 assert_standard_axioms TopologyByExample.BookIllustrations.iterated_metrics
@@ -1618,6 +1623,10 @@ example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [TopologyByExample.C
 example (X : Type u) [TopologicalSpace X] [LindelofSpace X] :
     TopologyByExample.ParaLindelofSpace X :=
     TopologyByExample.para_of_lindelof
+-- lindelof-separable-locally-metrizable-implies-second-countable: Lindelöf separable locally metrizable spaces are second countable
+example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.LocallyMetrizableSpace X] :
+    SecondCountableTopology X :=
+    TopologyByExample.LocalMore.second_of_local
 -- lindelof-weakly-locally-compact-implies-sigma-compact: Weakly locally compact Lindelöf spaces are σ-compact
 example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [WeaklyLocallyCompactSpace X] :
     SigmaCompactSpace X :=

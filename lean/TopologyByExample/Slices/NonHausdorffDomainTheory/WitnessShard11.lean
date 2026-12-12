@@ -275,427 +275,427 @@ private noncomputable abbrev sp79 := OnePoint TopologyByExample.SequentialFan
 private noncomputable abbrev sp80 := TopologyByExample.OpenExtension (ℝ × ℝ)
 private noncomputable abbrev sp81 := (ℝ × ℝ) ⊕ (CofiniteTopology ℕ)
 private theorem fact0 : TopologyByExample.TDSpace (sp45) :=
-  propLogic40 _ _ _ Shared03.fact1287 Shared03.fact1376 («conditional_rule.sum-t-d» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic35 _ _ _ Shared01.fact1304 Shared03.fact280 («conditional_rule.sum-t-d» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact1 : ¬(T1Space (sp45)) :=
-  propLogic34 _ _ _ Shared03.fact1378 («conditional_rule.sum-t1» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic31 _ _ _ Shared03.fact1485 («conditional_rule.sum-t1» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact2 : ¬(TopologyByExample.KCSpace (sp45)) :=
-  propLogic34 _ _ _ Shared03.fact1368 («conditional_rule.sum-kc-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic31 _ _ _ Shared00.fact1340 («conditional_rule.sum-kc-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact3 : ¬(T2Space (sp45)) :=
-  propLogic31 _ _ _ Shared02.fact790 («conditional_rule.sum-t2» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1854 («conditional_rule.sum-t2» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact4 : ¬(TopologyByExample.DSpace (sp45)) :=
-  propLogic34 _ _ _ Shared03.fact1365 («conditional_rule.sum-d-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic31 _ _ _ Shared03.fact252 («conditional_rule.sum-d-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact5 : ¬(TopologyByExample.WellFilteredSpace (sp45)) :=
-  propLogic34 _ _ _ Shared03.fact1380 («conditional_rule.sum-well-filtered» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic31 _ _ _ Shared03.fact287 («conditional_rule.sum-well-filtered» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact6 : ¬(TopologyByExample.SoberSpace (sp45)) :=
-  propLogic34 _ _ _ Shared03.fact1375 («conditional_rule.sum-sober» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic31 _ _ _ Shared03.fact277 («conditional_rule.sum-sober» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact7 : ¬(AlexandrovDiscrete (sp45)) :=
-  propLogic31 _ _ _ Shared02.fact763 («conditional_rule.sum-alexandrov» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1305 («conditional_rule.sum-alexandrov» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact8 : ¬(TopologyByExample.ScottTopologySpace (sp45)) :=
-  propLogic31 _ _ _ Shared02.fact787 («conditional_rule.sum-scott» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1306 («conditional_rule.sum-scott» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact9 : ¬(TopologyByExample.BSpace (sp45)) :=
-  propLogic31 _ _ _ Shared02.fact767 («conditional_rule.sum-b-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1279 («conditional_rule.sum-b-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact10 : ¬(TopologyByExample.CSpace (sp45)) :=
-  propLogic31 _ _ _ Shared02.fact766 («conditional_rule.sum-c-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1278 («conditional_rule.sum-c-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact11 : ¬(TopologyByExample.CoreCompactSpace (sp45)) :=
-  propLogic31 _ _ _ Shared03.fact1270 («conditional_rule.sum-core-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1295 («conditional_rule.sum-core-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact12 : CompactSpace (sp45) :=
-  propLogic40 _ _ _ Shared03.fact1261 Shared03.fact1357 («conditional_rule.sum-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic35 _ _ _ Shared01.fact1290 Shared03.fact234 («conditional_rule.sum-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact13 : ¬(LocallyCompactSpace (sp45)) :=
-  propLogic31 _ _ _ Shared03.fact1265 («conditional_rule.sum-locally-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1292 («conditional_rule.sum-locally-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact14 : ¬(PrespectralSpace (sp45)) :=
-  propLogic31 _ _ _ Shared03.fact1266 («conditional_rule.sum-compact-open-basis» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1293 («conditional_rule.sum-compact-open-basis» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact15 : ¬(TopologyByExample.CoherentSpace (sp45)) :=
-  propLogic34 _ _ _ Shared03.fact1355 («conditional_rule.sum-coherent» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic31 _ _ _ Shared03.fact229 («conditional_rule.sum-coherent» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact16 : ¬(TopologicalSpace.NoetherianSpace (sp45)) :=
-  propLogic31 _ _ _ Shared02.fact785 («conditional_rule.sum-noetherian» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1847 («conditional_rule.sum-noetherian» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact17 : ¬(ZeroDimensionalSpace (sp45)) :=
-  propLogic31 _ _ _ Shared02.fact792 («conditional_rule.sum-zero-dimensional» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1860 («conditional_rule.sum-zero-dimensional» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact18 : ¬(Finite (sp45)) :=
-  propLogic31 _ _ _ Shared02.fact782 («conditional_rule.sum-finite» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1840 («conditional_rule.sum-finite» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact19 : ¬(Countable (sp45)) :=
-  propLogic34 _ _ _ Shared03.fact1364 («conditional_rule.sum-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic31 _ _ _ Shared03.fact249 («conditional_rule.sum-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact20 : ¬(FirstCountableTopology (sp45)) :=
-  propLogic31 _ _ _ Shared03.fact1277 («conditional_rule.sum-first-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1276 («conditional_rule.sum-first-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact21 : ¬(SecondCountableTopology (sp45)) :=
-  propLogic31 _ _ _ Shared03.fact1283 («conditional_rule.sum-second-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1277 («conditional_rule.sum-second-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact22 : ¬(BaireSpace (sp45)) :=
-  propLogic31 _ _ _ Shared03.fact1257 («conditional_rule.sum-baire» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1286 («conditional_rule.sum-baire» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact23 : T0Space (sp45) :=
-  propLogic40 _ _ _ Shared03.fact1290 Shared03.fact1377 («conditional_rule.sum-t0» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
+  propLogic35 _ _ _ Shared01.fact1311 Shared03.fact283 («conditional_rule.sum-t0» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace))))
 private theorem fact24 : ¬(TopologyByExample.TDSpace (sp39)) :=
-  propLogic37 _ _ _ Shared03.fact1124 («conditional_rule.sum-t-d» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared03.fact1171 («conditional_rule.sum-t-d» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact25 : ¬(T1Space (sp39)) :=
-  propLogic37 _ _ _ Shared03.fact1849 («conditional_rule.sum-t1» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared03.fact1174 («conditional_rule.sum-t1» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact26 : ¬(TopologyByExample.KCSpace (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1279 («conditional_rule.sum-kc-space» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1246 («conditional_rule.sum-kc-space» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact27 : ¬(T2Space (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1293 («conditional_rule.sum-t2» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1255 («conditional_rule.sum-t2» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact28 : TopologyByExample.DSpace (sp39) :=
-  propLogic41 _ _ _ Shared03.fact1839 Shared03.fact1275 («conditional_rule.sum-d-space» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared03.fact1160 Shared00.fact1243 («conditional_rule.sum-d-space» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact29 : TopologyByExample.WellFilteredSpace (sp39) :=
-  propLogic41 _ _ _ Shared03.fact1105 Shared03.fact1295 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared03.fact1159 Shared00.fact1256 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact30 : TopologyByExample.SoberSpace (sp39) :=
-  propLogic41 _ _ _ Shared03.fact1104 Shared03.fact1286 («conditional_rule.sum-sober» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared03.fact1158 Shared00.fact1251 («conditional_rule.sum-sober» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact31 : ¬(AlexandrovDiscrete (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1250 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1234 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact32 : ¬(TopologyByExample.ScottTopologySpace (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1282 («conditional_rule.sum-scott» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1249 («conditional_rule.sum-scott» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact33 : ¬(TopologyByExample.BSpace (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1251 («conditional_rule.sum-b-space» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1235 («conditional_rule.sum-b-space» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact34 : ¬(TopologyByExample.CSpace (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1259 («conditional_rule.sum-c-space» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1237 («conditional_rule.sum-c-space» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact35 : ¬(TopologyByExample.CoreCompactSpace (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1271 («conditional_rule.sum-core-compact» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1241 («conditional_rule.sum-core-compact» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact36 : CompactSpace (sp39) :=
-  propLogic41 _ _ _ Shared03.fact1110 Shared03.fact1262 («conditional_rule.sum-compact» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared03.fact1148 Shared00.fact1239 («conditional_rule.sum-compact» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact37 : ¬(LocallyCompactSpace (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1280 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1247 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact38 : ¬(PrespectralSpace (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1267 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1240 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact39 : ¬(TopologyByExample.CoherentSpace (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1260 («conditional_rule.sum-coherent» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1238 («conditional_rule.sum-coherent» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact40 : ¬(TopologicalSpace.NoetherianSpace (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1281 («conditional_rule.sum-noetherian» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1248 («conditional_rule.sum-noetherian» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact41 : ¬(ZeroDimensionalSpace (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1296 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1257 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact42 : ¬(Finite (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1276 («conditional_rule.sum-finite» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1244 («conditional_rule.sum-finite» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact43 : ¬(Countable (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1272 («conditional_rule.sum-countable» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1242 («conditional_rule.sum-countable» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact44 : ¬(FirstCountableTopology (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1278 («conditional_rule.sum-first-countable» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1245 («conditional_rule.sum-first-countable» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact45 : ¬(SecondCountableTopology (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1284 («conditional_rule.sum-second-countable» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1250 («conditional_rule.sum-second-countable» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact46 : ¬(BaireSpace (sp39)) :=
-  propLogic38 _ _ _ Shared03.fact1258 («conditional_rule.sum-baire» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1236 («conditional_rule.sum-baire» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact47 : T0Space (sp39) :=
-  propLogic41 _ _ _ Shared03.fact1126 Shared03.fact1291 («conditional_rule.sum-t0» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared03.fact1157 Shared00.fact1253 («conditional_rule.sum-t0» (X := (TopologyByExample.SpecRealSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact48 : ¬(TopologyByExample.KCSpace (sp38)) :=
-  propLogic38 _ _ _ Shared03.fact1310 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic25 _ _ _ Shared00.fact1270 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact49 : ¬(T2Space (sp38)) :=
-  propLogic38 _ _ _ Shared03.fact1325 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic25 _ _ _ Shared00.fact1281 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact50 : ¬(TopologyByExample.WellFilteredSpace (sp38)) :=
-  propLogic38 _ _ _ Shared03.fact1326 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic25 _ _ _ Shared00.fact1282 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact51 : ¬(TopologyByExample.SoberSpace (sp38)) :=
-  propLogic38 _ _ _ Shared03.fact1315 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic25 _ _ _ Shared00.fact1275 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact52 : ¬(AlexandrovDiscrete (sp38)) :=
-  propLogic37 _ _ _ Shared03.fact932 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic23 _ _ _ Shared02.fact199 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact53 : ¬(TopologyByExample.ScottTopologySpace (sp38)) :=
-  propLogic37 _ _ _ Shared03.fact970 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic23 _ _ _ Shared02.fact273 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact54 : ¬(TopologyByExample.BSpace (sp38)) :=
-  propLogic37 _ _ _ Shared03.fact939 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic23 _ _ _ Shared02.fact208 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact55 : ¬(TopologyByExample.CSpace (sp38)) :=
-  propLogic37 _ _ _ Shared03.fact948 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic23 _ _ _ Shared02.fact214 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact56 : ¬(CompactSpace (sp38)) :=
-  propLogic37 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic23 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact57 : LocallyCompactSpace (sp38) :=
-  propLogic41 _ _ _ Shared03.fact966 Shared03.fact1311 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic26 _ _ _ Shared00.fact924 Shared00.fact1271 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact58 : ¬(PrespectralSpace (sp38)) :=
-  propLogic37 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic23 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact59 : ¬(TopologyByExample.CoherentSpace (sp38)) :=
-  propLogic38 _ _ _ Shared03.fact1301 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic25 _ _ _ Shared00.fact1262 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact60 : ¬(TopologicalSpace.NoetherianSpace (sp38)) :=
-  propLogic37 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic23 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact61 : ¬(ZeroDimensionalSpace (sp38)) :=
-  propLogic37 _ _ _ Shared03.fact979 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic23 _ _ _ Shared00.fact937 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact62 : ¬(Finite (sp38)) :=
-  propLogic37 _ _ _ Shared03.fact962 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic23 _ _ _ Shared02.fact258 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact63 : ¬(Countable (sp38)) :=
-  propLogic37 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic23 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact64 : ¬(FirstCountableTopology (sp38)) :=
-  propLogic38 _ _ _ Shared03.fact1308 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic25 _ _ _ Shared00.fact1268 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact65 : ¬(SecondCountableTopology (sp38)) :=
-  propLogic38 _ _ _ Shared03.fact1314 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic25 _ _ _ Shared00.fact1274 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact66 : ¬(BaireSpace (sp38)) :=
-  propLogic38 _ _ _ Shared03.fact1299 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic25 _ _ _ Shared00.fact1260 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact67 : TopologyByExample.TDSpace ((ℝ × ℝ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact974 Shared03.fact1287 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact1744 Shared01.fact1304 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact68 : T1Space ((ℝ × ℝ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact977 Shared03.fact1273 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared00.fact935 Shared01.fact1298 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact69 : TopologyByExample.KCSpace ((ℝ × ℝ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact950 Shared02.fact783 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared00.fact908 Shared00.fact739 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact70 : ¬(T2Space ((ℝ × ℝ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared02.fact790 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1854 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact71 : TopologyByExample.DSpace ((ℝ × ℝ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact960 Shared03.fact1274 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact1735 Shared01.fact1299 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact72 : TopologyByExample.WellFilteredSpace ((ℝ × ℝ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact978 Shared03.fact1294 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared00.fact936 Shared01.fact1313 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact73 : TopologyByExample.SoberSpace ((ℝ × ℝ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact973 Shared03.fact1285 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared00.fact931 Shared01.fact1309 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact74 : ¬(AlexandrovDiscrete ((ℝ × ℝ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared02.fact763 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1305 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact75 : ¬(TopologyByExample.ScottTopologySpace ((ℝ × ℝ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared02.fact787 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1306 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact76 : ¬(TopologyByExample.BSpace ((ℝ × ℝ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared02.fact767 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1279 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact77 : ¬(TopologyByExample.CSpace ((ℝ × ℝ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared02.fact766 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1278 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact78 : ¬(TopologyByExample.CoreCompactSpace ((ℝ × ℝ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared03.fact1270 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1295 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact79 : ¬(CompactSpace ((ℝ × ℝ) ⊕ (OnePoint ℚ))) :=
-  propLogic31 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic33 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact80 : ¬(LocallyCompactSpace ((ℝ × ℝ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared03.fact1265 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1292 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact81 : ¬(PrespectralSpace ((ℝ × ℝ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared03.fact1266 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1293 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact82 : TopologyByExample.CoherentSpace ((ℝ × ℝ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact951 Shared02.fact773 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared00.fact909 Shared00.fact723 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact83 : ¬(TopologicalSpace.NoetherianSpace ((ℝ × ℝ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared02.fact785 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1847 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact84 : ¬(ZeroDimensionalSpace ((ℝ × ℝ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared02.fact792 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1860 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact85 : ¬(Finite ((ℝ × ℝ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared02.fact782 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1840 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact86 : ¬(Countable ((ℝ × ℝ) ⊕ (OnePoint ℚ))) :=
-  propLogic31 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic33 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact87 : ¬(FirstCountableTopology ((ℝ × ℝ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared03.fact1277 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1276 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact88 : ¬(SecondCountableTopology ((ℝ × ℝ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared03.fact1283 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1277 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact89 : ¬(BaireSpace ((ℝ × ℝ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared03.fact1257 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1286 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact90 : T0Space ((ℝ × ℝ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact976 Shared03.fact1290 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact1747 Shared01.fact1311 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (OnePoint ℚ)))
 private theorem fact91 : ¬(TopologyByExample.TDSpace (sp72)) :=
-  propLogic31 _ _ _ Shared03.fact1124 («conditional_rule.sum-t-d» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic33 _ _ _ Shared03.fact1171 («conditional_rule.sum-t-d» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact92 : ¬(T1Space (sp72)) :=
-  propLogic31 _ _ _ Shared03.fact1849 («conditional_rule.sum-t1» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic33 _ _ _ Shared03.fact1174 («conditional_rule.sum-t1» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact93 : ¬(TopologyByExample.KCSpace (sp72)) :=
-  propLogic31 _ _ _ Shared01.fact1370 («conditional_rule.sum-kc-space» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic33 _ _ _ Shared02.fact1307 («conditional_rule.sum-kc-space» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact94 : ¬(T2Space (sp72)) :=
-  propLogic34 _ _ _ Shared02.fact790 («conditional_rule.sum-t2» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1854 («conditional_rule.sum-t2» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact95 : TopologyByExample.DSpace (sp72) :=
-  propLogic40 _ _ _ Shared03.fact1839 Shared03.fact1274 («conditional_rule.sum-d-space» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact1160 Shared01.fact1299 («conditional_rule.sum-d-space» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact96 : TopologyByExample.WellFilteredSpace (sp72) :=
-  propLogic40 _ _ _ Shared03.fact1105 Shared03.fact1294 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact1159 Shared01.fact1313 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact97 : TopologyByExample.SoberSpace (sp72) :=
-  propLogic40 _ _ _ Shared03.fact1104 Shared03.fact1285 («conditional_rule.sum-sober» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact1158 Shared01.fact1309 («conditional_rule.sum-sober» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact98 : ¬(AlexandrovDiscrete (sp72)) :=
-  propLogic34 _ _ _ Shared02.fact763 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1305 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact99 : ¬(TopologyByExample.ScottTopologySpace (sp72)) :=
-  propLogic34 _ _ _ Shared02.fact787 («conditional_rule.sum-scott» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1306 («conditional_rule.sum-scott» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact100 : ¬(TopologyByExample.BSpace (sp72)) :=
-  propLogic34 _ _ _ Shared02.fact767 («conditional_rule.sum-b-space» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1279 («conditional_rule.sum-b-space» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact101 : ¬(TopologyByExample.CSpace (sp72)) :=
-  propLogic34 _ _ _ Shared02.fact766 («conditional_rule.sum-c-space» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1278 («conditional_rule.sum-c-space» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact102 : ¬(TopologyByExample.CoreCompactSpace (sp72)) :=
-  propLogic34 _ _ _ Shared03.fact1270 («conditional_rule.sum-core-compact» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1295 («conditional_rule.sum-core-compact» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact103 : CompactSpace (sp72) :=
-  propLogic40 _ _ _ Shared03.fact1110 Shared03.fact1261 («conditional_rule.sum-compact» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact1148 Shared01.fact1290 («conditional_rule.sum-compact» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact104 : ¬(LocallyCompactSpace (sp72)) :=
-  propLogic34 _ _ _ Shared03.fact1265 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1292 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact105 : ¬(PrespectralSpace (sp72)) :=
-  propLogic34 _ _ _ Shared03.fact1266 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1293 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact106 : TopologyByExample.CoherentSpace (sp72) :=
-  propLogic40 _ _ _ Shared01.fact1366 Shared02.fact773 («conditional_rule.sum-coherent» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared02.fact1303 Shared00.fact723 («conditional_rule.sum-coherent» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact107 : ¬(TopologicalSpace.NoetherianSpace (sp72)) :=
-  propLogic34 _ _ _ Shared02.fact785 («conditional_rule.sum-noetherian» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1847 («conditional_rule.sum-noetherian» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact108 : ¬(ZeroDimensionalSpace (sp72)) :=
-  propLogic34 _ _ _ Shared02.fact792 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1860 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact109 : ¬(Finite (sp72)) :=
-  propLogic34 _ _ _ Shared02.fact782 («conditional_rule.sum-finite» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1840 («conditional_rule.sum-finite» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact110 : ¬(Countable (sp72)) :=
-  propLogic31 _ _ _ Shared02.fact1099 («conditional_rule.sum-countable» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic33 _ _ _ Shared03.fact1155 («conditional_rule.sum-countable» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact111 : ¬(FirstCountableTopology (sp72)) :=
-  propLogic34 _ _ _ Shared03.fact1277 («conditional_rule.sum-first-countable» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1276 («conditional_rule.sum-first-countable» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact112 : ¬(SecondCountableTopology (sp72)) :=
-  propLogic34 _ _ _ Shared03.fact1283 («conditional_rule.sum-second-countable» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1277 («conditional_rule.sum-second-countable» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact113 : ¬(BaireSpace (sp72)) :=
-  propLogic34 _ _ _ Shared03.fact1257 («conditional_rule.sum-baire» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1286 («conditional_rule.sum-baire» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact114 : T0Space (sp72) :=
-  propLogic40 _ _ _ Shared03.fact1126 Shared03.fact1290 («conditional_rule.sum-t0» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact1157 Shared01.fact1311 («conditional_rule.sum-t0» (X := (TopologyByExample.SpecRealSpace)) (Y := (OnePoint ℚ)))
 private theorem fact115 : ¬(TopologyByExample.TDSpace (sp47)) :=
-  propLogic38 _ _ _ Shared02.fact1146 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1202 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact116 : ¬(T1Space (sp47)) :=
-  propLogic38 _ _ _ Shared02.fact1148 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1204 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact117 : ¬(TopologyByExample.KCSpace (sp47)) :=
-  propLogic38 _ _ _ Shared02.fact1140 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1196 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact118 : ¬(T2Space (sp47)) :=
-  propLogic38 _ _ _ Shared02.fact1150 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1206 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact119 : ¬(TopologyByExample.DSpace (sp47)) :=
-  propLogic38 _ _ _ Shared02.fact1136 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1192 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact120 : ¬(TopologyByExample.WellFilteredSpace (sp47)) :=
-  propLogic38 _ _ _ Shared02.fact1151 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1207 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact121 : ¬(TopologyByExample.SoberSpace (sp47)) :=
-  propLogic38 _ _ _ Shared02.fact1145 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1201 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact122 : ¬(AlexandrovDiscrete (sp47)) :=
-  propLogic37 _ _ _ Shared03.fact932 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact199 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact123 : ¬(TopologyByExample.ScottTopologySpace (sp47)) :=
-  propLogic37 _ _ _ Shared03.fact970 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact273 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact124 : ¬(TopologyByExample.BSpace (sp47)) :=
-  propLogic37 _ _ _ Shared03.fact939 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact208 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact125 : ¬(TopologyByExample.CSpace (sp47)) :=
-  propLogic37 _ _ _ Shared03.fact948 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact214 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact126 : TopologyByExample.CoreCompactSpace (sp47) :=
-  propLogic41 _ _ _ Shared03.fact955 Shared02.fact1134 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic26 _ _ _ Shared03.fact1722 Shared03.fact1190 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact127 : ¬(CompactSpace (sp47)) :=
-  propLogic37 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact128 : LocallyCompactSpace (sp47) :=
-  propLogic41 _ _ _ Shared03.fact966 Shared02.fact1141 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic26 _ _ _ Shared00.fact924 Shared03.fact1197 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact129 : ¬(PrespectralSpace (sp47)) :=
-  propLogic37 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact130 : TopologyByExample.CoherentSpace (sp47) :=
-  propLogic41 _ _ _ Shared03.fact951 Shared02.fact1131 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic26 _ _ _ Shared00.fact909 Shared03.fact1187 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact131 : ¬(TopologicalSpace.NoetherianSpace (sp47)) :=
-  propLogic37 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact132 : ¬(ZeroDimensionalSpace (sp47)) :=
-  propLogic37 _ _ _ Shared03.fact979 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared00.fact937 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact133 : ¬(Finite (sp47)) :=
-  propLogic37 _ _ _ Shared03.fact962 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact258 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact134 : ¬(Countable (sp47)) :=
-  propLogic37 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact135 : ¬(FirstCountableTopology (sp47)) :=
-  propLogic38 _ _ _ Shared02.fact1138 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1194 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact136 : ¬(SecondCountableTopology (sp47)) :=
-  propLogic38 _ _ _ Shared02.fact1144 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1200 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact137 : ¬(BaireSpace (sp47)) :=
-  propLogic38 _ _ _ Shared02.fact1128 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1184 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact138 : T0Space (sp47) :=
-  propLogic41 _ _ _ Shared03.fact976 Shared02.fact1147 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
+  propLogic26 _ _ _ Shared03.fact1747 Shared03.fact1203 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := ((TopologyByExample.NatUpperSpace) × (TopologyByExample.SpecRealSpace))))
 private theorem fact139 : ¬(TopologyByExample.TDSpace (sp61)) :=
-  propLogic38 _ _ _ Shared02.fact1116 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1172 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact140 : ¬(T1Space (sp61)) :=
-  propLogic38 _ _ _ Shared02.fact1119 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1175 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact141 : ¬(TopologyByExample.KCSpace (sp61)) :=
-  propLogic38 _ _ _ Shared02.fact1109 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1165 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact142 : ¬(T2Space (sp61)) :=
-  propLogic38 _ _ _ Shared02.fact1120 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1176 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact143 : TopologyByExample.DSpace (sp61) :=
-  propLogic41 _ _ _ Shared03.fact960 Shared02.fact1105 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic26 _ _ _ Shared03.fact1735 Shared03.fact1161 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact144 : ¬(TopologyByExample.WellFilteredSpace (sp61)) :=
-  propLogic38 _ _ _ Shared02.fact1121 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1177 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact145 : ¬(TopologyByExample.SoberSpace (sp61)) :=
-  propLogic38 _ _ _ Shared02.fact1114 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1170 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact146 : ¬(AlexandrovDiscrete (sp61)) :=
-  propLogic37 _ _ _ Shared03.fact932 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact199 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact147 : ¬(TopologyByExample.ScottTopologySpace (sp61)) :=
-  propLogic37 _ _ _ Shared03.fact970 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact273 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact148 : ¬(TopologyByExample.BSpace (sp61)) :=
-  propLogic37 _ _ _ Shared03.fact939 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact208 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact149 : ¬(TopologyByExample.CSpace (sp61)) :=
-  propLogic37 _ _ _ Shared03.fact948 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact214 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact150 : TopologyByExample.CoreCompactSpace (sp61) :=
-  propLogic41 _ _ _ Shared03.fact955 Shared02.fact1098 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic26 _ _ _ Shared03.fact1722 Shared03.fact1154 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact151 : ¬(CompactSpace (sp61)) :=
-  propLogic37 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact152 : LocallyCompactSpace (sp61) :=
-  propLogic41 _ _ _ Shared03.fact966 Shared02.fact1110 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic26 _ _ _ Shared00.fact924 Shared03.fact1166 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact153 : ¬(PrespectralSpace (sp61)) :=
-  propLogic37 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact154 : TopologyByExample.CoherentSpace (sp61) :=
-  propLogic41 _ _ _ Shared03.fact951 Shared02.fact1091 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic26 _ _ _ Shared00.fact909 Shared03.fact1147 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact155 : ¬(TopologicalSpace.NoetherianSpace (sp61)) :=
-  propLogic37 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact156 : ¬(ZeroDimensionalSpace (sp61)) :=
-  propLogic37 _ _ _ Shared03.fact979 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared00.fact937 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact157 : ¬(Finite (sp61)) :=
-  propLogic37 _ _ _ Shared03.fact962 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact258 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact158 : ¬(Countable (sp61)) :=
-  propLogic37 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact159 : ¬(FirstCountableTopology (sp61)) :=
-  propLogic38 _ _ _ Shared02.fact1108 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1164 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact160 : ¬(SecondCountableTopology (sp61)) :=
-  propLogic38 _ _ _ Shared02.fact1113 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1169 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact161 : ¬(BaireSpace (sp61)) :=
-  propLogic38 _ _ _ Shared02.fact1087 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared03.fact1143 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact162 : T0Space (sp61) :=
-  propLogic41 _ _ _ Shared03.fact976 Shared02.fact1117 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
+  propLogic26 _ _ _ Shared03.fact1747 Shared03.fact1173 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.SpecRealSpace))))
 private theorem fact163 : TopologyByExample.TDSpace (sp40) :=
-  propLogic40 _ _ _ Shared03.fact974 Shared03.fact811 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic35 _ _ _ Shared03.fact1744 Shared00.fact769 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact164 : ¬(T1Space (sp40)) :=
-  propLogic34 _ _ _ Shared03.fact813 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared00.fact771 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact165 : ¬(TopologyByExample.KCSpace (sp40)) :=
-  propLogic34 _ _ _ Shared03.fact805 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared00.fact763 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact166 : ¬(T2Space (sp40)) :=
-  propLogic34 _ _ _ Shared03.fact814 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared00.fact772 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact167 : TopologyByExample.DSpace (sp40) :=
-  propLogic40 _ _ _ Shared03.fact960 Shared03.fact802 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic35 _ _ _ Shared03.fact1735 Shared00.fact760 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact168 : ¬(TopologyByExample.WellFilteredSpace (sp40)) :=
-  propLogic34 _ _ _ Shared03.fact815 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared00.fact773 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact169 : ¬(TopologyByExample.SoberSpace (sp40)) :=
-  propLogic34 _ _ _ Shared03.fact809 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared00.fact767 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact170 : ¬(AlexandrovDiscrete (sp40)) :=
-  propLogic34 _ _ _ Shared03.fact791 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared00.fact749 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact171 : ¬(TopologyByExample.ScottTopologySpace (sp40)) :=
-  propLogic34 _ _ _ Shared03.fact807 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared00.fact765 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact172 : ¬(TopologyByExample.BSpace (sp40)) :=
-  propLogic34 _ _ _ Shared03.fact792 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared00.fact750 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact173 : ¬(TopologyByExample.CSpace (sp40)) :=
-  propLogic34 _ _ _ Shared03.fact795 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared00.fact753 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact174 : TopologyByExample.CoreCompactSpace (sp40) :=
-  propLogic40 _ _ _ Shared03.fact955 Shared03.fact799 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic35 _ _ _ Shared03.fact1722 Shared00.fact757 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact175 : ¬(CompactSpace (sp40)) :=
-  propLogic31 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact176 : LocallyCompactSpace (sp40) :=
-  propLogic40 _ _ _ Shared03.fact966 Shared03.fact806 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic35 _ _ _ Shared00.fact924 Shared00.fact764 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact177 : ¬(PrespectralSpace (sp40)) :=
-  propLogic31 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact178 : TopologyByExample.CoherentSpace (sp40) :=
-  propLogic40 _ _ _ Shared03.fact951 Shared03.fact797 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic35 _ _ _ Shared00.fact909 Shared00.fact755 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact179 : ¬(TopologicalSpace.NoetherianSpace (sp40)) :=
-  propLogic31 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact180 : ¬(ZeroDimensionalSpace (sp40)) :=
-  propLogic34 _ _ _ Shared03.fact816 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared00.fact774 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact181 : ¬(Finite (sp40)) :=
-  propLogic34 _ _ _ Shared03.fact803 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared00.fact761 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact182 : ¬(Countable (sp40)) :=
-  propLogic31 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact183 : ¬(FirstCountableTopology (sp40)) :=
-  propLogic34 _ _ _ Shared03.fact804 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared00.fact762 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact184 : ¬(SecondCountableTopology (sp40)) :=
-  propLogic34 _ _ _ Shared03.fact808 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared00.fact766 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact185 : ¬(BaireSpace (sp40)) :=
-  propLogic34 _ _ _ Shared03.fact794 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared00.fact752 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact186 : T0Space (sp40) :=
-  propLogic40 _ _ _ Shared03.fact976 Shared03.fact812 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic35 _ _ _ Shared03.fact1747 Shared00.fact770 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact187 : TopologyByExample.TDSpace (sp68) :=
-  propLogic40 _ _ _ Shared03.fact974 Shared03.fact810 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic35 _ _ _ Shared03.fact1744 Shared03.fact79 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact188 : T1Space (sp68) :=
-  propLogic40 _ _ _ Shared03.fact977 Shared03.fact247 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic35 _ _ _ Shared00.fact935 Shared03.fact9 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact189 : ¬(TopologyByExample.KCSpace (sp68)) :=
-  propLogic34 _ _ _ Shared03.fact1309 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic31 _ _ _ Shared03.fact31 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact190 : ¬(T2Space (sp68)) :=
-  propLogic34 _ _ _ Shared03.fact1324 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic31 _ _ _ Shared03.fact17 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact191 : TopologyByExample.DSpace (sp68) :=
-  propLogic40 _ _ _ Shared03.fact960 Shared03.fact801 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic35 _ _ _ Shared03.fact1735 Shared03.fact75 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact192 : ¬(TopologyByExample.WellFilteredSpace (sp68)) :=
-  propLogic34 _ _ _ Shared03.fact237 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic31 _ _ _ Shared03.fact27 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact193 : ¬(TopologyByExample.SoberSpace (sp68)) :=
-  propLogic34 _ _ _ Shared03.fact238 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic31 _ _ _ Shared03.fact28 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact194 : ¬(AlexandrovDiscrete (sp68)) :=
-  propLogic34 _ _ _ Shared03.fact261 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic31 _ _ _ Shared03.fact71 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact195 : ¬(TopologyByExample.ScottTopologySpace (sp68)) :=
-  propLogic34 _ _ _ Shared03.fact227 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic31 _ _ _ Shared03.fact77 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact196 : ¬(TopologyByExample.BSpace (sp68)) :=
-  propLogic34 _ _ _ Shared03.fact150 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic31 _ _ _ Shared03.fact73 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact197 : ¬(TopologyByExample.CSpace (sp68)) :=
-  propLogic34 _ _ _ Shared03.fact149 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic31 _ _ _ Shared03.fact72 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact198 : TopologyByExample.CoreCompactSpace (sp68) :=
-  propLogic40 _ _ _ Shared03.fact955 Shared03.fact187 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic35 _ _ _ Shared03.fact1722 Shared03.fact22 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact199 : ¬(CompactSpace (sp68)) :=
-  propLogic31 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic33 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact200 : LocallyCompactSpace (sp68) :=
-  propLogic40 _ _ _ Shared03.fact966 Shared03.fact186 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic35 _ _ _ Shared00.fact924 Shared03.fact21 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact201 : ¬(PrespectralSpace (sp68)) :=
-  propLogic31 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic33 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact202 : TopologyByExample.CoherentSpace (sp68) :=
-  propLogic40 _ _ _ Shared03.fact951 Shared03.fact796 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic35 _ _ _ Shared00.fact909 Shared03.fact74 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact203 : ¬(TopologicalSpace.NoetherianSpace (sp68)) :=
-  propLogic31 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic33 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact204 : ¬(ZeroDimensionalSpace (sp68)) :=
-  propLogic34 _ _ _ Shared03.fact1328 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic31 _ _ _ Shared03.fact81 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact205 : ¬(Finite (sp68)) :=
-  propLogic34 _ _ _ Shared03.fact295 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic31 _ _ _ Shared03.fact76 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact206 : ¬(Countable (sp68)) :=
-  propLogic31 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic33 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact207 : ¬(FirstCountableTopology (sp68)) :=
-  propLogic34 _ _ _ Shared03.fact211 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic31 _ _ _ Shared03.fact0 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact208 : ¬(SecondCountableTopology (sp68)) :=
-  propLogic34 _ _ _ Shared03.fact232 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic31 _ _ _ Shared03.fact78 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact209 : ¬(BaireSpace (sp68)) :=
-  propLogic34 _ _ _ Shared03.fact793 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic31 _ _ _ Shared03.fact15 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact210 : T0Space (sp68) :=
-  propLogic40 _ _ _ Shared03.fact976 Shared03.fact248 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
+  propLogic35 _ _ _ Shared03.fact1747 Shared03.fact25 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (TopologyByExample.AlmostDisjointNoetherianNat)))
 private theorem fact211 : TopologyByExample.TDSpace (sp41) :=
   propLogic0 _ _ fact187 («conditional_rule.open-extension-t-d» (X := (sp68)))
 set_option maxHeartbeats 0 in
@@ -721,13 +721,13 @@ private theorem condition214 : Nonempty (sp68) := by
   exact h426
 private theorem fact215 : ¬(T1Space (sp41)) :=
   have _h432 : Nonempty (sp68) := condition214
-  propLogic25 _ («conditional_rule.open-extension-not-t1» (X := (sp68)))
+  propLogic19 _ («conditional_rule.open-extension-not-t1» (X := (sp68)))
 private theorem fact216 : ¬(TopologyByExample.KCSpace (sp41)) :=
   have _h435 : Nonempty (sp68) := condition214
-  propLogic25 _ («conditional_rule.open-extension-not-kc-space» (X := (sp68)))
+  propLogic19 _ («conditional_rule.open-extension-not-kc-space» (X := (sp68)))
 private theorem fact217 : ¬(T2Space (sp41)) :=
   have _h438 : Nonempty (sp68) := condition214
-  propLogic25 _ («conditional_rule.open-extension-not-t2» (X := (sp68)))
+  propLogic19 _ («conditional_rule.open-extension-not-t2» (X := (sp68)))
 private theorem fact218 : TopologyByExample.DSpace (sp41) :=
   propLogic0 _ _ fact191 («conditional_rule.open-extension-d-space» (X := (sp68)))
 private theorem fact219 : ¬(TopologyByExample.WellFilteredSpace (sp41)) :=
@@ -756,7 +756,7 @@ private theorem fact230 : ¬(TopologicalSpace.NoetherianSpace (sp41)) :=
   propLogic1 _ _ fact203 («conditional_rule.open-extension-noetherian» (X := (sp68)))
 private theorem fact231 : ¬(ZeroDimensionalSpace (sp41)) :=
   have _h467 : Nonempty (sp68) := condition214
-  propLogic25 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (sp68)))
+  propLogic19 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (sp68)))
 private theorem fact232 : ¬(Finite (sp41)) :=
   propLogic1 _ _ fact205 («conditional_rule.open-extension-finite» (X := (sp68)))
 private theorem fact233 : ¬(Countable (sp41)) :=
@@ -770,471 +770,471 @@ private theorem fact236 : ¬(BaireSpace (sp41)) :=
 private theorem fact237 : T0Space (sp41) :=
   propLogic0 _ _ fact210 («conditional_rule.open-extension-t0» (X := (sp68)))
 private theorem fact238 : TopologyByExample.TDSpace (sp42) :=
-  propLogic40 _ _ _ Shared03.fact1287 Shared01.fact1288 («conditional_rule.sum-t-d» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic35 _ _ _ Shared01.fact1304 Shared02.fact1219 («conditional_rule.sum-t-d» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact239 : ¬(T1Space (sp42)) :=
-  propLogic34 _ _ _ Shared01.fact1291 («conditional_rule.sum-t1» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic31 _ _ _ Shared02.fact1222 («conditional_rule.sum-t1» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact240 : ¬(TopologyByExample.KCSpace (sp42)) :=
-  propLogic34 _ _ _ Shared01.fact1280 («conditional_rule.sum-kc-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic31 _ _ _ Shared02.fact1211 («conditional_rule.sum-kc-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact241 : ¬(T2Space (sp42)) :=
-  propLogic31 _ _ _ Shared02.fact790 («conditional_rule.sum-t2» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1854 («conditional_rule.sum-t2» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact242 : ¬(TopologyByExample.DSpace (sp42)) :=
-  propLogic34 _ _ _ Shared01.fact1274 («conditional_rule.sum-d-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic31 _ _ _ Shared02.fact1205 («conditional_rule.sum-d-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact243 : ¬(TopologyByExample.WellFilteredSpace (sp42)) :=
-  propLogic34 _ _ _ Shared01.fact1294 («conditional_rule.sum-well-filtered» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic31 _ _ _ Shared02.fact1225 («conditional_rule.sum-well-filtered» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact244 : ¬(TopologyByExample.SoberSpace (sp42)) :=
-  propLogic34 _ _ _ Shared01.fact1287 («conditional_rule.sum-sober» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic31 _ _ _ Shared02.fact1218 («conditional_rule.sum-sober» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact245 : ¬(AlexandrovDiscrete (sp42)) :=
-  propLogic31 _ _ _ Shared02.fact763 («conditional_rule.sum-alexandrov» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1305 («conditional_rule.sum-alexandrov» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact246 : ¬(TopologyByExample.ScottTopologySpace (sp42)) :=
-  propLogic31 _ _ _ Shared02.fact787 («conditional_rule.sum-scott» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1306 («conditional_rule.sum-scott» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact247 : ¬(TopologyByExample.BSpace (sp42)) :=
-  propLogic31 _ _ _ Shared02.fact767 («conditional_rule.sum-b-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1279 («conditional_rule.sum-b-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact248 : ¬(TopologyByExample.CSpace (sp42)) :=
-  propLogic31 _ _ _ Shared02.fact766 («conditional_rule.sum-c-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1278 («conditional_rule.sum-c-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact249 : ¬(TopologyByExample.CoreCompactSpace (sp42)) :=
-  propLogic31 _ _ _ Shared03.fact1270 («conditional_rule.sum-core-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1295 («conditional_rule.sum-core-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact250 : CompactSpace (sp42) :=
-  propLogic40 _ _ _ Shared03.fact1261 Shared01.fact1264 («conditional_rule.sum-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic35 _ _ _ Shared01.fact1290 Shared02.fact1195 («conditional_rule.sum-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact251 : ¬(LocallyCompactSpace (sp42)) :=
-  propLogic31 _ _ _ Shared03.fact1265 («conditional_rule.sum-locally-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1292 («conditional_rule.sum-locally-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact252 : ¬(PrespectralSpace (sp42)) :=
-  propLogic31 _ _ _ Shared03.fact1266 («conditional_rule.sum-compact-open-basis» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1293 («conditional_rule.sum-compact-open-basis» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact253 : ¬(TopologyByExample.CoherentSpace (sp42)) :=
-  propLogic34 _ _ _ Shared01.fact1262 («conditional_rule.sum-coherent» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic31 _ _ _ Shared02.fact1193 («conditional_rule.sum-coherent» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact254 : ¬(TopologicalSpace.NoetherianSpace (sp42)) :=
-  propLogic31 _ _ _ Shared02.fact785 («conditional_rule.sum-noetherian» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1847 («conditional_rule.sum-noetherian» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact255 : ¬(ZeroDimensionalSpace (sp42)) :=
-  propLogic31 _ _ _ Shared02.fact792 («conditional_rule.sum-zero-dimensional» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1860 («conditional_rule.sum-zero-dimensional» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact256 : ¬(Finite (sp42)) :=
-  propLogic31 _ _ _ Shared02.fact782 («conditional_rule.sum-finite» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1840 («conditional_rule.sum-finite» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact257 : Countable (sp42) :=
-  propLogic40 _ _ _ Shared02.fact764 Shared01.fact1273 («conditional_rule.sum-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic35 _ _ _ Shared01.fact1275 Shared02.fact1204 («conditional_rule.sum-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact258 : ¬(FirstCountableTopology (sp42)) :=
-  propLogic31 _ _ _ Shared03.fact1277 («conditional_rule.sum-first-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1276 («conditional_rule.sum-first-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact259 : ¬(SecondCountableTopology (sp42)) :=
-  propLogic31 _ _ _ Shared03.fact1283 («conditional_rule.sum-second-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1277 («conditional_rule.sum-second-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact260 : ¬(BaireSpace (sp42)) :=
-  propLogic31 _ _ _ Shared03.fact1257 («conditional_rule.sum-baire» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic33 _ _ _ Shared01.fact1286 («conditional_rule.sum-baire» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact261 : T0Space (sp42) :=
-  propLogic40 _ _ _ Shared03.fact1290 Shared01.fact1290 («conditional_rule.sum-t0» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
+  propLogic35 _ _ _ Shared01.fact1311 Shared02.fact1221 («conditional_rule.sum-t0» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem fact262 : TopologyByExample.TDSpace (sp43) :=
-  propLogic41 _ _ _ Shared03.fact1287 Shared02.fact1077 («conditional_rule.sum-t-d» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared01.fact1304 Shared03.fact1130 («conditional_rule.sum-t-d» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact263 : ¬(T1Space (sp43)) :=
-  propLogic38 _ _ _ Shared02.fact1080 («conditional_rule.sum-t1» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared03.fact1133 («conditional_rule.sum-t1» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact264 : ¬(TopologyByExample.KCSpace (sp43)) :=
-  propLogic38 _ _ _ Shared02.fact1067 («conditional_rule.sum-kc-space» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared03.fact1119 («conditional_rule.sum-kc-space» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact265 : ¬(T2Space (sp43)) :=
-  propLogic37 _ _ _ Shared02.fact790 («conditional_rule.sum-t2» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared01.fact1854 («conditional_rule.sum-t2» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact266 : TopologyByExample.DSpace (sp43) :=
-  propLogic41 _ _ _ Shared03.fact1274 Shared02.fact1063 («conditional_rule.sum-d-space» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared01.fact1299 Shared03.fact1111 («conditional_rule.sum-d-space» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact267 : ¬(TopologyByExample.WellFilteredSpace (sp43)) :=
-  propLogic38 _ _ _ Shared02.fact1082 («conditional_rule.sum-well-filtered» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared03.fact1136 («conditional_rule.sum-well-filtered» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact268 : ¬(TopologyByExample.SoberSpace (sp43)) :=
-  propLogic38 _ _ _ Shared02.fact1074 («conditional_rule.sum-sober» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared03.fact1127 («conditional_rule.sum-sober» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact269 : ¬(AlexandrovDiscrete (sp43)) :=
-  propLogic37 _ _ _ Shared02.fact763 («conditional_rule.sum-alexandrov» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared01.fact1305 («conditional_rule.sum-alexandrov» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact270 : ¬(TopologyByExample.ScottTopologySpace (sp43)) :=
-  propLogic37 _ _ _ Shared02.fact787 («conditional_rule.sum-scott» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared01.fact1306 («conditional_rule.sum-scott» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact271 : ¬(TopologyByExample.BSpace (sp43)) :=
-  propLogic37 _ _ _ Shared02.fact767 («conditional_rule.sum-b-space» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared01.fact1279 («conditional_rule.sum-b-space» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact272 : ¬(TopologyByExample.CSpace (sp43)) :=
-  propLogic37 _ _ _ Shared02.fact766 («conditional_rule.sum-c-space» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared01.fact1278 («conditional_rule.sum-c-space» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact273 : ¬(TopologyByExample.CoreCompactSpace (sp43)) :=
-  propLogic37 _ _ _ Shared03.fact1270 («conditional_rule.sum-core-compact» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared01.fact1295 («conditional_rule.sum-core-compact» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact274 : CompactSpace (sp43) :=
-  propLogic41 _ _ _ Shared03.fact1261 Shared02.fact1055 («conditional_rule.sum-compact» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared01.fact1290 Shared03.fact1103 («conditional_rule.sum-compact» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact275 : ¬(LocallyCompactSpace (sp43)) :=
-  propLogic37 _ _ _ Shared03.fact1265 («conditional_rule.sum-locally-compact» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared01.fact1292 («conditional_rule.sum-locally-compact» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact276 : ¬(PrespectralSpace (sp43)) :=
-  propLogic37 _ _ _ Shared03.fact1266 («conditional_rule.sum-compact-open-basis» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared01.fact1293 («conditional_rule.sum-compact-open-basis» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact277 : ¬(TopologyByExample.CoherentSpace (sp43)) :=
-  propLogic38 _ _ _ Shared02.fact1053 («conditional_rule.sum-coherent» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared03.fact1100 («conditional_rule.sum-coherent» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact278 : ¬(TopologicalSpace.NoetherianSpace (sp43)) :=
-  propLogic37 _ _ _ Shared02.fact785 («conditional_rule.sum-noetherian» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared01.fact1847 («conditional_rule.sum-noetherian» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact279 : ¬(ZeroDimensionalSpace (sp43)) :=
-  propLogic37 _ _ _ Shared02.fact792 («conditional_rule.sum-zero-dimensional» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared01.fact1860 («conditional_rule.sum-zero-dimensional» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact280 : ¬(Finite (sp43)) :=
-  propLogic37 _ _ _ Shared02.fact782 («conditional_rule.sum-finite» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared01.fact1840 («conditional_rule.sum-finite» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact281 : Countable (sp43) :=
-  propLogic41 _ _ _ Shared02.fact764 Shared02.fact1061 («conditional_rule.sum-countable» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared01.fact1275 Shared03.fact1109 («conditional_rule.sum-countable» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact282 : ¬(FirstCountableTopology (sp43)) :=
-  propLogic37 _ _ _ Shared03.fact1277 («conditional_rule.sum-first-countable» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared01.fact1276 («conditional_rule.sum-first-countable» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact283 : ¬(SecondCountableTopology (sp43)) :=
-  propLogic37 _ _ _ Shared03.fact1283 («conditional_rule.sum-second-countable» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared01.fact1277 («conditional_rule.sum-second-countable» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact284 : ¬(BaireSpace (sp43)) :=
-  propLogic37 _ _ _ Shared03.fact1257 («conditional_rule.sum-baire» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared01.fact1286 («conditional_rule.sum-baire» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact285 : T0Space (sp43) :=
-  propLogic41 _ _ _ Shared03.fact1290 Shared02.fact1078 («conditional_rule.sum-t0» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared01.fact1311 Shared03.fact1131 («conditional_rule.sum-t0» (X := (OnePoint ℚ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact286 : TopologyByExample.TDSpace (sp32) :=
-  propLogic40 _ _ _ Shared03.fact1287 Shared00.fact1387 («conditional_rule.sum-t-d» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic35 _ _ _ Shared01.fact1304 Shared01.fact1480 («conditional_rule.sum-t-d» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact287 : T1Space (sp32) :=
-  propLogic40 _ _ _ Shared03.fact1273 Shared00.fact1389 («conditional_rule.sum-t1» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic35 _ _ _ Shared01.fact1298 Shared01.fact1482 («conditional_rule.sum-t1» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact288 : ¬(TopologyByExample.KCSpace (sp32)) :=
-  propLogic34 _ _ _ Shared00.fact1381 («conditional_rule.sum-kc-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared01.fact1474 («conditional_rule.sum-kc-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact289 : ¬(T2Space (sp32)) :=
-  propLogic31 _ _ _ Shared02.fact790 («conditional_rule.sum-t2» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared01.fact1854 («conditional_rule.sum-t2» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact290 : TopologyByExample.DSpace (sp32) :=
-  propLogic40 _ _ _ Shared03.fact1274 Shared00.fact1378 («conditional_rule.sum-d-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic35 _ _ _ Shared01.fact1299 Shared01.fact1471 («conditional_rule.sum-d-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact291 : ¬(TopologyByExample.WellFilteredSpace (sp32)) :=
-  propLogic34 _ _ _ Shared00.fact1391 («conditional_rule.sum-well-filtered» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared01.fact1484 («conditional_rule.sum-well-filtered» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact292 : ¬(TopologyByExample.SoberSpace (sp32)) :=
-  propLogic34 _ _ _ Shared00.fact1386 («conditional_rule.sum-sober» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared01.fact1479 («conditional_rule.sum-sober» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact293 : ¬(AlexandrovDiscrete (sp32)) :=
-  propLogic31 _ _ _ Shared02.fact763 («conditional_rule.sum-alexandrov» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared01.fact1305 («conditional_rule.sum-alexandrov» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact294 : ¬(TopologyByExample.ScottTopologySpace (sp32)) :=
-  propLogic31 _ _ _ Shared02.fact787 («conditional_rule.sum-scott» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared01.fact1306 («conditional_rule.sum-scott» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact295 : ¬(TopologyByExample.BSpace (sp32)) :=
-  propLogic31 _ _ _ Shared02.fact767 («conditional_rule.sum-b-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared01.fact1279 («conditional_rule.sum-b-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact296 : ¬(TopologyByExample.CSpace (sp32)) :=
-  propLogic31 _ _ _ Shared02.fact766 («conditional_rule.sum-c-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared01.fact1278 («conditional_rule.sum-c-space» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact297 : ¬(TopologyByExample.CoreCompactSpace (sp32)) :=
-  propLogic31 _ _ _ Shared03.fact1270 («conditional_rule.sum-core-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared01.fact1295 («conditional_rule.sum-core-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact298 : CompactSpace (sp32) :=
-  propLogic40 _ _ _ Shared03.fact1261 Shared00.fact1373 («conditional_rule.sum-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic35 _ _ _ Shared01.fact1290 Shared01.fact1466 («conditional_rule.sum-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact299 : ¬(LocallyCompactSpace (sp32)) :=
-  propLogic31 _ _ _ Shared03.fact1265 («conditional_rule.sum-locally-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared01.fact1292 («conditional_rule.sum-locally-compact» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact300 : ¬(PrespectralSpace (sp32)) :=
-  propLogic31 _ _ _ Shared03.fact1266 («conditional_rule.sum-compact-open-basis» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared01.fact1293 («conditional_rule.sum-compact-open-basis» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact301 : ¬(TopologyByExample.CoherentSpace (sp32)) :=
-  propLogic34 _ _ _ Shared00.fact1372 («conditional_rule.sum-coherent» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic31 _ _ _ Shared01.fact1465 («conditional_rule.sum-coherent» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact302 : ¬(TopologicalSpace.NoetherianSpace (sp32)) :=
-  propLogic31 _ _ _ Shared02.fact785 («conditional_rule.sum-noetherian» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared01.fact1847 («conditional_rule.sum-noetherian» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact303 : ¬(ZeroDimensionalSpace (sp32)) :=
-  propLogic31 _ _ _ Shared02.fact792 («conditional_rule.sum-zero-dimensional» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared01.fact1860 («conditional_rule.sum-zero-dimensional» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact304 : ¬(Finite (sp32)) :=
-  propLogic31 _ _ _ Shared02.fact782 («conditional_rule.sum-finite» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared01.fact1840 («conditional_rule.sum-finite» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact305 : Countable (sp32) :=
-  propLogic40 _ _ _ Shared02.fact764 Shared00.fact1376 («conditional_rule.sum-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic35 _ _ _ Shared01.fact1275 Shared01.fact1469 («conditional_rule.sum-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact306 : ¬(FirstCountableTopology (sp32)) :=
-  propLogic31 _ _ _ Shared03.fact1277 («conditional_rule.sum-first-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared01.fact1276 («conditional_rule.sum-first-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact307 : ¬(SecondCountableTopology (sp32)) :=
-  propLogic31 _ _ _ Shared03.fact1283 («conditional_rule.sum-second-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared01.fact1277 («conditional_rule.sum-second-countable» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact308 : ¬(BaireSpace (sp32)) :=
-  propLogic31 _ _ _ Shared03.fact1257 («conditional_rule.sum-baire» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic33 _ _ _ Shared01.fact1286 («conditional_rule.sum-baire» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact309 : T0Space (sp32) :=
-  propLogic40 _ _ _ Shared03.fact1290 Shared00.fact1388 («conditional_rule.sum-t0» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
+  propLogic35 _ _ _ Shared01.fact1311 Shared01.fact1481 («conditional_rule.sum-t0» (X := (OnePoint ℚ)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.AlmostDisjointNoetherianNat))))
 private theorem fact310 : ¬(TopologyByExample.TDSpace (sp33)) :=
-  propLogic37 _ _ _ Shared03.fact145 («conditional_rule.sum-t-d» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared03.fact393 («conditional_rule.sum-t-d» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact311 : ¬(T1Space (sp33)) :=
-  propLogic37 _ _ _ Shared03.fact1828 («conditional_rule.sum-t1» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared03.fact1365 («conditional_rule.sum-t1» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact312 : ¬(TopologyByExample.KCSpace (sp33)) :=
-  propLogic37 _ _ _ Shared02.fact1299 («conditional_rule.sum-kc-space» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared03.fact1355 («conditional_rule.sum-kc-space» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact313 : ¬(T2Space (sp33)) :=
-  propLogic37 _ _ _ Shared02.fact1311 («conditional_rule.sum-t2» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared03.fact1367 («conditional_rule.sum-t2» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact314 : TopologyByExample.DSpace (sp33) :=
-  propLogic41 _ _ _ Shared03.fact1015 Shared00.fact1236 («conditional_rule.sum-d-space» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared03.fact357 Shared01.fact1300 («conditional_rule.sum-d-space» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact315 : TopologyByExample.WellFilteredSpace (sp33) :=
-  propLogic41 _ _ _ Shared03.fact1017 Shared00.fact1250 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared03.fact1341 Shared01.fact1314 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact316 : TopologyByExample.SoberSpace (sp33) :=
-  propLogic41 _ _ _ Shared03.fact1016 Shared00.fact1246 («conditional_rule.sum-sober» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared03.fact1340 Shared01.fact1310 («conditional_rule.sum-sober» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact317 : ¬(AlexandrovDiscrete (sp33)) :=
-  propLogic37 _ _ _ Shared03.fact146 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared03.fact1336 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact318 : ¬(TopologyByExample.ScottTopologySpace (sp33)) :=
-  propLogic38 _ _ _ Shared00.fact1243 («conditional_rule.sum-scott» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared01.fact1307 («conditional_rule.sum-scott» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact319 : ¬(TopologyByExample.BSpace (sp33)) :=
-  propLogic38 _ _ _ Shared00.fact1217 («conditional_rule.sum-b-space» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared01.fact1281 («conditional_rule.sum-b-space» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact320 : ¬(TopologyByExample.CSpace (sp33)) :=
-  propLogic38 _ _ _ Shared00.fact1224 («conditional_rule.sum-c-space» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared01.fact1288 («conditional_rule.sum-c-space» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact321 : ¬(TopologyByExample.CoreCompactSpace (sp33)) :=
-  propLogic38 _ _ _ Shared00.fact1232 («conditional_rule.sum-core-compact» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared01.fact1296 («conditional_rule.sum-core-compact» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact322 : CompactSpace (sp33) :=
-  propLogic41 _ _ _ Shared03.fact276 Shared00.fact1227 («conditional_rule.sum-compact» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared03.fact1346 Shared01.fact1291 («conditional_rule.sum-compact» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact323 : ¬(LocallyCompactSpace (sp33)) :=
-  propLogic38 _ _ _ Shared00.fact1238 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared01.fact1302 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact324 : ¬(PrespectralSpace (sp33)) :=
-  propLogic38 _ _ _ Shared00.fact1230 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared01.fact1294 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact325 : ¬(TopologyByExample.CoherentSpace (sp33)) :=
-  propLogic38 _ _ _ Shared00.fact1225 («conditional_rule.sum-coherent» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared01.fact1289 («conditional_rule.sum-coherent» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact326 : ¬(TopologicalSpace.NoetherianSpace (sp33)) :=
-  propLogic38 _ _ _ Shared00.fact1239 («conditional_rule.sum-noetherian» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared01.fact1303 («conditional_rule.sum-noetherian» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact327 : ¬(ZeroDimensionalSpace (sp33)) :=
-  propLogic37 _ _ _ Shared02.fact1316 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared03.fact1372 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact328 : ¬(Finite (sp33)) :=
-  propLogic37 _ _ _ Shared03.fact208 («conditional_rule.sum-finite» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared03.fact1352 («conditional_rule.sum-finite» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact329 : Countable (sp33) :=
-  propLogic41 _ _ _ Shared03.fact195 Shared00.fact1233 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared03.fact368 Shared01.fact1297 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact330 : ¬(FirstCountableTopology (sp33)) :=
-  propLogic38 _ _ _ Shared00.fact1237 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared01.fact1301 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact331 : ¬(SecondCountableTopology (sp33)) :=
-  propLogic38 _ _ _ Shared00.fact1244 («conditional_rule.sum-second-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared01.fact1308 («conditional_rule.sum-second-countable» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact332 : ¬(BaireSpace (sp33)) :=
-  propLogic38 _ _ _ Shared00.fact1223 («conditional_rule.sum-baire» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared01.fact1287 («conditional_rule.sum-baire» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact333 : T0Space (sp33) :=
-  propLogic41 _ _ _ Shared03.fact144 Shared00.fact1248 («conditional_rule.sum-t0» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared03.fact399 Shared01.fact1312 («conditional_rule.sum-t0» (X := (TopologyByExample.NatTopScottSpace)) (Y := ((OnePoint ℚ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact334 : TopologyByExample.SoberSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)) :=
-  propLogic83 _ _ _ Shared03.fact1285 Shared01.fact1306 («conditional_rule.sum-sober» (X := (OnePoint ℚ)) (Y := (TopologyByExample.TwoLimitSequence)))
+  propLogic75 _ _ _ Shared01.fact1309 Shared02.fact1237 («conditional_rule.sum-sober» (X := (OnePoint ℚ)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem fact335 : TopologyByExample.TDSpace ((ℚ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact1400 Shared03.fact1287 («conditional_rule.sum-t-d» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact1393 Shared01.fact1304 («conditional_rule.sum-t-d» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact336 : T1Space ((ℚ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact1252 Shared03.fact1273 («conditional_rule.sum-t1» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact42 Shared01.fact1298 («conditional_rule.sum-t1» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact337 : TopologyByExample.KCSpace ((ℚ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact1390 Shared02.fact783 («conditional_rule.sum-kc-space» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact64 Shared00.fact739 («conditional_rule.sum-kc-space» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact338 : ¬(T2Space ((ℚ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared02.fact790 («conditional_rule.sum-t2» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1854 («conditional_rule.sum-t2» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact339 : TopologyByExample.DSpace ((ℚ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact1396 Shared03.fact1274 («conditional_rule.sum-d-space» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact1389 Shared01.fact1299 («conditional_rule.sum-d-space» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact340 : TopologyByExample.WellFilteredSpace ((ℚ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact1401 Shared03.fact1294 («conditional_rule.sum-well-filtered» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact1394 Shared01.fact1313 («conditional_rule.sum-well-filtered» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact341 : TopologyByExample.SoberSpace ((ℚ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact1268 Shared03.fact1285 («conditional_rule.sum-sober» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact58 Shared01.fact1309 («conditional_rule.sum-sober» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact342 : ¬(AlexandrovDiscrete ((ℚ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared02.fact763 («conditional_rule.sum-alexandrov» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1305 («conditional_rule.sum-alexandrov» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact343 : ¬(TopologyByExample.ScottTopologySpace ((ℚ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared02.fact787 («conditional_rule.sum-scott» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1306 («conditional_rule.sum-scott» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact344 : ¬(TopologyByExample.BSpace ((ℚ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared02.fact767 («conditional_rule.sum-b-space» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1279 («conditional_rule.sum-b-space» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact345 : ¬(TopologyByExample.CSpace ((ℚ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared02.fact766 («conditional_rule.sum-c-space» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1278 («conditional_rule.sum-c-space» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact346 : ¬(TopologyByExample.CoreCompactSpace ((ℚ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared03.fact1270 («conditional_rule.sum-core-compact» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1295 («conditional_rule.sum-core-compact» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact347 : ¬(CompactSpace ((ℚ) ⊕ (OnePoint ℚ))) :=
-  propLogic31 _ _ _ Shared03.fact1392 («conditional_rule.sum-compact» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic33 _ _ _ Shared03.fact53 («conditional_rule.sum-compact» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact348 : ¬(LocallyCompactSpace ((ℚ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared03.fact1265 («conditional_rule.sum-locally-compact» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1292 («conditional_rule.sum-locally-compact» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact349 : ¬(PrespectralSpace ((ℚ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared03.fact1266 («conditional_rule.sum-compact-open-basis» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1293 («conditional_rule.sum-compact-open-basis» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact350 : TopologyByExample.CoherentSpace ((ℚ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact1391 Shared02.fact773 («conditional_rule.sum-coherent» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact1386 Shared00.fact723 («conditional_rule.sum-coherent» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact351 : ¬(TopologicalSpace.NoetherianSpace ((ℚ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared02.fact785 («conditional_rule.sum-noetherian» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1847 («conditional_rule.sum-noetherian» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact352 : ¬(ZeroDimensionalSpace ((ℚ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared02.fact792 («conditional_rule.sum-zero-dimensional» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1860 («conditional_rule.sum-zero-dimensional» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact353 : ¬(Finite ((ℚ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared02.fact782 («conditional_rule.sum-finite» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1840 («conditional_rule.sum-finite» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact354 : Countable ((ℚ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact26 Shared02.fact764 («conditional_rule.sum-countable» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact61 Shared01.fact1275 («conditional_rule.sum-countable» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact355 : ¬(FirstCountableTopology ((ℚ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared03.fact1277 («conditional_rule.sum-first-countable» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1276 («conditional_rule.sum-first-countable» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact356 : ¬(SecondCountableTopology ((ℚ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared03.fact1283 («conditional_rule.sum-second-countable» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1277 («conditional_rule.sum-second-countable» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact357 : ¬(BaireSpace ((ℚ) ⊕ (OnePoint ℚ))) :=
-  propLogic34 _ _ _ Shared03.fact1257 («conditional_rule.sum-baire» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic31 _ _ _ Shared01.fact1286 («conditional_rule.sum-baire» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact358 : T0Space ((ℚ) ⊕ (OnePoint ℚ)) :=
-  propLogic40 _ _ _ Shared03.fact1289 Shared03.fact1290 («conditional_rule.sum-t0» (X := (ℚ)) (Y := (OnePoint ℚ)))
+  propLogic35 _ _ _ Shared03.fact69 Shared01.fact1311 («conditional_rule.sum-t0» (X := (ℚ)) (Y := (OnePoint ℚ)))
 private theorem fact359 : TopologyByExample.TDSpace (sp69) :=
-  propLogic40 _ _ _ Shared03.fact1287 Shared03.fact785 («conditional_rule.sum-t-d» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic35 _ _ _ Shared01.fact1304 Shared03.fact854 («conditional_rule.sum-t-d» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact360 : T1Space (sp69) :=
-  propLogic40 _ _ _ Shared03.fact1273 Shared03.fact773 («conditional_rule.sum-t1» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic35 _ _ _ Shared01.fact1298 Shared03.fact842 («conditional_rule.sum-t1» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact361 : ¬(TopologyByExample.KCSpace (sp69)) :=
-  propLogic34 _ _ _ Shared03.fact776 («conditional_rule.sum-kc-space» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic31 _ _ _ Shared03.fact845 («conditional_rule.sum-kc-space» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact362 : ¬(T2Space (sp69)) :=
-  propLogic34 _ _ _ Shared03.fact788 («conditional_rule.sum-t2» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic31 _ _ _ Shared03.fact857 («conditional_rule.sum-t2» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact363 : TopologyByExample.DSpace (sp69) :=
-  propLogic40 _ _ _ Shared03.fact1274 Shared03.fact774 («conditional_rule.sum-d-space» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic35 _ _ _ Shared01.fact1299 Shared03.fact843 («conditional_rule.sum-d-space» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact364 : TopologyByExample.WellFilteredSpace (sp69) :=
-  propLogic40 _ _ _ Shared03.fact1294 Shared03.fact789 («conditional_rule.sum-well-filtered» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic35 _ _ _ Shared01.fact1313 Shared03.fact858 («conditional_rule.sum-well-filtered» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact365 : TopologyByExample.SoberSpace (sp69) :=
-  propLogic40 _ _ _ Shared03.fact1285 Shared03.fact784 («conditional_rule.sum-sober» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic35 _ _ _ Shared01.fact1309 Shared03.fact853 («conditional_rule.sum-sober» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact366 : ¬(AlexandrovDiscrete (sp69)) :=
-  propLogic34 _ _ _ Shared03.fact747 («conditional_rule.sum-alexandrov» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic31 _ _ _ Shared03.fact816 («conditional_rule.sum-alexandrov» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact367 : ¬(TopologyByExample.ScottTopologySpace (sp69)) :=
-  propLogic34 _ _ _ Shared03.fact783 («conditional_rule.sum-scott» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic31 _ _ _ Shared03.fact852 («conditional_rule.sum-scott» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact368 : ¬(TopologyByExample.BSpace (sp69)) :=
-  propLogic34 _ _ _ Shared03.fact753 («conditional_rule.sum-b-space» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic31 _ _ _ Shared03.fact822 («conditional_rule.sum-b-space» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact369 : ¬(TopologyByExample.CSpace (sp69)) :=
-  propLogic34 _ _ _ Shared03.fact752 («conditional_rule.sum-c-space» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic31 _ _ _ Shared03.fact821 («conditional_rule.sum-c-space» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact370 : ¬(TopologyByExample.CoreCompactSpace (sp69)) :=
-  propLogic34 _ _ _ Shared03.fact771 («conditional_rule.sum-core-compact» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic31 _ _ _ Shared03.fact840 («conditional_rule.sum-core-compact» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact371 : CompactSpace (sp69) :=
-  propLogic40 _ _ _ Shared03.fact1261 Shared03.fact759 («conditional_rule.sum-compact» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic35 _ _ _ Shared01.fact1290 Shared03.fact828 («conditional_rule.sum-compact» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact372 : ¬(LocallyCompactSpace (sp69)) :=
-  propLogic34 _ _ _ Shared03.fact766 («conditional_rule.sum-locally-compact» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic31 _ _ _ Shared03.fact835 («conditional_rule.sum-locally-compact» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact373 : ¬(PrespectralSpace (sp69)) :=
-  propLogic34 _ _ _ Shared03.fact767 («conditional_rule.sum-compact-open-basis» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic31 _ _ _ Shared03.fact836 («conditional_rule.sum-compact-open-basis» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact374 : TopologyByExample.CoherentSpace (sp69) :=
-  propLogic40 _ _ _ Shared02.fact773 Shared03.fact758 («conditional_rule.sum-coherent» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic35 _ _ _ Shared00.fact723 Shared03.fact827 («conditional_rule.sum-coherent» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact375 : ¬(TopologicalSpace.NoetherianSpace (sp69)) :=
-  propLogic34 _ _ _ Shared03.fact781 («conditional_rule.sum-noetherian» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic31 _ _ _ Shared03.fact850 («conditional_rule.sum-noetherian» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact376 : ¬(ZeroDimensionalSpace (sp69)) :=
-  propLogic34 _ _ _ Shared03.fact790 («conditional_rule.sum-zero-dimensional» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic31 _ _ _ Shared03.fact859 («conditional_rule.sum-zero-dimensional» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact377 : ¬(Finite (sp69)) :=
-  propLogic34 _ _ _ Shared03.fact775 («conditional_rule.sum-finite» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic31 _ _ _ Shared03.fact844 («conditional_rule.sum-finite» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact378 : Countable (sp69) :=
-  propLogic40 _ _ _ Shared02.fact764 Shared03.fact749 («conditional_rule.sum-countable» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic35 _ _ _ Shared01.fact1275 Shared03.fact818 («conditional_rule.sum-countable» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact379 : ¬(FirstCountableTopology (sp69)) :=
-  propLogic34 _ _ _ Shared03.fact746 («conditional_rule.sum-first-countable» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic31 _ _ _ Shared03.fact815 («conditional_rule.sum-first-countable» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact380 : ¬(SecondCountableTopology (sp69)) :=
-  propLogic34 _ _ _ Shared03.fact751 («conditional_rule.sum-second-countable» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic31 _ _ _ Shared03.fact820 («conditional_rule.sum-second-countable» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact381 : ¬(BaireSpace (sp69)) :=
-  propLogic31 _ _ _ Shared03.fact1257 («conditional_rule.sum-baire» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic33 _ _ _ Shared01.fact1286 («conditional_rule.sum-baire» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact382 : T0Space (sp69) :=
-  propLogic40 _ _ _ Shared03.fact1290 Shared03.fact787 («conditional_rule.sum-t0» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
+  propLogic35 _ _ _ Shared01.fact1311 Shared03.fact856 («conditional_rule.sum-t0» (X := (OnePoint ℚ)) (Y := (OnePoint TopologyByExample.ArensFort)))
 private theorem fact383 : TopologyByExample.TDSpace (sp35) :=
-  propLogic41 _ _ _ Shared03.fact974 Shared01.fact1074 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared03.fact1744 Shared02.fact1027 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact384 : ¬(T1Space (sp35)) :=
-  propLogic38 _ _ _ Shared01.fact1077 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared02.fact1030 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact385 : ¬(TopologyByExample.KCSpace (sp35)) :=
-  propLogic38 _ _ _ Shared01.fact1066 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared02.fact1019 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact386 : ¬(T2Space (sp35)) :=
-  propLogic38 _ _ _ Shared01.fact1079 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared02.fact1032 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact387 : ¬(TopologyByExample.DSpace (sp35)) :=
-  propLogic38 _ _ _ Shared01.fact1057 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared02.fact1010 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact388 : ¬(TopologyByExample.WellFilteredSpace (sp35)) :=
-  propLogic38 _ _ _ Shared01.fact1080 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared02.fact1033 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact389 : ¬(TopologyByExample.SoberSpace (sp35)) :=
-  propLogic38 _ _ _ Shared01.fact1072 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared02.fact1025 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact390 : ¬(AlexandrovDiscrete (sp35)) :=
-  propLogic37 _ _ _ Shared03.fact932 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared02.fact199 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact391 : ¬(TopologyByExample.ScottTopologySpace (sp35)) :=
-  propLogic37 _ _ _ Shared03.fact970 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared02.fact273 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact392 : ¬(TopologyByExample.BSpace (sp35)) :=
-  propLogic37 _ _ _ Shared03.fact939 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared02.fact208 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact393 : ¬(TopologyByExample.CSpace (sp35)) :=
-  propLogic37 _ _ _ Shared03.fact948 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared02.fact214 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact394 : TopologyByExample.CoreCompactSpace (sp35) :=
-  propLogic41 _ _ _ Shared03.fact955 Shared01.fact1052 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared03.fact1722 Shared02.fact1005 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact395 : ¬(CompactSpace (sp35)) :=
-  propLogic37 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact396 : LocallyCompactSpace (sp35) :=
-  propLogic41 _ _ _ Shared03.fact966 Shared01.fact1067 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact924 Shared02.fact1020 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact397 : ¬(PrespectralSpace (sp35)) :=
-  propLogic37 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact398 : TopologyByExample.CoherentSpace (sp35) :=
-  propLogic41 _ _ _ Shared03.fact951 Shared01.fact1045 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact909 Shared02.fact998 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact399 : ¬(TopologicalSpace.NoetherianSpace (sp35)) :=
-  propLogic37 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact400 : ¬(ZeroDimensionalSpace (sp35)) :=
-  propLogic37 _ _ _ Shared03.fact979 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact937 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact401 : ¬(Finite (sp35)) :=
-  propLogic37 _ _ _ Shared03.fact962 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared02.fact258 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact402 : ¬(Countable (sp35)) :=
-  propLogic37 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact403 : FirstCountableTopology (sp35) :=
-  propLogic41 _ _ _ Shared03.fact965 Shared01.fact1062 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared03.fact1739 Shared02.fact1015 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact404 : ¬(SecondCountableTopology (sp35)) :=
-  propLogic38 _ _ _ Shared01.fact1070 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared02.fact1023 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact405 : ¬(BaireSpace (sp35)) :=
-  propLogic38 _ _ _ Shared01.fact1039 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared02.fact992 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact406 : T0Space (sp35) :=
-  propLogic41 _ _ _ Shared03.fact976 Shared01.fact1075 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared03.fact1747 Shared02.fact1028 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact407 : ¬(TopologyByExample.TDSpace (sp15)) :=
-  propLogic37 _ _ _ Shared03.fact997 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact970 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact408 : ¬(T1Space (sp15)) :=
-  propLogic37 _ _ _ Shared03.fact998 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact971 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact409 : ¬(TopologyByExample.KCSpace (sp15)) :=
-  propLogic37 _ _ _ Shared03.fact1000 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact973 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact410 : ¬(T2Space (sp15)) :=
-  propLogic37 _ _ _ Shared03.fact1003 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact976 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact411 : ¬(TopologyByExample.DSpace (sp15)) :=
-  propLogic38 _ _ _ Shared01.fact1057 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared02.fact1010 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact412 : ¬(TopologyByExample.WellFilteredSpace (sp15)) :=
-  propLogic38 _ _ _ Shared01.fact1080 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared02.fact1033 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact413 : ¬(TopologyByExample.SoberSpace (sp15)) :=
-  propLogic38 _ _ _ Shared01.fact1072 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared02.fact1025 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact414 : ¬(AlexandrovDiscrete (sp15)) :=
-  propLogic37 _ _ _ Shared03.fact983 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact956 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact415 : ¬(TopologyByExample.ScottTopologySpace (sp15)) :=
-  propLogic38 _ _ _ Shared01.fact1068 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared02.fact1021 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact416 : TopologyByExample.BSpace (sp15) :=
-  propLogic41 _ _ _ Shared03.fact984 Shared01.fact1037 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact957 Shared02.fact990 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact417 : TopologyByExample.CSpace (sp15) :=
-  propLogic41 _ _ _ Shared03.fact985 Shared01.fact1042 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact958 Shared02.fact995 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact418 : TopologyByExample.CoreCompactSpace (sp15) :=
-  propLogic41 _ _ _ Shared03.fact994 Shared01.fact1052 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact967 Shared02.fact1005 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact419 : CompactSpace (sp15) :=
-  propLogic41 _ _ _ Shared03.fact992 Shared01.fact1047 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact965 Shared02.fact1000 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact420 : LocallyCompactSpace (sp15) :=
-  propLogic41 _ _ _ Shared03.fact986 Shared01.fact1067 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact959 Shared02.fact1020 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact421 : PrespectralSpace (sp15) :=
-  propLogic41 _ _ _ Shared03.fact993 Shared01.fact1049 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact966 Shared02.fact1002 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact422 : TopologyByExample.CoherentSpace (sp15) :=
-  propLogic41 _ _ _ Shared03.fact991 Shared01.fact1045 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact964 Shared02.fact998 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact423 : ¬(TopologicalSpace.NoetherianSpace (sp15)) :=
-  propLogic37 _ _ _ Shared03.fact1001 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact974 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact424 : ¬(ZeroDimensionalSpace (sp15)) :=
-  propLogic37 _ _ _ Shared03.fact1005 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact978 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact425 : ¬(Finite (sp15)) :=
-  propLogic37 _ _ _ Shared03.fact995 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact968 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact426 : ¬(Countable (sp15)) :=
-  propLogic37 _ _ _ Shared03.fact982 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact955 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact427 : FirstCountableTopology (sp15) :=
-  propLogic41 _ _ _ Shared03.fact996 Shared01.fact1062 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact969 Shared02.fact1015 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact428 : ¬(SecondCountableTopology (sp15)) :=
-  propLogic38 _ _ _ Shared01.fact1070 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared02.fact1023 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact429 : ¬(BaireSpace (sp15)) :=
-  propLogic38 _ _ _ Shared01.fact1039 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared02.fact992 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact430 : T0Space (sp15) :=
-  propLogic41 _ _ _ Shared03.fact980 Shared01.fact1075 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact953 Shared02.fact1028 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.NatUpperSpace))))
 private theorem fact431 : ¬(TopologyByExample.KCSpace (sp46)) :=
-  propLogic38 _ _ _ Shared02.fact1067 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared03.fact1119 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact432 : ¬(T2Space (sp46)) :=
-  propLogic38 _ _ _ Shared02.fact1081 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared03.fact1135 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact433 : ¬(TopologyByExample.WellFilteredSpace (sp46)) :=
-  propLogic38 _ _ _ Shared02.fact1082 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared03.fact1136 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact434 : ¬(TopologyByExample.SoberSpace (sp46)) :=
-  propLogic38 _ _ _ Shared02.fact1074 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared03.fact1127 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact435 : ¬(AlexandrovDiscrete (sp46)) :=
-  propLogic37 _ _ _ Shared03.fact932 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared02.fact199 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact436 : ¬(TopologyByExample.ScottTopologySpace (sp46)) :=
-  propLogic37 _ _ _ Shared03.fact970 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared02.fact273 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact437 : ¬(TopologyByExample.BSpace (sp46)) :=
-  propLogic37 _ _ _ Shared03.fact939 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared02.fact208 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact438 : ¬(TopologyByExample.CSpace (sp46)) :=
-  propLogic37 _ _ _ Shared03.fact948 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared02.fact214 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact439 : ¬(CompactSpace (sp46)) :=
-  propLogic37 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact440 : LocallyCompactSpace (sp46) :=
-  propLogic41 _ _ _ Shared03.fact966 Shared02.fact1068 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared00.fact924 Shared03.fact1120 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact441 : ¬(PrespectralSpace (sp46)) :=
-  propLogic37 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact442 : ¬(TopologyByExample.CoherentSpace (sp46)) :=
-  propLogic38 _ _ _ Shared02.fact1053 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared03.fact1100 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact443 : ¬(TopologicalSpace.NoetherianSpace (sp46)) :=
-  propLogic37 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact444 : ¬(ZeroDimensionalSpace (sp46)) :=
-  propLogic37 _ _ _ Shared03.fact979 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared00.fact937 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact445 : ¬(Finite (sp46)) :=
-  propLogic37 _ _ _ Shared03.fact962 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared02.fact258 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact446 : ¬(BaireSpace (sp46)) :=
-  propLogic38 _ _ _ Shared02.fact1050 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared03.fact1097 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact447 : TopologyByExample.TDSpace (sp52) :=
-  propLogic41 _ _ _ Shared03.fact974 Shared02.fact837 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared03.fact1744 Shared03.fact909 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact448 : T1Space (sp52) :=
-  propLogic41 _ _ _ Shared03.fact977 Shared02.fact1431 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared00.fact935 Shared03.fact1449 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact449 : ¬(TopologyByExample.KCSpace (sp52)) :=
-  propLogic38 _ _ _ Shared00.fact1113 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared01.fact1152 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact450 : ¬(T2Space (sp52)) :=
-  propLogic38 _ _ _ Shared00.fact1127 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared01.fact1166 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact451 : TopologyByExample.DSpace (sp52) :=
-  propLogic41 _ _ _ Shared03.fact960 Shared02.fact815 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared03.fact1735 Shared03.fact886 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact452 : ¬(TopologyByExample.WellFilteredSpace (sp52)) :=
-  propLogic38 _ _ _ Shared02.fact844 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared03.fact916 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact453 : ¬(TopologyByExample.SoberSpace (sp52)) :=
-  propLogic38 _ _ _ Shared02.fact834 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared03.fact905 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact454 : ¬(AlexandrovDiscrete (sp52)) :=
-  propLogic37 _ _ _ Shared03.fact932 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared02.fact199 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact455 : ¬(TopologyByExample.ScottTopologySpace (sp52)) :=
-  propLogic37 _ _ _ Shared03.fact970 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared02.fact273 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact456 : ¬(TopologyByExample.BSpace (sp52)) :=
-  propLogic37 _ _ _ Shared03.fact939 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared02.fact208 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact457 : ¬(TopologyByExample.CSpace (sp52)) :=
-  propLogic37 _ _ _ Shared03.fact948 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared02.fact214 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact458 : TopologyByExample.CoreCompactSpace (sp52) :=
-  propLogic41 _ _ _ Shared03.fact955 Shared02.fact1415 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared03.fact1722 Shared03.fact1441 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact459 : ¬(CompactSpace (sp52)) :=
-  propLogic37 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact460 : LocallyCompactSpace (sp52) :=
-  propLogic41 _ _ _ Shared03.fact966 Shared00.fact1114 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared00.fact924 Shared01.fact1153 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact461 : ¬(PrespectralSpace (sp52)) :=
-  propLogic37 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact462 : ¬(TopologyByExample.CoherentSpace (sp52)) :=
-  propLogic38 _ _ _ Shared02.fact809 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared03.fact880 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact463 : ¬(TopologicalSpace.NoetherianSpace (sp52)) :=
-  propLogic37 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact464 : ¬(ZeroDimensionalSpace (sp52)) :=
-  propLogic37 _ _ _ Shared03.fact979 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared00.fact937 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact465 : ¬(Finite (sp52)) :=
-  propLogic37 _ _ _ Shared03.fact962 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared02.fact258 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact466 : ¬(Countable (sp52)) :=
-  propLogic37 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact467 : FirstCountableTopology (sp52) :=
-  propLogic41 _ _ _ Shared03.fact965 Shared02.fact822 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared03.fact1739 Shared03.fact893 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact468 : SecondCountableTopology (sp52) :=
-  propLogic41 _ _ _ Shared03.fact971 Shared02.fact832 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared03.fact1741 Shared03.fact903 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact469 : ¬(BaireSpace (sp52)) :=
-  propLogic38 _ _ _ Shared02.fact804 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared03.fact875 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact470 : T0Space (sp52) :=
-  propLogic41 _ _ _ Shared03.fact976 Shared02.fact840 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared03.fact1747 Shared03.fact912 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.CantorTwoOriginsSpace))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition471 : Nonempty TopologyByExample.PosetTwoZeros := by
@@ -1248,411 +1248,411 @@ private theorem condition472 : Nonempty TopologyByExample.PowerNatScottSpace := 
 private theorem fact473 : ¬(TopologyByExample.TDSpace (sp55)) :=
   have _h951 : Nonempty TopologyByExample.PosetTwoZeros := condition471
   have _h953 : Nonempty TopologyByExample.PowerNatScottSpace := condition472
-  propLogic24 _ _ _ Shared03.fact997 («conditional_rule.product-t-d» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic27 _ _ _ Shared00.fact970 («conditional_rule.product-t-d» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact474 : ¬(TopologyByExample.TDSpace (sp21)) :=
-  propLogic38 _ _ _ fact473 («conditional_rule.sum-t-d» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic25 _ _ _ fact473 («conditional_rule.sum-t-d» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact475 : ¬(TopologyByExample.TDSpace (sp2)) :=
-  propLogic24 _ _ _ fact474 («conditional_rule.sum-t-d» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic27 _ _ _ fact474 («conditional_rule.sum-t-d» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact476 : ¬(T1Space (sp2)) :=
-  propLogic20 _ _ _ Shared00.fact1567 («conditional_rule.sum-t1» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic24 _ _ _ Shared01.fact1663 («conditional_rule.sum-t1» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact477 : ¬(TopologyByExample.KCSpace (sp2)) :=
-  propLogic20 _ _ _ Shared00.fact1556 («conditional_rule.sum-kc-space» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic24 _ _ _ Shared01.fact1652 («conditional_rule.sum-kc-space» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact478 : ¬(T2Space (sp2)) :=
-  propLogic20 _ _ _ Shared00.fact1569 («conditional_rule.sum-t2» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic24 _ _ _ Shared01.fact1665 («conditional_rule.sum-t2» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact479 : ¬(TopologyByExample.DSpace (sp2)) :=
-  propLogic20 _ _ _ Shared00.fact1543 («conditional_rule.sum-d-space» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic24 _ _ _ Shared01.fact1639 («conditional_rule.sum-d-space» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact480 : ¬(TopologyByExample.WellFilteredSpace (sp2)) :=
-  propLogic20 _ _ _ Shared00.fact1570 («conditional_rule.sum-well-filtered» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic24 _ _ _ Shared01.fact1666 («conditional_rule.sum-well-filtered» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact481 : ¬(TopologyByExample.SoberSpace (sp2)) :=
-  propLogic20 _ _ _ Shared00.fact1565 («conditional_rule.sum-sober» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic24 _ _ _ Shared01.fact1661 («conditional_rule.sum-sober» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact482 : ¬(AlexandrovDiscrete (sp55)) :=
   have _h972 : Nonempty TopologyByExample.PosetTwoZeros := condition471
   have _h973 : Nonempty TopologyByExample.PowerNatScottSpace := condition472
-  propLogic24 _ _ _ Shared03.fact983 («conditional_rule.product-alexandrov» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic27 _ _ _ Shared00.fact956 («conditional_rule.product-alexandrov» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact483 : ¬(AlexandrovDiscrete (sp21)) :=
-  propLogic38 _ _ _ fact482 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic25 _ _ _ fact482 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact484 : ¬(AlexandrovDiscrete (sp2)) :=
-  propLogic24 _ _ _ fact483 («conditional_rule.sum-alexandrov» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic27 _ _ _ fact483 («conditional_rule.sum-alexandrov» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact485 : TopologyByExample.CSpace (sp55) :=
-  propLogic23 _ _ _ Shared03.fact869 Shared03.fact985 (fun _ _ ↦ «conditional_rule.product-c-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic16 _ _ _ Shared03.fact995 Shared00.fact958 (fun _ _ ↦ «conditional_rule.product-c-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact486 : TopologyByExample.DSpace (sp55) :=
-  propLogic23 _ _ _ Shared03.fact870 Shared03.fact987 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic16 _ _ _ Shared03.fact997 Shared00.fact960 (fun _ _ ↦ «conditional_rule.product-d-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact487 : TopologyByExample.ScottTopologySpace (sp55) :=
   propLogic14 _ _ _ fact485 fact486 (fun _ _ ↦ «conditional_rule.c-space-d-space-implies-scott» (X := (sp55)))
 private theorem fact488 : TopologyByExample.ScottTopologySpace (sp21) :=
-  propLogic41 _ _ _ Shared03.fact872 fact487 («conditional_rule.sum-scott» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic26 _ _ _ Shared03.fact952 fact487 («conditional_rule.sum-scott» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact489 : TopologyByExample.ScottTopologySpace (sp2) :=
-  propLogic83 _ _ _ Shared00.fact1562 fact488 («conditional_rule.sum-scott» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic75 _ _ _ Shared01.fact1658 fact488 («conditional_rule.sum-scott» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact490 : ¬(TopologyByExample.BSpace (sp21)) :=
-  propLogic37 _ _ _ Shared03.fact1788 («conditional_rule.sum-b-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic23 _ _ _ Shared03.fact1410 («conditional_rule.sum-b-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact491 : ¬(TopologyByExample.BSpace (sp2)) :=
-  propLogic24 _ _ _ fact490 («conditional_rule.sum-b-space» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic27 _ _ _ fact490 («conditional_rule.sum-b-space» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact492 : ¬(TopologyByExample.CSpace (sp21)) :=
-  propLogic37 _ _ _ Shared03.fact1787 («conditional_rule.sum-c-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic23 _ _ _ Shared03.fact1409 («conditional_rule.sum-c-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact493 : ¬(TopologyByExample.CSpace (sp2)) :=
-  propLogic24 _ _ _ fact492 («conditional_rule.sum-c-space» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic27 _ _ _ fact492 («conditional_rule.sum-c-space» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact494 : TopologyByExample.CoreCompactSpace (sp55) :=
-  propLogic23 _ _ _ Shared03.fact285 Shared03.fact994 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic16 _ _ _ Shared03.fact429 Shared00.fact967 (fun _ _ ↦ «conditional_rule.product-core-compact.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact495 : TopologyByExample.CoreCompactSpace (sp21) :=
-  propLogic41 _ _ _ Shared03.fact1798 fact494 («conditional_rule.sum-core-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic26 _ _ _ Shared03.fact1418 fact494 («conditional_rule.sum-core-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact496 : TopologyByExample.CoreCompactSpace (sp2) :=
-  propLogic83 _ _ _ Shared00.fact1541 fact495 («conditional_rule.sum-core-compact» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic75 _ _ _ Shared01.fact1637 fact495 («conditional_rule.sum-core-compact» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact497 : ¬(CompactSpace (sp2)) :=
-  propLogic20 _ _ _ Shared00.fact1538 («conditional_rule.sum-compact» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic24 _ _ _ Shared01.fact1634 («conditional_rule.sum-compact» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact498 : LocallyCompactSpace (sp55) :=
-  propLogic23 _ _ _ Shared03.fact284 Shared03.fact986 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic16 _ _ _ Shared03.fact428 Shared00.fact959 (fun _ _ ↦ «conditional_rule.product-locally-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact499 : LocallyCompactSpace (sp21) :=
-  propLogic41 _ _ _ Shared03.fact1797 fact498 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic26 _ _ _ Shared03.fact1417 fact498 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact500 : LocallyCompactSpace (sp2) :=
-  propLogic83 _ _ _ Shared00.fact1557 fact499 («conditional_rule.sum-locally-compact» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic75 _ _ _ Shared01.fact1653 fact499 («conditional_rule.sum-locally-compact» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact501 : PrespectralSpace (sp55) :=
-  propLogic23 _ _ _ Shared03.fact1302 Shared03.fact993 (fun _ _ ↦ «conditional_rule.product-compact-open-basis.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic16 _ _ _ Shared03.fact1218 Shared00.fact966 (fun _ _ ↦ «conditional_rule.product-compact-open-basis.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact502 : PrespectralSpace (sp21) :=
-  propLogic41 _ _ _ Shared03.fact1795 fact501 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic26 _ _ _ Shared03.fact1416 fact501 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact503 : PrespectralSpace (sp2) :=
-  propLogic83 _ _ _ Shared00.fact1540 fact502 («conditional_rule.sum-compact-open-basis» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic75 _ _ _ Shared01.fact1636 fact502 («conditional_rule.sum-compact-open-basis» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact504 : ¬(TopologyByExample.CoherentSpace (sp55)) :=
   have _h1018 : Nonempty TopologyByExample.PosetTwoZeros := condition471
   have _h1019 : Nonempty TopologyByExample.PowerNatScottSpace := condition472
-  propLogic22 _ _ _ _ _ Shared03.fact270 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic81 _ _ _ _ _ Shared03.fact420 («conditional_rule.product-coherent-transfers» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact505 : ¬(TopologyByExample.CoherentSpace (sp21)) :=
-  propLogic38 _ _ _ fact504 («conditional_rule.sum-coherent» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic25 _ _ _ fact504 («conditional_rule.sum-coherent» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact506 : ¬(TopologyByExample.CoherentSpace (sp2)) :=
-  propLogic24 _ _ _ fact505 («conditional_rule.sum-coherent» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic27 _ _ _ fact505 («conditional_rule.sum-coherent» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact507 : ¬(TopologicalSpace.NoetherianSpace (sp2)) :=
-  propLogic20 _ _ _ Shared00.fact1558 («conditional_rule.sum-noetherian» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic24 _ _ _ Shared01.fact1654 («conditional_rule.sum-noetherian» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact508 : ¬(ZeroDimensionalSpace (sp2)) :=
-  propLogic20 _ _ _ Shared00.fact1574 («conditional_rule.sum-zero-dimensional» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic24 _ _ _ Shared01.fact1670 («conditional_rule.sum-zero-dimensional» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact509 : ¬(Finite (sp2)) :=
-  propLogic20 _ _ _ Shared00.fact1545 («conditional_rule.sum-finite» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic24 _ _ _ Shared01.fact1641 («conditional_rule.sum-finite» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact510 : ¬(Countable (sp55)) :=
   have _h1032 : Nonempty TopologyByExample.PosetTwoZeros := condition471
   have _h1033 : Nonempty TopologyByExample.PowerNatScottSpace := condition472
-  propLogic24 _ _ _ Shared03.fact982 («conditional_rule.product-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic27 _ _ _ Shared00.fact955 («conditional_rule.product-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact511 : ¬(Countable (sp21)) :=
-  propLogic38 _ _ _ fact510 («conditional_rule.sum-countable» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic25 _ _ _ fact510 («conditional_rule.sum-countable» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact512 : ¬(Countable (sp2)) :=
-  propLogic24 _ _ _ fact511 («conditional_rule.sum-countable» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic27 _ _ _ fact511 («conditional_rule.sum-countable» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact513 : FirstCountableTopology (sp55) :=
-  propLogic23 _ _ _ Shared03.fact861 Shared03.fact996 (fun _ _ ↦ «conditional_rule.product-first-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic16 _ _ _ Shared03.fact989 Shared00.fact969 (fun _ _ ↦ «conditional_rule.product-first-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact514 : FirstCountableTopology (sp21) :=
-  propLogic41 _ _ _ Shared03.fact863 fact513 («conditional_rule.sum-first-countable» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic26 _ _ _ Shared03.fact940 fact513 («conditional_rule.sum-first-countable» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact515 : FirstCountableTopology (sp2) :=
-  propLogic83 _ _ _ Shared00.fact1547 fact514 («conditional_rule.sum-first-countable» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic75 _ _ _ Shared01.fact1643 fact514 («conditional_rule.sum-first-countable» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact516 : SecondCountableTopology (sp55) :=
-  propLogic23 _ _ _ Shared03.fact876 Shared03.fact981 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic16 _ _ _ Shared03.fact1650 Shared00.fact954 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact517 : SecondCountableTopology (sp21) :=
-  propLogic41 _ _ _ Shared03.fact862 fact516 («conditional_rule.sum-second-countable» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic26 _ _ _ Shared03.fact939 fact516 («conditional_rule.sum-second-countable» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact518 : SecondCountableTopology (sp2) :=
-  propLogic83 _ _ _ Shared00.fact1564 fact517 («conditional_rule.sum-second-countable» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic75 _ _ _ Shared01.fact1660 fact517 («conditional_rule.sum-second-countable» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact519 : ¬(BaireSpace (sp2)) :=
-  propLogic20 _ _ _ Shared00.fact1529 («conditional_rule.sum-baire» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic24 _ _ _ Shared01.fact1625 («conditional_rule.sum-baire» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact520 : T0Space (sp55) :=
-  propLogic23 _ _ _ Shared03.fact321 Shared03.fact980 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic16 _ _ _ Shared03.fact465 Shared00.fact953 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact521 : T0Space (sp21) :=
-  propLogic41 _ _ _ Shared03.fact885 fact520 («conditional_rule.sum-t0» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic26 _ _ _ Shared03.fact974 fact520 («conditional_rule.sum-t0» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact522 : T0Space (sp2) :=
-  propLogic83 _ _ _ Shared00.fact1566 fact521 («conditional_rule.sum-t0» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
+  propLogic75 _ _ _ Shared01.fact1662 fact521 («conditional_rule.sum-t0» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.NatUpperSpace))) (Y := (sp21)))
 private theorem fact523 : ¬(TopologyByExample.TDSpace (sp0)) :=
-  propLogic20 _ _ _ Shared03.fact1591 («conditional_rule.sum-t-d» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic24 _ _ _ Shared00.fact1537 («conditional_rule.sum-t-d» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact524 : ¬(T1Space (sp0)) :=
-  propLogic20 _ _ _ Shared03.fact1593 («conditional_rule.sum-t1» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic24 _ _ _ Shared00.fact1539 («conditional_rule.sum-t1» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact525 : ¬(TopologyByExample.KCSpace (sp0)) :=
-  propLogic20 _ _ _ Shared03.fact1586 («conditional_rule.sum-kc-space» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic24 _ _ _ Shared00.fact1532 («conditional_rule.sum-kc-space» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact526 : ¬(T2Space (sp0)) :=
-  propLogic20 _ _ _ Shared03.fact1595 («conditional_rule.sum-t2» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic24 _ _ _ Shared00.fact1541 («conditional_rule.sum-t2» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact527 : ¬(TopologyByExample.DSpace (sp0)) :=
-  propLogic24 _ _ _ Shared00.fact1650 («conditional_rule.sum-d-space» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic27 _ _ _ Shared01.fact1746 («conditional_rule.sum-d-space» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact528 : ¬(TopologyByExample.WellFilteredSpace (sp0)) :=
-  propLogic24 _ _ _ Shared00.fact1657 («conditional_rule.sum-well-filtered» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic27 _ _ _ Shared01.fact1753 («conditional_rule.sum-well-filtered» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact529 : ¬(TopologyByExample.SoberSpace (sp0)) :=
-  propLogic24 _ _ _ Shared00.fact1655 («conditional_rule.sum-sober» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic27 _ _ _ Shared01.fact1751 («conditional_rule.sum-sober» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact530 : ¬(AlexandrovDiscrete (sp0)) :=
-  propLogic20 _ _ _ Shared03.fact1563 («conditional_rule.sum-alexandrov» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic24 _ _ _ Shared00.fact1509 («conditional_rule.sum-alexandrov» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact531 : ¬(TopologyByExample.ScottTopologySpace (sp0)) :=
-  propLogic24 _ _ _ Shared00.fact1653 («conditional_rule.sum-scott» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic27 _ _ _ Shared01.fact1749 («conditional_rule.sum-scott» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact532 : TopologyByExample.BSpace (sp0) :=
-  propLogic83 _ _ _ Shared03.fact1565 Shared00.fact1643 («conditional_rule.sum-b-space» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic75 _ _ _ Shared00.fact1511 Shared01.fact1739 («conditional_rule.sum-b-space» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact533 : TopologyByExample.CSpace (sp0) :=
-  propLogic83 _ _ _ Shared03.fact1567 Shared00.fact1645 («conditional_rule.sum-c-space» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic75 _ _ _ Shared00.fact1513 Shared01.fact1741 («conditional_rule.sum-c-space» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact534 : TopologyByExample.CoreCompactSpace (sp0) :=
-  propLogic83 _ _ _ Shared03.fact1572 Shared00.fact1649 («conditional_rule.sum-core-compact» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic75 _ _ _ Shared00.fact1518 Shared01.fact1745 («conditional_rule.sum-core-compact» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact535 : ¬(CompactSpace (sp0)) :=
-  propLogic20 _ _ _ Shared03.fact1569 («conditional_rule.sum-compact» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic24 _ _ _ Shared00.fact1515 («conditional_rule.sum-compact» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact536 : LocallyCompactSpace (sp0) :=
-  propLogic83 _ _ _ Shared03.fact1587 Shared00.fact1652 («conditional_rule.sum-locally-compact» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic75 _ _ _ Shared00.fact1533 Shared01.fact1748 («conditional_rule.sum-locally-compact» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact537 : PrespectralSpace (sp0) :=
-  propLogic83 _ _ _ Shared03.fact1571 Shared00.fact1648 («conditional_rule.sum-compact-open-basis» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic75 _ _ _ Shared00.fact1517 Shared01.fact1744 («conditional_rule.sum-compact-open-basis» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact538 : ¬(TopologyByExample.CoherentSpace (sp0)) :=
-  propLogic24 _ _ _ Shared00.fact1646 («conditional_rule.sum-coherent» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic27 _ _ _ Shared01.fact1742 («conditional_rule.sum-coherent» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact539 : ¬(TopologicalSpace.NoetherianSpace (sp0)) :=
-  propLogic20 _ _ _ Shared03.fact1588 («conditional_rule.sum-noetherian» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic24 _ _ _ Shared00.fact1534 («conditional_rule.sum-noetherian» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact540 : ¬(ZeroDimensionalSpace (sp0)) :=
-  propLogic20 _ _ _ Shared03.fact1599 («conditional_rule.sum-zero-dimensional» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic24 _ _ _ Shared00.fact1545 («conditional_rule.sum-zero-dimensional» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact541 : ¬(Finite (sp0)) :=
-  propLogic20 _ _ _ Shared03.fact1575 («conditional_rule.sum-finite» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic24 _ _ _ Shared00.fact1521 («conditional_rule.sum-finite» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact542 : ¬(Countable (sp0)) :=
-  propLogic20 _ _ _ Shared03.fact1573 («conditional_rule.sum-countable» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic24 _ _ _ Shared00.fact1519 («conditional_rule.sum-countable» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact543 : FirstCountableTopology (sp0) :=
-  propLogic83 _ _ _ Shared03.fact1577 Shared00.fact1651 («conditional_rule.sum-first-countable» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic75 _ _ _ Shared00.fact1523 Shared01.fact1747 («conditional_rule.sum-first-countable» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact544 : SecondCountableTopology (sp0) :=
-  propLogic83 _ _ _ Shared03.fact1590 Shared00.fact1654 («conditional_rule.sum-second-countable» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic75 _ _ _ Shared00.fact1536 Shared01.fact1750 («conditional_rule.sum-second-countable» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact545 : ¬(BaireSpace (sp0)) :=
-  propLogic24 _ _ _ Shared00.fact1644 («conditional_rule.sum-baire» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic27 _ _ _ Shared01.fact1740 («conditional_rule.sum-baire» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact546 : T0Space (sp0) :=
-  propLogic83 _ _ _ Shared03.fact1592 Shared00.fact1656 («conditional_rule.sum-t0» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic75 _ _ _ Shared00.fact1538 Shared01.fact1752 («conditional_rule.sum-t0» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact547 : ¬(TopologyByExample.TDSpace (sp27)) :=
-  propLogic34 _ _ _ fact473 («conditional_rule.sum-t-d» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic31 _ _ _ fact473 («conditional_rule.sum-t-d» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact548 : ¬(TopologyByExample.TDSpace (sp11)) :=
-  propLogic34 _ _ _ fact547 («conditional_rule.sum-t-d» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic31 _ _ _ fact547 («conditional_rule.sum-t-d» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact549 : ¬(T1Space (sp11)) :=
-  propLogic31 _ _ _ Shared03.fact1583 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic33 _ _ _ Shared02.fact566 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact550 : ¬(TopologyByExample.KCSpace (sp11)) :=
-  propLogic31 _ _ _ Shared03.fact1585 («conditional_rule.sum-kc-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic33 _ _ _ Shared02.fact568 («conditional_rule.sum-kc-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact551 : ¬(T2Space (sp11)) :=
-  propLogic31 _ _ _ Shared03.fact1594 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic33 _ _ _ Shared02.fact575 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact552 : ¬(TopologyByExample.DSpace (sp27)) :=
-  propLogic31 _ _ _ Shared03.fact203 («conditional_rule.sum-d-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact251 («conditional_rule.sum-d-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact553 : ¬(TopologyByExample.DSpace (sp11)) :=
-  propLogic34 _ _ _ fact552 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic31 _ _ _ fact552 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact554 : ¬(TopologyByExample.WellFilteredSpace (sp27)) :=
-  propLogic31 _ _ _ Shared03.fact736 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact275 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact555 : ¬(TopologyByExample.WellFilteredSpace (sp11)) :=
-  propLogic34 _ _ _ fact554 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic31 _ _ _ fact554 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact556 : ¬(TopologyByExample.SoberSpace (sp27)) :=
-  propLogic31 _ _ _ Shared03.fact737 («conditional_rule.sum-sober» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact276 («conditional_rule.sum-sober» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact557 : ¬(TopologyByExample.SoberSpace (sp11)) :=
-  propLogic34 _ _ _ fact556 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic31 _ _ _ fact556 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact558 : ¬(AlexandrovDiscrete (sp27)) :=
-  propLogic34 _ _ _ fact482 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic31 _ _ _ fact482 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact559 : ¬(AlexandrovDiscrete (sp11)) :=
-  propLogic34 _ _ _ fact558 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic31 _ _ _ fact558 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact560 : TopologyByExample.ScottTopologySpace (sp27) :=
-  propLogic40 _ _ _ Shared03.fact734 fact487 («conditional_rule.sum-scott» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact1506 fact487 («conditional_rule.sum-scott» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact561 : TopologyByExample.ScottTopologySpace (sp11) :=
-  propLogic40 _ _ _ Shared03.fact1881 fact560 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic35 _ _ _ Shared03.fact1866 fact560 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact562 : TopologyByExample.BSpace (sp55) :=
-  propLogic23 _ _ _ Shared03.fact868 Shared03.fact984 (fun _ _ ↦ «conditional_rule.product-b-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic16 _ _ _ Shared03.fact994 Shared00.fact957 (fun _ _ ↦ «conditional_rule.product-b-space.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact563 : TopologyByExample.BSpace (sp27) :=
-  propLogic40 _ _ _ Shared03.fact726 fact562 («conditional_rule.sum-b-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact1488 fact562 («conditional_rule.sum-b-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact564 : TopologyByExample.BSpace (sp11) :=
-  propLogic40 _ _ _ Shared03.fact1564 fact563 («conditional_rule.sum-b-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic35 _ _ _ Shared03.fact1519 fact563 («conditional_rule.sum-b-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact565 : TopologyByExample.CSpace (sp27) :=
-  propLogic40 _ _ _ Shared03.fact728 fact485 («conditional_rule.sum-c-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact1491 fact485 («conditional_rule.sum-c-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact566 : TopologyByExample.CSpace (sp11) :=
-  propLogic40 _ _ _ Shared03.fact1566 fact565 («conditional_rule.sum-c-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic35 _ _ _ Shared03.fact1520 fact565 («conditional_rule.sum-c-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact567 : TopologyByExample.CoreCompactSpace (sp27) :=
-  propLogic40 _ _ _ Shared03.fact190 fact494 («conditional_rule.sum-core-compact» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact242 fact494 («conditional_rule.sum-core-compact» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact568 : TopologyByExample.CoreCompactSpace (sp11) :=
-  propLogic40 _ _ _ Shared03.fact184 fact567 («conditional_rule.sum-core-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic35 _ _ _ Shared03.fact1537 fact567 («conditional_rule.sum-core-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact569 : ¬(CompactSpace (sp11)) :=
-  propLogic31 _ _ _ Shared03.fact174 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic33 _ _ _ Shared03.fact1532 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact570 : LocallyCompactSpace (sp27) :=
-  propLogic40 _ _ _ Shared03.fact189 fact498 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact241 fact498 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact571 : LocallyCompactSpace (sp11) :=
-  propLogic40 _ _ _ Shared03.fact183 fact570 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic35 _ _ _ Shared03.fact1536 fact570 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact572 : PrespectralSpace (sp27) :=
-  propLogic40 _ _ _ Shared03.fact730 fact501 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact1024 fact501 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact573 : PrespectralSpace (sp11) :=
-  propLogic40 _ _ _ Shared03.fact1570 fact572 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic35 _ _ _ Shared02.fact553 fact572 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact574 : ¬(TopologyByExample.CoherentSpace (sp27)) :=
-  propLogic34 _ _ _ fact504 («conditional_rule.sum-coherent» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic31 _ _ _ fact504 («conditional_rule.sum-coherent» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact575 : ¬(TopologyByExample.CoherentSpace (sp11)) :=
-  propLogic34 _ _ _ fact574 («conditional_rule.sum-coherent» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic31 _ _ _ fact574 («conditional_rule.sum-coherent» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact576 : ¬(TopologicalSpace.NoetherianSpace (sp11)) :=
-  propLogic31 _ _ _ Shared03.fact223 («conditional_rule.sum-noetherian» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic33 _ _ _ Shared03.fact1586 («conditional_rule.sum-noetherian» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact577 : ¬(ZeroDimensionalSpace (sp11)) :=
-  propLogic31 _ _ _ Shared03.fact1598 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic33 _ _ _ Shared02.fact577 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact578 : ¬(Finite (sp11)) :=
-  propLogic31 _ _ _ Shared03.fact1574 («conditional_rule.sum-finite» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic33 _ _ _ Shared02.fact560 («conditional_rule.sum-finite» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact579 : ¬(Countable (sp27)) :=
-  propLogic34 _ _ _ fact510 («conditional_rule.sum-countable» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic31 _ _ _ fact510 («conditional_rule.sum-countable» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact580 : ¬(Countable (sp11)) :=
-  propLogic34 _ _ _ fact579 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic31 _ _ _ fact579 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact581 : FirstCountableTopology (sp27) :=
-  propLogic40 _ _ _ Shared03.fact732 fact513 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact259 fact513 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact582 : FirstCountableTopology (sp11) :=
-  propLogic40 _ _ _ Shared03.fact1576 fact581 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic35 _ _ _ Shared03.fact1545 fact581 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact583 : SecondCountableTopology (sp27) :=
-  propLogic40 _ _ _ Shared03.fact735 fact516 («conditional_rule.sum-second-countable» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact271 fact516 («conditional_rule.sum-second-countable» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact584 : SecondCountableTopology (sp11) :=
-  propLogic40 _ _ _ Shared03.fact1589 fact583 («conditional_rule.sum-second-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic35 _ _ _ Shared03.fact1557 fact583 («conditional_rule.sum-second-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact585 : ¬(BaireSpace (sp27)) :=
-  propLogic31 _ _ _ Shared03.fact727 («conditional_rule.sum-baire» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact1017 («conditional_rule.sum-baire» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact586 : ¬(BaireSpace (sp11)) :=
-  propLogic34 _ _ _ fact585 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic31 _ _ _ fact585 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact587 : T0Space (sp27) :=
-  propLogic40 _ _ _ Shared03.fact249 fact520 («conditional_rule.sum-t0» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact274 fact520 («conditional_rule.sum-t0» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact588 : T0Space (sp11) :=
-  propLogic40 _ _ _ Shared03.fact246 fact587 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
+  propLogic35 _ _ _ Shared03.fact1562 fact587 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp27)))
 private theorem fact589 : ¬(TopologyByExample.TDSpace (sp9)) :=
-  propLogic34 _ _ _ fact474 («conditional_rule.sum-t-d» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic31 _ _ _ fact474 («conditional_rule.sum-t-d» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact590 : ¬(T1Space (sp9)) :=
-  propLogic31 _ _ _ Shared03.fact739 («conditional_rule.sum-t1» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic33 _ _ _ Shared03.fact1042 («conditional_rule.sum-t1» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact591 : ¬(TopologyByExample.KCSpace (sp9)) :=
-  propLogic31 _ _ _ Shared03.fact733 («conditional_rule.sum-kc-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic33 _ _ _ Shared03.fact1195 («conditional_rule.sum-kc-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact592 : ¬(T2Space (sp9)) :=
-  propLogic31 _ _ _ Shared03.fact740 («conditional_rule.sum-t2» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic33 _ _ _ Shared03.fact1205 («conditional_rule.sum-t2» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact593 : ¬(TopologyByExample.DSpace (sp9)) :=
-  propLogic31 _ _ _ Shared03.fact203 («conditional_rule.sum-d-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic33 _ _ _ Shared03.fact251 («conditional_rule.sum-d-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact594 : ¬(TopologyByExample.WellFilteredSpace (sp9)) :=
-  propLogic31 _ _ _ Shared03.fact736 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic33 _ _ _ Shared03.fact275 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact595 : ¬(TopologyByExample.SoberSpace (sp9)) :=
-  propLogic31 _ _ _ Shared03.fact737 («conditional_rule.sum-sober» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic33 _ _ _ Shared03.fact276 («conditional_rule.sum-sober» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact596 : ¬(AlexandrovDiscrete (sp9)) :=
-  propLogic34 _ _ _ fact483 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic31 _ _ _ fact483 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact597 : TopologyByExample.ScottTopologySpace (sp9) :=
-  propLogic40 _ _ _ Shared03.fact734 fact488 («conditional_rule.sum-scott» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared03.fact1506 fact488 («conditional_rule.sum-scott» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact598 : ¬(TopologyByExample.BSpace (sp9)) :=
-  propLogic34 _ _ _ fact490 («conditional_rule.sum-b-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic31 _ _ _ fact490 («conditional_rule.sum-b-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact599 : ¬(TopologyByExample.CSpace (sp9)) :=
-  propLogic34 _ _ _ fact492 («conditional_rule.sum-c-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic31 _ _ _ fact492 («conditional_rule.sum-c-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact600 : TopologyByExample.CoreCompactSpace (sp9) :=
-  propLogic40 _ _ _ Shared03.fact190 fact495 («conditional_rule.sum-core-compact» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared03.fact242 fact495 («conditional_rule.sum-core-compact» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact601 : CompactSpace (sp55) :=
-  propLogic23 _ _ _ Shared03.fact275 Shared03.fact992 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic16 _ _ _ Shared03.fact423 Shared00.fact965 (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact602 : CompactSpace (sp21) :=
-  propLogic41 _ _ _ Shared03.fact1793 fact601 («conditional_rule.sum-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic26 _ _ _ Shared03.fact1768 fact601 («conditional_rule.sum-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact603 : CompactSpace (sp9) :=
-  propLogic40 _ _ _ Shared03.fact279 fact602 («conditional_rule.sum-compact» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared03.fact233 fact602 («conditional_rule.sum-compact» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact604 : LocallyCompactSpace (sp9) :=
-  propLogic40 _ _ _ Shared03.fact189 fact499 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared03.fact241 fact499 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact605 : PrespectralSpace (sp9) :=
-  propLogic40 _ _ _ Shared03.fact730 fact502 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared03.fact1024 fact502 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact606 : ¬(TopologyByExample.CoherentSpace (sp9)) :=
-  propLogic34 _ _ _ fact505 («conditional_rule.sum-coherent» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic31 _ _ _ fact505 («conditional_rule.sum-coherent» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact607 : ¬(TopologicalSpace.NoetherianSpace (sp55)) :=
   have _h1228 : Nonempty TopologyByExample.PosetTwoZeros := condition471
   have _h1229 : Nonempty TopologyByExample.PowerNatScottSpace := condition472
-  propLogic20 _ _ _ Shared03.fact307 («conditional_rule.product-noetherian» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic24 _ _ _ Shared03.fact452 («conditional_rule.product-noetherian» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact608 : ¬(TopologicalSpace.NoetherianSpace (sp21)) :=
-  propLogic38 _ _ _ fact607 («conditional_rule.sum-noetherian» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic25 _ _ _ fact607 («conditional_rule.sum-noetherian» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact609 : ¬(TopologicalSpace.NoetherianSpace (sp9)) :=
-  propLogic34 _ _ _ fact608 («conditional_rule.sum-noetherian» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic31 _ _ _ fact608 («conditional_rule.sum-noetherian» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact610 : ¬(ZeroDimensionalSpace (sp9)) :=
-  propLogic31 _ _ _ Shared03.fact742 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic33 _ _ _ Shared03.fact1209 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact611 : ¬(Finite (sp9)) :=
-  propLogic31 _ _ _ Shared03.fact731 («conditional_rule.sum-finite» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic33 _ _ _ Shared03.fact254 («conditional_rule.sum-finite» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact612 : ¬(Countable (sp9)) :=
-  propLogic34 _ _ _ fact511 («conditional_rule.sum-countable» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic31 _ _ _ fact511 («conditional_rule.sum-countable» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact613 : FirstCountableTopology (sp9) :=
-  propLogic40 _ _ _ Shared03.fact732 fact514 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared03.fact259 fact514 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact614 : SecondCountableTopology (sp9) :=
-  propLogic40 _ _ _ Shared03.fact735 fact517 («conditional_rule.sum-second-countable» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared03.fact271 fact517 («conditional_rule.sum-second-countable» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact615 : ¬(BaireSpace (sp9)) :=
-  propLogic31 _ _ _ Shared03.fact727 («conditional_rule.sum-baire» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic33 _ _ _ Shared03.fact1017 («conditional_rule.sum-baire» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact616 : T0Space (sp9) :=
-  propLogic40 _ _ _ Shared03.fact249 fact521 («conditional_rule.sum-t0» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared03.fact274 fact521 («conditional_rule.sum-t0» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp21)))
 private theorem fact617 : ¬(TopologyByExample.TDSpace (sp4)) :=
-  propLogic37 _ _ _ Shared03.fact997 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic23 _ _ _ Shared00.fact970 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact618 : ¬(T1Space (sp4)) :=
-  propLogic37 _ _ _ Shared03.fact998 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic23 _ _ _ Shared00.fact971 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact619 : ¬(TopologyByExample.KCSpace (sp4)) :=
-  propLogic37 _ _ _ Shared03.fact1000 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic23 _ _ _ Shared00.fact973 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact620 : ¬(T2Space (sp4)) :=
-  propLogic37 _ _ _ Shared03.fact1003 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic23 _ _ _ Shared00.fact976 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact621 : ¬(TopologyByExample.DSpace (sp4)) :=
-  propLogic38 _ _ _ Shared00.fact1650 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic25 _ _ _ Shared01.fact1746 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact622 : ¬(TopologyByExample.WellFilteredSpace (sp4)) :=
-  propLogic38 _ _ _ Shared00.fact1657 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic25 _ _ _ Shared01.fact1753 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact623 : ¬(TopologyByExample.SoberSpace (sp4)) :=
-  propLogic38 _ _ _ Shared00.fact1655 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic25 _ _ _ Shared01.fact1751 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact624 : ¬(AlexandrovDiscrete (sp4)) :=
-  propLogic37 _ _ _ Shared03.fact983 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic23 _ _ _ Shared00.fact956 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact625 : ¬(TopologyByExample.ScottTopologySpace (sp4)) :=
-  propLogic38 _ _ _ Shared00.fact1653 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic25 _ _ _ Shared01.fact1749 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact626 : TopologyByExample.BSpace (sp4) :=
-  propLogic41 _ _ _ Shared03.fact984 Shared00.fact1643 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic26 _ _ _ Shared00.fact957 Shared01.fact1739 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact627 : TopologyByExample.CSpace (sp4) :=
-  propLogic41 _ _ _ Shared03.fact985 Shared00.fact1645 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic26 _ _ _ Shared00.fact958 Shared01.fact1741 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact628 : TopologyByExample.CoreCompactSpace (sp4) :=
-  propLogic41 _ _ _ Shared03.fact994 Shared00.fact1649 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic26 _ _ _ Shared00.fact967 Shared01.fact1745 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact629 : CompactSpace (sp4) :=
-  propLogic41 _ _ _ Shared03.fact992 Shared00.fact1647 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic26 _ _ _ Shared00.fact965 Shared01.fact1743 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact630 : LocallyCompactSpace (sp4) :=
-  propLogic41 _ _ _ Shared03.fact986 Shared00.fact1652 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic26 _ _ _ Shared00.fact959 Shared01.fact1748 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact631 : PrespectralSpace (sp4) :=
-  propLogic41 _ _ _ Shared03.fact993 Shared00.fact1648 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic26 _ _ _ Shared00.fact966 Shared01.fact1744 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact632 : ¬(TopologyByExample.CoherentSpace (sp4)) :=
-  propLogic38 _ _ _ Shared00.fact1646 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic25 _ _ _ Shared01.fact1742 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact633 : ¬(TopologicalSpace.NoetherianSpace (sp4)) :=
-  propLogic37 _ _ _ Shared03.fact1001 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic23 _ _ _ Shared00.fact974 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact634 : ¬(ZeroDimensionalSpace (sp4)) :=
-  propLogic37 _ _ _ Shared03.fact1005 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic23 _ _ _ Shared00.fact978 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact635 : ¬(Finite (sp4)) :=
-  propLogic37 _ _ _ Shared03.fact995 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic23 _ _ _ Shared00.fact968 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact636 : ¬(Countable (sp4)) :=
-  propLogic37 _ _ _ Shared03.fact982 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic23 _ _ _ Shared00.fact955 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact637 : FirstCountableTopology (sp4) :=
-  propLogic41 _ _ _ Shared03.fact996 Shared00.fact1651 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic26 _ _ _ Shared00.fact969 Shared01.fact1747 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact638 : SecondCountableTopology (sp4) :=
-  propLogic41 _ _ _ Shared03.fact981 Shared00.fact1654 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic26 _ _ _ Shared00.fact954 Shared01.fact1750 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact639 : ¬(BaireSpace (sp4)) :=
-  propLogic38 _ _ _ Shared00.fact1644 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic25 _ _ _ Shared01.fact1740 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact640 : T0Space (sp4) :=
-  propLogic41 _ _ _ Shared03.fact980 Shared00.fact1656 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
+  propLogic26 _ _ _ Shared00.fact953 Shared01.fact1752 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace)))))
 private theorem fact641 : ¬(T1Space (sp27)) :=
-  propLogic31 _ _ _ Shared03.fact739 («conditional_rule.sum-t1» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact1042 («conditional_rule.sum-t1» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact642 : ¬(TopologyByExample.KCSpace (sp27)) :=
-  propLogic31 _ _ _ Shared03.fact733 («conditional_rule.sum-kc-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact1195 («conditional_rule.sum-kc-space» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact643 : ¬(T2Space (sp27)) :=
-  propLogic31 _ _ _ Shared03.fact740 («conditional_rule.sum-t2» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact1205 («conditional_rule.sum-t2» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact644 : CompactSpace (sp27) :=
-  propLogic40 _ _ _ Shared03.fact279 fact601 («conditional_rule.sum-compact» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact233 fact601 («conditional_rule.sum-compact» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact645 : ¬(TopologicalSpace.NoetherianSpace (sp27)) :=
-  propLogic34 _ _ _ fact607 («conditional_rule.sum-noetherian» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic31 _ _ _ fact607 («conditional_rule.sum-noetherian» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact646 : ¬(ZeroDimensionalSpace (sp27)) :=
-  propLogic31 _ _ _ Shared03.fact742 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact1209 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact647 : ¬(Finite (sp27)) :=
-  propLogic31 _ _ _ Shared03.fact731 («conditional_rule.sum-finite» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact254 («conditional_rule.sum-finite» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp55)))
 private theorem fact648 : ¬(TopologyByExample.TDSpace (sp74)) :=
-  propLogic34 _ _ _ Shared03.fact997 («conditional_rule.sum-t-d» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic31 _ _ _ Shared00.fact970 («conditional_rule.sum-t-d» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact649 : ¬(T1Space (sp74)) :=
-  propLogic34 _ _ _ Shared03.fact998 («conditional_rule.sum-t1» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic31 _ _ _ Shared00.fact971 («conditional_rule.sum-t1» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact650 : ¬(TopologyByExample.KCSpace (sp74)) :=
-  propLogic34 _ _ _ Shared03.fact1000 («conditional_rule.sum-kc-space» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic31 _ _ _ Shared00.fact973 («conditional_rule.sum-kc-space» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact651 : ¬(T2Space (sp74)) :=
-  propLogic34 _ _ _ Shared03.fact1003 («conditional_rule.sum-t2» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic31 _ _ _ Shared00.fact976 («conditional_rule.sum-t2» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact652 : TopologyByExample.DSpace (sp74) :=
-  propLogic40 _ _ _ Shared03.fact1396 Shared03.fact987 («conditional_rule.sum-d-space» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic35 _ _ _ Shared03.fact1389 Shared00.fact960 («conditional_rule.sum-d-space» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact653 : TopologyByExample.WellFilteredSpace (sp74) :=
-  propLogic40 _ _ _ Shared03.fact1401 Shared03.fact989 («conditional_rule.sum-well-filtered» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic35 _ _ _ Shared03.fact1394 Shared00.fact962 («conditional_rule.sum-well-filtered» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact654 : TopologyByExample.SoberSpace (sp74) :=
-  propLogic40 _ _ _ Shared03.fact1268 Shared03.fact988 («conditional_rule.sum-sober» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic35 _ _ _ Shared03.fact58 Shared00.fact961 («conditional_rule.sum-sober» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact655 : ¬(AlexandrovDiscrete (sp74)) :=
-  propLogic34 _ _ _ Shared03.fact983 («conditional_rule.sum-alexandrov» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic31 _ _ _ Shared00.fact956 («conditional_rule.sum-alexandrov» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact656 : ¬(TopologyByExample.ScottTopologySpace (sp74)) :=
-  propLogic31 _ _ _ Shared03.fact1399 («conditional_rule.sum-scott» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic33 _ _ _ Shared03.fact1392 («conditional_rule.sum-scott» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact657 : ¬(TopologyByExample.BSpace (sp74)) :=
-  propLogic31 _ _ _ Shared03.fact1389 («conditional_rule.sum-b-space» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic33 _ _ _ Shared03.fact1381 («conditional_rule.sum-b-space» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact658 : ¬(TopologyByExample.CSpace (sp74)) :=
-  propLogic31 _ _ _ Shared03.fact1388 («conditional_rule.sum-c-space» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic33 _ _ _ Shared03.fact1380 («conditional_rule.sum-c-space» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact659 : ¬(TopologyByExample.CoreCompactSpace (sp74)) :=
-  propLogic31 _ _ _ Shared03.fact1269 («conditional_rule.sum-core-compact» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic33 _ _ _ Shared03.fact59 («conditional_rule.sum-core-compact» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact660 : ¬(CompactSpace (sp74)) :=
-  propLogic31 _ _ _ Shared03.fact1392 («conditional_rule.sum-compact» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic33 _ _ _ Shared03.fact53 («conditional_rule.sum-compact» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact661 : ¬(LocallyCompactSpace (sp74)) :=
-  propLogic31 _ _ _ Shared03.fact1264 («conditional_rule.sum-locally-compact» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic33 _ _ _ Shared03.fact55 («conditional_rule.sum-locally-compact» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact662 : ¬(PrespectralSpace (sp74)) :=
-  propLogic31 _ _ _ Shared03.fact1393 («conditional_rule.sum-compact-open-basis» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic33 _ _ _ Shared03.fact56 («conditional_rule.sum-compact-open-basis» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact663 : TopologyByExample.CoherentSpace (sp74) :=
-  propLogic40 _ _ _ Shared03.fact1391 Shared03.fact991 («conditional_rule.sum-coherent» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic35 _ _ _ Shared03.fact1386 Shared00.fact964 («conditional_rule.sum-coherent» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact664 : ¬(TopologicalSpace.NoetherianSpace (sp74)) :=
-  propLogic34 _ _ _ Shared03.fact1001 («conditional_rule.sum-noetherian» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic31 _ _ _ Shared00.fact974 («conditional_rule.sum-noetherian» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact665 : ¬(ZeroDimensionalSpace (sp74)) :=
-  propLogic34 _ _ _ Shared03.fact1005 («conditional_rule.sum-zero-dimensional» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic31 _ _ _ Shared00.fact978 («conditional_rule.sum-zero-dimensional» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact666 : ¬(Finite (sp74)) :=
-  propLogic34 _ _ _ Shared03.fact995 («conditional_rule.sum-finite» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic31 _ _ _ Shared00.fact968 («conditional_rule.sum-finite» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact667 : ¬(Countable (sp74)) :=
-  propLogic34 _ _ _ Shared03.fact982 («conditional_rule.sum-countable» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic31 _ _ _ Shared00.fact955 («conditional_rule.sum-countable» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact668 : FirstCountableTopology (sp74) :=
-  propLogic40 _ _ _ Shared03.fact28 Shared03.fact996 («conditional_rule.sum-first-countable» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic35 _ _ _ Shared03.fact44 Shared00.fact969 («conditional_rule.sum-first-countable» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact669 : SecondCountableTopology (sp74) :=
-  propLogic40 _ _ _ Shared03.fact29 Shared03.fact981 («conditional_rule.sum-second-countable» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic35 _ _ _ Shared03.fact145 Shared00.fact954 («conditional_rule.sum-second-countable» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact670 : ¬(BaireSpace (sp74)) :=
-  propLogic31 _ _ _ Shared03.fact1256 («conditional_rule.sum-baire» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic33 _ _ _ Shared03.fact1385 («conditional_rule.sum-baire» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact671 : T0Space (sp74) :=
-  propLogic40 _ _ _ Shared03.fact1289 Shared03.fact980 («conditional_rule.sum-t0» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic35 _ _ _ Shared03.fact69 Shared00.fact953 («conditional_rule.sum-t0» (X := (ℚ)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact672 : ¬(TopologyByExample.TDSpace (sp50)) :=
   propLogic1 _ _ fact648 («conditional_rule.open-extension-t-d» (X := (sp74)))
 set_option maxHeartbeats 0 in
@@ -1669,13 +1669,13 @@ private theorem condition674 : Nonempty (sp74) := by
   exact h1360
 private theorem fact675 : ¬(T1Space (sp50)) :=
   have _h1363 : Nonempty (sp74) := condition674
-  propLogic25 _ («conditional_rule.open-extension-not-t1» (X := (sp74)))
+  propLogic19 _ («conditional_rule.open-extension-not-t1» (X := (sp74)))
 private theorem fact676 : ¬(TopologyByExample.KCSpace (sp50)) :=
   have _h1366 : Nonempty (sp74) := condition674
-  propLogic25 _ («conditional_rule.open-extension-not-kc-space» (X := (sp74)))
+  propLogic19 _ («conditional_rule.open-extension-not-kc-space» (X := (sp74)))
 private theorem fact677 : ¬(T2Space (sp50)) :=
   have _h1369 : Nonempty (sp74) := condition674
-  propLogic25 _ («conditional_rule.open-extension-not-t2» (X := (sp74)))
+  propLogic19 _ («conditional_rule.open-extension-not-t2» (X := (sp74)))
 private theorem fact678 : TopologyByExample.DSpace (sp50) :=
   propLogic0 _ _ fact652 («conditional_rule.open-extension-d-space» (X := (sp74)))
 private theorem fact679 : TopologyByExample.WellFilteredSpace (sp50) :=
@@ -1704,7 +1704,7 @@ private theorem fact690 : ¬(TopologicalSpace.NoetherianSpace (sp50)) :=
   propLogic1 _ _ fact664 («conditional_rule.open-extension-noetherian» (X := (sp74)))
 private theorem fact691 : ¬(ZeroDimensionalSpace (sp50)) :=
   have _h1398 : Nonempty (sp74) := condition674
-  propLogic25 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (sp74)))
+  propLogic19 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (sp74)))
 private theorem fact692 : ¬(Finite (sp50)) :=
   propLogic1 _ _ fact666 («conditional_rule.open-extension-finite» (X := (sp74)))
 private theorem fact693 : ¬(Countable (sp50)) :=
@@ -1718,245 +1718,245 @@ private theorem fact696 : ¬(BaireSpace (sp50)) :=
 private theorem fact697 : T0Space (sp50) :=
   propLogic0 _ _ fact671 («conditional_rule.open-extension-t0» (X := (sp74)))
 private theorem fact698 : ¬(TopologyByExample.TDSpace (sp75)) :=
-  propLogic34 _ _ _ Shared02.fact1254 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic31 _ _ _ Shared03.fact1310 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact699 : ¬(T1Space (sp75)) :=
-  propLogic34 _ _ _ Shared02.fact1257 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic31 _ _ _ Shared03.fact1313 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact700 : ¬(TopologyByExample.KCSpace (sp75)) :=
-  propLogic34 _ _ _ Shared02.fact1358 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic31 _ _ _ Shared03.fact1402 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact701 : ¬(T2Space (sp75)) :=
-  propLogic34 _ _ _ Shared02.fact1360 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic31 _ _ _ Shared03.fact1404 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact702 : ¬(TopologyByExample.DSpace (sp75)) :=
-  propLogic34 _ _ _ Shared03.fact856 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic31 _ _ _ Shared03.fact927 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact703 : ¬(TopologyByExample.WellFilteredSpace (sp75)) :=
-  propLogic34 _ _ _ Shared03.fact881 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic31 _ _ _ Shared03.fact964 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact704 : ¬(TopologyByExample.SoberSpace (sp75)) :=
-  propLogic34 _ _ _ Shared03.fact882 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic31 _ _ _ Shared03.fact965 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact705 : ¬(AlexandrovDiscrete (sp75)) :=
-  propLogic31 _ _ _ Shared03.fact932 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic33 _ _ _ Shared02.fact199 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact706 : ¬(TopologyByExample.ScottTopologySpace (sp75)) :=
-  propLogic31 _ _ _ Shared03.fact970 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic33 _ _ _ Shared02.fact273 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact707 : ¬(TopologyByExample.BSpace (sp75)) :=
-  propLogic31 _ _ _ Shared03.fact939 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic33 _ _ _ Shared02.fact208 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact708 : ¬(TopologyByExample.CSpace (sp75)) :=
-  propLogic31 _ _ _ Shared03.fact948 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic33 _ _ _ Shared02.fact214 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact709 : TopologyByExample.CoreCompactSpace (sp75) :=
-  propLogic40 _ _ _ Shared03.fact955 Shared02.fact1247 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic35 _ _ _ Shared03.fact1722 Shared03.fact1303 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact710 : ¬(CompactSpace (sp75)) :=
-  propLogic31 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic33 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact711 : LocallyCompactSpace (sp75) :=
-  propLogic40 _ _ _ Shared03.fact966 Shared02.fact1246 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic35 _ _ _ Shared00.fact924 Shared03.fact1302 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact712 : ¬(PrespectralSpace (sp75)) :=
-  propLogic31 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic33 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact713 : TopologyByExample.CoherentSpace (sp75) :=
-  propLogic40 _ _ _ Shared03.fact951 Shared03.fact891 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic35 _ _ _ Shared00.fact909 Shared03.fact920 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact714 : ¬(TopologicalSpace.NoetherianSpace (sp75)) :=
-  propLogic31 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic33 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact715 : ¬(ZeroDimensionalSpace (sp75)) :=
-  propLogic31 _ _ _ Shared03.fact979 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic33 _ _ _ Shared00.fact937 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact716 : ¬(Finite (sp75)) :=
-  propLogic31 _ _ _ Shared03.fact962 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic33 _ _ _ Shared02.fact258 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact717 : ¬(Countable (sp75)) :=
-  propLogic31 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic33 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact718 : FirstCountableTopology (sp75) :=
-  propLogic40 _ _ _ Shared03.fact965 Shared03.fact860 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic35 _ _ _ Shared03.fact1739 Shared03.fact938 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact719 : SecondCountableTopology (sp75) :=
-  propLogic40 _ _ _ Shared03.fact971 Shared03.fact859 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic35 _ _ _ Shared03.fact1741 Shared03.fact937 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact720 : ¬(BaireSpace (sp75)) :=
-  propLogic34 _ _ _ Shared02.fact1241 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic31 _ _ _ Shared03.fact1297 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact721 : T0Space (sp75) :=
-  propLogic40 _ _ _ Shared03.fact976 Shared03.fact880 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
+  propLogic35 _ _ _ Shared03.fact1747 Shared03.fact963 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (TopologyByExample.RealScottSpace)))
 private theorem fact722 : TopologyByExample.TDSpace (sp76) :=
-  propLogic40 _ _ _ Shared03.fact974 Shared03.fact738 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared03.fact1744 Shared03.fact279 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact723 : ¬(T1Space (sp76)) :=
-  propLogic34 _ _ _ Shared03.fact739 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact1042 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact724 : ¬(TopologyByExample.KCSpace (sp76)) :=
-  propLogic34 _ _ _ Shared03.fact733 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact1195 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact725 : ¬(T2Space (sp76)) :=
-  propLogic34 _ _ _ Shared03.fact740 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact1205 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact726 : ¬(TopologyByExample.DSpace (sp76)) :=
-  propLogic34 _ _ _ Shared03.fact203 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact251 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact727 : ¬(TopologyByExample.WellFilteredSpace (sp76)) :=
-  propLogic34 _ _ _ Shared03.fact736 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact275 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact728 : ¬(TopologyByExample.SoberSpace (sp76)) :=
-  propLogic34 _ _ _ Shared03.fact737 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact276 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact729 : ¬(AlexandrovDiscrete (sp76)) :=
-  propLogic31 _ _ _ Shared03.fact932 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic33 _ _ _ Shared02.fact199 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact730 : ¬(TopologyByExample.ScottTopologySpace (sp76)) :=
-  propLogic31 _ _ _ Shared03.fact970 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic33 _ _ _ Shared02.fact273 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact731 : ¬(TopologyByExample.BSpace (sp76)) :=
-  propLogic31 _ _ _ Shared03.fact939 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic33 _ _ _ Shared02.fact208 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact732 : ¬(TopologyByExample.CSpace (sp76)) :=
-  propLogic31 _ _ _ Shared03.fact948 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic33 _ _ _ Shared02.fact214 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact733 : TopologyByExample.CoreCompactSpace (sp76) :=
-  propLogic40 _ _ _ Shared03.fact955 Shared03.fact190 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared03.fact1722 Shared03.fact242 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact734 : ¬(CompactSpace (sp76)) :=
-  propLogic31 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic33 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact735 : LocallyCompactSpace (sp76) :=
-  propLogic40 _ _ _ Shared03.fact966 Shared03.fact189 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared00.fact924 Shared03.fact241 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact736 : ¬(PrespectralSpace (sp76)) :=
-  propLogic31 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic33 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact737 : TopologyByExample.CoherentSpace (sp76) :=
-  propLogic40 _ _ _ Shared03.fact951 Shared03.fact729 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared00.fact909 Shared03.fact1494 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact738 : ¬(TopologicalSpace.NoetherianSpace (sp76)) :=
-  propLogic31 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic33 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact739 : ¬(ZeroDimensionalSpace (sp76)) :=
-  propLogic34 _ _ _ Shared03.fact742 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact1209 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact740 : ¬(Finite (sp76)) :=
-  propLogic34 _ _ _ Shared03.fact731 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact254 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact741 : ¬(Countable (sp76)) :=
-  propLogic31 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic33 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact742 : FirstCountableTopology (sp76) :=
-  propLogic40 _ _ _ Shared03.fact965 Shared03.fact732 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared03.fact1739 Shared03.fact259 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact743 : SecondCountableTopology (sp76) :=
-  propLogic40 _ _ _ Shared03.fact971 Shared03.fact735 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared03.fact1741 Shared03.fact271 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact744 : ¬(BaireSpace (sp76)) :=
-  propLogic34 _ _ _ Shared03.fact727 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact1017 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact745 : T0Space (sp76) :=
-  propLogic40 _ _ _ Shared03.fact976 Shared03.fact249 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared03.fact1747 Shared03.fact274 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact746 : ¬(TopologyByExample.TDSpace (sp58)) :=
-  propLogic38 _ _ _ Shared03.fact1824 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic25 _ _ _ Shared03.fact394 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact747 : ¬(T1Space (sp58)) :=
-  propLogic38 _ _ _ Shared03.fact1829 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic25 _ _ _ Shared03.fact1451 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact748 : ¬(TopologyByExample.KCSpace (sp58)) :=
-  propLogic38 _ _ _ Shared01.fact1095 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic25 _ _ _ Shared02.fact1043 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact749 : ¬(T2Space (sp58)) :=
-  propLogic38 _ _ _ Shared01.fact1098 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic25 _ _ _ Shared02.fact1046 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact750 : TopologyByExample.DSpace (sp58) :=
-  propLogic41 _ _ _ Shared03.fact960 Shared03.fact1819 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic26 _ _ _ Shared03.fact1735 Shared03.fact358 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact751 : ¬(TopologyByExample.WellFilteredSpace (sp58)) :=
-  propLogic38 _ _ _ Shared02.fact388 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic25 _ _ _ Shared03.fact405 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact752 : ¬(TopologyByExample.SoberSpace (sp58)) :=
-  propLogic38 _ _ _ Shared02.fact373 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic25 _ _ _ Shared03.fact390 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact753 : ¬(AlexandrovDiscrete (sp58)) :=
-  propLogic37 _ _ _ Shared03.fact932 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic23 _ _ _ Shared02.fact199 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact754 : ¬(TopologyByExample.ScottTopologySpace (sp58)) :=
-  propLogic37 _ _ _ Shared03.fact970 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic23 _ _ _ Shared02.fact273 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact755 : ¬(TopologyByExample.BSpace (sp58)) :=
-  propLogic37 _ _ _ Shared03.fact939 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic23 _ _ _ Shared02.fact208 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact756 : ¬(TopologyByExample.CSpace (sp58)) :=
-  propLogic37 _ _ _ Shared03.fact948 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic23 _ _ _ Shared02.fact214 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact757 : TopologyByExample.CoreCompactSpace (sp58) :=
-  propLogic41 _ _ _ Shared03.fact955 Shared03.fact1816 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic26 _ _ _ Shared03.fact1722 Shared03.fact345 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact758 : ¬(CompactSpace (sp58)) :=
-  propLogic37 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic23 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact759 : LocallyCompactSpace (sp58) :=
-  propLogic41 _ _ _ Shared03.fact966 Shared01.fact1096 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic26 _ _ _ Shared00.fact924 Shared02.fact1044 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact760 : ¬(PrespectralSpace (sp58)) :=
-  propLogic37 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic23 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact761 : TopologyByExample.CoherentSpace (sp58) :=
-  propLogic41 _ _ _ Shared03.fact951 Shared01.fact1091 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic26 _ _ _ Shared00.fact909 Shared02.fact1040 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact762 : ¬(TopologicalSpace.NoetherianSpace (sp58)) :=
-  propLogic37 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic23 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact763 : ¬(ZeroDimensionalSpace (sp58)) :=
-  propLogic37 _ _ _ Shared03.fact979 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic23 _ _ _ Shared00.fact937 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact764 : ¬(Finite (sp58)) :=
-  propLogic37 _ _ _ Shared03.fact962 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic23 _ _ _ Shared02.fact258 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact765 : ¬(Countable (sp58)) :=
-  propLogic37 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic23 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact766 : FirstCountableTopology (sp58) :=
-  propLogic41 _ _ _ Shared03.fact965 Shared03.fact1821 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic26 _ _ _ Shared03.fact1739 Shared03.fact371 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact767 : SecondCountableTopology (sp58) :=
-  propLogic41 _ _ _ Shared03.fact971 Shared02.fact366 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic26 _ _ _ Shared03.fact1741 Shared03.fact383 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact768 : ¬(BaireSpace (sp58)) :=
-  propLogic38 _ _ _ Shared01.fact1089 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic25 _ _ _ Shared02.fact1038 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact769 : T0Space (sp58) :=
-  propLogic41 _ _ _ Shared03.fact976 Shared03.fact1826 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
+  propLogic26 _ _ _ Shared03.fact1747 Shared03.fact400 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))
 private theorem fact770 : TopologyByExample.TDSpace (sp63) :=
-  propLogic40 _ _ _ Shared03.fact974 Shared00.fact809 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic35 _ _ _ Shared03.fact1744 Shared01.fact781 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact771 : ¬(T1Space (sp63)) :=
-  propLogic34 _ _ _ Shared00.fact811 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic31 _ _ _ Shared01.fact783 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact772 : ¬(TopologyByExample.KCSpace (sp63)) :=
-  propLogic34 _ _ _ Shared00.fact802 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic31 _ _ _ Shared01.fact774 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact773 : ¬(T2Space (sp63)) :=
-  propLogic34 _ _ _ Shared00.fact812 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic31 _ _ _ Shared01.fact784 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact774 : TopologyByExample.DSpace (sp63) :=
-  propLogic40 _ _ _ Shared03.fact960 Shared00.fact796 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic35 _ _ _ Shared03.fact1735 Shared01.fact768 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact775 : ¬(TopologyByExample.WellFilteredSpace (sp63)) :=
-  propLogic34 _ _ _ Shared00.fact813 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic31 _ _ _ Shared01.fact785 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact776 : ¬(TopologyByExample.SoberSpace (sp63)) :=
-  propLogic34 _ _ _ Shared00.fact807 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic31 _ _ _ Shared01.fact779 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact777 : ¬(AlexandrovDiscrete (sp63)) :=
-  propLogic34 _ _ _ Shared00.fact780 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic31 _ _ _ Shared01.fact751 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact778 : ¬(TopologyByExample.ScottTopologySpace (sp63)) :=
-  propLogic34 _ _ _ Shared00.fact805 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic31 _ _ _ Shared01.fact777 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact779 : ¬(TopologyByExample.BSpace (sp63)) :=
-  propLogic34 _ _ _ Shared00.fact784 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic31 _ _ _ Shared01.fact755 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact780 : ¬(TopologyByExample.CSpace (sp63)) :=
-  propLogic34 _ _ _ Shared00.fact790 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic31 _ _ _ Shared01.fact762 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact781 : TopologyByExample.CoreCompactSpace (sp63) :=
-  propLogic40 _ _ _ Shared03.fact955 Shared00.fact794 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic35 _ _ _ Shared03.fact1722 Shared01.fact766 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact782 : ¬(CompactSpace (sp63)) :=
-  propLogic31 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic33 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact783 : LocallyCompactSpace (sp63) :=
-  propLogic40 _ _ _ Shared03.fact966 Shared00.fact803 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic35 _ _ _ Shared00.fact924 Shared01.fact775 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact784 : ¬(PrespectralSpace (sp63)) :=
-  propLogic31 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic33 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact785 : TopologyByExample.CoherentSpace (sp63) :=
-  propLogic40 _ _ _ Shared03.fact951 Shared00.fact792 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic35 _ _ _ Shared00.fact909 Shared01.fact764 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact786 : ¬(TopologicalSpace.NoetherianSpace (sp63)) :=
-  propLogic31 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic33 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact787 : ¬(ZeroDimensionalSpace (sp63)) :=
-  propLogic34 _ _ _ Shared00.fact814 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic31 _ _ _ Shared01.fact786 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact788 : ¬(Finite (sp63)) :=
-  propLogic34 _ _ _ Shared00.fact800 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic31 _ _ _ Shared01.fact772 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact789 : ¬(Countable (sp63)) :=
-  propLogic31 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic33 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact790 : FirstCountableTopology (sp63) :=
-  propLogic40 _ _ _ Shared03.fact965 Shared00.fact801 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic35 _ _ _ Shared03.fact1739 Shared01.fact773 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact791 : SecondCountableTopology (sp63) :=
-  propLogic40 _ _ _ Shared03.fact971 Shared00.fact806 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic35 _ _ _ Shared03.fact1741 Shared01.fact778 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact792 : ¬(BaireSpace (sp63)) :=
-  propLogic34 _ _ _ Shared00.fact789 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic31 _ _ _ Shared01.fact761 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact793 : T0Space (sp63) :=
-  propLogic40 _ _ _ Shared03.fact976 Shared00.fact810 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
+  propLogic35 _ _ _ Shared03.fact1747 Shared01.fact782 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))
 private theorem fact794 : TopologyByExample.TDSpace (sp81) :=
-  propLogic40 _ _ _ Shared03.fact974 Shared03.fact1160 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic35 _ _ _ Shared03.fact1744 Shared03.fact907 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact795 : T1Space (sp81) :=
-  propLogic40 _ _ _ Shared03.fact977 Shared03.fact447 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic35 _ _ _ Shared00.fact935 Shared03.fact355 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact796 : ¬(TopologyByExample.KCSpace (sp81)) :=
-  propLogic34 _ _ _ Shared03.fact1439 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic31 _ _ _ Shared03.fact1118 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact797 : ¬(T2Space (sp81)) :=
-  propLogic34 _ _ _ Shared03.fact451 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic31 _ _ _ Shared03.fact1134 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact798 : TopologyByExample.DSpace (sp81) :=
-  propLogic40 _ _ _ Shared03.fact960 Shared03.fact1137 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic35 _ _ _ Shared03.fact1735 Shared03.fact356 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact799 : ¬(TopologyByExample.WellFilteredSpace (sp81)) :=
-  propLogic34 _ _ _ Shared03.fact444 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic31 _ _ _ Shared03.fact386 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact800 : ¬(TopologyByExample.SoberSpace (sp81)) :=
-  propLogic34 _ _ _ Shared03.fact445 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic31 _ _ _ Shared03.fact387 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact801 : ¬(AlexandrovDiscrete (sp81)) :=
-  propLogic34 _ _ _ Shared03.fact1134 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic31 _ _ _ Shared03.fact1091 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact802 : ¬(TopologyByExample.ScottTopologySpace (sp81)) :=
-  propLogic34 _ _ _ Shared03.fact1156 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic31 _ _ _ Shared03.fact1123 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact803 : ¬(TopologyByExample.BSpace (sp81)) :=
-  propLogic34 _ _ _ Shared03.fact1139 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic31 _ _ _ Shared03.fact1095 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact804 : ¬(TopologyByExample.CSpace (sp81)) :=
-  propLogic34 _ _ _ Shared03.fact1138 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic31 _ _ _ Shared03.fact1094 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact805 : TopologyByExample.CoreCompactSpace (sp81) :=
-  propLogic40 _ _ _ Shared03.fact955 Shared03.fact431 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic35 _ _ _ Shared03.fact1722 Shared03.fact340 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact806 : ¬(CompactSpace (sp81)) :=
-  propLogic31 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic33 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact807 : LocallyCompactSpace (sp81) :=
-  propLogic40 _ _ _ Shared03.fact966 Shared03.fact430 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic35 _ _ _ Shared00.fact924 Shared03.fact339 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact808 : ¬(PrespectralSpace (sp81)) :=
-  propLogic31 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic33 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact809 : TopologyByExample.CoherentSpace (sp81) :=
-  propLogic40 _ _ _ Shared03.fact951 Shared02.fact551 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic35 _ _ _ Shared00.fact909 Shared02.fact392 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact810 : ¬(TopologicalSpace.NoetherianSpace (sp81)) :=
-  propLogic31 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic33 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact811 : ¬(ZeroDimensionalSpace (sp81)) :=
-  propLogic34 _ _ _ Shared02.fact569 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic31 _ _ _ Shared03.fact1138 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact812 : ¬(Finite (sp81)) :=
-  propLogic34 _ _ _ Shared02.fact562 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic31 _ _ _ Shared03.fact1114 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact813 : ¬(Countable (sp81)) :=
-  propLogic31 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic33 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact814 : FirstCountableTopology (sp81) :=
-  propLogic40 _ _ _ Shared03.fact965 Shared03.fact440 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic35 _ _ _ Shared03.fact1739 Shared03.fact367 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact815 : SecondCountableTopology (sp81) :=
-  propLogic40 _ _ _ Shared03.fact971 Shared03.fact439 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic35 _ _ _ Shared03.fact1741 Shared03.fact366 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact816 : ¬(BaireSpace (sp81)) :=
-  propLogic34 _ _ _ Shared03.fact1144 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic31 _ _ _ Shared03.fact874 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact817 : T0Space (sp81) :=
-  propLogic40 _ _ _ Shared03.fact976 Shared03.fact448 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
+  propLogic35 _ _ _ Shared03.fact1747 Shared03.fact398 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact818 : ¬(TopologyByExample.TDSpace (sp51)) :=
   propLogic1 _ _ fact698 («conditional_rule.open-extension-t-d» (X := (sp75)))
 set_option maxHeartbeats 0 in
@@ -1968,13 +1968,13 @@ private theorem condition819 : Nonempty (sp75) := by
   exact h1655
 private theorem fact820 : ¬(T1Space (sp51)) :=
   have _h1657 : Nonempty (sp75) := condition819
-  propLogic25 _ («conditional_rule.open-extension-not-t1» (X := (sp75)))
+  propLogic19 _ («conditional_rule.open-extension-not-t1» (X := (sp75)))
 private theorem fact821 : ¬(TopologyByExample.KCSpace (sp51)) :=
   have _h1660 : Nonempty (sp75) := condition819
-  propLogic25 _ («conditional_rule.open-extension-not-kc-space» (X := (sp75)))
+  propLogic19 _ («conditional_rule.open-extension-not-kc-space» (X := (sp75)))
 private theorem fact822 : ¬(T2Space (sp51)) :=
   have _h1663 : Nonempty (sp75) := condition819
-  propLogic25 _ («conditional_rule.open-extension-not-t2» (X := (sp75)))
+  propLogic19 _ («conditional_rule.open-extension-not-t2» (X := (sp75)))
 private theorem fact823 : ¬(TopologyByExample.DSpace (sp51)) :=
   propLogic1 _ _ fact702 («conditional_rule.open-extension-d-space» (X := (sp75)))
 private theorem fact824 : ¬(TopologyByExample.WellFilteredSpace (sp51)) :=
@@ -2003,7 +2003,7 @@ private theorem fact835 : ¬(TopologicalSpace.NoetherianSpace (sp51)) :=
   propLogic1 _ _ fact714 («conditional_rule.open-extension-noetherian» (X := (sp75)))
 private theorem fact836 : ¬(ZeroDimensionalSpace (sp51)) :=
   have _h1692 : Nonempty (sp75) := condition819
-  propLogic25 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (sp75)))
+  propLogic19 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (sp75)))
 private theorem fact837 : ¬(Finite (sp51)) :=
   propLogic1 _ _ fact716 («conditional_rule.open-extension-finite» (X := (sp75)))
 private theorem fact838 : ¬(Countable (sp51)) :=
@@ -2027,13 +2027,13 @@ private theorem condition844 : Nonempty (sp81) := by
   exact h1709
 private theorem fact845 : ¬(T1Space (sp64)) :=
   have _h1711 : Nonempty (sp81) := condition844
-  propLogic25 _ («conditional_rule.open-extension-not-t1» (X := (sp81)))
+  propLogic19 _ («conditional_rule.open-extension-not-t1» (X := (sp81)))
 private theorem fact846 : ¬(TopologyByExample.KCSpace (sp64)) :=
   have _h1714 : Nonempty (sp81) := condition844
-  propLogic25 _ («conditional_rule.open-extension-not-kc-space» (X := (sp81)))
+  propLogic19 _ («conditional_rule.open-extension-not-kc-space» (X := (sp81)))
 private theorem fact847 : ¬(T2Space (sp64)) :=
   have _h1717 : Nonempty (sp81) := condition844
-  propLogic25 _ («conditional_rule.open-extension-not-t2» (X := (sp81)))
+  propLogic19 _ («conditional_rule.open-extension-not-t2» (X := (sp81)))
 private theorem fact848 : TopologyByExample.DSpace (sp64) :=
   propLogic0 _ _ fact798 («conditional_rule.open-extension-d-space» (X := (sp81)))
 private theorem fact849 : ¬(TopologyByExample.WellFilteredSpace (sp64)) :=
@@ -2062,7 +2062,7 @@ private theorem fact860 : ¬(TopologicalSpace.NoetherianSpace (sp64)) :=
   propLogic1 _ _ fact810 («conditional_rule.open-extension-noetherian» (X := (sp81)))
 private theorem fact861 : ¬(ZeroDimensionalSpace (sp64)) :=
   have _h1746 : Nonempty (sp81) := condition844
-  propLogic25 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (sp81)))
+  propLogic19 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (sp81)))
 private theorem fact862 : ¬(Finite (sp64)) :=
   propLogic1 _ _ fact812 («conditional_rule.open-extension-finite» (X := (sp81)))
 private theorem fact863 : ¬(Countable (sp64)) :=
@@ -2076,275 +2076,275 @@ private theorem fact866 : ¬(BaireSpace (sp64)) :=
 private theorem fact867 : T0Space (sp64) :=
   propLogic0 _ _ fact817 («conditional_rule.open-extension-t0» (X := (sp81)))
 private theorem fact868 : ¬(TopologyByExample.TDSpace (sp7)) :=
-  propLogic20 _ _ _ Shared03.fact1591 («conditional_rule.sum-t-d» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic24 _ _ _ Shared00.fact1537 («conditional_rule.sum-t-d» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact869 : ¬(T1Space (sp7)) :=
-  propLogic20 _ _ _ Shared03.fact1593 («conditional_rule.sum-t1» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic24 _ _ _ Shared00.fact1539 («conditional_rule.sum-t1» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact870 : ¬(TopologyByExample.KCSpace (sp7)) :=
-  propLogic20 _ _ _ Shared03.fact1586 («conditional_rule.sum-kc-space» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic24 _ _ _ Shared00.fact1532 («conditional_rule.sum-kc-space» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact871 : ¬(T2Space (sp7)) :=
-  propLogic20 _ _ _ Shared03.fact1595 («conditional_rule.sum-t2» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic24 _ _ _ Shared00.fact1541 («conditional_rule.sum-t2» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact872 : ¬(TopologyByExample.DSpace (sp7)) :=
-  propLogic24 _ _ _ Shared03.fact1802 («conditional_rule.sum-d-space» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic27 _ _ _ Shared02.fact785 («conditional_rule.sum-d-space» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact873 : ¬(TopologyByExample.WellFilteredSpace (sp7)) :=
-  propLogic24 _ _ _ Shared03.fact1810 («conditional_rule.sum-well-filtered» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic27 _ _ _ Shared02.fact827 («conditional_rule.sum-well-filtered» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact874 : ¬(TopologyByExample.SoberSpace (sp7)) :=
-  propLogic24 _ _ _ Shared03.fact1807 («conditional_rule.sum-sober» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic27 _ _ _ Shared02.fact816 («conditional_rule.sum-sober» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact875 : ¬(AlexandrovDiscrete (sp7)) :=
-  propLogic20 _ _ _ Shared03.fact1563 («conditional_rule.sum-alexandrov» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic24 _ _ _ Shared00.fact1509 («conditional_rule.sum-alexandrov» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact876 : TopologyByExample.ScottTopologySpace (sp53) :=
-  propLogic83 _ _ _ Shared03.fact1881 Shared03.fact1002 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic75 _ _ _ Shared03.fact1866 Shared00.fact975 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact877 : TopologyByExample.ScottTopologySpace (sp7) :=
-  propLogic83 _ _ _ fact876 Shared03.fact1805 («conditional_rule.sum-scott» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic75 _ _ _ fact876 Shared02.fact806 («conditional_rule.sum-scott» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact878 : ¬(TopologyByExample.BSpace (sp7)) :=
-  propLogic24 _ _ _ Shared03.fact1789 («conditional_rule.sum-b-space» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic27 _ _ _ Shared02.fact752 («conditional_rule.sum-b-space» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact879 : ¬(TopologyByExample.CSpace (sp7)) :=
-  propLogic24 _ _ _ Shared03.fact1791 («conditional_rule.sum-c-space» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic27 _ _ _ Shared02.fact759 («conditional_rule.sum-c-space» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact880 : TopologyByExample.CoreCompactSpace (sp7) :=
-  propLogic83 _ _ _ Shared03.fact1572 Shared03.fact1799 («conditional_rule.sum-core-compact» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic75 _ _ _ Shared00.fact1518 Shared02.fact776 («conditional_rule.sum-core-compact» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact881 : ¬(CompactSpace (sp7)) :=
-  propLogic20 _ _ _ Shared03.fact1569 («conditional_rule.sum-compact» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic24 _ _ _ Shared00.fact1515 («conditional_rule.sum-compact» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact882 : LocallyCompactSpace (sp7) :=
-  propLogic83 _ _ _ Shared03.fact1587 Shared03.fact1804 («conditional_rule.sum-locally-compact» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic75 _ _ _ Shared00.fact1533 Shared02.fact799 («conditional_rule.sum-locally-compact» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact883 : PrespectralSpace (sp7) :=
-  propLogic83 _ _ _ Shared03.fact1571 Shared03.fact1796 («conditional_rule.sum-compact-open-basis» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic75 _ _ _ Shared00.fact1517 Shared00.fact1714 («conditional_rule.sum-compact-open-basis» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact884 : TopologyByExample.CoherentSpace (sp7) :=
-  propLogic83 _ _ _ Shared03.fact1568 Shared03.fact1792 («conditional_rule.sum-coherent» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic75 _ _ _ Shared00.fact1514 Shared02.fact766 («conditional_rule.sum-coherent» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact885 : ¬(TopologicalSpace.NoetherianSpace (sp7)) :=
-  propLogic20 _ _ _ Shared03.fact1588 («conditional_rule.sum-noetherian» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic24 _ _ _ Shared00.fact1534 («conditional_rule.sum-noetherian» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact886 : ¬(ZeroDimensionalSpace (sp7)) :=
-  propLogic20 _ _ _ Shared03.fact1599 («conditional_rule.sum-zero-dimensional» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic24 _ _ _ Shared00.fact1545 («conditional_rule.sum-zero-dimensional» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact887 : ¬(Finite (sp7)) :=
-  propLogic20 _ _ _ Shared03.fact1575 («conditional_rule.sum-finite» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic24 _ _ _ Shared00.fact1521 («conditional_rule.sum-finite» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact888 : ¬(Countable (sp7)) :=
-  propLogic20 _ _ _ Shared03.fact1573 («conditional_rule.sum-countable» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic24 _ _ _ Shared00.fact1519 («conditional_rule.sum-countable» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact889 : FirstCountableTopology (sp7) :=
-  propLogic83 _ _ _ Shared03.fact1577 Shared03.fact1803 («conditional_rule.sum-first-countable» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic75 _ _ _ Shared00.fact1523 Shared02.fact793 («conditional_rule.sum-first-countable» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact890 : SecondCountableTopology (sp7) :=
-  propLogic83 _ _ _ Shared03.fact1590 Shared03.fact1806 («conditional_rule.sum-second-countable» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic75 _ _ _ Shared00.fact1536 Shared02.fact810 («conditional_rule.sum-second-countable» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact891 : ¬(BaireSpace (sp7)) :=
-  propLogic24 _ _ _ Shared03.fact1790 («conditional_rule.sum-baire» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic27 _ _ _ Shared02.fact756 («conditional_rule.sum-baire» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact892 : T0Space (sp7) :=
-  propLogic83 _ _ _ Shared03.fact1592 Shared03.fact1809 («conditional_rule.sum-t0» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic75 _ _ _ Shared00.fact1538 Shared02.fact822 («conditional_rule.sum-t0» (X := (sp53)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact893 : ¬(TopologyByExample.TDSpace (sp56)) :=
-  propLogic31 _ _ _ Shared03.fact997 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic33 _ _ _ Shared00.fact970 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact894 : ¬(TopologyByExample.TDSpace (sp26)) :=
-  propLogic34 _ _ _ fact893 («conditional_rule.sum-t-d» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic31 _ _ _ fact893 («conditional_rule.sum-t-d» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact895 : ¬(T1Space (sp26)) :=
-  propLogic31 _ _ _ Shared03.fact1583 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic33 _ _ _ Shared02.fact566 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact896 : ¬(TopologyByExample.KCSpace (sp26)) :=
-  propLogic31 _ _ _ Shared03.fact1585 («conditional_rule.sum-kc-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic33 _ _ _ Shared02.fact568 («conditional_rule.sum-kc-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact897 : ¬(T2Space (sp26)) :=
-  propLogic31 _ _ _ Shared03.fact1594 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic33 _ _ _ Shared02.fact575 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact898 : ¬(TopologyByExample.DSpace (sp56)) :=
-  propLogic34 _ _ _ Shared03.fact203 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact251 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact899 : ¬(TopologyByExample.DSpace (sp26)) :=
-  propLogic34 _ _ _ fact898 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic31 _ _ _ fact898 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact900 : ¬(TopologyByExample.WellFilteredSpace (sp56)) :=
-  propLogic34 _ _ _ Shared03.fact736 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact275 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact901 : ¬(TopologyByExample.WellFilteredSpace (sp26)) :=
-  propLogic34 _ _ _ fact900 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic31 _ _ _ fact900 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact902 : ¬(TopologyByExample.SoberSpace (sp56)) :=
-  propLogic34 _ _ _ Shared03.fact737 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact276 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact903 : ¬(TopologyByExample.SoberSpace (sp26)) :=
-  propLogic34 _ _ _ fact902 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic31 _ _ _ fact902 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact904 : ¬(AlexandrovDiscrete (sp56)) :=
-  propLogic31 _ _ _ Shared03.fact983 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic33 _ _ _ Shared00.fact956 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact905 : ¬(AlexandrovDiscrete (sp26)) :=
-  propLogic34 _ _ _ fact904 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic31 _ _ _ fact904 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact906 : TopologyByExample.ScottTopologySpace (sp56) :=
-  propLogic40 _ _ _ Shared03.fact1002 Shared03.fact734 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared00.fact975 Shared03.fact1506 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact907 : TopologyByExample.ScottTopologySpace (sp26) :=
-  propLogic40 _ _ _ Shared03.fact1881 fact906 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic35 _ _ _ Shared03.fact1866 fact906 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact908 : TopologyByExample.BSpace (sp56) :=
-  propLogic40 _ _ _ Shared03.fact984 Shared03.fact726 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared00.fact957 Shared03.fact1488 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact909 : TopologyByExample.BSpace (sp26) :=
-  propLogic40 _ _ _ Shared03.fact1564 fact908 («conditional_rule.sum-b-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic35 _ _ _ Shared03.fact1519 fact908 («conditional_rule.sum-b-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact910 : TopologyByExample.CSpace (sp56) :=
-  propLogic40 _ _ _ Shared03.fact985 Shared03.fact728 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared00.fact958 Shared03.fact1491 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact911 : TopologyByExample.CSpace (sp26) :=
-  propLogic40 _ _ _ Shared03.fact1566 fact910 («conditional_rule.sum-c-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic35 _ _ _ Shared03.fact1520 fact910 («conditional_rule.sum-c-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact912 : TopologyByExample.CoreCompactSpace (sp56) :=
-  propLogic40 _ _ _ Shared03.fact994 Shared03.fact190 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared00.fact967 Shared03.fact242 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact913 : TopologyByExample.CoreCompactSpace (sp26) :=
-  propLogic40 _ _ _ Shared03.fact184 fact912 («conditional_rule.sum-core-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic35 _ _ _ Shared03.fact1537 fact912 («conditional_rule.sum-core-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact914 : ¬(CompactSpace (sp26)) :=
-  propLogic31 _ _ _ Shared03.fact174 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic33 _ _ _ Shared03.fact1532 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact915 : LocallyCompactSpace (sp56) :=
-  propLogic40 _ _ _ Shared03.fact986 Shared03.fact189 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared00.fact959 Shared03.fact241 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact916 : LocallyCompactSpace (sp26) :=
-  propLogic40 _ _ _ Shared03.fact183 fact915 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic35 _ _ _ Shared03.fact1536 fact915 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact917 : PrespectralSpace (sp56) :=
-  propLogic40 _ _ _ Shared03.fact993 Shared03.fact730 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared00.fact966 Shared03.fact1024 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact918 : PrespectralSpace (sp26) :=
-  propLogic40 _ _ _ Shared03.fact1570 fact917 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic35 _ _ _ Shared02.fact553 fact917 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact919 : TopologyByExample.CoherentSpace (sp56) :=
-  propLogic40 _ _ _ Shared03.fact991 Shared03.fact729 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared00.fact964 Shared03.fact1494 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact920 : TopologyByExample.CoherentSpace (sp26) :=
-  propLogic40 _ _ _ Shared03.fact164 fact919 («conditional_rule.sum-coherent» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic35 _ _ _ Shared02.fact549 fact919 («conditional_rule.sum-coherent» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact921 : ¬(TopologicalSpace.NoetherianSpace (sp26)) :=
-  propLogic31 _ _ _ Shared03.fact223 («conditional_rule.sum-noetherian» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic33 _ _ _ Shared03.fact1586 («conditional_rule.sum-noetherian» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact922 : ¬(ZeroDimensionalSpace (sp26)) :=
-  propLogic31 _ _ _ Shared03.fact1598 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic33 _ _ _ Shared02.fact577 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact923 : ¬(Finite (sp26)) :=
-  propLogic31 _ _ _ Shared03.fact1574 («conditional_rule.sum-finite» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic33 _ _ _ Shared02.fact560 («conditional_rule.sum-finite» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact924 : ¬(Countable (sp56)) :=
-  propLogic31 _ _ _ Shared03.fact982 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic33 _ _ _ Shared00.fact955 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact925 : ¬(Countable (sp26)) :=
-  propLogic34 _ _ _ fact924 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic31 _ _ _ fact924 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact926 : FirstCountableTopology (sp56) :=
-  propLogic40 _ _ _ Shared03.fact996 Shared03.fact732 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared00.fact969 Shared03.fact259 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact927 : FirstCountableTopology (sp26) :=
-  propLogic40 _ _ _ Shared03.fact1576 fact926 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic35 _ _ _ Shared03.fact1545 fact926 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact928 : SecondCountableTopology (sp56) :=
-  propLogic40 _ _ _ Shared03.fact981 Shared03.fact735 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared00.fact954 Shared03.fact271 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact929 : SecondCountableTopology (sp26) :=
-  propLogic40 _ _ _ Shared03.fact1589 fact928 («conditional_rule.sum-second-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic35 _ _ _ Shared03.fact1557 fact928 («conditional_rule.sum-second-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact930 : ¬(BaireSpace (sp56)) :=
-  propLogic34 _ _ _ Shared03.fact727 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact1017 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact931 : ¬(BaireSpace (sp26)) :=
-  propLogic34 _ _ _ fact930 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic31 _ _ _ fact930 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact932 : T0Space (sp56) :=
-  propLogic40 _ _ _ Shared03.fact980 Shared03.fact249 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared00.fact953 Shared03.fact274 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact933 : T0Space (sp26) :=
-  propLogic40 _ _ _ Shared03.fact246 fact932 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
+  propLogic35 _ _ _ Shared03.fact1562 fact932 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp56)))
 private theorem fact934 : ¬(TopologyByExample.TDSpace (sp34)) :=
-  propLogic37 _ _ _ Shared03.fact997 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact970 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact935 : ¬(T1Space (sp34)) :=
-  propLogic37 _ _ _ Shared03.fact998 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact971 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact936 : ¬(TopologyByExample.KCSpace (sp34)) :=
-  propLogic37 _ _ _ Shared03.fact1000 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact973 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact937 : ¬(T2Space (sp34)) :=
-  propLogic37 _ _ _ Shared03.fact1003 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact976 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact938 : ¬(TopologyByExample.DSpace (sp34)) :=
-  propLogic38 _ _ _ Shared03.fact1153 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared00.fact1151 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact939 : ¬(TopologyByExample.WellFilteredSpace (sp34)) :=
-  propLogic38 _ _ _ Shared03.fact1163 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared00.fact1161 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact940 : ¬(TopologyByExample.SoberSpace (sp34)) :=
-  propLogic38 _ _ _ Shared03.fact1159 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared00.fact1157 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact941 : ¬(AlexandrovDiscrete (sp34)) :=
-  propLogic37 _ _ _ Shared03.fact983 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact956 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact942 : ¬(TopologyByExample.ScottTopologySpace (sp34)) :=
-  propLogic38 _ _ _ Shared03.fact1157 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared00.fact1155 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact943 : ¬(TopologyByExample.BSpace (sp34)) :=
-  propLogic38 _ _ _ Shared03.fact1140 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared00.fact1139 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact944 : ¬(TopologyByExample.CSpace (sp34)) :=
-  propLogic38 _ _ _ Shared03.fact1146 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared00.fact1144 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact945 : TopologyByExample.CoreCompactSpace (sp34) :=
-  propLogic41 _ _ _ Shared03.fact994 Shared03.fact1151 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact967 Shared00.fact1149 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact946 : CompactSpace (sp34) :=
-  propLogic41 _ _ _ Shared03.fact992 Shared03.fact1149 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact965 Shared00.fact1147 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact947 : LocallyCompactSpace (sp34) :=
-  propLogic41 _ _ _ Shared03.fact986 Shared03.fact1155 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact959 Shared00.fact1153 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact948 : PrespectralSpace (sp34) :=
-  propLogic41 _ _ _ Shared03.fact993 Shared03.fact1150 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact966 Shared00.fact1148 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact949 : TopologyByExample.CoherentSpace (sp34) :=
-  propLogic41 _ _ _ Shared03.fact991 Shared03.fact1148 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact964 Shared00.fact1146 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact950 : ¬(TopologicalSpace.NoetherianSpace (sp34)) :=
-  propLogic37 _ _ _ Shared03.fact1001 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact974 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact951 : ¬(ZeroDimensionalSpace (sp34)) :=
-  propLogic37 _ _ _ Shared03.fact1005 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact978 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact952 : ¬(Finite (sp34)) :=
-  propLogic37 _ _ _ Shared03.fact995 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact968 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact953 : ¬(Countable (sp34)) :=
-  propLogic37 _ _ _ Shared03.fact982 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic23 _ _ _ Shared00.fact955 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact954 : FirstCountableTopology (sp34) :=
-  propLogic41 _ _ _ Shared03.fact996 Shared03.fact1154 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact969 Shared00.fact1152 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact955 : SecondCountableTopology (sp34) :=
-  propLogic41 _ _ _ Shared03.fact981 Shared03.fact1158 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact954 Shared00.fact1156 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact956 : ¬(BaireSpace (sp34)) :=
-  propLogic38 _ _ _ Shared03.fact1145 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic25 _ _ _ Shared00.fact1143 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact957 : T0Space (sp34) :=
-  propLogic41 _ _ _ Shared03.fact980 Shared03.fact1162 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
+  propLogic26 _ _ _ Shared00.fact953 Shared00.fact1160 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((CofiniteTopology ℕ) × (TopologyByExample.NatUpperSpace))))
 private theorem fact958 : ¬(TopologyByExample.TDSpace (sp20)) :=
-  propLogic37 _ _ _ Shared03.fact997 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic23 _ _ _ Shared00.fact970 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact959 : ¬(T1Space (sp20)) :=
-  propLogic37 _ _ _ Shared03.fact998 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic23 _ _ _ Shared00.fact971 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact960 : ¬(TopologyByExample.KCSpace (sp20)) :=
-  propLogic37 _ _ _ Shared03.fact1000 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic23 _ _ _ Shared00.fact973 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact961 : ¬(T2Space (sp20)) :=
-  propLogic37 _ _ _ Shared03.fact1003 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic23 _ _ _ Shared00.fact976 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact962 : ¬(TopologyByExample.DSpace (sp20)) :=
-  propLogic38 _ _ _ Shared03.fact1802 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic25 _ _ _ Shared02.fact785 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact963 : ¬(TopologyByExample.WellFilteredSpace (sp20)) :=
-  propLogic38 _ _ _ Shared03.fact1810 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic25 _ _ _ Shared02.fact827 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact964 : ¬(TopologyByExample.SoberSpace (sp20)) :=
-  propLogic38 _ _ _ Shared03.fact1807 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic25 _ _ _ Shared02.fact816 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact965 : ¬(AlexandrovDiscrete (sp20)) :=
-  propLogic37 _ _ _ Shared03.fact983 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic23 _ _ _ Shared00.fact956 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact966 : TopologyByExample.ScottTopologySpace (sp20) :=
-  propLogic41 _ _ _ Shared03.fact1002 Shared03.fact1805 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic26 _ _ _ Shared00.fact975 Shared02.fact806 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact967 : ¬(TopologyByExample.BSpace (sp20)) :=
-  propLogic38 _ _ _ Shared03.fact1789 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic25 _ _ _ Shared02.fact752 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact968 : ¬(TopologyByExample.CSpace (sp20)) :=
-  propLogic38 _ _ _ Shared03.fact1791 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic25 _ _ _ Shared02.fact759 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact969 : TopologyByExample.CoreCompactSpace (sp20) :=
-  propLogic41 _ _ _ Shared03.fact994 Shared03.fact1799 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic26 _ _ _ Shared00.fact967 Shared02.fact776 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact970 : CompactSpace (sp20) :=
-  propLogic41 _ _ _ Shared03.fact992 Shared03.fact1794 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic26 _ _ _ Shared00.fact965 Shared02.fact1661 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact971 : LocallyCompactSpace (sp20) :=
-  propLogic41 _ _ _ Shared03.fact986 Shared03.fact1804 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic26 _ _ _ Shared00.fact959 Shared02.fact799 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact972 : PrespectralSpace (sp20) :=
-  propLogic41 _ _ _ Shared03.fact993 Shared03.fact1796 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic26 _ _ _ Shared00.fact966 Shared00.fact1714 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact973 : TopologyByExample.CoherentSpace (sp20) :=
-  propLogic41 _ _ _ Shared03.fact991 Shared03.fact1792 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic26 _ _ _ Shared00.fact964 Shared02.fact766 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact974 : ¬(TopologicalSpace.NoetherianSpace (sp20)) :=
-  propLogic37 _ _ _ Shared03.fact1001 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic23 _ _ _ Shared00.fact974 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact975 : ¬(ZeroDimensionalSpace (sp20)) :=
-  propLogic37 _ _ _ Shared03.fact1005 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic23 _ _ _ Shared00.fact978 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact976 : ¬(Finite (sp20)) :=
-  propLogic37 _ _ _ Shared03.fact995 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic23 _ _ _ Shared00.fact968 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact977 : ¬(Countable (sp20)) :=
-  propLogic37 _ _ _ Shared03.fact982 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic23 _ _ _ Shared00.fact955 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact978 : FirstCountableTopology (sp20) :=
-  propLogic41 _ _ _ Shared03.fact996 Shared03.fact1803 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic26 _ _ _ Shared00.fact969 Shared02.fact793 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact979 : SecondCountableTopology (sp20) :=
-  propLogic41 _ _ _ Shared03.fact981 Shared03.fact1806 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic26 _ _ _ Shared00.fact954 Shared02.fact810 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact980 : ¬(BaireSpace (sp20)) :=
-  propLogic38 _ _ _ Shared03.fact1790 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic25 _ _ _ Shared02.fact756 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact981 : T0Space (sp20) :=
-  propLogic41 _ _ _ Shared03.fact980 Shared03.fact1809 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
+  propLogic26 _ _ _ Shared00.fact953 Shared02.fact822 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.NatUpperSpace) ⊕ (TopologyByExample.TwoChainsTopScottSpace))))
 private theorem fact982 : ¬(T1Space (sp56)) :=
-  propLogic34 _ _ _ Shared03.fact739 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact1042 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact983 : ¬(TopologyByExample.KCSpace (sp56)) :=
-  propLogic34 _ _ _ Shared03.fact733 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact1195 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact984 : ¬(T2Space (sp56)) :=
-  propLogic34 _ _ _ Shared03.fact740 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact1205 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact985 : CompactSpace (sp56) :=
-  propLogic40 _ _ _ Shared03.fact992 Shared03.fact279 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared00.fact965 Shared03.fact233 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact986 : ¬(TopologicalSpace.NoetherianSpace (sp56)) :=
-  propLogic31 _ _ _ Shared03.fact1001 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic33 _ _ _ Shared00.fact974 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact987 : ¬(ZeroDimensionalSpace (sp56)) :=
-  propLogic34 _ _ _ Shared03.fact742 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact1209 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact988 : ¬(Finite (sp56)) :=
-  propLogic34 _ _ _ Shared03.fact731 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact254 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact989 : ¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.NatUpperSpace) ⊕ (sp57))) :=
-  propLogic34 _ _ _ Shared03.fact308 («conditional_rule.sum-noetherian» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp57)))
+  propLogic31 _ _ _ Shared02.fact1167 («conditional_rule.sum-noetherian» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp57)))
 private theorem fact990 : ¬(Finite ((TopologyByExample.NatUpperSpace) ⊕ (sp57))) :=
-  propLogic31 _ _ _ Shared03.fact731 («conditional_rule.sum-finite» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp57)))
+  propLogic33 _ _ _ Shared03.fact254 («conditional_rule.sum-finite» (X := (TopologyByExample.NatUpperSpace)) (Y := (sp57)))
 private theorem fact991 : TopologyByExample.TDSpace (sp60) :=
-  propLogic40 _ _ _ Shared03.fact1316 Shared03.fact738 («conditional_rule.sum-t-d» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared03.fact466 Shared03.fact279 («conditional_rule.sum-t-d» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact992 : ¬(T1Space (sp60)) :=
-  propLogic34 _ _ _ Shared03.fact739 («conditional_rule.sum-t1» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact1042 («conditional_rule.sum-t1» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact993 : ¬(TopologyByExample.KCSpace (sp60)) :=
-  propLogic34 _ _ _ Shared03.fact733 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact1195 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact994 : ¬(T2Space (sp60)) :=
-  propLogic34 _ _ _ Shared03.fact740 («conditional_rule.sum-t2» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact1205 («conditional_rule.sum-t2» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact995 : ¬(TopologyByExample.WellFilteredSpace (sp60)) :=
-  propLogic34 _ _ _ Shared03.fact736 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact275 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact996 : ¬(TopologyByExample.SoberSpace (sp60)) :=
-  propLogic34 _ _ _ Shared03.fact737 («conditional_rule.sum-sober» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact276 («conditional_rule.sum-sober» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact997 : AlexandrovDiscrete (sp60) :=
-  propLogic40 _ _ _ Shared03.fact283 Shared03.fact188 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared03.fact427 Shared03.fact240 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact998 : TopologyByExample.BSpace (sp60) :=
-  propLogic40 _ _ _ Shared03.fact868 Shared03.fact726 («conditional_rule.sum-b-space» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared03.fact994 Shared03.fact1488 («conditional_rule.sum-b-space» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact999 : PrespectralSpace (sp60) :=
-  propLogic40 _ _ _ Shared03.fact1302 Shared03.fact730 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic35 _ _ _ Shared03.fact1218 Shared03.fact1024 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact1000 : ¬(TopologicalSpace.NoetherianSpace (sp60)) :=
-  propLogic31 _ _ _ Shared03.fact307 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic33 _ _ _ Shared03.fact452 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact1001 : ¬(ZeroDimensionalSpace (sp60)) :=
-  propLogic34 _ _ _ Shared03.fact742 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact1209 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact1002 : ¬(Finite (sp60)) :=
-  propLogic34 _ _ _ Shared03.fact731 («conditional_rule.sum-finite» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic31 _ _ _ Shared03.fact254 («conditional_rule.sum-finite» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem fact1003 : ZeroDimensionalSpace TopologyByExample.SequentialFan := TopologyByExample.SequentialFan.instZeroDimensionalSpace
 private theorem fact1004 : CompletelyRegularSpace TopologyByExample.SequentialFan :=
   propLogic4 _ _ fact1003 (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (TopologyByExample.SequentialFan)))
@@ -2360,272 +2360,272 @@ private theorem fact1009 : T0Space TopologyByExample.SequentialFan :=
 private theorem fact1010 : T1Space TopologyByExample.SequentialFan :=
   propLogic14 _ _ _ fact1006 fact1009 (fun _ _ ↦ «conditional_rule.r0-t0-implies-t1» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1011 : T1Space (sp79) :=
-  propLogic45 _ _ fact1010 («conditional_rule.one-point-compactification-t1» (X := (TopologyByExample.SequentialFan)))
+  propLogic44 _ _ fact1010 («conditional_rule.one-point-compactification-t1» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1012 : TopologyByExample.TDSpace (sp79) :=
   propLogic4 _ _ fact1011 (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (sp79)))
 private theorem fact1013 : TopologyByExample.TDSpace (sp70) :=
-  propLogic40 _ _ _ Shared03.fact974 fact1012 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared03.fact1744 fact1012 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1014 : T1Space (sp70) :=
-  propLogic40 _ _ _ Shared03.fact977 fact1011 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared00.fact935 fact1011 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1015 : TopologyByExample.KCSpace (sp79) := TopologyByExample.DomainTheorySeedValues.opcSequentialFan_kcSpace
 private theorem fact1016 : TopologyByExample.KCSpace (sp70) :=
-  propLogic40 _ _ _ Shared03.fact950 fact1015 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared00.fact908 fact1015 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1017 : Countable TopologyByExample.SequentialFan := inferInstance
 private theorem fact1018 : HereditarilyLindelofSpace TopologyByExample.SequentialFan :=
   propLogic10 _ _ fact1017 (fun _ ↦ «conditional_rule.countable-implies-hereditarily-lindelof» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1019 : PerfectlyNormalSpace TopologyByExample.SequentialFan :=
-  propLogic29 _ _ _ fact1005 fact1018 (fun _ _ ↦ «conditional_rule.regular-hereditarily-lindelof-implies-perfectly-normal» (X := (TopologyByExample.SequentialFan)))
+  propLogic38 _ _ _ fact1005 fact1018 (fun _ _ ↦ «conditional_rule.regular-hereditarily-lindelof-implies-perfectly-normal» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1020 : ¬(FirstCountableTopology TopologyByExample.SequentialFan) := TopologyByExample.SequentialFan.not_firstCountableTopology
 private theorem fact1021 : ¬(WeaklyLocallyCompactSpace TopologyByExample.SequentialFan) :=
-  propLogic19 _ _ _ fact1019 fact1020 (fun _ _ ↦ «conditional_rule.weakly-locally-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.SequentialFan)))
+  propLogic21 _ _ _ fact1019 fact1020 (fun _ _ ↦ «conditional_rule.weakly-locally-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1022 : ¬(T2Space (sp79)) :=
-  propLogic91 _ _ _ fact1021 («conditional_rule.one-point-compactification-t2» (X := (TopologyByExample.SequentialFan)))
+  propLogic71 _ _ _ fact1021 («conditional_rule.one-point-compactification-t2» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1023 : ¬(T2Space (sp70)) :=
-  propLogic34 _ _ _ fact1022 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1022 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1024 : TopologyByExample.DSpace (sp79) :=
   propLogic4 _ _ fact1011 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (sp79)))
 private theorem fact1025 : TopologyByExample.DSpace (sp70) :=
-  propLogic40 _ _ _ Shared03.fact960 fact1024 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared03.fact1735 fact1024 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1026 : T25Space TopologyByExample.SequentialFan :=
-  propLogic68 _ _ _ fact1009 fact1005 (fun _ _ ↦ «conditional_rule.t0-regular-implies-urysohn» (X := (TopologyByExample.SequentialFan)))
+  propLogic82 _ _ _ fact1009 fact1005 (fun _ _ ↦ «conditional_rule.t0-regular-implies-urysohn» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1027 : T2Space TopologyByExample.SequentialFan :=
   propLogic4 _ _ fact1026 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1028 : TopologyByExample.WellFilteredSpace (sp79) :=
-  propLogic79 _ _ _ _ _ _ _ _ _ _ fact1027 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.SequentialFan)))
+  propLogic72 _ _ _ _ _ _ _ _ _ _ fact1027 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1029 : TopologyByExample.WellFilteredSpace (sp70) :=
-  propLogic40 _ _ _ Shared03.fact978 fact1028 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared00.fact936 fact1028 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1030 : TopologyByExample.SoberSpace (sp79) :=
-  propLogic78 _ _ _ _ _ _ _ _ _ _ fact1027 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.SequentialFan)))
+  propLogic70 _ _ _ _ _ _ _ _ _ _ fact1027 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1031 : TopologyByExample.SoberSpace (sp70) :=
-  propLogic40 _ _ _ Shared03.fact973 fact1030 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared00.fact931 fact1030 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1032 : ¬(FirstCountableTopology (sp79)) :=
-  propLogic42 _ _ fact1020 («conditional_rule.one-point-compactification-first-countable» (X := (TopologyByExample.SequentialFan)))
+  propLogic28 _ _ fact1020 («conditional_rule.one-point-compactification-first-countable» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1033 : ¬(AlexandrovDiscrete (sp79)) :=
   propLogic2 _ _ fact1032 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (sp79)))
 private theorem fact1034 : ¬(AlexandrovDiscrete (sp70)) :=
-  propLogic34 _ _ _ fact1033 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1033 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1035 : ¬(TopologyByExample.ScottTopologySpace (sp79)) :=
-  propLogic21 _ _ _ fact1012 fact1033 (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (sp79)))
+  propLogic48 _ _ _ fact1012 fact1033 (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (sp79)))
 private theorem fact1036 : ¬(TopologyByExample.ScottTopologySpace (sp70)) :=
-  propLogic34 _ _ _ fact1035 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1035 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1037 : Countable (sp79) :=
-  propLogic45 _ _ fact1017 («conditional_rule.one-point-compactification-countable» (X := (TopologyByExample.SequentialFan)))
+  propLogic44 _ _ fact1017 («conditional_rule.one-point-compactification-countable» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1038 : ¬(SecondCountableTopology TopologyByExample.SequentialFan) :=
   propLogic12 _ _ fact1020 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1039 : ¬(SecondCountableTopology (sp79)) :=
-  propLogic42 _ _ fact1038 («conditional_rule.one-point-compactification-second-countable» (X := (TopologyByExample.SequentialFan)))
+  propLogic28 _ _ fact1038 («conditional_rule.one-point-compactification-second-countable» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1040 : ¬(TopologyByExample.CSpace (sp79)) :=
-  propLogic53 _ _ _ fact1037 fact1039 (fun _ _ ↦ «conditional_rule.countable-c-space-implies-second-countable» (X := (sp79)))
+  propLogic51 _ _ _ fact1037 fact1039 (fun _ _ ↦ «conditional_rule.countable-c-space-implies-second-countable» (X := (sp79)))
 private theorem fact1041 : ¬(TopologyByExample.BSpace (sp79)) :=
   propLogic2 _ _ fact1040 (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (sp79)))
 private theorem fact1042 : ¬(TopologyByExample.BSpace (sp70)) :=
-  propLogic34 _ _ _ fact1041 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1041 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1043 : ¬(TopologyByExample.CSpace (sp70)) :=
-  propLogic34 _ _ _ fact1040 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1040 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1044 : TopologyByExample.SoberSpace TopologyByExample.SequentialFan :=
-  propLogic56 _ _ _ fact1008 fact1009 (fun _ _ ↦ «conditional_rule.scattered-t0-implies-sober» (X := (TopologyByExample.SequentialFan)))
+  propLogic17 _ _ _ fact1008 fact1009 (fun _ _ ↦ «conditional_rule.scattered-t0-implies-sober» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1045 : ¬(LocallyCompactSpace TopologyByExample.SequentialFan) :=
   propLogic2 _ _ fact1021 (fun _ ↦ «conditional_rule.locally-compact-implies-weakly-locally-compact» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1046 : ¬(TopologyByExample.CoreCompactSpace TopologyByExample.SequentialFan) :=
-  propLogic17 _ _ _ fact1044 fact1045 (fun _ _ ↦ «conditional_rule.sober-core-compact-implies-locally-compact» (X := (TopologyByExample.SequentialFan)))
+  propLogic22 _ _ _ fact1044 fact1045 (fun _ _ ↦ «conditional_rule.sober-core-compact-implies-locally-compact» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1047 : ¬(TopologyByExample.CoreCompactSpace (sp79)) :=
-  propLogic77 _ _ _ _ fact1046 («conditional_rule.one-point-compactification-core-compact» (X := (TopologyByExample.SequentialFan)))
+  propLogic68 _ _ _ _ fact1046 («conditional_rule.one-point-compactification-core-compact» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1048 : ¬(TopologyByExample.CoreCompactSpace (sp70)) :=
-  propLogic34 _ _ _ fact1047 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1047 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1049 : ¬(CompactSpace (sp70)) :=
-  propLogic31 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic33 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1050 : ¬(LocallyCompactSpace (sp79)) :=
-  propLogic76 _ _ _ _ _ _ _ _ _ _ fact1045 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.SequentialFan)))
+  propLogic66 _ _ _ _ _ _ _ _ _ _ fact1045 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1051 : ¬(LocallyCompactSpace (sp70)) :=
-  propLogic34 _ _ _ fact1050 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1050 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1052 : ¬(PrespectralSpace (sp79)) :=
   propLogic2 _ _ fact1050 (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (sp79)))
 private theorem fact1053 : ¬(PrespectralSpace (sp70)) :=
-  propLogic34 _ _ _ fact1052 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1052 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1054 : TopologyByExample.CoherentSpace (sp79) :=
-  propLogic97 _ _ _ _ _ _ _ _ _ _ fact1027 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.SequentialFan)))
+  propLogic65 _ _ _ _ _ _ _ _ _ _ fact1027 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1055 : TopologyByExample.CoherentSpace (sp70) :=
-  propLogic40 _ _ _ Shared03.fact951 fact1054 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared00.fact909 fact1054 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1056 : BaireSpace TopologyByExample.SequentialFan :=
   propLogic4 _ _ fact1008 (fun _ ↦ «conditional_rule.scattered-implies-baire» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1057 : ¬(Finite TopologyByExample.SequentialFan) :=
   propLogic2 _ _ fact1038 (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1058 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.SequentialFan) :=
-  propLogic102 _ _ _ _ _ fact1017 fact1010 fact1056 fact1057 (fun _ _ _ _ ↦ «conditional_rule.countable-t1-noetherian-baire-implies-finite» (X := (TopologyByExample.SequentialFan)))
+  propLogic100 _ _ _ _ _ fact1017 fact1010 fact1056 fact1057 (fun _ _ _ _ ↦ «conditional_rule.countable-t1-noetherian-baire-implies-finite» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1059 : ¬(TopologicalSpace.NoetherianSpace (sp79)) :=
-  propLogic42 _ _ fact1058 («conditional_rule.one-point-compactification-noetherian-reflects» (X := (TopologyByExample.SequentialFan)))
+  propLogic28 _ _ fact1058 («conditional_rule.one-point-compactification-noetherian-reflects» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1060 : ¬(TopologicalSpace.NoetherianSpace (sp70)) :=
-  propLogic34 _ _ _ fact1059 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1059 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1061 : ¬(CompletelyRegularSpace (sp79)) :=
-  propLogic92 _ _ _ _ fact1010 fact1021 («conditional_rule.one-point-compactification-completely-regular-iff» (X := (TopologyByExample.SequentialFan)))
+  propLogic67 _ _ _ _ fact1010 fact1021 («conditional_rule.one-point-compactification-completely-regular-iff» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1062 : ¬(ZeroDimensionalSpace (sp79)) :=
   propLogic12 _ _ fact1061 (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (sp79)))
 private theorem fact1063 : ¬(ZeroDimensionalSpace (sp70)) :=
-  propLogic34 _ _ _ fact1062 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1062 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1064 : ¬(Finite (sp79)) :=
-  propLogic44 _ _ fact1057 («conditional_rule.one-point-compactification-finite» (X := (TopologyByExample.SequentialFan)))
+  propLogic43 _ _ fact1057 («conditional_rule.one-point-compactification-finite» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1065 : ¬(Finite (sp70)) :=
-  propLogic34 _ _ _ fact1064 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1064 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1066 : ¬(Countable (sp70)) :=
-  propLogic31 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic33 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1067 : ¬(FirstCountableTopology (sp70)) :=
-  propLogic34 _ _ _ fact1032 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1032 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1068 : ¬(SecondCountableTopology (sp70)) :=
-  propLogic34 _ _ _ fact1039 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1039 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1069 : BaireSpace (sp79) :=
-  propLogic88 _ _ fact1056 («conditional_rule.one-point-compactification-baire» (X := (TopologyByExample.SequentialFan)))
+  propLogic110 _ _ fact1056 («conditional_rule.one-point-compactification-baire» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1070 : BaireSpace (sp70) :=
-  propLogic40 _ _ _ Shared03.fact945 fact1069 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared00.fact903 fact1069 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1071 : T0Space (sp79) :=
-  propLogic45 _ _ fact1009 («conditional_rule.one-point-compactification-t0» (X := (TopologyByExample.SequentialFan)))
+  propLogic44 _ _ fact1009 («conditional_rule.one-point-compactification-t0» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1072 : T0Space (sp70) :=
-  propLogic40 _ _ _ Shared03.fact976 fact1071 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared03.fact1747 fact1071 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (sp79)))
 private theorem fact1073 : TopologyByExample.TDSpace (sp65) :=
-  propLogic83 _ _ _ Shared01.fact1953 fact1012 («conditional_rule.sum-t-d» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic75 _ _ _ Shared02.fact1863 fact1012 («conditional_rule.sum-t-d» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1074 : T1Space (sp65) :=
-  propLogic83 _ _ _ Shared00.fact1988 fact1011 («conditional_rule.sum-t1» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic75 _ _ _ Shared01.fact2085 fact1011 («conditional_rule.sum-t1» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1075 : TopologyByExample.KCSpace (sp65) :=
-  propLogic83 _ _ _ Shared00.fact1958 fact1015 («conditional_rule.sum-kc-space» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic75 _ _ _ Shared01.fact2055 fact1015 («conditional_rule.sum-kc-space» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1076 : ¬(T2Space (sp65)) :=
-  propLogic24 _ _ _ fact1022 («conditional_rule.sum-t2» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic27 _ _ _ fact1022 («conditional_rule.sum-t2» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1077 : TopologyByExample.DSpace (sp65) :=
-  propLogic83 _ _ _ Shared00.fact1973 fact1024 («conditional_rule.sum-d-space» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic75 _ _ _ Shared01.fact2070 fact1024 («conditional_rule.sum-d-space» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1078 : TopologyByExample.WellFilteredSpace (sp65) :=
-  propLogic83 _ _ _ Shared00.fact1990 fact1028 («conditional_rule.sum-well-filtered» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic75 _ _ _ Shared01.fact2087 fact1028 («conditional_rule.sum-well-filtered» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1079 : TopologyByExample.SoberSpace (sp65) :=
-  propLogic83 _ _ _ Shared00.fact2027 fact1030 («conditional_rule.sum-sober» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic75 _ _ _ Shared01.fact2169 fact1030 («conditional_rule.sum-sober» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1080 : ¬(AlexandrovDiscrete (sp65)) :=
-  propLogic24 _ _ _ fact1033 («conditional_rule.sum-alexandrov» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic27 _ _ _ fact1033 («conditional_rule.sum-alexandrov» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1081 : ¬(TopologyByExample.ScottTopologySpace (sp65)) :=
-  propLogic24 _ _ _ fact1035 («conditional_rule.sum-scott» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic27 _ _ _ fact1035 («conditional_rule.sum-scott» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1082 : ¬(TopologyByExample.BSpace (sp65)) :=
-  propLogic24 _ _ _ fact1041 («conditional_rule.sum-b-space» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic27 _ _ _ fact1041 («conditional_rule.sum-b-space» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1083 : ¬(TopologyByExample.CSpace (sp65)) :=
-  propLogic24 _ _ _ fact1040 («conditional_rule.sum-c-space» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic27 _ _ _ fact1040 («conditional_rule.sum-c-space» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1084 : ¬(TopologyByExample.CoreCompactSpace (sp65)) :=
-  propLogic24 _ _ _ fact1047 («conditional_rule.sum-core-compact» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic27 _ _ _ fact1047 («conditional_rule.sum-core-compact» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1085 : CompactSpace (sp79) :=
   propLogic7 _ («conditional_rule.one-point-compactification-compact» (X := (TopologyByExample.SequentialFan)))
 private theorem fact1086 : CompactSpace (sp65) :=
-  propLogic83 _ _ _ Shared01.fact1930 fact1085 («conditional_rule.sum-compact» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic75 _ _ _ Shared02.fact1844 fact1085 («conditional_rule.sum-compact» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1087 : ¬(LocallyCompactSpace (sp65)) :=
-  propLogic24 _ _ _ fact1050 («conditional_rule.sum-locally-compact» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic27 _ _ _ fact1050 («conditional_rule.sum-locally-compact» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1088 : ¬(PrespectralSpace (sp65)) :=
-  propLogic24 _ _ _ fact1052 («conditional_rule.sum-compact-open-basis» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic27 _ _ _ fact1052 («conditional_rule.sum-compact-open-basis» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1089 : TopologyByExample.CoherentSpace (sp65) :=
-  propLogic83 _ _ _ Shared00.fact1959 fact1054 («conditional_rule.sum-coherent» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic75 _ _ _ Shared01.fact2056 fact1054 («conditional_rule.sum-coherent» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1090 : ¬(TopologicalSpace.NoetherianSpace (sp65)) :=
-  propLogic24 _ _ _ fact1059 («conditional_rule.sum-noetherian» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic27 _ _ _ fact1059 («conditional_rule.sum-noetherian» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1091 : ¬(ZeroDimensionalSpace (sp65)) :=
-  propLogic24 _ _ _ fact1062 («conditional_rule.sum-zero-dimensional» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic27 _ _ _ fact1062 («conditional_rule.sum-zero-dimensional» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1092 : ¬(Finite (sp65)) :=
-  propLogic24 _ _ _ fact1064 («conditional_rule.sum-finite» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic27 _ _ _ fact1064 («conditional_rule.sum-finite» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1093 : ¬(Countable (sp65)) :=
-  propLogic20 _ _ _ Shared00.fact1969 («conditional_rule.sum-countable» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic24 _ _ _ Shared01.fact2066 («conditional_rule.sum-countable» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1094 : ¬(FirstCountableTopology (sp65)) :=
-  propLogic24 _ _ _ fact1032 («conditional_rule.sum-first-countable» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic27 _ _ _ fact1032 («conditional_rule.sum-first-countable» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1095 : ¬(SecondCountableTopology (sp65)) :=
-  propLogic24 _ _ _ fact1039 («conditional_rule.sum-second-countable» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic27 _ _ _ fact1039 («conditional_rule.sum-second-countable» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1096 : BaireSpace (sp65) :=
-  propLogic83 _ _ _ Shared01.fact1924 fact1069 («conditional_rule.sum-baire» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic75 _ _ _ Shared02.fact1838 fact1069 («conditional_rule.sum-baire» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1097 : T0Space (sp65) :=
-  propLogic83 _ _ _ Shared01.fact1959 fact1071 («conditional_rule.sum-t0» (X := (Circle × Circle)) (Y := (sp79)))
+  propLogic75 _ _ _ Shared02.fact1866 fact1071 («conditional_rule.sum-t0» (X := (Circle × Circle)) (Y := (sp79)))
 private theorem fact1098 : ¬(TopologyByExample.TDSpace (sp36)) :=
-  propLogic38 _ _ _ Shared03.fact1125 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared00.fact1124 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1099 : ¬(T1Space (sp36)) :=
-  propLogic38 _ _ _ Shared03.fact1128 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared00.fact1127 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1100 : ¬(TopologyByExample.KCSpace (sp36)) :=
-  propLogic38 _ _ _ Shared03.fact1119 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared00.fact1118 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1101 : ¬(T2Space (sp36)) :=
-  propLogic38 _ _ _ Shared03.fact1129 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared00.fact1128 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1102 : ¬(TopologyByExample.DSpace (sp36)) :=
-  propLogic38 _ _ _ Shared03.fact1116 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared00.fact1115 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1103 : ¬(TopologyByExample.WellFilteredSpace (sp36)) :=
-  propLogic38 _ _ _ Shared03.fact1130 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared00.fact1129 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1104 : ¬(TopologyByExample.SoberSpace (sp36)) :=
-  propLogic38 _ _ _ Shared03.fact1123 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared00.fact1122 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1105 : ¬(AlexandrovDiscrete (sp36)) :=
-  propLogic37 _ _ _ Shared03.fact932 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact199 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1106 : ¬(TopologyByExample.ScottTopologySpace (sp36)) :=
-  propLogic37 _ _ _ Shared03.fact970 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact273 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1107 : ¬(TopologyByExample.BSpace (sp36)) :=
-  propLogic37 _ _ _ Shared03.fact939 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact208 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1108 : ¬(TopologyByExample.CSpace (sp36)) :=
-  propLogic37 _ _ _ Shared03.fact948 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact214 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1109 : TopologyByExample.CoreCompactSpace (sp36) :=
-  propLogic41 _ _ _ Shared03.fact955 Shared03.fact1114 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic26 _ _ _ Shared03.fact1722 Shared00.fact1113 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1110 : ¬(CompactSpace (sp36)) :=
-  propLogic37 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1111 : LocallyCompactSpace (sp36) :=
-  propLogic41 _ _ _ Shared03.fact966 Shared03.fact1120 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic26 _ _ _ Shared00.fact924 Shared00.fact1119 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1112 : ¬(PrespectralSpace (sp36)) :=
-  propLogic37 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1113 : TopologyByExample.CoherentSpace (sp36) :=
-  propLogic41 _ _ _ Shared03.fact951 Shared03.fact1109 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic26 _ _ _ Shared00.fact909 Shared00.fact1108 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1114 : ¬(TopologicalSpace.NoetherianSpace (sp36)) :=
-  propLogic37 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1115 : ¬(ZeroDimensionalSpace (sp36)) :=
-  propLogic37 _ _ _ Shared03.fact979 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared00.fact937 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1116 : ¬(Finite (sp36)) :=
-  propLogic37 _ _ _ Shared03.fact962 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared02.fact258 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1117 : ¬(Countable (sp36)) :=
-  propLogic37 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic23 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1118 : ¬(FirstCountableTopology (sp36)) :=
-  propLogic38 _ _ _ Shared03.fact1118 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared00.fact1117 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1119 : ¬(SecondCountableTopology (sp36)) :=
-  propLogic38 _ _ _ Shared03.fact1122 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic25 _ _ _ Shared00.fact1121 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1120 : BaireSpace (sp36) :=
-  propLogic41 _ _ _ Shared03.fact945 Shared03.fact1106 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic26 _ _ _ Shared00.fact903 Shared00.fact1105 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1121 : T0Space (sp36) :=
-  propLogic41 _ _ _ Shared03.fact976 Shared03.fact1127 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
+  propLogic26 _ _ _ Shared03.fact1747 Shared00.fact1126 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.SpecRealSpace))))
 private theorem fact1122 : ¬(TopologyByExample.TDSpace (sp77)) :=
-  propLogic34 _ _ _ Shared03.fact1124 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic31 _ _ _ Shared03.fact1171 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1123 : ¬(T1Space (sp77)) :=
-  propLogic34 _ _ _ Shared03.fact1849 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic31 _ _ _ Shared03.fact1174 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1124 : ¬(TopologyByExample.KCSpace (sp77)) :=
-  propLogic34 _ _ _ Shared01.fact1370 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic31 _ _ _ Shared02.fact1307 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1125 : ¬(T2Space (sp77)) :=
-  propLogic34 _ _ _ Shared01.fact1373 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic31 _ _ _ Shared02.fact1310 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1126 : TopologyByExample.DSpace (sp77) :=
-  propLogic40 _ _ _ Shared03.fact960 Shared03.fact1839 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic35 _ _ _ Shared03.fact1735 Shared03.fact1160 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1127 : TopologyByExample.WellFilteredSpace (sp77) :=
-  propLogic40 _ _ _ Shared03.fact978 Shared03.fact1105 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic35 _ _ _ Shared00.fact936 Shared03.fact1159 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1128 : TopologyByExample.SoberSpace (sp77) :=
-  propLogic40 _ _ _ Shared03.fact973 Shared03.fact1104 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic35 _ _ _ Shared00.fact931 Shared03.fact1158 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1129 : ¬(AlexandrovDiscrete (sp77)) :=
-  propLogic31 _ _ _ Shared03.fact932 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic33 _ _ _ Shared02.fact199 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1130 : ¬(TopologyByExample.ScottTopologySpace (sp77)) :=
-  propLogic31 _ _ _ Shared03.fact970 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic33 _ _ _ Shared02.fact273 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1131 : ¬(TopologyByExample.BSpace (sp77)) :=
-  propLogic31 _ _ _ Shared03.fact939 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic33 _ _ _ Shared02.fact208 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1132 : ¬(TopologyByExample.CSpace (sp77)) :=
-  propLogic31 _ _ _ Shared03.fact948 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic33 _ _ _ Shared02.fact214 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1133 : TopologyByExample.CoreCompactSpace (sp77) :=
-  propLogic40 _ _ _ Shared03.fact955 Shared03.fact1113 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic35 _ _ _ Shared03.fact1722 Shared03.fact1153 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1134 : ¬(CompactSpace (sp77)) :=
-  propLogic31 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic33 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1135 : LocallyCompactSpace (sp77) :=
-  propLogic40 _ _ _ Shared03.fact966 Shared03.fact1103 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic35 _ _ _ Shared00.fact924 Shared03.fact1152 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1136 : ¬(PrespectralSpace (sp77)) :=
-  propLogic31 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic33 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1137 : TopologyByExample.CoherentSpace (sp77) :=
-  propLogic40 _ _ _ Shared03.fact951 Shared01.fact1366 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic35 _ _ _ Shared00.fact909 Shared02.fact1303 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1138 : ¬(TopologicalSpace.NoetherianSpace (sp77)) :=
-  propLogic31 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic33 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1139 : ¬(ZeroDimensionalSpace (sp77)) :=
-  propLogic31 _ _ _ Shared03.fact979 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic33 _ _ _ Shared00.fact937 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1140 : ¬(Finite (sp77)) :=
-  propLogic31 _ _ _ Shared03.fact962 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic33 _ _ _ Shared02.fact258 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1141 : ¬(Countable (sp77)) :=
-  propLogic31 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic33 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1142 : ¬(FirstCountableTopology (sp77)) :=
-  propLogic34 _ _ _ Shared03.fact1094 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic31 _ _ _ Shared03.fact1163 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1143 : ¬(SecondCountableTopology (sp77)) :=
-  propLogic34 _ _ _ Shared02.fact1112 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic31 _ _ _ Shared03.fact1168 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1144 : BaireSpace (sp77) :=
-  propLogic40 _ _ _ Shared03.fact945 Shared01.fact1365 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic35 _ _ _ Shared00.fact903 Shared02.fact1302 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1145 : T0Space (sp77) :=
-  propLogic40 _ _ _ Shared03.fact976 Shared03.fact1126 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
+  propLogic35 _ _ _ Shared03.fact1747 Shared03.fact1157 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (TopologyByExample.SpecRealSpace)))
 private theorem fact1146 : TopologyByExample.TDSpace (sp18) :=
   propLogic0 _ _ fact262 («conditional_rule.closed-extension-t-d» (X := (sp43)))
 set_option maxHeartbeats 0 in
@@ -2642,13 +2642,13 @@ private theorem condition1148 : Nonempty (sp43) := by
   exact h2309
 private theorem fact1149 : ¬(T1Space (sp18)) :=
   have _h2312 : Nonempty (sp43) := condition1148
-  propLogic25 _ («conditional_rule.closed-extension-not-t1» (X := (sp43)))
+  propLogic19 _ («conditional_rule.closed-extension-not-t1» (X := (sp43)))
 private theorem fact1150 : ¬(TopologyByExample.KCSpace (sp18)) :=
   have _h2315 : Nonempty (sp43) := condition1148
-  propLogic25 _ («conditional_rule.closed-extension-not-kc-space» (X := (sp43)))
+  propLogic19 _ («conditional_rule.closed-extension-not-kc-space» (X := (sp43)))
 private theorem fact1151 : ¬(T2Space (sp18)) :=
   have _h2318 : Nonempty (sp43) := condition1148
-  propLogic25 _ («conditional_rule.closed-extension-not-t2» (X := (sp43)))
+  propLogic19 _ («conditional_rule.closed-extension-not-t2» (X := (sp43)))
 private theorem fact1152 : TopologyByExample.DSpace (sp18) :=
   propLogic0 _ _ fact266 («conditional_rule.closed-extension-d-space» (X := (sp43)))
 private theorem fact1153 : ¬(TopologyByExample.WellFilteredSpace (sp18)) :=
@@ -2658,7 +2658,7 @@ private theorem fact1154 : ¬(TopologyByExample.SoberSpace (sp18)) :=
 private theorem fact1155 : ¬(AlexandrovDiscrete (sp18)) :=
   propLogic5 _ _ fact269 («conditional_rule.closed-extension-alexandrov-reflection» (X := (sp43)))
 private theorem fact1156 : ¬(TopologyByExample.ScottTopologySpace (sp18)) :=
-  propLogic27 _ _ _ fact270 («conditional_rule.closed-extension-scott» (X := (sp43)))
+  propLogic30 _ _ _ fact270 («conditional_rule.closed-extension-scott» (X := (sp43)))
 private theorem fact1157 : ¬(TopologyByExample.BSpace (sp18)) :=
   propLogic1 _ _ fact271 («conditional_rule.closed-extension-b-space» (X := (sp43)))
 private theorem fact1158 : ¬(TopologyByExample.CSpace (sp18)) :=
@@ -2677,7 +2677,7 @@ private theorem fact1164 : ¬(TopologicalSpace.NoetherianSpace (sp18)) :=
   propLogic1 _ _ fact278 («conditional_rule.closed-extension-noetherian» (X := (sp43)))
 private theorem fact1165 : ¬(ZeroDimensionalSpace (sp18)) :=
   have _h2347 : Nonempty (sp43) := condition1148
-  propLogic25 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (sp43)))
+  propLogic19 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (sp43)))
 private theorem fact1166 : ¬(Finite (sp18)) :=
   propLogic1 _ _ fact280 («conditional_rule.closed-extension-finite» (X := (sp43)))
 private theorem fact1167 : Countable (sp18) :=
@@ -2691,149 +2691,149 @@ private theorem fact1170 : BaireSpace (sp18) :=
 private theorem fact1171 : T0Space (sp18) :=
   propLogic0 _ _ fact285 («conditional_rule.closed-extension-t0» (X := (sp43)))
 private theorem fact1172 : TopologyByExample.TDSpace (sp54) :=
-  propLogic40 _ _ _ Shared03.fact1473 fact1012 («conditional_rule.sum-t-d» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared02.fact632 fact1012 («conditional_rule.sum-t-d» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1173 : T1Space (sp54) :=
-  propLogic40 _ _ _ Shared03.fact1431 fact1011 («conditional_rule.sum-t1» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared02.fact625 fact1011 («conditional_rule.sum-t1» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1174 : TopologyByExample.KCSpace (sp54) :=
-  propLogic40 _ _ _ Shared02.fact719 fact1015 («conditional_rule.sum-kc-space» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared02.fact617 fact1015 («conditional_rule.sum-kc-space» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1175 : ¬(T2Space (sp54)) :=
-  propLogic34 _ _ _ fact1022 («conditional_rule.sum-t2» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1022 («conditional_rule.sum-t2» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1176 : TopologyByExample.DSpace (sp54) :=
-  propLogic40 _ _ _ Shared03.fact1467 fact1024 («conditional_rule.sum-d-space» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared02.fact626 fact1024 («conditional_rule.sum-d-space» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1177 : TopologyByExample.WellFilteredSpace (sp54) :=
-  propLogic40 _ _ _ Shared02.fact736 fact1028 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared02.fact634 fact1028 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1178 : TopologyByExample.SoberSpace (sp54) :=
-  propLogic40 _ _ _ Shared03.fact1421 fact1030 («conditional_rule.sum-sober» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared02.fact622 fact1030 («conditional_rule.sum-sober» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1179 : ¬(AlexandrovDiscrete (sp54)) :=
-  propLogic31 _ _ _ Shared02.fact711 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic33 _ _ _ Shared02.fact609 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1180 : ¬(TopologyByExample.ScottTopologySpace (sp54)) :=
-  propLogic31 _ _ _ Shared02.fact732 («conditional_rule.sum-scott» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic33 _ _ _ Shared02.fact630 («conditional_rule.sum-scott» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1181 : ¬(TopologyByExample.BSpace (sp54)) :=
-  propLogic31 _ _ _ Shared02.fact714 («conditional_rule.sum-b-space» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic33 _ _ _ Shared02.fact612 («conditional_rule.sum-b-space» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1182 : ¬(TopologyByExample.CSpace (sp54)) :=
-  propLogic31 _ _ _ Shared02.fact713 («conditional_rule.sum-c-space» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic33 _ _ _ Shared02.fact611 («conditional_rule.sum-c-space» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1183 : ¬(TopologyByExample.CoreCompactSpace (sp54)) :=
-  propLogic31 _ _ _ Shared03.fact1422 («conditional_rule.sum-core-compact» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic33 _ _ _ Shared02.fact623 («conditional_rule.sum-core-compact» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1184 : ¬(CompactSpace (sp54)) :=
-  propLogic31 _ _ _ Shared02.fact722 («conditional_rule.sum-compact» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic33 _ _ _ Shared02.fact620 («conditional_rule.sum-compact» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1185 : ¬(LocallyCompactSpace (sp54)) :=
-  propLogic31 _ _ _ Shared03.fact1415 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic33 _ _ _ Shared02.fact608 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1186 : ¬(PrespectralSpace (sp54)) :=
-  propLogic31 _ _ _ Shared03.fact1416 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic33 _ _ _ Shared02.fact621 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1187 : TopologyByExample.CoherentSpace (sp54) :=
-  propLogic40 _ _ _ Shared02.fact720 fact1054 («conditional_rule.sum-coherent» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared02.fact618 fact1054 («conditional_rule.sum-coherent» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1188 : ¬(TopologicalSpace.NoetherianSpace (sp54)) :=
-  propLogic31 _ _ _ Shared02.fact731 («conditional_rule.sum-noetherian» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic33 _ _ _ Shared02.fact629 («conditional_rule.sum-noetherian» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1189 : ¬(ZeroDimensionalSpace (sp54)) :=
-  propLogic34 _ _ _ fact1062 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1062 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1190 : ¬(Finite (sp54)) :=
-  propLogic31 _ _ _ Shared02.fact729 («conditional_rule.sum-finite» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic33 _ _ _ Shared02.fact627 («conditional_rule.sum-finite» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1191 : Countable (sp54) :=
-  propLogic40 _ _ _ Shared03.fact1426 fact1037 («conditional_rule.sum-countable» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared02.fact624 fact1037 («conditional_rule.sum-countable» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1192 : ¬(FirstCountableTopology (sp54)) :=
-  propLogic34 _ _ _ fact1032 («conditional_rule.sum-first-countable» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1032 («conditional_rule.sum-first-countable» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1193 : ¬(SecondCountableTopology (sp54)) :=
-  propLogic34 _ _ _ fact1039 («conditional_rule.sum-second-countable» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic31 _ _ _ fact1039 («conditional_rule.sum-second-countable» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1194 : BaireSpace (sp54) :=
-  propLogic40 _ _ _ Shared03.fact1406 fact1069 («conditional_rule.sum-baire» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared02.fact614 fact1069 («conditional_rule.sum-baire» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1195 : T0Space (sp54) :=
-  propLogic40 _ _ _ Shared03.fact1453 fact1071 («conditional_rule.sum-t0» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
+  propLogic35 _ _ _ Shared02.fact633 fact1071 («conditional_rule.sum-t0» (X := (TopologyByExample.MetricFan)) (Y := (sp79)))
 private theorem fact1196 : TopologyByExample.TDSpace (sp31) :=
-  propLogic41 _ _ _ Shared03.fact974 Shared03.fact1054 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared03.fact1744 Shared02.fact1864 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1197 : ¬(T1Space (sp31)) :=
-  propLogic38 _ _ _ Shared03.fact1056 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared02.fact1869 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1198 : ¬(TopologyByExample.KCSpace (sp31)) :=
-  propLogic38 _ _ _ Shared03.fact1048 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1030 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1199 : ¬(T2Space (sp31)) :=
-  propLogic38 _ _ _ Shared03.fact1057 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1046 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1200 : ¬(TopologyByExample.DSpace (sp31)) :=
-  propLogic38 _ _ _ Shared03.fact1045 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared02.fact1854 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1201 : ¬(TopologyByExample.WellFilteredSpace (sp31)) :=
-  propLogic38 _ _ _ Shared03.fact1058 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1047 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1202 : ¬(TopologyByExample.SoberSpace (sp31)) :=
-  propLogic38 _ _ _ Shared03.fact1053 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1040 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1203 : ¬(AlexandrovDiscrete (sp31)) :=
-  propLogic37 _ _ _ Shared03.fact932 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared02.fact199 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1204 : ¬(TopologyByExample.ScottTopologySpace (sp31)) :=
-  propLogic37 _ _ _ Shared03.fact970 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared02.fact273 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1205 : ¬(TopologyByExample.BSpace (sp31)) :=
-  propLogic37 _ _ _ Shared03.fact939 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared02.fact208 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1206 : ¬(TopologyByExample.CSpace (sp31)) :=
-  propLogic37 _ _ _ Shared03.fact948 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared02.fact214 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1207 : TopologyByExample.CoreCompactSpace (sp31) :=
-  propLogic41 _ _ _ Shared03.fact955 Shared03.fact1043 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared03.fact1722 Shared02.fact1849 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1208 : ¬(CompactSpace (sp31)) :=
-  propLogic37 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1209 : LocallyCompactSpace (sp31) :=
-  propLogic41 _ _ _ Shared03.fact966 Shared03.fact1049 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared00.fact924 Shared00.fact1031 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1210 : ¬(PrespectralSpace (sp31)) :=
-  propLogic37 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1211 : ¬(TopologyByExample.CoherentSpace (sp31)) :=
-  propLogic38 _ _ _ Shared03.fact1040 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared00.fact1014 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1212 : ¬(TopologicalSpace.NoetherianSpace (sp31)) :=
-  propLogic37 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1213 : ¬(ZeroDimensionalSpace (sp31)) :=
-  propLogic37 _ _ _ Shared03.fact979 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared00.fact937 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1214 : ¬(Finite (sp31)) :=
-  propLogic37 _ _ _ Shared03.fact962 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared02.fact258 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1215 : ¬(Countable (sp31)) :=
-  propLogic37 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic23 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1216 : FirstCountableTopology (sp31) :=
-  propLogic41 _ _ _ Shared03.fact965 Shared03.fact1047 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared03.fact1739 Shared02.fact1859 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1217 : ¬(SecondCountableTopology (sp31)) :=
-  propLogic38 _ _ _ Shared03.fact1052 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic25 _ _ _ Shared02.fact1861 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1218 : BaireSpace (sp31) :=
-  propLogic41 _ _ _ Shared03.fact945 Shared03.fact1038 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared00.fact903 Shared02.fact1842 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1219 : T0Space (sp31) :=
-  propLogic41 _ _ _ Shared03.fact976 Shared03.fact1055 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
+  propLogic26 _ _ _ Shared03.fact1747 Shared02.fact1867 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := ((Topology.WithUpperSet TopologyByExample.OmegaOne) × (TopologyByExample.CantorTwoOriginsSpace))))
 private theorem fact1220 : TopologyByExample.TDSpace (sp66) :=
-  propLogic40 _ _ _ Shared03.fact974 Shared03.fact353 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic35 _ _ _ Shared03.fact1744 Shared03.fact581 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1221 : ¬(T1Space (sp66)) :=
-  propLogic34 _ _ _ Shared03.fact354 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic31 _ _ _ Shared03.fact582 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1222 : ¬(TopologyByExample.KCSpace (sp66)) :=
-  propLogic34 _ _ _ Shared03.fact350 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic31 _ _ _ Shared03.fact578 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1223 : ¬(T2Space (sp66)) :=
-  propLogic34 _ _ _ Shared03.fact355 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic31 _ _ _ Shared03.fact583 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1224 : ¬(TopologyByExample.DSpace (sp66)) :=
-  propLogic34 _ _ _ Shared03.fact345 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic31 _ _ _ Shared03.fact573 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1225 : ¬(TopologyByExample.WellFilteredSpace (sp66)) :=
-  propLogic34 _ _ _ Shared03.fact349 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic31 _ _ _ Shared03.fact577 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1226 : ¬(TopologyByExample.SoberSpace (sp66)) :=
-  propLogic34 _ _ _ Shared03.fact352 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic31 _ _ _ Shared03.fact580 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1227 : ¬(AlexandrovDiscrete (sp66)) :=
-  propLogic31 _ _ _ Shared03.fact932 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic33 _ _ _ Shared02.fact199 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1228 : ¬(TopologyByExample.ScottTopologySpace (sp66)) :=
-  propLogic34 _ _ _ Shared03.fact346 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic31 _ _ _ Shared03.fact574 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1229 : ¬(TopologyByExample.BSpace (sp66)) :=
-  propLogic31 _ _ _ Shared03.fact939 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic33 _ _ _ Shared02.fact208 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1230 : ¬(TopologyByExample.CSpace (sp66)) :=
-  propLogic31 _ _ _ Shared03.fact948 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic33 _ _ _ Shared02.fact214 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1231 : TopologyByExample.CoreCompactSpace (sp66) :=
-  propLogic40 _ _ _ Shared03.fact955 Shared03.fact339 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic35 _ _ _ Shared03.fact1722 Shared03.fact567 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1232 : ¬(CompactSpace (sp66)) :=
-  propLogic31 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic33 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1233 : LocallyCompactSpace (sp66) :=
-  propLogic40 _ _ _ Shared03.fact966 Shared03.fact338 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic35 _ _ _ Shared00.fact924 Shared03.fact566 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1234 : ¬(PrespectralSpace (sp66)) :=
-  propLogic31 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic33 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1235 : TopologyByExample.CoherentSpace (sp66) :=
-  propLogic40 _ _ _ Shared03.fact951 Shared03.fact335 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic35 _ _ _ Shared00.fact909 Shared03.fact563 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1236 : ¬(TopologicalSpace.NoetherianSpace (sp66)) :=
-  propLogic31 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic33 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1237 : ¬(ZeroDimensionalSpace (sp66)) :=
-  propLogic34 _ _ _ Shared03.fact356 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic31 _ _ _ Shared03.fact584 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1238 : ¬(Finite (sp66)) :=
-  propLogic34 _ _ _ Shared03.fact347 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic31 _ _ _ Shared03.fact575 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1239 : ¬(Countable (sp66)) :=
-  propLogic34 _ _ _ Shared03.fact341 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic31 _ _ _ Shared03.fact569 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1240 : FirstCountableTopology (sp66) :=
-  propLogic40 _ _ _ Shared03.fact965 Shared03.fact348 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic35 _ _ _ Shared03.fact1739 Shared03.fact576 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1241 : ¬(SecondCountableTopology (sp66)) :=
-  propLogic34 _ _ _ Shared03.fact351 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic31 _ _ _ Shared03.fact579 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1242 : BaireSpace (sp66) :=
-  propLogic40 _ _ _ Shared03.fact945 Shared03.fact332 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic35 _ _ _ Shared00.fact903 Shared03.fact560 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1243 : T0Space (sp66) :=
-  propLogic40 _ _ _ Shared03.fact976 Shared03.fact342 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
+  propLogic35 _ _ _ Shared03.fact1747 Shared03.fact570 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (Topology.WithUpperSet TopologyByExample.OmegaOne)))
 private theorem fact1244 : TopologyByExample.ScatteredSpace (sp67) :=
   (by
     let X := WithDiscreteTopology ℝ
@@ -2845,7 +2845,7 @@ private theorem fact1246 : AlexandrovDiscrete (sp67) :=
     let X := WithDiscreteTopology ℝ
     exact (inferInstance))
 private theorem fact1247 : TopologyByExample.TDSpace (sp67) :=
-  propLogic29 _ _ _ fact1245 fact1246 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (sp67)))
+  propLogic38 _ _ _ fact1245 fact1246 (fun _ _ ↦ «conditional_rule.alexandrov-t0-implies-t-d» (X := (sp67)))
 private theorem fact1248 : TopologyByExample.FixedPointProperty (sp67) :=
   (by
     let X := WithDiscreteTopology ℝ
@@ -2857,7 +2857,7 @@ private theorem fact1250 : TopologyByExample.HasDispersionPoint (sp67) :=
     let X := WithDiscreteTopology ℝ
     exact (TopologyByExample.ClosedExtension.hasDispersionPoint_iff.mpr inferInstance))
 private theorem fact1251 : TopologyByExample.HasIsolatedPoint (sp67) :=
-  propLogic87 _ _ _ fact1244 fact1250 (fun _ h2 ↦ «conditional_rule.scattered-no-isolated-implies-not-dispersion-point» (X := (sp67)) (h2 := h2))
+  propLogic98 _ _ _ fact1244 fact1250 (fun _ h2 ↦ «conditional_rule.scattered-no-isolated-implies-not-dispersion-point» (X := (sp67)) (h2 := h2))
 private theorem fact1252 : ¬(Finite (sp67)) :=
   have h2520 : Uncountable (WithDiscreteTopology ℝ) := ⟨TopologyByExample.DiscreteReals.not_countable⟩
   let : Uncountable (WithDiscreteTopology ℝ) := h2520
@@ -2874,7 +2874,7 @@ private theorem fact1252 : ¬(Finite (sp67)) :=
 private theorem fact1253 : ¬(Subsingleton (sp67)) :=
   propLogic12 _ _ fact1252 (fun _ ↦ «conditional_rule.subsingleton-implies-finite» (X := (sp67)))
 private theorem fact1254 : ¬(T1Space (sp67)) :=
-  propLogic66 _ _ _ _ fact1249 fact1251 fact1253 (fun _ _ _ ↦ «conditional_rule.connected-t1-has-isolated-point-implies-subsingleton» (X := (sp67)))
+  propLogic95 _ _ _ _ fact1249 fact1251 fact1253 (fun _ _ _ ↦ «conditional_rule.connected-t1-has-isolated-point-implies-subsingleton» (X := (sp67)))
 private theorem fact1255 : ¬(TopologyByExample.UniqueSequentialLimitsSpace (sp67)) :=
   propLogic12 _ _ fact1254 (fun _ ↦ «conditional_rule.unique-sequential-limits-implies-t1» (X := (sp67)))
 private theorem fact1256 : ¬(TopologyByExample.KCSpace (sp67)) :=
@@ -2887,7 +2887,7 @@ private theorem fact1258 : ¬(T2Space (sp67)) :=
   propLogic8 _ _ _ fact1257 fact1253 (fun _ _ ↦ «conditional_rule.hyperconnected-t2-implies-subsingleton» (X := (sp67)))
 private theorem fact1259 : TopologyByExample.DSpace (sp67) := TopologyByExample.DomainTheorySeedValues.particularPointUncountable_dSpace
 private theorem fact1260 : TopologyByExample.SoberSpace (sp67) :=
-  propLogic56 _ _ _ fact1244 fact1245 (fun _ _ ↦ «conditional_rule.scattered-t0-implies-sober» (X := (sp67)))
+  propLogic17 _ _ _ fact1244 fact1245 (fun _ _ ↦ «conditional_rule.scattered-t0-implies-sober» (X := (sp67)))
 private theorem fact1261 : TopologyByExample.WellFilteredSpace (sp67) :=
   propLogic10 _ _ fact1260 (fun _ ↦ «conditional_rule.sober-implies-well-filtered» (X := (sp67)))
 private theorem fact1262 : TopologyByExample.BSpace (sp67) :=
@@ -2961,13 +2961,13 @@ private theorem condition1283 : Nonempty (sp52) := by
   exact h2577
 private theorem fact1284 : ¬(T1Space (sp28)) :=
   have _h2579 : Nonempty (sp52) := condition1283
-  propLogic25 _ («conditional_rule.closed-extension-not-t1» (X := (sp52)))
+  propLogic19 _ («conditional_rule.closed-extension-not-t1» (X := (sp52)))
 private theorem fact1285 : ¬(TopologyByExample.KCSpace (sp28)) :=
   have _h2582 : Nonempty (sp52) := condition1283
-  propLogic25 _ («conditional_rule.closed-extension-not-kc-space» (X := (sp52)))
+  propLogic19 _ («conditional_rule.closed-extension-not-kc-space» (X := (sp52)))
 private theorem fact1286 : ¬(T2Space (sp28)) :=
   have _h2585 : Nonempty (sp52) := condition1283
-  propLogic25 _ («conditional_rule.closed-extension-not-t2» (X := (sp52)))
+  propLogic19 _ («conditional_rule.closed-extension-not-t2» (X := (sp52)))
 private theorem fact1287 : TopologyByExample.DSpace (sp28) :=
   propLogic0 _ _ fact451 («conditional_rule.closed-extension-d-space» (X := (sp52)))
 private theorem fact1288 : ¬(TopologyByExample.WellFilteredSpace (sp28)) :=
@@ -2977,7 +2977,7 @@ private theorem fact1289 : ¬(TopologyByExample.SoberSpace (sp28)) :=
 private theorem fact1290 : ¬(AlexandrovDiscrete (sp28)) :=
   propLogic5 _ _ fact454 («conditional_rule.closed-extension-alexandrov-reflection» (X := (sp52)))
 private theorem fact1291 : ¬(TopologyByExample.ScottTopologySpace (sp28)) :=
-  propLogic27 _ _ _ fact455 («conditional_rule.closed-extension-scott» (X := (sp52)))
+  propLogic30 _ _ _ fact455 («conditional_rule.closed-extension-scott» (X := (sp52)))
 private theorem fact1292 : ¬(TopologyByExample.BSpace (sp28)) :=
   propLogic1 _ _ fact456 («conditional_rule.closed-extension-b-space» (X := (sp52)))
 private theorem fact1293 : ¬(TopologyByExample.CSpace (sp28)) :=
@@ -2996,7 +2996,7 @@ private theorem fact1299 : ¬(TopologicalSpace.NoetherianSpace (sp28)) :=
   propLogic1 _ _ fact463 («conditional_rule.closed-extension-noetherian» (X := (sp52)))
 private theorem fact1300 : ¬(ZeroDimensionalSpace (sp28)) :=
   have _h2614 : Nonempty (sp52) := condition1283
-  propLogic25 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (sp52)))
+  propLogic19 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (sp52)))
 private theorem fact1301 : ¬(Finite (sp28)) :=
   propLogic1 _ _ fact465 («conditional_rule.closed-extension-finite» (X := (sp52)))
 private theorem fact1302 : ¬(Countable (sp28)) :=
@@ -3010,446 +3010,446 @@ private theorem fact1305 : BaireSpace (sp28) :=
 private theorem fact1306 : T0Space (sp28) :=
   propLogic0 _ _ fact470 («conditional_rule.closed-extension-t0» (X := (sp52)))
 private theorem fact1307 : ¬(TopologyByExample.TDSpace (sp1)) :=
-  propLogic20 _ _ _ Shared01.fact1561 («conditional_rule.sum-t-d» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic24 _ _ _ Shared02.fact1500 («conditional_rule.sum-t-d» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1308 : ¬(T1Space (sp1)) :=
-  propLogic20 _ _ _ Shared01.fact1563 («conditional_rule.sum-t1» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic24 _ _ _ Shared02.fact1502 («conditional_rule.sum-t1» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1309 : ¬(TopologyByExample.KCSpace (sp1)) :=
-  propLogic20 _ _ _ Shared01.fact1556 («conditional_rule.sum-kc-space» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic24 _ _ _ Shared02.fact1495 («conditional_rule.sum-kc-space» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1310 : ¬(T2Space (sp1)) :=
-  propLogic20 _ _ _ Shared01.fact1564 («conditional_rule.sum-t2» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic24 _ _ _ Shared02.fact1503 («conditional_rule.sum-t2» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1311 : ¬(TopologyByExample.DSpace (sp23)) :=
-  propLogic31 _ _ _ Shared03.fact1670 («conditional_rule.sum-d-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact798 («conditional_rule.sum-d-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1312 : ¬(TopologyByExample.DSpace (sp1)) :=
-  propLogic24 _ _ _ fact1311 («conditional_rule.sum-d-space» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic27 _ _ _ fact1311 («conditional_rule.sum-d-space» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1313 : ¬(TopologyByExample.WellFilteredSpace (sp23)) :=
-  propLogic31 _ _ _ Shared03.fact1890 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact805 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1314 : ¬(TopologyByExample.WellFilteredSpace (sp1)) :=
-  propLogic24 _ _ _ fact1313 («conditional_rule.sum-well-filtered» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic27 _ _ _ fact1313 («conditional_rule.sum-well-filtered» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1315 : ¬(TopologyByExample.SoberSpace (sp23)) :=
-  propLogic31 _ _ _ Shared03.fact1891 («conditional_rule.sum-sober» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact806 («conditional_rule.sum-sober» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1316 : ¬(TopologyByExample.SoberSpace (sp1)) :=
-  propLogic24 _ _ _ fact1315 («conditional_rule.sum-sober» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic27 _ _ _ fact1315 («conditional_rule.sum-sober» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1317 : ¬(AlexandrovDiscrete (sp1)) :=
-  propLogic20 _ _ _ Shared01.fact1547 («conditional_rule.sum-alexandrov» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic24 _ _ _ Shared02.fact1486 («conditional_rule.sum-alexandrov» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1318 : TopologyByExample.ScottTopologySpace (sp23) :=
-  propLogic40 _ _ _ Shared03.fact1675 fact487 («conditional_rule.sum-scott» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact802 fact487 («conditional_rule.sum-scott» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1319 : TopologyByExample.ScottTopologySpace (sp1) :=
-  propLogic83 _ _ _ Shared02.fact1834 fact1318 («conditional_rule.sum-scott» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic75 _ _ _ Shared03.fact1867 fact1318 («conditional_rule.sum-scott» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1320 : ¬(TopologyByExample.BSpace (sp1)) :=
-  propLogic20 _ _ _ Shared01.fact1548 («conditional_rule.sum-b-space» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic24 _ _ _ Shared02.fact1487 («conditional_rule.sum-b-space» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1321 : ¬(TopologyByExample.CSpace (sp1)) :=
-  propLogic20 _ _ _ Shared01.fact1550 («conditional_rule.sum-c-space» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic24 _ _ _ Shared02.fact1489 («conditional_rule.sum-c-space» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1322 : TopologyByExample.CoreCompactSpace (sp23) :=
-  propLogic40 _ _ _ Shared03.fact1663 fact494 («conditional_rule.sum-core-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact796 fact494 («conditional_rule.sum-core-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1323 : TopologyByExample.CoreCompactSpace (sp1) :=
-  propLogic83 _ _ _ Shared01.fact1553 fact1322 («conditional_rule.sum-core-compact» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic75 _ _ _ Shared02.fact1492 fact1322 («conditional_rule.sum-core-compact» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1324 : ¬(CompactSpace (sp1)) :=
-  propLogic20 _ _ _ Shared01.fact1551 («conditional_rule.sum-compact» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic24 _ _ _ Shared02.fact1490 («conditional_rule.sum-compact» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1325 : LocallyCompactSpace (sp23) :=
-  propLogic40 _ _ _ Shared03.fact1662 fact498 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact795 fact498 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1326 : LocallyCompactSpace (sp1) :=
-  propLogic83 _ _ _ Shared01.fact1557 fact1325 («conditional_rule.sum-locally-compact» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic75 _ _ _ Shared02.fact1496 fact1325 («conditional_rule.sum-locally-compact» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1327 : PrespectralSpace (sp23) :=
-  propLogic40 _ _ _ Shared02.fact744 fact501 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact794 fact501 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1328 : PrespectralSpace (sp1) :=
-  propLogic83 _ _ _ Shared01.fact1552 fact1327 («conditional_rule.sum-compact-open-basis» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic75 _ _ _ Shared02.fact1491 fact1327 («conditional_rule.sum-compact-open-basis» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1329 : ¬(TopologyByExample.CoherentSpace (sp23)) :=
-  propLogic34 _ _ _ fact504 («conditional_rule.sum-coherent» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic31 _ _ _ fact504 («conditional_rule.sum-coherent» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1330 : ¬(TopologyByExample.CoherentSpace (sp1)) :=
-  propLogic24 _ _ _ fact1329 («conditional_rule.sum-coherent» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic27 _ _ _ fact1329 («conditional_rule.sum-coherent» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1331 : ¬(TopologicalSpace.NoetherianSpace (sp1)) :=
-  propLogic20 _ _ _ Shared01.fact1558 («conditional_rule.sum-noetherian» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic24 _ _ _ Shared02.fact1497 («conditional_rule.sum-noetherian» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1332 : ¬(ZeroDimensionalSpace (sp1)) :=
-  propLogic20 _ _ _ Shared01.fact1565 («conditional_rule.sum-zero-dimensional» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic24 _ _ _ Shared02.fact1504 («conditional_rule.sum-zero-dimensional» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1333 : ¬(Finite (sp1)) :=
-  propLogic20 _ _ _ Shared01.fact1554 («conditional_rule.sum-finite» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic24 _ _ _ Shared02.fact1493 («conditional_rule.sum-finite» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1334 : ¬(Countable (sp23)) :=
-  propLogic34 _ _ _ fact510 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic31 _ _ _ fact510 («conditional_rule.sum-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1335 : ¬(Countable (sp1)) :=
-  propLogic24 _ _ _ fact1334 («conditional_rule.sum-countable» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic27 _ _ _ fact1334 («conditional_rule.sum-countable» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1336 : FirstCountableTopology (sp23) :=
-  propLogic40 _ _ _ Shared03.fact1878 fact513 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact800 fact513 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1337 : FirstCountableTopology (sp1) :=
-  propLogic83 _ _ _ Shared02.fact1832 fact1336 («conditional_rule.sum-first-countable» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic75 _ _ _ Shared03.fact1864 fact1336 («conditional_rule.sum-first-countable» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1338 : SecondCountableTopology (sp23) :=
-  propLogic40 _ _ _ Shared03.fact1887 fact516 («conditional_rule.sum-second-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact803 fact516 («conditional_rule.sum-second-countable» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1339 : SecondCountableTopology (sp1) :=
-  propLogic83 _ _ _ Shared02.fact1836 fact1338 («conditional_rule.sum-second-countable» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic75 _ _ _ Shared03.fact1869 fact1338 («conditional_rule.sum-second-countable» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1340 : BaireSpace (sp55) :=
   have _h2697 : Nonempty TopologyByExample.PosetTwoZeros := condition471
   have _h2698 : Nonempty TopologyByExample.PowerNatScottSpace := condition472
-  propLogic67 _ _ _ _ _ _ _ Shared03.fact1648 Shared03.fact986 Shared03.fact989 («conditional_rule.product-baire-transfers» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic80 _ _ _ _ _ _ _ Shared03.fact1213 Shared00.fact959 Shared00.fact962 («conditional_rule.product-baire-transfers» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact1341 : BaireSpace (sp23) :=
-  propLogic40 _ _ _ Shared03.fact1646 fact1340 («conditional_rule.sum-baire» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact789 fact1340 («conditional_rule.sum-baire» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1342 : BaireSpace (sp1) :=
-  propLogic83 _ _ _ Shared02.fact1828 fact1341 («conditional_rule.sum-baire» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic75 _ _ _ Shared03.fact1860 fact1341 («conditional_rule.sum-baire» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1343 : T0Space (sp23) :=
-  propLogic40 _ _ _ Shared03.fact1685 fact520 («conditional_rule.sum-t0» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact804 fact520 («conditional_rule.sum-t0» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1344 : T0Space (sp1) :=
-  propLogic83 _ _ _ Shared02.fact1839 fact1343 («conditional_rule.sum-t0» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
+  propLogic75 _ _ _ Shared03.fact1872 fact1343 («conditional_rule.sum-t0» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.TwoChainsTopScottSpace))) (Y := (sp23)))
 private theorem fact1345 : ¬(TopologyByExample.TDSpace (sp8)) :=
-  propLogic34 _ _ _ fact474 («conditional_rule.sum-t-d» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic31 _ _ _ fact474 («conditional_rule.sum-t-d» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1346 : ¬(T1Space (sp8)) :=
-  propLogic31 _ _ _ Shared03.fact1583 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic33 _ _ _ Shared02.fact566 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1347 : ¬(TopologyByExample.KCSpace (sp8)) :=
-  propLogic31 _ _ _ Shared03.fact1585 («conditional_rule.sum-kc-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic33 _ _ _ Shared02.fact568 («conditional_rule.sum-kc-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1348 : ¬(T2Space (sp8)) :=
-  propLogic31 _ _ _ Shared03.fact1594 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic33 _ _ _ Shared02.fact575 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1349 : TopologyByExample.DSpace (sp21) :=
-  propLogic41 _ _ _ Shared02.fact1861 fact486 («conditional_rule.sum-d-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic26 _ _ _ Shared03.fact1894 fact486 («conditional_rule.sum-d-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact1350 : TopologyByExample.DSpace (sp8) :=
-  propLogic40 _ _ _ Shared03.fact1704 fact1349 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared03.fact1552 fact1349 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1351 : TopologyByExample.WellFilteredSpace (sp55) :=
-  propLogic23 _ _ _ Shared02.fact1182 Shared03.fact989 (fun _ _ ↦ «conditional_rule.product-well-filtered» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic16 _ _ _ Shared03.fact1238 Shared00.fact962 (fun _ _ ↦ «conditional_rule.product-well-filtered» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact1352 : TopologyByExample.WellFilteredSpace (sp21) :=
-  propLogic41 _ _ _ Shared02.fact1863 fact1351 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic26 _ _ _ Shared03.fact1896 fact1351 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact1353 : TopologyByExample.WellFilteredSpace (sp8) :=
-  propLogic40 _ _ _ Shared02.fact701 fact1352 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared02.fact576 fact1352 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1354 : TopologyByExample.SoberSpace (sp55) :=
-  propLogic23 _ _ _ Shared02.fact1174 Shared03.fact988 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic16 _ _ _ Shared03.fact1230 Shared00.fact961 (fun _ _ ↦ «conditional_rule.product-sober.forward» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact1355 : TopologyByExample.SoberSpace (sp21) :=
-  propLogic41 _ _ _ Shared02.fact1862 fact1354 («conditional_rule.sum-sober» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic26 _ _ _ Shared03.fact1895 fact1354 («conditional_rule.sum-sober» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact1356 : TopologyByExample.SoberSpace (sp8) :=
-  propLogic40 _ _ _ Shared02.fact698 fact1355 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared02.fact573 fact1355 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1357 : ¬(AlexandrovDiscrete (sp8)) :=
-  propLogic34 _ _ _ fact483 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic31 _ _ _ fact483 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1358 : TopologyByExample.ScottTopologySpace (sp8) :=
-  propLogic40 _ _ _ Shared03.fact1881 fact488 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared03.fact1866 fact488 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1359 : ¬(TopologyByExample.BSpace (sp8)) :=
-  propLogic34 _ _ _ fact490 («conditional_rule.sum-b-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic31 _ _ _ fact490 («conditional_rule.sum-b-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1360 : ¬(TopologyByExample.CSpace (sp8)) :=
-  propLogic34 _ _ _ fact492 («conditional_rule.sum-c-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic31 _ _ _ fact492 («conditional_rule.sum-c-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1361 : TopologyByExample.CoreCompactSpace (sp8) :=
-  propLogic40 _ _ _ Shared03.fact184 fact495 («conditional_rule.sum-core-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared03.fact1537 fact495 («conditional_rule.sum-core-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1362 : ¬(CompactSpace (sp8)) :=
-  propLogic31 _ _ _ Shared03.fact174 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic33 _ _ _ Shared03.fact1532 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1363 : LocallyCompactSpace (sp8) :=
-  propLogic40 _ _ _ Shared03.fact183 fact499 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared03.fact1536 fact499 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1364 : PrespectralSpace (sp8) :=
-  propLogic40 _ _ _ Shared03.fact1570 fact502 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared02.fact553 fact502 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1365 : ¬(TopologyByExample.CoherentSpace (sp8)) :=
-  propLogic34 _ _ _ fact505 («conditional_rule.sum-coherent» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic31 _ _ _ fact505 («conditional_rule.sum-coherent» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1366 : ¬(TopologicalSpace.NoetherianSpace (sp8)) :=
-  propLogic31 _ _ _ Shared03.fact223 («conditional_rule.sum-noetherian» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic33 _ _ _ Shared03.fact1586 («conditional_rule.sum-noetherian» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1367 : ¬(ZeroDimensionalSpace (sp8)) :=
-  propLogic31 _ _ _ Shared03.fact1598 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic33 _ _ _ Shared02.fact577 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1368 : ¬(Finite (sp8)) :=
-  propLogic31 _ _ _ Shared03.fact1574 («conditional_rule.sum-finite» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic33 _ _ _ Shared02.fact560 («conditional_rule.sum-finite» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1369 : ¬(Countable (sp8)) :=
-  propLogic34 _ _ _ fact511 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic31 _ _ _ fact511 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1370 : FirstCountableTopology (sp8) :=
-  propLogic40 _ _ _ Shared03.fact1576 fact514 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared03.fact1545 fact514 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1371 : SecondCountableTopology (sp8) :=
-  propLogic40 _ _ _ Shared03.fact1589 fact517 («conditional_rule.sum-second-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared03.fact1557 fact517 («conditional_rule.sum-second-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1372 : BaireSpace (sp21) :=
-  propLogic41 _ _ _ Shared03.fact1868 fact1340 («conditional_rule.sum-baire» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic26 _ _ _ Shared03.fact1412 fact1340 («conditional_rule.sum-baire» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact1373 : BaireSpace (sp8) :=
-  propLogic40 _ _ _ Shared03.fact1852 fact1372 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared03.fact1859 fact1372 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1374 : T0Space (sp8) :=
-  propLogic40 _ _ _ Shared03.fact246 fact521 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
+  propLogic35 _ _ _ Shared03.fact1562 fact521 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp21)))
 private theorem fact1375 : ¬(TopologyByExample.TDSpace (sp12)) :=
-  propLogic37 _ _ _ Shared03.fact997 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared00.fact970 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1376 : ¬(TopologyByExample.TDSpace (sp3)) :=
-  propLogic34 _ _ _ fact1375 («conditional_rule.sum-t-d» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic31 _ _ _ fact1375 («conditional_rule.sum-t-d» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1377 : ¬(T1Space (sp3)) :=
-  propLogic31 _ _ _ Shared03.fact1583 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic33 _ _ _ Shared02.fact566 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1378 : ¬(TopologyByExample.KCSpace (sp3)) :=
-  propLogic31 _ _ _ Shared03.fact1585 («conditional_rule.sum-kc-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic33 _ _ _ Shared02.fact568 («conditional_rule.sum-kc-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1379 : ¬(T2Space (sp3)) :=
-  propLogic31 _ _ _ Shared03.fact1594 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic33 _ _ _ Shared02.fact575 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1380 : ¬(TopologyByExample.DSpace (sp12)) :=
-  propLogic38 _ _ _ Shared00.fact984 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared01.fact1008 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1381 : ¬(TopologyByExample.DSpace (sp3)) :=
-  propLogic34 _ _ _ fact1380 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic31 _ _ _ fact1380 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1382 : ¬(TopologyByExample.WellFilteredSpace (sp12)) :=
-  propLogic38 _ _ _ Shared00.fact995 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared01.fact1027 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1383 : ¬(TopologyByExample.WellFilteredSpace (sp3)) :=
-  propLogic34 _ _ _ fact1382 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic31 _ _ _ fact1382 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1384 : ¬(TopologyByExample.SoberSpace (sp12)) :=
-  propLogic38 _ _ _ Shared00.fact990 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared01.fact1019 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1385 : ¬(TopologyByExample.SoberSpace (sp3)) :=
-  propLogic34 _ _ _ fact1384 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic31 _ _ _ fact1384 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1386 : ¬(AlexandrovDiscrete (sp12)) :=
-  propLogic37 _ _ _ Shared03.fact983 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared00.fact956 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1387 : ¬(AlexandrovDiscrete (sp3)) :=
-  propLogic34 _ _ _ fact1386 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic31 _ _ _ fact1386 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1388 : ¬(TopologyByExample.ScottTopologySpace (sp12)) :=
-  propLogic38 _ _ _ Shared00.fact988 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared01.fact1016 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1389 : ¬(TopologyByExample.ScottTopologySpace (sp3)) :=
-  propLogic34 _ _ _ fact1388 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic31 _ _ _ fact1388 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1390 : TopologyByExample.BSpace (sp12) :=
-  propLogic41 _ _ _ Shared03.fact984 Shared00.fact975 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared00.fact957 Shared01.fact989 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1391 : TopologyByExample.BSpace (sp3) :=
-  propLogic40 _ _ _ Shared03.fact1564 fact1390 («conditional_rule.sum-b-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic35 _ _ _ Shared03.fact1519 fact1390 («conditional_rule.sum-b-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1392 : TopologyByExample.CSpace (sp12) :=
-  propLogic41 _ _ _ Shared03.fact985 Shared00.fact978 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared00.fact958 Shared01.fact994 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1393 : TopologyByExample.CSpace (sp3) :=
-  propLogic40 _ _ _ Shared03.fact1566 fact1392 («conditional_rule.sum-c-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic35 _ _ _ Shared03.fact1520 fact1392 («conditional_rule.sum-c-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1394 : TopologyByExample.CoreCompactSpace (sp12) :=
-  propLogic41 _ _ _ Shared03.fact994 Shared00.fact982 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared00.fact967 Shared01.fact1002 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1395 : TopologyByExample.CoreCompactSpace (sp3) :=
-  propLogic40 _ _ _ Shared03.fact184 fact1394 («conditional_rule.sum-core-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic35 _ _ _ Shared03.fact1537 fact1394 («conditional_rule.sum-core-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1396 : ¬(CompactSpace (sp3)) :=
-  propLogic31 _ _ _ Shared03.fact174 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic33 _ _ _ Shared03.fact1532 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1397 : LocallyCompactSpace (sp12) :=
-  propLogic41 _ _ _ Shared03.fact986 Shared00.fact987 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared00.fact959 Shared01.fact1014 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1398 : LocallyCompactSpace (sp3) :=
-  propLogic40 _ _ _ Shared03.fact183 fact1397 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic35 _ _ _ Shared03.fact1536 fact1397 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1399 : PrespectralSpace (sp12) :=
-  propLogic41 _ _ _ Shared03.fact993 Shared00.fact981 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared00.fact966 Shared01.fact999 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1400 : PrespectralSpace (sp3) :=
-  propLogic40 _ _ _ Shared03.fact1570 fact1399 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic35 _ _ _ Shared02.fact553 fact1399 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1401 : ¬(TopologyByExample.CoherentSpace (sp12)) :=
-  propLogic38 _ _ _ Shared00.fact979 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic25 _ _ _ Shared01.fact995 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1402 : ¬(TopologyByExample.CoherentSpace (sp3)) :=
-  propLogic34 _ _ _ fact1401 («conditional_rule.sum-coherent» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic31 _ _ _ fact1401 («conditional_rule.sum-coherent» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1403 : ¬(TopologicalSpace.NoetherianSpace (sp3)) :=
-  propLogic31 _ _ _ Shared03.fact223 («conditional_rule.sum-noetherian» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic33 _ _ _ Shared03.fact1586 («conditional_rule.sum-noetherian» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1404 : ¬(ZeroDimensionalSpace (sp3)) :=
-  propLogic31 _ _ _ Shared03.fact1598 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic33 _ _ _ Shared02.fact577 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1405 : ¬(Finite (sp3)) :=
-  propLogic31 _ _ _ Shared03.fact1574 («conditional_rule.sum-finite» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic33 _ _ _ Shared02.fact560 («conditional_rule.sum-finite» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1406 : ¬(Countable (sp12)) :=
-  propLogic37 _ _ _ Shared03.fact982 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared00.fact955 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1407 : ¬(Countable (sp3)) :=
-  propLogic34 _ _ _ fact1406 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic31 _ _ _ fact1406 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1408 : FirstCountableTopology (sp12) :=
-  propLogic41 _ _ _ Shared03.fact996 Shared00.fact985 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared00.fact969 Shared01.fact1010 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1409 : FirstCountableTopology (sp3) :=
-  propLogic40 _ _ _ Shared03.fact1576 fact1408 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic35 _ _ _ Shared03.fact1545 fact1408 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1410 : SecondCountableTopology (sp12) :=
-  propLogic41 _ _ _ Shared03.fact981 Shared00.fact989 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared00.fact954 Shared01.fact1017 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1411 : SecondCountableTopology (sp3) :=
-  propLogic40 _ _ _ Shared03.fact1589 fact1410 («conditional_rule.sum-second-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic35 _ _ _ Shared03.fact1557 fact1410 («conditional_rule.sum-second-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1412 : BaireSpace (sp12) :=
-  propLogic41 _ _ _ Shared03.fact990 Shared00.fact977 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared00.fact963 Shared01.fact992 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1413 : BaireSpace (sp3) :=
-  propLogic40 _ _ _ Shared03.fact1852 fact1412 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic35 _ _ _ Shared03.fact1859 fact1412 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1414 : T0Space (sp12) :=
-  propLogic41 _ _ _ Shared03.fact980 Shared00.fact992 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared00.fact953 Shared01.fact1022 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1415 : T0Space (sp3) :=
-  propLogic40 _ _ _ Shared03.fact246 fact1414 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
+  propLogic35 _ _ _ Shared03.fact1562 fact1414 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp12)))
 private theorem fact1416 : ¬(TopologyByExample.TDSpace (sp23)) :=
-  propLogic34 _ _ _ fact473 («conditional_rule.sum-t-d» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic31 _ _ _ fact473 («conditional_rule.sum-t-d» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1417 : ¬(TopologyByExample.TDSpace (sp10)) :=
-  propLogic34 _ _ _ fact1416 («conditional_rule.sum-t-d» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic31 _ _ _ fact1416 («conditional_rule.sum-t-d» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1418 : ¬(T1Space (sp10)) :=
-  propLogic31 _ _ _ Shared03.fact1583 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic33 _ _ _ Shared02.fact566 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1419 : ¬(TopologyByExample.KCSpace (sp10)) :=
-  propLogic31 _ _ _ Shared03.fact1585 («conditional_rule.sum-kc-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic33 _ _ _ Shared02.fact568 («conditional_rule.sum-kc-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1420 : ¬(T2Space (sp10)) :=
-  propLogic31 _ _ _ Shared03.fact1594 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic33 _ _ _ Shared02.fact575 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1421 : ¬(TopologyByExample.DSpace (sp10)) :=
-  propLogic34 _ _ _ fact1311 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic31 _ _ _ fact1311 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1422 : ¬(TopologyByExample.WellFilteredSpace (sp10)) :=
-  propLogic34 _ _ _ fact1313 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic31 _ _ _ fact1313 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1423 : ¬(TopologyByExample.SoberSpace (sp10)) :=
-  propLogic34 _ _ _ fact1315 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic31 _ _ _ fact1315 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1424 : ¬(AlexandrovDiscrete (sp23)) :=
-  propLogic34 _ _ _ fact482 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic31 _ _ _ fact482 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1425 : ¬(AlexandrovDiscrete (sp10)) :=
-  propLogic34 _ _ _ fact1424 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic31 _ _ _ fact1424 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1426 : TopologyByExample.ScottTopologySpace (sp10) :=
-  propLogic40 _ _ _ Shared03.fact1881 fact1318 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic35 _ _ _ Shared03.fact1866 fact1318 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1427 : TopologyByExample.BSpace (sp23) :=
-  propLogic40 _ _ _ Shared02.fact738 fact562 («conditional_rule.sum-b-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact788 fact562 («conditional_rule.sum-b-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1428 : TopologyByExample.BSpace (sp10) :=
-  propLogic40 _ _ _ Shared03.fact1564 fact1427 («conditional_rule.sum-b-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic35 _ _ _ Shared03.fact1519 fact1427 («conditional_rule.sum-b-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1429 : TopologyByExample.CSpace (sp23) :=
-  propLogic40 _ _ _ Shared02.fact740 fact485 («conditional_rule.sum-c-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact790 fact485 («conditional_rule.sum-c-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1430 : TopologyByExample.CSpace (sp10) :=
-  propLogic40 _ _ _ Shared03.fact1566 fact1429 («conditional_rule.sum-c-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic35 _ _ _ Shared03.fact1520 fact1429 («conditional_rule.sum-c-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1431 : TopologyByExample.CoreCompactSpace (sp10) :=
-  propLogic40 _ _ _ Shared03.fact184 fact1322 («conditional_rule.sum-core-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic35 _ _ _ Shared03.fact1537 fact1322 («conditional_rule.sum-core-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1432 : ¬(CompactSpace (sp10)) :=
-  propLogic31 _ _ _ Shared03.fact174 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic33 _ _ _ Shared03.fact1532 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1433 : LocallyCompactSpace (sp10) :=
-  propLogic40 _ _ _ Shared03.fact183 fact1325 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic35 _ _ _ Shared03.fact1536 fact1325 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1434 : PrespectralSpace (sp10) :=
-  propLogic40 _ _ _ Shared03.fact1570 fact1327 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic35 _ _ _ Shared02.fact553 fact1327 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1435 : ¬(TopologyByExample.CoherentSpace (sp10)) :=
-  propLogic34 _ _ _ fact1329 («conditional_rule.sum-coherent» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic31 _ _ _ fact1329 («conditional_rule.sum-coherent» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1436 : ¬(TopologicalSpace.NoetherianSpace (sp10)) :=
-  propLogic31 _ _ _ Shared03.fact223 («conditional_rule.sum-noetherian» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic33 _ _ _ Shared03.fact1586 («conditional_rule.sum-noetherian» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1437 : ¬(ZeroDimensionalSpace (sp10)) :=
-  propLogic31 _ _ _ Shared03.fact1598 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic33 _ _ _ Shared02.fact577 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1438 : ¬(Finite (sp10)) :=
-  propLogic31 _ _ _ Shared03.fact1574 («conditional_rule.sum-finite» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic33 _ _ _ Shared02.fact560 («conditional_rule.sum-finite» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1439 : ¬(Countable (sp10)) :=
-  propLogic34 _ _ _ fact1334 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic31 _ _ _ fact1334 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1440 : FirstCountableTopology (sp10) :=
-  propLogic40 _ _ _ Shared03.fact1576 fact1336 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic35 _ _ _ Shared03.fact1545 fact1336 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1441 : SecondCountableTopology (sp10) :=
-  propLogic40 _ _ _ Shared03.fact1589 fact1338 («conditional_rule.sum-second-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic35 _ _ _ Shared03.fact1557 fact1338 («conditional_rule.sum-second-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1442 : BaireSpace (sp10) :=
-  propLogic40 _ _ _ Shared03.fact1852 fact1341 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic35 _ _ _ Shared03.fact1859 fact1341 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1443 : T0Space (sp10) :=
-  propLogic40 _ _ _ Shared03.fact246 fact1343 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
+  propLogic35 _ _ _ Shared03.fact1562 fact1343 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp23)))
 private theorem fact1444 : ¬(TopologyByExample.TDSpace (sp25)) :=
-  propLogic34 _ _ _ fact473 («conditional_rule.sum-t-d» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic31 _ _ _ fact473 («conditional_rule.sum-t-d» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1445 : ¬(T1Space (sp25)) :=
-  propLogic31 _ _ _ Shared03.fact1583 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared02.fact566 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1446 : ¬(TopologyByExample.KCSpace (sp25)) :=
-  propLogic31 _ _ _ Shared03.fact1585 («conditional_rule.sum-kc-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared02.fact568 («conditional_rule.sum-kc-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1447 : ¬(T2Space (sp25)) :=
-  propLogic31 _ _ _ Shared03.fact1594 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared02.fact575 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1448 : TopologyByExample.DSpace (sp25) :=
-  propLogic40 _ _ _ Shared03.fact1704 fact486 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact1552 fact486 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1449 : TopologyByExample.WellFilteredSpace (sp25) :=
-  propLogic40 _ _ _ Shared02.fact701 fact1351 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared02.fact576 fact1351 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1450 : TopologyByExample.SoberSpace (sp25) :=
-  propLogic40 _ _ _ Shared02.fact698 fact1354 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared02.fact573 fact1354 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1451 : ¬(AlexandrovDiscrete (sp25)) :=
-  propLogic34 _ _ _ fact482 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic31 _ _ _ fact482 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1452 : TopologyByExample.ScottTopologySpace (sp25) :=
-  propLogic40 _ _ _ Shared03.fact1881 fact487 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact1866 fact487 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1453 : TopologyByExample.BSpace (sp25) :=
-  propLogic40 _ _ _ Shared03.fact1564 fact562 («conditional_rule.sum-b-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact1519 fact562 («conditional_rule.sum-b-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1454 : TopologyByExample.CSpace (sp25) :=
-  propLogic40 _ _ _ Shared03.fact1566 fact485 («conditional_rule.sum-c-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact1520 fact485 («conditional_rule.sum-c-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1455 : TopologyByExample.CoreCompactSpace (sp25) :=
-  propLogic40 _ _ _ Shared03.fact184 fact494 («conditional_rule.sum-core-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact1537 fact494 («conditional_rule.sum-core-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1456 : ¬(CompactSpace (sp25)) :=
-  propLogic31 _ _ _ Shared03.fact174 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact1532 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1457 : LocallyCompactSpace (sp25) :=
-  propLogic40 _ _ _ Shared03.fact183 fact498 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact1536 fact498 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1458 : PrespectralSpace (sp25) :=
-  propLogic40 _ _ _ Shared03.fact1570 fact501 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared02.fact553 fact501 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1459 : ¬(TopologyByExample.CoherentSpace (sp25)) :=
-  propLogic34 _ _ _ fact504 («conditional_rule.sum-coherent» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic31 _ _ _ fact504 («conditional_rule.sum-coherent» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1460 : ¬(TopologicalSpace.NoetherianSpace (sp25)) :=
-  propLogic31 _ _ _ Shared03.fact223 («conditional_rule.sum-noetherian» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact1586 («conditional_rule.sum-noetherian» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1461 : ¬(ZeroDimensionalSpace (sp25)) :=
-  propLogic31 _ _ _ Shared03.fact1598 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared02.fact577 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1462 : ¬(Finite (sp25)) :=
-  propLogic31 _ _ _ Shared03.fact1574 («conditional_rule.sum-finite» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared02.fact560 («conditional_rule.sum-finite» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1463 : ¬(Countable (sp25)) :=
-  propLogic34 _ _ _ fact510 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic31 _ _ _ fact510 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1464 : FirstCountableTopology (sp25) :=
-  propLogic40 _ _ _ Shared03.fact1576 fact513 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact1545 fact513 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1465 : SecondCountableTopology (sp25) :=
-  propLogic40 _ _ _ Shared03.fact1589 fact516 («conditional_rule.sum-second-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact1557 fact516 («conditional_rule.sum-second-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1466 : BaireSpace (sp25) :=
-  propLogic40 _ _ _ Shared03.fact1852 fact1340 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact1859 fact1340 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1467 : T0Space (sp25) :=
-  propLogic40 _ _ _ Shared03.fact246 fact520 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact1562 fact520 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp55)))
 private theorem fact1468 : ¬(TopologyByExample.TDSpace (sp6)) :=
-  propLogic38 _ _ _ fact1416 («conditional_rule.sum-t-d» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic25 _ _ _ fact1416 («conditional_rule.sum-t-d» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1469 : ¬(T1Space (sp23)) :=
-  propLogic31 _ _ _ Shared02.fact758 («conditional_rule.sum-t1» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact808 («conditional_rule.sum-t1» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1470 : ¬(T1Space (sp6)) :=
-  propLogic38 _ _ _ fact1469 («conditional_rule.sum-t1» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic25 _ _ _ fact1469 («conditional_rule.sum-t1» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1471 : ¬(TopologyByExample.KCSpace (sp23)) :=
-  propLogic31 _ _ _ Shared02.fact751 («conditional_rule.sum-kc-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact801 («conditional_rule.sum-kc-space» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1472 : ¬(TopologyByExample.KCSpace (sp6)) :=
-  propLogic38 _ _ _ fact1471 («conditional_rule.sum-kc-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic25 _ _ _ fact1471 («conditional_rule.sum-kc-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1473 : ¬(T2Space (sp23)) :=
-  propLogic31 _ _ _ Shared02.fact759 («conditional_rule.sum-t2» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact809 («conditional_rule.sum-t2» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1474 : ¬(T2Space (sp6)) :=
-  propLogic38 _ _ _ fact1473 («conditional_rule.sum-t2» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic25 _ _ _ fact1473 («conditional_rule.sum-t2» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1475 : ¬(TopologyByExample.DSpace (sp6)) :=
-  propLogic38 _ _ _ fact1311 («conditional_rule.sum-d-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic25 _ _ _ fact1311 («conditional_rule.sum-d-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1476 : ¬(TopologyByExample.WellFilteredSpace (sp6)) :=
-  propLogic38 _ _ _ fact1313 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic25 _ _ _ fact1313 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1477 : ¬(TopologyByExample.SoberSpace (sp6)) :=
-  propLogic38 _ _ _ fact1315 («conditional_rule.sum-sober» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic25 _ _ _ fact1315 («conditional_rule.sum-sober» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1478 : ¬(AlexandrovDiscrete (sp6)) :=
-  propLogic38 _ _ _ fact1424 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic25 _ _ _ fact1424 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1479 : TopologyByExample.ScottTopologySpace (sp6) :=
-  propLogic41 _ _ _ Shared03.fact872 fact1318 («conditional_rule.sum-scott» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic26 _ _ _ Shared03.fact952 fact1318 («conditional_rule.sum-scott» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1480 : ¬(TopologyByExample.BSpace (sp6)) :=
-  propLogic37 _ _ _ Shared03.fact1788 («conditional_rule.sum-b-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic23 _ _ _ Shared03.fact1410 («conditional_rule.sum-b-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1481 : ¬(TopologyByExample.CSpace (sp6)) :=
-  propLogic37 _ _ _ Shared03.fact1787 («conditional_rule.sum-c-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic23 _ _ _ Shared03.fact1409 («conditional_rule.sum-c-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1482 : TopologyByExample.CoreCompactSpace (sp6) :=
-  propLogic41 _ _ _ Shared03.fact1798 fact1322 («conditional_rule.sum-core-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic26 _ _ _ Shared03.fact1418 fact1322 («conditional_rule.sum-core-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1483 : CompactSpace (sp23) :=
-  propLogic40 _ _ _ Shared03.fact1654 fact601 («conditional_rule.sum-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic35 _ _ _ Shared03.fact793 fact601 («conditional_rule.sum-compact» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1484 : CompactSpace (sp6) :=
-  propLogic41 _ _ _ Shared03.fact1793 fact1483 («conditional_rule.sum-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic26 _ _ _ Shared03.fact1768 fact1483 («conditional_rule.sum-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1485 : LocallyCompactSpace (sp6) :=
-  propLogic41 _ _ _ Shared03.fact1797 fact1325 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic26 _ _ _ Shared03.fact1417 fact1325 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1486 : PrespectralSpace (sp6) :=
-  propLogic41 _ _ _ Shared03.fact1795 fact1327 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic26 _ _ _ Shared03.fact1416 fact1327 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1487 : ¬(TopologyByExample.CoherentSpace (sp6)) :=
-  propLogic38 _ _ _ fact1329 («conditional_rule.sum-coherent» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic25 _ _ _ fact1329 («conditional_rule.sum-coherent» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1488 : ¬(TopologicalSpace.NoetherianSpace (sp23)) :=
-  propLogic34 _ _ _ fact607 («conditional_rule.sum-noetherian» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic31 _ _ _ fact607 («conditional_rule.sum-noetherian» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1489 : ¬(TopologicalSpace.NoetherianSpace (sp6)) :=
-  propLogic38 _ _ _ fact1488 («conditional_rule.sum-noetherian» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic25 _ _ _ fact1488 («conditional_rule.sum-noetherian» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1490 : ¬(ZeroDimensionalSpace (sp23)) :=
-  propLogic31 _ _ _ Shared02.fact761 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact811 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1491 : ¬(ZeroDimensionalSpace (sp6)) :=
-  propLogic38 _ _ _ fact1490 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic25 _ _ _ fact1490 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1492 : ¬(Finite (sp23)) :=
-  propLogic31 _ _ _ Shared02.fact749 («conditional_rule.sum-finite» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
+  propLogic33 _ _ _ Shared03.fact799 («conditional_rule.sum-finite» (X := (TopologyByExample.NatTwoTopsAlexSpace)) (Y := (sp55)))
 private theorem fact1493 : ¬(Finite (sp6)) :=
-  propLogic38 _ _ _ fact1492 («conditional_rule.sum-finite» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic25 _ _ _ fact1492 («conditional_rule.sum-finite» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1494 : ¬(Countable (sp6)) :=
-  propLogic38 _ _ _ fact1334 («conditional_rule.sum-countable» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic25 _ _ _ fact1334 («conditional_rule.sum-countable» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1495 : FirstCountableTopology (sp6) :=
-  propLogic41 _ _ _ Shared03.fact863 fact1336 («conditional_rule.sum-first-countable» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic26 _ _ _ Shared03.fact940 fact1336 («conditional_rule.sum-first-countable» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1496 : SecondCountableTopology (sp6) :=
-  propLogic41 _ _ _ Shared03.fact862 fact1338 («conditional_rule.sum-second-countable» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic26 _ _ _ Shared03.fact939 fact1338 («conditional_rule.sum-second-countable» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1497 : BaireSpace (sp6) :=
-  propLogic41 _ _ _ Shared03.fact1868 fact1341 («conditional_rule.sum-baire» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic26 _ _ _ Shared03.fact1412 fact1341 («conditional_rule.sum-baire» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1498 : T0Space (sp6) :=
-  propLogic41 _ _ _ Shared03.fact885 fact1343 («conditional_rule.sum-t0» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
+  propLogic26 _ _ _ Shared03.fact974 fact1343 («conditional_rule.sum-t0» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp23)))
 private theorem fact1499 : ¬(T1Space (sp55)) :=
   have _h3016 : Nonempty TopologyByExample.PosetTwoZeros := condition471
   have _h3017 : Nonempty TopologyByExample.PowerNatScottSpace := condition472
-  propLogic20 _ _ _ Shared03.fact1321 («conditional_rule.product-t1» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic24 _ _ _ Shared03.fact1256 («conditional_rule.product-t1» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact1500 : ¬(T1Space (sp21)) :=
-  propLogic38 _ _ _ fact1499 («conditional_rule.sum-t1» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic25 _ _ _ fact1499 («conditional_rule.sum-t1» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact1501 : ¬(TopologyByExample.KCSpace (sp55)) :=
   have _h3022 : Nonempty TopologyByExample.PosetTwoZeros := condition471
   have _h3023 : Nonempty TopologyByExample.PowerNatScottSpace := condition472
-  propLogic65 _ _ _ Shared02.fact1193 («conditional_rule.product-kc-space-factors» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic86 _ _ _ Shared03.fact1249 («conditional_rule.product-kc-space-factors» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact1502 : ¬(TopologyByExample.KCSpace (sp21)) :=
-  propLogic38 _ _ _ fact1501 («conditional_rule.sum-kc-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic25 _ _ _ fact1501 («conditional_rule.sum-kc-space» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact1503 : ¬(T2Space (sp55)) :=
   have _h3028 : Nonempty TopologyByExample.PosetTwoZeros := condition471
   have _h3029 : Nonempty TopologyByExample.PowerNatScottSpace := condition472
-  propLogic20 _ _ _ Shared02.fact1202 («conditional_rule.product-t2» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic24 _ _ _ Shared03.fact1258 («conditional_rule.product-t2» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact1504 : ¬(T2Space (sp21)) :=
-  propLogic38 _ _ _ fact1503 («conditional_rule.sum-t2» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic25 _ _ _ fact1503 («conditional_rule.sum-t2» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact1505 : ¬(ZeroDimensionalSpace (sp55)) :=
   have _h3034 : Nonempty TopologyByExample.PosetTwoZeros := condition471
   have _h3035 : Nonempty TopologyByExample.PowerNatScottSpace := condition472
-  propLogic20 _ _ _ Shared02.fact1209 («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic24 _ _ _ Shared03.fact1265 («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact1506 : ¬(ZeroDimensionalSpace (sp21)) :=
-  propLogic38 _ _ _ fact1505 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic25 _ _ _ fact1505 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact1507 : ¬(Finite (sp55)) :=
   have _h3040 : Nonempty TopologyByExample.PosetTwoZeros := condition471
   have _h3041 : Nonempty TopologyByExample.PowerNatScottSpace := condition472
-  propLogic20 _ _ _ Shared03.fact1320 («conditional_rule.product-finite» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic24 _ _ _ Shared03.fact440 («conditional_rule.product-finite» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact1508 : ¬(Finite (sp21)) :=
-  propLogic38 _ _ _ fact1507 («conditional_rule.sum-finite» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
+  propLogic25 _ _ _ fact1507 («conditional_rule.sum-finite» (X := (TopologyByExample.TwoChainsTopScottSpace)) (Y := (sp55)))
 private theorem fact1509 : ¬(T1Space (sp12)) :=
-  propLogic37 _ _ _ Shared03.fact998 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared00.fact971 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1510 : ¬(TopologyByExample.KCSpace (sp12)) :=
-  propLogic37 _ _ _ Shared03.fact1000 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared00.fact973 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1511 : ¬(T2Space (sp12)) :=
-  propLogic37 _ _ _ Shared03.fact1003 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared00.fact976 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1512 : CompactSpace (sp12) :=
-  propLogic41 _ _ _ Shared03.fact992 Shared00.fact980 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic26 _ _ _ Shared00.fact965 Shared01.fact997 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1513 : ¬(TopologicalSpace.NoetherianSpace (sp12)) :=
-  propLogic37 _ _ _ Shared03.fact1001 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared00.fact974 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1514 : ¬(ZeroDimensionalSpace (sp12)) :=
-  propLogic37 _ _ _ Shared03.fact1005 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared00.fact978 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1515 : ¬(Finite (sp12)) :=
-  propLogic37 _ _ _ Shared03.fact995 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
+  propLogic23 _ _ _ Shared00.fact968 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) × (TopologyByExample.NonCoherentAlexandrovSpace))))
 private theorem fact1516 : ¬(TopologyByExample.TDSpace (sp49)) :=
   propLogic1 _ _ fact698 («conditional_rule.closed-extension-t-d» (X := (sp75)))
 private theorem fact1517 : ¬(T1Space (sp49)) :=
   have _h3061 : Nonempty (sp75) := condition819
-  propLogic25 _ («conditional_rule.closed-extension-not-t1» (X := (sp75)))
+  propLogic19 _ («conditional_rule.closed-extension-not-t1» (X := (sp75)))
 private theorem fact1518 : ¬(TopologyByExample.KCSpace (sp49)) :=
   have _h3064 : Nonempty (sp75) := condition819
-  propLogic25 _ («conditional_rule.closed-extension-not-kc-space» (X := (sp75)))
+  propLogic19 _ («conditional_rule.closed-extension-not-kc-space» (X := (sp75)))
 private theorem fact1519 : ¬(T2Space (sp49)) :=
   have _h3067 : Nonempty (sp75) := condition819
-  propLogic25 _ («conditional_rule.closed-extension-not-t2» (X := (sp75)))
+  propLogic19 _ («conditional_rule.closed-extension-not-t2» (X := (sp75)))
 private theorem fact1520 : ¬(TopologyByExample.DSpace (sp49)) :=
   propLogic1 _ _ fact702 («conditional_rule.closed-extension-d-space» (X := (sp75)))
 private theorem fact1521 : ¬(TopologyByExample.WellFilteredSpace (sp49)) :=
@@ -3459,7 +3459,7 @@ private theorem fact1522 : ¬(TopologyByExample.SoberSpace (sp49)) :=
 private theorem fact1523 : ¬(AlexandrovDiscrete (sp49)) :=
   propLogic5 _ _ fact705 («conditional_rule.closed-extension-alexandrov-reflection» (X := (sp75)))
 private theorem fact1524 : ¬(TopologyByExample.ScottTopologySpace (sp49)) :=
-  propLogic27 _ _ _ fact706 («conditional_rule.closed-extension-scott» (X := (sp75)))
+  propLogic30 _ _ _ fact706 («conditional_rule.closed-extension-scott» (X := (sp75)))
 private theorem fact1525 : ¬(TopologyByExample.BSpace (sp49)) :=
   propLogic1 _ _ fact707 («conditional_rule.closed-extension-b-space» (X := (sp75)))
 private theorem fact1526 : ¬(TopologyByExample.CSpace (sp49)) :=
@@ -3478,7 +3478,7 @@ private theorem fact1532 : ¬(TopologicalSpace.NoetherianSpace (sp49)) :=
   propLogic1 _ _ fact714 («conditional_rule.closed-extension-noetherian» (X := (sp75)))
 private theorem fact1533 : ¬(ZeroDimensionalSpace (sp49)) :=
   have _h3096 : Nonempty (sp75) := condition819
-  propLogic25 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (sp75)))
+  propLogic19 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (sp75)))
 private theorem fact1534 : ¬(Finite (sp49)) :=
   propLogic1 _ _ fact716 («conditional_rule.closed-extension-finite» (X := (sp75)))
 private theorem fact1535 : ¬(Countable (sp49)) :=
@@ -3492,53 +3492,53 @@ private theorem fact1538 : BaireSpace (sp49) :=
 private theorem fact1539 : T0Space (sp49) :=
   propLogic0 _ _ fact721 («conditional_rule.closed-extension-t0» (X := (sp75)))
 private theorem fact1540 : TopologyByExample.TDSpace (sp71) :=
-  propLogic40 _ _ _ Shared03.fact974 Shared02.fact757 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared03.fact1744 Shared03.fact807 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1541 : ¬(T1Space (sp71)) :=
-  propLogic34 _ _ _ Shared02.fact758 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic31 _ _ _ Shared03.fact808 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1542 : ¬(TopologyByExample.KCSpace (sp71)) :=
-  propLogic34 _ _ _ Shared02.fact751 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic31 _ _ _ Shared03.fact801 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1543 : ¬(T2Space (sp71)) :=
-  propLogic34 _ _ _ Shared02.fact759 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic31 _ _ _ Shared03.fact809 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1544 : ¬(TopologyByExample.DSpace (sp71)) :=
-  propLogic34 _ _ _ Shared03.fact1670 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic31 _ _ _ Shared03.fact798 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1545 : ¬(TopologyByExample.WellFilteredSpace (sp71)) :=
-  propLogic34 _ _ _ Shared03.fact1890 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic31 _ _ _ Shared03.fact805 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1546 : ¬(TopologyByExample.SoberSpace (sp71)) :=
-  propLogic34 _ _ _ Shared03.fact1891 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic31 _ _ _ Shared03.fact806 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1547 : ¬(AlexandrovDiscrete (sp71)) :=
-  propLogic31 _ _ _ Shared03.fact932 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic33 _ _ _ Shared02.fact199 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1548 : ¬(TopologyByExample.ScottTopologySpace (sp71)) :=
-  propLogic31 _ _ _ Shared03.fact970 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic33 _ _ _ Shared02.fact273 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1549 : ¬(TopologyByExample.BSpace (sp71)) :=
-  propLogic31 _ _ _ Shared03.fact939 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic33 _ _ _ Shared02.fact208 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1550 : ¬(TopologyByExample.CSpace (sp71)) :=
-  propLogic31 _ _ _ Shared03.fact948 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic33 _ _ _ Shared02.fact214 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1551 : TopologyByExample.CoreCompactSpace (sp71) :=
-  propLogic40 _ _ _ Shared03.fact955 Shared03.fact1663 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared03.fact1722 Shared03.fact796 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1552 : ¬(CompactSpace (sp71)) :=
-  propLogic31 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic33 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1553 : LocallyCompactSpace (sp71) :=
-  propLogic40 _ _ _ Shared03.fact966 Shared03.fact1662 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared00.fact924 Shared03.fact795 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1554 : ¬(PrespectralSpace (sp71)) :=
-  propLogic31 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic33 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1555 : TopologyByExample.CoherentSpace (sp71) :=
-  propLogic40 _ _ _ Shared03.fact951 Shared03.fact1872 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared00.fact909 Shared03.fact792 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1556 : ¬(TopologicalSpace.NoetherianSpace (sp71)) :=
-  propLogic31 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic33 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1557 : ¬(ZeroDimensionalSpace (sp71)) :=
-  propLogic34 _ _ _ Shared02.fact761 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic31 _ _ _ Shared03.fact811 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1558 : ¬(Finite (sp71)) :=
-  propLogic34 _ _ _ Shared02.fact749 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic31 _ _ _ Shared03.fact799 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1559 : ¬(Countable (sp71)) :=
-  propLogic31 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic33 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1560 : FirstCountableTopology (sp71) :=
-  propLogic40 _ _ _ Shared03.fact965 Shared03.fact1878 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared03.fact1739 Shared03.fact800 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1561 : SecondCountableTopology (sp71) :=
-  propLogic40 _ _ _ Shared03.fact971 Shared03.fact1887 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared03.fact1741 Shared03.fact803 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1562 : BaireSpace (sp71) :=
-  propLogic40 _ _ _ Shared03.fact945 Shared03.fact1646 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared00.fact903 Shared03.fact789 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1563 : T0Space (sp71) :=
-  propLogic40 _ _ _ Shared03.fact976 Shared03.fact1685 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared03.fact1747 Shared03.fact804 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1564 : ¬(TopologyByExample.TDSpace (sp30)) :=
   propLogic1 _ _ fact746 («conditional_rule.closed-extension-t-d» (X := (sp58)))
 set_option maxHeartbeats 0 in
@@ -3550,13 +3550,13 @@ private theorem condition1565 : Nonempty (sp58) := by
   exact h3161
 private theorem fact1566 : ¬(T1Space (sp30)) :=
   have _h3163 : Nonempty (sp58) := condition1565
-  propLogic25 _ («conditional_rule.closed-extension-not-t1» (X := (sp58)))
+  propLogic19 _ («conditional_rule.closed-extension-not-t1» (X := (sp58)))
 private theorem fact1567 : ¬(TopologyByExample.KCSpace (sp30)) :=
   have _h3166 : Nonempty (sp58) := condition1565
-  propLogic25 _ («conditional_rule.closed-extension-not-kc-space» (X := (sp58)))
+  propLogic19 _ («conditional_rule.closed-extension-not-kc-space» (X := (sp58)))
 private theorem fact1568 : ¬(T2Space (sp30)) :=
   have _h3169 : Nonempty (sp58) := condition1565
-  propLogic25 _ («conditional_rule.closed-extension-not-t2» (X := (sp58)))
+  propLogic19 _ («conditional_rule.closed-extension-not-t2» (X := (sp58)))
 private theorem fact1569 : TopologyByExample.DSpace (sp30) :=
   propLogic0 _ _ fact750 («conditional_rule.closed-extension-d-space» (X := (sp58)))
 private theorem fact1570 : ¬(TopologyByExample.WellFilteredSpace (sp30)) :=
@@ -3566,7 +3566,7 @@ private theorem fact1571 : ¬(TopologyByExample.SoberSpace (sp30)) :=
 private theorem fact1572 : ¬(AlexandrovDiscrete (sp30)) :=
   propLogic5 _ _ fact753 («conditional_rule.closed-extension-alexandrov-reflection» (X := (sp58)))
 private theorem fact1573 : ¬(TopologyByExample.ScottTopologySpace (sp30)) :=
-  propLogic27 _ _ _ fact754 («conditional_rule.closed-extension-scott» (X := (sp58)))
+  propLogic30 _ _ _ fact754 («conditional_rule.closed-extension-scott» (X := (sp58)))
 private theorem fact1574 : ¬(TopologyByExample.BSpace (sp30)) :=
   propLogic1 _ _ fact755 («conditional_rule.closed-extension-b-space» (X := (sp58)))
 private theorem fact1575 : ¬(TopologyByExample.CSpace (sp30)) :=
@@ -3585,7 +3585,7 @@ private theorem fact1581 : ¬(TopologicalSpace.NoetherianSpace (sp30)) :=
   propLogic1 _ _ fact762 («conditional_rule.closed-extension-noetherian» (X := (sp58)))
 private theorem fact1582 : ¬(ZeroDimensionalSpace (sp30)) :=
   have _h3198 : Nonempty (sp58) := condition1565
-  propLogic25 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (sp58)))
+  propLogic19 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (sp58)))
 private theorem fact1583 : ¬(Finite (sp30)) :=
   propLogic1 _ _ fact764 («conditional_rule.closed-extension-finite» (X := (sp58)))
 private theorem fact1584 : ¬(Countable (sp30)) :=
@@ -3602,13 +3602,13 @@ private theorem fact1589 : TopologyByExample.TDSpace (sp62) :=
   propLogic0 _ _ fact794 («conditional_rule.closed-extension-t-d» (X := (sp81)))
 private theorem fact1590 : ¬(T1Space (sp62)) :=
   have _h3215 : Nonempty (sp81) := condition844
-  propLogic25 _ («conditional_rule.closed-extension-not-t1» (X := (sp81)))
+  propLogic19 _ («conditional_rule.closed-extension-not-t1» (X := (sp81)))
 private theorem fact1591 : ¬(TopologyByExample.KCSpace (sp62)) :=
   have _h3218 : Nonempty (sp81) := condition844
-  propLogic25 _ («conditional_rule.closed-extension-not-kc-space» (X := (sp81)))
+  propLogic19 _ («conditional_rule.closed-extension-not-kc-space» (X := (sp81)))
 private theorem fact1592 : ¬(T2Space (sp62)) :=
   have _h3221 : Nonempty (sp81) := condition844
-  propLogic25 _ («conditional_rule.closed-extension-not-t2» (X := (sp81)))
+  propLogic19 _ («conditional_rule.closed-extension-not-t2» (X := (sp81)))
 private theorem fact1593 : TopologyByExample.DSpace (sp62) :=
   propLogic0 _ _ fact798 («conditional_rule.closed-extension-d-space» (X := (sp81)))
 private theorem fact1594 : ¬(TopologyByExample.WellFilteredSpace (sp62)) :=
@@ -3618,7 +3618,7 @@ private theorem fact1595 : ¬(TopologyByExample.SoberSpace (sp62)) :=
 private theorem fact1596 : ¬(AlexandrovDiscrete (sp62)) :=
   propLogic5 _ _ fact801 («conditional_rule.closed-extension-alexandrov-reflection» (X := (sp81)))
 private theorem fact1597 : ¬(TopologyByExample.ScottTopologySpace (sp62)) :=
-  propLogic27 _ _ _ fact802 («conditional_rule.closed-extension-scott» (X := (sp81)))
+  propLogic30 _ _ _ fact802 («conditional_rule.closed-extension-scott» (X := (sp81)))
 private theorem fact1598 : ¬(TopologyByExample.BSpace (sp62)) :=
   propLogic1 _ _ fact803 («conditional_rule.closed-extension-b-space» (X := (sp81)))
 private theorem fact1599 : ¬(TopologyByExample.CSpace (sp62)) :=
@@ -3637,7 +3637,7 @@ private theorem fact1605 : ¬(TopologicalSpace.NoetherianSpace (sp62)) :=
   propLogic1 _ _ fact810 («conditional_rule.closed-extension-noetherian» (X := (sp81)))
 private theorem fact1606 : ¬(ZeroDimensionalSpace (sp62)) :=
   have _h3250 : Nonempty (sp81) := condition844
-  propLogic25 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (sp81)))
+  propLogic19 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (sp81)))
 private theorem fact1607 : ¬(Finite (sp62)) :=
   propLogic1 _ _ fact812 («conditional_rule.closed-extension-finite» (X := (sp81)))
 private theorem fact1608 : ¬(Countable (sp62)) :=
@@ -3651,432 +3651,432 @@ private theorem fact1611 : BaireSpace (sp62) :=
 private theorem fact1612 : T0Space (sp62) :=
   propLogic0 _ _ fact817 («conditional_rule.closed-extension-t0» (X := (sp81)))
 private theorem fact1613 : ¬(TopologyByExample.TDSpace (sp73)) :=
-  propLogic34 _ _ _ Shared03.fact145 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic31 _ _ _ Shared03.fact393 («conditional_rule.sum-t-d» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1614 : ¬(T1Space (sp73)) :=
-  propLogic34 _ _ _ Shared03.fact1828 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic31 _ _ _ Shared03.fact1365 («conditional_rule.sum-t1» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1615 : ¬(TopologyByExample.KCSpace (sp73)) :=
-  propLogic34 _ _ _ Shared02.fact1299 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic31 _ _ _ Shared03.fact1355 («conditional_rule.sum-kc-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1616 : ¬(T2Space (sp73)) :=
-  propLogic34 _ _ _ Shared02.fact1311 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic31 _ _ _ Shared03.fact1367 («conditional_rule.sum-t2» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1617 : TopologyByExample.DSpace (sp73) :=
-  propLogic40 _ _ _ Shared03.fact960 Shared03.fact1015 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic35 _ _ _ Shared03.fact1735 Shared03.fact357 («conditional_rule.sum-d-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1618 : TopologyByExample.WellFilteredSpace (sp73) :=
-  propLogic40 _ _ _ Shared03.fact978 Shared03.fact1017 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic35 _ _ _ Shared00.fact936 Shared03.fact1341 («conditional_rule.sum-well-filtered» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1619 : TopologyByExample.SoberSpace (sp73) :=
-  propLogic40 _ _ _ Shared03.fact973 Shared03.fact1016 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic35 _ _ _ Shared00.fact931 Shared03.fact1340 («conditional_rule.sum-sober» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1620 : ¬(AlexandrovDiscrete (sp73)) :=
-  propLogic34 _ _ _ Shared03.fact146 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic31 _ _ _ Shared03.fact1336 («conditional_rule.sum-alexandrov» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1621 : ¬(TopologyByExample.ScottTopologySpace (sp73)) :=
-  propLogic31 _ _ _ Shared03.fact970 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic33 _ _ _ Shared02.fact273 («conditional_rule.sum-scott» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1622 : ¬(TopologyByExample.BSpace (sp73)) :=
-  propLogic31 _ _ _ Shared03.fact939 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic33 _ _ _ Shared02.fact208 («conditional_rule.sum-b-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1623 : ¬(TopologyByExample.CSpace (sp73)) :=
-  propLogic31 _ _ _ Shared03.fact948 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic33 _ _ _ Shared02.fact214 («conditional_rule.sum-c-space» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1624 : TopologyByExample.CoreCompactSpace (sp73) :=
-  propLogic40 _ _ _ Shared03.fact955 Shared03.fact181 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic35 _ _ _ Shared03.fact1722 Shared03.fact344 («conditional_rule.sum-core-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1625 : ¬(CompactSpace (sp73)) :=
-  propLogic31 _ _ _ Shared03.fact952 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic33 _ _ _ Shared02.fact223 («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1626 : LocallyCompactSpace (sp73) :=
-  propLogic40 _ _ _ Shared03.fact966 Shared03.fact180 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic35 _ _ _ Shared00.fact924 Shared03.fact343 («conditional_rule.sum-locally-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1627 : ¬(PrespectralSpace (sp73)) :=
-  propLogic31 _ _ _ Shared03.fact953 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic33 _ _ _ Shared02.fact226 («conditional_rule.sum-compact-open-basis» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1628 : TopologyByExample.CoherentSpace (sp73) :=
-  propLogic40 _ _ _ Shared03.fact951 Shared03.fact163 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic35 _ _ _ Shared00.fact909 Shared03.fact1493 («conditional_rule.sum-coherent» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1629 : ¬(TopologicalSpace.NoetherianSpace (sp73)) :=
-  propLogic31 _ _ _ Shared03.fact968 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic33 _ _ _ Shared02.fact269 («conditional_rule.sum-noetherian» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1630 : ¬(ZeroDimensionalSpace (sp73)) :=
-  propLogic34 _ _ _ Shared02.fact1316 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic31 _ _ _ Shared03.fact1372 («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1631 : ¬(Finite (sp73)) :=
-  propLogic34 _ _ _ Shared03.fact208 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic31 _ _ _ Shared03.fact1352 («conditional_rule.sum-finite» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1632 : ¬(Countable (sp73)) :=
-  propLogic31 _ _ _ Shared03.fact958 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic33 _ _ _ Shared03.fact1729 («conditional_rule.sum-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1633 : FirstCountableTopology (sp73) :=
-  propLogic40 _ _ _ Shared03.fact965 Shared03.fact1027 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic35 _ _ _ Shared03.fact1739 Shared03.fact370 («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1634 : SecondCountableTopology (sp73) :=
-  propLogic40 _ _ _ Shared03.fact971 Shared03.fact1026 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic35 _ _ _ Shared03.fact1741 Shared03.fact369 («conditional_rule.sum-second-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1635 : BaireSpace (sp73) :=
-  propLogic40 _ _ _ Shared03.fact945 Shared01.fact623 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic35 _ _ _ Shared00.fact903 Shared02.fact638 («conditional_rule.sum-baire» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1636 : T0Space (sp73) :=
-  propLogic40 _ _ _ Shared03.fact976 Shared03.fact144 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic35 _ _ _ Shared03.fact1747 Shared03.fact399 («conditional_rule.sum-t0» (X := (ℝ × ℝ)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem fact1637 : TopologyByExample.TDSpace (sp78) :=
-  propLogic45 _ _ Shared03.fact974 («conditional_rule.closed-extension-t-d» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared03.fact1744 («conditional_rule.closed-extension-t-d» (X := (ℝ × ℝ)))
 private theorem fact1638 : ¬(T1Space (sp78)) :=
   have _h3315 : Nonempty (ℝ × ℝ) := condition213
-  propLogic25 _ («conditional_rule.closed-extension-not-t1» (X := (ℝ × ℝ)))
+  propLogic19 _ («conditional_rule.closed-extension-not-t1» (X := (ℝ × ℝ)))
 private theorem fact1639 : ¬(TopologyByExample.KCSpace (sp78)) :=
   have _h3318 : Nonempty (ℝ × ℝ) := condition213
-  propLogic25 _ («conditional_rule.closed-extension-not-kc-space» (X := (ℝ × ℝ)))
+  propLogic19 _ («conditional_rule.closed-extension-not-kc-space» (X := (ℝ × ℝ)))
 private theorem fact1640 : ¬(T2Space (sp78)) :=
   have _h3321 : Nonempty (ℝ × ℝ) := condition213
-  propLogic25 _ («conditional_rule.closed-extension-not-t2» (X := (ℝ × ℝ)))
+  propLogic19 _ («conditional_rule.closed-extension-not-t2» (X := (ℝ × ℝ)))
 private theorem fact1641 : TopologyByExample.DSpace (sp78) :=
-  propLogic45 _ _ Shared03.fact960 («conditional_rule.closed-extension-d-space» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared03.fact1735 («conditional_rule.closed-extension-d-space» (X := (ℝ × ℝ)))
 private theorem fact1642 : TopologyByExample.WellFilteredSpace (sp78) :=
-  propLogic45 _ _ Shared03.fact978 («conditional_rule.closed-extension-well-filtered» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared00.fact936 («conditional_rule.closed-extension-well-filtered» (X := (ℝ × ℝ)))
 private theorem fact1643 : TopologyByExample.SoberSpace (sp78) :=
-  propLogic45 _ _ Shared03.fact973 («conditional_rule.closed-extension-sober» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared00.fact931 («conditional_rule.closed-extension-sober» (X := (ℝ × ℝ)))
 private theorem fact1644 : ¬(AlexandrovDiscrete (sp78)) :=
-  propLogic42 _ _ Shared03.fact932 («conditional_rule.closed-extension-alexandrov-reflection» (X := (ℝ × ℝ)))
+  propLogic28 _ _ Shared02.fact199 («conditional_rule.closed-extension-alexandrov-reflection» (X := (ℝ × ℝ)))
 private theorem fact1645 : ¬(TopologyByExample.ScottTopologySpace (sp78)) :=
-  propLogic130 _ _ _ Shared03.fact970 («conditional_rule.closed-extension-scott» (X := (ℝ × ℝ)))
+  propLogic130 _ _ _ Shared02.fact273 («conditional_rule.closed-extension-scott» (X := (ℝ × ℝ)))
 private theorem fact1646 : ¬(TopologyByExample.BSpace (sp78)) :=
-  propLogic44 _ _ Shared03.fact939 («conditional_rule.closed-extension-b-space» (X := (ℝ × ℝ)))
+  propLogic43 _ _ Shared02.fact208 («conditional_rule.closed-extension-b-space» (X := (ℝ × ℝ)))
 private theorem fact1647 : ¬(TopologyByExample.CSpace (sp78)) :=
-  propLogic44 _ _ Shared03.fact948 («conditional_rule.closed-extension-c-space» (X := (ℝ × ℝ)))
+  propLogic43 _ _ Shared02.fact214 («conditional_rule.closed-extension-c-space» (X := (ℝ × ℝ)))
 private theorem fact1648 : TopologyByExample.CoreCompactSpace (sp78) :=
-  propLogic45 _ _ Shared03.fact955 («conditional_rule.closed-extension-core-compact» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared03.fact1722 («conditional_rule.closed-extension-core-compact» (X := (ℝ × ℝ)))
 private theorem fact1649 : ¬(CompactSpace (sp78)) :=
-  propLogic44 _ _ Shared03.fact952 («conditional_rule.closed-extension-compact» (X := (ℝ × ℝ)))
+  propLogic43 _ _ Shared02.fact223 («conditional_rule.closed-extension-compact» (X := (ℝ × ℝ)))
 private theorem fact1650 : LocallyCompactSpace (sp78) :=
-  propLogic45 _ _ Shared03.fact966 («conditional_rule.closed-extension-locally-compact» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared00.fact924 («conditional_rule.closed-extension-locally-compact» (X := (ℝ × ℝ)))
 private theorem fact1651 : ¬(PrespectralSpace (sp78)) :=
-  propLogic44 _ _ Shared03.fact953 («conditional_rule.closed-extension-compact-open-basis» (X := (ℝ × ℝ)))
+  propLogic43 _ _ Shared02.fact226 («conditional_rule.closed-extension-compact-open-basis» (X := (ℝ × ℝ)))
 private theorem fact1652 : TopologyByExample.CoherentSpace (sp78) :=
-  propLogic45 _ _ Shared03.fact951 («conditional_rule.closed-extension-coherent» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared00.fact909 («conditional_rule.closed-extension-coherent» (X := (ℝ × ℝ)))
 private theorem fact1653 : ¬(TopologicalSpace.NoetherianSpace (sp78)) :=
-  propLogic44 _ _ Shared03.fact968 («conditional_rule.closed-extension-noetherian» (X := (ℝ × ℝ)))
+  propLogic43 _ _ Shared02.fact269 («conditional_rule.closed-extension-noetherian» (X := (ℝ × ℝ)))
 private theorem fact1654 : ¬(ZeroDimensionalSpace (sp78)) :=
   have _h3350 : Nonempty (ℝ × ℝ) := condition213
-  propLogic25 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (ℝ × ℝ)))
+  propLogic19 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (ℝ × ℝ)))
 private theorem fact1655 : ¬(Finite (sp78)) :=
-  propLogic44 _ _ Shared03.fact962 («conditional_rule.closed-extension-finite» (X := (ℝ × ℝ)))
+  propLogic43 _ _ Shared02.fact258 («conditional_rule.closed-extension-finite» (X := (ℝ × ℝ)))
 private theorem fact1656 : ¬(Countable (sp78)) :=
-  propLogic44 _ _ Shared03.fact958 («conditional_rule.closed-extension-countable» (X := (ℝ × ℝ)))
+  propLogic43 _ _ Shared03.fact1729 («conditional_rule.closed-extension-countable» (X := (ℝ × ℝ)))
 private theorem fact1657 : FirstCountableTopology (sp78) :=
-  propLogic45 _ _ Shared03.fact965 («conditional_rule.closed-extension-first-countable» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared03.fact1739 («conditional_rule.closed-extension-first-countable» (X := (ℝ × ℝ)))
 private theorem fact1658 : SecondCountableTopology (sp78) :=
-  propLogic45 _ _ Shared03.fact971 («conditional_rule.closed-extension-second-countable» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared03.fact1741 («conditional_rule.closed-extension-second-countable» (X := (ℝ × ℝ)))
 private theorem fact1659 : BaireSpace (sp78) :=
   propLogic7 _ («conditional_rule.closed-extension-baire» (X := (ℝ × ℝ)))
 private theorem fact1660 : T0Space (sp78) :=
-  propLogic45 _ _ Shared03.fact976 («conditional_rule.closed-extension-t0» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared03.fact1747 («conditional_rule.closed-extension-t0» (X := (ℝ × ℝ)))
 private theorem fact1661 : ¬(TopologyByExample.TDSpace (sp24)) :=
-  propLogic44 _ _ fact818 («conditional_rule.closed-extension-t-d» (X := (sp51)))
+  propLogic43 _ _ fact818 («conditional_rule.closed-extension-t-d» (X := (sp51)))
 private theorem fact1662 : ¬(TopologyByExample.DSpace (sp24)) :=
-  propLogic44 _ _ fact823 («conditional_rule.closed-extension-d-space» (X := (sp51)))
+  propLogic43 _ _ fact823 («conditional_rule.closed-extension-d-space» (X := (sp51)))
 private theorem fact1663 : ¬(T1Space (sp24)) :=
   propLogic12 _ _ fact1662 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (sp24)))
 private theorem fact1664 : ¬(TopologyByExample.WellFilteredSpace (sp24)) :=
-  propLogic44 _ _ fact824 («conditional_rule.closed-extension-well-filtered» (X := (sp51)))
+  propLogic43 _ _ fact824 («conditional_rule.closed-extension-well-filtered» (X := (sp51)))
 private theorem fact1665 : ¬(TopologyByExample.KCSpace (sp24)) :=
   propLogic2 _ _ fact1664 (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (sp24)))
 private theorem fact1666 : TopologyByExample.PathPreconnectedSpace (sp24) :=
   propLogic7 _ («conditional_rule.closed-extension-path-connected» (X := (sp51)))
 private theorem fact1667 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp51)) :=
   have _h3379 : Nonempty (sp75) := condition819
-  propLogic25 _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (sp75)))
+  propLogic19 _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (sp75)))
 private theorem fact1668 : ¬(TopologyByExample.ArcConnectedSpace (sp24)) :=
-  propLogic42 _ _ fact1667 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (sp51)))
+  propLogic28 _ _ fact1667 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (sp51)))
 private theorem fact1669 : ¬(T2Space (sp24)) :=
-  propLogic19 _ _ _ fact1666 fact1668 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp24)))
+  propLogic21 _ _ _ fact1666 fact1668 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp24)))
 private theorem fact1670 : ¬(TopologyByExample.SoberSpace (sp24)) :=
-  propLogic44 _ _ fact825 («conditional_rule.closed-extension-sober» (X := (sp51)))
+  propLogic43 _ _ fact825 («conditional_rule.closed-extension-sober» (X := (sp51)))
 private theorem fact1671 : ¬(AlexandrovDiscrete (sp24)) :=
-  propLogic42 _ _ fact826 («conditional_rule.closed-extension-alexandrov-reflection» (X := (sp51)))
+  propLogic28 _ _ fact826 («conditional_rule.closed-extension-alexandrov-reflection» (X := (sp51)))
 private theorem fact1672 : ¬(TopologyByExample.ScottTopologySpace (sp24)) :=
   propLogic130 _ _ _ fact827 («conditional_rule.closed-extension-scott» (X := (sp51)))
 private theorem fact1673 : ¬(TopologyByExample.BSpace (sp24)) :=
-  propLogic44 _ _ fact828 («conditional_rule.closed-extension-b-space» (X := (sp51)))
+  propLogic43 _ _ fact828 («conditional_rule.closed-extension-b-space» (X := (sp51)))
 private theorem fact1674 : ¬(TopologyByExample.CSpace (sp24)) :=
-  propLogic44 _ _ fact829 («conditional_rule.closed-extension-c-space» (X := (sp51)))
+  propLogic43 _ _ fact829 («conditional_rule.closed-extension-c-space» (X := (sp51)))
 private theorem fact1675 : TopologyByExample.CoreCompactSpace (sp24) :=
-  propLogic45 _ _ fact830 («conditional_rule.closed-extension-core-compact» (X := (sp51)))
+  propLogic44 _ _ fact830 («conditional_rule.closed-extension-core-compact» (X := (sp51)))
 private theorem fact1676 : CompactSpace (sp24) :=
-  propLogic45 _ _ fact831 («conditional_rule.closed-extension-compact» (X := (sp51)))
+  propLogic44 _ _ fact831 («conditional_rule.closed-extension-compact» (X := (sp51)))
 private theorem fact1677 : LocallyCompactSpace (sp24) :=
-  propLogic45 _ _ fact832 («conditional_rule.closed-extension-locally-compact» (X := (sp51)))
+  propLogic44 _ _ fact832 («conditional_rule.closed-extension-locally-compact» (X := (sp51)))
 private theorem fact1678 : ¬(PrespectralSpace (sp24)) :=
-  propLogic44 _ _ fact833 («conditional_rule.closed-extension-compact-open-basis» (X := (sp51)))
+  propLogic43 _ _ fact833 («conditional_rule.closed-extension-compact-open-basis» (X := (sp51)))
 private theorem fact1679 : TopologyByExample.CoherentSpace (sp24) :=
-  propLogic45 _ _ fact834 («conditional_rule.closed-extension-coherent» (X := (sp51)))
+  propLogic44 _ _ fact834 («conditional_rule.closed-extension-coherent» (X := (sp51)))
 private theorem fact1680 : ¬(TopologicalSpace.NoetherianSpace (sp24)) :=
-  propLogic44 _ _ fact835 («conditional_rule.closed-extension-noetherian» (X := (sp51)))
+  propLogic43 _ _ fact835 («conditional_rule.closed-extension-noetherian» (X := (sp51)))
 private theorem fact1681 : ¬(ZeroDimensionalSpace (sp24)) :=
-  propLogic19 _ _ _ fact1677 fact1678 (fun _ _ ↦ «conditional_rule.zero-dimensional-locally-compact-implies-compact-open-basis» (X := (sp24)))
+  propLogic21 _ _ _ fact1677 fact1678 (fun _ _ ↦ «conditional_rule.zero-dimensional-locally-compact-implies-compact-open-basis» (X := (sp24)))
 private theorem fact1682 : ¬(Finite (sp24)) :=
-  propLogic44 _ _ fact837 («conditional_rule.closed-extension-finite» (X := (sp51)))
+  propLogic43 _ _ fact837 («conditional_rule.closed-extension-finite» (X := (sp51)))
 private theorem fact1683 : ¬(Countable (sp24)) :=
-  propLogic44 _ _ fact838 («conditional_rule.closed-extension-countable» (X := (sp51)))
+  propLogic43 _ _ fact838 («conditional_rule.closed-extension-countable» (X := (sp51)))
 private theorem fact1684 : FirstCountableTopology (sp24) :=
-  propLogic45 _ _ fact839 («conditional_rule.closed-extension-first-countable» (X := (sp51)))
+  propLogic44 _ _ fact839 («conditional_rule.closed-extension-first-countable» (X := (sp51)))
 private theorem fact1685 : SecondCountableTopology (sp24) :=
-  propLogic45 _ _ fact840 («conditional_rule.closed-extension-second-countable» (X := (sp51)))
+  propLogic44 _ _ fact840 («conditional_rule.closed-extension-second-countable» (X := (sp51)))
 private theorem fact1686 : BaireSpace (sp24) :=
   propLogic7 _ («conditional_rule.closed-extension-baire» (X := (sp51)))
 private theorem fact1687 : T0Space (sp24) :=
-  propLogic45 _ _ fact842 («conditional_rule.closed-extension-t0» (X := (sp51)))
+  propLogic44 _ _ fact842 («conditional_rule.closed-extension-t0» (X := (sp51)))
 private theorem fact1688 : TopologyByExample.TDSpace (sp80) :=
-  propLogic45 _ _ Shared03.fact974 («conditional_rule.open-extension-t-d» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared03.fact1744 («conditional_rule.open-extension-t-d» (X := (ℝ × ℝ)))
 private theorem fact1689 : ¬(T1Space (sp80)) :=
   have _h3422 : Nonempty (ℝ × ℝ) := condition213
-  propLogic25 _ («conditional_rule.open-extension-not-t1» (X := (ℝ × ℝ)))
+  propLogic19 _ («conditional_rule.open-extension-not-t1» (X := (ℝ × ℝ)))
 private theorem fact1690 : ¬(TopologyByExample.KCSpace (sp80)) :=
   have _h3425 : Nonempty (ℝ × ℝ) := condition213
-  propLogic25 _ («conditional_rule.open-extension-not-kc-space» (X := (ℝ × ℝ)))
+  propLogic19 _ («conditional_rule.open-extension-not-kc-space» (X := (ℝ × ℝ)))
 private theorem fact1691 : ¬(T2Space (sp80)) :=
   have _h3428 : Nonempty (ℝ × ℝ) := condition213
-  propLogic25 _ («conditional_rule.open-extension-not-t2» (X := (ℝ × ℝ)))
+  propLogic19 _ («conditional_rule.open-extension-not-t2» (X := (ℝ × ℝ)))
 private theorem fact1692 : TopologyByExample.DSpace (sp80) :=
-  propLogic45 _ _ Shared03.fact960 («conditional_rule.open-extension-d-space» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared03.fact1735 («conditional_rule.open-extension-d-space» (X := (ℝ × ℝ)))
 private theorem fact1693 : TopologyByExample.WellFilteredSpace (sp80) :=
-  propLogic45 _ _ Shared03.fact978 («conditional_rule.open-extension-well-filtered» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared00.fact936 («conditional_rule.open-extension-well-filtered» (X := (ℝ × ℝ)))
 private theorem fact1694 : TopologyByExample.SoberSpace (sp80) :=
-  propLogic45 _ _ Shared03.fact973 («conditional_rule.open-extension-sober» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared00.fact931 («conditional_rule.open-extension-sober» (X := (ℝ × ℝ)))
 private theorem fact1695 : ¬(AlexandrovDiscrete (sp80)) :=
-  propLogic44 _ _ Shared03.fact932 («conditional_rule.open-extension-alexandrov» (X := (ℝ × ℝ)))
+  propLogic43 _ _ Shared02.fact199 («conditional_rule.open-extension-alexandrov» (X := (ℝ × ℝ)))
 private theorem fact1696 : ¬(TopologyByExample.ScottTopologySpace (sp80)) :=
-  propLogic44 _ _ Shared03.fact970 («conditional_rule.open-extension-scott» (X := (ℝ × ℝ)))
+  propLogic43 _ _ Shared02.fact273 («conditional_rule.open-extension-scott» (X := (ℝ × ℝ)))
 private theorem fact1697 : ¬(TopologyByExample.BSpace (sp80)) :=
-  propLogic44 _ _ Shared03.fact939 («conditional_rule.open-extension-b-space» (X := (ℝ × ℝ)))
+  propLogic43 _ _ Shared02.fact208 («conditional_rule.open-extension-b-space» (X := (ℝ × ℝ)))
 private theorem fact1698 : ¬(TopologyByExample.CSpace (sp80)) :=
-  propLogic44 _ _ Shared03.fact948 («conditional_rule.open-extension-c-space» (X := (ℝ × ℝ)))
+  propLogic43 _ _ Shared02.fact214 («conditional_rule.open-extension-c-space» (X := (ℝ × ℝ)))
 private theorem fact1699 : TopologyByExample.CoreCompactSpace (sp80) :=
-  propLogic45 _ _ Shared03.fact955 («conditional_rule.open-extension-core-compact» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared03.fact1722 («conditional_rule.open-extension-core-compact» (X := (ℝ × ℝ)))
 private theorem fact1700 : CompactSpace (sp80) :=
   propLogic7 _ («conditional_rule.open-extension-compact» (X := (ℝ × ℝ)))
 private theorem fact1701 : LocallyCompactSpace (sp80) :=
-  propLogic45 _ _ Shared03.fact966 («conditional_rule.open-extension-locally-compact» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared00.fact924 («conditional_rule.open-extension-locally-compact» (X := (ℝ × ℝ)))
 private theorem fact1702 : ¬(PrespectralSpace (sp80)) :=
-  propLogic44 _ _ Shared03.fact953 («conditional_rule.open-extension-compact-open-basis» (X := (ℝ × ℝ)))
+  propLogic43 _ _ Shared02.fact226 («conditional_rule.open-extension-compact-open-basis» (X := (ℝ × ℝ)))
 private theorem fact1703 : TopologyByExample.CoherentSpace (sp80) :=
-  propLogic45 _ _ Shared03.fact951 («conditional_rule.open-extension-coherent» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared00.fact909 («conditional_rule.open-extension-coherent» (X := (ℝ × ℝ)))
 private theorem fact1704 : ¬(TopologicalSpace.NoetherianSpace (sp80)) :=
-  propLogic44 _ _ Shared03.fact968 («conditional_rule.open-extension-noetherian» (X := (ℝ × ℝ)))
+  propLogic43 _ _ Shared02.fact269 («conditional_rule.open-extension-noetherian» (X := (ℝ × ℝ)))
 private theorem fact1705 : ¬(ZeroDimensionalSpace (sp80)) :=
   have _h3457 : Nonempty (ℝ × ℝ) := condition213
-  propLogic25 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (ℝ × ℝ)))
+  propLogic19 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (ℝ × ℝ)))
 private theorem fact1706 : ¬(Finite (sp80)) :=
-  propLogic44 _ _ Shared03.fact962 («conditional_rule.open-extension-finite» (X := (ℝ × ℝ)))
+  propLogic43 _ _ Shared02.fact258 («conditional_rule.open-extension-finite» (X := (ℝ × ℝ)))
 private theorem fact1707 : ¬(Countable (sp80)) :=
-  propLogic44 _ _ Shared03.fact958 («conditional_rule.open-extension-countable» (X := (ℝ × ℝ)))
+  propLogic43 _ _ Shared03.fact1729 («conditional_rule.open-extension-countable» (X := (ℝ × ℝ)))
 private theorem fact1708 : FirstCountableTopology (sp80) :=
-  propLogic45 _ _ Shared03.fact965 («conditional_rule.open-extension-first-countable» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared03.fact1739 («conditional_rule.open-extension-first-countable» (X := (ℝ × ℝ)))
 private theorem fact1709 : SecondCountableTopology (sp80) :=
-  propLogic45 _ _ Shared03.fact971 («conditional_rule.open-extension-second-countable» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared03.fact1741 («conditional_rule.open-extension-second-countable» (X := (ℝ × ℝ)))
 private theorem fact1710 : BaireSpace (sp80) :=
-  propLogic45 _ _ Shared03.fact945 («conditional_rule.open-extension-baire» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared00.fact903 («conditional_rule.open-extension-baire» (X := (ℝ × ℝ)))
 private theorem fact1711 : T0Space (sp80) :=
-  propLogic45 _ _ Shared03.fact976 («conditional_rule.open-extension-t0» (X := (ℝ × ℝ)))
+  propLogic44 _ _ Shared03.fact1747 («conditional_rule.open-extension-t0» (X := (ℝ × ℝ)))
 private theorem fact1712 : ¬(TopologyByExample.TDSpace (sp5)) :=
-  propLogic20 _ _ _ Shared03.fact1591 («conditional_rule.sum-t-d» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic24 _ _ _ Shared00.fact1537 («conditional_rule.sum-t-d» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1713 : ¬(T1Space (sp5)) :=
-  propLogic20 _ _ _ Shared03.fact1593 («conditional_rule.sum-t1» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic24 _ _ _ Shared00.fact1539 («conditional_rule.sum-t1» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1714 : ¬(TopologyByExample.KCSpace (sp5)) :=
-  propLogic20 _ _ _ Shared03.fact1586 («conditional_rule.sum-kc-space» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic24 _ _ _ Shared00.fact1532 («conditional_rule.sum-kc-space» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1715 : ¬(T2Space (sp5)) :=
-  propLogic20 _ _ _ Shared03.fact1595 («conditional_rule.sum-t2» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic24 _ _ _ Shared00.fact1541 («conditional_rule.sum-t2» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1716 : ¬(TopologyByExample.DSpace (sp5)) :=
-  propLogic24 _ _ _ Shared03.fact1875 («conditional_rule.sum-d-space» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic27 _ _ _ Shared02.fact1738 («conditional_rule.sum-d-space» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1717 : ¬(TopologyByExample.WellFilteredSpace (sp5)) :=
-  propLogic24 _ _ _ Shared03.fact1897 («conditional_rule.sum-well-filtered» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic27 _ _ _ Shared02.fact1754 («conditional_rule.sum-well-filtered» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1718 : ¬(TopologyByExample.SoberSpace (sp5)) :=
-  propLogic24 _ _ _ Shared03.fact1892 («conditional_rule.sum-sober» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic27 _ _ _ Shared02.fact1749 («conditional_rule.sum-sober» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1719 : ¬(AlexandrovDiscrete (sp5)) :=
-  propLogic20 _ _ _ Shared03.fact1563 («conditional_rule.sum-alexandrov» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic24 _ _ _ Shared00.fact1509 («conditional_rule.sum-alexandrov» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1720 : TopologyByExample.ScottTopologySpace (sp5) :=
-  propLogic83 _ _ _ fact876 Shared03.fact1883 («conditional_rule.sum-scott» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic75 _ _ _ fact876 Shared03.fact1780 («conditional_rule.sum-scott» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1721 : ¬(TopologyByExample.BSpace (sp5)) :=
-  propLogic24 _ _ _ Shared01.fact1965 («conditional_rule.sum-b-space» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic27 _ _ _ Shared02.fact1872 («conditional_rule.sum-b-space» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1722 : ¬(TopologyByExample.CSpace (sp5)) :=
-  propLogic24 _ _ _ Shared02.fact1733 («conditional_rule.sum-c-space» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic27 _ _ _ Shared03.fact1765 («conditional_rule.sum-c-space» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1723 : TopologyByExample.CoreCompactSpace (sp5) :=
-  propLogic83 _ _ _ Shared03.fact1572 Shared02.fact1739 («conditional_rule.sum-core-compact» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic75 _ _ _ Shared00.fact1518 Shared03.fact1771 («conditional_rule.sum-core-compact» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1724 : ¬(CompactSpace (sp5)) :=
-  propLogic20 _ _ _ Shared03.fact1569 («conditional_rule.sum-compact» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic24 _ _ _ Shared00.fact1515 («conditional_rule.sum-compact» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1725 : LocallyCompactSpace (sp5) :=
-  propLogic83 _ _ _ Shared03.fact1587 Shared02.fact1746 («conditional_rule.sum-locally-compact» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic75 _ _ _ Shared00.fact1533 Shared03.fact1778 («conditional_rule.sum-locally-compact» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1726 : PrespectralSpace (sp5) :=
-  propLogic83 _ _ _ Shared03.fact1571 Shared01.fact1968 («conditional_rule.sum-compact-open-basis» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic75 _ _ _ Shared00.fact1517 Shared02.fact1875 («conditional_rule.sum-compact-open-basis» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1727 : TopologyByExample.CoherentSpace (sp5) :=
-  propLogic83 _ _ _ Shared03.fact1568 Shared03.fact1873 («conditional_rule.sum-coherent» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic75 _ _ _ Shared00.fact1514 Shared02.fact1466 («conditional_rule.sum-coherent» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1728 : ¬(TopologicalSpace.NoetherianSpace (sp5)) :=
-  propLogic20 _ _ _ Shared03.fact1588 («conditional_rule.sum-noetherian» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic24 _ _ _ Shared00.fact1534 («conditional_rule.sum-noetherian» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1729 : ¬(ZeroDimensionalSpace (sp5)) :=
-  propLogic20 _ _ _ Shared03.fact1599 («conditional_rule.sum-zero-dimensional» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic24 _ _ _ Shared00.fact1545 («conditional_rule.sum-zero-dimensional» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1730 : ¬(Finite (sp5)) :=
-  propLogic20 _ _ _ Shared03.fact1575 («conditional_rule.sum-finite» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic24 _ _ _ Shared00.fact1521 («conditional_rule.sum-finite» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1731 : ¬(Countable (sp5)) :=
-  propLogic20 _ _ _ Shared03.fact1573 («conditional_rule.sum-countable» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic24 _ _ _ Shared00.fact1519 («conditional_rule.sum-countable» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1732 : FirstCountableTopology (sp5) :=
-  propLogic83 _ _ _ Shared03.fact1577 Shared03.fact1879 («conditional_rule.sum-first-countable» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic75 _ _ _ Shared00.fact1523 Shared03.fact1776 («conditional_rule.sum-first-countable» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1733 : SecondCountableTopology (sp5) :=
-  propLogic83 _ _ _ Shared03.fact1590 Shared03.fact1888 («conditional_rule.sum-second-countable» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic75 _ _ _ Shared00.fact1536 Shared03.fact1782 («conditional_rule.sum-second-countable» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1734 : BaireSpace (sp53) :=
-  propLogic83 _ _ _ Shared03.fact1852 Shared03.fact990 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic75 _ _ _ Shared03.fact1859 Shared00.fact963 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact1735 : BaireSpace (sp5) :=
-  propLogic83 _ _ _ fact1734 Shared03.fact1869 («conditional_rule.sum-baire» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic75 _ _ _ fact1734 Shared03.fact1763 («conditional_rule.sum-baire» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1736 : T0Space (sp5) :=
-  propLogic83 _ _ _ Shared03.fact1592 Shared03.fact1895 («conditional_rule.sum-t0» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic75 _ _ _ Shared00.fact1538 Shared03.fact1784 («conditional_rule.sum-t0» (X := (sp53)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1737 : ¬(TopologyByExample.TDSpace (sp44)) :=
-  propLogic20 _ _ _ Shared03.fact997 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic24 _ _ _ Shared00.fact970 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1738 : ¬(TopologyByExample.TDSpace (sp19)) :=
-  propLogic34 _ _ _ fact1737 («conditional_rule.sum-t-d» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic31 _ _ _ fact1737 («conditional_rule.sum-t-d» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1739 : ¬(T1Space (sp19)) :=
-  propLogic31 _ _ _ Shared03.fact1583 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic33 _ _ _ Shared02.fact566 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1740 : ¬(TopologyByExample.KCSpace (sp19)) :=
-  propLogic31 _ _ _ Shared03.fact1585 («conditional_rule.sum-kc-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic33 _ _ _ Shared02.fact568 («conditional_rule.sum-kc-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1741 : ¬(T2Space (sp19)) :=
-  propLogic31 _ _ _ Shared03.fact1594 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic33 _ _ _ Shared02.fact575 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1742 : TopologyByExample.DSpace (sp44) :=
-  propLogic83 _ _ _ Shared03.fact987 Shared02.fact1861 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic75 _ _ _ Shared00.fact960 Shared03.fact1894 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1743 : TopologyByExample.DSpace (sp19) :=
-  propLogic40 _ _ _ Shared03.fact1704 fact1742 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic35 _ _ _ Shared03.fact1552 fact1742 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1744 : TopologyByExample.WellFilteredSpace (sp44) :=
-  propLogic83 _ _ _ Shared03.fact989 Shared02.fact1863 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic75 _ _ _ Shared00.fact962 Shared03.fact1896 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1745 : TopologyByExample.WellFilteredSpace (sp19) :=
-  propLogic40 _ _ _ Shared02.fact701 fact1744 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic35 _ _ _ Shared02.fact576 fact1744 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1746 : TopologyByExample.SoberSpace (sp44) :=
-  propLogic83 _ _ _ Shared03.fact988 Shared02.fact1862 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic75 _ _ _ Shared00.fact961 Shared03.fact1895 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1747 : TopologyByExample.SoberSpace (sp19) :=
-  propLogic40 _ _ _ Shared02.fact698 fact1746 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic35 _ _ _ Shared02.fact573 fact1746 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1748 : ¬(AlexandrovDiscrete (sp44)) :=
-  propLogic20 _ _ _ Shared03.fact983 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic24 _ _ _ Shared00.fact956 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1749 : ¬(AlexandrovDiscrete (sp19)) :=
-  propLogic34 _ _ _ fact1748 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic31 _ _ _ fact1748 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1750 : TopologyByExample.ScottTopologySpace (sp44) :=
-  propLogic83 _ _ _ Shared03.fact1002 Shared03.fact872 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic75 _ _ _ Shared00.fact975 Shared03.fact952 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1751 : TopologyByExample.ScottTopologySpace (sp19) :=
-  propLogic40 _ _ _ Shared03.fact1881 fact1750 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic35 _ _ _ Shared03.fact1866 fact1750 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1752 : ¬(TopologyByExample.BSpace (sp44)) :=
-  propLogic24 _ _ _ Shared03.fact1788 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic27 _ _ _ Shared03.fact1410 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1753 : ¬(TopologyByExample.BSpace (sp19)) :=
-  propLogic34 _ _ _ fact1752 («conditional_rule.sum-b-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic31 _ _ _ fact1752 («conditional_rule.sum-b-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1754 : ¬(TopologyByExample.CSpace (sp44)) :=
-  propLogic24 _ _ _ Shared03.fact1787 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic27 _ _ _ Shared03.fact1409 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1755 : ¬(TopologyByExample.CSpace (sp19)) :=
-  propLogic34 _ _ _ fact1754 («conditional_rule.sum-c-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic31 _ _ _ fact1754 («conditional_rule.sum-c-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1756 : TopologyByExample.CoreCompactSpace (sp44) :=
-  propLogic83 _ _ _ Shared03.fact994 Shared03.fact1798 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic75 _ _ _ Shared00.fact967 Shared03.fact1418 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1757 : TopologyByExample.CoreCompactSpace (sp19) :=
-  propLogic40 _ _ _ Shared03.fact184 fact1756 («conditional_rule.sum-core-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic35 _ _ _ Shared03.fact1537 fact1756 («conditional_rule.sum-core-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1758 : ¬(CompactSpace (sp19)) :=
-  propLogic31 _ _ _ Shared03.fact174 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic33 _ _ _ Shared03.fact1532 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1759 : LocallyCompactSpace (sp44) :=
-  propLogic83 _ _ _ Shared03.fact986 Shared03.fact1797 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic75 _ _ _ Shared00.fact959 Shared03.fact1417 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1760 : LocallyCompactSpace (sp19) :=
-  propLogic40 _ _ _ Shared03.fact183 fact1759 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic35 _ _ _ Shared03.fact1536 fact1759 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1761 : PrespectralSpace (sp44) :=
-  propLogic83 _ _ _ Shared03.fact993 Shared03.fact1795 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic75 _ _ _ Shared00.fact966 Shared03.fact1416 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1762 : PrespectralSpace (sp19) :=
-  propLogic40 _ _ _ Shared03.fact1570 fact1761 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic35 _ _ _ Shared02.fact553 fact1761 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1763 : TopologyByExample.CoherentSpace (sp44) :=
-  propLogic83 _ _ _ Shared03.fact991 Shared03.fact893 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic75 _ _ _ Shared00.fact964 Shared03.fact922 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1764 : TopologyByExample.CoherentSpace (sp19) :=
-  propLogic40 _ _ _ Shared03.fact164 fact1763 («conditional_rule.sum-coherent» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic35 _ _ _ Shared02.fact549 fact1763 («conditional_rule.sum-coherent» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1765 : ¬(TopologicalSpace.NoetherianSpace (sp19)) :=
-  propLogic31 _ _ _ Shared03.fact223 («conditional_rule.sum-noetherian» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic33 _ _ _ Shared03.fact1586 («conditional_rule.sum-noetherian» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1766 : ¬(ZeroDimensionalSpace (sp19)) :=
-  propLogic31 _ _ _ Shared03.fact1598 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic33 _ _ _ Shared02.fact577 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1767 : ¬(Finite (sp19)) :=
-  propLogic31 _ _ _ Shared03.fact1574 («conditional_rule.sum-finite» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic33 _ _ _ Shared02.fact560 («conditional_rule.sum-finite» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1768 : ¬(Countable (sp44)) :=
-  propLogic20 _ _ _ Shared03.fact982 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic24 _ _ _ Shared00.fact955 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1769 : ¬(Countable (sp19)) :=
-  propLogic34 _ _ _ fact1768 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic31 _ _ _ fact1768 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1770 : FirstCountableTopology (sp44) :=
-  propLogic83 _ _ _ Shared03.fact996 Shared03.fact863 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic75 _ _ _ Shared00.fact969 Shared03.fact940 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1771 : FirstCountableTopology (sp19) :=
-  propLogic40 _ _ _ Shared03.fact1576 fact1770 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic35 _ _ _ Shared03.fact1545 fact1770 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1772 : SecondCountableTopology (sp44) :=
-  propLogic83 _ _ _ Shared03.fact981 Shared03.fact862 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic75 _ _ _ Shared00.fact954 Shared03.fact939 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1773 : SecondCountableTopology (sp19) :=
-  propLogic40 _ _ _ Shared03.fact1589 fact1772 («conditional_rule.sum-second-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic35 _ _ _ Shared03.fact1557 fact1772 («conditional_rule.sum-second-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1774 : BaireSpace (sp44) :=
-  propLogic83 _ _ _ Shared03.fact990 Shared03.fact1868 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic75 _ _ _ Shared00.fact963 Shared03.fact1412 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1775 : BaireSpace (sp19) :=
-  propLogic40 _ _ _ Shared03.fact1852 fact1774 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic35 _ _ _ Shared03.fact1859 fact1774 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1776 : T0Space (sp44) :=
-  propLogic83 _ _ _ Shared03.fact980 Shared03.fact885 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic75 _ _ _ Shared00.fact953 Shared03.fact974 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1777 : T0Space (sp19) :=
-  propLogic40 _ _ _ Shared03.fact246 fact1776 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
+  propLogic35 _ _ _ Shared03.fact1562 fact1776 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp44)))
 private theorem fact1778 : ¬(TopologyByExample.TDSpace (sp48)) :=
-  propLogic31 _ _ _ Shared03.fact997 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic33 _ _ _ Shared00.fact970 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1779 : ¬(TopologyByExample.TDSpace (sp22)) :=
-  propLogic34 _ _ _ fact1778 («conditional_rule.sum-t-d» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic31 _ _ _ fact1778 («conditional_rule.sum-t-d» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1780 : ¬(T1Space (sp22)) :=
-  propLogic31 _ _ _ Shared03.fact1583 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic33 _ _ _ Shared02.fact566 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1781 : ¬(TopologyByExample.KCSpace (sp22)) :=
-  propLogic31 _ _ _ Shared03.fact1585 («conditional_rule.sum-kc-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic33 _ _ _ Shared02.fact568 («conditional_rule.sum-kc-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1782 : ¬(T2Space (sp22)) :=
-  propLogic31 _ _ _ Shared03.fact1594 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic33 _ _ _ Shared02.fact575 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1783 : ¬(TopologyByExample.DSpace (sp48)) :=
-  propLogic34 _ _ _ Shared03.fact1670 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic31 _ _ _ Shared03.fact798 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1784 : ¬(TopologyByExample.DSpace (sp22)) :=
-  propLogic34 _ _ _ fact1783 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic31 _ _ _ fact1783 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1785 : ¬(TopologyByExample.WellFilteredSpace (sp48)) :=
-  propLogic34 _ _ _ Shared03.fact1890 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic31 _ _ _ Shared03.fact805 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1786 : ¬(TopologyByExample.WellFilteredSpace (sp22)) :=
-  propLogic34 _ _ _ fact1785 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic31 _ _ _ fact1785 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1787 : ¬(TopologyByExample.SoberSpace (sp48)) :=
-  propLogic34 _ _ _ Shared03.fact1891 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic31 _ _ _ Shared03.fact806 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1788 : ¬(TopologyByExample.SoberSpace (sp22)) :=
-  propLogic34 _ _ _ fact1787 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic31 _ _ _ fact1787 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1789 : ¬(AlexandrovDiscrete (sp48)) :=
-  propLogic31 _ _ _ Shared03.fact983 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic33 _ _ _ Shared00.fact956 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1790 : ¬(AlexandrovDiscrete (sp22)) :=
-  propLogic34 _ _ _ fact1789 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic31 _ _ _ fact1789 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1791 : TopologyByExample.ScottTopologySpace (sp48) :=
-  propLogic40 _ _ _ Shared03.fact1002 Shared03.fact1675 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared00.fact975 Shared03.fact802 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1792 : TopologyByExample.ScottTopologySpace (sp22) :=
-  propLogic40 _ _ _ Shared03.fact1881 fact1791 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic35 _ _ _ Shared03.fact1866 fact1791 («conditional_rule.sum-scott» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1793 : TopologyByExample.BSpace (sp48) :=
-  propLogic40 _ _ _ Shared03.fact984 Shared02.fact738 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared00.fact957 Shared03.fact788 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1794 : TopologyByExample.BSpace (sp22) :=
-  propLogic40 _ _ _ Shared03.fact1564 fact1793 («conditional_rule.sum-b-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic35 _ _ _ Shared03.fact1519 fact1793 («conditional_rule.sum-b-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1795 : TopologyByExample.CSpace (sp48) :=
-  propLogic40 _ _ _ Shared03.fact985 Shared02.fact740 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared00.fact958 Shared03.fact790 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1796 : TopologyByExample.CSpace (sp22) :=
-  propLogic40 _ _ _ Shared03.fact1566 fact1795 («conditional_rule.sum-c-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic35 _ _ _ Shared03.fact1520 fact1795 («conditional_rule.sum-c-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1797 : TopologyByExample.CoreCompactSpace (sp48) :=
-  propLogic40 _ _ _ Shared03.fact994 Shared03.fact1663 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared00.fact967 Shared03.fact796 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1798 : TopologyByExample.CoreCompactSpace (sp22) :=
-  propLogic40 _ _ _ Shared03.fact184 fact1797 («conditional_rule.sum-core-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic35 _ _ _ Shared03.fact1537 fact1797 («conditional_rule.sum-core-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1799 : ¬(CompactSpace (sp22)) :=
-  propLogic31 _ _ _ Shared03.fact174 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic33 _ _ _ Shared03.fact1532 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1800 : LocallyCompactSpace (sp48) :=
-  propLogic40 _ _ _ Shared03.fact986 Shared03.fact1662 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared00.fact959 Shared03.fact795 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1801 : LocallyCompactSpace (sp22) :=
-  propLogic40 _ _ _ Shared03.fact183 fact1800 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic35 _ _ _ Shared03.fact1536 fact1800 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1802 : PrespectralSpace (sp48) :=
-  propLogic40 _ _ _ Shared03.fact993 Shared02.fact744 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared00.fact966 Shared03.fact794 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1803 : PrespectralSpace (sp22) :=
-  propLogic40 _ _ _ Shared03.fact1570 fact1802 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic35 _ _ _ Shared02.fact553 fact1802 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1804 : TopologyByExample.CoherentSpace (sp48) :=
-  propLogic40 _ _ _ Shared03.fact991 Shared03.fact1872 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared00.fact964 Shared03.fact792 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1805 : TopologyByExample.CoherentSpace (sp22) :=
-  propLogic40 _ _ _ Shared03.fact164 fact1804 («conditional_rule.sum-coherent» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic35 _ _ _ Shared02.fact549 fact1804 («conditional_rule.sum-coherent» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1806 : ¬(TopologicalSpace.NoetherianSpace (sp22)) :=
-  propLogic31 _ _ _ Shared03.fact223 («conditional_rule.sum-noetherian» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic33 _ _ _ Shared03.fact1586 («conditional_rule.sum-noetherian» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1807 : ¬(ZeroDimensionalSpace (sp22)) :=
-  propLogic31 _ _ _ Shared03.fact1598 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic33 _ _ _ Shared02.fact577 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1808 : ¬(Finite (sp22)) :=
-  propLogic31 _ _ _ Shared03.fact1574 («conditional_rule.sum-finite» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic33 _ _ _ Shared02.fact560 («conditional_rule.sum-finite» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1809 : ¬(Countable (sp48)) :=
-  propLogic31 _ _ _ Shared03.fact982 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic33 _ _ _ Shared00.fact955 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1810 : ¬(Countable (sp22)) :=
-  propLogic34 _ _ _ fact1809 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic31 _ _ _ fact1809 («conditional_rule.sum-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1811 : FirstCountableTopology (sp48) :=
-  propLogic40 _ _ _ Shared03.fact996 Shared03.fact1878 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared00.fact969 Shared03.fact800 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1812 : FirstCountableTopology (sp22) :=
-  propLogic40 _ _ _ Shared03.fact1576 fact1811 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic35 _ _ _ Shared03.fact1545 fact1811 («conditional_rule.sum-first-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1813 : SecondCountableTopology (sp48) :=
-  propLogic40 _ _ _ Shared03.fact981 Shared03.fact1887 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared00.fact954 Shared03.fact803 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1814 : SecondCountableTopology (sp22) :=
-  propLogic40 _ _ _ Shared03.fact1589 fact1813 («conditional_rule.sum-second-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic35 _ _ _ Shared03.fact1557 fact1813 («conditional_rule.sum-second-countable» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1815 : BaireSpace (sp48) :=
-  propLogic40 _ _ _ Shared03.fact990 Shared03.fact1646 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared00.fact963 Shared03.fact789 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1816 : BaireSpace (sp22) :=
-  propLogic40 _ _ _ Shared03.fact1852 fact1815 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic35 _ _ _ Shared03.fact1859 fact1815 («conditional_rule.sum-baire» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1817 : T0Space (sp48) :=
-  propLogic40 _ _ _ Shared03.fact980 Shared03.fact1685 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared00.fact953 Shared03.fact804 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1818 : T0Space (sp22) :=
-  propLogic40 _ _ _ Shared03.fact246 fact1817 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
+  propLogic35 _ _ _ Shared03.fact1562 fact1817 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (sp48)))
 private theorem fact1819 : TopologyByExample.DSpace (sp53) :=
-  propLogic83 _ _ _ Shared03.fact1704 Shared03.fact987 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic75 _ _ _ Shared03.fact1552 Shared00.fact960 («conditional_rule.sum-d-space» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact1820 : TopologyByExample.WellFilteredSpace (sp53) :=
-  propLogic83 _ _ _ Shared02.fact701 Shared03.fact989 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic75 _ _ _ Shared02.fact576 Shared00.fact962 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact1821 : TopologyByExample.SoberSpace (sp53) :=
-  propLogic83 _ _ _ Shared02.fact698 Shared03.fact988 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.PowerNatScottSpace)))
+  propLogic75 _ _ _ Shared02.fact573 Shared00.fact961 («conditional_rule.sum-sober» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.PowerNatScottSpace)))
 private theorem fact1822 : ¬(TopologyByExample.TDSpace (sp13)) :=
   propLogic1 _ _ fact934 («conditional_rule.closed-extension-t-d» (X := (sp34)))
 set_option maxHeartbeats 0 in
@@ -4088,13 +4088,13 @@ private theorem condition1823 : Nonempty (sp34) := by
   exact h3694
 private theorem fact1824 : ¬(T1Space (sp13)) :=
   have _h3696 : Nonempty (sp34) := condition1823
-  propLogic25 _ («conditional_rule.closed-extension-not-t1» (X := (sp34)))
+  propLogic19 _ («conditional_rule.closed-extension-not-t1» (X := (sp34)))
 private theorem fact1825 : ¬(TopologyByExample.KCSpace (sp13)) :=
   have _h3699 : Nonempty (sp34) := condition1823
-  propLogic25 _ («conditional_rule.closed-extension-not-kc-space» (X := (sp34)))
+  propLogic19 _ («conditional_rule.closed-extension-not-kc-space» (X := (sp34)))
 private theorem fact1826 : ¬(T2Space (sp13)) :=
   have _h3702 : Nonempty (sp34) := condition1823
-  propLogic25 _ («conditional_rule.closed-extension-not-t2» (X := (sp34)))
+  propLogic19 _ («conditional_rule.closed-extension-not-t2» (X := (sp34)))
 private theorem fact1827 : ¬(TopologyByExample.DSpace (sp13)) :=
   propLogic1 _ _ fact938 («conditional_rule.closed-extension-d-space» (X := (sp34)))
 private theorem fact1828 : ¬(TopologyByExample.WellFilteredSpace (sp13)) :=
@@ -4104,7 +4104,7 @@ private theorem fact1829 : ¬(TopologyByExample.SoberSpace (sp13)) :=
 private theorem fact1830 : ¬(AlexandrovDiscrete (sp13)) :=
   propLogic5 _ _ fact941 («conditional_rule.closed-extension-alexandrov-reflection» (X := (sp34)))
 private theorem fact1831 : ¬(TopologyByExample.ScottTopologySpace (sp13)) :=
-  propLogic27 _ _ _ fact942 («conditional_rule.closed-extension-scott» (X := (sp34)))
+  propLogic30 _ _ _ fact942 («conditional_rule.closed-extension-scott» (X := (sp34)))
 private theorem fact1832 : ¬(TopologyByExample.BSpace (sp13)) :=
   propLogic1 _ _ fact943 («conditional_rule.closed-extension-b-space» (X := (sp34)))
 private theorem fact1833 : ¬(TopologyByExample.CSpace (sp13)) :=
@@ -4123,7 +4123,7 @@ private theorem fact1839 : ¬(TopologicalSpace.NoetherianSpace (sp13)) :=
   propLogic1 _ _ fact950 («conditional_rule.closed-extension-noetherian» (X := (sp34)))
 private theorem fact1840 : ¬(ZeroDimensionalSpace (sp13)) :=
   have _h3731 : Nonempty (sp34) := condition1823
-  propLogic25 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (sp34)))
+  propLogic19 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (sp34)))
 private theorem fact1841 : ¬(Finite (sp13)) :=
   propLogic1 _ _ fact952 («conditional_rule.closed-extension-finite» (X := (sp34)))
 private theorem fact1842 : ¬(Countable (sp13)) :=
@@ -4137,83 +4137,83 @@ private theorem fact1845 : BaireSpace (sp13) :=
 private theorem fact1846 : T0Space (sp13) :=
   propLogic0 _ _ fact957 («conditional_rule.closed-extension-t0» (X := (sp34)))
 private theorem fact1847 : ¬(TopologyByExample.TDSpace (sp16)) :=
-  propLogic31 _ _ _ Shared03.fact997 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic33 _ _ _ Shared00.fact970 («conditional_rule.sum-t-d» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1848 : ¬(T1Space (sp16)) :=
-  propLogic31 _ _ _ Shared03.fact998 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic33 _ _ _ Shared00.fact971 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1849 : ¬(TopologyByExample.KCSpace (sp16)) :=
-  propLogic31 _ _ _ Shared03.fact1000 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic33 _ _ _ Shared00.fact973 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1850 : ¬(T2Space (sp16)) :=
-  propLogic31 _ _ _ Shared03.fact1003 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic33 _ _ _ Shared00.fact976 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1851 : ¬(TopologyByExample.DSpace (sp16)) :=
-  propLogic34 _ _ _ Shared03.fact1875 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic31 _ _ _ Shared02.fact1738 («conditional_rule.sum-d-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1852 : ¬(TopologyByExample.WellFilteredSpace (sp16)) :=
-  propLogic34 _ _ _ Shared03.fact1897 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic31 _ _ _ Shared02.fact1754 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1853 : ¬(TopologyByExample.SoberSpace (sp16)) :=
-  propLogic34 _ _ _ Shared03.fact1892 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic31 _ _ _ Shared02.fact1749 («conditional_rule.sum-sober» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1854 : ¬(AlexandrovDiscrete (sp16)) :=
-  propLogic31 _ _ _ Shared03.fact983 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic33 _ _ _ Shared00.fact956 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1855 : TopologyByExample.ScottTopologySpace (sp16) :=
-  propLogic40 _ _ _ Shared03.fact1002 Shared03.fact1883 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic35 _ _ _ Shared00.fact975 Shared03.fact1780 («conditional_rule.sum-scott» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1856 : ¬(TopologyByExample.BSpace (sp16)) :=
-  propLogic34 _ _ _ Shared01.fact1965 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic31 _ _ _ Shared02.fact1872 («conditional_rule.sum-b-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1857 : ¬(TopologyByExample.CSpace (sp16)) :=
-  propLogic34 _ _ _ Shared02.fact1733 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic31 _ _ _ Shared03.fact1765 («conditional_rule.sum-c-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1858 : TopologyByExample.CoreCompactSpace (sp16) :=
-  propLogic40 _ _ _ Shared03.fact994 Shared02.fact1739 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic35 _ _ _ Shared00.fact967 Shared03.fact1771 («conditional_rule.sum-core-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1859 : CompactSpace (sp16) :=
-  propLogic40 _ _ _ Shared03.fact992 Shared02.fact1737 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic35 _ _ _ Shared00.fact965 Shared03.fact1769 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1860 : LocallyCompactSpace (sp16) :=
-  propLogic40 _ _ _ Shared03.fact986 Shared02.fact1746 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic35 _ _ _ Shared00.fact959 Shared03.fact1778 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1861 : PrespectralSpace (sp16) :=
-  propLogic40 _ _ _ Shared03.fact993 Shared01.fact1968 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic35 _ _ _ Shared00.fact966 Shared02.fact1875 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1862 : TopologyByExample.CoherentSpace (sp16) :=
-  propLogic40 _ _ _ Shared03.fact991 Shared03.fact1873 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic35 _ _ _ Shared00.fact964 Shared02.fact1466 («conditional_rule.sum-coherent» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1863 : ¬(TopologicalSpace.NoetherianSpace (sp16)) :=
-  propLogic31 _ _ _ Shared03.fact1001 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic33 _ _ _ Shared00.fact974 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1864 : ¬(ZeroDimensionalSpace (sp16)) :=
-  propLogic31 _ _ _ Shared03.fact1005 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic33 _ _ _ Shared00.fact978 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1865 : ¬(Finite (sp16)) :=
-  propLogic31 _ _ _ Shared03.fact995 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic33 _ _ _ Shared00.fact968 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1866 : ¬(Countable (sp16)) :=
-  propLogic31 _ _ _ Shared03.fact982 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic33 _ _ _ Shared00.fact955 («conditional_rule.sum-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1867 : FirstCountableTopology (sp16) :=
-  propLogic40 _ _ _ Shared03.fact996 Shared03.fact1879 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic35 _ _ _ Shared00.fact969 Shared03.fact1776 («conditional_rule.sum-first-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1868 : SecondCountableTopology (sp16) :=
-  propLogic40 _ _ _ Shared03.fact981 Shared03.fact1888 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic35 _ _ _ Shared00.fact954 Shared03.fact1782 («conditional_rule.sum-second-countable» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1869 : BaireSpace (sp16) :=
-  propLogic40 _ _ _ Shared03.fact990 Shared03.fact1869 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic35 _ _ _ Shared00.fact963 Shared03.fact1763 («conditional_rule.sum-baire» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1870 : T0Space (sp16) :=
-  propLogic40 _ _ _ Shared03.fact980 Shared03.fact1895 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
+  propLogic35 _ _ _ Shared00.fact953 Shared03.fact1784 («conditional_rule.sum-t0» (X := (TopologyByExample.PowerNatScottSpace)) (Y := ((TopologyByExample.TwoChainsTopScottSpace) ⊕ (TopologyByExample.NatTwoTopsAlexSpace))))
 private theorem fact1871 : ¬(T1Space (sp44)) :=
-  propLogic20 _ _ _ Shared03.fact998 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic24 _ _ _ Shared00.fact971 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1872 : ¬(TopologyByExample.KCSpace (sp44)) :=
-  propLogic20 _ _ _ Shared03.fact1000 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic24 _ _ _ Shared00.fact973 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1873 : ¬(T2Space (sp44)) :=
-  propLogic20 _ _ _ Shared03.fact1003 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic24 _ _ _ Shared00.fact976 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1874 : CompactSpace (sp44) :=
-  propLogic83 _ _ _ Shared03.fact992 Shared03.fact1793 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic75 _ _ _ Shared00.fact965 Shared03.fact1768 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1875 : ¬(TopologicalSpace.NoetherianSpace (sp44)) :=
-  propLogic20 _ _ _ Shared03.fact1001 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic24 _ _ _ Shared00.fact974 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1876 : ¬(ZeroDimensionalSpace (sp44)) :=
-  propLogic20 _ _ _ Shared03.fact1005 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic24 _ _ _ Shared00.fact978 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1877 : ¬(Finite (sp44)) :=
-  propLogic20 _ _ _ Shared03.fact995 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
+  propLogic24 _ _ _ Shared00.fact968 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.TwoChainsTopScottSpace)))
 private theorem fact1878 : ¬(T1Space (sp48)) :=
-  propLogic34 _ _ _ Shared02.fact758 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic31 _ _ _ Shared03.fact808 («conditional_rule.sum-t1» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1879 : ¬(TopologyByExample.KCSpace (sp48)) :=
-  propLogic34 _ _ _ Shared02.fact751 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic31 _ _ _ Shared03.fact801 («conditional_rule.sum-kc-space» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1880 : ¬(T2Space (sp48)) :=
-  propLogic34 _ _ _ Shared02.fact759 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic31 _ _ _ Shared03.fact809 («conditional_rule.sum-t2» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1881 : CompactSpace (sp48) :=
-  propLogic40 _ _ _ Shared03.fact992 Shared03.fact1654 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic35 _ _ _ Shared00.fact965 Shared03.fact793 («conditional_rule.sum-compact» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1882 : ¬(TopologicalSpace.NoetherianSpace (sp48)) :=
-  propLogic31 _ _ _ Shared03.fact1001 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic33 _ _ _ Shared00.fact974 («conditional_rule.sum-noetherian» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1883 : ¬(ZeroDimensionalSpace (sp48)) :=
-  propLogic34 _ _ _ Shared02.fact761 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic31 _ _ _ Shared03.fact811 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1884 : ¬(Finite (sp48)) :=
-  propLogic34 _ _ _ Shared02.fact749 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
+  propLogic31 _ _ _ Shared03.fact799 («conditional_rule.sum-finite» (X := (TopologyByExample.PowerNatScottSpace)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem fact1885 : ¬(TopologyByExample.TDSpace (sp59)) :=
-  propLogic1 _ _ Shared02.fact101 («conditional_rule.open-extension-t-d» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic1 _ _ Shared03.fact101 («conditional_rule.open-extension-t-d» (X := (TopologyByExample.BranchingChains.Point)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition1886 : Nonempty TopologyByExample.BranchingChains.Point := by
@@ -4221,56 +4221,56 @@ private theorem condition1886 : Nonempty TopologyByExample.BranchingChains.Point
   exact h3824
 private theorem fact1887 : ¬(T1Space (sp59)) :=
   have _h3825 : Nonempty TopologyByExample.BranchingChains.Point := condition1886
-  propLogic25 _ («conditional_rule.open-extension-not-t1» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic19 _ («conditional_rule.open-extension-not-t1» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1888 : ¬(TopologyByExample.KCSpace (sp59)) :=
   have _h3828 : Nonempty TopologyByExample.BranchingChains.Point := condition1886
-  propLogic25 _ («conditional_rule.open-extension-not-kc-space» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic19 _ («conditional_rule.open-extension-not-kc-space» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1889 : ¬(T2Space (sp59)) :=
   have _h3831 : Nonempty TopologyByExample.BranchingChains.Point := condition1886
-  propLogic25 _ («conditional_rule.open-extension-not-t2» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic19 _ («conditional_rule.open-extension-not-t2» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1890 : TopologyByExample.DSpace (sp59) :=
-  propLogic0 _ _ Shared02.fact95 («conditional_rule.open-extension-d-space» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic0 _ _ Shared03.fact95 («conditional_rule.open-extension-d-space» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1891 : TopologyByExample.WellFilteredSpace (sp59) :=
-  propLogic0 _ _ Shared02.fact94 («conditional_rule.open-extension-well-filtered» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic0 _ _ Shared03.fact94 («conditional_rule.open-extension-well-filtered» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1892 : TopologyByExample.SoberSpace (sp59) :=
-  propLogic0 _ _ Shared02.fact92 («conditional_rule.open-extension-sober» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic0 _ _ Shared03.fact92 («conditional_rule.open-extension-sober» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1893 : ¬(AlexandrovDiscrete (sp59)) :=
-  propLogic1 _ _ Shared02.fact84 («conditional_rule.open-extension-alexandrov» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic1 _ _ Shared03.fact84 («conditional_rule.open-extension-alexandrov» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1894 : TopologyByExample.ScottTopologySpace (sp59) :=
-  propLogic0 _ _ Shared02.fact97 («conditional_rule.open-extension-scott» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic0 _ _ Shared03.fact97 («conditional_rule.open-extension-scott» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1895 : ¬(TopologyByExample.BSpace (sp59)) :=
-  propLogic1 _ _ Shared02.fact86 («conditional_rule.open-extension-b-space» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic1 _ _ Shared03.fact86 («conditional_rule.open-extension-b-space» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1896 : ¬(TopologyByExample.CSpace (sp59)) :=
-  propLogic1 _ _ Shared02.fact85 («conditional_rule.open-extension-c-space» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic1 _ _ Shared03.fact85 («conditional_rule.open-extension-c-space» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1897 : ¬(TopologyByExample.CoreCompactSpace (sp59)) :=
-  propLogic1 _ _ Shared02.fact82 («conditional_rule.open-extension-core-compact» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic1 _ _ Shared03.fact82 («conditional_rule.open-extension-core-compact» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1898 : CompactSpace (sp59) :=
   propLogic7 _ («conditional_rule.open-extension-compact» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1899 : ¬(LocallyCompactSpace (sp59)) :=
-  propLogic1 _ _ Shared02.fact83 («conditional_rule.open-extension-locally-compact» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic1 _ _ Shared03.fact83 («conditional_rule.open-extension-locally-compact» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1900 : ¬(PrespectralSpace (sp59)) :=
-  propLogic1 _ _ Shared02.fact90 («conditional_rule.open-extension-compact-open-basis» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic1 _ _ Shared03.fact90 («conditional_rule.open-extension-compact-open-basis» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1901 : TopologyByExample.CoherentSpace (sp59) :=
-  propLogic0 _ _ Shared02.fact88 («conditional_rule.open-extension-coherent» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic0 _ _ Shared03.fact88 («conditional_rule.open-extension-coherent» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1902 : ¬(TopologicalSpace.NoetherianSpace (sp59)) :=
-  propLogic1 _ _ Shared02.fact99 («conditional_rule.open-extension-noetherian» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic1 _ _ Shared03.fact99 («conditional_rule.open-extension-noetherian» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1903 : ¬(ZeroDimensionalSpace (sp59)) :=
   have _h3860 : Nonempty TopologyByExample.BranchingChains.Point := condition1886
-  propLogic25 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic19 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1904 : ¬(Finite (sp59)) :=
-  propLogic1 _ _ Shared02.fact96 («conditional_rule.open-extension-finite» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic1 _ _ Shared03.fact96 («conditional_rule.open-extension-finite» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1905 : Countable (sp59) :=
-  propLogic0 _ _ Shared02.fact91 («conditional_rule.open-extension-countable» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic0 _ _ Shared03.fact91 («conditional_rule.open-extension-countable» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1906 : ¬(FirstCountableTopology (sp59)) :=
-  propLogic1 _ _ Shared02.fact98 («conditional_rule.open-extension-first-countable» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic1 _ _ Shared03.fact98 («conditional_rule.open-extension-first-countable» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1907 : ¬(SecondCountableTopology (sp59)) :=
-  propLogic1 _ _ Shared02.fact100 («conditional_rule.open-extension-second-countable» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic1 _ _ Shared03.fact100 («conditional_rule.open-extension-second-countable» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1908 : ¬(BaireSpace (sp59)) :=
-  propLogic1 _ _ Shared02.fact87 («conditional_rule.open-extension-baire» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic1 _ _ Shared03.fact87 («conditional_rule.open-extension-baire» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1909 : T0Space (sp59) :=
-  propLogic0 _ _ Shared02.fact93 («conditional_rule.open-extension-t0» (X := (TopologyByExample.BranchingChains.Point)))
+  propLogic0 _ _ Shared03.fact93 («conditional_rule.open-extension-t0» (X := (TopologyByExample.BranchingChains.Point)))
 private theorem fact1910 : ¬(TopologyByExample.TDSpace (sp37)) :=
-  propLogic44 _ _ Shared03.fact725 («conditional_rule.open-extension-t-d» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic43 _ _ Shared00.fact690 («conditional_rule.open-extension-t-d» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition1911 : Nonempty TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop := by
@@ -4278,198 +4278,198 @@ private theorem condition1911 : Nonempty TopologyByExample.OpenProblems.Solution
   exact h3877
 private theorem fact1912 : ¬(T1Space (sp37)) :=
   have _h3878 : Nonempty TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop := condition1911
-  propLogic25 _ («conditional_rule.open-extension-not-t1» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic19 _ («conditional_rule.open-extension-not-t1» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1913 : ¬(TopologyByExample.KCSpace (sp37)) :=
   have _h3881 : Nonempty TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop := condition1911
-  propLogic25 _ («conditional_rule.open-extension-not-kc-space» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic19 _ («conditional_rule.open-extension-not-kc-space» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1914 : ¬(T2Space (sp37)) :=
   have _h3884 : Nonempty TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop := condition1911
-  propLogic25 _ («conditional_rule.open-extension-not-t2» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic19 _ («conditional_rule.open-extension-not-t2» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1915 : TopologyByExample.DSpace (sp37) :=
-  propLogic45 _ _ Shared03.fact719 («conditional_rule.open-extension-d-space» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic44 _ _ Shared00.fact684 («conditional_rule.open-extension-d-space» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1916 : TopologyByExample.WellFilteredSpace (sp37) :=
-  propLogic45 _ _ Shared03.fact718 («conditional_rule.open-extension-well-filtered» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic44 _ _ Shared00.fact683 («conditional_rule.open-extension-well-filtered» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1917 : TopologyByExample.SoberSpace (sp37) :=
-  propLogic45 _ _ Shared03.fact716 («conditional_rule.open-extension-sober» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic44 _ _ Shared00.fact681 («conditional_rule.open-extension-sober» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1918 : ¬(AlexandrovDiscrete (sp37)) :=
-  propLogic44 _ _ Shared03.fact708 («conditional_rule.open-extension-alexandrov» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic43 _ _ Shared00.fact673 («conditional_rule.open-extension-alexandrov» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1919 : TopologyByExample.ScottTopologySpace (sp37) :=
-  propLogic45 _ _ Shared03.fact721 («conditional_rule.open-extension-scott» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic44 _ _ Shared00.fact686 («conditional_rule.open-extension-scott» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1920 : ¬(TopologyByExample.BSpace (sp37)) :=
-  propLogic44 _ _ Shared03.fact710 («conditional_rule.open-extension-b-space» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic43 _ _ Shared00.fact675 («conditional_rule.open-extension-b-space» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1921 : ¬(TopologyByExample.CSpace (sp37)) :=
-  propLogic44 _ _ Shared03.fact709 («conditional_rule.open-extension-c-space» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic43 _ _ Shared00.fact674 («conditional_rule.open-extension-c-space» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1922 : ¬(TopologyByExample.CoreCompactSpace (sp37)) :=
-  propLogic44 _ _ Shared03.fact706 («conditional_rule.open-extension-core-compact» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic43 _ _ Shared00.fact671 («conditional_rule.open-extension-core-compact» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1923 : CompactSpace (sp37) :=
   propLogic7 _ («conditional_rule.open-extension-compact» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1924 : ¬(LocallyCompactSpace (sp37)) :=
-  propLogic44 _ _ Shared03.fact707 («conditional_rule.open-extension-locally-compact» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic43 _ _ Shared00.fact672 («conditional_rule.open-extension-locally-compact» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1925 : ¬(PrespectralSpace (sp37)) :=
-  propLogic44 _ _ Shared03.fact714 («conditional_rule.open-extension-compact-open-basis» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic43 _ _ Shared00.fact679 («conditional_rule.open-extension-compact-open-basis» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1926 : TopologyByExample.CoherentSpace (sp37) :=
-  propLogic45 _ _ Shared03.fact712 («conditional_rule.open-extension-coherent» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic44 _ _ Shared00.fact677 («conditional_rule.open-extension-coherent» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1927 : ¬(TopologicalSpace.NoetherianSpace (sp37)) :=
-  propLogic44 _ _ Shared03.fact723 («conditional_rule.open-extension-noetherian» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic43 _ _ Shared00.fact688 («conditional_rule.open-extension-noetherian» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1928 : ¬(ZeroDimensionalSpace (sp37)) :=
   have _h3913 : Nonempty TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop := condition1911
-  propLogic25 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic19 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1929 : ¬(Finite (sp37)) :=
-  propLogic44 _ _ Shared03.fact720 («conditional_rule.open-extension-finite» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic43 _ _ Shared00.fact685 («conditional_rule.open-extension-finite» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1930 : Countable (sp37) :=
-  propLogic45 _ _ Shared03.fact715 («conditional_rule.open-extension-countable» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic44 _ _ Shared00.fact680 («conditional_rule.open-extension-countable» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1931 : ¬(FirstCountableTopology (sp37)) :=
-  propLogic44 _ _ Shared03.fact722 («conditional_rule.open-extension-first-countable» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic43 _ _ Shared00.fact687 («conditional_rule.open-extension-first-countable» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1932 : ¬(SecondCountableTopology (sp37)) :=
-  propLogic44 _ _ Shared03.fact724 («conditional_rule.open-extension-second-countable» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic43 _ _ Shared00.fact689 («conditional_rule.open-extension-second-countable» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1933 : BaireSpace (sp37) :=
-  propLogic45 _ _ Shared03.fact711 («conditional_rule.open-extension-baire» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic44 _ _ Shared00.fact676 («conditional_rule.open-extension-baire» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1934 : T0Space (sp37) :=
-  propLogic45 _ _ Shared03.fact717 («conditional_rule.open-extension-t0» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
+  propLogic44 _ _ Shared00.fact682 («conditional_rule.open-extension-t0» (X := (TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop)))
 private theorem fact1935 : ¬(TopologyByExample.TDSpace (sp17)) :=
-  propLogic20 _ _ _ Shared03.fact480 («conditional_rule.sum-t-d» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic24 _ _ _ Shared03.fact681 («conditional_rule.sum-t-d» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1936 : ¬(T1Space (sp17)) :=
-  propLogic20 _ _ _ Shared03.fact474 («conditional_rule.sum-t1» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic24 _ _ _ Shared03.fact675 («conditional_rule.sum-t1» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1937 : ¬(TopologyByExample.KCSpace (sp17)) :=
-  propLogic20 _ _ _ Shared03.fact476 («conditional_rule.sum-kc-space» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic24 _ _ _ Shared03.fact677 («conditional_rule.sum-kc-space» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1938 : ¬(T2Space (sp17)) :=
-  propLogic20 _ _ _ Shared03.fact481 («conditional_rule.sum-t2» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic24 _ _ _ Shared03.fact682 («conditional_rule.sum-t2» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1939 : TopologyByExample.DSpace (sp17) :=
-  propLogic83 _ _ _ Shared03.fact469 fact1890 («conditional_rule.sum-d-space» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic75 _ _ _ Shared03.fact670 fact1890 («conditional_rule.sum-d-space» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1940 : TopologyByExample.WellFilteredSpace (sp17) :=
-  propLogic83 _ _ _ Shared03.fact455 fact1891 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic75 _ _ _ Shared03.fact656 fact1891 («conditional_rule.sum-well-filtered» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1941 : ¬(TopologyByExample.SoberSpace (sp17)) :=
-  propLogic20 _ _ _ Shared03.fact456 («conditional_rule.sum-sober» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic24 _ _ _ Shared03.fact657 («conditional_rule.sum-sober» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1942 : ¬(AlexandrovDiscrete (sp17)) :=
-  propLogic20 _ _ _ Shared03.fact458 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic24 _ _ _ Shared03.fact659 («conditional_rule.sum-alexandrov» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1943 : TopologyByExample.ScottTopologySpace (sp17) :=
-  propLogic83 _ _ _ Shared03.fact478 fact1894 («conditional_rule.sum-scott» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic75 _ _ _ Shared03.fact679 fact1894 («conditional_rule.sum-scott» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1944 : ¬(TopologyByExample.BSpace (sp17)) :=
-  propLogic20 _ _ _ Shared03.fact461 («conditional_rule.sum-b-space» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic24 _ _ _ Shared03.fact662 («conditional_rule.sum-b-space» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1945 : ¬(TopologyByExample.CSpace (sp17)) :=
-  propLogic20 _ _ _ Shared03.fact460 («conditional_rule.sum-c-space» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic24 _ _ _ Shared03.fact661 («conditional_rule.sum-c-space» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1946 : ¬(TopologyByExample.CoreCompactSpace (sp17)) :=
-  propLogic20 _ _ _ Shared03.fact466 («conditional_rule.sum-core-compact» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic24 _ _ _ Shared03.fact667 («conditional_rule.sum-core-compact» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1947 : CompactSpace (sp17) :=
-  propLogic83 _ _ _ Shared03.fact464 fact1898 («conditional_rule.sum-compact» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic75 _ _ _ Shared03.fact665 fact1898 («conditional_rule.sum-compact» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1948 : ¬(LocallyCompactSpace (sp17)) :=
-  propLogic20 _ _ _ Shared03.fact459 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic24 _ _ _ Shared03.fact660 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1949 : ¬(PrespectralSpace (sp17)) :=
-  propLogic20 _ _ _ Shared03.fact465 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic24 _ _ _ Shared03.fact666 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1950 : TopologyByExample.CoherentSpace (sp17) :=
-  propLogic83 _ _ _ Shared03.fact463 fact1901 («conditional_rule.sum-coherent» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic75 _ _ _ Shared03.fact664 fact1901 («conditional_rule.sum-coherent» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1951 : ¬(TopologicalSpace.NoetherianSpace (sp17)) :=
-  propLogic20 _ _ _ Shared03.fact477 («conditional_rule.sum-noetherian» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic24 _ _ _ Shared03.fact678 («conditional_rule.sum-noetherian» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1952 : ¬(ZeroDimensionalSpace (sp17)) :=
-  propLogic20 _ _ _ Shared03.fact483 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic24 _ _ _ Shared03.fact684 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1953 : ¬(Finite (sp17)) :=
-  propLogic20 _ _ _ Shared03.fact470 («conditional_rule.sum-finite» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic24 _ _ _ Shared03.fact671 («conditional_rule.sum-finite» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1954 : Countable (sp17) :=
-  propLogic83 _ _ _ Shared03.fact467 fact1905 («conditional_rule.sum-countable» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic75 _ _ _ Shared03.fact668 fact1905 («conditional_rule.sum-countable» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1955 : ¬(FirstCountableTopology (sp17)) :=
-  propLogic20 _ _ _ Shared03.fact457 («conditional_rule.sum-first-countable» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic24 _ _ _ Shared03.fact658 («conditional_rule.sum-first-countable» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1956 : ¬(SecondCountableTopology (sp17)) :=
-  propLogic20 _ _ _ Shared03.fact479 («conditional_rule.sum-second-countable» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic24 _ _ _ Shared03.fact680 («conditional_rule.sum-second-countable» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1957 : ¬(BaireSpace (sp17)) :=
-  propLogic24 _ _ _ fact1908 («conditional_rule.sum-baire» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic27 _ _ _ fact1908 («conditional_rule.sum-baire» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1958 : T0Space (sp17) :=
-  propLogic83 _ _ _ Shared03.fact454 fact1909 («conditional_rule.sum-t0» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
+  propLogic75 _ _ _ Shared03.fact655 fact1909 («conditional_rule.sum-t0» (X := (TopologyByExample.CountableScottLattice.Space)) (Y := (sp59)))
 private theorem fact1959 : ¬(TopologyByExample.TDSpace (sp29)) :=
-  propLogic20 _ _ _ fact1885 («conditional_rule.sum-t-d» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1885 («conditional_rule.sum-t-d» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1960 : ¬(T1Space (sp29)) :=
-  propLogic20 _ _ _ fact1887 («conditional_rule.sum-t1» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1887 («conditional_rule.sum-t1» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1961 : ¬(TopologyByExample.KCSpace (sp29)) :=
-  propLogic20 _ _ _ fact1888 («conditional_rule.sum-kc-space» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1888 («conditional_rule.sum-kc-space» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1962 : ¬(T2Space (sp29)) :=
-  propLogic20 _ _ _ fact1889 («conditional_rule.sum-t2» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1889 («conditional_rule.sum-t2» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1963 : TopologyByExample.DSpace (sp29) :=
-  propLogic83 _ _ _ fact1890 Shared03.fact870 («conditional_rule.sum-d-space» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic75 _ _ _ fact1890 Shared03.fact997 («conditional_rule.sum-d-space» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1964 : TopologyByExample.WellFilteredSpace (sp29) :=
-  propLogic83 _ _ _ fact1891 Shared02.fact1182 («conditional_rule.sum-well-filtered» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic75 _ _ _ fact1891 Shared03.fact1238 («conditional_rule.sum-well-filtered» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1965 : TopologyByExample.SoberSpace (sp29) :=
-  propLogic83 _ _ _ fact1892 Shared02.fact1174 («conditional_rule.sum-sober» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic75 _ _ _ fact1892 Shared03.fact1230 («conditional_rule.sum-sober» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1966 : ¬(AlexandrovDiscrete (sp29)) :=
-  propLogic20 _ _ _ fact1893 («conditional_rule.sum-alexandrov» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1893 («conditional_rule.sum-alexandrov» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1967 : TopologyByExample.ScottTopologySpace (sp29) :=
-  propLogic83 _ _ _ fact1894 Shared03.fact871 («conditional_rule.sum-scott» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic75 _ _ _ fact1894 Shared03.fact1759 («conditional_rule.sum-scott» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1968 : ¬(TopologyByExample.BSpace (sp29)) :=
-  propLogic20 _ _ _ fact1895 («conditional_rule.sum-b-space» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1895 («conditional_rule.sum-b-space» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1969 : ¬(TopologyByExample.CSpace (sp29)) :=
-  propLogic20 _ _ _ fact1896 («conditional_rule.sum-c-space» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1896 («conditional_rule.sum-c-space» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1970 : ¬(TopologyByExample.CoreCompactSpace (sp29)) :=
-  propLogic20 _ _ _ fact1897 («conditional_rule.sum-core-compact» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1897 («conditional_rule.sum-core-compact» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1971 : CompactSpace (sp29) :=
-  propLogic83 _ _ _ fact1898 Shared03.fact275 («conditional_rule.sum-compact» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic75 _ _ _ fact1898 Shared03.fact423 («conditional_rule.sum-compact» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1972 : ¬(LocallyCompactSpace (sp29)) :=
-  propLogic20 _ _ _ fact1899 («conditional_rule.sum-locally-compact» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1899 («conditional_rule.sum-locally-compact» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1973 : ¬(PrespectralSpace (sp29)) :=
-  propLogic20 _ _ _ fact1900 («conditional_rule.sum-compact-open-basis» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1900 («conditional_rule.sum-compact-open-basis» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1974 : ¬(TopologyByExample.CoherentSpace (sp29)) :=
-  propLogic24 _ _ _ Shared03.fact270 («conditional_rule.sum-coherent» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic27 _ _ _ Shared03.fact420 («conditional_rule.sum-coherent» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1975 : ¬(TopologicalSpace.NoetherianSpace (sp29)) :=
-  propLogic20 _ _ _ fact1902 («conditional_rule.sum-noetherian» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1902 («conditional_rule.sum-noetherian» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1976 : ¬(ZeroDimensionalSpace (sp29)) :=
-  propLogic20 _ _ _ fact1903 («conditional_rule.sum-zero-dimensional» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1903 («conditional_rule.sum-zero-dimensional» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1977 : ¬(Finite (sp29)) :=
-  propLogic20 _ _ _ fact1904 («conditional_rule.sum-finite» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1904 («conditional_rule.sum-finite» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1978 : Countable (sp29) :=
-  propLogic83 _ _ _ fact1905 Shared03.fact289 («conditional_rule.sum-countable» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic75 _ _ _ fact1905 Shared03.fact433 («conditional_rule.sum-countable» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1979 : ¬(FirstCountableTopology (sp29)) :=
-  propLogic20 _ _ _ fact1906 («conditional_rule.sum-first-countable» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1906 («conditional_rule.sum-first-countable» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1980 : ¬(SecondCountableTopology (sp29)) :=
-  propLogic20 _ _ _ fact1907 («conditional_rule.sum-second-countable» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1907 («conditional_rule.sum-second-countable» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1981 : ¬(BaireSpace (sp29)) :=
-  propLogic20 _ _ _ fact1908 («conditional_rule.sum-baire» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1908 («conditional_rule.sum-baire» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1982 : T0Space (sp29) :=
-  propLogic83 _ _ _ fact1909 Shared03.fact321 («conditional_rule.sum-t0» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic75 _ _ _ fact1909 Shared03.fact465 («conditional_rule.sum-t0» (X := (sp59)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1983 : ¬(TopologyByExample.TDSpace (sp14)) :=
-  propLogic20 _ _ _ fact1910 («conditional_rule.sum-t-d» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1910 («conditional_rule.sum-t-d» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1984 : ¬(T1Space (sp14)) :=
-  propLogic20 _ _ _ fact1912 («conditional_rule.sum-t1» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1912 («conditional_rule.sum-t1» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1985 : ¬(TopologyByExample.KCSpace (sp14)) :=
-  propLogic20 _ _ _ fact1913 («conditional_rule.sum-kc-space» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1913 («conditional_rule.sum-kc-space» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1986 : ¬(T2Space (sp14)) :=
-  propLogic20 _ _ _ fact1914 («conditional_rule.sum-t2» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1914 («conditional_rule.sum-t2» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1987 : TopologyByExample.DSpace (sp14) :=
-  propLogic83 _ _ _ fact1915 Shared03.fact870 («conditional_rule.sum-d-space» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic75 _ _ _ fact1915 Shared03.fact997 («conditional_rule.sum-d-space» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1988 : TopologyByExample.WellFilteredSpace (sp14) :=
-  propLogic83 _ _ _ fact1916 Shared02.fact1182 («conditional_rule.sum-well-filtered» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic75 _ _ _ fact1916 Shared03.fact1238 («conditional_rule.sum-well-filtered» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1989 : TopologyByExample.SoberSpace (sp14) :=
-  propLogic83 _ _ _ fact1917 Shared02.fact1174 («conditional_rule.sum-sober» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic75 _ _ _ fact1917 Shared03.fact1230 («conditional_rule.sum-sober» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1990 : ¬(AlexandrovDiscrete (sp14)) :=
-  propLogic20 _ _ _ fact1918 («conditional_rule.sum-alexandrov» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1918 («conditional_rule.sum-alexandrov» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1991 : TopologyByExample.ScottTopologySpace (sp14) :=
-  propLogic83 _ _ _ fact1919 Shared03.fact871 («conditional_rule.sum-scott» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic75 _ _ _ fact1919 Shared03.fact1759 («conditional_rule.sum-scott» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1992 : ¬(TopologyByExample.BSpace (sp14)) :=
-  propLogic20 _ _ _ fact1920 («conditional_rule.sum-b-space» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1920 («conditional_rule.sum-b-space» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1993 : ¬(TopologyByExample.CSpace (sp14)) :=
-  propLogic20 _ _ _ fact1921 («conditional_rule.sum-c-space» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1921 («conditional_rule.sum-c-space» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1994 : ¬(TopologyByExample.CoreCompactSpace (sp14)) :=
-  propLogic20 _ _ _ fact1922 («conditional_rule.sum-core-compact» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1922 («conditional_rule.sum-core-compact» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1995 : CompactSpace (sp14) :=
-  propLogic83 _ _ _ fact1923 Shared03.fact275 («conditional_rule.sum-compact» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic75 _ _ _ fact1923 Shared03.fact423 («conditional_rule.sum-compact» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1996 : ¬(LocallyCompactSpace (sp14)) :=
-  propLogic20 _ _ _ fact1924 («conditional_rule.sum-locally-compact» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1924 («conditional_rule.sum-locally-compact» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1997 : ¬(PrespectralSpace (sp14)) :=
-  propLogic20 _ _ _ fact1925 («conditional_rule.sum-compact-open-basis» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1925 («conditional_rule.sum-compact-open-basis» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1998 : ¬(TopologyByExample.CoherentSpace (sp14)) :=
-  propLogic24 _ _ _ Shared03.fact270 («conditional_rule.sum-coherent» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic27 _ _ _ Shared03.fact420 («conditional_rule.sum-coherent» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1999 : ¬(TopologicalSpace.NoetherianSpace (sp14)) :=
-  propLogic20 _ _ _ fact1927 («conditional_rule.sum-noetherian» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1927 («conditional_rule.sum-noetherian» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact2000 : ¬(ZeroDimensionalSpace (sp14)) :=
-  propLogic20 _ _ _ fact1928 («conditional_rule.sum-zero-dimensional» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1928 («conditional_rule.sum-zero-dimensional» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact2001 : ¬(Finite (sp14)) :=
-  propLogic20 _ _ _ fact1929 («conditional_rule.sum-finite» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1929 («conditional_rule.sum-finite» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact2002 : Countable (sp14) :=
-  propLogic83 _ _ _ fact1930 Shared03.fact289 («conditional_rule.sum-countable» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic75 _ _ _ fact1930 Shared03.fact433 («conditional_rule.sum-countable» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact2003 : ¬(FirstCountableTopology (sp14)) :=
-  propLogic20 _ _ _ fact1931 («conditional_rule.sum-first-countable» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1931 («conditional_rule.sum-first-countable» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact2004 : ¬(SecondCountableTopology (sp14)) :=
-  propLogic20 _ _ _ fact1932 («conditional_rule.sum-second-countable» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic24 _ _ _ fact1932 («conditional_rule.sum-second-countable» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact2005 : BaireSpace (sp14) :=
-  propLogic83 _ _ _ fact1933 Shared03.fact1648 («conditional_rule.sum-baire» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic75 _ _ _ fact1933 Shared03.fact1213 («conditional_rule.sum-baire» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact2006 : T0Space (sp14) :=
-  propLogic83 _ _ _ fact1934 Shared03.fact321 («conditional_rule.sum-t0» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
+  propLogic75 _ _ _ fact1934 Shared03.fact465 («conditional_rule.sum-t0» (X := (sp37)) (Y := (TopologyByExample.PosetTwoZeros)))
 -- 10000000000010000000000: sum(opc-rationals, product(telophase, nat-upper-alexandrov))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -4497,15 +4497,15 @@ theorem existsRow21 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X 
 -- 10001000000101000000000: sum(plane, product(poset-two-zeros, almost-disjoint-noetherian-nat))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness30 : (TopologyByExample.TDSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat)))) ∧ (¬(T1Space ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(TopologyByExample.KCSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(T2Space ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (TopologyByExample.DSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat)))) ∧ (¬(TopologyByExample.WellFilteredSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(TopologyByExample.SoberSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(AlexandrovDiscrete ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(TopologyByExample.ScottTopologySpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(TopologyByExample.BSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(TopologyByExample.CSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (TopologyByExample.CoreCompactSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat)))) ∧ (¬(CompactSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (LocallyCompactSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat)))) ∧ (¬(PrespectralSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(TopologyByExample.CoherentSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(TopologicalSpace.NoetherianSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(ZeroDimensionalSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(Finite ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(Countable ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(FirstCountableTopology ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(SecondCountableTopology ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(BaireSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) := ⟨Shared03.fact1813, Shared03.fact1815, fact48, fact49, Shared03.fact1812, fact50, fact51, fact52, fact53, fact54, fact55, Shared03.fact1811, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66⟩
+theorem witness30 : (TopologyByExample.TDSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat)))) ∧ (¬(T1Space ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(TopologyByExample.KCSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(T2Space ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (TopologyByExample.DSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat)))) ∧ (¬(TopologyByExample.WellFilteredSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(TopologyByExample.SoberSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(AlexandrovDiscrete ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(TopologyByExample.ScottTopologySpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(TopologyByExample.BSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(TopologyByExample.CSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (TopologyByExample.CoreCompactSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat)))) ∧ (¬(CompactSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (LocallyCompactSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat)))) ∧ (¬(PrespectralSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(TopologyByExample.CoherentSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(TopologicalSpace.NoetherianSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(ZeroDimensionalSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(Finite ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(Countable ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(FirstCountableTopology ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(SecondCountableTopology ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) ∧ (¬(BaireSpace ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))))) := ⟨Shared00.fact1731, Shared00.fact1733, fact48, fact49, Shared00.fact1730, fact50, fact51, fact52, fact53, fact54, fact55, Shared00.fact1729, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises30 : Core.studyRow ((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))) = (fun i ↦ (10257 : Nat).testBit i.val) :=
-  Core.mk_realises 10257 (dec_true Shared03.fact1813) (dec_false Shared03.fact1815) (dec_false fact48) (dec_false fact49) (dec_true Shared03.fact1812) (dec_false fact50) (dec_false fact51) (dec_false fact52) (dec_false fact53) (dec_false fact54) (dec_false fact55) (dec_true Shared03.fact1811) (dec_false fact56) (dec_true fact57) (dec_false fact58) (dec_false fact59) (dec_false fact60) (dec_false fact61) (dec_false fact62) (dec_false fact63) (dec_false fact64) (dec_false fact65) (dec_false fact66)
+  Core.mk_realises 10257 (dec_true Shared00.fact1731) (dec_false Shared00.fact1733) (dec_false fact48) (dec_false fact49) (dec_true Shared00.fact1730) (dec_false fact50) (dec_false fact51) (dec_false fact52) (dec_false fact53) (dec_false fact54) (dec_false fact55) (dec_true Shared00.fact1729) (dec_false fact56) (dec_true fact57) (dec_false fact58) (dec_false fact59) (dec_false fact60) (dec_false fact61) (dec_false fact62) (dec_false fact63) (dec_false fact64) (dec_false fact65) (dec_false fact66)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow30 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (10257 : Nat).testBit i.val) :=
-  ⟨((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))), inferInstance, Shared03.fact1814, realises30⟩
+  ⟨((ℝ × ℝ) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.AlmostDisjointNoetherianNat))), inferInstance, Shared00.fact1732, realises30⟩
 -- 11101110000000010000000: sum(plane, opc-rationals)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -4641,15 +4641,15 @@ theorem existsRow151 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X
 -- 11001110000010000001000: sum(opc-rationals, two-limit-sequence)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness153 : (TopologyByExample.TDSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence))) ∧ (T1Space ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence))) ∧ (¬(TopologyByExample.KCSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(T2Space ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (TopologyByExample.DSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence))) ∧ (TopologyByExample.WellFilteredSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence))) ∧ (TopologyByExample.SoberSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence))) ∧ (¬(AlexandrovDiscrete ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.ScottTopologySpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.BSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.CSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.CoreCompactSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (CompactSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence))) ∧ (¬(LocallyCompactSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(PrespectralSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.CoherentSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologicalSpace.NoetherianSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(ZeroDimensionalSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(Finite ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (Countable ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence))) ∧ (¬(FirstCountableTopology ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(SecondCountableTopology ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(BaireSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) := ⟨Shared00.fact1755, Shared00.fact1757, Shared00.fact1748, Shared00.fact1759, Shared00.fact1742, Shared00.fact1762, fact334, Shared00.fact1733, Shared00.fact1753, Shared00.fact1734, Shared00.fact1736, Shared00.fact1740, Shared00.fact1738, Shared00.fact1749, Shared00.fact1739, Shared00.fact1737, Shared00.fact1752, Shared00.fact1765, Shared00.fact1745, Shared00.fact1741, Shared00.fact1746, Shared00.fact1754, Shared00.fact1735⟩
+theorem witness153 : (TopologyByExample.TDSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence))) ∧ (T1Space ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence))) ∧ (¬(TopologyByExample.KCSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(T2Space ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (TopologyByExample.DSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence))) ∧ (TopologyByExample.WellFilteredSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence))) ∧ (TopologyByExample.SoberSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence))) ∧ (¬(AlexandrovDiscrete ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.ScottTopologySpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.BSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.CSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.CoreCompactSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (CompactSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence))) ∧ (¬(LocallyCompactSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(PrespectralSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologyByExample.CoherentSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(TopologicalSpace.NoetherianSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(ZeroDimensionalSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(Finite ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (Countable ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence))) ∧ (¬(FirstCountableTopology ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(SecondCountableTopology ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) ∧ (¬(BaireSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)))) := ⟨Shared01.fact1851, Shared01.fact1853, Shared01.fact1844, Shared01.fact1855, Shared01.fact1838, Shared01.fact1858, fact334, Shared01.fact1829, Shared01.fact1849, Shared01.fact1830, Shared01.fact1832, Shared01.fact1836, Shared01.fact1834, Shared01.fact1845, Shared01.fact1835, Shared01.fact1833, Shared01.fact1848, Shared01.fact1861, Shared01.fact1841, Shared01.fact1837, Shared01.fact1842, Shared01.fact1850, Shared01.fact1831⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises153 : Core.studyRow ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)) = (fun i ↦ (528499 : Nat).testBit i.val) :=
-  Core.mk_realises 528499 (dec_true Shared00.fact1755) (dec_true Shared00.fact1757) (dec_false Shared00.fact1748) (dec_false Shared00.fact1759) (dec_true Shared00.fact1742) (dec_true Shared00.fact1762) (dec_true fact334) (dec_false Shared00.fact1733) (dec_false Shared00.fact1753) (dec_false Shared00.fact1734) (dec_false Shared00.fact1736) (dec_false Shared00.fact1740) (dec_true Shared00.fact1738) (dec_false Shared00.fact1749) (dec_false Shared00.fact1739) (dec_false Shared00.fact1737) (dec_false Shared00.fact1752) (dec_false Shared00.fact1765) (dec_false Shared00.fact1745) (dec_true Shared00.fact1741) (dec_false Shared00.fact1746) (dec_false Shared00.fact1754) (dec_false Shared00.fact1735)
+  Core.mk_realises 528499 (dec_true Shared01.fact1851) (dec_true Shared01.fact1853) (dec_false Shared01.fact1844) (dec_false Shared01.fact1855) (dec_true Shared01.fact1838) (dec_true Shared01.fact1858) (dec_true fact334) (dec_false Shared01.fact1829) (dec_false Shared01.fact1849) (dec_false Shared01.fact1830) (dec_false Shared01.fact1832) (dec_false Shared01.fact1836) (dec_true Shared01.fact1834) (dec_false Shared01.fact1845) (dec_false Shared01.fact1835) (dec_false Shared01.fact1833) (dec_false Shared01.fact1848) (dec_false Shared01.fact1861) (dec_false Shared01.fact1841) (dec_true Shared01.fact1837) (dec_false Shared01.fact1842) (dec_false Shared01.fact1850) (dec_false Shared01.fact1831)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow153 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (528499 : Nat).testBit i.val) :=
-  ⟨((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)), inferInstance, Shared00.fact1756, realises153⟩
+  ⟨((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence)), inferInstance, Shared01.fact1852, realises153⟩
 -- 11101110000000010001000: sum(rationals, opc-rationals)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -4701,15 +4701,15 @@ theorem existsRow311 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X
 -- 10001000000101000000110: sum(plane, product(cofinite-naturals, non-coherent-alexandrov))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness342 : (TopologyByExample.TDSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace)))) ∧ (¬(T1Space ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(TopologyByExample.KCSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(T2Space ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (TopologyByExample.DSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace)))) ∧ (¬(TopologyByExample.WellFilteredSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(TopologyByExample.SoberSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(AlexandrovDiscrete ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(TopologyByExample.ScottTopologySpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(TopologyByExample.BSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(TopologyByExample.CSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (TopologyByExample.CoreCompactSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace)))) ∧ (¬(CompactSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (LocallyCompactSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace)))) ∧ (¬(PrespectralSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(TopologyByExample.CoherentSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(TopologicalSpace.NoetherianSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(ZeroDimensionalSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(Finite ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(Countable ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (FirstCountableTopology ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace)))) ∧ (SecondCountableTopology ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace)))) ∧ (¬(BaireSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) := ⟨Shared02.fact1714, Shared02.fact1717, fact431, fact432, Shared02.fact1708, fact433, fact434, fact435, fact436, fact437, fact438, Shared02.fact1704, fact439, fact440, fact441, fact442, fact443, fact444, fact445, Shared02.fact1706, Shared02.fact1710, Shared02.fact1712, fact446⟩
+theorem witness342 : (TopologyByExample.TDSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace)))) ∧ (¬(T1Space ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(TopologyByExample.KCSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(T2Space ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (TopologyByExample.DSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace)))) ∧ (¬(TopologyByExample.WellFilteredSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(TopologyByExample.SoberSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(AlexandrovDiscrete ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(TopologyByExample.ScottTopologySpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(TopologyByExample.BSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(TopologyByExample.CSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (TopologyByExample.CoreCompactSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace)))) ∧ (¬(CompactSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (LocallyCompactSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace)))) ∧ (¬(PrespectralSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(TopologyByExample.CoherentSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(TopologicalSpace.NoetherianSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(ZeroDimensionalSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(Finite ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (¬(Countable ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) ∧ (FirstCountableTopology ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace)))) ∧ (SecondCountableTopology ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace)))) ∧ (¬(BaireSpace ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))))) := ⟨Shared03.fact1745, Shared03.fact1749, fact431, fact432, Shared03.fact1736, fact433, fact434, fact435, fact436, fact437, fact438, Shared03.fact1723, fact439, fact440, fact441, fact442, fact443, fact444, fact445, Shared03.fact1730, Shared03.fact1740, Shared03.fact1742, fact446⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises342 : Core.studyRow ((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))) = (fun i ↦ (3155985 : Nat).testBit i.val) :=
-  Core.mk_realises 3155985 (dec_true Shared02.fact1714) (dec_false Shared02.fact1717) (dec_false fact431) (dec_false fact432) (dec_true Shared02.fact1708) (dec_false fact433) (dec_false fact434) (dec_false fact435) (dec_false fact436) (dec_false fact437) (dec_false fact438) (dec_true Shared02.fact1704) (dec_false fact439) (dec_true fact440) (dec_false fact441) (dec_false fact442) (dec_false fact443) (dec_false fact444) (dec_false fact445) (dec_false Shared02.fact1706) (dec_true Shared02.fact1710) (dec_true Shared02.fact1712) (dec_false fact446)
+  Core.mk_realises 3155985 (dec_true Shared03.fact1745) (dec_false Shared03.fact1749) (dec_false fact431) (dec_false fact432) (dec_true Shared03.fact1736) (dec_false fact433) (dec_false fact434) (dec_false fact435) (dec_false fact436) (dec_false fact437) (dec_false fact438) (dec_true Shared03.fact1723) (dec_false fact439) (dec_true fact440) (dec_false fact441) (dec_false fact442) (dec_false fact443) (dec_false fact444) (dec_false fact445) (dec_false Shared03.fact1730) (dec_true Shared03.fact1740) (dec_true Shared03.fact1742) (dec_false fact446)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow342 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (3155985 : Nat).testBit i.val) :=
-  ⟨((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))), inferInstance, Shared02.fact1716, realises342⟩
+  ⟨((ℝ × ℝ) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NonCoherentAlexandrovSpace))), inferInstance, Shared03.fact1748, realises342⟩
 -- 11001000000101000000110: sum(plane, product(cofinite-naturals, cantor-two-origins))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -4965,27 +4965,27 @@ theorem existsRow418 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X
 -- 00000000111111100001110: sum(nat-upper-alexandrov, product(poset-two-zeros, nat-top-scott))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness452 : (¬(TopologyByExample.TDSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(T1Space ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(TopologyByExample.KCSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(T2Space ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(TopologyByExample.DSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(TopologyByExample.SoberSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(AlexandrovDiscrete ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (TopologyByExample.ScottTopologySpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (TopologyByExample.BSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (TopologyByExample.CSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (TopologyByExample.CoreCompactSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (CompactSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (LocallyCompactSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (PrespectralSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (¬(TopologyByExample.CoherentSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(Finite ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (Countable ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (FirstCountableTopology ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (SecondCountableTopology ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (¬(BaireSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) := ⟨Shared03.fact1736, Shared03.fact1738, Shared03.fact1728, Shared03.fact1739, Shared03.fact1725, Shared03.fact1740, Shared03.fact1735, Shared03.fact1713, Shared03.fact1732, Shared03.fact1715, Shared03.fact1718, Shared03.fact1723, Shared03.fact1720, Shared03.fact1729, Shared03.fact1722, Shared03.fact1719, fact989, Shared03.fact1741, fact990, Shared03.fact1724, Shared03.fact1727, Shared03.fact1734, Shared03.fact1716⟩
+theorem witness452 : (¬(TopologyByExample.TDSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(T1Space ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(TopologyByExample.KCSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(T2Space ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(TopologyByExample.DSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(TopologyByExample.SoberSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(AlexandrovDiscrete ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (TopologyByExample.ScottTopologySpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (TopologyByExample.BSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (TopologyByExample.CSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (TopologyByExample.CoreCompactSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (CompactSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (LocallyCompactSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (PrespectralSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (¬(TopologyByExample.CoherentSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (¬(Finite ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) ∧ (Countable ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (FirstCountableTopology ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (SecondCountableTopology ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (¬(BaireSpace ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))))) := ⟨Shared00.fact1654, Shared00.fact1656, Shared00.fact1646, Shared00.fact1657, Shared00.fact1643, Shared00.fact1658, Shared00.fact1653, Shared00.fact1631, Shared00.fact1650, Shared00.fact1633, Shared00.fact1636, Shared00.fact1641, Shared00.fact1638, Shared00.fact1647, Shared00.fact1640, Shared00.fact1637, fact989, Shared00.fact1659, fact990, Shared00.fact1642, Shared00.fact1645, Shared00.fact1652, Shared00.fact1634⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises452 : Core.studyRow ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) = (fun i ↦ (3702528 : Nat).testBit i.val) :=
-  Core.mk_realises 3702528 (dec_false Shared03.fact1736) (dec_false Shared03.fact1738) (dec_false Shared03.fact1728) (dec_false Shared03.fact1739) (dec_false Shared03.fact1725) (dec_false Shared03.fact1740) (dec_false Shared03.fact1735) (dec_false Shared03.fact1713) (dec_true Shared03.fact1732) (dec_true Shared03.fact1715) (dec_true Shared03.fact1718) (dec_true Shared03.fact1723) (dec_true Shared03.fact1720) (dec_true Shared03.fact1729) (dec_true Shared03.fact1722) (dec_false Shared03.fact1719) (dec_false fact989) (dec_false Shared03.fact1741) (dec_false fact990) (dec_true Shared03.fact1724) (dec_true Shared03.fact1727) (dec_true Shared03.fact1734) (dec_false Shared03.fact1716)
+  Core.mk_realises 3702528 (dec_false Shared00.fact1654) (dec_false Shared00.fact1656) (dec_false Shared00.fact1646) (dec_false Shared00.fact1657) (dec_false Shared00.fact1643) (dec_false Shared00.fact1658) (dec_false Shared00.fact1653) (dec_false Shared00.fact1631) (dec_true Shared00.fact1650) (dec_true Shared00.fact1633) (dec_true Shared00.fact1636) (dec_true Shared00.fact1641) (dec_true Shared00.fact1638) (dec_true Shared00.fact1647) (dec_true Shared00.fact1640) (dec_false Shared00.fact1637) (dec_false fact989) (dec_false Shared00.fact1659) (dec_false fact990) (dec_true Shared00.fact1642) (dec_true Shared00.fact1645) (dec_true Shared00.fact1652) (dec_false Shared00.fact1634)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow452 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (3702528 : Nat).testBit i.val) :=
-  ⟨((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))), inferInstance, Shared03.fact1737, realises452⟩
+  ⟨((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))), inferInstance, Shared00.fact1655, realises452⟩
 -- 10000001111111100001110: sum(poset-two-zeros, nat-upper-alexandrov)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness453 : (TopologyByExample.TDSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (¬(T1Space ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (¬(TopologyByExample.KCSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (¬(T2Space ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (¬(TopologyByExample.DSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (¬(TopologyByExample.SoberSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (AlexandrovDiscrete ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (TopologyByExample.ScottTopologySpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (TopologyByExample.BSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (TopologyByExample.CSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (TopologyByExample.CoreCompactSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (CompactSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (LocallyCompactSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (PrespectralSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (¬(TopologyByExample.CoherentSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (¬(Finite ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (Countable ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (FirstCountableTopology ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (SecondCountableTopology ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (¬(BaireSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) := ⟨fact991, fact992, fact993, fact994, Shared02.fact1724, fact995, fact996, fact997, Shared02.fact1728, fact998, Shared02.fact1719, Shared02.fact1722, Shared02.fact1721, Shared02.fact1726, fact999, Shared02.fact1720, fact1000, fact1001, fact1002, Shared02.fact1723, Shared02.fact1725, Shared02.fact1729, Shared02.fact1718⟩
+theorem witness453 : (TopologyByExample.TDSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (¬(T1Space ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (¬(TopologyByExample.KCSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (¬(T2Space ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (¬(TopologyByExample.DSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (¬(TopologyByExample.WellFilteredSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (¬(TopologyByExample.SoberSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (AlexandrovDiscrete ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (TopologyByExample.ScottTopologySpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (TopologyByExample.BSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (TopologyByExample.CSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (TopologyByExample.CoreCompactSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (CompactSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (LocallyCompactSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (PrespectralSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (¬(TopologyByExample.CoherentSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (¬(Finite ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) ∧ (Countable ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (FirstCountableTopology ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (SecondCountableTopology ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace))) ∧ (¬(BaireSpace ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)))) := ⟨fact991, fact992, fact993, fact994, Shared03.fact1756, fact995, fact996, fact997, Shared03.fact1760, fact998, Shared03.fact1751, Shared03.fact1754, Shared03.fact1753, Shared03.fact1758, fact999, Shared03.fact1752, fact1000, fact1001, fact1002, Shared03.fact1755, Shared03.fact1757, Shared03.fact1761, Shared03.fact1750⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises453 : Core.studyRow ((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)) = (fun i ↦ (3702657 : Nat).testBit i.val) :=
-  Core.mk_realises 3702657 (dec_true fact991) (dec_false fact992) (dec_false fact993) (dec_false fact994) (dec_false Shared02.fact1724) (dec_false fact995) (dec_false fact996) (dec_true fact997) (dec_true Shared02.fact1728) (dec_true fact998) (dec_true Shared02.fact1719) (dec_true Shared02.fact1722) (dec_true Shared02.fact1721) (dec_true Shared02.fact1726) (dec_true fact999) (dec_false Shared02.fact1720) (dec_false fact1000) (dec_false fact1001) (dec_false fact1002) (dec_true Shared02.fact1723) (dec_true Shared02.fact1725) (dec_true Shared02.fact1729) (dec_false Shared02.fact1718)
+  Core.mk_realises 3702657 (dec_true fact991) (dec_false fact992) (dec_false fact993) (dec_false fact994) (dec_false Shared03.fact1756) (dec_false fact995) (dec_false fact996) (dec_true fact997) (dec_true Shared03.fact1760) (dec_true fact998) (dec_true Shared03.fact1751) (dec_true Shared03.fact1754) (dec_true Shared03.fact1753) (dec_true Shared03.fact1758) (dec_true fact999) (dec_false Shared03.fact1752) (dec_false fact1000) (dec_false fact1001) (dec_false fact1002) (dec_true Shared03.fact1755) (dec_true Shared03.fact1757) (dec_true Shared03.fact1761) (dec_false Shared03.fact1750)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow453 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (3702657 : Nat).testBit i.val) :=
-  ⟨((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)), inferInstance, Shared02.fact1730, realises453⟩
+  ⟨((TopologyByExample.PosetTwoZeros) ⊕ (TopologyByExample.NatUpperSpace)), inferInstance, Shared03.fact1762, realises453⟩
 -- 11101110000000010000001: sum(plane, opc-sequential-fan)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -5313,15 +5313,15 @@ theorem existsRow971 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X
 -- 11111110000101010000111: plane
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness972 : (TopologyByExample.TDSpace (ℝ × ℝ)) ∧ (T1Space (ℝ × ℝ)) ∧ (TopologyByExample.KCSpace (ℝ × ℝ)) ∧ (T2Space (ℝ × ℝ)) ∧ (TopologyByExample.DSpace (ℝ × ℝ)) ∧ (TopologyByExample.WellFilteredSpace (ℝ × ℝ)) ∧ (TopologyByExample.SoberSpace (ℝ × ℝ)) ∧ (¬(AlexandrovDiscrete (ℝ × ℝ))) ∧ (¬(TopologyByExample.ScottTopologySpace (ℝ × ℝ))) ∧ (¬(TopologyByExample.BSpace (ℝ × ℝ))) ∧ (¬(TopologyByExample.CSpace (ℝ × ℝ))) ∧ (TopologyByExample.CoreCompactSpace (ℝ × ℝ)) ∧ (¬(CompactSpace (ℝ × ℝ))) ∧ (LocallyCompactSpace (ℝ × ℝ)) ∧ (¬(PrespectralSpace (ℝ × ℝ))) ∧ (TopologyByExample.CoherentSpace (ℝ × ℝ)) ∧ (¬(TopologicalSpace.NoetherianSpace (ℝ × ℝ))) ∧ (¬(ZeroDimensionalSpace (ℝ × ℝ))) ∧ (¬(Finite (ℝ × ℝ))) ∧ (¬(Countable (ℝ × ℝ))) ∧ (FirstCountableTopology (ℝ × ℝ)) ∧ (SecondCountableTopology (ℝ × ℝ)) ∧ (BaireSpace (ℝ × ℝ)) := ⟨Shared03.fact974, Shared03.fact977, Shared03.fact950, Shared03.fact949, Shared03.fact960, Shared03.fact978, Shared03.fact973, Shared03.fact932, Shared03.fact970, Shared03.fact939, Shared03.fact948, Shared03.fact955, Shared03.fact952, Shared03.fact966, Shared03.fact953, Shared03.fact951, Shared03.fact968, Shared03.fact979, Shared03.fact962, Shared03.fact958, Shared03.fact965, Shared03.fact971, Shared03.fact945⟩
+theorem witness972 : (TopologyByExample.TDSpace (ℝ × ℝ)) ∧ (T1Space (ℝ × ℝ)) ∧ (TopologyByExample.KCSpace (ℝ × ℝ)) ∧ (T2Space (ℝ × ℝ)) ∧ (TopologyByExample.DSpace (ℝ × ℝ)) ∧ (TopologyByExample.WellFilteredSpace (ℝ × ℝ)) ∧ (TopologyByExample.SoberSpace (ℝ × ℝ)) ∧ (¬(AlexandrovDiscrete (ℝ × ℝ))) ∧ (¬(TopologyByExample.ScottTopologySpace (ℝ × ℝ))) ∧ (¬(TopologyByExample.BSpace (ℝ × ℝ))) ∧ (¬(TopologyByExample.CSpace (ℝ × ℝ))) ∧ (TopologyByExample.CoreCompactSpace (ℝ × ℝ)) ∧ (¬(CompactSpace (ℝ × ℝ))) ∧ (LocallyCompactSpace (ℝ × ℝ)) ∧ (¬(PrespectralSpace (ℝ × ℝ))) ∧ (TopologyByExample.CoherentSpace (ℝ × ℝ)) ∧ (¬(TopologicalSpace.NoetherianSpace (ℝ × ℝ))) ∧ (¬(ZeroDimensionalSpace (ℝ × ℝ))) ∧ (¬(Finite (ℝ × ℝ))) ∧ (¬(Countable (ℝ × ℝ))) ∧ (FirstCountableTopology (ℝ × ℝ)) ∧ (SecondCountableTopology (ℝ × ℝ)) ∧ (BaireSpace (ℝ × ℝ)) := ⟨Shared03.fact1744, Shared00.fact935, Shared00.fact908, Shared00.fact907, Shared03.fact1735, Shared00.fact936, Shared00.fact931, Shared02.fact199, Shared02.fact273, Shared02.fact208, Shared02.fact214, Shared03.fact1722, Shared02.fact223, Shared00.fact924, Shared02.fact226, Shared00.fact909, Shared02.fact269, Shared00.fact937, Shared02.fact258, Shared03.fact1729, Shared03.fact1739, Shared03.fact1741, Shared00.fact903⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises972 : Core.studyRow (ℝ × ℝ) = (fun i ↦ (7383167 : Nat).testBit i.val) :=
-  Core.mk_realises 7383167 (dec_true Shared03.fact974) (dec_true Shared03.fact977) (dec_true Shared03.fact950) (dec_true Shared03.fact949) (dec_true Shared03.fact960) (dec_true Shared03.fact978) (dec_true Shared03.fact973) (dec_false Shared03.fact932) (dec_false Shared03.fact970) (dec_false Shared03.fact939) (dec_false Shared03.fact948) (dec_true Shared03.fact955) (dec_false Shared03.fact952) (dec_true Shared03.fact966) (dec_false Shared03.fact953) (dec_true Shared03.fact951) (dec_false Shared03.fact968) (dec_false Shared03.fact979) (dec_false Shared03.fact962) (dec_false Shared03.fact958) (dec_true Shared03.fact965) (dec_true Shared03.fact971) (dec_true Shared03.fact945)
+  Core.mk_realises 7383167 (dec_true Shared03.fact1744) (dec_true Shared00.fact935) (dec_true Shared00.fact908) (dec_true Shared00.fact907) (dec_true Shared03.fact1735) (dec_true Shared00.fact936) (dec_true Shared00.fact931) (dec_false Shared02.fact199) (dec_false Shared02.fact273) (dec_false Shared02.fact208) (dec_false Shared02.fact214) (dec_true Shared03.fact1722) (dec_false Shared02.fact223) (dec_true Shared00.fact924) (dec_false Shared02.fact226) (dec_true Shared00.fact909) (dec_false Shared02.fact269) (dec_false Shared00.fact937) (dec_false Shared02.fact258) (dec_false Shared03.fact1729) (dec_true Shared03.fact1739) (dec_true Shared03.fact1741) (dec_true Shared00.fact903)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow972 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (7383167 : Nat).testBit i.val) :=
-  ⟨(ℝ × ℝ), inferInstance, Shared03.fact976, realises972⟩
+  ⟨(ℝ × ℝ), inferInstance, Shared03.fact1747, realises972⟩
 -- 00000000000111010000111: closed-extension(open-extension(sum(plane, real-scott)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -5385,15 +5385,15 @@ theorem existsRow999 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X
 -- 00001110111101110000111: sum(khalimsky-line, power-nat-scott)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1000 : (¬(TopologyByExample.TDSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (¬(T1Space ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (¬(TopologyByExample.KCSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (¬(T2Space ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (TopologyByExample.DSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (TopologyByExample.WellFilteredSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (TopologyByExample.SoberSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (¬(AlexandrovDiscrete ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (TopologyByExample.ScottTopologySpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (TopologyByExample.BSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (TopologyByExample.CSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (TopologyByExample.CoreCompactSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (¬(CompactSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (LocallyCompactSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (PrespectralSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (TopologyByExample.CoherentSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (¬(Finite ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (¬(Countable ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (FirstCountableTopology ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (SecondCountableTopology ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (BaireSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) := ⟨Shared03.fact1591, Shared03.fact1593, Shared03.fact1586, Shared03.fact1595, fact1819, fact1820, fact1821, Shared03.fact1563, fact876, Shared03.fact1565, Shared03.fact1567, Shared03.fact1572, Shared03.fact1569, Shared03.fact1587, Shared03.fact1571, Shared03.fact1568, Shared03.fact1588, Shared03.fact1599, Shared03.fact1575, Shared03.fact1573, Shared03.fact1577, Shared03.fact1590, fact1734⟩
+theorem witness1000 : (¬(TopologyByExample.TDSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (¬(T1Space ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (¬(TopologyByExample.KCSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (¬(T2Space ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (TopologyByExample.DSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (TopologyByExample.WellFilteredSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (TopologyByExample.SoberSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (¬(AlexandrovDiscrete ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (TopologyByExample.ScottTopologySpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (TopologyByExample.BSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (TopologyByExample.CSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (TopologyByExample.CoreCompactSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (¬(CompactSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (LocallyCompactSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (PrespectralSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (TopologyByExample.CoherentSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (¬(Finite ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (¬(Countable ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)))) ∧ (FirstCountableTopology ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (SecondCountableTopology ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) ∧ (BaireSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace))) := ⟨Shared00.fact1537, Shared00.fact1539, Shared00.fact1532, Shared00.fact1541, fact1819, fact1820, fact1821, Shared00.fact1509, fact876, Shared00.fact1511, Shared00.fact1513, Shared00.fact1518, Shared00.fact1515, Shared00.fact1533, Shared00.fact1517, Shared00.fact1514, Shared00.fact1534, Shared00.fact1545, Shared00.fact1521, Shared00.fact1519, Shared00.fact1523, Shared00.fact1536, fact1734⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1000 : Core.studyRow ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)) = (fun i ↦ (7401328 : Nat).testBit i.val) :=
-  Core.mk_realises 7401328 (dec_false Shared03.fact1591) (dec_false Shared03.fact1593) (dec_false Shared03.fact1586) (dec_false Shared03.fact1595) (dec_true fact1819) (dec_true fact1820) (dec_true fact1821) (dec_false Shared03.fact1563) (dec_true fact876) (dec_true Shared03.fact1565) (dec_true Shared03.fact1567) (dec_true Shared03.fact1572) (dec_false Shared03.fact1569) (dec_true Shared03.fact1587) (dec_true Shared03.fact1571) (dec_true Shared03.fact1568) (dec_false Shared03.fact1588) (dec_false Shared03.fact1599) (dec_false Shared03.fact1575) (dec_false Shared03.fact1573) (dec_true Shared03.fact1577) (dec_true Shared03.fact1590) (dec_true fact1734)
+  Core.mk_realises 7401328 (dec_false Shared00.fact1537) (dec_false Shared00.fact1539) (dec_false Shared00.fact1532) (dec_false Shared00.fact1541) (dec_true fact1819) (dec_true fact1820) (dec_true fact1821) (dec_false Shared00.fact1509) (dec_true fact876) (dec_true Shared00.fact1511) (dec_true Shared00.fact1513) (dec_true Shared00.fact1518) (dec_false Shared00.fact1515) (dec_true Shared00.fact1533) (dec_true Shared00.fact1517) (dec_true Shared00.fact1514) (dec_false Shared00.fact1534) (dec_false Shared00.fact1545) (dec_false Shared00.fact1521) (dec_false Shared00.fact1519) (dec_true Shared00.fact1523) (dec_true Shared00.fact1536) (dec_true fact1734)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1000 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (7401328 : Nat).testBit i.val) :=
-  ⟨((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)), inferInstance, Shared03.fact1592, realises1000⟩
+  ⟨((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.PowerNatScottSpace)), inferInstance, Shared00.fact1538, realises1000⟩
 -- 00000000000111110000111: closed-extension(sum(power-nat-scott, product(cofinite-naturals, nat-upper-alexandrov)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -5445,39 +5445,39 @@ theorem existsRow1010 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient 
 -- 00001110111111110000111: power-nat-scott
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1011 : (¬(TopologyByExample.TDSpace TopologyByExample.PowerNatScottSpace)) ∧ (¬(T1Space TopologyByExample.PowerNatScottSpace)) ∧ (¬(TopologyByExample.KCSpace TopologyByExample.PowerNatScottSpace)) ∧ (¬(T2Space TopologyByExample.PowerNatScottSpace)) ∧ (TopologyByExample.DSpace TopologyByExample.PowerNatScottSpace) ∧ (TopologyByExample.WellFilteredSpace TopologyByExample.PowerNatScottSpace) ∧ (TopologyByExample.SoberSpace TopologyByExample.PowerNatScottSpace) ∧ (¬(AlexandrovDiscrete TopologyByExample.PowerNatScottSpace)) ∧ (TopologyByExample.ScottTopologySpace TopologyByExample.PowerNatScottSpace) ∧ (TopologyByExample.BSpace TopologyByExample.PowerNatScottSpace) ∧ (TopologyByExample.CSpace TopologyByExample.PowerNatScottSpace) ∧ (TopologyByExample.CoreCompactSpace TopologyByExample.PowerNatScottSpace) ∧ (CompactSpace TopologyByExample.PowerNatScottSpace) ∧ (LocallyCompactSpace TopologyByExample.PowerNatScottSpace) ∧ (PrespectralSpace TopologyByExample.PowerNatScottSpace) ∧ (TopologyByExample.CoherentSpace TopologyByExample.PowerNatScottSpace) ∧ (¬(TopologicalSpace.NoetherianSpace TopologyByExample.PowerNatScottSpace)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.PowerNatScottSpace)) ∧ (¬(Finite TopologyByExample.PowerNatScottSpace)) ∧ (¬(Countable TopologyByExample.PowerNatScottSpace)) ∧ (FirstCountableTopology TopologyByExample.PowerNatScottSpace) ∧ (SecondCountableTopology TopologyByExample.PowerNatScottSpace) ∧ (BaireSpace TopologyByExample.PowerNatScottSpace) := ⟨Shared03.fact997, Shared03.fact998, Shared03.fact1000, Shared03.fact1003, Shared03.fact987, Shared03.fact989, Shared03.fact988, Shared03.fact983, Shared03.fact1002, Shared03.fact984, Shared03.fact985, Shared03.fact994, Shared03.fact992, Shared03.fact986, Shared03.fact993, Shared03.fact991, Shared03.fact1001, Shared03.fact1005, Shared03.fact995, Shared03.fact982, Shared03.fact996, Shared03.fact981, Shared03.fact990⟩
+theorem witness1011 : (¬(TopologyByExample.TDSpace TopologyByExample.PowerNatScottSpace)) ∧ (¬(T1Space TopologyByExample.PowerNatScottSpace)) ∧ (¬(TopologyByExample.KCSpace TopologyByExample.PowerNatScottSpace)) ∧ (¬(T2Space TopologyByExample.PowerNatScottSpace)) ∧ (TopologyByExample.DSpace TopologyByExample.PowerNatScottSpace) ∧ (TopologyByExample.WellFilteredSpace TopologyByExample.PowerNatScottSpace) ∧ (TopologyByExample.SoberSpace TopologyByExample.PowerNatScottSpace) ∧ (¬(AlexandrovDiscrete TopologyByExample.PowerNatScottSpace)) ∧ (TopologyByExample.ScottTopologySpace TopologyByExample.PowerNatScottSpace) ∧ (TopologyByExample.BSpace TopologyByExample.PowerNatScottSpace) ∧ (TopologyByExample.CSpace TopologyByExample.PowerNatScottSpace) ∧ (TopologyByExample.CoreCompactSpace TopologyByExample.PowerNatScottSpace) ∧ (CompactSpace TopologyByExample.PowerNatScottSpace) ∧ (LocallyCompactSpace TopologyByExample.PowerNatScottSpace) ∧ (PrespectralSpace TopologyByExample.PowerNatScottSpace) ∧ (TopologyByExample.CoherentSpace TopologyByExample.PowerNatScottSpace) ∧ (¬(TopologicalSpace.NoetherianSpace TopologyByExample.PowerNatScottSpace)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.PowerNatScottSpace)) ∧ (¬(Finite TopologyByExample.PowerNatScottSpace)) ∧ (¬(Countable TopologyByExample.PowerNatScottSpace)) ∧ (FirstCountableTopology TopologyByExample.PowerNatScottSpace) ∧ (SecondCountableTopology TopologyByExample.PowerNatScottSpace) ∧ (BaireSpace TopologyByExample.PowerNatScottSpace) := ⟨Shared00.fact970, Shared00.fact971, Shared00.fact973, Shared00.fact976, Shared00.fact960, Shared00.fact962, Shared00.fact961, Shared00.fact956, Shared00.fact975, Shared00.fact957, Shared00.fact958, Shared00.fact967, Shared00.fact965, Shared00.fact959, Shared00.fact966, Shared00.fact964, Shared00.fact974, Shared00.fact978, Shared00.fact968, Shared00.fact955, Shared00.fact969, Shared00.fact954, Shared00.fact963⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1011 : Core.studyRow (TopologyByExample.PowerNatScottSpace) = (fun i ↦ (7405424 : Nat).testBit i.val) :=
-  Core.mk_realises 7405424 (dec_false Shared03.fact997) (dec_false Shared03.fact998) (dec_false Shared03.fact1000) (dec_false Shared03.fact1003) (dec_true Shared03.fact987) (dec_true Shared03.fact989) (dec_true Shared03.fact988) (dec_false Shared03.fact983) (dec_true Shared03.fact1002) (dec_true Shared03.fact984) (dec_true Shared03.fact985) (dec_true Shared03.fact994) (dec_true Shared03.fact992) (dec_true Shared03.fact986) (dec_true Shared03.fact993) (dec_true Shared03.fact991) (dec_false Shared03.fact1001) (dec_false Shared03.fact1005) (dec_false Shared03.fact995) (dec_false Shared03.fact982) (dec_true Shared03.fact996) (dec_true Shared03.fact981) (dec_true Shared03.fact990)
+  Core.mk_realises 7405424 (dec_false Shared00.fact970) (dec_false Shared00.fact971) (dec_false Shared00.fact973) (dec_false Shared00.fact976) (dec_true Shared00.fact960) (dec_true Shared00.fact962) (dec_true Shared00.fact961) (dec_false Shared00.fact956) (dec_true Shared00.fact975) (dec_true Shared00.fact957) (dec_true Shared00.fact958) (dec_true Shared00.fact967) (dec_true Shared00.fact965) (dec_true Shared00.fact959) (dec_true Shared00.fact966) (dec_true Shared00.fact964) (dec_false Shared00.fact974) (dec_false Shared00.fact978) (dec_false Shared00.fact968) (dec_false Shared00.fact955) (dec_true Shared00.fact969) (dec_true Shared00.fact954) (dec_true Shared00.fact963)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1011 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (7405424 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.PowerNatScottSpace), inferInstance, Shared03.fact980, realises1011⟩
+  ⟨(TopologyByExample.PowerNatScottSpace), inferInstance, Shared00.fact953, realises1011⟩
 -- 00001110111111100001111: product(poset-two-zeros, nat-top-scott)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1055 : (¬(TopologyByExample.TDSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (¬(T1Space ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (¬(TopologyByExample.KCSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (¬(T2Space ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (TopologyByExample.DSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (TopologyByExample.WellFilteredSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (TopologyByExample.SoberSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (¬(AlexandrovDiscrete ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (TopologyByExample.ScottTopologySpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (TopologyByExample.BSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (TopologyByExample.CSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (TopologyByExample.CoreCompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (CompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (LocallyCompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (PrespectralSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (¬(TopologyByExample.CoherentSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (¬(Finite ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (Countable ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (FirstCountableTopology ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (SecondCountableTopology ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (BaireSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) := ⟨Shared03.fact317, Shared01.fact1244, Shared01.fact1233, Shared01.fact1245, Shared03.fact1730, Shared01.fact1247, Shared01.fact1241, Shared03.fact1712, Shared03.fact1731, Shared03.fact1714, Shared03.fact1717, Shared03.fact286, Shared03.fact277, Shared03.fact304, Shared03.fact1721, Shared03.fact272, Shared03.fact308, Shared01.fact1248, Shared01.fact1230, Shared03.fact290, Shared03.fact1726, Shared03.fact1733, Shared01.fact1218⟩
+theorem witness1055 : (¬(TopologyByExample.TDSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (¬(T1Space ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (¬(TopologyByExample.KCSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (¬(T2Space ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (TopologyByExample.DSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (TopologyByExample.WellFilteredSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (TopologyByExample.SoberSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (¬(AlexandrovDiscrete ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (TopologyByExample.ScottTopologySpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (TopologyByExample.BSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (TopologyByExample.CSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (TopologyByExample.CoreCompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (CompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (LocallyCompactSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (PrespectralSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (¬(TopologyByExample.CoherentSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (¬(TopologicalSpace.NoetherianSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (¬(Finite ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)))) ∧ (Countable ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (FirstCountableTopology ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (SecondCountableTopology ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) ∧ (BaireSpace ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace))) := ⟨Shared02.fact1173, Shared02.fact1175, Shared02.fact1164, Shared02.fact1176, Shared02.fact1160, Shared02.fact1178, Shared02.fact1172, Shared02.fact1146, Shared02.fact1168, Shared02.fact1147, Shared02.fact1150, Shared02.fact1157, Shared02.fact1154, Shared02.fact1165, Shared02.fact1156, Shared02.fact1152, Shared02.fact1167, Shared02.fact1179, Shared02.fact1161, Shared02.fact1159, Shared02.fact1163, Shared02.fact1170, Shared02.fact1149⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1055 : Core.studyRow ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)) = (fun i ↦ (7896944 : Nat).testBit i.val) :=
-  Core.mk_realises 7896944 (dec_false Shared03.fact317) (dec_false Shared01.fact1244) (dec_false Shared01.fact1233) (dec_false Shared01.fact1245) (dec_true Shared03.fact1730) (dec_true Shared01.fact1247) (dec_true Shared01.fact1241) (dec_false Shared03.fact1712) (dec_true Shared03.fact1731) (dec_true Shared03.fact1714) (dec_true Shared03.fact1717) (dec_true Shared03.fact286) (dec_true Shared03.fact277) (dec_true Shared03.fact304) (dec_true Shared03.fact1721) (dec_false Shared03.fact272) (dec_false Shared03.fact308) (dec_false Shared01.fact1248) (dec_false Shared01.fact1230) (dec_true Shared03.fact290) (dec_true Shared03.fact1726) (dec_true Shared03.fact1733) (dec_true Shared01.fact1218)
+  Core.mk_realises 7896944 (dec_false Shared02.fact1173) (dec_false Shared02.fact1175) (dec_false Shared02.fact1164) (dec_false Shared02.fact1176) (dec_true Shared02.fact1160) (dec_true Shared02.fact1178) (dec_true Shared02.fact1172) (dec_false Shared02.fact1146) (dec_true Shared02.fact1168) (dec_true Shared02.fact1147) (dec_true Shared02.fact1150) (dec_true Shared02.fact1157) (dec_true Shared02.fact1154) (dec_true Shared02.fact1165) (dec_true Shared02.fact1156) (dec_false Shared02.fact1152) (dec_false Shared02.fact1167) (dec_false Shared02.fact1179) (dec_false Shared02.fact1161) (dec_true Shared02.fact1159) (dec_true Shared02.fact1163) (dec_true Shared02.fact1170) (dec_true Shared02.fact1149)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1055 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (7896944 : Nat).testBit i.val) :=
-  ⟨((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)), inferInstance, Shared03.fact322, realises1055⟩
+  ⟨((TopologyByExample.PosetTwoZeros) × (TopologyByExample.NatTopScottSpace)), inferInstance, Shared02.fact1174, realises1055⟩
 -- 10001111111111100001111: poset-two-zeros
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1057 : (TopologyByExample.TDSpace TopologyByExample.PosetTwoZeros) ∧ (¬(T1Space TopologyByExample.PosetTwoZeros)) ∧ (¬(TopologyByExample.KCSpace TopologyByExample.PosetTwoZeros)) ∧ (¬(T2Space TopologyByExample.PosetTwoZeros)) ∧ (TopologyByExample.DSpace TopologyByExample.PosetTwoZeros) ∧ (TopologyByExample.WellFilteredSpace TopologyByExample.PosetTwoZeros) ∧ (TopologyByExample.SoberSpace TopologyByExample.PosetTwoZeros) ∧ (AlexandrovDiscrete TopologyByExample.PosetTwoZeros) ∧ (TopologyByExample.ScottTopologySpace TopologyByExample.PosetTwoZeros) ∧ (TopologyByExample.BSpace TopologyByExample.PosetTwoZeros) ∧ (TopologyByExample.CSpace TopologyByExample.PosetTwoZeros) ∧ (TopologyByExample.CoreCompactSpace TopologyByExample.PosetTwoZeros) ∧ (CompactSpace TopologyByExample.PosetTwoZeros) ∧ (LocallyCompactSpace TopologyByExample.PosetTwoZeros) ∧ (PrespectralSpace TopologyByExample.PosetTwoZeros) ∧ (¬(TopologyByExample.CoherentSpace TopologyByExample.PosetTwoZeros)) ∧ (¬(TopologicalSpace.NoetherianSpace TopologyByExample.PosetTwoZeros)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.PosetTwoZeros)) ∧ (¬(Finite TopologyByExample.PosetTwoZeros)) ∧ (Countable TopologyByExample.PosetTwoZeros) ∧ (FirstCountableTopology TopologyByExample.PosetTwoZeros) ∧ (SecondCountableTopology TopologyByExample.PosetTwoZeros) ∧ (BaireSpace TopologyByExample.PosetTwoZeros) := ⟨Shared03.fact1316, Shared03.fact1321, Shared02.fact1193, Shared02.fact1202, Shared03.fact870, Shared02.fact1182, Shared02.fact1174, Shared03.fact283, Shared03.fact871, Shared03.fact868, Shared03.fact869, Shared03.fact285, Shared03.fact275, Shared03.fact284, Shared03.fact1302, Shared03.fact270, Shared03.fact307, Shared02.fact1209, Shared03.fact1320, Shared03.fact289, Shared03.fact861, Shared03.fact876, Shared03.fact1648⟩
+theorem witness1057 : (TopologyByExample.TDSpace TopologyByExample.PosetTwoZeros) ∧ (¬(T1Space TopologyByExample.PosetTwoZeros)) ∧ (¬(TopologyByExample.KCSpace TopologyByExample.PosetTwoZeros)) ∧ (¬(T2Space TopologyByExample.PosetTwoZeros)) ∧ (TopologyByExample.DSpace TopologyByExample.PosetTwoZeros) ∧ (TopologyByExample.WellFilteredSpace TopologyByExample.PosetTwoZeros) ∧ (TopologyByExample.SoberSpace TopologyByExample.PosetTwoZeros) ∧ (AlexandrovDiscrete TopologyByExample.PosetTwoZeros) ∧ (TopologyByExample.ScottTopologySpace TopologyByExample.PosetTwoZeros) ∧ (TopologyByExample.BSpace TopologyByExample.PosetTwoZeros) ∧ (TopologyByExample.CSpace TopologyByExample.PosetTwoZeros) ∧ (TopologyByExample.CoreCompactSpace TopologyByExample.PosetTwoZeros) ∧ (CompactSpace TopologyByExample.PosetTwoZeros) ∧ (LocallyCompactSpace TopologyByExample.PosetTwoZeros) ∧ (PrespectralSpace TopologyByExample.PosetTwoZeros) ∧ (¬(TopologyByExample.CoherentSpace TopologyByExample.PosetTwoZeros)) ∧ (¬(TopologicalSpace.NoetherianSpace TopologyByExample.PosetTwoZeros)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.PosetTwoZeros)) ∧ (¬(Finite TopologyByExample.PosetTwoZeros)) ∧ (Countable TopologyByExample.PosetTwoZeros) ∧ (FirstCountableTopology TopologyByExample.PosetTwoZeros) ∧ (SecondCountableTopology TopologyByExample.PosetTwoZeros) ∧ (BaireSpace TopologyByExample.PosetTwoZeros) := ⟨Shared03.fact466, Shared03.fact1256, Shared03.fact1249, Shared03.fact1258, Shared03.fact997, Shared03.fact1238, Shared03.fact1230, Shared03.fact427, Shared03.fact1759, Shared03.fact994, Shared03.fact995, Shared03.fact429, Shared03.fact423, Shared03.fact428, Shared03.fact1218, Shared03.fact420, Shared03.fact452, Shared03.fact1265, Shared03.fact440, Shared03.fact433, Shared03.fact989, Shared03.fact1650, Shared03.fact1213⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1057 : Core.studyRow (TopologyByExample.PosetTwoZeros) = (fun i ↦ (7897073 : Nat).testBit i.val) :=
-  Core.mk_realises 7897073 (dec_true Shared03.fact1316) (dec_false Shared03.fact1321) (dec_false Shared02.fact1193) (dec_false Shared02.fact1202) (dec_true Shared03.fact870) (dec_true Shared02.fact1182) (dec_true Shared02.fact1174) (dec_true Shared03.fact283) (dec_true Shared03.fact871) (dec_true Shared03.fact868) (dec_true Shared03.fact869) (dec_true Shared03.fact285) (dec_true Shared03.fact275) (dec_true Shared03.fact284) (dec_true Shared03.fact1302) (dec_false Shared03.fact270) (dec_false Shared03.fact307) (dec_false Shared02.fact1209) (dec_false Shared03.fact1320) (dec_true Shared03.fact289) (dec_true Shared03.fact861) (dec_true Shared03.fact876) (dec_true Shared03.fact1648)
+  Core.mk_realises 7897073 (dec_true Shared03.fact466) (dec_false Shared03.fact1256) (dec_false Shared03.fact1249) (dec_false Shared03.fact1258) (dec_true Shared03.fact997) (dec_true Shared03.fact1238) (dec_true Shared03.fact1230) (dec_true Shared03.fact427) (dec_true Shared03.fact1759) (dec_true Shared03.fact994) (dec_true Shared03.fact995) (dec_true Shared03.fact429) (dec_true Shared03.fact423) (dec_true Shared03.fact428) (dec_true Shared03.fact1218) (dec_false Shared03.fact420) (dec_false Shared03.fact452) (dec_false Shared03.fact1265) (dec_false Shared03.fact440) (dec_true Shared03.fact433) (dec_true Shared03.fact989) (dec_true Shared03.fact1650) (dec_true Shared03.fact1213)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1057 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (7897073 : Nat).testBit i.val) :=
-  ⟨(TopologyByExample.PosetTwoZeros), inferInstance, Shared03.fact321, realises1057⟩
+  ⟨(TopologyByExample.PosetTwoZeros), inferInstance, Shared03.fact465, realises1057⟩
 -- 00001110100010010001000: open-extension-branching-chains-scott
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

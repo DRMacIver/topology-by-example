@@ -151,12 +151,15 @@ public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.KatetovMetacompact
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalMoreCompact
+public import TopologyByExample.Theorems.LocalMoreMetric
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.ManifoldArcs
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.MiscMoreSub
 public import TopologyByExample.Theorems.MoreCompressions
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -170,6 +173,7 @@ public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+public import TopologyByExample.Theorems.OrderMore
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -347,6 +351,9 @@ example : ¬(∀ x : TopologyByExample.BingExampleG.Space, IsGδ ({x} : Set Topo
 -- bing-example-g: metacompact = false
 example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BingExampleG.Space) :=
     TopologyByExample.BingExampleG.not_metacompactSpace
+-- bing-example-g: p-space = false
+example : ¬(TopologyByExample.PSpace TopologyByExample.BingExampleG.Space) :=
+    TopologyByExample.BingExampleG.not_p_space
 -- bing-example-g: perfectly-normal = false
 example : ¬(PerfectlyNormalSpace TopologyByExample.BingExampleG.Space) :=
     TopologyByExample.BingExampleG.not_perfectlyNormalSpace
@@ -683,6 +690,9 @@ example : TopologyByExample.ScatteredSpace (TopologyByExample.KatetovSubspace (F
 -- katetov-subspace: separable = true
 example : TopologicalSpace.SeparableSpace (TopologyByExample.KatetovSubspace (Filter.hyperfilter ℕ)) :=
     TopologyByExample.KatetovSubspace.separableSpace_hyperfilter
+-- katetov-subspace: submetrizable = true
+example : TopologyByExample.SubmetrizableSpace (TopologyByExample.KatetovSubspace (Filter.hyperfilter ℕ)) :=
+    TopologyByExample.KatetovSubspace.submetrizable
 -- katetov-subspace: totally-separated = true
 example : TotallySeparatedSpace (TopologyByExample.KatetovSubspace (Filter.hyperfilter ℕ)) :=
     TopologyByExample.KatetovSubspace.totallySeparatedSpace_hyperfilter
@@ -1383,6 +1393,12 @@ example : CompactSpace TopologyByExample.TwoLimitLattice :=
 -- two-limit-lattice: cozero-complemented = true
 example : TopologyByExample.CozeroComplementedSpace TopologyByExample.TwoLimitLattice :=
     TopologyByExample.CozeroMore.lattice
+-- two-limit-lattice: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.TwoLimitLattice) :=
+    TopologyByExample.LocalMore.lattice
+-- two-limit-lattice: locally-metrizable = true
+example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.TwoLimitLattice :=
+    TopologyByExample.LocalMore.lattice_metric
 -- two-limit-lattice: normal = false
 example : ¬(NormalSpace TopologyByExample.TwoLimitLattice) :=
     TopologyByExample.TwoLimitLattice.not_normalSpace

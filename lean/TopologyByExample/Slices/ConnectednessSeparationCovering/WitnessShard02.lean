@@ -3226,11 +3226,11 @@ private theorem fact1290 : T0Space TopologyByExample.CollapsedErdosInfinity :=
 private theorem fact1291 : T0Space (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity)) :=
   propLogic128 _ _ _ _ _ Shared03.fact764 fact1289 Shared03.fact795 fact1290 («conditional_rule.wedge-t0» (X := (OnePoint ℚ)) (Y := (TopologyByExample.CollapsedErdosInfinity)))
 private theorem fact1292 : T0Space (sp7) :=
-  propLogic155 _ _ _ _ _ Shared03.fact1205 fact1286 Shared03.fact1180 fact1291 («conditional_rule.wedge-t0» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
+  propLogic155 _ _ _ _ _ Shared03.fact1205 fact1286 Shared03.fact1191 fact1291 («conditional_rule.wedge-t0» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
 private theorem fact1293 : ¬(T1Space (sp7)) :=
-  propLogic157 _ _ _ _ _ Shared03.fact1205 fact1286 Shared03.fact1182 («conditional_rule.wedge-t1» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
+  propLogic157 _ _ _ _ _ Shared03.fact1205 fact1286 Shared03.fact1186 («conditional_rule.wedge-t1» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
 private theorem fact1294 : ¬(T2Space (sp7)) :=
-  propLogic157 _ _ _ _ _ Shared03.fact1205 fact1286 Shared03.fact1188 («conditional_rule.wedge-t2» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
+  propLogic157 _ _ _ _ _ Shared03.fact1205 fact1286 Shared03.fact1187 («conditional_rule.wedge-t2» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
 private theorem fact1295 : ¬(T25Space (sp7)) :=
   propLogic157 _ _ _ _ _ Shared03.fact1205 fact1286 Shared03.fact1202 («conditional_rule.wedge-urysohn» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
 private theorem fact1296 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp7)) :=
@@ -3278,7 +3278,7 @@ private theorem fact1318 : ¬(TopologyByExample.PathPreconnectedSpace (TopologyB
 private theorem fact1319 : ¬(TopologyByExample.PathPreconnectedSpace (sp7)) :=
   propLogic158 _ _ _ _ _ Shared03.fact1205 fact1286 fact1318 («conditional_rule.wedge-path-connected» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
 private theorem fact1320 : ¬(TopologyByExample.ArcConnectedSpace (sp7)) :=
-  propLogic160 _ _ _ _ _ Shared03.fact1205 fact1286 Shared03.fact1186 («conditional_rule.wedge-arc-connected» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
+  propLogic160 _ _ _ _ _ Shared03.fact1205 fact1286 Shared03.fact1183 («conditional_rule.wedge-arc-connected» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
 private theorem fact1321 : ¬(LocallyConnectedSpace TopologyByExample.CollapsedErdosInfinity) :=
   propLogic54 _ _ _ _ fact1287 fact1305 fact1313 (fun _ _ _ ↦ «conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := (TopologyByExample.CollapsedErdosInfinity)))
 private theorem fact1322 : ¬(LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))) :=
@@ -3333,11 +3333,11 @@ private theorem fact1346 : ¬(TopologyByExample.ScatteredSpace (TopologyByExampl
 private theorem fact1347 : ¬(TopologyByExample.ScatteredSpace (sp7)) :=
   propLogic158 _ _ _ _ _ Shared03.fact1205 fact1286 fact1346 («conditional_rule.wedge-scattered» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
 private theorem fact1348 : ¬(DiscreteTopology (sp7)) :=
-  propLogic160 _ _ _ _ _ Shared03.fact1205 fact1286 Shared03.fact1184 («conditional_rule.wedge-discrete» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
+  propLogic160 _ _ _ _ _ Shared03.fact1205 fact1286 Shared03.fact1181 («conditional_rule.wedge-discrete» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
 private theorem fact1349 : ¬(TopologicalSpace.MetrizableSpace (sp7)) :=
-  propLogic157 _ _ _ _ _ Shared03.fact1205 fact1286 Shared03.fact1189 («conditional_rule.wedge-metrizable» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
+  propLogic157 _ _ _ _ _ Shared03.fact1205 fact1286 Shared03.fact1188 («conditional_rule.wedge-metrizable» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
 private theorem fact1350 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp7)) :=
-  propLogic160 _ _ _ _ _ Shared03.fact1205 fact1286 Shared03.fact1190 («conditional_rule.wedge-completely-metrizable» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
+  propLogic160 _ _ _ _ _ Shared03.fact1205 fact1286 Shared03.fact1189 («conditional_rule.wedge-completely-metrizable» (X := (Prop)) (Y := (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity))))
 private theorem fact1351 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CollapsedErdosInfinity :=
   propLogic0 _ _ fact1310 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.CollapsedErdosInfinity)))
 private theorem fact1352 : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (OnePoint ℚ) (TopologyByExample.CollapsedErdosInfinity)) :=
@@ -5604,9 +5604,9 @@ private theorem fact2338 : TopologyByExample.HasClosedPoint TopologyByExample.Co
 private theorem fact2339 : T0Space TopologyByExample.CompactDispersionCantor :=
   propLogic0 _ _ fact2336 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.CompactDispersionCantor)))
 private theorem fact2340 : T0Space (sp37) :=
-  propLogic128 _ _ _ _ _ Shared03.fact1205 fact2338 Shared03.fact1180 fact2339 («conditional_rule.wedge-t0» (X := (Prop)) (Y := (TopologyByExample.CompactDispersionCantor)))
+  propLogic128 _ _ _ _ _ Shared03.fact1205 fact2338 Shared03.fact1191 fact2339 («conditional_rule.wedge-t0» (X := (Prop)) (Y := (TopologyByExample.CompactDispersionCantor)))
 private theorem fact2341 : ¬(T1Space (sp37)) :=
-  propLogic129 _ _ _ _ _ Shared03.fact1205 fact2338 Shared03.fact1182 («conditional_rule.wedge-t1» (X := (Prop)) (Y := (TopologyByExample.CompactDispersionCantor)))
+  propLogic129 _ _ _ _ _ Shared03.fact1205 fact2338 Shared03.fact1186 («conditional_rule.wedge-t1» (X := (Prop)) (Y := (TopologyByExample.CompactDispersionCantor)))
 private theorem fact2342 : CompactSpace TopologyByExample.CompactDispersionCantor := TopologyByExample.CompactDispersionCantor.compactSpace
 private theorem fact2343 : TopologyByExample.HasDispersionPoint TopologyByExample.CompactDispersionCantor := TopologyByExample.CompactDispersionCantor.hasDispersionPoint
 private theorem fact2344 : TopologyByExample.BiconnectedSpace TopologyByExample.CompactDispersionCantor :=
@@ -5721,7 +5721,7 @@ private theorem fact2398 : TopologyByExample.CountablyMetacompactSpace TopologyB
 private theorem fact2399 : TopologyByExample.CountablyMetacompactSpace (sp37) :=
   propLogic126 _ _ _ _ _ Shared03.fact1205 fact2338 Shared03.fact1201 fact2398 («conditional_rule.wedge-countably-metacompact» (X := (Prop)) (Y := (TopologyByExample.CompactDispersionCantor)))
 private theorem fact2400 : CompactSpace (sp37) :=
-  propLogic126 _ _ _ _ _ Shared03.fact1205 fact2338 Shared03.fact1187 fact2342 («conditional_rule.wedge-compact» (X := (Prop)) (Y := (TopologyByExample.CompactDispersionCantor)))
+  propLogic126 _ _ _ _ _ Shared03.fact1205 fact2338 Shared03.fact1185 fact2342 («conditional_rule.wedge-compact» (X := (Prop)) (Y := (TopologyByExample.CompactDispersionCantor)))
 private theorem fact2401 : ParacompactSpace TopologyByExample.CompactDispersionCantor :=
   propLogic6 _ _ fact2342 (fun _ ↦ «conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.CompactDispersionCantor)))
 private theorem fact2402 : ParacompactSpace (sp37) :=

@@ -171,6 +171,8 @@ public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OrderExtra
+public import TopologyByExample.Theorems.OrderMore
+public import TopologyByExample.Theorems.OrderMoreUpper
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -1153,6 +1155,9 @@ example : Nontrivial TopologyByExample.OmegaOneTailOmegaOne :=
     TopologyByExample.OmegaOneTailOmegaOne.nontrivial
 -- point-plus-sierpinski
 noncomputable example : TopologicalSpace (Unit ⊕ Prop) := inferInstance
+-- point-plus-sierpinski: almost-discrete = true
+example : TopologyByExample.AlmostDiscreteSpace (Unit ⊕ Prop) :=
+    TopologyByExample.point_sierpinski_almost
 -- point-plus-sierpinski: at-least-four-points = false
 example : ¬(4 ≤ Cardinal.mk (Unit ⊕ Prop)) :=
     TopologyByExample.SmallCardinalities.not_four (TopologyByExample.SmallCardinalities.sum_three Cardinal.mk_Prop)
@@ -1353,6 +1358,9 @@ example : SigmaCompactSpace TopologyByExample.RealsCocountablePoint :=
 -- reals-cocountable-point: sigma-connected = true
 example : TopologyByExample.RadialMore.SigmaConnected TopologyByExample.RealsCocountablePoint :=
     TopologyByExample.RadialMore.reals
+-- reals-cocountable-point: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.RealsCocountablePoint :=
+    TopologyByExample.RealsCocountablePoint.sober
 -- reals-cocountable-point: strongly-connected = true
 example : TopologyByExample.StronglyConnectedSpace TopologyByExample.RealsCocountablePoint :=
     TopologyByExample.RealsCocountablePoint.stronglyConnectedSpace

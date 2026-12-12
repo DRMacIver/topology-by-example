@@ -6707,9 +6707,9 @@ private theorem fact2799 : ¬(TopologyByExample.BiconnectedSpace TopologyByExamp
 private theorem fact2800 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.OpcHewittTelophase) :=
   propLogic19 _ _ _ fact1382 fact1428 (fun _ _ ↦ «conditional_rule.t1-dispersion-point-implies-totally-path-disconnected» (X := (TopologyByExample.OpcHewittTelophase)))
 private theorem fact2801 : T0Space (sp61) :=
-  propLogic164 _ _ _ _ _ Shared03.fact1205 Shared03.fact764 Shared03.fact1180 Shared03.fact795 («conditional_rule.wedge-t0» (X := (Prop)) (Y := (OnePoint ℚ)))
+  propLogic164 _ _ _ _ _ Shared03.fact1205 Shared03.fact764 Shared03.fact1191 Shared03.fact795 («conditional_rule.wedge-t0» (X := (Prop)) (Y := (OnePoint ℚ)))
 private theorem fact2802 : ¬(T1Space (sp61)) :=
-  propLogic166 _ _ _ _ _ Shared03.fact1205 Shared03.fact764 Shared03.fact1182 («conditional_rule.wedge-t1» (X := (Prop)) (Y := (OnePoint ℚ)))
+  propLogic166 _ _ _ _ _ Shared03.fact1205 Shared03.fact764 Shared03.fact1186 («conditional_rule.wedge-t1» (X := (Prop)) (Y := (OnePoint ℚ)))
 private theorem fact2803 : ¬(T2Space (sp61)) :=
   propLogic167 _ _ _ _ _ Shared03.fact1205 Shared03.fact764 Shared03.fact796 («conditional_rule.wedge-t2» (X := (Prop)) (Y := (OnePoint ℚ)))
 private theorem fact2804 : ¬(T25Space (sp61)) :=
@@ -6763,7 +6763,7 @@ private theorem fact2827 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp61
 private theorem fact2828 : TopologyByExample.CountablyMetacompactSpace (sp61) :=
   propLogic165 _ _ _ _ _ Shared03.fact1205 Shared03.fact764 Shared03.fact1201 Shared03.fact757 («conditional_rule.wedge-countably-metacompact» (X := (Prop)) (Y := (OnePoint ℚ)))
 private theorem fact2829 : CompactSpace (sp61) :=
-  propLogic165 _ _ _ _ _ Shared03.fact1205 Shared03.fact764 Shared03.fact1187 Shared03.fact742 («conditional_rule.wedge-compact» (X := (Prop)) (Y := (OnePoint ℚ)))
+  propLogic165 _ _ _ _ _ Shared03.fact1205 Shared03.fact764 Shared03.fact1185 Shared03.fact742 («conditional_rule.wedge-compact» (X := (Prop)) (Y := (OnePoint ℚ)))
 private theorem fact2830 : ParacompactSpace (sp61) :=
   propLogic164 _ _ _ _ _ Shared03.fact1205 Shared03.fact764 Shared03.fact1208 Shared03.fact785 («conditional_rule.wedge-paracompact» (X := (Prop)) (Y := (OnePoint ℚ)))
 private theorem fact2831 : TopologyByExample.BiconnectedSpace (OnePoint ℚ) :=

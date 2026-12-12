@@ -118,6 +118,7 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CoverGames
+public import TopologyByExample.Theorems.CoverMorePara
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
 public import TopologyByExample.Theorems.CutMore
@@ -167,12 +168,15 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalMoreCompact
+public import TopologyByExample.Theorems.LocalMoreMetric
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LocalSeparation
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.MADLabelled
+public import TopologyByExample.Theorems.MengerIntervals
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
@@ -625,6 +629,9 @@ example : ¬(TopologyByExample.HasCutPoint TopologyByExample.DoubleOriginPlane) 
 -- double-origin-plane: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DoubleOriginPlane :=
     TopologyByExample.DoubleOriginPlane.locallyArcConnectedSpace
+-- double-origin-plane: locally-metrizable = true
+example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.DoubleOriginPlane :=
+    TopologyByExample.LocalMore.double_origin
 -- double-origin-plane: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.DoubleOriginPlane :=
     TopologyByExample.DoubleOriginPlane.pathPreconnectedSpace
@@ -1066,6 +1073,9 @@ example : ¬(LocallyConnectedSpace TopologyByExample.IndiscreteRationalExtension
 -- indiscrete-rational-extension: locally-pseudometrizable = false
 example : ¬(TopologyByExample.LocallyPseudoMetrizableSpace TopologyByExample.IndiscreteRationalExtension) :=
     TopologyByExample.IndiscreteRationalExtension.not_locallyPseudoMetrizable
+-- indiscrete-rational-extension: menger = false
+example : ¬(TopologyByExample.CoverGames.Wins .point .fin .sequence TopologyByExample.IndiscreteRationalExtension) :=
+    TopologyByExample.MengerMore.indiscrete_rational
 -- indiscrete-rational-extension: metacompact = true
 example : TopologyByExample.MetacompactSpace TopologyByExample.IndiscreteRationalExtension :=
     TopologyByExample.IndiscreteRationalExtension.metacompactSpace
@@ -1327,6 +1337,12 @@ example : FrechetUrysohnSpace (TopologyByExample.ModifiedFort ℝ) :=
 -- modified-fort: gdelta-points = false
 example : ¬(∀ x : (TopologyByExample.ModifiedFort ℝ), IsGδ ({x} : Set (TopologyByExample.ModifiedFort ℝ))) :=
     TopologyByExample.ModifiedFort.not_gdeltaPoints
+-- modified-fort: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.ModifiedFort ℝ) :=
+    TopologyByExample.CoverMore.fort
+-- modified-fort: locally-compact = true
+example : LocallyCompactSpace (TopologyByExample.ModifiedFort ℝ) :=
+    TopologyByExample.LocalMore.modifiedFort
 -- modified-fort: locally-hausdorff = true
 example : TopologyByExample.LocallyHausdorffSpace (TopologyByExample.ModifiedFort ℝ) :=
     TopologyByExample.LocallyHausdorffSpace.modified

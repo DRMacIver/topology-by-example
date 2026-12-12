@@ -1568,7 +1568,7 @@ private theorem fact601 : NormalSpace (sp14) :=
 private theorem fact602 : CompletelyNormalSpace (sp45) :=
   propLogic68 _ _ _ Shared03.fact22 Shared03.fact10 («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (TopologyByExample.BingHBernsteinSpace)))
 private theorem fact603 : CompletelyNormalSpace (sp14) :=
-  propLogic126 _ _ _ _ _ Shared03.fact1205 fact527 Shared03.fact1191 fact602 («conditional_rule.wedge-completely-normal» (X := (Prop)) (Y := (sp45)))
+  propLogic126 _ _ _ _ _ Shared03.fact1205 fact527 Shared03.fact1190 fact602 («conditional_rule.wedge-completely-normal» (X := (Prop)) (Y := (sp45)))
 private theorem fact604 : ¬(PerfectlyNormalSpace (sp14)) :=
   propLogic129 _ _ _ _ _ Shared03.fact1205 fact527 Shared03.fact1209 («conditional_rule.wedge-perfectly-normal» (X := (Prop)) (Y := (sp45)))
 private theorem fact605 : PreconnectedSpace (sp14) :=
@@ -1636,11 +1636,11 @@ private theorem fact633 : ¬(CompactSpace (sp14)) :=
 private theorem fact634 : ¬(ParacompactSpace (sp14)) :=
   propLogic130 _ _ _ _ _ Shared03.fact1205 fact527 fact432 («conditional_rule.wedge-paracompact» (X := (Prop)) (Y := (sp45)))
 private theorem fact635 : T0Space (sp44) :=
-  propLogic155 _ _ _ _ _ Shared03.fact1205 Shared03.fact22 Shared03.fact1180 Shared03.fact19 («conditional_rule.wedge-t0» (X := (Prop)) (Y := (TopologyByExample.BingHBernsteinSpace)))
+  propLogic155 _ _ _ _ _ Shared03.fact1205 Shared03.fact22 Shared03.fact1191 Shared03.fact19 («conditional_rule.wedge-t0» (X := (Prop)) (Y := (TopologyByExample.BingHBernsteinSpace)))
 private theorem fact636 : ¬(T1Space (sp44)) :=
-  propLogic157 _ _ _ _ _ Shared03.fact1205 Shared03.fact22 Shared03.fact1182 («conditional_rule.wedge-t1» (X := (Prop)) (Y := (TopologyByExample.BingHBernsteinSpace)))
+  propLogic157 _ _ _ _ _ Shared03.fact1205 Shared03.fact22 Shared03.fact1186 («conditional_rule.wedge-t1» (X := (Prop)) (Y := (TopologyByExample.BingHBernsteinSpace)))
 private theorem fact637 : ¬(T2Space (sp44)) :=
-  propLogic157 _ _ _ _ _ Shared03.fact1205 Shared03.fact22 Shared03.fact1188 («conditional_rule.wedge-t2» (X := (Prop)) (Y := (TopologyByExample.BingHBernsteinSpace)))
+  propLogic157 _ _ _ _ _ Shared03.fact1205 Shared03.fact22 Shared03.fact1187 («conditional_rule.wedge-t2» (X := (Prop)) (Y := (TopologyByExample.BingHBernsteinSpace)))
 private theorem fact638 : ¬(T25Space (sp44)) :=
   propLogic157 _ _ _ _ _ Shared03.fact1205 Shared03.fact22 Shared03.fact1202 («conditional_rule.wedge-urysohn» (X := (Prop)) (Y := (TopologyByExample.BingHBernsteinSpace)))
 private theorem fact639 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp44)) :=
@@ -1652,7 +1652,7 @@ private theorem fact641 : ¬(CompletelyRegularSpace (sp44)) :=
 private theorem fact642 : NormalSpace (sp44) :=
   propLogic155 _ _ _ _ _ Shared03.fact1205 Shared03.fact22 Shared03.fact1197 Shared03.fact11 («conditional_rule.wedge-normal» (X := (Prop)) (Y := (TopologyByExample.BingHBernsteinSpace)))
 private theorem fact643 : CompletelyNormalSpace (sp44) :=
-  propLogic156 _ _ _ _ _ Shared03.fact1205 Shared03.fact22 Shared03.fact1191 Shared03.fact10 («conditional_rule.wedge-completely-normal» (X := (Prop)) (Y := (TopologyByExample.BingHBernsteinSpace)))
+  propLogic156 _ _ _ _ _ Shared03.fact1205 Shared03.fact22 Shared03.fact1190 Shared03.fact10 («conditional_rule.wedge-completely-normal» (X := (Prop)) (Y := (TopologyByExample.BingHBernsteinSpace)))
 private theorem fact644 : ¬(PerfectlyNormalSpace (sp44)) :=
   propLogic157 _ _ _ _ _ Shared03.fact1205 Shared03.fact22 Shared03.fact1209 («conditional_rule.wedge-perfectly-normal» (X := (Prop)) (Y := (TopologyByExample.BingHBernsteinSpace)))
 private theorem fact645 : PreconnectedSpace (sp44) :=
@@ -4917,11 +4917,11 @@ private theorem fact2146 : CompactSpace (sp34) :=
 private theorem fact2147 : ParacompactSpace (sp34) :=
   propLogic90 _ _ _ _ _ Shared00.fact104 Shared00.fact851 Shared00.fact112 Shared00.fact860 («conditional_rule.wedge-paracompact» (X := (ℕ → Bool)) (Y := (TopologyByExample.OpenExtension (WithTopology Bool ⊤))))
 private theorem fact2148 : T0Space ((ℕ → Bool) ⊕ (Prop)) :=
-  propLogic123 _ _ _ Shared03.fact1048 Shared03.fact1180 («conditional_rule.sum-t0» (X := (ℕ → Bool)) (Y := (Prop)))
+  propLogic123 _ _ _ Shared03.fact1048 Shared03.fact1191 («conditional_rule.sum-t0» (X := (ℕ → Bool)) (Y := (Prop)))
 private theorem fact2149 : ¬(T1Space ((ℕ → Bool) ⊕ (Prop))) :=
-  propLogic121 _ _ _ Shared03.fact1182 («conditional_rule.sum-t1» (X := (ℕ → Bool)) (Y := (Prop)))
+  propLogic121 _ _ _ Shared03.fact1186 («conditional_rule.sum-t1» (X := (ℕ → Bool)) (Y := (Prop)))
 private theorem fact2150 : ¬(T2Space ((ℕ → Bool) ⊕ (Prop))) :=
-  propLogic121 _ _ _ Shared03.fact1188 («conditional_rule.sum-t2» (X := (ℕ → Bool)) (Y := (Prop)))
+  propLogic121 _ _ _ Shared03.fact1187 («conditional_rule.sum-t2» (X := (ℕ → Bool)) (Y := (Prop)))
 private theorem fact2151 : ¬(T25Space ((ℕ → Bool) ⊕ (Prop))) :=
   propLogic121 _ _ _ Shared03.fact1202 («conditional_rule.sum-urysohn» (X := (ℕ → Bool)) (Y := (Prop)))
 private theorem fact2152 : ¬(TopologyByExample.FunctionallyHausdorffSpace ((ℕ → Bool) ⊕ (Prop))) :=
@@ -4933,7 +4933,7 @@ private theorem fact2154 : ¬(CompletelyRegularSpace ((ℕ → Bool) ⊕ (Prop))
 private theorem fact2155 : NormalSpace ((ℕ → Bool) ⊕ (Prop)) :=
   propLogic123 _ _ _ Shared00.fact111 Shared03.fact1197 («conditional_rule.sum-normal» (X := (ℕ → Bool)) (Y := (Prop)))
 private theorem fact2156 : CompletelyNormalSpace ((ℕ → Bool) ⊕ (Prop)) :=
-  propLogic123 _ _ _ Shared00.fact81 Shared03.fact1191 («conditional_rule.sum-completely-normal» (X := (ℕ → Bool)) (Y := (Prop)))
+  propLogic123 _ _ _ Shared00.fact81 Shared03.fact1190 («conditional_rule.sum-completely-normal» (X := (ℕ → Bool)) (Y := (Prop)))
 private theorem fact2157 : ¬(PerfectlyNormalSpace ((ℕ → Bool) ⊕ (Prop))) :=
   propLogic121 _ _ _ Shared03.fact1209 («conditional_rule.sum-perfectly-normal» (X := (ℕ → Bool)) (Y := (Prop)))
 set_option maxHeartbeats 0 in
@@ -4978,13 +4978,13 @@ private theorem fact2172 : ¬(TopologyByExample.ScatteredSpace ((ℕ → Bool) �
 private theorem fact2173 : ¬(DiscreteTopology ((ℕ → Bool) ⊕ (Prop))) :=
   propLogic122 _ _ _ Shared03.fact1018 («conditional_rule.sum-discrete» (X := (ℕ → Bool)) (Y := (Prop)))
 private theorem fact2174 : ¬(TopologicalSpace.MetrizableSpace ((ℕ → Bool) ⊕ (Prop))) :=
-  propLogic121 _ _ _ Shared03.fact1189 («conditional_rule.sum-metrizable» (X := (ℕ → Bool)) (Y := (Prop)))
+  propLogic121 _ _ _ Shared03.fact1188 («conditional_rule.sum-metrizable» (X := (ℕ → Bool)) (Y := (Prop)))
 private theorem fact2175 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((ℕ → Bool) ⊕ (Prop))) :=
-  propLogic121 _ _ _ Shared03.fact1190 («conditional_rule.sum-completely-metrizable» (X := (ℕ → Bool)) (Y := (Prop)))
+  propLogic121 _ _ _ Shared03.fact1189 («conditional_rule.sum-completely-metrizable» (X := (ℕ → Bool)) (Y := (Prop)))
 private theorem fact2176 : TopologyByExample.CountablyMetacompactSpace ((ℕ → Bool) ⊕ (Prop)) :=
   propLogic123 _ _ _ Shared00.fact91 Shared03.fact1201 («conditional_rule.sum-countably-metacompact» (X := (ℕ → Bool)) (Y := (Prop)))
 private theorem fact2177 : CompactSpace ((ℕ → Bool) ⊕ (Prop)) :=
-  propLogic123 _ _ _ Shared03.fact1024 Shared03.fact1187 («conditional_rule.sum-compact» (X := (ℕ → Bool)) (Y := (Prop)))
+  propLogic123 _ _ _ Shared03.fact1024 Shared03.fact1185 («conditional_rule.sum-compact» (X := (ℕ → Bool)) (Y := (Prop)))
 private theorem fact2178 : ParacompactSpace ((ℕ → Bool) ⊕ (Prop)) :=
   propLogic123 _ _ _ Shared00.fact112 Shared03.fact1208 («conditional_rule.sum-paracompact» (X := (ℕ → Bool)) (Y := (Prop)))
 private theorem fact2179 : T0Space (sp63) :=

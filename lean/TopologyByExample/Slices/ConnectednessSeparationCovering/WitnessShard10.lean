@@ -6956,7 +6956,7 @@ private theorem fact2838 : NormalSpace (sp2) :=
 private theorem fact2839 : CompletelyNormalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
   propLogic21 _ _ fact1069 («conditional_rule.open-extension-completely-normal» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem fact2840 : CompletelyNormalSpace (sp2) :=
-  propLogic126 _ _ _ _ _ Shared03.fact1205 fact2822 Shared03.fact1191 fact2839 («conditional_rule.wedge-completely-normal» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+  propLogic126 _ _ _ _ _ Shared03.fact1205 fact2822 Shared03.fact1190 fact2839 («conditional_rule.wedge-completely-normal» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem fact2841 : ¬(PerfectlyNormalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
   have _h6339 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
   propLogic30 _ («conditional_rule.open-extension-not-perfectly-normal» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
@@ -6971,7 +6971,7 @@ private theorem fact2845 : TopologyByExample.PathPreconnectedSpace (TopologyByEx
 private theorem fact2846 : TopologyByExample.PathPreconnectedSpace (sp2) :=
   propLogic128 _ _ _ _ _ Shared03.fact1205 fact2822 Shared03.fact1195 fact2845 («conditional_rule.wedge-path-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem fact2847 : ¬(TopologyByExample.ArcConnectedSpace (sp2)) :=
-  propLogic154 _ _ _ _ _ Shared03.fact1205 fact2822 Shared03.fact1186 («conditional_rule.wedge-arc-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+  propLogic154 _ _ _ _ _ Shared03.fact1205 fact2822 Shared03.fact1183 («conditional_rule.wedge-arc-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem fact2848 : LocallyConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
   propLogic21 _ _ fact1080 («conditional_rule.open-extension-locally-connected» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem fact2849 : LocallyConnectedSpace (sp2) :=
@@ -7048,7 +7048,7 @@ private theorem fact2878 : TopologyByExample.CountablyMetacompactSpace (sp2) :=
 private theorem fact2879 : CompactSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
   propLogic33 _ («conditional_rule.open-extension-compact» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem fact2880 : CompactSpace (sp2) :=
-  propLogic126 _ _ _ _ _ Shared03.fact1205 fact2822 Shared03.fact1187 fact2879 («conditional_rule.wedge-compact» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+  propLogic126 _ _ _ _ _ Shared03.fact1205 fact2822 Shared03.fact1185 fact2879 («conditional_rule.wedge-compact» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem fact2881 : ParacompactSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
   propLogic33 _ («conditional_rule.open-extension-paracompact» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem fact2882 : ParacompactSpace (sp2) :=

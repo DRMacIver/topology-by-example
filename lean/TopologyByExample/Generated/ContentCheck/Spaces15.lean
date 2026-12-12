@@ -119,6 +119,7 @@ public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CoverMorePara
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
@@ -167,10 +168,13 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalMoreMetric
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.MiscMore
+public import TopologyByExample.Theorems.MiscMoreRadial
 public import TopologyByExample.Theorems.MoreCompressions
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -184,6 +188,7 @@ public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OrderExtra
+public import TopologyByExample.Theorems.OrderMoreUpper
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.PSpaces
@@ -808,6 +813,9 @@ example : PreirreducibleSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne 
 -- cofinite-right-ray-omega-one-plus-one: k2-space = false
 example : ¬(CompactlyGeneratedSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne) :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.not_compactlyGenerated
+-- cofinite-right-ray-omega-one-plus-one: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.noetherian
 -- cofinite-right-ray-omega-one-plus-one: separable = false
 example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne) :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.not_separable
@@ -1064,6 +1072,9 @@ example : ∃ o : LinearOrder TopologyByExample.OpenProblemFrontierSpaces.LexOme
     TopologyByExample.OpenProblemFrontierSpaces.lexOmegaOneIntTop_linearlyOrderable
 -- lexicographic-integer-omega-one
 noncomputable example : TopologicalSpace TopologyByExample.LexicographicIntegerOmegaOne := inferInstance
+-- lexicographic-integer-omega-one: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.LexicographicIntegerOmegaOne :=
+    TopologyByExample.LexicographicIntegerOmegaOne.admitsGroup
 -- lexicographic-integer-omega-one: anticompact = true
 example : TopologyByExample.AnticompactSpace TopologyByExample.LexicographicIntegerOmegaOne :=
     TopologyByExample.LexicographicIntegerOmegaOne.instAnticompactSpace
@@ -1091,6 +1102,9 @@ example : ∃ s : Set TopologyByExample.LexicographicIntegerOmegaOne, IsClosed s
 -- lexicographic-integer-omega-one: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected TopologyByExample.LexicographicIntegerOmegaOne) :=
     TopologyByExample.LexicographicIntegerOmegaOne.not_extremallyDisconnected
+-- lexicographic-integer-omega-one: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.LexicographicIntegerOmegaOne :=
+    TopologyByExample.CoverMore.lex
 -- lexicographic-integer-omega-one: homogeneous = true
 example : TopologyByExample.HomogeneousSpace TopologyByExample.LexicographicIntegerOmegaOne :=
     TopologyByExample.LexicographicIntegerOmegaOne.homogeneousSpace
@@ -1488,6 +1502,9 @@ example : ¬(LocallyConnectedSpace TopologyByExample.PointedRationalExtension) :
 -- pointed-rational-extension: locally-countable = true
 example : TopologyByExample.LocallyCountableSpace TopologyByExample.PointedRationalExtension :=
     TopologyByExample.PointedRationalExtension.locallyCountable
+-- pointed-rational-extension: locally-metrizable = true
+example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.PointedRationalExtension :=
+    TopologyByExample.LocalMore.pointed
 -- pointed-rational-extension: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.PointedRationalExtension) :=
     TopologyByExample.PointedRationalExtension.not_pseudocompactSpace
@@ -1541,6 +1558,9 @@ example : ContractibleSpace TopologyByExample.RadialInterval :=
 -- radial-interval: cut-point-space = true
 example : TopologyByExample.CutPointSpace TopologyByExample.RadialInterval :=
     TopologyByExample.CutMore.interval
+-- radial-interval: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.RadialInterval :=
+    TopologyByExample.RadialInterval.cwComplex
 -- radial-interval: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.RadialInterval) :=
     TopologyByExample.RadialInterval.not_firstCountableTopology

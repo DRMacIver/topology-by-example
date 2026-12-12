@@ -107,6 +107,7 @@ public import TopologyByExample.Theorems.CountableDimensionObstructions
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CoverGames
+public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
 public import TopologyByExample.Theorems.CutMore
@@ -129,6 +130,7 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.FilterAttachment
@@ -152,8 +154,14 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalMorePlanks
+public import TopologyByExample.Theorems.LocalMoreRays
+public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.MengerIntervals
+public import TopologyByExample.Theorems.MengerSquare
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.MiscMoreEmbedding
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
 public import TopologyByExample.Theorems.Morita.Balogh.Setup
@@ -170,6 +178,7 @@ public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.PengOffsets
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
@@ -287,6 +296,10 @@ example (X : Type u) :
 example (X : Type u) :
     TopologyByExample.CountableSetsClosed (TopologyByExample.CocountableTopology X) :=
     TopologyByExample.CocountableTopology.countableSetsClosed
+-- Family value cocountable-topology/hereditarily-lindelof: hereditarily-lindelof = true
+example (X : Type u) :
+    HereditarilyLindelofSpace (TopologyByExample.CocountableTopology X) :=
+    TopologyByExample.CoverMore.cocountable X
 -- Family value cocountable-topology/hyperconnected: hyperconnected = true when uncountable
 example (X : Type u) [h_uncountable : Uncountable X] :
     PreirreducibleSpace (TopologyByExample.CocountableTopology X) :=
@@ -479,6 +492,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     TopologyByExample.CountableSetsClosed (TopologyByExample.CocountableTopology X) := by
   exact TopologyByExample.CocountableTopology.countableSetsClosed
+-- cocountable-reals: hereditarily-lindelof = true, from cocountable-topology/hereditarily-lindelof, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    HereditarilyLindelofSpace (TopologyByExample.CocountableTopology X) := by
+  exact TopologyByExample.CoverMore.cocountable X
 -- cocountable-reals: hyperconnected = true, from cocountable-topology/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) [h_uncountable : Uncountable X] :
     PreirreducibleSpace (TopologyByExample.CocountableTopology X) := by
@@ -640,6 +657,9 @@ example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.DeletedSeque
 -- deleted-sequence-of-intervals: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.DeletedSequenceOfIntervals) :=
     TopologyByExample.DeletedSequenceOfIntervals.not_locallyConnectedSpace
+-- deleted-sequence-of-intervals: locally-orderable = true
+example : TopologyByExample.LocallyOrderableSpace TopologyByExample.DeletedSequenceOfIntervals :=
+    TopologyByExample.LocalMore.intervals
 -- deleted-sequence-of-intervals: path-connected = false
 example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.DeletedSequenceOfIntervals) :=
     TopologyByExample.DeletedSequenceOfIntervals.not_pathPreconnectedSpace
@@ -714,6 +734,9 @@ example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.Delet
 -- deleted-tychonoff-plank: cozero-complemented = true
 example : TopologyByExample.CozeroComplementedSpace TopologyByExample.DeletedTychonoffPlank :=
     TopologyByExample.CozeroMore.deleted
+-- deleted-tychonoff-plank: locally-orderable = true
+example : TopologyByExample.LocallyOrderableSpace TopologyByExample.DeletedTychonoffPlank :=
+    TopologyByExample.LocalMore.tych
 -- deleted-tychonoff-plank: meta-lindelof = false
 example : ¬(TopologyByExample.MetaLindelofSpace TopologyByExample.DeletedTychonoffPlank) :=
     TopologyByExample.DeletedTychonoffPlank.not_meta
@@ -1340,6 +1363,12 @@ example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Pe
 -- peng-wu-group: cardinality-aleph-one = true
 example : Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.aleph 1 :=
     TopologyByExample.PengWu.cardinality
+-- peng-wu-group: hereditarily-lindelof = true
+example : HereditarilyLindelofSpace TopologyByExample.PengWu.Space :=
+    TopologyByExample.PengWu.hereditary
+-- peng-wu-group: omega-lindelof = false
+example : ¬(TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.PengWu.Space) :=
+    TopologyByExample.PengWu.not_omega
 -- peng-wu-group: regular-hausdorff = true
 example : RegularSpace TopologyByExample.PengWu.Space ∧ T2Space TopologyByExample.PengWu.Space :=
     TopologyByExample.PengWu.regular
@@ -1366,6 +1395,9 @@ example : TopologyByExample.CountableDimensionalSpace TopologyByExample.Rational
 -- rational-tangent-disc: dim-at-most-one = false
 example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RationalTangentDisc) :=
     TopologyByExample.PolishSpaces.rationalTangentDisc_not_dimAtMostOne
+-- rational-tangent-disc: embeddable-in-euclidean-space = true
+example : TopologyByExample.EuclideanEmbeddable TopologyByExample.RationalTangentDisc :=
+    TopologyByExample.EuclideanEmbeddable.rationalTangent
 -- rational-tangent-disc: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.RationalTangentDisc) :=
     TopologyByExample.PolishSpaces.rationalTangentDisc_not_embeddableInRealLine
@@ -1541,9 +1573,15 @@ example : TopologyByExample.HomogeneousSpace TopologyByExample.SorgenfreyLine :=
 -- sorgenfrey-line: lindelof = true
 example : LindelofSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instLindelofSpace
+-- sorgenfrey-line: menger = false
+example : ¬(TopologyByExample.CoverGames.Wins .point .fin .sequence TopologyByExample.SorgenfreyLine) :=
+    TopologyByExample.MengerMore.sorgenfrey
 -- sorgenfrey-line: nowhere-locally-compact = true
 example : TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.sorgenfreyLine_nowhereLocallyCompact
+-- sorgenfrey-line: omega-lindelof = false
+example : ¬(TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.SorgenfreyLine) :=
+    TopologyByExample.MengerMore.sorgenfrey_omega
 -- sorgenfrey-line: second-countable = false
 example : ¬(SecondCountableTopology TopologyByExample.SorgenfreyLine) :=
     TopologyByExample.SorgenfreyLine.not_secondCountableTopology

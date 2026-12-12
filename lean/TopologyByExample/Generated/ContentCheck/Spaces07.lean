@@ -142,6 +142,8 @@ public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CoverGames
+public import TopologyByExample.Theorems.CoverMorePara
+public import TopologyByExample.Theorems.CoverMoreReal
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
 public import TopologyByExample.Theorems.CutMore
@@ -186,10 +188,13 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalMoreCompact
+public import TopologyByExample.Theorems.LocalMoreObstructions
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.MiscMorePol
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
 public import TopologyByExample.Theorems.Morita.Balogh.Setup
@@ -200,6 +205,7 @@ public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OrderExtra
+public import TopologyByExample.Theorems.OrderMoreCozero
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.PSpaces
@@ -645,6 +651,9 @@ example : TopologyByExample.HomogeneousSpace TopologyByExample.DeletedDiameter :
 -- deleted-diameter: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DeletedDiameter :=
     TopologyByExample.DeletedDiameter.locallyArcConnectedSpace
+-- deleted-diameter: locally-metrizable = false
+example : ¬(TopologyByExample.LocallyMetrizableSpace TopologyByExample.DeletedDiameter) :=
+    TopologyByExample.LocalMore.diameter
 -- deleted-diameter: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.DeletedDiameter :=
     TopologyByExample.DeletedDiameter.pathPreconnectedSpace
@@ -1258,6 +1267,9 @@ example : Nontrivial (OnePoint TopologyByExample.OmegaOne) :=
     inferInstance
 -- omega-one-plus-one-doubled-endpoint
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint := inferInstance
+-- omega-one-plus-one-doubled-endpoint: basically-disconnected = false
+example : ¬(TopologyByExample.BasicallyDisconnectedSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
+    TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_basic
 -- omega-one-plus-one-doubled-endpoint: cardinality-aleph-one = true
 example : Cardinal.mk TopologyByExample.OmegaOnePlusOneDoubledEndpoint = Cardinal.aleph 1 :=
     TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint
@@ -1294,6 +1306,12 @@ example : TopologyByExample.CozeroComplementedSpace TopologyByExample.OmegaOnePl
 -- omega-one-plus-one-doubled-endpoint: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
     TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_extremallyDisconnected
+-- omega-one-plus-one-doubled-endpoint: hereditarily-paracompact = false
+example : ¬(TopologyByExample.HereditarilyParacompactSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
+    TopologyByExample.CoverMore.endpoint
+-- omega-one-plus-one-doubled-endpoint: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
+    TopologyByExample.LocalMore.doubled
 -- omega-one-plus-one-doubled-endpoint: locally-orderable = true
 example : TopologyByExample.LocallyOrderableSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
     TopologyByExample.LocalOrder.doubled
@@ -1443,6 +1461,9 @@ example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.Pol.Space :
 -- pol-space: meta-lindelof = false
 example : ¬(TopologyByExample.MetaLindelofSpace TopologyByExample.Pol.Space) :=
     TopologyByExample.Pol.not_meta
+-- pol-space: perfectly-normal-t1 = true
+example : PerfectlyNormalSpace TopologyByExample.Pol.Space ∧ T1Space TopologyByExample.Pol.Space :=
+    TopologyByExample.Pol.perfectlyNormalT1
 -- pol-space: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.Pol.Space) :=
     TopologyByExample.Pol.not_scatteredSpace
@@ -1800,6 +1821,9 @@ example : ¬(FirstCountableTopology TopologyByExample.ThomasPlank) :=
 -- thomas-plank: frechet-urysohn = true
 example : FrechetUrysohnSpace TopologyByExample.ThomasPlank :=
     TopologyByExample.ThomasPlank.frechetUrysohnSpace
+-- thomas-plank: locally-orderable = false
+example : ¬(TopologyByExample.LocallyOrderableSpace TopologyByExample.ThomasPlank) :=
+    TopologyByExample.LocalMore.thomas
 -- thomas-plank: metacompact = true
 example : TopologyByExample.MetacompactSpace TopologyByExample.ThomasPlank :=
     TopologyByExample.ThomasPlank.metacompactSpace
@@ -1812,6 +1836,9 @@ example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.ThomasPlank)
 -- thomas-plank: pseudonormal = false
 example : ¬(TopologyByExample.PseudonormalSpace TopologyByExample.ThomasPlank) :=
     TopologyByExample.ThomasPlank.not_pseudonormal
+-- thomas-plank: realcompact = false
+example : ¬(TopologyByExample.RealcompactSpace TopologyByExample.ThomasPlank) :=
+    TopologyByExample.CoverMore.thomas
 -- thomas-plank: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.ThomasPlank :=
     TopologyByExample.ThomasPlank.scatteredSpace

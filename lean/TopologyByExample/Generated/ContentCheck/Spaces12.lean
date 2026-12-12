@@ -114,6 +114,7 @@ public import TopologyByExample.Theorems.CountableComplementExtensionBiconnected
 public import TopologyByExample.Theorems.CountableComplementMetacompact
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CoverGames
+public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
 public import TopologyByExample.Theorems.DenseFilterExpansion
@@ -151,6 +152,8 @@ public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalHomotopy
+public import TopologyByExample.Theorems.LocalMoreThin
+public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
@@ -162,6 +165,7 @@ public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+public import TopologyByExample.Theorems.OrderMore
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.PSpaces
@@ -548,6 +552,9 @@ example : ¬(∃ o : LinearOrder TopologyByExample.ConcentricCircles, @OrderTopo
 -- concentric-circles: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.ConcentricCircles) :=
     TopologyByExample.ConcentricCircles.not_locallyConnectedSpace
+-- concentric-circles: locally-orderable = false
+example : ¬(TopologyByExample.LocallyOrderableSpace TopologyByExample.ConcentricCircles) :=
+    TopologyByExample.LocalMore.concentric
 -- concentric-circles: semilocally-simply-connected = true
 example : TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.ConcentricCircles) :=
     TopologyByExample.HomotopyMore.concentric
@@ -787,6 +794,12 @@ noncomputable example : TopologicalSpace (TopologyByExample.CocountableTopology 
 -- double-pointed-cocountable: anticompact = true
 example : TopologyByExample.AnticompactSpace (TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤) :=
     TopologyByExample.CocountableReal.double_anticompact
+-- double-pointed-cocountable: hereditarily-lindelof = true
+example : HereditarilyLindelofSpace (TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤) :=
+    TopologyByExample.CoverMore.doubled
+-- double-pointed-cocountable: p-space = true
+example : TopologyByExample.PSpace (TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤) :=
+    TopologyByExample.CocountableReal.double_p_space
 -- double-pointed-cocountable: pseudonormal = false
 example : ¬(TopologyByExample.PseudonormalSpace (TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤)) :=
     TopologyByExample.CocountableTopology.double_not_pseudonormal
@@ -1623,6 +1636,9 @@ example : Nonempty TopologyByExample.ScaleDcpo :=
     inferInstance
 -- sierpinski-space
 noncomputable example : TopologicalSpace Prop := inferInstance
+-- sierpinski-space: almost-discrete = true
+example : TopologyByExample.AlmostDiscreteSpace Prop :=
+    TopologyByExample.sierpinski_almost
 -- sierpinski-space: at-least-three-points = false
 example : ¬(3 ≤ Cardinal.mk Prop) :=
     TopologyByExample.SmallCardinalities.not_three Cardinal.mk_Prop

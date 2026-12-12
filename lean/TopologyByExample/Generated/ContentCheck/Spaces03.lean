@@ -119,6 +119,7 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableEndomorphisms
+public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
 public import TopologyByExample.Theorems.CutMore
@@ -167,6 +168,8 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalMoreBoundary
+public import TopologyByExample.Theorems.LocalMoreMetric
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LocalSeparation
 public import TopologyByExample.Theorems.LongOrderArcs
@@ -990,6 +993,9 @@ example : TopologyByExample.HomogeneousSpace TopologyByExample.IrrationalSlope :
 -- irrational-slope: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.IrrationalSlope) :=
     TopologyByExample.IrrationalSlope.not_locallyConnectedSpace
+-- irrational-slope: locally-metrizable = true
+example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.IrrationalSlope :=
+    TopologyByExample.LocalMore.irrational
 -- irrational-slope: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.IrrationalSlope) :=
     TopologyByExample.IrrationalSlope.not_semiregularSpace
@@ -1470,6 +1476,9 @@ example : ¬(PerfectlyNormalSpace TopologyByExample.OpenLongRay) :=
 -- open-long-ray: proximal = true
 example : TopologyByExample.ProximalSpace TopologyByExample.OpenLongRay :=
     TopologyByExample.PointGames.openLongRay.1
+-- open-long-ray: realcompact = false
+example : ¬(TopologyByExample.RealcompactSpace TopologyByExample.OpenLongRay) :=
+    TopologyByExample.CoverMore.openRay
 -- open-long-ray: simply-connected = true
 example : SimplyConnectedSpace TopologyByExample.OpenLongRay :=
     TopologyByExample.HomotopyMore.openRaySimple
@@ -1728,6 +1737,9 @@ example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Telophase
 -- telophase: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.Telophase :=
     TopologyByExample.DomainTheorySeedValues.telophase_locallyCompactSpace
+-- telophase: locally-euclidean = false
+example : ¬(TopologyByExample.LocalModels.Variable false TopologyByExample.Telophase) :=
+    TopologyByExample.LocalMore.telophase
 -- telophase: locally-half-line = true
 example : TopologyByExample.LocalModels.Charts TopologyByExample.Telophase (Set.Ici (0 : ℝ)) :=
     TopologyByExample.LocalModels.telophase

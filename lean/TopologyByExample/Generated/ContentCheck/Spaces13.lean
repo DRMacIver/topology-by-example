@@ -121,6 +121,8 @@ public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableEndomorphisms
+public import TopologyByExample.Theorems.CoverMorePara
+public import TopologyByExample.Theorems.CoverMoreReal
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
 public import TopologyByExample.Theorems.CutMore
@@ -175,6 +177,8 @@ public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalCountabilityObstructions
 public import TopologyByExample.Theorems.LocalHomotopy
+public import TopologyByExample.Theorems.LocalMoreBoundary
+public import TopologyByExample.Theorems.LocalMorePlanks
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
@@ -193,6 +197,8 @@ public import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
+public import TopologyByExample.Theorems.OrderMore
+public import TopologyByExample.Theorems.OrderMoreCozero
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.PSpaces
@@ -357,6 +363,9 @@ example : ¬(TopologyByExample.HasCountableDispersionSet (ℝ × Set.Ico (0 : �
 -- closed-half-plane: homogeneous = false
 example : ¬(TopologyByExample.HomogeneousSpace (ℝ × Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.PolishSpaces.closedHalfPlane_not_homogeneous
+-- closed-half-plane: locally-euclidean = false
+example : ¬(TopologyByExample.LocalModels.Variable false (ℝ × Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.LocalMore.closedPlane
 -- closed-half-plane: locally-orderable = false
 example : ¬(TopologyByExample.LocallyOrderableSpace (ℝ × Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.LocalOrder.halfPlane
@@ -589,6 +598,9 @@ noncomputable example : TopologicalSpace (ℕ × Prop) := inferInstance
 -- countable-sum-sierpinski: door = false
 example : ¬(TopologyByExample.DoorSpace (ℕ × Prop)) :=
     TopologyByExample.CountableSumSierpinski.not_door
+-- countable-sum-sierpinski: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace (ℕ × Prop) :=
+    TopologyByExample.CoverMore.sierpinski
 -- countable-sum-sierpinski: limit-point-compact = false
 example : ¬(∀ s : Set (ℕ × Prop), s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.CountableSumSierpinski.not_limitPointCompact
@@ -852,6 +864,9 @@ example : ¬(LocallyConnectedSpace TopologyByExample.FortissimoSierpinski) :=
 -- fortissimo-sierpinski: open-components = false
 example : ¬(TopologyByExample.LocalHomotopy.OpenComponents (TopologyByExample.FortissimoSierpinski)) :=
     fun h ↦ TopologyByExample.FortissimoSierpinski.not_open_components (TopologyByExample.LocalHomotopy.components_iff.mp h)
+-- fortissimo-sierpinski: p-space = true
+example : TopologyByExample.PSpace TopologyByExample.FortissimoSierpinski :=
+    TopologyByExample.FortissimoSierpinski.p_space
 -- fortissimo-sierpinski: paracompact = true
 example : ParacompactSpace TopologyByExample.FortissimoSierpinski :=
     TopologyByExample.FortissimoSierpinski.paracompactSpace
@@ -1303,6 +1318,9 @@ example : TopologyByExample.HasIsolatedPoint TopologyByExample.MysiorPlane :=
 -- mysior-plane: locally-countable = false
 example : ¬(TopologyByExample.LocallyCountableSpace TopologyByExample.MysiorPlane) :=
     TopologyByExample.MysiorPlane.not_locallyCountable
+-- mysior-plane: locally-orderable = true
+example : TopologyByExample.LocallyOrderableSpace TopologyByExample.MysiorPlane :=
+    TopologyByExample.LocalMore.mysior
 -- mysior-plane: metacompact = true
 example : TopologyByExample.MetacompactSpace TopologyByExample.MysiorPlane :=
     inferInstance
@@ -1315,6 +1333,9 @@ example : ¬(TopologyByExample.ParaLindelofSpace TopologyByExample.MysiorPlane) 
 -- mysior-plane: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.MysiorPlane) :=
     TopologyByExample.MysiorPlane.not_pseudocompactSpace
+-- mysior-plane: realcompact = false
+example : ¬(TopologyByExample.RealcompactSpace TopologyByExample.MysiorPlane) :=
+    TopologyByExample.CoverMore.mysior
 -- mysior-plane: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.MysiorPlane :=
     inferInstance
@@ -1382,6 +1403,9 @@ noncomputable example : TopologicalSpace (OnePoint TopologyByExample.ArensFort) 
 -- opc-arens-fort: alpha-1 = true
 example : TopologyByExample.Alpha.Space .one (OnePoint TopologyByExample.ArensFort) :=
     TopologyByExample.Alpha.opcArensFort
+-- opc-arens-fort: basically-disconnected = false
+example : ¬(TopologyByExample.BasicallyDisconnectedSpace (OnePoint TopologyByExample.ArensFort)) :=
+    TopologyByExample.OpcArensFort.not_basic
 -- opc-arens-fort: closed-retracts = false
 example : ¬(TopologyByExample.ClosedRetracts (OnePoint TopologyByExample.ArensFort)) :=
     TopologyByExample.OpcArensFort.not_closedRetracts
@@ -1394,6 +1418,9 @@ example : TopologyByExample.CountableKNetwork (OnePoint TopologyByExample.ArensF
 -- opc-arens-fort: cozero-complemented = true
 example : TopologyByExample.CozeroComplementedSpace (OnePoint TopologyByExample.ArensFort) :=
     TopologyByExample.CozeroMore.opc
+-- opc-arens-fort: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace (OnePoint TopologyByExample.ArensFort) :=
+    TopologyByExample.CoverMore.arens
 -- opc-arens-fort: k2-hausdorff = true
 example : TopologyByExample.CompactTests.KTwoHausdorff (OnePoint TopologyByExample.ArensFort) :=
     TopologyByExample.CompactTests.arens_k2h
