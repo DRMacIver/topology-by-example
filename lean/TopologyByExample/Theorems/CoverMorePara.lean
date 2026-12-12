@@ -1,0 +1,310 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+public import TopologyByExample.Spaces.ModifiedFort
+public import TopologyByExample.Spaces.OpcRationals
+public import TopologyByExample.Spaces.OpcRationalsSquare
+public import TopologyByExample.Spaces.OpcArensFort
+public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
+public import TopologyByExample.Spaces.CircleTwoOrigins
+public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
+public import TopologyByExample.Spaces.SimpleProducts
+public import TopologyByExample.Spaces.TychonoffCorkscrew
+public import TopologyByExample.Theorems.PositiveExtentExamples
+public import TopologyByExample.Theorems.CompactHausdorffProperties
+
+/-!
+# Hereditary paracompactness and countable extent
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+public section
+
+open Set Filter TopologicalSpace Cardinal Topology Function
+
+namespace TopologyByExample.CoverMore
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+
+open TychonoffCorkscrew in
+/-- Pull a closed discrete set back to each of the countably many planks. -/
+theorem corkscrew : ∀ s : Set Space, ¬s.Countable → ∃ x, AccPt x (𝓟 s) := by
+  apply countableExtent_iff.mpr
+  intro s hc hd
+  have h (n : ℤ) : (gluing.chart n ⁻¹' s).Countable := by
+    have he := closedEmbedding_chart n
+    exact countableExtent_iff.mp DeletedTychonoffPlank.countableExtent _
+      (hc.preimage he.continuous) (hd.preimage he.continuous.continuousOn he.injective)
+  refine ((toFinite ({.neg,.pos} : Set Space)).countable.union
+    (countable_iUnion fun n ↦ (h n).image (gluing.chart n))).mono ?_
+  intro x hx
+  obtain ⟨(_ | _ | ⟨n, y⟩), rfl⟩ := gluing.surjective_quotient x
+  · exact .inl (.inl rfl)
+  · exact .inl (.inr rfl)
+  exact .inr (mem_iUnion.mpr ⟨n,y,hx,rfl⟩)
+
+private theorem subpara [h : HereditarilyParacompactSpace X] {f : Y → X}
+    (he : IsEmbedding f) : ParacompactSpace Y :=
+  he.toHomeomorph.paracompactSpace_iff.mpr (h.out _)
+
+open OmegaOnePlusOneDoubledEndpoint in
+/-- Deleting both endpoints leaves the nonparacompact ordinal space. -/
+theorem endpoint : ¬HereditarilyParacompactSpace OmegaOnePlusOneDoubledEndpoint := by
+  intro h
+  have := subpara isOpenEmbedding_embed.isEmbedding
+  exact OmegaOne.not_compactSpace compactSpace_of_paracompactSpace_of_countablyCompactSpace
+
+private theorem almostDiscrete (E : Set X) (he : E.Finite)
+    (ho : ∀ x ∉ E, IsOpen ({x} : Set X)) : HereditarilyParacompactSpace X := by
+  classical
+  refine ⟨fun S ↦ ⟨fun α U hU hcov ↦ ?_⟩⟩
+  let F : Set S := Subtype.val ⁻¹' E
+  have hf : F.Finite := he.preimage Subtype.val_injective.injOn
+  have : Finite F := hf
+  choose i hi using iUnion_eq_univ_iff.mp hcov
+  let V := ⋃ x : F, U (i x)
+  have hv : IsOpen V := isOpen_iUnion fun x ↦ hU _
+  have hF : F ⊆ V := fun x hx ↦ mem_iUnion.mpr ⟨⟨x,hx⟩,hi x⟩
+  have hsing (y : ↥Vᶜ) : IsOpen ({y.val} : Set S) := by
+    rw [← Subtype.val_injective.preimage_image ({y.val} : Set S), image_singleton]
+    exact (ho y.val.val (fun h ↦ y.property (hF h))).preimage
+      (continuous_subtypeVal (p := fun x ↦ x ∈ S))
+  let W : F ⊕ ↥Vᶜ → Set S := Sum.elim (fun x ↦ U (i x.val)) (fun y ↦ {y.val})
+  refine ⟨_, W, ?_, iUnion_eq_univ_iff.mpr ?_, ?_, ?_⟩
+  · rintro (x|y)
+    · exact hU _
+    exact hsing y
+  · intro x
+    by_cases hx : x ∈ V
+    · obtain ⟨y, hy⟩ := mem_iUnion.mp hx
+      exact ⟨.inl y,hy⟩
+    exact ⟨.inr ⟨x,hx⟩,rfl⟩
+  · intro x
+    by_cases hx : x ∈ V
+    · refine ⟨V,hv.mem_nhds hx,(finite_range Sum.inl).subset ?_⟩
+      rintro (y|y) hy
+      · exact mem_range_self _
+      obtain ⟨z,hz,hz'⟩ := hy
+      exact (y.property ((show z = y.val from hz) ▸ hz')).elim
+    refine ⟨{x},(hsing ⟨x,hx⟩).mem_nhds rfl,(finite_singleton (.inr ⟨x,hx⟩)).subset ?_⟩
+    rintro (y|y) ⟨z,hz,rfl⟩
+    · exact (hx (mem_iUnion.mpr ⟨y,hz⟩)).elim
+    exact congrArg Sum.inr (Subtype.ext (show z = y.val from hz).symm)
+  rintro (x|y)
+  · exact ⟨_,subset_rfl⟩
+  exact ⟨i y.val,singleton_subset_iff.mpr (hi y.val)⟩
+
+open ModifiedFort in
+/-- Only the two added points need not be isolated. -/
+theorem fort : HereditarilyParacompactSpace (ModifiedFort ℝ) := by
+  apply almostDiscrete (range infty) (finite_range _)
+  intro x hx
+  cases x using ModifiedFort.rec with
+  | coe y => exact isOpen_singleton_some y
+  | infty b => exact (hx (mem_range_self b)).elim
+
+open _root_.OnePoint ArensFort in
+/-- Only the base point and infinity need not be isolated. -/
+theorem arens : HereditarilyParacompactSpace (OnePoint ArensFort) := by
+  apply almostDiscrete {OnePoint.infty,↑basePoint} (toFinite _)
+  intro x hx
+  cases x using OnePoint.rec with
+  | infty => exact (hx (.inl rfl)).elim
+  | coe y =>
+    have hy : y ≠ basePoint := fun h ↦ hx (.inr (by rw [h]; rfl))
+    simpa using isOpenEmbedding_coe.isOpenMap _ (isOpen_singleton_of_ne hy)
+
+/-- Refinement inside the finite open fibres of the first projection. -/
+theorem sierpinski : HereditarilyParacompactSpace (ℕ × Prop) := by
+  classical
+  refine ⟨fun S ↦ ⟨fun α U hU hcov ↦ ?_⟩⟩
+  choose i hi using iUnion_eq_univ_iff.mp hcov
+  let p (x : S) := x.val.1
+  have ho (x : S) : IsOpen (p ⁻¹' {p x}) :=
+    (isOpen_discrete _).preimage (continuous_fst.comp continuous_subtypeVal)
+  refine ⟨S,fun x ↦ U (i x) ∩ p ⁻¹' {p x},fun x ↦ (hU _).inter (ho x),
+    iUnion_eq_univ_iff.mpr (fun x ↦ ⟨x,hi x,rfl⟩),?_, fun x ↦ ⟨_,inter_subset_left⟩⟩
+  intro x
+  refine ⟨_,(ho x).mem_nhds rfl, Finite.of_injOn (f := fun y : S ↦ y.val.2)
+    (mapsTo_univ _ _) ?_ (toFinite univ)⟩
+  rintro y ⟨a,⟨_,hay⟩,hax⟩ z ⟨b,⟨_,hbz⟩,hbx⟩ hyz
+  exact Subtype.ext (Prod.ext ((show p a = p y from hay).symm.trans
+    ((show p a = p x from hax).trans ((show p b = p x from hbx).symm.trans hbz))) hyz)
+
+open WithOrigins in
+private theorem finiteSheets {A : Type*} [Finite A] [MetrizableSpace X] {p : X} :
+    HereditarilyParacompactSpace (WithOrigins X p A) := by
+  classical
+  refine ⟨fun S ↦ ⟨fun α U hU hcov ↦ ?_⟩⟩
+  let T := proj '' S
+  let f (x : S) : T := ⟨proj x.val, mem_image_of_mem _ x.property⟩
+  have hf : Continuous f := (continuous_proj.comp continuous_subtypeVal).subtype_mk _
+  let J := {i : A | ∀ t : T, chart i t.val ∈ S}
+  let g (i : J) (t : T) : S := ⟨chart i.val t.val,i.property t⟩
+  have hg (i : J) : Continuous (g i) :=
+    ((continuous_chart i.val).comp continuous_subtypeVal).subtype_mk _
+  have hex (x : S) : ∃ i : J, g i (f x) = x := by
+    obtain ⟨x,hx⟩ := x
+    obtain ⟨q,k,rfl⟩ := exists_mk x
+    by_cases hp : p ∈ T
+    · obtain ⟨y, hy, he⟩ := hp
+      obtain ⟨b,j,rfl⟩ := exists_mk y
+      rw [proj_mk] at he
+      subst b
+      have hv (i : A) (hi : mk p i ∈ S) : i ∈ J := by
+        rintro ⟨_,z,hz,rfl⟩
+        obtain ⟨w,l,rfl⟩ := exists_mk z
+        change mk w i ∈ S
+        by_cases hw : w = p
+        · rwa [hw]
+        rwa [mk_eq_mk_of_ne hw i l]
+      by_cases hq : q = p
+      · subst q
+        exact ⟨⟨k,hv k hx⟩,rfl⟩
+      exact ⟨⟨j,hv j hy⟩,Subtype.ext (mk_eq_mk_of_ne hq j k)⟩
+    have hk : k ∈ J := by
+      rintro ⟨_,z,hz,rfl⟩
+      obtain ⟨w,l,rfl⟩ := exists_mk z
+      have hw : w ≠ p := fun h ↦ hp ⟨_,hz,h⟩
+      change mk w k ∈ S
+      rwa [mk_eq_mk_of_ne hw k l]
+    exact ⟨⟨k,hk⟩,rfl⟩
+  have hgo (i : J) : IsOpenMap (g i) := by
+    intro V hv
+    have he : g i '' V = f ⁻¹' V ∩ Subtype.val ⁻¹' range (chart i.val) := by
+      ext x
+      constructor
+      · rintro ⟨t,ht,rfl⟩
+        exact ⟨ht,mem_range_self _⟩
+      rintro ⟨ht,b,hb⟩
+      refine ⟨f x,ht,Subtype.ext ?_⟩
+      change chart i.val (proj x.val) = x.val
+      rw [← hb]
+      rfl
+    rw [he]
+    exact (hv.preimage hf).inter ((isOpen_range_chart _).preimage continuous_subtypeVal)
+  have : ParacompactSpace T := paracompactSpace_of_pseudoMetrizableSpace
+  choose V ho hc hl hs using fun i ↦ precise_refinement (fun a ↦ g i ⁻¹' U a)
+    (fun a ↦ (hU a).preimage (hg i)) (by rw [← preimage_iUnion,hcov,preimage_univ])
+  refine ⟨J × α,fun b ↦ g b.1 '' V b.1 b.2,fun b ↦ hgo _ _ (ho _ _),
+    iUnion_eq_univ_iff.mpr ?_,?_,fun b ↦ ⟨b.2,image_subset_iff.mpr (hs _ _)⟩⟩
+  · intro x
+    obtain ⟨i,hi⟩ := hex x
+    obtain ⟨a,ha⟩ := iUnion_eq_univ_iff.mp (hc i) (f x)
+    exact ⟨(i,a),_,ha,hi⟩
+  intro x
+  choose W hw hfin using fun i ↦ hl i (f x)
+  refine ⟨f ⁻¹' ⋂ i, W i, hf.continuousAt.preimage_mem_nhds (iInter_mem.mpr hw),
+    (finite_iUnion fun i ↦ (finite_singleton i).prod (hfin i)).subset ?_⟩
+  rintro ⟨i,a⟩ ⟨_,⟨y,hy,rfl⟩,hz⟩
+  exact mem_iUnion.mpr ⟨i,rfl,y,hy,mem_iInter.mp (show f (g i y) ∈ ⋂ i, W i from hz) i⟩
+
+/-- All subspaces of a line with finitely many origins are paracompact. -/
+theorem lines {I : Type*} [Finite I] : HereditarilyParacompactSpace (LineWithOrigins I) :=
+  finiteSheets
+
+/-- The same argument applies to two copies of the circle. -/
+theorem circle : HereditarilyParacompactSpace CircleTwoOrigins := finiteSheets
+
+open LexicographicIntegerOmegaOne in
+/-- The shortest prefix construction works on every subspace. -/
+theorem lex : HereditarilyParacompactSpace LexicographicIntegerOmegaOne := by
+  classical
+  refine ⟨fun S ↦ ⟨fun α U hU hcov ↦ ?_⟩⟩
+  let V (x : S) (a : OmegaOne) : Set S := Subtype.val ⁻¹' cylinder x.val a
+  have ho (x : S) a : IsOpen (V x a) :=
+    (isOpen_cylinder x.val a).preimage continuous_subtypeVal
+  let P (x : S) (a : OmegaOne) := ∃ i, V x a ⊆ U i
+  have he (x : S) : ∃ a, Minimal (P x) a := by
+    obtain ⟨i,hi⟩ := iUnion_eq_univ_iff.mp hcov x
+    have h := (nhds_basis x.val).comap (Subtype.val : S → _)
+    rw [← nhds_subtype] at h
+    obtain ⟨a,_,ha⟩ := h.mem_iff.mp ((hU _).mem_nhds hi)
+    exact WellFoundedLT.exists_minimal inferInstance {a | P x a} ⟨a,i,ha⟩
+  choose a ha using he
+  let W (x : S) := V x (a x)
+  have heq (x y : S) (h : (W x ∩ W y).Nonempty) : W x = W y := by
+    obtain ⟨z,hx,hy⟩ := h
+    have hle (x y : S) (hx : z ∈ W x) (hy : z ∈ W y)
+        (hxy : a x ≤ a y) : W x = W y := by
+      have hyP : P y (a x) := by
+        obtain ⟨i,hi⟩ := (ha x).1
+        refine ⟨i,subset_trans ?_ hi⟩
+        intro w hw
+        exact cylinder_subset_of_common (show z.val ∈ cylinder x.val (a x) from hx)
+          (show z.val ∈ cylinder y.val (a x) from fun j hj ↦ hy j (hj.trans_le hxy)) le_rfl hw
+      have hge := (ha y).2 hyP hxy
+      exact Subset.antisymm (fun _ hw ↦ cylinder_subset_of_common (z := z.val) hy hx hge hw)
+        (fun _ hw ↦ cylinder_subset_of_common (z := z.val) hx hy hxy hw)
+    rcases le_total (a x) (a y) with hxy | hyx
+    · exact hle x y hx hy hxy
+    · exact (hle y x hy hx hyx).symm
+  refine ⟨range W,Subtype.val,?_,iUnion_eq_univ_iff.mpr ?_,?_,?_⟩
+  · rintro ⟨_,x,rfl⟩
+    exact ho x _
+  · intro x
+    exact ⟨⟨W x,mem_range_self x⟩,mem_cylinder x.val _⟩
+  · intro x
+    refine ⟨W x,(ho x _).mem_nhds (mem_cylinder x.val _),
+      (finite_singleton (⟨W x,mem_range_self x⟩ : range W)).subset ?_⟩
+    rintro ⟨_,y,rfl⟩ h
+    exact mem_singleton_iff.mpr (Subtype.ext (heq y x h))
+  rintro ⟨_,x,rfl⟩
+  exact (ha x).1
+
+private theorem compactAtDense [ParacompactSpace X] (x : X)
+    (h : ∀ V ∈ 𝓝 x, Dense V) : CompactSpace X := by
+  refine ⟨isCompact_iff_finite_subcover.mpr fun U ho hc ↦ ?_⟩
+  obtain ⟨V, hv, hcov, hl, hsub⟩ := precise_refinement U ho (eq_univ_of_univ_subset hc)
+  obtain ⟨W, hw, hf⟩ := hl x
+  refine ⟨hf.toFinset, fun y _ ↦ ?_⟩
+  obtain ⟨i,hi⟩ := iUnion_eq_univ_iff.mp hcov y
+  exact mem_biUnion (hf.mem_toFinset.mpr
+    (dense_iff_inter_open.mp (h W hw) (V i) (hv i) ⟨y,hi⟩)) (hsub i hi)
+
+open _root_.OnePoint in
+/-- Removing zero destroys compactness while infinity still has dense neighbourhoods. -/
+theorem opc : ¬HereditarilyParacompactSpace (OnePoint ℚ) := by
+  intro h
+  let S : Set (OnePoint ℚ) := {(↑(0 : ℚ) : OnePoint ℚ)}ᶜ
+  have ho : IsOpen S := isClosed_singleton.isOpen_compl
+  let x : S := ⟨∞,by simp [S]⟩
+  have : ParacompactSpace S := h.out S
+  have hk : IsCompact S := isCompact_iff_compactSpace.mpr (compactAtDense x (by
+    intro V hv
+    have hx : Subtype.val '' V ∈ 𝓝 (∞ : OnePoint ℚ) := by
+      change _ ∈ 𝓝 x.val
+      rw [← ho.isOpenEmbedding_subtypeVal.map_nhds_eq]
+      exact image_mem_map hv
+    simpa only [Subtype.val_injective.preimage_image] using
+      (OpcRationals.dense_of_mem_nhds_infty hx).preimage ho.isOpenEmbedding_subtypeVal.isOpenMap))
+  obtain ⟨u,_,hu,ht⟩ := exists_seq_strictMono_tendsto (0 : ℚ)
+  have hc := OnePoint.isClosed_image_coe.mpr
+    ⟨ht.isCompact_insert_range.isClosed,ht.isCompact_insert_range⟩
+  have he : ((↑) : ℚ → OnePoint ℚ) '' range u =
+      S ∩ ((↑) : ℚ → OnePoint ℚ) '' insert 0 (range u) := by
+    refine subset_antisymm ?_ ?_
+    · rintro _ ⟨_, ⟨n,rfl⟩,rfl⟩
+      exact ⟨fun h ↦ (hu _).ne (coe_injective h),_,.inr (mem_range_self n),rfl⟩
+    rintro _ ⟨hx,y,hy,rfl⟩
+    exact ⟨y,hy.resolve_left (fun hy ↦ hx (congrArg _ hy)),rfl⟩
+  have hu' : IsCompact (range u) :=
+    isOpenEmbedding_coe.isEmbedding.isCompact_iff.mpr (he.symm ▸ hk.inter_right hc)
+  obtain ⟨n,hn⟩ := hu'.isClosed.mem_of_tendsto ht (Eventually.of_forall mem_range_self)
+  exact (hu n).ne hn
+
+/-- The first factor embeds at any point of the second. -/
+theorem square : ¬HereditarilyParacompactSpace (OnePoint ℚ × OnePoint ℚ) := by
+  intro h
+  apply opc
+  refine ⟨fun S ↦ subpara (f := fun x : S ↦ (x.val,(OnePoint.infty : OnePoint ℚ))) ?_⟩
+  exact IsEmbedding.of_comp (continuous_subtypeVal.prodMk continuous_const)
+    continuous_fst IsEmbedding.subtypeVal
+
+end TopologyByExample.CoverMore

@@ -458,7 +458,7 @@ private theorem bounded_infty {K : Set (OnePoint A)} (hk : IsClosed K) (hm : ∞
   exact hs.bddAbove.mono fun x hx ↦ by_contra fun h ↦ he (.inl ⟨x, h, rfl⟩) hx
 
 include hb in
-private theorem onePoint [NoMaxOrder A] [NoncompactSpace A] [LocallyCompactSpace A]
+private theorem onePoint [NoncompactSpace A] [LocallyCompactSpace A]
     (hk : ∀ a : A, IsCompact (Iic a))
     (hd : ∀ a : A, ∃ D : Set A, D.Countable ∧ Iic a ⊆ closure D) :
     CozeroComplementedSpace (OnePoint A) := by
