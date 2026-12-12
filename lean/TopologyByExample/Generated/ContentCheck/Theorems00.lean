@@ -9,6 +9,7 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.OnePoint
@@ -100,6 +101,7 @@ public import TopologyByExample.Theorems.Composants
 public import TopologyByExample.Theorems.ConcentratedSelection
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CoreCompactPower
 public import TopologyByExample.Theorems.CoreCompactTransfers
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableExtent
@@ -189,6 +191,7 @@ public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.NestedSubcontinua
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
+public import TopologyByExample.Theorems.NormalDimension
 public import TopologyByExample.Theorems.NormalParacompactScattered
 public import TopologyByExample.Theorems.NormalRealProduct
 public import TopologyByExample.Theorems.NotT1BiconnectedNoDispersion
@@ -237,6 +240,7 @@ public import TopologyByExample.Theorems.PolishSpacesSmallStrata
 public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 public import TopologyByExample.Theorems.PolishSpacesZeroDimClose
 public import TopologyByExample.Theorems.PortAdjunction
+public import TopologyByExample.Theorems.PrespectralPower
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
@@ -602,6 +606,22 @@ assert_standard_axioms Topology.IsClosedEmbedding.paracompactSpace
 -- closure-neighbourhood-regular-open: If the closure of every neighbourhood of $x$ is a neighbourhood of $y$, every regular open set containing $x$ contains $y$
 noncomputable example := @TopologyByExample.closure_mem_nhds_consequences
 assert_standard_axioms TopologyByExample.closure_mem_nhds_consequences
+-- cofinite-point-baire: A cofinite-point extension is Baire iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (BaireSpace (TopologyByExample.CofinitePoint X)) ↔ (BaireSpace X) :=
+    TopologyByExample.CofinitePoint.baireSpace_iff
+-- cofinite-point-compact: Every cofinite-point extension is compact
+example (X : Type u) [TopologicalSpace X] :
+    ((CompactSpace (TopologyByExample.CofinitePoint X))) :=
+    TopologyByExample.CofinitePoint.compactSpace
+-- cofinite-point-first-countable: First countability of a cofinite-point extension
+example (X : Type u) [TopologicalSpace X] :
+    ((FirstCountableTopology (TopologyByExample.CofinitePoint X)) → (FirstCountableTopology X)) ∧ ((T1Space X) → (FirstCountableTopology (TopologyByExample.CofinitePoint X)) → (Countable X)) ∧ ((Countable X) → (FirstCountableTopology X) → (FirstCountableTopology (TopologyByExample.CofinitePoint X))) :=
+    ⟨TopologyByExample.CofinitePoint.reflectFirstCountable, fun _ _ ↦ TopologyByExample.CofinitePoint.countable_of_firstCountable, fun _ _ ↦ TopologyByExample.CofinitePoint.firstCountable⟩
+-- cofinite-point-hyperconnected: Hyperconnectedness of a cofinite-point extension
+example (X : Type u) [TopologicalSpace X] :
+    ((PreirreducibleSpace (TopologyByExample.CofinitePoint X)) → (PreirreducibleSpace X)) ∧ ((PreirreducibleSpace X) → (Finite X) ∨ (PreirreducibleSpace (TopologyByExample.CofinitePoint X))) :=
+    ⟨TopologyByExample.CofinitePoint.reflectHyperconnected, fun h ↦ or_iff_not_imp_left.mpr (fun hn ↦ by have : Infinite X := ⟨hn⟩; exact TopologyByExample.CofinitePoint.hyperconnected)⟩
 -- collapse-not-first-countable: Collapsing a set containing an infinite closed discrete set of non-interior points destroys first countability
 noncomputable example := @TopologyByExample.Collapse.not_firstCountableTopology
 assert_standard_axioms TopologyByExample.Collapse.not_firstCountableTopology
@@ -821,6 +841,10 @@ assert_standard_axioms TopologyByExample.DendriteTheory.exists_interval_homeomor
 example (X : Type u) [TopologicalSpace X] [Countable X] [LocallyCompactSpace X] [T2Space X] :
     SecondCountableTopology X :=
     TopologyByExample.secondCountableTopology_of_countable_of_locallyCompact_of_t2
+-- countable-power-compact-open-basis: A countable power is prespectral iff the space is compact and prespectral
+example (X : Type u) [TopologicalSpace X] :
+    ((PrespectralSpace (ℕ → X)) → (PrespectralSpace X)) ∧ ((PrespectralSpace (ℕ → X)) → (CompactSpace X)) ∧ ((PrespectralSpace X) → (CompactSpace X) → (PrespectralSpace (ℕ → X))) :=
+    ⟨fun h ↦ (TopologyByExample.prespectralSpace_pi_nat_iff.1 h).1, fun h ↦ (TopologyByExample.prespectralSpace_pi_nat_iff.1 h).2, fun h₁ h₂ ↦ TopologyByExample.prespectralSpace_pi_nat_iff.2 ⟨h₁, h₂⟩⟩
 -- countable-power-compact-open-homeo-group: The compact-open group property passes from the countable power of a Hausdorff space to the space
 example (X : Type u) [TopologicalSpace X] :
     ((T2Space X) → (TopologyByExample.CompactOpenHomeoGroup (ℕ → X)) → (TopologyByExample.CompactOpenHomeoGroup X)) :=
@@ -837,6 +861,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
     ContractibleSpace (ℕ → X) :=
     TopologyByExample.PolishSpaces.piNat_contractible
+-- countable-power-core-compact: A countable power is core-compact iff the space is compact and core-compact
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CoreCompactSpace (ℕ → X)) → (TopologyByExample.CoreCompactSpace X)) ∧ ((TopologyByExample.CoreCompactSpace (ℕ → X)) → (CompactSpace X)) ∧ ((TopologyByExample.CoreCompactSpace X) → (CompactSpace X) → (TopologyByExample.CoreCompactSpace (ℕ → X))) :=
+    ⟨fun h ↦ (TopologyByExample.coreCompactSpace_pi_nat_iff.1 h).1, fun h ↦ (TopologyByExample.coreCompactSpace_pi_nat_iff.1 h).2, fun h₁ h₂ ↦ TopologyByExample.coreCompactSpace_pi_nat_iff.2 ⟨h₁, h₂⟩⟩
 -- countable-power-dyadic: Countable powers preserve dyadic compactness
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
     TopologyByExample.DyadicSpace (ℕ → X) :=
@@ -2518,6 +2546,10 @@ example (X : Type u) [TopologicalSpace X] :
 -- weak-p-not-p-existence: A weak P-point which is not a P-point
 noncomputable example := @TopologyByExample.SpecialPoints.exists_weakPPoint_not_pPoint
 assert_standard_axioms TopologyByExample.SpecialPoints.exists_weakPPoint_not_pPoint
+-- weakly-infinite-dimensional-implies-normal: Weakly infinite-dimensional spaces are normal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.WeaklyInfiniteDimensionalSpace X] :
+    NormalSpace X :=
+    TopologyByExample.PolishSpaces.normalSpace_of_weaklyInfiniteDimensional
 -- wedge-cardinality-at-most-c: Closed-point wedges and cardinality at most continuum
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (Cardinal.mk X ≤ Cardinal.continuum) → (Cardinal.mk Y ≤ Cardinal.continuum) → (Cardinal.mk (TopologyByExample.ClosedPointWedge X Y) ≤ Cardinal.continuum)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (Cardinal.mk (TopologyByExample.ClosedPointWedge X Y) ≤ Cardinal.continuum) → (Cardinal.mk X ≤ Cardinal.continuum)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (Cardinal.mk (TopologyByExample.ClosedPointWedge X Y) ≤ Cardinal.continuum) → (Cardinal.mk Y ≤ Cardinal.continuum)) :=

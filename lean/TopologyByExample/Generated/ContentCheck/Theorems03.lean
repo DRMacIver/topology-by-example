@@ -9,6 +9,7 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.OnePoint
@@ -103,6 +104,7 @@ public import TopologyByExample.Theorems.ContinuumArcs
 public import TopologyByExample.Theorems.CoreCompactTransfers
 public import TopologyByExample.Theorems.CountableClopenEnvelopes
 public import TopologyByExample.Theorems.CountableClosedMetacompactCover
+public import TopologyByExample.Theorems.CountableCoherentDirected
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.CountableExtentEmbeddings
@@ -185,6 +187,8 @@ public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.NagataSmirnov
+public import TopologyByExample.Theorems.NoetherianParacompact
+public import TopologyByExample.Theorems.NormalDimension
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenExtensionArcs
 public import TopologyByExample.Theorems.OpenNatExtension
@@ -229,6 +233,7 @@ public import TopologyByExample.Theorems.PolishSpacesSmallStrata
 public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 public import TopologyByExample.Theorems.PolishSpacesZeroDimClose
 public import TopologyByExample.Theorems.PortAdjunction
+public import TopologyByExample.Theorems.PowerLowerBound
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.ProductTransfersExtra
 public import TopologyByExample.Theorems.PrueferPart01
@@ -524,6 +529,10 @@ assert_standard_axioms TopologyByExample.fullyT4Space_of_isClosedEmbedding
 -- closures-of-open-sets-meet: If the closures of any two nonempty open sets meet, the space is connected and is Urysohn only if it has at most one point
 noncomputable example := @TopologyByExample.preconnectedSpace_and_not_t25_of_closure_inter_closure
 assert_standard_axioms TopologyByExample.preconnectedSpace_and_not_t25_of_closure_inter_closure
+-- cofinite-point-t2: A cofinite-point extension is Hausdorff iff the space is discrete
+example (X : Type u) [TopologicalSpace X] :
+    ((T2Space (TopologyByExample.CofinitePoint X)) → (DiscreteTopology X)) ∧ ((DiscreteTopology X) → (T2Space (TopologyByExample.CofinitePoint X))) :=
+    ⟨TopologyByExample.CofinitePoint.t2Space_iff.mp, TopologyByExample.CofinitePoint.t2Space_iff.mpr⟩
 -- compact-connected-t2-slh-implies-strongly-2-homogeneous: Compact connected Hausdorff strongly locally homogeneous spaces are strongly 2-homogeneous
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] :
     TopologyByExample.StronglyTwoHomogeneousSpace X :=
@@ -594,6 +603,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizab
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] :
     TopologicalSpace.MetrizableSpace X :=
     TopologyByExample.metrizableSpace_of_isCompletelyMetrizableSpace
+-- completely-regular-less-than-continuum-implies-zero-dimensional: Completely regular spaces smaller than the continuum are zero-dimensional
+example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
+    ZeroDimensionalSpace X :=
+    TopologyByExample.PolishSpaces.zeroDimensional_of_completelyRegular_small h2
 -- completely-regular-t0-implies-functionally-hausdorff: Completely regular T₀ spaces are functionally Hausdorff
 example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [T0Space X] :
     TopologyByExample.FunctionallyHausdorffSpace X :=
@@ -660,6 +673,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace 
 example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.ArcConnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_countable_of_arcConnectedSpace
+-- countable-coherent-core-compact-d-space-implies-locally-compact: Countable coherent core-compact d-spaces are locally compact
+example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.CoherentSpace X] [TopologyByExample.CoreCompactSpace X] [TopologyByExample.DSpace X] :
+    LocallyCompactSpace X :=
+    TopologyByExample.CountableCoherentCore.locallyCompactSpace_of_dSpace
 -- countable-core-compact-scott-d-space-implies-sober: Countable core-compact dcpos in the Scott topology are sober
 example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.CoreCompactSpace X] [TopologyByExample.ScottTopologySpace X] [TopologyByExample.DSpace X] :
     TopologyByExample.SoberSpace X :=
@@ -699,6 +716,10 @@ assert_standard_axioms TopologyByExample.not_arcConnectedSpace_and_not_locallyAr
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BihomogeneousSpace X] :
     TopologyByExample.BihomogeneousSpace (ℕ → X) :=
     TopologyByExample.PolishSpaces.piNat_bihomogeneous
+-- countable-power-cardinality-less-than-c: A countable power has cardinality below the continuum iff the space has at most one point
+example (X : Type u) [TopologicalSpace X] :
+    ((Cardinal.mk (ℕ → X) < Cardinal.continuum) → (Subsingleton X)) ∧ ((Subsingleton X) → (Cardinal.mk (ℕ → X) < Cardinal.continuum)) :=
+    ⟨TopologyByExample.cardinalityLessThanContinuum_pi_nat_iff.1, TopologyByExample.cardinalityLessThanContinuum_pi_nat_iff.2⟩
 -- countable-power-connected: A countable power is connected iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (PreconnectedSpace (ℕ → X)) ↔ (PreconnectedSpace X) :=
@@ -1052,6 +1073,10 @@ assert_standard_axioms TopologyByExample.metacompactSpace_inf_generateFrom_singl
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyParacompactSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [NormalSpace X] [T1Space X] :
     PerfectlyNormalSpace X :=
     TopologyByExample.CompactHausdorff.hereditarilyParacompact_ccc_normal_t1_perfectlyNormal h2
+-- hereditarily-paracompact-hyperconnected-implies-noetherian: Hereditarily paracompact hyperconnected spaces are Noetherian
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyParacompactSpace X] [PreirreducibleSpace X] :
+    TopologicalSpace.NoetherianSpace X :=
+    TopologyByExample.noetherianSpace_of_hereditarilyParacompactSpace_of_preirreducibleSpace
 -- homogeneous-baire-cds-not-punctiform-implies-locally-connected: Local connectedness in homogeneous Baire spaces with a countable dispersion set
 example (X : Type u) [TopologicalSpace X] [T2Space X] [RegularSpace X] [SecondCountableTopology X] [BaireSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.HasCountableDispersionSet X] (h7 : ¬(TopologyByExample.PunctiformSpace X)) :
     LocallyConnectedSpace X :=
@@ -1265,6 +1290,10 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
     TopologyByExample.HasIsolatedPoint X :=
     TopologyByExample.PolishSpaces.nonempty_subsingleton_hasIsolatedPoint
+-- normal-less-than-continuum-implies-dim-at-most-one: Normal spaces smaller than the continuum have dimension at most one
+example (X : Type u) [TopologicalSpace X] [NormalSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
+    TopologyByExample.DimAtMostOneSpace X :=
+    TopologyByExample.PolishSpaces.dimAtMostOne_of_normal_small h2
 -- normality-countable-clopen-envelopes: Normality from countable clopen envelopes
 noncomputable example := @TopologyByExample.normalSpace_of_countable_clopen_envelopes
 assert_standard_axioms TopologyByExample.normalSpace_of_countable_clopen_envelopes
@@ -2236,6 +2265,10 @@ assert_standard_axioms TopologyByExample.towerNumber_le_continuum
 -- truncated-bounded-metric: Truncation gives an equivalent bounded metric
 noncomputable example := @TopologyByExample.BoundedMetrics.cappedMetric_spec
 assert_standard_axioms TopologyByExample.BoundedMetrics.cappedMetric_spec
+-- ultraconnected-implies-dim-at-most-one: Ultraconnected spaces have dimension at most one
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] :
+    TopologyByExample.DimAtMostOneSpace X :=
+    TopologyByExample.PolishSpaces.dimAtMostOne_of_ultraconnected
 -- ultraconnected-implies-normal: Ultraconnected spaces are normal
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] :
     NormalSpace X :=

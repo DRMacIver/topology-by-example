@@ -39,6 +39,7 @@ public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
@@ -1844,6 +1845,10 @@ example (X : Type u) [TopologicalSpace X] :
 -- closed-extension
 example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.ClosedExtension X) :=
+    inferInstance
+-- cofinite-point
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.CofinitePoint X) :=
     inferInstance
 -- countable-power
 example (X : Type u) [TopologicalSpace X] :

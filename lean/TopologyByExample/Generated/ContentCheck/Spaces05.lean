@@ -1364,5 +1364,8 @@ noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSp
 -- van-mill-pol-baire-space: baire = true
 example : BaireSpace TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace :=
     TopologyByExample.OpenProblemFrontierSpaces.vanMillPolBaireSpace_baire
+-- van-mill-pol-baire-space: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace) :=
+    by intro h; apply TopologyByExample.OpenProblemFrontierSpaces.vanMillPolBaireSpace_countablePower_not_baire; infer_instance
 
 end TopologyByExample.Generated.ContentCheck.Spaces05
