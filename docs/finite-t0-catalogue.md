@@ -420,3 +420,22 @@ extensions supply twelve profiles including the fan constructions.
 Reproduce the certificates with
 `uv run tools/gen_finite_t0_split_sphere.py --check` and
 `uv run tools/gen_finite_t0_split_rows.py --check`.
+
+### Rigid wedges and isolated points
+
+Identify point 81 in the 113-point extension with its counterpart in
+either a 114-point variant or the 214-point extension. The joint has
+the unique largest principal ideal, so every automorphism fixes it.
+The larger summand remains connected after removing the joint and
+cannot fit inside the smaller summand. Rigidity of both summands
+therefore gives rigidity of the wedge. The fixed point and homotopy
+proofs use the two summand retractions.
+
+These 226- and 326-point wedges have Euler characteristic −1. Adding
+one isolated point gives rigid examples of Euler characteristic zero.
+The planner also uses four more pairs of distinct connected summands.
+Together with derived constructions this brings 36 further profiles
+within the cap. Lean enumerated 2,198 sizes at most 1,000, including
+1,904 below 200, with 62 profiles still outside the size calculation.
+Check the extra leaf in the 114-point variant with
+`uv run tools/gen_finite_t0_split_marked.py --check`.

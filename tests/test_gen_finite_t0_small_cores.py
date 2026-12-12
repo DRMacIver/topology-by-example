@@ -156,3 +156,9 @@ def test_split_gluing():
         assert {collapse[j] for j in range(156) if mask >> j & 1} == {
             j for j in range(154) if base[i] >> j & 1
         }
+
+
+def test_split_marked():
+    import gen_finite_t0_split_marked as marked
+
+    assert marked.OUTPUT.read_text() == marked.generate()

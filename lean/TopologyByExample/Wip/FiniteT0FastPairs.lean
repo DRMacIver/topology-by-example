@@ -117,27 +117,33 @@ private theorem comparable [PartialOrder X] [Topology.IsUpperSet X] {r : Slices.
   push Not at hn
   exact hn
 
-theorem pair_agrees [Finite X] [Finite Y] [T0Space X] [T0Space Y]
+theorem pair_agrees_of_nonempty [Nonempty Y] [Finite X] [Finite Y] [T0Space X] [T0Space Y]
     [PartialOrder X] [PartialOrder Y] [Topology.IsUpperSet X] [Topology.IsUpperSet Y]
     {r s : Slices.Row 32} {z : Bool}
     (h : ∀ i, (coordinate i).holds X ↔ r i = true)
     (k : ∀ i, (coordinate i).holds Y ↔ s i = true)
-    (hd : r 0 = false ∧ s 0 = false)
+    (hd : r 0 = false ∧ (s 0 = false ∨ r 4 = false))
     (hm : (∀ f : (X ⊕ Y) ≃ₜ (X ⊕ Y), f '' range inl = range inl) ∨
       ((r 7 && s 7) = false ∧ (r 20 || s 20) = false))
     (he : eulerNumber X + eulerNumber Y = 0 ↔ z = true) :
     ∀ i, (coordinate i).holds (X ⊕ Y) ↔ pairRow r s z i = true := by
   obtain ⟨x, y, hxy, hne⟩ := comparable h hd.1
-  obtain ⟨a, b, hab, hne'⟩ := comparable k hd.2
+  obtain ⟨a⟩ := ‹Nonempty Y›
   have : Nonempty X := ⟨x⟩
   have : Nonempty Y := ⟨a⟩
   have nd : ¬ DiscreteTopology (X ⊕ Y) := fun d ↦ hne (inl_injective
     (FiniteT0.discreteTopology_iff_le_eq.mp d _ _ (inl_le_inl_iff.mpr hxy)))
   have na : ¬ AlmostDiscreteSpace (X ⊕ Y) := by
     intro ha
-    obtain ⟨p, -, hp⟩ := almostDiscreteSpace_iff_isMax.mp ha
+    obtain ⟨p, hn, hp⟩ := almostDiscreteSpace_iff_isMax.mp ha
     cases p with
-    | inl _ => exact hne' ((isMax_inr_iff.mp (hp (inr a) inr_ne_inl)).eq_of_le hab)
+    | inl q =>
+      rcases hd.2 with e | e
+      · obtain ⟨u, v, huv, ne⟩ := comparable k e
+        exact ne ((isMax_inr_iff.mp (hp (inr u) inr_ne_inl)).eq_of_le huv)
+      apply Bool.false_ne_true (e.symm.trans ((h 4).mp ?_))
+      exact almostDiscreteSpace_iff_isMax.mpr ⟨q, fun hq ↦ hn (isMax_inl_iff.mpr hq),
+        fun u hu ↦ isMax_inl_iff.mp (hp (inl u) (fun e ↦ hu (inl_injective e)))⟩
     | inr _ => exact hne ((isMax_inl_iff.mp (hp (inl x) inl_ne_inr)).eq_of_le hxy)
   have ns : ¬ Subsingleton (X ⊕ Y) := fun hs ↦ inl_ne_inr (hs.elim (inl x) (inr a))
   have nc : ¬ PreconnectedSpace (X ⊕ Y) := not_preconnectedSpace_sum
@@ -181,6 +187,20 @@ theorem pair_agrees [Finite X] [Finite Y] [T0Space X] [T0Space Y]
     hh.simplyConnected, hh.aspherical, hh.abelianFundamentalGroup, hh.finiteFundamentalGroup,
     hh.torsionFreeFundamentalGroup, hh.acyclic, hh.rationallyAcyclic, hh.torsionFreeHomology,
     hh.trivialFirstHomology, hz]
+
+theorem pair_agrees [Finite X] [Finite Y] [T0Space X] [T0Space Y]
+    [PartialOrder X] [PartialOrder Y] [Topology.IsUpperSet X] [Topology.IsUpperSet Y]
+    {r s : Slices.Row 32} {z : Bool}
+    (h : ∀ i, (coordinate i).holds X ↔ r i = true)
+    (k : ∀ i, (coordinate i).holds Y ↔ s i = true)
+    (hd : r 0 = false ∧ s 0 = false)
+    (hm : (∀ f : (X ⊕ Y) ≃ₜ (X ⊕ Y), f '' range inl = range inl) ∨
+      ((r 7 && s 7) = false ∧ (r 20 || s 20) = false))
+    (he : eulerNumber X + eulerNumber Y = 0 ↔ z = true) :
+    ∀ i, (coordinate i).holds (X ⊕ Y) ↔ pairRow r s z i = true := by
+  obtain ⟨a, _, _, _⟩ := comparable k hd.2
+  have : Nonempty Y := ⟨a⟩
+  exact pair_agrees_of_nonempty h k ⟨hd.1, .inl hd.2⟩ hm he
 
 /-- When one Euler number vanishes, the two zero flags already suffice. -/
 def eulerCheck (a b : Code) (w v : ℕ) : Bool :=

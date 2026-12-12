@@ -23,6 +23,13 @@ SMALL_ORDERS = {
     "SplitRows": split.rows,
     "SplitJoinedRows": split.joined_rows,
 }
+# The wedge identifies a single maximum of each summand.
+SPLIT_WEDGES = {
+    1687692480: ("FixedWedge.splitFree", 114 + 113 - 1, 42 + 41 - 1),
+    1150821568: ("FixedWedge.splitTorsion", 214 + 113 - 1, 78 + 41 - 1),
+    3836740800: ("FixedWedge.isolatedFree", 114 + 113, 42 + 41),
+    3299869888: ("FixedWedge.isolatedTorsion", 214 + 113, 78 + 41),
+}
 # A rigid acyclic Higman order joined to a fixed-point model of the circle.
 ACYCLIC_WEDGES = compact.MARKED_WEDGES | {2761434304: (2090345664, 2778211520)}
 # Use the uncut torsion summand first and the semiregular completion second.
@@ -150,7 +157,11 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
             n = len(down)
             m = sum(not any(b >> i & 1 for b in down[i + 1:]) for i in range(n))
             offer(w, n, m, result.direct, compact.doubles.Source(n, w, name))
-    # Only pairs of original codes can use the order and Euler checks.
+            if result.direct.get(w) and result.direct[w].namespace == name:
+                sources[w] = result.direct[w]
+    for w, (_, n, m) in SPLIT_WEDGES.items():
+        offer(w, n, m, result.direct, compact.doubles.Source(n, w, "SplitWedges"))
+    # Only direct codes can use the order and Euler checks.
     data = compact.unions.metrics(sources)
     for w, (n, x, y) in sorted(compact.unions.candidates(data).items()):
         offer(w, n, costs[x][1] + costs[y][1], result.pairs, (x, y))
@@ -225,15 +236,19 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
 def recipes(p: compact.Plan) -> dict[int, str]:
     """Build in dependency order, retaining only fully concrete derivations."""
     roots = p.direct.keys() - compact.MARKED - compact.STRUCTURAL.keys() - compact.FIXED_WEDGES.keys()
+    roots.difference_update(SPLIT_WEDGES)
     roots.update(w for w, source in p.direct.items() if source.namespace in SMALL_ORDERS)
     entries = {w: f".ofCode {compact.row(p.direct[w])}" for w in sorted(roots)}
+    for w, source in sorted(p.direct.items()):
+        if source.namespace == "SplitWedges":
+            entries[w] = SPLIT_WEDGES[w][0]
     for w, (x, y) in sorted(p.pairs.items()):
         if x in roots and y in roots and distinct_sum(x, y) != w:
             term = compact.proof(p, w)
             assert term.startswith("(pair_word ")
             entries[w] = term[1:-1].replace("pair_word ", "Certified.pair ", 1)
     for w, (module, term, _) in sorted(compact.STRUCTURAL.items()):
-        if w not in p.direct or w in ACYCLIC_WEDGES or w in roots:
+        if w not in p.direct or w in ACYCLIC_WEDGES or w in entries:
             continue
         if (w in compact.FENCED_SEEDS and module != "FastAttachmentRows") or module in {
             "FastFixedAbelian", "FastFixedCircle", "FastPuncturedRows",
@@ -394,6 +409,7 @@ def generate(p: compact.Plan, count: int = 12) -> str:
     ])
     for name in SMALL_ORDERS:
         imports.insert(-1, f"public import TopologyByExample.Wip.FiniteT0{name}")
+    imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0SplitWedges")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFence")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFan")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastProductLayers")
