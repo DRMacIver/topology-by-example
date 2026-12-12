@@ -1,7 +1,6 @@
 ---
 name: Anticompact
 aliases: []
-role: secondary
 cross_ids:
   pi-base: P000136
 lean: TopologyByExample.AnticompactSpace X

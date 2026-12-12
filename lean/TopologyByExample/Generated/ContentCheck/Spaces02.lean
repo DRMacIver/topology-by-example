@@ -72,6 +72,7 @@ public import TopologyByExample.Spaces.RealLayeredSpace
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
 public import TopologyByExample.Spaces.SineCurves
+public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.SolomonCovering
 public import TopologyByExample.Spaces.SolomonFamilies
 public import TopologyByExample.Spaces.SolomonMaximality
@@ -2104,6 +2105,23 @@ example : TopologyByExample.UltraconnectedSpace TopologyByExample.Spaces.RealLay
 -- real-layered-space: uniquely-homogeneous = true
 example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.RealLayeredSpace.X :=
     TopologyByExample.Spaces.RealLayeredSpace.unique
+-- small-fedorchuk
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.SmallFedorchuk.Space required_pos_diamond) := inferInstance
+-- small-fedorchuk: anticompact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.AnticompactSpace (TopologyByExample.SmallFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.SmallFedorchuk.anticompactSpace required_pos_diamond
+-- small-fedorchuk: countable-tightness = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyTightSpace (TopologyByExample.SmallFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.SmallFedorchuk.countablyTightSpace required_pos_diamond
+-- small-fedorchuk: countably-compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CountablyCompactSpace (TopologyByExample.SmallFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.SmallFedorchuk.countablyCompactSpace required_pos_diamond
+-- small-fedorchuk: finite = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Finite (TopologyByExample.SmallFedorchuk.Space required_pos_diamond)) :=
+    TopologyByExample.SmallFedorchuk.not_finite required_pos_diamond
+-- small-fedorchuk: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.SmallFedorchuk.Space required_pos_diamond) :=
+    TopologyByExample.SmallFedorchuk.t2Space required_pos_diamond
 -- solomon-scattered
 noncomputable example : TopologicalSpace TopologyByExample.SolomonScattered := inferInstance
 -- solomon-scattered: completely-regular = true

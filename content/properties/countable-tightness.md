@@ -1,7 +1,6 @@
 ---
 name: Countable tightness
 aliases: [Countably tight]
-role: secondary
 cross_ids:
   pi-base: P000081
 lean: TopologyByExample.CountablyTightSpace X

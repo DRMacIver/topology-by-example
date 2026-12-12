@@ -1,12 +1,12 @@
 ---
 name: First-countable Lindelöf Hausdorff spaces have size at most continuum
-kind: general
+kind: implication
+hypotheses: [t2, first-countable, lindelof]
+conclusion: cardinality-at-most-c
 status: lean
 lean: TopologyByExample.CardinalFunctions.cardinal_le_continuum_of_firstCountable_lindelof
 references:
   - {source: juhasz-1980-cardinal, locator: '§2, consequence of the Lindelöf-degree and character bound'}
-concerns:
-  properties: [first-countable, lindelof, t2]
 ---
 ## Statement
 

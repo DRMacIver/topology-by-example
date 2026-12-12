@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Prelude
+public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
@@ -46,6 +47,7 @@ public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Theorems.AbelianCog
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.AnticompactCoherent
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcJoining
@@ -172,6 +174,7 @@ public import TopologyByExample.Theorems.FunctionHomeoFixed
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HSpaceProducts
 public import TopologyByExample.Theorems.HahnMazurkiewicz
+public import TopologyByExample.Theorems.HarvestedImplications
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.HewittRealcompactification
@@ -235,6 +238,7 @@ public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.PointwiseSeparation
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishCdhPunctiform
+public import TopologyByExample.Theorems.PolishGraph
 public import TopologyByExample.Theorems.PolishGroupDispersion
 public import TopologyByExample.Theorems.PolishHomogeneousDispersion
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
@@ -307,6 +311,10 @@ public import TopologyByExample.Theorems.UniformConeMetacompact
 public import TopologyByExample.Theorems.UniformConePaths
 public import TopologyByExample.Theorems.UniformConeTransfers
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WeakConvergence
+public import TopologyByExample.Theorems.WeakConvergenceSum
+public import TopologyByExample.Theorems.WeakSeparationPFA
+public import TopologyByExample.Theorems.WeakSeparationSum
 public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
@@ -434,6 +442,10 @@ example (X : Type u) [TopologicalSpace X] [T0Space X] [AlexandrovDiscrete X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     CompletelyNormalSpace X :=
     TopologyByExample.AlmostDiscreteSpace.completelyNormalSpace
+-- anticompact-implies-coherent: Anticompact spaces are coherent
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] :
+    TopologyByExample.CoherentSpace X :=
+    TopologyByExample.coherentSpace_of_anticompactSpace
 -- anticompact-sigma-compact-implies-countable: Anticompact σ-compact spaces are countable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [SigmaCompactSpace X] :
     Countable X :=
@@ -1203,6 +1215,10 @@ example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
     TopologyByExample.SoberSpace X :=
     TopologyByExample.soberSpace_of_finite_of_t0Space
+-- first-countable-ccc-hausdorff-cardinality: First-countable ccc Hausdorff spaces have size at most the continuum
+example (X : Type u) [TopologicalSpace X] [T2Space X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [FirstCountableTopology X] :
+    Cardinal.mk X ≤ Cardinal.continuum :=
+    TopologyByExample.HarvestedImplications.cardinal_le_continuum_of_ccc_firstCountable h2
 -- first-countable-unique-sequential-limits-implies-t2: First countable spaces with unique sequential limits are Hausdorff
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
     T2Space X :=
@@ -1425,6 +1441,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizab
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] :
     LocallyCompactSpace X :=
     TopologyByExample.PolishSpaces.locallyConnected_embeddableInRealLine_locallyCompact
+-- locally-connected-zero-dimensional-lindelof-implies-second-countable: Locally connected zero-dimensional Lindelöf spaces are second countable
+example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] [LindelofSpace X] :
+    SecondCountableTopology X :=
+    TopologyByExample.HarvestedImplications.secondCountable_of_locallyConnected_zeroDimensional_lindelof
 -- ma-aleph-one-compact-t2-hereditarily-separable-implies-perfectly-normal: Under $\mathsf{MA}(\aleph_1)$, hereditarily separable compact Hausdorff spaces are perfectly normal
 noncomputable example := @TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_hereditarilySeparable_perfectlyNormal
 assert_standard_axioms TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_hereditarilySeparable_perfectlyNormal
@@ -1763,6 +1783,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((WeaklyLocallyCompactSpace (TopologyByExample.PathlessCone X)) → (CompactSpace X)) :=
     fun h ↦ by let := h; exact TopologyByExample.PathlessCone.compactSpace_of_weaklyLocallyCompactSpace
+-- pfa-tower-sequential: Countably tight locally compact Hausdorff spaces are sequential under PFA and the tower hypothesis
+example (a1 : TopologyByExample.SetTheory.PFA) (a2 : TopologyByExample.towerNumber = Cardinal.continuum) (X : Type u) [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] [TopologyByExample.CountablyTightSpace X] :
+    SequentialSpace X :=
+    TopologyByExample.CompactHausdorff.sequential_of_pfa_tower_t2_weaklyLocallyCompact a1 a2
 -- plane-open-separation-continuum: A continuum outside two disjoint plane opens
 noncomputable example := @TopologyByExample.PlaneRectangle.exists_compact_connected_outside
 assert_standard_axioms TopologyByExample.PlaneRectangle.exists_compact_connected_outside
@@ -2172,6 +2196,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscret
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
     ¬(TopologyByExample.HasNontrivialConvergentSequence X) :=
     TopologyByExample.CompactHausdorff.sequentiallyDiscrete_not_hasNontrivialConvergentSequence
+-- sequentially-discrete-implies-unique-sequential-limits: Sequentially discrete spaces have unique sequential limits
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
+    TopologyByExample.UniqueSequentialLimitsSpace X :=
+    TopologyByExample.uniqueSequentialLimitsSpace_of_sequentiallyDiscreteSpace
 -- sigma-compact-implies-lindelof: σ-compact spaces are Lindelöf
 example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
     LindelofSpace X :=
@@ -2287,6 +2315,10 @@ assert_standard_axioms Topology.IsInducing.completelyNormalSpace
 -- subspace-urysohn: Subspaces of Urysohn spaces are Urysohn
 noncomputable example := @Topology.IsEmbedding.t25Space
 assert_standard_axioms Topology.IsEmbedding.t25Space
+-- sum-anticompact: Anticompactness in disjoint sums
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.AnticompactSpace (X ⊕ Y)) ↔ (TopologyByExample.AnticompactSpace X) ∧ (TopologyByExample.AnticompactSpace Y) :=
+    TopologyByExample.anticompactSpace_sum_iff
 -- sum-cardinality-at-most-2-to-c: A disjoint sum of two spaces each of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) (h2 : Cardinal.mk Y ≤ 2 ^ Cardinal.continuum) :
     Cardinal.mk (X ⊕ Y) ≤ 2 ^ Cardinal.continuum :=
@@ -2443,6 +2475,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (SequentialSpace (X ⊕ Y)) ↔ (SequentialSpace X) ∧ (SequentialSpace Y) :=
     TopologyByExample.CompactHausdorff.sum_sequential_iff
+-- sum-sequentially-discrete: Sequential discreteness in disjoint sums
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.SequentiallyDiscreteSpace (X ⊕ Y)) ↔ (TopologyByExample.SequentiallyDiscreteSpace X) ∧ (TopologyByExample.SequentiallyDiscreteSpace Y) :=
+    TopologyByExample.sequentiallyDiscreteSpace_sum_iff
 -- sum-totally-path-disconnected: A disjoint sum is totally path disconnected iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.TotallyPathDisconnectedSpace (X ⊕ Y)) ↔ (TopologyByExample.TotallyPathDisconnectedSpace X) ∧ (TopologyByExample.TotallyPathDisconnectedSpace Y) :=
@@ -2471,6 +2507,10 @@ example (X : Type u) [TopologicalSpace X] [T1Space X] :
 example (X : Type u) [TopologicalSpace X] [T1Space X] [Nonempty X] :
     TopologyByExample.HasClosedPoint X :=
     TopologyByExample.hasClosedPoint_of_t1Space
+-- t1-well-filtered-coherent-first-countable-implies-kc: First-countable well-filtered coherent T₁ spaces are KC
+example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoherentSpace X] [FirstCountableTopology X] :
+    TopologyByExample.KCSpace X :=
+    TopologyByExample.HarvestedImplications.kc_of_t1_wellFiltered_coherent_firstCountable
 -- t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional: Weakly locally compact, totally disconnected Hausdorff spaces are zero-dimensional
 example (X : Type u) [TopologicalSpace X] [T2Space X] [TotallyDisconnectedSpace X] [WeaklyLocallyCompactSpace X] :
     ZeroDimensionalSpace X :=

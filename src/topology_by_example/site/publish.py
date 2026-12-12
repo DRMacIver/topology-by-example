@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 
 from ..content import space_requirements
 from ..content import Content, Expr, evaluate
-from ..slices import Independent, Open, Refuted, Unresolved, Witness
+from ..slices import Independent, Open, Refuted, SolutionExpression, Unresolved, Witness
 
 
 def publishable(c: Content) -> Content:
@@ -235,6 +235,16 @@ def classify_row(full: Content, pub: Content, listed: set[str], props, row: str,
             return RowClass("refuted")
         return RowClass("expected", "refuted", missing)
     if isinstance(res, Witness):
+        if isinstance(res.expression, SolutionExpression):
+            from ..sparse_studies import check_witness, proof_problems, solution_id, word
+            study = full.slices[res.expression.study]
+            witness = study.sparse.witnesses.get(word(row)) if study.sparse else None
+            if (witness and not res.requires and tuple(props) == tuple(study.properties)
+                    and solution_id(witness["recipe"]) == res.expression.problem_id
+                    and study.lean is not None and not proof_problems(full, study)):
+                check_witness(pub, study, witness)
+                return RowClass("witness")
+            return RowClass("expected", "witness", [("slice", study.id)])
         # a witness's own axioms matter only for a conditional witness (from conditional spaces)
         if witness_verified(pub, listed, props, row, res.expression, res.requires):
             return RowClass("witness")

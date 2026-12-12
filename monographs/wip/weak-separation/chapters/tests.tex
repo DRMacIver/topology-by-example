@@ -1,0 +1,119 @@
+\chapter{Three tests for separation}
+
+Take two copies of the closed interval of ordinals $[0,\omega_1]$ and
+identify corresponding points below the top. The two remaining endpoints
+share arbitrarily long tails of countable ordinals in every pair of
+neighbourhoods. Yet no sequence of those ordinals converges to either
+endpoint. Every sequence of countable ordinals is bounded below $\omega_1$.
+
+This disparity between the reach of a sequence and the reach of a
+neighbourhood gives the first of three tests. Can one sequence converge to
+both points? Can a compact set contain one point and have the other in its
+closure without containing it? Can the two points be separated inside
+every compact subspace containing both of them?
+
+\section{From points to products}
+Write \emph{US} for uniqueness of sequential limits and \emph{KC} for the
+condition that every compact subset is closed. A space has a \emph{KC square}
+when the product of two copies of the space is KC. With no separation
+assumption implicit in compactness, the implications are
+\[
+   \text{Hausdorff}\ \Longrightarrow\ \text{KC square}\
+   \Longrightarrow\ \text{KC}\ \Longrightarrow\ \text{US}\
+   \Longrightarrow\ T_1 .
+\]
+Here $T_1$ means that singletons are closed, and Hausdorff means that
+distinct points have disjoint neighbourhoods.
+
+The first arrow follows from the Hausdorff property of products. For the
+second, take a compact $K\subseteq X$. Its diagonal image is compact in
+$X^2$, so if the square is KC, that image is closed. Pull it back by the
+diagonal map to see that $K$ is closed.
+
+For the third arrow suppose a sequence converges to distinct points $x,y$
+in a KC space. Singletons are compact, hence closed, so some tail avoids
+$y$. That tail together with $x$ is compact and therefore closed. It must
+also contain $y$, a contradiction. Finally, any point in the closure of
+$\{x\}$ is a limit of the constant sequence at $x$, giving the last arrow.
+
+\begin{summarybox}[Why the square matters]
+The diagonal of the whole space detects the Hausdorff property. The
+diagonal images of compact sets detect exactly when the square is KC.
+\end{summarybox}
+
+\section{All powers from one square}
+\begin{theorem}\label{thm:square}
+The following conditions on $X$ are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $X^2$ is KC.
+\item For every compact $K\subseteq X$, the set
+$\{(x,x):x\in K\}$ is closed in $X^2$.
+\item Every compact subspace of $X$ is closed in $X$ and Hausdorff.
+\item $X^I$ is KC for every index set $I$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The diagonal map is continuous, giving (i) to (ii). In (ii) the inverse
+image of the specified closed set is $K$. Inside $K^2$ the same set is
+the whole diagonal of $K$. Its complement contains a basic open rectangle
+about every pair of distinct points, giving disjoint neighbourhoods in $K$.
+
+Assume (iii) and let $C$ be compact in $X^I$. For each $i\in I$ put
+$K_i=\pi_i(C)$. Each $K_i$ is compact. Thus
+\[
+      C\ \subseteq\ \prod_{i\in I} K_i\ \subseteq\ X^I
+\]
+puts $C$ inside a closed Hausdorff subspace. Compactness makes $C$ closed
+there, hence closed in $X^I$. This proves (iv), which includes (i).
+\end{proof}
+
+In particular a compact space with KC square is Hausdorff. At the other
+extreme, a space is \emph{anticompact} if all its compact subsets are
+finite. In a $T_1$ space every finite subspace is closed and discrete,
+so every anticompact $T_1$ space has KC square.
+
+\section{When sequences suffice}
+A set is \emph{sequentially closed} if it contains all limits of sequences
+of its points. A space is \emph{sequential} if all such sets are closed.
+In a \emph{Fr\'echet--Urysohn} space every point in the closure of a set
+is the limit of a sequence from that set. This implies sequentiality.
+A countable neighbourhood base at each point, or \emph{first countability},
+implies the Fr\'echet--Urysohn property by taking successive finite
+intersections of basic neighbourhoods.
+
+\begin{lemma}
+Every countable compact space is sequentially compact.
+\end{lemma}
+\begin{proof}
+Given a sequence, enumerate the points of the space with repetitions as
+$x_0,x_1,\ldots$. Start with all indices. At stage $n$, if the subsequence
+on the remaining indices converges to $x_n$, stop. Otherwise choose a
+neighbourhood $U_n$ of $x_n$ missed by infinitely many remaining terms
+and keep only those indices. If this continues forever, the interiors
+of the $U_n$ cover the space, but every finite subfamily misses some
+term. This contradicts compactness.
+\end{proof}
+
+\begin{theorem}\label{thm:sequential}
+In a sequential space, US and KC are equivalent.
+\end{theorem}
+\begin{proof}
+Suppose limits are unique. A countable compact subset is sequentially
+closed by the lemma, since any sequence in it converging in the ambient
+space has a subsequence converging in the subset to the same limit.
+It is therefore closed.
+
+Now let $u_n\in K$ converge to $x$, with $K$ compact of arbitrary size.
+The trick is to apply the countable case twice. The set
+$A=\{u_n:n\in\N\}\cup\{x\}$ is countable and compact, hence closed.
+It follows that $A\cap K$ is compact, and being countable it is closed
+as well. Thus $x\in A\cap K$. This proves that $K$ is sequentially
+closed and hence closed.
+\end{proof}
+
+First countability goes further. If distinct points had no disjoint
+neighbourhoods, one could take decreasing countable local bases at both
+points and pick a point in the intersection of the two $n$th neighbourhoods
+for each $n$. The resulting sequence would converge to both points.
+Consequently in first countable spaces all four conditions from US up to
+Hausdorff coincide.

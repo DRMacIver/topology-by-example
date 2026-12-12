@@ -19,7 +19,7 @@ from topology_by_example.content import parse_expr
 from topology_by_example.content_lean import _expr, _lit, hand_written_modules
 from topology_by_example.frontier import Theory
 from topology_by_example.recipe_validation import validate_unconditional_recipe
-from topology_by_example.sparse_studies import recipe_type
+from topology_by_example.sparse_studies import check_solution, recipe_type, solution_id
 from study_generated_lean import GENERATED_STYLE, scoped_heartbeats
 
 
@@ -223,10 +223,19 @@ def render(content, manifest, *, current_imports=None):
     for i, pattern in enumerate(manifest["candidate_patterns"]):
         lines += [f"example : {c}.candidates {fin(i)} = {encoded(pattern)} := rfl"]
     for i, entry in enumerate(manifest["witnesses"]):
+        index, pattern = entry["proof_index"], entry["pattern"]
+        if problem_id := solution_id(entry["recipe"]):
+            check_solution(content, problem_id, properties, pattern, ambient)
+            guard = "@ambient X t ∧ " if ambient else ""
+            stmt = f"∃ X : Type, ∃ t : TopologicalSpace X, {guard}@studyRow X t = {encoded(pattern)}"
+            lines += [f"-- Retained solution {problem_id}; table position {i}; pattern {pattern}",
+                      f"example : {stmt} := {w}.realises{index}",
+                      f"example : {stmt} := {w}.existsRow{index}",
+                      f"example : {w}.witnessRows {fin(i)} = {encoded(pattern)} := rfl"]
+            continue
         recipe = parse_expr(entry["recipe"])
         validate_unconditional_recipe(content, recipe)
         typ = recipe_type(content, recipe)
-        index, pattern = entry["proof_index"], entry["pattern"]
         terms = [_lit(content, pid, bit == "1", typ) for pid, bit in zip(properties, pattern)]
         conjunction = " ∧ ".join(f"({term})" for term in terms)
         if ambient:

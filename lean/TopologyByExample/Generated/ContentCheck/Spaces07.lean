@@ -55,6 +55,7 @@ public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DoubleEndpointUS
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.ExtensionCardinality
@@ -86,6 +87,7 @@ public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.NovakScattered
 public import TopologyByExample.Spaces.NovakSpace
 public import TopologyByExample.Spaces.NovakSquare
+public import TopologyByExample.Spaces.NovakTightness
 public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne
@@ -95,6 +97,7 @@ public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatKhalimskyOmegaOne
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.PowerCardinalities
+public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
@@ -1059,6 +1062,9 @@ noncomputable example := @TopologyByExample.nonempty_homeomorph_nestedIntervalTo
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_nestedIntervalTopology
 -- novak-space
 noncomputable example : TopologicalSpace TopologyByExample.NovakSpace.Carrier := inferInstance
+-- novak-space: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.NovakSpace.Carrier :=
+    TopologyByExample.NovakSpace.anticompactSpace
 -- novak-space: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.NovakSpace.Carrier ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.NovakSpace.cardinalityAtMostTwoToContinuum
@@ -1074,6 +1080,9 @@ example : ¬(CompletelyNormalSpace TopologyByExample.NovakSpace.Carrier) :=
 -- novak-space: completely-regular = true
 example : CompletelyRegularSpace TopologyByExample.NovakSpace.Carrier :=
     inferInstance
+-- novak-space: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.NovakSpace.Carrier) :=
+    TopologyByExample.NovakSpace.not_countablyTightSpace
 -- novak-space: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.NovakSpace.Carrier :=
     inferInstance
@@ -1197,18 +1206,27 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk Topolo
 -- Case 2 of omega-one-plus-one-doubled-endpoint/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.OmegaOnePlusOneDoubledEndpoint < Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint
+-- omega-one-plus-one-doubled-endpoint: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
+    TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_coherentSpace
 -- omega-one-plus-one-doubled-endpoint: compact = true
 example : CompactSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
     TopologyByExample.OmegaOnePlusOneDoubledEndpoint.compactSpace
 -- omega-one-plus-one-doubled-endpoint: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.OmegaOnePlusOneDoubledEndpoint), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_countableChainCondition
+-- omega-one-plus-one-doubled-endpoint: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
+    TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_countablyTightSpace
 -- omega-one-plus-one-doubled-endpoint: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
     TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_extremallyDisconnected
 -- omega-one-plus-one-doubled-endpoint: finite-cantor-bendixson-rank = false
 example : ¬(TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
     TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_finiteRank
+-- omega-one-plus-one-doubled-endpoint: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
+    TopologyByExample.OmegaOnePlusOneDoubledEndpoint.locallyCompactSpace
 -- omega-one-plus-one-doubled-endpoint: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
     TopologyByExample.OmegaOnePlusOneDoubledEndpoint.scatteredSpace
@@ -1224,6 +1242,9 @@ example : SeqCompactSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
 -- omega-one-plus-one-doubled-endpoint: t1 = true
 example : T1Space TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
     TopologyByExample.OmegaOnePlusOneDoubledEndpoint.t1Space
+-- omega-one-plus-one-doubled-endpoint: unique-sequential-limits = true
+example : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
+    TopologyByExample.OmegaOnePlusOneDoubledEndpoint.uniqueSequentialLimitsSpace
 -- Result omega-one-plus-one-doubled-endpoint/cardinality: Cardinality
 noncomputable example := @TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint
 assert_standard_axioms TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint

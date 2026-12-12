@@ -91,6 +91,32 @@ removes prior success evidence. Logs and compiled caches are derived artifacts,
 not canonical records; place standalone verification outputs under ignored `work/`
 where possible, or exclude them when committing generated sources.
 
+### Witnesses from existence theorems
+
+A recorded unconditional solution can supply a space without a named carrier.
+To select one, pass the study ID, solution ID and target bit string in study
+order. For example:
+
+```sh
+PYTHONPATH=src:tools uv run python tools/gen_study_bundles.py \
+  --add-solution polish-spaces:TBE-OP-5490:0010000000001000110100100111111
+```
+
+The flag is repeatable. A conflicting selection fails. Ordinary regeneration
+reuses the resulting `solution(tbe-op-5490)` entry in the manifest. This syntax
+denotes a whole witness and cannot be nested in other constructions. The
+generator matches complete generated existence statements with a ledger entry
+marked `proved`, then reconstructs every signed coordinate and every ambient
+hypothesis on the same carrier. It rejects an incomplete or incompatible
+profile even if all the requested facts hold on different spaces.
+
+For these entries `realisesN` proves that a space in `Type` has the requested
+row and satisfies the ambient constraints. The generated assertions check that
+existential statement and its table position. There is no global chosen
+space, concrete carrier assertion or extra grid row. The study links to the
+source solution and to the proof of the full profile. The usual generated
+checks and Lean gates apply before publication.
+
 ### Regenerating from a selected manifest
 
 The installed studies share `TopologyByExample.Generated.StudyTheory`, generated

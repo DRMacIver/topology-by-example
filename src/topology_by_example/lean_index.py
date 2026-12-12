@@ -37,7 +37,7 @@ from .mathlib_crosswalk import MATHLIB_CROSSWALK
 
 LEAN_ROOT = REPO_ROOT / "lean"
 DEFAULT_CACHE = REPO_ROOT / "work" / "lean-index.json"
-INDEX_VERSION = 1
+INDEX_VERSION = 2
 
 DECL_KINDS = (
     "theorem",
@@ -549,7 +549,19 @@ def parse_lean_file(
         sig_raw, body_raw = _split_top_level_sig_and_body(chunk_text, kind)
         sig = _collapse_ws(sig_raw)
         hyps_text, concl_text = _split_hypotheses_and_conclusion(sig)
-        ctx_vars = _match_context_variables(variables, sig)
+        # A local "omit [C X] in" removes just this instance for one command.
+        # Comments (including the declaration docstring) have already been stripped.
+        active = variables
+        if pos:
+            previous = _collapse_ws(" ".join(lines[top_level_starts[pos - 1]:start_idx]))
+            omit = re.fullmatch(r"omit ((?:\[[^\[\]]+\] *)+) in", previous)
+            if omit:
+                excluded = set(re.findall(r"\[[^\[\]]+\]", omit[1]))
+                active = [
+                    _collapse_ws(re.sub(r"\[[^\[\]]+\]", lambda m: "" if m[0] in excluded else m[0], line))
+                    for line in variables
+                ]
+        ctx_vars = _match_context_variables(active, sig)
 
         # Look for a docstring ending right before start_idx (allowing blank lines or `@[...]` attribute lines)
         doc = ""

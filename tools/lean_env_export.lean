@@ -17,7 +17,8 @@ Usage from `lean/`:
 lake env lean --run ../tools/lean_env_export.lean TopologyByExample.Theorems.Paracompactness
 ```
 
-This file was written by Gemini (Google's AI model) working under the direction of
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
+working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
 -/
 
@@ -47,7 +48,12 @@ def main (args : List String) : IO Unit := do
   let env ← importModules imports {} (trustLevel := 1024)
   let targetSet : Std.HashSet Name := modNames.foldl (init := {}) fun s m => s.insert m
   let mut records : Array Json := #[]
-  for (name, cinfo) in env.constants.map₁.toList do
+  let mut selected := #[]
+  for modName in modNames do
+    let some idx := env.getModuleIdx? modName | throw <| IO.userError s!"missing module {modName}"
+    selected := selected ++ env.header.moduleData[idx.toNat]!.constNames
+  for name in selected do
+    let some cinfo := env.find? name | continue
     if !isUserDecl name then
       continue
     let some modIdx := env.getModuleIdxFor? name | continue
