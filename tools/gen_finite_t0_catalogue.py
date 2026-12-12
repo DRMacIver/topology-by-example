@@ -20,7 +20,7 @@ def direct_wedges(p: compact.Plan) -> dict[int, tuple[int, int, int]]:
     """Choose two largest principal ideals and certify connectivity off the left point."""
     roots = p.direct.keys() - compact.MARKED - compact.STRUCTURAL.keys() - compact.FIXED_WEDGES.keys()
     result = {}
-    for w, (x, y) in sorted(compact.MARKED_WEDGES.items()):
+    for w, (x, y) in sorted((compact.MARKED_WEDGES | compact.FIXED_WEDGES).items()):
         if w not in p.direct or (x & y & 1088) != 1088 or y & 256:
             continue
         a = compact.wedges.source_code(p.direct[x])
@@ -79,7 +79,7 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
     allowed = p.words()
     wedges: dict[int, list[tuple[int, int]]] = {}
     for w in direct_wedges(p):
-        x, y = compact.MARKED_WEDGES[w]
+        x, y = (compact.MARKED_WEDGES | compact.FIXED_WEDGES)[w]
         wedges.setdefault(y, []).append((w, x))
     queue = sorted(costs)
     # Only pairs of original codes can use the order and Euler checks.
@@ -163,6 +163,18 @@ def recipes(p: compact.Plan) -> dict[int, str]:
         before = len(entries)
         for w, (x, y) in sorted(compact.FIXED_WEDGES.items()):
             if w in p.direct and x in roots and y in roots:
+                if w in direct:
+                    i, start, steps = direct[w]
+                    b = compact.wedges.source_code(p.direct[y])
+                    j = max(range(len(b)), key=lambda k: b[k].bit_count())
+                    check = compact.CHECK
+                    entries[w] = (
+                        f"FixedWedge.fixedDirect {compact.row(p.direct[x])} "
+                        f"{compact.row(p.direct[y])}\n"
+                        f"    ⟨{i}, {check}⟩ ⟨{j}, {check}⟩\n"
+                        f"    (Code.uncut_sound _ ⟨{start}, {check}⟩ {steps} {check} {check})\n"
+                        f"    {check} {check}\n    {check} {check} {check}")
+                    continue
                 entries[w] = (f"FixedWedge.certified {compact.row(p.direct[x])} "
                               f"{compact.row(p.direct[y])}\n    {compact.CHECK} {compact.CHECK}")
         for w, (x, y) in sorted(compact.MARKED_WEDGES.items()):

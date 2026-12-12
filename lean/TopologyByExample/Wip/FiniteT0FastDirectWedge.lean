@@ -394,4 +394,51 @@ def directWedge {a : Code} {u v w : ℕ} (ha : a.RealisesWord32 u) (b : Pointed 
 
 assert_standard_axioms directWedge
 
+/-- Wedge of two rigid fixed-point spaces with a distinguished joint. -/
+def fixedDirect {a b : Code} {u v w : ℕ} (ha : a.RealisesWord32 u) (hb : b.RealisesWord32 v)
+    (x : a.Space) (y : b.Space) (cut : Uncut x)
+    (ta : a.tallest x.val = true) (tb : b.tallest y.val = true)
+    (rig : u.testBit 6 = true ∧ v.testBit 6 = true ∧
+      u.testBit 10 = true ∧ v.testBit 10 = true ∧ b.n < a.n)
+    (hc : u.testBit 13 = true ∧ v.testBit 13 = true ∧ u.testBit 19 = true ∧
+      v.testBit 19 = true ∧ u.testBit 12 = false ∧ u.testBit 24 = false ∧
+      u.testBit 25 = false ∧ v.testBit 23 = false ∧ v.testBit 29 = false ∧
+      (v.testBit 22 = true ∨ v.testBit 26 = false))
+    (hw : ∀ i : Fin 32, profile (combine ha.data.values hb.data.values)
+      (decide (a.euler + b.euler - 1 = 0)) true true true i = wordRow32 w i) :
+    Certified w := by
+  obtain ⟨ca, cb, fa, fb, hd, na, nf, ns, nt, grp⟩ := hc
+  have := connected ha ca fa
+  have := connected hb cb fb
+  let l := Model.ofCode a
+  let r := Model.ofCode b
+  refine ⟨joined l r x y, ?_⟩
+  unfold Model.Realises
+  rw [← funext hw]
+  obtain ⟨hx, dx, lx⟩ := Code.tallest_sound (x := x) ta
+  obtain ⟨hy, dy, ly⟩ := Code.tallest_sound (x := y) tb
+  obtain ⟨ht, wide, U, V, p, h, ⟨f⟩, ⟨g⟩⟩ :=
+    axes_data hx hy (fun d ↦ Bool.false_ne_true (hd.symm.trans ((ha 12).mp d)))
+  have := t0Space_of_isUpperSet (α := axes x y)
+  have : PathConnectedSpace (joined l r x y).carrier := ht
+  refine prepared_agrees (joined l r x y) wide
+    (iff_of_true (fixed h f g ((ha 19).mpr fa) ((hb 19).mpr fb)) rfl)
+    (agrees h f g ha.data.agrees hb.data.agrees na nf ns nt grp) rfl (by
+      change EulerCharacteristicZeroSpace (axes x y) ↔ _
+      rw [eulerCharacteristicZeroSpace_iff_eulerNumber_eq_zero, euler h f g,
+        Code.eulerNumber_space, Code.eulerNumber_space, decide_eq_true_iff]) true fun _ ↦ ?_
+  obtain ⟨ra, rb, sa, sb, big⟩ := rig
+  change RigidSpace (axes x y) ∧ SemiregularSpace (axes x y)
+  constructor
+  · exact rigidSpace_iff.mpr (rigidAxes hx hy dx dy lx ly cut (sizeObstruction ha hb big)
+      (rigidSpace_iff.mp ((ha 6).mpr ra)) (rigidSpace_iff.mp ((hb 6).mpr rb)))
+  apply semiregularSpace_iff_common_upper_bounds.mpr
+  intro i j hj
+  by_cases hu : j ∈ U
+  · exact Code.semi_side h ((Homeomorph.semiregularSpace_iff f).mpr ((ha 10).mpr sa)) i j hu hj
+  · exact Code.semi_side h.symm ((Homeomorph.semiregularSpace_iff g).mpr ((hb 10).mpr sb)) i j
+      (h.mem_right_of_notMem_left hu) hj
+
+assert_standard_axioms fixedDirect
+
 end TopologyByExample.FinitePoset.FixedWedge

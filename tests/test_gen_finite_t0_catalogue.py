@@ -13,13 +13,14 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 1976
-    assert sum(n < 200 for n, _ in costs.values()) >= 1678
+    assert len(costs) >= 1982
+    assert sum(n < 200 for n, _ in costs.values()) >= 1681
     assert all(0 <= m <= n <= 1000 for n, m in costs.values())
     assert costs[2776642688] == (6, 4)
     assert costs[2776641664] == (10, 4)
     direct = catalogue.direct_wedges(plan)
-    assert direct.keys() == gen.MARKED_WEDGES.keys()
+    assert direct.keys() == gen.MARKED_WEDGES.keys() | {270017728}
+    assert costs[270017728][0] == 166
     assert costs[1410868416][0] == 170
     assert costs[1343759552][0] == 214
     recipes = catalogue.recipes(plan)
@@ -68,7 +69,11 @@ def test_concrete_catalogue():
             x, y = (gen.FIXED_WEDGES | gen.MARKED_WEDGES)[w]
             assert x in seen and y in seen
             if w in gen.FIXED_WEDGES:
-                assert term.startswith(f"FixedWedge.certified {gen.row(plan.direct[x])} ")
+                op = "fixedDirect" if w in direct else "certified"
+                assert term.startswith(f"FixedWedge.{op} {gen.row(plan.direct[x])} ")
+                if w in direct:
+                    assert "Code.uncut_sound" in term
+                    assert costs[w] == tuple(a + b - 1 for a, b in zip(costs[x], costs[y]))
                 assert gen.row(plan.direct[y]) in term
             elif w in direct:
                 assert term.startswith(f"FixedWedge.directWedge {gen.row(plan.direct[x])}\n")
@@ -119,8 +124,8 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=158, pair=306, double=421, twins=192, cap=699, rigid=34,
-                         fan=254, product=134, wedge=30, structural=32)
+    assert kinds == dict(code=158, pair=306, double=421, twins=190, cap=699, rigid=34,
+                         fan=256, product=134, wedge=30, structural=32)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
 
