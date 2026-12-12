@@ -57,6 +57,11 @@ from ..slices import (ImpossibleCombination, Independent, Open, Refuted, Solutio
                       study_clause)
 from ..content_references import ReferenceContext, RenderedReference, record_references
 from ..open_problems import (
+    ACCESSIBLE_WEIGHTS,
+    DIFFICULTY_DESCRIPTIONS,
+    TIER_DESCRIPTIONS,
+    TIER_POINTS,
+    problem_points,
     DEFAULT_CATALOGUE_PATH,
     DEFAULT_SOLUTIONS_PATH,
     OpenProblemEntry,
@@ -3813,6 +3818,10 @@ class Site:
 
     # ----- formalized open-problems desk (Left to Solve style)
 
+    difficulty_descriptions = DIFFICULTY_DESCRIPTIONS
+    tier_descriptions = TIER_DESCRIPTIONS
+    problem_points = staticmethod(problem_points)
+
     def catalogue_domains(self) -> list[tuple[str, str, int, int, int, int]]:
         """Each domain in ``self.catalogue`` as ``(slug, label, total, open, solved, tier_s)``,
         sorted by total problem count descending."""
@@ -3925,7 +3934,10 @@ class Site:
                 "dl": p.domain_label,
                 "dlh": str(notation_html(p.domain_label, p.id)),
                 "g": p.tier,
-                "sc": p.importance_score,
+                "difficulty": p.difficulty,
+                "points": p.points,
+                "accessible": ACCESSIBLE_WEIGHTS[p.difficulty],
+                "flagship": TIER_POINTS[p.tier],
                 "ty": p.type_slug,
                 "tyl": p.logical_type,
                 "p": p.provenance,
