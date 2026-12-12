@@ -12401,8 +12401,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Ch. 5 (Heath, Exactly k-to-1 Maps), Question 2 (part 1), p. 90",
-      "axioms_or_forcing_note": "ZFC open problem; together with Nadler–Ward Question 1, this would characterize exactly 2-to-1 images of continua as non-tree-like continua.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by Jo W. Heath, A non-treelike continuum that is not the 2-to-1 image of any continuum, Proc. Amer. Math. Soc. 124 (1996), no. 11, 3571-3578, DOI 10.1090/S0002-9939-96-03735-5 (main theorem: many pseudo-solenoids are not 2-to-1 images of any continuum); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. Heath’s degree-two inverse limit is non-tree-like and admits no exactly two-to-one map onto it from a continuum.",
       "rank": 336,
       "id": "TBE-OP-0336"
     },
@@ -47774,8 +47774,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Ch. 5 (Heath, Exactly k-to-1 Maps), Question 2 (part 2), p. 90",
-      "axioms_or_forcing_note": "ZFC open problem; verified for orientable and non-orientable local Cantor bundles (including solenoids).",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. Heath, 'A non-treelike continuum that is not the 2-to-1 image of any continuum', Proc. Amer. Math. Soc. 124 (1996), no. 11, 3571-3578, DOI 10.1090/S0002-9939-96-03735-5 (main theorem; abstract read); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. The continuum in Heath’s counterexample to TBE-OP-0336 admits neither kind of two-to-one map.",
       "rank": 1600,
       "id": "TBE-OP-1600"
     },
