@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp1090.ConvergentFreeSequence
+public import TopologyByExample.Theorems.ConvergentFreeSequence
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Theorems.HausdorffPathImage
-public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Theorems.SmallDiagonal
 public import TopologyByExample.Spaces.OmegaOne
 public import Mathlib.Topology.UrysohnsLemma
 
@@ -205,7 +205,8 @@ theorem Captures.lindelof (h : Captures A) (F : OmegaOne → Set (Set X)) (hm : 
   obtain ⟨a, ha⟩ := bounded_cover h V (fun _ ↦ isOpen_biUnion fun i _ ↦ ho i) mono hv
   exact ⟨I a, hi a, ha⟩
 
-private theorem metrizable_of_offDiag [CompactSpace X] [T2Space X]
+/-- A compact Hausdorff space with Lindelöf off-diagonal is metrizable. -/
+theorem metrizable_of_offDiag [CompactSpace X] [T2Space X]
     (hl : IsLindelof (diagonal X)ᶜ) : MetrizableSpace X := by
   let P := (diagonal X)ᶜ
   have sep (p : P) : ∃ f : C(X, ℝ), f p.val.1 ≠ f p.val.2 := by
@@ -319,7 +320,7 @@ private theorem tight [CompactSpace X] [T2Space X] (h : HasSmallDiagonal X)
     exact CantorCubeOmegaOne.not_metrizableSpace inferInstance
   by_contra hn
   obtain ⟨y, p, free, ht⟩ :=
-    Solutions.TbeOp1090.exists_tendsto_freeSequence_of_not_countablyTight hn nc
+    ConvergentFreeSequence.exists_tendsto_freeSequence_of_not_countablyTight hn nc
   have ne (a : OmegaOne) : ∃ b ≥ a, y b ≠ p := by
     by_contra! he
     obtain ⟨b, hb⟩ := exists_gt a
@@ -334,7 +335,6 @@ private theorem tight [CompactSpace X] [T2Space X] (h : HasSmallDiagonal X)
     (ho.mem_nhds (show (p, p) ∉ K from fun hp ↦ hk hp rfl)))
   obtain ⟨a, ha, hba⟩ := not_bddAbove_iff.mp hu b
   exact hb (f a) (hba.le.trans (hf a)) ha
-
 
 /-- In a countably tight ambient space it suffices to check the part of A in
 each separable closed subspace. -/
@@ -394,7 +394,6 @@ theorem Captures.lindelof_of_countable [CountablyTightSpace X] (h : Captures A)
     (fun _ _ hab ↦ biUnion_subset_biUnion_left (Iic_subset_Iic.mpr hab)) cov
   exact miss a (ha ⟨(p a).property, subset_closure (mem_range_self _)⟩)
 
-
 /-- The separable reduction for compact spaces with a small diagonal (Dow and Pavlov). -/
 theorem metrizable_of_separable_closures [CompactSpace X] [T2Space X] (h : HasSmallDiagonal X)
     (hs : ∀ S : Set X, S.Countable → MetrizableSpace (closure S)) : MetrizableSpace X := by
@@ -414,7 +413,8 @@ theorem metrizable_of_separable_closures [CompactSpace X] [T2Space X] (h : HasSm
     (mem_image_of_mem _ hp.2), image_closure_subset_closure_image continuous_snd
     (mem_image_of_mem _ hp.2)⟩
 
-private theorem restrict_small (h : HasSmallDiagonal X) (Y : Set X) : HasSmallDiagonal Y := by
+/-- The small diagonal property passes to subspaces. -/
+theorem restrict_small (h : HasSmallDiagonal X) (Y : Set X) : HasSmallDiagonal Y := by
   let f := Prod.map (@Subtype.val X (· ∈ Y)) (@Subtype.val X (· ∈ Y))
   have hf : Continuous f := continuous_subtypeVal.prodMap continuous_subtypeVal
   have hi : Injective f := Subtype.val_injective.prodMap Subtype.val_injective
@@ -431,7 +431,6 @@ private theorem restrict_small (h : HasSmallDiagonal X) (Y : Set X) : HasSmallDi
     have sub : S ∩ f ⁻¹' T ⊆ f ⁻¹' closure T := fun z hz ↦ subset_closure (hz.2 : f z ∈ T)
     exact hoff (f p) (closure_minimal sub (isClosed_closure.preimage hf) hp)
       (congrArg Subtype.val he)
-
 
 /-- Each countable set may use its own closed tests on its closure. -/
 theorem metrizable_of_local_cells [CompactSpace X] [T2Space X] (h : HasSmallDiagonal X)
@@ -479,6 +478,22 @@ theorem metrizable_of_fibres [CompactSpace X] [T2Space X] (h : HasSmallDiagonal 
   rw [show cell (⋃ a, F a) x = q ⁻¹' {q x} from fibre_cell q U sep x]
   exact hm _
 
+/-- The target and each fibre may independently have up to ℵ₁ open sets
+separating ordered pairs. In particular they can all have weight at most ℵ₁. -/
+theorem metrizable_of_separated_fibres [CompactSpace X] [T2Space X] (h : HasSmallDiagonal X)
+    {Y : Type} [TopologicalSpace Y] [T1Space Y] {q : X → Y} (hq : Continuous q)
+    (U : OmegaOne → Set Y) (ho : ∀ a, IsOpen (U a))
+    (sep : ∀ y z : Y, y ≠ z → ∃ a, y ∈ U a ∧ z ∉ U a)
+    (hf : ∀ y : Y, ∃ V : OmegaOne → Set (q ⁻¹' {y}), (∀ a, IsOpen (V a)) ∧
+      ∀ x z : q ⁻¹' {y}, x ≠ z → ∃ a, x ∈ V a ∧ z ∉ V a) : MetrizableSpace X := by
+  apply metrizable_of_fibres h hq U ho sep
+  intro y
+  let := isCompact_iff_compactSpace.mp ((isClosed_singleton (x := y)).preimage hq).isCompact
+  obtain ⟨V, hv, hs⟩ := hf y
+  apply metrizable_of_fibres (restrict_small h _) continuous_id V hv hs
+  intro z
+  change MetrizableSpace ({z} : Set (q ⁻¹' {y}))
+  infer_instance
 
 variable {Y : Type} [TopologicalSpace Y]
 
@@ -530,7 +545,6 @@ private theorem Captures.indexed (h : Captures A) {ι : Type} (q : ι → X)
   rintro _ ⟨⟨x, hx, rfl⟩, h'⟩
   exact ⟨x, ⟨hx, h'⟩, rfl⟩
 
-
 /-- In a compact domain the inverse image of a captured set in a Hausdorff space
 is captured. -/
 theorem Captures.preimage [T2Space X] [CompactSpace Y] (h : Captures A)
@@ -578,7 +592,6 @@ theorem Captures.parameters [T1Space Y] (h : Captures A) {q : X → Y} (hq : Con
       exact bad y hy _ (hi a) ha'
   rw [← he]
   exact (h.inter (isOpen_iUnion hv).isClosed_compl).image hq
-
 
 /-- For a compact family of closed subsets of a compact space with small diagonal,
 the parameters of nonmetrizable members capture uncountable sets. -/
@@ -642,7 +655,6 @@ theorem captures_nonmetrizable [CompactSpace X] [T2Space X] [CompactSpace Y] [T2
     exact hy (hg.isClosedEmbedding hi).isEmbedding.metrizableSpace
 
 
-
 /-- Capture globalizes local hereditary Lindelöfness. -/
 theorem Captures.hereditarily (h : Captures A)
     (hl : ∀ x ∈ A, ∃ V, IsOpen V ∧ x ∈ V ∧ ∀ B ⊆ A ∩ V, IsLindelof B)
@@ -689,7 +701,6 @@ theorem Captures.hereditarily (h : Captures A)
   apply (pick a (fun c _ ↦ p c)).choose_spec
   exact mem_iUnion₂.mpr ⟨i (p b), ⟨⟨b, (hd hbj).trans_lt hda⟩, rfl⟩,
     by unfold q at hu'; rwa [← eqn]⟩
-
 
 /-- Even after excluding any one point there is a point of a nonmetrizable closed
 subspace with no relatively second countable neighbourhood. -/
@@ -745,7 +756,6 @@ theorem exists_large_point [CompactSpace X] [T2Space X] (h : HasSmallDiagonal X)
   exact isLindelof_iUnion fun i ↦ isLindelof_iUnion fun j ↦
     product_lindelof (B := B i) (C := B j) _ inter_subset_right
 
-
 /-- One pair of disjoint closed sets splits uncountably many members of the family
 into two nonmetrizable pieces each. No topology on the index set is needed. -/
 theorem uniform_split [CompactSpace X] [T2Space X] (h : HasSmallDiagonal X)
@@ -795,7 +805,6 @@ theorem uniform_split [CompactSpace X] [T2Space X] (h : HasSmallDiagonal X)
   rintro j ⟨hj, hl'⟩
   obtain ⟨a, ha, h'⟩ := mem_iUnion₂.mp (hf hl')
   exact mem_iUnion₂.mpr ⟨a, ha, hj, h'⟩
-
 
 /-- A single split remains valid throughout a compact set of parameters meeting
 the prescribed family uncountably. -/

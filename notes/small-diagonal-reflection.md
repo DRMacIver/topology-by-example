@@ -1,7 +1,7 @@
 # Hušek's small diagonal question, problem 17
 
 The ZFC question remains unresolved by this argument. The Lean proofs are in
-[SmallDiagonalReflection](../lean/TopologyByExample/Wip/SmallDiagonalReflection.lean).
+[SmallDiagonalReflection](../lean/TopologyByExample/Theorems/SmallDiagonalReflection.lean).
 Here csD means compact Hausdorff with a small diagonal.
 
 ## Changing the hypothesis
@@ -37,7 +37,8 @@ but it is separable and nonmetrizable, so it cannot be monotonically retractable
 treat a metric base with fibres of weight at most $\aleph_1$. We can allow
 weight at most $\aleph_1$ on **both** sides. Indeed each closed fibre is csD,
 and applying the map theorem there to the identity gives metrizability.
-This two-step consequence is informal. More generally a family may be chosen
+The two-step argument is formalised in `metrizable_of_separated_fibres`.
+More generally a family may be chosen
 afresh in each closed cell, iterating by well-founded induction if every leaf
 is metrizable. This gives no inference from metrizability only at the limits
 of infinite branches.

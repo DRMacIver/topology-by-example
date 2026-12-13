@@ -1,7 +1,7 @@
 # Gluing the tail systems over compact fibres
 
-Research note for TBE-OP-0003, 13 December 2026. Informal arguments,
-not checked in Lean. The input is the last construction in
+Research note for TBE-OP-0003, 13 December 2026. The marked-row lemma is checked
+in Lean. The topological arguments are informal. The input is the last construction in
 [the bounded traces note](dowker-bounded-traces.md). The resulting space
 is regular and fails countable paracompactness. It fails normality too.
 
@@ -22,15 +22,19 @@ Then
 $$
                  U_r\notin J_r\quad\text{for all sufficiently large }r.
 $$
-Otherwise recursively pick $\omega_1$ increasing bad rows $r_i$,
-cutoffs $q_i$, bounds $m_i$ and finite $F_i\subseteq[r_i,\omega_1)$
-such that above $q_i$ the set $U_{r_i}$ is covered by the $D(y,m_i)$
-for $y\in F_i$. Choose each row above all earlier finite sets.
-Take infinitely many indices with common bound $m$ and choose one
-$a\in U$ above their rows and cutoffs. All but finitely many of these
-rows are marked at $a$. Thus $e_a$ takes values at most $m$ at infinitely
-many distinct arguments, a contradiction. This includes the case of
-empty finite sets.
+The proof in
+[`OmegaOne.eventually_avoids_finite_coordinates`](../lean/TopologyByExample/Theorems/OmegaOneFiniteAvoidance.lean)
+uses a finite-set argument. Fix $m$ and let $L_a$ consist of the unmarked rows
+below $a$ together with the coordinates where $e_a$ takes values at most $m$.
+Beyond a fixed bound, every finite set misses $L_a$ for unboundedly many
+$a\in U$. Otherwise choose a sequence of successive finite sets each meeting
+every sufficiently late $L_a$. One ordinal of $U$ above all their cutoffs
+would give a finite set meeting infinitely many pairwise disjoint sets.
+
+Take a common bound for the countably many $m$. For $r$ above it apply
+the conclusion to $F\cup\{r\}$ for each finite $F\subseteq[r,\omega_1)$.
+There are unboundedly many $a>r$ in $U$ where $r$ is marked and $a$ avoids
+every $D(y,m)$ for $y\in F$. Any finite list of bounds reduces to its maximum.
 
 ## A space of size ℵ₁
 
