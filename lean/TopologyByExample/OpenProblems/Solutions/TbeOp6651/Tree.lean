@@ -63,7 +63,7 @@ open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp6651.Tree
 
-open FrontierMined
+open FrontierMined RigidTreeLayer
 
 private theorem not_subsingleton_X : ¬Subsingleton X := not_subsingleton X
 
