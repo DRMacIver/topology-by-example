@@ -2511,6 +2511,70 @@
   year: 2020
   url: https://arxiv.org/abs/2005.00539
   notes: Open problems on well-filtered spaces and sober spaces
+- id: carvalho-rodrigues-2026-dowker-aleph2
+  kind: reference
+  authors:
+  - Rodrigo Rey Carvalho
+  - Vinicius de Oliveira Rodrigues
+  title: 'A Dowker P-space of cardinality ℵ₂ in ZFC'
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2612.09821
+  notes: >-
+    Preprint (arXiv:2612.09821). Constructs in ZFC a locally Lindelöf,
+    collectionwise ultranormal Dowker P-space of cardinality ℵ₂ and character ℵ₁
+    as a closed subspace of a walk-topology space on ω₂ × ℤ.
+- id: fraga-rodrigues-2026-wallace-problem
+  kind: reference
+  authors:
+  - Juliane Trianon Fraga
+  - Vinicius de Oliveira Rodrigues
+  title: The Wallace problem and countably compact torsion-free Abelian groups in ZFC
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2608.17317
+  notes: >-
+    Preprint (arXiv:2608.17317). Constructs in ZFC a Hausdorff countably compact
+    group topology without nontrivial convergent sequences on every torsion-free
+    Abelian group of cardinality 𝔠 (in particular the free Abelian group of rank 𝔠),
+    whose nonnegative cone is a commutative Tychonoff Wallace semigroup.
+- id: rodrigues-2026-rearrangement-number
+  kind: reference
+  authors:
+  - Vinicius de Oliveira Rodrigues
+  title: Determining the Rearrangement Number
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2607.18726
+  notes: >-
+    Preprint (arXiv:2607.18726). Proves in ZFC that the rearrangement number rr
+    equals the uniformity of the meagre ideal non(M).
+- id: rodrigues-szeptycki-tomita-2026-cascade
+  kind: reference
+  authors:
+  - Vinicius de Oliveira Rodrigues
+  - Paul Jan Szeptycki
+  - Artur Hideyuki Tomita
+  title: Countable compactness in powers of topological groups and Ramsey theoretic variations of compactness
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2608.08943
+  notes: >-
+    Preprint (arXiv:2608.08943). Introduces cascade countable compactness for
+    barriers and proves in ZFC that k-cascade (respectively Schreier-cascade)
+    countable compactness of a Hausdorff topological group G implies countable
+    compactness of G^k (respectively G^ω).
+- id: rodrigues-2026-almost-disjointness-q-spaces
+  kind: reference
+  authors:
+  - Vinicius de Oliveira Rodrigues
+  title: Almost Disjointness Principles and Q-Space Cardinals
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2605.11326
+  notes: >-
+    Preprint (arXiv:2605.11326). Proves in ZFC that adp = dp, adp₂ = ap,
+    and q_{1Δ} = at = q₂, settling questions of Banakh and Bazylevych.
 - id: mathlib
   kind: reference
   authors:

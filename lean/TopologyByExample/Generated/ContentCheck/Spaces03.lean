@@ -50,6 +50,7 @@ public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FilippovDisk
+public import TopologyByExample.Spaces.FragaRodriguesWallace
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -220,6 +221,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
@@ -840,6 +842,32 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of filippov-disk
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.FilippovDisk required_pos_ch) :=
     TopologyByExample.FilippovDisk.nontrivial required_pos_ch
+-- fraga-rodrigues-countably-compact-group
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesGroup := inferInstance
+-- fraga-rodrigues-countably-compact-group: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesGroup :=
+    TopologyByExample.Spaces.FragaRodriguesWallace.group_admitsTopologicalGroupStructure
+-- fraga-rodrigues-countably-compact-group: cardinality-c = true
+example : Cardinal.mk TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesGroup = Cardinal.continuum :=
+    TopologyByExample.Spaces.FragaRodriguesWallace.group_card_eq_continuum
+-- fraga-rodrigues-countably-compact-group: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesGroup :=
+    TopologyByExample.Spaces.FragaRodriguesWallace.group_countablyCompactSpace
+-- fraga-rodrigues-countably-compact-group: has-nontrivial-convergent-sequence = false
+example : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesGroup) :=
+    TopologyByExample.Spaces.FragaRodriguesWallace.group_not_hasNontrivialConvergentSequence
+-- fraga-rodrigues-countably-compact-group: omega-bounded = false
+example : ¬(∀ s : Set TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesGroup, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.Spaces.FragaRodriguesWallace.group_not_omegaBounded
+-- fraga-rodrigues-countably-compact-group: t2 = true
+example : T2Space TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesGroup :=
+    TopologyByExample.Spaces.FragaRodriguesWallace.group_t2Space
+-- Condition nonempty of fraga-rodrigues-countably-compact-group
+example : Nonempty TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesGroup :=
+    inferInstance
+-- Condition nontrivial of fraga-rodrigues-countably-compact-group
+example : Nontrivial TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesGroup :=
+    inferInstance
 -- franklin-rajagopalan-plus-compactification
 noncomputable example : TopologicalSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence) := inferInstance
 -- franklin-rajagopalan-plus-compactification: cardinality-c = true
