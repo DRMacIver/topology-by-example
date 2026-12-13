@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
-  "input_sha256": "a3eeb500da83f6d9af5d48bafa42ab7b3af88a4b60bf1f090a53f18fe8194cae",
+  "input_sha256": "ffc8a5cca1251148d72c957d6b574da6d64e34091324906f9ef99d9202566ddb",
   "properties": [
     "rigid",
     "finite-homeomorphism-group",

@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "a3eeb500da83f6d9af5d48bafa42ab7b3af88a4b60bf1f090a53f18fe8194cae",
+  "input_sha256": "ffc8a5cca1251148d72c957d6b574da6d64e34091324906f9ef99d9202566ddb",
   "properties": [
     "t0",
     "t1",
@@ -8771,7 +8771,7 @@
     "WitnessShared02.lean": "63c59f10a3a4d669f9b57fae105679e7cb224cb6954cdfbb675185446838a330",
     "WitnessShared03.lean": "9291b3088acc620b4190cf2de67a38e273cd6fa1a44b79334d04a23c0373b74f",
     "WitnessShard00.lean": "222bd5e807e854073429ed7a83f68a01e1f18ca7e0704c0db2c549ebc21b1171",
-    "WitnessShard01.lean": "18c2b89c9e4f2b6fc6b4d7c49178fbb828e5bddbb6cef734d261a9131407bd8b",
+    "WitnessShard01.lean": "017135c38619e37454f257b87c23d53b364ac20fcb617b91b7bbcd0a8b50615a",
     "WitnessShard02.lean": "13ee0a21d0cd78059b9067ea63533510ae99daf24f5fdd2af2a0263cdc9e1c31",
     "WitnessShard03.lean": "75a3bcc4ffc58f6639ec68b5974b763110c309eb66d8cd4ff3ebb93f029b56ec",
     "WitnessShard04.lean": "22b9f4d3d7fff3b1e65e3942e48fe059ce4d0111f911a5d1bf26016f210e8849",
@@ -13363,7 +13363,7 @@
       "WitnessShard01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "8ca8dafcd1624514fc6324fd0dec753283137487cc1058ca3eabe7851463e085",
+        "body_sha256": "a85252f3d93fc1e2a75f8679a100877f93a5b85b53127d765f8c3e20ecee251d",
         "imports": [
           {
             "kind": "public import",
@@ -13660,6 +13660,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.BoundedClosedHausdorff"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.BridgeTreeLiphamProfiles"
           },
           {
             "kind": "import",

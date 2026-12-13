@@ -101,6 +101,7 @@ public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
+public import TopologyByExample.Theorems.BridgeTreeLiphamProfiles
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.Category
@@ -341,6 +342,9 @@ example : Nontrivial TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
     TopologyByExample.BetaHalfLineIdentifiedPair.nontrivial
 -- bridge-tree-deleted-plank
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.DeletedPlank := inferInstance
+-- bridge-tree-deleted-plank: baire = false
+example : ¬(BaireSpace TopologyByExample.BridgeProfiles.DeletedPlank) :=
+    TopologyByExample.BridgeProfiles.DeletedPlank.not_baireSpace
 -- bridge-tree-deleted-plank: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.DeletedPlank :=
     TopologyByExample.BridgeProfiles.DeletedPlank.biconnectedSpace
@@ -350,15 +354,27 @@ example : CompletelyRegularSpace TopologyByExample.BridgeProfiles.DeletedPlank :
 -- bridge-tree-deleted-plank: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.DeletedPlank :=
     TopologyByExample.BridgeProfiles.DeletedPlank.countablyMetacompactSpace
+-- bridge-tree-deleted-plank: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.DeletedPlank) :=
+    TopologyByExample.BridgeProfiles.DeletedPlank.not_firstCountableTopology
+-- bridge-tree-deleted-plank: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.DeletedPlank :=
+    TopologyByExample.BridgeProfiles.DeletedPlank.hasCountableDispersionSet
 -- bridge-tree-deleted-plank: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.DeletedPlank) :=
     TopologyByExample.BridgeProfiles.DeletedPlank.not_hasDispersionPoint
 -- bridge-tree-deleted-plank: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.DeletedPlank :=
     TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
+-- bridge-tree-deleted-plank: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.DeletedPlank) :=
+    TopologyByExample.BridgeProfiles.DeletedPlank.not_homogeneousSpace
 -- bridge-tree-deleted-plank: normal = false
 example : ¬(NormalSpace TopologyByExample.BridgeProfiles.DeletedPlank) :=
     TopologyByExample.BridgeProfiles.DeletedPlank.not_normalSpace
+-- bridge-tree-deleted-plank: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.DeletedPlank) :=
+    TopologyByExample.BridgeProfiles.DeletedPlank.not_separableSpace
 -- bridge-tree-deleted-plank: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.DeletedPlank :=
     TopologyByExample.BridgeProfiles.DeletedPlank.t2Space
@@ -370,15 +386,30 @@ example : Nontrivial TopologyByExample.BridgeProfiles.DeletedPlank :=
     inferInstance
 -- bridge-tree-point
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Point := inferInstance
+-- bridge-tree-point: baire = false
+example : ¬(BaireSpace TopologyByExample.BridgeProfiles.Point) :=
+    TopologyByExample.BridgeProfiles.Point.not_baireSpace
 -- bridge-tree-point: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Point :=
     TopologyByExample.BridgeProfiles.Point.biconnectedSpace
+-- bridge-tree-point: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.Point) :=
+    TopologyByExample.BridgeProfiles.Point.not_firstCountableTopology
+-- bridge-tree-point: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.Point :=
+    TopologyByExample.BridgeProfiles.Point.hasCountableDispersionSet
 -- bridge-tree-point: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Point) :=
     TopologyByExample.BridgeProfiles.Point.not_hasDispersionPoint
 -- bridge-tree-point: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.Point :=
     TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
+-- bridge-tree-point: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.Point) :=
+    TopologyByExample.BridgeProfiles.Point.not_homogeneousSpace
+-- bridge-tree-point: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.BridgeProfiles.Point) :=
+    TopologyByExample.BridgeProfiles.Point.not_lindelofSpace
 -- bridge-tree-point: metrizable = false
 example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Point) :=
     TopologyByExample.BridgeProfiles.Point.not_metrizableSpace
@@ -388,6 +419,9 @@ example : ParacompactSpace TopologyByExample.BridgeProfiles.Point :=
 -- bridge-tree-point: perfectly-normal = true
 example : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Point :=
     TopologyByExample.BridgeProfiles.Point.perfectlyNormalSpace
+-- bridge-tree-point: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Point) :=
+    TopologyByExample.BridgeProfiles.Point.not_separableSpace
 -- bridge-tree-point: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.Point :=
     TopologyByExample.BridgeProfiles.Point.t2Space

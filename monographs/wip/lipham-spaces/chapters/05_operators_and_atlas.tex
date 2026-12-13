@@ -1,38 +1,46 @@
 \chapter{Constructions, Operators, and Seed Atlas}
 \label{chap:atlas}
 
-\section{Initial verified ZFC and conditional witnesses}
+\section{Verified ZFC and conditional witnesses}
 
-Version~\MonographVersion\ certifies three complete 19-bit ZFC Lipham witnesses and one complete
+Version~\MonographVersion\ certifies nine complete 19-bit ZFC Lipham witnesses and one complete
 19-bit conditional witness under $\mathsf{CH}$ in Lean~4:
 \begin{itemize}
-  \item \textbf{Free ultrafilter topology on $\mathbb{N}$ (ZFC):} a non-Hausdorff, separable,
-    Lindel\"of, $\sigma$-compact, locally connected, non-compact, non-paracompact,
-    \emph{homogeneous} Lipham space with a countable dispersion set.
-  \item \textbf{Compactified free ultrafilter topology on $\mathbb{N}$ (ZFC):} a non-Hausdorff,
-    \emph{compact}, paracompact, separable, Lindel\"of, $\sigma$-compact, locally connected,
-    \emph{non-homogeneous}, non-first-countable Lipham space with a countable dispersion set.
-  \item \textbf{Ultrafilter-attached doubled rationals (ZFC):} a non-Hausdorff, separable,
-    Lindel\"of, $\sigma$-compact, \emph{not locally connected}, non-compact, non-paracompact,
-    non-homogeneous, non-first-countable Lipham space with a countable dispersion set.
+  \item \textbf{Three non-Hausdorff ultrafilter spaces (ZFC):} the free ultrafilter topology on
+    $\mathbb{N}$ (homogeneous, locally connected, non-compact, non-paracompact), the compactified
+    free ultrafilter topology on $\mathbb{N}$ (non-homogeneous, locally connected, compact,
+    paracompact), and the ultrafilter-attached doubled rationals (non-homogeneous, not locally
+    connected, non-compact, non-paracompact).
+  \item \textbf{Six ultrafilter bridge trees (ZFC):} generic profile theorems for
+    $\mathrm{BiconnectedBridgeTree}(B)$ show that every bridge tree over a totally disconnected
+    seed with an isolated point is non-first-countable, non-separable (hence vacuously
+    $\mathrm{CDH}$), non-Lindel\"of, non-Baire, non-homogeneous, and has a countable dispersion
+    set (its global apexes). Instantiating over the Tychonoff corkscrew, the deleted Tychonoff
+    plank, $\omega_1$, the compact Tychonoff plank, Bing's Example~H, and a single point realises
+    all six separation/paracompactness strata from $T_3 \land \neg T_{3\frac{1}{2}}$ through
+    $T_6 \land \mathrm{Para}$ in ZFC.
   \item \textbf{Complete metric dispersion-free biconnected space ($\mathsf{CH}$):} a
     \emph{completely metrizable}, non-separable, paracompact, Baire, non-homogeneous Lipham space
     with a countable dispersion set, reaching every Polish-forced property in the 19-property core
     except separability (and its metrizable equivalents $2\mathrm{C}$ and $\mathrm{Lind}$).
 \end{itemize}
 
-\section{Existing 67-space repository inventory}
+\section{Remaining seed inventory and Miller's biconnected set}
 
-Beyond these first two completed 19-bit profiles, the repository already holds sixty-five
-additional Lean-verified Lipham spaces whose remaining coordinates (primarily $\mathrm{Hom}$,
-$1\mathrm{C}$, $\mathrm{Baire}$, $\mathrm{CDS}$, and $\mathrm{Sep}$) can be filled in directly:
+Beyond these ten completed 19-bit profiles, the repository holds fifty-seven additional
+Lean-verified Lipham spaces whose remaining coordinates can be harvested or refined:
 \begin{itemize}
-  \item \emph{ZFC non-Hausdorff and Hausdorff spaces:} doubled bridge points, ultrafilter
-    attachments and corkscrew trees, and the six Swingle constructions~\cite{swingle-1931}.
-  \item \emph{ZFC regular, Tychonoff, and normal Hausdorff spaces:} fourteen bridge-tree
-    constructions reaching $T_4$ in ZFC.
-  \item \emph{Conditional metrizable and completely metrizable spaces ($\mathsf{CH}$ /
-    $\diamondsuit$):} Miller's separable metrizable biconnected set~\cite{miller-1932-ajm},
-    twenty-nine Miller/Nyikos attachment and blow-up variants, and the non-separable completely
-    metrizable biconnected space under $\mathsf{CH}$.
+  \item \emph{ZFC Hausdorff, non-regular spaces:} doubled bridge points, ultrafilter attachments,
+    and the six Swingle constructions~\cite{swingle-1931}.
+  \item \emph{Miller's biconnected set ($\mathsf{CH}$):} Miller's planar widely connected
+    biconnected set~\cite{miller-1932-ajm} is now Lean-verified to have a countable dispersion set
+    (its countable dense seed), leaving only $\mathrm{Baire}$, $\mathrm{Hom}$, and $\mathrm{CDH}$
+    unresolved. Because the generic transfinite stage selection in the formalised $\mathsf{CH}$
+    recursion leaves the choice inside each separator unconstrained with respect to meagre sets,
+    both Baire and non-Baire realisations satisfy the same stage specification; building explicit
+    Baire and non-Baire variants will populate two distinct separable metrizable $\mathsf{CH}$
+    rows.
+  \item \emph{Miller/Nyikos attachment and blow-up variants ($\mathsf{CH}$ / $\diamondsuit$):}
+    twenty-nine further conditional constructions spanning non-metrizable and non-separable
+    behaviours.
 \end{itemize}

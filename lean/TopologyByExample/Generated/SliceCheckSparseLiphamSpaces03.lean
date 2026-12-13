@@ -18,6 +18,8 @@ import TopologyByExample.Operators.ProductTransfers
 import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
+import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
+import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
@@ -149,6 +151,8 @@ example : (TopologyByExample.Slices.LiphamSpaces.Candidates.candidates ⟨935, o
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 example : (TopologyByExample.Slices.LiphamSpaces.Candidates.candidates ⟨1063, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (11775 : Nat).testBit j.val)) ∧ (TopologyByExample.Slices.LiphamSpaces.Candidates.candidates ⟨1064, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (142847 : Nat).testBit j.val)) ∧ (TopologyByExample.Slices.LiphamSpaces.Candidates.candidates ⟨1065, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (404991 : Nat).testBit j.val)) ∧ (TopologyByExample.Slices.LiphamSpaces.Candidates.candidates ⟨1066, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (7679 : Nat).testBit j.val)) ∧ (TopologyByExample.Slices.LiphamSpaces.Candidates.candidates ⟨1067, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (138751 : Nat).testBit j.val)) ∧ (TopologyByExample.Slices.LiphamSpaces.Candidates.candidates ⟨1068, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (400895 : Nat).testBit j.val)) ∧ (TopologyByExample.Slices.LiphamSpaces.Candidates.candidates ⟨1069, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (15871 : Nat).testBit j.val)) ∧ (TopologyByExample.Slices.LiphamSpaces.Candidates.candidates ⟨1070, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (146943 : Nat).testBit j.val)) ∧ (TopologyByExample.Slices.LiphamSpaces.Candidates.candidates ⟨1071, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (409087 : Nat).testBit j.val)) ∧ (TopologyByExample.Slices.LiphamSpaces.Candidates.candidates ⟨1072, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (16383 : Nat).testBit j.val)) ∧ (TopologyByExample.Slices.LiphamSpaces.Candidates.candidates ⟨1073, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (147455 : Nat).testBit j.val)) ∧ (TopologyByExample.Slices.LiphamSpaces.Candidates.candidates ⟨1074, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (409599 : Nat).testBit j.val)) :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.Plank) = (fun j : Fin 19 ↦ (272399 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises6
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.Point) = (fun j : Fin 19 ↦ (272415 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises8
 end «sparse.lipham-spaces.shard03»
 
 end TopologyByExample.Generated.SliceCheckSparseLiphamSpaces03

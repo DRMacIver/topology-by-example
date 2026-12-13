@@ -799,6 +799,7 @@ public import TopologyByExample.Theorems.BoundedMetricExamples
 public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Theorems.BoundingScale
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
+public import TopologyByExample.Theorems.BridgeTreeLiphamProfiles
 public import TopologyByExample.Theorems.BroomOrbits
 public import TopologyByExample.Theorems.BrownMonotoneCoherentUnion
 public import TopologyByExample.Theorems.BrownMonotoneEngulfing
@@ -1206,6 +1207,7 @@ public import TopologyByExample.Theorems.MillerAvoidingExtensions
 public import TopologyByExample.Theorems.MillerBaireSections
 public import TopologyByExample.Theorems.MillerBoundaries
 public import TopologyByExample.Theorems.MillerCHRecursion
+public import TopologyByExample.Theorems.MillerLiphamProfile
 public import TopologyByExample.Theorems.MillerCantorCenters
 public import TopologyByExample.Theorems.MillerCantorCoordinates
 public import TopologyByExample.Theorems.MillerCantorStrip

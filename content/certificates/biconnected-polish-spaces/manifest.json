@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.BiconnectedPolishSpaces",
-  "input_sha256": "a3eeb500da83f6d9af5d48bafa42ab7b3af88a4b60bf1f090a53f18fe8194cae",
+  "input_sha256": "ffc8a5cca1251148d72c957d6b574da6d64e34091324906f9ef99d9202566ddb",
   "properties": [
     "has-dispersion-point",
     "dim-at-most-one",
@@ -170,7 +170,7 @@
   "source_sha256": {
     "CandidateTable.lean": "1d16b2bb7ee4628e7418ac1692efcc7225db08f1ddc71e8e0bec69f5d154f5ee",
     "CandidateCoverage.lean": "0af474db8beb3ec27f910e7f3969cd7b0ab38ed3184aa34e270f5d439df6ad67",
-    "AllWitnessRows.lean": "9b2dcfe7a1441623659cdd061103b2ad7c1548cefe7240b9fc43df3b0897303c",
+    "AllWitnessRows.lean": "b522f16400aa3e9742b7f0f0a1e6b232e6f28ea9daaf12b8c1ac7006f7655c47",
     "StudyClassification.lean": "d5fce98ccbc953d7c65f78be24b41847d72d91bc9c6b5e9467fd5d7e3df403b6"
   },
   "ambient": [

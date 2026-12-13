@@ -96,6 +96,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
+public import TopologyByExample.Theorems.BridgeTreeLiphamProfiles
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -351,6 +352,9 @@ example : Nontrivial TopologyByExample.BridgeProfiles.DeletedCorkscrewBalogh :=
     inferInstance
 -- bridge-tree-plank
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Plank := inferInstance
+-- bridge-tree-plank: baire = false
+example : ¬(BaireSpace TopologyByExample.BridgeProfiles.Plank) :=
+    TopologyByExample.BridgeProfiles.Plank.not_baireSpace
 -- bridge-tree-plank: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Plank :=
     TopologyByExample.BridgeProfiles.Plank.biconnectedSpace
@@ -360,18 +364,33 @@ example : ¬(CompletelyNormalSpace TopologyByExample.BridgeProfiles.Plank) :=
 -- bridge-tree-plank: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Plank :=
     TopologyByExample.BridgeProfiles.Plank.countablyMetacompactSpace
+-- bridge-tree-plank: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.Plank) :=
+    TopologyByExample.BridgeProfiles.Plank.not_firstCountableTopology
+-- bridge-tree-plank: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.Plank :=
+    TopologyByExample.BridgeProfiles.Plank.hasCountableDispersionSet
 -- bridge-tree-plank: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Plank) :=
     TopologyByExample.BridgeProfiles.Plank.not_hasDispersionPoint
 -- bridge-tree-plank: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.Plank :=
     TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
+-- bridge-tree-plank: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.Plank) :=
+    TopologyByExample.BridgeProfiles.Plank.not_homogeneousSpace
+-- bridge-tree-plank: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.BridgeProfiles.Plank) :=
+    TopologyByExample.BridgeProfiles.Plank.not_lindelofSpace
 -- bridge-tree-plank: normal = true
 example : NormalSpace TopologyByExample.BridgeProfiles.Plank :=
     TopologyByExample.BridgeProfiles.Plank.normalSpace
 -- bridge-tree-plank: paracompact = true
 example : ParacompactSpace TopologyByExample.BridgeProfiles.Plank :=
     TopologyByExample.BridgeProfiles.Plank.paracompactSpace
+-- bridge-tree-plank: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Plank) :=
+    TopologyByExample.BridgeProfiles.Plank.not_separableSpace
 -- bridge-tree-plank: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.Plank :=
     TopologyByExample.BridgeProfiles.Plank.t2Space

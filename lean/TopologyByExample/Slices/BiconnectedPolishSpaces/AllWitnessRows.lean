@@ -778,6 +778,7 @@ public import TopologyByExample.Theorems.BoundedMetricExamples
 public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Theorems.BoundingScale
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
+public import TopologyByExample.Theorems.BridgeTreeLiphamProfiles
 public import TopologyByExample.Theorems.BroomOrbits
 public import TopologyByExample.Theorems.BrownMonotoneCoherentUnion
 public import TopologyByExample.Theorems.BrownMonotoneEngulfing
@@ -1264,6 +1265,7 @@ public import TopologyByExample.Theorems.MillerGraphFusion
 public import TopologyByExample.Theorems.MillerGraphPerturbations
 public import TopologyByExample.Theorems.MillerGraphRectangles
 public import TopologyByExample.Theorems.MillerGraphStages
+public import TopologyByExample.Theorems.MillerLiphamProfile
 public import TopologyByExample.Theorems.MillerLocalCurves
 public import TopologyByExample.Theorems.MillerLocalSubcontinua
 public import TopologyByExample.Theorems.MillerNoncomplete

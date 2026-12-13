@@ -107,6 +107,7 @@ public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
+public import TopologyByExample.Theorems.BridgeTreeLiphamProfiles
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
@@ -407,18 +408,30 @@ example : Nontrivial TopologyByExample.AlexandroffDuplicateCantor.Space :=
     TopologyByExample.AlexandroffDuplicateCantor.nontrivial
 -- bridge-tree-bing-h
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.BingH := inferInstance
+-- bridge-tree-bing-h: baire = false
+example : ¬(BaireSpace TopologyByExample.BridgeProfiles.BingH) :=
+    TopologyByExample.BridgeProfiles.BingH.not_baireSpace
 -- bridge-tree-bing-h: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BridgeProfiles.BingH.biconnectedSpace
 -- bridge-tree-bing-h: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BridgeProfiles.BingH.countablyMetacompactSpace
+-- bridge-tree-bing-h: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.BingH) :=
+    TopologyByExample.BridgeProfiles.BingH.not_firstCountableTopology
+-- bridge-tree-bing-h: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.BingH :=
+    TopologyByExample.BridgeProfiles.BingH.hasCountableDispersionSet
 -- bridge-tree-bing-h: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BingH) :=
     TopologyByExample.BridgeProfiles.BingH.not_hasDispersionPoint
 -- bridge-tree-bing-h: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
+-- bridge-tree-bing-h: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.BingH) :=
+    TopologyByExample.BridgeProfiles.BingH.not_homogeneousSpace
 -- bridge-tree-bing-h: metrizable = false
 example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.BingH) :=
     TopologyByExample.BridgeProfiles.BingH.not_metrizableSpace
@@ -428,6 +441,9 @@ example : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.BingH) :=
 -- bridge-tree-bing-h: perfectly-normal = true
 example : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BridgeProfiles.BingH.perfectlyNormalSpace
+-- bridge-tree-bing-h: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.BingH) :=
+    TopologyByExample.BridgeProfiles.BingH.not_separableSpace
 -- bridge-tree-bing-h: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BridgeProfiles.BingH.t2Space
