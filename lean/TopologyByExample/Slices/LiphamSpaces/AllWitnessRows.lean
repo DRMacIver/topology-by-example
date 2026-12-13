@@ -1203,6 +1203,7 @@ public import TopologyByExample.Theorems.LinkedRowFilter
 public import TopologyByExample.Theorems.LinkedSequenceRequirements
 public import TopologyByExample.Theorems.LiphamCompactAndT2Harvest
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
+public import TopologyByExample.Theorems.LiphamObstructionsWave2
 public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LiphamZfcHarvest
 public import TopologyByExample.Theorems.LocalArcBasics

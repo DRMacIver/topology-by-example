@@ -223,6 +223,7 @@ public import TopologyByExample.Theorems.LindelofCharacterBound
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
+public import TopologyByExample.Theorems.LiphamObstructionsWave2
 public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.LowerSetTopology
@@ -1476,6 +1477,10 @@ example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] [LocallyConnec
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.CountableDenseHomogeneousSpace X] (h4 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     TopologyByExample.HomogeneousSpace X :=
     TopologyByExample.PolishSpaces.locallyConnected_embeddableInRealLine_cdh_noIsolatedPoint_homogeneous h4
+-- locally-connected-has-countable-dispersion-set-t1-nondegenerate-biconnected-implies-separable: Locally connected nondegenerate T1 biconnected spaces with a countable dispersion set are separable
+example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TopologyByExample.HasCountableDispersionSet X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
+    TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.separableSpace_of_locallyConnected_hasCountableDispersionSet_t1_biconnected
 -- locally-connected-zero-dimensional-implies-locally-path-connected: Locally connected, zero-dimensional spaces are locally path connected
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] :
     LocallyPathConnectedSpace X :=
@@ -2309,6 +2314,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [T
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [LindelofSpace X] [TopologyByExample.HomogeneousSpace X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
     SigmaCompactSpace X :=
     TopologyByExample.sigmaCompactSpace_of_separable_locallyConnected_lindelof_homogeneous_t1_biconnected
+-- separable-locally-connected-lindelof-t1-nondegenerate-biconnected-implies-not-cdh: Separable locally connected Lindelof nondegenerate T1 biconnected spaces are not countable dense homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [LindelofSpace X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
+    ¬(TopologyByExample.CountableDenseHomogeneousSpace X) :=
+    TopologyByExample.not_cdh_of_separable_locallyConnected_lindelof_t1_biconnected
 -- separable-locally-connected-t1-nondegenerate-biconnected-implies-not-baire: Separable locally connected nondegenerate T1 biconnected spaces are not Baire
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
     ¬(BaireSpace X) :=

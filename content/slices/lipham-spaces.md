@@ -74,12 +74,12 @@ Polish Lipham space would be simultaneously completely metrizable, separable, pe
 paracompact, Lindelöf, Baire, non-compact, non-$\sigma$-compact, not locally connected, and would
 have a countable dispersion set; studying these properties over general Lipham spaces maps the
 exact obstructions and constructions along the road toward (or ruling out) a Polish example.
-Implications among the nineteen studied properties restrict every Lipham space to a cover of 891
+Implications among the nineteen studied properties restrict every Lipham space to a cover of 872
 candidate combinations.
 
 ## Examples in ZFC
 
-In ZFC, 16 of the 891 candidate combinations are currently realised:
+In ZFC, 16 of the 872 candidate combinations are currently realised:
 
 - nine non-Hausdorff ultrafilter and doubled constructions spanning compactness, paracompactness,
   local connectedness, separability, Lindelöfness, homogeneity, and countable dispersion sets: the
@@ -127,7 +127,7 @@ studied properties.
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 16 of the 891 candidate combinations are
-realised in ZFC, 2 additional candidate combinations are realised under $\mathsf{CH}$, and 873
+This is a work-in-progress partial classification: 16 of the 872 candidate combinations are
+realised in ZFC, 2 additional candidate combinations are realised under $\mathsf{CH}$, and 854
 candidate combinations remain without a checked resolution. An unresolved candidate records only
 the absence of an example or refutation here, not an open problem in the literature.
