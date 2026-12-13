@@ -4018,10 +4018,8 @@ private theorem factW7UEGR4LPI5C : ¬(TopologyByExample.CoherentSpace (spZ3UXDZ5
   propLogicFV2LFWBCLOWO _ _ _ Shared01.factS2X75XZ2X4A7 («conditional_rule.sum-coherent» (X := (spRJOHTWCFS67W)) (Y := (TopologyByExample.CodedCylinderSpace.Point)))
 private theorem factJS6WQR4V2ZT3 : ¬(TopologicalSpace.NoetherianSpace (spZ3UXDZ5KXDSW)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared01.factCN6OAAMQ2SL6 («conditional_rule.sum-noetherian» (X := (spRJOHTWCFS67W)) (Y := (TopologyByExample.CodedCylinderSpace.Point)))
-private theorem factOCVMQQQ7CZBW : ¬(ZeroDimensionalSpace TopologyByExample.CodedCylinderSpace.Point) :=
-  propLogic35ABAMOZBBM3 _ _ _ Shared01.factBFBBEUMMHPSO Shared01.factWPLVF5TGLVYY (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.CodedCylinderSpace.Point)))
 private theorem factLF2HANZ5YUMY : ¬(ZeroDimensionalSpace (spZ3UXDZ5KXDSW)) :=
-  propLogicFV2LFWBCLOWO _ _ _ factOCVMQQQ7CZBW («conditional_rule.sum-zero-dimensional» (X := (spRJOHTWCFS67W)) (Y := (TopologyByExample.CodedCylinderSpace.Point)))
+  propLogicFV2LFWBCLOWO _ _ _ Shared01.factOCVMQQQ7CZBW («conditional_rule.sum-zero-dimensional» (X := (spRJOHTWCFS67W)) (Y := (TopologyByExample.CodedCylinderSpace.Point)))
 private theorem factH2SI6MABRLRV : ¬(Finite (spZ3UXDZ5KXDSW)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared01.factOKUEPLKAFDML («conditional_rule.sum-finite» (X := (spRJOHTWCFS67W)) (Y := (TopologyByExample.CodedCylinderSpace.Point)))
 private theorem fact3JQZTASTZWAD : Countable (spZ3UXDZ5KXDSW) :=
@@ -4153,7 +4151,7 @@ private theorem factKDJI22LQWW3B : ¬(TopologyByExample.CoherentSpace (spETI7HQC
 private theorem fact5WEWXYAK6CKN : ¬(TopologicalSpace.NoetherianSpace (spETI7HQCRGECW)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared01.factCN6OAAMQ2SL6 («conditional_rule.sum-noetherian» (X := ((TopologyByExample.LongRay) ⊕ ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace)))) (Y := (TopologyByExample.CodedCylinderSpace.Point)))
 private theorem factDTYLTLWIDLLR : ¬(ZeroDimensionalSpace (spETI7HQCRGECW)) :=
-  propLogicFV2LFWBCLOWO _ _ _ factOCVMQQQ7CZBW («conditional_rule.sum-zero-dimensional» (X := ((TopologyByExample.LongRay) ⊕ ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace)))) (Y := (TopologyByExample.CodedCylinderSpace.Point)))
+  propLogicFV2LFWBCLOWO _ _ _ Shared01.factOCVMQQQ7CZBW («conditional_rule.sum-zero-dimensional» (X := ((TopologyByExample.LongRay) ⊕ ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace)))) (Y := (TopologyByExample.CodedCylinderSpace.Point)))
 private theorem factXTJRNX4XAPED : ¬(Finite (spETI7HQCRGECW)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared01.factOKUEPLKAFDML («conditional_rule.sum-finite» (X := ((TopologyByExample.LongRay) ⊕ ((TopologyByExample.Telophase) × (TopologyByExample.NatUpperSpace)))) (Y := (TopologyByExample.CodedCylinderSpace.Point)))
 private theorem factATJUKW5DOLZG : ¬(Countable (spETI7HQCRGECW)) :=
@@ -4201,7 +4199,7 @@ private theorem factX4B62YVZXGGW : ¬(TopologyByExample.CoherentSpace (sp3SOAEX3
 private theorem factY5XSREDJTECP : ¬(TopologicalSpace.NoetherianSpace (sp3SOAEX325AQV)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared01.factCN6OAAMQ2SL6 («conditional_rule.sum-noetherian» (X := (TopologyByExample.CodedCylinderSpace.Point)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem factUOSLHB2VNGLE : ¬(ZeroDimensionalSpace (sp3SOAEX325AQV)) :=
-  propLogic6X4LPGK4BAIJ _ _ _ factOCVMQQQ7CZBW («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.CodedCylinderSpace.Point)) (Y := (TopologyByExample.NatUpperSpace)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared01.factOCVMQQQ7CZBW («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.CodedCylinderSpace.Point)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem factZGYIRG3YUIZJ : ¬(Finite (sp3SOAEX325AQV)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared01.factOKUEPLKAFDML («conditional_rule.sum-finite» (X := (TopologyByExample.CodedCylinderSpace.Point)) (Y := (TopologyByExample.NatUpperSpace)))
 private theorem factAMFYPGM4IP5U : Countable (sp3SOAEX325AQV) :=

@@ -11,7 +11,11 @@ public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofiniteRefinement
+public import TopologyByExample.Operators.CoreDuplicateTransfers
+public import TopologyByExample.Operators.CorePowerTransfers
+public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -28,6 +32,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.CofiniteChains
+public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CoherentFan
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactCantorBiconnected
@@ -40,6 +45,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch8QSetCompacta
 public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 public import TopologyByExample.Spaces.CompactHausdorffCorsonNonEberlein
 public import TopologyByExample.Spaces.ComplementClosureIntervals
+public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
@@ -68,9 +74,14 @@ public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
+public import TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.NovakCompleteNormal
+public import TopologyByExample.Spaces.NovakNotNormal
 public import TopologyByExample.Spaces.NovakPair
+public import TopologyByExample.Spaces.NovakProducts
 public import TopologyByExample.Spaces.NovakProperties
+public import TopologyByExample.Spaces.NovakSpace
+public import TopologyByExample.Spaces.NovakSquare
 public import TopologyByExample.Spaces.OpenLongRaySigmaBasis
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatCantorIndiscrete
@@ -99,11 +110,13 @@ public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.TranslationHomeoFixed
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.UltrafilterAttachment
+public import TopologyByExample.Spaces.VanMillPolBaire.Basic
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcTransfers
+public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BouquetClassical
@@ -112,6 +125,7 @@ public import TopologyByExample.Theorems.BroomOrbits
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalityAlephOne
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
+public import TopologyByExample.Theorems.CardinalityOnlyMainClosures
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -145,7 +159,10 @@ public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DispersionExamples
+public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
+public import TopologyByExample.Theorems.DomainTheoryMainClosures
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
@@ -159,6 +176,7 @@ public import TopologyByExample.Theorems.EmbeddedDoubleLimits
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
+public import TopologyByExample.Theorems.FamilyMainClosures
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FixedFree
 public import TopologyByExample.Theorems.FixedPlanes
@@ -191,6 +209,13 @@ public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LocalSeparation
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.MediumCluster10MainClosures
+public import TopologyByExample.Theorems.MediumCluster2MainClosures
+public import TopologyByExample.Theorems.MediumCluster3MainClosures
+public import TopologyByExample.Theorems.MediumCluster4MainClosures
+public import TopologyByExample.Theorems.MediumCluster7MainClosures
+public import TopologyByExample.Theorems.MediumCluster8MainClosures
+public import TopologyByExample.Theorems.MediumCluster9MainClosures
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -200,10 +225,12 @@ public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.MultipleLimits
 public import TopologyByExample.Theorems.MultipleOriginArcs
+public import TopologyByExample.Theorems.NewHelperBaseMainClosures
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenLongRayMetacompact
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
 public import TopologyByExample.Theorems.OrderedOrbitCountsPlus
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalRayArcs
@@ -226,6 +253,7 @@ public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
@@ -250,6 +278,8 @@ public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TailActions
+public import TopologyByExample.Theorems.TailCleanup2MainClosures
+public import TopologyByExample.Theorems.TailCleanupMainClosures
 public import TopologyByExample.Theorems.TailCompactness
 public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TightMore
@@ -344,14 +374,49 @@ assert_standard_axioms TopologyByExample.IndiscreteTopology.continuous
 -- Result indiscrete-spaces/every-sequence-converges: Every sequence converges to every point
 noncomputable example := @TopologyByExample.IndiscreteTopology.tendsto
 assert_standard_axioms TopologyByExample.IndiscreteTopology.tendsto
+-- alexandroff-duplicate-cofinite-naturals
+noncomputable example : TopologicalSpace (TopologyByExample.AlexandroffDuplicate (CofiniteTopology ℕ)) := inferInstance
+-- alexandroff-duplicate-cofinite-naturals: extremally-disconnected = false
+example : ¬(ExtremallyDisconnected (TopologyByExample.AlexandroffDuplicate (CofiniteTopology ℕ))) :=
+    TopologyByExample.AlexandroffDuplicate.not_extremallyDisconnected_cofiniteNat
+-- Condition nonempty of alexandroff-duplicate-cofinite-naturals
+example : Nonempty (TopologyByExample.AlexandroffDuplicate (CofiniteTopology ℕ)) :=
+    TopologyByExample.AlexandroffDuplicate.nonempty
+-- Condition nontrivial of alexandroff-duplicate-cofinite-naturals
+example : Nontrivial (TopologyByExample.AlexandroffDuplicate (CofiniteTopology ℕ)) :=
+    TopologyByExample.AlexandroffDuplicate.nontrivial
 -- attached-compact-dispersion-cantor
 noncomputable example : TopologicalSpace TopologyByExample.AttachedCompactDispersionCantor := inferInstance
+-- attached-compact-dispersion-cantor: cardinality-c = true
+example : Cardinal.mk TopologyByExample.AttachedCompactDispersionCantor = Cardinal.continuum :=
+    TopologyByExample.MainClosures.attachedCompactDispersionCantor_cardinal_eq
+-- attached-compact-dispersion-cantor: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.AttachedCompactDispersionCantor) :=
+    TopologyByExample.MainClosures.attachedCompactDispersionCantor_not_coherentSpace
 -- attached-compact-dispersion-cantor: compact = true
 example : CompactSpace TopologyByExample.AttachedCompactDispersionCantor :=
     TopologyByExample.AttachedCompactDispersionCantor.compactSpace
+-- attached-compact-dispersion-cantor: first-countable = true
+example : FirstCountableTopology TopologyByExample.AttachedCompactDispersionCantor :=
+    TopologyByExample.MainClosures.attachedCompactDispersionCantor_firstCountableTopology
 -- attached-compact-dispersion-cantor: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.AttachedCompactDispersionCantor :=
     TopologyByExample.AttachedCompactDispersionCantor.hasDispersionPoint
+-- attached-compact-dispersion-cantor: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.AttachedCompactDispersionCantor) :=
+    TopologyByExample.MainClosures.attachedCompactDispersionCantor_not_locallyCompactSpace
+-- attached-compact-dispersion-cantor: second-category = true
+example : ¬ IsMeagre (Set.univ : Set TopologyByExample.AttachedCompactDispersionCantor) :=
+    TopologyByExample.MainClosures.attachedCompactDispersionCantor_not_isMeagre_univ
+-- attached-compact-dispersion-cantor: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.AttachedCompactDispersionCantor) :=
+    TopologyByExample.MainClosures.attachedCompactDispersionCantor_not_semiregularSpace
+-- attached-compact-dispersion-cantor: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.AttachedCompactDispersionCantor :=
+    TopologyByExample.MainClosures.attachedCompactDispersionCantor_separableSpace
+-- attached-compact-dispersion-cantor: sigma-locally-finite-base = false
+example : ¬(TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.AttachedCompactDispersionCantor) :=
+    TopologyByExample.MainClosures.attachedCompactDispersionCantor_not_sigmaLocallyFiniteBase
 -- attached-compact-dispersion-cantor: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.AttachedCompactDispersionCantor) :=
     TopologyByExample.AttachedCompactDispersionCantor.not_stronglyConnectedSpace
@@ -369,9 +434,15 @@ example : Nontrivial TopologyByExample.AttachedCompactDispersionCantor :=
     inferInstance
 -- balogh-dowker
 noncomputable example : TopologicalSpace TopologyByExample.Balogh.Space := inferInstance
+-- balogh-dowker: cardinality-c = true
+example : Cardinal.mk TopologyByExample.Balogh.Space = Cardinal.continuum :=
+    TopologyByExample.MainClosures.baloghDowker_cardinal_eq
 -- balogh-dowker: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.Balogh.Space :=
     inferInstance
+-- balogh-dowker: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.Balogh.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.MainClosures.baloghDowker_not_ccc
 -- balogh-dowker: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Balogh.Space) :=
     TopologyByExample.Balogh.not_countablyMetacompactSpace
@@ -424,6 +495,9 @@ noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph
 -- ch-sequential-scattered-s: cardinality-at-most-c = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch) ≤ Cardinal.continuum :=
     TopologyByExample.ChSequentialScatteredS.cardinalityAtMostContinuum required_pos_ch
+-- ch-sequential-scattered-s: cardinality-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch) = Cardinal.continuum :=
+    TopologyByExample.CardinalityOnlyMainClosures.chSequentialScatteredS_cardinalityContinuum required_pos_ch
 -- ch-sequential-scattered-s: compact = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompactSpace (TopologyByExample.ChSequentialScatteredS.Space required_pos_ch) :=
     TopologyByExample.ChSequentialScatteredS.compactSpace required_pos_ch
@@ -468,15 +542,33 @@ noncomputable example : TopologicalSpace TopologyByExample.CircleDoubledSequence
 -- circle-doubled-sequence: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.CircleDoubledSequence :=
     TopologyByExample.CircleDoubledSequence.arcConnectedSpace
+-- circle-doubled-sequence: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.CircleDoubledSequence) :=
+    TopologyByExample.DispersionFedorchukMainClosures.CircleDoubledSequenceClosures.not_coherentSpace
 -- circle-doubled-sequence: compact = true
 example : CompactSpace TopologyByExample.CircleDoubledSequence :=
     TopologyByExample.CircleDoubledSequence.compactSpace
+-- circle-doubled-sequence: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.CircleDoubledSequence :=
+    TopologyByExample.DispersionFedorchukMainClosures.CircleDoubledSequenceClosures.hasCountableDispersionSet
 -- circle-doubled-sequence: locally-arc-connected = false
 example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CircleDoubledSequence) :=
     TopologyByExample.CircleDoubledSequence.not_locallyArcConnectedSpace
+-- circle-doubled-sequence: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.CircleDoubledSequence :=
+    TopologyByExample.DispersionFedorchukMainClosures.CircleDoubledSequenceClosures.locallyCompactSpace
 -- circle-doubled-sequence: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.CircleDoubledSequence :=
     TopologyByExample.CircleDoubledSequence.locallyPathConnectedSpace
+-- circle-doubled-sequence: second-category = true
+example : ¬ IsMeagre (Set.univ : Set TopologyByExample.CircleDoubledSequence) :=
+    TopologyByExample.DispersionFedorchukMainClosures.CircleDoubledSequenceClosures.secondCategory
+-- circle-doubled-sequence: second-countable = true
+example : SecondCountableTopology TopologyByExample.CircleDoubledSequence :=
+    TopologyByExample.DispersionFedorchukMainClosures.CircleDoubledSequenceClosures.secondCountableTopology
+-- circle-doubled-sequence: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.CircleDoubledSequence) :=
+    TopologyByExample.DispersionFedorchukMainClosures.CircleDoubledSequenceClosures.not_semiregularSpace
 -- circle-doubled-sequence: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.CircleDoubledSequence) :=
     TopologyByExample.CircleDoubledSequence.not_stronglyConnectedSpace
@@ -541,6 +633,9 @@ example : Nonempty TopologyByExample.ClosedInfiniteBroom :=
     inferInstance
 -- closed-long-ray-c-plus
 noncomputable example : TopologicalSpace TopologyByExample.ClosedLongRayCPlus.Space := inferInstance
+-- closed-long-ray-c-plus: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.ClosedLongRayCPlus.Space ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.Theorems.MediumCluster9MainClosures.closedLongRayCPlus_card_le
 -- closed-long-ray-c-plus: compact = true
 example : CompactSpace TopologyByExample.ClosedLongRayCPlus.Space :=
     TopologyByExample.ClosedLongRayCPlus.compactSpace
@@ -553,15 +648,24 @@ example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.ClosedLongR
 -- closed-long-ray-c-plus: finitely-many-orbits = false
 example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ClosedLongRayCPlus.Space) :=
     TopologyByExample.ClosedLongRayCPlus.not_finitelyManyOrbits
+-- closed-long-ray-c-plus: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.ClosedLongRayCPlus.Space) :=
+    TopologyByExample.Theorems.MediumCluster9MainClosures.closedLongRayCPlus_not_hasCountableDispersionSet
 -- closed-long-ray-c-plus: has-nontrivial-convergent-sequence = true
 example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.ClosedLongRayCPlus.Space :=
     TopologyByExample.ClosedLongRayCPlus.hasNontrivialConvergentSequence
 -- closed-long-ray-c-plus: linearly-orderable = true
 example : ∃ o : LinearOrder TopologyByExample.ClosedLongRayCPlus.Space, @OrderTopology TopologyByExample.ClosedLongRayCPlus.Space _ o.toPreorder :=
     TopologyByExample.ClosedLongRayCPlus.linearlyOrderable
+-- closed-long-ray-c-plus: path-connected = false
+example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.ClosedLongRayCPlus.Space) :=
+    TopologyByExample.Theorems.MediumCluster9MainClosures.closedLongRayCPlus_not_pathPreconnectedSpace
 -- closed-long-ray-c-plus: t2 = true
 example : T2Space TopologyByExample.ClosedLongRayCPlus.Space :=
     TopologyByExample.ClosedLongRayCPlus.t2Space
+-- closed-long-ray-c-plus: totally-path-disconnected = false
+example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ClosedLongRayCPlus.Space) :=
+    TopologyByExample.Theorems.MediumCluster9MainClosures.closedLongRayCPlus_not_totallyPathDisconnectedSpace
 -- closed-long-ray-c-plus: weight-at-most-c = false
 example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.ClosedLongRayCPlus.Space) :=
     TopologyByExample.ClosedLongRayCPlus.not_weightAtMostContinuum
@@ -576,15 +680,45 @@ noncomputable example : TopologicalSpace TopologyByExample.CofiniteRealChain := 
 -- cofinite-real-chain: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.CofiniteRealChain :=
     TopologyByExample.CofiniteRealChain.arcConnectedSpace
+-- cofinite-real-chain: cardinality-c = true
+example : Cardinal.mk TopologyByExample.CofiniteRealChain = Cardinal.continuum :=
+    TopologyByExample.MainClosures.cofiniteRealChain_cardinal_eq
+-- cofinite-real-chain: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.CofiniteRealChain :=
+    TopologyByExample.MainClosures.cofiniteChain_coherentSpace
 -- cofinite-real-chain: compact = false
 example : ¬(CompactSpace TopologyByExample.CofiniteRealChain) :=
     TopologyByExample.CofiniteRealChain.not_compactSpace
+-- cofinite-real-chain: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.CofiniteRealChain) :=
+    TopologyByExample.MainClosures.cofiniteRealChain_not_firstCountableTopology
+-- cofinite-real-chain: frechet-urysohn = true
+example : FrechetUrysohnSpace TopologyByExample.CofiniteRealChain :=
+    TopologyByExample.MainClosures.cofiniteChain_frechetUrysohnSpace
+-- cofinite-real-chain: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.CofiniteRealChain) :=
+    TopologyByExample.MainClosures.cofiniteRealChain_not_hasCountableDispersionSet
 -- cofinite-real-chain: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CofiniteRealChain :=
     TopologyByExample.CofiniteRealChain.locallyArcConnectedSpace
+-- cofinite-real-chain: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.CofiniteRealChain :=
+    TopologyByExample.MainClosures.cofiniteChain_locallyCompactSpace
+-- cofinite-real-chain: locally-relatively-compact = true
+example : TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.CofiniteRealChain :=
+    TopologyByExample.MainClosures.cofiniteChain_locallyRelativelyCompactSpace
 -- cofinite-real-chain: paracompact = true
 example : ParacompactSpace TopologyByExample.CofiniteRealChain :=
     TopologyByExample.CofiniteRealChain.paracompactSpace
+-- cofinite-real-chain: second-category = true
+example : ¬ IsMeagre (Set.univ : Set TopologyByExample.CofiniteRealChain) :=
+    TopologyByExample.MainClosures.cofiniteRealChain_not_isMeagre_univ
+-- cofinite-real-chain: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.CofiniteRealChain) :=
+    TopologyByExample.MainClosures.cofiniteChain_not_semiregularSpace
+-- cofinite-real-chain: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.CofiniteRealChain :=
+    TopologyByExample.MainClosures.cofiniteChain_separableSpace
 -- cofinite-real-chain: strongly-connected = true
 example : TopologyByExample.StronglyConnectedSpace TopologyByExample.CofiniteRealChain :=
     TopologyByExample.CofiniteRealChain.stronglyConnectedSpace
@@ -602,6 +736,9 @@ example : Nontrivial TopologyByExample.CofiniteRealChain :=
     inferInstance
 -- coherent-fan
 noncomputable example : TopologicalSpace TopologyByExample.CoherentFan := inferInstance
+-- coherent-fan: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.CoherentFan) :=
+    TopologyByExample.MediumCluster3MainClosures.coherentFan_not_biconnectedSpace
 -- coherent-fan: coherent = true
 example : TopologyByExample.CoherentSpace TopologyByExample.CoherentFan :=
     TopologyByExample.CoherentFan.instCoherentSpace
@@ -614,6 +751,9 @@ example : Countable TopologyByExample.CoherentFan :=
 -- coherent-fan: first-countable = true
 example : FirstCountableTopology TopologyByExample.CoherentFan :=
     TopologyByExample.CoherentFan.instFirstCountableTopology
+-- coherent-fan: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.CoherentFan :=
+    TopologyByExample.MediumCluster3MainClosures.coherentFan_preirreducibleSpace
 -- coherent-fan: locally-compact = false
 example : ¬(LocallyCompactSpace TopologyByExample.CoherentFan) :=
     TopologyByExample.CoherentFan.not_locallyCompactSpace
@@ -623,6 +763,9 @@ example : T1Space TopologyByExample.CoherentFan :=
 -- coherent-fan: unique-sequential-limits = false
 example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.CoherentFan) :=
     TopologyByExample.CoherentFan.not_uniqueSequentialLimitsSpace
+-- Condition nonempty of coherent-fan
+example : Nonempty TopologyByExample.CoherentFan :=
+    ⟨TopologyByExample.CoherentFan.q⟩
 -- complete-q-branching-tree
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchingTree := inferInstance
 -- complete-q-branching-tree: completely-metrizable = true
@@ -631,6 +774,12 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OpenPro
 -- complete-q-branching-tree: fixed-point-property = true
 example : TopologyByExample.FixedPointProperty TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchingTree :=
     TopologyByExample.OpenProblemFrontierSpaces.completeQBranchingTree_fpp
+-- complete-q-branching-tree: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchingTree :=
+    TopologyByExample.OpenProblemSpacesMainClosures.completeQBranchingTree_hasCountableDispersionSet
+-- complete-q-branching-tree: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchingTree :=
+    TopologyByExample.OpenProblemSpacesMainClosures.completeQBranchingTree_locallyPathConnected
 -- complete-q-branching-tree: nowhere-locally-compact = true
 example : TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchingTree :=
     TopologyByExample.OpenProblemFrontierSpaces.completeQBranchingTree_nowhereLocallyCompact
@@ -666,6 +815,9 @@ example : ¬(∀ S : Set (Set TopologyByExample.ConeLexicographicSquare), (∀ s
 -- cone-lexicographic-square: first-countable = true
 example : FirstCountableTopology TopologyByExample.ConeLexicographicSquare :=
     TopologyByExample.ConeLexicographicSquare.instFirstCountableTopology
+-- cone-lexicographic-square: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.ConeLexicographicSquare) :=
+    TopologyByExample.Theorems.DispersionSetOnlyMainClosures.coneLexicographicSquare_not_hasCountableDispersionSet
 -- cone-lexicographic-square: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.ConeLexicographicSquare :=
     TopologyByExample.ConeLexicographicSquare.instLocallyConnectedSpace
@@ -704,6 +856,9 @@ example : TopologyByExample.FinitelyManyOrbitsSpace (OnePoint (OnePoint Topology
 -- converging-sequence-non-hausdorff: first-countable = false
 example : ¬(FirstCountableTopology (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ))) :=
     TopologyByExample.ConvergingSequenceNonHausdorff.not_firstCountableTopology
+-- converging-sequence-non-hausdorff: frechet-urysohn = true
+example : FrechetUrysohnSpace (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)) :=
+    TopologyByExample.TailCleanup2MainClosures.convergingSequenceNonHausdorff_frechetUrysohnSpace
 -- converging-sequence-non-hausdorff: kc-space = true
 example : TopologyByExample.KCSpace (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)) :=
     TopologyByExample.ConvergingSequenceNonHausdorff.kc
@@ -730,15 +885,48 @@ example : Nonempty (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)) 
     inferInstance
 -- corkscrew-dispersion-tree
 noncomputable example : TopologicalSpace TopologyByExample.CorkscrewDispersionTreeUnit := inferInstance
+-- corkscrew-dispersion-tree: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.CorkscrewDispersionTreeUnit ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.MediumCluster7MainClosures.CorkscrewDispersionTreeUnit.cardinal_le_two_pow_continuum
+-- Case 1 of corkscrew-dispersion-tree/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.CorkscrewDispersionTreeUnit = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.TailCleanup2MainClosures.corkscrewDispersionTreeUnit_cardinality
+-- Case 2 of corkscrew-dispersion-tree/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.CorkscrewDispersionTreeUnit = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.TailCleanup2MainClosures.corkscrewDispersionTreeUnit_cardinality
+-- Case 1 of corkscrew-dispersion-tree/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.CorkscrewDispersionTreeUnit < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.TailCleanup2MainClosures.corkscrewDispersionTreeUnit_cardinality
+-- Case 2 of corkscrew-dispersion-tree/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.CorkscrewDispersionTreeUnit < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.TailCleanup2MainClosures.corkscrewDispersionTreeUnit_cardinality
+-- corkscrew-dispersion-tree: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.CorkscrewDispersionTreeUnit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.MediumCluster7MainClosures.CorkscrewDispersionTreeUnit.not_ccc
+-- corkscrew-dispersion-tree: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.CorkscrewDispersionTreeUnit) :=
+    TopologyByExample.MediumCluster7MainClosures.CorkscrewDispersionTreeUnit.not_countablyTightSpace
 -- corkscrew-dispersion-tree: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CorkscrewDispersionTreeUnit :=
     TopologyByExample.CorkscrewDispersionTreeUnit.countablyMetacompactSpace
+-- corkscrew-dispersion-tree: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.CorkscrewDispersionTreeUnit) :=
+    TopologyByExample.MediumCluster7MainClosures.CorkscrewDispersionTreeUnit.not_countablyParacompactSpace
 -- corkscrew-dispersion-tree: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.CorkscrewDispersionTreeUnit :=
     TopologyByExample.CorkscrewDispersionTreeUnit.hasDispersionPoint
+-- corkscrew-dispersion-tree: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.CorkscrewDispersionTreeUnit) :=
+    TopologyByExample.MediumCluster7MainClosures.CorkscrewDispersionTreeUnit.not_metacompactSpace
 -- corkscrew-dispersion-tree: regular = true
 example : RegularSpace TopologyByExample.CorkscrewDispersionTreeUnit :=
     TopologyByExample.CorkscrewDispersionTreeUnit.regularSpace
+-- corkscrew-dispersion-tree: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.CorkscrewDispersionTreeUnit)) :=
+    TopologyByExample.MediumCluster7MainClosures.CorkscrewDispersionTreeUnit.not_secondCategory
+-- corkscrew-dispersion-tree: sequentially-discrete = false
+example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CorkscrewDispersionTreeUnit) :=
+    TopologyByExample.MediumCluster7MainClosures.CorkscrewDispersionTreeUnit.not_sequentiallyDiscreteSpace
 -- corkscrew-dispersion-tree: strongly-connected = true
 example : TopologyByExample.StronglyConnectedSpace TopologyByExample.CorkscrewDispersionTreeUnit :=
     TopologyByExample.CorkscrewDispersionTreeUnit.stronglyConnectedSpace
@@ -753,6 +941,14 @@ example : Nonempty TopologyByExample.CorkscrewDispersionTreeUnit :=
     inferInstance
 -- Condition nontrivial of corkscrew-dispersion-tree
 example : Nontrivial TopologyByExample.CorkscrewDispersionTreeUnit :=
+    inferInstance
+-- countable-power-novak-cofinite-extension
+noncomputable example : TopologicalSpace (ℕ → TopologyByExample.Spaces.NovakCofiniteExtension.Space) := inferInstance
+-- countable-power-novak-cofinite-extension: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace (ℕ → TopologyByExample.Spaces.NovakCofiniteExtension.Space)) :=
+    TopologyByExample.CorePowerTransfers.not_countablyMetacompactSpace_pi_nat_novakCofiniteExtension
+-- Condition nonempty of countable-power-novak-cofinite-extension
+example : Nonempty (ℕ → TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
     inferInstance
 -- countable-power-pseudo-arc
 noncomputable example : TopologicalSpace (ℕ → TopologyByExample.PseudoArcConstruction.Space) := inferInstance
@@ -819,6 +1015,9 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompactS
 -- filippov-disk: connected = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : PreconnectedSpace (TopologyByExample.FilippovDisk required_pos_ch) :=
     TopologyByExample.FilippovDisk.preconnectedSpace required_pos_ch
+-- filippov-disk: has-countable-dispersion-set = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasCountableDispersionSet (TopologyByExample.FilippovDisk required_pos_ch)) :=
+    TopologyByExample.Theorems.DispersionSetOnlyMainClosures.filippovDisk_not_hasCountableDispersionSet required_pos_ch
 -- filippov-disk: hereditarily-separable = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.FilippovDisk required_pos_ch) :=
     TopologyByExample.CompactHausdorff.filippovDisk_hereditarilySeparable required_pos_ch
@@ -996,6 +1195,9 @@ example : Cardinal.mk (WithTopology (ℝ) ⊤) = Cardinal.continuum :=
 -- indiscrete-reals: countable = false
 example : ¬(Countable (WithTopology (ℝ) ⊤)) :=
     TopologyByExample.IndiscreteCardinality.real_not_countable
+-- indiscrete-reals: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet (WithTopology (ℝ) ⊤)) :=
+    TopologyByExample.FamilyMainClosures.indiscreteReals_not_hasCountableDispersionSet
 -- indiscrete-reals: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (WithTopology (ℝ) ⊤) :=
     TopologyByExample.ArcExampleCoverage.indiscrete_local
@@ -1149,6 +1351,9 @@ example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.KnasterDele
 -- knaster-deleted-corkscrew-bouquet: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.KnasterDeletedCorkscrewBouquet :=
     TopologyByExample.KnasterDeletedCorkscrewBouquet.countablyMetacompactSpace
+-- knaster-deleted-corkscrew-bouquet: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.KnasterDeletedCorkscrewBouquet) :=
+    TopologyByExample.MediumCluster8MainClosures.KnasterDeletedCorkscrewBouquet.not_countablyParacompactSpace
 -- knaster-deleted-corkscrew-bouquet: functionally-hausdorff = true
 example : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KnasterDeletedCorkscrewBouquet :=
     TopologyByExample.KnasterDeletedCorkscrewBouquet.functionallyHausdorffSpace
@@ -1158,12 +1363,24 @@ example : TopologyByExample.HasDispersionPoint TopologyByExample.KnasterDeletedC
 -- knaster-deleted-corkscrew-bouquet: has-nontrivial-convergent-sequence = true
 example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.KnasterDeletedCorkscrewBouquet :=
     TopologyByExample.KnasterDowkerBouquet.sequence
+-- knaster-deleted-corkscrew-bouquet: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.KnasterDeletedCorkscrewBouquet) :=
+    TopologyByExample.MediumCluster8MainClosures.KnasterDeletedCorkscrewBouquet.not_metacompactSpace
+-- knaster-deleted-corkscrew-bouquet: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.KnasterDeletedCorkscrewBouquet) :=
+    TopologyByExample.MediumCluster8MainClosures.KnasterDeletedCorkscrewBouquet.not_pseudocompactSpace
 -- knaster-deleted-corkscrew-bouquet: radial = false
 example : ¬(TopologyByExample.RadialSpace TopologyByExample.KnasterDeletedCorkscrewBouquet) :=
     TopologyByExample.BouquetClassical.deleted_cork_not_radial
 -- knaster-deleted-corkscrew-bouquet: regular = true
 example : RegularSpace TopologyByExample.KnasterDeletedCorkscrewBouquet :=
     TopologyByExample.KnasterDeletedCorkscrewBouquet.regularSpace
+-- knaster-deleted-corkscrew-bouquet: second-category = true
+example : ¬ IsMeagre (Set.univ : Set TopologyByExample.KnasterDeletedCorkscrewBouquet) :=
+    TopologyByExample.MediumCluster8MainClosures.KnasterDeletedCorkscrewBouquet.secondCategory
+-- knaster-deleted-corkscrew-bouquet: sequentially-discrete = false
+example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.KnasterDeletedCorkscrewBouquet) :=
+    TopologyByExample.MediumCluster8MainClosures.KnasterDeletedCorkscrewBouquet.not_sequentiallyDiscreteSpace
 -- Condition nonempty of knaster-deleted-corkscrew-bouquet
 example : Nonempty TopologyByExample.KnasterDeletedCorkscrewBouquet :=
     inferInstance
@@ -1217,6 +1434,12 @@ example : NormalSpace TopologyByExample.KnasterRudinBouquet :=
 -- knaster-rudin-bouquet: radial = false
 example : ¬(TopologyByExample.RadialSpace TopologyByExample.KnasterRudinBouquet) :=
     TopologyByExample.BouquetClassical.rudin_not_radial
+-- knaster-rudin-bouquet: second-category = true
+example : ¬ IsMeagre (Set.univ : Set TopologyByExample.KnasterRudinBouquet) :=
+    TopologyByExample.MediumCluster10.knasterRudinBouquet_not_isMeagre_univ
+-- knaster-rudin-bouquet: sequentially-discrete = false
+example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.KnasterRudinBouquet) :=
+    TopologyByExample.MediumCluster10.knasterRudinBouquet_not_sequentiallyDiscreteSpace
 -- knaster-rudin-bouquet: t2 = true
 example : T2Space TopologyByExample.KnasterRudinBouquet :=
     TopologyByExample.KnasterRudinBouquet.t2Space
@@ -1228,6 +1451,9 @@ example : Nontrivial TopologyByExample.KnasterRudinBouquet :=
     inferInstance
 -- kunen-ch-corson-compactum
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.KunenChCorson.Space required_pos_ch) := inferInstance
+-- kunen-ch-corson-compactum: cardinality-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.KunenChCorson.Space required_pos_ch) = Cardinal.continuum :=
+    TopologyByExample.CardinalityOnlyMainClosures.kunenChCorson_cardinalityContinuum required_pos_ch
 -- kunen-ch-corson-compactum: compact = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompactSpace (TopologyByExample.KunenChCorson.Space required_pos_ch) :=
     TopologyByExample.KunenChCorson.compactSpace
@@ -1287,6 +1513,9 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk Topolo
 -- Case 2 of left-ray-omega-one/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.leftRay
+-- left-ray-omega-one: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.LeftRay :=
+    TopologyByExample.TailCleanupMainClosures.leftRay_coherentSpace
 -- left-ray-omega-one: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.LeftRay :=
     TopologyByExample.LeftRay.instCompletelyNormalSpace
@@ -1305,6 +1534,9 @@ example : ¬(LindelofSpace TopologyByExample.LeftRay) :=
 -- left-ray-omega-one: locally-arc-connected = false
 example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LeftRay) :=
     TopologyByExample.OrdinalRayArcs.left.2
+-- left-ray-omega-one: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.LeftRay :=
+    TopologyByExample.TailCleanupMainClosures.leftRay_locallyCompactSpace
 -- left-ray-omega-one: locally-countable = true
 example : TopologyByExample.LocallyCountableSpace TopologyByExample.LeftRay :=
     TopologyByExample.LeftRay.locallyCountable
@@ -1434,6 +1666,9 @@ example : ¬(TopologyByExample.CozeroComplementedSpace TopologyByExample.Lexicog
 -- lexicographic-hilbert-cube: first-countable = true
 example : FirstCountableTopology TopologyByExample.LexicographicHilbertCube :=
     TopologyByExample.LexicographicHilbertCube.instFirstCountableTopology
+-- lexicographic-hilbert-cube: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.LexicographicHilbertCube) :=
+    TopologyByExample.Theorems.DispersionSetOnlyMainClosures.lexicographicHilbertCube_not_hasCountableDispersionSet
 -- lexicographic-hilbert-cube: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.LexicographicHilbertCube :=
     TopologyByExample.LexicographicHilbertCube.instLocallyConnectedSpace
@@ -1454,6 +1689,9 @@ noncomputable example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : Topol
 -- mrowka-qset-compact: cardinality-at-most-c = true
 example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardinal.mk (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) ≤ Cardinal.continuum :=
     TopologyByExample.MrowkaQSetCompact.cardinalityAtMostContinuum
+-- mrowka-qset-compact: cardinality-less-than-c = true
+example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardinal.mk (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) < Cardinal.continuum :=
+    TopologyByExample.CardinalityOnlyMainClosures.mrowkaQSetCompact_cardinalityLessThanContinuum required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch
 -- mrowka-qset-compact: compact = true
 example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : CompactSpace (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
     TopologyByExample.MrowkaQSetCompact.instCompactSpace
@@ -1518,6 +1756,9 @@ example : Countable TopologyByExample.NonCoherentAlexandrovSpace :=
 -- non-coherent-alexandrov: d-space = true
 example : TopologyByExample.DSpace TopologyByExample.NonCoherentAlexandrovSpace :=
     inferInstance
+-- non-coherent-alexandrov: extremally-disconnected = false
+example : ¬(ExtremallyDisconnected TopologyByExample.NonCoherentAlexandrovSpace) :=
+    TopologyByExample.nonCoherentAlexandrovSpace_not_extremallyDisconnected
 -- non-coherent-alexandrov: finite = false
 example : ¬(Finite TopologyByExample.NonCoherentAlexandrovSpace) :=
     TopologyByExample.NonCoherentAlexandrovSpace.not_finite
@@ -1536,6 +1777,12 @@ example : TopologyByExample.PathPreconnectedSpace TopologyByExample.NonCoherentA
 -- non-coherent-alexandrov: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.NonCoherentAlexandrovSpace :=
     TopologyByExample.ScatteredGaps.alex
+-- non-coherent-alexandrov: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.NonCoherentAlexandrovSpace) :=
+    TopologyByExample.nonCoherentAlexandrovSpace_not_semiregularSpace
+-- non-coherent-alexandrov: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.NonCoherentAlexandrovSpace :=
+    TopologyByExample.nonCoherentAlexandrovSpace_stronglyConnectedSpace
 -- non-coherent-alexandrov: t0 = true
 example : T0Space TopologyByExample.NonCoherentAlexandrovSpace :=
     inferInstance
@@ -1545,6 +1792,17 @@ example : ¬(T1Space TopologyByExample.NonCoherentAlexandrovSpace) :=
 -- Condition nonempty of non-coherent-alexandrov
 example : Nonempty TopologyByExample.NonCoherentAlexandrovSpace :=
     inferInstance
+-- novak-space-square
+noncomputable example : TopologicalSpace (TopologyByExample.NovakSpace.Carrier × TopologyByExample.NovakSpace.Carrier) := inferInstance
+-- novak-space-square: countably-compact = false
+example : ¬(CountablyCompactSpace (TopologyByExample.NovakSpace.Carrier × TopologyByExample.NovakSpace.Carrier)) :=
+    TopologyByExample.NovakSpace.not_countablyCompactSpace_square
+-- novak-space-square: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace (TopologyByExample.NovakSpace.Carrier × TopologyByExample.NovakSpace.Carrier)) :=
+    TopologyByExample.NovakSpace.not_pseudocompactSpace_square
+-- Condition nonempty of novak-space-square
+example : Nonempty (TopologyByExample.NovakSpace.Carrier × TopologyByExample.NovakSpace.Carrier) :=
+    inferInstance
 -- omega-one-tail-circle
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailCircle := inferInstance
 -- omega-one-tail-circle: arc-connected = true
@@ -1553,6 +1811,12 @@ example : TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailCirc
 -- omega-one-tail-circle: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailCircle) :=
     TopologyByExample.OmegaOneTailCircle.not_biconnectedSpace
+-- omega-one-tail-circle: cardinality-c = true
+example : Cardinal.mk TopologyByExample.OmegaOneTailCircle = Cardinal.continuum :=
+    TopologyByExample.RightOrderOmegaOneTailClosures.TailCircle.card_c
+-- omega-one-tail-circle: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.OmegaOneTailCircle :=
+    TopologyByExample.RightOrderOmegaOneTailClosures.TailCircle.coherent
 -- omega-one-tail-circle: compact = false
 example : ¬(CompactSpace TopologyByExample.OmegaOneTailCircle) :=
     TopologyByExample.OmegaOneTailCircle.not_compactSpace
@@ -1565,21 +1829,45 @@ example : ContractibleSpace TopologyByExample.OmegaOneTailCircle :=
 -- omega-one-tail-circle: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.OmegaOneTailCircle.countablyCompactSpace
+-- omega-one-tail-circle: extremally-disconnected = false
+example : ¬(ExtremallyDisconnected TopologyByExample.OmegaOneTailCircle) :=
+    TopologyByExample.RightOrderOmegaOneTailClosures.TailCircle.not_extremallyDisconnected
 -- omega-one-tail-circle: finitely-many-orbits = false
 example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.OmegaOneTailCircle) :=
     TopologyByExample.RightOrderOmegaOneTail.not_finitelyManyOrbits
+-- omega-one-tail-circle: first-countable = true
+example : FirstCountableTopology TopologyByExample.OmegaOneTailCircle :=
+    TopologyByExample.RightOrderOmegaOneTailClosures.TailCircle.firstCountable
 -- omega-one-tail-circle: h-space = true
 example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.RightOrderOmegaOneTail.admitsHSpace
+-- omega-one-tail-circle: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.OmegaOneTailCircle) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_hasCountableDispersionSet
 -- omega-one-tail-circle: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-circle: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.OmegaOneTailCircle.locallyArcConnectedSpace
+-- omega-one-tail-circle: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.OmegaOneTailCircle :=
+    TopologyByExample.RightOrderOmegaOneTailClosures.TailCircle.locallyCompact
+-- omega-one-tail-circle: locally-relatively-compact = false
+example : ¬(TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.OmegaOneTailCircle) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_locallyRelativelyCompactSpace
 -- omega-one-tail-circle: omega-bounded = false
 example : ¬(∀ s : Set TopologyByExample.OmegaOneTailCircle, s.Countable → IsCompact (closure s)) :=
     TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
+-- omega-one-tail-circle: second-category = true
+example : ¬ IsMeagre (Set.univ : Set TopologyByExample.OmegaOneTailCircle) :=
+    TopologyByExample.RightOrderOmegaOneTailClosures.TailCircle.secondCategory
+-- omega-one-tail-circle: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.OmegaOneTailCircle) :=
+    TopologyByExample.RightOrderOmegaOneTail.not_semiregularSpace
+-- omega-one-tail-circle: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.OmegaOneTailCircle :=
+    TopologyByExample.RightOrderOmegaOneTailClosures.TailCircle.separable
 -- omega-one-tail-circle: sequentially-compact = true
 example : SeqCompactSpace TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.OpenProblems.Solutions.TailSweep.seqCompact
@@ -1636,6 +1924,9 @@ example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.OpenLongRay)
 -- open-long-ray: fully-t4 = false
 example : ¬(TopologyByExample.FullyT4Space TopologyByExample.OpenLongRay) :=
     TopologyByExample.OpenLongRay.not_fullyT4Space
+-- open-long-ray: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.OpenLongRay) :=
+    TopologyByExample.Theorems.DispersionSetOnlyMainClosures.openLongRay_not_hasCountableDispersionSet
 -- open-long-ray: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OpenLongRay :=
     TopologyByExample.OpenProblemSpaceProperties.openLongRay_hfpp
@@ -1710,6 +2001,9 @@ example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OpenNatCantorI
 -- open-nat-cantor-indiscrete: cardinality-c = true
 example : Cardinal.mk TopologyByExample.OpenNatCantorIndiscrete = Cardinal.continuum :=
     TopologyByExample.ExtensionCardinality.open_cantor
+-- open-nat-cantor-indiscrete: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.OpenNatCantorIndiscrete :=
+    TopologyByExample.MediumCluster8MainClosures.OpenNatCantorIndiscrete.coherentSpace
 -- open-nat-cantor-indiscrete: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.OpenNatCantorIndiscrete :=
     TopologyByExample.OpenNatCantorIndiscrete.completelyNormalSpace
@@ -1722,9 +2016,27 @@ example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenN
 -- open-nat-cantor-indiscrete: h-space = true
 example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.OpenNatCantorIndiscrete :=
     TopologyByExample.OpenNatExtension.admitsHSpace
+-- open-nat-cantor-indiscrete: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.OpenNatCantorIndiscrete) :=
+    TopologyByExample.MediumCluster8MainClosures.OpenNatCantorIndiscrete.not_hasCountableDispersionSet
+-- open-nat-cantor-indiscrete: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.OpenNatCantorIndiscrete :=
+    TopologyByExample.MediumCluster8MainClosures.OpenNatCantorIndiscrete.locallyCompactSpace
 -- open-nat-cantor-indiscrete: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.OpenNatCantorIndiscrete) :=
     TopologyByExample.OpenNatCantorIndiscrete.not_locallyConnectedSpace
+-- open-nat-cantor-indiscrete: locally-relatively-compact = false
+example : ¬(TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.OpenNatCantorIndiscrete) :=
+    TopologyByExample.MediumCluster8MainClosures.OpenNatCantorIndiscrete.not_locallyRelativelyCompactSpace
+-- open-nat-cantor-indiscrete: second-category = true
+example : ¬ IsMeagre (Set.univ : Set TopologyByExample.OpenNatCantorIndiscrete) :=
+    TopologyByExample.MediumCluster8MainClosures.OpenNatCantorIndiscrete.secondCategory
+-- open-nat-cantor-indiscrete: second-countable = true
+example : SecondCountableTopology TopologyByExample.OpenNatCantorIndiscrete :=
+    TopologyByExample.MediumCluster8MainClosures.OpenNatCantorIndiscrete.secondCountableTopology
+-- open-nat-cantor-indiscrete: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.OpenNatCantorIndiscrete) :=
+    TopologyByExample.MediumCluster8MainClosures.OpenNatCantorIndiscrete.not_semiregularSpace
 -- open-nat-cantor-indiscrete: t0 = false
 example : ¬(T0Space TopologyByExample.OpenNatCantorIndiscrete) :=
     TopologyByExample.OpenNatCantorIndiscrete.not_t0Space
@@ -1745,6 +2057,12 @@ noncomputable example : TopologicalSpace TopologyByExample.OpenNatIndiscreteLoop
 -- open-nat-indiscrete-loop-circle: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatIndiscreteLoopCircle :=
     TopologyByExample.OpenNatIndiscreteLoopCircle.arcConnectedSpace
+-- open-nat-indiscrete-loop-circle: cardinality-c = true
+example : Cardinal.mk TopologyByExample.OpenNatIndiscreteLoopCircle = Cardinal.continuum :=
+    TopologyByExample.MediumCluster4MainClosures.OpenNatIndiscreteLoopCircleClosures.mk_eq_continuum
+-- open-nat-indiscrete-loop-circle: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.OpenNatIndiscreteLoopCircle :=
+    TopologyByExample.MediumCluster4MainClosures.OpenNatIndiscreteLoopCircleClosures.coherentSpace
 -- open-nat-indiscrete-loop-circle: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.OpenNatIndiscreteLoopCircle :=
     TopologyByExample.OpenNatIndiscreteLoopCircle.completelyNormalSpace
@@ -1757,12 +2075,33 @@ example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OpenN
 -- open-nat-indiscrete-loop-circle: h-space = true
 example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.OpenNatIndiscreteLoopCircle :=
     TopologyByExample.OpenNatExtension.admitsHSpace
+-- open-nat-indiscrete-loop-circle: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.OpenNatIndiscreteLoopCircle :=
+    TopologyByExample.MediumCluster4MainClosures.OpenNatIndiscreteLoopCircleClosures.hasCountableDispersionSet
+-- open-nat-indiscrete-loop-circle: hyperconnected = false
+example : ¬(PreirreducibleSpace TopologyByExample.OpenNatIndiscreteLoopCircle) :=
+    TopologyByExample.MediumCluster4MainClosures.OpenNatIndiscreteLoopCircleClosures.not_preirreducibleSpace
 -- open-nat-indiscrete-loop-circle: locally-arc-connected = false
 example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpenNatIndiscreteLoopCircle) :=
     TopologyByExample.OpenNatIndiscreteLoopCircle.not_locallyArcConnectedSpace
+-- open-nat-indiscrete-loop-circle: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.OpenNatIndiscreteLoopCircle :=
+    TopologyByExample.MediumCluster4MainClosures.OpenNatIndiscreteLoopCircleClosures.locallyCompactSpace
 -- open-nat-indiscrete-loop-circle: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.OpenNatIndiscreteLoopCircle :=
     TopologyByExample.OpenNatIndiscreteLoopCircle.locallyPathConnectedSpace
+-- open-nat-indiscrete-loop-circle: locally-relatively-compact = false
+example : ¬(TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.OpenNatIndiscreteLoopCircle) :=
+    TopologyByExample.MediumCluster4MainClosures.OpenNatIndiscreteLoopCircleClosures.not_locallyRelativelyCompactSpace
+-- open-nat-indiscrete-loop-circle: second-category = true
+example : ¬ IsMeagre (Set.univ : Set TopologyByExample.OpenNatIndiscreteLoopCircle) :=
+    TopologyByExample.MediumCluster4MainClosures.OpenNatIndiscreteLoopCircleClosures.not_isMeagre_univ
+-- open-nat-indiscrete-loop-circle: second-countable = true
+example : SecondCountableTopology TopologyByExample.OpenNatIndiscreteLoopCircle :=
+    TopologyByExample.MediumCluster4MainClosures.OpenNatIndiscreteLoopCircleClosures.secondCountableTopology
+-- open-nat-indiscrete-loop-circle: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.OpenNatIndiscreteLoopCircle) :=
+    TopologyByExample.MediumCluster4MainClosures.OpenNatIndiscreteLoopCircleClosures.not_semiregularSpace
 -- open-nat-indiscrete-loop-circle: t0 = false
 example : ¬(T0Space TopologyByExample.OpenNatIndiscreteLoopCircle) :=
     TopologyByExample.OpenNatIndiscreteLoopCircle.not_t0Space
@@ -1873,6 +2212,9 @@ example : ¬(CompletelyNormalSpace TopologyByExample.RudinRealcompactification.S
 -- rudin-realcompactification: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.RudinRealcompactification.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.RudinRealcompactification.not_countableChainCondition
+-- rudin-realcompactification: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.RudinRealcompactification.Space) :=
+    TopologyByExample.RudinRealcompactification.not_countablyTightSpace
 -- rudin-realcompactification: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected TopologyByExample.RudinRealcompactification.Space) :=
     TopologyByExample.RudinRealcompactification.not_extremallyDisconnected
@@ -1959,6 +2301,9 @@ example : TopologyByExample.Develop.Developable TopologyByExample.Telophase :=
 -- telophase: fixed-point-property = false
 example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.Telophase) :=
     TopologyByExample.Telophase.not_fixedPointProperty
+-- telophase: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.Telophase :=
+    TopologyByExample.Theorems.DispersionSetOnlyMainClosures.telophase_hasCountableDispersionSet
 -- telophase: has-cut-point = true
 example : TopologyByExample.HasCutPoint TopologyByExample.Telophase :=
     TopologyByExample.CutMore.telophase
@@ -2021,6 +2366,9 @@ example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.Thoma
 -- thomas-corkscrew: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.ThomasCorkscrew.Space) :=
     TopologyByExample.ThomasCorkscrew.not_firstCountableTopology
+-- thomas-corkscrew: frechet-urysohn = true
+example : FrechetUrysohnSpace TopologyByExample.ThomasCorkscrew.Space :=
+    TopologyByExample.TailCleanup2MainClosures.thomasCorkscrew_frechetUrysohnSpace
 -- thomas-corkscrew: functionally-hausdorff = false
 example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.ThomasCorkscrew.Space) :=
     TopologyByExample.ThomasCorkscrew.not_functionallyHausdorffSpace
@@ -2036,6 +2384,9 @@ example : RegularSpace TopologyByExample.ThomasCorkscrew.Space :=
 -- thomas-corkscrew: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.ThomasCorkscrew.Space :=
     TopologyByExample.ThomasCorkscrew.scatteredSpace
+-- thomas-corkscrew: sequentially-discrete = false
+example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.ThomasCorkscrew.Space) :=
+    TopologyByExample.TailCleanupMainClosures.thomasCorkscrew_not_sequentiallyDiscreteSpace
 -- Result thomas-corkscrew/closed-plank: The closed Thomas plank quadrants
 noncomputable example := @TopologyByExample.ThomasCorkscrew.closedEmbedding_chart
 assert_standard_axioms TopologyByExample.ThomasCorkscrew.closedEmbedding_chart
@@ -2053,6 +2404,9 @@ noncomputable example : TopologicalSpace TopologyByExample.TodorcevicCorsonCompa
 -- todorcevic-corson-compact: cardinality-at-most-c = true
 example : Cardinal.mk TopologyByExample.TodorcevicCorsonCompact.Space ≤ Cardinal.continuum :=
     TopologyByExample.TodorcevicCorsonCompact.cardinalityAtMostContinuum
+-- todorcevic-corson-compact: cardinality-c = true
+example : Cardinal.mk TopologyByExample.TodorcevicCorsonCompact.Space = Cardinal.continuum :=
+    TopologyByExample.CardinalityOnlyMainClosures.todorcevicCorsonCompact_cardinalityContinuum
 -- todorcevic-corson-compact: corson-compact = true
 example : TopologyByExample.CorsonCompactSpace TopologyByExample.TodorcevicCorsonCompact.Space :=
     TopologyByExample.TodorcevicCorsonCompact.corsonCompactSpace
@@ -2082,21 +2436,48 @@ example : Nontrivial TopologyByExample.TodorcevicCorsonCompact.Space :=
     TopologyByExample.TodorcevicCorsonCompact.nontrivial
 -- tychonoff-corkscrew-bernstein-space
 noncomputable example : TopologicalSpace TopologyByExample.TychonoffCorkscrewBernsteinSpace := inferInstance
+-- tychonoff-corkscrew-bernstein-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.TychonoffCorkscrewBernsteinSpace = Cardinal.continuum :=
+    TopologyByExample.MediumCluster7MainClosures.TychonoffCorkscrewBernsteinSpace.cardinal_eq_continuum
 -- tychonoff-corkscrew-bernstein-space: connected = true
 example : PreconnectedSpace TopologyByExample.TychonoffCorkscrewBernsteinSpace :=
     inferInstance
+-- tychonoff-corkscrew-bernstein-space: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.TychonoffCorkscrewBernsteinSpace), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.MediumCluster7MainClosures.TychonoffCorkscrewBernsteinSpace.not_ccc
+-- tychonoff-corkscrew-bernstein-space: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.TychonoffCorkscrewBernsteinSpace) :=
+    TopologyByExample.MediumCluster7MainClosures.TychonoffCorkscrewBernsteinSpace.not_countablyTightSpace
 -- tychonoff-corkscrew-bernstein-space: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.TychonoffCorkscrewBernsteinSpace :=
     TopologyByExample.TychonoffCorkscrewBernsteinSpace.countablyMetacompactSpace
+-- tychonoff-corkscrew-bernstein-space: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.TychonoffCorkscrewBernsteinSpace) :=
+    TopologyByExample.MediumCluster7MainClosures.TychonoffCorkscrewBernsteinSpace.not_countablyParacompactSpace
 -- tychonoff-corkscrew-bernstein-space: functionally-hausdorff = false
 example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.TychonoffCorkscrewBernsteinSpace) :=
     TopologyByExample.TychonoffCorkscrewBernsteinSpace.not_functionallyHausdorffSpace
+-- tychonoff-corkscrew-bernstein-space: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.TychonoffCorkscrewBernsteinSpace) :=
+    TopologyByExample.MediumCluster7MainClosures.TychonoffCorkscrewBernsteinSpace.not_hasCountableDispersionSet
 -- tychonoff-corkscrew-bernstein-space: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.TychonoffCorkscrewBernsteinSpace :=
     inferInstance
+-- tychonoff-corkscrew-bernstein-space: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.TychonoffCorkscrewBernsteinSpace) :=
+    TopologyByExample.MediumCluster7MainClosures.TychonoffCorkscrewBernsteinSpace.not_metacompactSpace
+-- tychonoff-corkscrew-bernstein-space: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.TychonoffCorkscrewBernsteinSpace) :=
+    TopologyByExample.MediumCluster7MainClosures.TychonoffCorkscrewBernsteinSpace.not_pseudocompactSpace
 -- tychonoff-corkscrew-bernstein-space: regular = true
 example : RegularSpace TopologyByExample.TychonoffCorkscrewBernsteinSpace :=
     TopologyByExample.TychonoffCorkscrewBernsteinSpace.regularSpace
+-- tychonoff-corkscrew-bernstein-space: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.TychonoffCorkscrewBernsteinSpace)) :=
+    TopologyByExample.MediumCluster7MainClosures.TychonoffCorkscrewBernsteinSpace.not_secondCategory
+-- tychonoff-corkscrew-bernstein-space: sequentially-discrete = false
+example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.TychonoffCorkscrewBernsteinSpace) :=
+    TopologyByExample.MediumCluster7MainClosures.TychonoffCorkscrewBernsteinSpace.not_sequentiallyDiscreteSpace
 -- tychonoff-corkscrew-bernstein-space: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCorkscrewBernsteinSpace) :=
     TopologyByExample.TychonoffCorkscrewBernsteinSpace.not_stronglyConnectedSpace
@@ -2135,9 +2516,15 @@ example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(TopologyByExam
 -- tychonoff-cube-omega-one: dyadic = true
 example : TopologyByExample.DyadicSpace TopologyByExample.TychonoffCubeOmegaOne.Space :=
     TopologyByExample.TychonoffCubeOmegaOne.dyadicSpace
+-- tychonoff-cube-omega-one: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.TychonoffCubeOmegaOne.Space) :=
+    TopologyByExample.MediumCluster10.tychonoffCubeOmegaOne_not_hasCountableDispersionSet
 -- tychonoff-cube-omega-one: has-nontrivial-convergent-sequence = true
 example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.TychonoffCubeOmegaOne.Space :=
     TopologyByExample.TychonoffCubeOmegaOne.hasNontrivialConvergentSequence
+-- tychonoff-cube-omega-one: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space :=
+    TopologyByExample.MediumCluster10.tychonoffCubeOmegaOne_locallyPathConnectedSpace
 -- tychonoff-cube-omega-one: metrizable = false
 example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space) :=
     TopologyByExample.TychonoffCubeOmegaOne.not_metrizableSpace
@@ -2167,18 +2554,51 @@ noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCap.fanPoi
 -- ultrafilter-attachment-punctured-fan-point: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.fanPoint :=
     inferInstance
+-- ultrafilter-attachment-punctured-fan-point: cardinality-c = true
+example : Cardinal.mk TopologyByExample.UltrafilterCap.fanPoint = Cardinal.continuum :=
+    TopologyByExample.DispersionFedorchukMainClosures.UltrafilterFanPointClosures.cardinality_c
+-- ultrafilter-attachment-punctured-fan-point: countable-tightness = true
+example : TopologyByExample.CountablyTightSpace TopologyByExample.UltrafilterCap.fanPoint :=
+    TopologyByExample.DispersionFedorchukMainClosures.UltrafilterFanPointClosures.countablyTightSpace
 -- ultrafilter-attachment-punctured-fan-point: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCap.fanPoint :=
     TopologyByExample.UltrafilterCap.countablyMetacompact_fan
+-- ultrafilter-attachment-punctured-fan-point: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterCap.fanPoint :=
+    TopologyByExample.DispersionFedorchukMainClosures.UltrafilterFanPointClosures.hasCountableDispersionSet
 -- ultrafilter-attachment-punctured-fan-point: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCap.fanPoint) :=
     TopologyByExample.UltrafilterCap.not_hasDispersionPoint
 -- ultrafilter-attachment-punctured-fan-point: kc-square = true
 example : TopologyByExample.KCSquare TopologyByExample.UltrafilterCap.fanPoint :=
     TopologyByExample.KCSquareAttachments.fan_point
+-- ultrafilter-attachment-punctured-fan-point: lindelof = true
+example : LindelofSpace TopologyByExample.UltrafilterCap.fanPoint :=
+    TopologyByExample.DispersionFedorchukMainClosures.UltrafilterFanPointClosures.lindelofSpace
 -- ultrafilter-attachment-punctured-fan-point: paracompact = false
 example : ¬(ParacompactSpace TopologyByExample.UltrafilterCap.fanPoint) :=
     TopologyByExample.CompactParacompactProfiles.ultrafilterAttachmentPuncturedFanPoint_not_paracompactSpace
+-- ultrafilter-attachment-punctured-fan-point: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+    TopologyByExample.DispersionFedorchukMainClosures.UltrafilterFanPointClosures.not_pseudocompactSpace
+-- ultrafilter-attachment-punctured-fan-point: second-category = true
+example : ¬ IsMeagre (Set.univ : Set TopologyByExample.UltrafilterCap.fanPoint) :=
+    TopologyByExample.DispersionFedorchukMainClosures.UltrafilterFanPointClosures.secondCategory
+-- ultrafilter-attachment-punctured-fan-point: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+    TopologyByExample.DispersionFedorchukMainClosures.UltrafilterFanPointClosures.not_semiregularSpace
+-- ultrafilter-attachment-punctured-fan-point: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterCap.fanPoint :=
+    TopologyByExample.DispersionFedorchukMainClosures.UltrafilterFanPointClosures.separableSpace
+-- ultrafilter-attachment-punctured-fan-point: sequential = false
+example : ¬(SequentialSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+    TopologyByExample.DispersionFedorchukMainClosures.UltrafilterFanPointClosures.not_sequentialSpace
+-- ultrafilter-attachment-punctured-fan-point: sequentially-discrete = false
+example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+    TopologyByExample.DispersionFedorchukMainClosures.UltrafilterFanPointClosures.not_sequentiallyDiscreteSpace
+-- ultrafilter-attachment-punctured-fan-point: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+    TopologyByExample.DispersionFedorchukMainClosures.UltrafilterFanPointClosures.not_sigmaCompactSpace
 -- ultrafilter-attachment-punctured-fan-point: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) :=
     TopologyByExample.UltrafilterCap.not_stronglyConnected_fan
@@ -2194,5 +2614,28 @@ example : Nonempty TopologyByExample.UltrafilterCap.fanPoint :=
 -- Condition nontrivial of ultrafilter-attachment-punctured-fan-point
 example : Nontrivial TopologyByExample.UltrafilterCap.fanPoint :=
     inferInstance
+-- van-mill-pol-costationary-factor
+noncomputable example : TopologicalSpace (TopologyByExample.OpenProblems.Solutions.StationaryBaire.SupSpace TopologyByExample.CoreProductTransfers.vanMillPolStationaryᶜ) := inferInstance
+-- van-mill-pol-costationary-factor: baire = true
+example : BaireSpace (TopologyByExample.OpenProblems.Solutions.StationaryBaire.SupSpace TopologyByExample.CoreProductTransfers.vanMillPolStationaryᶜ) :=
+    TopologyByExample.CoreProductTransfers.vanMillPolCostationaryFactor_baire
+-- van-mill-pol-costationary-factor: cardinality-c = true
+example : Cardinal.mk (TopologyByExample.OpenProblems.Solutions.StationaryBaire.SupSpace TopologyByExample.CoreProductTransfers.vanMillPolStationaryᶜ) = Cardinal.continuum :=
+    TopologyByExample.NewHelperBaseMainClosures.vanMillPolCostationary_cardinality_c
+-- van-mill-pol-costationary-factor: completely-metrizable = false
+example : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.OpenProblems.Solutions.StationaryBaire.SupSpace TopologyByExample.CoreProductTransfers.vanMillPolStationaryᶜ)) :=
+    TopologyByExample.NewHelperBaseMainClosures.vanMillPolCostationary_not_completelyMetrizable
+-- van-mill-pol-costationary-factor: countable-chain-condition = false
+example : ¬(∀ S : Set (Set (TopologyByExample.OpenProblems.Solutions.StationaryBaire.SupSpace TopologyByExample.CoreProductTransfers.vanMillPolStationaryᶜ)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.NewHelperBaseMainClosures.vanMillPolCostationary_not_ccc
+-- van-mill-pol-costationary-factor: metrizable = true
+example : TopologicalSpace.MetrizableSpace (TopologyByExample.OpenProblems.Solutions.StationaryBaire.SupSpace TopologyByExample.CoreProductTransfers.vanMillPolStationaryᶜ) :=
+    TopologyByExample.NewHelperBaseMainClosures.vanMillPolCostationary_metrizable
+-- van-mill-pol-costationary-factor: zero-dimensional = true
+example : ZeroDimensionalSpace (TopologyByExample.OpenProblems.Solutions.StationaryBaire.SupSpace TopologyByExample.CoreProductTransfers.vanMillPolStationaryᶜ) :=
+    TopologyByExample.NewHelperBaseMainClosures.vanMillPolCostationary_zeroDimensional
+-- Condition nonempty of van-mill-pol-costationary-factor
+example : Nonempty (TopologyByExample.OpenProblems.Solutions.StationaryBaire.SupSpace TopologyByExample.CoreProductTransfers.vanMillPolStationaryᶜ) :=
+    TopologyByExample.CoreProductTransfers.vanMillPolCostationaryFactor_nonempty
 
 end TopologyByExample.Generated.ContentCheck.Spaces03

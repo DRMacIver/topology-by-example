@@ -8,6 +8,9 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CoreCardinalityTransfers
+public import TopologyByExample.Operators.CoreOnePointTransfers
+public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
@@ -49,11 +52,14 @@ public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
+public import TopologyByExample.Spaces.RationalSequence
+public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RudinPart01
 public import TopologyByExample.Spaces.RudinPart02
 public import TopologyByExample.Spaces.RudinPart03
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.TychonoffPlank
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
@@ -69,14 +75,17 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
-public import TopologyByExample.Theorems.CompactHausdorffClasses
+public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 public import TopologyByExample.Theorems.CompactHausdorffCore
+public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ConnectedCardinality
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.DenseFilterExpansion
@@ -109,7 +118,11 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalArcCardinality
+public import TopologyByExample.Theorems.LocallyConnectedZeroDimensional
 public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.MediumCluster10MainClosures
+public import TopologyByExample.Theorems.MediumCluster2MainClosures
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -125,13 +138,16 @@ public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.PathlessConeLocal
+public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
+public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
@@ -154,8 +170,9 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TailCleanup2MainClosures
 public import TopologyByExample.Theorems.TowerCardinalityCases
-public import TopologyByExample.Theorems.TriageBatch6Theorems
+public import TopologyByExample.Theorems.TriageBatch2Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
@@ -205,6 +222,8 @@ universe u v
 open Set Filter Topology Cardinal
 
 namespace TopologyByExample.Generated.ContentCheck.DerivedCases
+set_option linter.unreachableTactic false
+
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.biconnected-implies-connected» :=
@@ -228,12 +247,12 @@ private abbrev «conditional_rule.cardinality-c-implies-not-cardinality-less-tha
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.closed-extension-cardinality-c» :=
-  fun (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.closedExtension h1 : Cardinal.mk (TopologyByExample.ClosedExtension X) = Cardinal.continuum)
+  fun (X : Type _) [TopologicalSpace X] ↦ (TopologyByExample.CoreCardinalityTransfers.cardinalityContinuum_closedExtension_iff : (Cardinal.mk (TopologyByExample.ClosedExtension X) = Cardinal.continuum) ↔ (Cardinal.mk X = Cardinal.continuum))
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.closed-extension-cardinality-less-than-c» :=
-  fun (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.closedExtension_less h1 : Cardinal.mk (TopologyByExample.ClosedExtension X) < Cardinal.continuum)
+  fun (X : Type _) [TopologicalSpace X] ↦ (TopologyByExample.CoreCardinalityTransfers.cardinalityLessThanContinuum_closedExtension_iff : (Cardinal.mk (TopologyByExample.ClosedExtension X) < Cardinal.continuum) ↔ (Cardinal.mk X < Cardinal.continuum))
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -257,8 +276,23 @@ private abbrev «conditional_rule.countable-implies-cardinality-less-than-c» :=
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+private abbrev «conditional_rule.countable-power-countable-tightness» :=
+  fun (X : Type _) [TopologicalSpace X] ↦ (fun h ↦ @TopologyByExample.CorePowerTransfers.countablyTightSpace_of_pi_nat X _ h : ((TopologyByExample.CountablyTightSpace (ℕ → X)) → (TopologyByExample.CountablyTightSpace X)))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.countable-power-frechet-urysohn» :=
+  fun (X : Type _) [TopologicalSpace X] ↦ (fun h ↦ @TopologyByExample.CorePowerTransfers.frechetUrysohnSpace_of_pi_nat X _ h : ((FrechetUrysohnSpace (ℕ → X)) → (FrechetUrysohnSpace X)))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.countable-power-regular» :=
   fun (X : Type _) [TopologicalSpace X] ↦ (TopologyByExample.regularSpace_pi_nat_iff : (RegularSpace (ℕ → X)) ↔ (RegularSpace X))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.countable-power-sequential» :=
+  fun (X : Type _) [TopologicalSpace X] ↦ (fun h ↦ @TopologyByExample.CorePowerTransfers.sequentialSpace_of_pi_nat X _ h : ((SequentialSpace (ℕ → X)) → (SequentialSpace X)))
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -282,18 +316,33 @@ private abbrev «conditional_rule.countably-compact-regular-gdelta-points-implie
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+private abbrev «conditional_rule.discrete-implies-linearly-orderable» :=
+  fun (X : Type _) [TopologicalSpace X] [DiscreteTopology X] ↦ (TopologyByExample.discrete_linearlyOrderable : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.discrete-implies-metrizable» :=
+  fun (X : Type _) [TopologicalSpace X] [DiscreteTopology X] ↦ (inferInstance : TopologicalSpace.MetrizableSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.dispersion-point-implies-biconnected» :=
   fun (X : Type _) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] ↦ (inferInstance : TopologyByExample.BiconnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-private abbrev «conditional_rule.f-space-compact-t2-infinite-implies-contains-beta-nat» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.FSpace X] [CompactSpace X] [T2Space X] (h4 : ¬(Finite X)) ↦ (TopologyByExample.CompactHausdorff.fSpace_compact_t2_infinite_containsBetaNat h4 : TopologyByExample.ContainsBetaNat X)
+private abbrev «conditional_rule.first-countable-implies-frechet-urysohn» :=
+  fun (X : Type _) [TopologicalSpace X] [FirstCountableTopology X] ↦ (inferInstance : FrechetUrysohnSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-private abbrev «conditional_rule.finite-implies-not-has-nontrivial-convergent-sequence» :=
-  fun (X : Type _) [TopologicalSpace X] [Finite X] ↦ (TopologyByExample.CompactHausdorff.finite_not_hasNontrivialConvergentSequence : ¬(TopologyByExample.HasNontrivialConvergentSequence X))
+private abbrev «conditional_rule.first-countable-implies-w-space» :=
+  fun (X : Type _) [TopologicalSpace X] [FirstCountableTopology X] ↦ (TopologyByExample.WSpace.of_first : TopologyByExample.WSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.first-countable-implies-weakly-first-countable» :=
+  fun (X : Type _) [TopologicalSpace X] [FirstCountableTopology X] ↦ (TopologyByExample.RadialMore.weak_first : TopologyByExample.RadialMore.Weak X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -302,8 +351,33 @@ private abbrev «conditional_rule.first-countable-t1-implies-gdelta-points» :=
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+private abbrev «conditional_rule.frechet-urysohn-implies-sequential» :=
+  fun (X : Type _) [TopologicalSpace X] [FrechetUrysohnSpace X] ↦ (inferInstance : SequentialSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» :=
+  fun (X : Type _) [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X] ↦ (TopologyByExample.locallyArcConnectedSpace_of_t2_locallyPathConnected : TopologyByExample.LocallyArcConnectedSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.indiscrete-perfectly-normal» :=
   fun (X : Type _) [TopologicalSpace X] [IndiscreteTopology X] ↦ (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.linearly-orderable-implies-completely-normal» :=
+  fun (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ↦ (by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact OrderTopology.completelyNormalSpace : CompletelyNormalSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) ↦ (TopologyByExample.discreteTopology_of_locallyArcConnectedSpace_of_cardinalityLessThanContinuum h2 : DiscreteTopology X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» :=
+  fun (X : Type _) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] ↦ (TopologyByExample.perfectlyNormalSpace_of_locallyConnected_zeroDimensional : PerfectlyNormalSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -357,18 +431,23 @@ private abbrev «conditional_rule.product-cardinality-less-than-c» :=
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+private abbrev «conditional_rule.sequential-implies-countable-tightness» :=
+  fun (X : Type _) [TopologicalSpace X] [SequentialSpace X] ↦ (TopologyByExample.CompactHausdorff.sequential_countablyTight : TopologyByExample.CountablyTightSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.sequentially-compact-implies-countably-compact» :=
   fun (X : Type _) [TopologicalSpace X] [SeqCompactSpace X] ↦ (inferInstance : CountablyCompactSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-private abbrev «conditional_rule.strongly-connected-implies-f-space» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] ↦ (TopologyByExample.stronglyConnected_fSpace : TopologyByExample.FSpace X)
+private abbrev «conditional_rule.strongly-connected-implies-pseudocompact» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] ↦ (inferInstance : TopologyByExample.PseudocompactSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-private abbrev «conditional_rule.strongly-connected-implies-pseudocompact» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] ↦ (inferInstance : TopologyByExample.PseudocompactSpace X)
+private abbrev «conditional_rule.sum-cardinality-c» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X = Cardinal.continuum) (h2 : Cardinal.mk Y = Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.sum h1 h2 : Cardinal.mk (X ⊕ Y) = Cardinal.continuum)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -379,6 +458,21 @@ private abbrev «conditional_rule.sum-cardinality-c-left-smaller-other» :=
 @[nolint unusedArguments]
 private abbrev «conditional_rule.sum-cardinality-less-than-c» :=
   fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X < Cardinal.continuum) (h2 : Cardinal.mk Y < Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.sum_less h1 h2 : Cardinal.mk (X ⊕ Y) < Cardinal.continuum)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-countable-tightness» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.CompactHausdorff.countablyTightSpace_sum_iff : (TopologyByExample.CountablyTightSpace (X ⊕ Y)) ↔ (TopologyByExample.CountablyTightSpace X) ∧ (TopologyByExample.CountablyTightSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-frechet-urysohn» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.CompactHausdorff.sum_frechetUrysohn_iff : (FrechetUrysohnSpace (X ⊕ Y)) ↔ (FrechetUrysohnSpace X) ∧ (FrechetUrysohnSpace Y))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sum-sequential» :=
+  fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.CompactHausdorff.sum_sequential_iff : (SequentialSpace (X ⊕ Y)) ↔ (SequentialSpace X) ∧ (SequentialSpace Y))
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -399,6 +493,16 @@ private abbrev «conditional_rule.t2-implies-t1» :=
 @[nolint unusedArguments]
 private abbrev «conditional_rule.t2-weakly-locally-compact-implies-regular» :=
   fun (X : Type _) [TopologicalSpace X] [T2Space X] [WeaklyLocallyCompactSpace X] ↦ (inferInstance : RegularSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.w-space-implies-frechet-urysohn» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.WSpace X] ↦ (TopologyByExample.WSpace.frechet : FrechetUrysohnSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.weakly-first-countable-implies-sequential» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.RadialMore.Weak X] ↦ (TopologyByExample.RadialMore.sequential : SequentialSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -429,52 +533,79 @@ private theorem propLogic6 (P1 P2 P3 : Prop) : (P1) → (P3) → ((((P1) → (P3
 private theorem propLogic7 (P1 P2 P3 : Prop) : (P1) → (P3) → ((P1) → (P3) → (P2)) → (P2) := by
   classical
   tauto
-private theorem propLogic8 (P1 P2 : Prop) : (P1) → (((P2) ↔ (P1))) → (P2) := by
+private theorem propLogic8 (P1 P2 : Prop) : (P1) → ((P1) → (P2)) → (P2) := by
   classical
   tauto
-private theorem propLogic9 (P1 P2 P3 : Prop) : (P2) → (P3) → ((P2) → (P3) → (P1)) → (P1) := by
+private theorem propLogic9 (P1 P2 P3 : Prop) : (P2) → (P1) → (((P3) ↔ (P2) ∧ (P1))) → (P3) := by
   classical
   tauto
-private theorem propLogic10 (P1 P2 P3 P4 : Prop) : (P1) → (P4) → (¬(P2)) → ((P1) → (P4) → (P3) → (P2)) → (¬(P3)) := by
+private theorem propLogic10 (P1 P2 P3 : Prop) : (¬(P2)) → (((P3) ↔ (P2) ∧ (P1))) → (¬(P3)) := by
   classical
   tauto
-private theorem propLogic11 (P1 P2 P3 P4 : Prop) : (P4) → (P3) → (¬(P1)) → ((P4) → (P3) → (P2) → (P1)) → (¬(P2)) := by
+private theorem propLogic11 (P1 P2 : Prop) : (¬(P1)) → ((((P2) → (P1)))) → (¬(P2)) := by
   classical
   tauto
-private theorem propLogic12 (P1 P2 : Prop) : (P1) → ((P1) → (P2)) → (P2) := by
+private theorem propLogic12 (P1 P2 : Prop) : (P1) → (((P2) ↔ (P1))) → (P2) := by
   classical
   tauto
-private theorem propLogic13 (P1 P2 : Prop) : (¬(P1)) → ((P2) → (P1)) → (¬(P2)) := by
+private theorem propLogic13 (P1 P2 P3 : Prop) : (P2) → (P3) → ((P2) → (P3) → (P1)) → (P1) := by
   classical
   tauto
-private theorem propLogic14 (P1 P2 : Prop) : (¬(P2)) → ((P1) → (P2)) → (¬(P1)) := by
+private theorem propLogic14 (P1 P2 P3 P4 : Prop) : (P1) → (P4) → (¬(P2)) → ((P1) → (P4) → (P3) → (P2)) → (¬(P3)) := by
   classical
   tauto
-private theorem propLogic15 (P1 P2 P3 : Prop) : (P1) → (¬(P2)) → ((P1) → (P3) → (P2)) → (¬(P3)) := by
+private theorem propLogic15 (P1 P2 : Prop) : (¬(P1)) → ((P2) → (P1)) → (¬(P2)) := by
   classical
   tauto
-private theorem propLogic16 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((P2) → (P1) → (P3)) → (¬(P1)) := by
+private theorem propLogic16 (P1 P2 P3 : Prop) : (P3) → (P2) → (((P1) ↔ (P3) ∧ (P2))) → (P1) := by
   classical
   tauto
-private theorem propLogic17 (P1 : Prop) : ((((P1)))) → (P1) := by
+private theorem propLogic17 (P1 P2 P3 : Prop) : (¬(P3)) → (((P1) ↔ (P3) ∧ (P2))) → (¬(P1)) := by
   classical
   tauto
-private theorem propLogic18 (P1 P2 P3 : Prop) : (P3) → (¬(P1)) → ((P3) → (P2) → (P1)) → (¬(P2)) := by
+private theorem propLogic18 (P1 P2 P3 P4 : Prop) : (P4) → (P3) → (¬(P1)) → ((P4) → (P3) → (P2) → (P1)) → (¬(P2)) := by
   classical
   tauto
-private theorem propLogic19 (P1 P2 P3 : Prop) : (P2) → (¬(P1)) → ((P2) → (P3) → (P1)) → (¬(P3)) := by
+private theorem propLogic19 (P1 P2 : Prop) : (¬(P2)) → ((P1) → (P2)) → (¬(P1)) := by
   classical
   tauto
-private theorem propLogic20 (P1 P2 : Prop) : (¬(P2)) → ((((P1) → (P2)))) → (¬(P1)) := by
+private theorem propLogic20 (P1 P2 P3 : Prop) : (P1) → (¬(P2)) → ((P1) → (P3) → (P2)) → (¬(P3)) := by
   classical
   tauto
-private theorem propLogic21 (P1 P2 P3 : Prop) : (P2) → (P1) → ((P2) → (P1) → (P3)) → (P3) := by
+private theorem propLogic21 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((P2) → (P1) → (P3)) → (¬(P1)) := by
   classical
   tauto
-private theorem propLogic22 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P5) → (¬(P4)) → (¬(P2)) → ((P3) → (P1) → (P5) → (¬(P4)) → (P2)) → (¬(P3)) := by
+private theorem propLogic22 (P1 : Prop) : ((((P1)))) → (P1) := by
   classical
   tauto
-private theorem propLogic23 (P1 P2 P3 : Prop) : (P1) → (¬(P3)) → ((P1) → (¬(P3)) → (P2)) → (P2) := by
+private theorem propLogic23 (P1 P2 P3 : Prop) : (P3) → (¬(P1)) → ((P3) → (P2) → (P1)) → (¬(P2)) := by
+  classical
+  tauto
+private theorem propLogic24 (P1 P2 P3 : Prop) : (P2) → (¬(P1)) → ((P2) → (P3) → (P1)) → (¬(P3)) := by
+  classical
+  tauto
+private theorem propLogic25 (P1 P2 : Prop) : (¬(P2)) → ((((P1) → (P2)))) → (¬(P1)) := by
+  classical
+  tauto
+private theorem propLogic26 (P1 P2 : Prop) : (P2) → (((P1) ↔ (P2))) → (P1) := by
+  classical
+  tauto
+private theorem propLogic27 (P1 P2 : Prop) : (¬(P2)) → (((P1) ↔ (P2))) → (¬(P1)) := by
+  classical
+  tauto
+private theorem propLogic28 (P1 P2 P3 : Prop) : (P2) → (P1) → ((P2) → (P1) → (P3)) → (P3) := by
+  classical
+  tauto
+private theorem propLogic29 (P1 P2 : Prop) : (P1) → (P1) → ((P1) → (P1) → (P2)) → (P2) := by
+  classical
+  tauto
+private theorem propLogic30 (P1 P2 P3 : Prop) : (P3) → (P2) → ((P3) → (P2) → (P1)) → (P1) := by
+  classical
+  tauto
+private theorem propLogic31 (P1 P2 P3 : Prop) : (P3) → (¬(P2)) → ((P3) → (P1) → (P2)) → (¬(P1)) := by
+  classical
+  tauto
+private theorem propLogic32 (P1 P2 P3 : Prop) : (P1) → (¬(P3)) → ((P1) → (¬(P3)) → (P2)) → (P2) := by
   classical
   tauto
 
@@ -847,6 +978,194 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
 set_option maxHeartbeats 800000 in
 -- Reconstructing deep conditional proof trees needs extra elaboration steps.
 set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-plus-compactification/countable-tightness under tower-number-aleph-one: true
+example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologyByExample.CountablyTightSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence) := by
+  classical
+  have h2 : TopologyByExample.CountablyTightSpace TopologyByExample.FranklinRajagopalan := (TopologyByExample.TailCleanup2MainClosures.franklinRajagopalan_countablyTightSpace_of_towerNumber_eq) branchAxiom1
+  have h5 : FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence) := TopologyByExample.rationalSequenceCompactification_frechetUrysohn
+  have h6 : (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence)) → (SequentialSpace (OnePoint TopologyByExample.RationalSequence)) := by
+    clear * -
+    let X : Type _ := OnePoint TopologyByExample.RationalSequence
+    intro h1
+    let : FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence) := h1
+    exact («conditional_rule.frechet-urysohn-implies-sequential» (X := X) : SequentialSpace (OnePoint TopologyByExample.RationalSequence))
+  have h4 : SequentialSpace (OnePoint TopologyByExample.RationalSequence) := propLogic8 (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence)) (SequentialSpace (OnePoint TopologyByExample.RationalSequence)) h5 h6
+  have h7 : (SequentialSpace (OnePoint TopologyByExample.RationalSequence)) → (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence)) := by
+    clear * -
+    let X : Type _ := OnePoint TopologyByExample.RationalSequence
+    intro h1
+    let : SequentialSpace (OnePoint TopologyByExample.RationalSequence) := h1
+    exact («conditional_rule.sequential-implies-countable-tightness» (X := X) : TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence))
+  have h3 : TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence) := propLogic0 (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence)) (SequentialSpace (OnePoint TopologyByExample.RationalSequence)) h4 h7
+  have h8 : ((TopologyByExample.CountablyTightSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (TopologyByExample.CountablyTightSpace TopologyByExample.FranklinRajagopalan) ∧ (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    let Y : Type _ := OnePoint TopologyByExample.RationalSequence
+    exact («conditional_rule.sum-countable-tightness» (X := X) (Y := Y) : (TopologyByExample.CountablyTightSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (TopologyByExample.CountablyTightSpace TopologyByExample.FranklinRajagopalan) ∧ (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence)))
+  have h1 : TopologyByExample.CountablyTightSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence) := propLogic9 (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence)) (TopologyByExample.CountablyTightSpace TopologyByExample.FranklinRajagopalan) (TopologyByExample.CountablyTightSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) h2 h3 h8
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-plus-compactification/countable-tightness under ~tower-number-aleph-one: false
+example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) := by
+  classical
+  have h2 : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.FranklinRajagopalan) := (TopologyByExample.TailCleanup2MainClosures.franklinRajagopalan_not_countablyTightSpace_of_towerNumber_ne) branchAxiom1
+  have h3 : ((TopologyByExample.CountablyTightSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (TopologyByExample.CountablyTightSpace TopologyByExample.FranklinRajagopalan) ∧ (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    let Y : Type _ := OnePoint TopologyByExample.RationalSequence
+    exact («conditional_rule.sum-countable-tightness» (X := X) (Y := Y) : (TopologyByExample.CountablyTightSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (TopologyByExample.CountablyTightSpace TopologyByExample.FranklinRajagopalan) ∧ (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence)))
+  have h1 : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) := propLogic10 (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence)) (TopologyByExample.CountablyTightSpace TopologyByExample.FranklinRajagopalan) (TopologyByExample.CountablyTightSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-plus-compactification/frechet-urysohn under tower-number-aleph-one: true
+example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : FrechetUrysohnSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence) := by
+  classical
+  have h2 : FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan := (TopologyByExample.TailCleanup2MainClosures.franklinRajagopalan_frechetUrysohnSpace_of_towerNumber_eq) branchAxiom1
+  have h3 : FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence) := TopologyByExample.rationalSequenceCompactification_frechetUrysohn
+  have h4 : ((FrechetUrysohnSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan) ∧ (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    let Y : Type _ := OnePoint TopologyByExample.RationalSequence
+    exact («conditional_rule.sum-frechet-urysohn» (X := X) (Y := Y) : (FrechetUrysohnSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan) ∧ (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence)))
+  have h1 : FrechetUrysohnSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence) := propLogic9 (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence)) (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan) (FrechetUrysohnSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) h2 h3 h4
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-plus-compactification/frechet-urysohn under ~tower-number-aleph-one: false
+example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : ¬(FrechetUrysohnSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) := by
+  classical
+  have h2 : ¬(FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan) := (TopologyByExample.TailCleanup2MainClosures.franklinRajagopalan_not_frechetUrysohnSpace_of_towerNumber_ne) branchAxiom1
+  have h3 : ((FrechetUrysohnSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan) ∧ (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    let Y : Type _ := OnePoint TopologyByExample.RationalSequence
+    exact («conditional_rule.sum-frechet-urysohn» (X := X) (Y := Y) : (FrechetUrysohnSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan) ∧ (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence)))
+  have h1 : ¬(FrechetUrysohnSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) := propLogic10 (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence)) (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan) (FrechetUrysohnSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-plus-compactification/sequential under tower-number-aleph-one: true
+example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SequentialSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence) := by
+  classical
+  have h2 : SequentialSpace TopologyByExample.FranklinRajagopalan := (TopologyByExample.TailCleanup2MainClosures.franklinRajagopalan_sequentialSpace_of_towerNumber_eq) branchAxiom1
+  have h4 : FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence) := TopologyByExample.rationalSequenceCompactification_frechetUrysohn
+  have h5 : (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence)) → (SequentialSpace (OnePoint TopologyByExample.RationalSequence)) := by
+    clear * -
+    let X : Type _ := OnePoint TopologyByExample.RationalSequence
+    intro h1
+    let : FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence) := h1
+    exact («conditional_rule.frechet-urysohn-implies-sequential» (X := X) : SequentialSpace (OnePoint TopologyByExample.RationalSequence))
+  have h3 : SequentialSpace (OnePoint TopologyByExample.RationalSequence) := propLogic8 (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence)) (SequentialSpace (OnePoint TopologyByExample.RationalSequence)) h4 h5
+  have h6 : ((SequentialSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (SequentialSpace TopologyByExample.FranklinRajagopalan) ∧ (SequentialSpace (OnePoint TopologyByExample.RationalSequence))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    let Y : Type _ := OnePoint TopologyByExample.RationalSequence
+    exact («conditional_rule.sum-sequential» (X := X) (Y := Y) : (SequentialSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (SequentialSpace TopologyByExample.FranklinRajagopalan) ∧ (SequentialSpace (OnePoint TopologyByExample.RationalSequence)))
+  have h1 : SequentialSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence) := propLogic9 (SequentialSpace (OnePoint TopologyByExample.RationalSequence)) (SequentialSpace TopologyByExample.FranklinRajagopalan) (SequentialSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) h2 h3 h6
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-plus-compactification/sequential under ~tower-number-aleph-one: false
+example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : ¬(SequentialSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) := by
+  classical
+  have h2 : ¬(SequentialSpace TopologyByExample.FranklinRajagopalan) := (TopologyByExample.TailCleanup2MainClosures.franklinRajagopalan_not_sequentialSpace_of_towerNumber_ne) branchAxiom1
+  have h3 : ((SequentialSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (SequentialSpace TopologyByExample.FranklinRajagopalan) ∧ (SequentialSpace (OnePoint TopologyByExample.RationalSequence))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    let Y : Type _ := OnePoint TopologyByExample.RationalSequence
+    exact («conditional_rule.sum-sequential» (X := X) (Y := Y) : (SequentialSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (SequentialSpace TopologyByExample.FranklinRajagopalan) ∧ (SequentialSpace (OnePoint TopologyByExample.RationalSequence)))
+  have h1 : ¬(SequentialSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) := propLogic10 (SequentialSpace (OnePoint TopologyByExample.RationalSequence)) (SequentialSpace TopologyByExample.FranklinRajagopalan) (SequentialSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-power/countable-tightness under tower-number-aleph-one: true
+example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan) := by
+  classical
+  have h4 : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) := (TopologyByExample.FranklinRajagopalanPower.firstCountableTopology_of_towerNumber_eq) branchAxiom1
+  have h5 : (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) → (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) := h1
+    exact («conditional_rule.first-countable-implies-frechet-urysohn» (X := X) : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan))
+  have h3 : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic8 (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h4 h5
+  have h6 : (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan) := h1
+    exact («conditional_rule.frechet-urysohn-implies-sequential» (X := X) : SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan))
+  have h2 : SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic8 (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h3 h6
+  have h7 : (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan) := h1
+    exact («conditional_rule.sequential-implies-countable-tightness» (X := X) : TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan))
+  have h1 : TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic0 (TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h7
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-power/countable-tightness under ~tower-number-aleph-one: false
+example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : ¬(TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+  classical
+  have h2 : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.FranklinRajagopalan) := (TopologyByExample.TailCleanup2MainClosures.franklinRajagopalan_not_countablyTightSpace_of_towerNumber_ne) branchAxiom1
+  have h3 : (((TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (TopologyByExample.CountablyTightSpace TopologyByExample.FranklinRajagopalan))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    exact («conditional_rule.countable-power-countable-tightness» (X := X) : ((TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (TopologyByExample.CountablyTightSpace TopologyByExample.FranklinRajagopalan)))
+  have h1 : ¬(TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := propLogic11 (TopologyByExample.CountablyTightSpace TopologyByExample.FranklinRajagopalan) (TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-power/frechet-urysohn under tower-number-aleph-one: true
+example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan) := by
+  classical
+  have h2 : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) := (TopologyByExample.FranklinRajagopalanPower.firstCountableTopology_of_towerNumber_eq) branchAxiom1
+  have h3 : (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) → (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) := h1
+    exact («conditional_rule.first-countable-implies-frechet-urysohn» (X := X) : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan))
+  have h1 : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic8 (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-power/frechet-urysohn under ~tower-number-aleph-one: false
+example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : ¬(FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+  classical
+  have h2 : ¬(FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan) := (TopologyByExample.TailCleanup2MainClosures.franklinRajagopalan_not_frechetUrysohnSpace_of_towerNumber_ne) branchAxiom1
+  have h3 : (((FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    exact («conditional_rule.countable-power-frechet-urysohn» (X := X) : ((FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan)))
+  have h1 : ¬(FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := propLogic11 (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan) (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
 -- Derived case of franklin-rajagopalan-power/gdelta-points under tower-number-aleph-one: true
 example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ∀ x : (ℕ → TopologyByExample.FranklinRajagopalan), IsGδ ({x} : Set (ℕ → TopologyByExample.FranklinRajagopalan)) := by
   classical
@@ -863,7 +1182,7 @@ example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : ∀ 
     clear * -
     let X : Type _ := TopologyByExample.FranklinRajagopalan
     exact («conditional_rule.countable-power-t1» (X := X) : (T1Space (ℕ → TopologyByExample.FranklinRajagopalan)) ↔ (T1Space TopologyByExample.FranklinRajagopalan))
-  have h3 : T1Space (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic8 (T1Space TopologyByExample.FranklinRajagopalan) (T1Space (ℕ → TopologyByExample.FranklinRajagopalan)) h4 h7
+  have h3 : T1Space (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic12 (T1Space TopologyByExample.FranklinRajagopalan) (T1Space (ℕ → TopologyByExample.FranklinRajagopalan)) h4 h7
   have h8 : (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) → (T1Space (ℕ → TopologyByExample.FranklinRajagopalan)) → (∀ x : (ℕ → TopologyByExample.FranklinRajagopalan), IsGδ ({x} : Set (ℕ → TopologyByExample.FranklinRajagopalan))) := by
     clear * -
     let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
@@ -885,7 +1204,7 @@ example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : 
     clear * -
     let X : Type _ := TopologyByExample.FranklinRajagopalan
     exact («conditional_rule.countable-power-sequentially-compact» (X := X) : (SeqCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ↔ (SeqCompactSpace TopologyByExample.FranklinRajagopalan))
-  have h3 : SeqCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic8 (SeqCompactSpace TopologyByExample.FranklinRajagopalan) (SeqCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h4 h5
+  have h3 : SeqCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic12 (SeqCompactSpace TopologyByExample.FranklinRajagopalan) (SeqCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h4 h5
   have h6 : (SeqCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (CountablyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
     clear * -
     let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
@@ -902,12 +1221,12 @@ example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : 
     let : T2Space TopologyByExample.FranklinRajagopalan := h1
     let : WeaklyLocallyCompactSpace TopologyByExample.FranklinRajagopalan := h2
     exact («conditional_rule.t2-weakly-locally-compact-implies-regular» (X := X) : RegularSpace TopologyByExample.FranklinRajagopalan)
-  have h8 : RegularSpace TopologyByExample.FranklinRajagopalan := propLogic9 (RegularSpace TopologyByExample.FranklinRajagopalan) (T2Space TopologyByExample.FranklinRajagopalan) (WeaklyLocallyCompactSpace TopologyByExample.FranklinRajagopalan) h9 h10 h11
+  have h8 : RegularSpace TopologyByExample.FranklinRajagopalan := propLogic13 (RegularSpace TopologyByExample.FranklinRajagopalan) (T2Space TopologyByExample.FranklinRajagopalan) (WeaklyLocallyCompactSpace TopologyByExample.FranklinRajagopalan) h9 h10 h11
   have h12 : ((RegularSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ↔ (RegularSpace TopologyByExample.FranklinRajagopalan)) := by
     clear * -
     let X : Type _ := TopologyByExample.FranklinRajagopalan
     exact («conditional_rule.countable-power-regular» (X := X) : (RegularSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ↔ (RegularSpace TopologyByExample.FranklinRajagopalan))
-  have h7 : RegularSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic8 (RegularSpace TopologyByExample.FranklinRajagopalan) (RegularSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h8 h12
+  have h7 : RegularSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic12 (RegularSpace TopologyByExample.FranklinRajagopalan) (RegularSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h8 h12
   have h13 : ¬(FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) := (TopologyByExample.FranklinRajagopalanPower.not_firstCountableTopology_of_towerNumber_ne) branchAxiom1
   have h14 : (CountablyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (RegularSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (∀ x : (ℕ → TopologyByExample.FranklinRajagopalan), IsGδ ({x} : Set (ℕ → TopologyByExample.FranklinRajagopalan))) → (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) := by
     clear * -
@@ -916,7 +1235,289 @@ example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : 
     let : CountablyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan) := h1
     let : RegularSpace (ℕ → TopologyByExample.FranklinRajagopalan) := h2
     exact («conditional_rule.countably-compact-regular-gdelta-points-implies-first-countable» (X := X) (h3 := h3) : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan))
-  have h1 : ¬(∀ x : (ℕ → TopologyByExample.FranklinRajagopalan), IsGδ ({x} : Set (ℕ → TopologyByExample.FranklinRajagopalan))) := propLogic10 (CountablyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) (∀ x : (ℕ → TopologyByExample.FranklinRajagopalan), IsGδ ({x} : Set (ℕ → TopologyByExample.FranklinRajagopalan))) (RegularSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h7 h13 h14
+  have h1 : ¬(∀ x : (ℕ → TopologyByExample.FranklinRajagopalan), IsGδ ({x} : Set (ℕ → TopologyByExample.FranklinRajagopalan))) := propLogic14 (CountablyCompactSpace (ℕ → TopologyByExample.FranklinRajagopalan)) (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) (∀ x : (ℕ → TopologyByExample.FranklinRajagopalan), IsGδ ({x} : Set (ℕ → TopologyByExample.FranklinRajagopalan))) (RegularSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h7 h13 h14
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-power/sequential under tower-number-aleph-one: true
+example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan) := by
+  classical
+  have h3 : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) := (TopologyByExample.FranklinRajagopalanPower.firstCountableTopology_of_towerNumber_eq) branchAxiom1
+  have h4 : (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) → (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) := h1
+    exact («conditional_rule.first-countable-implies-frechet-urysohn» (X := X) : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan))
+  have h2 : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic8 (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h3 h4
+  have h5 : (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan) := h1
+    exact («conditional_rule.frechet-urysohn-implies-sequential» (X := X) : SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan))
+  have h1 : SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic8 (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-power/sequential under ~tower-number-aleph-one: false
+example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : ¬(SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+  classical
+  have h2 : ¬(SequentialSpace TopologyByExample.FranklinRajagopalan) := (TopologyByExample.TailCleanup2MainClosures.franklinRajagopalan_not_sequentialSpace_of_towerNumber_ne) branchAxiom1
+  have h3 : (((SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (SequentialSpace TopologyByExample.FranklinRajagopalan))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    exact («conditional_rule.countable-power-sequential» (X := X) : ((SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (SequentialSpace TopologyByExample.FranklinRajagopalan)))
+  have h1 : ¬(SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := propLogic11 (SequentialSpace TopologyByExample.FranklinRajagopalan) (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-power/w-space under tower-number-aleph-one: true
+example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologyByExample.WSpace (ℕ → TopologyByExample.FranklinRajagopalan) := by
+  classical
+  have h2 : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) := (TopologyByExample.FranklinRajagopalanPower.firstCountableTopology_of_towerNumber_eq) branchAxiom1
+  have h3 : (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) → (TopologyByExample.WSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) := h1
+    exact («conditional_rule.first-countable-implies-w-space» (X := X) : TopologyByExample.WSpace (ℕ → TopologyByExample.FranklinRajagopalan))
+  have h1 : TopologyByExample.WSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic8 (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) (TopologyByExample.WSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-power/w-space under ~tower-number-aleph-one: false
+example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : ¬(TopologyByExample.WSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+  classical
+  have h3 : ¬(FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan) := (TopologyByExample.TailCleanup2MainClosures.franklinRajagopalan_not_frechetUrysohnSpace_of_towerNumber_ne) branchAxiom1
+  have h4 : (((FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    exact («conditional_rule.countable-power-frechet-urysohn» (X := X) : ((FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan)))
+  have h2 : ¬(FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := propLogic11 (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan) (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h3 h4
+  have h5 : (TopologyByExample.WSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : TopologyByExample.WSpace (ℕ → TopologyByExample.FranklinRajagopalan) := h1
+    exact («conditional_rule.w-space-implies-frechet-urysohn» (X := X) : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan))
+  have h1 : ¬(TopologyByExample.WSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := propLogic15 (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) (TopologyByExample.WSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-power/weakly-first-countable under tower-number-aleph-one: true
+example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologyByExample.RadialMore.Weak (ℕ → TopologyByExample.FranklinRajagopalan) := by
+  classical
+  have h2 : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) := (TopologyByExample.FranklinRajagopalanPower.firstCountableTopology_of_towerNumber_eq) branchAxiom1
+  have h3 : (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) → (TopologyByExample.RadialMore.Weak (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) := h1
+    exact («conditional_rule.first-countable-implies-weakly-first-countable» (X := X) : TopologyByExample.RadialMore.Weak (ℕ → TopologyByExample.FranklinRajagopalan))
+  have h1 : TopologyByExample.RadialMore.Weak (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic8 (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) (TopologyByExample.RadialMore.Weak (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-power/weakly-first-countable under ~tower-number-aleph-one: false
+example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : ¬(TopologyByExample.RadialMore.Weak (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+  classical
+  have h3 : ¬(SequentialSpace TopologyByExample.FranklinRajagopalan) := (TopologyByExample.TailCleanup2MainClosures.franklinRajagopalan_not_sequentialSpace_of_towerNumber_ne) branchAxiom1
+  have h4 : (((SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (SequentialSpace TopologyByExample.FranklinRajagopalan))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    exact («conditional_rule.countable-power-sequential» (X := X) : ((SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (SequentialSpace TopologyByExample.FranklinRajagopalan)))
+  have h2 : ¬(SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := propLogic11 (SequentialSpace TopologyByExample.FranklinRajagopalan) (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h3 h4
+  have h5 : (TopologyByExample.RadialMore.Weak (ℕ → TopologyByExample.FranklinRajagopalan)) → (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : TopologyByExample.RadialMore.Weak (ℕ → TopologyByExample.FranklinRajagopalan) := h1
+    exact («conditional_rule.weakly-first-countable-implies-sequential» (X := X) : SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan))
+  have h1 : ¬(TopologyByExample.RadialMore.Weak (ℕ → TopologyByExample.FranklinRajagopalan)) := propLogic15 (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) (TopologyByExample.RadialMore.Weak (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-power-plus-compactification/countable-tightness under tower-number-aleph-one: true
+example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologyByExample.CountablyTightSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence) := by
+  classical
+  have h5 : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) := (TopologyByExample.FranklinRajagopalanPower.firstCountableTopology_of_towerNumber_eq) branchAxiom1
+  have h6 : (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) → (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) := h1
+    exact («conditional_rule.first-countable-implies-frechet-urysohn» (X := X) : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan))
+  have h4 : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic8 (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h5 h6
+  have h7 : (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan) := h1
+    exact («conditional_rule.frechet-urysohn-implies-sequential» (X := X) : SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan))
+  have h3 : SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic8 (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h4 h7
+  have h8 : (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan) := h1
+    exact («conditional_rule.sequential-implies-countable-tightness» (X := X) : TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan))
+  have h2 : TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic0 (TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h3 h8
+  have h11 : FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence) := TopologyByExample.rationalSequenceCompactification_frechetUrysohn
+  have h12 : (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence)) → (SequentialSpace (OnePoint TopologyByExample.RationalSequence)) := by
+    clear * -
+    let X : Type _ := OnePoint TopologyByExample.RationalSequence
+    intro h1
+    let : FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence) := h1
+    exact («conditional_rule.frechet-urysohn-implies-sequential» (X := X) : SequentialSpace (OnePoint TopologyByExample.RationalSequence))
+  have h10 : SequentialSpace (OnePoint TopologyByExample.RationalSequence) := propLogic8 (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence)) (SequentialSpace (OnePoint TopologyByExample.RationalSequence)) h11 h12
+  have h13 : (SequentialSpace (OnePoint TopologyByExample.RationalSequence)) → (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence)) := by
+    clear * -
+    let X : Type _ := OnePoint TopologyByExample.RationalSequence
+    intro h1
+    let : SequentialSpace (OnePoint TopologyByExample.RationalSequence) := h1
+    exact («conditional_rule.sequential-implies-countable-tightness» (X := X) : TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence))
+  have h9 : TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence) := propLogic0 (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence)) (SequentialSpace (OnePoint TopologyByExample.RationalSequence)) h10 h13
+  have h14 : ((TopologyByExample.CountablyTightSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence))) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    let Y : Type _ := OnePoint TopologyByExample.RationalSequence
+    exact («conditional_rule.sum-countable-tightness» (X := X) (Y := Y) : (TopologyByExample.CountablyTightSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence)))
+  have h1 : TopologyByExample.CountablyTightSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence) := propLogic16 (TopologyByExample.CountablyTightSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence)) (TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h9 h14
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-power-plus-compactification/countable-tightness under ~tower-number-aleph-one: false
+example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : ¬(TopologyByExample.CountablyTightSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) := by
+  classical
+  have h3 : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.FranklinRajagopalan) := (TopologyByExample.TailCleanup2MainClosures.franklinRajagopalan_not_countablyTightSpace_of_towerNumber_ne) branchAxiom1
+  have h4 : (((TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (TopologyByExample.CountablyTightSpace TopologyByExample.FranklinRajagopalan))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    exact («conditional_rule.countable-power-countable-tightness» (X := X) : ((TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (TopologyByExample.CountablyTightSpace TopologyByExample.FranklinRajagopalan)))
+  have h2 : ¬(TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := propLogic11 (TopologyByExample.CountablyTightSpace TopologyByExample.FranklinRajagopalan) (TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h3 h4
+  have h5 : ((TopologyByExample.CountablyTightSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence))) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    let Y : Type _ := OnePoint TopologyByExample.RationalSequence
+    exact («conditional_rule.sum-countable-tightness» (X := X) (Y := Y) : (TopologyByExample.CountablyTightSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence)))
+  have h1 : ¬(TopologyByExample.CountablyTightSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) := propLogic17 (TopologyByExample.CountablyTightSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) (TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.RationalSequence)) (TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-power-plus-compactification/frechet-urysohn under tower-number-aleph-one: true
+example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : FrechetUrysohnSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence) := by
+  classical
+  have h3 : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) := (TopologyByExample.FranklinRajagopalanPower.firstCountableTopology_of_towerNumber_eq) branchAxiom1
+  have h4 : (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) → (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) := h1
+    exact («conditional_rule.first-countable-implies-frechet-urysohn» (X := X) : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan))
+  have h2 : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic8 (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h3 h4
+  have h5 : FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence) := TopologyByExample.rationalSequenceCompactification_frechetUrysohn
+  have h6 : ((FrechetUrysohnSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence))) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    let Y : Type _ := OnePoint TopologyByExample.RationalSequence
+    exact («conditional_rule.sum-frechet-urysohn» (X := X) (Y := Y) : (FrechetUrysohnSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence)))
+  have h1 : FrechetUrysohnSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence) := propLogic16 (FrechetUrysohnSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence)) (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h5 h6
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-power-plus-compactification/frechet-urysohn under ~tower-number-aleph-one: false
+example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : ¬(FrechetUrysohnSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) := by
+  classical
+  have h3 : ¬(FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan) := (TopologyByExample.TailCleanup2MainClosures.franklinRajagopalan_not_frechetUrysohnSpace_of_towerNumber_ne) branchAxiom1
+  have h4 : (((FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    exact («conditional_rule.countable-power-frechet-urysohn» (X := X) : ((FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan)))
+  have h2 : ¬(FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := propLogic11 (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan) (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h3 h4
+  have h5 : ((FrechetUrysohnSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence))) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    let Y : Type _ := OnePoint TopologyByExample.RationalSequence
+    exact («conditional_rule.sum-frechet-urysohn» (X := X) (Y := Y) : (FrechetUrysohnSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence)))
+  have h1 : ¬(FrechetUrysohnSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) := propLogic17 (FrechetUrysohnSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence)) (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-power-plus-compactification/sequential under tower-number-aleph-one: true
+example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : SequentialSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence) := by
+  classical
+  have h4 : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) := (TopologyByExample.FranklinRajagopalanPower.firstCountableTopology_of_towerNumber_eq) branchAxiom1
+  have h5 : (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) → (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan) := h1
+    exact («conditional_rule.first-countable-implies-frechet-urysohn» (X := X) : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan))
+  have h3 : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic8 (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h4 h5
+  have h6 : (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan) := h1
+    exact («conditional_rule.frechet-urysohn-implies-sequential» (X := X) : SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan))
+  have h2 : SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan) := propLogic8 (FrechetUrysohnSpace (ℕ → TopologyByExample.FranklinRajagopalan)) (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h3 h6
+  have h8 : FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence) := TopologyByExample.rationalSequenceCompactification_frechetUrysohn
+  have h9 : (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence)) → (SequentialSpace (OnePoint TopologyByExample.RationalSequence)) := by
+    clear * -
+    let X : Type _ := OnePoint TopologyByExample.RationalSequence
+    intro h1
+    let : FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence) := h1
+    exact («conditional_rule.frechet-urysohn-implies-sequential» (X := X) : SequentialSpace (OnePoint TopologyByExample.RationalSequence))
+  have h7 : SequentialSpace (OnePoint TopologyByExample.RationalSequence) := propLogic8 (FrechetUrysohnSpace (OnePoint TopologyByExample.RationalSequence)) (SequentialSpace (OnePoint TopologyByExample.RationalSequence)) h8 h9
+  have h10 : ((SequentialSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (SequentialSpace (OnePoint TopologyByExample.RationalSequence))) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    let Y : Type _ := OnePoint TopologyByExample.RationalSequence
+    exact («conditional_rule.sum-sequential» (X := X) (Y := Y) : (SequentialSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (SequentialSpace (OnePoint TopologyByExample.RationalSequence)))
+  have h1 : SequentialSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence) := propLogic16 (SequentialSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) (SequentialSpace (OnePoint TopologyByExample.RationalSequence)) (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h7 h10
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-power-plus-compactification/sequential under ~tower-number-aleph-one: false
+example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : ¬(SequentialSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) := by
+  classical
+  have h3 : ¬(SequentialSpace TopologyByExample.FranklinRajagopalan) := (TopologyByExample.TailCleanup2MainClosures.franklinRajagopalan_not_sequentialSpace_of_towerNumber_ne) branchAxiom1
+  have h4 : (((SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (SequentialSpace TopologyByExample.FranklinRajagopalan))) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    exact («conditional_rule.countable-power-sequential» (X := X) : ((SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) → (SequentialSpace TopologyByExample.FranklinRajagopalan)))
+  have h2 : ¬(SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) := propLogic11 (SequentialSpace TopologyByExample.FranklinRajagopalan) (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h3 h4
+  have h5 : ((SequentialSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (SequentialSpace (OnePoint TopologyByExample.RationalSequence))) := by
+    clear * -
+    let X : Type _ := ℕ → TopologyByExample.FranklinRajagopalan
+    let Y : Type _ := OnePoint TopologyByExample.RationalSequence
+    exact («conditional_rule.sum-sequential» (X := X) (Y := Y) : (SequentialSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) ↔ (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) ∧ (SequentialSpace (OnePoint TopologyByExample.RationalSequence)))
+  have h1 : ¬(SequentialSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) := propLogic17 (SequentialSpace ((ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence)) (SequentialSpace (OnePoint TopologyByExample.RationalSequence)) (SequentialSpace (ℕ → TopologyByExample.FranklinRajagopalan)) h2 h5
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -960,7 +1561,71 @@ example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : 
     let : WeaklyLocallyCompactSpace TopologyByExample.FranklinRajagopalan := h1
     let : T2Space TopologyByExample.FranklinRajagopalan := h2
     exact («conditional_rule.weakly-locally-compact-t2-gdelta-points-implies-first-countable» (X := X) (h3 := h3) : FirstCountableTopology TopologyByExample.FranklinRajagopalan)
-  have h1 : ¬(∀ x : TopologyByExample.FranklinRajagopalan, IsGδ ({x} : Set TopologyByExample.FranklinRajagopalan)) := propLogic11 (FirstCountableTopology TopologyByExample.FranklinRajagopalan) (∀ x : TopologyByExample.FranklinRajagopalan, IsGδ ({x} : Set TopologyByExample.FranklinRajagopalan)) (T2Space TopologyByExample.FranklinRajagopalan) (WeaklyLocallyCompactSpace TopologyByExample.FranklinRajagopalan) h2 h3 h4 h5
+  have h1 : ¬(∀ x : TopologyByExample.FranklinRajagopalan, IsGδ ({x} : Set TopologyByExample.FranklinRajagopalan)) := propLogic18 (FirstCountableTopology TopologyByExample.FranklinRajagopalan) (∀ x : TopologyByExample.FranklinRajagopalan, IsGδ ({x} : Set TopologyByExample.FranklinRajagopalan)) (T2Space TopologyByExample.FranklinRajagopalan) (WeaklyLocallyCompactSpace TopologyByExample.FranklinRajagopalan) h2 h3 h4 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-space/w-space under tower-number-aleph-one: true
+example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologyByExample.WSpace TopologyByExample.FranklinRajagopalan := by
+  classical
+  have h2 : FirstCountableTopology TopologyByExample.FranklinRajagopalan := (TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq) branchAxiom1
+  have h3 : (FirstCountableTopology TopologyByExample.FranklinRajagopalan) → (TopologyByExample.WSpace TopologyByExample.FranklinRajagopalan) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : FirstCountableTopology TopologyByExample.FranklinRajagopalan := h1
+    exact («conditional_rule.first-countable-implies-w-space» (X := X) : TopologyByExample.WSpace TopologyByExample.FranklinRajagopalan)
+  have h1 : TopologyByExample.WSpace TopologyByExample.FranklinRajagopalan := propLogic8 (FirstCountableTopology TopologyByExample.FranklinRajagopalan) (TopologyByExample.WSpace TopologyByExample.FranklinRajagopalan) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-space/w-space under ~tower-number-aleph-one: false
+example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : ¬(TopologyByExample.WSpace TopologyByExample.FranklinRajagopalan) := by
+  classical
+  have h2 : ¬(FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan) := (TopologyByExample.TailCleanup2MainClosures.franklinRajagopalan_not_frechetUrysohnSpace_of_towerNumber_ne) branchAxiom1
+  have h3 : (TopologyByExample.WSpace TopologyByExample.FranklinRajagopalan) → (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : TopologyByExample.WSpace TopologyByExample.FranklinRajagopalan := h1
+    exact («conditional_rule.w-space-implies-frechet-urysohn» (X := X) : FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan)
+  have h1 : ¬(TopologyByExample.WSpace TopologyByExample.FranklinRajagopalan) := propLogic15 (FrechetUrysohnSpace TopologyByExample.FranklinRajagopalan) (TopologyByExample.WSpace TopologyByExample.FranklinRajagopalan) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-space/weakly-first-countable under tower-number-aleph-one: true
+example (branchAxiom1 : TopologyByExample.towerNumber = Cardinal.aleph 1) : TopologyByExample.RadialMore.Weak TopologyByExample.FranklinRajagopalan := by
+  classical
+  have h2 : FirstCountableTopology TopologyByExample.FranklinRajagopalan := (TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq) branchAxiom1
+  have h3 : (FirstCountableTopology TopologyByExample.FranklinRajagopalan) → (TopologyByExample.RadialMore.Weak TopologyByExample.FranklinRajagopalan) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : FirstCountableTopology TopologyByExample.FranklinRajagopalan := h1
+    exact («conditional_rule.first-countable-implies-weakly-first-countable» (X := X) : TopologyByExample.RadialMore.Weak TopologyByExample.FranklinRajagopalan)
+  have h1 : TopologyByExample.RadialMore.Weak TopologyByExample.FranklinRajagopalan := propLogic8 (FirstCountableTopology TopologyByExample.FranklinRajagopalan) (TopologyByExample.RadialMore.Weak TopologyByExample.FranklinRajagopalan) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of franklin-rajagopalan-space/weakly-first-countable under ~tower-number-aleph-one: false
+example (branchAxiom1 : ¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) : ¬(TopologyByExample.RadialMore.Weak TopologyByExample.FranklinRajagopalan) := by
+  classical
+  have h2 : ¬(SequentialSpace TopologyByExample.FranklinRajagopalan) := (TopologyByExample.TailCleanup2MainClosures.franklinRajagopalan_not_sequentialSpace_of_towerNumber_ne) branchAxiom1
+  have h3 : (TopologyByExample.RadialMore.Weak TopologyByExample.FranklinRajagopalan) → (SequentialSpace TopologyByExample.FranklinRajagopalan) := by
+    clear * -
+    let X : Type _ := TopologyByExample.FranklinRajagopalan
+    intro h1
+    let : TopologyByExample.RadialMore.Weak TopologyByExample.FranklinRajagopalan := h1
+    exact («conditional_rule.weakly-first-countable-implies-sequential» (X := X) : SequentialSpace TopologyByExample.FranklinRajagopalan)
+  have h1 : ¬(TopologyByExample.RadialMore.Weak TopologyByExample.FranklinRajagopalan) := propLogic15 (SequentialSpace TopologyByExample.FranklinRajagopalan) (TopologyByExample.RadialMore.Weak TopologyByExample.FranklinRajagopalan) h2 h3
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -1007,7 +1672,7 @@ example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.contin
     let : NormalSpace TopologyByExample.KnasterRudinBouquet := h1
     let : R0Space TopologyByExample.KnasterRudinBouquet := h2
     exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.KnasterRudinBouquet)
-  have h3 : CompletelyRegularSpace TopologyByExample.KnasterRudinBouquet := propLogic9 (CompletelyRegularSpace TopologyByExample.KnasterRudinBouquet) (NormalSpace TopologyByExample.KnasterRudinBouquet) (R0Space TopologyByExample.KnasterRudinBouquet) h4 h5 h10
+  have h3 : CompletelyRegularSpace TopologyByExample.KnasterRudinBouquet := propLogic13 (CompletelyRegularSpace TopologyByExample.KnasterRudinBouquet) (NormalSpace TopologyByExample.KnasterRudinBouquet) (R0Space TopologyByExample.KnasterRudinBouquet) h4 h5 h10
   have h14 : TopologyByExample.HasDispersionPoint TopologyByExample.KnasterRudinBouquet := TopologyByExample.KnasterRudinBouquet.hasDispersionPoint
   have h15 : (TopologyByExample.HasDispersionPoint TopologyByExample.KnasterRudinBouquet) → (TopologyByExample.BiconnectedSpace TopologyByExample.KnasterRudinBouquet) := by
     clear * -
@@ -1022,7 +1687,7 @@ example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.contin
     intro h1
     let : TopologyByExample.BiconnectedSpace TopologyByExample.KnasterRudinBouquet := h1
     exact («conditional_rule.biconnected-implies-connected» (X := X) : PreconnectedSpace TopologyByExample.KnasterRudinBouquet)
-  have h12 : PreconnectedSpace TopologyByExample.KnasterRudinBouquet := propLogic12 (TopologyByExample.BiconnectedSpace TopologyByExample.KnasterRudinBouquet) (PreconnectedSpace TopologyByExample.KnasterRudinBouquet) h13 h16
+  have h12 : PreconnectedSpace TopologyByExample.KnasterRudinBouquet := propLogic8 (TopologyByExample.BiconnectedSpace TopologyByExample.KnasterRudinBouquet) (PreconnectedSpace TopologyByExample.KnasterRudinBouquet) h13 h16
   have h19 : ¬(CompletelyNormalSpace TopologyByExample.KnasterRudinBouquet) := TopologyByExample.KnasterRudinBouquet.not_completelyNormalSpace
   have h20 : (PerfectlyNormalSpace TopologyByExample.KnasterRudinBouquet) → (CompletelyNormalSpace TopologyByExample.KnasterRudinBouquet) := by
     clear * -
@@ -1030,14 +1695,14 @@ example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.contin
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.KnasterRudinBouquet := h1
     exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.KnasterRudinBouquet)
-  have h18 : ¬(PerfectlyNormalSpace TopologyByExample.KnasterRudinBouquet) := propLogic13 (CompletelyNormalSpace TopologyByExample.KnasterRudinBouquet) (PerfectlyNormalSpace TopologyByExample.KnasterRudinBouquet) h19 h20
+  have h18 : ¬(PerfectlyNormalSpace TopologyByExample.KnasterRudinBouquet) := propLogic15 (CompletelyNormalSpace TopologyByExample.KnasterRudinBouquet) (PerfectlyNormalSpace TopologyByExample.KnasterRudinBouquet) h19 h20
   have h21 : (IndiscreteTopology TopologyByExample.KnasterRudinBouquet) → (PerfectlyNormalSpace TopologyByExample.KnasterRudinBouquet) := by
     clear * -
     let X : Type _ := TopologyByExample.KnasterRudinBouquet
     intro h1
     let : IndiscreteTopology TopologyByExample.KnasterRudinBouquet := h1
     exact («conditional_rule.indiscrete-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.KnasterRudinBouquet)
-  have h17 : ¬(IndiscreteTopology TopologyByExample.KnasterRudinBouquet) := propLogic14 (IndiscreteTopology TopologyByExample.KnasterRudinBouquet) (PerfectlyNormalSpace TopologyByExample.KnasterRudinBouquet) h18 h21
+  have h17 : ¬(IndiscreteTopology TopologyByExample.KnasterRudinBouquet) := propLogic19 (IndiscreteTopology TopologyByExample.KnasterRudinBouquet) (PerfectlyNormalSpace TopologyByExample.KnasterRudinBouquet) h18 h21
   have h22 : (PreconnectedSpace TopologyByExample.KnasterRudinBouquet) → (ZeroDimensionalSpace TopologyByExample.KnasterRudinBouquet) → (IndiscreteTopology TopologyByExample.KnasterRudinBouquet) := by
     clear * -
     let X : Type _ := TopologyByExample.KnasterRudinBouquet
@@ -1045,14 +1710,14 @@ example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.contin
     let : PreconnectedSpace TopologyByExample.KnasterRudinBouquet := h1
     let : ZeroDimensionalSpace TopologyByExample.KnasterRudinBouquet := h2
     exact («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := X) : IndiscreteTopology TopologyByExample.KnasterRudinBouquet)
-  have h11 : ¬(ZeroDimensionalSpace TopologyByExample.KnasterRudinBouquet) := propLogic15 (PreconnectedSpace TopologyByExample.KnasterRudinBouquet) (IndiscreteTopology TopologyByExample.KnasterRudinBouquet) (ZeroDimensionalSpace TopologyByExample.KnasterRudinBouquet) h12 h17 h22
+  have h11 : ¬(ZeroDimensionalSpace TopologyByExample.KnasterRudinBouquet) := propLogic20 (PreconnectedSpace TopologyByExample.KnasterRudinBouquet) (IndiscreteTopology TopologyByExample.KnasterRudinBouquet) (ZeroDimensionalSpace TopologyByExample.KnasterRudinBouquet) h12 h17 h22
   have h23 : (CompletelyRegularSpace TopologyByExample.KnasterRudinBouquet) → (Cardinal.mk TopologyByExample.KnasterRudinBouquet < Cardinal.continuum) → (ZeroDimensionalSpace TopologyByExample.KnasterRudinBouquet) := by
     clear * -
     let X : Type _ := TopologyByExample.KnasterRudinBouquet
     intro h1 h2
     let : CompletelyRegularSpace TopologyByExample.KnasterRudinBouquet := h1
     exact («conditional_rule.completely-regular-less-than-continuum-implies-zero-dimensional» (X := X) (h2 := h2) : ZeroDimensionalSpace TopologyByExample.KnasterRudinBouquet)
-  have h2 : ¬(Cardinal.mk TopologyByExample.KnasterRudinBouquet < Cardinal.continuum) := propLogic16 (Cardinal.mk TopologyByExample.KnasterRudinBouquet < Cardinal.continuum) (CompletelyRegularSpace TopologyByExample.KnasterRudinBouquet) (ZeroDimensionalSpace TopologyByExample.KnasterRudinBouquet) h3 h11 h23
+  have h2 : ¬(Cardinal.mk TopologyByExample.KnasterRudinBouquet < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.KnasterRudinBouquet < Cardinal.continuum) (CompletelyRegularSpace TopologyByExample.KnasterRudinBouquet) (ZeroDimensionalSpace TopologyByExample.KnasterRudinBouquet) h3 h11 h23
   have h24 : ¬(Cardinal.mk TopologyByExample.KnasterRudinBouquet = Cardinal.continuum) := (show (¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.KnasterRudinBouquet = Cardinal.continuum)) from by rw [TopologyByExample.BouquetClassical.rudin_card]; exact TopologyByExample.RudinDowker.not_cardinalityContinuum_of_not_alephOmega_le) branchAxiom1
   have h25 : (Cardinal.mk TopologyByExample.KnasterRudinBouquet ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.KnasterRudinBouquet < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.KnasterRudinBouquet = Cardinal.continuum) := by
     clear * -
@@ -1087,7 +1752,7 @@ example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.contin
     clear * -
     let X : Type _ := TopologyByExample.RudinDowker.Space
     exact («conditional_rule.pathless-cone-connected» (X := X) : ((PreconnectedSpace TopologyByExample.LexicographicDowkerCone)))
-  have h3 : PreconnectedSpace TopologyByExample.LexicographicDowkerCone := propLogic17 (PreconnectedSpace TopologyByExample.LexicographicDowkerCone) h4
+  have h3 : PreconnectedSpace TopologyByExample.LexicographicDowkerCone := propLogic22 (PreconnectedSpace TopologyByExample.LexicographicDowkerCone) h4
   have h8 : NormalSpace TopologyByExample.RudinDowker.Space := inferInstance
   have h11 : T2Space TopologyByExample.RudinDowker.Space := inferInstance
   have h12 : (T2Space TopologyByExample.RudinDowker.Space) → (T1Space TopologyByExample.RudinDowker.Space) := by
@@ -1104,14 +1769,14 @@ example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.contin
     intro h1
     let : CountablyCompactSpace TopologyByExample.RudinDowker.Space := h1
     exact («conditional_rule.countably-compact-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.RudinDowker.Space)
-  have h13 : ¬(CountablyCompactSpace TopologyByExample.RudinDowker.Space) := propLogic14 (CountablyCompactSpace TopologyByExample.RudinDowker.Space) (TopologyByExample.CountablyParacompactSpace TopologyByExample.RudinDowker.Space) h14 h15
+  have h13 : ¬(CountablyCompactSpace TopologyByExample.RudinDowker.Space) := propLogic19 (CountablyCompactSpace TopologyByExample.RudinDowker.Space) (TopologyByExample.CountablyParacompactSpace TopologyByExample.RudinDowker.Space) h14 h15
   have h16 : (T1Space TopologyByExample.RudinDowker.Space) → (∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) → (CountablyCompactSpace TopologyByExample.RudinDowker.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.RudinDowker.Space
     intro h1 h2
     let : T1Space TopologyByExample.RudinDowker.Space := h1
     exact («conditional_rule.t1-limit-point-compact-implies-countably-compact» (X := X) (h2 := h2) : CountablyCompactSpace TopologyByExample.RudinDowker.Space)
-  have h9 : ¬(∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) := propLogic18 (CountablyCompactSpace TopologyByExample.RudinDowker.Space) (∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) (T1Space TopologyByExample.RudinDowker.Space) h10 h13 h16
+  have h9 : ¬(∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) := propLogic23 (CountablyCompactSpace TopologyByExample.RudinDowker.Space) (∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) (T1Space TopologyByExample.RudinDowker.Space) h10 h13 h16
   have h17 : (NormalSpace TopologyByExample.RudinDowker.Space) → (TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space) → (∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
     clear * -
     let X : Type _ := TopologyByExample.RudinDowker.Space
@@ -1119,26 +1784,26 @@ example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.contin
     let : NormalSpace TopologyByExample.RudinDowker.Space := h1
     let : TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space := h2
     exact («conditional_rule.normal-pseudocompact-implies-limit-point-compact» (X := X) : ∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s))
-  have h7 : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space) := propLogic19 (∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) (NormalSpace TopologyByExample.RudinDowker.Space) (TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space) h8 h9 h17
+  have h7 : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space) := propLogic24 (∀ s : Set TopologyByExample.RudinDowker.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) (NormalSpace TopologyByExample.RudinDowker.Space) (TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space) h8 h9 h17
   have h18 : (((TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) → (TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space))) := by
     clear * -
     let X : Type _ := TopologyByExample.RudinDowker.Space
     exact («conditional_rule.pathless-cone-pseudocompact-reflection» (X := X) : ((TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) → (TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space)))
-  have h6 : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) := propLogic20 (TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) (TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space) h7 h18
+  have h6 : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) := propLogic25 (TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) (TopologyByExample.PseudocompactSpace TopologyByExample.RudinDowker.Space) h7 h18
   have h19 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone) → (TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) := by
     clear * -
     let X : Type _ := TopologyByExample.LexicographicDowkerCone
     intro h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone := h1
     exact («conditional_rule.strongly-connected-implies-pseudocompact» (X := X) : TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone)
-  have h5 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone) := propLogic13 (TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) (TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone) h6 h19
+  have h5 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone) := propLogic15 (TopologyByExample.PseudocompactSpace TopologyByExample.LexicographicDowkerCone) (TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone) h6 h19
   have h20 : (PreconnectedSpace TopologyByExample.LexicographicDowkerCone) → (Cardinal.mk TopologyByExample.LexicographicDowkerCone < Cardinal.continuum) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone) := by
     clear * -
     let X : Type _ := TopologyByExample.LexicographicDowkerCone
     intro h1 h2
     let : PreconnectedSpace TopologyByExample.LexicographicDowkerCone := h1
     exact («conditional_rule.connected-less-than-continuum-implies-strongly-connected» (X := X) (h2 := h2) : TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone)
-  have h2 : ¬(Cardinal.mk TopologyByExample.LexicographicDowkerCone < Cardinal.continuum) := propLogic16 (Cardinal.mk TopologyByExample.LexicographicDowkerCone < Cardinal.continuum) (PreconnectedSpace TopologyByExample.LexicographicDowkerCone) (TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone) h3 h5 h20
+  have h2 : ¬(Cardinal.mk TopologyByExample.LexicographicDowkerCone < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.LexicographicDowkerCone < Cardinal.continuum) (PreconnectedSpace TopologyByExample.LexicographicDowkerCone) (TopologyByExample.StronglyConnectedSpace TopologyByExample.LexicographicDowkerCone) h3 h5 h20
   have h21 : ¬(Cardinal.mk TopologyByExample.LexicographicDowkerCone = Cardinal.continuum) := (TopologyByExample.LexicographicDowkerCone.not_cardinalityContinuum_of_not_alephOmega_le) branchAxiom1
   have h22 : (Cardinal.mk TopologyByExample.LexicographicDowkerCone ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.LexicographicDowkerCone < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.LexicographicDowkerCone = Cardinal.continuum) := by
     clear * -
@@ -1186,12 +1851,11 @@ set_option linter.unusedTactic false in
 example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum := by
   classical
   have h2 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (show (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) from TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
-  have h3 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) := by
+  have h3 : ((Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) ↔ (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum)) := by
     clear * -
     let X : Type _ := TopologyByExample.OmegaOne
-    intro h1
-    exact («conditional_rule.closed-extension-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum)
-  have h1 : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum := propLogic0 (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) h2 h3
+    exact («conditional_rule.closed-extension-cardinality-c» (X := X) : (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) ↔ (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum))
+  have h1 : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum := propLogic26 (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) h2 h3
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -1200,19 +1864,12 @@ set_option linter.unusedTactic false in
 -- Derived case of omega-one-closed-extension/cardinality-c under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) := by
   classical
-  have h3 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (show (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) from TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
-  have h4 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) := by
+  have h2 : ¬(Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) := (show (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum)) from TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
+  have h3 : ((Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) ↔ (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum)) := by
     clear * -
     let X : Type _ := TopologyByExample.OmegaOne
-    intro h1
-    exact («conditional_rule.closed-extension-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum)
-  have h2 : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum := propLogic0 (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) h3 h4
-  have h5 : (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.ClosedExtension TopologyByExample.OmegaOne
-    intro h1
-    exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum))
-  have h1 : ¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) := propLogic1 (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) h2 h5
+    exact («conditional_rule.closed-extension-cardinality-c» (X := X) : (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) ↔ (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum))
+  have h1 : ¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) := propLogic27 (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) h2 h3
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -1221,19 +1878,12 @@ set_option linter.unusedTactic false in
 -- Derived case of omega-one-closed-extension/cardinality-less-than-c under ch: false
 example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) := by
   classical
-  have h3 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (show (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) from TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
-  have h4 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) := by
+  have h2 : ¬(Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) := (show (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum)) from TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
+  have h3 : ((Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) ↔ (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum)) := by
     clear * -
     let X : Type _ := TopologyByExample.OmegaOne
-    intro h1
-    exact («conditional_rule.closed-extension-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum)
-  have h2 : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum := propLogic0 (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) h3 h4
-  have h5 : (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.ClosedExtension TopologyByExample.OmegaOne
-    intro h1
-    exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum))
-  have h1 : ¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) := propLogic2 (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) h2 h5
+    exact («conditional_rule.closed-extension-cardinality-less-than-c» (X := X) : (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) ↔ (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum))
+  have h1 : ¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) := propLogic27 (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) h2 h3
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -1243,12 +1893,11 @@ set_option linter.unusedTactic false in
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum := by
   classical
   have h2 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (show (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) from TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
-  have h3 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) := by
+  have h3 : ((Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) ↔ (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum)) := by
     clear * -
     let X : Type _ := TopologyByExample.OmegaOne
-    intro h1
-    exact («conditional_rule.closed-extension-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum)
-  have h1 : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum := propLogic0 (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) h2 h3
+    exact («conditional_rule.closed-extension-cardinality-less-than-c» (X := X) : (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) ↔ (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum))
+  have h1 : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum := propLogic26 (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) h2 h3
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -1342,7 +1991,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let Y : Type _ := OnePoint TopologyByExample.OmegaOne
     intro h1 h2
     exact («conditional_rule.product-cardinality-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
-  have h1 : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum := propLogic21 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) h2 h3 h5
+  have h1 : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum := propLogic28 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) h2 h3 h5
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -1364,7 +2013,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let Y : Type _ := OnePoint TopologyByExample.OmegaOne
     intro h1 h2
     exact («conditional_rule.product-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
-  have h2 : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum := propLogic21 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) h3 h4 h6
+  have h2 : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum := propLogic28 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) h3 h4 h6
   have h7 : (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)) := by
     clear * -
     let X : Type _ := TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne
@@ -1392,7 +2041,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
     let Y : Type _ := OnePoint TopologyByExample.OmegaOne
     intro h1 h2
     exact («conditional_rule.product-cardinality-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
-  have h2 : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum := propLogic21 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) h3 h4 h6
+  have h2 : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum := propLogic28 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) h3 h4 h6
   have h7 : (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)) := by
     clear * -
     let X : Type _ := TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne
@@ -1420,7 +2069,248 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
     let Y : Type _ := OnePoint TopologyByExample.OmegaOne
     intro h1 h2
     exact («conditional_rule.product-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
-  have h1 : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum := propLogic21 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) h2 h3 h5
+  have h1 : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum := propLogic28 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) h2 h3 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of opc-two-left-ray-omega-one/cardinality-c under ch: true
+example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) = Cardinal.continuum := by
+  classical
+  have h3 : Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum := (show (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) from TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.leftRay) branchAxiom1
+  have h4 : (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) → (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) → (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.LeftRay
+    let Y : Type _ := TopologyByExample.LeftRay
+    intro h1 h2
+    exact («conditional_rule.sum-cardinality-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum)
+  have h2 : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum := propLogic29 (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) h3 h3 h4
+  have h5 : (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) → (Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) = Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay
+    intro h1
+    exact («conditional_rule.one-point-compactification-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) = Cardinal.continuum)
+  have h1 : Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) = Cardinal.continuum := propLogic0 (Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) = Cardinal.continuum) (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of opc-two-left-ray-omega-one/cardinality-c under ~ch: false
+example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) = Cardinal.continuum) := by
+  classical
+  have h4 : Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum := (show (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) from TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.leftRay) branchAxiom1
+  have h5 : (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) → (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.LeftRay
+    let Y : Type _ := TopologyByExample.LeftRay
+    intro h1 h2
+    exact («conditional_rule.sum-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum)
+  have h3 : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum := propLogic29 (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum) h4 h4 h5
+  have h6 : (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum) → (Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay
+    intro h1
+    exact («conditional_rule.one-point-compactification-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum)
+  have h2 : Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum := propLogic0 (Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum) (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum) h3 h6
+  have h7 : (Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) = Cardinal.continuum) → (¬(Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum))
+  have h1 : ¬(Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) = Cardinal.continuum) := propLogic1 (Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) = Cardinal.continuum) (Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum) h2 h7
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of opc-two-left-ray-omega-one/cardinality-less-than-c under ch: false
+example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum) := by
+  classical
+  have h4 : Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum := (show (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) from TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.leftRay) branchAxiom1
+  have h5 : (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) → (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) → (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.LeftRay
+    let Y : Type _ := TopologyByExample.LeftRay
+    intro h1 h2
+    exact («conditional_rule.sum-cardinality-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum)
+  have h3 : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum := propLogic29 (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) h4 h4 h5
+  have h6 : (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) → (Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) = Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay
+    intro h1
+    exact («conditional_rule.one-point-compactification-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) = Cardinal.continuum)
+  have h2 : Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) = Cardinal.continuum := propLogic0 (Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) = Cardinal.continuum) (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) h3 h6
+  have h7 : (Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) = Cardinal.continuum) → (¬(Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum))
+  have h1 : ¬(Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum) := propLogic2 (Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) = Cardinal.continuum) (Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum) h2 h7
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of opc-two-left-ray-omega-one/cardinality-less-than-c under ~ch: true
+example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum := by
+  classical
+  have h3 : Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum := (show (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) from TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.leftRay) branchAxiom1
+  have h4 : (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) → (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.LeftRay
+    let Y : Type _ := TopologyByExample.LeftRay
+    intro h1 h2
+    exact («conditional_rule.sum-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum)
+  have h2 : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum := propLogic29 (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum) h3 h3 h4
+  have h5 : (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum) → (Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay
+    intro h1
+    exact («conditional_rule.one-point-compactification-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum)
+  have h1 : Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum := propLogic0 (Cardinal.mk (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) < Cardinal.continuum) (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of rudin-arc-space/cardinality-at-most-c under continuum-at-least-aleph-omega: true
+example (branchAxiom1 : Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum) : Cardinal.mk TopologyByExample.RudinArcSpace ≤ Cardinal.continuum := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.RudinArcSpace = Cardinal.continuum := (TopologyByExample.RudinArcSpace.cardinalityContinuum_of_alephOmega_le) branchAxiom1
+  have h3 : (Cardinal.mk TopologyByExample.RudinArcSpace = Cardinal.continuum) → (Cardinal.mk TopologyByExample.RudinArcSpace ≤ Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinArcSpace
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.RudinArcSpace ≤ Cardinal.continuum)
+  have h1 : Cardinal.mk TopologyByExample.RudinArcSpace ≤ Cardinal.continuum := propLogic0 (Cardinal.mk TopologyByExample.RudinArcSpace ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinArcSpace = Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of rudin-arc-space/cardinality-at-most-c under ~continuum-at-least-aleph-omega: false
+example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum)) : ¬(Cardinal.mk TopologyByExample.RudinArcSpace ≤ Cardinal.continuum) := by
+  classical
+  have h4 : T2Space TopologyByExample.RudinArcSpace := inferInstance
+  have h5 : LocallyPathConnectedSpace TopologyByExample.RudinArcSpace := inferInstance
+  have h6 : (T2Space TopologyByExample.RudinArcSpace) → (LocallyPathConnectedSpace TopologyByExample.RudinArcSpace) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinArcSpace
+    intro h1 h2
+    let : T2Space TopologyByExample.RudinArcSpace := h1
+    let : LocallyPathConnectedSpace TopologyByExample.RudinArcSpace := h2
+    exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace)
+  have h3 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace := propLogic30 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace) (LocallyPathConnectedSpace TopologyByExample.RudinArcSpace) (T2Space TopologyByExample.RudinArcSpace) h4 h5 h6
+  have h9 : ¬(CompletelyNormalSpace TopologyByExample.RudinArcSpace) := TopologyByExample.RudinArcSpace.not_completelyNormalSpace
+  have h10 : (∃ o : LinearOrder TopologyByExample.RudinArcSpace, @OrderTopology TopologyByExample.RudinArcSpace _ o.toPreorder) → (CompletelyNormalSpace TopologyByExample.RudinArcSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinArcSpace
+    intro h1
+    first
+    | exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := h1) : CompletelyNormalSpace TopologyByExample.RudinArcSpace)
+    | exact («conditional_rule.linearly-orderable-implies-completely-normal» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : CompletelyNormalSpace TopologyByExample.RudinArcSpace)
+  have h8 : ¬(∃ o : LinearOrder TopologyByExample.RudinArcSpace, @OrderTopology TopologyByExample.RudinArcSpace _ o.toPreorder) := propLogic15 (CompletelyNormalSpace TopologyByExample.RudinArcSpace) (∃ o : LinearOrder TopologyByExample.RudinArcSpace, @OrderTopology TopologyByExample.RudinArcSpace _ o.toPreorder) h9 h10
+  have h11 : (DiscreteTopology TopologyByExample.RudinArcSpace) → (∃ o : LinearOrder TopologyByExample.RudinArcSpace, @OrderTopology TopologyByExample.RudinArcSpace _ o.toPreorder) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinArcSpace
+    intro h1
+    let : DiscreteTopology TopologyByExample.RudinArcSpace := h1
+    exact («conditional_rule.discrete-implies-linearly-orderable» (X := X) : ∃ o : LinearOrder TopologyByExample.RudinArcSpace, @OrderTopology TopologyByExample.RudinArcSpace _ o.toPreorder)
+  have h7 : ¬(DiscreteTopology TopologyByExample.RudinArcSpace) := propLogic19 (DiscreteTopology TopologyByExample.RudinArcSpace) (∃ o : LinearOrder TopologyByExample.RudinArcSpace, @OrderTopology TopologyByExample.RudinArcSpace _ o.toPreorder) h8 h11
+  have h12 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace) → (Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum) → (DiscreteTopology TopologyByExample.RudinArcSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinArcSpace
+    intro h1 h2
+    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace := h1
+    exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology TopologyByExample.RudinArcSpace)
+  have h2 : ¬(Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum) := propLogic31 (Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum) (DiscreteTopology TopologyByExample.RudinArcSpace) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace) h3 h7 h12
+  have h13 : ¬(Cardinal.mk TopologyByExample.RudinArcSpace = Cardinal.continuum) := (TopologyByExample.RudinArcSpace.not_cardinalityContinuum_of_not_alephOmega_le) branchAxiom1
+  have h14 : (Cardinal.mk TopologyByExample.RudinArcSpace ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.RudinArcSpace = Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinArcSpace
+    intro h1 h2
+    exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.RudinArcSpace = Cardinal.continuum)
+  have h1 : ¬(Cardinal.mk TopologyByExample.RudinArcSpace ≤ Cardinal.continuum) := propLogic5 (Cardinal.mk TopologyByExample.RudinArcSpace ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinArcSpace = Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum) h2 h13 h14
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of rudin-bernstein-space/cardinality-at-most-c under continuum-at-least-aleph-omega: true
+example (branchAxiom1 : Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum) : Cardinal.mk TopologyByExample.RudinBernsteinSpace ≤ Cardinal.continuum := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.RudinBernsteinSpace = Cardinal.continuum := (TopologyByExample.RudinBernsteinSpace.cardinalityContinuum_of_alephOmega_le) branchAxiom1
+  have h3 : (Cardinal.mk TopologyByExample.RudinBernsteinSpace = Cardinal.continuum) → (Cardinal.mk TopologyByExample.RudinBernsteinSpace ≤ Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinBernsteinSpace
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.RudinBernsteinSpace ≤ Cardinal.continuum)
+  have h1 : Cardinal.mk TopologyByExample.RudinBernsteinSpace ≤ Cardinal.continuum := propLogic0 (Cardinal.mk TopologyByExample.RudinBernsteinSpace ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinBernsteinSpace = Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of rudin-bernstein-space/cardinality-at-most-c under ~continuum-at-least-aleph-omega: false
+example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum)) : ¬(Cardinal.mk TopologyByExample.RudinBernsteinSpace ≤ Cardinal.continuum) := by
+  classical
+  have h4 : NormalSpace TopologyByExample.RudinBernsteinSpace := inferInstance
+  have h7 : T2Space TopologyByExample.RudinBernsteinSpace := inferInstance
+  have h8 : (T2Space TopologyByExample.RudinBernsteinSpace) → (T1Space TopologyByExample.RudinBernsteinSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinBernsteinSpace
+    intro h1
+    let : T2Space TopologyByExample.RudinBernsteinSpace := h1
+    exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.RudinBernsteinSpace)
+  have h6 : T1Space TopologyByExample.RudinBernsteinSpace := propLogic0 (T1Space TopologyByExample.RudinBernsteinSpace) (T2Space TopologyByExample.RudinBernsteinSpace) h7 h8
+  have h9 : (T1Space TopologyByExample.RudinBernsteinSpace) → (R0Space TopologyByExample.RudinBernsteinSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinBernsteinSpace
+    intro h1
+    let : T1Space TopologyByExample.RudinBernsteinSpace := h1
+    exact («conditional_rule.t1-implies-r0» (X := X) : R0Space TopologyByExample.RudinBernsteinSpace)
+  have h5 : R0Space TopologyByExample.RudinBernsteinSpace := propLogic0 (R0Space TopologyByExample.RudinBernsteinSpace) (T1Space TopologyByExample.RudinBernsteinSpace) h6 h9
+  have h10 : (NormalSpace TopologyByExample.RudinBernsteinSpace) → (R0Space TopologyByExample.RudinBernsteinSpace) → (CompletelyRegularSpace TopologyByExample.RudinBernsteinSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinBernsteinSpace
+    intro h1 h2
+    let : NormalSpace TopologyByExample.RudinBernsteinSpace := h1
+    let : R0Space TopologyByExample.RudinBernsteinSpace := h2
+    exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.RudinBernsteinSpace)
+  have h3 : CompletelyRegularSpace TopologyByExample.RudinBernsteinSpace := propLogic13 (CompletelyRegularSpace TopologyByExample.RudinBernsteinSpace) (NormalSpace TopologyByExample.RudinBernsteinSpace) (R0Space TopologyByExample.RudinBernsteinSpace) h4 h5 h10
+  have h12 : LocallyConnectedSpace TopologyByExample.RudinBernsteinSpace := inferInstance
+  have h14 : ¬(CompletelyNormalSpace TopologyByExample.RudinBernsteinSpace) := TopologyByExample.RudinBernsteinSpace.not_completelyNormalSpace
+  have h15 : (PerfectlyNormalSpace TopologyByExample.RudinBernsteinSpace) → (CompletelyNormalSpace TopologyByExample.RudinBernsteinSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinBernsteinSpace
+    intro h1
+    let : PerfectlyNormalSpace TopologyByExample.RudinBernsteinSpace := h1
+    exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.RudinBernsteinSpace)
+  have h13 : ¬(PerfectlyNormalSpace TopologyByExample.RudinBernsteinSpace) := propLogic15 (CompletelyNormalSpace TopologyByExample.RudinBernsteinSpace) (PerfectlyNormalSpace TopologyByExample.RudinBernsteinSpace) h14 h15
+  have h16 : (LocallyConnectedSpace TopologyByExample.RudinBernsteinSpace) → (ZeroDimensionalSpace TopologyByExample.RudinBernsteinSpace) → (PerfectlyNormalSpace TopologyByExample.RudinBernsteinSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinBernsteinSpace
+    intro h1 h2
+    let : LocallyConnectedSpace TopologyByExample.RudinBernsteinSpace := h1
+    let : ZeroDimensionalSpace TopologyByExample.RudinBernsteinSpace := h2
+    exact («conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.RudinBernsteinSpace)
+  have h11 : ¬(ZeroDimensionalSpace TopologyByExample.RudinBernsteinSpace) := propLogic20 (LocallyConnectedSpace TopologyByExample.RudinBernsteinSpace) (PerfectlyNormalSpace TopologyByExample.RudinBernsteinSpace) (ZeroDimensionalSpace TopologyByExample.RudinBernsteinSpace) h12 h13 h16
+  have h17 : (CompletelyRegularSpace TopologyByExample.RudinBernsteinSpace) → (Cardinal.mk TopologyByExample.RudinBernsteinSpace < Cardinal.continuum) → (ZeroDimensionalSpace TopologyByExample.RudinBernsteinSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinBernsteinSpace
+    intro h1 h2
+    let : CompletelyRegularSpace TopologyByExample.RudinBernsteinSpace := h1
+    exact («conditional_rule.completely-regular-less-than-continuum-implies-zero-dimensional» (X := X) (h2 := h2) : ZeroDimensionalSpace TopologyByExample.RudinBernsteinSpace)
+  have h2 : ¬(Cardinal.mk TopologyByExample.RudinBernsteinSpace < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.RudinBernsteinSpace < Cardinal.continuum) (CompletelyRegularSpace TopologyByExample.RudinBernsteinSpace) (ZeroDimensionalSpace TopologyByExample.RudinBernsteinSpace) h3 h11 h17
+  have h18 : ¬(Cardinal.mk TopologyByExample.RudinBernsteinSpace = Cardinal.continuum) := (TopologyByExample.RudinBernsteinSpace.not_cardinalityContinuum_of_not_alephOmega_le) branchAxiom1
+  have h19 : (Cardinal.mk TopologyByExample.RudinBernsteinSpace ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.RudinBernsteinSpace < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.RudinBernsteinSpace = Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinBernsteinSpace
+    intro h1 h2
+    exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.RudinBernsteinSpace = Cardinal.continuum)
+  have h1 : ¬(Cardinal.mk TopologyByExample.RudinBernsteinSpace ≤ Cardinal.continuum) := propLogic5 (Cardinal.mk TopologyByExample.RudinBernsteinSpace ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinBernsteinSpace = Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinBernsteinSpace < Cardinal.continuum) h2 h18 h19
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -1488,53 +2378,117 @@ example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.contin
 set_option maxHeartbeats 800000 in
 -- Reconstructing deep conditional proof trees needs extra elaboration steps.
 set_option linter.unusedTactic false in
+-- Derived case of two-left-ray-omega-one/cardinality-c under ch: true
+example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum := (show (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) from TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.leftRay) branchAxiom1
+  have h3 : (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) → (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) → (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.LeftRay
+    let Y : Type _ := TopologyByExample.LeftRay
+    intro h1 h2
+    exact («conditional_rule.sum-cardinality-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum)
+  have h1 : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum := propLogic29 (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) h2 h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of two-left-ray-omega-one/cardinality-c under ~ch: false
+example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) := by
+  classical
+  have h3 : Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum := (show (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) from TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.leftRay) branchAxiom1
+  have h4 : (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) → (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.LeftRay
+    let Y : Type _ := TopologyByExample.LeftRay
+    intro h1 h2
+    exact («conditional_rule.sum-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum)
+  have h2 : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum := propLogic29 (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum) h3 h3 h4
+  have h5 : (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum))
+  have h1 : ¬(Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) := propLogic1 (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of two-left-ray-omega-one/cardinality-less-than-c under ch: false
+example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum) := by
+  classical
+  have h3 : Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum := (show (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) from TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.leftRay) branchAxiom1
+  have h4 : (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) → (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) → (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.LeftRay
+    let Y : Type _ := TopologyByExample.LeftRay
+    intro h1 h2
+    exact («conditional_rule.sum-cardinality-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum)
+  have h2 : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum := propLogic29 (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) h3 h3 h4
+  have h5 : (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum))
+  have h1 : ¬(Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum) := propLogic2 (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) = Cardinal.continuum) (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of two-left-ray-omega-one/cardinality-less-than-c under ~ch: true
+example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum := (show (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) from TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.leftRay) branchAxiom1
+  have h3 : (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) → (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.LeftRay
+    let Y : Type _ := TopologyByExample.LeftRay
+    intro h1 h2
+    exact («conditional_rule.sum-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum)
+  have h1 : Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum := propLogic29 (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) (Cardinal.mk (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay) < Cardinal.continuum) h2 h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
 -- Derived case of tychonoff-cube-omega-one/cardinality-c under continuum-power-aleph-one: true
 example (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum := by
   classical
   have h2 : Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum := (TopologyByExample.TychonoffCubeOmegaOne.cardinalityAtMostContinuum_of_two_pow_aleph_one) branchAxiom1
-  have h4 : PreconnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.TychonoffCubeOmegaOne.preconnectedSpace
-  have h7 : CompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.TychonoffCubeOmegaOne.compactSpace
-  have h8 : T2Space TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.TychonoffCubeOmegaOne.t2Space
-  have h10 : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.TychonoffCubeOmegaOne.hasNontrivialConvergentSequence
-  have h11 : (Finite TopologyByExample.TychonoffCubeOmegaOne.Space) → (¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.TychonoffCubeOmegaOne.Space)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
-    intro h1
-    let : Finite TopologyByExample.TychonoffCubeOmegaOne.Space := h1
-    exact («conditional_rule.finite-implies-not-has-nontrivial-convergent-sequence» (X := X) : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.TychonoffCubeOmegaOne.Space))
-  have h9 : ¬(Finite TopologyByExample.TychonoffCubeOmegaOne.Space) := propLogic1 (Finite TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.TychonoffCubeOmegaOne.Space) h10 h11
-  have h14 : (2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) → (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) := TopologyByExample.CardinalArithmeticCases.power_aleph_one_implies_not_ch
-  have h13 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := by tauto
-  have h12 : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.TychonoffCubeOmegaOne.Space) := (TopologyByExample.TychonoffCubeOmegaOne.not_containsBetaNat_of_ne_ch) h13
-  have h15 : (TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (CompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) → (¬(Finite TopologyByExample.TychonoffCubeOmegaOne.Space)) → (TopologyByExample.ContainsBetaNat TopologyByExample.TychonoffCubeOmegaOne.Space) := by
-    clear * -
-    let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
-    intro h1 h2 h3 h4
-    let : TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
-    let : CompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h2
-    let : T2Space TopologyByExample.TychonoffCubeOmegaOne.Space := h3
-    exact («conditional_rule.f-space-compact-t2-infinite-implies-contains-beta-nat» (X := X) (h4 := h4) : TopologyByExample.ContainsBetaNat TopologyByExample.TychonoffCubeOmegaOne.Space)
-  have h6 : ¬(TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := propLogic22 (CompactSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.ContainsBetaNat TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (Finite TopologyByExample.TychonoffCubeOmegaOne.Space) (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) h7 h8 h9 h12 h15
-  have h16 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
-    clear * -
-    let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
-    intro h1
-    let : TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
-    exact («conditional_rule.strongly-connected-implies-f-space» (X := X) : TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
-  have h5 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := propLogic13 (TopologyByExample.FSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h6 h16
-  have h17 : (PreconnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
+  have h5 : T2Space TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.TychonoffCubeOmegaOne.t2Space
+  have h6 : LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.MediumCluster10.tychonoffCubeOmegaOne_locallyPathConnectedSpace
+  have h7 : (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) → (LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1 h2
-    let : PreconnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
-    exact («conditional_rule.connected-less-than-continuum-implies-strongly-connected» (X := X) (h2 := h2) : TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
-  have h3 : ¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) := propLogic16 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) (PreconnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.StronglyConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h4 h5 h17
-  have h18 : (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) := by
+    let : T2Space TopologyByExample.TychonoffCubeOmegaOne.Space := h1
+    let : LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h2
+    exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
+  have h4 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := propLogic30 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) h5 h6 h7
+  have h9 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := TopologyByExample.TychonoffCubeOmegaOne.not_metrizableSpace
+  have h10 : (DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) → (TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
+    clear * -
+    let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
+    intro h1
+    let : DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space := h1
+    exact («conditional_rule.discrete-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
+  have h8 : ¬(DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) := propLogic19 (DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h9 h10
+  have h11 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) → (DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) := by
+    clear * -
+    let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
+    intro h1 h2
+    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
+    exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space)
+  have h3 : ¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) := propLogic31 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) (DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h4 h8 h11
+  have h12 : (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) := by
     clear * -
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1 h2
     exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum)
-  have h1 : Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum := propLogic23 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) h2 h3 h18
+  have h1 : Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum := propLogic32 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) h2 h3 h12
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -1549,7 +2503,7 @@ example (branchAxiom1 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.cont
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1
     exact («conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum)
-  have h1 : ¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) := propLogic13 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) h2 h3
+  have h1 : ¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) := propLogic15 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) h2 h3
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -1708,6 +2662,99 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
     intro h1 h2
     exact («conditional_rule.product-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum)
   have h1 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum := propLogic7 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum) (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) h2 h5 h9
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of ultrafilter-corkscrew-tree-irregular-lattice-rudin/cardinality-at-most-c under continuum-at-least-aleph-omega: true
+example (branchAxiom1 : Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum) : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin ≤ Cardinal.continuum := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin = Cardinal.continuum := (TopologyByExample.CorkscrewMillerMainClosures.irregularLatticeRudinTree_continuum) branchAxiom1
+  have h3 : (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin = Cardinal.continuum) → (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin ≤ Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin ≤ Cardinal.continuum)
+  have h1 : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin ≤ Cardinal.continuum := propLogic0 (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin = Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of ultrafilter-corkscrew-tree-irregular-lattice-rudin/cardinality-at-most-c under ~continuum-at-least-aleph-omega: false
+example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum)) : ¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin ≤ Cardinal.continuum) := by
+  classical
+  have h2 : ¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin < Cardinal.continuum) := TopologyByExample.CorkscrewMillerMainClosures.irregularLatticeRudinTree_not_lt_continuum
+  have h3 : ¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin = Cardinal.continuum) := (TopologyByExample.CorkscrewMillerMainClosures.irregularLatticeRudinTree_not_continuum) branchAxiom1
+  have h4 : (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin = Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin
+    intro h1 h2
+    exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin = Cardinal.continuum)
+  have h1 : ¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin ≤ Cardinal.continuum) := propLogic5 (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin = Cardinal.continuum) (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeIrregularLatticeRudin < Cardinal.continuum) h2 h3 h4
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of ultrafilter-corkscrew-tree-non-urysohn-rudin/cardinality-at-most-c under continuum-at-least-aleph-omega: true
+example (branchAxiom1 : Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum) : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin ≤ Cardinal.continuum := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin = Cardinal.continuum := (TopologyByExample.CorkscrewMillerMainClosures.nonUrysohnRudinTree_continuum) branchAxiom1
+  have h3 : (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin = Cardinal.continuum) → (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin ≤ Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin ≤ Cardinal.continuum)
+  have h1 : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin ≤ Cardinal.continuum := propLogic0 (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin = Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of ultrafilter-corkscrew-tree-non-urysohn-rudin/cardinality-at-most-c under ~continuum-at-least-aleph-omega: false
+example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum)) : ¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin ≤ Cardinal.continuum) := by
+  classical
+  have h2 : ¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin < Cardinal.continuum) := TopologyByExample.CorkscrewMillerMainClosures.nonUrysohnRudinTree_not_lt_continuum
+  have h3 : ¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin = Cardinal.continuum) := (TopologyByExample.CorkscrewMillerMainClosures.nonUrysohnRudinTree_not_continuum) branchAxiom1
+  have h4 : (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin = Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin
+    intro h1 h2
+    exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin = Cardinal.continuum)
+  have h1 : ¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin ≤ Cardinal.continuum) := propLogic5 (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin = Cardinal.continuum) (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeNonUrysohnRudin < Cardinal.continuum) h2 h3 h4
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of ultrafilter-corkscrew-tree-rudin/cardinality-at-most-c under continuum-at-least-aleph-omega: true
+example (branchAxiom1 : Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum) : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin ≤ Cardinal.continuum := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin = Cardinal.continuum := (TopologyByExample.CorkscrewMillerMainClosures.rudinTree_continuum) branchAxiom1
+  have h3 : (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin = Cardinal.continuum) → (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin ≤ Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeRudin
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin ≤ Cardinal.continuum)
+  have h1 : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin ≤ Cardinal.continuum := propLogic0 (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin = Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of ultrafilter-corkscrew-tree-rudin/cardinality-at-most-c under ~continuum-at-least-aleph-omega: false
+example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum)) : ¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin ≤ Cardinal.continuum) := by
+  classical
+  have h2 : ¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin < Cardinal.continuum) := TopologyByExample.CorkscrewMillerMainClosures.rudinTree_not_lt_continuum
+  have h3 : ¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin = Cardinal.continuum) := (TopologyByExample.CorkscrewMillerMainClosures.rudinTree_not_continuum) branchAxiom1
+  have h4 : (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin = Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.UltrafilterCorkscrewTreeRudin
+    intro h1 h2
+    exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin = Cardinal.continuum)
+  have h1 : ¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin ≤ Cardinal.continuum) := propLogic5 (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin = Cardinal.continuum) (Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeRudin < Cardinal.continuum) h2 h3 h4
   exact h1
 
 

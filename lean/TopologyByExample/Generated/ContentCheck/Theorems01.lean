@@ -12,6 +12,12 @@ public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CofiniteSober
+public import TopologyByExample.Operators.CoreCardinalityTransfers
+public import TopologyByExample.Operators.CoreDuplicateTransfers
+public import TopologyByExample.Operators.CoreExtensionTransfers
+public import TopologyByExample.Operators.CoreOnePointTransfers
+public import TopologyByExample.Operators.CorePowerTransfers
+public import TopologyByExample.Operators.CoreSumTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DomainPowers
 public import TopologyByExample.Operators.DuplicateKC
@@ -85,7 +91,6 @@ public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityAlephOne
 public import TopologyByExample.Theorems.CardinalityBounds
-public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.CdhComponents
@@ -434,6 +439,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.CountablyMetacompactSpace X) :=
     TopologyByExample.AlexandroffDuplicate.countablyMetacompactSpace_iff
+-- alexandroff-duplicate-functionally-hausdorff: Functional Hausdorffness and Alexandroff duplicates
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.FunctionallyHausdorffSpace X) :=
+    TopologyByExample.AlexandroffDuplicate.functionallyHausdorffSpace_iff
 -- alexandroff-duplicate-has-countable-dispersion-set: Countable dispersion sets and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.HasCountableDispersionSet (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.HasCountableDispersionSet X) :=
@@ -450,6 +459,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (LindelofSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (LindelofSpace X) :=
     TopologyByExample.AlexandroffDuplicate.lindelofSpace_iff
+-- alexandroff-duplicate-locally-arc-connected: Local arc connectedness passes from an Alexandroff duplicate to its space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.LocallyArcConnectedSpace X)) :=
+    TopologyByExample.AlexandroffDuplicate.locallyArcConnectedSpace_of_duplicate
 -- alexandroff-duplicate-locally-compact: An Alexandroff duplicate is locally compact iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (LocallyCompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (LocallyCompactSpace X) :=
@@ -462,6 +475,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.RadialSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.RadialSpace X) :=
     TopologyByExample.AlexandroffDuplicate.radial_iff
+-- alexandroff-duplicate-semiregular: Semiregularity passes to an Alexandroff duplicate
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.SemiregularSpace X) → (TopologyByExample.SemiregularSpace (TopologyByExample.AlexandroffDuplicate X))) :=
+    TopologyByExample.AlexandroffDuplicate.semiregularSpace_of_base
 -- alexandroff-duplicate-sequential: Sequentiality and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (SequentialSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (SequentialSpace X) :=
@@ -474,6 +491,14 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (T2Space (TopologyByExample.AlexandroffDuplicate X)) ↔ (T2Space X) :=
     TopologyByExample.AlexandroffDuplicate.t2Space_iff
+-- alexandroff-duplicate-totally-path-disconnected: Total path disconnectedness and Alexandroff duplicates
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.TotallyPathDisconnectedSpace X) :=
+    TopologyByExample.AlexandroffDuplicate.totallyPathDisconnectedSpace_iff
+-- alexandroff-duplicate-urysohn: Urysohn separation and Alexandroff duplicates
+example (X : Type u) [TopologicalSpace X] :
+    (T25Space (TopologyByExample.AlexandroffDuplicate X)) ↔ (T25Space X) :=
+    TopologyByExample.AlexandroffDuplicate.t25Space_iff
 -- alexandroff-duplicate-weakly-locally-compact: Weak local compactness and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (WeaklyLocallyCompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (WeaklyLocallyCompactSpace X) :=
@@ -679,6 +704,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CountableDimensionalSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.CountableDimensionalSpace X) :=
     TopologyByExample.ClosedExtension.countableDimensional_iff
+-- closed-extension-countably-metacompact: A closed extension is countably metacompact iff the space is countably compact
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension X)) → (CountablyCompactSpace X)) ∧ ((CountablyCompactSpace X) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension X))) :=
+    ⟨TopologyByExample.ClosedExtension.countablyMetacompactSpace_iff.1, TopologyByExample.ClosedExtension.countablyMetacompactSpace_iff.2⟩
 -- closed-extension-d-space: A closed extension is $d$-space iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.DSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.DSpace X) :=
@@ -1093,6 +1122,14 @@ example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continu
 example (X : Type u) [TopologicalSpace X] :
     ((∀ S : Set (Set (ℕ → X)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) :=
     TopologyByExample.ccc_of_ccc_pi_nat
+-- countable-power-countably-metacompact: If a countable power is countably metacompact, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountablyMetacompactSpace (ℕ → X)) → (TopologyByExample.CountablyMetacompactSpace X)) :=
+    fun h ↦ @TopologyByExample.CorePowerTransfers.countablyMetacompactSpace_of_pi_nat X _ h
+-- countable-power-countably-paracompact: If a countable power is countably paracompact, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountablyParacompactSpace (ℕ → X)) → (TopologyByExample.CountablyParacompactSpace X)) :=
+    fun h ↦ @TopologyByExample.CorePowerTransfers.countablyParacompactSpace_of_pi_nat X _ h
 -- countable-power-dim-reflects: Countable powers reflect covering dimension bounds
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.DimAtMostOneSpace (ℕ → X)) → (TopologyByExample.DimAtMostOneSpace X)) ∧ ((TopologyByExample.FiniteDimensionalSpace (ℕ → X)) → (TopologyByExample.FiniteDimensionalSpace X)) :=
@@ -1105,6 +1142,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.FinitelyGeneratedFundamentalGroupSpace (ℕ → X)) → (TopologyByExample.FiniteFundamentalGroupSpace X)) ∧ ((TopologyByExample.FinitelyGeneratedFundamentalGroupSpace (ℕ → X)) → (TopologyByExample.AbelianFundamentalGroupSpace X)) ∧ ((TopologyByExample.FinitelyGeneratedFundamentalGroupSpace (ℕ → X)) → (TopologyByExample.TorsionFreeFundamentalGroupSpace X)) ∧ ((TopologyByExample.FinitelyGeneratedFundamentalGroupSpace (ℕ → X)) → (TopologyByExample.FiniteFundamentalGroupSpace (ℕ → X))) :=
     ⟨fun h ↦ (TopologyByExample.CWComplexes.piNat_fg_trivial h).1, fun h ↦ (TopologyByExample.CWComplexes.piNat_fg_trivial h).2.1, fun h ↦ (TopologyByExample.CWComplexes.piNat_fg_trivial h).2.2.1, fun h ↦ (TopologyByExample.CWComplexes.piNat_fg_trivial h).2.2.2⟩
+-- countable-power-frechet-urysohn: If a countable power is Fréchet–Urysohn, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((FrechetUrysohnSpace (ℕ → X)) → (FrechetUrysohnSpace X)) :=
+    fun h ↦ @TopologyByExample.CorePowerTransfers.frechetUrysohnSpace_of_pi_nat X _ h
 -- countable-power-group: Countable power of a space admitting a group structure admits a group structure
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
     TopologyByExample.AdmitsTopologicalGroupStructure (ℕ → X) :=
@@ -1954,10 +1995,10 @@ assert_standard_axioms TopologyByExample.SelectionPrinciples.rothberger_finite_p
 -- one-non-isolated-point-scattered: A space in which every point but one is isolated is scattered
 noncomputable example := @TopologyByExample.scatteredSpace_of_forall_ne_isOpen_singleton
 assert_standard_axioms TopologyByExample.scatteredSpace_of_forall_ne_isOpen_singleton
--- one-point-compactification-cardinality-at-most-2-to-c: A one-point compactification of a space of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$
-example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
-    Cardinal.mk (OnePoint X) ≤ 2 ^ Cardinal.continuum :=
-    TopologyByExample.cardinalityAtMostTwoToContinuum_onePoint h1
+-- one-point-compactification-cardinality-at-most-2-to-c: A one-point compactification has cardinality at most $2^{\mathfrak{c}}$ iff the original space does
+example (X : Type u) [TopologicalSpace X] :
+    (Cardinal.mk (OnePoint X) ≤ 2 ^ Cardinal.continuum) ↔ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.CoreCardinalityTransfers.cardinalityAtMostTwoToContinuum_onePoint_iff
 -- one-point-compactification-cardinality-c: A one-point compactification preserves continuum cardinality
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
     Cardinal.mk (OnePoint X) = Cardinal.continuum :=
@@ -1998,6 +2039,14 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((HereditarilyLindelofSpace X) → (HereditarilyLindelofSpace (OnePoint X))) :=
     TopologyByExample.OnePointTransfers.lindelof_transfer
+-- one-point-compactification-hyperconnected: If a one-point compactification is hyperconnected, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((PreirreducibleSpace (OnePoint X)) → (PreirreducibleSpace X)) :=
+    fun _ ↦ TopologyByExample.CoreOnePointTransfers.preirreducibleSpace_of_onePoint
+-- one-point-compactification-kc-space: If a one-point compactification is KC, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.KCSpace (OnePoint X)) → (TopologyByExample.KCSpace X)) :=
+    fun _ ↦ TopologyByExample.CoreOnePointTransfers.kcSpace_of_onePoint
 -- one-point-compactification-normal: The one-point compactification of a T₁ space is normal iff the space is Hausdorff and weakly locally compact
 example (X : Type u) [TopologicalSpace X] :
     ((T1Space X) → (NormalSpace (OnePoint X)) → (T2Space X)) ∧ ((T1Space X) → (NormalSpace (OnePoint X)) → (WeaklyLocallyCompactSpace X)) ∧ ((T2Space X) → (WeaklyLocallyCompactSpace X) → (NormalSpace (OnePoint X))) :=
@@ -2014,6 +2063,14 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CoherentSpace (OnePoint X)) → (TopologyByExample.CoherentSpace X)) :=
     TopologyByExample.coherentSpace_of_onePoint
+-- one-point-compactification-second-category: One-point compactification preserves being of second category
+example (X : Type u) [TopologicalSpace X] :
+    ((¬ IsMeagre (Set.univ : Set X)) → (¬ IsMeagre (Set.univ : Set (OnePoint X)))) :=
+    TopologyByExample.CoreOnePointTransfers.secondCategory_onePoint
+-- one-point-compactification-semiregular: If a one-point compactification is semiregular, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.SemiregularSpace (OnePoint X)) → (TopologyByExample.SemiregularSpace X)) :=
+    fun _ ↦ TopologyByExample.CoreOnePointTransfers.semiregularSpace_of_onePoint
 -- one-point-compactification-sequential-kc: The one-point compactification of a sequential KC space is KC
 example (X : Type u) [TopologicalSpace X] :
     ((SequentialSpace X) → (TopologyByExample.KCSpace X) → (TopologyByExample.KCSpace (OnePoint X))) :=
@@ -2094,6 +2151,10 @@ example (X : Type u) [TopologicalSpace X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((RegularSpace (TopologyByExample.OpenExtension X)) → False) :=
     TopologyByExample.OpenExtension.not_regularSpace
+-- open-extension-not-sequentially-discrete: The open extension of a nonempty space is not sequentially discrete
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.SequentiallyDiscreteSpace (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_sequentiallyDiscreteSpace
 -- open-extension-not-totally-disconnected: The open extension of a nonempty space is not totally disconnected
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TotallyDisconnectedSpace (TopologyByExample.OpenExtension X)) → False) :=
@@ -3170,6 +3231,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (SeqCompactSpace (X ⊕ Y)) ↔ (SeqCompactSpace X) ∧ (SeqCompactSpace Y) :=
     TopologyByExample.seqCompactSpace_sum_iff
+-- sum-sigma-locally-finite-base: A disjoint sum has a $\sigma$-locally finite base iff both summands do
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.SigmaLocallyFiniteBase (X ⊕ Y)) ↔ (TopologyByExample.SigmaLocallyFiniteBase X) ∧ (TopologyByExample.SigmaLocallyFiniteBase Y) :=
+    TopologyByExample.CoreSumTransfers.sigmaLocallyFiniteBase_sum_iff
 -- sum-strongly-locally-homogeneous: Strong local homogeneity in disjoint sums
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.StronglyLocallyHomogeneousSpace (X ⊕ Y)) ↔ (TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧ (TopologyByExample.StronglyLocallyHomogeneousSpace Y) :=
