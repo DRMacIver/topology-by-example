@@ -7,7 +7,7 @@ Every one of the $230$ Lean-certified projected profiles and all $2{,}260$ full 
 
 \Cref{fig:small-models} gathers four compact base models of $11$ to $14$ points that recur throughout both the 230-row and 2,260-row classifications:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{11-point circle ($C_{11}$):} $11$ points, $17$ covers, layer profile $4$--$4$--$3$ (\texttt{CIRCLE\_ELEVEN\_COVERS} in \texttt{tools/finite\_t0\_fpp\_models.py}). Weakly equivalent to $S^1$, it provides a compact height-2 circle block used by the witness reducer to replace larger circle models during recipe thinning.
+  \item \textbf{11-point fixed-point circle ($C_{11}$):} $11$ points, $17$ covers, layer profile $4$--$4$--$3$ (\texttt{CIRCLE\_ELEVEN\_COVERS}, Lean-certified in \texttt{Wip/FiniteT0FullFPPModelsCircle*.lean}). Weakly equivalent to $S^1$ with $\pi_1 \cong \Z$ \emph{and} the fixed-point property, it beats Barmak's 14-point circle model \cite{barmak2011} (after G.\ Kun) by three points and is computationally minimal among FPP models of $S^1$.
   \item \textbf{Minimal 13-point $\R P^2$:} $13$ points, $24$ covers, layer profile $4$--$6$--$3$, realised as the finite presentation complex of $\langle a \mid a^2 \rangle$. As proved by Barmak and Minian \cite{barmak-minian2007,barmak2011}, $13$ is the minimum possible cardinality of a finite $T_0$ space weakly equivalent to $\R P^2$. It has $\pi_1 \cong \Z/2$, $\chi = 1$, rational acyclicity, and hence $\FPP$ (\cref{thm:lefschetz-finite}), while failing asphericity and integral acyclicity.
   \item \textbf{14-point double-mapping-cylinder circle (\texttt{circle-model}):} $14$ points, $26$ covers, layer profile $4$--$6$--$4$. Constructed as the double mapping cylinder of degree-1 and degree-2 maps from a circle, it is weakly equivalent to $S^1$ ($\chi = 0$, $\pi_1 \cong \Z$, aspherical) and serves as the base for five rigid and semiregular circle decorations in the 230-row Lean witnesses.
   \item \textbf{\texttt{z3-sweep-242} ($S^1 \sqcup S^1$):} $14$ points, $14$ covers, layer profile $5$--$7$--$2$. Discovered directly by the Z3 solver-guided search (\texttt{tools/data/finite\_poset\_bases.json}), this disconnected space collapses to two circles, illustrating how solver search uncovers asymmetric minimal witnesses with $\chi = 0$ and nontrivial symmetry profiles. Notice the single dashed long-span cover jumping directly from $h = 0$ to $h = 2$.
@@ -77,7 +77,7 @@ Separating \texttt{acyclic} ($\tilde{H}_*(X; \Z) = 0$) from \texttt{simplyConnec
   \[
     G \;=\; \langle a, b, c, d \mid aba^{-1} = b^2,\; bcb^{-1} = c^2,\; cdc^{-1} = d^2,\; dad^{-1} = a^2 \rangle.
   \]
-  $G$ is infinite, nonabelian, torsion-free, and has no nontrivial finite quotients; $K$ is integrally acyclic ($\chi = 1$, $\FPP$) and serves as the fundamental building block for all $148$ Kan--Thurston aspherical rows (\cref{ch:hard-rows-open}). Its asphericity is a published result of Dyer--Vasquez \cite{dyer-vasquez1973} as cited in Baumslag--Dyer--Heller \cite{bdh1980}.
+  $G$ is infinite, nonabelian, torsion-free, and has no nontrivial finite quotients (all proved in Lean~4); $K$ is integrally acyclic ($\chi = 1$, $\FPP$). In the Lean~4 catalogue, the companion 161-point Higman block model is proved aspherical directly inside Lean~4 via Baumslag--Solitar asphericity and Whitehead's open-cover gluing theorem (\texttt{asphericalSpace\_higmanBlocks}), eliminating any reliance on the published Dyer--Vasquez proof \cite{dyer-vasquez1973,bdh1980}.
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -85,4 +85,28 @@ Separating \texttt{acyclic} ($\tilde{H}_*(X; \Z) = 0$) from \texttt{simplyConnec
   \input{generated/fig_acyclic_complexes}
   \caption{Full-width layered Hasse diagrams with force-directed and hub-confluent edge bundling: the 77-point binary icosahedral complex $P(2I)$ (acyclic, $|\pi_1| = 120$, not aspherical) and the 97-point Higman presentation complex $K$ (acyclic, infinite torsion-free nonabelian $\pi_1 = G$).}
   \label{fig:acyclic-complexes}
+\end{figure}
+
+\section{Lean-Certified 3-Manifold, Fixed-Point Klein, and Acyclic Non-Aspherical Cores}
+
+To bring every single one of the $2{,}260$ Lean-certified witnesses below $1{,}000$ points, the compact catalogue (\cref{ch:full-2260}) introduces four remarkable medium-sized flagship orders whose full 32-coordinate profiles are proved inside Lean~4:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{70-point aspherical torus bundle (\texttt{SmallOrders.bundle}, $70$ pts, $213$ covers, layers $9$--$27$--$26$--$8$):} An aspherical finite model with nonabelian torsion-free $\pi_1$ and torsion in integral homology, proved aspherical in Lean~4 by unwrapping the base circle into an infinite fence and checking $70$ local beat-point contractions (\cref{fig:seifert-bundle}).
+  \item \textbf{80-point aspherical Seifert homology sphere (\texttt{SmallOrders.sphere}, $80$ pts, $255$ covers, layers $10$--$30$--$30$--$10$):} A strikingly symmetric 4-layer poset with $\pi_1 \cong \langle a, b \mid aba = bab,\, (ab)^3 = a^7 \rangle$, proved one-ended and aspherical in Lean~4 via dual-link forest eliminations over $540$ tetrahedra (\cref{fig:seifert-bundle}).
+  \item \textbf{23-point fixed-point Klein bottle (\texttt{SmallKlein.core00}, $23$ pts, $46$ covers, layers $5$--$11$--$7$):} Proved in Lean~4 to have both the fixed-point property and the weak homotopy type of the Klein bottle via a 4-step beat-fibre comparison $23 \leftarrow 26 \to 24 \leftarrow 30 \to 16$ (\cref{fig:klein23-acyclic84}).
+  \item \textbf{84-point acyclic non-aspherical Higman order (\texttt{Acyclic84.code}, $84$ pts, $231$ covers, layers $25$--$37$--$11$--$8$--$3$):} Integrally acyclic with Higman fundamental group $\pi_1 \cong G$, proved \emph{not} aspherical in Lean~4 by pairing a lifted octahedral 2-cycle in the universal cover with a $\Z/3$-valued twisted triangle cocycle (\cref{fig:klein23-acyclic84}).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_seifert_and_bundle}
+  \caption{Bundled Hasse diagrams of the two Lean-certified aspherical 3-manifold base orders: the 70-point torus bundle (\texttt{SmallOrders.bundle}) and the palindromic 80-point Seifert homology sphere (\texttt{SmallOrders.sphere}, layers $10$--$30$--$30$--$10$).}
+  \label{fig:seifert-bundle}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_klein23_and_acyclic84}
+  \caption{Bundled Hasse diagrams of the 23-point fixed-point Klein bottle (\texttt{SmallKlein.core00}) and the 84-point acyclic non-aspherical Higman order (\texttt{Acyclic84.code}, 5 layers).}
+  \label{fig:klein23-acyclic84}
 \end{figure}

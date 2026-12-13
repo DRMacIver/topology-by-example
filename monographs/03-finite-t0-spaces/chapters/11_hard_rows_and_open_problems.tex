@@ -7,7 +7,7 @@ Even after deploying all standard operators (wedges, products, suspensions, disj
   \item \textbf{40 perfect-$\pi_1$ torsion rows:} non-aspherical spaces with $H_1 = 0$ and infinite, nonabelian $\pi_1$ with torsion.
   \item \textbf{12 remaining connected rows:} two rationally acyclic, non-aspherical homotopy types with $\FPP$.
 \end{itemize}
-All $200$ rows are witnessed computationally (\texttt{tools/finite\_t0\_hard\_rows.py}) by $24$ base spaces ($37$ to $6{,}786$ points) constructed as \emph{finite graphs of spaces} built from the 97-point Higman complex $K$ (\cref{fig:acyclic-complexes}).
+All $200$ rows were first witnessed computationally (\texttt{tools/finite\_t0\_hard\_rows.py}) by $24$ base spaces ($37$ to $6{,}786$ points) constructed as \emph{finite graphs of spaces} built from the 97-point Higman complex $K$ (\cref{fig:acyclic-complexes}), and were subsequently upgraded and compressed into \textbf{unconditional Lean~4 kernel-certified witnesses of at most $987$ points} in \texttt{Wip/FiniteT0Catalogue.lean} using the Lean-certified 161-point Higman block model, the 70-point torus bundle, the 80-point Seifert homology sphere, the 82-point split Seifert sphere, the 154-point double mapping cylinder, and the 304-point exchanged-cylinder seam (\cref{ch:full-2260}).
 
 \section{Graphs of Finite Spaces as Posets}
 
@@ -71,11 +71,11 @@ Let $G = \langle a, b \mid AbbAbAABBA,\; AAAbbABAbaB \rangle$ be the fundamental
 
 Extensive computational attacks have left \cref{open:22851dff} completely open: multiple ACE coset-enumeration schedules reached $120$ million coset allocations without closing over the trivial subgroup (though $32$ of $48$ trials on two-generator subgroups found index $1$); exhaustive permutation-representation searches found no noncommuting images in degrees $8$ through $15$ and no transitive noncommuting actions in degrees $16$ through $18$; and the presentation lies beyond the published census of short balanced perfect-group presentations through total length $17$ \cite{havas-ramsay2003} and outside the selected length-24 tables. Depending on the resolution of $G$, this 93-point space fits five distinct allowed rows of the 32-property study---and would shrink the incumbent witness for three of them.
 
-\section{Open Directions for Volume 3}
+\section{Open Directions for Subsequent Editions}
 
-As a first draft (`v0.1.0`) of Volume~3, this monograph establishes a complete Lean-certified classification of the 23 projected properties ($230$ profiles) and an unconditional Lean-certified upper bound of $2{,}260$ profiles on all $32$ properties, backed by computational witnesses for every allowed profile. Three clear mathematical milestones define the road to Version~1.0:
+With \cref{thm:exact-230} ($230$ projected profiles) and \cref{thm:exact-2260} ($2{,}260$ full 32-property profiles, every witness $\le 987$ points) both completely proved and kernel-certified in Lean~4 using only standard axioms, the classification question over the thirty-two properties of Volume~3 is \emph{completely closed}. Three natural directions remain for future revisions of this volume:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Kernel-certified 32-property lower bound:} Extend the Lean~4 witness-replay infrastructure (\texttt{Wip/FiniteT0Reduction*.lean}, \texttt{FiniteT0FullHomologyCert*.lean}, \texttt{FiniteT0FullPi1Cert*.lean}) to certify all $2{,}260$ reduced witnesses inside Lean, upgrading \cref{thm:upper-bound-2260} from an inequality $\le 2{,}260$ to an exact equality $= 2{,}260$.
-  \item \textbf{Formalising Higman's complex asphericity:} Formalise the Dyer--Vasquez / Baumslag--Dyer--Heller proof \cite{dyer-vasquez1973,bdh1980} that Higman's presentation complex $K$ is aspherical, removing the sole remaining literature hypothesis behind the $148$ Kan--Thurston rows.
   \item \textbf{Resolving \texttt{finite-presentation-22851dff}:} Determine whether the balanced length-21 presentation of \cref{open:22851dff} defines the trivial group or a nontrivial perfect group (and if nontrivial, whether it is finite, torsion-free, or aspherical).
+  \item \textbf{Quantitative minimality:} While all $2{,}260$ certified witnesses have at most $987$ points (and $1{,}976$ have fewer than $200$ points), determining the exact minimum cardinality of a finite $T_0$ space realising each of the $2{,}260$ profiles---and the minimal FPP models of specific CW-complexes such as $S^1$, $S^2$, $T^2$, and $K^2$---remains an inviting combinatorial optimisation frontier.
+  \item \textbf{Promoting \texttt{Wip/} modules into the main library:} Consolidating the completed 32-property certificate modules from \texttt{TopologyByExample/Wip/} into \texttt{TopologyByExample/Slices/FiniteT0/} and exposing the 2,260-row interactive explorer on the web companion.
 \end{enumerate}

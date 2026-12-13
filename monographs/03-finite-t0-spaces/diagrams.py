@@ -8,6 +8,7 @@ library plus repository tools, so it is 100% deterministic and CI-safe.
 from __future__ import annotations
 
 import math
+import re
 import sys
 from collections import defaultdict
 from dataclasses import dataclass
@@ -746,8 +747,8 @@ def build_fig_small_models_grid() -> str:
     p_sw = poset_from_order(fpc.build({"op": "stored", "name": "z3-sweep-242"}))
 
     t1 = render_poset_tikz(
-        p_c11, width=5.1, height=2.5, title=r"11-Point Circle ($C_{11}$)",
-        subtitle=r"11 pts, 17 covers; $S^1$, minimal FPP-family circle",
+        p_c11, width=5.1, height=2.5, title=r"11-Point FPP Circle ($C_{11}$)",
+        subtitle=r"11 pts, 17 covers; $S^1$ with FPP (Lean-certified)",
         use_bundling=False, node_radius_pt=2.1, edge_opacity=0.72, edge_width_pt=0.65,
     )
     t2 = render_poset_tikz(
@@ -862,7 +863,7 @@ def build_fig_acyclic_complexes() -> str:
     t2 = render_poset_tikz(
         p_hig, width=12.6, height=3.2,
         title=r"Higman Presentation Complex $K$ (97 pts, 216 covers)",
-        subtitle=r"Integrally acyclic, infinite torsion-free nonabelian $\pi_1 = G$ (asphericity via BDH/Dyer--Vasquez)",
+        subtitle=r"Integrally acyclic, infinite torsion-free nonabelian $\pi_1 = G$ (161-pt block model proved aspherical in Lean)",
         use_bundling=True, node_radius_pt=1.35, edge_opacity=0.38, edge_width_pt=0.42,
     )
     return f"{t1}\n\n\\vspace{{10pt}}\n\n{t2}"
@@ -957,6 +958,54 @@ def build_fig_graph_of_spaces() -> str:
 \end{tikzpicture}"""
 
 
+def _load_lean_code(rel_path: str, def_name: str) -> tuple[int, ...]:
+    txt = (ROOT / rel_path).read_text(encoding="utf-8")
+    m = re.search(rf"def {def_name}\s*:\s*Code\s*:=\s*.\s*\[([^\]]*)\]", txt, re.S)
+    if not m:
+        raise ValueError(f"Code definition {def_name!r} not found in {rel_path}")
+    return tuple(int(x.strip()) for x in m.group(1).split(",") if x.strip())
+
+
+def build_fig_seifert_and_bundle() -> str:
+    """Stacked wide bundled Hasse diagrams of the 70-pt torus bundle and 80-pt Seifert sphere."""
+    p_b70 = poset_from_order(_load_lean_code("lean/TopologyByExample/Wip/FiniteT0SmallOrders.lean", "bundle"))
+    p_s80 = poset_from_order(_load_lean_code("lean/TopologyByExample/Wip/FiniteT0SmallOrders.lean", "sphere"))
+
+    t1 = render_poset_tikz(
+        p_b70, width=12.6, height=3.5,
+        title=r"70-Point Torus Bundle (\texttt{SmallOrders.bundle}, 213 covers)",
+        subtitle=r"Aspherical (Lean periodic fence cover), nonabelian torsion-free $\pi_1$, homology torsion",
+        use_bundling=True, node_radius_pt=1.45, edge_opacity=0.38, edge_width_pt=0.42,
+    )
+    t2 = render_poset_tikz(
+        p_s80, width=12.6, height=3.5,
+        title=r"80-Point Seifert Homology Sphere (\texttt{SmallOrders.sphere}, 255 covers)",
+        subtitle=r"Aspherical (Lean dual-link 540-tetrahedron proof), $\pi_1=\langle a,b\mid aba=bab,\,(ab)^3=a^7\rangle$, layers 10--30--30--10",
+        use_bundling=True, node_radius_pt=1.40, edge_opacity=0.36, edge_width_pt=0.40,
+    )
+    return f"{t1}\n\n\\vspace{{10pt}}\n\n{t2}"
+
+
+def build_fig_klein23_and_acyclic84() -> str:
+    """Bundled Hasse diagrams of the 23-pt FPP Klein bottle and 84-pt acyclic non-aspherical Higman order."""
+    p_k23 = poset_from_order(_load_lean_code("lean/TopologyByExample/Wip/FiniteT0SmallKlein.lean", "core00"))
+    p_a84 = poset_from_order(_load_lean_code("lean/TopologyByExample/Wip/FiniteT0Acyclic84.lean", "code"))
+
+    t1 = render_poset_tikz(
+        p_k23, width=5.6, height=3.6,
+        title=r"23-Point FPP Klein Bottle (\texttt{SmallKlein.core00})",
+        subtitle=r"23 pts, 46 covers; FPP + aspherical (Lean 4-map comparison)",
+        use_bundling=True, node_radius_pt=1.8, edge_opacity=0.52, edge_width_pt=0.55,
+    )
+    t2 = render_poset_tikz(
+        p_a84, width=6.4, height=3.6,
+        title=r"84-Point Acyclic Non-Aspherical Order (\texttt{Acyclic84.code})",
+        subtitle=r"84 pts, 231 covers; acyclic, Higman $\pi_1$, $\pi_2\neq 0$ ($\mathbb{Z}/3$ cocycle)",
+        use_bundling=True, node_radius_pt=1.35, edge_opacity=0.36, edge_width_pt=0.40,
+    )
+    return f"\\begin{{tabular}}{{cc}}\n{t1} &\n{t2}\n\\end{{tabular}}"
+
+
 def build_all_diagrams() -> dict[str, str]:
     """Return {filename: pure_ascii_tex_content} for all Monograph 3 figures."""
     return {
@@ -967,6 +1016,8 @@ def build_all_diagrams() -> dict[str, str]:
         "fig_rp2_and_moore.tex": build_fig_rp2_and_moore() + "\n",
         "fig_s3b_and_genus2.tex": build_fig_s3b_and_genus2() + "\n",
         "fig_acyclic_complexes.tex": build_fig_acyclic_complexes() + "\n",
+        "fig_seifert_and_bundle.tex": build_fig_seifert_and_bundle() + "\n",
+        "fig_klein23_and_acyclic84.tex": build_fig_klein23_and_acyclic84() + "\n",
         "fig_open_22851dff.tex": build_fig_open_22851dff() + "\n",
         "fig_graph_of_spaces.tex": build_fig_graph_of_spaces() + "\n",
     }
