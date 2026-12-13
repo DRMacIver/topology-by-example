@@ -35,12 +35,9 @@ run from 0 to `n - 1`. The test `down[j][i] == "1"` means that `i ≤ j`,
 equivalently that point `j` specialises to point `i`. The topology consists
 of the upper sets. The order includes all reflexive and transitive comparisons.
 
-Compute sizes on demand. The size query enumerates the points, and the
-order query writes a quadratic number of characters. Some large models
-encode symmetries by repeated decorations. Even the intermediate orders
-can contain hundreds of thousands of points. Keep the lightweight index
-separate from matrix requests. The optional `--all-sizes` mode evaluates
-every construction in a single process and can require substantial memory.
+The size query enumerates the points. The order query writes a quadratic
+number of characters, so keep the index separate from matrix requests.
+Use `--all-sizes` to enumerate every witness in one process.
 
 ## Checking witness sizes
 
@@ -50,11 +47,10 @@ After building the catalogue, run this from the repository root.
 uv run tools/gen_finite_t0_catalogue.py --check-sizes
 ```
 
-The latest enumeration checked 2,252 witnesses against the 1,000-point
-limit. Of these, 1,976 have fewer than 200 points. The eight profiles
-outside the calculation require aspherical spaces with torsion in homology
-and a fixed-point-free homeomorphism.
-The coverage theorem includes all 2,260 profiles.
+The size check compares all 2,260 Lean enumerations with the planner
+and fails if any profile is missing or any witness exceeds 1,000 points.
+Of these witnesses, 1,976 have fewer than 200 points. The largest has
+987 points and represents word `337125376`.
 
 The planner reads the seed orders and tracks both the number of points and
 the number of maxima. For a rigid connected input with $n$ points and $m$
@@ -131,11 +127,9 @@ product. This rules out every swap. The lower leaves raise the size
 to $3fn/2$ without changing the maxima, so the final semiregular order
 has $3fn-2m$ points. See [the separation proof](../lean/TopologyByExample/Wip/FiniteT0FastSeparate.lean).
 
-The command compares predicted sizes with the lengths of the actual Lean
-enumerations. It also samples some structural witnesses outside the planner.
-The 1,000-point limit is still a work in progress. The command reports how
-many witnesses it skips because constructing them could exhaust memory.
-A successful comparison only covers the planned sizes.
+The command compares the predicted sizes with the lengths of the actual
+Lean enumerations for all 2,260 words. A missing plan, a duplicate word,
+a size mismatch or a model exceeding the cap fails the check.
 
 For disjoint sums $X \\sqcup Y$, the planner also considers a connected
 $X$ and a possibly disconnected $Y$, both nondiscrete. A homeomorphism
@@ -567,3 +561,33 @@ Reproduce the order, weights and profile certificates with
 `uv run tools/gen_finite_t0_acyclic84.py --check`,
 `uv run tools/gen_finite_t0_bubble.py --check` and
 `uv run tools/gen_finite_t0_bubble_rows.py --check`.
+
+### Exchanging two cylinders along their common circle
+
+Take two copies of the 154-point order. Identify the four points of
+the seam using the half-turn that swaps both minima and both maxima.
+The two copies are open in the resulting 304-point space, with the
+four-point circle as their intersection. The certificates retain the
+actual vertex labels in both charts. This matters because the proof
+of injectivity on fundamental groups uses the specific marked circle.
+The retraction onto the Seifert side takes the seam to the loop whose
+nontriviality was checked there.
+
+The union is aspherical by the gluing theorem. Its first homology
+vanishes because every homomorphism from the fundamental group to an
+abelian group restricts trivially to both pieces. In degrees at least
+two the circle has zero homology, so Mayer–Vietoris injects the
+homology of either piece into that of the union. In particular the
+integral torsion and the nonzero rational class survive.
+
+Exchanging the two copies acts by the half-turn on the common circle
+and leaves no point fixed. To change the Euler characteristic from
+zero to $-2$, attach a copy of the 80-point Seifert order at each of
+two exchanged maxima. Each attachment identifies one pair of points,
+so the new space has 462 points. The two cores also admit semiregular
+extensions on 416 and 634 points. Adding two leaves over each of two
+exchanged minima introduces noncommuting symmetries.
+
+Reproduce the gluing and marking certificates with
+`uv run tools/gen_finite_t0_seam.py --check` and
+`uv run tools/gen_finite_t0_seam_rows.py --check`.

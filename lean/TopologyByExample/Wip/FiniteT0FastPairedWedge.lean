@@ -202,7 +202,7 @@ structure Free (tf : Bool) (χ : ℤ) (perfect : Bool := true) where
 
 variable {l r perfect : Bool} {m n : ℤ}
 
-theorem attach {X : Type} [PartialOrder X] [TopologicalSpace X] [Topology.IsUpperSet X]
+theorem attachSide {X : Type} [PartialOrder X] [TopologicalSpace X] [Topology.IsUpperSet X]
     [Finite X] (a : Piece X l m perfect) (b : Side r n perfect) {x : X}
     (hx : IsMax x) : Piece (axes x b.anchor.val) (l && r) (m + n - 1) perfect := by
   have := a.connected
@@ -229,7 +229,7 @@ theorem attach {X : Type} [PartialOrder X] [TopologicalSpace X] [Topology.IsUppe
     (((Decoration.isMax_apply_iff_of_preservesOrder ho x).mpr hx).prodMk hy) h
   let T := axes q y
   have d : Piece T (l && r) (m + 2 * (n - 1)) perfect := by
-    have hh := attach (attach c b hx) b hq
+    have hh := attachSide (attachSide c b hx) b hq
     rw [show (l && r && r) = (l && r) by cases l <;> cases r <;> rfl,
       show m + n - 1 + n - 1 = m + 2 * (n - 1) by ring] at hh
     exact hh

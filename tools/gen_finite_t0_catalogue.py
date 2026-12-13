@@ -20,10 +20,12 @@ import gen_finite_t0_small_klein as small_klein
 import gen_finite_t0_small_groups as small_groups
 import gen_finite_t0_paired_orders as paired
 import gen_finite_t0_bubble_rows as bubble
+import gen_finite_t0_seam_rows as seam
 import gen_finite_t0_klein_circles as klein_circles
 
 LIMIT = 1000
 SMALL_ORDERS = {
+    **{f"SeamRows{i}": partial(seam.rows, i) for i in range(4)},
     "BubbleRows": bubble.rows,
     **{f"PairedOrders{i}": partial(paired.rows, i) for i in range(len(paired.FAMILIES))},
     "SmallKlein": small_klein.rows,
@@ -488,13 +490,15 @@ set_option Elab.async true
 
 
 def check_sizes(p: compact.Plan) -> None:
-    """Compare the planner with the built Lean enumerations, avoiding unbounded expansions."""
+    """Require the complete plan to agree with every built Lean enumeration."""
     plan, costs = smaller_plan(p)
     words = costs.keys()
+    if words != plan.words():
+        raise ValueError("The size model must cover every catalogue word")
     lean = compact.doubles.DIRECTORY.parents[1]
     export = lean.parent / "tools/export_finite_t0_catalogue.lean"
     result = subprocess.run(
-        ["lake", "env", "lean", "--run", str(export), "--sizes", *map(str, sorted(words))],
+        ["lake", "env", "lean", "--run", str(export), "--all-sizes"],
         cwd=lean, text=True, stdout=subprocess.PIPE, check=True,
     )
     rows = [json.loads(line) for line in result.stdout.splitlines()]
@@ -506,9 +510,10 @@ def check_sizes(p: compact.Plan) -> None:
             raise ValueError(f"Word {w} has {sizes[w]} points, predicted {n}")
     small = sum(n < 200 for n in sizes.values())
     within = sum(n <= LIMIT for n in sizes.values())
-    skipped = len(plan.words() - words)
     print(f"Lean enumerated {len(words)} witnesses, {small} below 200, {within} at most {LIMIT}.")
-    print(f"Skipped {skipped} witnesses outside the size model.")
+    largest = max(sizes.values())
+    maxima = sorted(w for w in sizes if sizes[w] == largest)
+    print(f"Largest witness has {largest} points for {maxima}.")
     if within != len(words):
         raise ValueError("A planned witness exceeded the point limit")
 
@@ -517,7 +522,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--check-sizes", action="store_true",
-                        help="check freshness and compare bounded recipes with built Lean models")
+                        help="check freshness and compare all sizes with built Lean models")
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
     if args.check_sizes and args.output != OUTPUT:

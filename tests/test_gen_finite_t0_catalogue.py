@@ -13,7 +13,8 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 2252
+    assert costs.keys() == initial.words()
+    assert len(costs) == 2260
     assert sum(n < 200 for n, _ in costs.values()) >= 1976
     for word, size in [(2081956032, 84), (2081955968, 86), (2081955840, 87),
                        (2081957056, 130), (2081956992, 132), (2081956864, 133)]:
@@ -59,7 +60,7 @@ def test_concrete_catalogue():
     assert costs[613950656] == (121, 63)
     assert costs[1150288064] == (167, 27)
     assert costs[1152385216] == (156, 21)
-    assert costs[1151337600] == (436, 162)
+    assert costs[1151337600] == (430, 158)
     assert costs[1686118528] == (190, 32)
     assert costs[1686119552] == (348, 190)
     assert costs[1687167168] == (191, 32)
@@ -67,7 +68,7 @@ def test_concrete_catalogue():
     assert costs[1687168192] == (538, 285)
     assert costs[1419256000] == (167, 25)
     assert costs[1419257024] == (309, 167)
-    assert costs[1149239424] == (334, 50)
+    assert costs[1149239424] == (330, 52)
     assert costs[345515200] == (877, 449)
     assert costs[337126592] == (983, 507)
     assert costs[337125568] == (984, 507)
@@ -228,8 +229,8 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=215, pair=705, double=260, twins=92, cap=136, rigid=11,
-                         fan=663, fence=7, product=116, wedge=31, structural=24)
+    assert kinds == dict(code=223, pair=713, double=252, twins=92, cap=132, rigid=11,
+                         fan=663, fence=7, product=116, wedge=31, structural=20)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
 
@@ -248,15 +249,20 @@ def test_size_check_reads_built_models(monkeypatch, capsys):
         assert (cwd / "lakefile.toml").exists()
         assert args[:4] == ["lake", "env", "lean", "--run"]
         assert Path(args[4]).is_file()
-        assert args[5] == "--sizes"
-        words = list(map(int, args[6:]))
-        assert 17 in words and 18 in words and 19 not in words
+        assert args[5:] == ["--all-sizes"]
         return SimpleNamespace(stdout="".join(
-            json.dumps({"word": w, "size": sizes.get(w, 1234)}) + "\n" for w in words))
+            json.dumps({"word": w, "size": n}) + "\n" for w, n in sizes.items()))
 
     monkeypatch.setattr(catalogue.subprocess, "run", export)
+    with pytest.raises(ValueError, match="every catalogue word"):
+        catalogue.check_sizes(plan)
+    plan.words = lambda: {17, 18}
     catalogue.check_sizes(plan)
-    assert "Skipped 1 " in capsys.readouterr().out
+    assert "Lean enumerated 2 witnesses" in capsys.readouterr().out
+    sizes[19] = 9
+    with pytest.raises(ValueError, match="unexpected"):
+        catalogue.check_sizes(plan)
+    del sizes[19]
     sizes[18] = 11
     with pytest.raises(ValueError, match="Word 18 has 11 points"):
         catalogue.check_sizes(plan)

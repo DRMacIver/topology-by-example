@@ -274,3 +274,25 @@ def test_bubble_rows():
         assert is_semiregular(order) == bool(word & 1024)
         _, kept = rows.finite.projected.dismantle(order)
         assert kept == (1 << 84) - 1
+
+
+def test_seam_orders():
+    import gen_finite_t0_seam as seam
+    import gen_finite_t0_seam_rows as families
+    from finite_t0_reduce import decoration_values
+
+    assert seam.OUTPUT.read_text() == seam.generate()
+    x, _, y = seam.cores()
+    assert (len(x), len(y)) == (304, 462)
+    for i, size in enumerate((304, 416, 462, 634)):
+        assert families.path(i).read_text() == families.generate(i)
+        for w, order in families.rows(i).items():
+            assert len(order) == size + (0 if w & 128 else 4)
+            values = decoration_values(order)
+            assert values["abelian-homeomorphism-group"] == bool(w & 128)
+            assert values["semiregular"] == bool(w & 1024)
+            assert not values["homeomorphism-fixed-point-property"]
+            _, kept = seam.projected.dismantle(order)
+            core = x if i < 2 else y
+            assert kept == (1 << len(core)) - 1
+            assert order[:len(core)] == core
