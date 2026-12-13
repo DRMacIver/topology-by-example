@@ -1340,3 +1340,16 @@
     translations and constants as continuous self-maps without assuming CH.
     The proof here uses a countable cover of the graph and also treats
     countable deletions in the domain.
+
+- id: tsaban-2026-d-space
+  kind: reference
+  authors: [Boaz Tsaban]
+  title: A consistent solution of the D-space Problem
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2609.08039
+  notes: >-
+    Preprint arXiv:2609.08039 (September 2026). Theorem 1.1 constructs under CH
+    a zero-dimensional, regular, hereditarily Lindelöf subspace of 2^{ω₁} of
+    cardinality ℵ₁ that is not a D-space, giving consistent negative answers to
+    TBE-OP-0012, TBE-OP-0152, TBE-OP-0269, and TBE-OP-0297.
