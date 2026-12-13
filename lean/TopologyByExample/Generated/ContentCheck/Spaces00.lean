@@ -55,6 +55,7 @@ public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
 public import TopologyByExample.Spaces.EllentuckBaire
 public import TopologyByExample.Spaces.EllentuckCompactness
 public import TopologyByExample.Spaces.EllentuckNormality
+public import TopologyByExample.Spaces.FragaRodriguesWallace
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.HilbertCube
@@ -943,6 +944,32 @@ example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Cl
 -- Condition nonempty of fourteen-set-complement
 example : Nonempty TopologyByExample.ClosureComplementSubsets.ComplementSpace :=
     TopologyByExample.ClosureComplementSubsets.nonempty_complement
+-- fraga-rodrigues-wallace-semigroup
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup := inferInstance
+-- fraga-rodrigues-wallace-semigroup: cardinality-c = true
+example : Cardinal.mk TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup = Cardinal.continuum :=
+    TopologyByExample.Spaces.FragaRodriguesWallace.wallace_card_eq_continuum
+-- fraga-rodrigues-wallace-semigroup: completely-regular = true
+example : CompletelyRegularSpace TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup :=
+    TopologyByExample.Spaces.FragaRodriguesWallace.wallace_completelyRegularSpace
+-- fraga-rodrigues-wallace-semigroup: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup :=
+    TopologyByExample.Spaces.FragaRodriguesWallace.wallace_countablyCompactSpace
+-- fraga-rodrigues-wallace-semigroup: has-nontrivial-convergent-sequence = false
+example : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup) :=
+    TopologyByExample.Spaces.FragaRodriguesWallace.wallace_not_hasNontrivialConvergentSequence
+-- fraga-rodrigues-wallace-semigroup: t2 = true
+example : T2Space TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup :=
+    TopologyByExample.Spaces.FragaRodriguesWallace.wallace_t2Space
+-- Result fraga-rodrigues-wallace-semigroup/wallace-semigroup: Commutative Tychonoff Wallace semigroup
+noncomputable example := @TopologyByExample.Spaces.FragaRodriguesWallace.wallace_isWallaceSemigroup
+assert_standard_axioms TopologyByExample.Spaces.FragaRodriguesWallace.wallace_isWallaceSemigroup
+-- Condition nonempty of fraga-rodrigues-wallace-semigroup
+example : Nonempty TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup :=
+    inferInstance
+-- Condition nontrivial of fraga-rodrigues-wallace-semigroup
+example : Nontrivial TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup :=
+    inferInstance
 -- hilbert-cube
 noncomputable example : TopologicalSpace (ℕ → unitInterval) := inferInstance
 -- hilbert-cube: bihomogeneous = true

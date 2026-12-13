@@ -25,6 +25,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CocountableReals
@@ -392,6 +393,35 @@ example : Nonempty TopologyByExample.BetaHalfLineHighWeightRemainder.Space :=
 -- Condition nontrivial of beta-half-line-high-weight-remainder
 example : Nontrivial TopologyByExample.BetaHalfLineHighWeightRemainder.Space :=
     TopologyByExample.BetaHalfLineHighWeightRemainder.nontrivial
+-- carvalho-rodrigues-dowker-p-space
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.CarvalhoRodriguesDowker.CarvalhoRodriguesDowkerPSpace := inferInstance
+-- carvalho-rodrigues-dowker-p-space: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.Spaces.CarvalhoRodriguesDowker.CarvalhoRodriguesDowkerPSpace ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.Spaces.CarvalhoRodriguesDowker.card_le_two_pow_continuum
+-- carvalho-rodrigues-dowker-p-space: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Spaces.CarvalhoRodriguesDowker.CarvalhoRodriguesDowkerPSpace) :=
+    TopologyByExample.Spaces.CarvalhoRodriguesDowker.not_countablyMetacompactSpace
+-- carvalho-rodrigues-dowker-p-space: normal = true
+example : NormalSpace TopologyByExample.Spaces.CarvalhoRodriguesDowker.CarvalhoRodriguesDowkerPSpace :=
+    TopologyByExample.Spaces.CarvalhoRodriguesDowker.normalSpace
+-- carvalho-rodrigues-dowker-p-space: p-space = true
+example : TopologyByExample.PSpace TopologyByExample.Spaces.CarvalhoRodriguesDowker.CarvalhoRodriguesDowkerPSpace :=
+    TopologyByExample.Spaces.CarvalhoRodriguesDowker.pSpace
+-- carvalho-rodrigues-dowker-p-space: t1 = true
+example : T1Space TopologyByExample.Spaces.CarvalhoRodriguesDowker.CarvalhoRodriguesDowkerPSpace :=
+    inferInstance
+-- carvalho-rodrigues-dowker-p-space: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.Spaces.CarvalhoRodriguesDowker.CarvalhoRodriguesDowkerPSpace :=
+    TopologyByExample.Spaces.CarvalhoRodriguesDowker.zeroDimensionalSpace
+-- Result carvalho-rodrigues-dowker-p-space/cardinality: Cardinality $\aleph_2$
+noncomputable example := @TopologyByExample.Spaces.CarvalhoRodriguesDowker.card_eq_aleph_two
+assert_standard_axioms TopologyByExample.Spaces.CarvalhoRodriguesDowker.card_eq_aleph_two
+-- Condition nonempty of carvalho-rodrigues-dowker-p-space
+example : Nonempty TopologyByExample.Spaces.CarvalhoRodriguesDowker.CarvalhoRodriguesDowkerPSpace :=
+    inferInstance
+-- Condition nontrivial of carvalho-rodrigues-dowker-p-space
+example : Nontrivial TopologyByExample.Spaces.CarvalhoRodriguesDowker.CarvalhoRodriguesDowkerPSpace :=
+    inferInstance
 -- circle-cross-three-sphere
 noncomputable example : TopologicalSpace (Circle × TopologyByExample.ThreeSphere) := inferInstance
 -- circle-cross-three-sphere: euler-characteristic-zero = true

@@ -1340,3 +1340,26 @@
     translations and constants as continuous self-maps without assuming CH.
     The proof here uses a countable cover of the graph and also treats
     countable deletions in the domain.
+
+- id: carvalho-rodrigues-2026-dowker-aleph2
+  kind: reference
+  authors: [Rodrigo Rey Carvalho, Vinicius de Oliveira Rodrigues]
+  title: 'A Dowker P-space of cardinality ℵ₂ in ZFC'
+  year: 2026
+  url: https://arxiv.org/abs/2612.09821
+  notes: >-
+    Preprint (arXiv:2612.09821). Constructs in ZFC a locally Lindelöf,
+    collectionwise ultranormal Dowker P-space of cardinality ℵ₂ and character ℵ₁
+    as a closed subspace of a walk-topology space on ω₂ × ℤ.
+
+- id: fraga-rodrigues-2026-wallace-problem
+  kind: reference
+  authors: [Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues]
+  title: The Wallace problem and countably compact torsion-free Abelian groups in ZFC
+  year: 2026
+  url: https://arxiv.org/abs/2608.17317
+  notes: >-
+    Preprint (arXiv:2608.17317). Constructs in ZFC a Hausdorff countably compact
+    group topology without nontrivial convergent sequences on every torsion-free
+    Abelian group of cardinality 𝔠 (in particular the free Abelian group of rank 𝔠),
+    whose nonnegative cone is a commutative Tychonoff Wallace semigroup.
