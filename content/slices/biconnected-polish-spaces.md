@@ -68,7 +68,13 @@ homeomorphism group fixing the dispersion point. Additional nondegenerate biconn
 spaces — including the [two-point Erdős dispersion double](../spaces/dispersion-point-double/index.md),
 the [clopen dispersion tree](../spaces/clopen-dispersion-tree/index.md), and the
 [high-dimensional dispersion Polish space](../spaces/high-dim-dispersion-polish-space/index.md) —
-populate partial profiles across the dimension and puncture hierarchies.
+populate partial profiles across the dimension and puncture hierarchies. On the dispersion-free
+side, under
+[Vidnyánszky's coanalytic induction principle](../axioms/vidnyanszky-coanalytic-induction.md)
+(which holds in $V = L$), the
+[Polish biconnected space without a dispersion point ($V = L$)](../spaces/polish-biconnected-vl/index.md)
+realises a nondegenerate biconnected Polish space without a dispersion point (with dimension and
+homeomorphism-group coordinates currently unsettled).
 
 ## Status of the classification
 

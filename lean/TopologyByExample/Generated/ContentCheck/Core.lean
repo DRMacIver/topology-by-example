@@ -153,6 +153,9 @@ public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
@@ -192,6 +195,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.VidnyanszkyCoanalyticInduction
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
@@ -2604,6 +2608,9 @@ example : Prop :=
 -- tower-number-continuum
 example : Prop :=
     TopologyByExample.towerNumber = Cardinal.continuum
+-- vidnyanszky-coanalytic-induction
+example : Prop :=
+    TopologyByExample.VidnyanszkyCoanalyticInduction
 
 /-! ## Side conditions: each property literal recorded as implying a condition implies it -/
 

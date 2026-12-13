@@ -653,6 +653,7 @@ public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.PeriodicComponents
 public import TopologyByExample.Spaces.PeriodicSpectrum
 public import TopologyByExample.Spaces.Plane
+public import TopologyByExample.Spaces.PolishBiconnectedVL
 public import TopologyByExample.Spaces.PosetTwoZeros
 public import TopologyByExample.Spaces.PostOfficeMetric
 public import TopologyByExample.Spaces.PowerCardinalities
@@ -1500,6 +1501,13 @@ public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PointwiseHSpace
 public import TopologyByExample.Theorems.PointwiseSeparation
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishBiconnectedVL.CoanalyticInduction
+public import TopologyByExample.Theorems.PolishBiconnectedVL.HeightCoding
+public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+public import TopologyByExample.Theorems.PolishBiconnectedVL.MetricIdentification
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
+public import TopologyByExample.Theorems.PolishBiconnectedVL.TestFamily
 public import TopologyByExample.Theorems.PolishGraph
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PowerDimensions
@@ -1714,6 +1722,7 @@ public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.UniqueTranslations
 public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
+public import TopologyByExample.Theorems.VidnyanszkyCoanalyticInduction
 public import TopologyByExample.Theorems.WeakConvergence
 public import TopologyByExample.Theorems.WeakConvergenceSum
 public import TopologyByExample.Theorems.WeakOnePoint

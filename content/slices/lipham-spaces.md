@@ -159,7 +159,12 @@ non-CDH, with a countable dispersion set), and the
 [metric port bouquet over $\omega_1$](../spaces/metric-port-bouquet-ordinal/index.md)
 (completely normal, not perfectly normal, non-first-countable, non-separable, non-paracompact,
 Baire, non-homogeneous, with a countable dispersion set). Together, these twenty-nine witnesses
-realise both truth values of all nineteen studied properties.
+realise both truth values of all nineteen studied properties. In addition, under
+[Vidnyánszky's coanalytic induction principle](../axioms/vidnyanszky-coanalytic-induction.md)
+(which holds in $V = L$), the
+[Polish biconnected space without a dispersion point ($V = L$)](../spaces/polish-biconnected-vl/index.md)
+provides a partial-profile Polish Lipham witness (completely metrizable, separable, Baire, with a
+countable dispersion set; homogeneity and countable dense homogeneity remain unsettled).
 
 ## Status of the classification
 

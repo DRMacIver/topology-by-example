@@ -534,6 +534,9 @@ theorem isCompletelyMetrizableSpace : IsCompletelyMetrizableSpace (Space h) := i
 /-- `Space h` is separable. -/
 theorem separableSpace : SeparableSpace (Space h) := inferInstance
 
+/-- `Space h` is nonempty. -/
+theorem nonempty : Nonempty (Space h) := inferInstance
+
 /-- `Space h` is nondegenerate (has at least two points). -/
 theorem nontrivial : Nontrivial (Space h) := inferInstance
 
