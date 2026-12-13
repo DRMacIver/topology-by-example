@@ -19,6 +19,7 @@ It rechecks the finite T₀ slice and the 32-coordinate classification together.
 from __future__ import annotations
 
 import argparse
+from functools import cache
 import hashlib
 import json
 import os
@@ -93,6 +94,28 @@ def prepare_cold_build(lean: Path) -> Path | None:
     return backup
 
 
+def project_imports(lean: Path, name: str) -> list[str]:
+    source = lean / Path(*name.split(".")).with_suffix(".lean")
+    return re.findall(
+        r"^\s*(?:public\s+)?(?:meta\s+)?import\s+(TopologyByExample(?:\.\w+)+)",
+        source.read_text(), re.M)
+
+
+def critical_path(lean: Path, durations: dict[str, float]) -> tuple[float, list[str]]:
+    """Longest import chain by measured module times, in build order.
+
+    Lake rounds elapsed times. The sum excludes scheduler gaps and includes
+    any contention experienced by these jobs. Warm imports have no cost.
+    """
+    @cache
+    def longest(name: str) -> tuple[float, list[str]]:
+        previous = (longest(dep) for dep in project_imports(lean, name) if dep in durations)
+        elapsed, path = max(previous, default=(0.0, []))
+        return elapsed + durations[name], [*path, name]
+
+    return longest(TABLE)
+
+
 def table_inputs(lean: Path) -> tuple[set[str], set[str]]:
     """Find the table and unrelated imports. Lake verifies the split."""
     modules = set()
@@ -102,10 +125,7 @@ def table_inputs(lean: Path) -> tuple[set[str], set[str]]:
         if name in modules:
             continue
         modules.add(name)
-        source = lean / Path(*name.split(".")).with_suffix(".lean")
-        pending.extend(re.findall(
-            r"^\s*(?:public\s+)?(?:meta\s+)?import\s+(TopologyByExample(?:\.\w+)+)",
-            source.read_text(), re.M))
+        pending.extend(project_imports(lean, name))
     # The public slice also contains the projected witness table and much of
     # the topology needed by the full table. Include both in the timed build.
     prefixes = ("TopologyByExample.Wip.", "TopologyByExample.Slices.FiniteT0.")
@@ -213,6 +233,11 @@ def main():
               "inputs_unchanged": before == after, "command": command,
               "preserved_build": str(backup) if backup else None,
               "module_elapsed_seconds": durations}
+    if args.cold_table and before == after and not process.returncode and durations.keys() == cold:
+        seconds, chain = critical_path(lean, durations)
+        result["critical_path_seconds"] = seconds
+        result["critical_path"] = chain
+        print(f"Longest timed import chain spans approximately {seconds:.1f}s")
     (out / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     print(f"Finished in {elapsed:.1f}s; exit {process.returncode}; {len(durations)} compiled modules")
     if before != after:

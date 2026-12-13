@@ -108,3 +108,23 @@ def test_cpu_model_records_linux_hardware_and_tolerates_missing_metadata(tmp_pat
     assert profile.cpu_model(cpuinfo=cpuinfo) == "Example processor"
     cpuinfo.unlink()
     assert profile.cpu_model(cpuinfo=cpuinfo) is None
+
+
+def test_critical_path_uses_slowest_chain_and_skips_cached_imports(tmp_path):
+    package = tmp_path / "TopologyByExample" / "Wip"
+    package.mkdir(parents=True)
+    modules = {
+        "FiniteT0Compact": (1, ["A", "B"]),
+        "A": (5, ["Shared"]),
+        "B": (3, ["C", "Shared"]),
+        "C": (4, ["Shared"]),
+        "Shared": (2, ["Warm"]),
+    }
+    times = {}
+    for name, (seconds, deps) in modules.items():
+        times[f"TopologyByExample.Wip.{name}"] = seconds
+        (package / f"{name}.lean").write_text(
+            "".join(f"public import TopologyByExample.Wip.{dep}\n" for dep in deps))
+    elapsed, path = profile.critical_path(tmp_path, times)
+    assert elapsed == 10
+    assert [name.split(".")[-1] for name in path] == ["Shared", "C", "B", "FiniteT0Compact"]
