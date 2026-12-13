@@ -3,14 +3,17 @@
 
 \section{Verified ZFC and conditional witnesses}
 
-Version~\MonographVersion\ certifies nine complete 19-bit ZFC Lipham witnesses and one complete
-19-bit conditional witness under $\mathsf{CH}$ in Lean~4:
+Version~\MonographVersion\ certifies ten complete 19-bit ZFC Lipham witnesses and two complete
+19-bit conditional witnesses under $\mathsf{CH}$ in Lean~4, realising both truth values of every
+one of the nineteen studied properties:
 \begin{itemize}
-  \item \textbf{Three non-Hausdorff ultrafilter spaces (ZFC):} the free ultrafilter topology on
+  \item \textbf{Four non-Hausdorff ultrafilter spaces (ZFC):} the free ultrafilter topology on
     $\mathbb{N}$ (homogeneous, locally connected, non-compact, non-paracompact), the compactified
     free ultrafilter topology on $\mathbb{N}$ (non-homogeneous, locally connected, compact,
-    paracompact), and the ultrafilter-attached doubled rationals (non-homogeneous, not locally
-    connected, non-compact, non-paracompact).
+    paracompact), the ultrafilter-attached doubled rationals (non-homogeneous, not locally
+    connected, non-compact, non-paracompact), and the countably incomplete uniform ultrafilter
+    topology on $\omega_1 \times \mathbb{N}$ (homogeneous, locally connected, non-separable,
+    non-Lindel\"of, non-Baire, and with \emph{no countable dispersion set}).
   \item \textbf{Six ultrafilter bridge trees (ZFC):} generic profile theorems for
     $\mathrm{BiconnectedBridgeTree}(B)$ show that every bridge tree over a totally disconnected
     seed with an isolated point is non-first-countable, non-separable (hence vacuously
@@ -23,6 +26,12 @@ Version~\MonographVersion\ certifies nine complete 19-bit ZFC Lipham witnesses a
     \emph{completely metrizable}, non-separable, paracompact, Baire, non-homogeneous Lipham space
     with a countable dispersion set, reaching every Polish-forced property in the 19-property core
     except separability (and its metrizable equivalents $2\mathrm{C}$ and $\mathrm{Lind}$).
+  \item \textbf{Doubled-point Baire Miller biconnected set ($\mathsf{CH}$):} obtained by
+    interleaving an $\omega_1$-enumeration of nonempty-open $\times$ dense-$G_\delta$ Baire targets
+    into Miller's transfinite recursion and doubling a single non-seed point. This yields a
+    non-Hausdorff, \emph{second countable}, paracompact, Baire, non-homogeneous, non-CDH Lipham
+    space with a countable dispersion set, closing the $2\mathrm{C} = \mathrm{true}$ side as a
+    complete 19-bit witness.
 \end{itemize}
 
 \section{Remaining seed inventory and Miller's biconnected set}

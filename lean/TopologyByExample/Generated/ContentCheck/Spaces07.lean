@@ -112,6 +112,7 @@ public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.UniformCorkscrewCone
+public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.WeakPPointDeletion
 public import TopologyByExample.Theorems.AlexandrovSpaces
@@ -1846,6 +1847,53 @@ example : Nonempty TopologyByExample.UniformConeCorkscrew.Space :=
 -- Condition nontrivial of uniform-corkscrew-cone
 example : Nontrivial TopologyByExample.UniformConeCorkscrew.Space :=
     inferInstance
+-- uniform-ultrafilter-omega1
+noncomputable example : TopologicalSpace TopologyByExample.UniformUltrafilterOmegaOne := inferInstance
+-- uniform-ultrafilter-omega1: baire = false
+example : ¬(BaireSpace TopologyByExample.UniformUltrafilterOmegaOne) :=
+    TopologyByExample.UniformUltrafilterOmegaOne.not_baireSpace
+-- uniform-ultrafilter-omega1: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UniformUltrafilterOmegaOne :=
+    TopologyByExample.UniformUltrafilterOmegaOne.biconnectedSpace
+-- uniform-ultrafilter-omega1: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.UniformUltrafilterOmegaOne) :=
+    TopologyByExample.UniformUltrafilterOmegaOne.not_firstCountableTopology
+-- uniform-ultrafilter-omega1: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.UniformUltrafilterOmegaOne) :=
+    TopologyByExample.UniformUltrafilterOmegaOne.not_hasCountableDispersionSet
+-- uniform-ultrafilter-omega1: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterOmegaOne) :=
+    TopologyByExample.UniformUltrafilterOmegaOne.not_hasDispersionPoint
+-- uniform-ultrafilter-omega1: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.UniformUltrafilterOmegaOne :=
+    TopologyByExample.UniformUltrafilterOmegaOne.homogeneousSpace
+-- uniform-ultrafilter-omega1: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.UniformUltrafilterOmegaOne) :=
+    TopologyByExample.UniformUltrafilterOmegaOne.not_lindelofSpace
+-- uniform-ultrafilter-omega1: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.UniformUltrafilterOmegaOne :=
+    TopologyByExample.UniformUltrafilterOmegaOne.locallyConnectedSpace
+-- uniform-ultrafilter-omega1: paracompact = false
+example : ¬(ParacompactSpace TopologyByExample.UniformUltrafilterOmegaOne) :=
+    TopologyByExample.UniformUltrafilterOmegaOne.not_paracompactSpace
+-- uniform-ultrafilter-omega1: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.UniformUltrafilterOmegaOne) :=
+    TopologyByExample.UniformUltrafilterOmegaOne.not_separableSpace
+-- uniform-ultrafilter-omega1: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.UniformUltrafilterOmegaOne) :=
+    TopologyByExample.UniformUltrafilterOmegaOne.not_sigmaCompactSpace
+-- uniform-ultrafilter-omega1: t1 = true
+example : T1Space TopologyByExample.UniformUltrafilterOmegaOne :=
+    TopologyByExample.UniformUltrafilterOmegaOne.t1Space
+-- uniform-ultrafilter-omega1: t2 = false
+example : ¬(T2Space TopologyByExample.UniformUltrafilterOmegaOne) :=
+    TopologyByExample.UniformUltrafilterOmegaOne.not_t2Space
+-- Condition nonempty of uniform-ultrafilter-omega1
+example : Nonempty TopologyByExample.UniformUltrafilterOmegaOne :=
+    (TopologyByExample.UniformUltrafilterOmegaOne.connectedSpace).toNonempty
+-- Condition nontrivial of uniform-ultrafilter-omega1
+example : Nontrivial TopologyByExample.UniformUltrafilterOmegaOne :=
+    TopologyByExample.UniformUltrafilterOmegaOne.nontrivial
 -- weak-p-point-deletion
 noncomputable example : TopologicalSpace TopologyByExample.WeakPPointDeletion := inferInstance
 -- weak-p-point-deletion: cardinality-at-most-2-to-c = true

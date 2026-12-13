@@ -156,6 +156,7 @@ example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨7, of_d
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨8, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (272415 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.OrdinalSeed) = (fun j : Fin 19 ↦ (270351 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises5
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.BingH) = (fun j : Fin 19 ↦ (270367 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises7
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.Plank) = (fun j : Fin 19 ↦ (272399 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises6
 end «sparse.lipham-spaces.shard02»
 
 end TopologyByExample.Generated.SliceCheckSparseLiphamSpaces02

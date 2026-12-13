@@ -33,6 +33,9 @@ sparse:
   - recipe: complete-metric-biconnected-space
     axioms:
     - ch
+  - recipe: doubled-baire-miller-set
+    axioms:
+    - ch
 lean:
   module: TopologyByExample.Slices.LiphamSpaces.StudyClassification
   correctness: TopologyByExample.Slices.LiphamSpaces.Classification.classify_correct
@@ -76,15 +79,18 @@ candidate combinations.
 
 ## Examples in ZFC
 
-In ZFC, 9 of the 1075 candidate combinations are currently realised: three non-Hausdorff
-constructions — the [free ultrafilter topology](../spaces/free-ultrafilter-topology/index.md)
+In ZFC, 10 of the 1075 candidate combinations are currently realised: four non-Hausdorff
+ultrafilter constructions — the [free ultrafilter topology](../spaces/free-ultrafilter-topology/index.md)
 (homogeneous, locally connected, non-compact, non-paracompact), the
 [compactified free ultrafilter topology on $\mathbb{N}$](../spaces/compact-ultrafilter-topology/index.md)
-(non-homogeneous, locally connected, compact, paracompact), and the
+(non-homogeneous, locally connected, compact, paracompact), the
 [ultrafilter-attached doubled rationals](../spaces/ultrafilter-doubled-rationals/index.md)
-(non-homogeneous, not locally connected, non-compact, non-paracompact) — together with six
-non-separable, non-first-countable, non-Baire, non-homogeneous ultrafilter bridge trees spanning
-the separation and paracompactness hierarchy from regular to perfectly normal and paracompact: the
+(non-homogeneous, not locally connected, non-compact, non-paracompact), and the
+[countably incomplete uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$](../spaces/uniform-ultrafilter-omega1/index.md)
+(homogeneous, locally connected, non-separable, with no countable dispersion set) — together with
+six non-separable, non-first-countable, non-Baire, non-homogeneous ultrafilter bridge trees
+spanning the separation and paracompactness hierarchy from regular to perfectly normal and
+paracompact: the
 [bridge tree over the Tychonoff corkscrew](../spaces/bridge-tree-corkscrew/index.md)
 ($T_3 \land \neg T_{3\frac{1}{2}}$), the
 [bridge tree over the deleted Tychonoff plank](../spaces/bridge-tree-deleted-plank/index.md)
@@ -96,18 +102,18 @@ the separation and paracompactness hierarchy from regular to perfectly normal an
 [bridge tree over Bing's Example H](../spaces/bridge-tree-bing-h/index.md)
 ($T_6 \land \neg\mathrm{Para}$), and the
 [bridge tree over a point](../spaces/bridge-tree-point/index.md)
-($T_6 \land \mathrm{Para}$). Under the [continuum hypothesis](../axioms/ch.md), 1 additional
-candidate combination is realised by the
+($T_6 \land \mathrm{Para}$). Under the [continuum hypothesis](../axioms/ch.md), 2 additional
+candidate combinations are realised: the
 [complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md)
-(completely metrizable, non-separable, Baire, non-homogeneous, with a countable dispersion set).
-More than fifty further Lipham spaces — including ZFC Hausdorff constructions (such as Swingle
-spaces) as well as [Miller's biconnected set](../spaces/miller-biconnected-set/index.md) under
-$\mathsf{CH}$ (now verified to have a countable dispersion set) — populate partial profiles across
-the separation and metrizability hierarchies.
+(completely metrizable, non-separable, Baire, non-homogeneous, with a countable dispersion set)
+and the [doubled-point Baire Miller biconnected set](../spaces/doubled-baire-miller-set/index.md)
+(non-Hausdorff, second countable, paracompact, Baire, non-homogeneous, non-CDH, with a countable
+dispersion set). Together, these twelve witnesses realise both truth values of all nineteen studied
+properties.
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 9 of the 1075 candidate combinations are
-realised in ZFC, 1 additional candidate combination is realised under $\mathsf{CH}$, and 1065
+This is a work-in-progress partial classification: 10 of the 1075 candidate combinations are
+realised in ZFC, 2 additional candidate combinations are realised under $\mathsf{CH}$, and 1063
 candidate combinations remain without a checked resolution. An unresolved candidate records only
 the absence of an example or refutation here, not an open problem in the literature.

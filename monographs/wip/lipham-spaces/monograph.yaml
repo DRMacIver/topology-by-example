@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Lipham Spaces
 subtitle: A Work-in-Progress Partial Classification of Nineteen Properties of Nondegenerate Dispersion-Free Biconnected T1 Spaces
-version: "0.3.0"
+version: "0.4.0"
 date: "2026-12-13"
 slice: lipham-spaces
 summary: >-
@@ -17,9 +17,11 @@ summary: >-
   perfectly normal, paracompact, Lindelof, Baire, non-compact, non-sigma-compact,
   not locally connected, with a countable dispersion set) alongside homogeneity
   and countable dense homogeneity. Lean 4-verified exclusion theorems restrict
-  the nineteen-property classification to 1,075 candidate profiles, of which 9
-  are currently realised by complete ZFC witnesses (three non-Hausdorff
-  ultrafilter spaces and six ultrafilter bridge trees spanning regular through
-  perfectly normal paracompact strata) and 1 is realised conditionally under
-  CH (the non-separable completely metrizable biconnected space), backed by a
-  seed inventory of 67 Lipham spaces including Miller's biconnected set under CH.
+  the nineteen-property classification to 1,075 candidate profiles, of which 10
+  are realised by complete ZFC witnesses (four non-Hausdorff ultrafilter spaces
+  including a uniform ultrafilter topology on omega_1 x N with no countable
+  dispersion set, and six ultrafilter bridge trees spanning regular through
+  perfectly normal paracompact strata) and 2 are realised conditionally under
+  CH (the non-separable completely metrizable biconnected space and the
+  doubled-point Baire Miller biconnected set), closing both truth values of all
+  nineteen studied properties.
