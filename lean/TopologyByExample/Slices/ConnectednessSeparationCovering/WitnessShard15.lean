@@ -3752,7 +3752,7 @@ private theorem fact1665 : ¬(TotallySeparatedSpace TopologyByExample.Ultrafilte
 private theorem fact1666 : ¬(ZeroDimensionalSpace TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice) :=
   propLogic11 _ _ fact1649 (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice)))
 private theorem fact1667 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice) :=
-  propLogic267 _ _ _ _ fact1638 fact1650 fact1640 (fun _ h2 _ ↦ «conditional_rule.biconnected-not-dispersion-scattered-implies-finite» (X := (TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice)) (h2 := h2))
+  propLogic268 _ _ _ _ fact1638 fact1650 fact1640 (fun _ h2 _ ↦ «conditional_rule.biconnected-not-dispersion-scattered-implies-finite» (X := (TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice)) (h2 := h2))
 private theorem fact1668 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice) :=
   propLogic2 _ _ fact1648 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice)))
 private theorem fact1669 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice) :=
@@ -4197,7 +4197,7 @@ private theorem fact1878 : ¬(PreconnectedSpace (sp33)) :=
 private theorem fact1879 : TopologyByExample.ScatteredSpace (sp33) :=
   propLogic125 _ _ _ fact789 Shared03.fact1098 («conditional_rule.sum-scattered» (X := (TopologyByExample.StationaryGraph.SpaceTS)) (Y := (OnePoint (TopologyByExample.MADPsiSpace))))
 private theorem fact1880 : ¬(TopologyByExample.StronglyConnectedSpace (sp33)) :=
-  propLogic266 _ _ _ Shared01.fact641 («conditional_rule.sum-strongly-connected-summands» (X := (TopologyByExample.StationaryGraph.SpaceTS)) (Y := (OnePoint (TopologyByExample.MADPsiSpace))))
+  propLogic267 _ _ _ Shared01.fact641 («conditional_rule.sum-strongly-connected-summands» (X := (TopologyByExample.StationaryGraph.SpaceTS)) (Y := (OnePoint (TopologyByExample.MADPsiSpace))))
 private theorem fact1881 : ¬(TopologyByExample.PathPreconnectedSpace (sp33)) :=
   propLogic33 _ _ _ fact1879 fact1880 (fun _ _ ↦ «conditional_rule.path-connected-scattered-implies-strongly-connected» (X := (sp33)))
 private theorem fact1882 : ¬(TopologyByExample.ArcConnectedSpace (sp33)) :=

@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.BiconnectedPolishSpaces",
-  "input_sha256": "8c54e9697da3fd1111172dfb06cb0f8f98dca54f1c653649992325388298fa66",
+  "input_sha256": "36ada0e603de76cf2bd04f85f32767a539e34857fb0d982895c6b54725a5c223",
   "properties": [
     "has-dispersion-point",
     "dim-at-most-one",
@@ -168,9 +168,9 @@
     "classify": "TopologyByExample.Slices.BiconnectedPolishSpaces.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "1d16b2bb7ee4628e7418ac1692efcc7225db08f1ddc71e8e0bec69f5d154f5ee",
-    "CandidateCoverage.lean": "0af474db8beb3ec27f910e7f3969cd7b0ab38ed3184aa34e270f5d439df6ad67",
-    "AllWitnessRows.lean": "29fd68beb077917144f464e40f7fa530b95e029ad92521db892d36a8e1337ea1",
+    "CandidateTable.lean": "48890ff82c686a5fbfe909acf4499003902e77046ab3787419fed2a667f42b75",
+    "CandidateCoverage.lean": "227e8f809558bfb0add206a47344c5db57eee057afb766a58a4d06503d7d2fb1",
+    "AllWitnessRows.lean": "7af3dcdc1cd7495046f9adf7675f2c628381cd4f688ca0d9abb4a9904627e90b",
     "StudyClassification.lean": "d5fce98ccbc953d7c65f78be24b41847d72d91bc9c6b5e9467fd5d7e3df403b6"
   },
   "ambient": [
@@ -181,7 +181,7 @@
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "edc3b3dbd343db72a1bbd4586b3239a725ec41e51d92b19ca669125b80584299"
+    "source_sha256": "da58692cdc62a6ce3c987f3f3e6c77fe7c67a13404d043ad296501cbbbbe7efa"
   },
   "small_copies": true
 }

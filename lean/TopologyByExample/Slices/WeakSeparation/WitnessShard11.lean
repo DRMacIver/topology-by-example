@@ -514,7 +514,7 @@ private theorem fact164 : TopologyByExample.UniqueSequentialLimitsSpace (OnePoin
 private theorem fact165 : TopologyByExample.UniqueSequentialLimitsSpace (sp12) :=
   propLogic37 _ _ _ Shared02.fact20 fact164 («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.Appert)) (Y := (OnePoint ℚ)))
 private theorem fact166 : TopologyByExample.KCSpace (OnePoint ℚ) :=
-  propLogic77 _ _ _ _ _ _ _ _ _ _ Shared02.fact162 Shared02.fact160 («conditional_rule.one-point-compactification-domain-transfers» (X := (ℚ)))
+  propLogic78 _ _ _ _ _ _ _ _ _ _ Shared02.fact162 Shared02.fact160 («conditional_rule.one-point-compactification-domain-transfers» (X := (ℚ)))
 private theorem fact167 : TopologyByExample.KCSpace (sp12) :=
   propLogic37 _ _ _ Shared02.fact17 fact166 («conditional_rule.sum-kc-space» (X := (TopologyByExample.Appert)) (Y := (OnePoint ℚ)))
 private theorem fact168 : CompactSpace (OnePoint ℚ) :=

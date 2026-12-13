@@ -4846,7 +4846,7 @@ private theorem fact2032 : TopologyByExample.CountablyMetacompactSpace TopologyB
 private theorem fact2033 : ¬(CompactSpace TopologyByExample.PuncturedKnasterKuratowskiFan) :=
   propLogic2 _ _ fact2029 (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.PuncturedKnasterKuratowskiFan)))
 private theorem fact2034 : ¬(TopologyByExample.BiconnectedSpace ℚ) :=
-  propLogic261 _ _ _ _ _ fact1996 Shared02.fact970 Shared02.fact981 Shared02.fact983 (fun _ _ _ _ ↦ «conditional_rule.sigma-compact-t2-normal-biconnected-implies-subsingleton» (X := (ℚ)))
+  propLogic262 _ _ _ _ _ fact1996 Shared02.fact970 Shared02.fact981 Shared02.fact983 (fun _ _ _ _ ↦ «conditional_rule.sigma-compact-t2-normal-biconnected-implies-subsingleton» (X := (ℚ)))
 private theorem fact2035 : ¬(TopologyByExample.HomeomorphismFixedPointProperty ℚ) :=
   propLogic9 _ _ _ Shared02.fact950 Shared02.fact983 (fun _ _ ↦ «conditional_rule.admits-group-hfpp-implies-subsingleton» (X := (ℚ)))
 private theorem fact2036 : ¬(TopologyByExample.HasDispersionPoint ℚ) :=

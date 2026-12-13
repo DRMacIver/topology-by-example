@@ -551,7 +551,7 @@ private theorem fact187 : TopologyByExample.SequentiallyDiscreteSpace TopologyBy
 private theorem fact188 : FirstCountableTopology Circle :=
   propLogic3 _ _ Shared02.fact250 (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (Circle)))
 private theorem fact189 : SequentialSpace (Circle × Circle) :=
-  propLogic88 _ _ _ _ _ Shared02.fact240 Shared02.fact251 fact188 Shared02.fact257 («conditional_rule.product-sequential-compact-t2-first-countable» (X := (Circle)) (Y := (Circle)))
+  propLogic89 _ _ _ _ _ Shared02.fact240 Shared02.fact251 fact188 Shared02.fact257 («conditional_rule.product-sequential-compact-t2-first-countable» (X := (Circle)) (Y := (Circle)))
 private theorem fact190 : FirstCountableTopology (Circle × Circle) :=
   propLogic23 _ _ fact188 fact188 (fun _ _ ↦ «conditional_rule.product-first-countable» (X := (Circle)) (Y := (Circle)))
 private theorem fact191 : FrechetUrysohnSpace (Circle × Circle) :=

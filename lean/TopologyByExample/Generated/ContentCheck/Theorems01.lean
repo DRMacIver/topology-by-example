@@ -222,6 +222,7 @@ public import TopologyByExample.Theorems.KatetovSequence
 public import TopologyByExample.Theorems.LindelofCharacterBound
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
 public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.LowerSetTopology
@@ -1227,6 +1228,10 @@ assert_standard_axioms TopologyByExample.firstCountableTopology_of_regularSpace_
 example (X : Type u) [TopologicalSpace X] [T2Space X] [FirstCountableTopology X] [LindelofSpace X] :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.CardinalFunctions.cardinal_le_continuum_of_firstCountable_lindelof
+-- first-countable-locally-connected-t1-biconnected-implies-subsingleton: First-countable locally connected T1 biconnected spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [LocallyConnectedSpace X] [T1Space X] [TopologyByExample.BiconnectedSpace X] :
+    Subsingleton X :=
+    TopologyByExample.subsingleton_of_firstCountable_locallyConnected_t1_biconnected
 -- first-countable-t2-countably-compact-implies-regular: First countable, countably compact Hausdorff spaces are regular
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [T2Space X] [CountablyCompactSpace X] :
     RegularSpace X :=
@@ -2300,6 +2305,14 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [T
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.FullyT4Space X] :
     LindelofSpace X :=
     TopologyByExample.lindelofSpace_of_separableSpace_of_fullyT4Space
+-- separable-locally-connected-lindelof-homogeneous-t1-nondegenerate-biconnected-implies-sigma-compact: Separable locally connected Lindelof homogeneous nondegenerate T1 biconnected spaces are sigma-compact
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [LindelofSpace X] [TopologyByExample.HomogeneousSpace X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
+    SigmaCompactSpace X :=
+    TopologyByExample.sigmaCompactSpace_of_separable_locallyConnected_lindelof_homogeneous_t1_biconnected
+-- separable-locally-connected-t1-nondegenerate-biconnected-implies-not-baire: Separable locally connected nondegenerate T1 biconnected spaces are not Baire
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
+    ¬(BaireSpace X) :=
+    TopologyByExample.not_baireSpace_of_separable_locallyConnected_t1_biconnected
 -- separable-metrizable-implies-second-countable: Separable metrizable spaces are second countable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.SeparableSpace X] :
     SecondCountableTopology X :=

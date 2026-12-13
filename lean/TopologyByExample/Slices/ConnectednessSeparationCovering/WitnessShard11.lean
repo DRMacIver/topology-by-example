@@ -2654,7 +2654,7 @@ private theorem fact1020 : ¬(ZeroDimensionalSpace (sp43)) :=
   propLogic122 _ _ _ fact1019 («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.OmegaOneTailLongCircle)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem fact1021 : CompletelyNormalSpace TopologyByExample.OmegaOneTailLongCircle := TopologyByExample.OmegaOneTailLongCircle.completelyNormalSpace
 private theorem fact1022 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailLongCircle) :=
-  propLogic258 _ _ _ _ fact1021 fact1006 fact1008 (fun _ _ _ ↦ «conditional_rule.completely-normal-locally-connected-scattered-implies-locally-path-connected» (X := (TopologyByExample.OmegaOneTailLongCircle)))
+  propLogic259 _ _ _ _ fact1021 fact1006 fact1008 (fun _ _ _ ↦ «conditional_rule.completely-normal-locally-connected-scattered-implies-locally-path-connected» (X := (TopologyByExample.OmegaOneTailLongCircle)))
 private theorem fact1023 : ¬(TopologyByExample.ScatteredSpace (sp43)) :=
   have _h2175 : Nonempty TopologyByExample.OmegaOneTailLongCircle := condition974
   have _h2176 : Nonempty TopologyByExample.PosetTwoZeros := condition976
@@ -6746,7 +6746,7 @@ private theorem fact2825 : ¬(LocallyPathConnectedSpace (sp61)) :=
 private theorem fact2826 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp61)) :=
   propLogic168 _ _ _ _ _ Shared01.fact1047 Shared01.fact709 Shared01.fact725 («conditional_rule.wedge-locally-arc-connected» (X := (Prop)) (Y := (OnePoint ℚ)))
 private theorem fact2827 : TopologyByExample.HasDispersionPoint (sp61) :=
-  propLogic259 _ _ _ _ _ _ _ Shared01.fact1047 Shared01.fact709 Shared01.fact1056 Shared01.fact700 Shared01.fact1040 Shared01.fact719 («conditional_rule.wedge-dispersion-ultra-t1» (X := (Prop)) (Y := (OnePoint ℚ)))
+  propLogic260 _ _ _ _ _ _ _ Shared01.fact1047 Shared01.fact709 Shared01.fact1056 Shared01.fact700 Shared01.fact1040 Shared01.fact719 («conditional_rule.wedge-dispersion-ultra-t1» (X := (Prop)) (Y := (OnePoint ℚ)))
 private theorem fact2828 : TopologyByExample.BiconnectedSpace (sp61) :=
   propLogic3 _ _ fact2827 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp61)))
 private theorem fact2829 : TopologyByExample.StronglyConnectedSpace (sp61) :=
@@ -6833,7 +6833,7 @@ private theorem fact2870 : TopologyByExample.StronglyConnectedSpace Unit :=
 private theorem fact2871 : TopologyByExample.TotallyPathDisconnectedSpace Unit :=
   propLogic0 _ _ _ fact2867 fact2845 (fun _ _ ↦ «conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := (Unit)))
 private theorem fact2872 : TopologyByExample.PunctiformSpace Unit :=
-  propLogic260 _ _ _ fact2853 fact2842 (fun _ h2 ↦ «conditional_rule.embeddable-in-real-line-not-punctiform-implies-not-rigid» (X := (Unit)) (h2 := h2))
+  propLogic261 _ _ _ fact2853 fact2842 (fun _ h2 ↦ «conditional_rule.embeddable-in-real-line-not-punctiform-implies-not-rigid» (X := (Unit)) (h2 := h2))
 private theorem fact2873 : TotallyDisconnectedSpace Unit :=
   propLogic0 _ _ _ fact2854 fact2872 (fun _ _ ↦ «conditional_rule.compact-punctiform-implies-totally-disconnected» (X := (Unit)))
 private theorem fact2874 : ZeroDimensionalSpace Unit :=

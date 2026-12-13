@@ -412,7 +412,7 @@ private theorem condition105 : Nonempty TopologyByExample.OmegaOne := by
   exact h213
 private theorem fact106 : ¬(T1Space (sp9)) :=
   have _h214 : Nonempty TopologyByExample.OmegaOne := condition105
-  propLogic80 _ («conditional_rule.closed-extension-not-t1» (X := (TopologyByExample.OmegaOne)))
+  propLogic81 _ («conditional_rule.closed-extension-not-t1» (X := (TopologyByExample.OmegaOne)))
 private theorem fact107 : ¬(T1Space (sp1)) :=
   propLogic36 _ _ _ fact106 («conditional_rule.sum-t1» (X := (TopologyByExample.NoetherianMAD.Space)) (Y := (sp9)))
 private theorem fact108 : ¬(TopologyByExample.UniqueSequentialLimitsSpace (sp9)) :=
@@ -458,7 +458,7 @@ private theorem fact127 : SequentialSpace TopologyByExample.OmegaOne :=
 private theorem fact128 : TopologyByExample.CountablyTightSpace TopologyByExample.OmegaOne :=
   propLogic3 _ _ fact127 (fun _ ↦ «conditional_rule.sequential-implies-countable-tightness» (X := (TopologyByExample.OmegaOne)))
 private theorem fact129 : TopologyByExample.CountablyTightSpace (sp9) :=
-  propLogic81 _ _ fact128 («conditional_rule.closed-extension-countable-tightness» (X := (TopologyByExample.OmegaOne)))
+  propLogic82 _ _ fact128 («conditional_rule.closed-extension-countable-tightness» (X := (TopologyByExample.OmegaOne)))
 private theorem fact130 : TopologyByExample.CountablyTightSpace (sp1) :=
   propLogic37 _ _ _ Shared02.fact109 fact129 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.NoetherianMAD.Space)) (Y := (sp9)))
 private theorem fact131 : ¬(T1Space (sp0)) :=
@@ -467,7 +467,7 @@ private theorem fact132 : ¬(TopologyByExample.UniqueSequentialLimitsSpace (sp0)
   propLogic36 _ _ _ fact108 («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.FranklinCompact.Space)) (Y := (sp9)))
 private theorem fact133 : ¬(TopologyByExample.KCSpace (sp9)) :=
   have _h269 : Nonempty TopologyByExample.OmegaOne := condition105
-  propLogic80 _ («conditional_rule.closed-extension-not-kc-space» (X := (TopologyByExample.OmegaOne)))
+  propLogic81 _ («conditional_rule.closed-extension-not-kc-space» (X := (TopologyByExample.OmegaOne)))
 private theorem fact134 : ¬(TopologyByExample.KCSpace (sp0)) :=
   propLogic36 _ _ _ fact133 («conditional_rule.sum-kc-space» (X := (TopologyByExample.FranklinCompact.Space)) (Y := (sp9)))
 private theorem fact135 : ¬(TopologyByExample.KCSquare (sp9)) :=
@@ -476,7 +476,7 @@ private theorem fact136 : ¬(TopologyByExample.KCSquare (sp0)) :=
   propLogic36 _ _ _ fact135 («conditional_rule.sum-kc-square» (X := (TopologyByExample.FranklinCompact.Space)) (Y := (sp9)))
 private theorem fact137 : ¬(T2Space (sp9)) :=
   have _h278 : Nonempty TopologyByExample.OmegaOne := condition105
-  propLogic80 _ («conditional_rule.closed-extension-not-t2» (X := (TopologyByExample.OmegaOne)))
+  propLogic81 _ («conditional_rule.closed-extension-not-t2» (X := (TopologyByExample.OmegaOne)))
 private theorem fact138 : ¬(T2Space (sp0)) :=
   propLogic36 _ _ _ fact137 («conditional_rule.sum-t2» (X := (TopologyByExample.FranklinCompact.Space)) (Y := (sp9)))
 private theorem fact139 : ¬(CompactSpace (sp0)) :=
@@ -490,7 +490,7 @@ private theorem fact142 : LocallyCompactSpace (sp0) :=
 private theorem fact143 : TopologyByExample.CoherentSpace (sp0) :=
   propLogic37 _ _ _ Shared03.fact57 fact121 («conditional_rule.sum-coherent» (X := (TopologyByExample.FranklinCompact.Space)) (Y := (sp9)))
 private theorem fact144 : SequentialSpace (sp9) :=
-  propLogic81 _ _ fact127 («conditional_rule.closed-extension-sequential» (X := (TopologyByExample.OmegaOne)))
+  propLogic82 _ _ fact127 («conditional_rule.closed-extension-sequential» (X := (TopologyByExample.OmegaOne)))
 private theorem fact145 : SequentialSpace (sp0) :=
   propLogic37 _ _ _ Shared03.fact58 fact144 («conditional_rule.sum-sequential» (X := (TopologyByExample.FranklinCompact.Space)) (Y := (sp9)))
 private theorem fact146 : ¬(FrechetUrysohnSpace (sp0)) :=
@@ -524,7 +524,7 @@ private theorem fact159 : TopologyByExample.CoherentSpace (sp3) :=
 private theorem fact160 : SequentialSpace (sp3) :=
   propLogic37 _ _ _ Shared03.fact202 fact144 («conditional_rule.sum-sequential» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp9)))
 private theorem fact161 : FrechetUrysohnSpace (sp9) :=
-  propLogic81 _ _ Shared00.fact98 («conditional_rule.closed-extension-frechet-urysohn» (X := (TopologyByExample.OmegaOne)))
+  propLogic82 _ _ Shared00.fact98 («conditional_rule.closed-extension-frechet-urysohn» (X := (TopologyByExample.OmegaOne)))
 private theorem fact162 : FrechetUrysohnSpace (sp3) :=
   propLogic37 _ _ _ Shared03.fact201 fact161 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp9)))
 private theorem fact163 : ¬(FirstCountableTopology (sp3)) :=
@@ -534,7 +534,7 @@ private theorem fact164 : ¬(TopologyByExample.SequentiallyDiscreteSpace (sp3)) 
 private theorem fact165 : TopologyByExample.CountablyTightSpace (sp3) :=
   propLogic37 _ _ _ Shared03.fact203 fact129 («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (sp9)))
 private theorem fact166 : TopologyByExample.HasNontrivialConvergentSequence (sp9) :=
-  propLogic81 _ _ Shared00.fact103 («conditional_rule.closed-extension-has-nontrivial-convergent-sequence» (X := (TopologyByExample.OmegaOne)))
+  propLogic82 _ _ Shared00.fact103 («conditional_rule.closed-extension-has-nontrivial-convergent-sequence» (X := (TopologyByExample.OmegaOne)))
 private theorem fact167 : ¬(TopologyByExample.AnticompactSpace (sp9)) :=
   propLogic64 _ _ fact166 (fun _ ↦ «conditional_rule.anticompact-implies-no-injective-convergent-sequence» (X := (sp9)))
 private theorem fact168 : FirstCountableTopology (sp9) :=

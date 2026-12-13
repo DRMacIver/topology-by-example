@@ -421,7 +421,7 @@ theorem fact98 : ¬(TotallySeparatedSpace TopologyByExample.SineInsertionConstru
 theorem fact99 : T25Space TopologyByExample.SineInsertionConstruction.Space :=
   propLogic6 _ _ fact81 (fun _ ↦ «conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.SineInsertionConstruction.Space)))
 theorem fact100 : ¬(ZeroDimensionalSpace TopologyByExample.SineInsertionConstruction.Space) :=
-  propLogic137 _ _ _ _ fact77 fact83 fact76 (fun _ _ _ ↦ «conditional_rule.zero-dimensional-second-countable-t1-implies-embeddable-in-real-line» (X := (TopologyByExample.SineInsertionConstruction.Space)))
+  propLogic138 _ _ _ _ fact77 fact83 fact76 (fun _ _ _ ↦ «conditional_rule.zero-dimensional-second-countable-t1-implies-embeddable-in-real-line» (X := (TopologyByExample.SineInsertionConstruction.Space)))
 theorem fact101 : ¬(SigmaCompactSpace TopologyByExample.BernsteinPlane.carrier) := TopologyByExample.BernsteinPlane.not_sigmaCompactSpace
 theorem fact102 : ¬(CompactSpace TopologyByExample.BernsteinPlane.carrier) :=
   propLogic2 _ _ fact101 (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.BernsteinPlane.carrier)))
@@ -1264,7 +1264,7 @@ theorem fact497 : CompactSpace (WithTopology (ℝ) ⊤) :=
     let X := WithTopology (ℝ) ⊤
     exact (inferInstance))
 theorem fact498 : LindelofSpace TopologyByExample.DeletedIntegerContinuum.Space :=
-  propLogic138 _ _ _ _ _ fact486 fact497 («conditional_rule.product-lindelof-compact-factor» (X := (ℕ)) (Y := (WithTopology (ℝ) ⊤)))
+  propLogic139 _ _ _ _ _ fact486 fact497 («conditional_rule.product-lindelof-compact-factor» (X := (ℕ)) (Y := (WithTopology (ℝ) ⊤)))
 theorem fact499 : LocallyConnectedSpace ℕ :=
   propLogic6 _ _ fact467 (fun _ ↦ «conditional_rule.discrete-implies-locally-connected» (X := (ℕ)))
 theorem fact500 : TopologyByExample.LocallyArcConnectedSpace (WithTopology (ℝ) ⊤) := TopologyByExample.ArcExampleCoverage.indiscrete_local
@@ -1628,7 +1628,7 @@ theorem fact623 : TopologyByExample.HereditarilyParacompactSpace TopologyByExamp
       first
       | exact («conditional_rule.compact-linearly-orderable-first-countable-implies-hereditarily-paracompact» (X := X) (h2 := h2) : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.DoubleArrow)
       | exact («conditional_rule.compact-linearly-orderable-first-countable-implies-hereditarily-paracompact» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.DoubleArrow)
-    have h1083 : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.DoubleArrow := propLogic125 (CompactSpace TopologyByExample.DoubleArrow) (FirstCountableTopology TopologyByExample.DoubleArrow) (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.DoubleArrow) (∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder) fact607 fact608 fact620 h1084
+    have h1083 : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.DoubleArrow := propLogic126 (CompactSpace TopologyByExample.DoubleArrow) (FirstCountableTopology TopologyByExample.DoubleArrow) (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.DoubleArrow) (∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder) fact607 fact608 fact620 h1084
     exact h1083
 theorem fact624 : LindelofSpace TopologyByExample.DoubleArrow :=
   propLogic6 _ _ fact622 (fun _ ↦ «conditional_rule.hereditarily-lindelof-implies-lindelof» (X := (TopologyByExample.DoubleArrow)))
@@ -1645,7 +1645,7 @@ theorem fact629 : NormalSpace TopologyByExample.DoubleArrow :=
 theorem fact630 : T1Space TopologyByExample.DoubleArrow :=
   propLogic0 _ _ fact611 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.DoubleArrow)))
 theorem fact631 : PerfectlyNormalSpace TopologyByExample.DoubleArrow :=
-  propLogic139 _ _ _ _ _ fact623 fact615 fact629 fact630 (fun _ h2 _ _ ↦ «conditional_rule.hereditarily-paracompact-ccc-normal-t1-implies-perfectly-normal» (X := (TopologyByExample.DoubleArrow)) (h2 := h2))
+  propLogic140 _ _ _ _ _ fact623 fact615 fact629 fact630 (fun _ h2 _ _ ↦ «conditional_rule.hereditarily-paracompact-ccc-normal-t1-implies-perfectly-normal» (X := (TopologyByExample.DoubleArrow)) (h2 := h2))
 theorem fact632 : WeaklyLocallyCompactSpace TopologyByExample.DoubleArrow :=
   propLogic6 _ _ fact607 (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.DoubleArrow)))
 theorem fact633 : RegularSpace TopologyByExample.DoubleArrow :=
@@ -1737,7 +1737,7 @@ theorem fact664 : TopologyByExample.HasClosedPoint (TopologyByExample.OpenExtens
   have _h1159 : Nonempty (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) := condition650
   propLogic14 _ _ _ fact640 fact663 (fun _ _ ↦ «conditional_rule.compact-t0-nonempty-implies-has-closed-point» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))))
 theorem fact665 : TopologyByExample.HasClosedPoint (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) :=
-  propLogic140 _ _ _ fact664 («conditional_rule.sum-has-closed-point» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (Y := (Bool)))
+  propLogic141 _ _ _ fact664 («conditional_rule.sum-has-closed-point» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))) (Y := (Bool)))
 theorem fact666 : SigmaCompactSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) :=
   propLogic6 _ _ fact640 (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))))
 theorem fact667 : LindelofSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) :=
@@ -2091,7 +2091,7 @@ theorem fact841 : TopologyByExample.PathPreconnectedSpace TopologyByExample.Hewi
 theorem fact842 : ¬(PerfectlyNormalSpace TopologyByExample.HewittCondensedBernsteinCone) :=
   propLogic4 _ _ fact829 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.HewittCondensedBernsteinCone)))
 theorem fact843 : ¬(SecondCountableTopology TopologyByExample.HewittCondensedBernsteinCone) :=
-  propLogic141 _ _ _ _ fact823 fact833 fact840 (fun _ _ _ ↦ «conditional_rule.regular-t2-second-countable-implies-metrizable» (X := (TopologyByExample.HewittCondensedBernsteinCone)))
+  propLogic142 _ _ _ _ fact823 fact833 fact840 (fun _ _ _ ↦ «conditional_rule.regular-t2-second-countable-implies-metrizable» (X := (TopologyByExample.HewittCondensedBernsteinCone)))
 theorem fact844 : T0Space TopologyByExample.HewittCondensedBernsteinCone :=
   propLogic0 _ _ fact834 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.HewittCondensedBernsteinCone)))
 theorem fact845 : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.HewittCondensedBernsteinCone) :=
@@ -2382,7 +2382,7 @@ theorem fact982 : TopologyByExample.HasClosedPoint TopologyByExample.Helly.Space
   have _h1720 : Nonempty TopologyByExample.Helly.Space := condition981
   propLogic0 _ _ fact980 (fun _ ↦ «conditional_rule.t1-nonempty-implies-has-closed-point» (X := (TopologyByExample.Helly.Space)))
 theorem fact983 : TopologyByExample.HasClosedPoint ((TopologyByExample.Helly.Space) ⊕ (TopologyByExample.LeftRay)) :=
-  propLogic142 _ _ _ fact982 («conditional_rule.sum-has-closed-point» (X := (TopologyByExample.Helly.Space)) (Y := (TopologyByExample.LeftRay)))
+  propLogic143 _ _ _ fact982 («conditional_rule.sum-has-closed-point» (X := (TopologyByExample.Helly.Space)) (Y := (TopologyByExample.LeftRay)))
 theorem fact984 : ¬(LindelofSpace TopologyByExample.LeftRay) := TopologyByExample.LeftRay.not_lindelofSpace
 theorem fact985 : ¬(SigmaCompactSpace TopologyByExample.LeftRay) :=
   propLogic4 _ _ fact984 (fun _ ↦ «conditional_rule.sigma-compact-implies-lindelof» (X := (TopologyByExample.LeftRay)))
@@ -3380,7 +3380,7 @@ theorem fact1354 : ¬(CompactSpace ((TopologyByExample.SineInsertionConstruction
   have _h2433 : Nonempty TopologyByExample.FortissimoSierpinski := condition1353
   propLogic53 _ _ _ fact790 («conditional_rule.product-compact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.FortissimoSierpinski)))
 theorem fact1355 : ¬(CompletelyNormalSpace ((TopologyByExample.SineInsertionConstruction.Space) × (TopologyByExample.FortissimoSierpinski))) :=
-  propLogic127 _ _ _ _ _ _ _ _ _ fact810 fact83 fact78 fact75 («conditional_rule.product-first-countable-not-completely-normal» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.FortissimoSierpinski)))
+  propLogic128 _ _ _ _ _ _ _ _ _ fact810 fact83 fact78 fact75 («conditional_rule.product-first-countable-not-completely-normal» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.FortissimoSierpinski)))
 theorem fact1356 : ¬(CompletelyRegularSpace ((TopologyByExample.SineInsertionConstruction.Space) × (TopologyByExample.FortissimoSierpinski))) :=
   have _h2438 : Nonempty TopologyByExample.SineInsertionConstruction.Space := condition84
   have _h2439 : Nonempty TopologyByExample.FortissimoSierpinski := condition1353
@@ -3389,14 +3389,14 @@ theorem fact1357 : ¬(CountablyCompactSpace ((TopologyByExample.SineInsertionCon
   have _h2442 : Nonempty TopologyByExample.SineInsertionConstruction.Space := condition84
   propLogic35 _ _ fact798 («conditional_rule.product-countably-compact-second-factor» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.FortissimoSierpinski)))
 theorem fact1358 : ParacompactSpace ((TopologyByExample.SineInsertionConstruction.Space) × (TopologyByExample.FortissimoSierpinski)) :=
-  propLogic130 _ _ _ fact65 fact799 («conditional_rule.product-compact-paracompact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.FortissimoSierpinski)))
+  propLogic131 _ _ _ fact65 fact799 («conditional_rule.product-compact-paracompact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.FortissimoSierpinski)))
 theorem fact1359 : TopologyByExample.CountablyParacompactSpace ((TopologyByExample.SineInsertionConstruction.Space) × (TopologyByExample.FortissimoSierpinski)) :=
   propLogic0 _ _ fact1358 (fun _ ↦ «conditional_rule.paracompact-implies-countably-paracompact» (X := ((TopologyByExample.SineInsertionConstruction.Space) × (TopologyByExample.FortissimoSierpinski))))
 theorem fact1360 : ¬(FirstCountableTopology ((TopologyByExample.SineInsertionConstruction.Space) × (TopologyByExample.FortissimoSierpinski))) :=
   have _h2449 : Nonempty TopologyByExample.SineInsertionConstruction.Space := condition84
   propLogic35 _ _ fact803 («conditional_rule.product-first-countable-second-factor» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.FortissimoSierpinski)))
 theorem fact1361 : LindelofSpace ((TopologyByExample.SineInsertionConstruction.Space) × (TopologyByExample.FortissimoSierpinski)) :=
-  propLogic128 _ _ _ _ _ fact65 fact804 («conditional_rule.product-lindelof-compact-factor» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.FortissimoSierpinski)))
+  propLogic129 _ _ _ _ _ fact65 fact804 («conditional_rule.product-lindelof-compact-factor» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.FortissimoSierpinski)))
 theorem fact1362 : ¬(LocallyConnectedSpace ((TopologyByExample.SineInsertionConstruction.Space) × (TopologyByExample.FortissimoSierpinski))) :=
   have _h2454 : Nonempty TopologyByExample.SineInsertionConstruction.Space := condition84
   have _h2455 : Nonempty TopologyByExample.FortissimoSierpinski := condition1353
@@ -3410,7 +3410,7 @@ theorem fact1364 : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.SineI
   have _h2463 : Nonempty TopologyByExample.FortissimoSierpinski := condition1353
   propLogic53 _ _ _ fact807 («conditional_rule.product-metrizable» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.FortissimoSierpinski)))
 theorem fact1365 : NormalSpace ((TopologyByExample.SineInsertionConstruction.Space) × (TopologyByExample.FortissimoSierpinski)) :=
-  propLogic129 _ _ _ _ _ _ _ _ _ _ _ fact65 fact69 fact77 fact808 fact800 («conditional_rule.product-normal-compact-regular-second-countable» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.FortissimoSierpinski)))
+  propLogic130 _ _ _ _ _ _ _ _ _ _ _ fact65 fact69 fact77 fact808 fact800 («conditional_rule.product-normal-compact-regular-second-countable» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.FortissimoSierpinski)))
 theorem fact1366 : ¬(PerfectlyNormalSpace ((TopologyByExample.SineInsertionConstruction.Space) × (TopologyByExample.FortissimoSierpinski))) :=
   have _h2468 : Nonempty TopologyByExample.SineInsertionConstruction.Space := condition84
   propLogic35 _ _ fact810 («conditional_rule.product-perfectly-normal-second-factor» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.FortissimoSierpinski)))
@@ -3523,33 +3523,33 @@ theorem fact1407 : ¬(WeaklyLocallyCompactSpace ((TopologyByExample.BernsteinPla
   have _h2566 : Nonempty TopologyByExample.RealsContinuumPower := condition1376
   propLogic72 _ _ _ fact141 («conditional_rule.product-weakly-locally-compact» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (TopologyByExample.RealsContinuumPower)))
 theorem fact1408 : ¬(CompactSpace (ℝ ⊕ ℝ)) :=
-  propLogic143 _ _ fact358 («conditional_rule.sum-compact» (X := (ℝ)) (Y := (ℝ)))
+  propLogic144 _ _ fact358 («conditional_rule.sum-compact» (X := (ℝ)) (Y := (ℝ)))
 theorem fact1409 : CompletelyRegularSpace (ℝ ⊕ ℝ) :=
-  propLogic144 _ _ fact345 fact345 («conditional_rule.sum-completely-regular» (X := (ℝ)) (Y := (ℝ)))
+  propLogic145 _ _ fact345 fact345 («conditional_rule.sum-completely-regular» (X := (ℝ)) (Y := (ℝ)))
 theorem fact1410 : ¬(CountablyCompactSpace (ℝ ⊕ ℝ)) :=
-  propLogic143 _ _ fact360 («conditional_rule.sum-countably-compact» (X := (ℝ)) (Y := (ℝ)))
+  propLogic144 _ _ fact360 («conditional_rule.sum-countably-compact» (X := (ℝ)) (Y := (ℝ)))
 theorem fact1411 : FirstCountableTopology (ℝ ⊕ ℝ) :=
-  propLogic144 _ _ fact368 fact368 («conditional_rule.sum-first-countable» (X := (ℝ)) (Y := (ℝ)))
+  propLogic145 _ _ fact368 fact368 («conditional_rule.sum-first-countable» (X := (ℝ)) (Y := (ℝ)))
 theorem fact1412 : LindelofSpace ℝ :=
   propLogic0 _ _ fact367 (fun _ ↦ «conditional_rule.second-countable-implies-lindelof» (X := (ℝ)))
 theorem fact1413 : LindelofSpace (ℝ ⊕ ℝ) :=
-  propLogic144 _ _ fact1412 fact1412 («conditional_rule.sum-lindelof» (X := (ℝ)) (Y := (ℝ)))
+  propLogic145 _ _ fact1412 fact1412 («conditional_rule.sum-lindelof» (X := (ℝ)) (Y := (ℝ)))
 theorem fact1414 : LocallyConnectedSpace (ℝ ⊕ ℝ) :=
-  propLogic144 _ _ fact384 fact384 («conditional_rule.sum-locally-connected» (X := (ℝ)) (Y := (ℝ)))
+  propLogic145 _ _ fact384 fact384 («conditional_rule.sum-locally-connected» (X := (ℝ)) (Y := (ℝ)))
 theorem fact1415 : RegularSpace (ℝ ⊕ ℝ) :=
-  propLogic144 _ _ fact391 fact391 («conditional_rule.sum-regular» (X := (ℝ)) (Y := (ℝ)))
+  propLogic145 _ _ fact391 fact391 («conditional_rule.sum-regular» (X := (ℝ)) (Y := (ℝ)))
 theorem fact1416 : SigmaCompactSpace (ℝ ⊕ ℝ) :=
-  propLogic144 _ _ fact404 fact404 («conditional_rule.sum-sigma-compact» (X := (ℝ)) (Y := (ℝ)))
+  propLogic145 _ _ fact404 fact404 («conditional_rule.sum-sigma-compact» (X := (ℝ)) (Y := (ℝ)))
 theorem fact1417 : T0Space (ℝ ⊕ ℝ) :=
-  propLogic144 _ _ fact407 fact407 («conditional_rule.sum-t0» (X := (ℝ)) (Y := (ℝ)))
+  propLogic145 _ _ fact407 fact407 («conditional_rule.sum-t0» (X := (ℝ)) (Y := (ℝ)))
 theorem fact1418 : T1Space (ℝ ⊕ ℝ) :=
-  propLogic144 _ _ fact373 fact373 («conditional_rule.sum-t1» (X := (ℝ)) (Y := (ℝ)))
+  propLogic145 _ _ fact373 fact373 («conditional_rule.sum-t1» (X := (ℝ)) (Y := (ℝ)))
 theorem fact1419 : T2Space (ℝ ⊕ ℝ) :=
-  propLogic144 _ _ fact372 fact372 («conditional_rule.sum-t2» (X := (ℝ)) (Y := (ℝ)))
+  propLogic145 _ _ fact372 fact372 («conditional_rule.sum-t2» (X := (ℝ)) (Y := (ℝ)))
 theorem fact1420 : T25Space (ℝ ⊕ ℝ) :=
-  propLogic144 _ _ fact421 fact421 («conditional_rule.sum-urysohn» (X := (ℝ)) (Y := (ℝ)))
+  propLogic145 _ _ fact421 fact421 («conditional_rule.sum-urysohn» (X := (ℝ)) (Y := (ℝ)))
 theorem fact1421 : WeaklyLocallyCompactSpace (ℝ ⊕ ℝ) :=
-  propLogic144 _ _ fact426 fact426 («conditional_rule.sum-weakly-locally-compact» (X := (ℝ)) (Y := (ℝ)))
+  propLogic145 _ _ fact426 fact426 («conditional_rule.sum-weakly-locally-compact» (X := (ℝ)) (Y := (ℝ)))
 theorem fact1422 : ∃ s : Set TopologyByExample.RadialInterval, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s := TopologyByExample.RadialInterval.exists_closed_discrete_continuum_le
 theorem fact1423 : PerfectlyNormalSpace TopologyByExample.RadialInterval := inferInstance
 theorem fact1424 : ¬(FirstCountableTopology TopologyByExample.RadialInterval) := TopologyByExample.RadialInterval.not_firstCountableTopology
@@ -3685,7 +3685,7 @@ theorem fact1496 : ¬(DiscreteTopology TopologyByExample.RudinDowker.Space) :=
   propLogic2 _ _ fact1495 (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (TopologyByExample.RudinDowker.Space)))
 theorem fact1497 : TopologyByExample.PSpace TopologyByExample.RudinDowker.Space := inferInstance
 theorem fact1498 : ¬(FirstCountableTopology TopologyByExample.RudinDowker.Space) :=
-  propLogic145 _ _ _ _ fact1497 fact1490 fact1496 (fun _ _ _ ↦ «conditional_rule.p-space-first-countable-discrete» (X := (TopologyByExample.RudinDowker.Space)))
+  propLogic146 _ _ _ _ fact1497 fact1490 fact1496 (fun _ _ _ ↦ «conditional_rule.p-space-first-countable-discrete» (X := (TopologyByExample.RudinDowker.Space)))
 theorem fact1499 : T0Space TopologyByExample.RudinDowker.Space :=
   propLogic0 _ _ fact1490 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.RudinDowker.Space)))
 theorem fact1500 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.RudinDowker.Space :=
@@ -3810,7 +3810,7 @@ theorem fact1553 : TopologyByExample.HasClosedPoint Bool :=
 theorem fact1554 : TopologyByExample.HasClosedPoint (ℕ → Bool) :=
   propLogic36 _ _ fact1553 («conditional_rule.countable-power-has-closed-point» (X := (Bool)))
 theorem fact1555 : TopologyByExample.HasClosedPoint ((ℕ → Bool) ⊕ (ℕ)) :=
-  propLogic146 _ _ _ fact1554 («conditional_rule.sum-has-closed-point» (X := (ℕ → Bool)) (Y := (ℕ)))
+  propLogic147 _ _ _ fact1554 («conditional_rule.sum-has-closed-point» (X := (ℕ → Bool)) (Y := (ℕ)))
 theorem fact1556 : SecondCountableTopology (ℕ → Bool) :=
   propLogic22 _ _ fact659 («conditional_rule.countable-power-second-countable» (X := (Bool)))
 theorem fact1557 : LindelofSpace (ℕ → Bool) :=
@@ -3869,7 +3869,7 @@ theorem fact1579 : TopologicalSpace.SeparableSpace ((ℕ → Bool) ⊕ (ℕ)) :=
 theorem fact1580 : ¬(SeqCompactSpace ((ℕ → Bool) ⊕ (ℕ))) :=
   propLogic53 _ _ _ fact565 («conditional_rule.sum-sequentially-compact» (X := (ℕ → Bool)) (Y := (ℕ)))
 theorem fact1581 : SigmaCompactSpace (ℕ → Bool) :=
-  propLogic147 _ _ fact642 («conditional_rule.countable-power-sigma-compact» (X := (Bool)))
+  propLogic148 _ _ fact642 («conditional_rule.countable-power-sigma-compact» (X := (Bool)))
 theorem fact1582 : SigmaCompactSpace ((ℕ → Bool) ⊕ (ℕ)) :=
   propLogic81 _ _ _ fact1581 fact530 («conditional_rule.sum-sigma-compact» (X := (ℕ → Bool)) (Y := (ℕ)))
 theorem fact1583 : T0Space (ℕ → Bool) :=
@@ -3891,7 +3891,7 @@ theorem fact1590 : T2Space ((ℕ → Bool) ⊕ (ℕ)) :=
 theorem fact1591 : TopologyByExample.CountableDenseHomogeneousSpace Bool :=
   propLogic0 _ _ fact672 (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (Bool)))
 theorem fact1592 : TotallyDisconnectedSpace Bool :=
-  propLogic122 _ _ _ _ fact642 fact658 fact1591 (fun _ _ _ ↦ «conditional_rule.compact-embeddable-in-real-line-cdh-implies-td» (X := (Bool)))
+  propLogic123 _ _ _ _ fact642 fact658 fact1591 (fun _ _ _ ↦ «conditional_rule.compact-embeddable-in-real-line-cdh-implies-td» (X := (Bool)))
 theorem fact1593 : TotallyDisconnectedSpace (ℕ → Bool) :=
   propLogic22 _ _ fact1592 («conditional_rule.countable-power-totally-disconnected» (X := (Bool)))
 theorem fact1594 : TotallyDisconnectedSpace ((ℕ → Bool) ⊕ (ℕ)) :=
@@ -3899,7 +3899,7 @@ theorem fact1594 : TotallyDisconnectedSpace ((ℕ → Bool) ⊕ (ℕ)) :=
 theorem fact1595 : TopologyByExample.StronglyTwoHomogeneousSpace Bool :=
   propLogic6 _ _ fact672 (fun _ ↦ «conditional_rule.discrete-implies-strongly-2-homogeneous» (X := (Bool)))
 theorem fact1596 : TotallySeparatedSpace Bool :=
-  propLogic123 _ _ _ fact1595 fact1560 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (Bool)) (h2 := h2))
+  propLogic124 _ _ _ fact1595 fact1560 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (Bool)) (h2 := h2))
 theorem fact1597 : TotallySeparatedSpace (ℕ → Bool) :=
   propLogic22 _ _ fact1596 («conditional_rule.countable-power-totally-separated» (X := (Bool)))
 theorem fact1598 : TotallySeparatedSpace ((ℕ → Bool) ⊕ (ℕ)) :=
@@ -3911,7 +3911,7 @@ theorem fact1600 : T25Space (ℕ → Bool) :=
 theorem fact1601 : T25Space ((ℕ → Bool) ⊕ (ℕ)) :=
   propLogic81 _ _ _ fact1600 fact569 («conditional_rule.sum-urysohn» (X := (ℕ → Bool)) (Y := (ℕ)))
 theorem fact1602 : WeaklyLocallyCompactSpace (ℕ → Bool) :=
-  propLogic147 _ _ fact642 («conditional_rule.countable-power-weakly-locally-compact» (X := (Bool)))
+  propLogic148 _ _ fact642 («conditional_rule.countable-power-weakly-locally-compact» (X := (Bool)))
 theorem fact1603 : WeaklyLocallyCompactSpace ((ℕ → Bool) ⊕ (ℕ)) :=
   propLogic81 _ _ _ fact1602 fact549 («conditional_rule.sum-weakly-locally-compact» (X := (ℕ → Bool)) (Y := (ℕ)))
 theorem fact1604 : ZeroDimensionalSpace Bool :=

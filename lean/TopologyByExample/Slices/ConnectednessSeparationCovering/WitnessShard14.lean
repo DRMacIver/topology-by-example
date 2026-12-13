@@ -747,7 +747,7 @@ private theorem fact193 : ¬(CompactSpace (sp61)) :=
   have _h423 : Nonempty TopologyByExample.ScatteredOmegaOneNatTail := condition141
   propLogic107 _ _ _ fact192 («conditional_rule.product-compact» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneNatTail)))
 private theorem fact194 : ¬(ParacompactSpace TopologyByExample.ScatteredOmegaOneNatTail) :=
-  propLogic264 _ _ _ _ _ fact159 fact149 fact147 fact166 (fun _ _ _ _ ↦ «conditional_rule.normal-paracompact-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.ScatteredOmegaOneNatTail)))
+  propLogic265 _ _ _ _ _ fact159 fact149 fact147 fact166 (fun _ _ _ _ ↦ «conditional_rule.normal-paracompact-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.ScatteredOmegaOneNatTail)))
 private theorem fact195 : ¬(ParacompactSpace (sp61)) :=
   have _h428 : Nonempty (WithTopology Bool ⊤) := condition140
   propLogic34 _ _ fact194 («conditional_rule.product-paracompact-second-factor» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneNatTail)))
@@ -2873,7 +2873,7 @@ private theorem fact1214 : ¬(TopologyByExample.SubmetrizableSpace TopologyByExa
 private theorem fact1215 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.ScottArensSquare) :=
   propLogic2 _ _ fact1214 (fun _ ↦ «conditional_rule.metrizable-implies-submetrizable» (X := (TopologyByExample.ScottArensSquare)))
 private theorem fact1216 : ¬(RegularSpace TopologyByExample.ScottArensSquare) :=
-  propLogic265 _ _ _ _ fact1203 fact1213 fact1215 (fun _ _ _ ↦ «conditional_rule.regular-t0-sigma-locally-finite-base-implies-metrizable» (X := (TopologyByExample.ScottArensSquare)))
+  propLogic266 _ _ _ _ fact1203 fact1213 fact1215 (fun _ _ _ ↦ «conditional_rule.regular-t0-sigma-locally-finite-base-implies-metrizable» (X := (TopologyByExample.ScottArensSquare)))
 private theorem fact1217 : ¬(RegularSpace (sp49)) :=
   propLogic119 _ _ _ fact1216 («conditional_rule.sum-regular» (X := (TopologyByExample.RudinDowker.Space)) (Y := (TopologyByExample.ScottArensSquare)))
 private theorem fact1218 : ¬(CompletelyRegularSpace TopologyByExample.ScottArensSquare) :=
@@ -4842,7 +4842,7 @@ private theorem fact2086 : ¬(PreconnectedSpace (sp38)) :=
 private theorem fact2087 : TopologyByExample.ScatteredSpace (sp38) :=
   propLogic125 _ _ _ fact1415 Shared03.fact1098 («conditional_rule.sum-scattered» (X := (TopologyByExample.StationaryGraph.SpaceNotTS)) (Y := (OnePoint (TopologyByExample.MADPsiSpace))))
 private theorem fact2088 : ¬(TopologyByExample.StronglyConnectedSpace (sp38)) :=
-  propLogic266 _ _ _ Shared01.fact641 («conditional_rule.sum-strongly-connected-summands» (X := (TopologyByExample.StationaryGraph.SpaceNotTS)) (Y := (OnePoint (TopologyByExample.MADPsiSpace))))
+  propLogic267 _ _ _ Shared01.fact641 («conditional_rule.sum-strongly-connected-summands» (X := (TopologyByExample.StationaryGraph.SpaceNotTS)) (Y := (OnePoint (TopologyByExample.MADPsiSpace))))
 private theorem fact2089 : ¬(TopologyByExample.PathPreconnectedSpace (sp38)) :=
   propLogic33 _ _ _ fact2087 fact2088 (fun _ _ ↦ «conditional_rule.path-connected-scattered-implies-strongly-connected» (X := (sp38)))
 private theorem fact2090 : ¬(TopologyByExample.ArcConnectedSpace (sp38)) :=

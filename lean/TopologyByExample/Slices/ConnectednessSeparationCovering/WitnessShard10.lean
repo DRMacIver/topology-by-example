@@ -5665,111 +5665,114 @@ private theorem fact2275 : T0Space (ℕ → (TopologyByExample.OmegaOne)) :=
   propLogic14 _ _ Shared03.fact720 («conditional_rule.countable-power-t0» (X := (TopologyByExample.OmegaOne)))
 private theorem fact2276 : T0Space (sp50) :=
   propLogic27 _ _ fact2275 («conditional_rule.closed-extension-t0» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2277 : TopologyByExample.PathPreconnectedSpace (sp50) :=
-  propLogic26 _ («conditional_rule.closed-extension-path-connected» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2278 : PreconnectedSpace (sp50) :=
-  propLogic3 _ _ fact2277 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (sp50)))
-private theorem fact2279 : TopologyByExample.HasIsolatedPoint (sp50) :=
-  propLogic26 _ («conditional_rule.closed-extension-isolated-point» (X := (ℕ → (TopologyByExample.OmegaOne))))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem condition2280 : Nontrivial TopologyByExample.OmegaOne := by
-  have h5093 : Nontrivial TopologyByExample.OmegaOne := inferInstance
-  exact h5093
-private theorem fact2281 : ¬(TopologyByExample.AbelianHomeomorphismGroup (ℕ → (TopologyByExample.OmegaOne))) :=
-  have _h5094 : Nontrivial TopologyByExample.OmegaOne := condition2280
-  propLogic256 _ _ _ _ («conditional_rule.countable-power-homeo-obstructions» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2282 : ¬(TopologyByExample.AbelianHomeomorphismGroup (sp50)) :=
-  propLogic24 _ _ fact2281 («conditional_rule.closed-extension-abelian-homeo» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2283 : ¬(Subsingleton (sp50)) :=
-  propLogic11 _ _ fact2282 (fun _ ↦ «conditional_rule.subsingleton-implies-abelian-homeomorphism-group» (X := (sp50)))
-private theorem fact2284 : ¬(T1Space (sp50)) :=
-  propLogic96 _ _ _ _ fact2278 fact2279 fact2283 (fun _ _ _ ↦ «conditional_rule.connected-t1-has-isolated-point-implies-subsingleton» (X := (sp50)))
-private theorem fact2285 : PreirreducibleSpace (sp50) :=
-  propLogic26 _ («conditional_rule.closed-extension-hyperconnected» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2286 : ExtremallyDisconnected (sp50) :=
-  propLogic3 _ _ fact2285 (fun _ ↦ «conditional_rule.hyperconnected-implies-extremally-disconnected» (X := (sp50)))
-private theorem fact2287 : TopologyByExample.HasNontrivialConvergentSequence (ℕ → (TopologyByExample.OmegaOne)) :=
-  have _h5107 : Nontrivial TopologyByExample.OmegaOne := condition2280
-  propLogic26 _ («conditional_rule.countable-power-has-nontrivial-convergent-sequence» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2288 : TopologyByExample.HasNontrivialConvergentSequence (sp50) :=
-  propLogic38 _ _ fact2287 («conditional_rule.closed-extension-has-nontrivial-convergent-sequence» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2289 : ¬(TopologyByExample.SequentiallyDiscreteSpace (sp50)) :=
-  propLogic224 _ _ fact2288 (fun _ ↦ «conditional_rule.sequentially-discrete-implies-not-has-nontrivial-convergent-sequence» (X := (sp50)))
-private theorem fact2290 : ¬(T2Space (sp50)) :=
-  propLogic10 _ _ _ fact2286 fact2289 (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-sequentially-discrete» (X := (sp50)))
-private theorem fact2291 : ¬(T25Space (sp50)) :=
-  propLogic11 _ _ fact2290 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (sp50)))
-private theorem fact2292 : TopologyByExample.StronglyConnectedSpace (sp50) :=
-  propLogic4 _ _ fact2285 (fun _ ↦ «conditional_rule.hyperconnected-implies-strongly-connected» (X := (sp50)))
-private theorem fact2293 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp50)) :=
-  propLogic12 _ _ _ fact2292 fact2283 (fun _ _ ↦ «conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := (sp50)))
-private theorem fact2294 : ¬(∀ S : Set (Set TopologyByExample.OmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.OmegaOne.not_countableChainCondition
-private theorem fact2295 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.OmegaOne) :=
-  propLogic11 _ _ fact2294 (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2296 : ¬(SecondCountableTopology TopologyByExample.OmegaOne) :=
-  propLogic2 _ _ fact2295 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2297 : ¬(SecondCountableTopology (ℕ → (TopologyByExample.OmegaOne))) :=
-  propLogic13 _ _ fact2296 («conditional_rule.countable-power-second-countable» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2298 : ¬(SecondCountableTopology (sp50)) :=
-  propLogic24 _ _ fact2297 («conditional_rule.closed-extension-second-countable» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2299 : ¬(IndiscreteTopology (sp50)) :=
-  propLogic2 _ _ fact2298 (fun _ ↦ «conditional_rule.indiscrete-implies-second-countable» (X := (sp50)))
-private theorem fact2300 : ¬(RegularSpace (sp50)) :=
-  propLogic10 _ _ _ fact2285 fact2299 (fun _ _ ↦ «conditional_rule.hyperconnected-regular-implies-indiscrete» (X := (sp50)))
-private theorem fact2301 : ¬(CompletelyRegularSpace (sp50)) :=
-  propLogic29 _ _ _ fact2292 fact2299 (fun _ _ ↦ «conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := (sp50)))
-private theorem fact2302 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOne) :=
-  propLogic11 _ _ fact855 (fun _ ↦ «conditional_rule.ultraconnected-implies-path-connected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2303 : ¬(TopologyByExample.UltraconnectedSpace (ℕ → (TopologyByExample.OmegaOne))) :=
-  propLogic13 _ _ fact2302 («conditional_rule.countable-power-ultraconnected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2304 : ¬(TopologyByExample.UltraconnectedSpace (sp50)) :=
-  propLogic24 _ _ fact2303 («conditional_rule.closed-extension-ultraconnected» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2305 : ¬(NormalSpace (sp50)) :=
-  propLogic33 _ _ _ fact2292 fact2304 (fun _ _ ↦ «conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := (sp50)))
-private theorem fact2306 : ¬(LocallyPathConnectedSpace (ℕ → (TopologyByExample.OmegaOne))) :=
-  propLogic20 _ _ _ fact855 («conditional_rule.countable-power-locally-path-connected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2307 : ¬(TopologyByExample.HereditarilyConnectedSpace (ℕ → (TopologyByExample.OmegaOne))) :=
-  propLogic2 _ _ fact2306 (fun _ ↦ «conditional_rule.hereditarily-connected-implies-locally-path-connected» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2308 : ¬(TopologyByExample.HereditarilyConnectedSpace (sp50)) :=
-  propLogic24 _ _ fact2307 («conditional_rule.closed-extension-hereditarily-connected» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2309 : ¬(CompletelyNormalSpace (sp50)) :=
-  propLogic29 _ _ _ fact2285 fact2308 (fun _ _ ↦ «conditional_rule.hyperconnected-completely-normal-implies-hereditarily-connected» (X := (sp50)))
-private theorem fact2310 : ¬(PerfectlyNormalSpace (sp50)) :=
-  propLogic11 _ _ fact2309 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (sp50)))
-private theorem fact2311 : TotallyDisconnectedSpace (ℕ → (TopologyByExample.OmegaOne)) :=
-  propLogic14 _ _ Shared03.fact724 («conditional_rule.countable-power-totally-disconnected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2312 : TopologyByExample.HasDispersionPoint (sp50) :=
-  propLogic74 _ _ fact2311 («conditional_rule.closed-extension-dispersion-point» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2313 : TopologyByExample.BiconnectedSpace (sp50) :=
-  propLogic3 _ _ fact2312 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp50)))
-private theorem fact2314 : ¬(TopologyByExample.ArcConnectedSpace (sp50)) :=
-  propLogic12 _ _ _ fact2313 fact2283 (fun _ _ ↦ «conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := (sp50)))
-private theorem fact2315 : LocallyPathConnectedSpace (sp50) :=
+private theorem fact2277 : FirstCountableTopology TopologyByExample.OmegaOne := TopologyByExample.OmegaOne.instFirstCountableTopology
+private theorem fact2278 : FirstCountableTopology (ℕ → (TopologyByExample.OmegaOne)) :=
+  propLogic14 _ _ fact2277 («conditional_rule.countable-power-first-countable» (X := (TopologyByExample.OmegaOne)))
+private theorem fact2279 : FirstCountableTopology (sp50) :=
+  propLogic27 _ _ fact2278 («conditional_rule.closed-extension-first-countable» (X := (ℕ → (TopologyByExample.OmegaOne))))
+private theorem fact2280 : LocallyPathConnectedSpace (sp50) :=
   propLogic26 _ («conditional_rule.closed-extension-locally-path-connected» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2316 : LocallyConnectedSpace (sp50) :=
-  propLogic3 _ _ fact2315 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (sp50)))
-private theorem fact2317 : ¬(WeaklyLocallyCompactSpace (ℕ → (TopologyByExample.OmegaOne))) :=
-  propLogic257 _ _ Shared03.fact702 («conditional_rule.countable-power-weakly-locally-compact» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2318 : ¬(WeaklyLocallyCompactSpace (sp50)) :=
-  propLogic24 _ _ fact2317 («conditional_rule.closed-extension-weakly-locally-compact» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2319 : ¬(DiscreteTopology (sp50)) :=
-  propLogic2 _ _ fact2318 (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (sp50)))
-private theorem fact2320 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp50)) :=
-  propLogic10 _ _ _ fact2313 fact2319 (fun _ _ ↦ «conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (sp50)))
-private theorem fact2321 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp50)) :=
-  propLogic8 _ _ _ fact2315 fact2319 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := (sp50)))
-private theorem fact2322 : ¬(TotallyDisconnectedSpace (sp50)) :=
-  propLogic10 _ _ _ fact2278 fact2319 (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (sp50)))
-private theorem fact2323 : ¬(TotallySeparatedSpace (sp50)) :=
-  propLogic11 _ _ fact2290 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (sp50)))
+private theorem fact2281 : LocallyConnectedSpace (sp50) :=
+  propLogic3 _ _ fact2280 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (sp50)))
+private theorem fact2282 : TotallyDisconnectedSpace (ℕ → (TopologyByExample.OmegaOne)) :=
+  propLogic14 _ _ Shared03.fact724 («conditional_rule.countable-power-totally-disconnected» (X := (TopologyByExample.OmegaOne)))
+private theorem fact2283 : TopologyByExample.HasDispersionPoint (sp50) :=
+  propLogic74 _ _ fact2282 («conditional_rule.closed-extension-dispersion-point» (X := (ℕ → (TopologyByExample.OmegaOne))))
+private theorem fact2284 : TopologyByExample.BiconnectedSpace (sp50) :=
+  propLogic3 _ _ fact2283 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp50)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact2324 : SeqCompactSpace TopologyByExample.OmegaOne := by
+private theorem condition2285 : Nontrivial TopologyByExample.OmegaOne := by
+  have h5101 : Nontrivial TopologyByExample.OmegaOne := inferInstance
+  exact h5101
+private theorem fact2286 : ¬(TopologyByExample.AbelianHomeomorphismGroup (ℕ → (TopologyByExample.OmegaOne))) :=
+  have _h5102 : Nontrivial TopologyByExample.OmegaOne := condition2285
+  propLogic256 _ _ _ _ («conditional_rule.countable-power-homeo-obstructions» (X := (TopologyByExample.OmegaOne)))
+private theorem fact2287 : ¬(TopologyByExample.AbelianHomeomorphismGroup (sp50)) :=
+  propLogic24 _ _ fact2286 («conditional_rule.closed-extension-abelian-homeo» (X := (ℕ → (TopologyByExample.OmegaOne))))
+private theorem fact2288 : ¬(Subsingleton (sp50)) :=
+  propLogic11 _ _ fact2287 (fun _ ↦ «conditional_rule.subsingleton-implies-abelian-homeomorphism-group» (X := (sp50)))
+private theorem fact2289 : ¬(T1Space (sp50)) :=
+  propLogic257 _ _ _ _ _ fact2279 fact2281 fact2284 fact2288 (fun _ _ _ _ ↦ «conditional_rule.first-countable-locally-connected-t1-biconnected-implies-subsingleton» (X := (sp50)))
+private theorem fact2290 : PreirreducibleSpace (sp50) :=
+  propLogic26 _ («conditional_rule.closed-extension-hyperconnected» (X := (ℕ → (TopologyByExample.OmegaOne))))
+private theorem fact2291 : ExtremallyDisconnected (sp50) :=
+  propLogic3 _ _ fact2290 (fun _ ↦ «conditional_rule.hyperconnected-implies-extremally-disconnected» (X := (sp50)))
+private theorem fact2292 : TopologyByExample.HasNontrivialConvergentSequence (ℕ → (TopologyByExample.OmegaOne)) :=
+  have _h5115 : Nontrivial TopologyByExample.OmegaOne := condition2285
+  propLogic26 _ («conditional_rule.countable-power-has-nontrivial-convergent-sequence» (X := (TopologyByExample.OmegaOne)))
+private theorem fact2293 : TopologyByExample.HasNontrivialConvergentSequence (sp50) :=
+  propLogic38 _ _ fact2292 («conditional_rule.closed-extension-has-nontrivial-convergent-sequence» (X := (ℕ → (TopologyByExample.OmegaOne))))
+private theorem fact2294 : ¬(TopologyByExample.SequentiallyDiscreteSpace (sp50)) :=
+  propLogic224 _ _ fact2293 (fun _ ↦ «conditional_rule.sequentially-discrete-implies-not-has-nontrivial-convergent-sequence» (X := (sp50)))
+private theorem fact2295 : ¬(T2Space (sp50)) :=
+  propLogic10 _ _ _ fact2291 fact2294 (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-sequentially-discrete» (X := (sp50)))
+private theorem fact2296 : ¬(T25Space (sp50)) :=
+  propLogic11 _ _ fact2295 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (sp50)))
+private theorem fact2297 : TopologyByExample.StronglyConnectedSpace (sp50) :=
+  propLogic4 _ _ fact2290 (fun _ ↦ «conditional_rule.hyperconnected-implies-strongly-connected» (X := (sp50)))
+private theorem fact2298 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp50)) :=
+  propLogic12 _ _ _ fact2297 fact2288 (fun _ _ ↦ «conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := (sp50)))
+private theorem fact2299 : ¬(∀ S : Set (Set TopologyByExample.OmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.OmegaOne.not_countableChainCondition
+private theorem fact2300 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.OmegaOne) :=
+  propLogic11 _ _ fact2299 (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.OmegaOne)))
+private theorem fact2301 : ¬(SecondCountableTopology TopologyByExample.OmegaOne) :=
+  propLogic2 _ _ fact2300 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.OmegaOne)))
+private theorem fact2302 : ¬(SecondCountableTopology (ℕ → (TopologyByExample.OmegaOne))) :=
+  propLogic13 _ _ fact2301 («conditional_rule.countable-power-second-countable» (X := (TopologyByExample.OmegaOne)))
+private theorem fact2303 : ¬(SecondCountableTopology (sp50)) :=
+  propLogic24 _ _ fact2302 («conditional_rule.closed-extension-second-countable» (X := (ℕ → (TopologyByExample.OmegaOne))))
+private theorem fact2304 : ¬(IndiscreteTopology (sp50)) :=
+  propLogic2 _ _ fact2303 (fun _ ↦ «conditional_rule.indiscrete-implies-second-countable» (X := (sp50)))
+private theorem fact2305 : ¬(RegularSpace (sp50)) :=
+  propLogic10 _ _ _ fact2290 fact2304 (fun _ _ ↦ «conditional_rule.hyperconnected-regular-implies-indiscrete» (X := (sp50)))
+private theorem fact2306 : ¬(CompletelyRegularSpace (sp50)) :=
+  propLogic29 _ _ _ fact2297 fact2304 (fun _ _ ↦ «conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := (sp50)))
+private theorem fact2307 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOne) :=
+  propLogic11 _ _ fact855 (fun _ ↦ «conditional_rule.ultraconnected-implies-path-connected» (X := (TopologyByExample.OmegaOne)))
+private theorem fact2308 : ¬(TopologyByExample.UltraconnectedSpace (ℕ → (TopologyByExample.OmegaOne))) :=
+  propLogic13 _ _ fact2307 («conditional_rule.countable-power-ultraconnected» (X := (TopologyByExample.OmegaOne)))
+private theorem fact2309 : ¬(TopologyByExample.UltraconnectedSpace (sp50)) :=
+  propLogic24 _ _ fact2308 («conditional_rule.closed-extension-ultraconnected» (X := (ℕ → (TopologyByExample.OmegaOne))))
+private theorem fact2310 : ¬(NormalSpace (sp50)) :=
+  propLogic33 _ _ _ fact2297 fact2309 (fun _ _ ↦ «conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := (sp50)))
+private theorem fact2311 : ¬(LocallyPathConnectedSpace (ℕ → (TopologyByExample.OmegaOne))) :=
+  propLogic20 _ _ _ fact855 («conditional_rule.countable-power-locally-path-connected» (X := (TopologyByExample.OmegaOne)))
+private theorem fact2312 : ¬(TopologyByExample.HereditarilyConnectedSpace (ℕ → (TopologyByExample.OmegaOne))) :=
+  propLogic2 _ _ fact2311 (fun _ ↦ «conditional_rule.hereditarily-connected-implies-locally-path-connected» (X := (ℕ → (TopologyByExample.OmegaOne))))
+private theorem fact2313 : ¬(TopologyByExample.HereditarilyConnectedSpace (sp50)) :=
+  propLogic24 _ _ fact2312 («conditional_rule.closed-extension-hereditarily-connected» (X := (ℕ → (TopologyByExample.OmegaOne))))
+private theorem fact2314 : ¬(CompletelyNormalSpace (sp50)) :=
+  propLogic29 _ _ _ fact2290 fact2313 (fun _ _ ↦ «conditional_rule.hyperconnected-completely-normal-implies-hereditarily-connected» (X := (sp50)))
+private theorem fact2315 : ¬(PerfectlyNormalSpace (sp50)) :=
+  propLogic11 _ _ fact2314 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (sp50)))
+private theorem fact2316 : TopologyByExample.PathPreconnectedSpace (sp50) :=
+  propLogic26 _ («conditional_rule.closed-extension-path-connected» (X := (ℕ → (TopologyByExample.OmegaOne))))
+private theorem fact2317 : PreconnectedSpace (sp50) :=
+  propLogic3 _ _ fact2316 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (sp50)))
+private theorem fact2318 : ¬(TopologyByExample.ArcConnectedSpace (sp50)) :=
+  propLogic12 _ _ _ fact2284 fact2288 (fun _ _ ↦ «conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := (sp50)))
+private theorem fact2319 : ¬(WeaklyLocallyCompactSpace (ℕ → (TopologyByExample.OmegaOne))) :=
+  propLogic258 _ _ Shared03.fact702 («conditional_rule.countable-power-weakly-locally-compact» (X := (TopologyByExample.OmegaOne)))
+private theorem fact2320 : ¬(WeaklyLocallyCompactSpace (sp50)) :=
+  propLogic24 _ _ fact2319 («conditional_rule.closed-extension-weakly-locally-compact» (X := (ℕ → (TopologyByExample.OmegaOne))))
+private theorem fact2321 : ¬(DiscreteTopology (sp50)) :=
+  propLogic2 _ _ fact2320 (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (sp50)))
+private theorem fact2322 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp50)) :=
+  propLogic10 _ _ _ fact2284 fact2321 (fun _ _ ↦ «conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (sp50)))
+private theorem fact2323 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp50)) :=
+  propLogic8 _ _ _ fact2280 fact2321 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := (sp50)))
+private theorem fact2324 : ¬(TotallyDisconnectedSpace (sp50)) :=
+  propLogic10 _ _ _ fact2317 fact2321 (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (sp50)))
+private theorem fact2325 : ¬(TotallySeparatedSpace (sp50)) :=
+  propLogic11 _ _ fact2295 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (sp50)))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem fact2326 : SeqCompactSpace TopologyByExample.OmegaOne := by
   first
   | infer_instance
   |
-    have h5182 : (∃ o : LinearOrder TopologyByExample.OmegaOne, @OrderTopology TopologyByExample.OmegaOne _ o.toPreorder) → (CountablyCompactSpace TopologyByExample.OmegaOne) → (SeqCompactSpace TopologyByExample.OmegaOne) := by
+    have h5184 : (∃ o : LinearOrder TopologyByExample.OmegaOne, @OrderTopology TopologyByExample.OmegaOne _ o.toPreorder) → (CountablyCompactSpace TopologyByExample.OmegaOne) → (SeqCompactSpace TopologyByExample.OmegaOne) := by
       clear * -
       let X : Type _ := TopologyByExample.OmegaOne
       intro h1 h2
@@ -5777,1480 +5780,1480 @@ private theorem fact2324 : SeqCompactSpace TopologyByExample.OmegaOne := by
       first
       | exact («conditional_rule.linearly-orderable-countably-compact-implies-sequentially-compact» (X := X) (h1 := h1) : SeqCompactSpace TopologyByExample.OmegaOne)
       | exact («conditional_rule.linearly-orderable-countably-compact-implies-sequentially-compact» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : SeqCompactSpace TopologyByExample.OmegaOne)
-    have h5181 : SeqCompactSpace TopologyByExample.OmegaOne := propLogic42 (CountablyCompactSpace TopologyByExample.OmegaOne) (∃ o : LinearOrder TopologyByExample.OmegaOne, @OrderTopology TopologyByExample.OmegaOne _ o.toPreorder) (SeqCompactSpace TopologyByExample.OmegaOne) Shared03.fact706 Shared03.fact713 h5182
-    exact h5181
-private theorem fact2325 : SeqCompactSpace (ℕ → (TopologyByExample.OmegaOne)) :=
-  propLogic14 _ _ fact2324 («conditional_rule.countable-power-sequentially-compact» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2326 : CountablyCompactSpace (ℕ → (TopologyByExample.OmegaOne)) :=
-  propLogic3 _ _ fact2325 (fun _ ↦ «conditional_rule.sequentially-compact-implies-countably-compact» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2327 : CountablyCompactSpace (sp50) :=
-  propLogic27 _ _ fact2326 («conditional_rule.closed-extension-countably-compact» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2328 : ¬(CompactSpace (ℕ → (TopologyByExample.OmegaOne))) :=
+    have h5183 : SeqCompactSpace TopologyByExample.OmegaOne := propLogic42 (CountablyCompactSpace TopologyByExample.OmegaOne) (∃ o : LinearOrder TopologyByExample.OmegaOne, @OrderTopology TopologyByExample.OmegaOne _ o.toPreorder) (SeqCompactSpace TopologyByExample.OmegaOne) Shared03.fact706 Shared03.fact713 h5184
+    exact h5183
+private theorem fact2327 : SeqCompactSpace (ℕ → (TopologyByExample.OmegaOne)) :=
+  propLogic14 _ _ fact2326 («conditional_rule.countable-power-sequentially-compact» (X := (TopologyByExample.OmegaOne)))
+private theorem fact2328 : CountablyCompactSpace (ℕ → (TopologyByExample.OmegaOne)) :=
+  propLogic3 _ _ fact2327 (fun _ ↦ «conditional_rule.sequentially-compact-implies-countably-compact» (X := (ℕ → (TopologyByExample.OmegaOne))))
+private theorem fact2329 : CountablyCompactSpace (sp50) :=
+  propLogic27 _ _ fact2328 («conditional_rule.closed-extension-countably-compact» (X := (ℕ → (TopologyByExample.OmegaOne))))
+private theorem fact2330 : ¬(CompactSpace (ℕ → (TopologyByExample.OmegaOne))) :=
   propLogic13 _ _ Shared03.fact702 («conditional_rule.countable-power-compact» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2329 : ¬(CompactSpace (sp50)) :=
-  propLogic24 _ _ fact2328 («conditional_rule.closed-extension-compact» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2330 : ¬(ParacompactSpace (sp50)) :=
-  propLogic8 _ _ _ fact2327 fact2329 (fun _ _ ↦ «conditional_rule.paracompact-countably-compact-implies-compact» (X := (sp50)))
-private theorem fact2331 : ¬(ZeroDimensionalSpace (sp50)) :=
-  propLogic10 _ _ _ fact2316 fact2330 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-paracompact» (X := (sp50)))
-private theorem fact2332 : ¬(TopologyByExample.ScatteredSpace (ℕ → (TopologyByExample.OmegaOne))) :=
+private theorem fact2331 : ¬(CompactSpace (sp50)) :=
+  propLogic24 _ _ fact2330 («conditional_rule.closed-extension-compact» (X := (ℕ → (TopologyByExample.OmegaOne))))
+private theorem fact2332 : ¬(ParacompactSpace (sp50)) :=
+  propLogic8 _ _ _ fact2329 fact2331 (fun _ _ ↦ «conditional_rule.paracompact-countably-compact-implies-compact» (X := (sp50)))
+private theorem fact2333 : ¬(ZeroDimensionalSpace (sp50)) :=
+  propLogic10 _ _ _ fact2281 fact2332 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-paracompact» (X := (sp50)))
+private theorem fact2334 : ¬(TopologyByExample.ScatteredSpace (ℕ → (TopologyByExample.OmegaOne))) :=
   propLogic16 _ _ Shared03.fact729 («conditional_rule.countable-power-scattered» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2333 : ¬(TopologyByExample.ScatteredSpace (sp50)) :=
-  propLogic24 _ _ fact2332 («conditional_rule.closed-extension-scattered» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2334 : TopologicalSpace.SeparableSpace (sp50) :=
+private theorem fact2335 : ¬(TopologyByExample.ScatteredSpace (sp50)) :=
+  propLogic24 _ _ fact2334 («conditional_rule.closed-extension-scattered» (X := (ℕ → (TopologyByExample.OmegaOne))))
+private theorem fact2336 : TopologicalSpace.SeparableSpace (sp50) :=
   propLogic26 _ («conditional_rule.closed-extension-separable» (X := (ℕ → (TopologyByExample.OmegaOne))))
-private theorem fact2335 : ¬(TopologicalSpace.MetrizableSpace (sp50)) :=
-  propLogic28 _ _ _ fact2334 fact2298 (fun _ _ ↦ «conditional_rule.separable-metrizable-implies-second-countable» (X := (sp50)))
-private theorem fact2336 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp50)) :=
-  propLogic2 _ _ fact2335 (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (sp50)))
-private theorem fact2337 : TopologyByExample.CountablyParacompactSpace (sp50) :=
-  propLogic4 _ _ fact2327 (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (sp50)))
-private theorem fact2338 : TopologyByExample.CountablyMetacompactSpace (sp50) :=
-  propLogic3 _ _ fact2337 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (sp50)))
-private theorem fact2339 : T0Space (sp45) :=
+private theorem fact2337 : ¬(TopologicalSpace.MetrizableSpace (sp50)) :=
+  propLogic28 _ _ _ fact2336 fact2303 (fun _ _ ↦ «conditional_rule.separable-metrizable-implies-second-countable» (X := (sp50)))
+private theorem fact2338 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp50)) :=
+  propLogic2 _ _ fact2337 (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (sp50)))
+private theorem fact2339 : TopologyByExample.CountablyParacompactSpace (sp50) :=
+  propLogic4 _ _ fact2329 (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (sp50)))
+private theorem fact2340 : TopologyByExample.CountablyMetacompactSpace (sp50) :=
+  propLogic3 _ _ fact2339 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (sp50)))
+private theorem fact2341 : T0Space (sp45) :=
   propLogic154 _ _ _ Shared03.fact620 Shared03.fact720 («conditional_rule.sum-t0» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2340 : T1Space (sp45) :=
+private theorem fact2342 : T1Space (sp45) :=
   propLogic154 _ _ _ Shared03.fact601 Shared03.fact723 («conditional_rule.sum-t1» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2341 : T2Space (sp45) :=
+private theorem fact2343 : T2Space (sp45) :=
   propLogic154 _ _ _ Shared03.fact598 Shared03.fact708 («conditional_rule.sum-t2» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2342 : T25Space (sp45) :=
+private theorem fact2344 : T25Space (sp45) :=
   propLogic154 _ _ _ Shared03.fact623 Shared03.fact733 («conditional_rule.sum-urysohn» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2343 : TopologyByExample.FunctionallyHausdorffSpace (sp45) :=
+private theorem fact2345 : TopologyByExample.FunctionallyHausdorffSpace (sp45) :=
   propLogic154 _ _ _ Shared03.fact609 Shared03.fact721 («conditional_rule.sum-functionally-hausdorff» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2344 : RegularSpace (sp45) :=
+private theorem fact2346 : RegularSpace (sp45) :=
   propLogic154 _ _ _ Shared03.fact616 Shared03.fact710 («conditional_rule.sum-regular» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2345 : CompletelyRegularSpace (sp45) :=
+private theorem fact2347 : CompletelyRegularSpace (sp45) :=
   propLogic154 _ _ _ Shared03.fact603 Shared03.fact711 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2346 : NormalSpace (sp45) :=
+private theorem fact2348 : NormalSpace (sp45) :=
   propLogic154 _ _ _ Shared03.fact599 Shared03.fact727 («conditional_rule.sum-normal» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2347 : CompletelyNormalSpace (sp45) :=
+private theorem fact2349 : CompletelyNormalSpace (sp45) :=
   propLogic154 _ _ _ Shared03.fact596 Shared03.fact707 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2348 : ¬(PerfectlyNormalSpace (sp45)) :=
+private theorem fact2350 : ¬(PerfectlyNormalSpace (sp45)) :=
   propLogic119 _ _ _ Shared03.fact703 («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem condition2349 : Nonempty TopologyByExample.KnasterKuratowskiFan := by
-  have h5227 : Nonempty TopologyByExample.KnasterKuratowskiFan := inferInstance
-  exact h5227
-private theorem fact2350 : ¬(PreconnectedSpace (sp45)) :=
-  have _h5228 : Nonempty TopologyByExample.KnasterKuratowskiFan := condition2349
-  have _h5229 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem condition2351 : Nonempty TopologyByExample.KnasterKuratowskiFan := by
+  have h5229 : Nonempty TopologyByExample.KnasterKuratowskiFan := inferInstance
+  exact h5229
+private theorem fact2352 : ¬(PreconnectedSpace (sp45)) :=
+  have _h5230 : Nonempty TopologyByExample.KnasterKuratowskiFan := condition2351
+  have _h5231 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2351 : ¬(TopologyByExample.PathPreconnectedSpace (sp45)) :=
-  have _h5232 : Nonempty TopologyByExample.KnasterKuratowskiFan := condition2349
-  have _h5233 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2353 : ¬(TopologyByExample.PathPreconnectedSpace (sp45)) :=
+  have _h5234 : Nonempty TopologyByExample.KnasterKuratowskiFan := condition2351
+  have _h5235 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.sum-not-path-connected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2352 : ¬(TopologyByExample.ArcConnectedSpace (sp45)) :=
-  propLogic2 _ _ fact2351 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp45)))
-private theorem fact2353 : ¬(LocallyConnectedSpace (sp45)) :=
+private theorem fact2354 : ¬(TopologyByExample.ArcConnectedSpace (sp45)) :=
+  propLogic2 _ _ fact2353 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp45)))
+private theorem fact2355 : ¬(LocallyConnectedSpace (sp45)) :=
   propLogic122 _ _ _ Shared03.fact587 («conditional_rule.sum-locally-connected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2354 : ¬(LocallyPathConnectedSpace (sp45)) :=
+private theorem fact2356 : ¬(LocallyPathConnectedSpace (sp45)) :=
   propLogic122 _ _ _ Shared03.fact612 («conditional_rule.sum-locally-path-connected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2355 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp45)) :=
+private theorem fact2357 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp45)) :=
   propLogic122 _ _ _ Shared03.fact613 («conditional_rule.sum-locally-arc-connected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2356 : ¬(TopologyByExample.BiconnectedSpace (sp45)) :=
-  propLogic2 _ _ fact2350 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp45)))
-private theorem fact2357 : ¬(TopologyByExample.HasDispersionPoint (sp45)) :=
-  propLogic11 _ _ fact2356 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp45)))
-private theorem fact2358 : ¬(TopologyByExample.StronglyConnectedSpace (sp45)) :=
-  have _h5248 : Nonempty TopologyByExample.KnasterKuratowskiFan := condition2349
-  have _h5249 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2358 : ¬(TopologyByExample.BiconnectedSpace (sp45)) :=
+  propLogic2 _ _ fact2352 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp45)))
+private theorem fact2359 : ¬(TopologyByExample.HasDispersionPoint (sp45)) :=
+  propLogic11 _ _ fact2358 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp45)))
+private theorem fact2360 : ¬(TopologyByExample.StronglyConnectedSpace (sp45)) :=
+  have _h5250 : Nonempty TopologyByExample.KnasterKuratowskiFan := condition2351
+  have _h5251 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.sum-not-strongly-connected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2359 : TopologyByExample.TotallyPathDisconnectedSpace (sp45) :=
+private theorem fact2361 : TopologyByExample.TotallyPathDisconnectedSpace (sp45) :=
   propLogic154 _ _ _ Shared03.fact600 Shared03.fact730 («conditional_rule.sum-totally-path-disconnected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2360 : ¬(TotallyDisconnectedSpace (sp45)) :=
+private theorem fact2362 : ¬(TotallyDisconnectedSpace (sp45)) :=
   propLogic122 _ _ _ Shared03.fact621 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2361 : ¬(TotallySeparatedSpace (sp45)) :=
+private theorem fact2363 : ¬(TotallySeparatedSpace (sp45)) :=
   propLogic122 _ _ _ Shared03.fact622 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2362 : ¬(ZeroDimensionalSpace (sp45)) :=
+private theorem fact2364 : ¬(ZeroDimensionalSpace (sp45)) :=
   propLogic122 _ _ _ Shared03.fact625 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2363 : ¬(TopologyByExample.ScatteredSpace (sp45)) :=
+private theorem fact2365 : ¬(TopologyByExample.ScatteredSpace (sp45)) :=
   propLogic122 _ _ _ Shared03.fact618 («conditional_rule.sum-scattered» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2364 : ¬(DiscreteTopology (sp45)) :=
+private theorem fact2366 : ¬(DiscreteTopology (sp45)) :=
   propLogic122 _ _ _ Shared03.fact588 («conditional_rule.sum-discrete» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2365 : ¬(TopologicalSpace.MetrizableSpace (sp45)) :=
+private theorem fact2367 : ¬(TopologicalSpace.MetrizableSpace (sp45)) :=
   propLogic119 _ _ _ Shared03.fact704 («conditional_rule.sum-metrizable» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2366 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp45)) :=
+private theorem fact2368 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp45)) :=
   propLogic122 _ _ _ Shared03.fact593 («conditional_rule.sum-completely-metrizable» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2367 : TopologyByExample.CountablyMetacompactSpace (sp45) :=
+private theorem fact2369 : TopologyByExample.CountablyMetacompactSpace (sp45) :=
   propLogic154 _ _ _ Shared03.fact606 Shared03.fact715 («conditional_rule.sum-countably-metacompact» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2368 : ¬(CompactSpace (sp45)) :=
+private theorem fact2370 : ¬(CompactSpace (sp45)) :=
   propLogic122 _ _ _ Shared03.fact592 («conditional_rule.sum-compact» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2369 : ¬(ParacompactSpace (sp45)) :=
+private theorem fact2371 : ¬(ParacompactSpace (sp45)) :=
   propLogic119 _ _ _ Shared03.fact728 («conditional_rule.sum-paracompact» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2370 : CompletelyNormalSpace (sp72) :=
+private theorem fact2372 : CompletelyNormalSpace (sp72) :=
   propLogic125 _ _ _ Shared03.fact436 Shared03.fact707 («conditional_rule.sum-completely-normal» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2371 : ¬(PreconnectedSpace (sp72)) :=
-  have _h5276 : Nonempty (WithTopology Bool ⊤) := condition12
-  have _h5277 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2373 : ¬(PreconnectedSpace (sp72)) :=
+  have _h5278 : Nonempty (WithTopology Bool ⊤) := condition12
+  have _h5279 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.sum-not-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2372 : ¬(TopologyByExample.PathPreconnectedSpace (sp72)) :=
-  have _h5280 : Nonempty (WithTopology Bool ⊤) := condition12
-  have _h5281 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2374 : ¬(TopologyByExample.PathPreconnectedSpace (sp72)) :=
+  have _h5282 : Nonempty (WithTopology Bool ⊤) := condition12
+  have _h5283 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.sum-not-path-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2373 : ¬(TopologyByExample.ArcConnectedSpace (sp72)) :=
-  propLogic2 _ _ fact2372 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp72)))
-private theorem fact2374 : ¬(LocallyConnectedSpace (sp72)) :=
+private theorem fact2375 : ¬(TopologyByExample.ArcConnectedSpace (sp72)) :=
+  propLogic2 _ _ fact2374 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp72)))
+private theorem fact2376 : ¬(LocallyConnectedSpace (sp72)) :=
   propLogic107 _ _ _ Shared03.fact725 («conditional_rule.sum-locally-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2375 : ¬(LocallyPathConnectedSpace (sp72)) :=
+private theorem fact2377 : ¬(LocallyPathConnectedSpace (sp72)) :=
   propLogic107 _ _ _ Shared03.fact726 («conditional_rule.sum-locally-path-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2376 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp72)) :=
+private theorem fact2378 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp72)) :=
   propLogic108 _ _ _ Shared03.fact448 («conditional_rule.sum-locally-arc-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2377 : ¬(TopologyByExample.BiconnectedSpace (sp72)) :=
-  propLogic2 _ _ fact2371 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp72)))
-private theorem fact2378 : ¬(TopologyByExample.HasDispersionPoint (sp72)) :=
-  propLogic11 _ _ fact2377 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp72)))
-private theorem fact2379 : ¬(TopologyByExample.StronglyConnectedSpace (sp72)) :=
-  have _h5296 : Nonempty (WithTopology Bool ⊤) := condition12
-  have _h5297 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2379 : ¬(TopologyByExample.BiconnectedSpace (sp72)) :=
+  propLogic2 _ _ fact2373 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp72)))
+private theorem fact2380 : ¬(TopologyByExample.HasDispersionPoint (sp72)) :=
+  propLogic11 _ _ fact2379 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp72)))
+private theorem fact2381 : ¬(TopologyByExample.StronglyConnectedSpace (sp72)) :=
+  have _h5298 : Nonempty (WithTopology Bool ⊤) := condition12
+  have _h5299 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.sum-not-strongly-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2380 : ¬(TopologyByExample.ScatteredSpace (sp72)) :=
+private theorem fact2382 : ¬(TopologyByExample.ScatteredSpace (sp72)) :=
   propLogic108 _ _ _ Shared03.fact433 («conditional_rule.sum-scattered» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2381 : T0Space (sp74) :=
+private theorem fact2383 : T0Space (sp74) :=
   propLogic154 _ _ _ Shared03.fact720 Shared02.fact984 («conditional_rule.sum-t0» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2382 : T1Space (sp74) :=
+private theorem fact2384 : T1Space (sp74) :=
   propLogic154 _ _ _ Shared03.fact723 Shared02.fact971 («conditional_rule.sum-t1» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2383 : T2Space (sp74) :=
+private theorem fact2385 : T2Space (sp74) :=
   propLogic154 _ _ _ Shared03.fact708 Shared02.fact970 («conditional_rule.sum-t2» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2384 : T25Space (sp74) :=
+private theorem fact2386 : T25Space (sp74) :=
   propLogic154 _ _ _ Shared03.fact733 Shared02.fact988 («conditional_rule.sum-urysohn» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2385 : TopologyByExample.FunctionallyHausdorffSpace (sp74) :=
+private theorem fact2387 : TopologyByExample.FunctionallyHausdorffSpace (sp74) :=
   propLogic154 _ _ _ Shared03.fact721 Shared02.fact974 («conditional_rule.sum-functionally-hausdorff» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2386 : RegularSpace (sp74) :=
+private theorem fact2388 : RegularSpace (sp74) :=
   propLogic154 _ _ _ Shared03.fact710 Shared02.fact982 («conditional_rule.sum-regular» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2387 : CompletelyRegularSpace (sp74) :=
+private theorem fact2389 : CompletelyRegularSpace (sp74) :=
   propLogic154 _ _ _ Shared03.fact711 Shared02.fact963 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2388 : NormalSpace (sp74) :=
+private theorem fact2390 : NormalSpace (sp74) :=
   propLogic154 _ _ _ Shared03.fact727 Shared02.fact981 («conditional_rule.sum-normal» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2389 : CompletelyNormalSpace (sp74) :=
+private theorem fact2391 : CompletelyNormalSpace (sp74) :=
   propLogic154 _ _ _ Shared03.fact707 Shared02.fact962 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2390 : ¬(PerfectlyNormalSpace (sp74)) :=
+private theorem fact2392 : ¬(PerfectlyNormalSpace (sp74)) :=
   propLogic122 _ _ _ Shared03.fact703 («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem condition2391 : Nonempty ℚ := by
-  have h5323 : Nonempty ℚ := inferInstance
-  exact h5323
-private theorem fact2392 : ¬(PreconnectedSpace (sp74)) :=
-  have _h5322 : Nonempty TopologyByExample.OmegaOne := condition44
-  have _h5324 : Nonempty ℚ := condition2391
+private theorem condition2393 : Nonempty ℚ := by
+  have h5325 : Nonempty ℚ := inferInstance
+  exact h5325
+private theorem fact2394 : ¬(PreconnectedSpace (sp74)) :=
+  have _h5324 : Nonempty TopologyByExample.OmegaOne := condition44
+  have _h5326 : Nonempty ℚ := condition2393
   propLogic23 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2393 : ¬(TopologyByExample.PathPreconnectedSpace (sp74)) :=
-  have _h5327 : Nonempty TopologyByExample.OmegaOne := condition44
-  have _h5328 : Nonempty ℚ := condition2391
+private theorem fact2395 : ¬(TopologyByExample.PathPreconnectedSpace (sp74)) :=
+  have _h5329 : Nonempty TopologyByExample.OmegaOne := condition44
+  have _h5330 : Nonempty ℚ := condition2393
   propLogic23 _ («conditional_rule.sum-not-path-connected» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2394 : ¬(TopologyByExample.ArcConnectedSpace (sp74)) :=
-  propLogic2 _ _ fact2393 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp74)))
-private theorem fact2395 : ¬(LocallyConnectedSpace (sp74)) :=
+private theorem fact2396 : ¬(TopologyByExample.ArcConnectedSpace (sp74)) :=
+  propLogic2 _ _ fact2395 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp74)))
+private theorem fact2397 : ¬(LocallyConnectedSpace (sp74)) :=
   propLogic122 _ _ _ Shared03.fact725 («conditional_rule.sum-locally-connected» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2396 : ¬(LocallyPathConnectedSpace (sp74)) :=
+private theorem fact2398 : ¬(LocallyPathConnectedSpace (sp74)) :=
   propLogic122 _ _ _ Shared03.fact726 («conditional_rule.sum-locally-path-connected» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2397 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp74)) :=
+private theorem fact2399 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp74)) :=
   propLogic122 _ _ _ Shared03.fact722 («conditional_rule.sum-locally-arc-connected» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2398 : ¬(TopologyByExample.BiconnectedSpace (sp74)) :=
-  propLogic2 _ _ fact2392 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp74)))
-private theorem fact2399 : ¬(TopologyByExample.HasDispersionPoint (sp74)) :=
-  propLogic11 _ _ fact2398 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp74)))
-private theorem fact2400 : ¬(TopologyByExample.StronglyConnectedSpace (sp74)) :=
-  have _h5343 : Nonempty TopologyByExample.OmegaOne := condition44
-  have _h5344 : Nonempty ℚ := condition2391
+private theorem fact2400 : ¬(TopologyByExample.BiconnectedSpace (sp74)) :=
+  propLogic2 _ _ fact2394 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp74)))
+private theorem fact2401 : ¬(TopologyByExample.HasDispersionPoint (sp74)) :=
+  propLogic11 _ _ fact2400 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp74)))
+private theorem fact2402 : ¬(TopologyByExample.StronglyConnectedSpace (sp74)) :=
+  have _h5345 : Nonempty TopologyByExample.OmegaOne := condition44
+  have _h5346 : Nonempty ℚ := condition2393
   propLogic23 _ («conditional_rule.sum-not-strongly-connected» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2401 : TopologyByExample.TotallyPathDisconnectedSpace (sp74) :=
+private theorem fact2403 : TopologyByExample.TotallyPathDisconnectedSpace (sp74) :=
   propLogic154 _ _ _ Shared03.fact730 Shared02.fact985 («conditional_rule.sum-totally-path-disconnected» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2402 : TotallyDisconnectedSpace (sp74) :=
+private theorem fact2404 : TotallyDisconnectedSpace (sp74) :=
   propLogic154 _ _ _ Shared03.fact724 Shared02.fact986 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2403 : TotallySeparatedSpace (sp74) :=
+private theorem fact2405 : TotallySeparatedSpace (sp74) :=
   propLogic154 _ _ _ Shared03.fact732 Shared02.fact987 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2404 : ZeroDimensionalSpace (sp74) :=
+private theorem fact2406 : ZeroDimensionalSpace (sp74) :=
   propLogic154 _ _ _ Shared03.fact731 Shared02.fact967 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2405 : ¬(TopologyByExample.ScatteredSpace (sp74)) :=
+private theorem fact2407 : ¬(TopologyByExample.ScatteredSpace (sp74)) :=
   propLogic119 _ _ _ Shared02.fact958 («conditional_rule.sum-scattered» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2406 : ¬(DiscreteTopology (sp74)) :=
+private theorem fact2408 : ¬(DiscreteTopology (sp74)) :=
   propLogic122 _ _ _ Shared03.fact717 («conditional_rule.sum-discrete» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2407 : ¬(TopologicalSpace.MetrizableSpace (sp74)) :=
+private theorem fact2409 : ¬(TopologicalSpace.MetrizableSpace (sp74)) :=
   propLogic122 _ _ _ Shared03.fact704 («conditional_rule.sum-metrizable» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2408 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp74)) :=
+private theorem fact2410 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp74)) :=
   propLogic122 _ _ _ Shared03.fact705 («conditional_rule.sum-completely-metrizable» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2409 : TopologyByExample.CountablyMetacompactSpace (sp74) :=
+private theorem fact2411 : TopologyByExample.CountablyMetacompactSpace (sp74) :=
   propLogic154 _ _ _ Shared03.fact715 Shared02.fact965 («conditional_rule.sum-countably-metacompact» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2410 : ¬(CompactSpace (sp74)) :=
+private theorem fact2412 : ¬(CompactSpace (sp74)) :=
   propLogic122 _ _ _ Shared03.fact702 («conditional_rule.sum-compact» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2411 : ¬(ParacompactSpace (sp74)) :=
+private theorem fact2413 : ¬(ParacompactSpace (sp74)) :=
   propLogic122 _ _ _ Shared03.fact728 («conditional_rule.sum-paracompact» (X := (TopologyByExample.OmegaOne)) (Y := (ℚ)))
-private theorem fact2412 : T0Space (sp56) :=
+private theorem fact2414 : T0Space (sp56) :=
   propLogic154 _ _ _ Shared02.fact464 Shared03.fact720 («conditional_rule.sum-t0» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2413 : ¬(T1Space (sp56)) :=
+private theorem fact2415 : ¬(T1Space (sp56)) :=
   propLogic122 _ _ _ Shared02.fact481 («conditional_rule.sum-t1» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2414 : ¬(T2Space (sp56)) :=
+private theorem fact2416 : ¬(T2Space (sp56)) :=
   propLogic122 _ _ _ Shared02.fact460 («conditional_rule.sum-t2» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2415 : ¬(T25Space (sp56)) :=
+private theorem fact2417 : ¬(T25Space (sp56)) :=
   propLogic122 _ _ _ Shared02.fact484 («conditional_rule.sum-urysohn» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2416 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp56)) :=
+private theorem fact2418 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp56)) :=
   propLogic122 _ _ _ Shared02.fact465 («conditional_rule.sum-functionally-hausdorff» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2417 : ¬(RegularSpace (sp56)) :=
+private theorem fact2419 : ¬(RegularSpace (sp56)) :=
   propLogic122 _ _ _ Shared02.fact479 («conditional_rule.sum-regular» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2418 : ¬(CompletelyRegularSpace (sp56)) :=
+private theorem fact2420 : ¬(CompletelyRegularSpace (sp56)) :=
   propLogic122 _ _ _ Shared02.fact466 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2419 : ¬(NormalSpace (sp56)) :=
+private theorem fact2421 : ¬(NormalSpace (sp56)) :=
   propLogic122 _ _ _ Shared02.fact459 («conditional_rule.sum-normal» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2420 : ¬(CompletelyNormalSpace (sp56)) :=
+private theorem fact2422 : ¬(CompletelyNormalSpace (sp56)) :=
   propLogic122 _ _ _ Shared02.fact463 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2421 : ¬(PerfectlyNormalSpace (sp56)) :=
+private theorem fact2423 : ¬(PerfectlyNormalSpace (sp56)) :=
   propLogic122 _ _ _ Shared02.fact478 («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2422 : ¬(PreconnectedSpace (sp56)) :=
-  have _h5389 : Nonempty TopologyByExample.KhalimskyLine := condition463
-  have _h5390 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2424 : ¬(PreconnectedSpace (sp56)) :=
+  have _h5391 : Nonempty TopologyByExample.KhalimskyLine := condition463
+  have _h5392 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2423 : ¬(TopologyByExample.PathPreconnectedSpace (sp56)) :=
-  have _h5393 : Nonempty TopologyByExample.KhalimskyLine := condition463
-  have _h5394 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2425 : ¬(TopologyByExample.PathPreconnectedSpace (sp56)) :=
+  have _h5395 : Nonempty TopologyByExample.KhalimskyLine := condition463
+  have _h5396 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.sum-not-path-connected» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2424 : ¬(TopologyByExample.ArcConnectedSpace (sp56)) :=
-  propLogic2 _ _ fact2423 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp56)))
-private theorem fact2425 : ¬(LocallyConnectedSpace (sp56)) :=
+private theorem fact2426 : ¬(TopologyByExample.ArcConnectedSpace (sp56)) :=
+  propLogic2 _ _ fact2425 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp56)))
+private theorem fact2427 : ¬(LocallyConnectedSpace (sp56)) :=
   propLogic119 _ _ _ Shared03.fact725 («conditional_rule.sum-locally-connected» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2426 : ¬(LocallyPathConnectedSpace (sp56)) :=
+private theorem fact2428 : ¬(LocallyPathConnectedSpace (sp56)) :=
   propLogic119 _ _ _ Shared03.fact726 («conditional_rule.sum-locally-path-connected» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2427 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp56)) :=
+private theorem fact2429 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp56)) :=
   propLogic122 _ _ _ Shared02.fact474 («conditional_rule.sum-locally-arc-connected» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2428 : ¬(TopologyByExample.BiconnectedSpace (sp56)) :=
-  propLogic2 _ _ fact2422 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp56)))
-private theorem fact2429 : ¬(TopologyByExample.HasDispersionPoint (sp56)) :=
-  propLogic11 _ _ fact2428 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp56)))
-private theorem fact2430 : ¬(TopologyByExample.StronglyConnectedSpace (sp56)) :=
-  have _h5409 : Nonempty TopologyByExample.KhalimskyLine := condition463
-  have _h5410 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2430 : ¬(TopologyByExample.BiconnectedSpace (sp56)) :=
+  propLogic2 _ _ fact2424 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp56)))
+private theorem fact2431 : ¬(TopologyByExample.HasDispersionPoint (sp56)) :=
+  propLogic11 _ _ fact2430 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp56)))
+private theorem fact2432 : ¬(TopologyByExample.StronglyConnectedSpace (sp56)) :=
+  have _h5411 : Nonempty TopologyByExample.KhalimskyLine := condition463
+  have _h5412 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.sum-not-strongly-connected» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2431 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp56)) :=
+private theorem fact2433 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp56)) :=
   propLogic122 _ _ _ Shared02.fact482 («conditional_rule.sum-totally-path-disconnected» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2432 : ¬(TotallyDisconnectedSpace (sp56)) :=
+private theorem fact2434 : ¬(TotallyDisconnectedSpace (sp56)) :=
   propLogic122 _ _ _ Shared02.fact480 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2433 : ¬(TotallySeparatedSpace (sp56)) :=
+private theorem fact2435 : ¬(TotallySeparatedSpace (sp56)) :=
   propLogic122 _ _ _ Shared02.fact483 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2434 : ¬(ZeroDimensionalSpace (sp56)) :=
+private theorem fact2436 : ¬(ZeroDimensionalSpace (sp56)) :=
   propLogic122 _ _ _ Shared02.fact485 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2435 : TopologyByExample.ScatteredSpace (sp56) :=
+private theorem fact2437 : TopologyByExample.ScatteredSpace (sp56) :=
   propLogic154 _ _ _ Shared02.fact447 Shared03.fact719 («conditional_rule.sum-scattered» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2436 : ¬(DiscreteTopology (sp56)) :=
+private theorem fact2438 : ¬(DiscreteTopology (sp56)) :=
   propLogic122 _ _ _ Shared02.fact469 («conditional_rule.sum-discrete» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2437 : ¬(TopologicalSpace.MetrizableSpace (sp56)) :=
+private theorem fact2439 : ¬(TopologicalSpace.MetrizableSpace (sp56)) :=
   propLogic122 _ _ _ Shared02.fact461 («conditional_rule.sum-metrizable» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2438 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp56)) :=
+private theorem fact2440 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp56)) :=
   propLogic122 _ _ _ Shared02.fact462 («conditional_rule.sum-completely-metrizable» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2439 : TopologyByExample.CountablyMetacompactSpace (sp56) :=
+private theorem fact2441 : TopologyByExample.CountablyMetacompactSpace (sp56) :=
   propLogic154 _ _ _ Shared02.fact468 Shared03.fact715 («conditional_rule.sum-countably-metacompact» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2440 : ¬(CompactSpace (sp56)) :=
+private theorem fact2442 : ¬(CompactSpace (sp56)) :=
   propLogic122 _ _ _ Shared02.fact453 («conditional_rule.sum-compact» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2441 : ¬(ParacompactSpace (sp56)) :=
+private theorem fact2443 : ¬(ParacompactSpace (sp56)) :=
   propLogic119 _ _ _ Shared03.fact728 («conditional_rule.sum-paracompact» (X := (TopologyByExample.KhalimskyLine)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact2442 : T0Space (sp14) :=
+private theorem fact2444 : T0Space (sp14) :=
   propLogic184 _ _ Shared03.fact760 Shared03.fact760 («conditional_rule.sum-t0» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2443 : ¬(T1Space (sp14)) :=
+private theorem fact2445 : ¬(T1Space (sp14)) :=
   propLogic185 _ _ Shared03.fact762 («conditional_rule.sum-t1» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2444 : ¬(T2Space (sp14)) :=
+private theorem fact2446 : ¬(T2Space (sp14)) :=
   propLogic185 _ _ Shared03.fact763 («conditional_rule.sum-t2» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2445 : ¬(T25Space (sp14)) :=
+private theorem fact2447 : ¬(T25Space (sp14)) :=
   propLogic185 _ _ Shared03.fact767 («conditional_rule.sum-urysohn» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2446 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp14)) :=
+private theorem fact2448 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp14)) :=
   propLogic185 _ _ Shared03.fact753 («conditional_rule.sum-functionally-hausdorff» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2447 : ¬(RegularSpace (sp14)) :=
+private theorem fact2449 : ¬(RegularSpace (sp14)) :=
   propLogic185 _ _ Shared03.fact758 («conditional_rule.sum-regular» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2448 : ¬(CompletelyRegularSpace (sp14)) :=
+private theorem fact2450 : ¬(CompletelyRegularSpace (sp14)) :=
   propLogic185 _ _ Shared03.fact743 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2449 : NormalSpace (sp14) :=
+private theorem fact2451 : NormalSpace (sp14) :=
   propLogic184 _ _ fact684 fact684 («conditional_rule.sum-normal» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2450 : ¬(CompletelyNormalSpace (sp14)) :=
+private theorem fact2452 : ¬(CompletelyNormalSpace (sp14)) :=
   propLogic185 _ _ Shared03.fact739 («conditional_rule.sum-completely-normal» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2451 : ¬(PerfectlyNormalSpace (sp14)) :=
+private theorem fact2453 : ¬(PerfectlyNormalSpace (sp14)) :=
   propLogic185 _ _ Shared03.fact756 («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2452 : ¬(PreconnectedSpace (sp14)) :=
-  have _h5455 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
-  have _h5456 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2454 : ¬(PreconnectedSpace (sp14)) :=
+  have _h5457 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+  have _h5458 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic23 _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2453 : ¬(TopologyByExample.PathPreconnectedSpace (sp14)) :=
-  have _h5459 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
-  have _h5460 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2455 : ¬(TopologyByExample.PathPreconnectedSpace (sp14)) :=
+  have _h5461 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+  have _h5462 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic23 _ («conditional_rule.sum-not-path-connected» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2454 : ¬(TopologyByExample.ArcConnectedSpace (sp14)) :=
-  propLogic2 _ _ fact2453 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp14)))
-private theorem fact2455 : LocallyConnectedSpace (sp14) :=
+private theorem fact2456 : ¬(TopologyByExample.ArcConnectedSpace (sp14)) :=
+  propLogic2 _ _ fact2455 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp14)))
+private theorem fact2457 : LocallyConnectedSpace (sp14) :=
   propLogic184 _ _ Shared03.fact736 Shared03.fact736 («conditional_rule.sum-locally-connected» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2456 : ¬(LocallyPathConnectedSpace (sp14)) :=
+private theorem fact2458 : ¬(LocallyPathConnectedSpace (sp14)) :=
   propLogic185 _ _ Shared03.fact737 («conditional_rule.sum-locally-path-connected» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2457 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp14)) :=
+private theorem fact2459 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp14)) :=
   propLogic185 _ _ fact694 («conditional_rule.sum-locally-arc-connected» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2458 : ¬(TopologyByExample.BiconnectedSpace (sp14)) :=
-  propLogic2 _ _ fact2452 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp14)))
-private theorem fact2459 : ¬(TopologyByExample.HasDispersionPoint (sp14)) :=
-  propLogic33 _ _ _ fact2455 fact2453 (fun _ _ ↦ «conditional_rule.dispersion-point-locally-connected-implies-path-connected» (X := (sp14)))
-private theorem fact2460 : ¬(TopologyByExample.StronglyConnectedSpace (sp14)) :=
-  have _h5475 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
-  have _h5476 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2460 : ¬(TopologyByExample.BiconnectedSpace (sp14)) :=
+  propLogic2 _ _ fact2454 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp14)))
+private theorem fact2461 : ¬(TopologyByExample.HasDispersionPoint (sp14)) :=
+  propLogic33 _ _ _ fact2457 fact2455 (fun _ _ ↦ «conditional_rule.dispersion-point-locally-connected-implies-path-connected» (X := (sp14)))
+private theorem fact2462 : ¬(TopologyByExample.StronglyConnectedSpace (sp14)) :=
+  have _h5477 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+  have _h5478 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic23 _ («conditional_rule.sum-not-strongly-connected» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2461 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp14)) :=
+private theorem fact2463 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp14)) :=
   propLogic185 _ _ Shared03.fact765 («conditional_rule.sum-totally-path-disconnected» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2462 : ¬(TotallyDisconnectedSpace (sp14)) :=
+private theorem fact2464 : ¬(TotallyDisconnectedSpace (sp14)) :=
   propLogic185 _ _ Shared03.fact764 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2463 : ¬(TotallySeparatedSpace (sp14)) :=
+private theorem fact2465 : ¬(TotallySeparatedSpace (sp14)) :=
   propLogic185 _ _ Shared03.fact766 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2464 : ¬(ZeroDimensionalSpace (sp14)) :=
+private theorem fact2466 : ¬(ZeroDimensionalSpace (sp14)) :=
   propLogic185 _ _ Shared03.fact768 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2465 : TopologyByExample.ScatteredSpace (sp14) :=
+private theorem fact2467 : TopologyByExample.ScatteredSpace (sp14) :=
   propLogic184 _ _ Shared03.fact759 Shared03.fact759 («conditional_rule.sum-scattered» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2466 : ¬(DiscreteTopology (sp14)) :=
+private theorem fact2468 : ¬(DiscreteTopology (sp14)) :=
   propLogic185 _ _ Shared03.fact751 («conditional_rule.sum-discrete» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2467 : ¬(TopologicalSpace.MetrizableSpace (sp14)) :=
+private theorem fact2469 : ¬(TopologicalSpace.MetrizableSpace (sp14)) :=
   propLogic185 _ _ Shared03.fact750 («conditional_rule.sum-metrizable» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2468 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp14)) :=
+private theorem fact2470 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp14)) :=
   propLogic185 _ _ Shared03.fact738 («conditional_rule.sum-completely-metrizable» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2469 : TopologyByExample.CountablyMetacompactSpace (sp14) :=
+private theorem fact2471 : TopologyByExample.CountablyMetacompactSpace (sp14) :=
   propLogic184 _ _ Shared03.fact748 Shared03.fact748 («conditional_rule.sum-countably-metacompact» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2470 : ¬(CompactSpace (sp14)) :=
+private theorem fact2472 : ¬(CompactSpace (sp14)) :=
   propLogic185 _ _ Shared03.fact735 («conditional_rule.sum-compact» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2471 : ¬(ParacompactSpace (sp14)) :=
+private theorem fact2473 : ¬(ParacompactSpace (sp14)) :=
   propLogic185 _ _ Shared03.fact755 («conditional_rule.sum-paracompact» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2472 : T0Space (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
+private theorem fact2474 : T0Space (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
   propLogic27 _ _ Shared03.fact760 («conditional_rule.closed-extension-t0» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2473 : T0Space (sp19) :=
-  propLogic154 _ _ _ Shared02.fact147 fact2472 («conditional_rule.sum-t0» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2474 : ¬(T1Space (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  have _h5506 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2475 : T0Space (sp19) :=
+  propLogic154 _ _ _ Shared02.fact147 fact2474 («conditional_rule.sum-t0» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2476 : ¬(T1Space (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  have _h5508 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic23 _ («conditional_rule.closed-extension-not-t1» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2475 : ¬(T1Space (sp19)) :=
-  propLogic119 _ _ _ fact2474 («conditional_rule.sum-t1» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2476 : ¬(T2Space (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  have _h5511 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2477 : ¬(T1Space (sp19)) :=
+  propLogic119 _ _ _ fact2476 («conditional_rule.sum-t1» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2478 : ¬(T2Space (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  have _h5513 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic23 _ («conditional_rule.closed-extension-not-t2» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2477 : ¬(T2Space (sp19)) :=
-  propLogic119 _ _ _ fact2476 («conditional_rule.sum-t2» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2478 : ¬(T25Space (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  propLogic11 _ _ fact2476 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2479 : ¬(T25Space (sp19)) :=
-  propLogic119 _ _ _ fact2478 («conditional_rule.sum-urysohn» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2480 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  propLogic2 _ _ fact2478 (fun _ ↦ «conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2481 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp19)) :=
-  propLogic119 _ _ _ fact2480 («conditional_rule.sum-functionally-hausdorff» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2482 : ¬(RegularSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  have _h5524 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2479 : ¬(T2Space (sp19)) :=
+  propLogic119 _ _ _ fact2478 («conditional_rule.sum-t2» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2480 : ¬(T25Space (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  propLogic11 _ _ fact2478 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2481 : ¬(T25Space (sp19)) :=
+  propLogic119 _ _ _ fact2480 («conditional_rule.sum-urysohn» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2482 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  propLogic2 _ _ fact2480 (fun _ ↦ «conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2483 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp19)) :=
+  propLogic119 _ _ _ fact2482 («conditional_rule.sum-functionally-hausdorff» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2484 : ¬(RegularSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  have _h5526 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic23 _ («conditional_rule.closed-extension-not-regular» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2483 : ¬(RegularSpace (sp19)) :=
-  propLogic119 _ _ _ fact2482 («conditional_rule.sum-regular» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2484 : ¬(CompletelyRegularSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  propLogic2 _ _ fact2482 (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2485 : ¬(CompletelyRegularSpace (sp19)) :=
-  propLogic119 _ _ _ fact2484 («conditional_rule.sum-completely-regular» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2486 : TopologyByExample.UltraconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
+private theorem fact2485 : ¬(RegularSpace (sp19)) :=
+  propLogic119 _ _ _ fact2484 («conditional_rule.sum-regular» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2486 : ¬(CompletelyRegularSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  propLogic2 _ _ fact2484 (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2487 : ¬(CompletelyRegularSpace (sp19)) :=
+  propLogic119 _ _ _ fact2486 («conditional_rule.sum-completely-regular» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2488 : TopologyByExample.UltraconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
   propLogic27 _ _ Shared03.fact740 («conditional_rule.closed-extension-ultraconnected» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2487 : NormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
-  propLogic3 _ _ fact2486 (fun _ ↦ «conditional_rule.ultraconnected-implies-normal» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2488 : NormalSpace (sp19) :=
-  propLogic154 _ _ _ Shared02.fact157 fact2487 («conditional_rule.sum-normal» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2489 : PreirreducibleSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
+private theorem fact2489 : NormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
+  propLogic3 _ _ fact2488 (fun _ ↦ «conditional_rule.ultraconnected-implies-normal» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2490 : NormalSpace (sp19) :=
+  propLogic154 _ _ _ Shared02.fact157 fact2489 («conditional_rule.sum-normal» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2491 : PreirreducibleSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
   propLogic26 _ («conditional_rule.closed-extension-hyperconnected» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2490 : ¬(TopologyByExample.HereditarilyConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) :=
+private theorem fact2492 : ¬(TopologyByExample.HereditarilyConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) :=
   propLogic11 _ _ Shared03.fact739 (fun _ ↦ «conditional_rule.hereditarily-connected-implies-completely-normal» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2491 : ¬(TopologyByExample.HereditarilyConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  propLogic24 _ _ fact2490 («conditional_rule.closed-extension-hereditarily-connected» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2492 : ¬(CompletelyNormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  propLogic29 _ _ _ fact2489 fact2491 (fun _ _ ↦ «conditional_rule.hyperconnected-completely-normal-implies-hereditarily-connected» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2493 : ¬(CompletelyNormalSpace (sp19)) :=
-  propLogic119 _ _ _ fact2492 («conditional_rule.sum-completely-normal» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2494 : ¬(PerfectlyNormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  have _h5549 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2493 : ¬(TopologyByExample.HereditarilyConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  propLogic24 _ _ fact2492 («conditional_rule.closed-extension-hereditarily-connected» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
+private theorem fact2494 : ¬(CompletelyNormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  propLogic29 _ _ _ fact2491 fact2493 (fun _ _ ↦ «conditional_rule.hyperconnected-completely-normal-implies-hereditarily-connected» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2495 : ¬(CompletelyNormalSpace (sp19)) :=
+  propLogic119 _ _ _ fact2494 («conditional_rule.sum-completely-normal» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2496 : ¬(PerfectlyNormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  have _h5551 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic23 _ («conditional_rule.closed-extension-not-perfectly-normal» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2495 : ¬(PerfectlyNormalSpace (sp19)) :=
-  propLogic119 _ _ _ fact2494 («conditional_rule.sum-perfectly-normal» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2496 : ExtremallyDisconnected (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
-  propLogic3 _ _ fact2489 (fun _ ↦ «conditional_rule.hyperconnected-implies-extremally-disconnected» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2497 : ExtremallyDisconnected (sp19) :=
-  propLogic154 _ _ _ Shared02.fact140 fact2496 («conditional_rule.sum-extremally-disconnected» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2498 : ¬(PreirreducibleSpace (sp19)) :=
+private theorem fact2497 : ¬(PerfectlyNormalSpace (sp19)) :=
+  propLogic119 _ _ _ fact2496 («conditional_rule.sum-perfectly-normal» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2498 : ExtremallyDisconnected (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
+  propLogic3 _ _ fact2491 (fun _ ↦ «conditional_rule.hyperconnected-implies-extremally-disconnected» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2499 : ExtremallyDisconnected (sp19) :=
+  propLogic154 _ _ _ Shared02.fact140 fact2498 («conditional_rule.sum-extremally-disconnected» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2500 : ¬(PreirreducibleSpace (sp19)) :=
   propLogic173 _ _ _ Shared02.fact152 («conditional_rule.sum-hyperconnected-summands» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2499 : ¬(PreconnectedSpace (sp19)) :=
-  propLogic12 _ _ _ fact2497 fact2498 (fun _ _ ↦ «conditional_rule.extremally-disconnected-connected-implies-hyperconnected» (X := (sp19)))
-private theorem fact2500 : TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
+private theorem fact2501 : ¬(PreconnectedSpace (sp19)) :=
+  propLogic12 _ _ _ fact2499 fact2500 (fun _ _ ↦ «conditional_rule.extremally-disconnected-connected-implies-hyperconnected» (X := (sp19)))
+private theorem fact2502 : TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
   propLogic27 _ _ Shared03.fact759 («conditional_rule.closed-extension-scattered» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2501 : TopologyByExample.ScatteredSpace (sp19) :=
-  propLogic154 _ _ _ Shared02.fact146 fact2500 («conditional_rule.sum-scattered» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2502 : ¬(TopologyByExample.StronglyConnectedSpace (sp19)) :=
+private theorem fact2503 : TopologyByExample.ScatteredSpace (sp19) :=
+  propLogic154 _ _ _ Shared02.fact146 fact2502 («conditional_rule.sum-scattered» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2504 : ¬(TopologyByExample.StronglyConnectedSpace (sp19)) :=
   propLogic173 _ _ _ Shared02.fact151 («conditional_rule.sum-strongly-connected-summands» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2503 : ¬(TopologyByExample.PathPreconnectedSpace (sp19)) :=
-  propLogic33 _ _ _ fact2501 fact2502 (fun _ _ ↦ «conditional_rule.path-connected-scattered-implies-strongly-connected» (X := (sp19)))
-private theorem fact2504 : ¬(TopologyByExample.ArcConnectedSpace (sp19)) :=
-  propLogic2 _ _ fact2503 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp19)))
-private theorem fact2505 : LocallyPathConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
+private theorem fact2505 : ¬(TopologyByExample.PathPreconnectedSpace (sp19)) :=
+  propLogic33 _ _ _ fact2503 fact2504 (fun _ _ ↦ «conditional_rule.path-connected-scattered-implies-strongly-connected» (X := (sp19)))
+private theorem fact2506 : ¬(TopologyByExample.ArcConnectedSpace (sp19)) :=
+  propLogic2 _ _ fact2505 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp19)))
+private theorem fact2507 : LocallyPathConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
   propLogic26 _ («conditional_rule.closed-extension-locally-path-connected» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2506 : LocallyConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
-  propLogic3 _ _ fact2505 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2507 : LocallyConnectedSpace (sp19) :=
-  propLogic154 _ _ _ Shared02.fact154 fact2506 («conditional_rule.sum-locally-connected» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2508 : LocallyPathConnectedSpace (sp19) :=
-  propLogic154 _ _ _ Shared02.fact155 fact2505 («conditional_rule.sum-locally-path-connected» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2509 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  have _h5580 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2508 : LocallyConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
+  propLogic3 _ _ fact2507 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2509 : LocallyConnectedSpace (sp19) :=
+  propLogic154 _ _ _ Shared02.fact154 fact2508 («conditional_rule.sum-locally-connected» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2510 : LocallyPathConnectedSpace (sp19) :=
+  propLogic154 _ _ _ Shared02.fact155 fact2507 («conditional_rule.sum-locally-path-connected» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2511 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  have _h5582 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic23 _ («conditional_rule.closed-extension-not-locally-arc-connected» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2510 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp19)) :=
-  propLogic119 _ _ _ fact2509 («conditional_rule.sum-locally-arc-connected» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2511 : ¬(TopologyByExample.BiconnectedSpace (sp19)) :=
-  propLogic33 _ _ _ fact2507 fact2502 (fun _ _ ↦ «conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := (sp19)))
-private theorem fact2512 : ¬(TopologyByExample.HasDispersionPoint (sp19)) :=
-  propLogic33 _ _ _ fact2507 fact2502 (fun _ _ ↦ «conditional_rule.dispersion-point-locally-connected-implies-strongly-connected» (X := (sp19)))
-private theorem fact2513 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  propLogic11 _ _ fact2474 (fun _ ↦ «conditional_rule.totally-path-disconnected-implies-t1» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2514 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp19)) :=
-  propLogic119 _ _ _ fact2513 («conditional_rule.sum-totally-path-disconnected» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2515 : ¬(TotallyDisconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  have _h5593 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2512 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp19)) :=
+  propLogic119 _ _ _ fact2511 («conditional_rule.sum-locally-arc-connected» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2513 : ¬(TopologyByExample.BiconnectedSpace (sp19)) :=
+  propLogic33 _ _ _ fact2509 fact2504 (fun _ _ ↦ «conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := (sp19)))
+private theorem fact2514 : ¬(TopologyByExample.HasDispersionPoint (sp19)) :=
+  propLogic33 _ _ _ fact2509 fact2504 (fun _ _ ↦ «conditional_rule.dispersion-point-locally-connected-implies-strongly-connected» (X := (sp19)))
+private theorem fact2515 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  propLogic11 _ _ fact2476 (fun _ ↦ «conditional_rule.totally-path-disconnected-implies-t1» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2516 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp19)) :=
+  propLogic119 _ _ _ fact2515 («conditional_rule.sum-totally-path-disconnected» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2517 : ¬(TotallyDisconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  have _h5595 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic23 _ («conditional_rule.closed-extension-not-totally-disconnected» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2516 : ¬(TotallyDisconnectedSpace (sp19)) :=
-  propLogic119 _ _ _ fact2515 («conditional_rule.sum-totally-disconnected» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2517 : ¬(TotallySeparatedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  have _h5598 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2518 : ¬(TotallyDisconnectedSpace (sp19)) :=
+  propLogic119 _ _ _ fact2517 («conditional_rule.sum-totally-disconnected» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2519 : ¬(TotallySeparatedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  have _h5600 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic23 _ («conditional_rule.closed-extension-not-totally-separated» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2518 : ¬(TotallySeparatedSpace (sp19)) :=
-  propLogic119 _ _ _ fact2517 («conditional_rule.sum-totally-separated» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2519 : ¬(ZeroDimensionalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  have _h5603 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2520 : ¬(TotallySeparatedSpace (sp19)) :=
+  propLogic119 _ _ _ fact2519 («conditional_rule.sum-totally-separated» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2521 : ¬(ZeroDimensionalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  have _h5605 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic23 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2520 : ¬(ZeroDimensionalSpace (sp19)) :=
-  propLogic119 _ _ _ fact2519 («conditional_rule.sum-zero-dimensional» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2521 : ¬(DiscreteTopology (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  propLogic2 _ _ fact2519 (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2522 : ¬(DiscreteTopology (sp19)) :=
-  propLogic119 _ _ _ fact2521 («conditional_rule.sum-discrete» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2523 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  propLogic2 _ _ fact2476 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2524 : ¬(TopologicalSpace.MetrizableSpace (sp19)) :=
-  propLogic119 _ _ _ fact2523 («conditional_rule.sum-metrizable» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2525 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  propLogic2 _ _ fact2523 (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2526 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp19)) :=
-  propLogic119 _ _ _ fact2525 («conditional_rule.sum-completely-metrizable» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2527 : CountablyCompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
+private theorem fact2522 : ¬(ZeroDimensionalSpace (sp19)) :=
+  propLogic119 _ _ _ fact2521 («conditional_rule.sum-zero-dimensional» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2523 : ¬(DiscreteTopology (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  propLogic2 _ _ fact2521 (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2524 : ¬(DiscreteTopology (sp19)) :=
+  propLogic119 _ _ _ fact2523 («conditional_rule.sum-discrete» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2525 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  propLogic2 _ _ fact2478 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2526 : ¬(TopologicalSpace.MetrizableSpace (sp19)) :=
+  propLogic119 _ _ _ fact2525 («conditional_rule.sum-metrizable» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2527 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  propLogic2 _ _ fact2525 (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2528 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp19)) :=
+  propLogic119 _ _ _ fact2527 («conditional_rule.sum-completely-metrizable» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2529 : CountablyCompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
   propLogic27 _ _ Shared03.fact746 («conditional_rule.closed-extension-countably-compact» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2528 : TopologyByExample.CountablyParacompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
-  propLogic4 _ _ fact2527 (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2529 : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
-  propLogic3 _ _ fact2528 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2530 : TopologyByExample.CountablyMetacompactSpace (sp19) :=
-  propLogic154 _ _ _ Shared02.fact138 fact2529 («conditional_rule.sum-countably-metacompact» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2531 : ¬(CompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+private theorem fact2530 : TopologyByExample.CountablyParacompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
+  propLogic4 _ _ fact2529 (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2531 : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) :=
+  propLogic3 _ _ fact2530 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2532 : TopologyByExample.CountablyMetacompactSpace (sp19) :=
+  propLogic154 _ _ _ Shared02.fact138 fact2531 («conditional_rule.sum-countably-metacompact» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2533 : ¬(CompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
   propLogic24 _ _ Shared03.fact735 («conditional_rule.closed-extension-compact» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2532 : ¬(CompactSpace (sp19)) :=
-  propLogic119 _ _ _ fact2531 («conditional_rule.sum-compact» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2533 : ¬(ParacompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
-  propLogic8 _ _ _ fact2527 fact2531 (fun _ _ ↦ «conditional_rule.paracompact-countably-compact-implies-compact» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2534 : ¬(ParacompactSpace (sp19)) :=
-  propLogic119 _ _ _ fact2533 («conditional_rule.sum-paracompact» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
-private theorem fact2535 : T0Space (sp23) :=
+private theorem fact2534 : ¬(CompactSpace (sp19)) :=
+  propLogic119 _ _ _ fact2533 («conditional_rule.sum-compact» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2535 : ¬(ParacompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) :=
+  propLogic8 _ _ _ fact2529 fact2533 (fun _ _ ↦ «conditional_rule.paracompact-countably-compact-implies-compact» (X := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2536 : ¬(ParacompactSpace (sp19)) :=
+  propLogic119 _ _ _ fact2535 («conditional_rule.sum-paracompact» (X := (Bool)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))
+private theorem fact2537 : T0Space (sp23) :=
   propLogic5 _ _ _ Shared02.fact769 Shared03.fact760 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem condition2536 : Nonempty TopologyByExample.KhalimskyOmegaOne := by
-  have h5637 : Nonempty TopologyByExample.KhalimskyOmegaOne := inferInstance
-  exact h5637
-private theorem fact2537 : ¬(T1Space (sp23)) :=
-  have _h5638 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2536
-  have _h5639 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem condition2538 : Nonempty TopologyByExample.KhalimskyOmegaOne := by
+  have h5639 : Nonempty TopologyByExample.KhalimskyOmegaOne := inferInstance
+  exact h5639
+private theorem fact2539 : ¬(T1Space (sp23)) :=
+  have _h5640 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2538
+  have _h5641 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic122 _ _ _ Shared01.fact512 («conditional_rule.product-t1» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2538 : ¬(T2Space (sp23)) :=
-  have _h5642 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2536
-  have _h5643 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2540 : ¬(T2Space (sp23)) :=
+  have _h5644 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2538
+  have _h5645 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic122 _ _ _ Shared01.fact504 («conditional_rule.product-t2» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2539 : ¬(T25Space (sp23)) :=
-  have _h5646 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2536
-  have _h5647 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2541 : ¬(T25Space (sp23)) :=
+  have _h5648 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2538
+  have _h5649 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic122 _ _ _ Shared01.fact514 («conditional_rule.product-urysohn» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2540 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp23)) :=
-  have _h5650 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2536
-  have _h5651 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2542 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp23)) :=
+  have _h5652 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2538
+  have _h5653 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic122 _ _ _ Shared01.fact502 («conditional_rule.product-functionally-hausdorff» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2541 : ¬(RegularSpace (sp23)) :=
-  have _h5654 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2536
-  have _h5655 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2543 : ¬(RegularSpace (sp23)) :=
+  have _h5656 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2538
+  have _h5657 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic122 _ _ _ Shared01.fact508 («conditional_rule.product-regular» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2542 : ¬(CompletelyRegularSpace (sp23)) :=
-  have _h5658 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2536
-  have _h5659 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2544 : ¬(CompletelyRegularSpace (sp23)) :=
+  have _h5660 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2538
+  have _h5661 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic122 _ _ _ Shared01.fact495 («conditional_rule.product-completely-regular» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2543 : ¬(NormalSpace (sp23)) :=
-  have _h5662 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2545 : ¬(NormalSpace (sp23)) :=
+  have _h5664 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic34 _ _ Shared02.fact745 («conditional_rule.product-normal-first-factor» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2544 : ¬(CompletelyNormalSpace (sp23)) :=
-  have _h5665 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2546 : ¬(CompletelyNormalSpace (sp23)) :=
+  have _h5667 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic34 _ _ Shared02.fact746 («conditional_rule.product-completely-normal-first-factor» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2545 : ¬(PerfectlyNormalSpace (sp23)) :=
-  have _h5668 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2547 : ¬(PerfectlyNormalSpace (sp23)) :=
+  have _h5670 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic34 _ _ Shared01.fact507 («conditional_rule.product-perfectly-normal-first-factor» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2546 : PreconnectedSpace (sp23) :=
+private theorem fact2548 : PreconnectedSpace (sp23) :=
   propLogic5 _ _ _ Shared02.fact754 Shared03.fact745 (fun _ _ ↦ «conditional_rule.product-connected.forward» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2547 : ¬(TopologyByExample.PathPreconnectedSpace (sp23)) :=
-  have _h5673 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2536
-  have _h5674 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2549 : ¬(TopologyByExample.PathPreconnectedSpace (sp23)) :=
+  have _h5675 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2538
+  have _h5676 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic122 _ _ _ Shared02.fact755 («conditional_rule.product-path-connected» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2548 : ¬(TopologyByExample.ArcConnectedSpace (sp23)) :=
-  propLogic2 _ _ fact2547 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp23)))
-private theorem fact2549 : LocallyConnectedSpace (sp23) :=
+private theorem fact2550 : ¬(TopologyByExample.ArcConnectedSpace (sp23)) :=
+  propLogic2 _ _ fact2549 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp23)))
+private theorem fact2551 : LocallyConnectedSpace (sp23) :=
   propLogic5 _ _ _ Shared02.fact759 Shared03.fact736 (fun _ _ ↦ «conditional_rule.product-locally-connected.forward» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2550 : ¬(LocallyPathConnectedSpace (sp23)) :=
-  have _h5681 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2536
-  have _h5682 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2552 : ¬(LocallyPathConnectedSpace (sp23)) :=
+  have _h5683 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2538
+  have _h5684 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic122 _ _ _ Shared02.fact756 («conditional_rule.product-locally-path-connected» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2551 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp23)) :=
-  propLogic2 _ _ fact2550 (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (sp23)))
-private theorem fact2552 : ¬(TopologyByExample.BiconnectedSpace (sp23)) :=
+private theorem fact2553 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp23)) :=
+  propLogic2 _ _ fact2552 (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (sp23)))
+private theorem fact2554 : ¬(TopologyByExample.BiconnectedSpace (sp23)) :=
   propLogic172 _ _ _ Shared01.fact501 Shared03.fact752 («conditional_rule.biconnected-product-has-subsingleton-factor» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2553 : ¬(TopologyByExample.HasDispersionPoint (sp23)) :=
-  propLogic11 _ _ fact2552 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp23)))
-private theorem fact2554 : TopologyByExample.StronglyConnectedSpace (sp23) :=
+private theorem fact2555 : ¬(TopologyByExample.HasDispersionPoint (sp23)) :=
+  propLogic11 _ _ fact2554 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp23)))
+private theorem fact2556 : TopologyByExample.StronglyConnectedSpace (sp23) :=
   propLogic5 _ _ _ Shared01.fact493 Shared03.fact741 (fun _ _ ↦ «conditional_rule.product-strongly-connected.forward» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2555 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp23)) :=
-  have _h5693 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2536
-  have _h5694 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2557 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp23)) :=
+  have _h5695 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2538
+  have _h5696 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic122 _ _ _ Shared01.fact510 («conditional_rule.product-totally-path-disconnected» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2556 : ¬(TotallyDisconnectedSpace (sp23)) :=
-  have _h5697 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2536
-  have _h5698 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2558 : ¬(TotallyDisconnectedSpace (sp23)) :=
+  have _h5699 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2538
+  have _h5700 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic122 _ _ _ Shared01.fact511 («conditional_rule.product-totally-disconnected» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2557 : ¬(TotallySeparatedSpace (sp23)) :=
-  have _h5701 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2536
-  have _h5702 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2559 : ¬(TotallySeparatedSpace (sp23)) :=
+  have _h5703 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2538
+  have _h5704 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic122 _ _ _ Shared01.fact513 («conditional_rule.product-totally-separated» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2558 : ¬(ZeroDimensionalSpace (sp23)) :=
-  have _h5705 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2536
-  have _h5706 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2560 : ¬(ZeroDimensionalSpace (sp23)) :=
+  have _h5707 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2538
+  have _h5708 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic122 _ _ _ Shared01.fact499 («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2559 : TopologyByExample.ScatteredSpace (sp23) :=
+private theorem fact2561 : TopologyByExample.ScatteredSpace (sp23) :=
   propLogic5 _ _ _ Shared02.fact737 Shared03.fact759 (fun _ _ ↦ «conditional_rule.product-scattered.forward» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2560 : ¬(DiscreteTopology (sp23)) :=
-  have _h5711 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2562 : ¬(DiscreteTopology (sp23)) :=
+  have _h5713 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic34 _ _ Shared01.fact500 («conditional_rule.product-discrete-first-factor» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2561 : ¬(TopologicalSpace.MetrizableSpace (sp23)) :=
-  have _h5714 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2536
-  have _h5715 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2563 : ¬(TopologicalSpace.MetrizableSpace (sp23)) :=
+  have _h5716 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2538
+  have _h5717 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic122 _ _ _ Shared01.fact505 («conditional_rule.product-metrizable» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2562 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp23)) :=
-  have _h5718 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2536
-  have _h5719 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2564 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp23)) :=
+  have _h5720 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2538
+  have _h5721 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic122 _ _ _ Shared01.fact489 («conditional_rule.product-completely-metrizable» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2563 : TopologyByExample.CountablyMetacompactSpace (sp23) :=
+private theorem fact2565 : TopologyByExample.CountablyMetacompactSpace (sp23) :=
   propLogic121 _ _ _ _ _ Shared01.fact484 Shared03.fact748 («conditional_rule.product-countably-metacompact-compact-factor» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2564 : ¬(CompactSpace (sp23)) :=
-  have _h5724 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2536
-  have _h5725 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
+private theorem fact2566 : ¬(CompactSpace (sp23)) :=
+  have _h5726 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2538
+  have _h5727 : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne := condition688
   propLogic119 _ _ _ Shared03.fact735 («conditional_rule.product-compact» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2565 : ¬(ParacompactSpace (sp23)) :=
-  have _h5728 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2536
+private theorem fact2567 : ¬(ParacompactSpace (sp23)) :=
+  have _h5730 : Nonempty TopologyByExample.KhalimskyOmegaOne := condition2538
   propLogic34 _ _ Shared03.fact755 («conditional_rule.product-paracompact-second-factor» (X := (TopologyByExample.KhalimskyOmegaOne)) (Y := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2566 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) :=
+private theorem fact2568 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) :=
   propLogic33 _ _ _ Shared03.fact759 Shared03.fact752 (fun _ _ ↦ «conditional_rule.arc-connected-scattered-implies-subsingleton» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2567 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.OmegaOneTailKhalimskyOmegaOne) :=
+private theorem fact2569 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.OmegaOneTailKhalimskyOmegaOne) :=
   propLogic11 _ _ Shared03.fact734 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))
-private theorem fact2568 : T0Space (sp63) :=
+private theorem fact2570 : T0Space (sp63) :=
   propLogic27 _ _ Shared03.fact720 («conditional_rule.closed-extension-t0» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2569 : ¬(T1Space (sp63)) :=
-  have _h5737 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2571 : ¬(T1Space (sp63)) :=
+  have _h5739 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.closed-extension-not-t1» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2570 : ¬(T2Space (sp63)) :=
-  have _h5740 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2572 : ¬(T2Space (sp63)) :=
+  have _h5742 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.closed-extension-not-t2» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2571 : ¬(T25Space (sp63)) :=
-  propLogic11 _ _ fact2570 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (sp63)))
-private theorem fact2572 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp63)) :=
-  propLogic2 _ _ fact2571 (fun _ ↦ «conditional_rule.functionally-hausdorff-implies-urysohn» (X := (sp63)))
-private theorem fact2573 : ¬(RegularSpace (sp63)) :=
-  have _h5747 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2573 : ¬(T25Space (sp63)) :=
+  propLogic11 _ _ fact2572 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (sp63)))
+private theorem fact2574 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp63)) :=
+  propLogic2 _ _ fact2573 (fun _ ↦ «conditional_rule.functionally-hausdorff-implies-urysohn» (X := (sp63)))
+private theorem fact2575 : ¬(RegularSpace (sp63)) :=
+  have _h5749 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.closed-extension-not-regular» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2574 : ¬(CompletelyRegularSpace (sp63)) :=
-  propLogic2 _ _ fact2573 (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (sp63)))
-private theorem fact2575 : ¬(NormalSpace (sp63)) :=
-  have _h5752 : Nontrivial TopologyByExample.OmegaOne := condition2280
+private theorem fact2576 : ¬(CompletelyRegularSpace (sp63)) :=
+  propLogic2 _ _ fact2575 (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (sp63)))
+private theorem fact2577 : ¬(NormalSpace (sp63)) :=
+  have _h5754 : Nontrivial TopologyByExample.OmegaOne := condition2285
   propLogic25 _ _ Shared03.fact723 («conditional_rule.closed-extension-not-normal» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2576 : ¬(CompletelyNormalSpace (sp63)) :=
-  propLogic2 _ _ fact2575 (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (sp63)))
-private theorem fact2577 : ¬(PerfectlyNormalSpace (sp63)) :=
-  have _h5757 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2578 : ¬(CompletelyNormalSpace (sp63)) :=
+  propLogic2 _ _ fact2577 (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (sp63)))
+private theorem fact2579 : ¬(PerfectlyNormalSpace (sp63)) :=
+  have _h5759 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.closed-extension-not-perfectly-normal» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2578 : TopologyByExample.PathPreconnectedSpace (sp63) :=
+private theorem fact2580 : TopologyByExample.PathPreconnectedSpace (sp63) :=
   propLogic26 _ («conditional_rule.closed-extension-path-connected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2579 : PreconnectedSpace (sp63) :=
-  propLogic3 _ _ fact2578 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (sp63)))
-private theorem fact2580 : ¬(TopologyByExample.ArcConnectedSpace (sp63)) :=
-  have _h5764 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2581 : PreconnectedSpace (sp63) :=
+  propLogic3 _ _ fact2580 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (sp63)))
+private theorem fact2582 : ¬(TopologyByExample.ArcConnectedSpace (sp63)) :=
+  have _h5766 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.closed-extension-not-arc-connected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2581 : LocallyPathConnectedSpace (sp63) :=
+private theorem fact2583 : LocallyPathConnectedSpace (sp63) :=
   propLogic26 _ («conditional_rule.closed-extension-locally-path-connected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2582 : LocallyConnectedSpace (sp63) :=
-  propLogic3 _ _ fact2581 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (sp63)))
-private theorem fact2583 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp63)) :=
-  have _h5771 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2584 : LocallyConnectedSpace (sp63) :=
+  propLogic3 _ _ fact2583 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (sp63)))
+private theorem fact2585 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp63)) :=
+  have _h5773 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.closed-extension-not-locally-arc-connected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2584 : TopologyByExample.HasDispersionPoint (sp63) :=
+private theorem fact2586 : TopologyByExample.HasDispersionPoint (sp63) :=
   propLogic74 _ _ Shared03.fact724 («conditional_rule.closed-extension-dispersion-point» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2585 : TopologyByExample.BiconnectedSpace (sp63) :=
-  propLogic3 _ _ fact2584 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp63)))
-private theorem fact2586 : PreirreducibleSpace (sp63) :=
+private theorem fact2587 : TopologyByExample.BiconnectedSpace (sp63) :=
+  propLogic3 _ _ fact2586 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp63)))
+private theorem fact2588 : PreirreducibleSpace (sp63) :=
   propLogic26 _ («conditional_rule.closed-extension-hyperconnected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2587 : TopologyByExample.StronglyConnectedSpace (sp63) :=
-  propLogic4 _ _ fact2586 (fun _ ↦ «conditional_rule.hyperconnected-implies-strongly-connected» (X := (sp63)))
-private theorem fact2588 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp63)) :=
-  propLogic11 _ _ fact2569 (fun _ ↦ «conditional_rule.totally-path-disconnected-implies-t1» (X := (sp63)))
-private theorem fact2589 : ¬(TotallyDisconnectedSpace (sp63)) :=
-  have _h5784 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2589 : TopologyByExample.StronglyConnectedSpace (sp63) :=
+  propLogic4 _ _ fact2588 (fun _ ↦ «conditional_rule.hyperconnected-implies-strongly-connected» (X := (sp63)))
+private theorem fact2590 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp63)) :=
+  propLogic11 _ _ fact2571 (fun _ ↦ «conditional_rule.totally-path-disconnected-implies-t1» (X := (sp63)))
+private theorem fact2591 : ¬(TotallyDisconnectedSpace (sp63)) :=
+  have _h5786 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.closed-extension-not-totally-disconnected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2590 : ¬(TotallySeparatedSpace (sp63)) :=
-  have _h5787 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2592 : ¬(TotallySeparatedSpace (sp63)) :=
+  have _h5789 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.closed-extension-not-totally-separated» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2591 : ¬(ZeroDimensionalSpace (sp63)) :=
-  have _h5790 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2593 : ¬(ZeroDimensionalSpace (sp63)) :=
+  have _h5792 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2592 : TopologyByExample.ScatteredSpace (sp63) :=
+private theorem fact2594 : TopologyByExample.ScatteredSpace (sp63) :=
   propLogic27 _ _ Shared03.fact719 («conditional_rule.closed-extension-scattered» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2593 : ¬(DiscreteTopology (sp63)) :=
-  propLogic2 _ _ fact2591 (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (sp63)))
-private theorem fact2594 : ¬(TopologicalSpace.MetrizableSpace (sp63)) :=
-  propLogic2 _ _ fact2570 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (sp63)))
-private theorem fact2595 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp63)) :=
-  propLogic2 _ _ fact2594 (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (sp63)))
-private theorem fact2596 : CountablyCompactSpace (sp63) :=
+private theorem fact2595 : ¬(DiscreteTopology (sp63)) :=
+  propLogic2 _ _ fact2593 (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (sp63)))
+private theorem fact2596 : ¬(TopologicalSpace.MetrizableSpace (sp63)) :=
+  propLogic2 _ _ fact2572 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (sp63)))
+private theorem fact2597 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp63)) :=
+  propLogic2 _ _ fact2596 (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (sp63)))
+private theorem fact2598 : CountablyCompactSpace (sp63) :=
   propLogic27 _ _ Shared03.fact713 («conditional_rule.closed-extension-countably-compact» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2597 : TopologyByExample.CountablyParacompactSpace (sp63) :=
-  propLogic4 _ _ fact2596 (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (sp63)))
-private theorem fact2598 : TopologyByExample.CountablyMetacompactSpace (sp63) :=
-  propLogic3 _ _ fact2597 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (sp63)))
-private theorem fact2599 : ¬(CompactSpace (sp63)) :=
+private theorem fact2599 : TopologyByExample.CountablyParacompactSpace (sp63) :=
+  propLogic4 _ _ fact2598 (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (sp63)))
+private theorem fact2600 : TopologyByExample.CountablyMetacompactSpace (sp63) :=
+  propLogic3 _ _ fact2599 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (sp63)))
+private theorem fact2601 : ¬(CompactSpace (sp63)) :=
   propLogic24 _ _ Shared03.fact702 («conditional_rule.closed-extension-compact» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2600 : ¬(ParacompactSpace (sp63)) :=
-  propLogic8 _ _ _ fact2596 fact2599 (fun _ _ ↦ «conditional_rule.paracompact-countably-compact-implies-compact» (X := (sp63)))
-private theorem fact2601 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOne) :=
+private theorem fact2602 : ¬(ParacompactSpace (sp63)) :=
+  propLogic8 _ _ _ fact2598 fact2601 (fun _ _ ↦ «conditional_rule.paracompact-countably-compact-implies-compact» (X := (sp63)))
+private theorem fact2603 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOne) :=
   propLogic112 _ _ _ _ Shared03.fact709 Shared03.fact708 Shared03.fact729 (fun _ _ _ ↦ «conditional_rule.weakly-locally-compact-t2-biconnected-implies-subsingleton» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2602 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.OmegaOne) :=
-  propLogic11 _ _ fact2601 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2603 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.OmegaOne) :=
+private theorem fact2604 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.OmegaOne) :=
+  propLogic11 _ _ fact2603 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (TopologyByExample.OmegaOne)))
+private theorem fact2605 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.OmegaOne) :=
   propLogic11 _ _ fact852 (fun _ ↦ «conditional_rule.strongly-connected-implies-connected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2604 : ¬(T0Space (sp73)) :=
+private theorem fact2606 : ¬(T0Space (sp73)) :=
   propLogic108 _ _ _ Shared02.fact666 («conditional_rule.sum-t0» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2605 : ¬(T1Space (sp73)) :=
+private theorem fact2607 : ¬(T1Space (sp73)) :=
   propLogic108 _ _ _ Shared02.fact667 («conditional_rule.sum-t1» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2606 : ¬(T2Space (sp73)) :=
+private theorem fact2608 : ¬(T2Space (sp73)) :=
   propLogic107 _ _ _ Shared01.fact75 («conditional_rule.sum-t2» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2607 : ¬(T25Space (sp73)) :=
+private theorem fact2609 : ¬(T25Space (sp73)) :=
   propLogic107 _ _ _ Shared01.fact76 («conditional_rule.sum-urysohn» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2608 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp73)) :=
+private theorem fact2610 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp73)) :=
   propLogic107 _ _ _ Shared01.fact77 («conditional_rule.sum-functionally-hausdorff» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2609 : ¬(RegularSpace (sp73)) :=
+private theorem fact2611 : ¬(RegularSpace (sp73)) :=
   propLogic107 _ _ _ Shared01.fact87 («conditional_rule.sum-regular» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2610 : ¬(CompletelyRegularSpace (sp73)) :=
+private theorem fact2612 : ¬(CompletelyRegularSpace (sp73)) :=
   propLogic107 _ _ _ Shared01.fact70 («conditional_rule.sum-completely-regular» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2611 : ¬(NormalSpace (sp73)) :=
+private theorem fact2613 : ¬(NormalSpace (sp73)) :=
   propLogic107 _ _ _ Shared01.fact62 («conditional_rule.sum-normal» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2612 : ¬(CompletelyNormalSpace (sp73)) :=
+private theorem fact2614 : ¬(CompletelyNormalSpace (sp73)) :=
   propLogic107 _ _ _ Shared01.fact63 («conditional_rule.sum-completely-normal» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2613 : ¬(PerfectlyNormalSpace (sp73)) :=
+private theorem fact2615 : ¬(PerfectlyNormalSpace (sp73)) :=
   propLogic107 _ _ _ Shared01.fact85 («conditional_rule.sum-perfectly-normal» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem condition2614 : Nonempty (CofiniteTopology ℕ) := by
-  have h5839 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h5839
-  have h5838 : Nonempty (CofiniteTopology ℕ) := (by
+private theorem condition2616 : Nonempty (CofiniteTopology ℕ) := by
+  have h5841 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h5841
+  have h5840 : Nonempty (CofiniteTopology ℕ) := (by
     let X := ℕ
-    let h_infinite := h5839
+    let h_infinite := h5841
     exact (inferInstance))
-  exact h5838
-private theorem fact2615 : ¬(PreconnectedSpace (sp73)) :=
-  have _h5837 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
-  have _h5840 : Nonempty (CofiniteTopology ℕ) := condition2614
+  exact h5840
+private theorem fact2617 : ¬(PreconnectedSpace (sp73)) :=
+  have _h5839 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
+  have _h5842 : Nonempty (CofiniteTopology ℕ) := condition2616
   propLogic23 _ («conditional_rule.sum-not-connected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2616 : ¬(TopologyByExample.PathPreconnectedSpace (sp73)) :=
-  have _h5843 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
-  have _h5844 : Nonempty (CofiniteTopology ℕ) := condition2614
+private theorem fact2618 : ¬(TopologyByExample.PathPreconnectedSpace (sp73)) :=
+  have _h5845 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
+  have _h5846 : Nonempty (CofiniteTopology ℕ) := condition2616
   propLogic23 _ («conditional_rule.sum-not-path-connected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2617 : ¬(TopologyByExample.ArcConnectedSpace (sp73)) :=
-  propLogic2 _ _ fact2616 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp73)))
-private theorem fact2618 : LocallyConnectedSpace (sp73) :=
+private theorem fact2619 : ¬(TopologyByExample.ArcConnectedSpace (sp73)) :=
+  propLogic2 _ _ fact2618 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp73)))
+private theorem fact2620 : LocallyConnectedSpace (sp73) :=
   propLogic125 _ _ _ fact333 Shared01.fact82 («conditional_rule.sum-locally-connected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2619 : ¬(LocallyPathConnectedSpace (sp73)) :=
+private theorem fact2621 : ¬(LocallyPathConnectedSpace (sp73)) :=
   propLogic107 _ _ _ Shared01.fact80 («conditional_rule.sum-locally-path-connected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2620 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp73)) :=
+private theorem fact2622 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp73)) :=
   propLogic107 _ _ _ Shared01.fact81 («conditional_rule.sum-locally-arc-connected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2621 : ¬(TopologyByExample.BiconnectedSpace (sp73)) :=
-  propLogic2 _ _ fact2615 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp73)))
-private theorem fact2622 : ¬(TopologyByExample.HasDispersionPoint (sp73)) :=
-  propLogic33 _ _ _ fact2618 fact2616 (fun _ _ ↦ «conditional_rule.dispersion-point-locally-connected-implies-path-connected» (X := (sp73)))
-private theorem fact2623 : ¬(TopologyByExample.StronglyConnectedSpace (sp73)) :=
-  have _h5859 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
-  have _h5860 : Nonempty (CofiniteTopology ℕ) := condition2614
+private theorem fact2623 : ¬(TopologyByExample.BiconnectedSpace (sp73)) :=
+  propLogic2 _ _ fact2617 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp73)))
+private theorem fact2624 : ¬(TopologyByExample.HasDispersionPoint (sp73)) :=
+  propLogic33 _ _ _ fact2620 fact2618 (fun _ _ ↦ «conditional_rule.dispersion-point-locally-connected-implies-path-connected» (X := (sp73)))
+private theorem fact2625 : ¬(TopologyByExample.StronglyConnectedSpace (sp73)) :=
+  have _h5861 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
+  have _h5862 : Nonempty (CofiniteTopology ℕ) := condition2616
   propLogic23 _ («conditional_rule.sum-not-strongly-connected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2624 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp73)) :=
+private theorem fact2626 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp73)) :=
   propLogic108 _ _ _ Shared02.fact670 («conditional_rule.sum-totally-path-disconnected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2625 : ¬(TotallyDisconnectedSpace (sp73)) :=
+private theorem fact2627 : ¬(TotallyDisconnectedSpace (sp73)) :=
   propLogic107 _ _ _ Shared01.fact92 («conditional_rule.sum-totally-disconnected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2626 : ¬(TotallySeparatedSpace (sp73)) :=
+private theorem fact2628 : ¬(TotallySeparatedSpace (sp73)) :=
   propLogic107 _ _ _ Shared01.fact94 («conditional_rule.sum-totally-separated» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2627 : ¬(ZeroDimensionalSpace (sp73)) :=
+private theorem fact2629 : ¬(ZeroDimensionalSpace (sp73)) :=
   propLogic107 _ _ _ Shared01.fact69 («conditional_rule.sum-zero-dimensional» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2628 : ¬(TopologyByExample.ScatteredSpace (sp73)) :=
+private theorem fact2630 : ¬(TopologyByExample.ScatteredSpace (sp73)) :=
   propLogic107 _ _ _ Shared01.fact90 («conditional_rule.sum-scattered» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2629 : ¬(DiscreteTopology (sp73)) :=
+private theorem fact2631 : ¬(DiscreteTopology (sp73)) :=
   propLogic107 _ _ _ Shared01.fact74 («conditional_rule.sum-discrete» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2630 : ¬(TopologicalSpace.MetrizableSpace (sp73)) :=
+private theorem fact2632 : ¬(TopologicalSpace.MetrizableSpace (sp73)) :=
   propLogic107 _ _ _ Shared01.fact83 («conditional_rule.sum-metrizable» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2631 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp73)) :=
+private theorem fact2633 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp73)) :=
   propLogic107 _ _ _ Shared01.fact58 («conditional_rule.sum-completely-metrizable» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2632 : TopologyByExample.CountablyMetacompactSpace (sp73) :=
+private theorem fact2634 : TopologyByExample.CountablyMetacompactSpace (sp73) :=
   propLogic125 _ _ _ Shared02.fact647 Shared01.fact73 («conditional_rule.sum-countably-metacompact» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2633 : ¬(CompactSpace (sp73)) :=
+private theorem fact2635 : ¬(CompactSpace (sp73)) :=
   propLogic108 _ _ _ Shared02.fact632 («conditional_rule.sum-compact» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2634 : ParacompactSpace (sp73) :=
+private theorem fact2636 : ParacompactSpace (sp73) :=
   propLogic125 _ _ _ Shared02.fact657 Shared01.fact84 («conditional_rule.sum-paracompact» (X := (ℕ × WithTopology Bool ⊤)) (Y := (CofiniteTopology ℕ)))
-private theorem fact2635 : ¬(T0Space (sp21)) :=
+private theorem fact2637 : ¬(T0Space (sp21)) :=
   propLogic119 _ _ _ Shared02.fact666 («conditional_rule.sum-t0» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2636 : ¬(T1Space (sp21)) :=
+private theorem fact2638 : ¬(T1Space (sp21)) :=
   propLogic119 _ _ _ Shared02.fact667 («conditional_rule.sum-t1» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2637 : ¬(T2Space (sp21)) :=
+private theorem fact2639 : ¬(T2Space (sp21)) :=
   propLogic119 _ _ _ Shared02.fact668 («conditional_rule.sum-t2» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2638 : ¬(T25Space (sp21)) :=
+private theorem fact2640 : ¬(T25Space (sp21)) :=
   propLogic119 _ _ _ Shared02.fact672 («conditional_rule.sum-urysohn» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2639 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp21)) :=
+private theorem fact2641 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp21)) :=
   propLogic119 _ _ _ Shared02.fact649 («conditional_rule.sum-functionally-hausdorff» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2640 : ¬(RegularSpace (sp21)) :=
+private theorem fact2642 : ¬(RegularSpace (sp21)) :=
   propLogic122 _ _ _ Shared01.fact821 («conditional_rule.sum-regular» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2641 : ¬(CompletelyRegularSpace (sp21)) :=
+private theorem fact2643 : ¬(CompletelyRegularSpace (sp21)) :=
   propLogic122 _ _ _ Shared01.fact798 («conditional_rule.sum-completely-regular» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2642 : NormalSpace (sp21) :=
+private theorem fact2644 : NormalSpace (sp21) :=
   propLogic154 _ _ _ Shared01.fact817 Shared02.fact654 («conditional_rule.sum-normal» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2643 : ¬(PerfectlyNormalSpace (sp21)) :=
+private theorem fact2645 : ¬(PerfectlyNormalSpace (sp21)) :=
   propLogic122 _ _ _ Shared01.fact820 («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2644 : ¬(TopologyByExample.StronglyConnectedSpace (sp21)) :=
+private theorem fact2646 : ¬(TopologyByExample.StronglyConnectedSpace (sp21)) :=
   propLogic175 _ _ _ Shared02.fact664 («conditional_rule.sum-strongly-connected-summands» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2645 : ¬(PreconnectedSpace (sp21)) :=
-  propLogic33 _ _ _ fact326 fact2644 (fun _ _ ↦ «conditional_rule.connected-countable-implies-strongly-connected» (X := (sp21)))
-private theorem fact2646 : ¬(TopologyByExample.PathPreconnectedSpace (sp21)) :=
-  propLogic11 _ _ fact2645 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (sp21)))
-private theorem fact2647 : ¬(DiscreteTopology (sp21)) :=
+private theorem fact2647 : ¬(PreconnectedSpace (sp21)) :=
+  propLogic33 _ _ _ fact326 fact2646 (fun _ _ ↦ «conditional_rule.connected-countable-implies-strongly-connected» (X := (sp21)))
+private theorem fact2648 : ¬(TopologyByExample.PathPreconnectedSpace (sp21)) :=
+  propLogic11 _ _ fact2647 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (sp21)))
+private theorem fact2649 : ¬(DiscreteTopology (sp21)) :=
   propLogic119 _ _ _ Shared02.fact648 («conditional_rule.sum-discrete» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2648 : ¬(Subsingleton (sp21)) :=
-  propLogic11 _ _ fact2647 (fun _ ↦ «conditional_rule.subsingleton-implies-discrete» (X := (sp21)))
-private theorem fact2649 : ¬(TopologyByExample.ArcConnectedSpace (sp21)) :=
-  propLogic12 _ _ _ fact326 fact2648 (fun _ _ ↦ «conditional_rule.countable-arc-connected-implies-subsingleton» (X := (sp21)))
-private theorem fact2650 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp21)) :=
+private theorem fact2650 : ¬(Subsingleton (sp21)) :=
+  propLogic11 _ _ fact2649 (fun _ ↦ «conditional_rule.subsingleton-implies-discrete» (X := (sp21)))
+private theorem fact2651 : ¬(TopologyByExample.ArcConnectedSpace (sp21)) :=
+  propLogic12 _ _ _ fact326 fact2650 (fun _ _ ↦ «conditional_rule.countable-arc-connected-implies-subsingleton» (X := (sp21)))
+private theorem fact2652 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp21)) :=
   propLogic119 _ _ _ Shared02.fact650 («conditional_rule.sum-locally-arc-connected» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2651 : ¬(TopologyByExample.BiconnectedSpace (sp21)) :=
-  propLogic202 _ _ _ fact2635 fact312 (fun _ h2 ↦ «conditional_rule.biconnected-not-t0-implies-completely-normal» (X := (sp21)) (h2 := h2))
-private theorem fact2652 : ¬(TopologyByExample.HasDispersionPoint (sp21)) :=
+private theorem fact2653 : ¬(TopologyByExample.BiconnectedSpace (sp21)) :=
+  propLogic202 _ _ _ fact2637 fact312 (fun _ h2 ↦ «conditional_rule.biconnected-not-t0-implies-completely-normal» (X := (sp21)) (h2 := h2))
+private theorem fact2654 : ¬(TopologyByExample.HasDispersionPoint (sp21)) :=
   propLogic33 _ _ _ fact334 fact338 (fun _ _ ↦ «conditional_rule.dispersion-point-locally-connected-implies-locally-path-connected» (X := (sp21)))
-private theorem fact2653 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp21)) :=
+private theorem fact2655 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp21)) :=
   propLogic119 _ _ _ Shared02.fact670 («conditional_rule.sum-totally-path-disconnected» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2654 : ¬(TotallyDisconnectedSpace (sp21)) :=
+private theorem fact2656 : ¬(TotallyDisconnectedSpace (sp21)) :=
   propLogic119 _ _ _ Shared02.fact669 («conditional_rule.sum-totally-disconnected» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2655 : ¬(TotallySeparatedSpace (sp21)) :=
+private theorem fact2657 : ¬(TotallySeparatedSpace (sp21)) :=
   propLogic119 _ _ _ Shared02.fact671 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2656 : ¬(ZeroDimensionalSpace (sp21)) :=
+private theorem fact2658 : ¬(ZeroDimensionalSpace (sp21)) :=
   propLogic122 _ _ _ Shared01.fact833 («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2657 : ¬(TopologyByExample.ScatteredSpace (sp21)) :=
+private theorem fact2659 : ¬(TopologyByExample.ScatteredSpace (sp21)) :=
   propLogic119 _ _ _ Shared02.fact662 («conditional_rule.sum-scattered» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2658 : ¬(TopologicalSpace.MetrizableSpace (sp21)) :=
+private theorem fact2660 : ¬(TopologicalSpace.MetrizableSpace (sp21)) :=
   propLogic119 _ _ _ Shared02.fact651 («conditional_rule.sum-metrizable» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2659 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp21)) :=
+private theorem fact2661 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp21)) :=
   propLogic119 _ _ _ Shared02.fact633 («conditional_rule.sum-completely-metrizable» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2660 : TopologyByExample.CountablyMetacompactSpace (sp21) :=
+private theorem fact2662 : TopologyByExample.CountablyMetacompactSpace (sp21) :=
   propLogic154 _ _ _ Shared01.fact801 Shared02.fact647 («conditional_rule.sum-countably-metacompact» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2661 : ¬(CompactSpace (sp21)) :=
+private theorem fact2663 : ¬(CompactSpace (sp21)) :=
   propLogic119 _ _ _ Shared02.fact632 («conditional_rule.sum-compact» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2662 : ParacompactSpace (sp21) :=
+private theorem fact2664 : ParacompactSpace (sp21) :=
   propLogic154 _ _ _ Shared01.fact818 Shared02.fact657 («conditional_rule.sum-paracompact» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2663 : TopologyByExample.HasClosedPoint (sp3) :=
+private theorem fact2665 : TopologyByExample.HasClosedPoint (sp3) :=
   propLogic26 _ («conditional_rule.uniform-cone-has-closed-point» (X := (sp21)))
-private theorem fact2664 : ¬(T0Space (sp1)) :=
-  propLogic64 _ _ fact2663 («conditional_rule.indiscrete-tail-blowup-not-t0» (X := (sp3)))
-private theorem fact2665 : ¬(T1Space (sp1)) :=
-  propLogic11 _ _ fact2664 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (sp1)))
-private theorem fact2666 : TopologyByExample.PathPreconnectedSpace (sp3) :=
+private theorem fact2666 : ¬(T0Space (sp1)) :=
+  propLogic64 _ _ fact2665 («conditional_rule.indiscrete-tail-blowup-not-t0» (X := (sp3)))
+private theorem fact2667 : ¬(T1Space (sp1)) :=
+  propLogic11 _ _ fact2666 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (sp1)))
+private theorem fact2668 : TopologyByExample.PathPreconnectedSpace (sp3) :=
   propLogic26 _ («conditional_rule.uniform-cone-path-connected» (X := (sp21)))
-private theorem fact2667 : TopologyByExample.PathPreconnectedSpace (sp1) :=
-  propLogic62 _ _ _ fact2663 fact2666 («conditional_rule.indiscrete-tail-blowup-path-connected» (X := (sp3)))
-private theorem fact2668 : ¬(TopologyByExample.ArcConnectedSpace (sp1)) :=
-  propLogic25 _ _ fact2663 («conditional_rule.indiscrete-tail-blowup-not-arc-connected» (X := (sp3)))
-private theorem fact2669 : ¬(T2Space (sp1)) :=
-  propLogic8 _ _ _ fact2667 fact2668 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp1)))
-private theorem fact2670 : ¬(T25Space (sp1)) :=
-  propLogic11 _ _ fact2669 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (sp1)))
-private theorem fact2671 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp1)) :=
-  propLogic2 _ _ fact2670 (fun _ ↦ «conditional_rule.functionally-hausdorff-implies-urysohn» (X := (sp1)))
-private theorem fact2672 : ¬(RegularSpace (sp3)) :=
-  propLogic19 _ _ fact2640 («conditional_rule.uniform-cone-regular-reflection» (X := (sp21)))
-private theorem fact2673 : ¬(RegularSpace (sp1)) :=
-  propLogic63 _ _ _ fact2663 fact2672 («conditional_rule.indiscrete-tail-blowup-regular» (X := (sp3)))
-private theorem fact2674 : ¬(CompletelyRegularSpace (sp3)) :=
-  propLogic139 _ _ fact2641 («conditional_rule.uniform-cone-completely-regular» (X := (sp21)))
-private theorem fact2675 : ¬(CompletelyRegularSpace (sp1)) :=
-  propLogic61 _ _ _ fact2663 fact2674 («conditional_rule.indiscrete-tail-blowup-completely-regular» (X := (sp3)))
-private theorem fact2676 : TopologyByExample.CountablyParacompactSpace (ℕ × WithTopology Bool ⊤) :=
-  have _h5970 : Nonempty ℕ := condition294
+private theorem fact2669 : TopologyByExample.PathPreconnectedSpace (sp1) :=
+  propLogic62 _ _ _ fact2665 fact2668 («conditional_rule.indiscrete-tail-blowup-path-connected» (X := (sp3)))
+private theorem fact2670 : ¬(TopologyByExample.ArcConnectedSpace (sp1)) :=
+  propLogic25 _ _ fact2665 («conditional_rule.indiscrete-tail-blowup-not-arc-connected» (X := (sp3)))
+private theorem fact2671 : ¬(T2Space (sp1)) :=
+  propLogic8 _ _ _ fact2669 fact2670 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp1)))
+private theorem fact2672 : ¬(T25Space (sp1)) :=
+  propLogic11 _ _ fact2671 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (sp1)))
+private theorem fact2673 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp1)) :=
+  propLogic2 _ _ fact2672 (fun _ ↦ «conditional_rule.functionally-hausdorff-implies-urysohn» (X := (sp1)))
+private theorem fact2674 : ¬(RegularSpace (sp3)) :=
+  propLogic19 _ _ fact2642 («conditional_rule.uniform-cone-regular-reflection» (X := (sp21)))
+private theorem fact2675 : ¬(RegularSpace (sp1)) :=
+  propLogic63 _ _ _ fact2665 fact2674 («conditional_rule.indiscrete-tail-blowup-regular» (X := (sp3)))
+private theorem fact2676 : ¬(CompletelyRegularSpace (sp3)) :=
+  propLogic139 _ _ fact2643 («conditional_rule.uniform-cone-completely-regular» (X := (sp21)))
+private theorem fact2677 : ¬(CompletelyRegularSpace (sp1)) :=
+  propLogic61 _ _ _ fact2665 fact2676 («conditional_rule.indiscrete-tail-blowup-completely-regular» (X := (sp3)))
+private theorem fact2678 : TopologyByExample.CountablyParacompactSpace (ℕ × WithTopology Bool ⊤) :=
+  have _h5972 : Nonempty ℕ := condition294
   propLogic52 _ _ _ Shared02.fact628 Shared03.fact441 («conditional_rule.product-with-discrete-first-factor-countably-paracompact» (X := (ℕ)) (Y := (WithTopology Bool ⊤)))
-private theorem fact2677 : TopologyByExample.CountablyParacompactSpace (sp21) :=
-  propLogic154 _ _ _ Shared01.fact800 fact2676 («conditional_rule.sum-countably-paracompact» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2678 : NormalSpace (sp3) :=
-  propLogic57 _ _ _ fact2642 fact2677 («conditional_rule.uniform-cone-normal-countably-paracompact» (X := (sp21)))
-private theorem fact2679 : NormalSpace (sp1) :=
-  propLogic62 _ _ _ fact2663 fact2678 («conditional_rule.indiscrete-tail-blowup-normal» (X := (sp3)))
-private theorem fact2680 : ¬(CompletelyNormalSpace (sp3)) :=
+private theorem fact2679 : TopologyByExample.CountablyParacompactSpace (sp21) :=
+  propLogic154 _ _ _ Shared01.fact800 fact2678 («conditional_rule.sum-countably-paracompact» (X := (TopologyByExample.OpenExtension (TopologyByExample.KirchSpace))) (Y := (ℕ × WithTopology Bool ⊤)))
+private theorem fact2680 : NormalSpace (sp3) :=
+  propLogic57 _ _ _ fact2644 fact2679 («conditional_rule.uniform-cone-normal-countably-paracompact» (X := (sp21)))
+private theorem fact2681 : NormalSpace (sp1) :=
+  propLogic62 _ _ _ fact2665 fact2680 («conditional_rule.indiscrete-tail-blowup-normal» (X := (sp3)))
+private theorem fact2682 : ¬(CompletelyNormalSpace (sp3)) :=
   propLogic19 _ _ fact312 («conditional_rule.uniform-cone-completely-normal-reflection» (X := (sp21)))
-private theorem fact2681 : ¬(CompletelyNormalSpace (sp1)) :=
-  propLogic61 _ _ _ fact2663 fact2680 («conditional_rule.indiscrete-tail-blowup-completely-normal» (X := (sp3)))
-private theorem fact2682 : ¬(PerfectlyNormalSpace (sp3)) :=
-  propLogic13 _ _ fact2643 («conditional_rule.uniform-cone-perfectly-normal» (X := (sp21)))
-private theorem fact2683 : ¬(PerfectlyNormalSpace (sp1)) :=
-  propLogic63 _ _ _ fact2663 fact2682 («conditional_rule.indiscrete-tail-blowup-perfectly-normal» (X := (sp3)))
-private theorem fact2684 : PreconnectedSpace (sp3) :=
-  propLogic3 _ _ fact2666 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (sp3)))
-private theorem fact2685 : PreconnectedSpace (sp1) :=
-  propLogic60 _ _ _ fact2663 fact2684 («conditional_rule.indiscrete-tail-blowup-connected» (X := (sp3)))
-private theorem fact2686 : LocallyConnectedSpace (sp3) :=
+private theorem fact2683 : ¬(CompletelyNormalSpace (sp1)) :=
+  propLogic61 _ _ _ fact2665 fact2682 («conditional_rule.indiscrete-tail-blowup-completely-normal» (X := (sp3)))
+private theorem fact2684 : ¬(PerfectlyNormalSpace (sp3)) :=
+  propLogic13 _ _ fact2645 («conditional_rule.uniform-cone-perfectly-normal» (X := (sp21)))
+private theorem fact2685 : ¬(PerfectlyNormalSpace (sp1)) :=
+  propLogic63 _ _ _ fact2665 fact2684 («conditional_rule.indiscrete-tail-blowup-perfectly-normal» (X := (sp3)))
+private theorem fact2686 : PreconnectedSpace (sp3) :=
+  propLogic3 _ _ fact2668 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (sp3)))
+private theorem fact2687 : PreconnectedSpace (sp1) :=
+  propLogic60 _ _ _ fact2665 fact2686 («conditional_rule.indiscrete-tail-blowup-connected» (X := (sp3)))
+private theorem fact2688 : LocallyConnectedSpace (sp3) :=
   propLogic4 _ _ fact334 (fun _ ↦ «conditional_rule.uniform-cone-locally-connected» (X := (sp21)))
-private theorem fact2687 : LocallyConnectedSpace (sp1) :=
-  propLogic62 _ _ _ fact2663 fact2686 («conditional_rule.indiscrete-tail-blowup-locally-connected» (X := (sp3)))
-private theorem fact2688 : ¬(LocallyPathConnectedSpace (sp3)) :=
+private theorem fact2689 : LocallyConnectedSpace (sp1) :=
+  propLogic62 _ _ _ fact2665 fact2688 («conditional_rule.indiscrete-tail-blowup-locally-connected» (X := (sp3)))
+private theorem fact2690 : ¬(LocallyPathConnectedSpace (sp3)) :=
   propLogic19 _ _ fact338 («conditional_rule.uniform-cone-locally-path-connected-reflection» (X := (sp21)))
-private theorem fact2689 : ¬(LocallyPathConnectedSpace (sp1)) :=
-  propLogic63 _ _ _ fact2663 fact2688 («conditional_rule.indiscrete-tail-blowup-locally-path-connected» (X := (sp3)))
-private theorem fact2690 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp1)) :=
-  propLogic64 _ _ fact2663 («conditional_rule.indiscrete-tail-blowup-not-locally-arc-connected» (X := (sp3)))
-private theorem fact2691 : ¬(TopologyByExample.BiconnectedSpace (sp1)) :=
-  propLogic25 _ _ fact2663 («conditional_rule.indiscrete-tail-blowup-not-biconnected» (X := (sp3)))
-private theorem fact2692 : ¬(TopologyByExample.HasDispersionPoint (sp1)) :=
-  propLogic11 _ _ fact2691 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp1)))
-private theorem fact2693 : ¬(TopologyByExample.StronglyConnectedSpace (sp1)) :=
-  propLogic64 _ _ fact2663 («conditional_rule.indiscrete-tail-blowup-not-strongly-connected» (X := (sp3)))
-private theorem fact2694 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp1)) :=
-  propLogic64 _ _ fact2663 («conditional_rule.indiscrete-tail-blowup-not-totally-path-disconnected» (X := (sp3)))
-private theorem fact2695 : ¬(TotallyDisconnectedSpace (sp1)) :=
-  propLogic2 _ _ fact2694 (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (sp1)))
-private theorem fact2696 : ¬(TotallySeparatedSpace (sp1)) :=
-  propLogic11 _ _ fact2669 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (sp1)))
-private theorem fact2697 : ¬(ZeroDimensionalSpace (sp1)) :=
-  propLogic64 _ _ fact2663 («conditional_rule.indiscrete-tail-blowup-not-zero-dimensional» (X := (sp3)))
-private theorem fact2698 : ¬(TopologyByExample.ScatteredSpace (sp1)) :=
-  propLogic2 _ _ fact2664 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (sp1)))
-private theorem fact2699 : ¬(WeaklyLocallyCompactSpace (sp3)) :=
-  propLogic139 _ _ fact2661 («conditional_rule.uniform-cone-weakly-locally-compact» (X := (sp21)))
-private theorem fact2700 : ¬(WeaklyLocallyCompactSpace (sp1)) :=
-  propLogic63 _ _ _ fact2663 fact2699 («conditional_rule.indiscrete-tail-blowup-weakly-locally-compact» (X := (sp3)))
-private theorem fact2701 : ¬(DiscreteTopology (sp1)) :=
-  propLogic2 _ _ fact2700 (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (sp1)))
-private theorem fact2702 : ¬(TopologicalSpace.MetrizableSpace (sp1)) :=
-  propLogic2 _ _ fact2673 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (sp1)))
-private theorem fact2703 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp1)) :=
-  propLogic33 _ _ _ fact2687 fact2689 (fun _ _ ↦ «conditional_rule.completely-metrizable-locally-connected-implies-locally-path-connected» (X := (sp1)))
-private theorem fact2704 : TopologyByExample.CountablyMetacompactSpace (sp3) :=
-  propLogic134 _ _ fact2660 («conditional_rule.uniform-cone-countably-metacompact» (X := (sp21)))
-private theorem fact2705 : TopologyByExample.CountablyMetacompactSpace (sp1) :=
-  propLogic60 _ _ _ fact2663 fact2704 («conditional_rule.indiscrete-tail-blowup-countably-metacompact» (X := (sp3)))
-private theorem fact2706 : ¬(CompactSpace (sp3)) :=
-  propLogic19 _ _ fact2661 («conditional_rule.uniform-cone-compact-reflection» (X := (sp21)))
-private theorem fact2707 : ¬(CompactSpace (sp1)) :=
-  propLogic61 _ _ _ fact2663 fact2706 («conditional_rule.indiscrete-tail-blowup-compact» (X := (sp3)))
-private theorem fact2708 : ParacompactSpace (sp3) :=
-  propLogic14 _ _ fact2662 («conditional_rule.uniform-cone-paracompact» (X := (sp21)))
-private theorem fact2709 : ParacompactSpace (sp1) :=
-  propLogic62 _ _ _ fact2663 fact2708 («conditional_rule.indiscrete-tail-blowup-paracompact» (X := (sp3)))
-private theorem fact2710 : ¬(T0Space (sp3)) :=
-  propLogic139 _ _ fact2635 («conditional_rule.uniform-cone-t0» (X := (sp21)))
-private theorem fact2711 : ¬(T1Space (sp3)) :=
-  propLogic139 _ _ fact2636 («conditional_rule.uniform-cone-t1» (X := (sp21)))
-private theorem fact2712 : ¬(T2Space (sp3)) :=
-  propLogic19 _ _ fact2637 («conditional_rule.uniform-cone-t2-reflection» (X := (sp21)))
-private theorem fact2713 : ¬(T25Space (sp3)) :=
-  propLogic139 _ _ fact2638 («conditional_rule.uniform-cone-urysohn» (X := (sp21)))
-private theorem fact2714 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp3)) :=
-  propLogic139 _ _ fact2639 («conditional_rule.uniform-cone-functionally-hausdorff» (X := (sp21)))
-private theorem fact2715 : TopologyByExample.ArcConnectedSpace (sp3) :=
+private theorem fact2691 : ¬(LocallyPathConnectedSpace (sp1)) :=
+  propLogic63 _ _ _ fact2665 fact2690 («conditional_rule.indiscrete-tail-blowup-locally-path-connected» (X := (sp3)))
+private theorem fact2692 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp1)) :=
+  propLogic64 _ _ fact2665 («conditional_rule.indiscrete-tail-blowup-not-locally-arc-connected» (X := (sp3)))
+private theorem fact2693 : ¬(TopologyByExample.BiconnectedSpace (sp1)) :=
+  propLogic25 _ _ fact2665 («conditional_rule.indiscrete-tail-blowup-not-biconnected» (X := (sp3)))
+private theorem fact2694 : ¬(TopologyByExample.HasDispersionPoint (sp1)) :=
+  propLogic11 _ _ fact2693 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp1)))
+private theorem fact2695 : ¬(TopologyByExample.StronglyConnectedSpace (sp1)) :=
+  propLogic64 _ _ fact2665 («conditional_rule.indiscrete-tail-blowup-not-strongly-connected» (X := (sp3)))
+private theorem fact2696 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp1)) :=
+  propLogic64 _ _ fact2665 («conditional_rule.indiscrete-tail-blowup-not-totally-path-disconnected» (X := (sp3)))
+private theorem fact2697 : ¬(TotallyDisconnectedSpace (sp1)) :=
+  propLogic2 _ _ fact2696 (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (sp1)))
+private theorem fact2698 : ¬(TotallySeparatedSpace (sp1)) :=
+  propLogic11 _ _ fact2671 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (sp1)))
+private theorem fact2699 : ¬(ZeroDimensionalSpace (sp1)) :=
+  propLogic64 _ _ fact2665 («conditional_rule.indiscrete-tail-blowup-not-zero-dimensional» (X := (sp3)))
+private theorem fact2700 : ¬(TopologyByExample.ScatteredSpace (sp1)) :=
+  propLogic2 _ _ fact2666 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (sp1)))
+private theorem fact2701 : ¬(WeaklyLocallyCompactSpace (sp3)) :=
+  propLogic139 _ _ fact2663 («conditional_rule.uniform-cone-weakly-locally-compact» (X := (sp21)))
+private theorem fact2702 : ¬(WeaklyLocallyCompactSpace (sp1)) :=
+  propLogic63 _ _ _ fact2665 fact2701 («conditional_rule.indiscrete-tail-blowup-weakly-locally-compact» (X := (sp3)))
+private theorem fact2703 : ¬(DiscreteTopology (sp1)) :=
+  propLogic2 _ _ fact2702 (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (sp1)))
+private theorem fact2704 : ¬(TopologicalSpace.MetrizableSpace (sp1)) :=
+  propLogic2 _ _ fact2675 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (sp1)))
+private theorem fact2705 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp1)) :=
+  propLogic33 _ _ _ fact2689 fact2691 (fun _ _ ↦ «conditional_rule.completely-metrizable-locally-connected-implies-locally-path-connected» (X := (sp1)))
+private theorem fact2706 : TopologyByExample.CountablyMetacompactSpace (sp3) :=
+  propLogic134 _ _ fact2662 («conditional_rule.uniform-cone-countably-metacompact» (X := (sp21)))
+private theorem fact2707 : TopologyByExample.CountablyMetacompactSpace (sp1) :=
+  propLogic60 _ _ _ fact2665 fact2706 («conditional_rule.indiscrete-tail-blowup-countably-metacompact» (X := (sp3)))
+private theorem fact2708 : ¬(CompactSpace (sp3)) :=
+  propLogic19 _ _ fact2663 («conditional_rule.uniform-cone-compact-reflection» (X := (sp21)))
+private theorem fact2709 : ¬(CompactSpace (sp1)) :=
+  propLogic61 _ _ _ fact2665 fact2708 («conditional_rule.indiscrete-tail-blowup-compact» (X := (sp3)))
+private theorem fact2710 : ParacompactSpace (sp3) :=
+  propLogic14 _ _ fact2664 («conditional_rule.uniform-cone-paracompact» (X := (sp21)))
+private theorem fact2711 : ParacompactSpace (sp1) :=
+  propLogic62 _ _ _ fact2665 fact2710 («conditional_rule.indiscrete-tail-blowup-paracompact» (X := (sp3)))
+private theorem fact2712 : ¬(T0Space (sp3)) :=
+  propLogic139 _ _ fact2637 («conditional_rule.uniform-cone-t0» (X := (sp21)))
+private theorem fact2713 : ¬(T1Space (sp3)) :=
+  propLogic139 _ _ fact2638 («conditional_rule.uniform-cone-t1» (X := (sp21)))
+private theorem fact2714 : ¬(T2Space (sp3)) :=
+  propLogic19 _ _ fact2639 («conditional_rule.uniform-cone-t2-reflection» (X := (sp21)))
+private theorem fact2715 : ¬(T25Space (sp3)) :=
+  propLogic139 _ _ fact2640 («conditional_rule.uniform-cone-urysohn» (X := (sp21)))
+private theorem fact2716 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp3)) :=
+  propLogic139 _ _ fact2641 («conditional_rule.uniform-cone-functionally-hausdorff» (X := (sp21)))
+private theorem fact2717 : TopologyByExample.ArcConnectedSpace (sp3) :=
   propLogic26 _ («conditional_rule.uniform-cone-arc-connected-unconditional» (X := (sp21)))
-private theorem fact2716 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp3)) :=
-  propLogic2 _ _ fact2688 (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (sp3)))
-private theorem fact2717 : ¬(TopologyByExample.BiconnectedSpace (sp3)) :=
-  have _h6050 : Nonempty (sp21) := condition296
+private theorem fact2718 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp3)) :=
+  propLogic2 _ _ fact2690 (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (sp3)))
+private theorem fact2719 : ¬(TopologyByExample.BiconnectedSpace (sp3)) :=
+  have _h6052 : Nonempty (sp21) := condition296
   propLogic23 _ («conditional_rule.uniform-cone-not-biconnected» (X := (sp21)))
-private theorem fact2718 : ¬(TopologyByExample.HasDispersionPoint (sp3)) :=
-  propLogic11 _ _ fact2717 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp3)))
-private theorem fact2719 : ¬(TopologyByExample.StronglyConnectedSpace (sp3)) :=
-  have _h6055 : Nonempty (sp21) := condition296
+private theorem fact2720 : ¬(TopologyByExample.HasDispersionPoint (sp3)) :=
+  propLogic11 _ _ fact2719 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp3)))
+private theorem fact2721 : ¬(TopologyByExample.StronglyConnectedSpace (sp3)) :=
+  have _h6057 : Nonempty (sp21) := condition296
   propLogic23 _ («conditional_rule.uniform-cone-not-strongly-connected» (X := (sp21)))
-private theorem fact2720 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp3)) :=
-  propLogic11 _ _ fact2711 (fun _ ↦ «conditional_rule.totally-path-disconnected-implies-t1» (X := (sp3)))
-private theorem fact2721 : ¬(TotallyDisconnectedSpace (sp3)) :=
-  propLogic11 _ _ fact2711 (fun _ ↦ «conditional_rule.totally-disconnected-implies-t1» (X := (sp3)))
-private theorem fact2722 : ¬(TotallySeparatedSpace (sp3)) :=
-  propLogic11 _ _ fact2712 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (sp3)))
-private theorem fact2723 : ¬(ZeroDimensionalSpace (sp3)) :=
-  have _h6064 : Nonempty (sp21) := condition296
+private theorem fact2722 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp3)) :=
+  propLogic11 _ _ fact2713 (fun _ ↦ «conditional_rule.totally-path-disconnected-implies-t1» (X := (sp3)))
+private theorem fact2723 : ¬(TotallyDisconnectedSpace (sp3)) :=
+  propLogic11 _ _ fact2713 (fun _ ↦ «conditional_rule.totally-disconnected-implies-t1» (X := (sp3)))
+private theorem fact2724 : ¬(TotallySeparatedSpace (sp3)) :=
+  propLogic11 _ _ fact2714 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (sp3)))
+private theorem fact2725 : ¬(ZeroDimensionalSpace (sp3)) :=
+  have _h6066 : Nonempty (sp21) := condition296
   propLogic23 _ («conditional_rule.uniform-cone-not-zero-dimensional» (X := (sp21)))
-private theorem fact2724 : ¬(TopologyByExample.ScatteredSpace (sp3)) :=
-  have _h6067 : Nonempty (sp21) := condition296
+private theorem fact2726 : ¬(TopologyByExample.ScatteredSpace (sp3)) :=
+  have _h6069 : Nonempty (sp21) := condition296
   propLogic23 _ («conditional_rule.uniform-cone-not-scattered» (X := (sp21)))
-private theorem fact2725 : ¬(TopologicalSpace.MetrizableSpace (sp3)) :=
-  propLogic19 _ _ fact2658 («conditional_rule.uniform-cone-metrizable-reflection» (X := (sp21)))
-private theorem fact2726 : ¬(DiscreteTopology (sp3)) :=
-  propLogic2 _ _ fact2725 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (sp3)))
-private theorem fact2727 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp3)) :=
-  propLogic19 _ _ fact2659 («conditional_rule.uniform-cone-completely-metrizable-reflection» (X := (sp21)))
-private theorem fact2728 : ¬(T0Space (sp65)) :=
+private theorem fact2727 : ¬(TopologicalSpace.MetrizableSpace (sp3)) :=
+  propLogic19 _ _ fact2660 («conditional_rule.uniform-cone-metrizable-reflection» (X := (sp21)))
+private theorem fact2728 : ¬(DiscreteTopology (sp3)) :=
+  propLogic2 _ _ fact2727 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (sp3)))
+private theorem fact2729 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp3)) :=
+  propLogic19 _ _ fact2661 («conditional_rule.uniform-cone-completely-metrizable-reflection» (X := (sp21)))
+private theorem fact2730 : ¬(T0Space (sp65)) :=
   propLogic108 _ _ _ Shared02.fact666 («conditional_rule.sum-t0» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2729 : ¬(T1Space (sp65)) :=
+private theorem fact2731 : ¬(T1Space (sp65)) :=
   propLogic108 _ _ _ Shared02.fact667 («conditional_rule.sum-t1» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2730 : ¬(T2Space (sp65)) :=
+private theorem fact2732 : ¬(T2Space (sp65)) :=
   propLogic108 _ _ _ Shared02.fact668 («conditional_rule.sum-t2» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2731 : ¬(T25Space (sp65)) :=
+private theorem fact2733 : ¬(T25Space (sp65)) :=
   propLogic108 _ _ _ Shared02.fact672 («conditional_rule.sum-urysohn» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2732 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp65)) :=
+private theorem fact2734 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp65)) :=
   propLogic108 _ _ _ Shared02.fact649 («conditional_rule.sum-functionally-hausdorff» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2733 : RegularSpace (sp65) :=
+private theorem fact2735 : RegularSpace (sp65) :=
   propLogic125 _ _ _ Shared02.fact661 Shared03.fact180 («conditional_rule.sum-regular» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2734 : CompletelyRegularSpace (sp65) :=
+private theorem fact2736 : CompletelyRegularSpace (sp65) :=
   propLogic125 _ _ _ Shared02.fact639 Shared03.fact157 («conditional_rule.sum-completely-regular» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2735 : NormalSpace (sp65) :=
+private theorem fact2737 : NormalSpace (sp65) :=
   propLogic125 _ _ _ Shared02.fact654 Shared03.fact174 («conditional_rule.sum-normal» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2736 : ¬(CompletelyNormalSpace (sp65)) :=
+private theorem fact2738 : ¬(CompletelyNormalSpace (sp65)) :=
   propLogic107 _ _ _ Shared03.fact151 («conditional_rule.sum-completely-normal» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2737 : ¬(PerfectlyNormalSpace (sp65)) :=
+private theorem fact2739 : ¬(PerfectlyNormalSpace (sp65)) :=
   propLogic107 _ _ _ Shared03.fact152 («conditional_rule.sum-perfectly-normal» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2738 : ¬(PreconnectedSpace (sp65)) :=
-  have _h6096 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
-  have _h6097 : Nonempty TopologyByExample.ContinuumCube := condition412
+private theorem fact2740 : ¬(PreconnectedSpace (sp65)) :=
+  have _h6098 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
+  have _h6099 : Nonempty TopologyByExample.ContinuumCube := condition412
   propLogic23 _ («conditional_rule.sum-not-connected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2739 : ¬(TopologyByExample.PathPreconnectedSpace (sp65)) :=
-  have _h6100 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
-  have _h6101 : Nonempty TopologyByExample.ContinuumCube := condition412
+private theorem fact2741 : ¬(TopologyByExample.PathPreconnectedSpace (sp65)) :=
+  have _h6102 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
+  have _h6103 : Nonempty TopologyByExample.ContinuumCube := condition412
   propLogic23 _ («conditional_rule.sum-not-path-connected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2740 : ¬(TopologyByExample.ArcConnectedSpace (sp65)) :=
-  propLogic2 _ _ fact2739 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp65)))
-private theorem fact2741 : LocallyConnectedSpace (sp65) :=
+private theorem fact2742 : ¬(TopologyByExample.ArcConnectedSpace (sp65)) :=
+  propLogic2 _ _ fact2741 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp65)))
+private theorem fact2743 : LocallyConnectedSpace (sp65) :=
   propLogic125 _ _ _ fact333 Shared03.fact173 («conditional_rule.sum-locally-connected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2742 : LocallyPathConnectedSpace (ℕ × WithTopology Bool ⊤) :=
+private theorem fact2744 : LocallyPathConnectedSpace (ℕ × WithTopology Bool ⊤) :=
   propLogic42 _ _ _ Shared00.fact314 Shared03.fact449 (fun _ _ ↦ «conditional_rule.product-locally-path-connected.forward» (X := (ℕ)) (Y := (WithTopology Bool ⊤)))
-private theorem fact2743 : LocallyPathConnectedSpace (sp65) :=
-  propLogic125 _ _ _ fact2742 Shared03.fact172 («conditional_rule.sum-locally-path-connected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2744 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp65)) :=
+private theorem fact2745 : LocallyPathConnectedSpace (sp65) :=
+  propLogic125 _ _ _ fact2744 Shared03.fact172 («conditional_rule.sum-locally-path-connected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
+private theorem fact2746 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp65)) :=
   propLogic108 _ _ _ Shared02.fact650 («conditional_rule.sum-locally-arc-connected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2745 : ¬(TopologyByExample.BiconnectedSpace (sp65)) :=
-  propLogic2 _ _ fact2738 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp65)))
-private theorem fact2746 : ¬(TopologyByExample.HasDispersionPoint (sp65)) :=
-  propLogic33 _ _ _ fact2741 fact2739 (fun _ _ ↦ «conditional_rule.dispersion-point-locally-connected-implies-path-connected» (X := (sp65)))
-private theorem fact2747 : ¬(TopologyByExample.StronglyConnectedSpace (sp65)) :=
-  have _h6118 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
-  have _h6119 : Nonempty TopologyByExample.ContinuumCube := condition412
+private theorem fact2747 : ¬(TopologyByExample.BiconnectedSpace (sp65)) :=
+  propLogic2 _ _ fact2740 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp65)))
+private theorem fact2748 : ¬(TopologyByExample.HasDispersionPoint (sp65)) :=
+  propLogic33 _ _ _ fact2743 fact2741 (fun _ _ ↦ «conditional_rule.dispersion-point-locally-connected-implies-path-connected» (X := (sp65)))
+private theorem fact2749 : ¬(TopologyByExample.StronglyConnectedSpace (sp65)) :=
+  have _h6120 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
+  have _h6121 : Nonempty TopologyByExample.ContinuumCube := condition412
   propLogic23 _ («conditional_rule.sum-not-strongly-connected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2748 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp65)) :=
+private theorem fact2750 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp65)) :=
   propLogic107 _ _ _ Shared03.fact182 («conditional_rule.sum-totally-path-disconnected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2749 : ¬(TotallyDisconnectedSpace (sp65)) :=
+private theorem fact2751 : ¬(TotallyDisconnectedSpace (sp65)) :=
   propLogic107 _ _ _ Shared03.fact181 («conditional_rule.sum-totally-disconnected» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2750 : ¬(TotallySeparatedSpace (sp65)) :=
+private theorem fact2752 : ¬(TotallySeparatedSpace (sp65)) :=
   propLogic107 _ _ _ Shared03.fact183 («conditional_rule.sum-totally-separated» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2751 : ¬(ZeroDimensionalSpace (sp65)) :=
+private theorem fact2753 : ¬(ZeroDimensionalSpace (sp65)) :=
   propLogic107 _ _ _ Shared03.fact185 («conditional_rule.sum-zero-dimensional» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2752 : ¬(TopologyByExample.ScatteredSpace (sp65)) :=
+private theorem fact2754 : ¬(TopologyByExample.ScatteredSpace (sp65)) :=
   propLogic107 _ _ _ Shared03.fact164 («conditional_rule.sum-scattered» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2753 : ¬(DiscreteTopology (sp65)) :=
+private theorem fact2755 : ¬(DiscreteTopology (sp65)) :=
   propLogic107 _ _ _ Shared03.fact165 («conditional_rule.sum-discrete» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2754 : ¬(TopologicalSpace.MetrizableSpace (sp65)) :=
+private theorem fact2756 : ¬(TopologicalSpace.MetrizableSpace (sp65)) :=
   propLogic107 _ _ _ Shared03.fact153 («conditional_rule.sum-metrizable» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2755 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp65)) :=
+private theorem fact2757 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp65)) :=
   propLogic107 _ _ _ Shared03.fact154 («conditional_rule.sum-completely-metrizable» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2756 : TopologyByExample.CountablyMetacompactSpace (sp65) :=
+private theorem fact2758 : TopologyByExample.CountablyMetacompactSpace (sp65) :=
   propLogic125 _ _ _ Shared02.fact647 Shared03.fact162 («conditional_rule.sum-countably-metacompact» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2757 : ¬(CompactSpace (sp65)) :=
+private theorem fact2759 : ¬(CompactSpace (sp65)) :=
   propLogic108 _ _ _ Shared02.fact632 («conditional_rule.sum-compact» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2758 : ParacompactSpace (sp65) :=
+private theorem fact2760 : ParacompactSpace (sp65) :=
   propLogic125 _ _ _ Shared02.fact657 Shared03.fact178 («conditional_rule.sum-paracompact» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ContinuumCube)))
-private theorem fact2759 : ¬(T0Space (sp60)) :=
+private theorem fact2761 : ¬(T0Space (sp60)) :=
   propLogic119 _ _ _ Shared02.fact666 («conditional_rule.sum-t0» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2760 : ¬(T1Space (sp60)) :=
+private theorem fact2762 : ¬(T1Space (sp60)) :=
   propLogic119 _ _ _ Shared02.fact667 («conditional_rule.sum-t1» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2761 : ¬(T2Space (sp60)) :=
+private theorem fact2763 : ¬(T2Space (sp60)) :=
   propLogic119 _ _ _ Shared02.fact668 («conditional_rule.sum-t2» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2762 : ¬(T25Space (sp60)) :=
+private theorem fact2764 : ¬(T25Space (sp60)) :=
   propLogic119 _ _ _ Shared02.fact672 («conditional_rule.sum-urysohn» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2763 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp60)) :=
+private theorem fact2765 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp60)) :=
   propLogic119 _ _ _ Shared02.fact649 («conditional_rule.sum-functionally-hausdorff» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2764 : RegularSpace (sp60) :=
+private theorem fact2766 : RegularSpace (sp60) :=
   propLogic154 _ _ _ Shared03.fact237 Shared02.fact661 («conditional_rule.sum-regular» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2765 : CompletelyRegularSpace (sp60) :=
+private theorem fact2767 : CompletelyRegularSpace (sp60) :=
   propLogic154 _ _ _ Shared03.fact220 Shared02.fact639 («conditional_rule.sum-completely-regular» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2766 : NormalSpace (sp60) :=
+private theorem fact2768 : NormalSpace (sp60) :=
   propLogic154 _ _ _ Shared03.fact234 Shared02.fact654 («conditional_rule.sum-normal» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2767 : CompletelyNormalSpace (sp60) :=
+private theorem fact2769 : CompletelyNormalSpace (sp60) :=
   propLogic154 _ _ _ Shared03.fact218 Shared02.fact636 («conditional_rule.sum-completely-normal» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2768 : ¬(PerfectlyNormalSpace (sp60)) :=
+private theorem fact2770 : ¬(PerfectlyNormalSpace (sp60)) :=
   propLogic122 _ _ _ Shared03.fact236 («conditional_rule.sum-perfectly-normal» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem condition2769 : Nonempty (OnePoint (WithDiscreteTopology ℝ)) := by
-  have h6164 : Nonempty (OnePoint (WithDiscreteTopology ℝ)) := (by
+private theorem condition2771 : Nonempty (OnePoint (WithDiscreteTopology ℝ)) := by
+  have h6166 : Nonempty (OnePoint (WithDiscreteTopology ℝ)) := (by
     let X := WithDiscreteTopology ℝ
     exact (inferInstance))
-  exact h6164
-private theorem fact2770 : ¬(PreconnectedSpace (sp60)) :=
-  have _h6165 : Nonempty (OnePoint (WithDiscreteTopology ℝ)) := condition2769
-  have _h6166 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
+  exact h6166
+private theorem fact2772 : ¬(PreconnectedSpace (sp60)) :=
+  have _h6167 : Nonempty (OnePoint (WithDiscreteTopology ℝ)) := condition2771
+  have _h6168 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
   propLogic23 _ («conditional_rule.sum-not-connected» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2771 : ¬(TopologyByExample.PathPreconnectedSpace (sp60)) :=
-  have _h6169 : Nonempty (OnePoint (WithDiscreteTopology ℝ)) := condition2769
-  have _h6170 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
+private theorem fact2773 : ¬(TopologyByExample.PathPreconnectedSpace (sp60)) :=
+  have _h6171 : Nonempty (OnePoint (WithDiscreteTopology ℝ)) := condition2771
+  have _h6172 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
   propLogic23 _ («conditional_rule.sum-not-path-connected» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2772 : ¬(TopologyByExample.ArcConnectedSpace (sp60)) :=
-  propLogic2 _ _ fact2771 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp60)))
-private theorem fact2773 : ¬(LocallyConnectedSpace (sp60)) :=
+private theorem fact2774 : ¬(TopologyByExample.ArcConnectedSpace (sp60)) :=
+  propLogic2 _ _ fact2773 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp60)))
+private theorem fact2775 : ¬(LocallyConnectedSpace (sp60)) :=
   propLogic122 _ _ _ Shared03.fact232 («conditional_rule.sum-locally-connected» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2774 : ¬(LocallyPathConnectedSpace (sp60)) :=
+private theorem fact2776 : ¬(LocallyPathConnectedSpace (sp60)) :=
   propLogic122 _ _ _ Shared03.fact233 («conditional_rule.sum-locally-path-connected» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2775 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp60)) :=
+private theorem fact2777 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp60)) :=
   propLogic122 _ _ _ Shared03.fact231 («conditional_rule.sum-locally-arc-connected» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2776 : ¬(TopologyByExample.BiconnectedSpace (sp60)) :=
-  propLogic2 _ _ fact2770 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp60)))
-private theorem fact2777 : ¬(TopologyByExample.HasDispersionPoint (sp60)) :=
-  propLogic11 _ _ fact2776 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp60)))
-private theorem fact2778 : ¬(TopologyByExample.StronglyConnectedSpace (sp60)) :=
-  have _h6185 : Nonempty (OnePoint (WithDiscreteTopology ℝ)) := condition2769
-  have _h6186 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
+private theorem fact2778 : ¬(TopologyByExample.BiconnectedSpace (sp60)) :=
+  propLogic2 _ _ fact2772 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp60)))
+private theorem fact2779 : ¬(TopologyByExample.HasDispersionPoint (sp60)) :=
+  propLogic11 _ _ fact2778 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp60)))
+private theorem fact2780 : ¬(TopologyByExample.StronglyConnectedSpace (sp60)) :=
+  have _h6187 : Nonempty (OnePoint (WithDiscreteTopology ℝ)) := condition2771
+  have _h6188 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
   propLogic23 _ («conditional_rule.sum-not-strongly-connected» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2779 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp60)) :=
+private theorem fact2781 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp60)) :=
   propLogic119 _ _ _ Shared02.fact670 («conditional_rule.sum-totally-path-disconnected» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2780 : ¬(TotallyDisconnectedSpace (sp60)) :=
+private theorem fact2782 : ¬(TotallyDisconnectedSpace (sp60)) :=
   propLogic119 _ _ _ Shared02.fact669 («conditional_rule.sum-totally-disconnected» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2781 : ¬(TotallySeparatedSpace (sp60)) :=
+private theorem fact2783 : ¬(TotallySeparatedSpace (sp60)) :=
   propLogic119 _ _ _ Shared02.fact671 («conditional_rule.sum-totally-separated» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2782 : ZeroDimensionalSpace (sp60) :=
+private theorem fact2784 : ZeroDimensionalSpace (sp60) :=
   propLogic154 _ _ _ Shared03.fact219 Shared02.fact674 («conditional_rule.sum-zero-dimensional» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2783 : ¬(TopologyByExample.ScatteredSpace (sp60)) :=
+private theorem fact2785 : ¬(TopologyByExample.ScatteredSpace (sp60)) :=
   propLogic119 _ _ _ Shared02.fact662 («conditional_rule.sum-scattered» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2784 : ¬(DiscreteTopology (sp60)) :=
+private theorem fact2786 : ¬(DiscreteTopology (sp60)) :=
   propLogic122 _ _ _ Shared03.fact224 («conditional_rule.sum-discrete» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2785 : ¬(TopologicalSpace.MetrizableSpace (sp60)) :=
+private theorem fact2787 : ¬(TopologicalSpace.MetrizableSpace (sp60)) :=
   propLogic122 _ _ _ Shared03.fact216 («conditional_rule.sum-metrizable» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2786 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp60)) :=
+private theorem fact2788 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp60)) :=
   propLogic122 _ _ _ Shared03.fact217 («conditional_rule.sum-completely-metrizable» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2787 : TopologyByExample.CountablyMetacompactSpace (sp60) :=
+private theorem fact2789 : TopologyByExample.CountablyMetacompactSpace (sp60) :=
   propLogic154 _ _ _ Shared03.fact223 Shared02.fact647 («conditional_rule.sum-countably-metacompact» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2788 : ¬(CompactSpace (sp60)) :=
+private theorem fact2790 : ¬(CompactSpace (sp60)) :=
   propLogic119 _ _ _ Shared02.fact632 («conditional_rule.sum-compact» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2789 : ParacompactSpace (sp60) :=
+private theorem fact2791 : ParacompactSpace (sp60) :=
   propLogic154 _ _ _ Shared03.fact235 Shared02.fact657 («conditional_rule.sum-paracompact» (X := (OnePoint (WithDiscreteTopology ℝ))) (Y := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2790 : ¬(T0Space (sp75)) :=
+private theorem fact2792 : ¬(T0Space (sp75)) :=
   propLogic13 _ _ Shared02.fact666 («conditional_rule.countable-power-t0» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2791 : ¬(T1Space (sp75)) :=
+private theorem fact2793 : ¬(T1Space (sp75)) :=
   propLogic13 _ _ Shared02.fact667 («conditional_rule.countable-power-t1» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2792 : ¬(T2Space (sp75)) :=
+private theorem fact2794 : ¬(T2Space (sp75)) :=
   propLogic13 _ _ Shared02.fact668 («conditional_rule.countable-power-t2» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2793 : ¬(T25Space (sp75)) :=
+private theorem fact2795 : ¬(T25Space (sp75)) :=
   propLogic13 _ _ Shared02.fact672 («conditional_rule.countable-power-urysohn» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2794 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp75)) :=
+private theorem fact2796 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp75)) :=
   propLogic13 _ _ Shared02.fact649 («conditional_rule.countable-power-functionally-hausdorff» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2795 : RegularSpace (sp75) :=
+private theorem fact2797 : RegularSpace (sp75) :=
   propLogic14 _ _ Shared02.fact661 («conditional_rule.countable-power-regular» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2796 : CompletelyRegularSpace (sp75) :=
+private theorem fact2798 : CompletelyRegularSpace (sp75) :=
   propLogic14 _ _ Shared02.fact639 («conditional_rule.countable-power-completely-regular» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2797 : TopologyByExample.EmbeddableInRealLine ℕ := TopologyByExample.PolishSpaces.nat_embeddableInRealLine
-private theorem fact2798 : SecondCountableTopology ℕ :=
-  propLogic4 _ _ fact2797 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-second-countable» (X := (ℕ)))
-private theorem fact2799 : SecondCountableTopology (ℕ × WithTopology Bool ⊤) :=
-  propLogic42 _ _ _ fact2798 Shared03.fact457 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (ℕ)) (Y := (WithTopology Bool ⊤)))
-private theorem fact2800 : SecondCountableTopology (sp75) :=
-  propLogic14 _ _ fact2799 («conditional_rule.countable-power-second-countable» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2801 : LindelofSpace (sp75) :=
-  propLogic3 _ _ fact2800 (fun _ ↦ «conditional_rule.second-countable-implies-lindelof» (X := (sp75)))
-private theorem fact2802 : NormalSpace (sp75) :=
-  propLogic45 _ _ _ fact2795 fact2801 (fun _ _ ↦ «conditional_rule.regular-lindelof-implies-normal» (X := (sp75)))
-private theorem fact2803 : HereditarilyLindelofSpace (sp75) :=
-  propLogic3 _ _ fact2800 (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-lindelof» (X := (sp75)))
-private theorem fact2804 : PerfectlyNormalSpace (sp75) :=
-  propLogic45 _ _ _ fact2795 fact2803 (fun _ _ ↦ «conditional_rule.regular-hereditarily-lindelof-implies-perfectly-normal» (X := (sp75)))
-private theorem fact2805 : CompletelyNormalSpace (sp75) :=
-  propLogic3 _ _ fact2804 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (sp75)))
-private theorem fact2806 : ¬(PreconnectedSpace (sp75)) :=
+private theorem fact2799 : TopologyByExample.EmbeddableInRealLine ℕ := TopologyByExample.PolishSpaces.nat_embeddableInRealLine
+private theorem fact2800 : SecondCountableTopology ℕ :=
+  propLogic4 _ _ fact2799 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-second-countable» (X := (ℕ)))
+private theorem fact2801 : SecondCountableTopology (ℕ × WithTopology Bool ⊤) :=
+  propLogic42 _ _ _ fact2800 Shared03.fact457 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (ℕ)) (Y := (WithTopology Bool ⊤)))
+private theorem fact2802 : SecondCountableTopology (sp75) :=
+  propLogic14 _ _ fact2801 («conditional_rule.countable-power-second-countable» (X := (ℕ × WithTopology Bool ⊤)))
+private theorem fact2803 : LindelofSpace (sp75) :=
+  propLogic3 _ _ fact2802 (fun _ ↦ «conditional_rule.second-countable-implies-lindelof» (X := (sp75)))
+private theorem fact2804 : NormalSpace (sp75) :=
+  propLogic45 _ _ _ fact2797 fact2803 (fun _ _ ↦ «conditional_rule.regular-lindelof-implies-normal» (X := (sp75)))
+private theorem fact2805 : HereditarilyLindelofSpace (sp75) :=
+  propLogic3 _ _ fact2802 (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-lindelof» (X := (sp75)))
+private theorem fact2806 : PerfectlyNormalSpace (sp75) :=
+  propLogic45 _ _ _ fact2797 fact2805 (fun _ _ ↦ «conditional_rule.regular-hereditarily-lindelof-implies-perfectly-normal» (X := (sp75)))
+private theorem fact2807 : CompletelyNormalSpace (sp75) :=
+  propLogic3 _ _ fact2806 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (sp75)))
+private theorem fact2808 : ¬(PreconnectedSpace (sp75)) :=
   propLogic13 _ _ Shared02.fact642 («conditional_rule.countable-power-connected» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2807 : ¬(TopologyByExample.PathPreconnectedSpace (sp75)) :=
+private theorem fact2809 : ¬(TopologyByExample.PathPreconnectedSpace (sp75)) :=
   propLogic13 _ _ Shared02.fact659 («conditional_rule.countable-power-path-connected» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2808 : ¬(TopologyByExample.ArcConnectedSpace (sp75)) :=
-  propLogic2 _ _ fact2807 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp75)))
-private theorem fact2809 : ¬(LocallyConnectedSpace (sp75)) :=
+private theorem fact2810 : ¬(TopologyByExample.ArcConnectedSpace (sp75)) :=
+  propLogic2 _ _ fact2809 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp75)))
+private theorem fact2811 : ¬(LocallyConnectedSpace (sp75)) :=
   propLogic21 _ _ _ Shared02.fact642 («conditional_rule.countable-power-locally-connected» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2810 : ¬(LocallyPathConnectedSpace (sp75)) :=
+private theorem fact2812 : ¬(LocallyPathConnectedSpace (sp75)) :=
   propLogic20 _ _ _ Shared02.fact659 («conditional_rule.countable-power-locally-path-connected» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2811 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp75)) :=
-  propLogic2 _ _ fact2810 (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (sp75)))
-private theorem fact2812 : ¬(TopologyByExample.BiconnectedSpace (sp75)) :=
-  propLogic2 _ _ fact2806 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp75)))
-private theorem fact2813 : ¬(TopologyByExample.HasCountableDispersionSet (sp75)) :=
+private theorem fact2813 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp75)) :=
+  propLogic2 _ _ fact2812 (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (sp75)))
+private theorem fact2814 : ¬(TopologyByExample.BiconnectedSpace (sp75)) :=
+  propLogic2 _ _ fact2808 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (sp75)))
+private theorem fact2815 : ¬(TopologyByExample.HasCountableDispersionSet (sp75)) :=
   propLogic245 _ _ _ Shared02.fact669 («conditional_rule.countable-power-not-cds-of-not-td» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2814 : ¬(TopologyByExample.HasDispersionPoint (sp75)) :=
-  propLogic11 _ _ fact2813 (fun _ ↦ «conditional_rule.dispersion-point-implies-countable-dispersion-set» (X := (sp75)))
-private theorem fact2815 : ¬(TopologyByExample.StronglyConnectedSpace (sp75)) :=
+private theorem fact2816 : ¬(TopologyByExample.HasDispersionPoint (sp75)) :=
+  propLogic11 _ _ fact2815 (fun _ ↦ «conditional_rule.dispersion-point-implies-countable-dispersion-set» (X := (sp75)))
+private theorem fact2817 : ¬(TopologyByExample.StronglyConnectedSpace (sp75)) :=
   propLogic13 _ _ Shared02.fact664 («conditional_rule.countable-power-strongly-connected» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2816 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp75)) :=
+private theorem fact2818 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp75)) :=
   propLogic13 _ _ Shared02.fact670 («conditional_rule.countable-power-totally-path-disconnected» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2817 : ¬(TotallyDisconnectedSpace (sp75)) :=
+private theorem fact2819 : ¬(TotallyDisconnectedSpace (sp75)) :=
   propLogic13 _ _ Shared02.fact669 («conditional_rule.countable-power-totally-disconnected» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2818 : ¬(TotallySeparatedSpace (sp75)) :=
+private theorem fact2820 : ¬(TotallySeparatedSpace (sp75)) :=
   propLogic13 _ _ Shared02.fact671 («conditional_rule.countable-power-totally-separated» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2819 : ZeroDimensionalSpace (sp75) :=
+private theorem fact2821 : ZeroDimensionalSpace (sp75) :=
   propLogic14 _ _ Shared02.fact674 («conditional_rule.countable-power-zero-dimensional» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2820 : ¬(TopologyByExample.ScatteredSpace (sp75)) :=
+private theorem fact2822 : ¬(TopologyByExample.ScatteredSpace (sp75)) :=
   propLogic16 _ _ Shared02.fact665 («conditional_rule.countable-power-scattered» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2821 : ¬(DiscreteTopology (sp75)) :=
+private theorem fact2823 : ¬(DiscreteTopology (sp75)) :=
   propLogic16 _ _ Shared02.fact665 («conditional_rule.countable-power-discrete» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2822 : ¬(TopologicalSpace.MetrizableSpace (sp75)) :=
+private theorem fact2824 : ¬(TopologicalSpace.MetrizableSpace (sp75)) :=
   propLogic13 _ _ Shared02.fact651 («conditional_rule.countable-power-metrizable» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2823 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp75)) :=
+private theorem fact2825 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp75)) :=
   propLogic13 _ _ Shared02.fact633 («conditional_rule.countable-power-completely-metrizable» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2824 : TopologyByExample.SigmaLocallyFiniteBase (sp75) :=
-  propLogic4 _ _ fact2800 (fun _ ↦ «conditional_rule.second-countable-implies-sigma-locally-finite-base» (X := (sp75)))
-private theorem fact2825 : TopologyByExample.CountablyParacompactSpace (sp75) :=
-  propLogic5 _ _ _ fact2795 fact2824 (fun _ _ ↦ «conditional_rule.regular-sigma-locally-finite-base-implies-countably-paracompact» (X := (sp75)))
-private theorem fact2826 : TopologyByExample.CountablyMetacompactSpace (sp75) :=
-  propLogic3 _ _ fact2825 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (sp75)))
-private theorem fact2827 : ¬(CompactSpace (sp75)) :=
+private theorem fact2826 : TopologyByExample.SigmaLocallyFiniteBase (sp75) :=
+  propLogic4 _ _ fact2802 (fun _ ↦ «conditional_rule.second-countable-implies-sigma-locally-finite-base» (X := (sp75)))
+private theorem fact2827 : TopologyByExample.CountablyParacompactSpace (sp75) :=
+  propLogic5 _ _ _ fact2797 fact2826 (fun _ _ ↦ «conditional_rule.regular-sigma-locally-finite-base-implies-countably-paracompact» (X := (sp75)))
+private theorem fact2828 : TopologyByExample.CountablyMetacompactSpace (sp75) :=
+  propLogic3 _ _ fact2827 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (sp75)))
+private theorem fact2829 : ¬(CompactSpace (sp75)) :=
   propLogic13 _ _ Shared02.fact632 («conditional_rule.countable-power-compact» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2828 : ParacompactSpace (sp75) :=
-  propLogic45 _ _ _ fact2795 fact2801 (fun _ _ ↦ «conditional_rule.regular-lindelof-implies-paracompact» (X := (sp75)))
-private theorem fact2829 : PerfectlyNormalSpace (ℕ × WithTopology Bool ⊤) :=
-  have _h6287 : Nonempty ℕ := condition294
+private theorem fact2830 : ParacompactSpace (sp75) :=
+  propLogic45 _ _ _ fact2797 fact2803 (fun _ _ ↦ «conditional_rule.regular-lindelof-implies-paracompact» (X := (sp75)))
+private theorem fact2831 : PerfectlyNormalSpace (ℕ × WithTopology Bool ⊤) :=
+  have _h6289 : Nonempty ℕ := condition294
   propLogic58 _ _ _ Shared02.fact628 Shared03.fact435 («conditional_rule.product-with-discrete-first-factor-perfectly-normal» (X := (ℕ)) (Y := (WithTopology Bool ⊤)))
-private theorem fact2830 : ¬(TopologyByExample.ArcConnectedSpace (ℕ × WithTopology Bool ⊤)) :=
+private theorem fact2832 : ¬(TopologyByExample.ArcConnectedSpace (ℕ × WithTopology Bool ⊤)) :=
   propLogic2 _ _ Shared02.fact659 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2831 : ¬(TopologyByExample.BiconnectedSpace (ℕ × WithTopology Bool ⊤)) :=
+private theorem fact2833 : ¬(TopologyByExample.BiconnectedSpace (ℕ × WithTopology Bool ⊤)) :=
   propLogic200 _ _ _ Shared02.fact640 Shared03.fact427 («conditional_rule.biconnected-product-has-subsingleton-factor» (X := (ℕ)) (Y := (WithTopology Bool ⊤)))
-private theorem fact2832 : ¬(TopologyByExample.HasDispersionPoint (ℕ × WithTopology Bool ⊤)) :=
-  propLogic11 _ _ fact2831 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2833 : TopologyByExample.HasClosedPoint (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
+private theorem fact2834 : ¬(TopologyByExample.HasDispersionPoint (ℕ × WithTopology Bool ⊤)) :=
+  propLogic11 _ _ fact2833 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (ℕ × WithTopology Bool ⊤)))
+private theorem fact2835 : TopologyByExample.HasClosedPoint (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
   propLogic26 _ («conditional_rule.open-extension-has-closed-point» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2834 : ¬(T0Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+private theorem fact2836 : ¬(T0Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
   propLogic13 _ _ fact1050 («conditional_rule.open-extension-t0» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2835 : ¬(T0Space (sp2)) :=
-  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2833 fact2834 («conditional_rule.wedge-t0» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2836 : ¬(T1Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h6303 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
+private theorem fact2837 : ¬(T0Space (sp2)) :=
+  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2835 fact2836 («conditional_rule.wedge-t0» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2838 : ¬(T1Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+  have _h6305 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
   propLogic23 _ («conditional_rule.open-extension-not-t1» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2837 : ¬(T1Space (sp2)) :=
-  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2833 fact2836 («conditional_rule.wedge-t1» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2838 : ¬(T2Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h6308 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
+private theorem fact2839 : ¬(T1Space (sp2)) :=
+  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2835 fact2838 («conditional_rule.wedge-t1» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2840 : ¬(T2Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+  have _h6310 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
   propLogic23 _ («conditional_rule.open-extension-not-t2» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2839 : ¬(T2Space (sp2)) :=
-  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2833 fact2838 («conditional_rule.wedge-t2» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2840 : ¬(T25Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h6313 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
+private theorem fact2841 : ¬(T2Space (sp2)) :=
+  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2835 fact2840 («conditional_rule.wedge-t2» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2842 : ¬(T25Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+  have _h6315 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
   propLogic23 _ («conditional_rule.open-extension-not-urysohn» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2841 : ¬(T25Space (sp2)) :=
-  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2833 fact2840 («conditional_rule.wedge-urysohn» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2842 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h6318 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
+private theorem fact2843 : ¬(T25Space (sp2)) :=
+  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2835 fact2842 («conditional_rule.wedge-urysohn» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2844 : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+  have _h6320 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
   propLogic23 _ («conditional_rule.open-extension-not-functionally-hausdorff» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2843 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp2)) :=
-  propLogic83 _ _ _ _ _ Shared01.fact1047 fact2833 fact2842 («conditional_rule.wedge-functionally-hausdorff» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2844 : ¬(RegularSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h6323 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
+private theorem fact2845 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp2)) :=
+  propLogic83 _ _ _ _ _ Shared01.fact1047 fact2835 fact2844 («conditional_rule.wedge-functionally-hausdorff» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2846 : ¬(RegularSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+  have _h6325 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
   propLogic23 _ («conditional_rule.open-extension-not-regular» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2845 : ¬(RegularSpace (sp2)) :=
-  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2833 fact2844 («conditional_rule.wedge-regular» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2846 : ¬(CompletelyRegularSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h6328 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
+private theorem fact2847 : ¬(RegularSpace (sp2)) :=
+  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2835 fact2846 («conditional_rule.wedge-regular» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2848 : ¬(CompletelyRegularSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+  have _h6330 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
   propLogic23 _ («conditional_rule.open-extension-not-completely-regular» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2847 : ¬(CompletelyRegularSpace (sp2)) :=
-  propLogic83 _ _ _ _ _ Shared01.fact1047 fact2833 fact2846 («conditional_rule.wedge-completely-regular» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2848 : NormalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
+private theorem fact2849 : ¬(CompletelyRegularSpace (sp2)) :=
+  propLogic83 _ _ _ _ _ Shared01.fact1047 fact2835 fact2848 («conditional_rule.wedge-completely-regular» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2850 : NormalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
   propLogic26 _ («conditional_rule.open-extension-normal» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2849 : NormalSpace (sp2) :=
-  propLogic84 _ _ _ _ _ Shared01.fact1047 fact2833 Shared01.fact1039 fact2848 («conditional_rule.wedge-normal» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2850 : CompletelyNormalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
+private theorem fact2851 : NormalSpace (sp2) :=
+  propLogic84 _ _ _ _ _ Shared01.fact1047 fact2835 Shared01.fact1039 fact2850 («conditional_rule.wedge-normal» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2852 : CompletelyNormalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
   propLogic14 _ _ fact1069 («conditional_rule.open-extension-completely-normal» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2851 : CompletelyNormalSpace (sp2) :=
-  propLogic82 _ _ _ _ _ Shared01.fact1047 fact2833 Shared01.fact1033 fact2850 («conditional_rule.wedge-completely-normal» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2852 : ¬(PerfectlyNormalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h6341 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
+private theorem fact2853 : CompletelyNormalSpace (sp2) :=
+  propLogic82 _ _ _ _ _ Shared01.fact1047 fact2835 Shared01.fact1033 fact2852 («conditional_rule.wedge-completely-normal» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2854 : ¬(PerfectlyNormalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+  have _h6343 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
   propLogic23 _ («conditional_rule.open-extension-not-perfectly-normal» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2853 : ¬(PerfectlyNormalSpace (sp2)) :=
-  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2833 fact2852 («conditional_rule.wedge-perfectly-normal» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2854 : PreconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
+private theorem fact2855 : ¬(PerfectlyNormalSpace (sp2)) :=
+  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2835 fact2854 («conditional_rule.wedge-perfectly-normal» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2856 : PreconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
   propLogic26 _ («conditional_rule.open-extension-connected» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2855 : PreconnectedSpace (sp2) :=
-  propLogic82 _ _ _ _ _ Shared01.fact1047 fact2833 Shared01.fact1038 fact2854 («conditional_rule.wedge-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2856 : TopologyByExample.PathPreconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
+private theorem fact2857 : PreconnectedSpace (sp2) :=
+  propLogic82 _ _ _ _ _ Shared01.fact1047 fact2835 Shared01.fact1038 fact2856 («conditional_rule.wedge-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2858 : TopologyByExample.PathPreconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
   propLogic26 _ («conditional_rule.open-extension-path-connected» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2857 : TopologyByExample.PathPreconnectedSpace (sp2) :=
-  propLogic84 _ _ _ _ _ Shared01.fact1047 fact2833 Shared01.fact1037 fact2856 («conditional_rule.wedge-path-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2858 : ¬(TopologyByExample.ArcConnectedSpace (sp2)) :=
-  propLogic155 _ _ _ _ _ Shared01.fact1047 fact2833 Shared01.fact1029 («conditional_rule.wedge-arc-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2859 : LocallyConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
+private theorem fact2859 : TopologyByExample.PathPreconnectedSpace (sp2) :=
+  propLogic84 _ _ _ _ _ Shared01.fact1047 fact2835 Shared01.fact1037 fact2858 («conditional_rule.wedge-path-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2860 : ¬(TopologyByExample.ArcConnectedSpace (sp2)) :=
+  propLogic155 _ _ _ _ _ Shared01.fact1047 fact2835 Shared01.fact1029 («conditional_rule.wedge-arc-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2861 : LocallyConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
   propLogic14 _ _ fact1080 («conditional_rule.open-extension-locally-connected» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2860 : LocallyConnectedSpace (sp2) :=
-  propLogic84 _ _ _ _ _ Shared01.fact1047 fact2833 Shared01.fact1042 fact2859 («conditional_rule.wedge-locally-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2861 : ¬(LocallyPathConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+private theorem fact2862 : LocallyConnectedSpace (sp2) :=
+  propLogic84 _ _ _ _ _ Shared01.fact1047 fact2835 Shared01.fact1042 fact2861 («conditional_rule.wedge-locally-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2863 : ¬(LocallyPathConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
   propLogic13 _ _ fact1082 («conditional_rule.open-extension-locally-path-connected» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2862 : ¬(LocallyPathConnectedSpace (sp2)) :=
-  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2833 fact2861 («conditional_rule.wedge-locally-path-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2863 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+private theorem fact2864 : ¬(LocallyPathConnectedSpace (sp2)) :=
+  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2835 fact2863 («conditional_rule.wedge-locally-path-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2865 : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
   propLogic105 _ _ _ fact1084 («conditional_rule.open-extension-locally-arc-connected» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2864 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp2)) :=
-  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2833 fact2863 («conditional_rule.wedge-locally-arc-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2865 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+private theorem fact2866 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp2)) :=
+  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2835 fact2865 («conditional_rule.wedge-locally-arc-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2867 : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
   propLogic70 _ _ fact1091 («conditional_rule.open-extension-dispersion-point» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem condition2866 : Nontrivial Prop := by
-  have h6369 : Nontrivial Prop := inferInstance
-  exact h6369
-private theorem fact2867 : ¬(TopologyByExample.BiconnectedSpace (sp2)) :=
-  have _h6370 : Nontrivial Prop := condition2866
-  propLogic126 _ _ _ _ _ _ Shared01.fact1047 fact2833 Shared01.fact1038 fact2854 fact2865 («conditional_rule.wedge-not-biconnected-right» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2868 : ¬(TopologyByExample.HasDispersionPoint (sp2)) :=
-  propLogic11 _ _ fact2867 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp2)))
-private theorem fact2869 : TopologyByExample.StronglyConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
+private theorem condition2868 : Nontrivial Prop := by
+  have h6371 : Nontrivial Prop := inferInstance
+  exact h6371
+private theorem fact2869 : ¬(TopologyByExample.BiconnectedSpace (sp2)) :=
+  have _h6372 : Nontrivial Prop := condition2868
+  propLogic126 _ _ _ _ _ _ Shared01.fact1047 fact2835 Shared01.fact1038 fact2856 fact2867 («conditional_rule.wedge-not-biconnected-right» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2870 : ¬(TopologyByExample.HasDispersionPoint (sp2)) :=
+  propLogic11 _ _ fact2869 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp2)))
+private theorem fact2871 : TopologyByExample.StronglyConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
   propLogic26 _ («conditional_rule.open-extension-strongly-connected» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2870 : TopologyByExample.StronglyConnectedSpace (sp2) :=
-  propLogic84 _ _ _ _ _ Shared01.fact1047 fact2833 Shared01.fact1052 fact2869 («conditional_rule.wedge-strongly-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2871 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h6380 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
+private theorem fact2872 : TopologyByExample.StronglyConnectedSpace (sp2) :=
+  propLogic84 _ _ _ _ _ Shared01.fact1047 fact2835 Shared01.fact1052 fact2871 («conditional_rule.wedge-strongly-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2873 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+  have _h6382 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
   propLogic23 _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2872 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp2)) :=
-  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2833 fact2871 («conditional_rule.wedge-totally-path-disconnected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2873 : ¬(TotallyDisconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h6385 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
+private theorem fact2874 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp2)) :=
+  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2835 fact2873 («conditional_rule.wedge-totally-path-disconnected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2875 : ¬(TotallyDisconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+  have _h6387 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
   propLogic23 _ («conditional_rule.open-extension-not-totally-disconnected» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2874 : ¬(TotallyDisconnectedSpace (sp2)) :=
-  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2833 fact2873 («conditional_rule.wedge-totally-disconnected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2875 : ¬(TotallySeparatedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h6390 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
+private theorem fact2876 : ¬(TotallyDisconnectedSpace (sp2)) :=
+  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2835 fact2875 («conditional_rule.wedge-totally-disconnected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2877 : ¬(TotallySeparatedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+  have _h6392 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
   propLogic23 _ («conditional_rule.open-extension-not-totally-separated» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2876 : ¬(TotallySeparatedSpace (sp2)) :=
-  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2833 fact2875 («conditional_rule.wedge-totally-separated» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2877 : ¬(ZeroDimensionalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h6395 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
+private theorem fact2878 : ¬(TotallySeparatedSpace (sp2)) :=
+  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2835 fact2877 («conditional_rule.wedge-totally-separated» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2879 : ¬(ZeroDimensionalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+  have _h6397 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
   propLogic23 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2878 : ¬(ZeroDimensionalSpace (sp2)) :=
-  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2833 fact2877 («conditional_rule.wedge-zero-dimensional» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2879 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+private theorem fact2880 : ¬(ZeroDimensionalSpace (sp2)) :=
+  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2835 fact2879 («conditional_rule.wedge-zero-dimensional» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2881 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
   propLogic13 _ _ fact1097 («conditional_rule.open-extension-scattered» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2880 : ¬(TopologyByExample.ScatteredSpace (sp2)) :=
-  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2833 fact2879 («conditional_rule.wedge-scattered» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2881 : ¬(DiscreteTopology (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h6404 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
+private theorem fact2882 : ¬(TopologyByExample.ScatteredSpace (sp2)) :=
+  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2835 fact2881 («conditional_rule.wedge-scattered» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2883 : ¬(DiscreteTopology (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+  have _h6406 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
   propLogic23 _ («conditional_rule.open-extension-not-discrete» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2882 : ¬(DiscreteTopology (sp2)) :=
-  propLogic83 _ _ _ _ _ Shared01.fact1047 fact2833 fact2881 («conditional_rule.wedge-discrete» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2883 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h6409 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
+private theorem fact2884 : ¬(DiscreteTopology (sp2)) :=
+  propLogic83 _ _ _ _ _ Shared01.fact1047 fact2835 fact2883 («conditional_rule.wedge-discrete» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2885 : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+  have _h6411 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
   propLogic23 _ («conditional_rule.open-extension-not-metrizable» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2884 : ¬(TopologicalSpace.MetrizableSpace (sp2)) :=
-  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2833 fact2883 («conditional_rule.wedge-metrizable» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2885 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h6414 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
+private theorem fact2886 : ¬(TopologicalSpace.MetrizableSpace (sp2)) :=
+  propLogic86 _ _ _ _ _ Shared01.fact1047 fact2835 fact2885 («conditional_rule.wedge-metrizable» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2887 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
+  have _h6416 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := condition1076
   propLogic23 _ («conditional_rule.open-extension-not-completely-metrizable» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2886 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp2)) :=
-  propLogic83 _ _ _ _ _ Shared01.fact1047 fact2833 fact2885 («conditional_rule.wedge-completely-metrizable» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2887 : TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
+private theorem fact2888 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp2)) :=
+  propLogic83 _ _ _ _ _ Shared01.fact1047 fact2835 fact2887 («conditional_rule.wedge-completely-metrizable» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2889 : TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
   propLogic26 _ («conditional_rule.open-extension-countably-paracompact» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2888 : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
-  propLogic3 _ _ fact2887 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2889 : TopologyByExample.CountablyMetacompactSpace (sp2) :=
-  propLogic82 _ _ _ _ _ Shared01.fact1047 fact2833 Shared01.fact1043 fact2888 («conditional_rule.wedge-countably-metacompact» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2890 : CompactSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
+private theorem fact2890 : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
+  propLogic3 _ _ fact2889 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2891 : TopologyByExample.CountablyMetacompactSpace (sp2) :=
+  propLogic82 _ _ _ _ _ Shared01.fact1047 fact2835 Shared01.fact1043 fact2890 («conditional_rule.wedge-countably-metacompact» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2892 : CompactSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
   propLogic26 _ («conditional_rule.open-extension-compact» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2891 : CompactSpace (sp2) :=
-  propLogic82 _ _ _ _ _ Shared01.fact1047 fact2833 Shared01.fact1030 fact2890 («conditional_rule.wedge-compact» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2892 : ParacompactSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
+private theorem fact2893 : CompactSpace (sp2) :=
+  propLogic82 _ _ _ _ _ Shared01.fact1047 fact2835 Shared01.fact1030 fact2892 («conditional_rule.wedge-compact» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2894 : ParacompactSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)) :=
   propLogic26 _ («conditional_rule.open-extension-paracompact» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
-private theorem fact2893 : ParacompactSpace (sp2) :=
-  propLogic84 _ _ _ _ _ Shared01.fact1047 fact2833 Shared01.fact1050 fact2892 («conditional_rule.wedge-paracompact» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
-private theorem fact2894 : ¬(T0Space (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
+private theorem fact2895 : ParacompactSpace (sp2) :=
+  propLogic84 _ _ _ _ _ Shared01.fact1047 fact2835 Shared01.fact1050 fact2894 («conditional_rule.wedge-paracompact» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
+private theorem fact2896 : ¬(T0Space (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
   propLogic24 _ _ Shared02.fact666 («conditional_rule.open-extension-t0» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2895 : ¬(T0Space (sp20)) :=
-  propLogic24 _ _ fact2894 («conditional_rule.closed-extension-t0» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
-private theorem fact2896 : ¬(T1Space (sp20)) :=
-  propLogic11 _ _ fact2895 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (sp20)))
-private theorem fact2897 : TopologyByExample.PathPreconnectedSpace (sp20) :=
+private theorem fact2897 : ¬(T0Space (sp20)) :=
+  propLogic24 _ _ fact2896 («conditional_rule.closed-extension-t0» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
+private theorem fact2898 : ¬(T1Space (sp20)) :=
+  propLogic11 _ _ fact2897 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (sp20)))
+private theorem fact2899 : TopologyByExample.PathPreconnectedSpace (sp20) :=
   propLogic26 _ («conditional_rule.closed-extension-path-connected» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
-private theorem fact2898 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
-  have _h6442 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
+private theorem fact2900 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
+  have _h6444 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
   propLogic23 _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2899 : ¬(TopologyByExample.ArcConnectedSpace (sp20)) :=
-  propLogic34 _ _ fact2898 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
-private theorem fact2900 : ¬(T2Space (sp20)) :=
-  propLogic8 _ _ _ fact2897 fact2899 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp20)))
-private theorem fact2901 : ¬(T25Space (sp20)) :=
-  propLogic11 _ _ fact2900 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (sp20)))
-private theorem fact2902 : PreirreducibleSpace (sp20) :=
+private theorem fact2901 : ¬(TopologyByExample.ArcConnectedSpace (sp20)) :=
+  propLogic34 _ _ fact2900 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
+private theorem fact2902 : ¬(T2Space (sp20)) :=
+  propLogic8 _ _ _ fact2899 fact2901 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp20)))
+private theorem fact2903 : ¬(T25Space (sp20)) :=
+  propLogic11 _ _ fact2902 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (sp20)))
+private theorem fact2904 : PreirreducibleSpace (sp20) :=
   propLogic26 _ («conditional_rule.closed-extension-hyperconnected» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
-private theorem fact2903 : TopologyByExample.StronglyConnectedSpace (sp20) :=
-  propLogic4 _ _ fact2902 (fun _ ↦ «conditional_rule.hyperconnected-implies-strongly-connected» (X := (sp20)))
-private theorem fact2904 : PreconnectedSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)) :=
+private theorem fact2905 : TopologyByExample.StronglyConnectedSpace (sp20) :=
+  propLogic4 _ _ fact2904 (fun _ ↦ «conditional_rule.hyperconnected-implies-strongly-connected» (X := (sp20)))
+private theorem fact2906 : PreconnectedSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)) :=
   propLogic26 _ («conditional_rule.open-extension-connected» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2905 : ¬(Finite (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
+private theorem fact2907 : ¬(Finite (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
   propLogic24 _ _ fact625 («conditional_rule.open-extension-finite» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2906 : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
-  propLogic202 _ _ _ fact2894 fact2905 (fun _ h2 ↦ «conditional_rule.biconnected-not-t0-implies-finite» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) (h2 := h2))
-private theorem fact2907 : ¬(TopologyByExample.BiconnectedSpace (sp20)) :=
-  propLogic228 _ _ _ fact2904 fact2906 («conditional_rule.closed-extension-biconnected-reflection» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
-private theorem fact2908 : ¬(Subsingleton (sp20)) :=
-  propLogic11 _ _ fact2907 (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (sp20)))
-private theorem fact2909 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp20)) :=
-  propLogic12 _ _ _ fact2903 fact2908 (fun _ _ ↦ «conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := (sp20)))
-private theorem fact2910 : ¬(TopologicalSpace.NoetherianSpace ℕ) :=
+private theorem fact2908 : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
+  propLogic202 _ _ _ fact2896 fact2907 (fun _ h2 ↦ «conditional_rule.biconnected-not-t0-implies-finite» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) (h2 := h2))
+private theorem fact2909 : ¬(TopologyByExample.BiconnectedSpace (sp20)) :=
+  propLogic228 _ _ _ fact2906 fact2908 («conditional_rule.closed-extension-biconnected-reflection» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
+private theorem fact2910 : ¬(Subsingleton (sp20)) :=
+  propLogic11 _ _ fact2909 (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (sp20)))
+private theorem fact2911 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp20)) :=
+  propLogic12 _ _ _ fact2905 fact2910 (fun _ _ ↦ «conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := (sp20)))
+private theorem fact2912 : ¬(TopologicalSpace.NoetherianSpace ℕ) :=
   propLogic11 _ _ Shared02.fact630 (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (ℕ)))
-private theorem fact2911 : ¬(TopologicalSpace.NoetherianSpace (ℕ × WithTopology Bool ⊤)) :=
-  have _h6471 : Nonempty ℕ := condition294
-  have _h6472 : Nonempty (WithTopology Bool ⊤) := condition12
-  propLogic50 _ _ _ fact2910 («conditional_rule.product-noetherian» (X := (ℕ)) (Y := (WithTopology Bool ⊤)))
-private theorem fact2912 : ¬(TopologicalSpace.NoetherianSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
-  propLogic24 _ _ fact2911 («conditional_rule.open-extension-noetherian» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2913 : ¬(TopologicalSpace.NoetherianSpace (sp20)) :=
-  propLogic24 _ _ fact2912 («conditional_rule.closed-extension-noetherian» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
-private theorem fact2914 : ¬(IndiscreteTopology (sp20)) :=
-  propLogic2 _ _ fact2913 (fun _ ↦ «conditional_rule.indiscrete-implies-noetherian» (X := (sp20)))
-private theorem fact2915 : ¬(RegularSpace (sp20)) :=
-  propLogic10 _ _ _ fact2902 fact2914 (fun _ _ ↦ «conditional_rule.hyperconnected-regular-implies-indiscrete» (X := (sp20)))
-private theorem fact2916 : ¬(CompletelyRegularSpace (sp20)) :=
-  propLogic29 _ _ _ fact2903 fact2914 (fun _ _ ↦ «conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := (sp20)))
-private theorem fact2917 : TopologyByExample.UltraconnectedSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)) :=
+private theorem fact2913 : ¬(TopologicalSpace.NoetherianSpace (ℕ × WithTopology Bool ⊤)) :=
+  have _h6473 : Nonempty ℕ := condition294
+  have _h6474 : Nonempty (WithTopology Bool ⊤) := condition12
+  propLogic50 _ _ _ fact2912 («conditional_rule.product-noetherian» (X := (ℕ)) (Y := (WithTopology Bool ⊤)))
+private theorem fact2914 : ¬(TopologicalSpace.NoetherianSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
+  propLogic24 _ _ fact2913 («conditional_rule.open-extension-noetherian» (X := (ℕ × WithTopology Bool ⊤)))
+private theorem fact2915 : ¬(TopologicalSpace.NoetherianSpace (sp20)) :=
+  propLogic24 _ _ fact2914 («conditional_rule.closed-extension-noetherian» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
+private theorem fact2916 : ¬(IndiscreteTopology (sp20)) :=
+  propLogic2 _ _ fact2915 (fun _ ↦ «conditional_rule.indiscrete-implies-noetherian» (X := (sp20)))
+private theorem fact2917 : ¬(RegularSpace (sp20)) :=
+  propLogic10 _ _ _ fact2904 fact2916 (fun _ _ ↦ «conditional_rule.hyperconnected-regular-implies-indiscrete» (X := (sp20)))
+private theorem fact2918 : ¬(CompletelyRegularSpace (sp20)) :=
+  propLogic29 _ _ _ fact2905 fact2916 (fun _ _ ↦ «conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := (sp20)))
+private theorem fact2919 : TopologyByExample.UltraconnectedSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)) :=
   propLogic26 _ («conditional_rule.open-extension-ultraconnected» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2918 : TopologyByExample.UltraconnectedSpace (sp20) :=
-  propLogic27 _ _ fact2917 («conditional_rule.closed-extension-ultraconnected» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
-private theorem fact2919 : NormalSpace (sp20) :=
-  propLogic3 _ _ fact2918 (fun _ ↦ «conditional_rule.ultraconnected-implies-normal» (X := (sp20)))
-private theorem fact2920 : ¬(TopologyByExample.HereditarilyConnectedSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
+private theorem fact2920 : TopologyByExample.UltraconnectedSpace (sp20) :=
+  propLogic27 _ _ fact2919 («conditional_rule.closed-extension-ultraconnected» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
+private theorem fact2921 : NormalSpace (sp20) :=
+  propLogic3 _ _ fact2920 (fun _ ↦ «conditional_rule.ultraconnected-implies-normal» (X := (sp20)))
+private theorem fact2922 : ¬(TopologyByExample.HereditarilyConnectedSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
   propLogic24 _ _ fact615 («conditional_rule.open-extension-hereditarily-connected» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2921 : ¬(TopologyByExample.HereditarilyConnectedSpace (sp20)) :=
-  propLogic24 _ _ fact2920 («conditional_rule.closed-extension-hereditarily-connected» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
-private theorem fact2922 : ¬(CompletelyNormalSpace (sp20)) :=
-  propLogic29 _ _ _ fact2902 fact2921 (fun _ _ ↦ «conditional_rule.hyperconnected-completely-normal-implies-hereditarily-connected» (X := (sp20)))
-private theorem fact2923 : ¬(PerfectlyNormalSpace (sp20)) :=
-  propLogic11 _ _ fact2922 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (sp20)))
-private theorem fact2924 : PreconnectedSpace (sp20) :=
-  propLogic3 _ _ fact2897 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (sp20)))
-private theorem fact2925 : LocallyPathConnectedSpace (sp20) :=
+private theorem fact2923 : ¬(TopologyByExample.HereditarilyConnectedSpace (sp20)) :=
+  propLogic24 _ _ fact2922 («conditional_rule.closed-extension-hereditarily-connected» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
+private theorem fact2924 : ¬(CompletelyNormalSpace (sp20)) :=
+  propLogic29 _ _ _ fact2904 fact2923 (fun _ _ ↦ «conditional_rule.hyperconnected-completely-normal-implies-hereditarily-connected» (X := (sp20)))
+private theorem fact2925 : ¬(PerfectlyNormalSpace (sp20)) :=
+  propLogic11 _ _ fact2924 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (sp20)))
+private theorem fact2926 : PreconnectedSpace (sp20) :=
+  propLogic3 _ _ fact2899 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (sp20)))
+private theorem fact2927 : LocallyPathConnectedSpace (sp20) :=
   propLogic26 _ («conditional_rule.closed-extension-locally-path-connected» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
-private theorem fact2926 : LocallyConnectedSpace (sp20) :=
-  propLogic3 _ _ fact2925 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (sp20)))
-private theorem fact2927 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp20)) :=
-  propLogic34 _ _ fact2898 («conditional_rule.closed-extension-nonconstant-path-not-locally-arc-connected» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
-private theorem fact2928 : ¬(TotallyDisconnectedSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
-  have _h6504 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
+private theorem fact2928 : LocallyConnectedSpace (sp20) :=
+  propLogic3 _ _ fact2927 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (sp20)))
+private theorem fact2929 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp20)) :=
+  propLogic34 _ _ fact2900 («conditional_rule.closed-extension-nonconstant-path-not-locally-arc-connected» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
+private theorem fact2930 : ¬(TotallyDisconnectedSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
+  have _h6506 : Nonempty (ℕ × WithTopology Bool ⊤) := condition295
   propLogic23 _ («conditional_rule.open-extension-not-totally-disconnected» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2929 : ¬(TopologyByExample.HasDispersionPoint (sp20)) :=
-  propLogic70 _ _ fact2928 («conditional_rule.closed-extension-dispersion-point» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
-private theorem fact2930 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp20)) :=
-  propLogic11 _ _ fact2896 (fun _ ↦ «conditional_rule.totally-path-disconnected-implies-t1» (X := (sp20)))
-private theorem fact2931 : ¬(TotallyDisconnectedSpace (sp20)) :=
-  propLogic11 _ _ fact2896 (fun _ ↦ «conditional_rule.totally-disconnected-implies-t1» (X := (sp20)))
-private theorem fact2932 : ¬(TotallySeparatedSpace (sp20)) :=
-  propLogic11 _ _ fact2900 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (sp20)))
-private theorem fact2933 : ¬(ZeroDimensionalSpace (sp20)) :=
-  propLogic10 _ _ _ fact2924 fact2914 (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (sp20)))
-private theorem fact2934 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
+private theorem fact2931 : ¬(TopologyByExample.HasDispersionPoint (sp20)) :=
+  propLogic70 _ _ fact2930 («conditional_rule.closed-extension-dispersion-point» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
+private theorem fact2932 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp20)) :=
+  propLogic11 _ _ fact2898 (fun _ ↦ «conditional_rule.totally-path-disconnected-implies-t1» (X := (sp20)))
+private theorem fact2933 : ¬(TotallyDisconnectedSpace (sp20)) :=
+  propLogic11 _ _ fact2898 (fun _ ↦ «conditional_rule.totally-disconnected-implies-t1» (X := (sp20)))
+private theorem fact2934 : ¬(TotallySeparatedSpace (sp20)) :=
+  propLogic11 _ _ fact2902 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (sp20)))
+private theorem fact2935 : ¬(ZeroDimensionalSpace (sp20)) :=
+  propLogic10 _ _ _ fact2926 fact2916 (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (sp20)))
+private theorem fact2936 : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) :=
   propLogic24 _ _ Shared02.fact662 («conditional_rule.open-extension-scattered» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2935 : ¬(TopologyByExample.ScatteredSpace (sp20)) :=
-  propLogic24 _ _ fact2934 («conditional_rule.closed-extension-scattered» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
-private theorem fact2936 : ¬(DiscreteTopology (sp20)) :=
-  propLogic2 _ _ fact2935 (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (sp20)))
-private theorem fact2937 : ¬(TopologicalSpace.MetrizableSpace (sp20)) :=
-  propLogic2 _ _ fact2900 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (sp20)))
-private theorem fact2938 : Countable (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)) :=
+private theorem fact2937 : ¬(TopologyByExample.ScatteredSpace (sp20)) :=
+  propLogic24 _ _ fact2936 («conditional_rule.closed-extension-scattered» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
+private theorem fact2938 : ¬(DiscreteTopology (sp20)) :=
+  propLogic2 _ _ fact2937 (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (sp20)))
+private theorem fact2939 : ¬(TopologicalSpace.MetrizableSpace (sp20)) :=
+  propLogic2 _ _ fact2902 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (sp20)))
+private theorem fact2940 : Countable (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)) :=
   propLogic27 _ _ Shared02.fact626 («conditional_rule.open-extension-countable» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2939 : Countable (sp20) :=
-  propLogic27 _ _ fact2938 («conditional_rule.closed-extension-countable» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
-private theorem fact2940 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp20)) :=
-  propLogic33 _ _ _ fact2939 fact2935 (fun _ _ ↦ «conditional_rule.completely-metrizable-countable-implies-scattered» (X := (sp20)))
-private theorem fact2941 : CountablyCompactSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)) :=
+private theorem fact2941 : Countable (sp20) :=
+  propLogic27 _ _ fact2940 («conditional_rule.closed-extension-countable» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
+private theorem fact2942 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp20)) :=
+  propLogic33 _ _ _ fact2941 fact2937 (fun _ _ ↦ «conditional_rule.completely-metrizable-countable-implies-scattered» (X := (sp20)))
+private theorem fact2943 : CountablyCompactSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)) :=
   propLogic26 _ («conditional_rule.open-extension-countably-compact» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2942 : CountablyCompactSpace (sp20) :=
-  propLogic27 _ _ fact2941 («conditional_rule.closed-extension-countably-compact» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
-private theorem fact2943 : TopologyByExample.CountablyParacompactSpace (sp20) :=
-  propLogic4 _ _ fact2942 (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (sp20)))
-private theorem fact2944 : TopologyByExample.CountablyMetacompactSpace (sp20) :=
-  propLogic3 _ _ fact2943 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (sp20)))
-private theorem fact2945 : CompactSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)) :=
+private theorem fact2944 : CountablyCompactSpace (sp20) :=
+  propLogic27 _ _ fact2943 («conditional_rule.closed-extension-countably-compact» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
+private theorem fact2945 : TopologyByExample.CountablyParacompactSpace (sp20) :=
+  propLogic4 _ _ fact2944 (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (sp20)))
+private theorem fact2946 : TopologyByExample.CountablyMetacompactSpace (sp20) :=
+  propLogic3 _ _ fact2945 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (sp20)))
+private theorem fact2947 : CompactSpace (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)) :=
   propLogic26 _ («conditional_rule.open-extension-compact» (X := (ℕ × WithTopology Bool ⊤)))
-private theorem fact2946 : CompactSpace (sp20) :=
-  propLogic27 _ _ fact2945 («conditional_rule.closed-extension-compact» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
-private theorem fact2947 : ParacompactSpace (sp20) :=
-  propLogic4 _ _ fact2946 (fun _ ↦ «conditional_rule.compact-implies-paracompact» (X := (sp20)))
-private theorem fact2948 : T0Space (sp68) :=
+private theorem fact2948 : CompactSpace (sp20) :=
+  propLogic27 _ _ fact2947 («conditional_rule.closed-extension-compact» (X := (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))
+private theorem fact2949 : ParacompactSpace (sp20) :=
+  propLogic4 _ _ fact2948 (fun _ ↦ «conditional_rule.compact-implies-paracompact» (X := (sp20)))
+private theorem fact2950 : T0Space (sp68) :=
   propLogic14 _ _ Shared03.fact720 («conditional_rule.open-extension-t0» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2949 : ¬(T1Space (sp68)) :=
-  have _h6546 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2951 : ¬(T1Space (sp68)) :=
+  have _h6548 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.open-extension-not-t1» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2950 : ¬(T2Space (sp68)) :=
-  have _h6549 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2952 : ¬(T2Space (sp68)) :=
+  have _h6551 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.open-extension-not-t2» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2951 : ¬(T25Space (sp68)) :=
-  have _h6552 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2953 : ¬(T25Space (sp68)) :=
+  have _h6554 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.open-extension-not-urysohn» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2952 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp68)) :=
-  have _h6555 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2954 : ¬(TopologyByExample.FunctionallyHausdorffSpace (sp68)) :=
+  have _h6557 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.open-extension-not-functionally-hausdorff» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2953 : ¬(RegularSpace (sp68)) :=
-  have _h6558 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2955 : ¬(RegularSpace (sp68)) :=
+  have _h6560 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.open-extension-not-regular» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2954 : ¬(CompletelyRegularSpace (sp68)) :=
-  have _h6561 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2956 : ¬(CompletelyRegularSpace (sp68)) :=
+  have _h6563 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.open-extension-not-completely-regular» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2955 : NormalSpace (sp68) :=
+private theorem fact2957 : NormalSpace (sp68) :=
   propLogic26 _ («conditional_rule.open-extension-normal» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2956 : CompletelyNormalSpace (sp68) :=
+private theorem fact2958 : CompletelyNormalSpace (sp68) :=
   propLogic14 _ _ Shared03.fact707 («conditional_rule.open-extension-completely-normal» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2957 : ¬(PerfectlyNormalSpace (sp68)) :=
-  have _h6568 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2959 : ¬(PerfectlyNormalSpace (sp68)) :=
+  have _h6570 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.open-extension-not-perfectly-normal» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2958 : PreconnectedSpace (sp68) :=
+private theorem fact2960 : PreconnectedSpace (sp68) :=
   propLogic26 _ («conditional_rule.open-extension-connected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2959 : TopologyByExample.PathPreconnectedSpace (sp68) :=
+private theorem fact2961 : TopologyByExample.PathPreconnectedSpace (sp68) :=
   propLogic26 _ («conditional_rule.open-extension-path-connected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2960 : ¬(TopologyByExample.ArcConnectedSpace (sp68)) :=
-  have _h6575 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2962 : ¬(TopologyByExample.ArcConnectedSpace (sp68)) :=
+  have _h6577 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic25 _ _ Shared03.fact730 («conditional_rule.open-extension-not-arc-connected-of-totally-path-disconnected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2961 : ¬(LocallyConnectedSpace (sp68)) :=
+private theorem fact2963 : ¬(LocallyConnectedSpace (sp68)) :=
   propLogic13 _ _ Shared03.fact725 («conditional_rule.open-extension-locally-connected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2962 : ¬(LocallyPathConnectedSpace (sp68)) :=
+private theorem fact2964 : ¬(LocallyPathConnectedSpace (sp68)) :=
   propLogic13 _ _ Shared03.fact726 («conditional_rule.open-extension-locally-path-connected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2963 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp68)) :=
+private theorem fact2965 : ¬(TopologyByExample.LocallyArcConnectedSpace (sp68)) :=
   propLogic105 _ _ _ Shared03.fact722 («conditional_rule.open-extension-locally-arc-connected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2964 : TopologyByExample.HasDispersionPoint (sp68) :=
+private theorem fact2966 : TopologyByExample.HasDispersionPoint (sp68) :=
   propLogic74 _ _ Shared03.fact724 («conditional_rule.open-extension-dispersion-point» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2965 : TopologyByExample.BiconnectedSpace (sp68) :=
-  propLogic3 _ _ fact2964 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp68)))
-private theorem fact2966 : TopologyByExample.StronglyConnectedSpace (sp68) :=
+private theorem fact2967 : TopologyByExample.BiconnectedSpace (sp68) :=
+  propLogic3 _ _ fact2966 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (sp68)))
+private theorem fact2968 : TopologyByExample.StronglyConnectedSpace (sp68) :=
   propLogic26 _ («conditional_rule.open-extension-strongly-connected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2967 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp68)) :=
-  have _h6590 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2969 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp68)) :=
+  have _h6592 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2968 : ¬(TotallyDisconnectedSpace (sp68)) :=
-  have _h6593 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2970 : ¬(TotallyDisconnectedSpace (sp68)) :=
+  have _h6595 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.open-extension-not-totally-disconnected» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2969 : ¬(TotallySeparatedSpace (sp68)) :=
-  have _h6596 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2971 : ¬(TotallySeparatedSpace (sp68)) :=
+  have _h6598 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.open-extension-not-totally-separated» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2970 : ¬(ZeroDimensionalSpace (sp68)) :=
-  have _h6599 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2972 : ¬(ZeroDimensionalSpace (sp68)) :=
+  have _h6601 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.open-extension-not-zero-dimensional» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2971 : TopologyByExample.ScatteredSpace (sp68) :=
+private theorem fact2973 : TopologyByExample.ScatteredSpace (sp68) :=
   propLogic14 _ _ Shared03.fact719 («conditional_rule.open-extension-scattered» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2972 : ¬(DiscreteTopology (sp68)) :=
-  have _h6604 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2974 : ¬(DiscreteTopology (sp68)) :=
+  have _h6606 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.open-extension-not-discrete» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2973 : ¬(TopologicalSpace.MetrizableSpace (sp68)) :=
-  have _h6607 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2975 : ¬(TopologicalSpace.MetrizableSpace (sp68)) :=
+  have _h6609 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.open-extension-not-metrizable» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2974 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp68)) :=
-  have _h6610 : Nonempty TopologyByExample.OmegaOne := condition44
+private theorem fact2976 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (sp68)) :=
+  have _h6612 : Nonempty TopologyByExample.OmegaOne := condition44
   propLogic23 _ («conditional_rule.open-extension-not-completely-metrizable» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2975 : TopologyByExample.CountablyParacompactSpace (sp68) :=
+private theorem fact2977 : TopologyByExample.CountablyParacompactSpace (sp68) :=
   propLogic26 _ («conditional_rule.open-extension-countably-paracompact» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2976 : TopologyByExample.CountablyMetacompactSpace (sp68) :=
-  propLogic3 _ _ fact2975 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (sp68)))
-private theorem fact2977 : CompactSpace (sp68) :=
+private theorem fact2978 : TopologyByExample.CountablyMetacompactSpace (sp68) :=
+  propLogic3 _ _ fact2977 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (sp68)))
+private theorem fact2979 : CompactSpace (sp68) :=
   propLogic26 _ («conditional_rule.open-extension-compact» (X := (TopologyByExample.OmegaOne)))
-private theorem fact2978 : ParacompactSpace (sp68) :=
+private theorem fact2980 : ParacompactSpace (sp68) :=
   propLogic26 _ («conditional_rule.open-extension-paracompact» (X := (TopologyByExample.OmegaOne)))
 -- 000000000000000000000000000000: sum(mysior-space, nested-interval)
 set_option maxHeartbeats 0 in
@@ -8071,11 +8074,11 @@ theorem existsRow740 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 100000000011011011100000000100: closed-extension(countable-power(omega-one))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness742 : (T0Space (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (¬(T1Space (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(T2Space (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(T25Space (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(RegularSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(NormalSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (PreconnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (LocallyConnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (LocallyPathConnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(DiscreteTopology (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (¬(CompactSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(ParacompactSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) := ⟨fact2276, fact2284, fact2290, fact2291, fact2293, fact2300, fact2301, fact2305, fact2309, fact2310, fact2278, fact2277, fact2314, fact2316, fact2315, fact2320, fact2313, fact2312, fact2292, fact2321, fact2322, fact2323, fact2331, fact2333, fact2319, fact2335, fact2336, fact2338, fact2329, fact2330⟩
+theorem witness742 : (T0Space (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (¬(T1Space (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(T2Space (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(T25Space (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(RegularSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(NormalSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (PreconnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (LocallyConnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (LocallyPathConnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(DiscreteTopology (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne)))) ∧ (¬(CompactSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) ∧ (¬(ParacompactSpace (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))))) := ⟨fact2276, fact2289, fact2295, fact2296, fact2298, fact2305, fact2306, fact2310, fact2314, fact2315, fact2317, fact2316, fact2318, fact2281, fact2280, fact2322, fact2284, fact2283, fact2297, fact2323, fact2324, fact2325, fact2333, fact2335, fact2321, fact2337, fact2338, fact2340, fact2331, fact2332⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises742 : Core.studyRow (TopologyByExample.ClosedExtension (ℕ → (TopologyByExample.OmegaOne))) = (fun i ↦ (134704129 : Nat).testBit i.val) :=
-  Core.mk_realises 134704129 (dec_true fact2276) (dec_false fact2284) (dec_false fact2290) (dec_false fact2291) (dec_false fact2293) (dec_false fact2300) (dec_false fact2301) (dec_false fact2305) (dec_false fact2309) (dec_false fact2310) (dec_true fact2278) (dec_true fact2277) (dec_false fact2314) (dec_true fact2316) (dec_true fact2315) (dec_false fact2320) (dec_true fact2313) (dec_true fact2312) (dec_true fact2292) (dec_false fact2321) (dec_false fact2322) (dec_false fact2323) (dec_false fact2331) (dec_false fact2333) (dec_false fact2319) (dec_false fact2335) (dec_false fact2336) (dec_true fact2338) (dec_false fact2329) (dec_false fact2330)
+  Core.mk_realises 134704129 (dec_true fact2276) (dec_false fact2289) (dec_false fact2295) (dec_false fact2296) (dec_false fact2298) (dec_false fact2305) (dec_false fact2306) (dec_false fact2310) (dec_false fact2314) (dec_false fact2315) (dec_true fact2317) (dec_true fact2316) (dec_false fact2318) (dec_true fact2281) (dec_true fact2280) (dec_false fact2322) (dec_true fact2284) (dec_true fact2283) (dec_true fact2297) (dec_false fact2323) (dec_false fact2324) (dec_false fact2325) (dec_false fact2333) (dec_false fact2335) (dec_false fact2321) (dec_false fact2337) (dec_false fact2338) (dec_true fact2340) (dec_false fact2331) (dec_false fact2332)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow742 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (134704129 : Nat).testBit i.val) :=
@@ -8083,11 +8086,11 @@ theorem existsRow742 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 111111111000000000010000000100: sum(knaster-kuratowski-fan, omega-one)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness751 : (T0Space ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (T1Space ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (T2Space ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (T25Space ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (RegularSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (CompletelyRegularSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (NormalSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (CompletelyNormalSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyConnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(DiscreteTopology ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(CompactSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(ParacompactSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) := ⟨fact2339, fact2340, fact2341, fact2342, fact2343, fact2344, fact2345, fact2346, fact2347, fact2348, fact2350, fact2351, fact2352, fact2353, fact2354, fact2355, fact2356, fact2357, fact2358, fact2359, fact2360, fact2361, fact2362, fact2363, fact2364, fact2365, fact2366, fact2367, fact2368, fact2369⟩
+theorem witness751 : (T0Space ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (T1Space ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (T2Space ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (T25Space ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (RegularSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (CompletelyRegularSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (NormalSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (CompletelyNormalSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyConnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(DiscreteTopology ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(CompactSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(ParacompactSpace ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)))) := ⟨fact2341, fact2342, fact2343, fact2344, fact2345, fact2346, fact2347, fact2348, fact2349, fact2350, fact2352, fact2353, fact2354, fact2355, fact2356, fact2357, fact2358, fact2359, fact2360, fact2361, fact2362, fact2363, fact2364, fact2365, fact2366, fact2367, fact2368, fact2369, fact2370, fact2371⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises751 : Core.studyRow ((TopologyByExample.KnasterKuratowskiFan) ⊕ (TopologyByExample.OmegaOne)) = (fun i ↦ (134742527 : Nat).testBit i.val) :=
-  Core.mk_realises 134742527 (dec_true fact2339) (dec_true fact2340) (dec_true fact2341) (dec_true fact2342) (dec_true fact2343) (dec_true fact2344) (dec_true fact2345) (dec_true fact2346) (dec_true fact2347) (dec_false fact2348) (dec_false fact2350) (dec_false fact2351) (dec_false fact2352) (dec_false fact2353) (dec_false fact2354) (dec_false fact2355) (dec_false fact2356) (dec_false fact2357) (dec_false fact2358) (dec_true fact2359) (dec_false fact2360) (dec_false fact2361) (dec_false fact2362) (dec_false fact2363) (dec_false fact2364) (dec_false fact2365) (dec_false fact2366) (dec_true fact2367) (dec_false fact2368) (dec_false fact2369)
+  Core.mk_realises 134742527 (dec_true fact2341) (dec_true fact2342) (dec_true fact2343) (dec_true fact2344) (dec_true fact2345) (dec_true fact2346) (dec_true fact2347) (dec_true fact2348) (dec_true fact2349) (dec_false fact2350) (dec_false fact2352) (dec_false fact2353) (dec_false fact2354) (dec_false fact2355) (dec_false fact2356) (dec_false fact2357) (dec_false fact2358) (dec_false fact2359) (dec_false fact2360) (dec_true fact2361) (dec_false fact2362) (dec_false fact2363) (dec_false fact2364) (dec_false fact2365) (dec_false fact2366) (dec_false fact2367) (dec_false fact2368) (dec_true fact2369) (dec_false fact2370) (dec_false fact2371)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow751 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (134742527 : Nat).testBit i.val) :=
@@ -8095,11 +8098,11 @@ theorem existsRow751 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 000001111000000000000010000100: sum(indiscrete-pair, omega-one)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness838 : (¬(T0Space ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(T1Space ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(T2Space ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(T25Space ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (RegularSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) ∧ (CompletelyRegularSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) ∧ (NormalSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) ∧ (CompletelyNormalSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(PerfectlyNormalSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(PreconnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyConnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyPathConnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TotallyDisconnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TotallySeparatedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (ZeroDimensionalSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(TopologyByExample.ScatteredSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(DiscreteTopology ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(CompactSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(ParacompactSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) := ⟨Shared01.fact1113, Shared01.fact1114, Shared01.fact1115, Shared01.fact1119, Shared01.fact1102, Shared01.fact1112, Shared01.fact1092, Shared01.fact1107, fact2370, Shared01.fact1111, fact2371, fact2372, fact2373, fact2374, fact2375, fact2376, fact2377, fact2378, fact2379, Shared01.fact1117, Shared01.fact1116, Shared01.fact1118, Shared01.fact1124, fact2380, Shared01.fact1101, Shared01.fact1103, Shared01.fact1086, Shared01.fact1100, Shared01.fact1085, Shared01.fact1109⟩
+theorem witness838 : (¬(T0Space ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(T1Space ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(T2Space ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(T25Space ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (RegularSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) ∧ (CompletelyRegularSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) ∧ (NormalSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) ∧ (CompletelyNormalSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(PerfectlyNormalSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(PreconnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyConnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyPathConnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TotallyDisconnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TotallySeparatedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (ZeroDimensionalSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(TopologyByExample.ScatteredSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(DiscreteTopology ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(CompactSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(ParacompactSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)))) := ⟨Shared01.fact1113, Shared01.fact1114, Shared01.fact1115, Shared01.fact1119, Shared01.fact1102, Shared01.fact1112, Shared01.fact1092, Shared01.fact1107, fact2372, Shared01.fact1111, fact2373, fact2374, fact2375, fact2376, fact2377, fact2378, fact2379, fact2380, fact2381, Shared01.fact1117, Shared01.fact1116, Shared01.fact1118, Shared01.fact1124, fact2382, Shared01.fact1101, Shared01.fact1103, Shared01.fact1086, Shared01.fact1100, Shared01.fact1085, Shared01.fact1109⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises838 : Core.studyRow ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) = (fun i ↦ (138412512 : Nat).testBit i.val) :=
-  Core.mk_realises 138412512 (dec_false Shared01.fact1113) (dec_false Shared01.fact1114) (dec_false Shared01.fact1115) (dec_false Shared01.fact1119) (dec_false Shared01.fact1102) (dec_true Shared01.fact1112) (dec_true Shared01.fact1092) (dec_true Shared01.fact1107) (dec_true fact2370) (dec_false Shared01.fact1111) (dec_false fact2371) (dec_false fact2372) (dec_false fact2373) (dec_false fact2374) (dec_false fact2375) (dec_false fact2376) (dec_false fact2377) (dec_false fact2378) (dec_false fact2379) (dec_false Shared01.fact1117) (dec_false Shared01.fact1116) (dec_false Shared01.fact1118) (dec_true Shared01.fact1124) (dec_false fact2380) (dec_false Shared01.fact1101) (dec_false Shared01.fact1103) (dec_false Shared01.fact1086) (dec_true Shared01.fact1100) (dec_false Shared01.fact1085) (dec_false Shared01.fact1109)
+  Core.mk_realises 138412512 (dec_false Shared01.fact1113) (dec_false Shared01.fact1114) (dec_false Shared01.fact1115) (dec_false Shared01.fact1119) (dec_false Shared01.fact1102) (dec_true Shared01.fact1112) (dec_true Shared01.fact1092) (dec_true Shared01.fact1107) (dec_true fact2372) (dec_false Shared01.fact1111) (dec_false fact2373) (dec_false fact2374) (dec_false fact2375) (dec_false fact2376) (dec_false fact2377) (dec_false fact2378) (dec_false fact2379) (dec_false fact2380) (dec_false fact2381) (dec_false Shared01.fact1117) (dec_false Shared01.fact1116) (dec_false Shared01.fact1118) (dec_true Shared01.fact1124) (dec_false fact2382) (dec_false Shared01.fact1101) (dec_false Shared01.fact1103) (dec_false Shared01.fact1086) (dec_true Shared01.fact1100) (dec_false Shared01.fact1085) (dec_false Shared01.fact1109)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow838 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (138412512 : Nat).testBit i.val) :=
@@ -8107,11 +8110,11 @@ theorem existsRow838 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 111111111000000000011110000100: sum(omega-one, rationals)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness842 : (T0Space ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (T1Space ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (T2Space ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (T25Space ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (RegularSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (CompletelyRegularSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (NormalSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (CompletelyNormalSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(LocallyConnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (TotallyDisconnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (TotallySeparatedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (ZeroDimensionalSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(DiscreteTopology ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (¬(CompactSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(ParacompactSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) := ⟨fact2381, fact2382, fact2383, fact2384, fact2385, fact2386, fact2387, fact2388, fact2389, fact2390, fact2392, fact2393, fact2394, fact2395, fact2396, fact2397, fact2398, fact2399, fact2400, fact2401, fact2402, fact2403, fact2404, fact2405, fact2406, fact2407, fact2408, fact2409, fact2410, fact2411⟩
+theorem witness842 : (T0Space ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (T1Space ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (T2Space ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (T25Space ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (RegularSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (CompletelyRegularSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (NormalSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (CompletelyNormalSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(LocallyConnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (TotallyDisconnectedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (TotallySeparatedSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (ZeroDimensionalSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(DiscreteTopology ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ))) ∧ (¬(CompactSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) ∧ (¬(ParacompactSpace ((TopologyByExample.OmegaOne) ⊕ (ℚ)))) := ⟨fact2383, fact2384, fact2385, fact2386, fact2387, fact2388, fact2389, fact2390, fact2391, fact2392, fact2394, fact2395, fact2396, fact2397, fact2398, fact2399, fact2400, fact2401, fact2402, fact2403, fact2404, fact2405, fact2406, fact2407, fact2408, fact2409, fact2410, fact2411, fact2412, fact2413⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises842 : Core.studyRow ((TopologyByExample.OmegaOne) ⊕ (ℚ)) = (fun i ↦ (142082559 : Nat).testBit i.val) :=
-  Core.mk_realises 142082559 (dec_true fact2381) (dec_true fact2382) (dec_true fact2383) (dec_true fact2384) (dec_true fact2385) (dec_true fact2386) (dec_true fact2387) (dec_true fact2388) (dec_true fact2389) (dec_false fact2390) (dec_false fact2392) (dec_false fact2393) (dec_false fact2394) (dec_false fact2395) (dec_false fact2396) (dec_false fact2397) (dec_false fact2398) (dec_false fact2399) (dec_false fact2400) (dec_true fact2401) (dec_true fact2402) (dec_true fact2403) (dec_true fact2404) (dec_false fact2405) (dec_false fact2406) (dec_false fact2407) (dec_false fact2408) (dec_true fact2409) (dec_false fact2410) (dec_false fact2411)
+  Core.mk_realises 142082559 (dec_true fact2383) (dec_true fact2384) (dec_true fact2385) (dec_true fact2386) (dec_true fact2387) (dec_true fact2388) (dec_true fact2389) (dec_true fact2390) (dec_true fact2391) (dec_false fact2392) (dec_false fact2394) (dec_false fact2395) (dec_false fact2396) (dec_false fact2397) (dec_false fact2398) (dec_false fact2399) (dec_false fact2400) (dec_false fact2401) (dec_false fact2402) (dec_true fact2403) (dec_true fact2404) (dec_true fact2405) (dec_true fact2406) (dec_false fact2407) (dec_false fact2408) (dec_false fact2409) (dec_false fact2410) (dec_true fact2411) (dec_false fact2412) (dec_false fact2413)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow842 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (142082559 : Nat).testBit i.val) :=
@@ -8119,11 +8122,11 @@ theorem existsRow842 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 100000000000000000000001000100: sum(khalimsky-line, omega-one)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness844 : (T0Space ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(T1Space ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(T2Space ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(T25Space ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(RegularSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(CompletelyRegularSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(NormalSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyConnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(DiscreteTopology ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(CompactSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(ParacompactSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) := ⟨fact2412, fact2413, fact2414, fact2415, fact2416, fact2417, fact2418, fact2419, fact2420, fact2421, fact2422, fact2423, fact2424, fact2425, fact2426, fact2427, fact2428, fact2429, fact2430, fact2431, fact2432, fact2433, fact2434, fact2435, fact2436, fact2437, fact2438, fact2439, fact2440, fact2441⟩
+theorem witness844 : (T0Space ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(T1Space ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(T2Space ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(T25Space ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(RegularSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(CompletelyRegularSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(NormalSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyConnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(DiscreteTopology ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne))) ∧ (¬(CompactSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) ∧ (¬(ParacompactSpace ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)))) := ⟨fact2414, fact2415, fact2416, fact2417, fact2418, fact2419, fact2420, fact2421, fact2422, fact2423, fact2424, fact2425, fact2426, fact2427, fact2428, fact2429, fact2430, fact2431, fact2432, fact2433, fact2434, fact2435, fact2436, fact2437, fact2438, fact2439, fact2440, fact2441, fact2442, fact2443⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises844 : Core.studyRow ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.OmegaOne)) = (fun i ↦ (142606337 : Nat).testBit i.val) :=
-  Core.mk_realises 142606337 (dec_true fact2412) (dec_false fact2413) (dec_false fact2414) (dec_false fact2415) (dec_false fact2416) (dec_false fact2417) (dec_false fact2418) (dec_false fact2419) (dec_false fact2420) (dec_false fact2421) (dec_false fact2422) (dec_false fact2423) (dec_false fact2424) (dec_false fact2425) (dec_false fact2426) (dec_false fact2427) (dec_false fact2428) (dec_false fact2429) (dec_false fact2430) (dec_false fact2431) (dec_false fact2432) (dec_false fact2433) (dec_false fact2434) (dec_true fact2435) (dec_false fact2436) (dec_false fact2437) (dec_false fact2438) (dec_true fact2439) (dec_false fact2440) (dec_false fact2441)
+  Core.mk_realises 142606337 (dec_true fact2414) (dec_false fact2415) (dec_false fact2416) (dec_false fact2417) (dec_false fact2418) (dec_false fact2419) (dec_false fact2420) (dec_false fact2421) (dec_false fact2422) (dec_false fact2423) (dec_false fact2424) (dec_false fact2425) (dec_false fact2426) (dec_false fact2427) (dec_false fact2428) (dec_false fact2429) (dec_false fact2430) (dec_false fact2431) (dec_false fact2432) (dec_false fact2433) (dec_false fact2434) (dec_false fact2435) (dec_false fact2436) (dec_true fact2437) (dec_false fact2438) (dec_false fact2439) (dec_false fact2440) (dec_true fact2441) (dec_false fact2442) (dec_false fact2443)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow844 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (142606337 : Nat).testBit i.val) :=
@@ -8131,11 +8134,11 @@ theorem existsRow844 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 100000010000010000000001000100: sum(omega-one-tail-khalimsky-omega-one, omega-one-tail-khalimsky-omega-one)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness850 : (T0Space ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(T1Space ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(T2Space ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(T25Space ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(RegularSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(CompletelyRegularSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (NormalSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (LocallyConnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(DiscreteTopology ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(CompactSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(ParacompactSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) := ⟨fact2442, fact2443, fact2444, fact2445, fact2446, fact2447, fact2448, fact2449, fact2450, fact2451, fact2452, fact2453, fact2454, fact2455, fact2456, fact2457, fact2458, fact2459, fact2460, fact2461, fact2462, fact2463, fact2464, fact2465, fact2466, fact2467, fact2468, fact2469, fact2470, fact2471⟩
+theorem witness850 : (T0Space ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(T1Space ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(T2Space ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(T25Space ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(RegularSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(CompletelyRegularSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (NormalSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (LocallyConnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(DiscreteTopology ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(CompactSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(ParacompactSpace ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) := ⟨fact2444, fact2445, fact2446, fact2447, fact2448, fact2449, fact2450, fact2451, fact2452, fact2453, fact2454, fact2455, fact2456, fact2457, fact2458, fact2459, fact2460, fact2461, fact2462, fact2463, fact2464, fact2465, fact2466, fact2467, fact2468, fact2469, fact2470, fact2471, fact2472, fact2473⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises850 : Core.studyRow ((TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ⊕ (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) = (fun i ↦ (142614657 : Nat).testBit i.val) :=
-  Core.mk_realises 142614657 (dec_true fact2442) (dec_false fact2443) (dec_false fact2444) (dec_false fact2445) (dec_false fact2446) (dec_false fact2447) (dec_false fact2448) (dec_true fact2449) (dec_false fact2450) (dec_false fact2451) (dec_false fact2452) (dec_false fact2453) (dec_false fact2454) (dec_true fact2455) (dec_false fact2456) (dec_false fact2457) (dec_false fact2458) (dec_false fact2459) (dec_false fact2460) (dec_false fact2461) (dec_false fact2462) (dec_false fact2463) (dec_false fact2464) (dec_true fact2465) (dec_false fact2466) (dec_false fact2467) (dec_false fact2468) (dec_true fact2469) (dec_false fact2470) (dec_false fact2471)
+  Core.mk_realises 142614657 (dec_true fact2444) (dec_false fact2445) (dec_false fact2446) (dec_false fact2447) (dec_false fact2448) (dec_false fact2449) (dec_false fact2450) (dec_true fact2451) (dec_false fact2452) (dec_false fact2453) (dec_false fact2454) (dec_false fact2455) (dec_false fact2456) (dec_true fact2457) (dec_false fact2458) (dec_false fact2459) (dec_false fact2460) (dec_false fact2461) (dec_false fact2462) (dec_false fact2463) (dec_false fact2464) (dec_false fact2465) (dec_false fact2466) (dec_true fact2467) (dec_false fact2468) (dec_false fact2469) (dec_false fact2470) (dec_true fact2471) (dec_false fact2472) (dec_false fact2473)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow850 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (142614657 : Nat).testBit i.val) :=
@@ -8143,11 +8146,11 @@ theorem existsRow850 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 100000010000011000000001000100: sum(finite-discrete, closed-extension(omega-one-tail-khalimsky-omega-one))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness852 : (T0Space ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(T1Space ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(T2Space ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(T25Space ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(RegularSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(CompletelyRegularSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (NormalSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(CompletelyNormalSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(PerfectlyNormalSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(PreconnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (LocallyConnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (LocallyPathConnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologyByExample.BiconnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologyByExample.HasDispersionPoint ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TotallyDisconnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TotallySeparatedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(ZeroDimensionalSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (TopologyByExample.ScatteredSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(DiscreteTopology ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologicalSpace.MetrizableSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (TopologyByExample.CountablyMetacompactSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(CompactSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(ParacompactSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) := ⟨fact2473, fact2475, fact2477, fact2479, fact2481, fact2483, fact2485, fact2488, fact2493, fact2495, fact2499, fact2503, fact2504, fact2507, fact2508, fact2510, fact2511, fact2512, fact2502, fact2514, fact2516, fact2518, fact2520, fact2501, fact2522, fact2524, fact2526, fact2530, fact2532, fact2534⟩
+theorem witness852 : (T0Space ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(T1Space ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(T2Space ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(T25Space ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(RegularSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(CompletelyRegularSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (NormalSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(CompletelyNormalSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(PerfectlyNormalSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(PreconnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (LocallyConnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (LocallyPathConnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologyByExample.BiconnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologyByExample.HasDispersionPoint ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TotallyDisconnectedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TotallySeparatedSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(ZeroDimensionalSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (TopologyByExample.ScatteredSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(DiscreteTopology ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologicalSpace.MetrizableSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (TopologyByExample.CountablyMetacompactSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(CompactSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) ∧ (¬(ParacompactSpace ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))))) := ⟨fact2475, fact2477, fact2479, fact2481, fact2483, fact2485, fact2487, fact2490, fact2495, fact2497, fact2501, fact2505, fact2506, fact2509, fact2510, fact2512, fact2513, fact2514, fact2504, fact2516, fact2518, fact2520, fact2522, fact2503, fact2524, fact2526, fact2528, fact2532, fact2534, fact2536⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises852 : Core.studyRow ((Bool) ⊕ (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) = (fun i ↦ (142631041 : Nat).testBit i.val) :=
-  Core.mk_realises 142631041 (dec_true fact2473) (dec_false fact2475) (dec_false fact2477) (dec_false fact2479) (dec_false fact2481) (dec_false fact2483) (dec_false fact2485) (dec_true fact2488) (dec_false fact2493) (dec_false fact2495) (dec_false fact2499) (dec_false fact2503) (dec_false fact2504) (dec_true fact2507) (dec_true fact2508) (dec_false fact2510) (dec_false fact2511) (dec_false fact2512) (dec_false fact2502) (dec_false fact2514) (dec_false fact2516) (dec_false fact2518) (dec_false fact2520) (dec_true fact2501) (dec_false fact2522) (dec_false fact2524) (dec_false fact2526) (dec_true fact2530) (dec_false fact2532) (dec_false fact2534)
+  Core.mk_realises 142631041 (dec_true fact2475) (dec_false fact2477) (dec_false fact2479) (dec_false fact2481) (dec_false fact2483) (dec_false fact2485) (dec_false fact2487) (dec_true fact2490) (dec_false fact2495) (dec_false fact2497) (dec_false fact2501) (dec_false fact2505) (dec_false fact2506) (dec_true fact2509) (dec_true fact2510) (dec_false fact2512) (dec_false fact2513) (dec_false fact2514) (dec_false fact2504) (dec_false fact2516) (dec_false fact2518) (dec_false fact2520) (dec_false fact2522) (dec_true fact2503) (dec_false fact2524) (dec_false fact2526) (dec_false fact2528) (dec_true fact2532) (dec_false fact2534) (dec_false fact2536)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow852 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (142631041 : Nat).testBit i.val) :=
@@ -8155,11 +8158,11 @@ theorem existsRow852 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 100000000010010000100001000100: product(khalimsky-omega-one, omega-one-tail-khalimsky-omega-one)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness858 : (T0Space ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(T1Space ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(T2Space ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(T25Space ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(RegularSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(CompletelyRegularSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(NormalSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (PreconnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (LocallyConnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (TopologyByExample.StronglyConnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(DiscreteTopology ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(CompactSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(ParacompactSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) := ⟨fact2535, fact2537, fact2538, fact2539, fact2540, fact2541, fact2542, fact2543, fact2544, fact2545, fact2546, fact2547, fact2548, fact2549, fact2550, fact2551, fact2552, fact2553, fact2554, fact2555, fact2556, fact2557, fact2558, fact2559, fact2560, fact2561, fact2562, fact2563, fact2564, fact2565⟩
+theorem witness858 : (T0Space ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(T1Space ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(T2Space ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(T25Space ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(RegularSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(CompletelyRegularSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(NormalSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (PreconnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (LocallyConnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (TopologyByExample.StronglyConnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (TopologyByExample.ScatteredSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(DiscreteTopology ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne))) ∧ (¬(CompactSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) ∧ (¬(ParacompactSpace ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)))) := ⟨fact2537, fact2539, fact2540, fact2541, fact2542, fact2543, fact2544, fact2545, fact2546, fact2547, fact2548, fact2549, fact2550, fact2551, fact2552, fact2553, fact2554, fact2555, fact2556, fact2557, fact2558, fact2559, fact2560, fact2561, fact2562, fact2563, fact2564, fact2565, fact2566, fact2567⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises858 : Core.studyRow ((TopologyByExample.KhalimskyOmegaOne) × (TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) = (fun i ↦ (142877697 : Nat).testBit i.val) :=
-  Core.mk_realises 142877697 (dec_true fact2535) (dec_false fact2537) (dec_false fact2538) (dec_false fact2539) (dec_false fact2540) (dec_false fact2541) (dec_false fact2542) (dec_false fact2543) (dec_false fact2544) (dec_false fact2545) (dec_true fact2546) (dec_false fact2547) (dec_false fact2548) (dec_true fact2549) (dec_false fact2550) (dec_false fact2551) (dec_false fact2552) (dec_false fact2553) (dec_true fact2554) (dec_false fact2555) (dec_false fact2556) (dec_false fact2557) (dec_false fact2558) (dec_true fact2559) (dec_false fact2560) (dec_false fact2561) (dec_false fact2562) (dec_true fact2563) (dec_false fact2564) (dec_false fact2565)
+  Core.mk_realises 142877697 (dec_true fact2537) (dec_false fact2539) (dec_false fact2540) (dec_false fact2541) (dec_false fact2542) (dec_false fact2543) (dec_false fact2544) (dec_false fact2545) (dec_false fact2546) (dec_false fact2547) (dec_true fact2548) (dec_false fact2549) (dec_false fact2550) (dec_true fact2551) (dec_false fact2552) (dec_false fact2553) (dec_false fact2554) (dec_false fact2555) (dec_true fact2556) (dec_false fact2557) (dec_false fact2558) (dec_false fact2559) (dec_false fact2560) (dec_true fact2561) (dec_false fact2562) (dec_false fact2563) (dec_false fact2564) (dec_true fact2565) (dec_false fact2566) (dec_false fact2567)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow858 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (142877697 : Nat).testBit i.val) :=
@@ -8167,11 +8170,11 @@ theorem existsRow858 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 100000010011010000100001000100: omega-one-tail-khalimsky-omega-one
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness860 : (T0Space TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ∧ (¬(T1Space TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(T2Space TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(T25Space TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(RegularSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(CompletelyRegularSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (NormalSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ∧ (¬(CompletelyNormalSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (PreconnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ∧ (TopologyByExample.PathPreconnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (LocallyConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (TopologyByExample.StronglyConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(TotallySeparatedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ∧ (¬(DiscreteTopology TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ∧ (¬(CompactSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(ParacompactSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) := ⟨Shared03.fact760, Shared03.fact762, Shared03.fact763, Shared03.fact767, Shared03.fact753, Shared03.fact758, Shared03.fact743, fact684, Shared03.fact739, Shared03.fact756, Shared03.fact745, Shared03.fact744, fact2566, Shared03.fact736, Shared03.fact737, fact694, Shared03.fact734, fact2567, Shared03.fact741, Shared03.fact765, Shared03.fact764, Shared03.fact766, Shared03.fact768, Shared03.fact759, Shared03.fact751, Shared03.fact750, Shared03.fact738, Shared03.fact748, Shared03.fact735, Shared03.fact755⟩
+theorem witness860 : (T0Space TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ∧ (¬(T1Space TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(T2Space TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(T25Space TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(RegularSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(CompletelyRegularSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (NormalSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ∧ (¬(CompletelyNormalSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (PreconnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ∧ (TopologyByExample.PathPreconnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (LocallyConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (TopologyByExample.StronglyConnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(TotallySeparatedSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ∧ (¬(DiscreteTopology TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) ∧ (¬(CompactSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) ∧ (¬(ParacompactSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne)) := ⟨Shared03.fact760, Shared03.fact762, Shared03.fact763, Shared03.fact767, Shared03.fact753, Shared03.fact758, Shared03.fact743, fact684, Shared03.fact739, Shared03.fact756, Shared03.fact745, Shared03.fact744, fact2568, Shared03.fact736, Shared03.fact737, fact694, Shared03.fact734, fact2569, Shared03.fact741, Shared03.fact765, Shared03.fact764, Shared03.fact766, Shared03.fact768, Shared03.fact759, Shared03.fact751, Shared03.fact750, Shared03.fact738, Shared03.fact748, Shared03.fact735, Shared03.fact755⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises860 : Core.studyRow (TopologyByExample.OmegaOneTailKhalimskyOmegaOne) = (fun i ↦ (142879873 : Nat).testBit i.val) :=
-  Core.mk_realises 142879873 (dec_true Shared03.fact760) (dec_false Shared03.fact762) (dec_false Shared03.fact763) (dec_false Shared03.fact767) (dec_false Shared03.fact753) (dec_false Shared03.fact758) (dec_false Shared03.fact743) (dec_true fact684) (dec_false Shared03.fact739) (dec_false Shared03.fact756) (dec_true Shared03.fact745) (dec_true Shared03.fact744) (dec_false fact2566) (dec_true Shared03.fact736) (dec_false Shared03.fact737) (dec_false fact694) (dec_false Shared03.fact734) (dec_false fact2567) (dec_true Shared03.fact741) (dec_false Shared03.fact765) (dec_false Shared03.fact764) (dec_false Shared03.fact766) (dec_false Shared03.fact768) (dec_true Shared03.fact759) (dec_false Shared03.fact751) (dec_false Shared03.fact750) (dec_false Shared03.fact738) (dec_true Shared03.fact748) (dec_false Shared03.fact735) (dec_false Shared03.fact755)
+  Core.mk_realises 142879873 (dec_true Shared03.fact760) (dec_false Shared03.fact762) (dec_false Shared03.fact763) (dec_false Shared03.fact767) (dec_false Shared03.fact753) (dec_false Shared03.fact758) (dec_false Shared03.fact743) (dec_true fact684) (dec_false Shared03.fact739) (dec_false Shared03.fact756) (dec_true Shared03.fact745) (dec_true Shared03.fact744) (dec_false fact2568) (dec_true Shared03.fact736) (dec_false Shared03.fact737) (dec_false fact694) (dec_false Shared03.fact734) (dec_false fact2569) (dec_true Shared03.fact741) (dec_false Shared03.fact765) (dec_false Shared03.fact764) (dec_false Shared03.fact766) (dec_false Shared03.fact768) (dec_true Shared03.fact759) (dec_false Shared03.fact751) (dec_false Shared03.fact750) (dec_false Shared03.fact738) (dec_true Shared03.fact748) (dec_false Shared03.fact735) (dec_false Shared03.fact755)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow860 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (142879873 : Nat).testBit i.val) :=
@@ -8179,11 +8182,11 @@ theorem existsRow860 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 100000000011011011100001000100: closed-extension(omega-one)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness865 : (T0Space (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (¬(T1Space (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(T2Space (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(T25Space (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(RegularSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(NormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (PreconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (LocallyConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (LocallyPathConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (¬(DiscreteTopology (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (¬(CompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(ParacompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) := ⟨fact2568, fact2569, fact2570, fact2571, fact2572, fact2573, fact2574, fact2575, fact2576, fact2577, fact2579, fact2578, fact2580, fact2582, fact2581, fact2583, fact2585, fact2584, fact2587, fact2588, fact2589, fact2590, fact2591, fact2592, fact2593, fact2594, fact2595, fact2598, fact2599, fact2600⟩
+theorem witness865 : (T0Space (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (¬(T1Space (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(T2Space (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(T25Space (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(RegularSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(NormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (PreconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (LocallyConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (LocallyPathConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (¬(DiscreteTopology (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne))) ∧ (¬(CompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) ∧ (¬(ParacompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)))) := ⟨fact2570, fact2571, fact2572, fact2573, fact2574, fact2575, fact2576, fact2577, fact2578, fact2579, fact2581, fact2580, fact2582, fact2584, fact2583, fact2585, fact2587, fact2586, fact2589, fact2590, fact2591, fact2592, fact2593, fact2594, fact2595, fact2596, fact2597, fact2600, fact2601, fact2602⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises865 : Core.studyRow (TopologyByExample.ClosedExtension (TopologyByExample.OmegaOne)) = (fun i ↦ (143092737 : Nat).testBit i.val) :=
-  Core.mk_realises 143092737 (dec_true fact2568) (dec_false fact2569) (dec_false fact2570) (dec_false fact2571) (dec_false fact2572) (dec_false fact2573) (dec_false fact2574) (dec_false fact2575) (dec_false fact2576) (dec_false fact2577) (dec_true fact2579) (dec_true fact2578) (dec_false fact2580) (dec_true fact2582) (dec_true fact2581) (dec_false fact2583) (dec_true fact2585) (dec_true fact2584) (dec_true fact2587) (dec_false fact2588) (dec_false fact2589) (dec_false fact2590) (dec_false fact2591) (dec_true fact2592) (dec_false fact2593) (dec_false fact2594) (dec_false fact2595) (dec_true fact2598) (dec_false fact2599) (dec_false fact2600)
+  Core.mk_realises 143092737 (dec_true fact2570) (dec_false fact2571) (dec_false fact2572) (dec_false fact2573) (dec_false fact2574) (dec_false fact2575) (dec_false fact2576) (dec_false fact2577) (dec_false fact2578) (dec_false fact2579) (dec_true fact2581) (dec_true fact2580) (dec_false fact2582) (dec_true fact2584) (dec_true fact2583) (dec_false fact2585) (dec_true fact2587) (dec_true fact2586) (dec_true fact2589) (dec_false fact2590) (dec_false fact2591) (dec_false fact2592) (dec_false fact2593) (dec_true fact2594) (dec_false fact2595) (dec_false fact2596) (dec_false fact2597) (dec_true fact2600) (dec_false fact2601) (dec_false fact2602)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow865 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (143092737 : Nat).testBit i.val) :=
@@ -8191,11 +8194,11 @@ theorem existsRow865 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 111111111000000000011111000100: omega-one
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness880 : (T0Space TopologyByExample.OmegaOne) ∧ (T1Space TopologyByExample.OmegaOne) ∧ (T2Space TopologyByExample.OmegaOne) ∧ (T25Space TopologyByExample.OmegaOne) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.OmegaOne) ∧ (RegularSpace TopologyByExample.OmegaOne) ∧ (CompletelyRegularSpace TopologyByExample.OmegaOne) ∧ (NormalSpace TopologyByExample.OmegaOne) ∧ (CompletelyNormalSpace TopologyByExample.OmegaOne) ∧ (¬(PerfectlyNormalSpace TopologyByExample.OmegaOne)) ∧ (¬(PreconnectedSpace TopologyByExample.OmegaOne)) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.OmegaOne)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOne)) ∧ (¬(LocallyConnectedSpace TopologyByExample.OmegaOne)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.OmegaOne)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOne)) ∧ (¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOne)) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.OmegaOne)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.OmegaOne)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.OmegaOne) ∧ (TotallyDisconnectedSpace TopologyByExample.OmegaOne) ∧ (TotallySeparatedSpace TopologyByExample.OmegaOne) ∧ (ZeroDimensionalSpace TopologyByExample.OmegaOne) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.OmegaOne) ∧ (¬(DiscreteTopology TopologyByExample.OmegaOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.OmegaOne)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OmegaOne)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.OmegaOne) ∧ (¬(CompactSpace TopologyByExample.OmegaOne)) ∧ (¬(ParacompactSpace TopologyByExample.OmegaOne)) := ⟨Shared03.fact720, Shared03.fact723, Shared03.fact708, Shared03.fact733, Shared03.fact721, Shared03.fact710, Shared03.fact711, Shared03.fact727, Shared03.fact707, Shared03.fact703, fact852, fact855, fact854, Shared03.fact725, Shared03.fact726, Shared03.fact722, fact2601, fact2602, fact2603, Shared03.fact730, Shared03.fact724, Shared03.fact732, Shared03.fact731, Shared03.fact719, Shared03.fact717, Shared03.fact704, Shared03.fact705, Shared03.fact715, Shared03.fact702, Shared03.fact728⟩
+theorem witness880 : (T0Space TopologyByExample.OmegaOne) ∧ (T1Space TopologyByExample.OmegaOne) ∧ (T2Space TopologyByExample.OmegaOne) ∧ (T25Space TopologyByExample.OmegaOne) ∧ (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.OmegaOne) ∧ (RegularSpace TopologyByExample.OmegaOne) ∧ (CompletelyRegularSpace TopologyByExample.OmegaOne) ∧ (NormalSpace TopologyByExample.OmegaOne) ∧ (CompletelyNormalSpace TopologyByExample.OmegaOne) ∧ (¬(PerfectlyNormalSpace TopologyByExample.OmegaOne)) ∧ (¬(PreconnectedSpace TopologyByExample.OmegaOne)) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.OmegaOne)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOne)) ∧ (¬(LocallyConnectedSpace TopologyByExample.OmegaOne)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.OmegaOne)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOne)) ∧ (¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOne)) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.OmegaOne)) ∧ (¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.OmegaOne)) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.OmegaOne) ∧ (TotallyDisconnectedSpace TopologyByExample.OmegaOne) ∧ (TotallySeparatedSpace TopologyByExample.OmegaOne) ∧ (ZeroDimensionalSpace TopologyByExample.OmegaOne) ∧ (TopologyByExample.ScatteredSpace TopologyByExample.OmegaOne) ∧ (¬(DiscreteTopology TopologyByExample.OmegaOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.OmegaOne)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.OmegaOne)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.OmegaOne) ∧ (¬(CompactSpace TopologyByExample.OmegaOne)) ∧ (¬(ParacompactSpace TopologyByExample.OmegaOne)) := ⟨Shared03.fact720, Shared03.fact723, Shared03.fact708, Shared03.fact733, Shared03.fact721, Shared03.fact710, Shared03.fact711, Shared03.fact727, Shared03.fact707, Shared03.fact703, fact852, fact855, fact854, Shared03.fact725, Shared03.fact726, Shared03.fact722, fact2603, fact2604, fact2605, Shared03.fact730, Shared03.fact724, Shared03.fact732, Shared03.fact731, Shared03.fact719, Shared03.fact717, Shared03.fact704, Shared03.fact705, Shared03.fact715, Shared03.fact702, Shared03.fact728⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises880 : Core.studyRow (TopologyByExample.OmegaOne) = (fun i ↦ (150471167 : Nat).testBit i.val) :=
-  Core.mk_realises 150471167 (dec_true Shared03.fact720) (dec_true Shared03.fact723) (dec_true Shared03.fact708) (dec_true Shared03.fact733) (dec_true Shared03.fact721) (dec_true Shared03.fact710) (dec_true Shared03.fact711) (dec_true Shared03.fact727) (dec_true Shared03.fact707) (dec_false Shared03.fact703) (dec_false fact852) (dec_false fact855) (dec_false fact854) (dec_false Shared03.fact725) (dec_false Shared03.fact726) (dec_false Shared03.fact722) (dec_false fact2601) (dec_false fact2602) (dec_false fact2603) (dec_true Shared03.fact730) (dec_true Shared03.fact724) (dec_true Shared03.fact732) (dec_true Shared03.fact731) (dec_true Shared03.fact719) (dec_false Shared03.fact717) (dec_false Shared03.fact704) (dec_false Shared03.fact705) (dec_true Shared03.fact715) (dec_false Shared03.fact702) (dec_false Shared03.fact728)
+  Core.mk_realises 150471167 (dec_true Shared03.fact720) (dec_true Shared03.fact723) (dec_true Shared03.fact708) (dec_true Shared03.fact733) (dec_true Shared03.fact721) (dec_true Shared03.fact710) (dec_true Shared03.fact711) (dec_true Shared03.fact727) (dec_true Shared03.fact707) (dec_false Shared03.fact703) (dec_false fact852) (dec_false fact855) (dec_false fact854) (dec_false Shared03.fact725) (dec_false Shared03.fact726) (dec_false Shared03.fact722) (dec_false fact2603) (dec_false fact2604) (dec_false fact2605) (dec_true Shared03.fact730) (dec_true Shared03.fact724) (dec_true Shared03.fact732) (dec_true Shared03.fact731) (dec_true Shared03.fact719) (dec_false Shared03.fact717) (dec_false Shared03.fact704) (dec_false Shared03.fact705) (dec_true Shared03.fact715) (dec_false Shared03.fact702) (dec_false Shared03.fact728)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow880 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (150471167 : Nat).testBit i.val) :=
@@ -8203,11 +8206,11 @@ theorem existsRow880 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 000000000000010000000000000101: sum(odd-even, cofinite-naturals)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness931 : (¬(T0Space ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(T1Space ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(T2Space ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(T25Space ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(RegularSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(CompletelyRegularSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(NormalSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(CompletelyNormalSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(PerfectlyNormalSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(PreconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (LocallyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ))) ∧ (¬(LocallyPathConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TotallyDisconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TotallySeparatedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(ZeroDimensionalSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.ScatteredSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(DiscreteTopology ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ))) ∧ (¬(CompactSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (ParacompactSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ))) := ⟨fact2604, fact2605, fact2606, fact2607, fact2608, fact2609, fact2610, fact2611, fact2612, fact2613, fact2615, fact2616, fact2617, fact2618, fact2619, fact2620, fact2621, fact2622, fact2623, fact2624, fact2625, fact2626, fact2627, fact2628, fact2629, fact2630, fact2631, fact2632, fact2633, fact2634⟩
+theorem witness931 : (¬(T0Space ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(T1Space ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(T2Space ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(T25Space ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(RegularSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(CompletelyRegularSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(NormalSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(CompletelyNormalSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(PerfectlyNormalSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(PreconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (LocallyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ))) ∧ (¬(LocallyPathConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TotallyDisconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TotallySeparatedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(ZeroDimensionalSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologyByExample.ScatteredSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(DiscreteTopology ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ))) ∧ (¬(CompactSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)))) ∧ (ParacompactSpace ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ))) := ⟨fact2606, fact2607, fact2608, fact2609, fact2610, fact2611, fact2612, fact2613, fact2614, fact2615, fact2617, fact2618, fact2619, fact2620, fact2621, fact2622, fact2623, fact2624, fact2625, fact2626, fact2627, fact2628, fact2629, fact2630, fact2631, fact2632, fact2633, fact2634, fact2635, fact2636⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises931 : Core.studyRow ((ℕ × WithTopology Bool ⊤) ⊕ (CofiniteTopology ℕ)) = (fun i ↦ (671096832 : Nat).testBit i.val) :=
-  Core.mk_realises 671096832 (dec_false fact2604) (dec_false fact2605) (dec_false fact2606) (dec_false fact2607) (dec_false fact2608) (dec_false fact2609) (dec_false fact2610) (dec_false fact2611) (dec_false fact2612) (dec_false fact2613) (dec_false fact2615) (dec_false fact2616) (dec_false fact2617) (dec_true fact2618) (dec_false fact2619) (dec_false fact2620) (dec_false fact2621) (dec_false fact2622) (dec_false fact2623) (dec_false fact2624) (dec_false fact2625) (dec_false fact2626) (dec_false fact2627) (dec_false fact2628) (dec_false fact2629) (dec_false fact2630) (dec_false fact2631) (dec_true fact2632) (dec_false fact2633) (dec_true fact2634)
+  Core.mk_realises 671096832 (dec_false fact2606) (dec_false fact2607) (dec_false fact2608) (dec_false fact2609) (dec_false fact2610) (dec_false fact2611) (dec_false fact2612) (dec_false fact2613) (dec_false fact2614) (dec_false fact2615) (dec_false fact2617) (dec_false fact2618) (dec_false fact2619) (dec_true fact2620) (dec_false fact2621) (dec_false fact2622) (dec_false fact2623) (dec_false fact2624) (dec_false fact2625) (dec_false fact2626) (dec_false fact2627) (dec_false fact2628) (dec_false fact2629) (dec_false fact2630) (dec_false fact2631) (dec_false fact2632) (dec_false fact2633) (dec_true fact2634) (dec_false fact2635) (dec_true fact2636)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow931 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (671096832 : Nat).testBit i.val) :=
@@ -8215,11 +8218,11 @@ theorem existsRow931 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 000000010000010000000000000101: sum(open-extension(kirch-space), odd-even)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness934 : (¬(T0Space ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T1Space ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T2Space ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T25Space ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(RegularSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(CompletelyRegularSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (NormalSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (LocallyConnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(DiscreteTopology ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (¬(CompactSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (ParacompactSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))) := ⟨fact2635, fact2636, fact2637, fact2638, fact2639, fact2640, fact2641, fact2642, fact312, fact2643, fact2645, fact2646, fact2649, fact334, fact338, fact2650, fact2651, fact2652, fact2644, fact2653, fact2654, fact2655, fact2656, fact2657, fact2647, fact2658, fact2659, fact2660, fact2661, fact2662⟩
+theorem witness934 : (¬(T0Space ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T1Space ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T2Space ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T25Space ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(RegularSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(CompletelyRegularSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (NormalSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (LocallyConnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(DiscreteTopology ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (¬(CompactSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (ParacompactSpace ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))) := ⟨fact2637, fact2638, fact2639, fact2640, fact2641, fact2642, fact2643, fact2644, fact312, fact2645, fact2647, fact2648, fact2651, fact334, fact338, fact2652, fact2653, fact2654, fact2646, fact2655, fact2656, fact2657, fact2658, fact2659, fact2649, fact2660, fact2661, fact2662, fact2663, fact2664⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises934 : Core.studyRow ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)) = (fun i ↦ (671096960 : Nat).testBit i.val) :=
-  Core.mk_realises 671096960 (dec_false fact2635) (dec_false fact2636) (dec_false fact2637) (dec_false fact2638) (dec_false fact2639) (dec_false fact2640) (dec_false fact2641) (dec_true fact2642) (dec_false fact312) (dec_false fact2643) (dec_false fact2645) (dec_false fact2646) (dec_false fact2649) (dec_true fact334) (dec_false fact338) (dec_false fact2650) (dec_false fact2651) (dec_false fact2652) (dec_false fact2644) (dec_false fact2653) (dec_false fact2654) (dec_false fact2655) (dec_false fact2656) (dec_false fact2657) (dec_false fact2647) (dec_false fact2658) (dec_false fact2659) (dec_true fact2660) (dec_false fact2661) (dec_true fact2662)
+  Core.mk_realises 671096960 (dec_false fact2637) (dec_false fact2638) (dec_false fact2639) (dec_false fact2640) (dec_false fact2641) (dec_false fact2642) (dec_false fact2643) (dec_true fact2644) (dec_false fact312) (dec_false fact2645) (dec_false fact2647) (dec_false fact2648) (dec_false fact2651) (dec_true fact334) (dec_false fact338) (dec_false fact2652) (dec_false fact2653) (dec_false fact2654) (dec_false fact2646) (dec_false fact2655) (dec_false fact2656) (dec_false fact2657) (dec_false fact2658) (dec_false fact2659) (dec_false fact2649) (dec_false fact2660) (dec_false fact2661) (dec_true fact2662) (dec_false fact2663) (dec_true fact2664)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow934 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (671096960 : Nat).testBit i.val) :=
@@ -8227,11 +8230,11 @@ theorem existsRow934 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 000000010011010000000000000101: indiscrete-tail-blowup(uniform-cone(sum(open-extension(kirch-space), odd-even)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness960 : (¬(T0Space (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(T1Space (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(T2Space (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(T25Space (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(RegularSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (NormalSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (PreconnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (LocallyConnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(LocallyPathConnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(DiscreteTopology (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(CompactSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (ParacompactSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) := ⟨fact2664, fact2665, fact2669, fact2670, fact2671, fact2673, fact2675, fact2679, fact2681, fact2683, fact2685, fact2667, fact2668, fact2687, fact2689, fact2690, fact2691, fact2692, fact2693, fact2694, fact2695, fact2696, fact2697, fact2698, fact2701, fact2702, fact2703, fact2705, fact2707, fact2709⟩
+theorem witness960 : (¬(T0Space (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(T1Space (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(T2Space (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(T25Space (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(RegularSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (NormalSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (PreconnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (LocallyConnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(LocallyPathConnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologyByExample.BiconnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologyByExample.HasDispersionPoint (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(DiscreteTopology (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(CompactSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))))) ∧ (ParacompactSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) := ⟨fact2666, fact2667, fact2671, fact2672, fact2673, fact2675, fact2677, fact2681, fact2683, fact2685, fact2687, fact2669, fact2670, fact2689, fact2691, fact2692, fact2693, fact2694, fact2695, fact2696, fact2697, fact2698, fact2699, fact2700, fact2703, fact2704, fact2705, fact2707, fact2709, fact2711⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises960 : Core.studyRow (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) = (fun i ↦ (671100032 : Nat).testBit i.val) :=
-  Core.mk_realises 671100032 (dec_false fact2664) (dec_false fact2665) (dec_false fact2669) (dec_false fact2670) (dec_false fact2671) (dec_false fact2673) (dec_false fact2675) (dec_true fact2679) (dec_false fact2681) (dec_false fact2683) (dec_true fact2685) (dec_true fact2667) (dec_false fact2668) (dec_true fact2687) (dec_false fact2689) (dec_false fact2690) (dec_false fact2691) (dec_false fact2692) (dec_false fact2693) (dec_false fact2694) (dec_false fact2695) (dec_false fact2696) (dec_false fact2697) (dec_false fact2698) (dec_false fact2701) (dec_false fact2702) (dec_false fact2703) (dec_true fact2705) (dec_false fact2707) (dec_true fact2709)
+  Core.mk_realises 671100032 (dec_false fact2666) (dec_false fact2667) (dec_false fact2671) (dec_false fact2672) (dec_false fact2673) (dec_false fact2675) (dec_false fact2677) (dec_true fact2681) (dec_false fact2683) (dec_false fact2685) (dec_true fact2687) (dec_true fact2669) (dec_false fact2670) (dec_true fact2689) (dec_false fact2691) (dec_false fact2692) (dec_false fact2693) (dec_false fact2694) (dec_false fact2695) (dec_false fact2696) (dec_false fact2697) (dec_false fact2698) (dec_false fact2699) (dec_false fact2700) (dec_false fact2703) (dec_false fact2704) (dec_false fact2705) (dec_true fact2707) (dec_false fact2709) (dec_true fact2711)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow960 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (671100032 : Nat).testBit i.val) :=
@@ -8239,11 +8242,11 @@ theorem existsRow960 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 000000010011110000000000000101: uniform-cone(sum(open-extension(kirch-space), odd-even))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness970 : (¬(T0Space (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(T1Space (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(T2Space (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(T25Space (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(RegularSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (NormalSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (PreconnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (TopologyByExample.ArcConnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (LocallyConnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(LocallyPathConnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.BiconnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.HasDispersionPoint (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(DiscreteTopology (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(CompactSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (ParacompactSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) := ⟨fact2710, fact2711, fact2712, fact2713, fact2714, fact2672, fact2674, fact2678, fact2680, fact2682, fact2684, fact2666, fact2715, fact2686, fact2688, fact2716, fact2717, fact2718, fact2719, fact2720, fact2721, fact2722, fact2723, fact2724, fact2726, fact2725, fact2727, fact2704, fact2706, fact2708⟩
+theorem witness970 : (¬(T0Space (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(T1Space (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(T2Space (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(T25Space (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(RegularSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (NormalSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (PreconnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (TopologyByExample.ArcConnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (LocallyConnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(LocallyPathConnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.BiconnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.HasDispersionPoint (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(DiscreteTopology (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(CompactSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))))) ∧ (ParacompactSpace (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤)))) := ⟨fact2712, fact2713, fact2714, fact2715, fact2716, fact2674, fact2676, fact2680, fact2682, fact2684, fact2686, fact2668, fact2717, fact2688, fact2690, fact2718, fact2719, fact2720, fact2721, fact2722, fact2723, fact2724, fact2725, fact2726, fact2728, fact2727, fact2729, fact2706, fact2708, fact2710⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises970 : Core.studyRow (TopologyByExample.UniformCone ((TopologyByExample.OpenExtension (TopologyByExample.KirchSpace)) ⊕ (ℕ × WithTopology Bool ⊤))) = (fun i ↦ (671104128 : Nat).testBit i.val) :=
-  Core.mk_realises 671104128 (dec_false fact2710) (dec_false fact2711) (dec_false fact2712) (dec_false fact2713) (dec_false fact2714) (dec_false fact2672) (dec_false fact2674) (dec_true fact2678) (dec_false fact2680) (dec_false fact2682) (dec_true fact2684) (dec_true fact2666) (dec_true fact2715) (dec_true fact2686) (dec_false fact2688) (dec_false fact2716) (dec_false fact2717) (dec_false fact2718) (dec_false fact2719) (dec_false fact2720) (dec_false fact2721) (dec_false fact2722) (dec_false fact2723) (dec_false fact2724) (dec_false fact2726) (dec_false fact2725) (dec_false fact2727) (dec_true fact2704) (dec_false fact2706) (dec_true fact2708)
+  Core.mk_realises 671104128 (dec_false fact2712) (dec_false fact2713) (dec_false fact2714) (dec_false fact2715) (dec_false fact2716) (dec_false fact2674) (dec_false fact2676) (dec_true fact2680) (dec_false fact2682) (dec_false fact2684) (dec_true fact2686) (dec_true fact2668) (dec_true fact2717) (dec_true fact2688) (dec_false fact2690) (dec_false fact2718) (dec_false fact2719) (dec_false fact2720) (dec_false fact2721) (dec_false fact2722) (dec_false fact2723) (dec_false fact2724) (dec_false fact2725) (dec_false fact2726) (dec_false fact2728) (dec_false fact2727) (dec_false fact2729) (dec_true fact2706) (dec_false fact2708) (dec_true fact2710)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow970 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (671104128 : Nat).testBit i.val) :=
@@ -8251,11 +8254,11 @@ theorem existsRow970 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 000001110000011000000000000101: sum(odd-even, continuum-cube)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness985 : (¬(T0Space ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(T1Space ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(T2Space ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(T25Space ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (RegularSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube))) ∧ (CompletelyRegularSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube))) ∧ (NormalSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube))) ∧ (¬(CompletelyNormalSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(PerfectlyNormalSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(PreconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (LocallyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube))) ∧ (LocallyPathConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TotallyDisconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TotallySeparatedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(ZeroDimensionalSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.ScatteredSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(DiscreteTopology ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube))) ∧ (¬(CompactSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (ParacompactSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube))) := ⟨fact2728, fact2729, fact2730, fact2731, fact2732, fact2733, fact2734, fact2735, fact2736, fact2737, fact2738, fact2739, fact2740, fact2741, fact2743, fact2744, fact2745, fact2746, fact2747, fact2748, fact2749, fact2750, fact2751, fact2752, fact2753, fact2754, fact2755, fact2756, fact2757, fact2758⟩
+theorem witness985 : (¬(T0Space ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(T1Space ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(T2Space ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(T25Space ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (RegularSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube))) ∧ (CompletelyRegularSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube))) ∧ (NormalSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube))) ∧ (¬(CompletelyNormalSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(PerfectlyNormalSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(PreconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (LocallyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube))) ∧ (LocallyPathConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TotallyDisconnectedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TotallySeparatedSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(ZeroDimensionalSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologyByExample.ScatteredSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(DiscreteTopology ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube))) ∧ (¬(CompactSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)))) ∧ (ParacompactSpace ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube))) := ⟨fact2730, fact2731, fact2732, fact2733, fact2734, fact2735, fact2736, fact2737, fact2738, fact2739, fact2740, fact2741, fact2742, fact2743, fact2745, fact2746, fact2747, fact2748, fact2749, fact2750, fact2751, fact2752, fact2753, fact2754, fact2755, fact2756, fact2757, fact2758, fact2759, fact2760⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises985 : Core.studyRow ((ℕ × WithTopology Bool ⊤) ⊕ (TopologyByExample.ContinuumCube)) = (fun i ↦ (671113440 : Nat).testBit i.val) :=
-  Core.mk_realises 671113440 (dec_false fact2728) (dec_false fact2729) (dec_false fact2730) (dec_false fact2731) (dec_false fact2732) (dec_true fact2733) (dec_true fact2734) (dec_true fact2735) (dec_false fact2736) (dec_false fact2737) (dec_false fact2738) (dec_false fact2739) (dec_false fact2740) (dec_true fact2741) (dec_true fact2743) (dec_false fact2744) (dec_false fact2745) (dec_false fact2746) (dec_false fact2747) (dec_false fact2748) (dec_false fact2749) (dec_false fact2750) (dec_false fact2751) (dec_false fact2752) (dec_false fact2753) (dec_false fact2754) (dec_false fact2755) (dec_true fact2756) (dec_false fact2757) (dec_true fact2758)
+  Core.mk_realises 671113440 (dec_false fact2730) (dec_false fact2731) (dec_false fact2732) (dec_false fact2733) (dec_false fact2734) (dec_true fact2735) (dec_true fact2736) (dec_true fact2737) (dec_false fact2738) (dec_false fact2739) (dec_false fact2740) (dec_false fact2741) (dec_false fact2742) (dec_true fact2743) (dec_true fact2745) (dec_false fact2746) (dec_false fact2747) (dec_false fact2748) (dec_false fact2749) (dec_false fact2750) (dec_false fact2751) (dec_false fact2752) (dec_false fact2753) (dec_false fact2754) (dec_false fact2755) (dec_false fact2756) (dec_false fact2757) (dec_true fact2758) (dec_false fact2759) (dec_true fact2760)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow985 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (671113440 : Nat).testBit i.val) :=
@@ -8263,11 +8266,11 @@ theorem existsRow985 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow 
 -- 000001111000000000000010000101: sum(fort-uncountable, odd-even)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1109 : (¬(T0Space ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T1Space ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T2Space ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T25Space ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (RegularSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (CompletelyRegularSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (NormalSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (CompletelyNormalSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (¬(PerfectlyNormalSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(PreconnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(LocallyConnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(LocallyPathConnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TotallyDisconnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TotallySeparatedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (ZeroDimensionalSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.ScatteredSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(DiscreteTopology ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (¬(CompactSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (ParacompactSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤))) := ⟨fact2759, fact2760, fact2761, fact2762, fact2763, fact2764, fact2765, fact2766, fact2767, fact2768, fact2770, fact2771, fact2772, fact2773, fact2774, fact2775, fact2776, fact2777, fact2778, fact2779, fact2780, fact2781, fact2782, fact2783, fact2784, fact2785, fact2786, fact2787, fact2788, fact2789⟩
+theorem witness1109 : (¬(T0Space ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T1Space ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T2Space ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T25Space ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (RegularSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (CompletelyRegularSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (NormalSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (CompletelyNormalSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (¬(PerfectlyNormalSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(PreconnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(LocallyConnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(LocallyPathConnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TotallyDisconnectedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TotallySeparatedSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (ZeroDimensionalSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.ScatteredSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(DiscreteTopology ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (TopologyByExample.CountablyMetacompactSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤))) ∧ (¬(CompactSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)))) ∧ (ParacompactSpace ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤))) := ⟨fact2761, fact2762, fact2763, fact2764, fact2765, fact2766, fact2767, fact2768, fact2769, fact2770, fact2772, fact2773, fact2774, fact2775, fact2776, fact2777, fact2778, fact2779, fact2780, fact2781, fact2782, fact2783, fact2784, fact2785, fact2786, fact2787, fact2788, fact2789, fact2790, fact2791⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1109 : Core.studyRow ((OnePoint (WithDiscreteTopology ℝ)) ⊕ (ℕ × WithTopology Bool ⊤)) = (fun i ↦ (675283424 : Nat).testBit i.val) :=
-  Core.mk_realises 675283424 (dec_false fact2759) (dec_false fact2760) (dec_false fact2761) (dec_false fact2762) (dec_false fact2763) (dec_true fact2764) (dec_true fact2765) (dec_true fact2766) (dec_true fact2767) (dec_false fact2768) (dec_false fact2770) (dec_false fact2771) (dec_false fact2772) (dec_false fact2773) (dec_false fact2774) (dec_false fact2775) (dec_false fact2776) (dec_false fact2777) (dec_false fact2778) (dec_false fact2779) (dec_false fact2780) (dec_false fact2781) (dec_true fact2782) (dec_false fact2783) (dec_false fact2784) (dec_false fact2785) (dec_false fact2786) (dec_true fact2787) (dec_false fact2788) (dec_true fact2789)
+  Core.mk_realises 675283424 (dec_false fact2761) (dec_false fact2762) (dec_false fact2763) (dec_false fact2764) (dec_false fact2765) (dec_true fact2766) (dec_true fact2767) (dec_true fact2768) (dec_true fact2769) (dec_false fact2770) (dec_false fact2772) (dec_false fact2773) (dec_false fact2774) (dec_false fact2775) (dec_false fact2776) (dec_false fact2777) (dec_false fact2778) (dec_false fact2779) (dec_false fact2780) (dec_false fact2781) (dec_false fact2782) (dec_false fact2783) (dec_true fact2784) (dec_false fact2785) (dec_false fact2786) (dec_false fact2787) (dec_false fact2788) (dec_true fact2789) (dec_false fact2790) (dec_true fact2791)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1109 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (675283424 : Nat).testBit i.val) :=
@@ -8275,11 +8278,11 @@ theorem existsRow1109 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow
 -- 000001111100000000000010000101: countable-power(odd-even)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1110 : (¬(T0Space (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T1Space (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T2Space (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T25Space (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (RegularSpace (ℕ → (ℕ × WithTopology Bool ⊤))) ∧ (CompletelyRegularSpace (ℕ → (ℕ × WithTopology Bool ⊤))) ∧ (NormalSpace (ℕ → (ℕ × WithTopology Bool ⊤))) ∧ (CompletelyNormalSpace (ℕ → (ℕ × WithTopology Bool ⊤))) ∧ (PerfectlyNormalSpace (ℕ → (ℕ × WithTopology Bool ⊤))) ∧ (¬(PreconnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.ArcConnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(LocallyConnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(LocallyPathConnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.BiconnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.HasDispersionPoint (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TotallyDisconnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TotallySeparatedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (ZeroDimensionalSpace (ℕ → (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.ScatteredSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(DiscreteTopology (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologicalSpace.MetrizableSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (TopologyByExample.CountablyMetacompactSpace (ℕ → (ℕ × WithTopology Bool ⊤))) ∧ (¬(CompactSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (ParacompactSpace (ℕ → (ℕ × WithTopology Bool ⊤))) := ⟨fact2790, fact2791, fact2792, fact2793, fact2794, fact2795, fact2796, fact2802, fact2805, fact2804, fact2806, fact2807, fact2808, fact2809, fact2810, fact2811, fact2812, fact2814, fact2815, fact2816, fact2817, fact2818, fact2819, fact2820, fact2821, fact2822, fact2823, fact2826, fact2827, fact2828⟩
+theorem witness1110 : (¬(T0Space (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T1Space (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T2Space (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(T25Space (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (RegularSpace (ℕ → (ℕ × WithTopology Bool ⊤))) ∧ (CompletelyRegularSpace (ℕ → (ℕ × WithTopology Bool ⊤))) ∧ (NormalSpace (ℕ → (ℕ × WithTopology Bool ⊤))) ∧ (CompletelyNormalSpace (ℕ → (ℕ × WithTopology Bool ⊤))) ∧ (PerfectlyNormalSpace (ℕ → (ℕ × WithTopology Bool ⊤))) ∧ (¬(PreconnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.ArcConnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(LocallyConnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(LocallyPathConnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.BiconnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.HasDispersionPoint (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TotallyDisconnectedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TotallySeparatedSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (ZeroDimensionalSpace (ℕ → (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.ScatteredSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(DiscreteTopology (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologicalSpace.MetrizableSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (TopologyByExample.CountablyMetacompactSpace (ℕ → (ℕ × WithTopology Bool ⊤))) ∧ (¬(CompactSpace (ℕ → (ℕ × WithTopology Bool ⊤)))) ∧ (ParacompactSpace (ℕ → (ℕ × WithTopology Bool ⊤))) := ⟨fact2792, fact2793, fact2794, fact2795, fact2796, fact2797, fact2798, fact2804, fact2807, fact2806, fact2808, fact2809, fact2810, fact2811, fact2812, fact2813, fact2814, fact2816, fact2817, fact2818, fact2819, fact2820, fact2821, fact2822, fact2823, fact2824, fact2825, fact2828, fact2829, fact2830⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1110 : Core.studyRow (ℕ → (ℕ × WithTopology Bool ⊤)) = (fun i ↦ (675283936 : Nat).testBit i.val) :=
-  Core.mk_realises 675283936 (dec_false fact2790) (dec_false fact2791) (dec_false fact2792) (dec_false fact2793) (dec_false fact2794) (dec_true fact2795) (dec_true fact2796) (dec_true fact2802) (dec_true fact2805) (dec_true fact2804) (dec_false fact2806) (dec_false fact2807) (dec_false fact2808) (dec_false fact2809) (dec_false fact2810) (dec_false fact2811) (dec_false fact2812) (dec_false fact2814) (dec_false fact2815) (dec_false fact2816) (dec_false fact2817) (dec_false fact2818) (dec_true fact2819) (dec_false fact2820) (dec_false fact2821) (dec_false fact2822) (dec_false fact2823) (dec_true fact2826) (dec_false fact2827) (dec_true fact2828)
+  Core.mk_realises 675283936 (dec_false fact2792) (dec_false fact2793) (dec_false fact2794) (dec_false fact2795) (dec_false fact2796) (dec_true fact2797) (dec_true fact2798) (dec_true fact2804) (dec_true fact2807) (dec_true fact2806) (dec_false fact2808) (dec_false fact2809) (dec_false fact2810) (dec_false fact2811) (dec_false fact2812) (dec_false fact2813) (dec_false fact2814) (dec_false fact2816) (dec_false fact2817) (dec_false fact2818) (dec_false fact2819) (dec_false fact2820) (dec_true fact2821) (dec_false fact2822) (dec_false fact2823) (dec_false fact2824) (dec_false fact2825) (dec_true fact2828) (dec_false fact2829) (dec_true fact2830)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1110 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (675283936 : Nat).testBit i.val) :=
@@ -8287,11 +8290,11 @@ theorem existsRow1110 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow
 -- 000001111100011000000010000101: odd-even
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1111 : (¬(T0Space (ℕ × WithTopology Bool ⊤))) ∧ (¬(T1Space (ℕ × WithTopology Bool ⊤))) ∧ (¬(T2Space (ℕ × WithTopology Bool ⊤))) ∧ (¬(T25Space (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (ℕ × WithTopology Bool ⊤))) ∧ (RegularSpace (ℕ × WithTopology Bool ⊤)) ∧ (CompletelyRegularSpace (ℕ × WithTopology Bool ⊤)) ∧ (NormalSpace (ℕ × WithTopology Bool ⊤)) ∧ (CompletelyNormalSpace (ℕ × WithTopology Bool ⊤)) ∧ (PerfectlyNormalSpace (ℕ × WithTopology Bool ⊤)) ∧ (¬(PreconnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.PathPreconnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.ArcConnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ (LocallyConnectedSpace (ℕ × WithTopology Bool ⊤)) ∧ (LocallyPathConnectedSpace (ℕ × WithTopology Bool ⊤)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.BiconnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.HasDispersionPoint (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.StronglyConnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(TotallyDisconnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(TotallySeparatedSpace (ℕ × WithTopology Bool ⊤))) ∧ (ZeroDimensionalSpace (ℕ × WithTopology Bool ⊤)) ∧ (¬(TopologyByExample.ScatteredSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(DiscreteTopology (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologicalSpace.MetrizableSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (ℕ × WithTopology Bool ⊤))) ∧ (TopologyByExample.CountablyMetacompactSpace (ℕ × WithTopology Bool ⊤)) ∧ (¬(CompactSpace (ℕ × WithTopology Bool ⊤))) ∧ (ParacompactSpace (ℕ × WithTopology Bool ⊤)) := ⟨Shared02.fact666, Shared02.fact667, Shared02.fact668, Shared02.fact672, Shared02.fact649, Shared02.fact661, Shared02.fact639, Shared02.fact654, Shared02.fact636, fact2829, Shared02.fact642, Shared02.fact659, fact2830, fact333, fact2742, Shared02.fact650, fact2831, fact2832, Shared02.fact664, Shared02.fact670, Shared02.fact669, Shared02.fact671, Shared02.fact674, Shared02.fact662, Shared02.fact648, Shared02.fact651, Shared02.fact633, Shared02.fact647, Shared02.fact632, Shared02.fact657⟩
+theorem witness1111 : (¬(T0Space (ℕ × WithTopology Bool ⊤))) ∧ (¬(T1Space (ℕ × WithTopology Bool ⊤))) ∧ (¬(T2Space (ℕ × WithTopology Bool ⊤))) ∧ (¬(T25Space (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (ℕ × WithTopology Bool ⊤))) ∧ (RegularSpace (ℕ × WithTopology Bool ⊤)) ∧ (CompletelyRegularSpace (ℕ × WithTopology Bool ⊤)) ∧ (NormalSpace (ℕ × WithTopology Bool ⊤)) ∧ (CompletelyNormalSpace (ℕ × WithTopology Bool ⊤)) ∧ (PerfectlyNormalSpace (ℕ × WithTopology Bool ⊤)) ∧ (¬(PreconnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.PathPreconnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.ArcConnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ (LocallyConnectedSpace (ℕ × WithTopology Bool ⊤)) ∧ (LocallyPathConnectedSpace (ℕ × WithTopology Bool ⊤)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.BiconnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.HasDispersionPoint (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.StronglyConnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(TotallyDisconnectedSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(TotallySeparatedSpace (ℕ × WithTopology Bool ⊤))) ∧ (ZeroDimensionalSpace (ℕ × WithTopology Bool ⊤)) ∧ (¬(TopologyByExample.ScatteredSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(DiscreteTopology (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologicalSpace.MetrizableSpace (ℕ × WithTopology Bool ⊤))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (ℕ × WithTopology Bool ⊤))) ∧ (TopologyByExample.CountablyMetacompactSpace (ℕ × WithTopology Bool ⊤)) ∧ (¬(CompactSpace (ℕ × WithTopology Bool ⊤))) ∧ (ParacompactSpace (ℕ × WithTopology Bool ⊤)) := ⟨Shared02.fact666, Shared02.fact667, Shared02.fact668, Shared02.fact672, Shared02.fact649, Shared02.fact661, Shared02.fact639, Shared02.fact654, Shared02.fact636, fact2831, Shared02.fact642, Shared02.fact659, fact2832, fact333, fact2744, Shared02.fact650, fact2833, fact2834, Shared02.fact664, Shared02.fact670, Shared02.fact669, Shared02.fact671, Shared02.fact674, Shared02.fact662, Shared02.fact648, Shared02.fact651, Shared02.fact633, Shared02.fact647, Shared02.fact632, Shared02.fact657⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1111 : Core.studyRow (ℕ × WithTopology Bool ⊤) = (fun i ↦ (675308512 : Nat).testBit i.val) :=
-  Core.mk_realises 675308512 (dec_false Shared02.fact666) (dec_false Shared02.fact667) (dec_false Shared02.fact668) (dec_false Shared02.fact672) (dec_false Shared02.fact649) (dec_true Shared02.fact661) (dec_true Shared02.fact639) (dec_true Shared02.fact654) (dec_true Shared02.fact636) (dec_true fact2829) (dec_false Shared02.fact642) (dec_false Shared02.fact659) (dec_false fact2830) (dec_true fact333) (dec_true fact2742) (dec_false Shared02.fact650) (dec_false fact2831) (dec_false fact2832) (dec_false Shared02.fact664) (dec_false Shared02.fact670) (dec_false Shared02.fact669) (dec_false Shared02.fact671) (dec_true Shared02.fact674) (dec_false Shared02.fact662) (dec_false Shared02.fact648) (dec_false Shared02.fact651) (dec_false Shared02.fact633) (dec_true Shared02.fact647) (dec_false Shared02.fact632) (dec_true Shared02.fact657)
+  Core.mk_realises 675308512 (dec_false Shared02.fact666) (dec_false Shared02.fact667) (dec_false Shared02.fact668) (dec_false Shared02.fact672) (dec_false Shared02.fact649) (dec_true Shared02.fact661) (dec_true Shared02.fact639) (dec_true Shared02.fact654) (dec_true Shared02.fact636) (dec_true fact2831) (dec_false Shared02.fact642) (dec_false Shared02.fact659) (dec_false fact2832) (dec_true fact333) (dec_true fact2744) (dec_false Shared02.fact650) (dec_false fact2833) (dec_false fact2834) (dec_false Shared02.fact664) (dec_false Shared02.fact670) (dec_false Shared02.fact669) (dec_false Shared02.fact671) (dec_true Shared02.fact674) (dec_false Shared02.fact662) (dec_false Shared02.fact648) (dec_false Shared02.fact651) (dec_false Shared02.fact633) (dec_true Shared02.fact647) (dec_false Shared02.fact632) (dec_true Shared02.fact657)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1111 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (675308512 : Nat).testBit i.val) :=
@@ -8299,11 +8302,11 @@ theorem existsRow1111 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow
 -- 000000011011010000100000000111: wedge(sierpinski-space, open-extension(omega-one-tail-bernstein-indiscrete))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1337 : (¬(T0Space (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(T1Space (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(T2Space (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(T25Space (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(RegularSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (NormalSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) ∧ (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (PreconnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) ∧ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) ∧ (¬(LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(DiscreteTopology (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) ∧ (CompactSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) ∧ (ParacompactSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) := ⟨fact2835, fact2837, fact2839, fact2841, fact2843, fact2845, fact2847, fact2849, fact2851, fact2853, fact2855, fact2857, fact2858, fact2860, fact2862, fact2864, fact2867, fact2868, fact2870, fact2872, fact2874, fact2876, fact2878, fact2880, fact2882, fact2884, fact2886, fact2889, fact2891, fact2893⟩
+theorem witness1337 : (¬(T0Space (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(T1Space (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(T2Space (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(T25Space (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(RegularSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (NormalSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) ∧ (CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (PreconnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) ∧ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) ∧ (¬(LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(DiscreteTopology (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) ∧ (CompactSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) ∧ (ParacompactSpace (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))) := ⟨fact2837, fact2839, fact2841, fact2843, fact2845, fact2847, fact2849, fact2851, fact2853, fact2855, fact2857, fact2859, fact2860, fact2862, fact2864, fact2866, fact2869, fact2870, fact2872, fact2874, fact2876, fact2878, fact2880, fact2882, fact2884, fact2886, fact2888, fact2891, fact2893, fact2895⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1337 : Core.studyRow (TopologyByExample.ClosedPointWedge (Prop) (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) = (fun i ↦ (939797888 : Nat).testBit i.val) :=
-  Core.mk_realises 939797888 (dec_false fact2835) (dec_false fact2837) (dec_false fact2839) (dec_false fact2841) (dec_false fact2843) (dec_false fact2845) (dec_false fact2847) (dec_true fact2849) (dec_true fact2851) (dec_false fact2853) (dec_true fact2855) (dec_true fact2857) (dec_false fact2858) (dec_true fact2860) (dec_false fact2862) (dec_false fact2864) (dec_false fact2867) (dec_false fact2868) (dec_true fact2870) (dec_false fact2872) (dec_false fact2874) (dec_false fact2876) (dec_false fact2878) (dec_false fact2880) (dec_false fact2882) (dec_false fact2884) (dec_false fact2886) (dec_true fact2889) (dec_true fact2891) (dec_true fact2893)
+  Core.mk_realises 939797888 (dec_false fact2837) (dec_false fact2839) (dec_false fact2841) (dec_false fact2843) (dec_false fact2845) (dec_false fact2847) (dec_false fact2849) (dec_true fact2851) (dec_true fact2853) (dec_false fact2855) (dec_true fact2857) (dec_true fact2859) (dec_false fact2860) (dec_true fact2862) (dec_false fact2864) (dec_false fact2866) (dec_false fact2869) (dec_false fact2870) (dec_true fact2872) (dec_false fact2874) (dec_false fact2876) (dec_false fact2878) (dec_false fact2880) (dec_false fact2882) (dec_false fact2884) (dec_false fact2886) (dec_false fact2888) (dec_true fact2891) (dec_true fact2893) (dec_true fact2895)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1337 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (939797888 : Nat).testBit i.val) :=
@@ -8311,11 +8314,11 @@ theorem existsRow1337 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow
 -- 000000010011011000100000000111: closed-extension(open-extension(odd-even))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1349 : (¬(T0Space (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(T1Space (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(T2Space (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(T25Space (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(RegularSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (NormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (PreconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) ∧ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (LocallyConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) ∧ (LocallyPathConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(DiscreteTopology (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) ∧ (CompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) ∧ (ParacompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) := ⟨fact2895, fact2896, fact2900, fact2901, fact2909, fact2915, fact2916, fact2919, fact2922, fact2923, fact2924, fact2897, fact2899, fact2926, fact2925, fact2927, fact2907, fact2929, fact2903, fact2930, fact2931, fact2932, fact2933, fact2935, fact2936, fact2937, fact2940, fact2944, fact2946, fact2947⟩
+theorem witness1349 : (¬(T0Space (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(T1Space (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(T2Space (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(T25Space (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(RegularSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (NormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (PreconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) ∧ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (LocallyConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) ∧ (LocallyPathConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (TopologyByExample.StronglyConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(DiscreteTopology (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) ∧ (CompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) ∧ (ParacompactSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤)))) := ⟨fact2897, fact2898, fact2902, fact2903, fact2911, fact2917, fact2918, fact2921, fact2924, fact2925, fact2926, fact2899, fact2901, fact2928, fact2927, fact2929, fact2909, fact2931, fact2905, fact2932, fact2933, fact2934, fact2935, fact2937, fact2938, fact2939, fact2942, fact2946, fact2948, fact2949⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1349 : Core.studyRow (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (ℕ × WithTopology Bool ⊤))) = (fun i ↦ (939814016 : Nat).testBit i.val) :=
-  Core.mk_realises 939814016 (dec_false fact2895) (dec_false fact2896) (dec_false fact2900) (dec_false fact2901) (dec_false fact2909) (dec_false fact2915) (dec_false fact2916) (dec_true fact2919) (dec_false fact2922) (dec_false fact2923) (dec_true fact2924) (dec_true fact2897) (dec_false fact2899) (dec_true fact2926) (dec_true fact2925) (dec_false fact2927) (dec_false fact2907) (dec_false fact2929) (dec_true fact2903) (dec_false fact2930) (dec_false fact2931) (dec_false fact2932) (dec_false fact2933) (dec_false fact2935) (dec_false fact2936) (dec_false fact2937) (dec_false fact2940) (dec_true fact2944) (dec_true fact2946) (dec_true fact2947)
+  Core.mk_realises 939814016 (dec_false fact2897) (dec_false fact2898) (dec_false fact2902) (dec_false fact2903) (dec_false fact2911) (dec_false fact2917) (dec_false fact2918) (dec_true fact2921) (dec_false fact2924) (dec_false fact2925) (dec_true fact2926) (dec_true fact2899) (dec_false fact2901) (dec_true fact2928) (dec_true fact2927) (dec_false fact2929) (dec_false fact2909) (dec_false fact2931) (dec_true fact2905) (dec_false fact2932) (dec_false fact2933) (dec_false fact2934) (dec_false fact2935) (dec_false fact2937) (dec_false fact2938) (dec_false fact2939) (dec_false fact2942) (dec_true fact2946) (dec_true fact2948) (dec_true fact2949)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1349 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (939814016 : Nat).testBit i.val) :=
@@ -8323,11 +8326,11 @@ theorem existsRow1349 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow
 -- 100000011011000011100001000111: open-extension(omega-one)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1430 : (T0Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (¬(T1Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(T2Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(T25Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(RegularSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (NormalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (CompletelyNormalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (PreconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyPathConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (TopologyByExample.StronglyConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.ScatteredSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (¬(DiscreteTopology (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (CompactSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (ParacompactSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) := ⟨fact2948, fact2949, fact2950, fact2951, fact2952, fact2953, fact2954, fact2955, fact2956, fact2957, fact2958, fact2959, fact2960, fact2961, fact2962, fact2963, fact2965, fact2964, fact2966, fact2967, fact2968, fact2969, fact2970, fact2971, fact2972, fact2973, fact2974, fact2976, fact2977, fact2978⟩
+theorem witness1430 : (T0Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (¬(T1Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(T2Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(T25Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(RegularSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (NormalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (CompletelyNormalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (PreconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(LocallyPathConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (TopologyByExample.StronglyConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.ScatteredSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (¬(DiscreteTopology (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)))) ∧ (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (CompactSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) ∧ (ParacompactSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne))) := ⟨fact2950, fact2951, fact2952, fact2953, fact2954, fact2955, fact2956, fact2957, fact2958, fact2959, fact2960, fact2961, fact2962, fact2963, fact2964, fact2965, fact2967, fact2966, fact2968, fact2969, fact2970, fact2971, fact2972, fact2973, fact2974, fact2975, fact2976, fact2978, fact2979, fact2980⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1430 : Core.studyRow (TopologyByExample.OpenExtension (TopologyByExample.OmegaOne)) = (fun i ↦ (948374913 : Nat).testBit i.val) :=
-  Core.mk_realises 948374913 (dec_true fact2948) (dec_false fact2949) (dec_false fact2950) (dec_false fact2951) (dec_false fact2952) (dec_false fact2953) (dec_false fact2954) (dec_true fact2955) (dec_true fact2956) (dec_false fact2957) (dec_true fact2958) (dec_true fact2959) (dec_false fact2960) (dec_false fact2961) (dec_false fact2962) (dec_false fact2963) (dec_true fact2965) (dec_true fact2964) (dec_true fact2966) (dec_false fact2967) (dec_false fact2968) (dec_false fact2969) (dec_false fact2970) (dec_true fact2971) (dec_false fact2972) (dec_false fact2973) (dec_false fact2974) (dec_true fact2976) (dec_true fact2977) (dec_true fact2978)
+  Core.mk_realises 948374913 (dec_true fact2950) (dec_false fact2951) (dec_false fact2952) (dec_false fact2953) (dec_false fact2954) (dec_false fact2955) (dec_false fact2956) (dec_true fact2957) (dec_true fact2958) (dec_false fact2959) (dec_true fact2960) (dec_true fact2961) (dec_false fact2962) (dec_false fact2963) (dec_false fact2964) (dec_false fact2965) (dec_true fact2967) (dec_true fact2966) (dec_true fact2968) (dec_false fact2969) (dec_false fact2970) (dec_false fact2971) (dec_false fact2972) (dec_true fact2973) (dec_false fact2974) (dec_false fact2975) (dec_false fact2976) (dec_true fact2978) (dec_true fact2979) (dec_true fact2980)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1430 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (948374913 : Nat).testBit i.val) :=
