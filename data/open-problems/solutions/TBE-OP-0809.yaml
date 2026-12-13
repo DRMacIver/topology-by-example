@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0809
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0809.normal_implies_separable
+notes: >-
+  A nonseparable space has an uncountable uniformly separated family. Its nonempty subsets form a
+  closed Wijsman subspace with the ambient distance evaluations. Separating ordinal tails gives
+  countable hitting sets for families of balls. Interchanging the roles of their centres and the
+  separated points then yields blocks forbidden by a Jones argument. See J. Cao, Three open problems
+  on the Wijsman topology, arXiv:1609.03119, §2. Claude Opus 5.5 reviewed the Lean proof.

@@ -5,7 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.OpenProblems.FrontierMined.Implications
 import TopologyByExample.Spaces.RationalIntervalsUpperSetSpace
 
 /-!

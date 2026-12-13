@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
+
 public import Mathlib.Data.Nat.Pairing
 public import TopologyByExample.Spaces.KModifiedMiller
 public import TopologyByExample.Spaces.ArensFort

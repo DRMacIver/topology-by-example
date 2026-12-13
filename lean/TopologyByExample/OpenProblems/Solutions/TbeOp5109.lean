@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 

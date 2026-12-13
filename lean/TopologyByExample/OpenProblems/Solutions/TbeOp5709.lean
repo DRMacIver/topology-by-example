@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.LinearHomeomorphisms
+public import TopologyByExample.OpenProblems.FrontierMined.NamedRS
+public import TopologyByExample.Theorems.LinearHomeomorphisms
 
 /-!
 # TBE-OP-5709: the countable direct sum of real lines is strongly 2-homogeneous

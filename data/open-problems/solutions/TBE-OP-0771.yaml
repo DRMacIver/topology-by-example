@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0771
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SelectionObstruction.disproved0771
+notes: >-
+  The question occurs before Problem 3.1 in Repovš and Semenov, Continuous selections of multivalued
+  mappings, p. 719. Apply Carathéodory to choose shrinking simplices whose convex hulls escape a
+  fixed neighborhood. Face preservation forces every continuous selection to hit the escaping
+  points, contradicting continuity at the limiting level. Compare the simplex argument in Filippov,
+  On a question of E. A. Michael, Example, pp. 735–736. Claude Opus 5.5 reviewed the Lean proof.

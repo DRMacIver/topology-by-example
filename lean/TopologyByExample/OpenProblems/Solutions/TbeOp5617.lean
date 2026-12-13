@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedGHI
 
 /-!
 # TBE-OP-5617: Hart's modified cocountable topology is not core-compact

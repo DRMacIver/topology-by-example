@@ -1,8 +1,17 @@
 """Checked Lean proof trees for conditionally derived property values."""
+import base64
+import hashlib
+
 from .content import (CONDITION_TRANSFERS, applicable_family_values, axiom_closure, condition_closure,
                       derived_cases, established_conditions, space_row, substitute)
 from .content_lean import (_expr, _lit, _proof, _family_value_proof, axiom_statement,
                            CLASS_EXPR_RE, FAMILY_CLASS_RE, _substitute_x)
+
+
+def stable_suffix(*parts):
+    """Use a compact Lean identifier derived from the semantic key."""
+    digest = hashlib.sha256("\0".join(map(str, parts)).encode()).digest()
+    return base64.b32encode(digest[:8]).decode()[:12]
 
 
 class ConditionalProof:
@@ -17,6 +26,11 @@ class ConditionalProof:
         self.serial = 0
         self.rules = set()
         self.ax = {a: 'branchAxiom' + str(i) for i, a in enumerate(axioms, 1)}
+
+    stable_names = False
+
+    def _proof_name(self, prefix, key, index):
+        return prefix + (stable_suffix(*key) if self.stable_names else str(index))
 
     def fresh(self):
         self.serial += 1
@@ -131,7 +145,12 @@ class ConditionalProof:
                 if v.value == 'independent':
                     cs = next(cs for cs in v.cases if cs.value == d.value
                               and set(cs.axioms) <= axiom_closure(c, self.axioms))
-                    term = '(' + _proof(cs.lean, cs.lean_proof) + ') ' + ' '.join(self.axiom(a) for a in cs.axioms)
+                    proof = _proof(cs.lean, cs.lean_proof)
+                    if cs.lean_proof:
+                        # In function position a tactic block has no expected type.
+                        hypotheses = ' → '.join(f'({axiom_statement(c, a)})' for a in cs.axioms)
+                        proof = f'show {hypotheses} → ({target}) from {proof}'
+                    term = f'({proof}) ' + ' '.join(self.axiom(a) for a in cs.axioms)
                 else:
                     term = _proof(v.lean, v.lean_proof)
             self.lines.append(f'have {name} : {target} := {term}')
@@ -252,7 +271,7 @@ class ConditionalProof:
                 logic_key = (len(exprs), logical_type)
                 logic_name = self.logic_pool.get(logic_key)
                 if logic_name is None:
-                    logic_name = f'propLogic{len(self.logic_pool)}'
+                    logic_name = self._proof_name('propLogic', logic_key, len(self.logic_pool))
                     self.logic_pool[logic_key] = logic_name
                 self.lines.append(f'have {name} : {target} := {logic_name} ' +
                                   ' '.join(f'({e})' for e in exprs) + ' ' + ' '.join(premises + [rule]))

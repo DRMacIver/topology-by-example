@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.Polish
 public import Mathlib.Topology.Metrizable.Urysohn
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
 public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCore

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Solutions.PerfectNormal.Sentences
 public import TopologyByExample.Forcing.Bridge.Universe
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
 
 /-!
 # Ambient faithfulness of the three perfect normality sentences

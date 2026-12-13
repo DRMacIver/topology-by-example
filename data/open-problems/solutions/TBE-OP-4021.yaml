@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4021
+resolution: disproved
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.SingularFibers.not_4021
+notes: >-
+  In the same compactum as for TBE-OP-1176 and TBE-OP-3346, every
+  closed subspace with property C has dimension zero, since property C
+  implies weak infinite dimension. The lifted copy of complete Erdős
+  space has dimension one and property C.

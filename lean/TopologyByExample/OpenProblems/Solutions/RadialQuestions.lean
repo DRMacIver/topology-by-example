@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 public import TopologyByExample.OpenProblems.CompactaAndHomogeneity
 import TopologyByExample.Spaces.CompactHausdorffBatch7NyikosBella
 import TopologyByExample.Theorems.CountableChainCondition

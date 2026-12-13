@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedNOPQ
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 

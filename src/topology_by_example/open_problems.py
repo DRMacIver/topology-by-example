@@ -26,6 +26,14 @@ DEFAULT_SOURCES_INDEX = REPO_ROOT / "data" / "sources" / "index.yaml"
 DEFAULT_SURVEY_DIR = REPO_ROOT / "notes" / "open-problems-survey"
 DEFAULT_REF_INDEX_DIR = REPO_ROOT / "notes" / "reference-index" / "sources"
 
+FRONTIER_NAMESPACE = "TopologyByExample.OpenProblems.FrontierMined"
+
+
+def is_frontier_module(module: str) -> bool:
+    """Recognize the modules containing mined frontier statements."""
+    return module.startswith(FRONTIER_NAMESPACE + ".")
+
+
 VALID_RESOLUTIONS = frozenset(
     {"proved", "disproved", "consistent", "independent", "literature_resolution"}
 )
@@ -796,6 +804,8 @@ def extract_lean_declaration_source(entry: OpenProblemEntry, repo_root: Path = R
             if target_re.match(line):
                 idx = i
                 break
+        else:
+            return f"-- Could not locate {entry.lean_name} in {entry.lean_file}"
     # Include immediately preceding /-- ... -/ docstring.
     start = idx
     j = idx - 1

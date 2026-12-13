@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
 public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 import all TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 

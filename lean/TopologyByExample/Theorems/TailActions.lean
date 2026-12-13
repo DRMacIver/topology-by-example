@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.OpenNatExtension
-public import TopologyByExample.OpenProblems.Solutions.TailSweep
+public import TopologyByExample.Theorems.TailCompactness
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 
 /-!

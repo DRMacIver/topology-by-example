@@ -13,14 +13,14 @@ public import TopologyByExample.Forcing.Soundness
 /-!
 # Open Problems from Porter–Woods, Monk, Todorčević, Kunen, Halbeisen, Miller, Blass, and Zapletal
 
-This module formalizes 126 genuine, surviving open problems across ten major reference works in
+This module formalizes 126 questions and variants associated with ten major reference works in
 general topology, Boolean algebras, descriptive set theory, combinatorial set theory, cardinal
 characteristics of the continuum, and idealized forcing:
 
 * **Porter–Woods (1988)** *Extensions and Absolutes of Hausdorff Spaces*: compactification
-  lattices, remote points for separable, first-countable, realcompact, and Lindelöf spaces, weak
-  P-points in Stone–Čech remainders, cardinality bounds for H-closed spaces, and projectivity of
-  quasi-F-spaces.
+  lattices, remote points for separable, first-countable, realcompact, and Lindelöf spaces,
+  variants about weak P-points in Stone–Čech remainders, cardinality bounds for H-closed spaces,
+  and projectivity of quasi-F-spaces.
 * **Monk (1989)** *Handbook of Boolean Algebras, Vol. 1*: Dobbertin's semigroup embedding
   conjecture for countable Boolean algebras / compact zero-dimensional metrizable spaces,
   Fremlin's lifting problems for incomplete probability spaces and Borel/Baire measure algebras,
@@ -348,7 +348,7 @@ def LindelofNonCompactHasRemotePoint : Prop :=
     ¬ CompactSpace X → ∃ p : StoneCech X, IsRemotePoint p
 
 /-- Weak P-points in Stone–Čech remainders of locally compact non-compact spaces
-[porter-woods-1988-extensions-absolutes, §6AC–6AD Notes, p. 773; Type A (ZFC)].
+(ZFC variant of the ordinary P-point questions in Porter–Woods, 6AC–6AD, notes p. 773).
 For every locally compact non-compact Tychonoff space `X`, does the remainder `βX \ X` contain
 a weak P-point? -/
 def LocallyCompactNonCompactRemainderHasWeakPPoint : Prop :=
@@ -357,7 +357,7 @@ def LocallyCompactNonCompactRemainderHasWeakPPoint : Prop :=
     ∃ p : {q : StoneCech X // q ∉ range (stoneCechUnit : X → StoneCech X)}, IsWeakPPoint p
 
 /-- Weak P-points in remainders of locally compact `σ`-compact spaces of arbitrary weight
-[porter-woods-1988-extensions-absolutes, §6AC–6AD Notes, p. 773; Type A (ZFC)].
+(ZFC variant of the ordinary P-point questions in Porter–Woods, 6AC–6AD, notes p. 773).
 For every locally compact `σ`-compact non-compact Tychonoff space `X`, does `βX \ X` contain a
 weak P-point? -/
 def LocallyCompactSigmaCompactRemainderHasWeakPPoint : Prop :=
@@ -366,7 +366,7 @@ def LocallyCompactSigmaCompactRemainderHasWeakPPoint : Prop :=
     ∃ p : {q : StoneCech X // q ∉ range (stoneCechUnit : X → StoneCech X)}, IsWeakPPoint p
 
 /-- Weak P-points in remainders of locally compact ccc non-compact spaces
-[porter-woods-1988-extensions-absolutes, §6AC–6AD Notes, p. 773; Type A (ZFC)].
+(ZFC variant of the ordinary P-point questions in Porter–Woods, 6AC–6AD, notes p. 773).
 For every locally compact non-compact Tychonoff space `X` with countable cellularity, does
 `βX \ X` contain a weak P-point? -/
 def CccLocallyCompactNonCompactRemainderHasWeakPPoint : Prop :=

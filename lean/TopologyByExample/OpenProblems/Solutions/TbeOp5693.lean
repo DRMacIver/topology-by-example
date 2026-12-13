@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.Theorems.PolishSpacesCompactDim
+public import TopologyByExample.OpenProblems.FrontierMined.NamedNOPQ
 public import TopologyByExample.OpenProblems.Solutions.TbeOp5694
 
 /-!

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Axioms.Independence.NSVTower
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 public import TopologyByExample.Theorems.CompactHausdorffBatch9Exclusions
 
 /-!

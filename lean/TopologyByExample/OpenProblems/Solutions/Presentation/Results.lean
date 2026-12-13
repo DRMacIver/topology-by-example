@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Solutions.Presentation.Extension
 public import TopologyByExample.OpenProblems.Solutions.Presentation.Transport
 public import TopologyByExample.OpenProblems.Solutions.Presentation.Sphere
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.CWComplexes
 
 /-!
 # An acyclic compact connected CW complex that is not aspherical

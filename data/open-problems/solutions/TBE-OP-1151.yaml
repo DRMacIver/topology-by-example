@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1151
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1151.not_wuBohrCompactificationOfChuQuasiDual
+notes: >-
+  Restrict a quasi-representation to the compact family of point representations from TBE-OP-0464.
+  Preservation of the alternating line in the tensor square forces determinant one. The resulting
+  sphere maps form a group with a discrete abelian quotient by the null-homotopic maps, as one can
+  move supports into opposite hemispheres. A circle character detects the identity map and vanishes
+  on every evaluation. Its extension to the Bohr compactification contradicts the proposed
+  compatibility. This answers Wu’s Question 4 in Galindo, Hernández and Wu, Chapter 42. Claude Opus
+  5.5 reviewed the Lean proof.

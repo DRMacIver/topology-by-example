@@ -12,7 +12,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from .harvesting import DOC, HEADER, LEAN
+from .harvesting import CATALOGUE_IMPORTS, DOC, HEADER, LEAN
 
 _ENCODER = r'''
 open Lean
@@ -44,7 +44,7 @@ end CoverageAudit
 def extract(content, records):
     """Elaborate property probes in exactly the environment of the problems."""
     names = {key: p['lean_name'] for key, p in records.items()}
-    code = [HEADER, 'import TopologyByExample', DOC, 'namespace CoverageAudit',
+    code = [HEADER, *(f'import {m}' for m in CATALOGUE_IMPORTS), DOC, 'namespace CoverageAudit',
             'set_option linter.unusedVariables false', 'set_option maxHeartbeats 0']
     for index, (key, p) in enumerate(content.properties.items()):
         code.append(f'def p{index} : Prop := ∃ (X : Type) (_ : TopologicalSpace X), {p.lean}')
