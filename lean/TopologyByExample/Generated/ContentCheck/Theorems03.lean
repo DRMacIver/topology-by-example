@@ -138,6 +138,7 @@ public import TopologyByExample.Theorems.CountablyMetacompactProducts
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CuratedPruningPass1
+public import TopologyByExample.Theorems.CuratedPruningPass3
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DendriteArcAttachments
 public import TopologyByExample.Theorems.DendriteFiniteBoundaries
@@ -1470,6 +1471,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X
 example (X : Type u) [TopologicalSpace X] [T2Space X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [FirstCountableTopology X] :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.HarvestedImplications.cardinal_le_continuum_of_ccc_firstCountable h2
+-- first-countable-not-has-nontrivial-convergent-sequence-implies-alexandrov: Every first-countable space with no nontrivial convergent sequence is Alexandrov
+example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] (h2 : ¬(TopologyByExample.HasNontrivialConvergentSequence X)) :
+    AlexandrovDiscrete X :=
+    TopologyByExample.firstCountable_not_hasNontrivialConvergentSequence_alexandrov h2
 -- first-countable-unique-sequential-limits-implies-t2: First countable spaces with unique sequential limits are Hausdorff
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
     T2Space X :=

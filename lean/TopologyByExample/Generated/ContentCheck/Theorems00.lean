@@ -142,6 +142,7 @@ public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CuratedPruningPass2
+public import TopologyByExample.Theorems.CuratedPruningPass3
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DendriteRetractions
@@ -1718,6 +1719,10 @@ example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
     TopologyByExample.RadialMore.WellBased X :=
     TopologyByExample.RadialMore.first
+-- first-countable-p-space-implies-alexandrov: Every first-countable P-space is Alexandrov
+example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TopologyByExample.PSpace X] :
+    AlexandrovDiscrete X :=
+    TopologyByExample.firstCountable_pSpace_alexandrovDiscrete
 -- first-countable-t2-slh-torsion-implies-finite: First-countable Hausdorff strongly locally homogeneous spaces with a torsion homeomorphism group are finite
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [T2Space X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [TopologyByExample.TorsionHomeomorphismGroup X] :
     Finite X :=

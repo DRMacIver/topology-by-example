@@ -49,6 +49,7 @@ public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
+public import TopologyByExample.Spaces.CuratedPruningPass3Spaces
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
@@ -2189,6 +2190,29 @@ example : TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.Cofinite
 -- Condition nonempty of refined-real-layers
 example : Nonempty (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.RealLayeredSpace.X) :=
     ⟨⟨⟨0, 0⟩⟩⟩
+-- rigid-beta-nat
+noncomputable example : TopologicalSpace TopologyByExample.RigidBetaNat := inferInstance
+-- rigid-beta-nat: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.RigidBetaNat) :=
+    TopologyByExample.RigidBetaNat.not_preconnectedSpace
+-- rigid-beta-nat: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.RigidBetaNat :=
+    inferInstance
+-- rigid-beta-nat: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidBetaNat :=
+    inferInstance
+-- rigid-beta-nat: t0 = true
+example : T0Space TopologyByExample.RigidBetaNat :=
+    inferInstance
+-- rigid-beta-nat: t1 = false
+example : ¬(T1Space TopologyByExample.RigidBetaNat) :=
+    TopologyByExample.RigidBetaNat.not_t1Space
+-- Condition nonempty of rigid-beta-nat
+example : Nonempty TopologyByExample.RigidBetaNat :=
+    TopologyByExample.RigidBetaNat.instNonempty
+-- Condition nontrivial of rigid-beta-nat
+example : Nontrivial TopologyByExample.RigidBetaNat :=
+    TopologyByExample.RigidBetaNat.instNontrivial
 -- roy-lattice-subspace
 noncomputable example : TopologicalSpace TopologyByExample.RoyLattice.Point := inferInstance
 -- roy-lattice-subspace: countable = true

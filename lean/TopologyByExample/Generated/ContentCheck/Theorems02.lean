@@ -157,6 +157,7 @@ public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CuratedPruningPass2
+public import TopologyByExample.Theorems.CuratedPruningPass3
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPointProduct
 public import TopologyByExample.Theorems.CutPoints
@@ -1639,6 +1640,10 @@ example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
 -- first-countable-linear-order-criterion: A criterion for first countability of linearly ordered spaces
 noncomputable example := @TopologyByExample.firstCountableTopology_of_countable_cofinal
 assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_cofinal
+-- first-countable-not-has-nontrivial-convergent-sequence-implies-anticompact: Every first-countable space with no nontrivial convergent sequence is anticompact
+example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] (h2 : ¬(TopologyByExample.HasNontrivialConvergentSequence X)) :
+    TopologyByExample.AnticompactSpace X :=
+    TopologyByExample.firstCountable_not_hasNontrivialConvergentSequence_anticompact h2
 -- first-countable-order-connected-subset: Order-connected subsets inherit the criterion for first countability
 noncomputable example := @TopologyByExample.OrdConnected.firstCountableTopology
 assert_standard_axioms TopologyByExample.OrdConnected.firstCountableTopology

@@ -169,6 +169,7 @@ public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CuratedPruningPass2
+public import TopologyByExample.Theorems.CuratedPruningPass3
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact
@@ -1499,6 +1500,10 @@ assert_standard_axioms TopologyByExample.firstCountableTopology_of_regularSpace_
 example (X : Type u) [TopologicalSpace X] [T2Space X] [FirstCountableTopology X] [LindelofSpace X] :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.CardinalFunctions.cardinal_le_continuum_of_firstCountable_lindelof
+-- first-countable-p-space-implies-locally-compact: Every first-countable P-space is locally compact
+example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TopologyByExample.PSpace X] :
+    LocallyCompactSpace X :=
+    TopologyByExample.firstCountable_pSpace_locallyCompactSpace
 -- first-countable-t2-countably-compact-implies-regular: First countable, countably compact Hausdorff spaces are regular
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [T2Space X] [CountablyCompactSpace X] :
     RegularSpace X :=
