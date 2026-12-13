@@ -57,6 +57,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
+public import TopologyByExample.Spaces.HomogeneousCellularity.Properties
 public import TopologyByExample.Spaces.JiaDcpo
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicHomogeneous
@@ -1234,6 +1235,35 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
     TopologyByExample.FedorchukConeMeasureAlgebra.nontrivial
 -- franklin-rajagopalan-initial-plus-naturals
 noncomputable example : TopologicalSpace (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) := inferInstance
+-- homogeneous-cellularity-aleph-one
+noncomputable example : TopologicalSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne := inferInstance
+-- homogeneous-cellularity-aleph-one: compact = true
+example : CompactSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne :=
+    inferInstance
+-- homogeneous-cellularity-aleph-one: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) :=
+    TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne.not_preconnected
+-- homogeneous-cellularity-aleph-one: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne.not_ccc
+-- homogeneous-cellularity-aleph-one: finite = false
+example : ¬(Finite TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) :=
+    TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne.not_finite
+-- homogeneous-cellularity-aleph-one: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne :=
+    inferInstance
+-- homogeneous-cellularity-aleph-one: t2 = true
+example : T2Space TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne :=
+    inferInstance
+-- homogeneous-cellularity-aleph-one: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) :=
+    TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne.not_torsionHomeomorphismGroup
+-- homogeneous-cellularity-aleph-one: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne :=
+    inferInstance
+-- Condition nonempty of homogeneous-cellularity-aleph-one
+example : Nonempty TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne :=
+    inferInstance
 -- jia-dcpo
 noncomputable example : TopologicalSpace TopologyByExample.JiaDcpo := inferInstance
 -- jia-dcpo: baire = false

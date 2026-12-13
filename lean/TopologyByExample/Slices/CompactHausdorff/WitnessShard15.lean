@@ -681,7 +681,7 @@ private theorem fact2WBJP6FPDJCJ : Cardinal.mk Bool < Cardinal.continuum :=
 private theorem fact5CKA2IUUXJSN : Cardinal.mk Bool ≤ Cardinal.continuum :=
   propLogicOVQ5B3QYRHE2 _ _ fact2WBJP6FPDJCJ (fun h1 ↦ «conditional_rule.cardinality-less-than-c-implies-cardinality-at-most-c» (X := (Bool)) (h1 := h1))
 private theorem fact2AFFR3V6Z7FF : ∀ S : Set (Set Bool), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared01.factHBQD4VHIGSBB (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (Bool)))
+  propLogicIRMZMUXRMMDI _ _ _ Shared01.factDQORMFDCDOSA Shared01.factMCX7EKVT3VTI (fun _ _ ↦ «conditional_rule.compact-admits-group-implies-ccc» (X := (Bool)))
 private theorem factRV5FZAXZ52YJ : FrechetUrysohnSpace Bool :=
   propLogic2ONNXVYZFURY _ _ Shared01.factFTT4A2X52POO (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (Bool)))
 private theorem factMQXG2BPADBHX : TopologyByExample.CWComplexSpace Bool :=

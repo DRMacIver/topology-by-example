@@ -104,7 +104,6 @@ import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PolishSpacesCore
-import TopologyByExample.Theorems.PolishSpacesExamples
 import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
@@ -701,9 +700,8 @@ private theorem factSX74XAKANO5S : ¬(ExtremallyDisconnected TopologyByExample.A
   propLogicFMFBO3QBI4TO _ _ Shared01.factYROHH5PF4ZNI («conditional_rule.alexandroff-duplicate-extremally-disconnected» (X := (ℕ → Bool)))
 private theorem factGBVWCVD4RP7S : ¬(ExtremallyDisconnected (spHMJ7G57FF6E6)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factSX74XAKANO5S («conditional_rule.sum-extremally-disconnected» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
-private theorem factMCX7EKVT3VTI : TopologyByExample.AdmitsTopologicalGroupStructure Bool := TopologyByExample.PolishSpaces.bool_admitsTopologicalGroupStructure
 private theorem factDS4YYQHAFCZ4 : CompletelyRegularSpace Bool :=
-  propLogic2ONNXVYZFURY _ _ factMCX7EKVT3VTI (fun _ ↦ «conditional_rule.admits-group-implies-completely-regular» (X := (Bool)))
+  propLogic2ONNXVYZFURY _ _ Shared01.factMCX7EKVT3VTI (fun _ ↦ «conditional_rule.admits-group-implies-completely-regular» (X := (Bool)))
 private theorem factHCWSIMUOQCU3 : CompletelyRegularSpace (ℕ → Bool) :=
   propLogic4PMWLDHUWOJX _ _ factDS4YYQHAFCZ4 («conditional_rule.countable-power-completely-regular» (X := (Bool)))
 private theorem fact63QL4RSTI2UI : CompletelyRegularSpace TopologyByExample.AlexandroffDuplicateCantor.Space :=
@@ -1006,8 +1004,12 @@ private theorem factFMB24NQOEDL6 : TopologicalSpace.MetrizableSpace Unit :=
   propLogic2ONNXVYZFURY _ _ factCQRCTFN4WQS2 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-metrizable» (X := (Unit)))
 private theorem factOJZBE3JPJAET : TopologicalSpace.SeparableSpace Unit :=
   propLogic2ONNXVYZFURY _ _ factOKPNDP4FG3A3 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (Unit)))
+private theorem factYRVPQ3QFTO2H : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+private theorem factUWJ5QALIGAHT : CompactSpace Unit :=
+  propLogicZ5QG5UVBVFQI _ _ _ factYRVPQ3QFTO2H factCQRCTFN4WQS2 (fun _ _ ↦ «conditional_rule.fixed-point-property-embeddable-in-real-line-implies-compact» (X := (Unit)))
+private theorem factGEORFBCAEQOG : TopologyByExample.AdmitsTopologicalGroupStructure Unit := TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique
 private theorem factOE5X5EEMRQ6T : ∀ S : Set (Set Unit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
-  propLogicOVQ5B3QYRHE2 _ _ factOJZBE3JPJAET (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (Unit)))
+  propLogicIRMZMUXRMMDI _ _ _ factUWJ5QALIGAHT factGEORFBCAEQOG (fun _ _ ↦ «conditional_rule.compact-admits-group-implies-ccc» (X := (Unit)))
 private theorem factIR5YEIS2PHYY : FirstCountableTopology Unit :=
   propLogicOVQ5B3QYRHE2 _ _ factOKPNDP4FG3A3 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (Unit)))
 private theorem factNZFZXDR5YTUD : FrechetUrysohnSpace Unit :=
@@ -1026,29 +1028,29 @@ private theorem factIGEERP7P46NC : ∃ o : LinearOrder Unit, @OrderTopology Unit
   | infer_instance
   | exact ⟨inferInstance, inferInstance⟩
   |
-    have h784 : (DiscreteTopology Unit) → (∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder) := by
+    have h786 : (DiscreteTopology Unit) → (∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder) := by
       clear * -
       let X : Type _ := Unit
       intro h1
       let : DiscreteTopology Unit := h1
       exact («conditional_rule.discrete-implies-linearly-orderable» (X := X) : ∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder)
-    have h781 : ∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder := propLogic2ONNXVYZFURY (DiscreteTopology Unit) (∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder) fact56263QZYBQ4A h784
-    exact h781
+    have h783 : ∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder := propLogic2ONNXVYZFURY (DiscreteTopology Unit) (∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder) fact56263QZYBQ4A h786
+    exact h783
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factY7WDBXH6SWRP : TopologyByExample.RadialSpace Unit := by
   first
   | infer_instance
   |
-    have h785 : (∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder) → (TopologyByExample.RadialSpace Unit) := by
+    have h787 : (∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder) → (TopologyByExample.RadialSpace Unit) := by
       clear * -
       let X : Type _ := Unit
       intro h1
       first
       | exact («conditional_rule.linearly-orderable-implies-radial» (X := X) (h1 := h1) : TopologyByExample.RadialSpace Unit)
       | exact («conditional_rule.linearly-orderable-implies-radial» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.RadialSpace Unit)
-    have h780 : TopologyByExample.RadialSpace Unit := propLogic2ONNXVYZFURY (∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder) (TopologyByExample.RadialSpace Unit) factIGEERP7P46NC h785
-    exact h780
+    have h782 : TopologyByExample.RadialSpace Unit := propLogic2ONNXVYZFURY (∃ o : LinearOrder Unit, @OrderTopology Unit _ o.toPreorder) (TopologyByExample.RadialSpace Unit) factIGEERP7P46NC h787
+    exact h782
 private theorem factR6OJ6QKQGQ7X : IndiscreteTopology Unit :=
   propLogicOVQ5B3QYRHE2 _ _ factCQR7XACGEEDB (fun _ ↦ «conditional_rule.subsingleton-implies-indiscrete» (X := (Unit)))
 private theorem fact7GNPPB2LVMXV : SeqCompactSpace Unit :=
@@ -1073,9 +1075,6 @@ private theorem factCJO52IKLOLND : ExtremallyDisconnected Unit :=
   propLogic2ONNXVYZFURY _ _ fact56263QZYBQ4A (fun _ ↦ «conditional_rule.discrete-implies-extremally-disconnected» (X := (Unit)))
 private theorem factBSH5PW7ON3L4 : TopologyByExample.FSpace Unit :=
   propLogicOVQ5B3QYRHE2 _ _ factBRSZJF6TDI6R (fun _ ↦ «conditional_rule.finite-implies-f-space» (X := (Unit)))
-private theorem factYRVPQ3QFTO2H : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
-private theorem factUWJ5QALIGAHT : CompactSpace Unit :=
-  propLogicZ5QG5UVBVFQI _ _ _ factYRVPQ3QFTO2H factCQRCTFN4WQS2 (fun _ _ ↦ «conditional_rule.fixed-point-property-embeddable-in-real-line-implies-compact» (X := (Unit)))
 private theorem factTCXZVFRP73S4 : TopologyByExample.DyadicSpace Unit :=
   propLogicB6XQEAJICZUX _ _ _ factUWJ5QALIGAHT factFMB24NQOEDL6 (fun _ _ ↦ «conditional_rule.compact-metrizable-implies-dyadic» (X := (Unit)))
 private theorem factUR5JEIAGUTT6 : TopologyByExample.EberleinCompactSpace Unit :=

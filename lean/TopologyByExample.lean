@@ -492,6 +492,11 @@ public import TopologyByExample.Spaces.HighDimDispersionPartition
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.HilbertCube
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
+public import TopologyByExample.Spaces.HomogeneousCellularity.DeltaSystem
+public import TopologyByExample.Spaces.HomogeneousCellularity.Extensions
+public import TopologyByExample.Spaces.HomogeneousCellularity.Homogeneity
+public import TopologyByExample.Spaces.HomogeneousCellularity.Properties
+public import TopologyByExample.Spaces.HomogeneousCellularity.RowSpace
 public import TopologyByExample.Spaces.HyperbolicRegion
 public import TopologyByExample.Spaces.HyperbolicRegionProperties
 public import TopologyByExample.Spaces.IncidenceActions
@@ -984,6 +989,7 @@ public import TopologyByExample.Theorems.CompactBihomogeneity
 public import TopologyByExample.Theorems.CompactCharacter
 public import TopologyByExample.Theorems.CompactComplementLocalArcs
 public import TopologyByExample.Theorems.CompactCountablyCompact
+public import TopologyByExample.Theorems.CompactGroupCcc
 public import TopologyByExample.Theorems.CompactHausdorffBatch11LocallyCompactParacompact
 public import TopologyByExample.Theorems.CompactHausdorffBatch12GruenhageKoszmider
 public import TopologyByExample.Theorems.CompactHausdorffBatch13NSVOCA

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0241
+resolution: proved
+date: "2026-12-13"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HomogeneousCellularity.comfortCompactHomogeneousCellularityAboveContinuum
+notes: >-
+  Proved in ZFC. Taking κ = 𝔠⁺ in the RowSpace κ construction yields a
+  zero-dimensional, compact Hausdorff, homogeneous space with cellularity
+  c(RowSpace 𝔠⁺) = 𝔠⁺ > 𝔠. Original mathematical proof (van-douwen.tex) by
+  GPT-6.3 Astra; verification and Lean 4 formalization by Gemini 4 Neon.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1014
+resolution: proved
+date: "2026-12-13"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HomogeneousCellularity.pearlH32TwoHomogeneousCompactCellularityGtC
+notes: >-
+  Proved in ZFC. Every zero-dimensional (hence totally separated) homogeneous space
+  is strongly 2-homogeneous. Applying this to RowSpace 𝔠⁺ yields a 2-homogeneous
+  compact Hausdorff space of cellularity 𝔠⁺ > 𝔠, answering Arhangel'skii's Problem
+  H32 affirmatively. Original RowSpace κ construction (van-douwen.tex) by GPT-6.3
+  Astra; verification, 2-homogeneity observation, and Lean 4 formalization by
+  Gemini 4 Neon.
