@@ -50,10 +50,52 @@ assert_standard_axioms row{target}
     return "\n".join([*body, f"end {namespace}\n"])
 
 
+def refine(order, code):
+    """Separate automorphism orbits by iterative sums over comparable points."""
+    p = seam.projected
+    ups = p.ups_of(order)
+    n = len(order)
+    labels = [0] * n
+    lines = [f"""/-- Principal upper sets. -/
+def ups : List ℕ := {p.nat_list(ups)}
+
+theorem transpose : {code}.upsOK ups = true :=
+  Code.upsOK_of_transposeOK (by decide +kernel)"""]
+    prev = f"(Code.Colour.start {code})"
+    for i in range(1, 7):
+        labels = [(1 + (v + 65537 * sum(labels[j] for j in p.bits(d | u))) ** 2) % (1 << 32)
+                  for v, d, u in zip(labels, order, ups, strict=True)]
+        packed = sum(v << (32 * j) for j, v in enumerate(labels))
+        lines.append(f"""/-- Packed colours after round {i}. -/
+def colours{i} : ℕ := {p.limbs(packed)}
+
+theorem stable{i} : Code.Colour.Stable {code} colours{i} :=
+  {prev}.next transpose (by decide +kernel)""")
+        prev = f"stable{i}"
+        classes = {}
+        for j, v in enumerate(labels):
+            classes.setdefault(v, []).append(j)
+        if all(len(v) <= 2 for v in classes.values()):
+            break
+    else:
+        raise ValueError("Refinement failed to separate the orbits")
+    assert n <= 1024
+    modulus = next(m for m in range(len(classes), 65536)
+                   if len({k % m for k in classes}) == len(classes))
+    packed = sum((xs[0] + 1024 * xs[-1]) << (20 * (v % modulus)) for v, xs in classes.items())
+    lines.append(f"""/-- Two possible indices for each residue of a final colour. -/
+def slots : ℕ := {p.limbs(packed)}
+
+theorem abelian : AbelianHomeomorphismGroup {code}.Space :=
+  Code.abelian_of_orderAutomorphismsCommute
+    ({prev}.commutes (modulus := {modulus}) (table := slots) (by decide +kernel))""")
+    return "\n\n".join(lines)
+
+
 def generate(index):
     if index % 2:
         return completed(index)
-    header = finite.graphs.header(["SeamOrders", "CompactCommon", "TwinTips"],
+    header = finite.graphs.header(["SeamOrders", "Colour", "TwinTips"],
         "The exchanged cylinders and their free symmetry",
         """Certify the automorphisms on the core. The noncommuting pair
 comes from duplicating leaves on one orbit of the free symmetry.""")
@@ -65,26 +107,19 @@ comes from duplicating leaves on one orbit of the free symmetry.""")
     low = word % (1 << 22) + ((word >> 31) << 22)
     p = seam.projected
     order = p.cert.Poset(core)
-    tokens, accepted, _ = p.cert.aut_certificate(order, max_nodes=20000)
+    _, accepted, _ = p.cert.aut_certificate(order, max_nodes=20000)
     turn, = [f for f in accepted if all(i != j for i, j in enumerate(f))]
     a = 158 if index else 0
     b = turn[a]
     assert marked == add_maximal_points(core, [a, b] * 2)
-    problem = p.problem_text(order, strict=True, accepted=accepted, name="search")
+
     body = f"""namespace {namespace}
 
-open SeamOrders MapSearch
+open SeamOrders
 
 set_option maxRecDepth 12000
 
-{problem}
-
-theorem matches_order : search.Matches {name}Code = true := by decide +kernel
-
-/-- The automorphism search tree. -/
-def tokens : List ℕ := {p.nat_list(tokens)}
-
-theorem checked : search.run search.degreeState tokens = true := by decide +kernel
+{refine(core, name + "Code")}
 
 /-- The exchange involution. -/
 def turn : List ℕ := {p.nat_list(turn)}
@@ -102,11 +137,6 @@ theorem no_fixed : ¬ HomeomorphismFixedPointProperty {name}Code.Space :=
 theorem not_rigid : ¬ RigidSpace {name}Code.Space :=
   Code.not_rigidSpace_of_not_orderRigid
     (Code.not_orderRigid_of_columns maps columns (by decide +kernel))
-
-theorem abelian : AbelianHomeomorphismGroup {name}Code.Space :=
-  Code.abelian_of_orderAutomorphismsCommute
-    (MapSearch.Code.orderAutomorphismsCommute_of_involutions matches_order checked
-      rfl (by decide +kernel))
 
 theorem not_hspace : ¬ AdmitsHSpaceStructure {name}Code.Space := by
   have := FiniteT0.pathPreconnectedSpace_iff_preconnectedSpace.mpr

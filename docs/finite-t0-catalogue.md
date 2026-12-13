@@ -588,7 +588,16 @@ so the new space has 462 points. The two cores also admit semiregular
 extensions on 416 and 634 points. Adding two leaves over each of two
 exchanged minima introduces noncommuting symmetries.
 
-Indeed, the transposition of just the two leaves at one minimum fails
+To check commutativity on each undecorated core, start with a constant
+colour. At each round the new colour depends on the previous colour and
+the sum of the colours of all comparable points. Every order automorphism
+therefore preserves the colours at every round. Lean checks a table
+giving at most two possible vertex labels for each final colour. Thus
+every automorphism squares to the identity, and applying the same fact
+to a product proves commutativity. A collision in the colour calculation
+can merge classes, but cannot separate two points in the same orbit.
+
+After decoration, the transposition of the two leaves at one minimum fails
 to commute with the exchange. Both pairs of leaves collapse back to
 their attachment points. On each core, point 0 lies below every strict
 upper bound of point 40 but does not lie below point 40 itself. There
