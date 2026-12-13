@@ -51,6 +51,7 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactGroupCcc
 import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
 import TopologyByExample.Theorems.CompactHausdorffClasses
@@ -1465,6 +1466,14 @@ theorem «conditional_rule.alexandrov-implies-locally-path-connected» (X : Type
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
+theorem «conditional_rule.alexandrov-t1-implies-discrete» (X : Type _) [TopologicalSpace X] [AlexandrovDiscrete X] [T1Space X] :
+    DiscreteTopology X :=
+  inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
 theorem «conditional_rule.almost-discrete-countable-chain-condition-implies-countable» (X : Type _) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     Countable X :=
   TopologyByExample.AlmostDiscreteSpace.countable h2
@@ -1588,6 +1597,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.cardinality-less-than-c-implies-cardinality-at-most-c» (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
     Cardinal.mk X ≤ Cardinal.continuum :=
   TopologyByExample.CompactHausdorff.cardinalityLessThanContinuum_le h1
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.compact-admits-group-implies-ccc» (X : Type _) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+  TopologyByExample.compact_admitsGroup_implies_ccc
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -2468,6 +2485,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.discrete-implies-zero-dimensional» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
     ZeroDimensionalSpace X :=
   inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.discrete-nonempty-implies-admits-topological-group-structure» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] [Nonempty X] :
+    TopologyByExample.AdmitsTopologicalGroupStructure X :=
+  TopologyByExample.discrete_nonempty_admitsTopologicalGroupStructure
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in

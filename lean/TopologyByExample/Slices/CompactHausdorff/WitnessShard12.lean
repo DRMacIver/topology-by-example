@@ -199,7 +199,7 @@ private theorem factIG4PIOWRUP35 : ∀ S : Set (Set (ℕ → Bool)), (∀ s ∈ 
 private theorem fact7MCXCC6XGIRR : ∀ S : Set (Set (sp2I3ZOO3ZFU7I)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
   propLogicWZFWVUAVDWQS _ _ _ factIG4PIOWRUP35 Shared01.fact3DVDV2XQHVI2 («conditional_rule.sum-countable-chain-condition» (X := (ℕ → Bool)) (Y := (OnePoint TopologyByExample.RationalSequence)))
 private theorem factRKWHQSXF4YAU : ∀ S : Set (Set Circle), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared01.factTGINRJEPPBZW (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (Circle)))
+  propLogicIRMZMUXRMMDI _ _ _ Shared01.factZDGZINGKFVX6 Shared01.factUGFSLWTW37TR (fun _ _ ↦ «conditional_rule.compact-admits-group-implies-ccc» (X := (Circle)))
 private theorem factGQ7CV2UVSD4N : ∀ S : Set (Set (spKFTMPMIIBBRY)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
   propLogicEZ2KJRZJYXM4 _ _ _ fact7MCXCC6XGIRR factRKWHQSXF4YAU («conditional_rule.sum-countable-chain-condition» (X := (sp2I3ZOO3ZFU7I)) (Y := (Circle)))
 private theorem factR5HCCWBCYMDE : ¬(FirstCountableTopology (sp2I3ZOO3ZFU7I)) :=
