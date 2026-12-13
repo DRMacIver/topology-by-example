@@ -1,8 +1,6 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.DoubledBridgePoint.hasCountableDispersionSet
+lean: TopologyByExample.MediumCluster3MainClosures.doubledBridgePoint_hasCountableDispersionSet
 ---
-## Proof
-
-Adjoining the extra base point to the countable dispersion set of the original sheet yields a countable set whose complement embeds continuously and injectively into the totally disconnected complement in the single-point bridge tree. $\blacksquare$
+Removing the two copies of the doubled base point leaves the complement of the dispersion point in the underlying biconnected bridge tree, which is totally disconnected. Thus this two-point set is a countable dispersion set. $\blacksquare$

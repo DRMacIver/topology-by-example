@@ -1,8 +1,6 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.UltrafilterCantorChain.separableSpace
+lean: TopologyByExample.Theorems.T1BiconnectedBingMainClosures.UltrafilterCantorChain.separableSpace
 ---
-## Proof
-
-The union of the countable ultrafilter copy of $\mathbb{N}$ and a countable dense subset of each Cantor layer is countable and dense. $\blacksquare$
+Let $D \subseteq C$ be a countable dense subset of the Cantor space. Then $\{\infty\} \cup \mathbb{N} \cup \bigcup_{m \in \mathbb{N}} \ell_m(D)$ is a countable dense subset of $X$, so $X$ is separable. $\blacksquare$

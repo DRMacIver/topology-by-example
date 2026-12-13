@@ -1,8 +1,8 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.UltrafilterRudinDowker.not_lindelofSpace
+lean: TopologyByExample.MediumCluster4MainClosures.UltrafilterRudinDowkerClosures.not_lindelofSpace
 ---
 ## Proof
 
-Rudin's Dowker space embeds as a closed subspace and is not Lindelöf, because a regular Lindelöf space is paracompact and hence countably paracompact. $\blacksquare$
+The Rudin–Dowker space embeds as a closed subspace and is not Lindelöf. Since the Lindelöf property is closed-hereditary, the space is not Lindelöf. $\blacksquare$

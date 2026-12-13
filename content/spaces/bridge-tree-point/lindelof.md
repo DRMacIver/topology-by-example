@@ -5,4 +5,4 @@ lean: TopologyByExample.BridgeProfiles.Point.not_lindelofSpace
 ---
 ## Proof
 
-Fixing an ordinary bridge point $p_0$, the depth-$2$ points $((a_0, r), p_0)$ indexed by all ordinary bridge points $r$ form an uncountable subset whose intersection with every bridge copy is finite and which misses the base space. Consequently every subset of this family is closed in the tree, making it an uncountable closed discrete subspace. Covering the space by the complement of this family together with the complements of its co-singletons produces an open cover with no countable subcover. $\blacksquare$
+Fix an ordinary point $u_0$ of the bridge, and let $F$ be the set of all vertices obtained by attaching $u_0$ to each child of $a_0$. Since $a_0$ has $\mathfrak{c}$ children, $F$ is uncountable. For any subset $A \subseteq F$, its preimage in $S$ is empty and its preimage in every bridge lies in the finite set $\{e, u_0\}$, which is closed in the $T_1$ space $H$. Thus every subset of $F$ is closed in the bridge tree, making $F$ an uncountable closed discrete subspace and refuting the Lindelöf property. $\blacksquare$

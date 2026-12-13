@@ -38,7 +38,6 @@ public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.GillmanJerisonLambda
 public import TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.KhalimskyLine
-import TopologyByExample.Spaces.LambdaConnectedness
 import TopologyByExample.Spaces.LambdaCovering
 import TopologyByExample.Spaces.LambdaLargeSubspace
 public import TopologyByExample.Spaces.LambdaMetacompactness
@@ -104,6 +103,7 @@ import TopologyByExample.Theorems.KappaDowker.Normal
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
+import TopologyByExample.Theorems.MediumCluster10MainClosures
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Morita.Balogh.Basic
 import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -144,6 +144,7 @@ import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 import TopologyByExample.Theorems.StoneFiniteCode
 import TopologyByExample.Theorems.Submetrizable
 import TopologyByExample.Theorems.SuslinCarrier
+import TopologyByExample.Theorems.TailCleanup2MainClosures
 import TopologyByExample.Theorems.TwinPoints
 import TopologyByExample.Theorems.UltraconnectedMetacompact
 import TopologyByExample.Theorems.UniformCone
@@ -1953,9 +1954,9 @@ private theorem factH4K7LCV7XPEE : ¬(Finite (spQSGHOC25YKYD)) :=
   have _h1607 : Nonempty TopologyByExample.GillmanJerisonLambda := conditionMSH56UCH5D5F
   have _h1608 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition5JDSZJJ4ISK3
   propLogic6X4LPGK4BAIJ _ _ _ factIHFRN5DT56JN («conditional_rule.product-finite» (X := (TopologyByExample.GillmanJerisonLambda)) (Y := (TopologyByExample.NonCoherentAlexandrovSpace)))
-private theorem factDWIOVMQN3HVL : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.GillmanJerisonLambda) := TopologyByExample.GillmanJerisonLambda.not_totallyPathDisconnectedSpace
+private theorem factFEYPNGL5IENJ : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.GillmanJerisonLambda) := TopologyByExample.TailCleanup2MainClosures.gillmanJerisonLambda_not_hasCountableDispersionSet
 private theorem factBKRXPSPF7YDC : ¬(Countable TopologyByExample.GillmanJerisonLambda) :=
-  propLogicPO62FX7M2V75 _ _ _ factSWBH2MO4CEV3 factDWIOVMQN3HVL (fun _ _ ↦ «conditional_rule.countable-t1-implies-totally-path-disconnected» (X := (TopologyByExample.GillmanJerisonLambda)))
+  propLogicHSOW4744KAQM _ _ factFEYPNGL5IENJ (fun _ ↦ «conditional_rule.countable-implies-countable-dispersion-set» (X := (TopologyByExample.GillmanJerisonLambda)))
 private theorem factYTK2UOUGFEHB : ¬(Countable (spQSGHOC25YKYD)) :=
   have _h1613 : Nonempty TopologyByExample.GillmanJerisonLambda := conditionMSH56UCH5D5F
   have _h1614 : Nonempty TopologyByExample.NonCoherentAlexandrovSpace := condition5JDSZJJ4ISK3
@@ -4390,16 +4391,25 @@ private theorem factRDCWKZSQZKK7 : T0Space (spSJFPMWDO3DJK) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared01.factLHM4B3QL3WTL Shared01.factGAFFIMWQMXC6 («conditional_rule.sum-t0» (X := (TopologyByExample.OpenExtension (TopologyByExample.AlexandroffDuplicate TopologyByExample.CodedCylinderSpace.Point))) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem factTCIS67MWHQGO : TopologyByExample.TDSpace TopologyByExample.UltrafilterCofinite :=
   propLogicOVQ5B3QYRHE2 _ _ Shared01.factZFCSUDOODQTO (fun _ ↦ «conditional_rule.t1-implies-t-d» (X := (TopologyByExample.UltrafilterCofinite)))
+private theorem fact27N6VJ6FXNRG : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.UltrafilterCofinite) := TopologyByExample.MediumCluster10.ultrafilterCofinite_not_uniqueSequentialLimitsSpace
+private theorem fact3ATXJRRNEYZN : ¬(TopologyByExample.KCSpace TopologyByExample.UltrafilterCofinite) :=
+  propLogicHSOW4744KAQM _ _ fact27N6VJ6FXNRG (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (TopologyByExample.UltrafilterCofinite)))
+private theorem factFVEE4BBZ4AQO : ¬(T2Space TopologyByExample.UltrafilterCofinite) :=
+  propLogicBTI3WTX5LYSO _ _ fact3ATXJRRNEYZN (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.UltrafilterCofinite)))
+private theorem factAZSYN3QDNJ4Z : ¬(LocallyConnectedSpace TopologyByExample.UltrafilterCofinite) := TopologyByExample.MediumCluster10.ultrafilterCofinite_not_locallyConnectedSpace
+private theorem factRNYPR3DYAXZY : ¬(LocallyPathConnectedSpace TopologyByExample.UltrafilterCofinite) :=
+  propLogicBTI3WTX5LYSO _ _ factAZSYN3QDNJ4Z (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.UltrafilterCofinite)))
 private theorem factSI7RTSAOX7YA : ¬(AlexandrovDiscrete TopologyByExample.UltrafilterCofinite) :=
-  propLogicHSOW4744KAQM _ _ Shared01.factRSELZ2EWYEQN (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (TopologyByExample.UltrafilterCofinite)))
+  propLogicHSOW4744KAQM _ _ factRNYPR3DYAXZY (fun _ ↦ «conditional_rule.alexandrov-implies-locally-path-connected» (X := (TopologyByExample.UltrafilterCofinite)))
 private theorem factEBMFRPNSI5CP : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.UltrafilterCofinite) :=
-  propLogic7P4VMALEVM6E _ _ _ factTCIS67MWHQGO factSI7RTSAOX7YA (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (TopologyByExample.UltrafilterCofinite)))
+  propLogicZZGHTQPGM6GV _ _ _ Shared01.factRQBWTV4V3WLW Shared01.factNX3G7VAZNR35 (fun _ _ ↦ «conditional_rule.countable-scott-implies-sequential» (X := (TopologyByExample.UltrafilterCofinite)))
 private theorem factTQV3ZV24DEIH : ¬(TopologyByExample.CSpace TopologyByExample.UltrafilterCofinite) :=
   propLogicHSOW4744KAQM _ _ Shared01.factRSELZ2EWYEQN (fun _ ↦ «conditional_rule.c-space-implies-locally-compact» (X := (TopologyByExample.UltrafilterCofinite)))
 private theorem fact3XAIFSR2AEAL : ¬(TopologyByExample.BSpace TopologyByExample.UltrafilterCofinite) :=
   propLogicHSOW4744KAQM _ _ factTQV3ZV24DEIH (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (TopologyByExample.UltrafilterCofinite)))
+private theorem factJGJEMGLHQPXO : ¬(TotallyDisconnectedSpace TopologyByExample.UltrafilterCofinite) := TopologyByExample.MediumCluster10.ultrafilterCofinite_not_totallyDisconnectedSpace
 private theorem factMHEG5Y6I7HVX : ¬(TotallySeparatedSpace TopologyByExample.UltrafilterCofinite) :=
-  propLogicBTI3WTX5LYSO _ _ Shared01.factFVEE4BBZ4AQO (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.UltrafilterCofinite)))
+  propLogicBTI3WTX5LYSO _ _ factJGJEMGLHQPXO (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.UltrafilterCofinite)))
 private theorem fact4DPB2A3IS33Z : ¬(ZeroDimensionalSpace TopologyByExample.UltrafilterCofinite) :=
   propLogicCEAWPNL42FWE _ _ _ Shared01.factXTVHFWSDEZ2G factMHEG5Y6I7HVX (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.UltrafilterCofinite)))
 private theorem factDAMGYHRA3G3M : ¬(SecondCountableTopology TopologyByExample.UltrafilterCofinite) :=
@@ -5743,11 +5753,11 @@ theorem existsRow1320 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient 
 -- 11001000000000010001001: ultrafilter-cofinite
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1327 : (TopologyByExample.TDSpace TopologyByExample.UltrafilterCofinite) ∧ (T1Space TopologyByExample.UltrafilterCofinite) ∧ (¬(TopologyByExample.KCSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(T2Space TopologyByExample.UltrafilterCofinite)) ∧ (TopologyByExample.DSpace TopologyByExample.UltrafilterCofinite) ∧ (¬(TopologyByExample.WellFilteredSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(TopologyByExample.SoberSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(AlexandrovDiscrete TopologyByExample.UltrafilterCofinite)) ∧ (¬(TopologyByExample.ScottTopologySpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(TopologyByExample.BSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(TopologyByExample.CSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(TopologyByExample.CoreCompactSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(CompactSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(LocallyCompactSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(PrespectralSpace TopologyByExample.UltrafilterCofinite)) ∧ (TopologyByExample.CoherentSpace TopologyByExample.UltrafilterCofinite) ∧ (¬(TopologicalSpace.NoetherianSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(Finite TopologyByExample.UltrafilterCofinite)) ∧ (Countable TopologyByExample.UltrafilterCofinite) ∧ (¬(FirstCountableTopology TopologyByExample.UltrafilterCofinite)) ∧ (¬(SecondCountableTopology TopologyByExample.UltrafilterCofinite)) ∧ (BaireSpace TopologyByExample.UltrafilterCofinite) := ⟨factTCIS67MWHQGO, Shared01.factZFCSUDOODQTO, Shared01.fact3ATXJRRNEYZN, Shared01.factFVEE4BBZ4AQO, Shared01.factG2C5CRQAALKD, Shared01.factS7B3NWYUWKMU, Shared01.factFDDYCERAYY3E, factSI7RTSAOX7YA, factEBMFRPNSI5CP, fact3XAIFSR2AEAL, factTQV3ZV24DEIH, Shared01.factNYRK2BYF3HQM, Shared01.factAHVKGA2JH6PH, Shared01.factRSELZ2EWYEQN, Shared01.factAZFGGKJJU7NG, Shared01.factXVDNZZNOUL3C, Shared01.factBBXP6JUNT4IN, fact4DPB2A3IS33Z, Shared01.factSRWRQ2JPPLKC, Shared01.factRQBWTV4V3WLW, Shared01.fact3N3DAW3M3RZH, factDAMGYHRA3G3M, Shared01.fact4MTIRUZDQJZZ⟩
+theorem witness1327 : (TopologyByExample.TDSpace TopologyByExample.UltrafilterCofinite) ∧ (T1Space TopologyByExample.UltrafilterCofinite) ∧ (¬(TopologyByExample.KCSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(T2Space TopologyByExample.UltrafilterCofinite)) ∧ (TopologyByExample.DSpace TopologyByExample.UltrafilterCofinite) ∧ (¬(TopologyByExample.WellFilteredSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(TopologyByExample.SoberSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(AlexandrovDiscrete TopologyByExample.UltrafilterCofinite)) ∧ (¬(TopologyByExample.ScottTopologySpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(TopologyByExample.BSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(TopologyByExample.CSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(TopologyByExample.CoreCompactSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(CompactSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(LocallyCompactSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(PrespectralSpace TopologyByExample.UltrafilterCofinite)) ∧ (TopologyByExample.CoherentSpace TopologyByExample.UltrafilterCofinite) ∧ (¬(TopologicalSpace.NoetherianSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.UltrafilterCofinite)) ∧ (¬(Finite TopologyByExample.UltrafilterCofinite)) ∧ (Countable TopologyByExample.UltrafilterCofinite) ∧ (¬(FirstCountableTopology TopologyByExample.UltrafilterCofinite)) ∧ (¬(SecondCountableTopology TopologyByExample.UltrafilterCofinite)) ∧ (BaireSpace TopologyByExample.UltrafilterCofinite) := ⟨factTCIS67MWHQGO, Shared01.factZFCSUDOODQTO, fact3ATXJRRNEYZN, factFVEE4BBZ4AQO, Shared01.factG2C5CRQAALKD, Shared01.factS7B3NWYUWKMU, Shared01.factFDDYCERAYY3E, factSI7RTSAOX7YA, factEBMFRPNSI5CP, fact3XAIFSR2AEAL, factTQV3ZV24DEIH, Shared01.factNYRK2BYF3HQM, Shared01.factAHVKGA2JH6PH, Shared01.factRSELZ2EWYEQN, Shared01.factAZFGGKJJU7NG, Shared01.factXVDNZZNOUL3C, Shared01.factBBXP6JUNT4IN, fact4DPB2A3IS33Z, Shared01.factSRWRQ2JPPLKC, Shared01.factRQBWTV4V3WLW, Shared01.fact3N3DAW3M3RZH, factDAMGYHRA3G3M, Shared01.fact4MTIRUZDQJZZ⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1327 : Core.studyRow (TopologyByExample.UltrafilterCofinite) = (fun i ↦ (4751379 : Nat).testBit i.val) :=
-  Core.mk_realises 4751379 (dec_true factTCIS67MWHQGO) (dec_true Shared01.factZFCSUDOODQTO) (dec_false Shared01.fact3ATXJRRNEYZN) (dec_false Shared01.factFVEE4BBZ4AQO) (dec_true Shared01.factG2C5CRQAALKD) (dec_false Shared01.factS7B3NWYUWKMU) (dec_false Shared01.factFDDYCERAYY3E) (dec_false factSI7RTSAOX7YA) (dec_false factEBMFRPNSI5CP) (dec_false fact3XAIFSR2AEAL) (dec_false factTQV3ZV24DEIH) (dec_false Shared01.factNYRK2BYF3HQM) (dec_false Shared01.factAHVKGA2JH6PH) (dec_false Shared01.factRSELZ2EWYEQN) (dec_false Shared01.factAZFGGKJJU7NG) (dec_true Shared01.factXVDNZZNOUL3C) (dec_false Shared01.factBBXP6JUNT4IN) (dec_false fact4DPB2A3IS33Z) (dec_false Shared01.factSRWRQ2JPPLKC) (dec_true Shared01.factRQBWTV4V3WLW) (dec_false Shared01.fact3N3DAW3M3RZH) (dec_false factDAMGYHRA3G3M) (dec_true Shared01.fact4MTIRUZDQJZZ)
+  Core.mk_realises 4751379 (dec_true factTCIS67MWHQGO) (dec_true Shared01.factZFCSUDOODQTO) (dec_false fact3ATXJRRNEYZN) (dec_false factFVEE4BBZ4AQO) (dec_true Shared01.factG2C5CRQAALKD) (dec_false Shared01.factS7B3NWYUWKMU) (dec_false Shared01.factFDDYCERAYY3E) (dec_false factSI7RTSAOX7YA) (dec_false factEBMFRPNSI5CP) (dec_false fact3XAIFSR2AEAL) (dec_false factTQV3ZV24DEIH) (dec_false Shared01.factNYRK2BYF3HQM) (dec_false Shared01.factAHVKGA2JH6PH) (dec_false Shared01.factRSELZ2EWYEQN) (dec_false Shared01.factAZFGGKJJU7NG) (dec_true Shared01.factXVDNZZNOUL3C) (dec_false Shared01.factBBXP6JUNT4IN) (dec_false fact4DPB2A3IS33Z) (dec_false Shared01.factSRWRQ2JPPLKC) (dec_true Shared01.factRQBWTV4V3WLW) (dec_false Shared01.fact3N3DAW3M3RZH) (dec_false factDAMGYHRA3G3M) (dec_true Shared01.fact4MTIRUZDQJZZ)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1327 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (4751379 : Nat).testBit i.val) :=

@@ -1,17 +1,16 @@
 ---
-name: An open extension preserves cardinality smaller than continuum
+name: An open extension has cardinality less than $\mathfrak{c}$ iff the original space does
 kind: transfer
 operator: open-extension
-rule: all-implies
+rule: iff-all
 property: cardinality-less-than-c
 status: lean
-lean: TopologyByExample.ExactCardinalityTransfers.openExtension_less
-lean_proof: TopologyByExample.ExactCardinalityTransfers.openExtension_less h1
+lean: TopologyByExample.CoreCardinalityTransfers.cardinalityLessThanContinuum_openExtension_iff
 ---
 ## Statement
 
-The [open extension](../operators/open-extension.md) of a space of [cardinality less than $\mathfrak{c}$](../properties/cardinality-less-than-c.md) also has cardinality less than $\mathfrak{c}$.
+The [open extension](../operators/open-extension.md) of a space $X$ has [cardinality less than $\mathfrak{c}$](../properties/cardinality-less-than-c.md) if and only if $X$ has cardinality less than $\mathfrak{c}$.
 
 ## Proof
 
-The open extension adds a single point. For every cardinal $\kappa < \mathfrak{c}$, we have $\kappa + 1 < \mathfrak{c}$: it is finite if $\kappa$ is finite, and equals $\kappa$ if $\kappa$ is infinite. $\blacksquare$
+The open extension adds a single point, so $|X| \le |X^{\triangledown}| = |X| + 1$. For every cardinal $\kappa < \mathfrak{c}$, we have $\kappa + 1 < \mathfrak{c}$, and conversely $|X| + 1 < \mathfrak{c}$ implies $|X| < \mathfrak{c}$. $\blacksquare$

@@ -190,6 +190,7 @@ public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
+public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
@@ -205,6 +206,7 @@ public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactInterior
 public import TopologyByExample.Theorems.CompactPathlessCone
+public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.Connectedness
@@ -251,7 +253,6 @@ public import TopologyByExample.Theorems.Morita.Balogh.Setup
 public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
-public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.PSpaces
@@ -278,6 +279,7 @@ public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
+public import TopologyByExample.Theorems.SigmaCompactMetacompact
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
@@ -1911,8 +1913,13 @@ private abbrev «conditional_rule.embeds-in-w-group-implies-completely-regular»
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-private abbrev «conditional_rule.lindelof-countably-paracompact-implies-paracompact» :=
-  fun (X : Type _) [TopologicalSpace X] [LindelofSpace X] [TopologyByExample.CountablyParacompactSpace X] ↦ (TopologyByExample.paracompactSpace_of_lindelofSpace_of_countablyParacompactSpace : ParacompactSpace X)
+private abbrev «conditional_rule.hyperconnected-implies-countable-chain-condition» :=
+  fun (X : Type _) [TopologicalSpace X] [PreirreducibleSpace X] ↦ (TopologyByExample.countableChainCondition_of_preirreducibleSpace : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.lindelof-countably-metacompact-implies-metacompact» :=
+  fun (X : Type _) [TopologicalSpace X] [LindelofSpace X] [TopologyByExample.CountablyMetacompactSpace X] ↦ (TopologyByExample.metacompactSpace_of_lindelofSpace_of_countablyMetacompactSpace : TopologyByExample.MetacompactSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1963,11 +1970,6 @@ private abbrev «conditional_rule.nonempty-subsingleton-implies-dispersion-point
 @[nolint unusedArguments]
 private abbrev «conditional_rule.nonempty-weakly-locally-compact-implies-not-nowhere-locally-compact» :=
   fun (X : Type _) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [Nonempty X] ↦ (TopologyByExample.not_nowhere_of_weaklyLocallyCompact : ¬(TopologyByExample.NowhereLocallyCompactSpace X))
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-private abbrev «conditional_rule.normal-countably-metacompact-implies-countably-paracompact» :=
-  fun (X : Type _) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.CountablyMetacompactSpace X] ↦ (TopologyByExample.countablyParacompactSpace_of_normal_countablyMetacompact : TopologyByExample.CountablyParacompactSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -2036,6 +2038,11 @@ private abbrev «conditional_rule.sigma-compact-implies-lindelof» :=
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+private abbrev «conditional_rule.sigma-compact-t2-implies-metacompact» :=
+  fun (X : Type _) [TopologicalSpace X] [SigmaCompactSpace X] [T2Space X] ↦ (TopologyByExample.metacompactSpace_of_sigmaCompactSpace_of_t2Space : TopologyByExample.MetacompactSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.sigma-compact-t2-normal-biconnected-implies-subsingleton» :=
   fun (X : Type _) [TopologicalSpace X] [SigmaCompactSpace X] [T2Space X] [NormalSpace X] [TopologyByExample.BiconnectedSpace X] ↦ (TopologyByExample.subsingleton_of_sigmaCompactSpace_of_t2Space_of_normalSpace_of_biconnectedSpace : Subsingleton X)
 
@@ -2053,6 +2060,11 @@ private abbrev «conditional_rule.t1-implies-r0» :=
 @[nolint unusedArguments]
 private abbrev «conditional_rule.t1-implies-t0» :=
   fun (X : Type _) [TopologicalSpace X] [T1Space X] ↦ (inferInstance : T0Space X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» :=
+  fun (X : Type _) [TopologicalSpace X] [T1Space X] [LocallyConnectedSpace X] [TopologyByExample.BiconnectedSpace X] ↦ (TopologyByExample.preirreducibleSpace_of_t1Space_of_locallyConnectedSpace_of_biconnectedSpace : PreirreducibleSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -2118,6 +2130,9 @@ private theorem propLogic15 (P1 P2 P3 : Prop) : (P3) → (P1) → ((P3) → (P1)
   classical
   tauto
 private theorem propLogic16 (P1 P2 P3 : Prop) : (P1) → (¬(P3)) → ((P2) → (P1) → (P3)) → (¬(P2)) := by
+  classical
+  tauto
+private theorem propLogic17 (P1 P2 P3 P4 : Prop) : (P4) → (P1) → (¬(P2)) → ((P4) → (P3) → (P1) → (P2)) → (¬(P3)) := by
   classical
   tauto
 
@@ -3880,39 +3895,30 @@ set_option linter.unusedTactic false in
 set_option linter.unusedVariables false in
 -- Shared facts retain a uniform explicit axiom context, even when unused.
 @[nolint unusedArguments]
-theorem fact21 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountablyParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := by
-  have h29 : (NormalSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (TopologyByExample.CountablyParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.CHBouquet.Ordinal branchAxiom1
-    intro h1 h2
-    let : NormalSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h1
-    let : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h2
-    exact («conditional_rule.normal-countably-metacompact-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))
-  have h28 : TopologyByExample.CountablyParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := propLogic15 (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (TopologyByExample.CountablyParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (NormalSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (fact9 branchAxiom1) (fact20 branchAxiom1) h29
-  exact h28
+theorem fact21 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.MetacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := TopologyByExample.MainClosures.chBouquetOrdinal_not_metacompactSpace branchAxiom1
 set_option maxHeartbeats 800000 in
 -- Shared conditional proof reconstruction may exceed the default budget.
 set_option linter.unusedTactic false in
 set_option linter.unusedVariables false in
 -- Shared facts retain a uniform explicit axiom context, even when unused.
 @[nolint unusedArguments]
-theorem fact22 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := TopologyByExample.CHBouquet.Ordinal.not_paracompactSpace branchAxiom1
-set_option maxHeartbeats 800000 in
--- Shared conditional proof reconstruction may exceed the default budget.
-set_option linter.unusedTactic false in
-set_option linter.unusedVariables false in
--- Shared facts retain a uniform explicit axiom context, even when unused.
-@[nolint unusedArguments]
-theorem fact23 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LindelofSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
-  have h30 : (LindelofSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (TopologyByExample.CountablyParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (ParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
+theorem fact22 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LindelofSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
+  have h28 : (LindelofSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (TopologyByExample.MetacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
     clear * -
     let X : Type _ := TopologyByExample.CHBouquet.Ordinal branchAxiom1
     intro h1 h2
     let : LindelofSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h1
-    let : TopologyByExample.CountablyParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h2
-    exact («conditional_rule.lindelof-countably-paracompact-implies-paracompact» (X := X) : ParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))
-  have h27 : ¬(LindelofSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := propLogic16 (TopologyByExample.CountablyParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (LindelofSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (ParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (fact21 branchAxiom1) (fact22 branchAxiom1) h30
+    let : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h2
+    exact («conditional_rule.lindelof-countably-metacompact-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))
+  have h27 : ¬(LindelofSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := propLogic16 (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (LindelofSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (TopologyByExample.MetacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (fact20 branchAxiom1) (fact21 branchAxiom1) h28
   exact h27
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact23 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := TopologyByExample.CHBouquet.Ordinal.not_paracompactSpace branchAxiom1
 set_option maxHeartbeats 800000 in
 -- Shared conditional proof reconstruction may exceed the default budget.
 set_option linter.unusedTactic false in
@@ -3934,14 +3940,14 @@ set_option linter.unusedVariables false in
 -- Shared facts retain a uniform explicit axiom context, even when unused.
 @[nolint unusedArguments]
 theorem fact26 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
-  have h32 : (CompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (ParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
+  have h30 : (CompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (ParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
     clear * -
     let X : Type _ := TopologyByExample.CHBouquet.Ordinal branchAxiom1
     intro h1
     let : CompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h1
     exact («conditional_rule.compact-implies-paracompact» (X := X) : ParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))
-  have h31 : ¬(CompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := propLogic5 (CompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (ParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (fact22 branchAxiom1) h32
-  exact h31
+  have h29 : ¬(CompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := propLogic5 (CompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (ParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (fact23 branchAxiom1) h30
+  exact h29
 set_option maxHeartbeats 800000 in
 -- Shared conditional proof reconstruction may exceed the default budget.
 set_option linter.unusedTactic false in
@@ -3949,16 +3955,53 @@ set_option linter.unusedVariables false in
 -- Shared facts retain a uniform explicit axiom context, even when unused.
 @[nolint unusedArguments]
 theorem fact27 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(SigmaCompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
-  have h34 : (SigmaCompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (T2Space (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (NormalSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (Subsingleton (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
+  have h32 : (SigmaCompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (T2Space (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (TopologyByExample.MetacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
     clear * -
     let X : Type _ := TopologyByExample.CHBouquet.Ordinal branchAxiom1
-    intro h1 h2 h3 h4
+    intro h1 h2
     let : SigmaCompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h1
     let : T2Space (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h2
-    let : NormalSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h3
-    let : TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h4
-    exact («conditional_rule.sigma-compact-t2-normal-biconnected-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.CHBouquet.Ordinal branchAxiom1))
-  have h33 : ¬(SigmaCompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := propLogic12 (TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (NormalSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (SigmaCompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (Subsingleton (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (T2Space (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (fact4 branchAxiom1) (fact9 branchAxiom1) (fact6 branchAxiom1) (fact2 branchAxiom1) h34
+    exact («conditional_rule.sigma-compact-t2-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))
+  have h31 : ¬(SigmaCompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := propLogic10 (TopologyByExample.MetacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (SigmaCompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (T2Space (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (fact4 branchAxiom1) (fact21 branchAxiom1) h32
+  exact h31
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact28 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(∀ S : Set (Set (TopologyByExample.CHBouquet.Ordinal branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.MainClosures.chBouquetOrdinal_not_ccc branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact29 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(PreirreducibleSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
+  have h35 : (PreirreducibleSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (∀ S : Set (Set (TopologyByExample.CHBouquet.Ordinal branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CHBouquet.Ordinal branchAxiom1
+    intro h1
+    let : PreirreducibleSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h1
+    exact («conditional_rule.hyperconnected-implies-countable-chain-condition» (X := X) : ∀ S : Set (Set (TopologyByExample.CHBouquet.Ordinal branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+  have h34 : ¬(PreirreducibleSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := propLogic0 (∀ S : Set (Set (TopologyByExample.CHBouquet.Ordinal branchAxiom1)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (PreirreducibleSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (fact28 branchAxiom1) h35
+  exact h34
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact30 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LocallyConnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
+  have h36 : (T1Space (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (LocallyConnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (PreirreducibleSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CHBouquet.Ordinal branchAxiom1
+    intro h1 h2 h3
+    let : T1Space (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h1
+    let : LocallyConnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h2
+    let : TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h3
+    exact («conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := X) : PreirreducibleSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))
+  have h33 : ¬(LocallyConnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := propLogic17 (TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (PreirreducibleSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (T1Space (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (fact5 branchAxiom1) (fact6 branchAxiom1) (fact29 branchAxiom1) h36
   exact h33
 set_option maxHeartbeats 800000 in
 -- Shared conditional proof reconstruction may exceed the default budget.
@@ -3966,31 +4009,14 @@ set_option linter.unusedTactic false in
 set_option linter.unusedVariables false in
 -- Shared facts retain a uniform explicit axiom context, even when unused.
 @[nolint unusedArguments]
-theorem fact28 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LocallyConnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
-  have h36 : (TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (T2Space (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (LocallyConnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) → (Subsingleton (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
-    clear * -
-    let X : Type _ := TopologyByExample.CHBouquet.Ordinal branchAxiom1
-    intro h1 h2 h3
-    let : TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h1
-    let : T2Space (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h2
-    let : LocallyConnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := h3
-    exact («conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.CHBouquet.Ordinal branchAxiom1))
-  have h35 : ¬(LocallyConnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := propLogic8 (TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (Subsingleton (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (T2Space (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) (fact6 branchAxiom1) (fact4 branchAxiom1) (fact2 branchAxiom1) h36
-  exact h35
+theorem fact31 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HomogeneousSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := TopologyByExample.CHBouquet.Ordinal.not_homogeneousSpace branchAxiom1
 set_option maxHeartbeats 800000 in
 -- Shared conditional proof reconstruction may exceed the default budget.
 set_option linter.unusedTactic false in
 set_option linter.unusedVariables false in
 -- Shared facts retain a uniform explicit axiom context, even when unused.
 @[nolint unusedArguments]
-theorem fact29 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HomogeneousSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := TopologyByExample.CHBouquet.Ordinal.not_homogeneousSpace branchAxiom1
-set_option maxHeartbeats 800000 in
--- Shared conditional proof reconstruction may exceed the default budget.
-set_option linter.unusedTactic false in
-set_option linter.unusedVariables false in
--- Shared facts retain a uniform explicit axiom context, even when unused.
-@[nolint unusedArguments]
-theorem fact30 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := by
+theorem fact32 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1) := by
   have h38 : (¬(TopologicalSpace.SeparableSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))) → (TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) := by
     clear * -
     let X : Type _ := TopologyByExample.CHBouquet.Ordinal branchAxiom1
@@ -4001,7 +4027,7 @@ theorem fact30 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Topo
 end conditionalProof4
 open conditionalProof4 in
 theorem conditionalWitness4 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : (Nontrivial (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) ∧ (T1Space (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) ∧ (TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) ∧ (¬ TopologyByExample.HasDispersionPoint (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) ∧ (T2Space (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) ∧ (RegularSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) ∧ (CompletelyRegularSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) ∧ (NormalSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))) ∧ (¬(FirstCountableTopology (TopologyByExample.CHBouquet.Ordinal branchAxiom1))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))) ∧ (¬(SecondCountableTopology (TopologyByExample.CHBouquet.Ordinal branchAxiom1))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))) ∧ (¬(LindelofSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))) ∧ (¬(ParacompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))) ∧ (BaireSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) ∧ (TopologyByExample.HasCountableDispersionSet (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) ∧ (¬(CompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))) ∧ (¬(SigmaCompactSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))) ∧ (¬(LocallyConnectedSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))) ∧ (¬(TopologyByExample.HomogeneousSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1))) ∧ (TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.CHBouquet.Ordinal branchAxiom1)) :=
-  ⟨(fact3 branchAxiom1), (fact5 branchAxiom1), (fact6 branchAxiom1), (fact7 branchAxiom1), (fact4 branchAxiom1), (fact11 branchAxiom1), (fact13 branchAxiom1), (fact9 branchAxiom1), (fact14 branchAxiom1), (fact15 branchAxiom1), (fact16 branchAxiom1), (fact17 branchAxiom1), (fact18 branchAxiom1), (fact19 branchAxiom1), (fact23 branchAxiom1), (fact22 branchAxiom1), (fact24 branchAxiom1), (fact25 branchAxiom1), (fact26 branchAxiom1), (fact27 branchAxiom1), (fact28 branchAxiom1), (fact29 branchAxiom1), (fact30 branchAxiom1)⟩
+  ⟨(fact3 branchAxiom1), (fact5 branchAxiom1), (fact6 branchAxiom1), (fact7 branchAxiom1), (fact4 branchAxiom1), (fact11 branchAxiom1), (fact13 branchAxiom1), (fact9 branchAxiom1), (fact14 branchAxiom1), (fact15 branchAxiom1), (fact16 branchAxiom1), (fact17 branchAxiom1), (fact18 branchAxiom1), (fact19 branchAxiom1), (fact22 branchAxiom1), (fact23 branchAxiom1), (fact24 branchAxiom1), (fact25 branchAxiom1), (fact26 branchAxiom1), (fact27 branchAxiom1), (fact30 branchAxiom1), (fact31 branchAxiom1), (fact32 branchAxiom1)⟩
 assert_standard_axioms conditionalWitness4
 
 end «sparse.lipham-spaces»

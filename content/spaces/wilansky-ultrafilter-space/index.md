@@ -1,6 +1,8 @@
 ---
 name: Wilansky ultrafilter space
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨Sum.inl 0⟩"}
 lean:
   type: TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space
   module: TopologyByExample.Spaces.WilanskyUltrafilterSpace

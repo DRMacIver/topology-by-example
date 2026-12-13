@@ -1,18 +1,16 @@
 ---
-name: A closed extension of a space of cardinality at most $2^{\mathfrak{c}}$ also
-  has cardinality at most $2^{\mathfrak{c}}$
+name: A closed extension has cardinality at most $2^{\mathfrak{c}}$ iff the original space does
 kind: transfer
 operator: closed-extension
-rule: all-implies
+rule: iff-all
 property: cardinality-at-most-2-to-c
 status: lean
-lean: TopologyByExample.cardinalityAtMostTwoToContinuum_closedExtension
-lean_proof: TopologyByExample.cardinalityAtMostTwoToContinuum_closedExtension h1
+lean: TopologyByExample.CoreCardinalityTransfers.cardinalityAtMostTwoToContinuum_closedExtension_iff
 ---
 ## Statement
 
-The [closed extension](../operators/closed-extension.md) of a space of [cardinality at most $2^{\mathfrak{c}}$](../properties/cardinality-at-most-2-to-c.md) also has cardinality at most $2^{\mathfrak{c}}$.
+The [closed extension](../operators/closed-extension.md) of a space $X$ has [cardinality at most $2^{\mathfrak{c}}$](../properties/cardinality-at-most-2-to-c.md) if and only if $X$ has cardinality at most $2^{\mathfrak{c}}$.
 
 ## Proof
 
-The closed extension adjoins one point, so $|X^+| = |X| + 1$. Since $2^{\mathfrak{c}}$ is infinite, $|X| \le 2^{\mathfrak{c}}$ implies $|X| + 1 \le 2^{\mathfrak{c}} + 1 = 2^{\mathfrak{c}}$. $\blacksquare$
+The closed extension adjoins one point, so $|X| \le |X^+| = |X| + 1$. Since $2^{\mathfrak{c}}$ is infinite, $|X| + 1 \le 2^{\mathfrak{c}}$ holds if and only if $|X| \le 2^{\mathfrak{c}}$. $\blacksquare$

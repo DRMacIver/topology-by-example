@@ -1,0 +1,6 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.OpenProblemSpacesMainClosures.completeQBranchingTree_hasCountableDispersionSet
+---
+Let $D$ be the set of all rational interior points of all finite edges; since there are countably many finite edge addresses and countably many rationals in $(0, 1)$, $D$ is countable. We show that $X \setminus D$ is totally disconnected. Given distinct points $x, y \in X \setminus D$, pick an edge address $w$ with $x_w \ne y_w$; by symmetry assume $x_w < y_w$, and choose a rational $q \in (0, 1)$ with $x_w / 2^{-|w|} < q < y_w / 2^{-|w|}$. The set $U = \{z : z_w > 2^{-|w|} q\}$ is open, contains $y$, and misses $x$. Every point $z \in (X \setminus D) \setminus U$ either satisfies $z_w < 2^{-|w|} q$ (which is an open condition disjoint from $U$) or satisfies $z_w = 2^{-|w|} q$; in the latter case, since $z \notin D$ is not the point at position $q$ on edge $w$, $z$ must have a nonzero coordinate on some child edge $k :: w$ attached at $q$, and $\{u : u_{k :: w} \ne 0\}$ is an open neighbourhood of $z$ on which $u_w = 2^{-|w|} q$, hence disjoint from $U$. Thus $U \cap (X \setminus D)$ is clopen in $X \setminus D$ and separates $x$ from $y$. Therefore $X \setminus D$ is totally disconnected, and $X$ [has a countable dispersion set](../../properties/has-countable-dispersion-set.md). $\blacksquare$

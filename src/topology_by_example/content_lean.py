@@ -1003,7 +1003,7 @@ def render_content_files(
         shards[derived_mod] = _render_shard_file(
             derived_mod,
             "Machine check of derived independent property cases",
-            derived_lines,
+            ["set_option linter.unreachableTactic false", ""] + derived_lines,
             lean_dir=lean_dir,
             extra_modules=derived_extra,
         )

@@ -821,7 +821,7 @@ private theorem fact77Q7QUBYCPTS : ¬(CountablyCompactSpace (spCMHMSPSHREWF)) :=
 private theorem factBRU7LPYRHRU3 : ¬(SeqCompactSpace (spCMHMSPSHREWF)) :=
   have _h371 : Nonempty TopologyByExample.SineInsertionConstruction.Space := conditionMCTCSG7SBOVM
   have _h372 : Nonempty TopologyByExample.Ellentuck := condition3LFS2SWQYFIJ
-  propLogicYVBQRYXDBRBZ _ _ _ Shared00.factSRMKC76XOIHG («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.Ellentuck)))
+  propLogicEORSNBC7IGRK _ _ _ Shared00.factSRMKC76XOIHG («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.Ellentuck)))
 private theorem factGVUNQTDQFWHX : ¬(WeaklyLocallyCompactSpace (spCMHMSPSHREWF)) :=
   have _h375 : Nonempty TopologyByExample.SineInsertionConstruction.Space := conditionMCTCSG7SBOVM
   have _h376 : Nonempty TopologyByExample.Ellentuck := condition3LFS2SWQYFIJ
@@ -907,7 +907,7 @@ private theorem factDOFHCDYGMBZA : ¬(CountablyCompactSpace (spLLDAHSVMLNTL)) :=
 private theorem factPOIZWCFJH6PK : ¬(SeqCompactSpace (spLLDAHSVMLNTL)) :=
   have _h453 : Nonempty TopologyByExample.SineInsertionConstruction.Space := conditionMCTCSG7SBOVM
   have _h454 : Nonempty TopologyByExample.MichaelLine := conditionPPYOLHMNEPHU
-  propLogicYVBQRYXDBRBZ _ _ _ Shared00.fact5OUUCUYLXGZ6 («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.MichaelLine)))
+  propLogicEORSNBC7IGRK _ _ _ Shared00.fact5OUUCUYLXGZ6 («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.MichaelLine)))
 private theorem factCVTQS5C5MCEF : ¬(WeaklyLocallyCompactSpace (spLLDAHSVMLNTL)) :=
   have _h457 : Nonempty TopologyByExample.SineInsertionConstruction.Space := conditionMCTCSG7SBOVM
   have _h458 : Nonempty TopologyByExample.MichaelLine := conditionPPYOLHMNEPHU
@@ -1236,7 +1236,7 @@ private theorem factVFQKLWJTF3OI : ¬(SeqCompactSpace (spMEMECDBPWLBA)) :=
 private theorem factZ7ELITCNAOMH : ¬(SeqCompactSpace (spQQZI5ECACN7A)) :=
   have _h731 : Nonempty (spMEMECDBPWLBA) := conditionXURZTLL7FZKA
   have _h732 : Nonempty TopologyByExample.LexicographicSquare := conditionHTTN73YERMUF
-  propLogicAQEP42RROULG _ _ _ factVFQKLWJTF3OI («conditional_rule.product-sequentially-compact-reflection» (X := (spMEMECDBPWLBA)) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogic6LDRQV7FJAA5 _ _ _ factVFQKLWJTF3OI («conditional_rule.product-sequentially-compact» (X := (spMEMECDBPWLBA)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem factX5MTPVBSC2TY : ¬(SeqCompactSpace (spWTXJQNKM5IW3)) :=
   propLogicJWLSDYAZJ74T _ _ _ factHEOQRKSHUZZT factZ7ELITCNAOMH («conditional_rule.indiscrete-loop-blowup-sequentially-compact» (X := (spQQZI5ECACN7A)))
 private theorem factNWRPUOBJ4TWJ : ¬(WeaklyLocallyCompactSpace (spMEMECDBPWLBA)) :=
@@ -1387,7 +1387,7 @@ private theorem fact4VCCKL2HED56 : ¬(CountablyCompactSpace (spMRPDYMOOWO3E)) :=
 private theorem factMDCHHD3226WC : ¬(SeqCompactSpace (spMRPDYMOOWO3E)) :=
   have _h874 : Nonempty (spMEMECDBPWLBA) := conditionXURZTLL7FZKA
   have _h875 : Nonempty Prop := conditionFDZYILKKAJAM
-  propLogicAQEP42RROULG _ _ _ factVFQKLWJTF3OI («conditional_rule.product-sequentially-compact-reflection» (X := (spMEMECDBPWLBA)) (Y := (Prop)))
+  propLogic6LDRQV7FJAA5 _ _ _ factVFQKLWJTF3OI («conditional_rule.product-sequentially-compact» (X := (spMEMECDBPWLBA)) (Y := (Prop)))
 private theorem factWHIAVKZ2ST2C : ¬(WeaklyLocallyCompactSpace (spMRPDYMOOWO3E)) :=
   have _h878 : Nonempty (spMEMECDBPWLBA) := conditionXURZTLL7FZKA
   have _h879 : Nonempty Prop := conditionFDZYILKKAJAM
@@ -1610,7 +1610,7 @@ private theorem fact6NYQOACKCBFF : ¬(CountablyCompactSpace (spEDIEE4KXCEDI)) :=
 private theorem factFVHSNIWW7WKR : ¬(SeqCompactSpace (spEDIEE4KXCEDI)) :=
   have _h1087 : Nonempty TopologyByExample.ClopenTransversalSeed.Space := conditionAXIDPXGWDZM2
   have _h1088 : Nonempty TopologyByExample.Ellentuck := condition3LFS2SWQYFIJ
-  propLogicNACS6WE5I6RT _ _ _ Shared00.factKDNOPJNFKVXT («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.ClopenTransversalSeed.Space)) (Y := (TopologyByExample.Ellentuck)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factKDNOPJNFKVXT («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.ClopenTransversalSeed.Space)) (Y := (TopologyByExample.Ellentuck)))
 private theorem fact72BPOK2QHQVF : ¬(WeaklyLocallyCompactSpace (spEDIEE4KXCEDI)) :=
   have _h1091 : Nonempty TopologyByExample.ClopenTransversalSeed.Space := conditionAXIDPXGWDZM2
   have _h1092 : Nonempty TopologyByExample.Ellentuck := condition3LFS2SWQYFIJ
@@ -1885,7 +1885,7 @@ private theorem factCBQCUII2B6U6 : ¬(CountablyCompactSpace (spQOX2UF2LBKHN)) :=
 private theorem factPHUOPGH3L4Z6 : ¬(SeqCompactSpace (spQOX2UF2LBKHN)) :=
   have _h1344 : Nonempty (ℕ → WithDiscreteTopology ℝ) := conditionLMFMKNSDCFTR
   have _h1345 : Nonempty TopologyByExample.IrregularLattice := conditionQD4VGSKWBG3I
-  propLogicAQEP42RROULG _ _ _ Shared00.factZYN23ZHY6E6K («conditional_rule.product-sequentially-compact-reflection» (X := (ℕ → WithDiscreteTopology ℝ)) (Y := (TopologyByExample.IrregularLattice)))
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factZYN23ZHY6E6K («conditional_rule.product-sequentially-compact» (X := (ℕ → WithDiscreteTopology ℝ)) (Y := (TopologyByExample.IrregularLattice)))
 private theorem fact5HAAVEZCSYKO : ¬(WeaklyLocallyCompactSpace (spQOX2UF2LBKHN)) :=
   have _h1348 : Nonempty (ℕ → WithDiscreteTopology ℝ) := conditionLMFMKNSDCFTR
   have _h1349 : Nonempty TopologyByExample.IrregularLattice := conditionQD4VGSKWBG3I
@@ -1969,7 +1969,7 @@ private theorem fact2J6OUWOH4TOK : ¬(CountablyCompactSpace (spWVDSPI7RRBI3)) :=
 private theorem factG3X4HJ23372K : ¬(SeqCompactSpace (spWVDSPI7RRBI3)) :=
   have _h1424 : Nonempty TopologyByExample.CompleteErdos := conditionIH4VXX5LKQPN
   have _h1425 : Nonempty TopologyByExample.Ellentuck := condition3LFS2SWQYFIJ
-  propLogicNACS6WE5I6RT _ _ _ Shared00.factE3LCEKLSFPSA («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.CompleteErdos)) (Y := (TopologyByExample.Ellentuck)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factE3LCEKLSFPSA («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.CompleteErdos)) (Y := (TopologyByExample.Ellentuck)))
 private theorem fact2T5DOIJQ4WDT : ¬(WeaklyLocallyCompactSpace (spWVDSPI7RRBI3)) :=
   have _h1428 : Nonempty TopologyByExample.CompleteErdos := conditionIH4VXX5LKQPN
   have _h1429 : Nonempty TopologyByExample.Ellentuck := condition3LFS2SWQYFIJ
@@ -2111,7 +2111,7 @@ private theorem factFNC2NIAZZJK2 : ¬(CountablyCompactSpace (sp4Z5DOUYQVTM7)) :=
 private theorem factWZ6FZDOXEPUB : ¬(SeqCompactSpace (sp4Z5DOUYQVTM7)) :=
   have _h1562 : Nonempty TopologyByExample.ClopenTransversalSeed.Space := conditionAXIDPXGWDZM2
   have _h1563 : Nonempty (spXWJ53UWOGZCJ) := conditionFBT3UDME7C6I
-  propLogicNACS6WE5I6RT _ _ _ Shared00.factKDNOPJNFKVXT («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.ClopenTransversalSeed.Space)) (Y := (spXWJ53UWOGZCJ)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factKDNOPJNFKVXT («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.ClopenTransversalSeed.Space)) (Y := (spXWJ53UWOGZCJ)))
 private theorem fact4GOGSDQLNSXS : ¬(WeaklyLocallyCompactSpace (sp4Z5DOUYQVTM7)) :=
   have _h1566 : Nonempty TopologyByExample.ClopenTransversalSeed.Space := conditionAXIDPXGWDZM2
   have _h1567 : Nonempty (spXWJ53UWOGZCJ) := conditionFBT3UDME7C6I
@@ -2190,7 +2190,7 @@ private theorem factF7KDAXOGGLJZ : ¬(CountablyCompactSpace (spNIB3BZ54LD7T)) :=
 private theorem factP3OJ52JQKSWS : ¬(SeqCompactSpace (spNIB3BZ54LD7T)) :=
   have _h1641 : Nonempty TopologyByExample.CompleteErdos := conditionIH4VXX5LKQPN
   have _h1642 : Nonempty (spXWJ53UWOGZCJ) := conditionFBT3UDME7C6I
-  propLogicNACS6WE5I6RT _ _ _ Shared00.factE3LCEKLSFPSA («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.CompleteErdos)) (Y := (spXWJ53UWOGZCJ)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factE3LCEKLSFPSA («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.CompleteErdos)) (Y := (spXWJ53UWOGZCJ)))
 private theorem factPJCAZB3FXGYM : ¬(WeaklyLocallyCompactSpace (spNIB3BZ54LD7T)) :=
   have _h1645 : Nonempty TopologyByExample.CompleteErdos := conditionIH4VXX5LKQPN
   have _h1646 : Nonempty (spXWJ53UWOGZCJ) := conditionFBT3UDME7C6I
@@ -2270,7 +2270,7 @@ private theorem fact4TGGJWNPPHPZ : ¬(CountablyCompactSpace (spNQWTM6UUMSCI)) :=
 private theorem fact5RYXOWJVF6MN : ¬(SeqCompactSpace (spWFMCXB37ZQUH)) :=
   have _h1718 : Nonempty TopologyByExample.SorgenfreyLine := conditionAHNBGEPGLR5E
   have _h1719 : Nonempty TopologyByExample.SorgenfreyLine := conditionAHNBGEPGLR5E
-  propLogic2A4QOZ2YRGUV _ _ Shared00.fact7KROAZZT5N57 («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.SorgenfreyLine)) (Y := (TopologyByExample.SorgenfreyLine)))
+  propLogicZ3UQKDYSAYKN _ _ Shared00.fact7KROAZZT5N57 («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.SorgenfreyLine)) (Y := (TopologyByExample.SorgenfreyLine)))
 private theorem factSBSA44AHFYJE : ¬(SeqCompactSpace (spNQWTM6UUMSCI)) :=
   propLogicCBRXN5RBVDRF _ _ _ factJ4PMPOQXUGUN fact5RYXOWJVF6MN («conditional_rule.indiscrete-loop-blowup-sequentially-compact» (X := (spWFMCXB37ZQUH)))
 private theorem factG6C36ZJLA4YS : ¬(WeaklyLocallyCompactSpace (spNQWTM6UUMSCI)) :=
@@ -2373,7 +2373,7 @@ private theorem factAKTWBGT4YM24 : ¬(CountablyCompactSpace (spK2WK7ZPRKCZD)) :=
 private theorem fact4KN3POSHKAWB : ¬(SeqCompactSpace (spK2WK7ZPRKCZD)) :=
   have _h1814 : Nonempty TopologyByExample.SineInsertionConstruction.Space := conditionMCTCSG7SBOVM
   have _h1815 : Nonempty (spWFMCXB37ZQUH) := conditionNGXQ6A4J7E2J
-  propLogicJTINVRQPEKBV _ _ _ fact5RYXOWJVF6MN («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (spWFMCXB37ZQUH)))
+  propLogicFV2LFWBCLOWO _ _ _ fact5RYXOWJVF6MN («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (spWFMCXB37ZQUH)))
 private theorem fact7TI362VPFPHS : ¬(WeaklyLocallyCompactSpace (spK2WK7ZPRKCZD)) :=
   have _h1818 : Nonempty TopologyByExample.SineInsertionConstruction.Space := conditionMCTCSG7SBOVM
   have _h1819 : Nonempty (spWFMCXB37ZQUH) := conditionNGXQ6A4J7E2J
@@ -2649,7 +2649,7 @@ private theorem factK3OSM4KBQQ5F : ¬(CountablyCompactSpace (spEGLCUXFHXDPF)) :=
 private theorem fact4Y3D2MIJ6NZN : ¬(SeqCompactSpace (spEGLCUXFHXDPF)) :=
   have _h2085 : Nonempty TopologyByExample.ClopenTransversalSeed.Space := conditionAXIDPXGWDZM2
   have _h2086 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
-  propLogicNACS6WE5I6RT _ _ _ Shared00.factKDNOPJNFKVXT («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.ClopenTransversalSeed.Space)) (Y := (TopologyByExample.MADPsiSpace)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factKDNOPJNFKVXT («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.ClopenTransversalSeed.Space)) (Y := (TopologyByExample.MADPsiSpace)))
 private theorem factJDUPIBS4XG6M : ¬(WeaklyLocallyCompactSpace (spEGLCUXFHXDPF)) :=
   have _h2089 : Nonempty TopologyByExample.ClopenTransversalSeed.Space := conditionAXIDPXGWDZM2
   have _h2090 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
@@ -2751,7 +2751,7 @@ private theorem factPO4ZJJOD6VG4 : ¬(SeqCompactSpace TopologyByExample.Irregula
 private theorem factLHJIGUW3YMIU : ¬(SeqCompactSpace (spJBI4NJJDXXKW)) :=
   have _h2182 : Nonempty TopologyByExample.FranklinRajagopalanInitial := conditionJ5GGWNRUC7NW
   have _h2183 : Nonempty TopologyByExample.IrregularLattice := conditionQD4VGSKWBG3I
-  propLogicJTINVRQPEKBV _ _ _ factPO4ZJJOD6VG4 («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.FranklinRajagopalanInitial)) (Y := (TopologyByExample.IrregularLattice)))
+  propLogicFV2LFWBCLOWO _ _ _ factPO4ZJJOD6VG4 («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.FranklinRajagopalanInitial)) (Y := (TopologyByExample.IrregularLattice)))
 private theorem factBJ5TIKCEELU4 : ¬(WeaklyLocallyCompactSpace TopologyByExample.IrregularLattice) :=
   propLogicHXGCY2TARWSJ _ _ _ factZK6VCZNN7F4Z factABOS5D4KOCEQ (fun _ _ ↦ «conditional_rule.t2-weakly-locally-compact-implies-regular» (X := (TopologyByExample.IrregularLattice)))
 private theorem factV5WITNPCKGGY : ¬(WeaklyLocallyCompactSpace (spJBI4NJJDXXKW)) :=
@@ -2833,7 +2833,7 @@ private theorem factNSUAGG4NC3WV : ¬(CountablyCompactSpace (sp3POYJT2HL7YH)) :=
 private theorem factVKRTZAJRU46Q : ¬(SeqCompactSpace (sp3POYJT2HL7YH)) :=
   have _h2264 : Nonempty TopologyByExample.CompleteErdos := conditionIH4VXX5LKQPN
   have _h2265 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
-  propLogicNACS6WE5I6RT _ _ _ Shared00.factE3LCEKLSFPSA («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.CompleteErdos)) (Y := (TopologyByExample.MADPsiSpace)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factE3LCEKLSFPSA («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.CompleteErdos)) (Y := (TopologyByExample.MADPsiSpace)))
 private theorem fact474CZZZM4S2V : ¬(WeaklyLocallyCompactSpace (sp3POYJT2HL7YH)) :=
   have _h2268 : Nonempty TopologyByExample.CompleteErdos := conditionIH4VXX5LKQPN
   have _h2269 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
@@ -2931,7 +2931,7 @@ private theorem factOOVF3KMPPJOD : ¬(CountablyCompactSpace (spERZHRCHDJXYK)) :=
 private theorem factTTPXIAIC64LG : ¬(SeqCompactSpace (spERZHRCHDJXYK)) :=
   have _h2358 : Nonempty (TopologyByExample.UniformCone (TopologyByExample.CountableComplementExtension)) := conditionSFIFNMBPPFUX
   have _h2359 : Nonempty Prop := conditionFDZYILKKAJAM
-  propLogicAQEP42RROULG _ _ _ Shared00.factNGNWBDMZB6CU («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.UniformCone (TopologyByExample.CountableComplementExtension))) (Y := (Prop)))
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factNGNWBDMZB6CU («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.UniformCone (TopologyByExample.CountableComplementExtension))) (Y := (Prop)))
 private theorem factNJVQVMDSDPMV : ¬(WeaklyLocallyCompactSpace (spERZHRCHDJXYK)) :=
   have _h2362 : Nonempty (TopologyByExample.UniformCone (TopologyByExample.CountableComplementExtension)) := conditionSFIFNMBPPFUX
   have _h2363 : Nonempty Prop := conditionFDZYILKKAJAM
@@ -3055,7 +3055,7 @@ private theorem factVQLDSHYJEVTA : ¬(SeqCompactSpace (TopologyByExample.Uniform
 private theorem factOI5O5M6AJVLQ : ¬(SeqCompactSpace (spZJ4G6223X3IZ)) :=
   have _h2478 : Nonempty (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ)) := condition6AEC5LK45FVG
   have _h2479 : Nonempty Prop := conditionFDZYILKKAJAM
-  propLogicAQEP42RROULG _ _ _ factVQLDSHYJEVTA («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ))) (Y := (Prop)))
+  propLogic6LDRQV7FJAA5 _ _ _ factVQLDSHYJEVTA («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ))) (Y := (Prop)))
 private theorem factADLH6Y54QQWF : ¬(WeaklyLocallyCompactSpace (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ))) :=
   propLogicSJZDL4U7BEWE _ _ Shared00.fact3OMUMSVLVNQ6 («conditional_rule.uniform-cone-weakly-locally-compact» (X := (TopologyByExample.CocountableTopology ℝ)))
 private theorem factUTLB5JCXGWOR : ¬(WeaklyLocallyCompactSpace (spZJ4G6223X3IZ)) :=
@@ -3145,7 +3145,7 @@ private theorem fact5JKFPNKYVSLK : ¬(CountablyCompactSpace (spGCKX5JNVOFK7)) :=
 private theorem factPKJFLP63FIND : ¬(SeqCompactSpace (spGCKX5JNVOFK7)) :=
   have _h2562 : Nonempty TopologyByExample.ClopenTransversalSeed.Space := conditionAXIDPXGWDZM2
   have _h2563 : Nonempty (sp2XGA6Z7C6BFO) := condition33CIWE6LXOFH
-  propLogicAQEP42RROULG _ _ _ Shared00.factKDNOPJNFKVXT («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.ClopenTransversalSeed.Space)) (Y := (sp2XGA6Z7C6BFO)))
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factKDNOPJNFKVXT («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.ClopenTransversalSeed.Space)) (Y := (sp2XGA6Z7C6BFO)))
 private theorem factQFIWWX2FC5E5 : ¬(WeaklyLocallyCompactSpace (spGCKX5JNVOFK7)) :=
   have _h2566 : Nonempty TopologyByExample.ClopenTransversalSeed.Space := conditionAXIDPXGWDZM2
   have _h2567 : Nonempty (sp2XGA6Z7C6BFO) := condition33CIWE6LXOFH
@@ -3280,7 +3280,7 @@ private theorem factVIM3JXPITOBD : ¬(CountablyCompactSpace (spCT4IBMNNBSGF)) :=
 private theorem factFPHEE7M3IVM4 : ¬(SeqCompactSpace (spCT4IBMNNBSGF)) :=
   have _h2697 : Nonempty TopologyByExample.CompleteErdos := conditionIH4VXX5LKQPN
   have _h2698 : Nonempty (sp2XGA6Z7C6BFO) := condition33CIWE6LXOFH
-  propLogicAQEP42RROULG _ _ _ Shared00.factE3LCEKLSFPSA («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.CompleteErdos)) (Y := (sp2XGA6Z7C6BFO)))
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factE3LCEKLSFPSA («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.CompleteErdos)) (Y := (sp2XGA6Z7C6BFO)))
 private theorem factLYXCXGPJWKMU : ¬(WeaklyLocallyCompactSpace (spCT4IBMNNBSGF)) :=
   have _h2701 : Nonempty TopologyByExample.CompleteErdos := conditionIH4VXX5LKQPN
   have _h2702 : Nonempty (sp2XGA6Z7C6BFO) := condition33CIWE6LXOFH
@@ -3748,7 +3748,7 @@ private theorem factVDVKYTDEPC5M : ¬(CountablyCompactSpace (spKGJJLV5MBCSJ)) :=
 private theorem fact4X4XW4DD3JSQ : ¬(SeqCompactSpace (spI4XLM4P66NMH)) :=
   have _h3150 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
   have _h3151 : Nonempty TopologyByExample.Helly.Space := conditionMUVINPMIHQEM
-  propLogicAQEP42RROULG _ _ _ Shared00.factTGP6FR3GS7QM («conditional_rule.product-sequentially-compact-reflection» (X := (ℕ → ℕ)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factTGP6FR3GS7QM («conditional_rule.product-sequentially-compact» (X := (ℕ → ℕ)) (Y := (TopologyByExample.Helly.Space)))
 private theorem factLEVRN4MD5SE6 : ¬(SeqCompactSpace (spKGJJLV5MBCSJ)) :=
   propLogicJWLSDYAZJ74T _ _ _ factNX5PX2BX3XJ4 fact4X4XW4DD3JSQ («conditional_rule.indiscrete-loop-blowup-sequentially-compact» (X := (spI4XLM4P66NMH)))
 private theorem factK5SQA6PNZA6A : ¬(WeaklyLocallyCompactSpace (spI4XLM4P66NMH)) :=
@@ -3945,7 +3945,7 @@ private theorem factY4M27U2XSQNK : ¬(CountablyCompactSpace (spERJDHAXSA7KR)) :=
 private theorem factLBE33AGQPNOP : ¬(SeqCompactSpace (spTY6JESGTTDCC)) :=
   have _h3343 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
   have _h3344 : Nonempty TopologyByExample.Helly.Space := conditionMUVINPMIHQEM
-  propLogicNACS6WE5I6RT _ _ _ Shared00.factEJMZLB7GEI23 («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factEJMZLB7GEI23 («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.Helly.Space)))
 private theorem factXT35YAZJZF2I : ¬(SeqCompactSpace (spERJDHAXSA7KR)) :=
   propLogicJWLSDYAZJ74T _ _ _ factN22QZIATXJJC factLBE33AGQPNOP («conditional_rule.indiscrete-loop-blowup-sequentially-compact» (X := (spTY6JESGTTDCC)))
 private theorem factIPRUEROFVEM3 : ¬(WeaklyLocallyCompactSpace (spTY6JESGTTDCC)) :=
@@ -4185,7 +4185,7 @@ private theorem factKYG4GRATFBZN : ¬(CountablyCompactSpace (sp3DXCF6BTNTU4)) :=
 private theorem fact5GEGAJ6JE5WM : ¬(SeqCompactSpace (sp3DXCF6BTNTU4)) :=
   have _h3572 : Nonempty TopologyByExample.SorgenfreyLine := conditionAHNBGEPGLR5E
   have _h3573 : Nonempty TopologyByExample.TwoLimitLattice := condition7H7MAJAYYD6Z
-  propLogicNACS6WE5I6RT _ _ _ Shared00.fact7KROAZZT5N57 («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.SorgenfreyLine)) (Y := (TopologyByExample.TwoLimitLattice)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.fact7KROAZZT5N57 («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.SorgenfreyLine)) (Y := (TopologyByExample.TwoLimitLattice)))
 private theorem factQRHFBN22GNJV : ¬(WeaklyLocallyCompactSpace (sp3DXCF6BTNTU4)) :=
   have _h3576 : Nonempty TopologyByExample.SorgenfreyLine := conditionAHNBGEPGLR5E
   have _h3577 : Nonempty TopologyByExample.TwoLimitLattice := condition7H7MAJAYYD6Z
@@ -4492,7 +4492,7 @@ private theorem fact27QZESKHIILB : ¬(CountablyCompactSpace (spIINMPHW532IT)) :=
 private theorem factU2VM7FPOSU5L : ¬(SeqCompactSpace (spIINMPHW532IT)) :=
   have _h3875 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
   have _h3876 : Nonempty TopologyByExample.TwoLimitLattice := condition7H7MAJAYYD6Z
-  propLogicAQEP42RROULG _ _ _ Shared00.factTGP6FR3GS7QM («conditional_rule.product-sequentially-compact-reflection» (X := (ℕ → ℕ)) (Y := (TopologyByExample.TwoLimitLattice)))
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factTGP6FR3GS7QM («conditional_rule.product-sequentially-compact» (X := (ℕ → ℕ)) (Y := (TopologyByExample.TwoLimitLattice)))
 private theorem fact4TSJ7J2J4MEV : ¬(WeaklyLocallyCompactSpace (spIINMPHW532IT)) :=
   have _h3879 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
   have _h3880 : Nonempty TopologyByExample.TwoLimitLattice := condition7H7MAJAYYD6Z
@@ -4572,7 +4572,7 @@ private theorem fact4UZNRSUZUPPR : RegularSpace (spDBT7LH2B22B6) :=
 private theorem fact5BRR73UOFITZ : CompletelyRegularSpace (spDBT7LH2B22B6) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.fact3L4STHWN7LEC Shared00.factB3YPGXLAGAX5 (fun _ _ ↦ «conditional_rule.product-completely-regular.forward» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (ℕ → WithDiscreteTopology ℝ)))
 private theorem factV2T5OYRO2Y5W : TopologyByExample.CountablyParacompactSpace (ℕ → WithDiscreteTopology ℝ) :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared00.fact7T45AP77LPAV (fun _ ↦ «conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (ℕ → WithDiscreteTopology ℝ)))
+  propLogicNA4FZDH3CX7X _ _ _ Shared00.fact2CGYFHY2UUNX Shared00.fact43PCFQTUC4MM (fun _ _ ↦ «conditional_rule.regular-sigma-locally-finite-base-implies-countably-paracompact» (X := (ℕ → WithDiscreteTopology ℝ)))
 private theorem factKLZAZ3LH4JSM : NormalSpace (spDBT7LH2B22B6) :=
   propLogicM2NSNRRKUWYA _ _ _ _ _ _ _ _ _ _ _ Shared00.factU7327HKGUHSV Shared00.factHE6LE45Y37F6 Shared00.factAUU37Q44PXNP Shared00.factYPF4ZGH762BC factV2T5OYRO2Y5W («conditional_rule.product-normal-compact-regular-second-countable» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (ℕ → WithDiscreteTopology ℝ)))
 private theorem factWN5DRC264CSF : TopologicalSpace.MetrizableSpace (spDBT7LH2B22B6) :=
@@ -4634,7 +4634,7 @@ private theorem factRIZPW3MKQSND : ¬(CountablyCompactSpace (spDBT7LH2B22B6)) :=
 private theorem factOH46Y6M3YKPI : ¬(SeqCompactSpace (spDBT7LH2B22B6)) :=
   have _h4017 : Nonempty TopologyByExample.SineInsertionConstruction.Space := conditionMCTCSG7SBOVM
   have _h4018 : Nonempty (ℕ → WithDiscreteTopology ℝ) := conditionLMFMKNSDCFTR
-  propLogicJTINVRQPEKBV _ _ _ Shared00.factZYN23ZHY6E6K («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (ℕ → WithDiscreteTopology ℝ)))
+  propLogicFV2LFWBCLOWO _ _ _ Shared00.factZYN23ZHY6E6K («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (ℕ → WithDiscreteTopology ℝ)))
 private theorem factKJ4AYDB4I7SG : ¬(WeaklyLocallyCompactSpace (spDBT7LH2B22B6)) :=
   have _h4021 : Nonempty TopologyByExample.SineInsertionConstruction.Space := conditionMCTCSG7SBOVM
   have _h4022 : Nonempty (ℕ → WithDiscreteTopology ℝ) := conditionLMFMKNSDCFTR
@@ -4714,7 +4714,7 @@ private theorem fact3QJ45NJW5UI2 : ¬(CountablyCompactSpace (spEQEPFQDZ4TVH)) :=
 private theorem fact3QYYQ45RNKFY : ¬(SeqCompactSpace (spEQEPFQDZ4TVH)) :=
   have _h4097 : Nonempty (ℕ → WithDiscreteTopology ℝ) := conditionLMFMKNSDCFTR
   have _h4098 : Nonempty TopologyByExample.ClopenTransversalSeed.Space := conditionAXIDPXGWDZM2
-  propLogicAQEP42RROULG _ _ _ Shared00.factZYN23ZHY6E6K («conditional_rule.product-sequentially-compact-reflection» (X := (ℕ → WithDiscreteTopology ℝ)) (Y := (TopologyByExample.ClopenTransversalSeed.Space)))
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factZYN23ZHY6E6K («conditional_rule.product-sequentially-compact» (X := (ℕ → WithDiscreteTopology ℝ)) (Y := (TopologyByExample.ClopenTransversalSeed.Space)))
 private theorem factLRTQJEU5IZEZ : ¬(WeaklyLocallyCompactSpace (spEQEPFQDZ4TVH)) :=
   have _h4101 : Nonempty (ℕ → WithDiscreteTopology ℝ) := conditionLMFMKNSDCFTR
   have _h4102 : Nonempty TopologyByExample.ClopenTransversalSeed.Space := conditionAXIDPXGWDZM2
@@ -4808,7 +4808,7 @@ private theorem factI2GWG3KP6JNH : ¬(CountablyCompactSpace (spKS2UL7NFPZJX)) :=
 private theorem factJMNNG6OKBBBZ : ¬(SeqCompactSpace (spKS2UL7NFPZJX)) :=
   have _h4187 : Nonempty TopologyByExample.AlexandroffSquare := conditionUWRW5NWSTCKU
   have _h4188 : Nonempty TopologyByExample.IrregularLattice := conditionQD4VGSKWBG3I
-  propLogicJTINVRQPEKBV _ _ _ factPO4ZJJOD6VG4 («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.AlexandroffSquare)) (Y := (TopologyByExample.IrregularLattice)))
+  propLogicFV2LFWBCLOWO _ _ _ factPO4ZJJOD6VG4 («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.AlexandroffSquare)) (Y := (TopologyByExample.IrregularLattice)))
 private theorem factLBP5AUQUMVAH : ¬(WeaklyLocallyCompactSpace (spKS2UL7NFPZJX)) :=
   have _h4191 : Nonempty TopologyByExample.AlexandroffSquare := conditionUWRW5NWSTCKU
   have _h4192 : Nonempty TopologyByExample.IrregularLattice := conditionQD4VGSKWBG3I
@@ -4960,7 +4960,7 @@ private theorem fact247YMHT6V2SB : ¬(CountablyCompactSpace (sp4EYAWCP3LILC)) :=
 private theorem factAVW4ZLLHKCII : ¬(SeqCompactSpace (sp4DPDSG6TBGMR)) :=
   have _h4315 : Nonempty TopologyByExample.AlexandroffSquare := conditionUWRW5NWSTCKU
   have _h4316 : Nonempty (TopologyByExample.LineWithOrigins ℕ) := conditionX3SFGTY56LZI
-  propLogicJTINVRQPEKBV _ _ _ Shared00.factM4OOD74YSUJP («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.AlexandroffSquare)) (Y := (TopologyByExample.LineWithOrigins ℕ)))
+  propLogicFV2LFWBCLOWO _ _ _ Shared00.factM4OOD74YSUJP («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.AlexandroffSquare)) (Y := (TopologyByExample.LineWithOrigins ℕ)))
 private theorem factIFLVB5XRTZIE : ¬(SeqCompactSpace (sp4EYAWCP3LILC)) :=
   propLogicNKU4AAMQSKQG _ _ factAVW4ZLLHKCII («conditional_rule.uniform-cone-sequentially-compact» (X := (sp4DPDSG6TBGMR)))
 private theorem factAP5NNIODS6XQ : ¬(WeaklyLocallyCompactSpace (sp4EYAWCP3LILC)) :=
@@ -5046,7 +5046,7 @@ private theorem factVIHKZWSZO23K : ¬(CountablyCompactSpace (spEMYKD6KEH7TW)) :=
 private theorem factQOJZV455Q4Y3 : ¬(SeqCompactSpace (spEMYKD6KEH7TW)) :=
   have _h4396 : Nonempty TopologyByExample.FiniteSupportOrdinalPower.Space := conditionYHCBPWJVEGK6
   have _h4397 : Nonempty TopologyByExample.IrregularLattice := conditionQD4VGSKWBG3I
-  propLogicNACS6WE5I6RT _ _ _ Shared00.factC3K4WXU4JVOU («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.FiniteSupportOrdinalPower.Space)) (Y := (TopologyByExample.IrregularLattice)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factC3K4WXU4JVOU («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.FiniteSupportOrdinalPower.Space)) (Y := (TopologyByExample.IrregularLattice)))
 private theorem factGKYEYHVRZB3G : ¬(WeaklyLocallyCompactSpace (spEMYKD6KEH7TW)) :=
   have _h4400 : Nonempty TopologyByExample.FiniteSupportOrdinalPower.Space := conditionYHCBPWJVEGK6
   have _h4401 : Nonempty TopologyByExample.IrregularLattice := conditionQD4VGSKWBG3I
@@ -5161,7 +5161,7 @@ private theorem factQMKACBOO2BR5 : ¬(CountablyCompactSpace (spJ2LKPJ2SWJ4E)) :=
 private theorem factT4GXO7H6UPAO : ¬(SeqCompactSpace (spJ2LKPJ2SWJ4E)) :=
   have _h4489 : Nonempty TopologyByExample.DeletedIntegerContinuum.Space := condition3DXVX3V3HIR2
   have _h4490 : Nonempty TopologyByExample.FiniteSupportOrdinalPower.Space := conditionYHCBPWJVEGK6
-  propLogicNACS6WE5I6RT _ _ _ Shared00.factMLAMPS2X6W7A («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.DeletedIntegerContinuum.Space)) (Y := (TopologyByExample.FiniteSupportOrdinalPower.Space)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factMLAMPS2X6W7A («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.DeletedIntegerContinuum.Space)) (Y := (TopologyByExample.FiniteSupportOrdinalPower.Space)))
 private theorem factYDKYKEA7PGVL : ¬(WeaklyLocallyCompactSpace (spJ2LKPJ2SWJ4E)) :=
   have _h4493 : Nonempty TopologyByExample.DeletedIntegerContinuum.Space := condition3DXVX3V3HIR2
   have _h4494 : Nonempty TopologyByExample.FiniteSupportOrdinalPower.Space := conditionYHCBPWJVEGK6
@@ -5504,7 +5504,7 @@ private theorem fact7J2EBGTVPWDD : ¬(CountablyCompactSpace (spDWDP3D5YHUXU)) :=
 private theorem factRVX7WS3CXLGP : ¬(SeqCompactSpace (spDWDP3D5YHUXU)) :=
   have _h4813 : Nonempty (TopologyByExample.UniformCone (TopologyByExample.LineWithOrigins ℕ)) := conditionHI5QM2OEBXFW
   have _h4814 : Nonempty TopologyByExample.LexicographicSquare := conditionHTTN73YERMUF
-  propLogicAQEP42RROULG _ _ _ Shared00.factXLESN7WJG7TF («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.UniformCone (TopologyByExample.LineWithOrigins ℕ))) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factXLESN7WJG7TF («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.UniformCone (TopologyByExample.LineWithOrigins ℕ))) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem factUGTC7YNZSKJJ : ¬(WeaklyLocallyCompactSpace (spDWDP3D5YHUXU)) :=
   have _h4817 : Nonempty (TopologyByExample.UniformCone (TopologyByExample.LineWithOrigins ℕ)) := conditionHI5QM2OEBXFW
   have _h4818 : Nonempty TopologyByExample.LexicographicSquare := conditionHTTN73YERMUF
@@ -5718,7 +5718,7 @@ private theorem factN3ZDQZMS4YUM : ¬(SeqCompactSpace (spJTRQUQEGGX4G)) :=
 private theorem factUIK7SCYFGVYB : ¬(SeqCompactSpace (sp5YQGRQAOXIOT)) :=
   have _h5017 : Nonempty (spJTRQUQEGGX4G) := conditionFQUY3LA4YXBO
   have _h5018 : Nonempty Prop := conditionFDZYILKKAJAM
-  propLogicAQEP42RROULG _ _ _ factN3ZDQZMS4YUM («conditional_rule.product-sequentially-compact-reflection» (X := (spJTRQUQEGGX4G)) (Y := (Prop)))
+  propLogic6LDRQV7FJAA5 _ _ _ factN3ZDQZMS4YUM («conditional_rule.product-sequentially-compact» (X := (spJTRQUQEGGX4G)) (Y := (Prop)))
 private theorem factPYP5EJQF2B6M : ¬(WeaklyLocallyCompactSpace (spJTRQUQEGGX4G)) :=
   propLogicSJZDL4U7BEWE _ _ factTFKTKAGTJFRE («conditional_rule.uniform-cone-weakly-locally-compact» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
 private theorem factXG6FHADUXIVR : ¬(WeaklyLocallyCompactSpace (sp5YQGRQAOXIOT)) :=
@@ -5961,7 +5961,7 @@ private theorem factZSRP2P4N4G6K : ¬(CountablyCompactSpace (spZ7FRFZAMO5FG)) :=
 private theorem factHL4UAURZ6BEM : ¬(SeqCompactSpace (spZ7FRFZAMO5FG)) :=
   have _h5251 : Nonempty TopologyByExample.ArensFort := conditionU3UWYXJ4HO3N
   have _h5252 : Nonempty TopologyByExample.IrregularLattice := conditionQD4VGSKWBG3I
-  propLogicNACS6WE5I6RT _ _ _ Shared00.factR3RIAFWVA5RF («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.ArensFort)) (Y := (TopologyByExample.IrregularLattice)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factR3RIAFWVA5RF («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.ArensFort)) (Y := (TopologyByExample.IrregularLattice)))
 private theorem factOV43URSKBOY3 : ¬(WeaklyLocallyCompactSpace (spZ7FRFZAMO5FG)) :=
   have _h5255 : Nonempty TopologyByExample.ArensFort := conditionU3UWYXJ4HO3N
   have _h5256 : Nonempty TopologyByExample.IrregularLattice := conditionQD4VGSKWBG3I
@@ -6048,7 +6048,7 @@ private theorem factFRN7OTGKDVDN : ¬(CountablyCompactSpace (sp45KGHOC3ANB3)) :=
 private theorem factRCED4IWS3IN7 : ¬(SeqCompactSpace (sp45KGHOC3ANB3)) :=
   have _h5338 : Nonempty TopologyByExample.Butterfly := conditionG3ZI6RIOFGBQ
   have _h5339 : Nonempty TopologyByExample.TwoLimitLattice := condition7H7MAJAYYD6Z
-  propLogicNACS6WE5I6RT _ _ _ Shared00.factPFLK2F6OLJ3L («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.Butterfly)) (Y := (TopologyByExample.TwoLimitLattice)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factPFLK2F6OLJ3L («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.Butterfly)) (Y := (TopologyByExample.TwoLimitLattice)))
 private theorem factWB7OQ3UTLPEE : ¬(WeaklyLocallyCompactSpace (sp45KGHOC3ANB3)) :=
   have _h5342 : Nonempty TopologyByExample.Butterfly := conditionG3ZI6RIOFGBQ
   have _h5343 : Nonempty TopologyByExample.TwoLimitLattice := condition7H7MAJAYYD6Z
@@ -6139,7 +6139,7 @@ private theorem factIEODP5ET7OYZ : ¬(CountablyCompactSpace (spHN6GZXOWLZJN)) :=
 private theorem fact53NR5DKHE4NM : ¬(SeqCompactSpace (spHN6GZXOWLZJN)) :=
   have _h5429 : Nonempty TopologyByExample.Butterfly := conditionG3ZI6RIOFGBQ
   have _h5430 : Nonempty TopologyByExample.IrregularLattice := conditionQD4VGSKWBG3I
-  propLogicNACS6WE5I6RT _ _ _ Shared00.factPFLK2F6OLJ3L («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.Butterfly)) (Y := (TopologyByExample.IrregularLattice)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factPFLK2F6OLJ3L («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.Butterfly)) (Y := (TopologyByExample.IrregularLattice)))
 private theorem factJRB6SO2K5DQ2 : ¬(WeaklyLocallyCompactSpace (spHN6GZXOWLZJN)) :=
   have _h5433 : Nonempty TopologyByExample.Butterfly := conditionG3ZI6RIOFGBQ
   have _h5434 : Nonempty TopologyByExample.IrregularLattice := conditionQD4VGSKWBG3I
@@ -6495,7 +6495,7 @@ private theorem factMLD5KZGHAYZZ : ¬(CountablyCompactSpace (spK3EVVHF3EB5F)) :=
 private theorem fact6HTE3OT6YQIY : ¬(SeqCompactSpace ((TopologyByExample.Butterfly) × (TopologyByExample.Helly.Space))) :=
   have _h5782 : Nonempty TopologyByExample.Butterfly := conditionG3ZI6RIOFGBQ
   have _h5783 : Nonempty TopologyByExample.Helly.Space := conditionMUVINPMIHQEM
-  propLogicNACS6WE5I6RT _ _ _ Shared00.factPFLK2F6OLJ3L («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.Butterfly)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factPFLK2F6OLJ3L («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.Butterfly)) (Y := (TopologyByExample.Helly.Space)))
 private theorem factRMHNASWRDZCK : ¬(SeqCompactSpace (spK3EVVHF3EB5F)) :=
   propLogicJWLSDYAZJ74T _ _ _ factV6K2W2F4YQDZ fact6HTE3OT6YQIY («conditional_rule.indiscrete-loop-blowup-sequentially-compact» (X := ((TopologyByExample.Butterfly) × (TopologyByExample.Helly.Space))))
 private theorem factFIQ6KCIUXFPB : ¬(WeaklyLocallyCompactSpace ((TopologyByExample.Butterfly) × (TopologyByExample.Helly.Space))) :=
@@ -6637,7 +6637,7 @@ private theorem factNNVQMNAW4RFR : ¬(CountablyCompactSpace (spAQHTZKYCB67Q)) :=
 private theorem factA66BOWC4ANRY : ¬(SeqCompactSpace (spAQHTZKYCB67Q)) :=
   have _h5923 : Nonempty TopologyByExample.SineInsertionConstruction.Space := conditionMCTCSG7SBOVM
   have _h5924 : Nonempty TopologyByExample.IrregularLattice := conditionQD4VGSKWBG3I
-  propLogicYVBQRYXDBRBZ _ _ _ factPO4ZJJOD6VG4 («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.IrregularLattice)))
+  propLogicEORSNBC7IGRK _ _ _ factPO4ZJJOD6VG4 («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.IrregularLattice)))
 private theorem factPM3OLJO6ORS3 : ¬(WeaklyLocallyCompactSpace (spAQHTZKYCB67Q)) :=
   have _h5927 : Nonempty TopologyByExample.SineInsertionConstruction.Space := conditionMCTCSG7SBOVM
   have _h5928 : Nonempty TopologyByExample.IrregularLattice := conditionQD4VGSKWBG3I
@@ -7031,7 +7031,7 @@ private theorem factXYZ4MUBLZJGV : CountablyCompactSpace TopologyByExample.Lexic
 private theorem factVZAZKBSYJXWU : SeqCompactSpace TopologyByExample.LexicographicSquare :=
   propLogicIRMZMUXRMMDI _ _ _ fact73A2YDVWFGEL factXYZ4MUBLZJGV (fun _ _ ↦ «conditional_rule.sequential-countably-compact-implies-sequentially-compact» (X := (TopologyByExample.LexicographicSquare)))
 private theorem factRWBCKB3EZCNW : SeqCompactSpace (spXISPV5VVRZIQ) :=
-  propLogicZ5QG5UVBVFQI _ _ _ factJ4ASSBE2E7F3 factVZAZKBSYJXWU (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (spW3ZSG5DORARI)) (Y := (TopologyByExample.LexicographicSquare)))
+  propLogicZ5QG5UVBVFQI _ _ _ factJ4ASSBE2E7F3 factVZAZKBSYJXWU (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (spW3ZSG5DORARI)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem factJGP7BLPAHQWB : SeqCompactSpace (sp7HWYIIW6ZICC) :=
   propLogicX7EGJFB2ERZ6 _ _ _ factQ4UFTJE7RB7R factRWBCKB3EZCNW («conditional_rule.indiscrete-loop-blowup-sequentially-compact» (X := (spXISPV5VVRZIQ)))
 private theorem factSNZSX4CMNFKE : ¬(WeaklyLocallyCompactSpace (spW3ZSG5DORARI)) :=
@@ -7309,7 +7309,7 @@ private theorem fact3QSNNGNJNMLB : ¬(SigmaCompactSpace (spATZUFXH6EQ5W)) :=
 private theorem factIO5DGHM4RO5S : CountablyCompactSpace (spATZUFXH6EQ5W) :=
   propLogicZZZQ3VNYSQ3F _ _ _ _ _ factR7DYEK6AKTHK Shared00.factUZIQASVHBG4V («conditional_rule.product-countably-compact-compact-factor» (X := (spW3ZSG5DORARI)) (Y := (Prop)))
 private theorem factJ45Q47HFQ3NC : SeqCompactSpace (spATZUFXH6EQ5W) :=
-  propLogicZ5QG5UVBVFQI _ _ _ factJ4ASSBE2E7F3 Shared00.fact66YEVF4QHZY5 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (spW3ZSG5DORARI)) (Y := (Prop)))
+  propLogicZ5QG5UVBVFQI _ _ _ factJ4ASSBE2E7F3 Shared00.fact66YEVF4QHZY5 (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (spW3ZSG5DORARI)) (Y := (Prop)))
 private theorem factKDBMDSUKREJZ : ¬(WeaklyLocallyCompactSpace (spATZUFXH6EQ5W)) :=
   have _h6581 : Nonempty (spW3ZSG5DORARI) := conditionOMH4MMEFF5ER
   have _h6582 : Nonempty Prop := conditionFDZYILKKAJAM
@@ -7542,7 +7542,7 @@ private theorem factJD47URNQRVWL : ¬(SigmaCompactSpace (spEUYNGXABK633)) :=
   have _h6797 : Nonempty (spNDPRGNKKGJEF) := conditionYVEBRT7F7AUD
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factR63CIKWCDXJY («conditional_rule.product-sigma-compact» (X := (TopologyByExample.CofiniteLeftRayOmegaOne)) (Y := (spNDPRGNKKGJEF)))
 private theorem fact73GM4VHKJ2EY : SeqCompactSpace (spEUYNGXABK633) :=
-  propLogicNA4FZDH3CX7X _ _ _ Shared00.fact6FG25C7JEZC3 Shared00.factXEOBJ4QAOBNU (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.CofiniteLeftRayOmegaOne)) (Y := (spNDPRGNKKGJEF)))
+  propLogicNA4FZDH3CX7X _ _ _ Shared00.fact6FG25C7JEZC3 Shared00.factXEOBJ4QAOBNU (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.CofiniteLeftRayOmegaOne)) (Y := (spNDPRGNKKGJEF)))
 private theorem factNLRSGQCJYQME : CountablyCompactSpace (spEUYNGXABK633) :=
   propLogicOVQ5B3QYRHE2 _ _ fact73GM4VHKJ2EY (fun _ ↦ «conditional_rule.sequentially-compact-implies-countably-compact» (X := (spEUYNGXABK633)))
 private theorem factWOECM3BEHX6B : ¬(WeaklyLocallyCompactSpace (spEUYNGXABK633)) :=
@@ -7710,7 +7710,7 @@ private theorem fact3EK6RUVA6ZVV : ¬(CompactSpace (spRD5RUMW4CQE4)) :=
 private theorem factJP3FO44ZPTWX : ¬(SigmaCompactSpace (spRD5RUMW4CQE4)) :=
   propLogic5ZRIUPBRTMDM _ _ factGBEVYDCADPET («conditional_rule.countable-power-sigma-compact» (X := (spZPTB6CNAPWCR)))
 private theorem factAHIWHMQK7NZ3 : SeqCompactSpace (spZPTB6CNAPWCR) :=
-  propLogicZ5QG5UVBVFQI _ _ _ Shared00.fact7BGJC4P2JQRJ Shared00.factZOTVFXBH3W2L (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (spXWJ53UWOGZCJ)))
+  propLogicZ5QG5UVBVFQI _ _ _ Shared00.fact7BGJC4P2JQRJ Shared00.factZOTVFXBH3W2L (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (spXWJ53UWOGZCJ)))
 private theorem fact4YQIRKQ7X5DA : SeqCompactSpace (spRD5RUMW4CQE4) :=
   propLogic4PMWLDHUWOJX _ _ factAHIWHMQK7NZ3 («conditional_rule.countable-power-sequentially-compact» (X := (spZPTB6CNAPWCR)))
 private theorem factQQ7OONOUTAPF : CountablyCompactSpace (spRD5RUMW4CQE4) :=
@@ -7911,7 +7911,7 @@ private theorem factPILWXOKL6C6G : ¬(SigmaCompactSpace (sp7JMTLHJUAZTN)) :=
 private theorem fact33NPITV57OIG : CountablyCompactSpace (sp7JMTLHJUAZTN) :=
   propLogicZZZQ3VNYSQ3F _ _ _ _ _ Shared00.factZQOEXYTCTBZA Shared00.factUZIQASVHBG4V («conditional_rule.product-countably-compact-compact-factor» (X := (TopologyByExample.UniformCone (spXWJ53UWOGZCJ))) (Y := (Prop)))
 private theorem factP4AW6EKG7UBT : SeqCompactSpace (sp7JMTLHJUAZTN) :=
-  propLogicZ5QG5UVBVFQI _ _ _ Shared00.factTCBGPG7K3WLE Shared00.fact66YEVF4QHZY5 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.UniformCone (spXWJ53UWOGZCJ))) (Y := (Prop)))
+  propLogicZ5QG5UVBVFQI _ _ _ Shared00.factTCBGPG7K3WLE Shared00.fact66YEVF4QHZY5 (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.UniformCone (spXWJ53UWOGZCJ))) (Y := (Prop)))
 private theorem factYWYRTQINHUNU : ¬(WeaklyLocallyCompactSpace (sp7JMTLHJUAZTN)) :=
   have _h7167 : Nonempty (TopologyByExample.UniformCone (spXWJ53UWOGZCJ)) := condition46QOD4ZKVC2D
   have _h7168 : Nonempty Prop := conditionFDZYILKKAJAM
@@ -8322,7 +8322,7 @@ private theorem factOCHK5IGD3H5H : ¬(CountablyCompactSpace (spKEBCXJENOJTF)) :=
 private theorem factZ3JUPN7K6EWM : ¬(SeqCompactSpace (spKEBCXJENOJTF)) :=
   have _h7529 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
   have _h7530 : Nonempty (sp2XGA6Z7C6BFO) := condition33CIWE6LXOFH
-  propLogicAQEP42RROULG _ _ _ Shared00.factB6VJTJRIMOWY («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (sp2XGA6Z7C6BFO)))
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factB6VJTJRIMOWY («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (sp2XGA6Z7C6BFO)))
 private theorem factZ7O5BV33ZDII : WeaklyLocallyCompactSpace (spKEBCXJENOJTF) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared00.factPJ76PKICLNGB Shared00.factMLVYTIXCCNGJ (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (sp2XGA6Z7C6BFO)))
 private theorem factIRD3F24WUBO4 : T0Space (spJSMTGBZ225ZL) :=
@@ -8403,7 +8403,7 @@ private theorem factZRSAXPA2PZJ7 : ¬(CountablyCompactSpace (spJSMTGBZ225ZL)) :=
 private theorem factW56GS275JFK4 : ¬(SeqCompactSpace (spJSMTGBZ225ZL)) :=
   have _h7610 : Nonempty TopologyByExample.ConcentricCircles := condition5EBRNIIBVTLG
   have _h7611 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  propLogicJTINVRQPEKBV _ _ _ Shared00.factB6VJTJRIMOWY («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.ConcentricCircles)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
+  propLogicFV2LFWBCLOWO _ _ _ Shared00.factB6VJTJRIMOWY («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.ConcentricCircles)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem fact2CM6IY6SAAJK : WeaklyLocallyCompactSpace (spJSMTGBZ225ZL) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factV5JVD3NUYGXO Shared00.factPJ76PKICLNGB (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.ConcentricCircles)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factLZW5HSKKVJSK : T0Space (spQGO4UP2TLOMF) :=
@@ -8495,7 +8495,7 @@ private theorem factELPTRRDORWCF : ¬(CountablyCompactSpace (spQGO4UP2TLOMF)) :=
 private theorem factC3RYIJYNWFEF : ¬(SeqCompactSpace (spQGO4UP2TLOMF)) :=
   have _h7698 : Nonempty TopologyByExample.CircleTwoOrigins := condition6G557BOJIQMU
   have _h7699 : Nonempty (Topology.WithUpper ℝ × WithDiscreteTopology ℝ) := conditionER3J4T4Q6XLY
-  propLogicYVBQRYXDBRBZ _ _ _ Shared00.factZI5FOZPW3746 («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.CircleTwoOrigins)) (Y := (Topology.WithUpper ℝ × WithDiscreteTopology ℝ)))
+  propLogicEORSNBC7IGRK _ _ _ Shared00.factZI5FOZPW3746 («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.CircleTwoOrigins)) (Y := (Topology.WithUpper ℝ × WithDiscreteTopology ℝ)))
 private theorem factLYGBUOMWLZEU : WeaklyLocallyCompactSpace (spQGO4UP2TLOMF) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared00.factDSLCLXMNL4X2 Shared00.factYRXODI36ZFVI (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.CircleTwoOrigins)) (Y := (Topology.WithUpper ℝ × WithDiscreteTopology ℝ)))
 private theorem factJZ47BDDY7OOB : T0Space (spBEQOVR4YDG55) :=
@@ -8580,7 +8580,7 @@ private theorem fact2GBNMPA7ICYI : ¬(CountablyCompactSpace (spBEQOVR4YDG55)) :=
 private theorem factB4M3BBZ2NIYD : ¬(SeqCompactSpace (spBEQOVR4YDG55)) :=
   have _h7783 : Nonempty TopologyByExample.CircleTwoOrigins := condition6G557BOJIQMU
   have _h7784 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  propLogicJTINVRQPEKBV _ _ _ Shared00.factB6VJTJRIMOWY («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.CircleTwoOrigins)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
+  propLogicFV2LFWBCLOWO _ _ _ Shared00.factB6VJTJRIMOWY («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.CircleTwoOrigins)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factF36S6ZYEI5M5 : WeaklyLocallyCompactSpace (spBEQOVR4YDG55) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factDSLCLXMNL4X2 Shared00.factPJ76PKICLNGB (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.CircleTwoOrigins)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factNEFABSZDRQPF : T0Space (spACDQFUOKKFVE) :=
@@ -8667,7 +8667,7 @@ private theorem factV5V3IUBADX5D : ¬(CountablyCompactSpace (spACDQFUOKKFVE)) :=
 private theorem factZGPKYBGOYNZ7 : ¬(SeqCompactSpace (spACDQFUOKKFVE)) :=
   have _h7870 : Nonempty TopologyByExample.CofiniteLeftRayOmegaOne := condition4SBEBPQGH4BD
   have _h7871 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  propLogicJTINVRQPEKBV _ _ _ Shared00.factB6VJTJRIMOWY («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.CofiniteLeftRayOmegaOne)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
+  propLogicFV2LFWBCLOWO _ _ _ Shared00.factB6VJTJRIMOWY («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.CofiniteLeftRayOmegaOne)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factH3DQWKIM4DDT : WeaklyLocallyCompactSpace (spACDQFUOKKFVE) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.fact6PHQVXVJWVNQ Shared00.factPJ76PKICLNGB (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.CofiniteLeftRayOmegaOne)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factA6HF6FAIDKQ4 : ¬(T0Space (sp5SX37BQNQUOB)) :=
@@ -8754,7 +8754,7 @@ private theorem factKS6NSVPBM6OZ : ¬(CountablyCompactSpace (sp5SX37BQNQUOB)) :=
 private theorem factKZE6FBR2CRFM : ¬(SeqCompactSpace (sp5SX37BQNQUOB)) :=
   have _h7957 : Nonempty TopologyByExample.DeletedIntegerContinuum.Space := condition3DXVX3V3HIR2
   have _h7958 : Nonempty TopologyByExample.VaughanSpace := condition3BHPUMUPLZWI
-  propLogicNACS6WE5I6RT _ _ _ Shared00.factMLAMPS2X6W7A («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.DeletedIntegerContinuum.Space)) (Y := (TopologyByExample.VaughanSpace)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factMLAMPS2X6W7A («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.DeletedIntegerContinuum.Space)) (Y := (TopologyByExample.VaughanSpace)))
 private theorem factE5Q5YKYNCPPZ : WeaklyLocallyCompactSpace (sp5SX37BQNQUOB) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.fact3BCBVF37CNYE Shared00.factC3VE3D6KZ5IM (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.DeletedIntegerContinuum.Space)) (Y := (TopologyByExample.VaughanSpace)))
 private theorem fact53HTCW36WN5H : T0Space (spF7FNFCQVS7Y2) :=
@@ -8899,7 +8899,7 @@ private theorem factTKUQVDNSXU5A : ¬(CountablyCompactSpace (spS42JHWRR5RO5)) :=
 private theorem factSYCUOKGM2ELJ : ¬(SeqCompactSpace (spS42JHWRR5RO5)) :=
   have _h8102 : Nonempty TopologyByExample.DeletedIntegerContinuum.Space := condition3DXVX3V3HIR2
   have _h8103 : Nonempty (spXWJ53UWOGZCJ) := conditionFBT3UDME7C6I
-  propLogicNACS6WE5I6RT _ _ _ Shared00.factMLAMPS2X6W7A («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.DeletedIntegerContinuum.Space)) (Y := (spXWJ53UWOGZCJ)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factMLAMPS2X6W7A («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.DeletedIntegerContinuum.Space)) (Y := (spXWJ53UWOGZCJ)))
 private theorem factQKGPQWFUSHX7 : WeaklyLocallyCompactSpace (spS42JHWRR5RO5) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.fact3BCBVF37CNYE Shared00.fact2QC335ONEV65 (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.DeletedIntegerContinuum.Space)) (Y := (spXWJ53UWOGZCJ)))
 private theorem factK4FOTTTZJC5N : ¬(T0Space (spSGWFXWZ7B4DW)) :=
@@ -8991,7 +8991,7 @@ private theorem factQ6A3PZKNW74I : ¬(CountablyCompactSpace (spSGWFXWZ7B4DW)) :=
 private theorem factK5VJ7LS5JBPN : ¬(SeqCompactSpace (spSGWFXWZ7B4DW)) :=
   have _h8194 : Nonempty TopologyByExample.CofiniteLeftRayOmegaOne := condition4SBEBPQGH4BD
   have _h8195 : Nonempty TopologyByExample.DeletedIntegerContinuum.Space := condition3DXVX3V3HIR2
-  propLogicJTINVRQPEKBV _ _ _ Shared00.factMLAMPS2X6W7A («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.CofiniteLeftRayOmegaOne)) (Y := (TopologyByExample.DeletedIntegerContinuum.Space)))
+  propLogicFV2LFWBCLOWO _ _ _ Shared00.factMLAMPS2X6W7A («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.CofiniteLeftRayOmegaOne)) (Y := (TopologyByExample.DeletedIntegerContinuum.Space)))
 private theorem fact2FRI3KY3PVHW : WeaklyLocallyCompactSpace (spSGWFXWZ7B4DW) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.fact6PHQVXVJWVNQ Shared00.fact3BCBVF37CNYE (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.CofiniteLeftRayOmegaOne)) (Y := (TopologyByExample.DeletedIntegerContinuum.Space)))
 private theorem factKTPYFGO25MJG : TopologyByExample.HasClosedPoint TopologyByExample.MADPsiSpace :=
@@ -9128,7 +9128,7 @@ private theorem fact3K6LF7D7OCCW : ¬(CountablyCompactSpace (spVUZEQNTHWL3Y)) :=
 private theorem factYOYPICUZCL5Q : ¬(SeqCompactSpace (spVUZEQNTHWL3Y)) :=
   have _h8331 : Nonempty TopologyByExample.SineInsertionConstruction.Space := conditionMCTCSG7SBOVM
   have _h8332 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
-  propLogicYVBQRYXDBRBZ _ _ _ Shared00.factCFZ4IJC2RC5G («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.MADPsiSpace)))
+  propLogicEORSNBC7IGRK _ _ _ Shared00.factCFZ4IJC2RC5G («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.MADPsiSpace)))
 private theorem factJ473V3QA6GXB : WeaklyLocallyCompactSpace (spVUZEQNTHWL3Y) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared00.factQ5NARYJ4MMAP Shared00.factQGRBLUS7L3XX (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.MADPsiSpace)))
 private theorem factOTJV4BT7JPSG : ¬(T0Space (spPRIGHNLI2BTI)) :=
@@ -9214,7 +9214,7 @@ private theorem factN7H54X5XPCXG : ¬(CountablyCompactSpace (spPRIGHNLI2BTI)) :=
 private theorem factIKRGKA7VTWGI : ¬(SeqCompactSpace (spPRIGHNLI2BTI)) :=
   have _h8417 : Nonempty TopologyByExample.DeletedIntegerContinuum.Space := condition3DXVX3V3HIR2
   have _h8418 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
-  propLogicNACS6WE5I6RT _ _ _ Shared00.factMLAMPS2X6W7A («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.DeletedIntegerContinuum.Space)) (Y := (TopologyByExample.MADPsiSpace)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factMLAMPS2X6W7A («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.DeletedIntegerContinuum.Space)) (Y := (TopologyByExample.MADPsiSpace)))
 private theorem fact6FAQA43AFICM : WeaklyLocallyCompactSpace (spPRIGHNLI2BTI) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.fact3BCBVF37CNYE Shared00.factQGRBLUS7L3XX (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.DeletedIntegerContinuum.Space)) (Y := (TopologyByExample.MADPsiSpace)))
 private theorem factNMRREP25MLA4 : T0Space (spQZKBOBCZASJV) :=
@@ -9293,7 +9293,7 @@ private theorem fact6S5X6D6QLHF3 : ¬(CountablyCompactSpace (spQZKBOBCZASJV)) :=
 private theorem factXXF4FHCMF23C : ¬(SeqCompactSpace (spQZKBOBCZASJV)) :=
   have _h8496 : Nonempty TopologyByExample.SineInsertionConstruction.Space := conditionMCTCSG7SBOVM
   have _h8497 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  propLogicYVBQRYXDBRBZ _ _ _ Shared00.factB6VJTJRIMOWY («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
+  propLogicEORSNBC7IGRK _ _ _ Shared00.factB6VJTJRIMOWY («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem fact67LJZYR2UBCU : WeaklyLocallyCompactSpace (spQZKBOBCZASJV) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared00.factQ5NARYJ4MMAP Shared00.factPJ76PKICLNGB (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factCUTFKK7ZJP7G : PreconnectedSpace (sp4DPDSG6TBGMR) :=
@@ -9798,7 +9798,7 @@ private theorem factG3Q4IH5RJBXX : ¬(CountablyCompactSpace (spOQTDF7TPVD74)) :=
 private theorem factBELMXUMBERPM : ¬(SeqCompactSpace (sp3VTXJC3S4ABA)) :=
   have _h8990 : Nonempty TopologyByExample.Helly.Space := conditionMUVINPMIHQEM
   have _h8991 : Nonempty (TopologyByExample.LineWithOrigins ℕ) := conditionX3SFGTY56LZI
-  propLogicJTINVRQPEKBV _ _ _ Shared00.factM4OOD74YSUJP («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.Helly.Space)) (Y := (TopologyByExample.LineWithOrigins ℕ)))
+  propLogicFV2LFWBCLOWO _ _ _ Shared00.factM4OOD74YSUJP («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.Helly.Space)) (Y := (TopologyByExample.LineWithOrigins ℕ)))
 private theorem factHV2VLFJ6X7PN : ¬(SeqCompactSpace (spOQTDF7TPVD74)) :=
   propLogicAHF5TYLWUN4T _ _ _ factBELMXUMBERPM («conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (sp3VTXJC3S4ABA)))
 private theorem factFN5DRH6F64EE : WeaklyLocallyCompactSpace (sp3VTXJC3S4ABA) :=
@@ -10053,7 +10053,7 @@ private theorem fact322M4X233LXQ : ¬(CountablyCompactSpace (spZI2TP3XLUKUZ)) :=
 private theorem factTO6RJCOZXHSD : ¬(SeqCompactSpace (spZI2TP3XLUKUZ)) :=
   have _h9240 : Nonempty TopologyByExample.Helly.Space := conditionMUVINPMIHQEM
   have _h9241 : Nonempty TopologyByExample.KhalimskyLine := conditionXA5GKXVACOOT
-  propLogicJTINVRQPEKBV _ _ _ Shared00.factFU2TEVYO263C («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.Helly.Space)) (Y := (TopologyByExample.KhalimskyLine)))
+  propLogicFV2LFWBCLOWO _ _ _ Shared00.factFU2TEVYO263C («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.Helly.Space)) (Y := (TopologyByExample.KhalimskyLine)))
 private theorem factLZJAE3LJNXX5 : WeaklyLocallyCompactSpace (spZI2TP3XLUKUZ) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factS34FKNVCNZZ4 Shared00.factCQWJL4DSXDQE (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.Helly.Space)) (Y := (TopologyByExample.KhalimskyLine)))
 private theorem factV75LZAV57OYV : PreconnectedSpace (sp3VTXJC3S4ABA) :=
@@ -10157,7 +10157,7 @@ private theorem factFBHKVM6NUMTZ : ¬(CountablyCompactSpace (spVZJTOVCDS7IQ)) :=
 private theorem factEIIUBNQKD35Q : ¬(SeqCompactSpace (spVZJTOVCDS7IQ)) :=
   have _h9344 : Nonempty TopologyByExample.CircleTwoOrigins := condition6G557BOJIQMU
   have _h9345 : Nonempty TopologyByExample.DeletedIntegerContinuum.Space := condition3DXVX3V3HIR2
-  propLogicJTINVRQPEKBV _ _ _ Shared00.factMLAMPS2X6W7A («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.CircleTwoOrigins)) (Y := (TopologyByExample.DeletedIntegerContinuum.Space)))
+  propLogicFV2LFWBCLOWO _ _ _ Shared00.factMLAMPS2X6W7A («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.CircleTwoOrigins)) (Y := (TopologyByExample.DeletedIntegerContinuum.Space)))
 private theorem fact7SHVE2JW5JOD : WeaklyLocallyCompactSpace (spVZJTOVCDS7IQ) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factDSLCLXMNL4X2 Shared00.fact3BCBVF37CNYE (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.CircleTwoOrigins)) (Y := (TopologyByExample.DeletedIntegerContinuum.Space)))
 private theorem factCQTNCHB5TMFV : T0Space (sp5JTFUKFBISZ3) :=
@@ -10239,7 +10239,7 @@ private theorem factFFNIIYIDJOPE : ¬(CountablyCompactSpace (sp5JTFUKFBISZ3)) :=
 private theorem factGSG24TSFAKXG : ¬(SeqCompactSpace (sp5JTFUKFBISZ3)) :=
   have _h9426 : Nonempty TopologyByExample.CircleTwoOrigins := condition6G557BOJIQMU
   have _h9427 : Nonempty (ℕ × Prop) := conditionYOK65BJ6ZP6B
-  propLogicJTINVRQPEKBV _ _ _ Shared00.factZSOTBSKUIU4Q («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.CircleTwoOrigins)) (Y := (ℕ × Prop)))
+  propLogicFV2LFWBCLOWO _ _ _ Shared00.factZSOTBSKUIU4Q («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.CircleTwoOrigins)) (Y := (ℕ × Prop)))
 private theorem factMV6EK7VQKQY6 : WeaklyLocallyCompactSpace (sp5JTFUKFBISZ3) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factDSLCLXMNL4X2 Shared00.factFNWHDLHIRFDZ (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.CircleTwoOrigins)) (Y := (ℕ × Prop)))
 private theorem fact667JPGFZSQWW : ¬(T0Space (spJ4KPWQ4XLWAE)) :=
@@ -11034,7 +11034,7 @@ private theorem factIISOSHKBWC2K : ¬(SigmaCompactSpace (spK5X3BQRHTLKX)) :=
   have _h10199 : Nonempty TopologyByExample.DeletedOrdinalSquare := conditionS3F2K7R5J3MR
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factR63CIKWCDXJY («conditional_rule.product-sigma-compact» (X := (TopologyByExample.CofiniteLeftRayOmegaOne)) (Y := (TopologyByExample.DeletedOrdinalSquare)))
 private theorem factUXSZ7PG7T62G : SeqCompactSpace (spK5X3BQRHTLKX) :=
-  propLogicNA4FZDH3CX7X _ _ _ Shared00.fact6FG25C7JEZC3 Shared00.factUTK23TLNBE5Z (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.CofiniteLeftRayOmegaOne)) (Y := (TopologyByExample.DeletedOrdinalSquare)))
+  propLogicNA4FZDH3CX7X _ _ _ Shared00.fact6FG25C7JEZC3 Shared00.factUTK23TLNBE5Z (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.CofiniteLeftRayOmegaOne)) (Y := (TopologyByExample.DeletedOrdinalSquare)))
 private theorem factVBVRQB7ERLU6 : CountablyCompactSpace (spK5X3BQRHTLKX) :=
   propLogicOVQ5B3QYRHE2 _ _ factUXSZ7PG7T62G (fun _ ↦ «conditional_rule.sequentially-compact-implies-countably-compact» (X := (spK5X3BQRHTLKX)))
 private theorem factVZECBQ3XZBU2 : WeaklyLocallyCompactSpace (spK5X3BQRHTLKX) :=
@@ -11138,7 +11138,7 @@ private theorem factOESAB3337ICS : ¬(SigmaCompactSpace (spPNZH76X4PHJZ)) :=
 private theorem factHOP6LJ2JGCTD : CountablyCompactSpace (spPNZH76X4PHJZ) :=
   propLogicGVEEFQOYCGS7 _ _ _ _ _ Shared00.factU7327HKGUHSV Shared00.fact2WJFTJ74SARZ («conditional_rule.product-countably-compact-compact-factor» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.VaughanSpace)))
 private theorem factDZ5BWWP5CWEX : SeqCompactSpace (spPNZH76X4PHJZ) :=
-  propLogicNA4FZDH3CX7X _ _ _ Shared00.fact7BGJC4P2JQRJ Shared00.factKSUJOFPY3BCH (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.VaughanSpace)))
+  propLogicNA4FZDH3CX7X _ _ _ Shared00.fact7BGJC4P2JQRJ Shared00.factKSUJOFPY3BCH (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.VaughanSpace)))
 private theorem factBC5HXPGBHLZD : WeaklyLocallyCompactSpace (spPNZH76X4PHJZ) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factQ5NARYJ4MMAP Shared00.factC3VE3D6KZ5IM (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.VaughanSpace)))
 private theorem factO6AVTQG3JEYV : ¬(PreconnectedSpace (spBHZ6KENPUFHY)) :=
@@ -11593,7 +11593,7 @@ private theorem factGBND6UHCJSOY : SigmaCompactSpace (spRVKFBJWRZYH3) :=
 private theorem fact7RKA4R65CX6Z : CountablyCompactSpace (spRVKFBJWRZYH3) :=
   propLogicSPIDRE3GIRWV _ _ _ _ _ Shared00.factU7327HKGUHSV Shared00.factEAZH3FKCLDIW («conditional_rule.product-countably-compact-compact-factor» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.ConcentricCircles)))
 private theorem factF4JSCWOATSOV : SeqCompactSpace (spRVKFBJWRZYH3) :=
-  propLogicZ5QG5UVBVFQI _ _ _ Shared00.fact7BGJC4P2JQRJ Shared00.factETNARKUOGYD3 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.ConcentricCircles)))
+  propLogicZ5QG5UVBVFQI _ _ _ Shared00.fact7BGJC4P2JQRJ Shared00.factETNARKUOGYD3 (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.ConcentricCircles)))
 private theorem factWJWGDMMDXTKF : WeaklyLocallyCompactSpace (spRVKFBJWRZYH3) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared00.factQ5NARYJ4MMAP Shared00.factV5JVD3NUYGXO (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.ConcentricCircles)))
 private theorem factESBND4WFO7VT : ¬(T0Space (sp37VF47BFQB7C)) :=
@@ -12068,7 +12068,7 @@ private theorem fact6Z4CCUNHU7HU : SigmaCompactSpace (spYROSRGRQP7ZE) :=
 private theorem fact2HSIQQKGW3I5 : CountablyCompactSpace (spYROSRGRQP7ZE) :=
   propLogicSPIDRE3GIRWV _ _ _ _ _ Shared00.factWWCOWNTATPUN Shared00.factUJU6E4HAGBHH («conditional_rule.product-countably-compact-compact-factor» (X := (TopologyByExample.UniformCone (TopologyByExample.VanDouwen.Space TopologyByExample.MADSlicing.labelledFamily))) (Y := (Prop)))
 private theorem factK7VWZYP3X6QR : SeqCompactSpace (spYROSRGRQP7ZE) :=
-  propLogicZ5QG5UVBVFQI _ _ _ Shared00.factMKZ5LTXDCHCK Shared00.fact66YEVF4QHZY5 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.UniformCone (TopologyByExample.VanDouwen.Space TopologyByExample.MADSlicing.labelledFamily))) (Y := (Prop)))
+  propLogicZ5QG5UVBVFQI _ _ _ Shared00.factMKZ5LTXDCHCK Shared00.fact66YEVF4QHZY5 (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.UniformCone (TopologyByExample.VanDouwen.Space TopologyByExample.MADSlicing.labelledFamily))) (Y := (Prop)))
 private theorem factJDVQ3CDEQTZR : WeaklyLocallyCompactSpace (spYROSRGRQP7ZE) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared00.factWJAWT4LOCPQS Shared00.fact24HVIR3MGGOJ (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.UniformCone (TopologyByExample.VanDouwen.Space TopologyByExample.MADSlicing.labelledFamily))) (Y := (Prop)))
 private theorem factNTNQ3EZRA3V5 : TopologyByExample.HasClosedPoint TopologyByExample.TwoLimitLattice :=
@@ -12179,7 +12179,7 @@ private theorem factMANRRBVZ46M4 : CountablyCompactSpace (sp55RF5DKNBJBY) :=
 private theorem fact6DN3VBFKYTYG : CountablyCompactSpace (spFU5NFYF4TA4S) :=
   propLogicZF4HGXHHD7OD _ _ _ factFSYHITKVJWN5 factMANRRBVZ46M4 («conditional_rule.indiscrete-loop-blowup-countably-compact» (X := (sp55RF5DKNBJBY)))
 private theorem factC4HY3CX6XZJP : SeqCompactSpace (sp55RF5DKNBJBY) :=
-  propLogicNA4FZDH3CX7X _ _ _ Shared00.factVYGS5PGUWMYV Shared00.factKPD3P6O5JROQ (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.Helly.Space)) (Y := (TopologyByExample.TwoLimitLattice)))
+  propLogicNA4FZDH3CX7X _ _ _ Shared00.factVYGS5PGUWMYV Shared00.factKPD3P6O5JROQ (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.Helly.Space)) (Y := (TopologyByExample.TwoLimitLattice)))
 private theorem factLLQL6HG3H4NH : SeqCompactSpace (spFU5NFYF4TA4S) :=
   propLogicX7EGJFB2ERZ6 _ _ _ factFSYHITKVJWN5 factC4HY3CX6XZJP («conditional_rule.indiscrete-loop-blowup-sequentially-compact» (X := (sp55RF5DKNBJBY)))
 private theorem factWRCWXIZREASW : T0Space (sp55RF5DKNBJBY) :=
@@ -12429,7 +12429,7 @@ private theorem fact3NE35OPMU376 : SigmaCompactSpace (spAZ75IO5OTN5U) :=
 private theorem factKJ62EV2ECCBN : CountablyCompactSpace (spAZ75IO5OTN5U) :=
   propLogicGVEEFQOYCGS7 _ _ _ _ _ Shared00.factFSVWVKBW24OX Shared00.factO766KS7GUQ2U («conditional_rule.product-countably-compact-compact-factor» (X := (TopologyByExample.CircleTwoOrigins)) (Y := (TopologyByExample.Helly.Space)))
 private theorem factSMUE7BRTPK7R : SeqCompactSpace (spAZ75IO5OTN5U) :=
-  propLogicNA4FZDH3CX7X _ _ _ Shared00.factBO5GUNRWF76U Shared00.factVYGS5PGUWMYV (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.CircleTwoOrigins)) (Y := (TopologyByExample.Helly.Space)))
+  propLogicNA4FZDH3CX7X _ _ _ Shared00.factBO5GUNRWF76U Shared00.factVYGS5PGUWMYV (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.CircleTwoOrigins)) (Y := (TopologyByExample.Helly.Space)))
 private theorem factACEOISDV36KV : WeaklyLocallyCompactSpace (spAZ75IO5OTN5U) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factDSLCLXMNL4X2 Shared00.factS34FKNVCNZZ4 (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.CircleTwoOrigins)) (Y := (TopologyByExample.Helly.Space)))
 private theorem factTYK2DMR7GPH5 : ¬(T0Space (spPAFLSZVBMQ57)) :=
@@ -12562,7 +12562,7 @@ private theorem fact6NN7I75NIZZQ : SigmaCompactSpace (spBNLPLONH3YYW) :=
 private theorem factFHBGKVJ73IRF : CountablyCompactSpace (spBNLPLONH3YYW) :=
   propLogicGVEEFQOYCGS7 _ _ _ _ _ Shared00.factU7327HKGUHSV Shared00.fact77CC2CI6GO75 («conditional_rule.product-countably-compact-compact-factor» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.TwoLimitLattice)))
 private theorem fact3ZFYH2LJ3W7O : SeqCompactSpace (spBNLPLONH3YYW) :=
-  propLogicNA4FZDH3CX7X _ _ _ Shared00.fact7BGJC4P2JQRJ Shared00.factKPD3P6O5JROQ (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.TwoLimitLattice)))
+  propLogicNA4FZDH3CX7X _ _ _ Shared00.fact7BGJC4P2JQRJ Shared00.factKPD3P6O5JROQ (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.TwoLimitLattice)))
 private theorem factK2DJOX5YOHDK : WeaklyLocallyCompactSpace (spBNLPLONH3YYW) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factQ5NARYJ4MMAP Shared00.factQHTCST2QD67Y (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.TwoLimitLattice)))
 private theorem factBKYZ7YZ5TKQN : ¬(T0Space (sp2WUIEJ4C3RIY)) :=
@@ -12702,7 +12702,7 @@ private theorem factNVZ4A2JMGLAR : SigmaCompactSpace (spONM7QKTLBAGS) :=
 private theorem factOLUIJIFOVRDW : CountablyCompactSpace (spONM7QKTLBAGS) :=
   propLogicGVEEFQOYCGS7 _ _ _ _ _ Shared00.fact6EQQNG2OQ3DL Shared00.fact77CC2CI6GO75 («conditional_rule.product-countably-compact-compact-factor» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (TopologyByExample.TwoLimitLattice)))
 private theorem factEC7TFNQXLTZH : SeqCompactSpace (spONM7QKTLBAGS) :=
-  propLogicNA4FZDH3CX7X _ _ _ Shared00.factH2AHY6CG4IWW Shared00.factKPD3P6O5JROQ (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (TopologyByExample.TwoLimitLattice)))
+  propLogicNA4FZDH3CX7X _ _ _ Shared00.factH2AHY6CG4IWW Shared00.factKPD3P6O5JROQ (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (TopologyByExample.TwoLimitLattice)))
 private theorem factZYA23U3NXBKY : WeaklyLocallyCompactSpace (spONM7QKTLBAGS) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factGZK2PTOMNO4R Shared00.factQHTCST2QD67Y (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (TopologyByExample.TwoLimitLattice)))
 private theorem factCWUWQNOOCISP : T0Space (spZAFJIBZPPJRX) :=
@@ -12780,7 +12780,7 @@ private theorem factBHV4WM7YYSSY : ¬(CountablyCompactSpace (spZAFJIBZPPJRX)) :=
 private theorem factFRQDCJHPQD4P : ¬(SeqCompactSpace (spZAFJIBZPPJRX)) :=
   have _h11891 : Nonempty TopologyByExample.AlexandroffDuplicateCantor.Space := conditionKP4MDLPLBWKL
   have _h11892 : Nonempty TopologyByExample.IrregularLattice := conditionQD4VGSKWBG3I
-  propLogicJTINVRQPEKBV _ _ _ factPO4ZJJOD6VG4 («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (TopologyByExample.IrregularLattice)))
+  propLogicFV2LFWBCLOWO _ _ _ factPO4ZJJOD6VG4 («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (TopologyByExample.IrregularLattice)))
 private theorem factJEOCAQTWZJY4 : ¬(WeaklyLocallyCompactSpace (spZAFJIBZPPJRX)) :=
   have _h11895 : Nonempty TopologyByExample.AlexandroffDuplicateCantor.Space := conditionKP4MDLPLBWKL
   have _h11896 : Nonempty TopologyByExample.IrregularLattice := conditionQD4VGSKWBG3I
@@ -12914,7 +12914,7 @@ private theorem fact4JY3OFHAPHUS : ¬(CountablyCompactSpace (sp5T3LJ4WALLSL)) :=
 private theorem fact5HL7EV4SKL2O : ¬(SeqCompactSpace (sp5T3LJ4WALLSL)) :=
   have _h12025 : Nonempty TopologyByExample.AlexandroffDuplicateCantor.Space := conditionKP4MDLPLBWKL
   have _h12026 : Nonempty TopologyByExample.CompleteErdos := conditionIH4VXX5LKQPN
-  propLogicJTINVRQPEKBV _ _ _ Shared00.factE3LCEKLSFPSA («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (TopologyByExample.CompleteErdos)))
+  propLogicFV2LFWBCLOWO _ _ _ Shared00.factE3LCEKLSFPSA («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (TopologyByExample.CompleteErdos)))
 private theorem fact4PQHUKH54RWT : ¬(WeaklyLocallyCompactSpace (sp5T3LJ4WALLSL)) :=
   have _h12029 : Nonempty TopologyByExample.AlexandroffDuplicateCantor.Space := conditionKP4MDLPLBWKL
   have _h12030 : Nonempty TopologyByExample.CompleteErdos := conditionIH4VXX5LKQPN
@@ -12990,7 +12990,7 @@ private theorem factFGUXGP6TRVQX : ¬(CountablyCompactSpace (spWDAIMEF5WNXA)) :=
 private theorem fact44AEFOUJBN4R : ¬(SeqCompactSpace (spWDAIMEF5WNXA)) :=
   have _h12101 : Nonempty TopologyByExample.AlexandroffDuplicateCantor.Space := conditionKP4MDLPLBWKL
   have _h12102 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
-  propLogicJTINVRQPEKBV _ _ _ Shared00.factTGP6FR3GS7QM («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (ℕ → ℕ)))
+  propLogicFV2LFWBCLOWO _ _ _ Shared00.factTGP6FR3GS7QM («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (ℕ → ℕ)))
 private theorem fact3FZ4QWY3V6N5 : ¬(WeaklyLocallyCompactSpace (spWDAIMEF5WNXA)) :=
   have _h12105 : Nonempty TopologyByExample.AlexandroffDuplicateCantor.Space := conditionKP4MDLPLBWKL
   have _h12106 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X

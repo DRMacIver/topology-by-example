@@ -1,8 +1,6 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_lindelofSpace
+lean: TopologyByExample.Theorems.T1BiconnectedBingMainClosures.UltrafilterDoubledRudinRationals.not_lindelofSpace
 ---
-## Proof
-
-The duplicate copy of $R \times \{0\}$ is an uncountable closed discrete subset. $\blacksquare$
+The complement $X \setminus \mathbb{N}$ is closed in $X$ and maps continuously and surjectively onto [Rudin's Dowker space](../rudin-dowker-space/index.md) $R$. If $X$ were Lindelöf, then $R$ would be regular and Lindelöf, hence paracompact and countably paracompact, contradicting the fact that $R$ is [not countably paracompact](../rudin-dowker-space/countably-paracompact.md). Thus $X$ is not Lindelöf. $\blacksquare$

@@ -91,6 +91,7 @@ import TopologyByExample.Theorems.KappaDowker.Normal
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
+import TopologyByExample.Theorems.MediumCluster8MainClosures
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Morita.Balogh.Basic
 import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -112,6 +113,7 @@ import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -247,13 +249,11 @@ private theorem factNMPTWF53JF3B : FirstCountableTopology (spF7PAIEFFWAVZ) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionAP6WOTVCTF3J : Nonempty ℚ := by
-  have h61 : Nonempty ℚ := inferInstance
-  exact h61
-private theorem fact72UDKH65DIFR : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spF7PAIEFFWAVZ)) :=
-  have _h62 : Nonempty ℚ := conditionAP6WOTVCTF3J
-  propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (ℚ)))
+  have h60 : Nonempty ℚ := inferInstance
+  exact h60
 private theorem factABFYN5AZQCH7 : ¬(TopologyByExample.SequentiallyDiscreteSpace (spF7PAIEFFWAVZ)) :=
-  propLogicHSOW4744KAQM _ _ fact72UDKH65DIFR (fun _ ↦ «conditional_rule.sequentially-discrete-implies-totally-path-disconnected» (X := (spF7PAIEFFWAVZ)))
+  have _h61 : Nonempty ℚ := conditionAP6WOTVCTF3J
+  propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-sequentially-discrete» (X := (ℚ)))
 private theorem factOKVCPTR6TKF5 : T1Space (sp7ALY4O5RK7E7) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared01.factXSHGWHYU6CNV factH4NWBPCWMPAW («conditional_rule.sum-t1» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.DoubleUltrafilter.Space)))
 private theorem factLGJZ64WWUPCK : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.DoubleUltrafilter.Space := TopologyByExample.DoubleUltrafilter.sequentiallyDiscreteSpace
@@ -343,8 +343,14 @@ private theorem factYHP6VQGJM2T7 : ¬(CompactSpace (spYMBQ5QKMTXQJ)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared01.factPEZDQN7TWYOS («conditional_rule.sum-compact» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.CoWeakPPointDeletion)))
 private theorem factZAZPQ2JZMLVN : ¬(CountablyCompactSpace (spYMBQ5QKMTXQJ)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared01.factRTFUNHT5CE3P («conditional_rule.sum-countably-compact» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.CoWeakPPointDeletion)))
+private theorem factM7YDL52BGX7T : CompactSpace TopologyByExample.CoWeakPPointDeletion := TopologyByExample.CoWeakPPointDeletion.compactSpace
+private theorem factV3BFXRYHAADE : SigmaCompactSpace TopologyByExample.CoWeakPPointDeletion :=
+  propLogic2ONNXVYZFURY _ _ factM7YDL52BGX7T (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.CoWeakPPointDeletion)))
+private theorem factOUJDI7LOXQKE : ¬(TopologicalSpace.SeparableSpace TopologyByExample.CoWeakPPointDeletion) := TopologyByExample.MediumCluster8MainClosures.CoWeakPPointDeletion.not_separableSpace
+private theorem fact2BMLWC6EQZ4W : ¬(Countable TopologyByExample.CoWeakPPointDeletion) :=
+  propLogicHSOW4744KAQM _ _ factOUJDI7LOXQKE (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.CoWeakPPointDeletion)))
 private theorem factL6IAGEWTEG3R : ¬(TopologyByExample.AnticompactSpace TopologyByExample.CoWeakPPointDeletion) :=
-  propLogicT6Q6UI2ZKA6R _ _ _ factDLKAG24ENTED fact3ZMJO2IGG4YD (fun _ _ ↦ «conditional_rule.anticompact-t1-implies-kc-space» (X := (TopologyByExample.CoWeakPPointDeletion)))
+  propLogicT6Q6UI2ZKA6R _ _ _ factV3BFXRYHAADE fact2BMLWC6EQZ4W (fun _ _ ↦ «conditional_rule.anticompact-sigma-compact-implies-countable» (X := (TopologyByExample.CoWeakPPointDeletion)))
 private theorem factVYNYRGF62ZSV : ¬(TopologyByExample.AnticompactSpace (spYMBQ5QKMTXQJ)) :=
   propLogicEORSNBC7IGRK _ _ _ factL6IAGEWTEG3R («conditional_rule.sum-anticompact» (X := (TopologyByExample.CrossFan)) (Y := (TopologyByExample.CoWeakPPointDeletion)))
 private theorem factJXH4AJKY7ICC : ¬(LocallyCompactSpace (spYMBQ5QKMTXQJ)) :=
@@ -424,17 +430,17 @@ private theorem factWRRGVTW3GRPQ : ¬(TopologyByExample.KCSquare (spDHHJ35JNC3IP
 private theorem fact6WXRHYPFUXIJ : ¬(T2Space (spDHHJ35JNC3IP)) :=
   propLogicEORSNBC7IGRK _ _ _ factKNYI5WKVRBRH («conditional_rule.sum-t2» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.DoubleUltrafilter.Space)))
 private theorem factZE45X2SKL3TN : ¬(Finite (WithDiscreteTopology ℝ)) :=
-  have h229 : Uncountable (WithDiscreteTopology ℝ) := ⟨TopologyByExample.DiscreteReals.not_countable⟩
-  let : Uncountable (WithDiscreteTopology ℝ) := h229
-  have h230 : Infinite (WithDiscreteTopology ℝ) := (by
+  have h231 : Uncountable (WithDiscreteTopology ℝ) := ⟨TopologyByExample.DiscreteReals.not_countable⟩
+  let : Uncountable (WithDiscreteTopology ℝ) := h231
+  have h232 : Infinite (WithDiscreteTopology ℝ) := (by
     let X := WithDiscreteTopology ℝ
-    let h_uncountable := h229
+    let h_uncountable := h231
     exact (inferInstance))
-  let : Infinite (WithDiscreteTopology ℝ) := h230
+  let : Infinite (WithDiscreteTopology ℝ) := h232
   (by
     let X := WithDiscreteTopology ℝ
-    let h_uncountable := h229
-    let h_infinite := h230
+    let h_uncountable := h231
+    let h_infinite := h232
     exact (Infinite.not_finite))
 private theorem fact3HNWCMST3GC6 : ¬(CompactSpace (WithDiscreteTopology ℝ)) :=
   propLogicNXLAYIACK4BU _ _ _ factK3FZUPELK5WB factZE45X2SKL3TN (fun _ _ ↦ «conditional_rule.discrete-compact-implies-finite» (X := (WithDiscreteTopology ℝ)))
@@ -502,11 +508,11 @@ private theorem factORBRTPO755C3 : ¬(CompactSpace ℝ) := TopologyByExample.Rea
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionAS4LBJNNV7EO : Nonempty ℝ := by
-  have h291 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
-  exact h291
+  have h293 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
+  exact h293
 private theorem factWNG4EI44ISMV : ¬(CompactSpace (ℝ × ℝ)) :=
-  have _h292 : Nonempty ℝ := conditionAS4LBJNNV7EO
-  have _h293 : Nonempty ℝ := conditionAS4LBJNNV7EO
+  have _h294 : Nonempty ℝ := conditionAS4LBJNNV7EO
+  have _h295 : Nonempty ℝ := conditionAS4LBJNNV7EO
   propLogicZ3UQKDYSAYKN _ _ factORBRTPO755C3 («conditional_rule.product-compact» (X := (ℝ)) (Y := (ℝ)))
 private theorem factPAGJRRNRMWXP : ¬(CompactSpace (sp7YPLHGQOQHDZ)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factWNG4EI44ISMV («conditional_rule.sum-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.CoWeakPPointDeletion)))
@@ -516,7 +522,7 @@ private theorem factDGXUNJMN4EFA : ¬(TopologyByExample.PseudocompactSpace ℝ) 
 private theorem factTIV5CEZL3I3A : ¬(CountablyCompactSpace ℝ) :=
   propLogicHSOW4744KAQM _ _ factDGXUNJMN4EFA (fun _ ↦ «conditional_rule.countably-compact-implies-pseudocompact» (X := (ℝ)))
 private theorem fact55C6O5O5UOHE : ¬(CountablyCompactSpace (ℝ × ℝ)) :=
-  have _h302 : Nonempty ℝ := conditionAS4LBJNNV7EO
+  have _h304 : Nonempty ℝ := conditionAS4LBJNNV7EO
   propLogicAHLBXSEGHYIE _ _ factTIV5CEZL3I3A («conditional_rule.product-countably-compact-first-factor» (X := (ℝ)) (Y := (ℝ)))
 private theorem factURUA3HNYOLHY : ¬(CountablyCompactSpace (sp7YPLHGQOQHDZ)) :=
   propLogic6LDRQV7FJAA5 _ _ _ fact55C6O5O5UOHE («conditional_rule.sum-countably-compact» (X := (ℝ × ℝ)) (Y := (TopologyByExample.CoWeakPPointDeletion)))
@@ -549,13 +555,13 @@ private theorem fact4BBKP5N23GQD : ¬(FirstCountableTopology (sp7YPLHGQOQHDZ)) :
   propLogicEORSNBC7IGRK _ _ _ factMSFFISWBFGSQ («conditional_rule.sum-first-countable» (X := (ℝ × ℝ)) (Y := (TopologyByExample.CoWeakPPointDeletion)))
 private theorem factPSYBIFCRYUXC : ¬(TopologyByExample.FixedPointProperty ℝ) := TopologyByExample.PolishSpaces.realLine_not_fixedPointProperty
 private theorem factYKIZMQEO6HX5 : ¬(Subsingleton ℝ) :=
-  have _h334 : Nonempty ℝ := conditionAS4LBJNNV7EO
+  have _h336 : Nonempty ℝ := conditionAS4LBJNNV7EO
   propLogicBTI3WTX5LYSO _ _ factPSYBIFCRYUXC (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := (ℝ)))
 private theorem factDQMQPY6ZDENH : ¬(TopologyByExample.TotallyPathDisconnectedSpace ℝ) :=
   propLogicCEAWPNL42FWE _ _ _ factNJHBFIV6BQT5 factYKIZMQEO6HX5 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (ℝ)))
 private theorem factS5H3A2KC76TZ : ¬(TopologyByExample.TotallyPathDisconnectedSpace (ℝ × ℝ)) :=
-  have _h337 : Nonempty ℝ := conditionAS4LBJNNV7EO
-  have _h338 : Nonempty ℝ := conditionAS4LBJNNV7EO
+  have _h339 : Nonempty ℝ := conditionAS4LBJNNV7EO
+  have _h340 : Nonempty ℝ := conditionAS4LBJNNV7EO
   propLogicZ3UQKDYSAYKN _ _ factDQMQPY6ZDENH («conditional_rule.product-totally-path-disconnected» (X := (ℝ)) (Y := (ℝ)))
 private theorem factZDJFG2ITOUN5 : ¬(TopologyByExample.SequentiallyDiscreteSpace (ℝ × ℝ)) :=
   propLogicHSOW4744KAQM _ _ factS5H3A2KC76TZ (fun _ ↦ «conditional_rule.sequentially-discrete-implies-totally-path-disconnected» (X := (ℝ × ℝ)))
@@ -595,14 +601,11 @@ private theorem factAKFJW4SKR6VT : TopologyByExample.SequentiallyDiscreteSpace (
   propLogicWZFWVUAVDWQS _ _ _ factUAMXKSPRCM6K factO42ZVMWOG7OM («conditional_rule.sum-sequentially-discrete» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.CoWeakPPointDeletion)))
 private theorem factOU6T6DYVGPI2 : ¬(TopologyByExample.CountablyTightSpace (spCZUPRA3U3I7J)) :=
   propLogicEORSNBC7IGRK _ _ _ factMGKDNQX3R2NN («conditional_rule.sum-countable-tightness» (X := (WithDiscreteTopology ℝ)) (Y := (TopologyByExample.CoWeakPPointDeletion)))
-private theorem factM7YDL52BGX7T : CompactSpace TopologyByExample.CoWeakPPointDeletion := TopologyByExample.CoWeakPPointDeletion.compactSpace
 private theorem factI3WSELDQ2GES : CountablyCompactSpace TopologyByExample.CoWeakPPointDeletion :=
   propLogic2ONNXVYZFURY _ _ factM7YDL52BGX7T (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.CoWeakPPointDeletion)))
-private theorem factM5UFPETHNGH5 : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CollapsedSpine.Compactification := TopologyByExample.CollapsedSpine.sequentiallyDiscreteSpace
-private theorem factLS5Z2D352HNO : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CollapsedSpine.Compactification :=
-  propLogic2ONNXVYZFURY _ _ factM5UFPETHNGH5 (fun _ ↦ «conditional_rule.sequentially-discrete-implies-totally-path-disconnected» (X := (TopologyByExample.CollapsedSpine.Compactification)))
+private theorem factEYN4I7ULU56S : TotallyDisconnectedSpace TopologyByExample.CollapsedSpine.Compactification := TopologyByExample.MediumCluster8MainClosures.CollapsedSpine.totallyDisconnectedSpace
 private theorem factOZEB4ZALXPJN : T1Space TopologyByExample.CollapsedSpine.Compactification :=
-  propLogicOVQ5B3QYRHE2 _ _ factLS5Z2D352HNO (fun _ ↦ «conditional_rule.totally-path-disconnected-implies-t1» (X := (TopologyByExample.CollapsedSpine.Compactification)))
+  propLogicOVQ5B3QYRHE2 _ _ factEYN4I7ULU56S (fun _ ↦ «conditional_rule.totally-disconnected-implies-t1» (X := (TopologyByExample.CollapsedSpine.Compactification)))
 private theorem factLDDDHBTA5CVN : T1Space (spNHORRD5HA4W3) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared01.factKCYQ4WTUEYT4 factOZEB4ZALXPJN («conditional_rule.sum-t1» (X := (TopologyByExample.MisraE0)) (Y := (TopologyByExample.CollapsedSpine.Compactification)))
 private theorem factYQ7EF2LPRHJW : TopologyByExample.KCSpace TopologyByExample.CollapsedSpine.Compactification := TopologyByExample.CollapsedSpine.kcSpace
@@ -651,6 +654,7 @@ private theorem fact7D67PBWMZ47Q : ¬(FirstCountableTopology TopologyByExample.C
   propLogicT6Q6UI2ZKA6R _ _ _ factPKGZP4EKUJ3T factWBR4XTR3WA5S (fun _ _ ↦ «conditional_rule.first-countable-unique-sequential-limits-implies-t2» (X := (TopologyByExample.CollapsedSpine.Compactification)))
 private theorem factEGYCIP4D3RDL : ¬(FirstCountableTopology (spNHORRD5HA4W3)) :=
   propLogicEORSNBC7IGRK _ _ _ fact7D67PBWMZ47Q («conditional_rule.sum-first-countable» (X := (TopologyByExample.MisraE0)) (Y := (TopologyByExample.CollapsedSpine.Compactification)))
+private theorem factM5UFPETHNGH5 : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CollapsedSpine.Compactification := TopologyByExample.CollapsedSpine.sequentiallyDiscreteSpace
 private theorem factSFKHYRPZD7XF : TopologyByExample.SequentiallyDiscreteSpace (spNHORRD5HA4W3) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared01.factTTBLEUH3HN7G factM5UFPETHNGH5 («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.MisraE0)) (Y := (TopologyByExample.CollapsedSpine.Compactification)))
 private theorem factIMFQNTC5VBSC : ¬(TopologyByExample.CountablyTightSpace (spNHORRD5HA4W3)) :=
