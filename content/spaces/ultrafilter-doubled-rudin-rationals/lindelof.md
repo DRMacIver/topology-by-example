@@ -5,4 +5,4 @@ lean: TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudin
 ---
 ## Proof
 
-The duplicate copy of  \times \{0\}$ is an uncountable closed discrete subset. $\blacksquare$
+The duplicate copy of $R \times \{0\}$ is an uncountable closed discrete subset. $\blacksquare$

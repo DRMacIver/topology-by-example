@@ -198,6 +198,7 @@ public import TopologyByExample.Theorems.LindelofCharacterBound
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
+public import TopologyByExample.Theorems.LiphamObstructionsWave3
 public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalCharacter
 public import TopologyByExample.Theorems.LocallyCompactCompression
@@ -2435,6 +2436,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [T
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] :
     DiscreteTopology X :=
     TopologyByExample.HomeoGroups.separable_cdh_uniquelyHomogeneous_discrete
+-- separable-hyperconnected-cdh-implies-homogeneous: Separable hyperconnected countable dense homogeneous spaces are homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [PreirreducibleSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+    TopologyByExample.HomogeneousSpace X :=
+    TopologyByExample.homogeneousSpace_of_separable_preirreducible_cdh
 -- separable-locally-connected-t1-nondegenerate-biconnected-implies-has-countable-dispersion-set: Separable locally connected nondegenerate T1 biconnected spaces have a countable dispersion set
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
     TopologyByExample.HasCountableDispersionSet X :=

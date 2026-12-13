@@ -224,6 +224,7 @@ public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
 public import TopologyByExample.Theorems.LiphamObstructionsWave2
+public import TopologyByExample.Theorems.LiphamObstructionsWave3
 public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.LowerSetTopology
@@ -2318,6 +2319,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [L
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [LindelofSpace X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
     ¬(TopologyByExample.CountableDenseHomogeneousSpace X) :=
     TopologyByExample.not_cdh_of_separable_locallyConnected_lindelof_t1_biconnected
+-- separable-locally-connected-t1-nondegenerate-biconnected-cdh-implies-homogeneous: Separable locally connected nondegenerate T1 biconnected countable dense homogeneous spaces are homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+    TopologyByExample.HomogeneousSpace X :=
+    TopologyByExample.homogeneousSpace_of_separable_locallyConnected_t1_biconnected_cdh
 -- separable-locally-connected-t1-nondegenerate-biconnected-implies-not-baire: Separable locally connected nondegenerate T1 biconnected spaces are not Baire
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
     ¬(BaireSpace X) :=

@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Lipham Spaces
 subtitle: A Work-in-Progress Partial Classification of Nineteen Properties of Nondegenerate Dispersion-Free Biconnected T1 Spaces
-version: "0.8.0"
+version: "0.9.0"
 date: "2026-12-13"
 slice: lipham-spaces
 summary: >-
@@ -17,8 +17,9 @@ summary: >-
   perfectly normal, paracompact, Lindelof, Baire, non-compact, non-sigma-compact,
   not locally connected, with a countable dispersion set) alongside homogeneity
   and countable dense homogeneity. Lean 4-verified exclusion theorems (including
-  seven locally-connected hyperconnectedness obstructions via Hewitt's
-  dispersion-character resolvability theorem) restrict the nineteen-property
-  classification to 872 candidate profiles, of which 18 are realised by complete
-  ZFC witnesses and 3 are realised conditionally under CH, closing both truth
-  values of all nineteen studied properties.
+  eight locally-connected hyperconnectedness obstructions via Hewitt's
+  dispersion-character resolvability theorem and separable hyperconnected CDH
+  homogeneity) restrict the nineteen-property classification to 871 candidate
+  profiles, of which 24 are realised by complete ZFC witnesses (including 11 of
+  the 24 locally-connected candidates) and 5 are realised conditionally under CH,
+  closing both truth values of all nineteen studied properties.

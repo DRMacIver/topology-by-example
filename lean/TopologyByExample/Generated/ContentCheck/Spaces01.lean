@@ -55,6 +55,7 @@ public import TopologyByExample.Spaces.HewittTelophase
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.LeftRay
+public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongLexicographicOrder
 public import TopologyByExample.Spaces.MarkerSeparation
@@ -1641,6 +1642,41 @@ example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.ThreeSphe
 -- Condition nonempty of three-sphere
 example : Nonempty TopologyByExample.ThreeSphere :=
     inferInstance
+-- ultrafilter-baire-extension
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterBaireExtension := inferInstance
+-- ultrafilter-baire-extension: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension :=
+    TopologyByExample.UltrafilterBaireExtension.biconnectedSpace
+-- ultrafilter-baire-extension: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension) :=
+    TopologyByExample.UltrafilterBaireExtension.not_hasDispersionPoint
+-- ultrafilter-baire-extension: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterBaireExtension) :=
+    TopologyByExample.UltrafilterBaireExtension.not_homogeneousSpace
+-- ultrafilter-baire-extension: lindelof = true
+example : LindelofSpace TopologyByExample.UltrafilterBaireExtension :=
+    TopologyByExample.UltrafilterBaireExtension.lindelofSpace
+-- ultrafilter-baire-extension: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension :=
+    TopologyByExample.UltrafilterBaireExtension.locallyConnectedSpace
+-- ultrafilter-baire-extension: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterBaireExtension :=
+    TopologyByExample.UltrafilterBaireExtension.separableSpace
+-- ultrafilter-baire-extension: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.UltrafilterBaireExtension) :=
+    TopologyByExample.UltrafilterBaireExtension.not_sigmaCompactSpace
+-- ultrafilter-baire-extension: t1 = true
+example : T1Space TopologyByExample.UltrafilterBaireExtension :=
+    TopologyByExample.UltrafilterBaireExtension.t1Space
+-- ultrafilter-baire-extension: t2 = false
+example : ¬(T2Space TopologyByExample.UltrafilterBaireExtension) :=
+    TopologyByExample.UltrafilterBaireExtension.not_t2Space
+-- Condition nonempty of ultrafilter-baire-extension
+example : Nonempty TopologyByExample.UltrafilterBaireExtension :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-baire-extension
+example : Nontrivial TopologyByExample.UltrafilterBaireExtension :=
+    TopologyByExample.UltrafilterBaireExtension.nontrivial
 -- ultrafilter-corkscrew-tree-non-urysohn
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := inferInstance
 -- ultrafilter-corkscrew-tree-non-urysohn: baire = false

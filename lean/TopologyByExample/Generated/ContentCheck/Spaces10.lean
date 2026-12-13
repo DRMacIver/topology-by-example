@@ -73,6 +73,7 @@ public import TopologyByExample.Spaces.NestedRectangles
 public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Spaces.NonUrysohnMinimal
 public import TopologyByExample.Spaces.NovakCofiniteExtension
+public import TopologyByExample.Spaces.OmegaOnePointMillerSet
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenNatSierpinskiCircle
@@ -1480,6 +1481,53 @@ example : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.Spac
 -- Condition nonempty of novak-cofinite-extension-square
 example : Nonempty (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
     inferInstance
+-- omega-one-point-miller-set
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.OmegaOnePointMillerSet := inferInstance
+-- omega-one-point-miller-set: baire = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : BaireSpace TopologyByExample.OmegaOnePointMillerSet :=
+    TopologyByExample.OmegaOnePointMillerSet.baireSpace required_pos_ch
+-- omega-one-point-miller-set: biconnected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOnePointMillerSet :=
+    TopologyByExample.OmegaOnePointMillerSet.biconnectedSpace required_pos_ch
+-- omega-one-point-miller-set: countable-dense-homogeneous = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.OmegaOnePointMillerSet) :=
+    TopologyByExample.OmegaOnePointMillerSet.not_countableDenseHomogeneousSpace required_pos_ch
+-- omega-one-point-miller-set: first-countable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : FirstCountableTopology TopologyByExample.OmegaOnePointMillerSet :=
+    TopologyByExample.OmegaOnePointMillerSet.firstCountableTopology required_pos_ch
+-- omega-one-point-miller-set: has-countable-dispersion-set = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HasCountableDispersionSet TopologyByExample.OmegaOnePointMillerSet :=
+    TopologyByExample.OmegaOnePointMillerSet.hasCountableDispersionSet required_pos_ch
+-- omega-one-point-miller-set: has-dispersion-point = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.OmegaOnePointMillerSet) :=
+    TopologyByExample.OmegaOnePointMillerSet.not_hasDispersionPoint required_pos_ch
+-- omega-one-point-miller-set: homogeneous = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.OmegaOnePointMillerSet) :=
+    TopologyByExample.OmegaOnePointMillerSet.not_homogeneousSpace required_pos_ch
+-- omega-one-point-miller-set: lindelof = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LindelofSpace TopologyByExample.OmegaOnePointMillerSet) :=
+    TopologyByExample.OmegaOnePointMillerSet.not_lindelofSpace required_pos_ch
+-- omega-one-point-miller-set: locally-connected = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LocallyConnectedSpace TopologyByExample.OmegaOnePointMillerSet) :=
+    TopologyByExample.OmegaOnePointMillerSet.not_locallyConnectedSpace required_pos_ch
+-- omega-one-point-miller-set: paracompact = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ParacompactSpace TopologyByExample.OmegaOnePointMillerSet) :=
+    TopologyByExample.OmegaOnePointMillerSet.not_paracompactSpace required_pos_ch
+-- omega-one-point-miller-set: separable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace TopologyByExample.OmegaOnePointMillerSet :=
+    TopologyByExample.OmegaOnePointMillerSet.separableSpace required_pos_ch
+-- omega-one-point-miller-set: t1 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T1Space TopologyByExample.OmegaOnePointMillerSet :=
+    TopologyByExample.OmegaOnePointMillerSet.t1Space required_pos_ch
+-- omega-one-point-miller-set: t2 = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T2Space TopologyByExample.OmegaOnePointMillerSet) :=
+    TopologyByExample.OmegaOnePointMillerSet.not_t2Space required_pos_ch
+-- Condition nonempty of omega-one-point-miller-set
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty TopologyByExample.OmegaOnePointMillerSet :=
+    TopologyByExample.OmegaOnePointMillerSet.nonempty required_pos_ch
+-- Condition nontrivial of omega-one-point-miller-set
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.OmegaOnePointMillerSet :=
+    TopologyByExample.OmegaOnePointMillerSet.nontrivial required_pos_ch
 -- omega-one-tail-long-circle
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailLongCircle := inferInstance
 -- omega-one-tail-long-circle: arc-connected = true

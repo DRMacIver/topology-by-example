@@ -39,6 +39,12 @@ sparse:
   - recipe: asymmetric-baire-miller-set
     axioms:
     - ch
+  - recipe: omega-one-point-miller-set
+    axioms:
+    - ch
+  - recipe: metric-port-bouquet-ordinal
+    axioms:
+    - ch
 lean:
   module: TopologyByExample.Slices.LiphamSpaces.StudyClassification
   correctness: TopologyByExample.Slices.LiphamSpaces.Classification.classify_correct
@@ -77,16 +83,16 @@ Polish Lipham space would be simultaneously completely metrizable, separable, pe
 paracompact, Lindelöf, Baire, non-compact, non-$\sigma$-compact, not locally connected, and would
 have a countable dispersion set; studying these properties over general Lipham spaces maps the
 exact obstructions and constructions along the road toward (or ruling out) a Polish example.
-Implications among the nineteen studied properties restrict every Lipham space to a cover of 872
+Implications among the nineteen studied properties restrict every Lipham space to a cover of 871
 candidate combinations.
 
 ## Examples in ZFC
 
-In ZFC, 18 of the 872 candidate combinations are currently realised:
+In ZFC, 24 of the 871 candidate combinations are currently realised:
 
-- eleven non-Hausdorff ultrafilter and doubled constructions spanning compactness, paracompactness,
-  local connectedness, separability, Lindelöfness, homogeneity, countable dense homogeneity, and
-  countable dispersion sets: the
+- seventeen non-Hausdorff ultrafilter and doubled constructions spanning compactness,
+  paracompactness, local connectedness, separability, Lindelöfness, homogeneity, countable dense
+  homogeneity, and countable dispersion sets: the
   [free ultrafilter topology](../spaces/free-ultrafilter-topology/index.md), the
   [compactified free ultrafilter topology on $\mathbb{N}$](../spaces/compact-ultrafilter-topology/index.md),
   the [compact ultrafilter doubled Cantor space](../spaces/compact-ultrafilter-doubled-cantor/index.md)
@@ -103,8 +109,20 @@ In ZFC, 18 of the 872 candidate combinations are currently realised:
   (locally connected, separable, non-Lindelöf, non-homogeneous), the
   [ultrafilter discrete extension by $\omega_1$](../spaces/ultrafilter-discrete-extension/index.md)
   (locally connected, separable, non-Lindelöf, homogeneous, countable dense homogeneous), the
+  [ultrafilter Baire extension](../spaces/ultrafilter-baire-extension/index.md)
+  (locally connected, separable, Lindelöf, non-$\sigma$-compact, non-homogeneous), the
+  [ultrafilter half-compact extension](../spaces/ultrafilter-half-compact-extension/index.md)
+  (locally connected, separable, $\sigma$-compact, non-compact, non-homogeneous), the
   [countably incomplete uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$](../spaces/uniform-ultrafilter-omega1/index.md)
-  (homogeneous, locally connected, non-separable, with no countable dispersion set), and the
+  (homogeneous, locally connected, non-separable, with no countable dispersion set), the
+  [compactified countably incomplete uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$](../spaces/compact-uniform-ultrafilter-omega1/index.md)
+  (compact, locally connected, non-separable, non-homogeneous), the
+  [Lindelöf countably incomplete uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$](../spaces/lindelof-uniform-ultrafilter-omega1/index.md)
+  (Lindelöf, non-$\sigma$-compact, locally connected, non-separable, non-homogeneous), the
+  [$\sigma$-compact countably incomplete uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$](../spaces/sigma-compact-uniform-ultrafilter-omega1/index.md)
+  ($\sigma$-compact, non-compact, locally connected, non-separable, non-homogeneous), the
+  [non-homogeneous countably incomplete uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$](../spaces/non-homogeneous-uniform-ultrafilter-omega1/index.md)
+  (locally connected, non-Lindelöf, non-separable, non-homogeneous), and the
   [uniform ultrafilter doubled Cantor space](../spaces/uniform-ultrafilter-doubled-cantor/index.md)
   (non-separable, non-Lindelöf, non-paracompact, not locally connected, non-homogeneous, with no
   countable dispersion set);
@@ -126,20 +144,26 @@ In ZFC, 18 of the 872 candidate combinations are currently realised:
   [bridge tree over a point](../spaces/bridge-tree-point/index.md)
   ($T_6 \land \mathrm{Para}$).
 
-Under the [continuum hypothesis](../axioms/ch.md), 3 additional candidate combinations are realised:
+Under the [continuum hypothesis](../axioms/ch.md), 5 additional candidate combinations are realised:
 the [complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md)
 (completely metrizable, non-separable, Baire, non-homogeneous, with a countable dispersion set),
 the [doubled-point Baire Miller biconnected set](../spaces/doubled-baire-miller-set/index.md)
 (non-Hausdorff, second countable, paracompact, Baire, non-homogeneous, non-CDH, with a countable
-dispersion set), and the
+dispersion set), the
 [asymmetric Baire Miller biconnected set](../spaces/asymmetric-baire-miller-set/index.md)
 (separable, metrizable, Baire, non-completely-metrizable, non-homogeneous, non-CDH, with a
-countable dispersion set). Together, these twenty-one witnesses realise both truth values of all
-nineteen studied properties.
+countable dispersion set), the
+[$\omega_1$-multiplied-point Baire Miller biconnected set](../spaces/omega-one-point-miller-set/index.md)
+(non-Hausdorff, first countable, separable, non-Lindelöf, non-paracompact, Baire, non-homogeneous,
+non-CDH, with a countable dispersion set), and the
+[metric port bouquet over $\omega_1$](../spaces/metric-port-bouquet-ordinal/index.md)
+(completely normal, not perfectly normal, non-first-countable, non-separable, non-paracompact,
+Baire, non-homogeneous, with a countable dispersion set). Together, these twenty-nine witnesses
+realise both truth values of all nineteen studied properties.
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 18 of the 872 candidate combinations are
-realised in ZFC, 3 additional candidate combinations are realised under $\mathsf{CH}$, and 851
+This is a work-in-progress partial classification: 24 of the 871 candidate combinations are
+realised in ZFC, 5 additional candidate combinations are realised under $\mathsf{CH}$, and 842
 candidate combinations remain without a checked resolution. An unresolved candidate records only
 the absence of an example or refutation here, not an open problem in the literature.

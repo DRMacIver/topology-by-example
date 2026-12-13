@@ -60,6 +60,7 @@ public import TopologyByExample.Spaces.IrrationalCoordinateCategory
 public import TopologyByExample.Spaces.IrrationalCoordinatePlane
 public import TopologyByExample.Spaces.IrrationalCoordinateProperties
 public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.LongLexicographicOrder
 public import TopologyByExample.Spaces.LongLexicographicProduct
 public import TopologyByExample.Spaces.NovakCompleteNormal
@@ -525,6 +526,44 @@ example : Nonempty TopologyByExample.CodedCylinderSpace.Point :=
 -- Condition nontrivial of coded-cylinder-space
 example : Nontrivial TopologyByExample.CodedCylinderSpace.Point :=
     inferInstance
+-- compact-uniform-ultrafilter-omega1
+noncomputable example : TopologicalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := inferInstance
+-- compact-uniform-ultrafilter-omega1: baire = false
+example : ¬(BaireSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.CompactUniformUltrafilterOmegaOne.not_baireSpace
+-- compact-uniform-ultrafilter-omega1: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne :=
+    TopologyByExample.CompactUniformUltrafilterOmegaOne.biconnectedSpace
+-- compact-uniform-ultrafilter-omega1: compact = true
+example : CompactSpace TopologyByExample.CompactUniformUltrafilterOmegaOne :=
+    TopologyByExample.CompactUniformUltrafilterOmegaOne.compactSpace
+-- compact-uniform-ultrafilter-omega1: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.CompactUniformUltrafilterOmegaOne.not_hasCountableDispersionSet
+-- compact-uniform-ultrafilter-omega1: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.CompactUniformUltrafilterOmegaOne.not_hasDispersionPoint
+-- compact-uniform-ultrafilter-omega1: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.CompactUniformUltrafilterOmegaOne.not_homogeneousSpace
+-- compact-uniform-ultrafilter-omega1: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.CompactUniformUltrafilterOmegaOne :=
+    TopologyByExample.CompactUniformUltrafilterOmegaOne.locallyConnectedSpace
+-- compact-uniform-ultrafilter-omega1: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.CompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.CompactUniformUltrafilterOmegaOne.not_separableSpace
+-- compact-uniform-ultrafilter-omega1: t1 = true
+example : T1Space TopologyByExample.CompactUniformUltrafilterOmegaOne :=
+    TopologyByExample.CompactUniformUltrafilterOmegaOne.t1Space
+-- compact-uniform-ultrafilter-omega1: t2 = false
+example : ¬(T2Space TopologyByExample.CompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.CompactUniformUltrafilterOmegaOne.not_t2Space
+-- Condition nonempty of compact-uniform-ultrafilter-omega1
+example : Nonempty TopologyByExample.CompactUniformUltrafilterOmegaOne :=
+    inferInstance
+-- Condition nontrivial of compact-uniform-ultrafilter-omega1
+example : Nontrivial TopologyByExample.CompactUniformUltrafilterOmegaOne :=
+    TopologyByExample.CompactUniformUltrafilterOmegaOne.nontrivial
 -- concentric-circles
 noncomputable example : TopologicalSpace TopologyByExample.ConcentricCircles := inferInstance
 -- concentric-circles: cardinality-c = true
@@ -1248,6 +1287,47 @@ assert_standard_axioms TopologyByExample.LexicographicSquare.joined_iff
 -- Condition nonempty of lexicographic-square
 example : Nonempty TopologyByExample.LexicographicSquare :=
     inferInstance
+-- lindelof-uniform-ultrafilter-omega1
+noncomputable example : TopologicalSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne := inferInstance
+-- lindelof-uniform-ultrafilter-omega1: baire = false
+example : ¬(BaireSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) :=
+    TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_baireSpace
+-- lindelof-uniform-ultrafilter-omega1: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne :=
+    TopologyByExample.LindelofUniformUltrafilterOmegaOne.biconnectedSpace
+-- lindelof-uniform-ultrafilter-omega1: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.LindelofUniformUltrafilterOmegaOne) :=
+    TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_hasCountableDispersionSet
+-- lindelof-uniform-ultrafilter-omega1: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.LindelofUniformUltrafilterOmegaOne) :=
+    TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_hasDispersionPoint
+-- lindelof-uniform-ultrafilter-omega1: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) :=
+    TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_homogeneousSpace
+-- lindelof-uniform-ultrafilter-omega1: lindelof = true
+example : LindelofSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne :=
+    TopologyByExample.LindelofUniformUltrafilterOmegaOne.lindelofSpace
+-- lindelof-uniform-ultrafilter-omega1: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne :=
+    TopologyByExample.LindelofUniformUltrafilterOmegaOne.locallyConnectedSpace
+-- lindelof-uniform-ultrafilter-omega1: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) :=
+    TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_separableSpace
+-- lindelof-uniform-ultrafilter-omega1: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.LindelofUniformUltrafilterOmegaOne) :=
+    TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_sigmaCompactSpace
+-- lindelof-uniform-ultrafilter-omega1: t1 = true
+example : T1Space TopologyByExample.LindelofUniformUltrafilterOmegaOne :=
+    TopologyByExample.LindelofUniformUltrafilterOmegaOne.t1Space
+-- lindelof-uniform-ultrafilter-omega1: t2 = false
+example : ¬(T2Space TopologyByExample.LindelofUniformUltrafilterOmegaOne) :=
+    TopologyByExample.LindelofUniformUltrafilterOmegaOne.not_t2Space
+-- Condition nonempty of lindelof-uniform-ultrafilter-omega1
+example : Nonempty TopologyByExample.LindelofUniformUltrafilterOmegaOne :=
+    inferInstance
+-- Condition nontrivial of lindelof-uniform-ultrafilter-omega1
+example : Nontrivial TopologyByExample.LindelofUniformUltrafilterOmegaOne :=
+    TopologyByExample.LindelofUniformUltrafilterOmegaOne.nontrivial
 -- long-lexicographic-product
 noncomputable example : TopologicalSpace TopologyByExample.LongLexicographicProduct := inferInstance
 -- long-lexicographic-product: biconnected = false
@@ -1347,6 +1427,44 @@ example : T0Space TopologyByExample.NatTopScottSpace :=
 -- Condition nonempty of nat-top-scott
 example : Nonempty TopologyByExample.NatTopScottSpace :=
     inferInstance
+-- non-homogeneous-uniform-ultrafilter-omega1
+noncomputable example : TopologicalSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne := inferInstance
+-- non-homogeneous-uniform-ultrafilter-omega1: baire = false
+example : ¬(BaireSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) :=
+    TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_baireSpace
+-- non-homogeneous-uniform-ultrafilter-omega1: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne :=
+    TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.biconnectedSpace
+-- non-homogeneous-uniform-ultrafilter-omega1: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) :=
+    TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_hasCountableDispersionSet
+-- non-homogeneous-uniform-ultrafilter-omega1: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) :=
+    TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_hasDispersionPoint
+-- non-homogeneous-uniform-ultrafilter-omega1: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) :=
+    TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_homogeneousSpace
+-- non-homogeneous-uniform-ultrafilter-omega1: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) :=
+    TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_lindelofSpace
+-- non-homogeneous-uniform-ultrafilter-omega1: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne :=
+    TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.locallyConnectedSpace
+-- non-homogeneous-uniform-ultrafilter-omega1: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) :=
+    TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_separableSpace
+-- non-homogeneous-uniform-ultrafilter-omega1: t1 = true
+example : T1Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne :=
+    TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.t1Space
+-- non-homogeneous-uniform-ultrafilter-omega1: t2 = false
+example : ¬(T2Space TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) :=
+    TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.not_t2Space
+-- Condition nonempty of non-homogeneous-uniform-ultrafilter-omega1
+example : Nonempty TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne :=
+    inferInstance
+-- Condition nontrivial of non-homogeneous-uniform-ultrafilter-omega1
+example : Nontrivial TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne :=
+    TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne.nontrivial
 -- omega-one-tail-rationals-indiscrete
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailRationalsIndiscrete := inferInstance
 -- omega-one-tail-rationals-indiscrete: arc-connected = false

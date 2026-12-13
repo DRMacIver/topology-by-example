@@ -77,6 +77,7 @@ public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
 public import TopologyByExample.Spaces.KModifiedMiller
 public import TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
 public import TopologyByExample.Spaces.LeftRay
+public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
@@ -1611,6 +1612,47 @@ example : Nonempty TopologyByExample.RightOrderIntegers :=
 -- Condition nontrivial of right-order-integers
 example : Nontrivial TopologyByExample.RightOrderIntegers :=
     inferInstance
+-- sigma-compact-uniform-ultrafilter-omega1
+noncomputable example : TopologicalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := inferInstance
+-- sigma-compact-uniform-ultrafilter-omega1: baire = false
+example : ¬(BaireSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_baireSpace
+-- sigma-compact-uniform-ultrafilter-omega1: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.biconnectedSpace
+-- sigma-compact-uniform-ultrafilter-omega1: compact = false
+example : ¬(CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_compactSpace
+-- sigma-compact-uniform-ultrafilter-omega1: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_hasCountableDispersionSet
+-- sigma-compact-uniform-ultrafilter-omega1: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_hasDispersionPoint
+-- sigma-compact-uniform-ultrafilter-omega1: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_homogeneousSpace
+-- sigma-compact-uniform-ultrafilter-omega1: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.locallyConnectedSpace
+-- sigma-compact-uniform-ultrafilter-omega1: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_separableSpace
+-- sigma-compact-uniform-ultrafilter-omega1: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.sigmaCompactSpace
+-- sigma-compact-uniform-ultrafilter-omega1: t1 = true
+example : T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.t1Space
+-- sigma-compact-uniform-ultrafilter-omega1: t2 = false
+example : ¬(T2Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_t2Space
+-- Condition nonempty of sigma-compact-uniform-ultrafilter-omega1
+example : Nonempty TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
+    inferInstance
+-- Condition nontrivial of sigma-compact-uniform-ultrafilter-omega1
+example : Nontrivial TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.nontrivial
 -- smyth-powerdomain-rationals
 noncomputable example : TopologicalSpace (TopologyByExample.SmythPowerdomain ℚ) := inferInstance
 -- smyth-powerdomain-rationals: baire = false

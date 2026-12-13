@@ -5,4 +5,4 @@ lean: TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudin
 ---
 ## Proof
 
-Points in the open base copy of  \times \mathbb{Q}$ admit Hausdorff open neighbourhoods, whereas no point in the open free-ultrafilter copy of $\mathbb{N}$ has a Hausdorff open neighbourhood. $\blacksquare$
+Points in the open base copy of $R \times \mathbb{Q}$ admit Hausdorff open neighbourhoods, whereas no point in the open free-ultrafilter copy of $\mathbb{N}$ has a Hausdorff open neighbourhood. $\blacksquare$

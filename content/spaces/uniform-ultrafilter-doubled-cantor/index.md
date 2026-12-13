@@ -4,7 +4,7 @@ construction: base
 conditions:
   - condition: nonempty
     status: lean
-    lean: TopologyByExample.UniformUltrafilterDoubledCantor.instNonempty
+    lean: instance
     lean_proof: "inferInstance"
   - condition: nontrivial
     status: lean

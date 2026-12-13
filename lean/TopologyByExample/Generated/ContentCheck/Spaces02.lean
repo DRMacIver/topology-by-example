@@ -55,6 +55,7 @@ public import TopologyByExample.Spaces.KModifiedHewittCorkscrew
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.KnasterDeletedPlankBouquet
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
+public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.MarkerSeparation
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
@@ -2546,6 +2547,38 @@ example : Nonempty TopologyByExample.TychonoffCorkscrew.Space :=
 -- Condition nontrivial of tychonoff-corkscrew
 example : Nontrivial TopologyByExample.TychonoffCorkscrew.Space :=
     inferInstance
+-- ultrafilter-half-compact-extension
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterHalfCompactExtension := inferInstance
+-- ultrafilter-half-compact-extension: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension :=
+    TopologyByExample.UltrafilterHalfCompactExtension.biconnectedSpace
+-- ultrafilter-half-compact-extension: compact = false
+example : ¬(CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) :=
+    TopologyByExample.UltrafilterHalfCompactExtension.not_compactSpace
+-- ultrafilter-half-compact-extension: countable = true
+example : Countable TopologyByExample.UltrafilterHalfCompactExtension :=
+    inferInstance
+-- ultrafilter-half-compact-extension: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension) :=
+    TopologyByExample.UltrafilterHalfCompactExtension.not_hasDispersionPoint
+-- ultrafilter-half-compact-extension: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension) :=
+    TopologyByExample.UltrafilterHalfCompactExtension.not_homogeneousSpace
+-- ultrafilter-half-compact-extension: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension :=
+    TopologyByExample.UltrafilterHalfCompactExtension.locallyConnectedSpace
+-- ultrafilter-half-compact-extension: t1 = true
+example : T1Space TopologyByExample.UltrafilterHalfCompactExtension :=
+    TopologyByExample.UltrafilterHalfCompactExtension.t1Space
+-- ultrafilter-half-compact-extension: t2 = false
+example : ¬(T2Space TopologyByExample.UltrafilterHalfCompactExtension) :=
+    TopologyByExample.UltrafilterHalfCompactExtension.not_t2Space
+-- Condition nonempty of ultrafilter-half-compact-extension
+example : Nonempty TopologyByExample.UltrafilterHalfCompactExtension :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-half-compact-extension
+example : Nontrivial TopologyByExample.UltrafilterHalfCompactExtension :=
+    TopologyByExample.UltrafilterHalfCompactExtension.nontrivial
 -- wazewski-universal-dendrite
 noncomputable example : TopologicalSpace TopologyByExample.UniversalDendriteConstruction.Space := inferInstance
 -- wazewski-universal-dendrite: arc-connected = true

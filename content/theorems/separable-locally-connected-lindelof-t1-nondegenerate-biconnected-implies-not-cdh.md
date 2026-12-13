@@ -8,8 +8,8 @@ lean: TopologyByExample.not_cdh_of_separable_locallyConnected_lindelof_t1_biconn
 ---
 ## Statement
 
-No [separable](../properties/separable.md), [locally connected](../properties/locally-connected.md), [Lindelöf](../properties/lindelof.md), [$](../properties/t1.md), [nondegenerate](../properties/nondegenerate.md), [biconnected](../properties/biconnected.md) space is [countable dense homogeneous](../properties/countable-dense-homogeneous.md).
+No [separable](../properties/separable.md), [locally connected](../properties/locally-connected.md), [Lindelöf](../properties/lindelof.md), [$T_1$](../properties/t1.md), [nondegenerate](../properties/nondegenerate.md), [biconnected](../properties/biconnected.md) space is [countable dense homogeneous](../properties/countable-dense-homogeneous.md).
 
 ## Proof
 
-Such a space $ is hyperconnected and admits a nonempty countable open subset $, which is automatically dense. If $ were countable dense homogeneous, then for every  \in X$ an autohomeomorphism mapping $ onto  \cup \{x\}$ would show that  \cup \{x\}$ is a countable open neighbourhood of $. By the Lindelöf property, countably many such neighbourhoods cover $, so $ is countable. Since $ is connected, $, and nondegenerate, both $ and  \setminus \{x_0\}$ are countable dense subsets, contradicting countable dense homogeneity. $\blacksquare$
+Such a space $X$ is hyperconnected and admits a nonempty countable open subset $U$, which is automatically dense. If $X$ were countable dense homogeneous, then for every $x \in X$ an autohomeomorphism mapping $U$ onto $U \cup \{x\}$ would show that $U \cup \{x\}$ is a countable open neighbourhood of $x$. By the Lindelöf property, countably many such neighbourhoods cover $X$, so $X$ is countable. Since $X$ is connected, $T_1$, and nondegenerate, both $X$ and $X \setminus \{x_0\}$ are countable dense subsets, contradicting countable dense homogeneity. $\blacksquare$

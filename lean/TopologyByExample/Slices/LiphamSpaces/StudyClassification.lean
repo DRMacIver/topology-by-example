@@ -49,18 +49,18 @@ theorem cover (r : Fin 19 → Bool) (hr : r ∈ TopologyByExample.Slices.LiphamS
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem upper_bound : TopologyByExample.Slices.LiphamSpaces.Witnesses.realisedRows.ncard ≤ 872 :=
+theorem upper_bound : TopologyByExample.Slices.LiphamSpaces.Witnesses.realisedRows.ncard ≤ 871 :=
   TopologyByExample.Slices.Sparse.ncard_le_of_cover _ TopologyByExample.Slices.LiphamSpaces.Candidates.candidates cover
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem bounds : TopologyByExample.Slices.LiphamSpaces.Witnesses.realisedRows.ncard ∈ Set.Icc 18 872 :=
+theorem bounds : TopologyByExample.Slices.LiphamSpaces.Witnesses.realisedRows.ncard ∈ Set.Icc 24 871 :=
   ⟨TopologyByExample.Slices.LiphamSpaces.Witnesses.lower_bound, upper_bound⟩
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- Classify an assignment using the selected witnesses and the exhaustive candidate cover. -/
-def classify (r : Fin 19 → Bool) : TopologyByExample.Slices.Sparse.Outcome 18 872 :=
+def classify (r : Fin 19 → Bool) : TopologyByExample.Slices.Sparse.Outcome 24 871 :=
   TopologyByExample.Slices.Sparse.classify TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows TopologyByExample.Slices.LiphamSpaces.Candidates.candidates r
 
 set_option maxHeartbeats 0 in
