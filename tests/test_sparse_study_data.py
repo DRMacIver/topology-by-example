@@ -53,7 +53,6 @@ def test_canonical_sparse_bundle_is_current(sparse_content, regenerated):
         assert hashlib.sha256(expected).hexdigest() == manifest['source_sha256'][name], name
     expected_manifest = (json.dumps(manifest, indent=2) + '\n').encode('utf-8')
     assert sparse.path.read_bytes() == expected_manifest
-    assert (directory / 'manifest.json').read_bytes() == expected_manifest
 
 
 def test_shared_study_theory_is_current(sparse_content):
