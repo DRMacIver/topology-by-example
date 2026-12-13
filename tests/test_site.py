@@ -1587,6 +1587,8 @@ def test_front_page_introduces_and_features(built, built_raw):
     html = (built.out / "index.html").read_text(encoding="utf-8")
     # the introduction is content/home.md's body, its links resolved
     assert 'A toy introduction that links <a href="properties/alpha.html">the property alpha</a>' in html
+    assert 'href="https://discord.gg/ee84kWSUgy"' in html
+    assert 'src="static/discord-crown.png"' in html and (built.out / "static/discord-crown.png").is_file()
     # Counts remain in the navigation without a second list below the introduction.
     assert 'class="stats"' not in html
     assert 'Spaces <span class="nav-count">5</span>' in html
