@@ -18,7 +18,14 @@ sys.path.insert(0, str(ROOT / "src"))
 from study_certificate import render_shared_theory
 from study_certificate_bundle import generate, write_bundle, check_bundle
 from topology_by_example.content import load_content, space_requirements, space_row
-from topology_by_example.sparse_studies import check_solution, selected_inventory, solution_id
+from topology_by_example.sparse_studies import (
+    WITNESSES_FORMAT,
+    check_solution,
+    ensure_sparse_manifests,
+    selected_inventory,
+    solution_id,
+    write_witnesses_config,
+)
 
 SHARED_THEORY = "TopologyByExample.Generated.StudyTheory"
 
@@ -62,6 +69,8 @@ def add_solution(content, study, inventory, problem_id, pattern):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--manifests-only", action="store_true",
+                        help="regenerate gitignored content/certificates/*/manifest.json files only")
     parser.add_argument("--output-root", type=Path, default=ROOT)
     parser.add_argument("--reselect-witnesses", nargs="+", metavar="STUDY", default=[],
                         help="compare recipes with proved named spaces in the specified studies")
@@ -71,6 +80,11 @@ def main():
                         help="select an existing existential solution for an uncovered study pattern")
     args = parser.parse_args()
     content = load_content()
+    if args.manifests_only:
+        updated = ensure_sparse_manifests(content, force=True)
+        for sid in updated:
+            print(f"Generated manifest {sid}", flush=True)
+        return
     additions = {}
     for item in args.add_solution:
         if item.count(":") != 2:
@@ -111,13 +125,27 @@ def main():
         manifest_path = args.output_root / study.sparse.path.relative_to(ROOT)
         encoded = json.dumps(manifest, indent=2) + "\n"
         if args.check:
-            check_bundle(sources, manifest, destination)
+            check_bundle(sources, manifest, destination, check_manifest=False)
             if manifest_path.read_text() != encoded:
                 raise ValueError(f"stale study manifest: {manifest_path}")
         else:
-            write_bundle(sources, manifest, destination)
+            write_bundle(sources, manifest, destination, write_manifest=False)
             manifest_path.parent.mkdir(parents=True, exist_ok=True)
             manifest_path.write_text(encoded)
+            if study.sparse.witnesses_path is not None:
+                wits = sorted(manifest["witnesses"], key=lambda w: w["proof_index"])
+                cfg = {
+                    "format": WITNESSES_FORMAT,
+                    "module_prefix": manifest["module_prefix"],
+                    "shared_theory_module": SHARED_THEORY,
+                }
+                if manifest.get("small_copies"):
+                    cfg["small_copies"] = True
+                if "import_plan" not in manifest:
+                    cfg["stable_imports"] = False
+                cfg["witnesses"] = [{"pattern": w["pattern"], "recipe": w["recipe"]} for w in wits]
+                witnesses_out = args.output_root / study.sparse.witnesses_path.relative_to(ROOT)
+                write_witnesses_config(witnesses_out, cfg)
         print(f"{'Checked' if args.check else 'Generated'} {study.id}", flush=True)
 
 

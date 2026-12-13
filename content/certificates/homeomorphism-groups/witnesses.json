@@ -1,0 +1,379 @@
+{
+  "format": "topology-by-example.sparse-witnesses.v1",
+  "module_prefix": "TopologyByExample.Slices.HomeomorphismGroups",
+  "shared_theory_module": "TopologyByExample.Generated.StudyTheory",
+  "witnesses": [
+    {
+      "pattern": "00000000001010000001000",
+      "recipe": "closed-extension(rationals)"
+    },
+    {
+      "pattern": "00000000001010000011000",
+      "recipe": "rationals-open-extension"
+    },
+    {
+      "pattern": "00000010001101000001000",
+      "recipe": "right-order-reals"
+    },
+    {
+      "pattern": "00000011101101011100100",
+      "recipe": "rationals"
+    },
+    {
+      "pattern": "00000011101101101001000",
+      "recipe": "cocountable-reals"
+    },
+    {
+      "pattern": "00000011101101111100100",
+      "recipe": "baire-space"
+    },
+    {
+      "pattern": "00000100000000001100100",
+      "recipe": "sum(two-rigid-dendrites, discrete-naturals)"
+    },
+    {
+      "pattern": "00000100000010000001000",
+      "recipe": "closed-extension(sum(open-rigid-dendrite, discrete-naturals))"
+    },
+    {
+      "pattern": "00000100000010000011000",
+      "recipe": "open-extension(sum(open-rigid-dendrite, discrete-naturals))"
+    },
+    {
+      "pattern": "00000100000010001100100",
+      "recipe": "sum(rigid-dendrite, discrete-naturals)"
+    },
+    {
+      "pattern": "00000100001000001101100",
+      "recipe": "closed-half-plane"
+    },
+    {
+      "pattern": "00000100001010000001000",
+      "recipe": "closed-extension(real-line)"
+    },
+    {
+      "pattern": "00000100001010000011000",
+      "recipe": "open-extension(real-line)"
+    },
+    {
+      "pattern": "00000100001010001100100",
+      "recipe": "reciprocal-sequence-and-interval"
+    },
+    {
+      "pattern": "00000100001010001101100",
+      "recipe": "half-open-interval"
+    },
+    {
+      "pattern": "00000100001010001110100",
+      "recipe": "sum(one-point-space, unit-interval)"
+    },
+    {
+      "pattern": "00000100001010001111100",
+      "recipe": "unit-interval"
+    },
+    {
+      "pattern": "00000100001101101100100",
+      "recipe": "sum(real-line, discrete-naturals)"
+    },
+    {
+      "pattern": "00000100001101101110100",
+      "recipe": "sum(finite-discrete, circle)"
+    },
+    {
+      "pattern": "00000100001111101100100",
+      "recipe": "real-line-plus-point"
+    },
+    {
+      "pattern": "00000100001111101110100",
+      "recipe": "sum(one-point-space, circle)"
+    },
+    {
+      "pattern": "00000111001100011111100",
+      "recipe": "dyadic-solenoid"
+    },
+    {
+      "pattern": "00000111001101111100100",
+      "recipe": "punctured-open-interval"
+    },
+    {
+      "pattern": "00000111001101111110100",
+      "recipe": "product(finite-discrete, circle)"
+    },
+    {
+      "pattern": "00000111101101001011000",
+      "recipe": "cofinite-naturals"
+    },
+    {
+      "pattern": "00000111101101101111100",
+      "recipe": "sphere"
+    },
+    {
+      "pattern": "00000111101101111100110",
+      "recipe": "discrete-naturals"
+    },
+    {
+      "pattern": "00000111101101111101100",
+      "recipe": "real-line"
+    },
+    {
+      "pattern": "00000111101101111110100",
+      "recipe": "cantor-set"
+    },
+    {
+      "pattern": "00000111101101111111100",
+      "recipe": "circle"
+    },
+    {
+      "pattern": "00110000001010000001000",
+      "recipe": "closed-extension(right-order-integers)"
+    },
+    {
+      "pattern": "00110000001010000011000",
+      "recipe": "open-extension(right-order-integers)"
+    },
+    {
+      "pattern": "00110010011100000001000",
+      "recipe": "right-order-integers"
+    },
+    {
+      "pattern": "01101100000000001100100",
+      "recipe": "three-open-rigid-dendrites"
+    },
+    {
+      "pattern": "01101100000000001110100",
+      "recipe": "three-rigid-dendrites"
+    },
+    {
+      "pattern": "01101100000010000001000",
+      "recipe": "closed-extension(three-open-rigid-dendrites)"
+    },
+    {
+      "pattern": "01101100000010000011000",
+      "recipe": "open-extension(three-rigid-dendrites)"
+    },
+    {
+      "pattern": "01101100000010001110100",
+      "recipe": "sum(three-point-discrete, rigid-dendrite)"
+    },
+    {
+      "pattern": "01101100001010000011001",
+      "recipe": "sierpinski-cube"
+    },
+    {
+      "pattern": "01101111101101111110111",
+      "recipe": "three-point-discrete"
+    },
+    {
+      "pattern": "01111100000000001100100",
+      "recipe": "two-open-rigid-dendrites"
+    },
+    {
+      "pattern": "01111100000000001110100",
+      "recipe": "two-rigid-dendrites"
+    },
+    {
+      "pattern": "01111100000010000001000",
+      "recipe": "closed-extension(two-open-rigid-dendrites)"
+    },
+    {
+      "pattern": "01111100000010000011000",
+      "recipe": "open-extension(two-rigid-dendrites)"
+    },
+    {
+      "pattern": "01111100000010001110100",
+      "recipe": "sum(finite-discrete, rigid-dendrite)"
+    },
+    {
+      "pattern": "01111100001000000011001",
+      "recipe": "four-point-crown"
+    },
+    {
+      "pattern": "01111100001010000011001",
+      "recipe": "sierpinski-square"
+    },
+    {
+      "pattern": "01111111111101111110111",
+      "recipe": "finite-discrete"
+    },
+    {
+      "pattern": "11111100000010000001000",
+      "recipe": "right-order-reverse-naturals"
+    },
+    {
+      "pattern": "11111100000010000011000",
+      "recipe": "right-order-naturals"
+    },
+    {
+      "pattern": "11111100000010001100100",
+      "recipe": "sum(one-point-space, open-rigid-dendrite)"
+    },
+    {
+      "pattern": "11111100000010001101100",
+      "recipe": "open-rigid-dendrite"
+    },
+    {
+      "pattern": "11111100000010001110100",
+      "recipe": "sum(one-point-space, rigid-dendrite)"
+    },
+    {
+      "pattern": "11111100000010001111100",
+      "recipe": "rigid-dendrite"
+    },
+    {
+      "pattern": "11111100001010000011001",
+      "recipe": "sierpinski-space"
+    },
+    {
+      "pattern": "11111111111101101111111",
+      "recipe": "empty-space"
+    },
+    {
+      "pattern": "11111111111111111111111",
+      "recipe": "one-point-space"
+    },
+    {
+      "pattern": "00000100001000001111100",
+      "recipe": "closed-annulus"
+    },
+    {
+      "pattern": "00000000001000001100100",
+      "recipe": "discrete-naturals-times-opc-discrete-naturals"
+    },
+    {
+      "pattern": "00000000001010001100100",
+      "recipe": "opc-discrete-naturals-plus-discrete-naturals"
+    },
+    {
+      "pattern": "00000000001010100011000",
+      "recipe": "open-extension(cocountable-reals)"
+    },
+    {
+      "pattern": "00000100001010100011000",
+      "recipe": "open-extension(discrete-reals)"
+    },
+    {
+      "pattern": "00000100000010001110100",
+      "recipe": "sum(rigid-dendrite, cantor-set)"
+    },
+    {
+      "pattern": "00000100001000001110100",
+      "recipe": "sum(cantor-set, closed-annulus)"
+    },
+    {
+      "pattern": "01101100001000000010001",
+      "recipe": "sum(four-point-crown, three-point-discrete)"
+    },
+    {
+      "pattern": "01101100001000000011001",
+      "recipe": "product(four-point-crown, sierpinski-cube)"
+    },
+    {
+      "pattern": "01101100001010000010001",
+      "recipe": "sum(sierpinski-cube, finite-discrete)"
+    },
+    {
+      "pattern": "01111100001000000010001",
+      "recipe": "sum(four-point-crown, finite-discrete)"
+    },
+    {
+      "pattern": "01111100001010000010001",
+      "recipe": "sum(four-point-crown, one-point-space)"
+    },
+    {
+      "pattern": "11111100001010000010001",
+      "recipe": "sum(sierpinski-space, one-point-space)"
+    },
+    {
+      "pattern": "00000100000010101110000",
+      "recipe": "sum(rigid-dendrite, sum(cantor-cube-two-to-c, cantor-set))"
+    },
+    {
+      "pattern": "00000100001000101110000",
+      "recipe": "sum(cantor-cube-two-to-c, closed-annulus)"
+    },
+    {
+      "pattern": "00000100001101101110000",
+      "recipe": "sum(cantor-cube-two-to-c, circle)"
+    },
+    {
+      "pattern": "00000100001111101110000",
+      "recipe": "sum(real-projective-plane, cantor-cube-two-to-c)"
+    },
+    {
+      "pattern": "00000111101111101111100",
+      "recipe": "real-projective-plane"
+    },
+    {
+      "pattern": "00110010011100001001000",
+      "recipe": "cofinite-refinement-gap-grid"
+    },
+    {
+      "pattern": "00010010011100000001000",
+      "recipe": "real-layered-space"
+    },
+    {
+      "pattern": "00010010011100001001000",
+      "recipe": "refined-real-layers"
+    },
+    {
+      "pattern": "00100010011100000001000",
+      "recipe": "sharp-layered-space"
+    },
+    {
+      "pattern": "00110110011100001011000",
+      "recipe": "incidence-abelian-nontorsion"
+    },
+    {
+      "pattern": "00111110011100001011000",
+      "recipe": "incidence-abelian-torsion"
+    },
+    {
+      "pattern": "00111111011100001011000",
+      "recipe": "incidence-boolean"
+    },
+    {
+      "pattern": "00100110011100001011000",
+      "recipe": "incidence-nonabelian-nontorsion"
+    },
+    {
+      "pattern": "00101110011100001011000",
+      "recipe": "incidence-nonabelian-torsion"
+    },
+    {
+      "pattern": "00110110011100001001000",
+      "recipe": "sparse-gap-grid"
+    },
+    {
+      "pattern": "00000100001010001100000",
+      "recipe": "appert-space"
+    },
+    {
+      "pattern": "00000100001010101110000",
+      "recipe": "fort-two-to-c"
+    },
+    {
+      "pattern": "00000100001010101100000",
+      "recipe": "fortissimo-aleph-one"
+    },
+    {
+      "pattern": "00000000001010101100100",
+      "recipe": "post-office-metric"
+    },
+    {
+      "pattern": "00000000001010001100000",
+      "recipe": "sequential-fan"
+    },
+    {
+      "pattern": "00110000001100001000000",
+      "recipe": "sum(cofinite-refinement-gap-grid, finite-discrete)"
+    },
+    {
+      "pattern": "00110000001110001000000",
+      "recipe": "sum(cofinite-refinement-gap-grid, one-point-space)"
+    },
+    {
+      "pattern": "00011111011100011101100",
+      "recipe": "van-mill-boolean-group"
+    }
+  ]
+}
