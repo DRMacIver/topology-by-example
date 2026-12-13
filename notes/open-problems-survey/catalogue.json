@@ -22043,8 +22043,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems L8, p. 40",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems L8, p. 40; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. There is a countably compact Boolean group of tightness at most 𝔠⁺⁺ whose square has tightness 𝔠⁺⁺⁺. The case of countable tightness is separate.",
       "rank": 677,
       "id": "TBE-OP-0677"
     },
@@ -61945,8 +61945,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, Open Problem 24, p. 132",
-      "axioms_or_forcing_note": "ZFC (Malykhin proved t(X x X) = t(X) for compact spaces; countably compact case open)",
-      "status_notes": "Open in ZFC as of 2026. Arhangel'skii's Open Problem 24 on whether squaring preserves tightness for countably compact Tychonoff spaces.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "No. Tightness can increase on squaring a countably compact Tychonoff space.",
       "rank": 2104,
       "id": "TBE-OP-2104"
     },
