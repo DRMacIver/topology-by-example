@@ -1340,3 +1340,91 @@
     translations and constants as continuous self-maps without assuming CH.
     The proof here uses a countable cover of the graph and also treats
     countable deletions in the domain.
+
+- id: poliakov-saveliev-2025-rk
+  kind: reference
+  authors: [Nikolai L. Poliakov, Denis I. Saveliev]
+  title: "On embedding of partially ordered sets in (βω, ≤_RK)"
+  year: 2025
+  publisher: arXiv
+  url: https://arxiv.org/abs/2511.19354
+  notes: >-
+    Preprint arXiv:2511.19354. Resolves Problem 61 of Hart and van Mill
+    (Problems on βN) in ZFC by embedding all finite (and countable) partial
+    orders into the Rudin–Keisler order on βω. Used in TBE-OP-0276.
+
+- id: xu-ji-2026-cosober-products
+  kind: reference
+  authors: [Xiaoquan Xu, Wei Ji]
+  title: Products of co-sober spaces need not be co-sober
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2610.14434
+  notes: >-
+    Preprint arXiv:2610.14434. Constructs countable compact Fréchet–Urysohn
+    T₁ anti-Hausdorff co-sober spaces of van Douwen type whose square is not
+    co-sober. Used in TBE-OP-3497.
+
+- id: miao-xi-jia-li-zhao-2026-sober-products
+  kind: reference
+  authors: [Hualin Miao, Xiaoyong Xi, Xiaodong Jia, Qingguo Li, Dongsheng Zhao]
+  title: Products of two sober directed complete posets need not be sober
+  year: 2026
+  journal: Journal of the London Mathematical Society
+  volume: 113
+  number: 6
+  doi: 10.1112/jlms.70606
+  url: https://arxiv.org/abs/2408.08587
+  notes: >-
+    Preprint arXiv:2408.08587 (titled "Products of two sober dcpo's need not
+    be sober"); published as J. London Math. Soc. 113(6) (2026), e70606.
+    Used in TBE-OP-0221 and TBE-OP-1415.
+
+- id: aviles-krupski-2026-metrizably-fibered
+  kind: reference
+  authors: [Antonio Avilés, Mikołaj Krupski]
+  title: "Some examples concerning LΣ(≤ω) and metrizably fibered compacta"
+  year: 2026
+  journal: Israel Journal of Mathematics
+  volume: 271
+  number: 1
+  pages: 155–186
+  url: https://arxiv.org/abs/2307.05271
+  notes: >-
+    Preprint arXiv:2307.05271. Example A inspired the fibred compactum
+    construction used in TBE-OP-2230.
+
+- id: carvalho-rodrigues-2026-dowker-p-space
+  kind: reference
+  authors: [Rodrigo Rey Carvalho, Vinicius de Oliveira Rodrigues]
+  title: "A Dowker P-space of cardinality ℵ₂ in ZFC"
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2612.09821
+  notes: >-
+    Preprint arXiv:2612.09821. Constructs in ZFC a locally Lindelöf Dowker
+    P-space of cardinality ℵ₂ and character ℵ₁. Used in TBE-OP-0067,
+    TBE-OP-0740, and TBE-OP-1264.
+
+- id: xu-ji-2026-countable-meet-continuous
+  kind: reference
+  authors: [Xiaoquan Xu, Wei Ji]
+  title: Every countable meet-continuous lattice is Scott sober
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2609.19612
+  notes: >-
+    Preprint arXiv:2609.19612. Proves that every countable meet-continuous
+    lattice has a sober Scott space. Used in TBE-OP-2255.
+
+- id: chen-he-2026-csigma-unique
+  kind: reference
+  authors: [Yuxu Chen, Xulong He]
+  title: "C_σ-unique dcpos: intrinsic characterizations and counterexamples"
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2609.40191
+  notes: >-
+    Preprint arXiv:2609.40191. Gives a countable meet-continuous complete
+    lattice with sober Scott space that is not C_σ-determined. Used in
+    TBE-OP-2255.
