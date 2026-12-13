@@ -1,0 +1,90 @@
+---
+name: Lipham spaces
+ambient:
+- nondegenerate
+- t1
+- biconnected
+- dispersion-free
+properties:
+- t2
+- regular
+- completely-regular
+- normal
+- perfectly-normal
+- first-countable
+- separable
+- second-countable
+- metrizable
+- completely-metrizable
+- lindelof
+- paracompact
+- baire
+- has-countable-dispersion-set
+- compact
+- sigma-compact
+- locally-connected
+- homogeneous
+- countable-dense-homogeneous
+order: 16
+sparse:
+  certificate: certificates/lipham-spaces/manifest.json
+  allow_unresolved: true
+lean:
+  module: TopologyByExample.Slices.LiphamSpaces.StudyClassification
+  correctness: TopologyByExample.Slices.LiphamSpaces.Classification.classify_correct
+  coverage: TopologyByExample.Slices.LiphamSpaces.Classification.topology_cover
+  bounds: TopologyByExample.Slices.LiphamSpaces.Classification.bounds
+---
+This work-in-progress collection investigates nineteen properties of **Lipham spaces** —
+[nondegenerate](../properties/nondegenerate.md), [T₁](../properties/t1.md),
+[biconnected](../properties/biconnected.md),
+[dispersion-free](../properties/dispersion-free.md) spaces — organised into five groups tracking
+the incremental path toward a Polish example:
+
+- five separation properties:
+  [Hausdorff](../properties/t2.md), [regular](../properties/regular.md),
+  [completely regular](../properties/completely-regular.md), [normal](../properties/normal.md) and
+  [perfectly normal](../properties/perfectly-normal.md);
+- five countability and metrizability properties:
+  [first countable](../properties/first-countable.md), [separable](../properties/separable.md),
+  [second countable](../properties/second-countable.md), [metrizable](../properties/metrizable.md)
+  and [completely metrizable](../properties/completely-metrizable.md);
+- four covering, category, and dispersion properties:
+  [Lindelöf](../properties/lindelof.md), [paracompact](../properties/paracompact.md),
+  [Baire](../properties/baire.md) and
+  [has a countable dispersion set](../properties/has-countable-dispersion-set.md);
+- three compactness and local-structure properties:
+  [compact](../properties/compact.md), [$\sigma$-compact](../properties/sigma-compact.md) and
+  [locally connected](../properties/locally-connected.md);
+- two symmetry properties:
+  [homogeneous](../properties/homogeneous.md) and
+  [countable dense homogeneous](../properties/countable-dense-homogeneous.md).
+
+Every Lipham space is already connected and totally path disconnected, and none can be path
+connected, arc connected, contractible, scattered, discrete, finite, linearly orderable,
+embeddable in the real line, zero-dimensional, totally disconnected, or ultraconnected. Every
+Polish Lipham space would be simultaneously completely metrizable, separable, perfectly normal,
+paracompact, Lindelöf, Baire, non-compact, non-$\sigma$-compact, not locally connected, and would
+have a countable dispersion set; studying these properties over general Lipham spaces maps the
+exact obstructions and constructions along the road toward (or ruling out) a Polish example.
+Implications among the nineteen studied properties restrict every Lipham space to a cover of 1075
+candidate combinations.
+
+## Examples in ZFC
+
+In ZFC, 2 of the 1075 candidate combinations are currently realised by the
+[free ultrafilter topology](../spaces/free-ultrafilter-topology/index.md) (homogeneous,
+non-compact, non-paracompact) and the
+[compactified free ultrafilter topology on $\mathbb{N}$](../spaces/compact-ultrafilter-topology/index.md)
+(non-homogeneous, compact, paracompact). More than sixty further Lipham spaces — including ZFC
+Hausdorff and normal constructions (such as Swingle and bridge-tree spaces) as well as conditional
+metrizable and completely metrizable constructions under $\mathsf{CH}$ and $\diamondsuit$
+([Miller's biconnected set](../spaces/miller-biconnected-set/index.md) and the
+[complete metric biconnected space](../spaces/complete-metric-biconnected-space/index.md)) —
+populate partial profiles across the separation and metrizability hierarchies.
+
+## Status of the classification
+
+This is a work-in-progress partial classification: 2 of the 1075 candidate combinations are
+realised in ZFC and 1073 candidate combinations remain unresolved. An unresolved candidate records
+only the absence of an example or refutation here, not an open problem in the literature.

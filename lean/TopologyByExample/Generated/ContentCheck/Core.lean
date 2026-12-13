@@ -109,6 +109,7 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
@@ -401,6 +402,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- discrete
 example (X : Type u) [TopologicalSpace X] : Prop :=
     DiscreteTopology X
+-- dispersion-free
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    ¬ TopologyByExample.HasDispersionPoint X
 -- dyadic
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.DyadicSpace X
@@ -897,6 +901,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (DiscreteTopology X) ↔ (DiscreteTopology Y) :=
     TopologyByExample.Homeomorph.discreteTopology_iff e
+-- dispersion-free
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (¬ TopologyByExample.HasDispersionPoint X) ↔ (¬ TopologyByExample.HasDispersionPoint Y) :=
+    TopologyByExample.Homeomorph.not_hasDispersionPoint_iff e
 -- dyadic
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.DyadicSpace X) ↔ (TopologyByExample.DyadicSpace Y) :=

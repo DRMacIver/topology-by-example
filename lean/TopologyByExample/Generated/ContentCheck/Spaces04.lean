@@ -135,6 +135,7 @@ public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.KatetovMetacompact
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.ManifoldArcs
@@ -568,6 +569,9 @@ example : Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter �
 -- free-ultrafilter-topology: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
     TopologyByExample.UltrafilterTopology.not_hasDispersionPoint Filter.hyperfilter_le_cofinite
+-- free-ultrafilter-topology: homogeneous = true
+example : TopologyByExample.HomogeneousSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
+    TopologyByExample.LiphamSpaces.freeUltrafilter_homogeneous
 -- free-ultrafilter-topology: hyperconnected = true
 example : PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
     TopologyByExample.UltrafilterTopology.preirreducibleSpace_hyperfilter

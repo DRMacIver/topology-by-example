@@ -1,0 +1,29 @@
+\chapter{Exclusion Theory and Stratum Decompositions}
+\label{chap:exclusions}
+
+\section{Principal Lean-verified exclusions}
+
+Under the ambient Lipham-space hypothesis ($|X| > 1 \land T_1 \land \mathrm{Bic} \land \neg\mathrm{Disp}$),
+the Lean~4 implication library reduces the $524{,}288$ Boolean assignments to \LipCandCount\
+candidates through four main mechanisms:
+\begin{enumerate}
+  \item \emph{Separation and metrizability chains:}
+    $\mathrm{CM} \Rightarrow \mathrm{Met} \Rightarrow T_6 \Rightarrow T_4 \Rightarrow T_{3\frac{1}{2}} \Rightarrow T_3 \Rightarrow T_2$,
+    together with $\mathrm{Met} \Rightarrow 1\mathrm{C} \land \mathrm{Para}$ and
+    $\mathrm{Met} \land \mathrm{Sep} \Leftrightarrow \mathrm{Met} \land 2\mathrm{C} \Leftrightarrow \mathrm{Met} \land \mathrm{Lind}$.
+  \item \emph{Hausdorff and normal biconnected obstructions:}
+    $T_2 \Rightarrow \neg\mathrm{Cmp}$, $T_2 \Rightarrow \neg\mathrm{LC}$, and
+    $T_4 \land T_2 \Rightarrow \neg\sigma\mathrm{C}$.
+  \item \emph{Polish dispersion-set theorem:}
+    $\mathrm{CM} \land \mathrm{Sep} \Rightarrow \mathrm{CDS}$ (formalising Lipham's countable
+    dispersion set observation for Polish biconnected spaces).
+  \item \emph{Baire and symmetry interactions:}
+    $\mathrm{CM} \Rightarrow \mathrm{Baire}$ and $\mathrm{CDH} \Rightarrow \mathrm{Hom}$.
+\end{enumerate}
+
+\section{Structural stratum partitions}
+
+Tables~\ref{tab:lip-sep-strata} and \ref{tab:lip-met-strata} partition the \LipCandCount\
+candidates along the separation ladder and the metrizability/completeness hierarchy.
+
+\input{generated/bucket_tables}

@@ -115,6 +115,7 @@ import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
+import TopologyByExample.Theorems.LiphamSeedProfiles
 import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Morita.Balogh.Basic
@@ -6577,50 +6578,55 @@ private theorem fact2736 : TopologyByExample.StronglyConnectedSpace TopologyByEx
   propLogic0 _ _ _ fact2729 fact2735 (fun _ _ ↦ «conditional_rule.biconnected-locally-connected-implies-strongly-connected» (X := (TopologyByExample.CompactUltrafilterTopology)))
 private theorem fact2737 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CompactUltrafilterTopology) :=
   propLogic12 _ _ _ fact2736 fact2732 (fun _ _ ↦ «conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2738 : ¬(RegularSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic12 _ _ _ fact2727 fact2734 (fun _ _ ↦ «conditional_rule.t0-regular-implies-urysohn» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2739 : ¬(CompletelyRegularSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic28 _ _ _ fact2727 fact2737 (fun _ _ ↦ «conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2740 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic29 _ _ _ fact2725 fact2732 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2741 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic11 _ _ fact2740 (fun _ ↦ «conditional_rule.ultraconnected-implies-path-connected» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2742 : ¬(NormalSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic33 _ _ _ fact2736 fact2741 (fun _ _ ↦ «conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2743 : ¬(CompletelyNormalSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic2 _ _ fact2742 (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2744 : ¬(PerfectlyNormalSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic11 _ _ fact2743 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2745 : PreconnectedSpace TopologyByExample.CompactUltrafilterTopology :=
-  propLogic4 _ _ fact2729 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2746 : Countable TopologyByExample.CompactUltrafilterTopology := inferInstance
-private theorem fact2747 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic12 _ _ _ fact2746 fact2732 (fun _ _ ↦ «conditional_rule.countable-arc-connected-implies-subsingleton» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2748 : ¬(LocallyPathConnectedSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic9 _ _ _ fact2745 fact2740 (fun _ _ ↦ «conditional_rule.connected-locally-path-connected-implies-path-connected» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2749 : ¬(DiscreteTopology TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic54 _ _ _ fact2745 fact2732 (fun _ _ ↦ «conditional_rule.discrete-connected-implies-subsingleton» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2750 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic10 _ _ _ fact2729 fact2749 (fun _ _ ↦ «conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2751 : ¬(TotallyDisconnectedSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic10 _ _ _ fact2745 fact2732 (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2752 : ¬(TotallySeparatedSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic11 _ _ fact2733 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2753 : ¬(ZeroDimensionalSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic11 _ _ fact2739 (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2754 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic33 _ _ _ fact2726 fact2751 (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2755 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic2 _ _ fact2733 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2756 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic203 _ _ _ _ fact2735 fact2725 fact2749 (fun _ _ _ ↦ «conditional_rule.locally-connected-completely-metrizable-totally-path-disconnected-implies-discrete» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2757 : CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology :=
+private theorem fact2738 : Countable TopologyByExample.CompactUltrafilterTopology := inferInstance
+private theorem fact2739 : HereditarilyLindelofSpace TopologyByExample.CompactUltrafilterTopology :=
+  propLogic4 _ _ fact2738 (fun _ ↦ «conditional_rule.countable-implies-hereditarily-lindelof» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2740 : CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology :=
   propLogic4 _ _ fact2728 (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2758 : TopologyByExample.CountablyParacompactSpace TopologyByExample.CompactUltrafilterTopology :=
-  propLogic4 _ _ fact2757 (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2759 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CompactUltrafilterTopology :=
-  propLogic3 _ _ fact2758 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem fact2760 : ParacompactSpace TopologyByExample.CompactUltrafilterTopology :=
+private theorem fact2741 : ¬(FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) := TopologyByExample.LiphamSpaces.compactUltrafilter_not_firstCountable
+private theorem fact2742 : ¬(PerfectlyNormalSpace TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic10 _ _ _ fact2740 fact2741 (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2743 : ¬(RegularSpace TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic39 _ _ _ fact2739 fact2742 (fun _ _ ↦ «conditional_rule.regular-hereditarily-lindelof-implies-perfectly-normal» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2744 : ¬(CompletelyRegularSpace TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic28 _ _ _ fact2727 fact2737 (fun _ _ ↦ «conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2745 : ¬(NormalSpace TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic117 _ _ _ _ fact2738 fact2726 fact2742 (fun _ _ _ ↦ «conditional_rule.countable-t1-normal-implies-perfectly-normal» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2746 : ¬(CompletelyNormalSpace TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic2 _ _ fact2745 (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2747 : PreconnectedSpace TopologyByExample.CompactUltrafilterTopology :=
+  propLogic4 _ _ fact2729 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2748 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic29 _ _ _ fact2725 fact2732 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2749 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic12 _ _ _ fact2738 fact2732 (fun _ _ ↦ «conditional_rule.countable-arc-connected-implies-subsingleton» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2750 : ¬(LocallyPathConnectedSpace TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic9 _ _ _ fact2747 fact2748 (fun _ _ ↦ «conditional_rule.connected-locally-path-connected-implies-path-connected» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2751 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic11 _ _ fact2741 (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2752 : ¬(DiscreteTopology TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic2 _ _ fact2751 (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2753 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic10 _ _ _ fact2729 fact2752 (fun _ _ ↦ «conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2754 : ¬(TotallyDisconnectedSpace TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic10 _ _ _ fact2747 fact2732 (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2755 : ¬(TotallySeparatedSpace TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic11 _ _ fact2733 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2756 : TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology :=
+  propLogic4 _ _ fact2738 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2757 : ¬(SecondCountableTopology TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic11 _ _ fact2741 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2758 : ¬(ZeroDimensionalSpace TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic177 _ _ _ _ fact2735 fact2756 fact2757 (fun _ _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-separable-implies-second-countable» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2759 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic33 _ _ _ fact2726 fact2754 (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2760 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUltrafilterTopology) :=
+  propLogic2 _ _ fact2751 (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2761 : TopologyByExample.CountablyParacompactSpace TopologyByExample.CompactUltrafilterTopology :=
+  propLogic4 _ _ fact2740 (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2762 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CompactUltrafilterTopology :=
+  propLogic3 _ _ fact2761 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem fact2763 : ParacompactSpace TopologyByExample.CompactUltrafilterTopology :=
   propLogic4 _ _ fact2728 (fun _ ↦ «conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.CompactUltrafilterTopology)))
 -- 110000000000010000000000000000: sum(cofinite-naturals, radial-plane)
 set_option maxHeartbeats 0 in
@@ -7693,11 +7699,11 @@ theorem existsRow1393 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow
 -- 110000000010010010110000000111: compact-ultrafilter-topology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1394 : (T0Space TopologyByExample.CompactUltrafilterTopology) ∧ (T1Space TopologyByExample.CompactUltrafilterTopology) ∧ (¬(T2Space TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(T25Space TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(RegularSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(CompletelyRegularSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(NormalSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(CompletelyNormalSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (PreconnectedSpace TopologyByExample.CompactUltrafilterTopology) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology)) ∧ (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactUltrafilterTopology) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TotallySeparatedSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(DiscreteTopology TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CompactUltrafilterTopology) ∧ (CompactSpace TopologyByExample.CompactUltrafilterTopology) ∧ (ParacompactSpace TopologyByExample.CompactUltrafilterTopology) := ⟨fact2727, fact2726, fact2733, fact2734, fact2737, fact2738, fact2739, fact2742, fact2743, fact2744, fact2745, fact2740, fact2747, fact2735, fact2748, fact2750, fact2729, fact2730, fact2736, fact2725, fact2751, fact2752, fact2753, fact2754, fact2749, fact2755, fact2756, fact2759, fact2728, fact2760⟩
+theorem witness1394 : (T0Space TopologyByExample.CompactUltrafilterTopology) ∧ (T1Space TopologyByExample.CompactUltrafilterTopology) ∧ (¬(T2Space TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(T25Space TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(RegularSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(CompletelyRegularSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(NormalSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(CompletelyNormalSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (PreconnectedSpace TopologyByExample.CompactUltrafilterTopology) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterTopology) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology)) ∧ (TopologyByExample.StronglyConnectedSpace TopologyByExample.CompactUltrafilterTopology) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompactUltrafilterTopology) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TotallySeparatedSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(DiscreteTopology TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUltrafilterTopology)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.CompactUltrafilterTopology) ∧ (CompactSpace TopologyByExample.CompactUltrafilterTopology) ∧ (ParacompactSpace TopologyByExample.CompactUltrafilterTopology) := ⟨fact2727, fact2726, fact2733, fact2734, fact2737, fact2743, fact2744, fact2745, fact2746, fact2742, fact2747, fact2748, fact2749, fact2735, fact2750, fact2753, fact2729, fact2730, fact2736, fact2725, fact2754, fact2755, fact2758, fact2759, fact2752, fact2751, fact2760, fact2762, fact2728, fact2763⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1394 : Core.studyRow (TopologyByExample.CompactUltrafilterTopology) = (fun i ↦ (940385283 : Nat).testBit i.val) :=
-  Core.mk_realises 940385283 (dec_true fact2727) (dec_true fact2726) (dec_false fact2733) (dec_false fact2734) (dec_false fact2737) (dec_false fact2738) (dec_false fact2739) (dec_false fact2742) (dec_false fact2743) (dec_false fact2744) (dec_true fact2745) (dec_false fact2740) (dec_false fact2747) (dec_true fact2735) (dec_false fact2748) (dec_false fact2750) (dec_true fact2729) (dec_false fact2730) (dec_true fact2736) (dec_true fact2725) (dec_false fact2751) (dec_false fact2752) (dec_false fact2753) (dec_false fact2754) (dec_false fact2749) (dec_false fact2755) (dec_false fact2756) (dec_true fact2759) (dec_true fact2728) (dec_true fact2760)
+  Core.mk_realises 940385283 (dec_true fact2727) (dec_true fact2726) (dec_false fact2733) (dec_false fact2734) (dec_false fact2737) (dec_false fact2743) (dec_false fact2744) (dec_false fact2745) (dec_false fact2746) (dec_false fact2742) (dec_true fact2747) (dec_false fact2748) (dec_false fact2749) (dec_true fact2735) (dec_false fact2750) (dec_false fact2753) (dec_true fact2729) (dec_false fact2730) (dec_true fact2736) (dec_true fact2725) (dec_false fact2754) (dec_false fact2755) (dec_false fact2758) (dec_false fact2759) (dec_false fact2752) (dec_false fact2751) (dec_false fact2760) (dec_true fact2762) (dec_true fact2728) (dec_true fact2763)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1394 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (940385283 : Nat).testBit i.val) :=

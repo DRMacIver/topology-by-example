@@ -154,6 +154,7 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
@@ -380,9 +381,15 @@ example : CompactSpace TopologyByExample.CompactUltrafilterTopology :=
 -- compact-ultrafilter-topology: countable = true
 example : Countable TopologyByExample.CompactUltrafilterTopology :=
     inferInstance
+-- compact-ultrafilter-topology: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) :=
+    TopologyByExample.LiphamSpaces.compactUltrafilter_not_firstCountable
 -- compact-ultrafilter-topology: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) :=
     TopologyByExample.CompactUltrafilterTopology.not_hasDispersionPoint
+-- compact-ultrafilter-topology: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CompactUltrafilterTopology) :=
+    TopologyByExample.LiphamSpaces.compactUltrafilter_not_homogeneous
 -- compact-ultrafilter-topology: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.CompactUltrafilterTopology :=
     TopologyByExample.CompactUltrafilterTopology.locallyConnectedSpace
