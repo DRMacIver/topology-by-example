@@ -436,7 +436,7 @@ theorem mem_compactSaturated_tau_iff (K : Set YSpace) :
         Ultrafilter.compl_mem_iff_notMem.mpr (hj₀ 𝒰 h𝒰)
       -- Open cover of `K` where each `nat p` (`p ∈ A j₀`) is only in `{z, nat p}`.
       let Cov : Set (Set YSpace) :=
-        {{z}} ∪ (fun p : ℕ ↦ {z, nat p}) '' univ ∪
+        {({z} : Set YSpace)} ∪ (fun p : ℕ ↦ {z, nat p}) '' univ ∪
           (fun 𝒰 : FreeUltra ↦ {z} ∪ nat '' (A j₀)ᶜ ∪ range (grp 𝒰)) '' (Sfin : Set FreeUltra)
       have hCov_open : ∀ V ∈ Cov, @IsOpen YSpace tau V := by
         rintro V ((rfl | ⟨p, -, rfl⟩) | ⟨𝒰, h𝒰, rfl⟩)
