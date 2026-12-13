@@ -21,6 +21,7 @@ public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DomainPowers
 public import TopologyByExample.Operators.DuplicateTransfers
+public import TopologyByExample.Operators.GapTransfers
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -275,6 +276,8 @@ public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineCurveArcs
+public import TopologyByExample.Theorems.SizeThreeGapResolutions
+public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
@@ -564,6 +567,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X
 -- clopen-countable-shrinking-refinement: A countable shrinking cover on a clopen subset
 noncomputable example := @TopologyByExample.clopen_countable_shrinking_refinement
 assert_standard_axioms TopologyByExample.clopen_countable_shrinking_refinement
+-- closed-discrete-continuum-implies-has-closed-point: Spaces with a closed discrete subset of cardinality $\mathfrak{c}$ have a closed point
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :
+    TopologyByExample.HasClosedPoint X :=
+    TopologyByExample.SizeTwoGapResolutions.hasClosedPoint_of_closedDiscreteContinuum h1
 -- closed-discrete-edge-of-deleted-product: A closed discrete edge in a deleted product
 noncomputable example := @TopologyByExample.isClosed_isDiscrete_deletedProduct_edge
 assert_standard_axioms TopologyByExample.isClosed_isDiscrete_deletedProduct_edge
@@ -615,6 +622,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.AdmitsHSpaceStructure (TopologyByExample.ClosedExtension X))) :=
     TopologyByExample.closedExtension_admitsHSpace
+-- closed-extension-has-closed-point-reflects: Closed extensions of nonempty spaces reflect having a closed point
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.HasClosedPoint (TopologyByExample.ClosedExtension X)) → (TopologyByExample.HasClosedPoint X)) :=
+    fun h ↦ (let _ := h; TopologyByExample.GapTransfers.hasClosedPoint_closedExtension_iff.1 h)
 -- closed-extension-has-countable-dispersion-set: A closed extension preserves having a countable dispersion set
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasCountableDispersionSet X) → (TopologyByExample.HasCountableDispersionSet (TopologyByExample.ClosedExtension X))) :=
@@ -913,6 +924,14 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [SeqCompactSpace
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [ZeroDimensionalSpace X] :
     IndiscreteTopology X :=
     TopologyByExample.indiscreteTopology_of_preconnectedSpace
+-- contains-beta-nat-implies-not-hereditarily-lindelof: Spaces containing $\beta\mathbb{N}$ are not hereditarily Lindelöf
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
+    ¬(HereditarilyLindelofSpace X) :=
+    TopologyByExample.SizeTwoGapResolutions.not_hereditarilyLindelofSpace_of_containsBetaNat
+-- contains-beta-nat-implies-not-scattered: Spaces containing $\beta\mathbb{N}$ are not scattered
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
+    ¬(TopologyByExample.ScatteredSpace X) :=
+    TopologyByExample.SizeTwoGapResolutions.not_scatteredSpace_of_containsBetaNat
 -- continuous-domain-characterisation: Characterisation of continuous domains as sober $C$-spaces
 noncomputable example := @TopologyByExample.cSpace_dSpace_iff_continuousDcpo_scott
 assert_standard_axioms TopologyByExample.cSpace_dSpace_iff_continuousDcpo_scott
@@ -1560,6 +1579,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyParacom
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyParacompactSpace X] [PreirreducibleSpace X] :
     TopologicalSpace.NoetherianSpace X :=
     TopologyByExample.noetherianSpace_of_hereditarilyParacompactSpace_of_preirreducibleSpace
+-- hereditarily-separable-implies-countable-extent: Every hereditarily separable space has countable extent
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilySeparableSpace X] :
+    ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
+    TopologyByExample.SizeTwoGapResolutions.countableExtent_of_hereditarilySeparable
 -- hereditarily-separable-implies-countable-spread: Hereditarily separable spaces have countable spread
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilySeparableSpace X] :
     TopologyByExample.CountableSpread X :=
@@ -1873,6 +1896,10 @@ assert_standard_axioms TopologyByExample.WithOrigins.not_arcConnectedSpace
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [AlexandrovDiscrete X] [TopologyByExample.DSpace X] :
     Finite X :=
     TopologyByExample.finite_of_noetherian_of_alexandrov_of_dSpace
+-- noetherian-implies-ccc: Every Noetherian space satisfies the countable chain condition
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    TopologyByExample.SizeTwoGapResolutions.countableChainCondition_of_noetherian
 -- noetherian-implies-coherent: Noetherian spaces are coherent
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
     TopologyByExample.CoherentSpace X :=
@@ -1944,10 +1971,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph 1
 example (X : Type u) [TopologicalSpace X] :
     (Cardinal.mk (OnePoint X) ≤ Cardinal.continuum) ↔ (Cardinal.mk X ≤ Cardinal.continuum) :=
     TopologyByExample.CompactHausdorff.onePoint_cardinalityAtMostContinuum_iff
--- one-point-compactification-cardinality-less-than-c: A one-point compactification preserves cardinality smaller than continuum
-example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
-    Cardinal.mk (OnePoint X) < Cardinal.continuum :=
-    TopologyByExample.ExactCardinalityTransfers.onePoint_less h1
+-- one-point-compactification-cardinality-less-than-c: One-point compactifications and cardinality less than $\mathfrak{c}$
+example (X : Type u) [TopologicalSpace X] :
+    (Cardinal.mk (OnePoint X) < Cardinal.continuum) ↔ (Cardinal.mk X < Cardinal.continuum) :=
+    TopologyByExample.GapTransfers.cardinalityLessThanContinuum_onePoint_iff
 -- one-point-compactification-compact: A one-point compactification is compact
 example (X : Type u) [TopologicalSpace X] :
     ((CompactSpace (OnePoint X))) :=
@@ -2041,6 +2068,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((PreconnectedSpace (TopologyByExample.OpenExtension X))) :=
     TopologyByExample.OpenExtension.preconnectedSpace
+-- open-extension-contractible: Every open extension is contractible
+example (X : Type u) [TopologicalSpace X] :
+    ((ContractibleSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.GapTransfers.contractibleSpace_openExtension
 -- open-extension-countable-dimensional: Countable dimension of the open extension
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CountableDimensionalSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.CountableDimensionalSpace X) :=
@@ -2080,6 +2111,10 @@ example (X : Type u) [TopologicalSpace X] :
   by_cases h : TopologyByExample.TotallyPathDisconnectedSpace X
   · exact Or.inl h
   · exact Or.inr (TopologyByExample.OpenExtension.arcConnectedSpace_of_not_totallyPathDisconnected h)
+-- open-extension-not-closed-discrete-continuum: Open extensions have no closed discrete subset of cardinality $\mathfrak{c}$
+example (X : Type u) [TopologicalSpace X] :
+    ((∃ s : Set (TopologyByExample.OpenExtension X), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → False) :=
+    TopologyByExample.GapTransfers.not_closedDiscreteContinuum_openExtension
 -- open-extension-not-completely-metrizable: The open extension of a nonempty space is not completely metrizable
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.OpenExtension X)) → False) :=
@@ -2299,6 +2334,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [AlexandrovDisc
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((Cardinal.mk X = Cardinal.continuum) → (Cardinal.mk Y < Cardinal.continuum) → (Cardinal.mk (X × Y) = Cardinal.continuum)) :=
     TopologyByExample.ExactCardinalityTransfers.prod_left_less
+-- product-cardinality-less-than-c-reflects: Nonempty products reflect cardinality less than $\mathfrak{c}$
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    (Cardinal.mk (X × Y) < Cardinal.continuum) ↔ (Cardinal.mk X < Cardinal.continuum) ∧ (Cardinal.mk Y < Cardinal.continuum) :=
+    TopologyByExample.GapTransfers.cardinalityLessThanContinuum_prod_iff
 -- product-compact-perfectly-normal-second-countable-first: Compact perfectly normal products with a second-countable first factor
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((CompactSpace X) → (T2Space X) → (PerfectlyNormalSpace X) → (CompactSpace Y) → (T2Space Y) → (PerfectlyNormalSpace Y) → (SecondCountableTopology X) → (PerfectlyNormalSpace (X × Y))) :=
@@ -2756,6 +2795,10 @@ example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
 example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
     TopologyByExample.CoverGames.SigmaRelative X :=
     TopologyByExample.CoverGames.sigmaRelative_of_sigmaCompact
+-- sigma-compact-kc-implies-metacompact: Every sigma-compact KC space is metacompact
+example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [TopologyByExample.KCSpace X] :
+    TopologyByExample.MetacompactSpace X :=
+    TopologyByExample.SizeThreeGapResolutions.metacompactSpace_of_sigmaCompact_kc
 -- sigma-compact-kc-nowhere-locally-compact-implies-first-category: Meagreness of nowhere locally compact σ-compact KC spaces
 example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [TopologyByExample.KCSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
     ¬(¬ IsMeagre (Set.univ : Set X)) :=
@@ -2939,6 +2982,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X = Cardinal.continuum) (h2 : Cardinal.mk Y = Cardinal.continuum) :
     Cardinal.mk (X ⊕ Y) = Cardinal.continuum :=
     TopologyByExample.ExactCardinalityTransfers.sum h1 h2
+-- sum-closed-discrete-continuum: Disjoint sums and closed discrete subsets of cardinality $\mathfrak{c}$
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (∃ s : Set (X ⊕ Y), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s)) ∧ ((∃ s : Set Y, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (∃ s : Set (X ⊕ Y), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s)) ∧ ((∃ s : Set (X ⊕ Y), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) ∨ (∃ s : Set Y, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s)) :=
+    ⟨fun h ↦ TopologyByExample.GapTransfers.closedDiscreteContinuum_sum_iff.2 (.inl h), fun h ↦ TopologyByExample.GapTransfers.closedDiscreteContinuum_sum_iff.2 (.inr h), fun h ↦ TopologyByExample.GapTransfers.closedDiscreteContinuum_sum_iff.1 h⟩
 -- sum-compact-open-basis: A disjoint sum is prespectral iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (PrespectralSpace (X ⊕ Y)) ↔ (PrespectralSpace X) ∧ (PrespectralSpace Y) :=
@@ -3131,6 +3178,10 @@ example (X : Type u) [TopologicalSpace X] [T2Space X] [TotallyDisconnectedSpace 
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold true X) :
     SecondCountableTopology X :=
     TopologyByExample.LocalModels.countable_base h1
+-- totally-disconnected-implies-sober: Every totally disconnected space is sober
+example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
+    TopologyByExample.SoberSpace X :=
+    TopologyByExample.SizeTwoGapResolutions.soberSpace_of_totallyDisconnected
 -- totally-path-disconnected-implies-abelian-fundamental-group: Totally path disconnected spaces have abelian fundamental groups
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
     TopologyByExample.AbelianFundamentalGroupSpace X :=

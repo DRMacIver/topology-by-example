@@ -150,6 +150,7 @@ public import TopologyByExample.Theorems.CountableEndomorphisms
 public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
+public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
@@ -1577,6 +1578,9 @@ example : LocallyPathConnectedSpace TopologyByExample.LeftRay :=
 -- left-ray-omega-one: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.LeftRay :=
     TopologyByExample.LeftRay.instPathPreconnectedSpace
+-- left-ray-omega-one: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.LeftRay :=
+    TopologyByExample.leftRayOmegaOne_rigidSpace
 -- left-ray-omega-one: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.LeftRay :=
     TopologyByExample.LeftRay.scatteredSpace

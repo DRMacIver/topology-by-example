@@ -138,6 +138,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CoverMorePara
+public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
@@ -854,6 +855,9 @@ example : ¬(TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpperSet T
 -- closed-ray-omega-one: noetherian = true
 example : TopologicalSpace.NoetherianSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
     TopologyByExample.DomainTheorySeedValues.closedRayOmegaOne_noetherianSpace
+-- closed-ray-omega-one: rigid = true
+example : TopologyByExample.RigidSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
+    TopologyByExample.closedRayOmegaOne_rigidSpace
 -- closed-ray-omega-one: scott = false
 example : ¬(TopologyByExample.ScottTopologySpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
     TopologyByExample.DomainTheorySeedValues.closedRayOmegaOne_not_scottTopologySpace

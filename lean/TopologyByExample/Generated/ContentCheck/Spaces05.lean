@@ -232,6 +232,7 @@ public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.RightOrderTopologies
+public import TopologyByExample.Theorems.SampleTrivialResolutions
 public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
@@ -377,6 +378,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CocountableTopology X)) :=
     TopologyByExample.CocountableTopology.not_separableSpace
+-- Family value cocountable-topology/p-space: p-space = true
+example (X : Type u) :
+    TopologyByExample.PSpace (TopologyByExample.CocountableTopology X) :=
+    TopologyByExample.SampleTrivialResolutions.cocountableTopology_pSpace
 -- Family value cocountable-topology/radial: radial = true
 example (X : Type u) :
     TopologyByExample.RadialSpace (TopologyByExample.CocountableTopology X) :=
@@ -619,6 +624,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CocountableTopology X)) := by
   exact TopologyByExample.CocountableTopology.not_separableSpace
+-- cocountable-reals: p-space = true, from cocountable-topology/p-space, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    TopologyByExample.PSpace (TopologyByExample.CocountableTopology X) := by
+  exact TopologyByExample.SampleTrivialResolutions.cocountableTopology_pSpace
 -- cocountable-reals: radial = true, from cocountable-topology/radial, for every parameter of the hypothesis
 example (X : Type u) [h_uncountable : Uncountable X] :
     TopologyByExample.RadialSpace (TopologyByExample.CocountableTopology X) := by

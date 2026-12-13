@@ -260,6 +260,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineCurveArcs
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
@@ -1232,9 +1233,40 @@ example : TopologyByExample.AdmitsTopologicalGroupStructure (WithDiscreteTopolog
 -- discrete-reals: cardinality-c = true
 example : Cardinal.mk (WithDiscreteTopology ℝ) = Cardinal.continuum :=
     TopologyByExample.discreteReals_cardinalityContinuum
+-- discrete-reals: closed-discrete-continuum = true
+example : ∃ s : Set (WithDiscreteTopology ℝ), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.SizeTwoGapResolutions.discreteReals_closedDiscreteContinuum
 -- Condition nontrivial of discrete-reals
 example : Nontrivial (WithDiscreteTopology ℝ) :=
     inferInstance
+-- discrete-supercontinuum
+noncomputable example : TopologicalSpace TopologyByExample.SizeTwoGapResolutions.DiscreteSuperContinuum := inferInstance
+-- member discrete-supercontinuum of discrete-spaces: hypothesis uncountable; witness X := TopologyByExample.SizeTwoGapResolutions.DiscreteSuperContinuum
+noncomputable example : TopologicalSpace TopologyByExample.SizeTwoGapResolutions.DiscreteSuperContinuum := inferInstance
+noncomputable example : DiscreteTopology TopologyByExample.SizeTwoGapResolutions.DiscreteSuperContinuum := inferInstance
+example : Uncountable TopologyByExample.SizeTwoGapResolutions.DiscreteSuperContinuum :=
+    TopologyByExample.SizeTwoGapResolutions.discreteSuperContinuum_uncountable
+-- discrete-supercontinuum: discrete = true, from discrete-spaces/discrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    DiscreteTopology X := by
+  exact inferInstance
+-- discrete-supercontinuum: finite = false, from discrete-spaces/infinite, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    ¬(Finite X) := by
+  have h_infinite : Infinite X := inferInstance
+  exact Infinite.not_finite
+-- discrete-supercontinuum: nonempty = true, from discrete-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    Nonempty X := by
+  have h_infinite : Infinite X := inferInstance
+  exact inferInstance
+-- discrete-supercontinuum: countable = false, from discrete-spaces/uncountable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    ¬(Countable X) := by
+  exact not_countable
+-- discrete-supercontinuum: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.SizeTwoGapResolutions.DiscreteSuperContinuum ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.SizeTwoGapResolutions.discreteSuperContinuum_not_cardinalityAtMostTwoToContinuum
 -- discrete-three
 noncomputable example : TopologicalSpace (Fin 3) := inferInstance
 -- member discrete-three of discrete-spaces: hypothesis finite, nontrivial; witness X := Fin 3
