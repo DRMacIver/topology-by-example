@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
 import Mathlib.Topology.Compactification.OnePoint.Basic
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import TopologyByExample.Theorems.HomeomorphismGroupCore

@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Domains
 import TopologyByExample.Spaces.DomainTheorySpaces
 import TopologyByExample.Spaces.T1CoreCompactCopies
 import TopologyByExample.Theorems.DomainTheoryCore

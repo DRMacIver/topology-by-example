@@ -44,6 +44,7 @@ from .open_problems import (
     OpenProblemEntry,
     TIER_ORDER,
     extract_lean_declaration_source,
+    is_frontier_module,
     load_open_problems_catalogue,
 )
 
@@ -1005,7 +1006,7 @@ def analyze_problem(
     tier_w = TIER_WEIGHTS.get(entry.tier, 1.0)
     is_type_c = entry.logical_type == "Type C (Consistency)"
     is_type_b = entry.logical_type == "Type B (Conditional)"
-    is_frontier = entry.lean_module.endswith("FrontierMined")
+    is_frontier = is_frontier_module(entry.lean_module)
 
     # Classify into discovery queue
     if certs and not entry.is_solved:
@@ -1500,7 +1501,7 @@ def run_frontier_crossjoin(
 
     results: list[FrontierCrossJoinEntry] = []
     for entry in catalogue.problems:
-        if entry.is_solved or not entry.lean_module.endswith("FrontierMined"):
+        if entry.is_solved or not is_frontier_module(entry.lean_module):
             continue
         src = extract_lean_declaration_source(entry, repo_root=repo_root)
         lits = parse_frontier_literals(src)

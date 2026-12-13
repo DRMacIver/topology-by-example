@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.LinearHomeomorphisms
+public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
+public import TopologyByExample.Theorems.LinearHomeomorphisms
 public import TopologyByExample.OpenProblems.Solutions.Sweep30DHomeo
 public import TopologyByExample.Spaces.RealsContinuumPower
 

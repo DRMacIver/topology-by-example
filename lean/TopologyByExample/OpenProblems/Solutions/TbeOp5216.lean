@@ -7,7 +7,7 @@ module
 
 import Mathlib.Topology.Order.WithTop
 import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
 import TopologyByExample.Spaces.LexicographicSquare
 import TopologyByExample.Spaces.LongRay
 import TopologyByExample.Theorems.Compactness

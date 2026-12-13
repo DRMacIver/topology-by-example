@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import Mathlib.Order.Monotone.Union
+public import TopologyByExample.OpenProblems.FrontierMined.NamedJKLM
 public import TopologyByExample.Spaces.LongLine
 public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties

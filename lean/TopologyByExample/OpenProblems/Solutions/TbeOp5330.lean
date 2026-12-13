@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.Sweep30E2Wedges
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
+public import TopologyByExample.Theorems.WedgeAndTailProperties
 
 /-!
 # TBE-OP-5330: no locally path connected, zero-dimensional, Lindelöf space fails second countability
