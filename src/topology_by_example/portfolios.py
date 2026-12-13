@@ -159,8 +159,8 @@ def _cell_support(engine, baseline, selected, extra):
         q = engine.questions.get(untag(answer))
         if q is None or q.carrier not in baseline.profiles:
             continue
-        prop, _ = q.facts[0]
-        seed = [*baseline.profiles[q.carrier], (prop, answer.startswith('~'))]
+        prop, val = q.facts[0]
+        seed = [*baseline.profiles[q.carrier], (prop, val == answer.startswith('~'))]
 
         def forces(indices):
             clauses = baseline.clauses.union(

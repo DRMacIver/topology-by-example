@@ -88,11 +88,14 @@ def test_unscored_joint_cell_and_screen_conflict():
     # A source carrying c gains neither a nor b individually. Together
     # the bans on ac and bc imply d via a ∨ b ∨ d.
     engine = Engine(VARS, [(1, 2, 4)], {'a': [A], 'b': [B], 'x': [C]},
-                    [Question('P', (A, C)), Question('Q', (B, C)), Question('cell', (D,), 'x')], {})
+                    [Question('P', (A, C)), Question('Q', (B, C)),
+                     Question('cell', (D,), 'x'), Question('neg_cell', (('d', False),), 'x')], {})
     trial = portfolio(engine, EMPTY)
-    assert trial['additional_simulated_answers'] == ['cell']
+    assert trial['additional_simulated_answers'] == ['cell', '~neg_cell']
     assert trial['search']['score'] == 2
-    assert trial['simulated_cell_support']['cell'] == dict(carrier='x', positions=[1, 2], joint=True)
+    expected = dict(carrier='x', positions=[1, 2], joint=True)
+    assert trial['simulated_cell_support']['cell'] == expected
+    assert trial['simulated_cell_support']['~neg_cell'] == expected
     for item in trial['selected']:
         assert 'cell' not in engine.close(forbidden=[(p, True) for p in item['forbid']]).answers
     screened = portfolio(engine, EMPTY, screens=[[C, ('d', False)]])
