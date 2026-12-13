@@ -14,7 +14,8 @@ from typing import TYPE_CHECKING
 
 from markupsafe import Markup
 
-from .dag import EdgeInfo, Layout, NodeInfo, layout, render_svg, transitive_reduction
+from .dag import EdgeInfo, Layout, NodeInfo, Style, layout, render_svg, transitive_reduction
+from .implication_topics import TOPICS
 
 if TYPE_CHECKING:
     from .build import ImpossibleView, Site
@@ -151,83 +152,97 @@ def draw(site: Site, props: list[str], edges: list[EdgeInfo], root: str, svg_id:
 
 @dataclass
 class OverviewDiagram:
-    """One diagram of the properties index: the implications among the properties of a group of
-    columns, together with the groups that join it (``content/property-groups.yaml``, ``diagram``)."""
+    """A topic in the order on equivalence classes of properties."""
 
     key: str
-    groups: list  # the column groups drawn together (ColumnGroup)
+    label: str
     properties: list[str]
-    theorems: list[str]  # drawn, one per arrow
-    isolated: list[str]
-    svg: Markup = Markup("")
-    layout: Layout | None = None
+    representative: dict[str, str]
+    theorems: list[str]
+    other: list[str]
+    outside: list[str]
+    svg: Markup
 
 
 @dataclass
 class Overview:
-    """The implications between single main properties that the build lists (theorems with one
-    hypothesis, no side conditions and no axioms), for the properties index: one diagram per group
-    of columns (groups may join another's diagram), the implications between properties of
-    different diagrams as a list, and the implications that follow from those shown."""
-
-    properties: list[str]
     diagrams: list[OverviewDiagram]
-    between: list[str]  # implications from a property of one diagram to one of another
-    redundant: list[str]  # theorems that follow from those shown (or repeat a pair)
-
-    @property
-    def theorems(self) -> list[str]:
-        """Every implication shown: the arrows of each diagram, then those between diagrams."""
-        return [t for d in self.diagrams for t in d.theorems] + self.between
-
-    @property
-    def isolated(self) -> list[str]:
-        """Properties no implication shown involves."""
-        used = {p for t in self.theorems for p in self._ends[t]}
-        return [p for p in self.properties if p not in used]
-
-    _ends: dict = field(default_factory=dict)
+    isolated: list[str]
 
 
-def property_overview(site: Site, themes: list[tuple[str, list, list[str]]], root: str) -> Overview:
-    """``themes``: ``(key, column groups, properties)`` for each diagram, in order."""
-    props = [p for _, _, ps in themes for p in ps]
-    pset = set(props)
-    theme_of = {p: key for key, _, ps in themes for p in ps}
-    found: list[tuple[str, tuple[str, str]]] = []
-    for t in sorted(site.c.theorems.values(), key=lambda t: t.id):
-        if (t.kind == "implication" and len(t.hypotheses) == 1 and t.hypotheses[0][1] and t.conclusion
-                and t.conclusion[1] and not t.conditions and not t.axioms
-                and t.hypotheses[0][0] in pset and t.conclusion[0] in pset and (t.status == "lean" or site.drafts)):
-            found.append((t.id, (t.hypotheses[0][0], t.conclusion[0])))
-    ends = dict(found)
-    shown: set[str] = set()
+def _reachable(start: str, neighbours: dict[str, set[str]]) -> set[str]:
+    seen = {start}
+    stack = [start]
+    while stack:
+        new = neighbours[stack.pop()] - seen
+        seen.update(new)
+        stack.extend(new)
+    return seen
+
+
+def property_overview(site: Site, root: str) -> Overview:
+    """Contract mutually implying properties before reducing the order, including
+    supporting properties and implications across study boundaries."""
+    names = {p: site.plain("property", p) for p in site.c.properties}
+    props = sorted(names, key=lambda p: (names[p].casefold(), p))
+    arrows = {}
+    outgoing = {p: set() for p in props}
+    neighbours = {p: set() for p in props}
+    for tid, t in sorted(site.c.theorems.items()):
+        if t.kind != "implication" or not t.unconditional or not t.zfc or t.status != "lean":
+            continue
+        pair = implication_of(t.forbidden())
+        if pair is None:
+            continue
+        a, b = pair
+        arrows[tid] = pair
+        outgoing[a].add(b)
+        neighbours[a].add(b)
+        neighbours[b].add(a)
+
+    reach = {p: _reachable(p, outgoing) for p in props}
+    rep = {p: min(q for q in reach[p] if p in reach[q]) for p in props}
+    # Reduce once, before selecting topics. An arrow omitted because its proof
+    # goes through another topic must not reappear as a cover in this one.
+    classes = list(dict.fromkeys(rep.values()))
+    pairs = {tid: (rep[a], rep[b]) for tid, (a, b) in arrows.items()}
+    reduced, _ = transitive_reduction(classes, [e for e in pairs.values() if e[0] != e[1]])
+    remaining = set(reduced)
+    covers = {}
+    for tid, pair in pairs.items():
+        if pair in remaining:
+            covers[tid] = pair
+            remaining.remove(pair)
+
     diagrams = []
-    for key, groups, ps in themes:
-        inner = [(tid, e) for tid, e in found if theme_of[e[0]] == key and theme_of[e[1]] == key]
-        kept, _ = transitive_reduction(ps, [e for _, e in inner])
-        remaining = list(kept)
-        drawn = []
-        for tid, e in inner:
-            if e in remaining:
-                remaining.remove(e)
-                drawn.append((tid, e))
-        used = {p for _, e in drawn for p in e}
-        d = OverviewDiagram(key, groups, ps, [t for t, _ in drawn], [p for p in ps if p not in used])
-        if drawn:
-            edges = [EdgeInfo(a, b, root + site.href("theorem", t), site.plain("theorem", t)) for t, (a, b) in drawn]
-            label = " and ".join(site.group_plain(g) for g in groups)
-            d.layout, d.svg = draw(site, ps, edges, root, f"dag-properties-{key}",
-                                   f"{label}: the implications between single properties")
-        shown.update(d.theorems)
-        diagrams.append(d)
-    kept_all, _ = transitive_reduction(props, [e for _, e in found])
-    remaining = [e for e in kept_all if theme_of[e[0]] != theme_of[e[1]]]
-    between = []
-    for tid, e in found:
-        if e in remaining:
-            remaining.remove(e)
-            between.append(tid)
-    shown.update(between)
-    redundant = [tid for tid, _ in found if tid not in shown]
-    return Overview(props, diagrams, between, redundant, ends)
+    shown = set()
+
+    def add_topic(key: str, label: str, selection: set[str]) -> None:
+        drawn = [tid for tid, (a, b) in covers.items() if a in selection and b in selection]
+        used = {p for tid in drawn for p in covers[tid]}
+        used.update(a for a, b in pairs.values() if a == b and a in selection)
+        if not used:
+            return
+        ps = [p for p in props if rep[p] in used]
+        members = {p: rep[p] for p in ps}
+        nodes = list(dict.fromkeys(members.values()))
+        labels = {n: " ⇔ ".join(names[p] for p in ps if rep[p] == n) for n in nodes}
+        other = [tid for tid, (a, b) in pairs.items() if a in used and b in used and tid not in covers]
+        outside = [tid for tid, (a, b) in pairs.items() if (a in used) != (b in used)]
+        edges = [EdgeInfo(*covers[t], root + site.href("theorem", t), site.plain("theorem", t)) for t in drawn]
+        info = {n: NodeInfo(labels[n], root + site.href("property", n), labels[n]) for n in nodes}
+        lay = layout(nodes, [covers[t] for t in drawn], labels, Style(budget_down=560), direction="down")
+        svg = render_svg(lay, info, edges, f"dag-properties-{key}", label,
+                         "Arrows point down from stronger to weaker properties. The proofs are linked below.")
+        diagrams.append(OverviewDiagram(key, label, ps, members, drawn, other, outside, Markup(svg)))
+        shown.update(ps)
+
+    for key, label, selection in TOPICS:
+        add_topic(key, label, {rep[p] for p in selection.split() if p in rep})
+
+    # New properties and synthetic catalogues need no editorial configuration.
+    for p in props:
+        if p not in shown and neighbours[p]:
+            adjacent = {b if a == rep[p] else a for a, b in covers.values() if rep[p] in (a, b)}
+            add_topic("around-" + p, names[p], adjacent | {rep[p]})
+    return Overview(diagrams, [p for p in props if not neighbours[p]])

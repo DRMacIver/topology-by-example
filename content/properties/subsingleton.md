@@ -2,6 +2,8 @@
 name: At most one point
 aliases: [subsingleton]
 role: secondary
+cross_ids:
+  pi-base: ~P000125
 lean: Subsingleton X
 lean_invariant: TopologyByExample.Homeomorph.subsingleton_iff
 forms:

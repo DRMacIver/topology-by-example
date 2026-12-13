@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0012
+resolution: literature_resolution
+date: "2026-12-13"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TsabanDSpace.not_vanDouwen_of_ch"
+forcing_declaration: "TopologyByExample.OpenProblems.Solutions.TsabanDSpace.chConsistent"
+notes: >-
+  Consistent negative resolution under CH (not provable in ZFC). Formalizes
+  Theorem 1.1 of Boaz Tsaban, A consistent solution of the D-space Problem,
+  arXiv:2609.08039 (September 2026; unrefereed preprint, read directly from the
+  arXiv LaTeX source): assuming CH, constructs a zero-dimensional (hence regular
+  T1) hereditarily Lindelöf subspace of 2^{ω₁} that is not a D-space, paired
+  with the library's certified consistency of CH (Forcing.chIndependentOfZFC).
+  Whether it is consistent that every regular Lindelöf space is a D-space
+  remains open. Not claimed as new.

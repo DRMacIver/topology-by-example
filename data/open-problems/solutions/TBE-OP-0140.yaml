@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0140
+resolution: independent
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0140.independentOfZFC
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under CH choose representatives of orbits. For the converse use the Polish relabelling action on
+  models of the infinitary sentence from Ackerman, Freer and Knight, Theorem 4.36, via the existing
+  Palomar formalization. Transfer the CH certificate along the equivalence. Claude Opus 5.5 reviewed
+  the Lean proof.

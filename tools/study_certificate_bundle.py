@@ -296,7 +296,7 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
     return sources, manifest
 
 
-def write_bundle(sources, manifest, output_dir):
+def write_bundle(sources, manifest, output_dir, *, write_manifest=True):
     """Write precisely the UTF-8 bytes covered by the manifest's digests."""
     output_dir.mkdir(parents=True, exist_ok=True)
     for name, source in sources.items():
@@ -312,12 +312,13 @@ def write_bundle(sources, manifest, output_dir):
     ):
         if stale.is_file() and stale.name not in sources:
             stale.unlink()
-    (output_dir / "manifest.json").write_bytes(
-        (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
-    )
+    if write_manifest:
+        (output_dir / "manifest.json").write_bytes(
+            (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
+        )
 
 
-def check_bundle(sources, manifest, output_dir):
+def check_bundle(sources, manifest, output_dir, *, check_manifest=True):
     """Reject stale/tampered inputs before considering any compiled artifact."""
     if manifest.get("source_sha256") != {name: hashlib.sha256(source.encode()).hexdigest()
                                          for name, source in sources.items()}:
@@ -326,9 +327,10 @@ def check_bundle(sources, manifest, output_dir):
         path = output_dir / name
         if not path.is_file() or path.read_bytes() != source.encode("utf-8"):
             raise ValueError(f"generated source is missing or stale: {name}")
-    path = output_dir / "manifest.json"
-    if not path.is_file() or json.loads(path.read_text(encoding="utf-8")) != manifest:
-        raise ValueError("generated manifest is missing or stale")
+    if check_manifest:
+        path = output_dir / "manifest.json"
+        if not path.is_file() or json.loads(path.read_text(encoding="utf-8")) != manifest:
+            raise ValueError("generated manifest is missing or stale")
 
 
 def environment_digest(lean_dir):

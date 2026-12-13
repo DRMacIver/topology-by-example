@@ -160,13 +160,20 @@ OUT_DIRS = {**KIND_DIRS, "operator": "constructions", "slice": "monographs"}
 #: The sidebar: groups of destinations, in order. Each destination is (page, label, kind whose
 #: count is shown or None); the pages of a kind's directory count as that destination's section.
 NAV_GROUPS = (
-    ("Explore", (("spaces/index.html", "Spaces", "space"), ("properties/index.html", "Properties", "property"),
-                 ("grid.html", "The grid", None), ("constructions/index.html", "Constructions", "operator"))),
-    ("Results", (("theorems/index.html", "Theorems", "theorem"), ("monographs/index.html", "Monographs", "slice"))),
-    ("Frontier", (("problems/index.html", "Open problems", "problem"), ("axioms/index.html", "Axioms beyond ZFC", "axiom"))),
-    ("About", (("about.html", "About this site", None), ("errata.html", "Errata", None),
-               ("lean/index.html", "The Lean library", None))),
+    ("Catalogue", (("spaces/index.html", "Spaces", "space"), ("properties/index.html", "Properties", "property"),
+                   ("theorems/index.html", "Theorems", "theorem"),
+                   ("constructions/index.html", "Constructions", "operator"))),
+    ("Explore", (("grid.html", "The grid", None), ("implications/index.html", "Implications", None),
+                 ("find.html", "Find an example", None))),
+    ("Research", (("monographs/index.html", "Monographs", "slice"), ("problems/index.html", "Open problems", "problem"),
+                  ("axioms/index.html", "Axioms beyond ZFC", "axiom"), ("lean/index.html", "The Lean library", None))),
+    ("About", (("about.html", "About this site", None), ("bibliography.html", "Bibliography", "bibliography"),
+               ("errata.html", "Errata", None))),
 )
+#: the generated index page of each kind that has one, the target of a body link to
+#: ``<kind directory>/index.md`` (e.g. ``problems/index.md``, the open-problems index)
+KIND_INDEX_PAGES = {k: page for _, items in NAV_GROUPS for page, _, k in items
+                    if k in OUT_DIRS and page == f"{OUT_DIRS[k]}/index.html"}
 
 @dataclass(frozen=True)
 class ColumnGroup:
@@ -255,8 +262,6 @@ class SiteConfig:
     repository's ``lean/`` when building the repository's own ``content/``, and none otherwise
     (e.g. for a synthetic fixture). With a library, every Lean declaration the content names must
     be found in it (or, for Mathlib's, be stated in the generated content check).
-    ``lint``: run the prose lint (``content_lint``) and fail on any finding; ``None`` (the
-    default) means: when building the repository's own ``content/``.
     """
 
     source_base_url: str | None = None
@@ -266,7 +271,6 @@ class SiteConfig:
     drafts: bool = False
     strict: bool = False
     lean_dir: Path | str | None = "auto"
-    lint: bool | None = None
     #: present every Lean module in full; by default a large generated module (the content and
     #: study checks) gets a compact page: the statements the site links to, an index of its
     #: declarations and its exact source (:meth:`Site._compact_lean_modules`)
@@ -395,6 +399,29 @@ class Citation:
     #: for a place on a space's page: the space, and the label used on that same page
     space: str | None = None
     local: Markup | None = None
+
+
+#: Categories for bibliography backlinks, in display order, with (singular, plural) labels.
+BIB_GROUPS: tuple[tuple[str, str, str], ...] = (
+    ("space", "space", "Spaces & families"),
+    ("property", "property", "Properties"),
+    ("theorem", "theorem", "Theorems"),
+    ("operator", "construction", "Constructions"),
+    ("axiom", "axiom", "Axioms beyond ZFC"),
+    ("slice", "monograph", "Monographs"),
+    ("problem", "open problem", "Open problems"),
+    ("site", "site page", "Site pages"),
+)
+
+
+@dataclass(frozen=True)
+class BibBacklink:
+    """One place on the site that cites or uses a bibliography entry."""
+
+    group: str
+    href: str
+    label: Markup
+    locator: str = ""
 
 
 @dataclass
@@ -1059,6 +1086,8 @@ class Site:
         for sid in self.space_order:
             chars: list[str] = []
             exp: list[int] = []
+            # Keep cases from distinct axiom regimes separate, even when they concern one space.
+            cases: dict[tuple[str, ...], list[int]] = {}
             for ci, pid in enumerate(all_props):
                 cell = self.cell.get((sid, pid))
                 v = cell.value if cell is not None else "unknown"
@@ -1066,6 +1095,11 @@ class Site:
                 if not self.c.properties[pid].main and not self.has_fact_anchor(sid, pid):
                     ch = ch.upper()
                 chars.append(ch)
+                if v == "independent" and cell is not None:
+                    record = self.c.spaces[sid].values.get(pid)
+                    for case in (record.cases if record else cell.cases):
+                        if case.status == "lean":
+                            cases.setdefault(tuple(sorted(case.axioms)), []).append(2 * ci + int(case.value))
                 if self.drafts and cell is not None and v != "unknown" and cell.status != "lean":
                     exp.append(ci)
             reqs = [self.axiom_literal_plain(a) for a in space_requirements(self.c, sid)]
@@ -1080,6 +1114,9 @@ class Site:
             }
             if reqs:
                 entry["r"] = reqs
+            if cases and not reqs:
+                entry["cases"] = [{"r": [self.axiom_literal_plain(a) for a in assumptions], "l": literals}
+                                  for assumptions, literals in cases.items()]
             if exp:
                 entry["e"] = exp
             spaces_out.append(entry)
@@ -1098,6 +1135,8 @@ class Site:
                 "n": self.plain("theorem", tid),
                 "l": [(idx[p] << 1) | (1 if v else 0) for p, v in cl],
             }
+            if t.status == "lean":
+                tentry["u"] = self.href("theorem", tid)
             if not t.zfc:
                 tentry["z"] = 0
             if tid in highlight_ids:
@@ -1826,6 +1865,8 @@ class Site:
         if len(parts) == 2 and parts[1].endswith(".md"):
             kind = {v: k for k, v in KIND_DIRS.items()}.get(parts[0])
             rid = parts[1][:-3]
+            if rid == "index" and kind in KIND_INDEX_PAGES:
+                return KIND_INDEX_PAGES[kind]
             if kind is None or kind == "space":
                 return None
             if self.listed(kind, rid):
@@ -3112,17 +3153,6 @@ class Site:
                 by_theme.setdefault(entry.theme, []).append(card)
         return [(th, by_theme[th.id]) for th in hl.themes if th.id in by_theme]
 
-    def front_notable_theorems(self, root: str) -> list[dict[str, Any]]:
-        """Curated notable theorems marked ``front: true`` for the front-page showcase strip."""
-        out: list[dict[str, Any]] = []
-        for entry in self.c.highlights.theorems:
-            if not entry.front:
-                continue
-            card = self._theorem_highlight_card(entry, root)
-            if card is not None:
-                out.append(card)
-        return out
-
     def monograph_highlights_for(self, mid: str, root: str) -> list[dict[str, Any]]:
         """Curated highlights for monograph ``mid``: theorem highlights tagged with ``mid``,
         followed by any standalone monograph highlights."""
@@ -3237,20 +3267,29 @@ class Site:
     def references(self, rec) -> list[RenderedReference]:
         return record_references(rec, self.src.ref_ctx)
 
-    def reference_html(self, r: RenderedReference) -> Markup:
+    def reference_html(self, r: RenderedReference, root: str | None = None) -> Markup:
         """A conventional citation: "Steen and Seebach, <cite>Counterexamples in Topology</cite>,
-        2nd ed. (1978), Example 48"; a π-Base entry as a link, with its name."""
+        2nd ed. (1978), Example 48"; a π-Base entry as a link, with its name. When ``root`` is
+        given and the source is in the bibliography, links to ``bibliography.html#bib-<id>``."""
         note = Markup("")
         if r.note:
             note = Markup(' <span class="ref-note">({})</span>').format(self.renderer.inline(r.note, "reference note"))
+        bib_href = (f"{root}bibliography.html#bib-{r.source}"
+                    if root is not None and self.bib_entry(r.source) is not None else None)
         if r.source == "pi-base":
+            src_lbl = Markup('<a href="{}">π-Base</a>').format(bib_href) if bib_href else Markup("π-Base")
             loc = Markup('<a href="{}">{}</a>').format(r.url, r.locator) if r.url else Markup("{}").format(r.locator)
             name = self.pibase_name(r.locator[:1], r.locator) if r.locator[:1] in ("P", "S") else None
             named = Markup(": {}").format(self.renderer.inline(name, f"π-Base {r.locator}")) if name else Markup("")
-            return Markup("π-Base, {}{}{}").format(loc, named, note)
+            return Markup("{}, {}{}{}").format(src_lbl, loc, named, note)
         head = Markup("{}").format(r.short_authors)
         if r.title:
-            head += Markup(", <cite>{}</cite>").format(r.title)
+            cite = Markup("<cite>{}</cite>").format(r.title)
+            if bib_href:
+                cite = Markup('<a href="{}">{}</a>').format(bib_href, cite)
+            head += Markup(", {}").format(cite)
+        elif bib_href:
+            head = Markup('<a href="{}">{}</a>').format(bib_href, head)
         if r.short_edition:
             head += Markup(", {}").format(r.short_edition)
         if r.year:
@@ -3276,15 +3315,231 @@ class Site:
     def bib_citation(self, e: dict) -> Markup:
         authors = ", ".join(e.get("authors") or [])
         bits = [escape(authors) + "," if authors else "", Markup("<cite>{}</cite>").format(e.get("title", e["id"]))]
-        tail = ", ".join(str(x) for x in (e.get("edition"), e.get("publisher"), e.get("year")) if x)
+        tail_parts: list[str] = []
+        if e.get("edition"):
+            tail_parts.append(str(e["edition"]))
+        if e.get("journal"):
+            j = str(e["journal"])
+            vol = e.get("volume")
+            num = e.get("number")
+            if vol is not None:
+                j += f" {vol}" + (f"({num})" if num is not None else "")
+            tail_parts.append(j)
+        if e.get("series"):
+            tail_parts.append(str(e["series"]))
+        if e.get("publisher"):
+            tail_parts.append(str(e["publisher"]))
+        if e.get("pages") is not None:
+            pg = str(e["pages"])
+            tail_parts.append(f"pp. {pg}" if any(c in pg for c in ("–", "-")) else f"p. {pg}")
+        if e.get("year"):
+            tail_parts.append(str(e["year"]))
         out = Markup(" ").join(b for b in bits if b)
-        if tail:
-            out += Markup(", {}").format(tail)
+        if tail_parts:
+            out += Markup(", {}").format(", ".join(tail_parts))
         if e.get("isbn"):
             out += Markup(". ISBN {}").format(e["isbn"])
-        if e.get("doi"):
-            out += Markup(". DOI {}").format(e["doi"])
+        doi = e.get("doi")
+        if doi:
+            out += Markup('. DOI <a href="https://doi.org/{}">{}</a>').format(doi, doi)
+        url = e.get("url")
+        if url and not (doi and str(url).rstrip("/") == f"https://doi.org/{doi}".rstrip("/")):
+            disp = str(url).removeprefix("https://").removeprefix("http://").rstrip("/")
+            out += Markup('. <a href="{}">{}</a>').format(url, disp)
+        live = e.get("live_site")
+        if live and live != url:
+            disp = str(live).removeprefix("https://").removeprefix("http://").rstrip("/")
+            out += Markup('; live site <a href="{}">{}</a>').format(live, disp)
         return out + Markup(".")
+
+    @staticmethod
+    def _bib_sort_key(e: dict) -> tuple[str, int, str]:
+        authors = e.get("authors") or []
+        first = str(authors[0]).strip() if authors else ""
+        first_clean = re.sub(r",?\s+(Jr|Sr)\.?$", "", first)
+        first_clean = re.sub(r"\s*\([^)]*\)$", "", first_clean).strip()
+        if first_clean.lower().startswith("the "):
+            surname = first_clean[4:].lower()
+        else:
+            parts = first_clean.split()
+            surname = parts[-1].lower() if parts else str(e.get("title") or e["id"]).lower()
+        year = int(e["year"]) if isinstance(e.get("year"), int) else 9999
+        return (surname, year, str(e.get("title") or e["id"]).lower())
+
+    @functools.cached_property
+    def bibliography_entries(self) -> list[dict]:
+        """Every bibliography entry, sorted alphabetically by first author, then year and title."""
+        return sorted(self.src.bibliography, key=self._bib_sort_key)
+
+    def bib_filter_text(self, e: dict) -> str:
+        parts = [str(e.get("id") or ""), str(e.get("title") or "")]
+        parts.extend(str(a) for a in (e.get("authors") or []))
+        for k in ("journal", "publisher", "series", "year", "isbn", "doi"):
+            if e.get(k):
+                parts.append(str(e[k]))
+        return " | ".join(parts)
+
+    @functools.cached_property
+    def _bib_backlinks(self) -> dict[str, list[BibBacklink]]:
+        """Every place on the built site that cites or uses each bibliography id."""
+        bib_ids = {e["id"] for e in self.src.bibliography if "id" in e}
+        by_src: dict[str, list[BibBacklink]] = {bid: [] for bid in bib_ids}
+        seen: dict[tuple[str, str], int] = {}
+
+        def add(sid: str, group: str, href: str, label: Markup, locator: str = "") -> None:
+            if sid not in by_src:
+                return
+            key = (sid, href)
+            if key in seen:
+                idx = seen[key]
+                old = by_src[sid][idx]
+                if locator and locator not in old.locator.split("; "):
+                    merged = f"{old.locator}; {locator}" if old.locator else locator
+                    by_src[sid][idx] = BibBacklink(old.group, old.href, old.label, merged)
+                return
+            seen[key] = len(by_src[sid])
+            by_src[sid].append(BibBacklink(group, href, label, locator))
+
+        c = self.c
+        # 1. Spaces (description, results, shown value proofs)
+        for sp_id in self.space_order:
+            sp = c.spaces[sp_id]
+            sname = self.name("space", sp_id)
+            shref = self.href("space", sp_id)
+            for r in self.references(sp):
+                add(r.source, "space", shref, sname, r.locator)
+            for res in sp.results.values():
+                rhref = self.href("space", sp_id, self.result_anchor(res.id))
+                rlabel = Markup("{} — {}").format(sname, self.result_name(res))
+                for r in self.references(res):
+                    add(r.source, "space", rhref, rlabel, r.locator)
+            for cell in self.cells_for_space(sp_id) + self.shown_facts[sp_id]:
+                v = sp.values.get(cell.property)
+                if v is None:
+                    continue
+                vhref = self.href("space", sp_id, f"p-{cell.property}")
+                vlabel = Markup("{} — {}").format(sname, self.name("property", cell.property))
+                for r in self.references(v):
+                    add(r.source, "space", vhref, vlabel, r.locator)
+
+        # 2. Families (description, results, values)
+        for fid in self.family_order:
+            f = c.families[fid]
+            fname = self.name("family", fid)
+            fhref = self.href("family", fid)
+            for r in self.references(f):
+                add(r.source, "space", fhref, fname, r.locator)
+            for res in f.results.values():
+                rhref = self.href("family", fid, self.result_anchor(res.id))
+                rlabel = Markup("{} — {}").format(fname, self.result_name(res))
+                for r in self.references(res):
+                    add(r.source, "space", rhref, rlabel, r.locator)
+            for v in f.values.values():
+                vhref = self.href("family", fid, self.family_value_anchor(v.id))
+                vlabel = Markup("{} — {}").format(fname, self.family_value_phrase(v))
+                for r in self.references(v):
+                    add(r.source, "space", vhref, vlabel, r.locator)
+
+        # 3. Properties, theorems, operators, axioms, content open problems, slices
+        for pid in self.property_order:
+            p = c.properties[pid]
+            for r in self.references(p):
+                add(r.source, "property", self.href("property", pid), self.name("property", pid), r.locator)
+        for t in self.sorted_theorems():
+            for r in self.references(t):
+                add(r.source, "theorem", self.href("theorem", t.id), self.name("theorem", t.id), r.locator)
+        for oid in sorted(c.operators):
+            o = c.operators[oid]
+            for r in self.references(o):
+                add(r.source, "operator", self.href("operator", oid), self.name("operator", oid), r.locator)
+        for aid in sorted(c.axioms):
+            a = c.axioms[aid]
+            for r in self.references(a):
+                add(r.source, "axiom", self.href("axiom", aid), self.name("axiom", aid), r.locator)
+        for cr in c.consistency:
+            for r in self.references(cr):
+                for lit in cr.axioms:
+                    aid = lit.lstrip("~")
+                    if aid in c.axioms:
+                        add(r.source, "axiom", self.href("axiom", aid, "consistency-refs-h"),
+                            Markup("{} (joint consistency)").format(self.name("axiom", aid)), r.locator)
+        for sl_id in self.study_order(c.slices):
+            sl = c.slices[sl_id]
+            for r in self.references(sl):
+                add(r.source, "slice", self.href("slice", sl_id), self.name("slice", sl_id), r.locator)
+        for pr in self.problems_sorted():
+            for r in self.references(pr):
+                add(r.source, "problem", self.href("problem", pr.id), self.name("problem", pr.id), r.locator)
+
+        # 4. Monographs citing index.yaml entries in generated/references.bib
+        for mono in self.monographs:
+            if mono.source_dir is None:
+                continue
+            gen_bib = mono.source_dir / "generated" / "references.bib"
+            if not gen_bib.is_file():
+                continue
+            mhref = (self.href("slice", mono.slice)
+                     if mono.slice and mono.slice in c.slices else mono.page_href)
+            if not mhref:
+                continue
+            mlabel = Markup("<cite>{}</cite>").format(mono.full_title)
+            for key in re.findall(r"@\w+\s*\{\s*([^,\s]+)\s*,", gen_bib.read_text(encoding="utf-8")):
+                add(key, "slice", mhref, mlabel)
+
+        # 5. Open-problems catalogue
+        if self.catalogue is not None:
+            for entry in self.catalogue.problems:
+                if entry.source_id in by_src:
+                    label = Markup("<code>{}</code>: {}").format(entry.id, notation_html(entry.title, entry.id))
+                    add(entry.source_id, "problem", entry.page_path, label, entry.locator)
+
+        # 6. Core site pages (About, Errata, Lean library)
+        add("pi-base", "site", "about.html#pi-base-credit", Markup("About this project — π-Base"))
+        add("pi-base", "site", "errata.html", Markup("Errata"))
+        add("steen-seebach-2e", "site", "about.html", Markup("About this project"))
+        add("steen-seebach-2e", "site", "errata.html", Markup("Errata"))
+        add("mathlib", "site", "about.html#mathlib", Markup("About this project — Mathlib"))
+        add("lean-4", "site", "about.html#lean", Markup("About this project — What “proved in Lean” means here"))
+        if self.lean_modules:
+            add("mathlib", "site", "lean/index.html", Markup("The Lean library"))
+            add("lean-4", "site", "lean/index.html", Markup("The Lean library"))
+        add("engelking", "site", "about.html#method", Markup("About this project — Formalised textbooks"))
+        add("halbeisen-2025-combinatorial-set-theory", "site", "about.html#method",
+            Markup("About this project — Formalised textbooks"))
+
+        return by_src
+
+    def bib_backlinks_grouped(self, sid: str) -> list[tuple[str, str, list[BibBacklink]]]:
+        """Backlinks for bibliography entry ``sid``, grouped by category in ``BIB_GROUPS`` order."""
+        xs = self._bib_backlinks.get(sid, [])
+        out = []
+        for gkey, _singular, plural in BIB_GROUPS:
+            items = [x for x in xs if x.group == gkey]
+            if items:
+                out.append((gkey, plural, items))
+        return out
+
+    def bib_backlink_summary(self, sid: str) -> str:
+        """Short summary like '14 places (6 spaces, 5 theorems, 3 open problems)'."""
+        xs = self._bib_backlinks.get(sid, [])
+        if not xs:
+            return ""
+        total = len(xs)
+        parts = []
+        for gkey, singular, _plural in BIB_GROUPS:
+            n = sum(1 for x in xs if x.group == gkey)
+            if n:
+                word = singular if n == 1 else (singular[:-1] + "ies" if singular.endswith("y") else singular + "s")
+                parts.append(f"{n} {word}")
+        place_word = "place" if total == 1 else "places"
+        return f"{total} {place_word} ({', '.join(parts)})"
+
+    def bib_usage_counts(self) -> dict[str, int]:
+        """Summary counts for the bibliography page header."""
+        total = len(self.src.bibliography)
+        used = sum(1 for e in self.src.bibliography if self._bib_backlinks.get(e.get("id", "")))
+        links = sum(len(v) for v in self._bib_backlinks.values())
+        return {"total": total, "used": used, "links": links}
 
     def pibase_where(self) -> Markup:
         """Where π-Base is found, from its bibliography entry: its repository, live site and DOI."""
@@ -3563,7 +3818,8 @@ class Site:
                 count = ((len(self.monographs) if self.monographs else len(self.c.slices))
                          if kind == "slice" else
                          (self.catalogue.open_count if kind == "problem" and self.catalogue is not None
-                          else (len(self._table(kind)) if kind else None)))
+                          else (len(self.src.bibliography) if kind == "bibliography" and self.src.bibliography
+                                else (len(self._table(kind)) if kind and kind != "bibliography" else None))))
                 xs.append({"path": path, "label": label, "section": path.split("/")[0],
                            "count": count, "children": children})
             out.append((heading, xs))
@@ -3617,6 +3873,15 @@ class Site:
                 continue
             out.append({"href": href, "title": self.renderer.inline(f.title, f"{HOME_FILE} {f.link}"),
                         "blurb": self.renderer.inline(f.blurb, f"{HOME_FILE} {f.link}")})
+        if self.monographs:
+            # The published volumes have their own section. Give the remaining places to
+            # one example of each kind, preserving the editor's order.
+            first = {}
+            for item in out:
+                kind = item["href"].split("/")[0]
+                if kind != "monographs":
+                    first.setdefault(kind, item)
+            return list(first.values())[:4]
         return out
 
     @functools.cached_property
@@ -3727,6 +3992,8 @@ class Site:
                     out.append({"k": f"Open problem (Tier S · {p.id})", "n": notation_text(p.title, p.id),
                                 "h": p.page_path,
                                 "a": [p.id, p.title, p.short_lean_name, *p.origin_authors]})
+        out.append({"k": "Page", "n": "Bibliography", "h": "bibliography.html",
+                    "a": ["references", "sources", "books", "papers", "citations"]})
         return out
 
     @functools.cached_property
@@ -3848,6 +4115,20 @@ class Site:
     def catalogue_citation(self, entry: OpenProblemEntry) -> str:
         assert self.catalogue is not None
         return self.catalogue.source_citation(entry.source_id).formatted(entry.locator)
+
+    def catalogue_citation_html(self, entry: OpenProblemEntry, root: str) -> Markup:
+        assert self.catalogue is not None
+        cit = self.catalogue.source_citation(entry.source_id)
+        base = cit.formatted("")
+        if self.bib_entry(entry.source_id) is not None:
+            head = Markup('<a href="{}bibliography.html#bib-{}">{}</a>').format(
+                root, entry.source_id, notation_html(base, entry.id)
+            )
+        else:
+            head = notation_html(base, entry.id)
+        if entry.locator:
+            return Markup("{}, {}").format(head, notation_html(entry.locator, entry.id))
+        return head
 
     def catalogue_consequences(self, pid, root):
         """Group by the assumed answer. Each step links to the exact theorem used."""
@@ -4401,22 +4682,10 @@ class Site:
             cache[(sid, root)] = study_hierarchy(self, sid, root)
         return cache[(sid, root)]
 
-    def property_overview(self, root: str):
-        """The implications between single main properties, for the properties index: one diagram
-        per group of columns, a named group drawn with the study or group its ``diagram`` names."""
-        joins = {g.id: g.diagram for g in self.c.property_groups if g.diagram}
-        themes: dict[str, tuple[list, list[str]]] = {}
-        for g, ps in self.property_groups:
-            key = g.id or "other"
-            target = joins.get(key) if g.kind == "group" else None
-            while target in joins and target not in themes:
-                target = joins[target]
-            if target in themes:
-                key = target
-            gs, tps = themes.setdefault(key, ([], []))
-            gs.append(g)
-            tps.extend(ps)
-        return property_overview(self, [(k, gs, ps) for k, (gs, ps) in themes.items()], root)
+    @functools.cached_property
+    def implications(self):
+        """Shared by the implications index and the links on individual property pages."""
+        return property_overview(self, "../")
 
     def clause_statement_html(self, literals, root: str | None = None) -> Markup:
         """A minimal impossible combination as the statement ruling it out ("Every space that is A
@@ -4750,7 +5019,10 @@ class Site:
             ("index.html", "index.html",
              lambda: {"study_ids": self.front_studies, "featured": self.home_featured()}),
             ("about.html", "about.html", dict),
+            ("bibliography.html", "bibliography.html", dict),
             ("grid.html", "grid.html", dict),
+            ("implications/index.html", "implications.html", dict),
+            ("find.html", "find.html", dict),
             ("errata.html", "errata.html", dict),
         ]
         for fid, f in c.families.items():
@@ -4995,11 +5267,6 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
     if sources is None:
         sources = load_sources() if with_sources else Sources()
     problems = validate_content(c, sources.refs)
-    lint = config.lint if config.lint is not None else c.root.resolve() == CONTENT_DIR.resolve()
-    if lint:
-        from ..content_lint import lint_content
-
-        problems += lint_content(c)
     if problems:
         raise SiteError("content is invalid; run `python -m topology_by_example.content check`:\n  "
                         + "\n  ".join(problems))

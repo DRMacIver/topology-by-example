@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
+public import TopologyByExample.Theorems.UniformConeCovering
 public import TopologyByExample.OpenProblems.Solutions.Sweep30E1Ops
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.Sierpinski

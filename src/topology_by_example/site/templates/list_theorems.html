@@ -6,9 +6,8 @@
 <p>The theorems relating the properties, each with its proof. Theorems and spaces that need more than ZFC name the axioms they assume; see the <a href="{{ root }}{{ site.page_path('axiom') }}">axioms beyond ZFC</a>.</p>
 {% set notable = site.notable_theorems_by_theme(root) %}
 {% if notable %}
-<section class="notable-theorems" aria-labelledby="notable-h">
-  <h2 id="notable-h">Notable theorems</h2>
-  <p>A curated entry point to landmark classical and modern theorems across the library—metrization, compact Hausdorff and Banach-space compacta, domain theory, Polish spaces, homeomorphism groups, and set-theoretic independence.</p>
+<details class="overview">
+  <summary id="notable-h">Notable theorems by subject</summary>
   {% for theme, cards in notable %}
   <h3 id="notable-{{ theme.id }}">{{ theme.name }}</h3>
   <ul class="highlight-cards">
@@ -23,7 +22,7 @@
   {% endfor %}
   </ul>
   {% endfor %}
-</section>
+</details>
 {% endif %}
 {{ m.filter_box("theorem-list", "theorems") }}
 <div id="theorem-list">

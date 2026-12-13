@@ -143,8 +143,8 @@ def _make_fixture_catalogue(tmp_path: Path) -> tuple[Path, Path]:
                 "axioms_or_forcing_note": "",
                 "status_notes": "Realized conditionally under diamond.",
                 "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ToyBoundary",
-                "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
-                "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+                "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+                "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
                 "lean_line": 10,
             },
             {
@@ -166,8 +166,8 @@ def _make_fixture_catalogue(tmp_path: Path) -> tuple[Path, Path]:
                 "axioms_or_forcing_note": "",
                 "status_notes": "Unresolved in initial sharpness scan.",
                 "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ToySharpness",
-                "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
-                "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+                "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+                "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
                 "lean_line": 20,
             },
             {
@@ -462,12 +462,10 @@ def test_open_problems_site_fixture_build(tmp_path):
     assert (out_dir / "problems" / "tbe-op-0003.html").is_file()
     assert (out_dir / "problems" / "domain" / "set-theoretic-topology.html").is_file()
 
-    # Main page reflects catalogue open count and links to leaderboard, resolved log, and FAQ.
+    # The sidebar counts open problems. Secondary links belong to the problems section.
     home = (out_dir / "index.html").read_text(encoding="utf-8")
-    assert "<strong>2</strong> open problems" in home
-    assert 'href="problems/leaderboard.html"' in home
-    assert 'href="problems/resolved/index.html"' in home
-    assert 'href="problems/faq.html"' in home
+    assert 'Open problems <span class="nav-count">2</span>' in home
+    assert 'href="problems/leaderboard.html"' not in home
 
     # Solved problem page displays verified resolution banner, credit, and labels pre-resolution notes.
     p3 = (out_dir / "problems" / "tbe-op-0003.html").read_text(encoding="utf-8")
@@ -503,6 +501,8 @@ def test_open_problems_site_fixture_build(tmp_path):
 
     # Problems index includes both top and bottom numbered pagination containers.
     prob_idx = (out_dir / "problems" / "index.html").read_text(encoding="utf-8")
+    for path in ("leaderboard.html", "resolved/index.html", "faq.html"):
+        assert f'href="../problems/{path}"' in prob_idx
     assert 'id="op-difficulty"' in prob_idx
     assert 'id="op-pager"' in prob_idx
     faq = (out_dir / "problems" / "faq.html").read_text()
@@ -568,8 +568,8 @@ def test_follow_up_links_validation_cli_and_site(tmp_path, capsys):
             "axioms_or_forcing_note": "",
             "status_notes": "Follow-up with extra hypothesis.",
             "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SecondVariant",
-            "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
-            "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+            "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+            "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
             "lean_line": 40,
             "follow_up_to": "TBE-OP-0003",
         }

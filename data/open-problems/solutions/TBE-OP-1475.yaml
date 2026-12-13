@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1475
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0843.cardinality
+notes: >-
+  The character bound of TBE-OP-0843 in both directions compares cardinalities after taking their
+  maximum with ℵ₀. To separate finite and infinite domains, transfer σ-compactness of the first
+  function spaces by compact families of finite witnesses. A σ-compact first function space forces
+  the domain to be finite. The case of comparing two finite cardinalities is outside this statement.
+  This transfer follows the method of Okunev as presented in Krupski, On the t-equivalence relation,
+  §2. The proof uses the neighborhood basis developed for TBE-OP-3534. Claude Opus 5.5 reviewed the
+  Lean proof.

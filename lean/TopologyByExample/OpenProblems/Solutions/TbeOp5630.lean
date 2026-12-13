@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedGHI
 public import TopologyByExample.Spaces.HighDimDispersionPartition
 
 /-!

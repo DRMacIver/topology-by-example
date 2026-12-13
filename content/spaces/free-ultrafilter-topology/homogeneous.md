@@ -1,8 +1,9 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.LiphamSpaces.freeUltrafilter_homogeneous
+lean: TopologyByExample.UltrafilterTopology.homogeneous_hyperfilter
 ---
-For any two points $x, y \in \mathbb{N}$, the transposition swapping $x$ and $y$ fixes the
-cofinite set $\mathbb{N} \setminus \{x, y\} \in F$ pointwise, hence preserves membership in the
-free ultrafilter $F$ and defines an autohomeomorphism carrying $x$ to $y$. $\blacksquare$
+A free ultrafilter contains every cofinite set. Removing finitely many points
+from a member therefore leaves a member, and adding points preserves membership
+as well. Transposing any two points changes each open set by at most those two
+points, so the transposition is a homeomorphism. $\blacksquare$

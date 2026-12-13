@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedDEF
 public import TopologyByExample.OpenProblems.Solutions.Sweep30BCompactness
 public import TopologyByExample.OpenProblems.Solutions.TbeOp5753
 public import TopologyByExample.Spaces.SolomonVariantDouble

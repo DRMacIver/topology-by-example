@@ -44,7 +44,6 @@ import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.DiscreteCompactExtension
 import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
-import TopologyByExample.Theorems.DiscreteNaturalsPower
 import TopologyByExample.Theorems.DispersionPoint
 import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 import TopologyByExample.Theorems.DomainTheoryProperties
@@ -52,6 +51,7 @@ import TopologyByExample.Theorems.DoubleJones
 import TopologyByExample.Theorems.Dowker
 import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
@@ -88,6 +88,7 @@ import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -98,7 +99,6 @@ import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
-import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
 import TopologyByExample.Theorems.StationaryOrdinal
@@ -222,12 +222,12 @@ example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨2, of_d
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨3, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (73792 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨4, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (74816 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨5, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (107584 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals) = (fun j : Fin 19 ↦ (42048 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises2
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UltrafilterCantorChain) = (fun j : Fin 19 ↦ (44096 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises13
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.CompactUltrafilterDoubledCantor) = (fun j : Fin 19 ↦ (60480 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises10
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UltrafilterRudinDowker) = (fun j : Fin 19 ↦ (73792 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises14
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UltrafilterBaireExtension) = (fun j : Fin 19 ↦ (74816 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises22
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UltrafilterHalfCompactExtension) = (fun j : Fin 19 ↦ (107584 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises23
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals) = (fun j : Fin 19 ↦ (42048 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises0
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UltrafilterCantorChain) = (fun j : Fin 19 ↦ (44096 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises1
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.CompactUltrafilterDoubledCantor) = (fun j : Fin 19 ↦ (60480 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises2
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UltrafilterRudinDowker) = (fun j : Fin 19 ↦ (73792 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises3
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UltrafilterBaireExtension) = (fun j : Fin 19 ↦ (74816 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises4
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UltrafilterHalfCompactExtension) = (fun j : Fin 19 ↦ (107584 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises5
 example (r : Fin 19 → Bool) : TopologyByExample.Slices.LiphamSpaces.Classification.classify r =
     TopologyByExample.Slices.Sparse.classify TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows TopologyByExample.Slices.LiphamSpaces.Candidates.candidates r := rfl
 example (r : Fin 19 → Bool) :

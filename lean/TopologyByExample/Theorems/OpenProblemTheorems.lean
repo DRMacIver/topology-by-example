@@ -621,23 +621,24 @@ theorem deLaVega_compact_t2_homogeneous_countablyTight_card_le_continuum
   TopologyByExample.OpenProblems.Solutions.TbeOp0080.mk_le_continuum_of_isHomogeneousSpace
     fun x y ↦ HomogeneousSpace.out x y
 
-/-- **Morita's conjecture M(a)** (`TBE-OP-0019`, Atsuji–Rudin): a normal `T₁` space whose product
+/-- **Morita's conjecture M(a)** (`TBE-OP-0019`, Atsuji–Rudin): a `T₁` space whose product
 with every normal `T₁` space is normal must be discrete. -/
-theorem morita_M_a :
-    TopologyByExample.OpenProblems.SetTheoreticFlagship.MoritaConjectureA :=
-  TopologyByExample.OpenProblems.Solutions.TbeOp0019.proved
+theorem morita_M_a (X : Type) [TopologicalSpace X] [T1Space X]
+    (hprod : ∀ (Y : Type) [TopologicalSpace Y], NormalSpace Y → T1Space Y → NormalSpace (X × Y)) :
+    DiscreteTopology X :=
+  KappaDowker.discrete_of_normal_products X hprod
 
 /-- **Morita's conjecture M(b)** (`TBE-OP-0042`, Balogh–Rudin–Chiba–Przymusiński): a normal `T₁`
 space whose product with every normal `T₁` P-space is normal must be metrizable. -/
 theorem morita_M_b :
-    TopologyByExample.OpenProblems.SetTheoreticFlagship.MoritaConjectureB :=
+    TopologyByExample.Morita.MoritaConjectureB :=
   TopologyByExample.Morita.moritaConjectureB
 
 /-- **Morita's conjecture M(c)** (`TBE-OP-0066`, Chiba–Przymusiński–Rudin): a normal `T₁` space
 whose product with every normal `T₁` countably paracompact space is normal must be metrizable and
 σ-locally compact. -/
 theorem morita_M_c :
-    TopologyByExample.OpenProblems.SetTheoreticFlagship.MoritaConjectureC :=
+    TopologyByExample.Morita.MoritaConjectureC :=
   TopologyByExample.Morita.moritaConjectureC
 
 end TopologyByExample.OpenProblemTheorems

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0446
+resolution: disproved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0446.not_compactLEquivToCompactWithConvergentSeq
+notes: >-
+  βℕ is not l-equivalent to any compact Hausdorff space Y with an injective convergent sequence.
+  Given a linear homeomorphism between the pointwise function spaces, the closed graph theorem
+  bounds it and its inverse in the supremum norms. Disjointly supported bump functions at the points
+  of the sequence pull back to a bounded biorthogonal system on βℕ whose functionals tend to zero
+  pointwise. An uncountable almost disjoint family of subsets of ℕ shows that no such system exists,
+  as in Whitley's proof (Amer. Math. Monthly 73, 1966) of the theorem of Phillips (Trans. Amer.
+  Math. Soc. 48, 1940) that c₀ is not complemented in ℓ∞. The printed wording of the problem was not
+  checked. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics and the
+  Lean independently.

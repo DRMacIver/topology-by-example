@@ -12,20 +12,20 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 import TopologyByExample.Cardinals.Inequalities
-import TopologyByExample.OpenProblems.Solutions.StronglyLocallyHomogeneousCdh
-import TopologyByExample.OpenProblems.Solutions.Sweep29BSober
-import TopologyByExample.OpenProblems.Solutions.Sweep30E2Wedges
-import TopologyByExample.OpenProblems.Solutions.TbeOp5139
-import TopologyByExample.OpenProblems.Solutions.TbeOp5145
-import TopologyByExample.OpenProblems.Solutions.TbeOp5147
-import TopologyByExample.OpenProblems.Solutions.TbeOp5591
-import TopologyByExample.OpenProblems.Solutions.TbeOp5661
+import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh
+import TopologyByExample.Theorems.ScatteredSobriety
+import TopologyByExample.Theorems.WedgeAndTailProperties
+import TopologyByExample.Theorems.CountableScottBasis
+import TopologyByExample.Theorems.WellFilteredKC
+import TopologyByExample.Theorems.NoetherianCountability
+import TopologyByExample.Theorems.ScatteredOpenOrbits
+import TopologyByExample.Theorems.ScatteredPSpaceHomeomorphisms
 
 /-!
 # Property implications from cardinal inequalities and open-problem solutions
 
 The cardinal bounds are specialised to countability hypotheses. The remaining theorems
-expose the general implications proved in the indicated solution modules, retaining the
+expose the general implications proved in the imported subject modules, retaining the
 original proofs and their authorship there.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of

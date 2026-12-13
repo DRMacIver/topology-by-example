@@ -15,17 +15,14 @@ Tooling: `topology_by_example.content` (loader, validator, derivation, grid) and
 **Prose:** the bodies are mathematical exposition for a reader, written to
 [`STYLE.md`](STYLE.md) (audience, page structure, links, typesetting). They never contain
 project-internal framing (slices, base spaces, rows, "asserted"/"derived"), inline citations
-(those go in `references`, shown at the bottom of every page) or talk about Lean or Mathlib (the
-site links each page to its Lean proof). Reader-facing prose is written or polished in one pass and
+(those go in `references`, shown at the bottom of every page) or references to the Lean
+formalisations (the site links each page to its Lean proof). Reader-facing prose is written or polished in one pass and
 its mathematical content is checked in a separate, independent pass by the strongest model
-available; a prose rewrite never touches the front matter. The
-prose lint (`topology_by_example.content_lint`, run by `content check` and the data tests)
-checks Lean and Mathlib mentions, code, π-Base IDs and typesetting. Other wording is reviewed in context.
-Rare exemptions go in `lint-exemptions.yaml` with a reason.
+available; a prose rewrite never touches the front matter. Wording is reviewed in context.
 Names, aliases, forms, axiom labels and reference notes may carry inline TeX (`$G_\delta$`): the
 site typesets it wherever they are shown and derives a plain-text form for tab titles and hover
-text. The lint checks them, and the bodies, for mathematics written outside TeX (`G_δ`,
-`𝔱 = ℵ₁`; rule in STYLE.md, "Mathematical typesetting").
+text. Mathematics in them, as in the bodies, is written in TeX, not as `G_δ` or
+`𝔱 = ℵ₁` (STYLE.md, "Mathematical typesetting").
 
 Licence: the prose bodies are CC BY 4.0; the structured front matter is Apache-2.0 or CC BY 4.0
 at your option (see `../LICENSING.md`).
@@ -457,8 +454,8 @@ links, cross-ids, problems' cells, the Lean check) with these extra fields:
 | `witness` | a Lean term for each parameter (`{X: ℕ}`); the member's Lean type is the family's `space` at the witness (so a member gives no `lean.type`; `lean` may only give `{module}`, where the witness's own Lean is) |
 | `witness_proofs` | optional: a Lean term proving that the witness satisfies a condition of the hypothesis (default `inferInstance`) |
 | `example` | required: the witness in words, a noun phrase for a reader that may carry TeX (`"the natural numbers $\\mathbb{N}$"`), shown as the member's example |
-| `hypothesis_phrase` | optional: the hypothesis in words for a reader (`"$X$ is countably infinite"` for `[countable, infinite]`), shown wherever the member's condition is (its column and section on the family page, `remaining`) and for a family value whose `when` is exactly the member's hypothesis ("Not path connected when $X$ is countably infinite"); linted as prose. Without it the conditions' statements are joined with "and". The Lean-checked hypothesis is always the list `hypothesis` |
-| `example_name` | optional: the example space's name, a short noun phrase with its article, usable mid-sentence (`"the two-point discrete space"`, `"the discrete space $\\mathbb{N}$"`); linted as prose. A space built from a member is built from its example, so the site names the member by it wherever the member is an **argument of a construction** (a space's construction line, the spaces list, a study's sums and products, a reason or derivation that names the argument: "because the two-point discrete space is R₀"), linked to the member's section; in a formula without its article and with a capital initial ("Two-point discrete space × …"). It also heads the member's column of the members table. Without it the member is named by its `forms.subject` (or name). It stands in for `forms.subject`, which an argument space otherwise needs |
+| `hypothesis_phrase` | optional: the hypothesis in words for a reader (`"$X$ is countably infinite"` for `[countable, infinite]`), shown wherever the member's condition is (its column and section on the family page, `remaining`) and for a family value whose `when` is exactly the member's hypothesis ("Not path connected when $X$ is countably infinite"); it is prose. Without it the conditions' statements are joined with "and". The Lean-checked hypothesis is always the list `hypothesis` |
+| `example_name` | optional: the example space's name, a short noun phrase with its article, usable mid-sentence (`"the two-point discrete space"`, `"the discrete space $\\mathbb{N}$"`); it is prose. A space built from a member is built from its example, so the site names the member by it wherever the member is an **argument of a construction** (a space's construction line, the spaces list, a study's sums and products, a reason or derivation that names the argument: "because the two-point discrete space is R₀"), linked to the member's section; in a formula without its article and with a capital initial ("Two-point discrete space × …"). It also heads the member's column of the members table. Without it the member is named by its `forms.subject` (or name). It stands in for `forms.subject`, which an argument space otherwise needs |
 | `order` | optional integer: the member's position among its family's members. Members are listed by it wherever they are listed together (the family page's columns and sections, the grid, the spaces list, `Content.members`), those without one after, by name; two members of a family may not share one. Set it so that smaller parameters come first |
 
 `construction` must be `base`. Its name and body describe the member. **Names a member by what its
@@ -841,7 +838,7 @@ they are tackled where encountered, but solving them is not the aim.
 |---|---|
 | `name` | display name |
 | `origin` | `literature` (a problem posed in the literature, cited in `references`, required) or `here` (a question of our own, met in this work, e.g. a grid cell we could not settle) |
-| `literature_search` | for `origin: here` only, optional: one sentence of reader-facing prose (linted) saying honestly what we know of the question in the literature; the default, shown when it is absent, is "We have not found this question in the literature, but we have not searched thoroughly." A page never claims that a question is new |
+| `literature_search` | for `origin: here` only, optional: one sentence of reader-facing prose saying honestly what we know of the question in the literature; the default, shown when it is absent, is "We have not found this question in the literature, but we have not searched thoroughly." A page never claims that a question is new |
 | `status` | `open`, `solved-here` or `solved-elsewhere` |
 | `settled_by` | for a solved problem only (required then): what settles it, in a sentence |
 | `axioms` | axiom literals under which conditional results are known (each needs its axiom record) |
@@ -850,7 +847,7 @@ they are tackled where encountered, but solving them is not the aim.
 | `combinations` | the combinations it decides, each a list of property literals |
 | `cells` | the grid cells it asks, each `{space: <space id>, property: <property id>}`; each must be the space's `value: unknown` file with `problem: <this id>` while the problem is open (see "Open cells and the problems that ask them") |
 | `notes` | paths under `notes/` to working notes on attempts (they must exist) |
-| `lean` | optional: the Lean results the page relies on, a list of `{declaration: <Lean name>, statement: <one sentence>}`; the statement is reader-facing prose (linted like a body) saying exactly what the declaration proves; the site lists them under "Proved results" with "See it in Lean", and the generated `SliceCheck.lean` checks that each declaration exists and uses only the standard axioms |
+| `lean` | optional: the Lean results the page relies on, a list of `{declaration: <Lean name>, statement: <one sentence>}`; the statement is reader-facing prose (written like a body) saying exactly what the declaration proves; the site lists them under "Proved results" with "See it in Lean", and the generated `SliceCheck.lean` checks that each declaration exists and uses only the standard axioms |
 | `references` | the literature |
 
 Body: `## Statement` (required), then what is known (conditional results, with the axioms they

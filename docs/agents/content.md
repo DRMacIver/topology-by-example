@@ -41,8 +41,8 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   space). A **member** is a space with `family`, `hypothesis` (conditions under which its whole row
   holds), `witness` (Lean terms for the parameters; its Lean type is the family's space there) and `example`
   (the witness in words, for the reader), optionally `hypothesis_phrase` (the hypothesis in words, "$X$ is
-  countably infinite", linted, shown wherever its condition is), `example_name` (the example space's name
-with its article, "the two-point discrete space", linted; the site names the member by it wherever it is an
+  countably infinite", shown wherever its condition is), `example_name` (the example space's name
+with its article, "the two-point discrete space"; the site names the member by it wherever it is an
 argument of a construction, and it heads the member's column on the family page) and `order` (its position among the family's
   members wherever they are listed, the grid included; smaller parameters first); it
   inherits as asserted values every family value its hypothesis implies (`content.inherited_values`),
@@ -75,8 +75,7 @@ argument of a construction, and it heads the member's column on the family page)
   (pi-Base text only with attribution; prefer writing fresh).
 - **Prose** follows `content/STYLE.md`: mathematical exposition for a mathematician, with no
   project-internal framing (slices, base spaces, rows, "asserted"/"derived"), no inline citations
-  and no talk of Lean or Mathlib; the prose lint (`content_lint.py`, run by `content check` and the
-  data tests) checks Lean and Mathlib mentions, code, π-Base IDs and typesetting.
+  and no reference from the informal mathematics to the Lean formalisations.
   Review vocabulary in context. A derived set or the base space of a bundle is ordinary mathematics. Citations go in
   each record's `references` (`{source, locator, note?}`, shown at the bottom of the page together
   with those implied by its cross-ids; `content_references.record_references`). *Counterexamples
@@ -149,7 +148,7 @@ argument of a construction, and it heads the member's column on the family page)
   open rows with no witness under the axioms, the Lean list checked to be them, the completeness theorem
   stated outside it and the count as a range) and the site states them on the study page. An open problem's optional
   `lean` list (`{declaration, statement}`) names the Lean results its page relies on, each with a
-  one-sentence statement (prose, linted), shown with "See it in Lean"; an axiom's optional `negation` is how
+  one-sentence statement (prose), shown with "See it in Lean"; an axiom's optional `negation` is how
   its negation is written (`𝔱 > ℵ₁`). `status` emits the JSON roll-up for the site's front page,
   including that field under `algorithm`. A slice may be `in_progress` (checked like any other, left
   out of publishing builds; no current study sets it), may give its Lean module name (`lean_name`, e.g. `S2`) and its position

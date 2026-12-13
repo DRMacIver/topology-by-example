@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0300
+resolution: literature_resolution
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0300.not_vanDouwenMonotonicallyNormalIsKZero
+notes: >-
+  The counterexample is the presentation of M. E. Rudin's ternary-tree space shown monotonically
+  normal for TBE-OP-0218, a variant in which each node is replaced by a discrete set of copies and
+  the mirror-image sibling is used. Let F be the closed set of branches and suppose κ is a K₀
+  operator for F. The value of κ on the trace of a basic neighbourhood of a branch contains a basic
+  neighbourhood of that branch. Two applications of a category argument on the tree give an isolated
+  node lying in the values of κ on finitely many traces whose intersection is empty, so preservation
+  of finite intersections puts the node in κ(∅) = ∅. The negative answer is the title result of
+  Rudin, Proc. Amer. Math. Soc. 119 (1993), 303–307. The argument formalized is a reconstruction and
+  was not compared with the proof in the paper. Claude Fable 5.2 wrote the proof and Claude Opus 5.5
+  reviewed the mathematics and the Lean independently.

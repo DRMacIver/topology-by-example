@@ -282,10 +282,9 @@ def test_member_order(fam, tmp_path):
 
 def test_hypothesis_phrase_and_restated_condition(fam, tmp_path):
     """A member's ``hypothesis_phrase`` is shown wherever its condition is (and for family values under
-    exactly its hypothesis), and is linted; a family value that restates its condition is headed
+    exactly its hypothesis); a family value that restates its condition is headed
     without the circular "when"."""
     from topology_by_example.content import hypothesis_text
-    from topology_by_example.content_lint import lint_content
 
     a = fam / "spaces" / "mem-a" / "index.md"
     a.write_text(a.read_text().replace("hypothesis: [huge]", 'hypothesis: [huge]\nhypothesis_phrase: "$X$ is enormous"'))
@@ -309,9 +308,6 @@ def test_hypothesis_phrase_and_restated_condition(fam, tmp_path):
     assert re.search(r"The condition that .*X.* is big says exactly that the space is alpha\.", sec)
     # the family page's legend says where values are proved
     assert "Values are proved once for the whole family" in page and "Each space page proves" not in page
-    # the phrase is prose: linted
-    a.write_text(a.read_text().replace("$X$ is enormous", "$X$ is TopologyByExample.Enormous"))
-    assert any("lean" in x and "mem-a" in x for x in lint_content(load_content(fam)))
     # a condition's property must exist
     f.write_text(f.read_text().replace("property: alpha}", "property: \"~nosuch\"}"))
     assert any("condition big names unknown property 'nosuch'" in x for x in validate_content(load_content(fam)))
@@ -322,8 +318,6 @@ def test_member_as_argument_named_by_its_example(fam, tmp_path):
     words, from the operator's ``phrase``), the spaces list, a formula and a reason naming the
     argument all name the member by its ``example_name``, linked to its section; without one, by the
     member's own name."""
-    from topology_by_example.content_lint import lint_content
-
     a = fam / "spaces" / "mem-a" / "index.md"
     a.write_text(a.read_text().replace("example: a huge toy set", "example: a huge toy set\n"
                                        "example_name: the huge toy example"))
@@ -334,7 +328,6 @@ def test_member_as_argument_named_by_its_example(fam, tmp_path):
     op.write_text(op.read_text().replace("arity: 2", 'arity: 2\nphrase: "the toy sum of {arg1} and {arg2}"'))
     c = load_content(fam)
     assert validate_content(c) == []
-    assert not [x for x in lint_content(c) if "mem-a" in x or "operators/" in x]
     assert c.spaces["mem-a"].example_name == "the huge toy example"
     res = build_site(tmp_path / "site", leanify(fam), with_sources=False)
     page = (res.out / "spaces" / "built.html").read_text(encoding="utf-8")
@@ -358,9 +351,7 @@ def test_member_as_argument_named_by_its_example(fam, tmp_path):
     line = re.search(r"<dt>Construction</dt><dd>(.*?)</dd>", page).group(1)
     assert line.startswith('The <a href="../constructions/sum.html">disjoint sum</a> of '
                            '<a href="../families/toy-family.html#m-mem-a">the huge member</a> and ')
-    # the fields are checked: example_name is a member's, linted as prose; phrase names every argument
-    a.write_text(a.read_text().replace("forms: {subject: the huge member}", "example_name: the TopologyByExample.Huge example"))
-    assert any("mem-a" in x for x in lint_content(load_content(fam)))
+    # the fields are checked: example_name is a member's; phrase names every argument
     s = fam / "spaces" / "s001" / "index.md"
     s.write_text(s.read_text().replace("construction: base", "construction: base\nexample_name: the toy"))
     assert any("'example_name' is for a member" in x for x in validate_content(load_content(fam)))

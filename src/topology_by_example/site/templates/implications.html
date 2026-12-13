@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Implications{% endblock %}
+{% block body_class %} wide-page{% endblock %}
+{% block main %}
+<h1>Implications</h1>
+{% set ov = site.implications %}
+{% if ov.diagrams %}
+<p>Arrows point from stronger properties to weaker ones. Select a property to read its definition or an arrow to see the proof.</p>
+<div class="diagram-browser">
+<nav aria-label="Implication topics">
+<input type="search" class="js-only" placeholder="Find a topic or property" aria-label="Find a topic or property">
+<div class="diagram-links">
+{% for d in ov.diagrams %}
+<a href="#topic-{{ d.key }}" data-properties="{% for p in d.properties %}{{ site.filter_text('property', p) }} | {% endfor %}">{{ d.label }}</a>
+{% endfor %}
+<span hidden>No matching topics.</span>
+</div>
+</nav>
+<div>
+{% for d in ov.diagrams %}
+<section class="hasse" id="topic-{{ d.key }}" aria-labelledby="heading-{{ d.key }}">
+<h2 id="heading-{{ d.key }}">{{ d.label }}</h2>
+<figure class="dag"><div class="dag-scroll" tabindex="0" aria-label="{{ d.label }}">{{ d.svg }}</div></figure>
+{% for p in d.properties if d.representative[p] != p %}
+<p>{{ site.link("property", p, root) }} and {{ site.link("property", d.representative[p], root) }} are equivalent and share a box.</p>
+{% endfor %}
+<details class="dag-list">
+  <summary>Implications and proofs</summary>
+  <ul class="theorems">{% for t in d.theorems %}<li>{{ site.theorem_ref(t, root) }}</li>{% endfor %}</ul>
+  {% if d.other %}<h3>Other direct proofs</h3>
+  <ul class="theorems">{% for t in d.other %}<li>{{ site.theorem_ref(t, root) }}</li>{% endfor %}</ul>{% endif %}
+</details>
+{% if d.outside %}
+<details class="dag-list">
+<summary>Connections to other properties</summary>
+<ul>{% for t in d.outside %}<li>{{ site.link("theorem", t, root) }}</li>{% endfor %}</ul>
+</details>
+{% endif %}
+</section>
+{% endfor %}
+</div>
+</div>
+{% if ov.isolated %}
+<details class="dag-list"><summary>Properties with no recorded arrows</summary>
+<ul>{% for p in ov.isolated %}<li>{{ site.link("property", p, root) }}</li>{% endfor %}</ul></details>
+{% endif %}
+{% else %}
+<p>No implications between single properties are listed.</p>
+{% endif %}
+{% endblock %}

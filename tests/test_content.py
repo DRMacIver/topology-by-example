@@ -763,92 +763,6 @@ def test_record_references_explicit_implied_and_deduplicated(copy):
     assert [r.url for r in record_references(thm, ctx)] == ["https://topology.pi-base.org/theorems/T000003"]
 
 
-# ----- prose lint
-
-
-def test_lint_flags_each_category():
-    from topology_by_example.content_lint import lint_body
-
-    body = (
-        "In Lean it is `Foo.bar`, and Mathlib has TopologyByExample.Baz; instance search finds it.\n"
-        "It is the S1 base space for the row 101101; the algorithm uses asserted values (both derived).\n"
-        "The book's Example 48 is this space (Steen and Seebach, p. 73); see π-Base S000041.\n"
-    )
-    rules = {(f.line, f.rule) for f in lint_body(body, "x.md")}
-    assert rules == {(1, "lean-code"), (1, "lean-word"), (1, "lean-name"), (3, "source-pibase")}
-
-
-def test_lint_is_quiet_on_ordinary_mathematics():
-    from topology_by_example.content_lint import lint_body
-
-    body = (
-        "Each slice projects onto the base space. A π-base need not be a base.\n"
-        "In this instance the algorithm gives the asserted bound. Consider a Kelley space.\n"
-        "A transfer theorem applies to both instances. The estimate is derived via induction.\n"
-        "A space with a countable base; for instance, the real line. Each row of the matrix\n"
-        "is an instance of the lemma. The derived set $S1$ of $A$ is closed, and $$p. 3 + 1010$$.\n"
-        "See [the theorem](../theorems/slices-1.md). For example, 3 points suffice; 1/2 and 0.1.\n"
-    )
-    assert lint_body(body, "properties/nice.md") == []
-
-
-def test_lint_exemptions(copy):
-    from topology_by_example.content_lint import lint_content
-
-    write(copy / "properties" / "alpha.md", "---\nname: Alpha\n" + forms("alpha") + "---\nSee Mathlib.\n")
-    c = load_content(copy)
-    assert any("[lean-word] 'Mathlib'" in p for p in lint_content(c))
-    ok = [{"file": "properties/alpha.md", "rule": "lean-word", "match": "Mathlib", "reason": "a test"}]
-    assert lint_content(c, ok) == []
-    stale = ok + [{"file": "properties/beta.md", "rule": "lean-word", "reason": "nothing to silence"}]
-    assert any("silences nothing" in p for p in lint_content(c, stale))
-    write(copy / "lint-exemptions.yaml",
-          "- {file: properties/alpha.md, rule: lean-word, match: Mathlib}\n"
-          "- {file: properties/alpha.md, rule: no-such-rule, reason: x}\n")
-    probs = lint_content(load_content(copy))
-    assert any("needs a reason" in p for p in probs)
-    assert any("known rule" in p for p in probs)
-    write(copy / "lint-exemptions.yaml",
-          "- {file: properties/alpha.md, rule: lean-word, match: Mathlib, reason: a test}\n")
-    assert lint_content(load_content(copy)) == []
-
-
-def test_lint_flags_mathematics_outside_tex():
-    from topology_by_example.content_lint import lint_body
-
-    body = (
-        "Closed sets are G_δ sets, and the power X^ℕ is compact.\n"
-        "It holds when 𝔱 = ℵ₁, since ω₁ ≤ 𝔱; in ω₁^ω too.\n"
-        "Here $G_\\delta$, $\\omega_1 \\le\n\\mathfrak{t}$ and `a_b` are fine; so are T₁, σ-compact and βℕ.\n"
-    )
-    found = [(f.line, f.rule, f.text) for f in lint_body(body, "x.md")]
-    assert (1, "math-pseudo-tex", "G_δ") in found and (1, "math-pseudo-tex", "X^ℕ") in found
-    assert {(2, "math-unicode-formula"), (2, "math-pseudo-tex")} <= {(line, rule) for line, rule, _ in found}
-    assert [x for x in found if x[0] == 3 and x[1].startswith("math-")] == []
-
-
-def test_lint_checks_names_and_other_displayed_strings(copy):
-    from topology_by_example.content_lint import lint_content
-
-    write(copy / "properties" / "alpha.md",
-          "---\nname: Alpha G_δ\naliases: [X^ℕ, '$X^{\\mathbb{N}}$']\n" + forms("alpha") +
-          "references:\n  - {source: toy, locator: p. 1, note: 'ω₁ ≤ 𝔱'}\n---\nAlpha.\n")
-    probs = lint_content(load_content(copy))
-    assert any("[math-pseudo-tex] 'G_δ'" in p for p in probs)
-    assert any("[math-pseudo-tex] 'X^ℕ'" in p for p in probs)
-    assert any("[math-unicode-formula]" in p for p in probs)
-    assert all("properties/alpha.md" in p for p in probs)
-    ok = [{"file": "properties/alpha.md", "rule": r, "reason": "a test"}
-          for r in ("math-pseudo-tex", "math-unicode-formula")]
-    assert lint_content(load_content(copy), ok) == []
-
-
-def test_fixture_lint_clean(toy):
-    from topology_by_example.content_lint import lint_content
-
-    assert lint_content(toy) == []
-
-
 # ---------------------------------------------------------------------------
 # Secondary properties
 
@@ -1375,11 +1289,6 @@ def test_problem_lean_list_and_axiom_negation(copy):
     assert validate_content(c) == []
     assert c.open_problems["toy-problem"].lean == (ProblemLean("Toy.result", "If the toy axiom holds, so does $x$."),)
     assert c.axioms["toy-axiom"].negation == "the toy axiom fails"
-    # the statements are prose, linted like a body
-    from topology_by_example.content_lint import lint_content
-
-    p.write_text(p.read_text().replace("so does $x$.", "so does `Toy.result`."))
-    assert any("lean-code" in x for x in lint_content(load_content(copy), []))
     p.write_text(p.read_text().replace("{declaration: Toy.result, statement:", "{declaration: Toy.result, what:"))
     assert any("'lean' must be a list of {declaration" in x for x in load_content(copy).problems)
 
@@ -1518,8 +1427,7 @@ def test_open_cell_field_shapes(copy):
 
 def test_home_record(copy, toy):
     """content/home.md: the front page's introduction and featured items, validated (each links a
-    page of the content, once) and linted as prose."""
-    from topology_by_example.content_lint import lint_content
+    page of the content, once)."""
 
     assert [f.link for f in toy.home.featured] == ["spaces/s011/index.md", "properties/beta.md", "spaces/s011/beta.md"]
     assert toy.home.body.startswith("A toy introduction")
@@ -1530,8 +1438,6 @@ def test_home_record(copy, toy):
     assert any("listed twice" in p for p in validate_content(load_content(copy)))
     home.write_text(text.replace("properties/beta.md", "properties/../properties/beta.md"), encoding="utf-8")
     assert any("is not a page of the content" in p for p in validate_content(load_content(copy)))
-    home.write_text(text.replace("A toy property", "A property in Lean"), encoding="utf-8")
-    assert any("home.md" in p and "[lean-word]" in p for p in lint_content(load_content(copy)))
     home.write_text("---\nfeatured: [x]\nextra: 1\n---\nBody.\n", encoding="utf-8")
     assert any(p.startswith("home.md: unknown field") for p in load_content(copy).problems)
 

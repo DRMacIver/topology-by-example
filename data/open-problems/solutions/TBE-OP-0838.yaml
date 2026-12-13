@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0838
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0838.disproved
+notes: >-
+  Take as X the rows of a [0,1]-valued matrix indexed by the third successor of the continuum, with
+  the subspace topology of the cube. Below the diagonal, realize all countable projections. Above
+  it, use a strong coloring constructed with ordinal walks following Shelah, Colouring and
+  non-productivity of ℵ₂-c.c., §§1 and 4. A clopen base in a dense family would give a missing
+  countable projection for each of many pairs of rows. The coloring matches two countable supports
+  to realize one of these forbidden projections. Claude Opus 5.5 reviewed the Lean proof.

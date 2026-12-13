@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Slices.CompactHausdorff.StudyClassification
 import TopologyByExample.Theorems.UniformConeCompact
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
