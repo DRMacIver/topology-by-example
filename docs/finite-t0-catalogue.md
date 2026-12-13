@@ -164,17 +164,27 @@ site rendering are outside the Lean proof.
 
 ## Reproducing the table
 
-From the repository root, check both cylinder constructions and then the generated
-catalogue and classification. Omit `--check` to regenerate them in that order.
+From the repository root, check the cylinder constructions, the witnesses with
+fundamental groups of orders six and eight and the generated catalogue and classification.
+Omit `--check` to regenerate them in that order.
 The last command measures a cold build
 of the table with unrelated dependencies cached. Choose a fresh output directory.
 
 ```sh
 uv run tools/gen_finite_t0_bundle_attachment.py --check
+uv run tools/gen_finite_t0_small_groups.py --check
 uv run tools/gen_finite_t0_catalogue.py --check
-uv run pytest tests/test_gen_finite_t0_catalogue.py tests/test_gen_finite_t0_compact.py tests/test_lean_build_profile.py
-python3 tools/lean_build_profile.py --cold-table --threads 9 --output work/catalogue-profile
+uv run pytest tests/test_gen_finite_t0_{catalogue,compact,small_cores}.py tests/test_lean_build_profile.py
+python3 tools/lean_build_profile.py --cold-table --threads 12 --output work/catalogue-profile
 ```
+
+Two consecutive local runs on 13 December 2026 took 170.1 and 170.8 seconds
+on macOS with 12 logical CPUs (arm64). Each rebuilt all 371 table modules with
+310 other imports cached. The timer covers Lake's warning-free build of
+`FiniteT0Compact`, including the upper bound, catalogue and axiom checks.
+It excludes setup, lint and exporting the orders. The report in `result.json`
+records the input digest and the modules rebuilt. See the
+[measurement procedure](agents/lean.md#build-and-conventions) for details.
 
 ## The bundle attachment
 
@@ -238,7 +248,7 @@ uv run tools/gen_finite_t0_small_joined.py --check
 uv run tools/gen_finite_t0_joined_row.py --check
 cd lean
 lake build --wfail TopologyByExample.Wip.FiniteT0{SmallOrders.Bundle70,SeifertRows,JoinedRow}
-lake lint -- --no-build TopologyByExample.Wip.FiniteT0{SeifertAspherical,SmallAspherical,SmallOrders.Free80,SmallOrders.Bundle70}
+lake lint -- --no-build TopologyByExample.Wip.FiniteT0{SeifertAspherical,SmallAspherical,SmallOrders.Free80,SeifertProfile,SmallOrders.Bundle70}
 ```
 
 ### Scope of the experiment

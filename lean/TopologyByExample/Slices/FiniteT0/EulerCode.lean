@@ -24,8 +24,8 @@ vanishes exactly when this sum does; `decide +kernel` evaluates it.
 * `TopologyByExample.FinitePoset.Code.eulerCharacteristicZeroSpace_iff`: the space has
   vanishing Euler characteristic if and only if `c.euler = 0`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 
 @[expose] public section
@@ -36,9 +36,16 @@ open TopologyByExample.FiniteT0
 
 /-- `eulerWeight i rows hs` sums the entries of `hs` whose matching mask in `rows` contains
 the bit `i`. -/
-def eulerWeight (i : ℕ) : List ℕ → List ℤ → ℤ
-  | r :: rs, a :: l => (bif r.testBit i then a else 0) + eulerWeight i rs l
-  | _, _ => 0
+def eulerWeight (i : ℕ) (rows : List ℕ) : List ℤ → ℤ :=
+  rows.rec (fun _ ↦ 0) fun r _ ih hs ↦ hs.casesOn 0 fun a l ↦
+    bif bit r i then Int.add a (ih l) else ih l
+
+private theorem eulerWeight_cons (i r : ℕ) (rs : List ℕ) (a : ℤ) (l : List ℤ) :
+    eulerWeight i (r :: rs) (a :: l) =
+      (bif r.testBit i then a else 0) + eulerWeight i rs l := by
+  change (bif bit r i then a + eulerWeight i rs l else eulerWeight i rs l) = _
+  rw [bit_eq_testBit]
+  cases r.testBit i <;> simp
 
 /-- The heights of the labels `k, k + 1, …` of the masks `rows` (the masks of these labels):
 `h(k) = 1 - ∑_{j > k, k ≤ j} h(j)`. -/
@@ -78,7 +85,7 @@ private theorem eulerWeight_spec (i : ℕ) (h : ℕ → ℤ) :
   | succ d ih =>
     intro m hm
     rw [c.drop_eq_cons (m := m) (by omega), List.range'_succ, List.map_cons,
-      eulerWeight, ih (m + 1) (by omega), show m + (d + 1) = m + 1 + d by omega,
+      eulerWeight_cons, ih (m + 1) (by omega), show m + (d + 1) = m + 1 + d by omega,
       Finset.sum_eq_sum_Ico_succ_bot (show m < m + 1 + d by omega)]
 
 private theorem eulerHeights_spec (h : ℕ → ℤ)
