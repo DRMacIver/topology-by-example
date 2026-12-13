@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10021
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6653.Apex.op10021
+notes: >-
+  Use the space from TBE-OP-6653. Allow countable deletions from lower limit intervals on the
+  real line and adjoin a point with cocountable neighborhoods. The point is a dispersion point,
+  and every countable subset is closed.
