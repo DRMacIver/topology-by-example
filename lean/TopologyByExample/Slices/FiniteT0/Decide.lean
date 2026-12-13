@@ -27,7 +27,8 @@ ultraconnectedness, biconnectedness and having a dispersion point.
 Connectedness is decided by iterating `c.step`, which adds to a set of points every point
 comparable with one of them, `c.n` times from the first point.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
 -/
 
@@ -209,10 +210,15 @@ interior of the closure of the up set of the point labelled `i`. -/
 def outerMask (i : ℕ) : ℕ :=
   orIdx (fun z s ↦ if bit (c.closureMask i) z then 0 else s) c.rows 0
 
-/-- The semiregularity test: the up set of each point is regular open, that is, every point
-outside it lies below a point outside `closureMask`. -/
+/-- Points excluded by some strict upper bound of the point labelled `i`. -/
+def excludedMask (i : ℕ) : ℕ :=
+  orIdx (fun j s ↦ bif Nat.beq (Nat.land s (Nat.pow 2 i)) 0 then 0 else
+    bif Nat.beq j i then 0 else (2 ^ c.n - 1) ^^^ s) c.rows 0
+
+/-- Every nonmaximal point must be the infimum of its strict upper bounds. -/
 def checkSemiregular : Bool :=
-  allIdx (fun i _ ↦ Nat.beq ((c.outerMask i ||| c.up i) &&& (2 ^ c.n - 1)) (2 ^ c.n - 1)) c.rows 0
+  allIdx (fun i r ↦ !bit c.nonMaxMask i ||
+    Nat.beq ((c.excludedMask i ||| r) &&& (2 ^ c.n - 1)) (2 ^ c.n - 1)) c.rows 0
 
 /-- The extremal disconnectedness test: at most one maximal point above each point. -/
 def checkExtremallyDisconnected : Bool :=
@@ -280,15 +286,58 @@ theorem testBit_outerMask (x y : c.Space) :
   · simp [h]
   · exact ⟨fun hz ↦ ⟨hz, by simp_all⟩, fun hz ↦ hz.1⟩
 
-/-- Soundness of the semiregularity test. -/
+/-- The mask records which points fail to lie below some strict upper bound. -/
+theorem testBit_excludedMask (y x : c.Space) :
+    (c.excludedMask y.val).testBit x.val = true ↔ ∃ z, y < z ∧ ¬ x ≤ z := by
+  rw [excludedMask, testBit_orIdx_points]
+  refine exists_congr fun z ↦ ?_
+  have zero : Nat.beq (Nat.land (c.row z.val) (Nat.pow 2 y.val)) 0 = true ↔ ¬ y ≤ z := by
+    rw [Nat.beq_eq, le_iff_testBit]
+    change c.row z.val &&& 2 ^ y.val = 0 ↔ _
+    rw [Nat.and_two_pow]
+    cases (c.row z.val).testBit y.val <;> simp
+  by_cases hy : y ≤ z
+  · rw [Bool.eq_false_iff.mpr (mt zero.mp (not_not.mpr hy)), Bool.cond_false]
+    by_cases e : z.val = y.val
+    · rw [Nat.beq_eq.mpr e, Bool.cond_true, Space.ext e]
+      simp
+    · have lt := lt_of_le_of_ne hy (fun eq ↦ e (congrArg Space.val eq.symm))
+      rw [Bool.eq_false_iff.mpr (mt Nat.beq_eq.mp e), Bool.cond_false,
+        Nat.testBit_xor, Nat.testBit_two_pow_sub_one, decide_eq_true x.lt]
+      simp [lt, le_iff_testBit]
+  · rw [zero.mpr hy, Bool.cond_true]
+    simp [show ¬ y < z from fun h ↦ hy h.le]
+
+/-- If every point above `y` has a common upper bound with `x`, a maximal point
+above `y` failing to dominate `x` cannot be maximal in the whole order. Its strict
+upper bounds all dominate `x`, contradicting the infimum condition. -/
 theorem checkSemiregular_eq_true_iff : c.checkSemiregular = true ↔ SemiregularSpace c.Space := by
-  rw [FiniteT0.semiregularSpace_iff_common_upper_bounds, checkSemiregular]
-  refine allIdx_points fun x ↦ ?_
-  refine land_full_eq_full_iff.trans (forall_congr' fun y ↦ ?_)
-  rw [Nat.testBit_lor, Bool.or_eq_true, testBit_outerMask, testBit_up_iff_le]
-  by_cases hxy : x ≤ y
-  · simp [hxy]
-  · simp only [hxy, or_false, imp_false, not_forall, exists_prop]
+  have test : c.checkSemiregular = true ↔
+      ∀ y : c.Space, ¬ IsMax y → ∀ x : c.Space, (∃ z, y < z ∧ ¬ x ≤ z) ∨ x ≤ y := by
+    refine allIdx_points fun y ↦ ?_
+    rw [Bool.or_eq_true, Bool.not_eq_true', ← Bool.not_eq_true, bit_eq_testBit,
+      testBit_nonMaxMask, land_full_eq_full_iff, ← imp_iff_not_or]
+    simp only [Nat.testBit_lor, Bool.or_eq_true, testBit_excludedMask, le_iff_testBit]
+  rw [test, FiniteT0.semiregularSpace_iff_common_upper_bounds]
+  constructor
+  · intro h x y hy
+    by_contra hn
+    obtain ⟨u, _, ⟨hu, hx⟩, hm⟩ := Finite.exists_le_maximal
+      (p := fun z ↦ y ≤ z ∧ ¬ x ≤ z) (a := y) ⟨le_rfl, hn⟩
+    obtain ⟨w, hw, huw⟩ := hy u hu
+    have hnu : ¬ IsMax u := fun hmax ↦ hx (hw.trans (hmax huw))
+    obtain ⟨z, hz, bad⟩ := (h u hnu x).resolve_right hx
+    exact hz.not_ge (hm ⟨hu.trans hz.le, bad⟩ hz.le)
+  · intro h y hy x
+    refine or_iff_not_imp_right.mpr fun hn ↦ ?_
+    obtain ⟨u, hlt⟩ := not_isMax_iff.mp hy
+    by_contra! bad
+    apply hn
+    apply h
+    intro z hz
+    rcases hz.eq_or_lt with rfl | lt
+    · exact ⟨u, bad u hlt, hlt.le⟩
+    · exact ⟨z, bad z lt, le_rfl⟩
 
 /-- Soundness of the extremal disconnectedness test. -/
 theorem checkExtremallyDisconnected_eq_true_iff :
