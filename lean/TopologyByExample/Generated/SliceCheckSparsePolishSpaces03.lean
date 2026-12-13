@@ -40,6 +40,7 @@ import TopologyByExample.Spaces.RationalTangentDisc
 import TopologyByExample.Spaces.RealExtensions
 import TopologyByExample.Spaces.RealProjectivePlane
 import TopologyByExample.Spaces.RigidAttachments
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Spaces.SplitIntervalPseudoArc
 import TopologyByExample.Theorems.AlexandrovSpaces

@@ -33,6 +33,7 @@ import TopologyByExample.Spaces.IncidenceExamples
 import TopologyByExample.Spaces.PeriodicSpectrum
 import TopologyByExample.Spaces.PseudoArc
 import TopologyByExample.Spaces.RealDirectSum
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Spaces.SplitIntervalPseudoArc
 import TopologyByExample.Theorems.AlexandrovSpaces

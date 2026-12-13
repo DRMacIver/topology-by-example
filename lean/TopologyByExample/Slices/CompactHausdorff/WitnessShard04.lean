@@ -92,6 +92,7 @@ import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -270,7 +271,7 @@ private theorem factK64FPLG7GQ74 : TopologyByExample.CountablyTightSpace (spR456
 private theorem fact5YAMAKLRE5M7 : ¬(TopologyByExample.RadialSpace (spR4565ZZFIGIA)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factUM5RUTUOOFE4 («conditional_rule.sum-radial» (X := (spBSVRVBHFM2VX)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem factWEXCYJMWUH5B : SeqCompactSpace (spBSVRVBHFM2VX) :=
-  propLogicNA4FZDH3CX7X _ _ _ Shared00.factH2AHY6CG4IWW Shared00.factRA7XJQW73JG6 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (TopologyByExample.FranklinCompact.Space)))
+  propLogicNA4FZDH3CX7X _ _ _ Shared00.factH2AHY6CG4IWW Shared00.factRA7XJQW73JG6 (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (TopologyByExample.FranklinCompact.Space)))
 private theorem fact6AWUANNNCUHD : SeqCompactSpace (spR4565ZZFIGIA) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factWEXCYJMWUH5B Shared00.factYGZG7QJKMZ7F («conditional_rule.sum-sequentially-compact» (X := (spBSVRVBHFM2VX)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem factBCDTRMUXUXF4 : TopologyByExample.HasNontrivialConvergentSequence (spR4565ZZFIGIA) :=
@@ -512,7 +513,7 @@ private theorem factD6534UQ3EM22 : TopologyByExample.CountablyTightSpace (spQCU2
 private theorem factV45G65MZMKEW : TopologyByExample.RadialSpace (spQCU2ZH6DNYFP) :=
   propLogic2ONNXVYZFURY _ _ factUY2DSQGJBY5G (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := (spQCU2ZH6DNYFP)))
 private theorem factL3OXKDYUPZOT : SeqCompactSpace (spQCU2ZH6DNYFP) :=
-  propLogicNA4FZDH3CX7X _ _ _ Shared00.factNMGHZNL5JFJB Shared00.fact5IGXPOMJMYQC (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
+  propLogicNA4FZDH3CX7X _ _ _ Shared00.factNMGHZNL5JFJB Shared00.fact5IGXPOMJMYQC (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
 private theorem factN5UF4MWXOMT4 : TopologyByExample.HasNontrivialConvergentSequence (spQCU2ZH6DNYFP) :=
   have _h331 : Nonempty TopologyByExample.CompactSupercontinuumStar.Space := conditionQTKPFTTYH322
   have _h332 : Nonempty TopologyByExample.TodorcevicCorsonCompact.Space := condition5KWHXTKJR46D
@@ -615,7 +616,7 @@ private theorem factKUYOL6P6EIN6 : TopologyByExample.CountablyTightSpace (spRVCO
 private theorem fact2OWATOB6WMNW : TopologyByExample.RadialSpace (spRVCOFZDRT7CH) :=
   propLogic2ONNXVYZFURY _ _ factDIGAZIQDOMKA (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := (spRVCOFZDRT7CH)))
 private theorem fact3XDQ5SNDIIOW : SeqCompactSpace (spRVCOFZDRT7CH) :=
-  propLogicZ5QG5UVBVFQI _ _ _ Shared00.fact5IGXPOMJMYQC Shared00.fact5BGILKK75WWC (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.TodorcevicCorsonCompact.Space)) (Y := (Circle × Circle)))
+  propLogicZ5QG5UVBVFQI _ _ _ Shared00.fact5IGXPOMJMYQC Shared00.fact5BGILKK75WWC (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.TodorcevicCorsonCompact.Space)) (Y := (Circle × Circle)))
 private theorem fact2MLLBSOTAG3I : TopologyByExample.HasNontrivialConvergentSequence (spRVCOFZDRT7CH) :=
   have _h424 : Nonempty TopologyByExample.TodorcevicCorsonCompact.Space := condition5KWHXTKJR46D
   have _h425 : Nonempty (Circle × Circle) := conditionWDZH25TRUVHH
@@ -770,7 +771,7 @@ private theorem factWHF3CZUOPFXU : TopologyByExample.CountablyTightSpace (spMORF
 private theorem factFOQ4DMNE6IIN : TopologyByExample.RadialSpace (spMORFKA4LFMCL) :=
   propLogic2ONNXVYZFURY _ _ factUENYNEF32VLT (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := (spMORFKA4LFMCL)))
 private theorem factL7F5YDMO2AQG : SeqCompactSpace (spMORFKA4LFMCL) :=
-  propLogicNA4FZDH3CX7X _ _ _ Shared00.factYGZG7QJKMZ7F Shared00.fact5IGXPOMJMYQC (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
+  propLogicNA4FZDH3CX7X _ _ _ Shared00.factYGZG7QJKMZ7F Shared00.fact5IGXPOMJMYQC (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (TopologyByExample.TodorcevicCorsonCompact.Space)))
 private theorem factE7GW4CKQJZU6 : TopologyByExample.HasNontrivialConvergentSequence (spMORFKA4LFMCL) :=
   have _h579 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
   have _h580 : Nonempty TopologyByExample.TodorcevicCorsonCompact.Space := condition5KWHXTKJR46D

@@ -37,14 +37,34 @@ featured:
     title: An open problem from the literature
     blurb: Is there, provably in ZFC, a separable, first countable, countably compact Hausdorff space that is not compact? Whether some combinations of properties occur depends on the answer.
 ---
-A catalogue of topological spaces, their properties, and the theorems that connect
-them, together with focused monographs on general topology, compact Hausdorff spaces,
-non-Hausdorff domain theory, Polish spaces, homeomorphism groups, cardinal functions,
-and set-theoretic independence. Each space has a page stating its definition, its
-established properties, and a proof of every known answer; each theorem has a page
-with its proof.
 
-The properties are studied in structured collections. Take [compact](properties/compact.md),
-[Lindelöf](properties/lindelof.md) and [Hausdorff](properties/t2.md): every way of
-choosing which of them a space should have is settled, either by a space with
-exactly that combination or by a theorem showing that no space has it.
+"Topology by Example" is an experiment in LLM-assisted mathematics, gathering a large
+body of theorems about and examples of topological spaces, mostly centred on what
+combinations of topological properties can hold at once.
+
+This sort of problem has a long-standing tradition in point-set topology, and Steen
+and Seebach's *Counterexamples in Topology* is a classic of the genre and the original
+inspiration for this site. [π-Base's topology database](https://topology.pi-base.org/theorems)
+is another modern incarnation of this idea.
+
+The big novelty of "Topology by Example" is the way it is structured and developed.
+We are essentially building large tables of assignments, where we take some set of
+preconditions (for example finite $T_0$ spaces, compact Hausdorff spaces) and some set
+of properties of interest, and try to determine the full set of possible combinations
+of those properties given those conditions. Typically what we find is that most of the
+table is trivial to resolve, or requires only moderately clever reasoning, but often
+we are left with a hard core of remaining conjectures, leading to a supply of interesting
+new [open problems](problems/index.md).
+
+Our approach is built heavily on a core formalisation in Lean (every theorem or example on the
+site has been formally verified), and most of it has been automated by LLMs. Much of
+this is through formalisation of the existing literature, and we make sure to give
+credit where that's the case (please [file an issue or open a pull request](https://github.com/DRMacIver/topology-by-example)
+if you spot somewhere we've missed a citation). Some of it is novel discovery by LLMs,
+through some mix of solving pre-existing open problems and asking questions nobody
+bothered to ask before.
+
+If you want to contribute, the easiest way is to start by trying to pick off [some of
+our open problems](problems/index.md). You can either just point your agent of choice
+at it, or browse for a problem you find interesting and would like to have a crack at.
+Suggestions, new features or monographs, etc. are all also very welcome.

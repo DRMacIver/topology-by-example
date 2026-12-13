@@ -1,17 +1,17 @@
 ---
-name: A paracompact countable power has a paracompact factor if the factor has a closed point
+name: If a countable power is paracompact, so is the space
 kind: transfer
 operator: countable-power
 clauses:
-  - [~arg1.has-closed-point, ~result.paracompact, arg1.paracompact]
+  - [~result.paracompact, arg1.paracompact]
 status: lean
-lean: TopologyByExample.paracompactSpace_of_paracompactSpace_pi_nat
-lean_proof: "fun hX hP ↦ by let := hX; let := hP; exact TopologyByExample.paracompactSpace_of_paracompactSpace_pi_nat"
+lean: TopologyByExample.CorePowerTransfers.paracompactSpace_of_pi_nat
+lean_proof: 'fun h ↦ @TopologyByExample.CorePowerTransfers.paracompactSpace_of_pi_nat X _ h'
 ---
 ## Statement
 
-If $X$ [has a closed point](../properties/has-closed-point.md) and the [countable power](../operators/countable-power.md) $X^{\mathbb{N}}$ is [paracompact](../properties/paracompact.md), then $X$ is paracompact.
+If $X^{\mathbb{N}}$ is [paracompact](../properties/paracompact.md), then $X$ is paracompact.
 
 ## Proof
 
-Choose a closed point $x_0 \in X$, and define $f : X \to X^{\mathbb{N}}$ by $f(x)_0 = x$ and $f(x)_n = x_0$ for all $n \ge 1$. Each coordinate of $f$ is continuous, and the projection $\pi_0 : X^{\mathbb{N}} \to X$ is a continuous left inverse to $f$, so $f$ is an embedding. Its image is $\bigcap_{n \ge 1} \pi_n^{-1}(\{x_0\})$, which is an intersection of closed sets and therefore closed in $X^{\mathbb{N}}$. Thus $X$ embeds as a closed subspace of $X^{\mathbb{N}}$, and since [closed subspaces of paracompact spaces are paracompact](closed-subspace-paracompact.md), $X$ is paracompact. $\blacksquare$
+Let $\delta : X \to X^{\mathbb{N}}$ be the diagonal map $x \mapsto (x, x, \dots)$ and $\pi_0 : X^{\mathbb{N}} \to X$ the zeroth projection; both are continuous and $\pi_0 \circ \delta = \mathrm{id}_X$. Given an open cover $\{U_i : i \in I\}$ of $X$, the sets $\{\pi_0^{-1}(U_i) : i \in I\}$ form an open cover of $X^{\mathbb{N}}$, which admits a locally finite open refinement $\{V_j : j \in J\}$. Then $\{\delta^{-1}(V_j) : j \in J\}$ is an open cover of $X$. Whenever $V_j \subseteq \pi_0^{-1}(U_i)$, we have $\delta^{-1}(V_j) \subseteq \delta^{-1}(\pi_0^{-1}(U_i)) = U_i$, so it refines $\{U_i\}$. For each $x \in X$, choose a neighbourhood $N$ of $\delta(x)$ in $X^{\mathbb{N}}$ meeting only finitely many $V_j$; then $\delta^{-1}(N)$ is a neighbourhood of $x$ meeting $\delta^{-1}(V_j)$ only when $N$ meets $V_j$, hence meeting only finitely many $\delta^{-1}(V_j)$. $\blacksquare$

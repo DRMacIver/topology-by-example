@@ -1,0 +1,6 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.CorkscrewMillerMainClosures.uctIrregularLattice_not_countablyParacompactSpace
+---
+For each $n \in \mathbb{N}$, the set $U_n = X \setminus \{a_m : m \ne n\}$ is open because every subset of the apexes is closed in $X$. Thus $\{U_n : n \in \mathbb{N}\}$ is a countable open cover of $X$. Suppose $\mathcal{V}$ were a locally finite open refinement of $\{U_n\}$. For each $n$, choose $V_n \in \mathcal{V}$ with $a_n \in V_n$; since $V_n \subseteq U_n$, the sets $V_n$ are pairwise distinct. Pulling back along $f : P_{\mathcal{U}} \to X$ given by $c_{a_0}$ on level $0$, each $f^{-1}(V_n)$ is an open neighbourhood of $(\omega_1, n)$ in $P_{\mathcal{U}}$, so there exists $\alpha_n < \omega_1$ with $(\gamma, n) \in f^{-1}(V_n)$ for all $\gamma > \alpha_n$. Choose $\beta < \omega_1$ strictly above all $\alpha_n$. Every open neighbourhood $O$ of $f(\beta, \infty)$ pulls back along $u \mapsto f(\beta, u)$ to an open neighbourhood of $\infty$ in $\mathbb{N}_{\mathcal{U}}$, hence meets $\{f(\beta, n) : n \in \mathbb{N}\}$ in a set belonging to $\mathcal{U}$, which is infinite. Since $f(\beta, n) \in V_n$ for all $n$, every neighbourhood of $f(\beta, \infty)$ meets infinitely many members of $\mathcal{V}$, contradicting local finiteness. $\blacksquare$

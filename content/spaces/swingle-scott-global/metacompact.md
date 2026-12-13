@@ -1,0 +1,6 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.SwingleMillerMainClosures.SwingleScottGlobal.not_metacompactSpace
+---
+For each point $z$ in the fibre $Y \setminus G$, the set $G \cup \{z\}$ contains the dense originally open set $G$, so its intersection with every member of $\mathcal{F}$ is originally dense; by maximality of $\mathcal{F}$, it belongs to $\mathcal{F}$ and is therefore refined-open. Hence $\mathcal{U} = \{G\} \cup \{G \cup \{z\} : z \in Y \setminus G\}$ is a refined-open cover of $Y$. Suppose $\mathcal{V}$ is a point-finite refined-open refinement of $\mathcal{U}$. For each $z \in Y \setminus G$, choose $V_z \in \mathcal{V}$ containing $z$; since $z \notin G$, the set $V_z$ must lie in $G \cup \{z\}$, so the sets $V_z$ are pairwise distinct. Moreover, each $V_z$ contains $O_z \cap H_z$ for a nonempty originally open set $O_z$ and $H_z \in \mathcal{F}$, and since $G$ is originally open and dense, $O_z \cap G \cap H_z$ is nonempty; pick a point $w(z) \in V_z \cap G$. Point-finiteness of $\mathcal{V}$ implies that every fibre of $w : Y \setminus G \to G$ is finite. Therefore $|Y \setminus G| \le |G| \cdot \aleph_0 \le \mathfrak{c} \cdot \aleph_0 = \mathfrak{c}$, contradicting $|Y \setminus G| = |D| \ge |\mathbb{N}^{[0, 1]}| = 2^{\mathfrak{c}} > \mathfrak{c}$. Hence the space is not metacompact. $\blacksquare$
