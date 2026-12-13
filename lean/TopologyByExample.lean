@@ -92,12 +92,6 @@ public import TopologyByExample.Forcing.Theorem
 public import TopologyByExample.Generated.ContentCheck
 public import TopologyByExample.Generated.SliceCheck
 public import TopologyByExample.Generated.SliceCheckSparse
-public import TopologyByExample.OpenProblems
-public import TopologyByExample.OpenProblems.Conditional.Splits
-public import TopologyByExample.OpenProblems.Conditional.UnderDiamond
-public import TopologyByExample.OpenProblems.Conditional.UnderMartinsAxiom
-public import TopologyByExample.OpenProblems.Links
-public import TopologyByExample.OpenProblems.Solutions
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -266,7 +260,6 @@ public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
 public import TopologyByExample.Spaces.CompactSuslinInterval
-public import TopologyByExample.Spaces.CompactT1HomogeneousInt
 public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Basic
 public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Rigid
 public import TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
@@ -383,7 +376,6 @@ public import TopologyByExample.Spaces.FiniteRSWSum
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.FiniteSupportSequences
-public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Fusion
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Moves
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Scale

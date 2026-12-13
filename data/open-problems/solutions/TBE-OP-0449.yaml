@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0449
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0449.not_mutualLEmbeddingImpliesLEquiv
+notes: >-
+  The paired branches and the shift are inspired by P. Koszmider, A C(K) Banach space which does not
+  have the Schroeder–Bernstein property, Studia Mathematica 212 (2012), §§3, 6. The construction
+  here uses rigid graphs and common ultrafilter limits. Finite support and a Fredholm argument
+  obstruct linear equivalence. It addresses the general case only. Claude Opus 5.5 reviewed the Lean
+  proof.

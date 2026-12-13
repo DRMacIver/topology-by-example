@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2063
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2062.no_zero_dimensional_distances
+notes: >-
+  See Sipacheva, Nonequality of dimensions for metric groups, Topology Appl. 155 (2008), §3. A
+  continuous shift has a fixed-point set that cannot be a countable intersection of clopens. Clopen
+  neighborhoods of zero in the distance set of a compatible metric would give such an intersection
+  by taking inverse images under the displacement map. Claude Opus 5.5 reviewed the Lean proof.

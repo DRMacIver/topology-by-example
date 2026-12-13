@@ -43,7 +43,6 @@ import TopologyByExample.Spaces.BingPart01
 import TopologyByExample.Spaces.BingPart02
 import TopologyByExample.Spaces.Brooms
 import TopologyByExample.Spaces.ButterflySpace
-import TopologyByExample.Spaces.CHBouquetProfiles
 import TopologyByExample.Spaces.CircleTwoOrigins
 import TopologyByExample.Spaces.ClopenTransversalSeed
 import TopologyByExample.Spaces.CocountableFibreProperties
@@ -104,9 +103,7 @@ import TopologyByExample.Spaces.RadialPlane
 import TopologyByExample.Spaces.RationalSequence
 import TopologyByExample.Spaces.RationalSequenceCompactification
 import TopologyByExample.Spaces.RayExtensionBernsteinCone
-import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 import TopologyByExample.Spaces.StoneCechRemainder
-import TopologyByExample.Spaces.SwingleProfiles
 import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
@@ -129,7 +126,6 @@ import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.DiscreteCompactExtension
 import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
-import TopologyByExample.Theorems.DiscreteNaturalsPower
 import TopologyByExample.Theorems.DispersionPoint
 import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 import TopologyByExample.Theorems.DomainTheoryProperties
@@ -137,6 +133,7 @@ import TopologyByExample.Theorems.DoubleJones
 import TopologyByExample.Theorems.Dowker
 import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
@@ -182,7 +179,6 @@ import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
-import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
 import TopologyByExample.Theorems.StationaryOrdinal

@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedDEF
 
 /-!
 # TBE-OP-5611: the complement of the fourteen-set example is not homogeneous

@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Solutions.Sweep30F1Toolkit
-public import TopologyByExample.OpenProblems.Solutions.SolenoidProducts
+public import TopologyByExample.Theorems.SolenoidProducts
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
 public import TopologyByExample.Spaces.ClopenTransversalSeed

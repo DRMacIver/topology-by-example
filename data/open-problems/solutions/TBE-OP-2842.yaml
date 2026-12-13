@@ -1,0 +1,11 @@
+problem_id: TBE-OP-2842
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0311.infiniteDenseSequential
+notes: >-
+  Apply the compact-group result for TBE-OP-0311. The construction works without the infinitude
+  hypothesis. Claude Opus 5.5 reviewed the Lean proof.

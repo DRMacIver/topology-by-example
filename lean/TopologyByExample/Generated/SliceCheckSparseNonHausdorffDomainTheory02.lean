@@ -41,6 +41,8 @@ import TopologyByExample.Spaces.KhalimskyLine
 import TopologyByExample.Spaces.LeftRay
 import TopologyByExample.Spaces.LongCircle
 import TopologyByExample.Spaces.LongRay
+import TopologyByExample.Spaces.ManyChainsTop
+import TopologyByExample.Spaces.ManyChainsTop.Basic
 import TopologyByExample.Spaces.MetricFan
 import TopologyByExample.Spaces.MichaelLine
 import TopologyByExample.Spaces.MisraPart01
@@ -51,7 +53,6 @@ import TopologyByExample.Spaces.MisraPart05
 import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.OmegaOnePower
 import TopologyByExample.Spaces.PosetTwoZeros
-import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 import TopologyByExample.Spaces.SequentialFan
 import TopologyByExample.Spaces.Telophase
 import TopologyByExample.Spaces.TwoLimitSequence
@@ -76,7 +77,6 @@ import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.DiscreteCompactExtension
 import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
-import TopologyByExample.Theorems.DiscreteNaturalsPower
 import TopologyByExample.Theorems.DispersionPoint
 import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 import TopologyByExample.Theorems.DomainTheoryProperties
@@ -84,6 +84,7 @@ import TopologyByExample.Theorems.DoubleJones
 import TopologyByExample.Theorems.Dowker
 import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
@@ -129,7 +130,6 @@ import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
-import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
 import TopologyByExample.Theorems.StationaryOrdinal
@@ -144,7 +144,6 @@ import TopologyByExample.Theorems.UniformCone
 import TopologyByExample.Theorems.WithTopology
 import TopologyByExample.Theorems.ZeroSetCompactness
 import TopologyByExample.Theorems.ZeroSets
-import TopologyByExample.OpenProblems.Solutions.TbeOp5131
 
 /-!
 # Machine check of sparse study `non-hausdorff-domain-theory`

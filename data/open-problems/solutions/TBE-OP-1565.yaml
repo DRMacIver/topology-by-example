@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1565
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0311.denseFrechet
+notes: >-
+  Separate points by compact metrizable quotients obtained from two-sided translates of continuous
+  real functions. Well order the quotients. In each take a countable dense subset of the image of
+  the preceding joint kernel. Their finite-support product is zero-dimensional, σ-compact and
+  Fréchet–Urysohn. Choose successive lifts using clopen refinements and multiply by the current
+  parameter. Recovering each coordinate gives an embedding, and varying one parameter at a time
+  gives density by compactness. Claude Opus 5.5 reviewed the Lean proof.

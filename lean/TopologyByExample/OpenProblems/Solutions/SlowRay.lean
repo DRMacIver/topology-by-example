@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 import TopologyByExample.Theorems.CountableChainCondition
 import Mathlib.Topology.TietzeExtension
 import Mathlib.Topology.UniformSpace.HeineCantor
