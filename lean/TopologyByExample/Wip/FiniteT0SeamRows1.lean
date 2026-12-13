@@ -28,7 +28,7 @@ namespace TopologyByExample.FinitePoset.SeamRows1
 
 /-- The sparse completion of the 308-point order. -/
 def row3296732160 : Certified 3296732160 := by
-  exact SparseSemi.complete (.ofCode SeamRows0.row3296731136)
+  exact SparseSemi.complete SeamRows0.row3296731136
     (fun h ↦ Bool.false_ne_true h |>.elim)
     (by decide +kernel)
 
@@ -37,7 +37,7 @@ assert_standard_axioms row3296732160
 /-- The sparse completion of the 304-point order. -/
 def row3296732288 : Certified 3296732288 := by
   exact SparseSemi.complete (.ofCode SeamRows0.row3296731264)
-    (fun _ x _ ↦ SparseSemi.noBeat (c := SeamRows0.w001) (by decide +kernel) x)
+    (fun _ x _ ↦ SparseSemi.noBeat (c := SeamOrders.seamCode) (by decide +kernel) x)
     (by decide +kernel)
 
 assert_standard_axioms row3296732288

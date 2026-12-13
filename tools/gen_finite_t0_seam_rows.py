@@ -2,7 +2,10 @@
 
 import argparse
 import gen_finite_t0_seam as seam
-from gen_finite_t0_paired_orders import compact, finite, separate, add_maximal_points
+from gen_finite_t0_paired_orders import finite, separate, add_maximal_points
+
+
+BASE_WORDS = (3296731136, 1149247488)
 
 
 def rows(index):
@@ -10,7 +13,7 @@ def rows(index):
     x = seam.cores()[2 * neg]
     # Duplicate leaves above two exchanged minima.
     pair = [158 * neg, 158 * neg + 150]
-    w = (1149247488 if neg else 3296731136) | (1024 if semi else 0)
+    w = BASE_WORDS[neg] | (1024 if semi else 0)
     orders = {w: add_maximal_points(x, pair * 2), w | 128: x}
     return {k: separate(o) for k, o in orders.items()} if semi else orders
 
@@ -28,14 +31,17 @@ def completed(index):
     header = header.replace("\n/-!", "\nimport TopologyByExample.Crosswalk.AssertDecl\n\n/-!")
     namespace = f"TopologyByExample.FinitePoset.SeamRows{index}"
     body = [header, f"namespace {namespace}\n"]
-    for j, (w, order) in enumerate(sorted(rows(index - 1).items())):
-        code = f"{base}.w{j:03}"
+    for w, order in sorted(rows(index - 1).items()):
+        code = "SeamOrders.bothCode" if index == 3 else "SeamOrders.seamCode"
+        model = f"{base}.row{w}"
+        if w & 128:
+            model = f"(.ofCode {model})"
         target = w | 1024
         beat = ("fun _ x _ ↦ SparseSemi.noBeat (c := " + code + ") (by decide +kernel) x"
                 if w & 128 else "fun h ↦ Bool.false_ne_true h |>.elim")
         body.append(f"""/-- The sparse completion of the {len(order)}-point order. -/
 def row{target} : Certified {target} := by
-  exact SparseSemi.complete (.ofCode {base}.row{w})
+  exact SparseSemi.complete {model}
     ({beat})
     (by decide +kernel)
 
@@ -47,36 +53,98 @@ assert_standard_axioms row{target}
 def generate(index):
     if index % 2:
         return completed(index)
-    header = finite.graphs.header(["SeamOrders", "CompactCommon", "FastPerm", "FastPairs", "FastPieces"],
+    header = finite.graphs.header(["SeamOrders", "CompactCommon", "TwinTips"],
         "The exchanged cylinders and their free symmetry",
-        """Use the order on the common circle to exchange the two sides.
-The extra leaves can introduce noncommuting automorphisms.""")
+        """Certify the automorphisms on the core. The noncommuting pair
+comes from duplicating leaves on one orbit of the free symmetry.""")
     header = header.replace("gen_finite_t0_graphs.py", "gen_finite_t0_seam_rows.py")
+    header = header.replace("/-!", "import TopologyByExample.Crosswalk.AssertDecl\n\n/-!")
     namespace = f"TopologyByExample.FinitePoset.SeamRows{index}"
-    name = "both" if index >= 2 else "seam"
-    body = [header, f"""namespace {namespace}
+    name = "both" if index else "seam"
+    ((target, marked), (word, core)) = sorted(rows(index).items())
+    low = word % (1 << 22) + ((word >> 31) << 22)
+    p = seam.projected
+    order = p.cert.Poset(core)
+    tokens, accepted, _ = p.cert.aut_certificate(order, max_nodes=20000)
+    turn, = [f for f in accepted if all(i != j for i, j in enumerate(f))]
+    a = 158 if index else 0
+    b = turn[a]
+    assert marked == add_maximal_points(core, [a, b] * 2)
+    problem = p.problem_text(order, strict=True, accepted=accepted, name="search")
+    body = f"""namespace {namespace}
 
 open SeamOrders MapSearch
 
-/-- The core of the two orders before marking. -/
-def {name}Data : ComponentHomotopyData {name}Code :=
-  ⟨PerfectWedge.values false, {name}_agrees⟩
-"""]
-    if index:
-        body.insert(1, "set_option maxRecDepth 12000\n")
-    orders = rows(index)
-    core = seam.cores()[2 * (index // 2)]
-    text = finite.row_body(body, namespace, [(name, core)], orders, sorted(orders),
-                           reuse_free_aut=True, compact_maps=True)
-    text = seam.format_blocks(compact.reuse_upper_sets(compact.column_checks(text), packed=True))
-    if index:
-        # The literal orders, transition tables and reflected proofs can exceed
-        # the default elaboration budget above 400 points.
-        budget = ("set_option maxHeartbeats 1500000 in\n"
-                  "-- Elaborating the large order masks and their reflected checks exceeds 200k.\n")
-        text = "\n\n".join(budget + block if "decide +kernel" in block or " : Problem " in block
-                            else block for block in text.split("\n\n"))
-    return text
+set_option maxRecDepth 12000
+
+{problem}
+
+theorem matches_order : search.Matches {name}Code = true := by decide +kernel
+
+/-- The automorphism search tree. -/
+def tokens : List ℕ := {p.nat_list(tokens)}
+
+theorem checked : search.run search.degreeState tokens = true := by decide +kernel
+
+/-- The exchange involution. -/
+def turn : List ℕ := {p.nat_list(turn)}
+
+theorem maps : {name}Code.isMapList turn = true := by decide +kernel
+
+theorem columns : {name}Code.columnsOK turn true = true := by decide +kernel
+
+theorem free : Code.freeList turn = true := by decide +kernel
+
+theorem no_fixed : ¬ HomeomorphismFixedPointProperty {name}Code.Space :=
+  Code.not_hfpp_of_not_orderAutomorphismFixedPointProperty
+    (Code.not_orderAutomorphismFixedPointProperty_of_columns maps columns free)
+
+theorem not_rigid : ¬ RigidSpace {name}Code.Space :=
+  Code.not_rigidSpace_of_not_orderRigid
+    (Code.not_orderRigid_of_columns maps columns (by decide +kernel))
+
+theorem abelian : AbelianHomeomorphismGroup {name}Code.Space :=
+  Code.abelian_of_orderAutomorphismsCommute
+    (MapSearch.Code.orderAutomorphismsCommute_of_involutions matches_order checked
+      rfl (by decide +kernel))
+
+theorem not_hspace : ¬ AdmitsHSpaceStructure {name}Code.Space := by
+  have := FiniteT0.pathPreconnectedSpace_iff_preconnectedSpace.mpr
+    (Code.checkConnected_eq_true_iff (c := {name}Code) |>.mp (by decide +kernel))
+  intro h
+  exact Bool.false_ne_true ({name}_agrees.abelianFundamentalGroup.mp
+    CWComplexes.pathPreconnected_admitsHSpaceStructure_abelianFundamentalGroup)
+
+theorem projected : {name}Code.RealisesWord {low} :=
+  {name}Code.realisesWord_of {low} (by decide +kernel)
+    (Code.iff_bit_of_false not_rigid rfl)
+    (Code.iff_bit_of_true abelian rfl)
+    (Code.iff_bit_of_false
+      (fun h ↦ no_fixed (@HomeoGroups.fixedPointProperty_hfpp _ _ h)) rfl)
+    (Code.iff_bit_of_false no_fixed rfl)
+    (Code.iff_bit_of_false not_hspace rfl)
+    (by decide +kernel)
+
+theorem row{word} : {name}Code.RealisesWord32 {word} :=
+  {name}Code.realisesWord32_of_realisesWord projected
+    (by decide +kernel) (by decide +kernel) {name}_agrees (by decide +kernel)
+
+/-- Two leaves above each exchanged point. Vertex 40 still violates semiregularity. -/
+def row{target} : Certified {target} :=
+  TwinTips.duplicate row{word} ⟨{a}, by decide +kernel⟩ ⟨{b}, by decide +kernel⟩
+    ⟨0, by decide +kernel⟩ ⟨40, by decide +kernel⟩ turn maps columns free
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+assert_standard_axioms row{word}
+assert_standard_axioms row{target}
+
+end {namespace}
+"""
+    text = seam.format_blocks(header + "\n" + p.wrap(body))
+    budget = ("set_option maxHeartbeats 1500000 in\n"
+              "-- The literal order and reflected checks can exceed 200k heartbeats.\n")
+    return "\n\n".join(budget + block if "decide +kernel" in block or " : Problem " in block
+                       else block for block in text.split("\n\n"))
 
 
 if __name__ == "__main__":

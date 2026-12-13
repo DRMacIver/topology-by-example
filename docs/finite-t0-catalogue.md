@@ -588,6 +588,15 @@ so the new space has 462 points. The two cores also admit semiregular
 extensions on 416 and 634 points. Adding two leaves over each of two
 exchanged minima introduces noncommuting symmetries.
 
+Indeed, the transposition of just the two leaves at one minimum fails
+to commute with the exchange. Both pairs of leaves collapse back to
+their attachment points. On each core, point 0 lies below every strict
+upper bound of point 40 but does not lie below point 40 itself. There
+is at least one such strict upper bound. Neither chosen minimum lies
+above point 40, so this obstruction to semiregularity survives.
+The nonabelian fundamental group rules out an H-space structure on
+each connected core, and the leaf collapses preserve this conclusion.
+
 The semiregular completion adds one maximal leaf above each nonmaximal
 point that is not the infimum of its strict upper bounds. To see why
 this suffices, fix a point $x$ and choose a maximal $y$ among points
