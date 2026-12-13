@@ -588,6 +588,22 @@ so the new space has 462 points. The two cores also admit semiregular
 extensions on 416 and 634 points. Adding two leaves over each of two
 exchanged minima introduces noncommuting symmetries.
 
+The semiregular completion adds one maximal leaf above each nonmaximal
+point that is not the infimum of its strict upper bounds. To see why
+this suffices, fix a point $x$ and choose a maximal $y$ among points
+that do not lie above $x$. If $y$ is an old nonmaximal point and $x$
+is old, then $x$ witnesses the need for a leaf at $y$. That leaf would
+contradict the choice of $y$. If $x$ is new, any old strict upper bound
+of $y$ gives the same contradiction. Thus $y$ is maximal in the
+completion. This gives the maximal points needed to detect the order.
+
+Every automorphism preserves the selection rule and extends to the
+new leaves. For the two cores with commuting automorphisms, no old
+maximal point has a greatest strict lower bound. Each new leaf does,
+so every symmetry restricts to the original order and is determined
+by that restriction. The other two cores retain their noncommuting
+symmetries. All four retain a fixed-point-free symmetry.
+
 Reproduce the gluing and marking certificates with
 `uv run tools/gen_finite_t0_seam.py --check` and
 `uv run tools/gen_finite_t0_seam_rows.py --check`.

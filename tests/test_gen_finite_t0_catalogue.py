@@ -205,6 +205,10 @@ def test_concrete_catalogue():
             else:
                 assert term == gen.STRUCTURAL[w][1] + "Model"
             kinds["structural"] += 1
+        elif w in plan.direct and plan.direct[w].namespace in catalogue.SPARSE_COMPLETIONS:
+            assert term == gen.row(plan.direct[w])
+            assert w & 1024 and w - 1024 in seen
+            kinds["sparse"] += 1
         elif w in plan.direct:
             assert term == ".ofCode " + gen.row(plan.direct[w])
             kinds["code"] += 1
@@ -229,7 +233,7 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=223, pair=713, double=252, twins=92, cap=132, rigid=11,
+    assert kinds == dict(code=219, sparse=4, pair=713, double=252, twins=92, cap=132, rigid=11,
                          fan=663, fence=7, product=116, wedge=31, structural=20)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)

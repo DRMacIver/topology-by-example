@@ -1,7 +1,6 @@
 """Check the free symmetries of two cylinders with a common circle."""
 
 import argparse
-import re
 import gen_finite_t0_seam as seam
 from gen_finite_t0_paired_orders import compact, finite, separate, add_maximal_points
 
@@ -9,25 +8,45 @@ from gen_finite_t0_paired_orders import compact, finite, separate, add_maximal_p
 def rows(index):
     neg, semi = divmod(index, 2)
     x = seam.cores()[2 * neg]
-    if semi:
-        x = separate(x)
     # Duplicate leaves above two exchanged minima.
     pair = [158 * neg, 158 * neg + 150]
     w = (1149247488 if neg else 3296731136) | (1024 if semi else 0)
-    return {w: add_maximal_points(x, pair * 2), w | 128: x}
+    orders = {w: add_maximal_points(x, pair * 2), w | 128: x}
+    return {k: separate(o) for k, o in orders.items()} if semi else orders
 
 
 def path(index):
     return seam.OUTPUT.with_name(f"FiniteT0SeamRows{index}.lean")
 
 
-def chunk_edges(match):
-    edges = re.findall(r"\(\d+,\s*\d+\)", match.group(1))
-    chunks = ["[" + ", ".join(edges[i:i+128]) + "]" for i in range(0, len(edges), 128)]
-    return seam.projected.wrap("  edges := " + " ++\n      ".join(chunks))
+def completed(index):
+    """Derive both models by adding just the separating leaves to the previous pair."""
+    base = f"SeamRows{index - 1}"
+    header = finite.graphs.header([base, "SparseSemi"], "Semiregular orders from the common seam",
+        "Each new leaf marks a point not determined by its strict upper bounds.")
+    header = header.replace("gen_finite_t0_graphs.py", "gen_finite_t0_seam_rows.py")
+    header = header.replace("\n/-!", "\nimport TopologyByExample.Crosswalk.AssertDecl\n\n/-!")
+    namespace = f"TopologyByExample.FinitePoset.SeamRows{index}"
+    body = [header, f"namespace {namespace}\n"]
+    for j, (w, order) in enumerate(sorted(rows(index - 1).items())):
+        code = f"{base}.w{j:03}"
+        target = w | 1024
+        beat = ("fun _ x _ ↦ SparseSemi.noBeat (c := " + code + ") (by decide +kernel) x"
+                if w & 128 else "fun h ↦ Bool.false_ne_true h |>.elim")
+        body.append(f"""/-- The sparse completion of the {len(order)}-point order. -/
+def row{target} : Certified {target} := by
+  exact SparseSemi.complete (.ofCode {base}.row{w})
+    ({beat})
+    (by decide +kernel)
+
+assert_standard_axioms row{target}
+""")
+    return "\n".join([*body, f"end {namespace}\n"])
 
 
 def generate(index):
+    if index % 2:
+        return completed(index)
     header = finite.graphs.header(["SeamOrders", "CompactCommon", "FastPerm", "FastPairs", "FastPieces"],
         "The exchanged cylinders and their free symmetry",
         """Use the order on the common circle to exchange the two sides.
@@ -50,12 +69,6 @@ def {name}Data : ComponentHomotopyData {name}Code :=
     text = finite.row_body(body, namespace, [(name, core)], orders, sorted(orders),
                            reuse_free_aut=True, compact_maps=True)
     text = seam.format_blocks(compact.reuse_upper_sets(compact.column_checks(text), packed=True))
-    if index == 3:
-        # Avoid elaborating a 2,010-element list for each packed relation.
-        text = re.sub(r"  downs := ofLimbs .*?  edges :=",
-                      "  downs := Code.packRows w001.n w001.rows\n"
-                      "  ups := Code.packRows w001.n w001Ups\n  edges :=", text, flags=re.S)
-        text = re.sub(r"  edges := \[([^\]]+)\]", chunk_edges, text)
     if index:
         # The literal orders, transition tables and reflected proofs can exceed
         # the default elaboration budget above 400 points.

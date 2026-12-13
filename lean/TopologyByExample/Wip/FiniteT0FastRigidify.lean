@@ -133,6 +133,23 @@ structure Marking (X : Type) [PartialOrder X] (b : Bool) (s : List (Set X)) wher
   orbit : ∀ f : Equiv.Perm X, PreservesOrder f →
     (∀ t ∈ s, ∀ x, f x ∈ t ↔ x ∈ t) → ∀ x, f x = x ∨ f x = e x
 
+/-- When none of the old maxima is a down beat point, the new leaves are
+recognisable, so commutativity of automorphisms passes to any decoration. -/
+theorem commute_decoration (hb : ∀ x : X, IsMax x → ¬ IsDownBeatPoint x)
+    (hc : OrderAutomorphismsCommute X) : OrderAutomorphismsCommute (Decoration X S) := by
+  intro f g hf hg y
+  obtain ⟨a, ha, fa, _⟩ := restrict (semi_old hb) hf
+  obtain ⟨b, hb', gb, _⟩ := restrict (semi_old hb) hg
+  cases y with
+  | of x => rw [gb, fa, fa, gb, hc a b ha hb']
+  | top t =>
+    obtain ⟨u, hu, eu⟩ := leaves hf ha fa t
+    obtain ⟨v, hv, ev⟩ := leaves hg hb' gb t
+    obtain ⟨w, hw, ew⟩ := leaves hf ha fa v
+    obtain ⟨z, hz, ez⟩ := leaves hg hb' gb u
+    rw [hv, hu, hw, hz]
+    exact congrArg top (Subtype.ext (by rw [← ew, ← ez, ← ev, ← eu, hc a b ha hb']))
+
 variable {b : Bool} {s : List (Set X)}
 
 private def Marking.add (m : Marking X b s) (t : List (Set X))

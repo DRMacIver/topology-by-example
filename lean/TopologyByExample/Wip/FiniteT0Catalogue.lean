@@ -267,14 +267,6 @@ def row1149247488 : Certified 1149247488 :=
 def row1149247616 : Certified 1149247616 :=
   .ofCode SeamRows2.row1149247616
 
-/-- A finite model of profile 1149248512. -/
-def row1149248512 : Certified 1149248512 :=
-  .ofCode SeamRows3.row1149248512
-
-/-- A finite model of profile 1149248640. -/
-def row1149248640 : Certified 1149248640 :=
-  .ofCode SeamRows3.row1149248640
-
 /-- A finite model of profile 1195390080. -/
 def row1195390080 : Certified 1195390080 :=
   .ofCode FastLowDim1.row1195390080
@@ -843,14 +835,6 @@ def row3296731136 : Certified 3296731136 :=
 def row3296731264 : Certified 3296731264 :=
   .ofCode SeamRows0.row3296731264
 
-/-- A finite model of profile 3296732160. -/
-def row3296732160 : Certified 3296732160 :=
-  .ofCode SeamRows1.row3296732160
-
-/-- A finite model of profile 3296732288. -/
-def row3296732288 : Certified 3296732288 :=
-  .ofCode SeamRows1.row3296732288
-
 /-- A finite model of profile 3297779904. -/
 def row3297779904 : Certified 3297779904 :=
   .ofCode JoinedRow.row3297779904
@@ -991,6 +975,14 @@ def row3884187623 : Certified 3884187623 :=
 def row77079744 : Certified 77079744 :=
   FixedWedge.splitKlein
 
+/-- A finite model of profile 1149248512. -/
+def row1149248512 : Certified 1149248512 :=
+  SeamRows3.row1149248512
+
+/-- A finite model of profile 1149248640. -/
+def row1149248640 : Certified 1149248640 :=
+  SeamRows3.row1149248640
+
 /-- A finite model of profile 1150297280. -/
 def row1150297280 : Certified 1150297280 :=
   FixedWedge.splitMoving
@@ -1002,6 +994,14 @@ def row1150821568 : Certified 1150821568 :=
 /-- A finite model of profile 1687692480. -/
 def row1687692480 : Certified 1687692480 :=
   FixedWedge.splitFree
+
+/-- A finite model of profile 3296732160. -/
+def row3296732160 : Certified 3296732160 :=
+  SeamRows1.row3296732160
+
+/-- A finite model of profile 3296732288. -/
+def row3296732288 : Certified 3296732288 :=
+  SeamRows1.row3296732288
 
 /-- A finite model of profile 3299869888. -/
 def row3299869888 : Certified 3299869888 :=
