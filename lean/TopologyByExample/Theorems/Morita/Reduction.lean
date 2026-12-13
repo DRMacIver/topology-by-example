@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Topology.MetricSpace.Completion
-public import TopologyByExample.OpenProblems.SetTheoreticFlagship
+public import TopologyByExample.Theorems.Morita.Statements
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
 public import TopologyByExample.Theorems.DowkerInterval
 
@@ -99,7 +99,7 @@ theorem forall_normal_prod_of_forall_countablyParacompact {X : Type} [Topologica
 /-- Under M(b), a normal `T₁` space whose product with every normal `T₁` countably paracompact
 space is normal is metrizable. -/
 theorem metrizableSpace_of_moritaConjectureB
-    (hB : OpenProblems.SetTheoreticFlagship.MoritaConjectureB)
+    (hB : TopologyByExample.Morita.MoritaConjectureB)
     (X : Type) [TopologicalSpace X] (hN : NormalSpace X) (hT : T1Space X)
     (hC : ∀ (Y : Type) [TopologicalSpace Y], NormalSpace Y → T1Space Y →
       CountablyParacompactSpace Y → NormalSpace (X × Y)) :
@@ -205,8 +205,8 @@ theorem sigmaLocallyCompact_of_forall_normal_prod (hM : MichaelTypeHyp) (hH : Hu
 /-- Granting the generalised Michael line and the Hurewicz-type theorem, Morita's conjecture M(b)
 implies his conjecture M(c). -/
 theorem moritaConjectureC_of_moritaConjectureB_of_hyps (hM : MichaelTypeHyp) (hH : HurewiczHyp)
-    (hB : OpenProblems.SetTheoreticFlagship.MoritaConjectureB) :
-    OpenProblems.SetTheoreticFlagship.MoritaConjectureC := by
+    (hB : TopologyByExample.Morita.MoritaConjectureB) :
+    TopologyByExample.Morita.MoritaConjectureC := by
   intro X _ hN hT hC
   have := metrizableSpace_of_moritaConjectureB hB X hN hT hC
   exact ⟨inferInstance, sigmaLocallyCompact_of_forall_normal_prod hM hH hC⟩

@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.OpenProblems.Solutions.TbeOp5970.disproved
+lean: TopologyByExample.OpenProblems.Solutions.TbeOp5970.not_compactOpenHomeoGroup
 ---
 Fix an irrational height $a$ between $0$ and $1$. The part of level zero above this height is clopen in that level, since the height function is continuous and misses $a$. Its image remains closed because the level is closed, and open because it misses both gluing sets. With the ordinary upper half-plane topology, this piece is homeomorphic to
 $$

@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedRS
 
 /-!
 # TBE-OP-5722: the right order topology on the rational unit interval is a Baire space

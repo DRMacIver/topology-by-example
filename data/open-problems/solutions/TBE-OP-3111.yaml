@@ -1,0 +1,11 @@
+problem_id: TBE-OP-3111
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0223.proved3111
+notes: >-
+  Use the identity embedding and the metacompactness theorem for the pointwise function space on [0,
+  ω₁]. Claude Opus 5.5 reviewed the Lean proof.

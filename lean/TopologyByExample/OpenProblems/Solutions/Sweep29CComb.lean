@@ -5,7 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Spaces.RigidCompactCombAttachment
+public import TopologyByExample.Theorems.CWComplexExclusions
 
 /-!
 # Dimension and dispersion facts for the rigid compact comb attachment

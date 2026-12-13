@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 
 /-!
 # TBE-OP-5590: the orbits of `ℕ × Prop` under its homeomorphisms are not all open

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1600
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0336.not_retraction_or_cover
+notes: >-
+  Negative answer by the same example as TBE-OP-0336. Both an exactly two-to-one retraction and a
+  two-fold cover would in particular give a two-to-one continuous surjection, excluded by Heath’s
+  construction (Proc. Amer. Math. Soc. 124 (1996), 3571–3578, Theorem 1). Claude Opus 5.5 reviewed
+  the Lean proof.

@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
 import TopologyByExample.Spaces.RealLayeredSpace
 
 /-!

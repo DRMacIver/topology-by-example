@@ -5,8 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.Sweep29BSober
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
+public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
+public import TopologyByExample.Theorems.ScatteredSobriety
 
 /-!
 # TBE-OP-5576: the convergent sequence of non-Hausdorff compact spaces is sober

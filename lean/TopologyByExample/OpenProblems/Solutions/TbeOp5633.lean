@@ -5,6 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
+public import TopologyByExample.OpenProblems.FrontierMined.NamedGHI
 public import TopologyByExample.OpenProblems.Solutions.TbeOp5645
 
 /-!

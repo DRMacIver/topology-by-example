@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0318
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0316.sigma_compact
+notes: >-
+  Use the σ-compact comparison for TBE-OP-0316. The countable coordinate map collapses no
+  nondegenerate continuum. The frontier argument on a compact exhaustion gives the large inductive
+  bound, and the Lindelöf and normal-space comparisons give the reverse implications. Claude Opus
+  5.5 reviewed the Lean proof.

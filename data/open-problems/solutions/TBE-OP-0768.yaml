@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0768
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0768.not_ramsey
+notes: >-
+  TbeOp0768.euclidean_not_ramsey treats the Euclidean kernel and ball directly. Both use the
+  catalogue’s mass normalization. The Ramsey condition is that of Zapletal, Forcing Idealized,
+  Definition 4.3.9. Scale k uses k² small balls on a square grid with a fixed sum of radii. The
+  energy of near-minimizing measures bounds capacity below, while counting grid points in square
+  shells controls interactions across scales. Claude Opus 5.5 reviewed the Lean proof.

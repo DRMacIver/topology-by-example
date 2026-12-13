@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
 import TopologyByExample.Spaces.ClopenTransversalSeed
 import TopologyByExample.Spaces.RSWPol
 import TopologyByExample.Theorems.BiconnectedProducts

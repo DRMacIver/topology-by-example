@@ -25,6 +25,8 @@ from .open_problems import DEFAULT_CATALOGUE_PATH
 from .relational import implications
 
 LEAN = REPO_ROOT / 'lean'
+# Scratch certificates spanning the whole catalogue need both independent roots.
+CATALOGUE_IMPORTS = ('TopologyByExample', 'TopologyByExample.OpenProblems')
 CARDINALS = 'TopologyByExample.Cardinals.Inequalities'
 BRIDGES = dict(card='countable', density='separable', weight='second-countable',
                character='first-countable', cellularity='countable-chain-condition',

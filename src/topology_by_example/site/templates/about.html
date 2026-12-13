@@ -112,13 +112,9 @@ The material is provided as-is, without warranties. π-Base does not endorse thi
 <p>Lean verification builds on <a href="{{ site.mathlib_repo }}">Mathlib</a> (Apache-2.0){% if site.src.mathlib_snapshot %}, pinned at commit <code>{{ site.src.mathlib_snapshot.commit }}</code>{% endif %}.
 Mathlib’s definitions are canonical wherever one exists.</p>
 
-<h3 id="books">Books</h3>
-<p>The books are cited as references; their text is never reproduced. Bare facts (names, numbering, page numbers,
-which space the charts say has which property) are recorded and cited.</p>
-<ul class="bib">
-{% for e in site.src.bibliography if e.kind in ("charts", "reference") %}<li id="bib-{{ e.id }}">{{ site.bib_citation(e) }}</li>{% endfor %}
-</ul>
-{% if not site.src.bibliography %}<p class="muted">(No bibliography was loaded for this build.)</p>{% endif %}
+<h3 id="books">Books, papers and resources</h3>
+<p>The books and papers are cited as references; their text is never reproduced. Bare facts (names, numbering, page numbers,
+which space the charts say has which property) are recorded and cited. See the <a href="{{ root }}bibliography.html">full bibliography</a> for every paper, book, database and software library used across this site, with backlinks to where each is cited.</p>
 
 <h2 id="licences">Licences</h2>
 <ul>

@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedTUVWXYZ
 
 /-!
 # TBE-OP-5786: the Tychonoff cube of weight $2^{\mathfrak c}$ is locally path connected

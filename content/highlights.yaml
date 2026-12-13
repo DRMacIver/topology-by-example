@@ -219,6 +219,21 @@ theorems:
     blurb: Under the continuum hypothesis, $\beta\mathbb{N} \setminus \mathbb{N}$ is characterised up to homeomorphism as the unique compact zero-dimensional $F$-space of weight $\mathfrak{c}$ with no isolated points and every nonempty $G_\delta$ having nonempty interior.
     theme: set-theory
     monograph: 01-separation-connectedness-covering
+  - theorem: rearrangement-number-ge-non-meager
+    title: Rearrangement number bound $\operatorname{non}(\mathcal{M}) \le \mathfrak{rr}$
+    blurb: In ZFC, the rearrangement number of conditionally convergent real series is at least the uniformity of the meagre ideal, settling the Blass–Brendle–Brian–Hamkins–Hardy–Larson problem.
+    theme: set-theory
+    monograph: set-theory-by-example
+  - theorem: adp-equals-dp
+    title: Equality of almost disjointness principle cardinals $\mathfrak{adp} = \mathfrak{dp}$
+    blurb: In ZFC, restricting the first family to be almost disjoint does not change the weak-separation cardinal $\mathfrak{dp}$, and analogously $\mathfrak{adp}_2 = \mathfrak{ap}$.
+    theme: set-theory
+    monograph: set-theory-by-example
+  - theorem: k-cascade-group-finite-powers-countably-compact
+    title: Cascade countable compactness in powers of Hausdorff topological groups
+    blurb: For any Hausdorff topological group $G$, $k$-cascade countable compactness implies countable compactness of $G^k$, and Schreier-cascade countable compactness implies countable compactness of $G^{\mathbb{N}}$.
+    theme: general
+    monograph: other-properties
 
 monograph_highlights:
   set-theory-by-example:
