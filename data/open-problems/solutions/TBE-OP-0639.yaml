@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0639
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0639.disproof
+notes: >-
+  Give each column of a countable grid a limit point and attach an ordinal indexed by a bounding
+  scale. An initial segment of the ordinal together with the grid points below its last graph is
+  clopen. The resulting space is not Lindelöf, so its pointwise function space fails countable
+  tightness by the implication proved in CpLindelof. To prove the Whyburn property, approximate on
+  finite tuples of levels and increasingly many grid points. Unboundedness controls the column
+  limits, and separation of the transition intervals keeps each stage closed. Claude Opus 5.5
+  reviewed the Lean proof.

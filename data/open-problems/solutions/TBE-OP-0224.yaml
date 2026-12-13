@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0224
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0224.solution
+notes: >-
+  The construction adapts an example of Saint Raymond described by Bouziad, Holá and Zsilinszky, On
+  hereditary Baireness of the Vietoris topology, before Theorem 4.9. Here the ambient space is the
+  full product. Pressing down and the perfect set theorem rule out complete metrizability. For
+  consonance, close a countable initial segment under choices of finite cylinder refinements. Avoid
+  the ladder at its supremum by the initial depth and the lower ladders by successive refinements.
+  Claude Opus 5.5 reviewed the Lean proof.

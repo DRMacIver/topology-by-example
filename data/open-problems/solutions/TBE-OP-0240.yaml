@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0240
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0473.nonfrechet_square
+notes: >-
+  Use the group of TBE-OP-0473. The open rectangles in its square have the identity in the closure
+  of their union, while no countable subfamily does. A Fréchet–Urysohn square would be countably
+  tight. Claude Opus 5.5 reviewed the Lean proof.
