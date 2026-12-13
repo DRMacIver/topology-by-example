@@ -27070,7 +27070,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.7.1 (general), Sec. 4.7, p. 281",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "The Mrówka–Isbell space of an infinite maximal almost disjoint family on ℕ is first-countable and Tychonoff and embeds in no Hausdorff Fréchet–Urysohn topological group. This settles the general statement as catalogued; the compact case (TBE-OP-0656) is not addressed, and the printed wording of Open Problem 4.7.1 was not compared with the catalogue's split into a general and a compact case.",
       "rank": 857,
       "id": "TBE-OP-0857"
     },
