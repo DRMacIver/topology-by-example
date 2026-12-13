@@ -1497,6 +1497,23 @@
     rational and irrational x-axis points and adjoining a point at infinity;
     every closed set is a G-delta set and every singleton is a zero-set.
 
+- id: agostini-medini-zdomskyy-2025-cdh-groups
+  kind: reference
+  authors: [Claudio Agostini, Andrea Medini, Lyubomyr Zdomskyy]
+  title: Countable dense homogeneity and topological groups
+  edition: arXiv preprint 2501.09455
+  year: 2025
+  publisher: null
+  isbn: null
+  url: https://arxiv.org/abs/2501.09455
+  notes: >-
+    Preprint dated January 2025. Theorem 3.3 constructs in ZFC a dense subgroup
+    of Z^ω of size b that is a λ-set (hence meager, non-Polish, and not locally
+    precompact), yielding via Medvedev's theorems the first ZFC non-Polish
+    countable dense homogeneous topological group (Corollary 3.4). Lemma 4.2
+    shows every crowded Baire CDH group admits a homeomorphism h with
+    (h - id)[X] uncountable.
+
 # --- Catalogue & core project references ---
 
 - id: arhangelskii-tkachenko-2008-topological-groups
