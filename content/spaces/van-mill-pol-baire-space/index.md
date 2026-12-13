@@ -2,6 +2,7 @@
 name: van Mill–Pol Baire space
 construction: base
 conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "by have h : Nontrivial TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace := by { by_contra! h; exact TopologyByExample.OpenProblemFrontierSpaces.vanMillPolBaireSpace_countablePower_not_baire inferInstance }; exact h.to_nonempty"}
   - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by by_contra! h; exact TopologyByExample.OpenProblemFrontierSpaces.vanMillPolBaireSpace_countablePower_not_baire inferInstance"}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.VanMillPolBaireSpace

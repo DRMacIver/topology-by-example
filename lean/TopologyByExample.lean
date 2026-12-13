@@ -103,6 +103,13 @@ public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CofiniteSober
 public import TopologyByExample.Operators.CoherentRetract
+public import TopologyByExample.Operators.CoreCardinalityTransfers
+public import TopologyByExample.Operators.CoreDuplicateTransfers
+public import TopologyByExample.Operators.CoreExtensionTransfers
+public import TopologyByExample.Operators.CoreOnePointTransfers
+public import TopologyByExample.Operators.CorePowerTransfers
+public import TopologyByExample.Operators.CoreProductTransfers
+public import TopologyByExample.Operators.CoreSumTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DomainPowers
 public import TopologyByExample.Operators.DuplicateKC
@@ -772,10 +779,12 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.AuxiliaryStudyTheorems
 public import TopologyByExample.Theorems.AvoidingFibreRecursion
+public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion
 public import TopologyByExample.Theorems.BiconnectedBridge
 public import TopologyByExample.Theorems.BiconnectedBridgeCover
+public import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
 public import TopologyByExample.Theorems.BiconnectedBridgeParacompact
 public import TopologyByExample.Theorems.BiconnectedBridgeTransfers
 public import TopologyByExample.Theorems.BiconnectedBridgeTransfersAux
@@ -815,6 +824,7 @@ public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalClosingOff
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CardinalityBounds
+public import TopologyByExample.Theorems.CardinalityOnlyMainClosures
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
@@ -957,6 +967,7 @@ public import TopologyByExample.Theorems.CoreCompactPower
 public import TopologyByExample.Theorems.CoreCompactTransfers
 public import TopologyByExample.Theorems.CorkscrewDispersionTree
 public import TopologyByExample.Theorems.CorkscrewDispersionTreeSeparation
+public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableBaireCoherence
 public import TopologyByExample.Theorems.CountableChainCondition
@@ -1040,9 +1051,11 @@ public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DiscreteOpenRefinements
 public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.DispersionExamples
+public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
 public import TopologyByExample.Theorems.DispersionHomeoFixed
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DispersionT0
 public import TopologyByExample.Theorems.DispersionTail
 public import TopologyByExample.Theorems.DistanceRamsey
@@ -1050,6 +1063,7 @@ public import TopologyByExample.Theorems.DomainProducts
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.DomainTheoryFrontierTheorems
 public import TopologyByExample.Theorems.DomainTheoryLandmarks
+public import TopologyByExample.Theorems.DomainTheoryMainClosures
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
@@ -1081,6 +1095,7 @@ public import TopologyByExample.Theorems.ExtensionBiconnected
 public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
+public import TopologyByExample.Theorems.FamilyMainClosures
 public import TopologyByExample.Theorems.FanCardinality
 public import TopologyByExample.Theorems.FewOrbitActions
 public import TopologyByExample.Theorems.FinalTopologyArcs
@@ -1193,6 +1208,16 @@ public import TopologyByExample.Theorems.MathiasCones
 public import TopologyByExample.Theorems.MathiasDecision
 public import TopologyByExample.Theorems.MathiasEnvelope
 public import TopologyByExample.Theorems.MathiasSigma
+public import TopologyByExample.Theorems.MediumCluster10MainClosures
+public import TopologyByExample.Theorems.MediumCluster1MainClosures
+public import TopologyByExample.Theorems.MediumCluster2MainClosures
+public import TopologyByExample.Theorems.MediumCluster3MainClosures
+public import TopologyByExample.Theorems.MediumCluster4MainClosures
+public import TopologyByExample.Theorems.MediumCluster5MainClosures
+public import TopologyByExample.Theorems.MediumCluster6MainClosures
+public import TopologyByExample.Theorems.MediumCluster7MainClosures
+public import TopologyByExample.Theorems.MediumCluster8MainClosures
+public import TopologyByExample.Theorems.MediumCluster9MainClosures
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricCrookedChains
 public import TopologyByExample.Theorems.MetricIsolatedActions
@@ -1285,6 +1310,7 @@ public import TopologyByExample.Theorems.MysiorMetacompact
 public import TopologyByExample.Theorems.NagataSmirnov
 public import TopologyByExample.Theorems.NaturalsPowerMetacompact
 public import TopologyByExample.Theorems.NestedSubcontinua
+public import TopologyByExample.Theorems.NewHelperBaseMainClosures
 public import TopologyByExample.Theorems.NoetherianAction
 public import TopologyByExample.Theorems.NoetherianParacompact
 public import TopologyByExample.Theorems.NoetherianScott
@@ -1317,6 +1343,7 @@ public import TopologyByExample.Theorems.OpenOrbitSeparation
 public import TopologyByExample.Theorems.OpenPartCompactMetacompact
 public import TopologyByExample.Theorems.OpenPartMetacompact
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
 public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OpenRefinementMetacompact
 public import TopologyByExample.Theorems.OrdConnectedCofinal
@@ -1433,6 +1460,7 @@ public import TopologyByExample.Theorems.RetractMetacompactness
 public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderOmegaOneTail
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.RightRayArcs
@@ -1549,9 +1577,13 @@ public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.SuslinTreeCompletion
 public import TopologyByExample.Theorems.SuslinTreeOrder
 public import TopologyByExample.Theorems.SwingleComposants
+public import TopologyByExample.Theorems.SwingleMillerMainClosures
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
+public import TopologyByExample.Theorems.T1BiconnectedBingMainClosures
 public import TopologyByExample.Theorems.T1BiconnectedTPD
 public import TopologyByExample.Theorems.TailActions
+public import TopologyByExample.Theorems.TailCleanup2MainClosures
+public import TopologyByExample.Theorems.TailCleanupMainClosures
 public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TangentDiscArcs
 public import TopologyByExample.Theorems.ThinFibreSurjection

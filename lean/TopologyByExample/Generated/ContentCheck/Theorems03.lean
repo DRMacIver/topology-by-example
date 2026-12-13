@@ -13,6 +13,11 @@ public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CoherentRetract
+public import TopologyByExample.Operators.CoreCardinalityTransfers
+public import TopologyByExample.Operators.CoreDuplicateTransfers
+public import TopologyByExample.Operators.CoreExtensionTransfers
+public import TopologyByExample.Operators.CorePowerTransfers
+public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DomainPowers
 public import TopologyByExample.Operators.DuplicateTransfers
@@ -69,7 +74,6 @@ public import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBounds
-public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
@@ -186,6 +190,7 @@ public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.InverseApproximationLimit
+public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -378,6 +383,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (PrespectralSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (PrespectralSpace X) :=
     TopologyByExample.AlexandroffDuplicate.prespectralSpace_iff
+-- alexandroff-duplicate-completely-metrizable: Complete metrizability passes from an Alexandroff duplicate to its space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.AlexandroffDuplicate X)) → (TopologicalSpace.IsCompletelyMetrizableSpace X)) :=
+    TopologyByExample.AlexandroffDuplicate.isCompletelyMetrizableSpace_of_duplicate
 -- alexandroff-duplicate-completely-regular: Complete regularity and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (CompletelyRegularSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (CompletelyRegularSpace X) :=
@@ -394,6 +403,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CountableDimensionalSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.CountableDimensionalSpace X) :=
     TopologyByExample.AlexandroffDuplicate.countableDimensional_iff
+-- alexandroff-duplicate-extremally-disconnected: Extremal disconnectedness passes from an Alexandroff duplicate to its space
+example (X : Type u) [TopologicalSpace X] :
+    ((ExtremallyDisconnected (TopologyByExample.AlexandroffDuplicate X)) → (ExtremallyDisconnected X)) :=
+    TopologyByExample.AlexandroffDuplicate.extremallyDisconnected_of_duplicate
 -- alexandroff-duplicate-finite-homeomorphism-group: Finiteness of the homeomorphism group descends from the Alexandroff duplicate
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.FiniteHomeomorphismGroup (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.FiniteHomeomorphismGroup X)) :=
@@ -406,10 +419,22 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.FinitelyManyOrbitsS
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.HasNontrivialConvergentSequence X) :=
     TopologyByExample.AlexandroffDuplicate.hasNontrivialConvergentSequence_iff
+-- alexandroff-duplicate-kc-square: KC square and Alexandroff duplicates
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.KCSquare (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.KCSquare X) :=
+    TopologyByExample.AlexandroffDuplicate.kcSquare_iff
+-- alexandroff-duplicate-locally-path-connected: Local path connectedness passes from an Alexandroff duplicate to its space
+example (X : Type u) [TopologicalSpace X] :
+    ((LocallyPathConnectedSpace (TopologyByExample.AlexandroffDuplicate X)) → (LocallyPathConnectedSpace X)) :=
+    TopologyByExample.AlexandroffDuplicate.locallyPathConnectedSpace_of_duplicate
 -- alexandroff-duplicate-metacompact: Metacompactness and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.MetacompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.MetacompactSpace X) :=
     TopologyByExample.AlexandroffDuplicate.metacompactSpace_iff
+-- alexandroff-duplicate-metrizable: Metrizability passes from an Alexandroff duplicate to its space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologicalSpace.MetrizableSpace (TopologyByExample.AlexandroffDuplicate X)) → (TopologicalSpace.MetrizableSpace X)) :=
+    TopologyByExample.AlexandroffDuplicate.metrizableSpace_of_duplicate
 -- alexandroff-duplicate-normal: Normality and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (NormalSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (NormalSpace X) :=
@@ -430,6 +455,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.SequentiallyDiscreteSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.SequentiallyDiscreteSpace X) :=
     TopologyByExample.AlexandroffDuplicate.sequentiallyDiscreteSpace_iff
+-- alexandroff-duplicate-totally-disconnected: Total disconnectedness and Alexandroff duplicates
+example (X : Type u) [TopologicalSpace X] :
+    (TotallyDisconnectedSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TotallyDisconnectedSpace X) :=
+    TopologyByExample.AlexandroffDuplicate.totallyDisconnectedSpace_iff
 -- alexandroff-duplicate-unique-sequential-limits: Uniqueness of sequential limits and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.UniqueSequentialLimitsSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.UniqueSequentialLimitsSpace X) :=
@@ -527,18 +556,18 @@ assert_standard_axioms TopologyByExample.isClosed_isDiscrete_deletedProduct_edge
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.AbelianHomeomorphismGroup X) :=
     TopologyByExample.HomeoGroups.closedExtension_abelian_iff
--- closed-extension-cardinality-at-most-2-to-c: A closed extension of a space of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$
-example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
-    Cardinal.mk (TopologyByExample.ClosedExtension X) ≤ 2 ^ Cardinal.continuum :=
-    TopologyByExample.cardinalityAtMostTwoToContinuum_closedExtension h1
--- closed-extension-cardinality-c: A closed extension preserves continuum cardinality
-example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
-    Cardinal.mk (TopologyByExample.ClosedExtension X) = Cardinal.continuum :=
-    TopologyByExample.ExactCardinalityTransfers.closedExtension h1
--- closed-extension-cardinality-less-than-c: A closed extension preserves cardinality smaller than continuum
-example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
-    Cardinal.mk (TopologyByExample.ClosedExtension X) < Cardinal.continuum :=
-    TopologyByExample.ExactCardinalityTransfers.closedExtension_less h1
+-- closed-extension-cardinality-at-most-2-to-c: A closed extension has cardinality at most $2^{\mathfrak{c}}$ iff the original space does
+example (X : Type u) [TopologicalSpace X] :
+    (Cardinal.mk (TopologyByExample.ClosedExtension X) ≤ 2 ^ Cardinal.continuum) ↔ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.CoreCardinalityTransfers.cardinalityAtMostTwoToContinuum_closedExtension_iff
+-- closed-extension-cardinality-c: A closed extension has cardinality $\mathfrak{c}$ iff the original space does
+example (X : Type u) [TopologicalSpace X] :
+    (Cardinal.mk (TopologyByExample.ClosedExtension X) = Cardinal.continuum) ↔ (Cardinal.mk X = Cardinal.continuum) :=
+    TopologyByExample.CoreCardinalityTransfers.cardinalityContinuum_closedExtension_iff
+-- closed-extension-cardinality-less-than-c: A closed extension has cardinality less than $\mathfrak{c}$ iff the original space does
+example (X : Type u) [TopologicalSpace X] :
+    (Cardinal.mk (TopologyByExample.ClosedExtension X) < Cardinal.continuum) ↔ (Cardinal.mk X < Cardinal.continuum) :=
+    TopologyByExample.CoreCardinalityTransfers.cardinalityLessThanContinuum_closedExtension_iff
 -- closed-extension-closed-discrete-continuum-reflects: A closed extension reflects having a closed discrete set of size continuum
 example (X : Type u) [TopologicalSpace X] :
     ((∃ s : Set (TopologyByExample.ClosedExtension X), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s)) :=
@@ -547,6 +576,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CoherentSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.CoherentSpace X) :=
     TopologyByExample.ClosedExtension.coherentSpace_iff
+-- closed-extension-countable-tightness-reflection: A closed extension reflects countable tightness
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedExtension X)) → (TopologyByExample.CountablyTightSpace X)) :=
+    fun _ ↦ TopologyByExample.ClosedExtension.countablyTightSpace_of_closedExtension (X := X)
 -- closed-extension-countable: A closed extension is countable iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (Countable (TopologyByExample.ClosedExtension X)) ↔ (Countable X) :=
@@ -571,6 +604,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.HereditarilyConnectedSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.HereditarilyConnectedSpace X) :=
     TopologyByExample.ClosedExtension.hereditarilyConnectedSpace_iff
+-- closed-extension-limit-point-compact-reflection: A closed extension reflects limit-point compactness
+example (X : Type u) [TopologicalSpace X] :
+    ((∀ s : Set (TopologyByExample.ClosedExtension X), s.Infinite → ∃ x, AccPt x (𝓟 s)) → (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))) :=
+    TopologyByExample.ClosedExtension.limitPointCompact_of_closedExtension
 -- closed-extension-not-arc-connected: The closed extension of a nonempty space is not arc connected
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedExtension X)) → False) :=
@@ -599,6 +636,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (SigmaCompactSpace (TopologyByExample.ClosedExtension X)) ↔ (SigmaCompactSpace X) :=
     TopologyByExample.ClosedExtension.sigmaCompactSpace_iff
+-- closed-extension-sigma-locally-finite-base: A closed extension has a σ-locally finite base iff the space is second countable
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.ClosedExtension X)) → (SecondCountableTopology X)) ∧ ((SecondCountableTopology X) → (TopologyByExample.SigmaLocallyFiniteBase (TopologyByExample.ClosedExtension X))) :=
+    ⟨TopologyByExample.ClosedExtension.sigmaLocallyFiniteBase_iff.1, TopologyByExample.ClosedExtension.sigmaLocallyFiniteBase_iff.2⟩
 -- closed-extension-ultraconnected: A closed extension is ultraconnected iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.UltraconnectedSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.UltraconnectedSpace X) :=
@@ -936,6 +977,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((IndiscreteTopology X) → (IndiscreteTopology (ℕ → X))) ∧ ((TopologyByExample.PSpace (ℕ → X)) → (IndiscreteTopology X)) ∧ ((TopologicalSpace.NoetherianSpace (ℕ → X)) → (IndiscreteTopology X)) :=
     ⟨TopologyByExample.indiscrete_countablePower, TopologyByExample.indiscrete_of_pSpace_countablePower, TopologyByExample.indiscrete_of_noetherian_countablePower⟩
+-- countable-power-kc-space: A countable power is KC iff the space has KC square
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.KCSpace (ℕ → X)) → (TopologyByExample.KCSquare X)) ∧ ((TopologyByExample.KCSquare X) → (TopologyByExample.KCSpace (ℕ → X))) :=
+    ⟨TopologyByExample.CorePowerTransfers.kcSpace_pi_nat_iff_kcSquare.1, TopologyByExample.CorePowerTransfers.kcSpace_pi_nat_iff_kcSquare.2⟩
 -- countable-power-lindelof: If a countable power is Lindelöf, so is the space
 example (X : Type u) [TopologicalSpace X] :
     ((LindelofSpace (ℕ → X)) → (LindelofSpace X)) :=
@@ -944,10 +989,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasCountableDispersionSet (ℕ → X)) → (TotallyDisconnectedSpace X)) ∧ ((TopologyByExample.EmbeddableInRealLine (ℕ → X)) → (TotallyDisconnectedSpace X)) :=
     ⟨fun h ↦ Classical.byContradiction fun hntd ↦ TopologyByExample.PolishSpaces.piNat_not_hasCountableDispersionSet_of_not_totallyDisconnected hntd h, fun h ↦ Classical.byContradiction fun hntd ↦ TopologyByExample.PolishSpaces.piNat_not_embeddableInRealLine_of_not_totallyDisconnected hntd h⟩
--- countable-power-paracompact: A paracompact countable power has a paracompact factor if the factor has a closed point
+-- countable-power-paracompact: If a countable power is paracompact, so is the space
 example (X : Type u) [TopologicalSpace X] :
-    ((TopologyByExample.HasClosedPoint X) → (ParacompactSpace (ℕ → X)) → (ParacompactSpace X)) :=
-    fun hX hP ↦ by let := hX; let := hP; exact TopologyByExample.paracompactSpace_of_paracompactSpace_pi_nat
+    ((ParacompactSpace (ℕ → X)) → (ParacompactSpace X)) :=
+    fun h ↦ @TopologyByExample.CorePowerTransfers.paracompactSpace_of_pi_nat X _ h
 -- countable-power-r0: A countable power is R₀ iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (R0Space (ℕ → X)) ↔ (R0Space X) :=
@@ -972,6 +1017,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologicalSpace.SeparableSpace (ℕ → X)) ↔ (TopologicalSpace.SeparableSpace X) :=
     TopologyByExample.separableSpace_pi_nat_iff
+-- countable-power-sequential: If a countable power is sequential, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((SequentialSpace (ℕ → X)) → (SequentialSpace X)) :=
+    fun h ↦ @TopologyByExample.CorePowerTransfers.sequentialSpace_of_pi_nat X _ h
 -- countable-power-square-and-power: A countable power is homeomorphic to its square and to its own countable power
 noncomputable example := @TopologyByExample.RationalsPower.nonempty_homeomorph_prod_and_pi
 assert_standard_axioms TopologyByExample.RationalsPower.nonempty_homeomorph_prod_and_pi
@@ -1622,10 +1671,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.CSpace X) :=
     TopologyByExample.OpenExtension.cSpace_iff
--- open-extension-cardinality-c: An open extension preserves continuum cardinality
-example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
-    Cardinal.mk (TopologyByExample.OpenExtension X) = Cardinal.continuum :=
-    TopologyByExample.ExactCardinalityTransfers.openExtension h1
+-- open-extension-cardinality-c: An open extension has cardinality $\mathfrak{c}$ iff the original space does
+example (X : Type u) [TopologicalSpace X] :
+    (Cardinal.mk (TopologyByExample.OpenExtension X) = Cardinal.continuum) ↔ (Cardinal.mk X = Cardinal.continuum) :=
+    TopologyByExample.CoreCardinalityTransfers.cardinalityContinuum_openExtension_iff
 -- open-extension-completely-normal: An open extension is completely normal iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (CompletelyNormalSpace (TopologyByExample.OpenExtension X)) ↔ (CompletelyNormalSpace X) :=
@@ -1638,6 +1687,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CountableDimensionalSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.CountableDimensionalSpace X) :=
     TopologyByExample.OpenExtension.countableDimensional_iff
+-- open-extension-countable-tightness: An open extension has countable tightness iff the space does
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.CountablyTightSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.CountablyTightSpace X) :=
+    TopologyByExample.OpenExtension.countablyTightSpace_iff
 -- open-extension-countable: An open extension is countable iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (Countable (TopologyByExample.OpenExtension X)) ↔ (Countable X) :=
@@ -1646,6 +1699,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TotallyDisconnectedSpace X) → (TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension X))) ∧ ((TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension X)) → (TotallyDisconnectedSpace X)) :=
     ⟨TopologyByExample.OpenExtension.hasDispersionPoint_iff.mpr, TopologyByExample.OpenExtension.hasDispersionPoint_iff.mp⟩
+-- open-extension-frechet-urysohn: An open extension preserves the Fréchet–Urysohn property
+example (X : Type u) [TopologicalSpace X] :
+    ((FrechetUrysohnSpace X) → (FrechetUrysohnSpace (TopologyByExample.OpenExtension X))) :=
+    fun _ ↦ TopologyByExample.OpenExtension.frechetUrysohnSpace (X := X)
 -- open-extension-hereditarily-paracompact: An open extension preserves hereditary paracompactness
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HereditarilyParacompactSpace X) → (TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.OpenExtension X))) :=
@@ -1937,6 +1994,14 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial Y] :
     ((IndiscreteTopology X) → (T1Space Y) → (PreconnectedSpace Y) → (TopologyByExample.LocallyArcConnectedSpace Y) → (TopologyByExample.LocallyArcConnectedSpace (X × Y))) :=
     fun _ _ _ _ ↦ TopologyByExample.locallyArcConnectedSpace_indiscrete_prod_t1_preconnected
+-- product-kc-square: A product of two nonempty spaces has a KC square iff both factors do
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    (TopologyByExample.KCSquare (X × Y)) ↔ (TopologyByExample.KCSquare X) ∧ (TopologyByExample.KCSquare Y) :=
+    TopologyByExample.CoreProductTransfers.kcSquare_prod_iff
+
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.KCSquare X] [TopologyByExample.KCSquare Y] :
+    TopologyByExample.KCSquare (X × Y) :=
+    TopologyByExample.CoreProductTransfers.kcSquare_prod
 -- product-lindelof-first-factor: If a product is Lindelöf and its second factor is nonempty, its first factor is Lindelöf
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((LindelofSpace (X × Y)) → (LindelofSpace X)) :=
@@ -2053,6 +2118,14 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TotallySeparatedSpace X] [TotallySeparatedSpace Y] :
     TotallySeparatedSpace (X × Y) :=
     inferInstance
+-- product-unique-sequential-limits: A product of two nonempty spaces has unique sequential limits iff both factors do
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    (TopologyByExample.UniqueSequentialLimitsSpace (X × Y)) ↔ (TopologyByExample.UniqueSequentialLimitsSpace X) ∧ (TopologyByExample.UniqueSequentialLimitsSpace Y) :=
+    TopologyByExample.CoreProductTransfers.uniqueSequentialLimitsSpace_prod_iff
+
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.UniqueSequentialLimitsSpace X] [TopologyByExample.UniqueSequentialLimitsSpace Y] :
+    TopologyByExample.UniqueSequentialLimitsSpace (X × Y) :=
+    TopologyByExample.CoreProductTransfers.uniqueSequentialLimitsSpace_prod
 -- product-weakly-infinite-dimensional-reflects: A nonempty product is weakly infinite-dimensional only if both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     ((TopologyByExample.WeaklyInfiniteDimensionalSpace (X × Y)) → (TopologyByExample.WeaklyInfiniteDimensionalSpace X)) ∧ ((TopologyByExample.WeaklyInfiniteDimensionalSpace (X × Y)) → (TopologyByExample.WeaklyInfiniteDimensionalSpace Y)) :=
@@ -2319,10 +2392,10 @@ assert_standard_axioms Topology.IsEmbedding.t25Space
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.AnticompactSpace (X ⊕ Y)) ↔ (TopologyByExample.AnticompactSpace X) ∧ (TopologyByExample.AnticompactSpace Y) :=
     TopologyByExample.anticompactSpace_sum_iff
--- sum-cardinality-at-most-2-to-c: A disjoint sum of two spaces each of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$
-example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) (h2 : Cardinal.mk Y ≤ 2 ^ Cardinal.continuum) :
-    Cardinal.mk (X ⊕ Y) ≤ 2 ^ Cardinal.continuum :=
-    TopologyByExample.cardinalityAtMostTwoToContinuum_sum h1 h2
+-- sum-cardinality-at-most-2-to-c: A disjoint sum has cardinality at most $2^{\mathfrak{c}}$ iff both summands do
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (Cardinal.mk (X ⊕ Y) ≤ 2 ^ Cardinal.continuum) ↔ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) ∧ (Cardinal.mk Y ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.CoreCardinalityTransfers.cardinalityAtMostTwoToContinuum_sum_iff
 -- sum-cardinality-at-most-c: A disjoint sum has cardinality at most the continuum iff both summands do
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (Cardinal.mk (X ⊕ Y) ≤ Cardinal.continuum) ↔ (Cardinal.mk X ≤ Cardinal.continuum) ∧ (Cardinal.mk Y ≤ Cardinal.continuum) :=

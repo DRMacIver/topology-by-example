@@ -1,0 +1,8 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.BridgeProfiles.PlankBalogh.not_countablyTightSpace
+---
+## Proof
+
+Countable tightness is hereditary to subspaces, and the starting space $S$ embeds into the bridge tree. However, the Tychonoff plank summand contains a copy of $[0,\omega_1]$ and is therefore not countably tight. $\blacksquare$
