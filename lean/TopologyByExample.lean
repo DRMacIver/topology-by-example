@@ -153,6 +153,7 @@ public import TopologyByExample.Slices.S6.Complete
 public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
+public import TopologyByExample.Spaces.AgostiniMediniZdomskyyGroup
 public import TopologyByExample.Spaces.AlexandroffPlank
 public import TopologyByExample.Spaces.AlexandroffSquare
 public import TopologyByExample.Spaces.AlteredLongRay
