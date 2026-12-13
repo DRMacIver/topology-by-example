@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block title %}Bibliography{% endblock %}
+{% block main %}
+<h1>Bibliography</h1>
+{% set u = site.bib_usage_counts() %}
+<p class="lead">Every book, paper, database and software library cited or used on this site{% if u.total %} ({{ u.total }} entries, with {{ "{:,}".format(u.links) }} backlinks to the pages where they are used){% endif %}. Each reference at the bottom of a page links back here.</p>
+{% if site.bibliography_entries %}
+{{ m.filter_box("bib-list", "bibliography") }}
+<ul id="bib-list" class="bib bib-entries">
+{% for e in site.bibliography_entries %}
+{% set groups = site.bib_backlinks_grouped(e.id) %}
+{% set summary = site.bib_backlink_summary(e.id) %}
+  <li id="bib-{{ e.id }}" class="bib-entry" data-filter="{{ site.bib_filter_text(e) }}">
+    <p class="bib-citation">{{ site.bib_citation(e) }}</p>
+    {% if groups %}
+    {% set total_bl = namespace(n=0) %}{% for _, _, xs in groups %}{% set total_bl.n = total_bl.n + xs|length %}{% endfor %}
+    {% if total_bl.n <= 5 %}
+    <p class="bib-uses"><span class="bib-uses-label">Used in:</span>
+      {% for _, _, xs in groups %}{% set outer = loop %}{% for x in xs %}<a href="{{ root }}{{ x.href }}">{{ x.label }}</a>{% if x.locator %} <span class="bib-loc">({{ x.locator }})</span>{% endif %}{% if not (loop.last and outer.last) %}; {% endif %}{% endfor %}{% endfor %}.
+    </p>
+    {% else %}
+    <details class="bib-uses">
+      <summary>Used in {{ summary }}</summary>
+      {% for gkey, glabel, xs in groups %}
+      <div class="bib-uses-group">
+        <p class="bib-uses-heading">{{ glabel }} <span class="group-count">{{ xs|length }}</span></p>
+        <ul class="bib-uses-list">
+        {% for x in xs %}
+          <li><a href="{{ root }}{{ x.href }}">{{ x.label }}</a>{% if x.locator %} <span class="bib-loc">({{ x.locator }})</span>{% endif %}</li>
+        {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </details>
+    {% endif %}
+    {% endif %}
+  </li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="muted">(No bibliography was loaded for this build.)</p>
+{% endif %}
+{% endblock %}

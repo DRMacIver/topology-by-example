@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Wallace.TriangularPreprocess
+public import TopologyByExample.Spaces.Wallace.TriangularPreprocess
 public import Mathlib.Topology.Instances.AddCircle.Defs
 public import Mathlib.Order.WellFoundedSet
 

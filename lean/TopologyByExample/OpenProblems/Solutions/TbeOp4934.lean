@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Implications
 public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.OpenProblems.Solutions.StationaryBaire.BaireStationary
 public import TopologyByExample.OpenProblems.Solutions.StationaryBaire.Product

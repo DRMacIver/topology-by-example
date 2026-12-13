@@ -177,7 +177,7 @@
 {% if refs %}
 <section class="references" aria-labelledby="refs-h">
   <h2 id="refs-h">References</h2>
-  <ul class="refs">{% for r in refs %}<li>{{ site.reference_html(r) }}</li>{% endfor %}</ul>
+  <ul class="refs">{% for r in refs %}<li>{{ site.reference_html(r, root) }}</li>{% endfor %}</ul>
 </section>
 {% endif %}
 {% endmacro %}
@@ -203,7 +203,7 @@
 {% set refs = site.references(rec) %}
 {% if refs %}
 <div class="proof-refs"><p class="refs-label">References</p>
-<ul class="refs">{% for r in refs %}<li>{{ site.reference_html(r) }}</li>{% endfor %}</ul></div>
+<ul class="refs">{% for r in refs %}<li>{{ site.reference_html(r, root) }}</li>{% endfor %}</ul></div>
 {% endif %}
 {% endmacro %}
 

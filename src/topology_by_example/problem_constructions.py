@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .content import Property
 from .content_lean import _lit
-from .harvesting import certificate
+from .harvesting import CATALOGUE_IMPORTS, certificate
 from .problem_dictionary import OP
 from .reconstruction import Rule
 
@@ -52,7 +52,7 @@ def rules():
         premises = (source, *others) if source else ()
         name = 'construction/' + ','.join(premises) + '→' + target
         return Rule(name, tuple(map(lit, premises)), lit(target), proof,
-                    ('TopologyByExample',), 'construction', True)
+                    CATALOGUE_IMPORTS, 'construction', True)
 
     for p in ('t1', 't2', 'compact'):
         yield implication(p, '@square/' + p, 'by have := h0; infer_instance')

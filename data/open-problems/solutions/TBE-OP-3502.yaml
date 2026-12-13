@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3502
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0442.disproved3502
+notes: >-
+  Use the Tychonoff space of TBE-OP-0442 and the natural homeomorphism between the two-element
+  indexed power and the ordinary square. Hereditary Lindelöf degree is at most ℵ₁ in the factor,
+  whereas the square contains a discrete subspace of size ℵ₂. This ZFC counterexample to the
+  higher-cardinal assertion leaves the countable case open. Claude Opus 5.5 reviewed the Lean proof.

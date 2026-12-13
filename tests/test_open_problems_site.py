@@ -143,8 +143,8 @@ def _make_fixture_catalogue(tmp_path: Path) -> tuple[Path, Path]:
                 "axioms_or_forcing_note": "",
                 "status_notes": "Realized conditionally under diamond.",
                 "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ToyBoundary",
-                "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
-                "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+                "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+                "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
                 "lean_line": 10,
             },
             {
@@ -166,8 +166,8 @@ def _make_fixture_catalogue(tmp_path: Path) -> tuple[Path, Path]:
                 "axioms_or_forcing_note": "",
                 "status_notes": "Unresolved in initial sharpness scan.",
                 "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ToySharpness",
-                "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
-                "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+                "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+                "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
                 "lean_line": 20,
             },
             {
@@ -568,8 +568,8 @@ def test_follow_up_links_validation_cli_and_site(tmp_path, capsys):
             "axioms_or_forcing_note": "",
             "status_notes": "Follow-up with extra hypothesis.",
             "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SecondVariant",
-            "lean_module": "TopologyByExample.OpenProblems.FrontierMined",
-            "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+            "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+            "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
             "lean_line": 40,
             "follow_up_to": "TBE-OP-0003",
         }

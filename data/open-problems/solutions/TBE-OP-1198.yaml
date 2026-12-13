@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1198
+resolution: disproved
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.DimensionGap.not_1198
+notes: >-
+  Lift an interval with another interval as parameter, then lift
+  the second interval with the first lift as parameter. Their sum
+  has a clopen basis and large inductive dimension at most one.
+  Its square contains the product of the lifts as a clopen subspace
+  of covering dimension at least two.

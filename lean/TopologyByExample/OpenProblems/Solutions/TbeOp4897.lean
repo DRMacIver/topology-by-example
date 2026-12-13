@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Domains
 public import TopologyByExample.OpenProblems.Solutions.ScottBool.Bridge
 public import TopologyByExample.OpenProblems.Solutions.ScottBridge
 public import TopologyByExample.OpenProblems.Solutions.TbeOp0427

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-1857
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0223.disproved1857
+notes: >-
+  Use the compact ordinal example. No countable subset of the countable ordinals accumulates at ω₁.
+  Claude Opus 5.5 reviewed the Lean proof.

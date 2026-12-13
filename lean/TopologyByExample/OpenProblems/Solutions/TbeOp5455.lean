@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.SolenoidProducts
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
+public import TopologyByExample.Theorems.SolenoidProducts
 
 /-!
 # TBE-OP-5455: a disconnected homogeneous Polish space that is not countable dense homogeneous

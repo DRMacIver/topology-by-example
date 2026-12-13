@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedTUVWXYZ
 import TopologyByExample.Spaces.TopologistsSineCurveChain
 import TopologyByExample.Theorems.PolishSpacesCompactDim
 import TopologyByExample.Theorems.HomeomorphismGroupCore

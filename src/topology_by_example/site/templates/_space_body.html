@@ -150,6 +150,6 @@
 {% if refs %}
 <section class="references" aria-labelledby="{{ A('refs-h') }}">
   <{{ h2 }} id="{{ A('refs-h') }}">References</{{ h2 }}>
-  <ul class="refs">{% for r in refs %}<li>{{ site.reference_html(r) }}</li>{% endfor %}</ul>
+  <ul class="refs">{% for r in refs %}<li>{{ site.reference_html(r, root) }}</li>{% endfor %}</ul>
 </section>
 {% endif %}

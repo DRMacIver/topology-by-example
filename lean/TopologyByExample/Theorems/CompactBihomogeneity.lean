@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CompactStrongTransitivity
-public import TopologyByExample.OpenProblems.Solutions.ClopenTranslationSwap
+public import TopologyByExample.Theorems.ClopenTranslationSwap
 
 /-!
 # Bihomogeneity of compact homogeneous strongly locally homogeneous spaces

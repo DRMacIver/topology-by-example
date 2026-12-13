@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0473
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0473.square_uncountable_tightness
+notes: >-
+  On a direct sum of binary planes, use Moore’s oscillations to give a separate linear test at each
+  earlier row of a column. Finite patterns yield countable tightness. Countably many restrictions of
+  columns on every countable initial segment make the group Fréchet–Urysohn and α₁. A family of open
+  rectangles witnesses failure of countable o-tightness in the square. Claude Opus 5.5 reviewed the
+  Lean proof.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0311
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0311.denseSequential
+notes: >-
+  Use the dense finite-support product of TBE-OP-1565. Every point in the closure of a set in this
+  subspace is a sequential limit from that set, so every sequentially closed subset is closed.
+  Claude Opus 5.5 reviewed the Lean proof.
