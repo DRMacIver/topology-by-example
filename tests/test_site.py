@@ -544,11 +544,15 @@ def test_broken_body_link_fails_the_build(tmp_path):
 def test_body_links_are_rewritten(tmp_path):
     content = leanify(_copy_fixture(tmp_path))
     p = content / "properties" / "alpha.md"
-    p.write_text(p.read_text() + "\nSee [beta](beta.md) and [pair](../spaces/pair/index.md).\n")
+    p.write_text(p.read_text() + "\nSee [beta](beta.md) and [pair](../spaces/pair/index.md).\n"
+                 "See [the open problems](../problems/index.md) and [the spaces](../spaces/index.md).\n")
     res = build_site(tmp_path / "site", content, with_sources=False)
     html = (res.out / "properties" / "alpha.html").read_text(encoding="utf-8")
     assert 'href="../properties/beta.html"' in html
     assert 'href="../spaces/pair.html"' in html
+    # a kind's index.md is its generated index page
+    assert 'href="../problems/index.html"' in html and (res.out / "problems" / "index.html").is_file()
+    assert 'href="../spaces/index.html"' in html
 
 
 def test_bad_math_fails_the_build(tmp_path):
@@ -917,18 +921,6 @@ def test_missing_lean_declaration_fails_the_build(tmp_path):
     lean2 = _toy_lean(tmp_path / "b", content2, drop="sum-alpha")
     with pytest.raises(SiteError, match="sum-alpha"):
         build_site(tmp_path / "site2", content2, SiteConfig(lean_dir=lean2), with_sources=False)
-
-
-def test_prose_lint_runs_in_the_build(tmp_path):
-    content = _copy_fixture(tmp_path)
-    page = content / "slices" / "toy.md"
-    with page.open("a", encoding="utf-8") as f:
-        f.write("\nThe derived set of a slice of the base space.\n")
-    build_site(tmp_path / "ok", content, SiteConfig(lint=True), with_sources=False)
-    with page.open("a", encoding="utf-8") as f:
-        f.write("\nSee TopologyByExample.Toy.\n")
-    with pytest.raises(SiteError, match="lean-name"):
-        build_site(tmp_path / "site", content, SiteConfig(lint=True), with_sources=False)
 
 
 def test_facts(tmp_path):

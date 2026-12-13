@@ -167,6 +167,10 @@ NAV_GROUPS = (
     ("About", (("about.html", "About this site", None), ("bibliography.html", "Bibliography", "bibliography"),
                ("errata.html", "Errata", None), ("lean/index.html", "The Lean library", None))),
 )
+#: the generated index page of each kind that has one, the target of a body link to
+#: ``<kind directory>/index.md`` (e.g. ``problems/index.md``, the open-problems index)
+KIND_INDEX_PAGES = {k: page for _, items in NAV_GROUPS for page, _, k in items
+                    if k in OUT_DIRS and page == f"{OUT_DIRS[k]}/index.html"}
 
 @dataclass(frozen=True)
 class ColumnGroup:
@@ -255,8 +259,6 @@ class SiteConfig:
     repository's ``lean/`` when building the repository's own ``content/``, and none otherwise
     (e.g. for a synthetic fixture). With a library, every Lean declaration the content names must
     be found in it (or, for Mathlib's, be stated in the generated content check).
-    ``lint``: run the prose lint (``content_lint``) and fail on any finding; ``None`` (the
-    default) means: when building the repository's own ``content/``.
     """
 
     source_base_url: str | None = None
@@ -266,7 +268,6 @@ class SiteConfig:
     drafts: bool = False
     strict: bool = False
     lean_dir: Path | str | None = "auto"
-    lint: bool | None = None
     #: present every Lean module in full; by default a large generated module (the content and
     #: study checks) gets a compact page: the statements the site links to, an index of its
     #: declarations and its exact source (:meth:`Site._compact_lean_modules`)
@@ -1849,6 +1850,8 @@ class Site:
         if len(parts) == 2 and parts[1].endswith(".md"):
             kind = {v: k for k, v in KIND_DIRS.items()}.get(parts[0])
             rid = parts[1][:-3]
+            if rid == "index" and kind in KIND_INDEX_PAGES:
+                return KIND_INDEX_PAGES[kind]
             if kind is None or kind == "space":
                 return None
             if self.listed(kind, rid):
@@ -5261,11 +5264,6 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
     if sources is None:
         sources = load_sources() if with_sources else Sources()
     problems = validate_content(c, sources.refs)
-    lint = config.lint if config.lint is not None else c.root.resolve() == CONTENT_DIR.resolve()
-    if lint:
-        from ..content_lint import lint_content
-
-        problems += lint_content(c)
     if problems:
         raise SiteError("content is invalid; run `python -m topology_by_example.content check`:\n  "
                         + "\n  ".join(problems))

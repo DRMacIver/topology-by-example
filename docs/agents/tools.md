@@ -441,7 +441,7 @@ the drafts Lean pages differ from the published ones, and with the parallel buil
 drafts build cost no suite wall time: 90.4 s vs 89.3 s with `-n auto`, 96.2 s vs 97.4 s with
 `-n 4`.) Site builds started from the tests use `$TBX_SITE_JOBS` processes; under xdist
 `tests/conftest.py` sets it, unless set, to a third of the CPUs (at least 2). The suite
-also covers canonical validation, prose lint, the grid, all study checks, pinned source
+also covers canonical validation, the grid, all study checks, pinned source
 differences, and exact bytes for ContentCheck, SliceCheck and MathlibCheck. A passing full
 run supplies those local gates without rerunning the equivalent standalone commands on
 unchanged inputs. Compilation and lint remain separate Lean checks. Follow the
