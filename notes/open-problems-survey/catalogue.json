@@ -11467,8 +11467,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 14, Section 3, p. 249",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Every acyclically monotonically normal space (including GO-spaces, stratifiable spaces, and elastic spaces) is K_0; a counterexample here would also refute Roscoe's acyclic monotone normality conjecture. Formalization corrected on 2026-12-11 (issue #46). The K₀ extension operator preserves intersections of open sets.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Negative in ZFC. The negative answer is the title result of M. E. Rudin, A cyclic monotonically normal space which is not K₀, Proc. Amer. Math. Soc. 119 (1993), 303–307. The Lean proof shows that the presentation of her ternary-tree space used for TBE-OP-0218 (a variant in which each node is replaced by a discrete set of copies and the mirror-image sibling is used) admits no K₀ operator for its closed set of branches. The argument formalized is a reconstruction and was not compared with the proof in the paper. The K₀ operator of the Lean statement preserves finite intersections of open sets.",
       "rank": 300,
       "id": "TBE-OP-0300"
     },
