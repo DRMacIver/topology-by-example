@@ -1,0 +1,12 @@
+problem_id: TBE-OP-7073
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6672.Stone.op7073
+notes: >-
+  Attach a dense open copy of the rigid tree from TBE-OP-6651 to the Stone–Čech compactification
+  of the natural numbers. Local rigidity on the tree gives rigidity of the whole space. The
+  compactification is a closed retract.
