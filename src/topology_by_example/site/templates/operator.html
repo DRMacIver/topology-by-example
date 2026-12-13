@@ -12,19 +12,18 @@
 <div class="prose">
 {{ site.body(o.body, o.path, root) }}
 </div>
+{% set ts = site.sorted_theorems()|selectattr("operator", "equalto", rid)|list %}
+{% if ts %}
 <section aria-labelledby="tr-h">
   <h2 id="tr-h">How the properties behave under it</h2>
-  {% set ts = site.sorted_theorems()|selectattr("operator", "equalto", rid)|list %}
-  {% if ts %}
-  <p>Grouped as the <a href="{{ root }}{{ site.page_path('property') }}">properties</a> are, each by the property it says of the constructed space.</p>
   {% for key, label, gts in site.theorems_by_property_group(ts, root) %}
   <section aria-labelledby="tr-{{ key }}">
   <h3 id="tr-{{ key }}">{{ label }} <span class="group-count">{{ gts|length }}</span></h3>
   <ul class="theorems">{% for t in gts %}{{ m.theorem_item(t) }}{% endfor %}</ul>
   </section>
   {% endfor %}
-  {% else %}<p>None yet.</p>{% endif %}
 </section>
+{% endif %}
 {% set built = site.space_order|select("in", site.spaces_built_with(rid))|list %}
 {% if built %}
 <section aria-labelledby="sp-h">

@@ -160,12 +160,15 @@ OUT_DIRS = {**KIND_DIRS, "operator": "constructions", "slice": "monographs"}
 #: The sidebar: groups of destinations, in order. Each destination is (page, label, kind whose
 #: count is shown or None); the pages of a kind's directory count as that destination's section.
 NAV_GROUPS = (
-    ("Explore", (("spaces/index.html", "Spaces", "space"), ("properties/index.html", "Properties", "property"),
-                 ("grid.html", "The grid", None), ("constructions/index.html", "Constructions", "operator"))),
-    ("Results", (("theorems/index.html", "Theorems", "theorem"), ("monographs/index.html", "Monographs", "slice"))),
-    ("Frontier", (("problems/index.html", "Open problems", "problem"), ("axioms/index.html", "Axioms beyond ZFC", "axiom"))),
+    ("Catalogue", (("spaces/index.html", "Spaces", "space"), ("properties/index.html", "Properties", "property"),
+                   ("theorems/index.html", "Theorems", "theorem"),
+                   ("constructions/index.html", "Constructions", "operator"))),
+    ("Explore", (("grid.html", "The grid", None), ("implications/index.html", "Implications", None),
+                 ("find.html", "Find an example", None))),
+    ("Research", (("monographs/index.html", "Monographs", "slice"), ("problems/index.html", "Open problems", "problem"),
+                  ("axioms/index.html", "Axioms beyond ZFC", "axiom"), ("lean/index.html", "The Lean library", None))),
     ("About", (("about.html", "About this site", None), ("bibliography.html", "Bibliography", "bibliography"),
-               ("errata.html", "Errata", None), ("lean/index.html", "The Lean library", None))),
+               ("errata.html", "Errata", None))),
 )
 #: the generated index page of each kind that has one, the target of a body link to
 #: ``<kind directory>/index.md`` (e.g. ``problems/index.md``, the open-problems index)
@@ -1083,6 +1086,8 @@ class Site:
         for sid in self.space_order:
             chars: list[str] = []
             exp: list[int] = []
+            # Keep cases from distinct axiom regimes separate, even when they concern one space.
+            cases: dict[tuple[str, ...], list[int]] = {}
             for ci, pid in enumerate(all_props):
                 cell = self.cell.get((sid, pid))
                 v = cell.value if cell is not None else "unknown"
@@ -1090,6 +1095,11 @@ class Site:
                 if not self.c.properties[pid].main and not self.has_fact_anchor(sid, pid):
                     ch = ch.upper()
                 chars.append(ch)
+                if v == "independent" and cell is not None:
+                    record = self.c.spaces[sid].values.get(pid)
+                    for case in (record.cases if record else cell.cases):
+                        if case.status == "lean":
+                            cases.setdefault(tuple(sorted(case.axioms)), []).append(2 * ci + int(case.value))
                 if self.drafts and cell is not None and v != "unknown" and cell.status != "lean":
                     exp.append(ci)
             reqs = [self.axiom_literal_plain(a) for a in space_requirements(self.c, sid)]
@@ -1104,6 +1114,9 @@ class Site:
             }
             if reqs:
                 entry["r"] = reqs
+            if cases and not reqs:
+                entry["cases"] = [{"r": [self.axiom_literal_plain(a) for a in assumptions], "l": literals}
+                                  for assumptions, literals in cases.items()]
             if exp:
                 entry["e"] = exp
             spaces_out.append(entry)
@@ -1122,6 +1135,8 @@ class Site:
                 "n": self.plain("theorem", tid),
                 "l": [(idx[p] << 1) | (1 if v else 0) for p, v in cl],
             }
+            if t.status == "lean":
+                tentry["u"] = self.href("theorem", tid)
             if not t.zfc:
                 tentry["z"] = 0
             if tid in highlight_ids:
@@ -3138,17 +3153,6 @@ class Site:
                 by_theme.setdefault(entry.theme, []).append(card)
         return [(th, by_theme[th.id]) for th in hl.themes if th.id in by_theme]
 
-    def front_notable_theorems(self, root: str) -> list[dict[str, Any]]:
-        """Curated notable theorems marked ``front: true`` for the front-page showcase strip."""
-        out: list[dict[str, Any]] = []
-        for entry in self.c.highlights.theorems:
-            if not entry.front:
-                continue
-            card = self._theorem_highlight_card(entry, root)
-            if card is not None:
-                out.append(card)
-        return out
-
     def monograph_highlights_for(self, mid: str, root: str) -> list[dict[str, Any]]:
         """Curated highlights for monograph ``mid``: theorem highlights tagged with ``mid``,
         followed by any standalone monograph highlights."""
@@ -3869,6 +3873,15 @@ class Site:
                 continue
             out.append({"href": href, "title": self.renderer.inline(f.title, f"{HOME_FILE} {f.link}"),
                         "blurb": self.renderer.inline(f.blurb, f"{HOME_FILE} {f.link}")})
+        if self.monographs:
+            # The published volumes have their own section. Give the remaining places to
+            # one example of each kind, preserving the editor's order.
+            first = {}
+            for item in out:
+                kind = item["href"].split("/")[0]
+                if kind != "monographs":
+                    first.setdefault(kind, item)
+            return list(first.values())[:4]
         return out
 
     @functools.cached_property
@@ -4669,22 +4682,10 @@ class Site:
             cache[(sid, root)] = study_hierarchy(self, sid, root)
         return cache[(sid, root)]
 
-    def property_overview(self, root: str):
-        """The implications between single main properties, for the properties index: one diagram
-        per group of columns, a named group drawn with the study or group its ``diagram`` names."""
-        joins = {g.id: g.diagram for g in self.c.property_groups if g.diagram}
-        themes: dict[str, tuple[list, list[str]]] = {}
-        for g, ps in self.property_groups:
-            key = g.id or "other"
-            target = joins.get(key) if g.kind == "group" else None
-            while target in joins and target not in themes:
-                target = joins[target]
-            if target in themes:
-                key = target
-            gs, tps = themes.setdefault(key, ([], []))
-            gs.append(g)
-            tps.extend(ps)
-        return property_overview(self, [(k, gs, ps) for k, (gs, ps) in themes.items()], root)
+    @functools.cached_property
+    def implications(self):
+        """Shared by the implications index and the links on individual property pages."""
+        return property_overview(self, "../")
 
     def clause_statement_html(self, literals, root: str | None = None) -> Markup:
         """A minimal impossible combination as the statement ruling it out ("Every space that is A
@@ -5020,6 +5021,8 @@ class Site:
             ("about.html", "about.html", dict),
             ("bibliography.html", "bibliography.html", dict),
             ("grid.html", "grid.html", dict),
+            ("implications/index.html", "implications.html", dict),
+            ("find.html", "find.html", dict),
             ("errata.html", "errata.html", dict),
         ]
         for fid, f in c.families.items():

@@ -131,21 +131,23 @@ other than About, Errata and the Lean pages carry no Lean identifiers (tested).
 **Navigation.** Every page has a slim header (the site's name; on narrow screens a Menu button) and a **sidebar**,
 `<nav id="site-nav" aria-label="Site">`, in groups (`build.NAV_GROUPS`): a "find a page" box (searches names and
 aliases in `static/search-index.js`, written at build time and loaded on first use, as a script so that it works from
-`file://`), Home, *Explore* (Spaces, Properties, the grid, Constructions), *Results* (Theorems, Studies with each study
-beneath), *Frontier* (Open problems, Axioms beyond ZFC), *About* (About, Errata, the Lean library); the current
-section and page carry `aria-current`. It is sticky on wide screens and folds behind the Menu button below 56rem.
+`file://`), Home, *Catalogue* (Spaces, Properties, Theorems, Constructions), *Explore* (the grid,
+Implications, Find an example), *Research* (Monographs, Open problems, Axioms beyond ZFC, the Lean library)
+and *About* (About, Bibliography, Errata). The current section and page carry `aria-current`. Only the current
+section shows its child links. The sidebar is sticky on wide screens and folds behind the Menu button below 56rem.
 **It works without JavaScript**: an inline script in each page's head adds the class `js` to `<html>` before the page
 is drawn, so script-only controls (`.js-only`: the Menu button, filter boxes, the decide control and the combination
 filters) are laid out from the start and hidden without a script, while the no-script fallbacks (`.no-js-only`: a
 Menu link to `#site-nav`, which shows itself as the link's `:target`) are hidden with one; nothing shifts on load.
 `check.check_site` requires on every page a skip link to `#main` first, the site menu and exactly one
-`<main id="main">`. Output directories are named as the reader meets them (`build.OUT_DIRS`: slices under `studies/`,
-operators under `constructions/`; content directories keep their names). **The front page** introduces the site from
-`content/home.md` (its body; see `content/README.md`), then states what is different (computed/generic copy), counts
-(from the content: the grid's rows, the pages they are on (one per space that is not a member, one per family),
-the main properties and the supporting (secondary) ones, theorems, studies, open problems), "ways in", the **featured items** of `home.md` (a publishing build drops one whose page it does not
-show, listed under exclusions), and one line per study (`study_order`) linking its page; each study's lists and decide
-control are on its own page, and the studies list gives each one's summary and links into its sections. **Leading on:**
+`<main id="main">`. The generator writes studies under `monographs/` and operators under `constructions/`.
+**The front page** uses the introduction and curated links in `content/home.md`. With monographs available
+it picks up to four starting points in editorial order, one per destination type outside the monographs.
+Published volumes and companion works follow. The monographs index also lists drafts. The theorems index
+has the full set of highlights. **Long articles** get an on-page menu from their section headings
+(`initContents`), sticky on the right at 80rem and collapsible below. Space proofs use native disclosures.
+`openTarget` opens a proof when following its existing fragment link.
+**Leading on:**
 a breadcrumb above each record's title; on a space page, "Spaces most like this one" (`Site.similar_spaces`: at most
 `SIMILAR_MAX`, differing in at most `SIMILAR_MAX_DIFF` main properties, with the differences in words); on a property
 page, examples of spaces with and without it (`property_examples`, those proved directly first) before the full
@@ -156,6 +158,16 @@ A group longer than `LIST_SECTIONS_MIN` (40) falls into sections: the spaces alp
 of letters to jump to; a family is one entry, under its own name, with its members beneath:
 `Site.space_list_entries`, `Site.alpha_sections_entries`), the implications by the property their conclusion is
 about (`Site.alpha_sections`, `Site.implications_by_conclusion`).
+
+**Find an example** (`find.html`) shares `static/grid-data.js` with the grid. The fragment encodes positive
+and negative requirements by property ID. `findExamples` matches verified values and reports additional
+assumptions separately. Independent cells must all match in one recorded case with identical assumptions.
+The finder does not combine additional case assumptions with a conditional construction. If there is no match,
+`finderConflict` traces unit propagation through verified ZFC clauses to a contradiction, linking each step.
+Possible matches have at least one verified match and one unknown. They are sorted by the number of unknowns
+after propagating the query together with each candidate's known facts to discard contradictions.
+This is incomplete. An unsuccessful search says nothing about whether the combination is possible or open.
+Without JavaScript the page links to the grid and monographs.
 
 **The grid page** (`templates/grid.html`, pre-rendered default body by `Site.grid_default_body`, full client data written
 to `static/grid-data.js` as `window.TBX_GRID` by `Site.grid_client_data`, including compact unconditional implication
@@ -197,11 +209,13 @@ each study's `combine` and the operator's record (`Site.combine_words`, `Site.co
 groups its columns by study (`Site.property_groups`, a list of (`ColumnGroup`, properties)): a study whose properties all belong to another study
 has no group, and each property joins the first remaining study (in `study_order`) that lists it; the main
 properties no study lists follow in the named groups of `content/property-groups.yaml` ("Further compactness
-properties"), then under "Other properties". The properties index uses the same groups. It draws the same
-kind of diagram for the Lean-verified implications between single main properties, one diagram per study's
-group of columns (a named group joins the diagram its `diagram` field names: the five groups of the property
-phase join the separation, countability-and-compactness and connectedness diagrams), and lists the
-implications between properties of different diagrams after them (`hierarchy.property_overview`).
+properties"), then under "Other properties". The properties index uses the same groups. The implications page
+(`implications/index.html`) draws overlapping topics from `site/implication_topics.py`. These selections
+only control presentation. `hierarchy.property_overview` contracts equivalent properties and reduces all
+Lean-verified unconditional single-property implications in ZFC together before selecting arrows for
+each topic. Proofs across topics are listed separately under each diagram. A new property with arrows
+but no diagram gets a neighbourhood diagram automatically. The legacy `diagram` field is ignored.
+The topic filter searches property names and aliases. Hover or focus a property to trace its arrows.
 
 Generator: `src/topology_by_example/site/` (`build.py` views and pages, `publish.py` the Lean-only rule,
 `render.py` Markdown with TeX emitted as `\(...\)`/`\[...\]` in `.math` elements for MathJax, linted at build
