@@ -365,58 +365,58 @@ private theorem factGOJI7I5ZW2ZD : TopologyByExample.HasNontrivialConvergentSequ
   have _h173 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
   have _h174 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
   propLogic6MSAPPXFRMD7 _ _ _ Shared01.factSRRF2PPWFUPQ («conditional_rule.product-has-nontrivial-convergent-sequence» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
-private theorem factQ62JOX27PAIS : T2Space (spISGMT4DAJNNB) :=
-  propLogicZ5QG5UVBVFQI _ _ _ Shared01.factCYRCHJDVSCFT Shared01.factL544KUHROBJD (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
-private theorem fact5ZH36HLZAJVV : ¬(TopologyByExample.ContainsBetaNat (spISGMT4DAJNNB)) :=
-  propLogicZGL55DEJL2HQ _ _ _ factQ62JOX27PAIS factHUQSCKSTOTIL (fun _ _ ↦ «conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := (spISGMT4DAJNNB)))
-private theorem factA4DEZ3QW2RCV : ¬(PerfectlyNormalSpace (spISGMT4DAJNNB)) :=
-  have _h181 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
-  propLogicFMFBO3QBI4TO _ _ Shared01.factEQKV4KHPLLF3 («conditional_rule.product-perfectly-normal-first-factor» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
-private theorem factT6BD763F7HXH : ¬(TopologyByExample.HereditarilyParacompactSpace (spISGMT4DAJNNB)) :=
-  have _h184 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
-  have _h185 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
-  propLogicYVBQRYXDBRBZ _ _ _ Shared01.factQRW5KGH2BUTU («conditional_rule.product-hereditarily-paracompact-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
-private theorem factYG6B4VVHTXM5 : ¬(CompletelyNormalSpace (spISGMT4DAJNNB)) :=
-  propLogicQVZ43UGTFQBG _ _ _ _ _ _ _ _ _ Shared01.factHZ6YPBRZK2WB Shared01.factFQRKGSYNHZJO Shared01.fact2F43EBUMJVVB Shared01.factY44TPLLBPOZS («conditional_rule.product-frechet-urysohn-not-completely-normal» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
-private theorem factZPS4V5Z5XNSC : ¬(TopologyByExample.HereditarilySeparableSpace (spISGMT4DAJNNB)) :=
-  have _h190 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
-  have _h191 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
-  propLogicAQEP42RROULG _ _ _ Shared01.factZHB4VHYFTL2F («conditional_rule.product-hereditarily-separable-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factHEMWJ52YLN37 : TopologyByExample.ScatteredSpace (OnePoint TopologyByExample.OmegaOne) :=
   propLogicKYWSBY647C7G _ _ Shared01.factXBTHZGKA47CI («conditional_rule.one-point-compactification-scattered» (X := (TopologyByExample.OmegaOne)))
 private theorem factZXMQGIQ6CCQY : TopologyByExample.ScatteredSpace (spISGMT4DAJNNB) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared01.factJNCWB67SN4MT factHEMWJ52YLN37 (fun _ _ ↦ «conditional_rule.product-scattered.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
+private theorem fact5ZH36HLZAJVV : ¬(TopologyByExample.ContainsBetaNat (spISGMT4DAJNNB)) :=
+  propLogic2LID34P6SCUI _ _ factZXMQGIQ6CCQY (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-scattered» (X := (spISGMT4DAJNNB)))
+private theorem factA4DEZ3QW2RCV : ¬(PerfectlyNormalSpace (spISGMT4DAJNNB)) :=
+  have _h183 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
+  propLogicFMFBO3QBI4TO _ _ Shared01.factEQKV4KHPLLF3 («conditional_rule.product-perfectly-normal-first-factor» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
+private theorem factT6BD763F7HXH : ¬(TopologyByExample.HereditarilyParacompactSpace (spISGMT4DAJNNB)) :=
+  have _h186 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
+  have _h187 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
+  propLogicYVBQRYXDBRBZ _ _ _ Shared01.factQRW5KGH2BUTU («conditional_rule.product-hereditarily-paracompact-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
+private theorem factYG6B4VVHTXM5 : ¬(CompletelyNormalSpace (spISGMT4DAJNNB)) :=
+  propLogicQVZ43UGTFQBG _ _ _ _ _ _ _ _ _ Shared01.factHZ6YPBRZK2WB Shared01.factFQRKGSYNHZJO Shared01.fact2F43EBUMJVVB Shared01.factY44TPLLBPOZS («conditional_rule.product-frechet-urysohn-not-completely-normal» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
+private theorem factZPS4V5Z5XNSC : ¬(TopologyByExample.HereditarilySeparableSpace (spISGMT4DAJNNB)) :=
+  have _h192 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
+  have _h193 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
+  propLogicAQEP42RROULG _ _ _ Shared01.factZHB4VHYFTL2F («conditional_rule.product-hereditarily-separable-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factGKIL7R4QJ35S : ZeroDimensionalSpace (spISGMT4DAJNNB) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared01.factVNEYAVCNQRSQ Shared01.factZIPIIYJQBRDN (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factRX63UG3K3AV7 : ¬(ExtremallyDisconnected (spISGMT4DAJNNB)) :=
-  have _h200 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
+  have _h198 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
   propLogicFMFBO3QBI4TO _ _ Shared01.fact4TQE5EMTVIBU («conditional_rule.product-extremally-disconnected-first-factor» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factSUIFXLLSA2JA : ¬(TopologyByExample.FSpace (spISGMT4DAJNNB)) :=
-  have _h203 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
-  have _h204 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
+  have _h201 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
+  have _h202 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
   propLogicAQEP42RROULG _ _ _ Shared01.factQJ3OAQK5RQHC («conditional_rule.product-f-space-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factUJIJEMEVABF2 : ¬(∃ o : LinearOrder (spISGMT4DAJNNB), @OrderTopology (spISGMT4DAJNNB) _ o.toPreorder) :=
-  have _h207 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
-  have _h208 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
+  have _h205 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
+  have _h206 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
   propLogic2MUNLGQSMBXY _ _ _ _ _ Shared01.fact4WJLSJXGPYTC Shared01.factZWXI3AVTVBPE («conditional_rule.product-linearly-orderable-compact-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factQZ76ERMJHLVL : ¬(TopologyByExample.DyadicSpace (spISGMT4DAJNNB)) :=
-  have _h211 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
-  have _h212 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
+  have _h209 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
+  have _h210 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
   propLogic6LDRQV7FJAA5 _ _ _ Shared01.factXL5FRITCNBE5 («conditional_rule.product-dyadic» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factVO722QLWS2ZU : ¬(TopologyByExample.EberleinCompactSpace (spISGMT4DAJNNB)) :=
-  have _h215 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
-  have _h216 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
+  have _h213 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
+  have _h214 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
   propLogicEORSNBC7IGRK _ _ _ Shared01.factP5U5YBOY7O7Y («conditional_rule.product-eberlein-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem fact5HOKF6RUEQJ4 : ¬(TopologyByExample.CorsonCompactSpace (spISGMT4DAJNNB)) :=
-  have _h219 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
-  have _h220 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
+  have _h217 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
+  have _h218 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
   propLogicEORSNBC7IGRK _ _ _ Shared01.factEF3C7IA4MLBO («conditional_rule.product-corson-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factIB3RLORUTLKU : ¬(PreconnectedSpace (spISGMT4DAJNNB)) :=
-  have _h223 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
-  have _h224 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
+  have _h221 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
+  have _h222 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
   propLogic6LDRQV7FJAA5 _ _ _ Shared01.factYNUVKO4TE2EY («conditional_rule.product-connected» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factSIH6XVYBEN7W : CompactSpace (spISGMT4DAJNNB) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared01.fact4WJLSJXGPYTC Shared01.factAIZ67CZPNW6O (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
+private theorem factQ62JOX27PAIS : T2Space (spISGMT4DAJNNB) :=
+  propLogicZ5QG5UVBVFQI _ _ _ Shared01.factCYRCHJDVSCFT Shared01.factL544KUHROBJD (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem fact7WWWKRNSPXR4 : ¬(Finite (spOUJMQD4FG3LZ)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared01.factFQKAQDVCYZC7 («conditional_rule.sum-finite» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem fact6HQUDNRAMTOZ : ¬(Countable (spOUJMQD4FG3LZ)) :=
@@ -742,10 +742,12 @@ private theorem fact7E5Y4N575UNR : TopologyByExample.HasNontrivialConvergentSequ
   have _h518 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
   have _h519 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
   propLogicWXYVPW27YQUA _ _ Shared01.factSRRF2PPWFUPQ («conditional_rule.product-has-nontrivial-convergent-sequence» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (TopologyByExample.FortTwoToC.Space)))
+private theorem factIXQLNWVXE333 : TopologyByExample.ScatteredSpace (spOJKBE2ZUTJMA) :=
+  propLogic4Q5CNDSGR3JZ _ _ Shared01.factJNCWB67SN4MT Shared01.factJNCWB67SN4MT (fun _ _ ↦ «conditional_rule.product-scattered.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem factCPVB6OZLPKF3 : ¬(TopologyByExample.ContainsBetaNat (spOJKBE2ZUTJMA)) :=
-  propLogic2LID34P6SCUI _ _ fact3QZVJT7Z6KG6 (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-countable-tightness» (X := (spOJKBE2ZUTJMA)))
+  propLogic2LID34P6SCUI _ _ factIXQLNWVXE333 (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-scattered» (X := (spOJKBE2ZUTJMA)))
 private theorem factKTHAATXKVVZ3 : ¬(PerfectlyNormalSpace (spOJKBE2ZUTJMA)) :=
-  have _h524 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
+  have _h526 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
   propLogicFMFBO3QBI4TO _ _ Shared01.factEQKV4KHPLLF3 («conditional_rule.product-perfectly-normal-first-factor» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem factYF4QLG6RI7AJ : T2Space (spOJKBE2ZUTJMA) :=
   propLogic4Q5CNDSGR3JZ _ _ Shared01.factCYRCHJDVSCFT Shared01.factCYRCHJDVSCFT (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (TopologyByExample.FortTwoToC.Space)))
@@ -754,11 +756,9 @@ private theorem factFPJFXVFQIPDT : ¬(CompletelyNormalSpace (spOJKBE2ZUTJMA)) :=
 private theorem fact2N5SGYR5I7XC : ¬(TopologyByExample.HereditarilyParacompactSpace (spOJKBE2ZUTJMA)) :=
   propLogic4UB2S7LKD7V7 _ _ _ factYF4QLG6RI7AJ factFPJFXVFQIPDT (fun _ _ ↦ «conditional_rule.hereditarily-paracompact-t2-implies-completely-normal» (X := (spOJKBE2ZUTJMA)))
 private theorem fact7PRFWFOUB55X : ¬(TopologyByExample.HereditarilySeparableSpace (spOJKBE2ZUTJMA)) :=
-  have _h533 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
-  have _h534 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
+  have _h535 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
+  have _h536 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
   propLogicLIG2RHEBCTDD _ _ Shared01.factZHB4VHYFTL2F («conditional_rule.product-hereditarily-separable-factors» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (TopologyByExample.FortTwoToC.Space)))
-private theorem factIXQLNWVXE333 : TopologyByExample.ScatteredSpace (spOJKBE2ZUTJMA) :=
-  propLogic4Q5CNDSGR3JZ _ _ Shared01.factJNCWB67SN4MT Shared01.factJNCWB67SN4MT (fun _ _ ↦ «conditional_rule.product-scattered.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem factLDMGSH6CEO2U : ZeroDimensionalSpace (spOJKBE2ZUTJMA) :=
   propLogic4Q5CNDSGR3JZ _ _ Shared01.factVNEYAVCNQRSQ Shared01.factVNEYAVCNQRSQ (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem fact2VJHZXUYWIWM : ¬(ExtremallyDisconnected (spOJKBE2ZUTJMA)) :=
@@ -897,7 +897,7 @@ private theorem fact5CIFJ77UID22 : ¬(LocallyPathConnectedSpace TopologyByExampl
 private theorem factVFAALRT6ZRAK : ¬(AlexandrovDiscrete TopologyByExample.LexicographicSquare) :=
   propLogicHSOW4744KAQM _ _ fact5CIFJ77UID22 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-path-connected» (X := (TopologyByExample.LexicographicSquare)))
 private theorem factRMCFBON44BAS : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.LexicographicSquare :=
-  propLogicX473YDSLEZCU _ _ _ Shared01.fact73A2YDVWFGEL factVFAALRT6ZRAK (fun _ h2 ↦ «conditional_rule.sequential-no-injective-convergent-sequence-implies-alexandrov» (X := (TopologyByExample.LexicographicSquare)) (h2 := h2))
+  propLogicOW3YLCBCYJKC _ _ _ Shared01.factSABXJKGNF5CE factVFAALRT6ZRAK (fun _ h2 ↦ «conditional_rule.first-countable-not-has-nontrivial-convergent-sequence-implies-alexandrov» (X := (TopologyByExample.LexicographicSquare)) (h2 := h2))
 private theorem factZEJNZUMUW6XZ : ¬(PreirreducibleSpace TopologyByExample.LexicographicSquare) :=
   propLogicBTI3WTX5LYSO _ _ Shared01.factXMHSY6KLZIVK (fun _ ↦ «conditional_rule.hyperconnected-implies-countable-chain-condition» (X := (TopologyByExample.LexicographicSquare)))
 private theorem fact46MYDL2OGH7R : ¬(ExtremallyDisconnected TopologyByExample.LexicographicSquare) :=

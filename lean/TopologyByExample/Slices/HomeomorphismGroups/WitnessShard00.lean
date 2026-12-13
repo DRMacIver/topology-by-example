@@ -352,8 +352,9 @@ private theorem factG7UAZRSH753D : ¬(TotallySeparatedSpace ((Bool) × (Circle))
   propLogicFV2LFWBCLOWO _ _ _ Shared00.fact53BZCRRL74LC («conditional_rule.product-totally-separated» (X := (Bool)) (Y := (Circle)))
 private theorem factX5Z7OQBXOFSV : ¬(TopologyByExample.StronglyTwoHomogeneousSpace ((Bool) × (Circle))) :=
   propLogicYFONIEFLNX4A _ _ _ factQFNLML24HTQU factG7UAZRSH753D (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := ((Bool) × (Circle))) (h2 := h2))
+private theorem factIVY3XMVLK3UM : TopologyByExample.StronglyTwoHomogeneousSpace Circle := TopologyByExample.HomeoGroups.circle_stronglyTwoHomogeneous
 private theorem factI7IZYWDJXR2T : ¬(TopologyByExample.UniquelyHomogeneousSpace Circle) :=
-  propLogicTEYAXXKZ7HJ4 _ _ _ _ Shared00.factZDGZINGKFVX6 Shared00.factIY3QLZ5QH3WA Shared00.factUJDPTQDS4S74 (fun _ _ _ ↦ «conditional_rule.compact-metrizable-uniquely-homogeneous-implies-discrete» (X := (Circle)))
+  propLogicHXGCY2TARWSJ _ _ _ factIVY3XMVLK3UM Shared00.factJETZUMMSPDJB (fun _ _ ↦ «conditional_rule.strongly-2-homogeneous-uniquely-homogeneous-implies-finite» (X := (Circle)))
 private theorem fact2DNH2YDPMXVT : ¬(TopologyByExample.UniquelyHomogeneousSpace ((Bool) × (Circle))) :=
   have _h172 : Nonempty Bool := conditionQJK7PO5FHGKX
   have _h173 : Nonempty Circle := conditionTDZT5IY3ECRS
@@ -385,7 +386,6 @@ private theorem factGGIPGMNQPMPN : ¬(Finite ((Bool) × (Circle))) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factJETZUMMSPDJB («conditional_rule.product-finite» (X := (Bool)) (Y := (Circle)))
 private theorem factHER53Q36RPW2 : T0Space ((Bool) × (Circle)) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factKP2X2MM4NWXY Shared00.factHJL5TOA66M42 (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (Bool)) (Y := (Circle)))
-private theorem factIVY3XMVLK3UM : TopologyByExample.StronglyTwoHomogeneousSpace Circle := TopologyByExample.HomeoGroups.circle_stronglyTwoHomogeneous
 private theorem factDWDE2TH7222K : TopologyByExample.StronglyTwoHomogeneousSpace Bool :=
   propLogic2ONNXVYZFURY _ _ Shared00.fact7MBE5QM3AHDX (fun _ ↦ «conditional_rule.discrete-implies-strongly-2-homogeneous» (X := (Bool)))
 private theorem factUYKOTPCIKLWM : TopologyByExample.UniquelyHomogeneousSpace Bool :=

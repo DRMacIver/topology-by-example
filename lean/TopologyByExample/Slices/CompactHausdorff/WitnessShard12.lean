@@ -234,10 +234,10 @@ private theorem fact2AGXUSIREM2J : TopologyByExample.HasNontrivialConvergentSequ
   propLogicJLNDTZPK3LVZ _ _ _ Shared01.factP4RYFTBNYFES («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (sp2I3ZOO3ZFU7I)) (Y := (Circle)))
 private theorem fact2HQKJTLGQO2K : ¬(TopologyByExample.ContainsBetaNat (sp2I3ZOO3ZFU7I)) :=
   propLogicSDYYPOFVIXUN _ _ _ Shared01.factEREFWQ6V76DC Shared01.factQONBBEDA3U7E («conditional_rule.sum-contains-beta-nat» (X := (ℕ → Bool)) (Y := (OnePoint TopologyByExample.RationalSequence)))
-private theorem factSBD3ZWPS66YB : CompletelyNormalSpace Circle :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared01.fact3PQXF2TLSPZ4 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (Circle)))
+private theorem fact4AIOL22SDVZ7 : TopologyByExample.HereditarilyParacompactSpace Circle :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared01.factIY3QLZ5QH3WA (fun _ ↦ «conditional_rule.metrizable-implies-hereditarily-paracompact» (X := (Circle)))
 private theorem factMDYOI4WLEVRY : ¬(TopologyByExample.ContainsBetaNat Circle) :=
-  propLogicMWKKQGY7A2YT _ _ factSBD3ZWPS66YB (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (Circle)))
+  propLogic2LID34P6SCUI _ _ fact4AIOL22SDVZ7 (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-hereditarily-paracompact» (X := (Circle)))
 private theorem factPE5C7MMXN7LA : ¬(TopologyByExample.ContainsBetaNat (spKFTMPMIIBBRY)) :=
   propLogicJZ4QQWTL2QRT _ _ _ fact2HQKJTLGQO2K factMDYOI4WLEVRY («conditional_rule.sum-contains-beta-nat» (X := (sp2I3ZOO3ZFU7I)) (Y := (Circle)))
 private theorem factVCMH3QCLFNMM : ¬(PerfectlyNormalSpace TopologyByExample.RationalSequence) :=
@@ -396,8 +396,6 @@ private theorem factHA4T7YQMCRD6 : ¬(TopologyByExample.ContainsBetaNat (spITFNB
   propLogicJZ4QQWTL2QRT _ _ _ factMDYOI4WLEVRY factCHTXI6VVZSLH («conditional_rule.sum-contains-beta-nat» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factIVXVDZ7PTBLH : ¬(PerfectlyNormalSpace (spITFNBJNQMEHV)) :=
   propLogicFV2LFWBCLOWO _ _ _ factC6IZFTUHX2NI («conditional_rule.sum-perfectly-normal» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
-private theorem fact4AIOL22SDVZ7 : TopologyByExample.HereditarilyParacompactSpace Circle :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared01.factIY3QLZ5QH3WA (fun _ ↦ «conditional_rule.metrizable-implies-hereditarily-paracompact» (X := (Circle)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact2EPBS5JDQWRY : ∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder := by
@@ -405,22 +403,22 @@ private theorem fact2EPBS5JDQWRY : ∃ o : LinearOrder TopologyByExample.Lexicog
   | infer_instance
   | exact ⟨inferInstance, inferInstance⟩
   |
-    have h198 : (∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, letI := o; OrderTopology TopologyByExample.LexicographicHilbertCube) → (∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder) := by
+    have h196 : (∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, letI := o; OrderTopology TopologyByExample.LexicographicHilbertCube) → (∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder) := by
       clear * -
       let X : Type _ := TopologyByExample.LexicographicHilbertCube
       intro h1
       first
       | exact («conditional_rule.complete-linearly-orderable-implies-linearly-orderable» (X := X) (h1 := h1) : ∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder)
       | exact («conditional_rule.complete-linearly-orderable-implies-linearly-orderable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : ∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder)
-    have h197 : ∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder := propLogic2ONNXVYZFURY (∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, letI := o; OrderTopology TopologyByExample.LexicographicHilbertCube) (∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder) factYT6LUBC27YBI h198
-    exact h197
+    have h195 : ∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder := propLogic2ONNXVYZFURY (∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, letI := o; OrderTopology TopologyByExample.LexicographicHilbertCube) (∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder) factYT6LUBC27YBI h196
+    exact h195
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factKPIPDPF55HVA : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.LexicographicHilbertCube := by
   first
   | infer_instance
   |
-    have h199 : (CompactSpace TopologyByExample.LexicographicHilbertCube) → (∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder) → (FirstCountableTopology TopologyByExample.LexicographicHilbertCube) → (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.LexicographicHilbertCube) := by
+    have h197 : (CompactSpace TopologyByExample.LexicographicHilbertCube) → (∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder) → (FirstCountableTopology TopologyByExample.LexicographicHilbertCube) → (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.LexicographicHilbertCube) := by
       clear * -
       let X : Type _ := TopologyByExample.LexicographicHilbertCube
       intro h1 h2 h3
@@ -429,10 +427,12 @@ private theorem factKPIPDPF55HVA : TopologyByExample.HereditarilyParacompactSpac
       first
       | exact («conditional_rule.compact-linearly-orderable-first-countable-implies-hereditarily-paracompact» (X := X) (h2 := h2) : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.LexicographicHilbertCube)
       | exact («conditional_rule.compact-linearly-orderable-first-countable-implies-hereditarily-paracompact» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.LexicographicHilbertCube)
-    have h196 : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.LexicographicHilbertCube := propLogicXGS5HABBK3YX (CompactSpace TopologyByExample.LexicographicHilbertCube) (FirstCountableTopology TopologyByExample.LexicographicHilbertCube) (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.LexicographicHilbertCube) (∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder) factXYRPNDY5WFOY fact2EPBS5JDQWRY factDEXQODCY6URB h199
-    exact h196
+    have h194 : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.LexicographicHilbertCube := propLogicXGS5HABBK3YX (CompactSpace TopologyByExample.LexicographicHilbertCube) (FirstCountableTopology TopologyByExample.LexicographicHilbertCube) (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.LexicographicHilbertCube) (∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder) factXYRPNDY5WFOY fact2EPBS5JDQWRY factDEXQODCY6URB h197
+    exact h194
 private theorem factWXP3K4GUSXMN : TopologyByExample.HereditarilyParacompactSpace (spITFNBJNQMEHV) :=
   propLogicEZ2KJRZJYXM4 _ _ _ fact4AIOL22SDVZ7 factKPIPDPF55HVA («conditional_rule.sum-hereditarily-paracompact» (X := (Circle)) (Y := (TopologyByExample.LexicographicHilbertCube)))
+private theorem factSBD3ZWPS66YB : CompletelyNormalSpace Circle :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared01.fact3PQXF2TLSPZ4 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (Circle)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact2WNSLXBSQNAO : CompletelyNormalSpace TopologyByExample.LexicographicHilbertCube := by

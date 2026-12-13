@@ -580,12 +580,12 @@ private theorem fact7PBI5GGMXFDW : TopologyByExample.HasNontrivialConvergentSequ
   propLogicX473YDSLEZCU _ _ _ factU6R3Z2XHIKCE factJ5GDXNAKCCFM (fun _ h2 ↦ «conditional_rule.sequential-no-injective-convergent-sequence-implies-alexandrov» (X := (TopologyByExample.SequentialFan)) (h2 := h2))
 private theorem factVTCYIE4QOWC5 : ¬(TopologyByExample.AnticompactSpace TopologyByExample.SequentialFan) :=
   propLogic2LID34P6SCUI _ _ fact7PBI5GGMXFDW (fun _ ↦ «conditional_rule.anticompact-implies-no-injective-convergent-sequence» (X := (TopologyByExample.SequentialFan)))
-private theorem factOQMKYEVYOQZB : ¬(WeaklyLocallyCompactSpace TopologyByExample.SequentialFan) :=
-  propLogic4Y7JZ2XRXGXJ _ _ _ factW2IDBT7DEVDX factJCWRB6YLN6OK (fun _ _ ↦ «conditional_rule.weakly-locally-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.SequentialFan)))
+private theorem fact3UGRX3NPBY7Z : TopologyByExample.WellFilteredSpace TopologyByExample.SequentialFan :=
+  propLogic2ONNXVYZFURY _ _ fact3IX6WUVIN7O3 (fun _ ↦ «conditional_rule.regular-implies-well-filtered» (X := (TopologyByExample.SequentialFan)))
 private theorem factSYMHWZRBI6QK : ¬(LocallyCompactSpace TopologyByExample.SequentialFan) :=
-  propLogicHSOW4744KAQM _ _ factOQMKYEVYOQZB (fun _ ↦ «conditional_rule.locally-compact-implies-weakly-locally-compact» (X := (TopologyByExample.SequentialFan)))
+  propLogicJ54KLJ3CLPXU _ _ _ _ factAUKOIR2JRCIU fact3UGRX3NPBY7Z factJCWRB6YLN6OK (fun _ _ _ ↦ «conditional_rule.countable-well-filtered-locally-compact-implies-first-countable» (X := (TopologyByExample.SequentialFan)))
 private theorem factKDCRV3TUHVF6 : TopologyByExample.CoherentSpace TopologyByExample.SequentialFan :=
-  propLogicOVQ5B3QYRHE2 _ _ factQZM47CB6CK7Z (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.SequentialFan)))
+  propLogicOVQ5B3QYRHE2 _ _ fact3IX6WUVIN7O3 (fun _ ↦ «conditional_rule.regular-implies-coherent» (X := (TopologyByExample.SequentialFan)))
 private theorem factXYJF4BDGUGK2 : ¬(DiscreteTopology TopologyByExample.SequentialFan) :=
   propLogic5WFBFOOQH3TN _ _ factE6GN5GQETROK (fun _ ↦ «conditional_rule.almost-discrete-implies-not-discrete» (X := (TopologyByExample.SequentialFan)))
 private theorem factFRIHUPFCH5AV : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.SequentialFan) :=

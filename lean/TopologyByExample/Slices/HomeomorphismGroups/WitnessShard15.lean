@@ -108,6 +108,7 @@ import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+import TopologyByExample.Theorems.PolishSpacesClassic2
 public import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PolishSpacesPseudoArc
 import TopologyByExample.Theorems.PortAdjunction
@@ -1028,8 +1029,9 @@ private theorem factYAIP52KGP3LG : TopologicalSpace.MetrizableSpace (ℕ → Top
   propLogic4PMWLDHUWOJX _ _ factTVNPMGDMDN6V («conditional_rule.countable-power-metrizable» (X := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem fact2B66QSVGJQFO : TopologicalSpace.MetrizableSpace (spJBPIJ6OONQLY) :=
   propLogicWZFWVUAVDWQS _ _ _ factYAIP52KGP3LG Shared01.factFMB24NQOEDL6 («conditional_rule.sum-metrizable» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (Unit)))
+private theorem factKXHMVX5IPEQZ : TopologyByExample.FixedPointProperty TopologyByExample.PseudoArcConstruction.Space := TopologyByExample.PolishSpaces.pseudoArc_fixedPointProperty
 private theorem factRSRWZJONZ46K : T0Space TopologyByExample.PseudoArcConstruction.Space :=
-  propLogicOVQ5B3QYRHE2 _ _ factPADHTZG5TW3M (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.PseudoArcConstruction.Space)))
+  propLogic2ONNXVYZFURY _ _ factKXHMVX5IPEQZ (fun _ ↦ «conditional_rule.fixed-point-property-implies-t0» (X := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem fact6JZ4UDU3R7R3 : T0Space (ℕ → TopologyByExample.PseudoArcConstruction.Space) :=
   propLogic4PMWLDHUWOJX _ _ factRSRWZJONZ46K («conditional_rule.countable-power-t0» (X := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factYAEYNQLWDEMV : ¬(TopologyByExample.ScatteredSpace (ℕ → TopologyByExample.PseudoArcConstruction.Space)) :=
@@ -1064,20 +1066,8 @@ private theorem factWB7HFJP3SW42 : TopologyByExample.AbelianHomeomorphismGroup T
 private theorem fact5AWRZIJPVJOZ : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.VanMill.Carrier :=
   propLogicIRMZMUXRMMDI _ _ _ fact3DMSODRZYZQR factWB7HFJP3SW42 (fun _ _ ↦ «conditional_rule.bihomogeneous-abelian-homeo-implies-torsion-homeo» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem fact7P3T3AL3TFPU : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.VanMill.Carrier := inferInstance
-private theorem factP7KGXOTRBB4F : TopologyByExample.PunctiformSpace TopologyByExample.VanMill.Carrier := inferInstance
-private theorem factFBTS35HAZZR7 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.VanMill.Carrier :=
-  propLogic2ONNXVYZFURY _ _ factP7KGXOTRBB4F (fun _ ↦ «conditional_rule.punctiform-implies-totally-path-disconnected» (X := (TopologyByExample.VanMill.Carrier)))
-private theorem factPCWPCNJDST4A : T1Space TopologyByExample.VanMill.Carrier :=
-  propLogicOVQ5B3QYRHE2 _ _ factFBTS35HAZZR7 (fun _ ↦ «conditional_rule.totally-path-disconnected-implies-t1» (X := (TopologyByExample.VanMill.Carrier)))
-private theorem factERVDQ2EIWV22 : T0Space TopologyByExample.VanMill.Carrier :=
-  propLogicOVQ5B3QYRHE2 _ _ factPCWPCNJDST4A (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.VanMill.Carrier)))
-private theorem fact7K4H74JBULKS : SecondCountableTopology TopologyByExample.VanMill.Carrier := inferInstance
-private theorem factJLMPY7RRPLSM : ¬(TopologyByExample.ScatteredSpace TopologyByExample.VanMill.Carrier) :=
-  propLogic7P4VMALEVM6E _ _ _ fact7K4H74JBULKS fact3W7PNF2MFZPJ (fun _ _ ↦ «conditional_rule.scattered-second-countable-implies-countable» (X := (TopologyByExample.VanMill.Carrier)))
-private theorem factJ64QIA7PU7BE : ¬(DiscreteTopology TopologyByExample.VanMill.Carrier) :=
-  propLogicHSOW4744KAQM _ _ factJLMPY7RRPLSM (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem factS4VTIRGQJIEQ : ¬(TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.VanMill.Carrier) :=
-  propLogicIJ26MKNSFQHJ _ _ _ _ factWB7HFJP3SW42 factERVDQ2EIWV22 factJ64QIA7PU7BE (fun _ _ _ ↦ «conditional_rule.strongly-2-homogeneous-abelian-t0-implies-discrete» (X := (TopologyByExample.VanMill.Carrier)))
+  propLogic4UB2S7LKD7V7 _ _ _ fact5PPH2DETESGE factMOIKOQOFKSFD (fun _ _ ↦ «conditional_rule.strongly-2-homogeneous-uniquely-homogeneous-implies-finite» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem factMTKGSV6MR42T : TopologyByExample.OpenOrbitsSpace TopologyByExample.VanMill.Carrier :=
   propLogic2ONNXVYZFURY _ _ factOFFQNBZZJWLL (fun _ ↦ «conditional_rule.homogeneous-implies-open-orbits» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem factQUQ7B55NXP43 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.VanMill.Carrier) :=
@@ -1085,31 +1075,43 @@ private theorem factQUQ7B55NXP43 : ¬(TopologyByExample.HasDispersionPoint Topol
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionIS765K66R67R : Nonempty TopologyByExample.VanMill.Carrier := by
-  have h795 : Nonempty TopologyByExample.VanMill.Carrier := inferInstance
-  exact h795
+  have h785 : Nonempty TopologyByExample.VanMill.Carrier := inferInstance
+  exact h785
 private theorem factAAAXETB2E4QL : ¬(Subsingleton TopologyByExample.VanMill.Carrier) :=
-  have _h796 : Nonempty TopologyByExample.VanMill.Carrier := conditionIS765K66R67R
+  have _h786 : Nonempty TopologyByExample.VanMill.Carrier := conditionIS765K66R67R
   propLogicBTI3WTX5LYSO _ _ factQUQ7B55NXP43 (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem fact3R6NCJUCBCBF : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.VanMill.Carrier) :=
   propLogicZZGHTQPGM6GV _ _ _ factKU4H2MIWQI33 factAAAXETB2E4QL (fun _ _ ↦ «conditional_rule.admits-group-hfpp-implies-subsingleton» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem factPIVZVF5WXWMN : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.VanMill.Carrier) :=
-  propLogicIJ26MKNSFQHJ _ _ _ _ factWB7HFJP3SW42 factERVDQ2EIWV22 factJ64QIA7PU7BE (fun _ _ _ ↦ «conditional_rule.slh-abelian-t0-implies-discrete» (X := (TopologyByExample.VanMill.Carrier)))
+  propLogic4UB2S7LKD7V7 _ _ _ fact5PPH2DETESGE factMOIKOQOFKSFD (fun _ _ ↦ «conditional_rule.strongly-locally-homogeneous-uniquely-homogeneous-implies-finite» (X := (TopologyByExample.VanMill.Carrier)))
+private theorem fact7K4H74JBULKS : SecondCountableTopology TopologyByExample.VanMill.Carrier := inferInstance
 private theorem factGRGREB2HCEJN : TopologicalSpace.SeparableSpace TopologyByExample.VanMill.Carrier :=
   propLogic2ONNXVYZFURY _ _ fact7K4H74JBULKS (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem fact6IDW6RDPV7HT : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.VanMill.Carrier) :=
   propLogic5BCOJZKOQKEX _ _ _ _ factGRGREB2HCEJN factWB7HFJP3SW42 fact3W7PNF2MFZPJ (fun _ _ _ ↦ «conditional_rule.separable-cdh-abelian-implies-countable» (X := (TopologyByExample.VanMill.Carrier)))
+private theorem factP7KGXOTRBB4F : TopologyByExample.PunctiformSpace TopologyByExample.VanMill.Carrier := inferInstance
+private theorem factFBTS35HAZZR7 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.VanMill.Carrier :=
+  propLogic2ONNXVYZFURY _ _ factP7KGXOTRBB4F (fun _ ↦ «conditional_rule.punctiform-implies-totally-path-disconnected» (X := (TopologyByExample.VanMill.Carrier)))
+private theorem factPCWPCNJDST4A : T1Space TopologyByExample.VanMill.Carrier :=
+  propLogicOVQ5B3QYRHE2 _ _ factFBTS35HAZZR7 (fun _ ↦ «conditional_rule.totally-path-disconnected-implies-t1» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem factJJX3WOJZXJ4B : CompletelyRegularSpace TopologyByExample.VanMill.Carrier :=
   propLogic2ONNXVYZFURY _ _ factKU4H2MIWQI33 (fun _ ↦ «conditional_rule.admits-group-implies-completely-regular» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem factITHXAI77ZNCV : RegularSpace TopologyByExample.VanMill.Carrier :=
   propLogic2ONNXVYZFURY _ _ factJJX3WOJZXJ4B (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem factWMPEL6XZWF5E : R1Space TopologyByExample.VanMill.Carrier :=
   propLogicOVQ5B3QYRHE2 _ _ factITHXAI77ZNCV (fun _ ↦ «conditional_rule.regular-implies-r1» (X := (TopologyByExample.VanMill.Carrier)))
+private theorem factERVDQ2EIWV22 : T0Space TopologyByExample.VanMill.Carrier :=
+  propLogicOVQ5B3QYRHE2 _ _ factPCWPCNJDST4A (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem factTHK4MLMS2XYI : T2Space TopologyByExample.VanMill.Carrier :=
   propLogicVXPYTCAQVOBL _ _ _ factWMPEL6XZWF5E factERVDQ2EIWV22 (fun _ _ ↦ «conditional_rule.r1-t0-implies-t2» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem factK7Q4LLWWVWSL : ¬(TotallyDisconnectedSpace TopologyByExample.VanMill.Carrier) :=
   propLogicBTI3WTX5LYSO _ _ factDRTUV6D7ZONZ (fun _ ↦ «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem factMZ2XVV5R533V : ¬(CompactSpace TopologyByExample.VanMill.Carrier) :=
   propLogicPO62FX7M2V75 _ _ _ factP7KGXOTRBB4F factK7Q4LLWWVWSL (fun _ _ ↦ «conditional_rule.compact-punctiform-implies-totally-disconnected» (X := (TopologyByExample.VanMill.Carrier)))
+private theorem factJLMPY7RRPLSM : ¬(TopologyByExample.ScatteredSpace TopologyByExample.VanMill.Carrier) :=
+  propLogic7P4VMALEVM6E _ _ _ fact7K4H74JBULKS fact3W7PNF2MFZPJ (fun _ _ ↦ «conditional_rule.scattered-second-countable-implies-countable» (X := (TopologyByExample.VanMill.Carrier)))
+private theorem factJ64QIA7PU7BE : ¬(DiscreteTopology TopologyByExample.VanMill.Carrier) :=
+  propLogicHSOW4744KAQM _ _ factJLMPY7RRPLSM (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem factT6TLE4TP2WFT : PreconnectedSpace TopologyByExample.VanMill.Carrier :=
   propLogic64LFZQ3K5FAQ _ _ _ fact5PPH2DETESGE factJ64QIA7PU7BE (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (TopologyByExample.VanMill.Carrier)) (h2 := h2))
 private theorem factDPL53ERZIZBO : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.VanMill.Carrier :=

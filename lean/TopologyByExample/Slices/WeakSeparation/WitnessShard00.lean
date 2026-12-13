@@ -256,10 +256,11 @@ private theorem factRU5HOHPYR2YX : ¬(TopologyByExample.AnticompactSpace (spC7XI
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factLURCMJL3IGL5 («conditional_rule.sum-anticompact» (X := (TopologyByExample.CoherentFan)) (Y := (TopologyByExample.DeletedTychonoffPlank)))
 private theorem fact2GZMEULCMWV4 : ¬(LocallyCompactSpace (spC7XIVB273OJS)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.fact7QEVOXDSKFCP («conditional_rule.sum-locally-compact» (X := (TopologyByExample.CoherentFan)) (Y := (TopologyByExample.DeletedTychonoffPlank)))
-private theorem fact52UB6OYST7AQ : TopologyByExample.KCSpace TopologyByExample.DeletedTychonoffPlank :=
-  propLogicOVQ5B3QYRHE2 _ _ factTZMYJT3NZYIA (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.DeletedTychonoffPlank)))
+private theorem factCUT5ZQT4IQKV : WeaklyLocallyCompactSpace TopologyByExample.DeletedTychonoffPlank := TopologyByExample.DeletedTychonoffPlank.weaklyLocallyCompactSpace
+private theorem factG4RFIY6XTIMI : RegularSpace TopologyByExample.DeletedTychonoffPlank :=
+  propLogicNA4FZDH3CX7X _ _ _ factTZMYJT3NZYIA factCUT5ZQT4IQKV (fun _ _ ↦ «conditional_rule.t2-weakly-locally-compact-implies-regular» (X := (TopologyByExample.DeletedTychonoffPlank)))
 private theorem factXVLR47FRJRFP : TopologyByExample.CoherentSpace TopologyByExample.DeletedTychonoffPlank :=
-  propLogicOVQ5B3QYRHE2 _ _ fact52UB6OYST7AQ (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.DeletedTychonoffPlank)))
+  propLogicOVQ5B3QYRHE2 _ _ factG4RFIY6XTIMI (fun _ ↦ «conditional_rule.regular-implies-coherent» (X := (TopologyByExample.DeletedTychonoffPlank)))
 private theorem factQ7A4DSVB6AOG : TopologyByExample.CoherentSpace (spC7XIVB273OJS) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.factDBFPBHBWNY2Z factXVLR47FRJRFP («conditional_rule.sum-coherent» (X := (TopologyByExample.CoherentFan)) (Y := (TopologyByExample.DeletedTychonoffPlank)))
 private theorem factJKTSIU3EQARO : ¬(SequentialSpace TopologyByExample.DeletedTychonoffPlank) := TopologyByExample.DeletedTychonoffPlank.not_sequentialSpace
@@ -380,8 +381,9 @@ private theorem fact53I2WQZGRL7X : ¬(CompactSpace (spDUUFPACXGQ2U)) :=
   propLogicFV2LFWBCLOWO _ _ _ fact735VOXRO6PZG («conditional_rule.sum-compact» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.DeletedTychonoffPlank)))
 private theorem fact2UMGCTJTHOBO : ¬(CountablyCompactSpace (spDUUFPACXGQ2U)) :=
   propLogicFV2LFWBCLOWO _ _ _ factQGNUL4MHNJB3 («conditional_rule.sum-countably-compact» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.DeletedTychonoffPlank)))
+private theorem factRDLYFJWASDVR : ¬(TopologyByExample.WellFilteredSpace (CofiniteTopology ℕ)) := TopologyByExample.DomainTheorySeedValues.cofiniteNat_not_wellFilteredSpace
 private theorem factG65YQHG2Z7SZ : ¬(TopologyByExample.AnticompactSpace (CofiniteTopology ℕ)) :=
-  propLogicT6Q6UI2ZKA6R _ _ _ fact3VXDTSFHJJO3 factAXJBHG4YVC52 (fun _ _ ↦ «conditional_rule.anticompact-t1-implies-kc-space» (X := (CofiniteTopology ℕ)))
+  propLogicHSOW4744KAQM _ _ factRDLYFJWASDVR (fun _ ↦ «conditional_rule.anticompact-implies-well-filtered» (X := (CofiniteTopology ℕ)))
 private theorem factBT3I3TWHC2TK : ¬(TopologyByExample.AnticompactSpace (spDUUFPACXGQ2U)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factG65YQHG2Z7SZ («conditional_rule.sum-anticompact» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.DeletedTychonoffPlank)))
 private theorem fact6HUNH5NNEVKC : TopologicalSpace.NoetherianSpace (CofiniteTopology ℕ) := TopologyByExample.DomainTheorySeedValues.cofiniteNat_noetherianSpace
@@ -389,9 +391,6 @@ private theorem factDOXHY52KHNS6 : PrespectralSpace (CofiniteTopology ℕ) :=
   propLogicOVQ5B3QYRHE2 _ _ fact6HUNH5NNEVKC (fun _ ↦ «conditional_rule.noetherian-implies-compact-open-basis» (X := (CofiniteTopology ℕ)))
 private theorem factNJH7ZYBPV7CA : LocallyCompactSpace (CofiniteTopology ℕ) :=
   propLogic2ONNXVYZFURY _ _ factDOXHY52KHNS6 (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (CofiniteTopology ℕ)))
-private theorem factCUT5ZQT4IQKV : WeaklyLocallyCompactSpace TopologyByExample.DeletedTychonoffPlank := TopologyByExample.DeletedTychonoffPlank.weaklyLocallyCompactSpace
-private theorem factG4RFIY6XTIMI : RegularSpace TopologyByExample.DeletedTychonoffPlank :=
-  propLogicNA4FZDH3CX7X _ _ _ factTZMYJT3NZYIA factCUT5ZQT4IQKV (fun _ _ ↦ «conditional_rule.t2-weakly-locally-compact-implies-regular» (X := (TopologyByExample.DeletedTychonoffPlank)))
 private theorem fact6OZEMAD5PXKQ : LocallyCompactSpace TopologyByExample.DeletedTychonoffPlank :=
   propLogicNA4FZDH3CX7X _ _ _ factG4RFIY6XTIMI factCUT5ZQT4IQKV (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (TopologyByExample.DeletedTychonoffPlank)))
 private theorem factCU2LJYCHTNX5 : LocallyCompactSpace (spDUUFPACXGQ2U) :=
@@ -520,11 +519,11 @@ private theorem factUP6N2MT42I3R : ¬(TopologyByExample.AnticompactSpace (spJT7L
 private theorem factKG22VLNJ2ZR6 : FrechetUrysohnSpace (spJT7L57JDYDFU) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factJE4TLVUAISST factOY5T6T3OIK6K («conditional_rule.sum-frechet-urysohn» (X := (ℝ × ℝ)) (Y := (CofiniteTopology ℕ)))
 private theorem fact4P6RP6FBJUFD : SecondCountableTopology (CofiniteTopology ℕ) :=
-  have h313 : Countable ℕ := inferInstance
-  let : Countable ℕ := h313
+  have h311 : Countable ℕ := inferInstance
+  let : Countable ℕ := h311
   (by
     let X := ℕ
-    let h_countable := h313
+    let h_countable := h311
     exact (TopologyByExample.CofiniteTopology.secondCountableTopology))
 private theorem factJ476K57ZPHUB : FirstCountableTopology (CofiniteTopology ℕ) :=
   propLogicOVQ5B3QYRHE2 _ _ fact4P6RP6FBJUFD (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (CofiniteTopology ℕ)))
@@ -670,6 +669,8 @@ private theorem factCVMC7W6MQZAB : ¬(TopologyByExample.SequentiallyDiscreteSpac
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factZDJFG2ITOUN5 («conditional_rule.sum-sequentially-discrete» (X := (ℝ × ℝ)) (Y := (TopologyByExample.DoubleNovak.Space)))
 private theorem factRBJCGVB4MNSI : ¬(TopologyByExample.CountablyTightSpace (spHNOZ52KN6JHH)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factEXZYSPJ6T2TG («conditional_rule.sum-countable-tightness» (X := (ℝ × ℝ)) (Y := (TopologyByExample.DoubleNovak.Space)))
+private theorem fact52UB6OYST7AQ : TopologyByExample.KCSpace TopologyByExample.DeletedTychonoffPlank :=
+  propLogicOVQ5B3QYRHE2 _ _ factTZMYJT3NZYIA (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.DeletedTychonoffPlank)))
 private theorem factBX6X6VXRTQXL : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.DeletedTychonoffPlank :=
   propLogic2ONNXVYZFURY _ _ fact52UB6OYST7AQ (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (TopologyByExample.DeletedTychonoffPlank)))
 private theorem fact5PNBMWIWXRGC : TopologyByExample.KCSquare TopologyByExample.DeletedTychonoffPlank :=

@@ -109,6 +109,7 @@ import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -437,7 +438,7 @@ private theorem factYYEU2F6Y2ODB : ¬(CompactSpace TopologyByExample.DoubleTight
   propLogicZZGHTQPGM6GV _ _ _ fact62UYFLW5EIRF factC3SPC2FC4TOM (fun _ _ ↦ «conditional_rule.anticompact-compact-implies-finite» (X := (TopologyByExample.DoubleTightNovak.Space)))
 private theorem factOE55R4CNLIVB : CountablyCompactSpace TopologyByExample.DoubleTightNovak.Space := TopologyByExample.DoubleTightNovak.countablyCompactSpace
 private theorem factJ3SJN6TYILOR : TopologyByExample.WellFilteredSpace TopologyByExample.DoubleTightNovak.Space :=
-  propLogic2ONNXVYZFURY _ _ factSOXBUAH5V3FB (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (TopologyByExample.DoubleTightNovak.Space)))
+  propLogic2ONNXVYZFURY _ _ fact62UYFLW5EIRF (fun _ ↦ «conditional_rule.anticompact-implies-well-filtered» (X := (TopologyByExample.DoubleTightNovak.Space)))
 private theorem factXIGRG3ZZH4R6 : TopologyByExample.CoherentSpace TopologyByExample.DoubleTightNovak.Space :=
   propLogic2ONNXVYZFURY _ _ fact62UYFLW5EIRF (fun _ ↦ «conditional_rule.anticompact-implies-coherent» (X := (TopologyByExample.DoubleTightNovak.Space)))
 private theorem factZAAS2RRZ6ZPZ : ¬(LocallyCompactSpace TopologyByExample.DoubleTightNovak.Space) :=

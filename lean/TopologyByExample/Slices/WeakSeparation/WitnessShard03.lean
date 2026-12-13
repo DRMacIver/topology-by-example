@@ -103,6 +103,7 @@ import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -460,10 +461,8 @@ private theorem factKEN67FSSNVBD : CountablyCompactSpace (spBVL2VQYG4EKO) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factABGKXZ6NJLP5 factS4KO7DLOWGKB («conditional_rule.sum-countably-compact» (X := (TopologyByExample.TightNovak.Space)) (Y := (OnePoint ℚ)))
 private theorem factIA5JIMB6V6NE : ¬(TopologyByExample.AnticompactSpace (spBVL2VQYG4EKO)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factLAAB4M5NH3U2 («conditional_rule.sum-anticompact» (X := (TopologyByExample.TightNovak.Space)) (Y := (OnePoint ℚ)))
-private theorem factLHNDMJ4TZGKV : ¬(LocallyCompactSpace ℚ) :=
-  propLogicHSOW4744KAQM _ _ Shared00.factRVAMTTVJRMPG (fun _ ↦ «conditional_rule.locally-compact-implies-weakly-locally-compact» (X := (ℚ)))
 private theorem factVZUAOLK3TOHR : ¬(LocallyCompactSpace (OnePoint ℚ)) :=
-  propLogicL35XBUOU4PSN _ _ _ _ _ _ _ _ _ _ factLHNDMJ4TZGKV («conditional_rule.one-point-compactification-domain-transfers» (X := (ℚ)))
+  propLogicL35XBUOU4PSN _ _ _ _ _ _ _ _ _ _ Shared00.factLHNDMJ4TZGKV («conditional_rule.one-point-compactification-domain-transfers» (X := (ℚ)))
 private theorem factCKJNSNVMG2UK : ¬(LocallyCompactSpace (spBVL2VQYG4EKO)) :=
   propLogicEORSNBC7IGRK _ _ _ factVZUAOLK3TOHR («conditional_rule.sum-locally-compact» (X := (TopologyByExample.TightNovak.Space)) (Y := (OnePoint ℚ)))
 private theorem factA4LVZPM3IDNU : TopologyByExample.CoherentSpace (spBVL2VQYG4EKO) :=

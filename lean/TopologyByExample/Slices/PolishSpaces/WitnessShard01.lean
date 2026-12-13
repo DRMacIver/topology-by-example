@@ -136,7 +136,6 @@ import TopologyByExample.Theorems.TriageBatch4Theorems
 import TopologyByExample.Theorems.TwinPoints
 import TopologyByExample.Theorems.UltraconnectedMetacompact
 import TopologyByExample.Theorems.UniformCone
-import TopologyByExample.Theorems.UniqueSequentialLimits
 import TopologyByExample.Theorems.WithTopology
 import TopologyByExample.Theorems.ZeroSetCompactness
 import TopologyByExample.Theorems.ZeroSets
@@ -796,7 +795,7 @@ private theorem fact5R24KS7KALFD : TopologicalSpace.IsCompletelyMetrizableSpace 
 private theorem factYNRWV47XJ3XZ : TopologicalSpace.SeparableSpace (spRZREKW2SWPDZ) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.fact2D6PAETS5VQN Shared00.factRXMC6EX56D6H («conditional_rule.sum-separable» (X := ((OnePoint (ℕ)) ⊕ (ℕ))) (Y := (TopologyByExample.PolCompactum)))
 private theorem factZPKQR5IEFFC3 : ¬(Subsingleton TopologyByExample.PolCompactum) :=
-  propLogicBTI3WTX5LYSO _ _ factUUEXKHT2H5CR (fun _ ↦ «conditional_rule.subsingleton-implies-discrete» (X := (TopologyByExample.PolCompactum)))
+  propLogicBTI3WTX5LYSO _ _ fact4ZX742SLMHCW (fun _ ↦ «conditional_rule.subsingleton-implies-rigid» (X := (TopologyByExample.PolCompactum)))
 private theorem factDOTHG5VBNHIB : ¬(PreconnectedSpace TopologyByExample.PolCompactum) :=
   propLogicDJLSPIFNL3YJ _ _ _ _ Shared00.factP2LSZ2QSWLFN Shared00.fact4PN5RI3NJKO3 factZPKQR5IEFFC3 (fun _ _ _ ↦ «conditional_rule.connected-t1-has-isolated-point-implies-subsingleton» (X := (TopologyByExample.PolCompactum)))
 private theorem factJGJ6ATJSFL23 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.PolCompactum) :=
@@ -1738,11 +1737,9 @@ private theorem fact6RPJ2WFEY2QT : ¬(TopologyByExample.PunctiformSpace ((ℕ �
   have _h1276 : Nonempty Circle := conditionTDZT5IY3ECRS
   propLogicYVBQRYXDBRBZ _ _ _ Shared00.factYXUGHMYWRI77 («conditional_rule.product-punctiform-reflects» (X := (ℕ → Bool)) (Y := (Circle)))
 private theorem factBUZYVVLHTDFX : ¬(TopologyByExample.HasCountableDispersionSet ((ℕ → Bool) × (Circle))) :=
-  have _h1279 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h1280 : Nonempty Circle := conditionTDZT5IY3ECRS
-  propLogicTADB45TKJZ3E _ _ _ _ _ _ _ _ _ _ _ _ _ Shared00.factDVWX535IMQZN Shared00.fact5GLI347YJ3VN Shared00.fact3U4CR55TYHCD Shared00.factSBM5QDAJRNIY («conditional_rule.product-cds-polish-clauses» (X := (ℕ → Bool)) (Y := (Circle)))
+  propLogicHFT7VIK6DIKV _ _ _ Shared00.factI4CIH7HY653J Shared00.factSBM5QDAJRNIY («conditional_rule.product-not-has-countable-dispersion-set-left» (X := (ℕ → Bool)) (Y := (Circle)))
 private theorem factF6K452PFFS6X : ¬(ContractibleSpace (ℕ → Bool)) :=
-  propLogicAHLBXSEGHYIE _ _ Shared00.factQVOHYBF2FZE6 («conditional_rule.countable-power-contractible-reflection» (X := (Bool)))
+  propLogicNKU4AAMQSKQG _ _ Shared00.factQVOHYBF2FZE6 («conditional_rule.countable-power-contractible» (X := (Bool)))
 private theorem factO3MNGCPMZYWF : ¬(ContractibleSpace ((ℕ → Bool) × (Circle))) :=
   propLogic6LDRQV7FJAA5 _ _ _ factF6K452PFFS6X («conditional_rule.product-contractible» (X := (ℕ → Bool)) (Y := (Circle)))
 private theorem fact5ITE72PPFH2G : ¬(TopologyByExample.FixedPointProperty (ℕ → Bool)) :=
@@ -1772,29 +1769,29 @@ private theorem factASXYIJ42QRS6 : SecondCountableTopology ((ℕ → Bool) × (C
   propLogicZ5QG5UVBVFQI _ _ _ Shared00.factBT7MKTLRPNFQ Shared00.factZMIH2WLE7WN7 (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (ℕ → Bool)) (Y := (Circle)))
 private theorem fact4O67DZSQKDSK : RegularSpace ((ℕ → Bool) × (Circle)) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared00.factXV67EOTIOSKM Shared00.factF4RIIKJRLRUL (fun _ _ ↦ «conditional_rule.product-regular.forward» (X := (ℕ → Bool)) (Y := (Circle)))
-private theorem factWHMKB7MNRVQE : TopologyByExample.KCSpace Circle :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared00.factWAWTMTDH57HF (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (Circle)))
+private theorem factDVWX535IMQZN : BaireSpace (ℕ → Bool) :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared00.factF3TXXHE7LFMZ (fun _ ↦ «conditional_rule.completely-metrizable-implies-baire» (X := (ℕ → Bool)))
 private theorem factMXVWA6YAETVL : TopologyByExample.WellFilteredSpace Circle :=
-  propLogic2ONNXVYZFURY _ _ factWHMKB7MNRVQE (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (Circle)))
+  propLogic2ONNXVYZFURY _ _ Shared00.factF4RIIKJRLRUL (fun _ ↦ «conditional_rule.regular-implies-well-filtered» (X := (Circle)))
 private theorem factHWNVSMV2DO66 : BaireSpace ((ℕ → Bool) × (Circle)) :=
-  have _h1318 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h1319 : Nonempty Circle := conditionTDZT5IY3ECRS
-  propLogicG2J6RBBCFYJZ _ _ _ _ _ _ _ Shared00.factDVWX535IMQZN Shared00.factK6TBV6VPJPSI factMXVWA6YAETVL («conditional_rule.product-baire-transfers» (X := (ℕ → Bool)) (Y := (Circle)))
+  have _h1316 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h1317 : Nonempty Circle := conditionTDZT5IY3ECRS
+  propLogicG2J6RBBCFYJZ _ _ _ _ _ _ _ factDVWX535IMQZN Shared00.factK6TBV6VPJPSI factMXVWA6YAETVL («conditional_rule.product-baire-transfers» (X := (ℕ → Bool)) (Y := (Circle)))
 private theorem factROKOWJ2YO4EQ : ¬(TopologyByExample.CountableDenseHomogeneousSpace ((ℕ → Bool) × (Circle))) :=
   propLogicTK75DMTXM7UQ _ _ _ _ _ _ _ _ factMPZTO6MXP6PY factASXYIJ42QRS6 factDRZO5DRKR3WW fact4O67DZSQKDSK factHWNVSMV2DO66 fact6RPJ2WFEY2QT factLAU3OP6BE3OU (fun _ _ _ _ _ _ h7 ↦ «conditional_rule.homogeneous-cdh-baire-not-punctiform-implies-locally-connected» (X := ((ℕ → Bool) × (Circle))) (h7 := h7))
 private theorem factL2JH5C5V5BA5 : TopologyByExample.AdmitsTopologicalGroupStructure ((ℕ → Bool) × (Circle)) :=
   propLogicZ5QG5UVBVFQI _ _ _ factJJDDGIYBJJG7 Shared00.factUGFSLWTW37TR (fun _ _ ↦ «conditional_rule.product-admits-topological-group-structure» (X := (ℕ → Bool)) (Y := (Circle)))
 private theorem fact6G4LI3S2ZGD4 : ¬(TopologyByExample.RigidSpace ((ℕ → Bool) × (Circle))) :=
-  have _h1325 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h1326 : Nonempty Circle := conditionTDZT5IY3ECRS
+  have _h1323 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h1324 : Nonempty Circle := conditionTDZT5IY3ECRS
   propLogicAQEP42RROULG _ _ _ Shared00.factSQAA5WZHYY7Z («conditional_rule.product-rigid-reflects» (X := (ℕ → Bool)) (Y := (Circle)))
 private theorem factPCWBMY7F7JJP : ¬(∃ o : LinearOrder ((ℕ → Bool) × (Circle)), @OrderTopology ((ℕ → Bool) × (Circle)) _ o.toPreorder) :=
-  have _h1329 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h1330 : Nonempty Circle := conditionTDZT5IY3ECRS
+  have _h1327 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h1328 : Nonempty Circle := conditionTDZT5IY3ECRS
   propLogicR6F25WCI4NXW _ _ _ _ _ Shared00.factZDGZINGKFVX6 Shared00.factHX7DJF3KQS3K («conditional_rule.product-linearly-orderable-compact-factors» (X := (ℕ → Bool)) (Y := (Circle)))
 private theorem factLKTRA3WQGRQ2 : ¬(TopologyByExample.EmbeddableInRealLine ((ℕ → Bool) × (Circle))) :=
-  have _h1333 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h1334 : Nonempty Circle := conditionTDZT5IY3ECRS
+  have _h1331 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h1332 : Nonempty Circle := conditionTDZT5IY3ECRS
   propLogicYVBQRYXDBRBZ _ _ _ Shared00.fact34FNPVYI4EDS («conditional_rule.product-embeddable-in-real-line-reflects» (X := (ℕ → Bool)) (Y := (Circle)))
 private theorem factDVZ2R7HPPON4 : TopologyByExample.DimAtMostOneSpace ((ℕ → Bool) × (Circle)) :=
   propLogicQESWQQTIZVGB _ _ _ _ _ _ _ _ Shared00.factD66FVHDWD7OV Shared00.factGEQMZFXENIYF Shared00.factZDGZINGKFVX6 Shared00.fact4GQDWPDDYQYM («conditional_rule.product-dimension-discrete-or-compact-zd» (X := (ℕ → Bool)) (Y := (Circle)))

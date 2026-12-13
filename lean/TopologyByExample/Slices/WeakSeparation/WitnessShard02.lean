@@ -124,6 +124,7 @@ import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -449,14 +450,12 @@ private theorem factXWOC4DWS45U3 : ¬(TopologyByExample.AnticompactSpace (spE2UL
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factZNUEUXGT7P3M («conditional_rule.sum-anticompact» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne)))
 private theorem factYUPR534QMEF3 : LocallyCompactSpace (spE2ULBPPZCGII) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factBZMFL7VBRMKF factQYRRPR7UHC2P («conditional_rule.sum-locally-compact» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne)))
-private theorem factL544KUHROBJD : T2Space (OnePoint TopologyByExample.OmegaOne) :=
-  propLogicEKXBWKHCEO2D _ _ _ factGH3LC7OEYI4T factBTKGR7VPDLO2 («conditional_rule.one-point-compactification-t2» (X := (TopologyByExample.OmegaOne)))
-private theorem fact66K3T6RQUCIL : T2Space (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) :=
-  propLogicIRMZMUXRMMDI _ _ _ factGH3LC7OEYI4T factL544KUHROBJD (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (TopologyByExample.OmegaOne)) (Y := (OnePoint TopologyByExample.OmegaOne)))
-private theorem factE27VOPZKVF7J : TopologyByExample.KCSpace (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) :=
-  propLogicOVQ5B3QYRHE2 _ _ fact66K3T6RQUCIL (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne)))
+private theorem factGBQVSRHQAHIA : RegularSpace (OnePoint TopologyByExample.OmegaOne) :=
+  propLogicXNMFIWURJSDA _ _ _ _ factGH3LC7OEYI4T factBTKGR7VPDLO2 («conditional_rule.one-point-compactification-regular-iff» (X := (TopologyByExample.OmegaOne)))
+private theorem factJMO6A54OSSGO : RegularSpace (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) :=
+  propLogicIRMZMUXRMMDI _ _ _ fact6ISFOM6UJPYQ factGBQVSRHQAHIA (fun _ _ ↦ «conditional_rule.product-regular.forward» (X := (TopologyByExample.OmegaOne)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factABZ7R25XLY4J : TopologyByExample.CoherentSpace (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) :=
-  propLogicOVQ5B3QYRHE2 _ _ factE27VOPZKVF7J (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne)))
+  propLogicOVQ5B3QYRHE2 _ _ factJMO6A54OSSGO (fun _ ↦ «conditional_rule.regular-implies-coherent» (X := (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne)))
 private theorem factXBFB4EF6RGB2 : TopologyByExample.CoherentSpace (spE2ULBPPZCGII) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factFH7UPCXXE4IB factABZ7R25XLY4J («conditional_rule.sum-coherent» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne)))
 private theorem factEPY2QYWX3TUT : ¬(SequentialSpace (spE2ULBPPZCGII)) :=

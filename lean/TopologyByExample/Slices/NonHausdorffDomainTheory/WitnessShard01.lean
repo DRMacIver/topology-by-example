@@ -90,6 +90,7 @@ import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.DiscreteCompactExtension
 import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 import TopologyByExample.Theorems.DispersionPoint
+import TopologyByExample.Theorems.DomainTheoryMainClosures
 import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 import TopologyByExample.Theorems.DoubleJones
@@ -4558,8 +4559,19 @@ private theorem fact54FR2QEPPXUT : CompactSpace (sp6KYU3BMNEKX5) :=
   propLogic4PMWLDHUWOJX _ _ factNG75T7T4VWN4 («conditional_rule.alexandroff-duplicate-compact» (X := (spHBAC6DMO2PS3)))
 private theorem factEMCOD7MAHODN : ¬(TopologyByExample.CoherentSpace (sp6KYU3BMNEKX5)) :=
   propLogicAHLBXSEGHYIE _ _ factCC2QKRFBJY7S («conditional_rule.alexandroff-duplicate-coherent» (X := (spHBAC6DMO2PS3)))
+private theorem factYHLWGDTQW66A : TotallyDisconnectedSpace TopologyByExample.CantorTwoOriginsSpace := TopologyByExample.cantorTwoOriginsSpace_totallyDisconnectedSpace
+private theorem factAIXWCEKPX4JB : ¬(LocallyConnectedSpace TopologyByExample.CantorTwoOriginsSpace) :=
+  propLogic4UB2S7LKD7V7 _ _ _ factYHLWGDTQW66A Shared00.factZQB2VQQAYD3L (fun _ _ ↦ «conditional_rule.locally-connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.CantorTwoOriginsSpace)))
+private theorem factWQVQBLTE22ZT : ¬(LocallyConnectedSpace ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))) :=
+  have _h4103 : Nonempty (OnePoint ℚ) := conditionWEWKWKWNBVGI
+  have _h4104 : Nonempty TopologyByExample.CantorTwoOriginsSpace := conditionZYQWKAWPNZQJ
+  propLogicFV2LFWBCLOWO _ _ _ factAIXWCEKPX4JB («conditional_rule.product-locally-connected» (X := (OnePoint ℚ)) (Y := (TopologyByExample.CantorTwoOriginsSpace)))
+private theorem fact56LE6YILHZGK : ¬(LocallyConnectedSpace (spHBAC6DMO2PS3)) :=
+  propLogic6X4LPGK4BAIJ _ _ _ factWQVQBLTE22ZT («conditional_rule.sum-locally-connected» (X := ((OnePoint ℚ) × (TopologyByExample.CantorTwoOriginsSpace))) (Y := (spG5WSHL2CNAP4)))
+private theorem fact6REDSVDMCXIJ : ¬(LocallyConnectedSpace (sp6KYU3BMNEKX5)) :=
+  propLogicAHLBXSEGHYIE _ _ fact56LE6YILHZGK («conditional_rule.alexandroff-duplicate-locally-connected» (X := (spHBAC6DMO2PS3)))
 private theorem factMDSLC2XGGJF6 : ¬(TopologicalSpace.NoetherianSpace (sp6KYU3BMNEKX5)) :=
-  propLogicBTI3WTX5LYSO _ _ factEMCOD7MAHODN (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (sp6KYU3BMNEKX5)))
+  propLogicBTI3WTX5LYSO _ _ fact6REDSVDMCXIJ (fun _ ↦ «conditional_rule.noetherian-implies-locally-connected» (X := (sp6KYU3BMNEKX5)))
 private theorem factPG4OX2WN4EXN : ¬(ZeroDimensionalSpace (sp6KYU3BMNEKX5)) :=
   propLogicNKU4AAMQSKQG _ _ factV5TXIKOQXMLK («conditional_rule.alexandroff-duplicate-zero-dimensional» (X := (spHBAC6DMO2PS3)))
 private theorem factQ53BDIXN7IYR : ¬(Finite (sp6KYU3BMNEKX5)) :=
@@ -4606,8 +4618,18 @@ private theorem factU43ZJTRQJMTK : CompactSpace (sp6ZDB5AOCWV4Z) :=
   propLogic4PMWLDHUWOJX _ _ factBOQZRV7KPC4H («conditional_rule.alexandroff-duplicate-compact» (X := (spD7RFN3BRZ3W3)))
 private theorem factPBSE2UEYIUUA : ¬(TopologyByExample.CoherentSpace (sp6ZDB5AOCWV4Z)) :=
   propLogicAHLBXSEGHYIE _ _ factSAEYYCMOEBJ4 («conditional_rule.alexandroff-duplicate-coherent» (X := (spD7RFN3BRZ3W3)))
+private theorem factVIZ4LUZ36OJC : ¬(LocallyConnectedSpace ℚ) :=
+  propLogic4UB2S7LKD7V7 _ _ _ Shared00.factW3XJIAIIZI3E Shared00.factWFSVJVDHXO6M (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (ℚ)))
+private theorem factW56LY75WYGAO : ¬(LocallyConnectedSpace (OnePoint ℚ)) :=
+  propLogicFMFBO3QBI4TO _ _ factVIZ4LUZ36OJC («conditional_rule.one-point-compactification-locally-connected» (X := (ℚ)))
+private theorem fact7G6IXRG32KQS : ¬(LocallyConnectedSpace ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence))) :=
+  propLogic6X4LPGK4BAIJ _ _ _ factW56LY75WYGAO («conditional_rule.sum-locally-connected» (X := (OnePoint ℚ)) (Y := (TopologyByExample.TwoLimitSequence)))
+private theorem factX2WFFFVVQE44 : ¬(LocallyConnectedSpace (spD7RFN3BRZ3W3)) :=
+  propLogic6X4LPGK4BAIJ _ _ _ fact7G6IXRG32KQS («conditional_rule.sum-locally-connected» (X := ((OnePoint ℚ) ⊕ (TopologyByExample.TwoLimitSequence))) (Y := (spG5WSHL2CNAP4)))
+private theorem factB2KUROLA7FBZ : ¬(LocallyConnectedSpace (sp6ZDB5AOCWV4Z)) :=
+  propLogicAHLBXSEGHYIE _ _ factX2WFFFVVQE44 («conditional_rule.alexandroff-duplicate-locally-connected» (X := (spD7RFN3BRZ3W3)))
 private theorem factZKUDZ5YDMHFT : ¬(TopologicalSpace.NoetherianSpace (sp6ZDB5AOCWV4Z)) :=
-  propLogicBTI3WTX5LYSO _ _ factPBSE2UEYIUUA (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (sp6ZDB5AOCWV4Z)))
+  propLogicBTI3WTX5LYSO _ _ factB2KUROLA7FBZ (fun _ ↦ «conditional_rule.noetherian-implies-locally-connected» (X := (sp6ZDB5AOCWV4Z)))
 private theorem factP6ETFBPDWTM2 : ¬(ZeroDimensionalSpace (sp6ZDB5AOCWV4Z)) :=
   propLogicNKU4AAMQSKQG _ _ factL5KHO67JQJPF («conditional_rule.alexandroff-duplicate-zero-dimensional» (X := (spD7RFN3BRZ3W3)))
 private theorem factWX5V7PQBVIDT : ¬(Finite (sp6ZDB5AOCWV4Z)) :=
@@ -4654,8 +4676,10 @@ private theorem factAUDQWPAEQXRR : CompactSpace (spHVLKRGJ3N6C5) :=
   propLogic4PMWLDHUWOJX _ _ factL44IDLHYNFS4 («conditional_rule.alexandroff-duplicate-compact» (X := (sp4XIRIPH33DQH)))
 private theorem factVKCZMUBSP5PO : TopologyByExample.CoherentSpace (spHVLKRGJ3N6C5) :=
   propLogicOVQ5B3QYRHE2 _ _ fact3K22SS5DKUXE (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (spHVLKRGJ3N6C5)))
+private theorem fact5XMURQ5BHDPU : ¬(∀ S : Set (Set (spHVLKRGJ3N6C5)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+  propLogicAHLBXSEGHYIE _ _ factPFNKSCG25YWD («conditional_rule.alexandroff-duplicate-countable-chain-condition» (X := (sp4XIRIPH33DQH)))
 private theorem factDPNORANH5V5H : ¬(TopologicalSpace.NoetherianSpace (spHVLKRGJ3N6C5)) :=
-  propLogicBTI3WTX5LYSO _ _ factGOHDKZQ2TO4M (fun _ ↦ «conditional_rule.noetherian-implies-compact-open-basis» (X := (spHVLKRGJ3N6C5)))
+  propLogicBTI3WTX5LYSO _ _ fact5XMURQ5BHDPU (fun _ ↦ «conditional_rule.noetherian-implies-ccc» (X := (spHVLKRGJ3N6C5)))
 private theorem fact2FAUSFYFN4YC : ¬(ZeroDimensionalSpace (spHVLKRGJ3N6C5)) :=
   propLogicNKU4AAMQSKQG _ _ factLVEQ4JVPRBIM («conditional_rule.alexandroff-duplicate-zero-dimensional» (X := (sp4XIRIPH33DQH)))
 private theorem factCKLSF5ISEFNK : ¬(Finite (spHVLKRGJ3N6C5)) :=

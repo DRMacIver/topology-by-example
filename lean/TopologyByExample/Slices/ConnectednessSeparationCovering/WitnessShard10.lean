@@ -2222,10 +2222,10 @@ private theorem factFFG65AUEBKI2 : ¬(PreconnectedSpace TopologyByExample.Balogh
   propLogicT6Q6UI2ZKA6R _ _ _ Shared01.factJ73EJ66CVQYK factLTJR3VTYN4CI (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.Balogh.Space)))
 private theorem factYIMU3O27KNX7 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.Balogh.Space) :=
   propLogicBTI3WTX5LYSO _ _ factFFG65AUEBKI2 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.Balogh.Space)))
-private theorem fact7QJCXUTYNGAV : ¬(TopologyByExample.DyadicSpace TopologyByExample.Balogh.Space) :=
-  propLogicBTI3WTX5LYSO _ _ factLN26L2GMRZJC (fun _ ↦ «conditional_rule.dyadic-implies-ccc» (X := (TopologyByExample.Balogh.Space)))
+private theorem fact2YO3FJP4EJMF : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.Balogh.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factLN26L2GMRZJC (fun _ ↦ «conditional_rule.noetherian-implies-ccc» (X := (TopologyByExample.Balogh.Space)))
 private theorem factFESYC4TAGXKR : ¬(Finite TopologyByExample.Balogh.Space) :=
-  propLogic4UB2S7LKD7V7 _ _ _ Shared01.fact7KA5K5LAAZDF fact7QJCXUTYNGAV (fun _ _ ↦ «conditional_rule.finite-t2-implies-dyadic» (X := (TopologyByExample.Balogh.Space)))
+  propLogicHSOW4744KAQM _ _ fact2YO3FJP4EJMF (fun _ ↦ «conditional_rule.finite-implies-noetherian» (X := (TopologyByExample.Balogh.Space)))
 private theorem factSPWJNUZYE7F4 : ¬(Subsingleton TopologyByExample.Balogh.Space) :=
   propLogicBTI3WTX5LYSO _ _ factFESYC4TAGXKR (fun _ ↦ «conditional_rule.subsingleton-implies-finite» (X := (TopologyByExample.Balogh.Space)))
 private theorem fact7DLH35NPDQTP : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.Balogh.Space) :=
@@ -3616,20 +3616,20 @@ private theorem fact6OFMZLJWG2MF : ¬(LocallyPathConnectedSpace TopologyByExampl
   propLogic7P4VMALEVM6E _ _ _ factFPR5HBI7WSJ5 factVM2PBW2YAOH6 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := (TopologyByExample.BridgeProfiles.BingH)))
 private theorem factFCQX26YJ3G4Q : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BridgeProfiles.BingH) :=
   propLogic35ABAMOZBBM3 _ _ _ factABJBG2CJD4R5 factVM2PBW2YAOH6 (fun _ _ ↦ «conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (TopologyByExample.BridgeProfiles.BingH)))
-private theorem factWOCDMQ2O7JOS : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.BridgeProfiles.BingH := TopologyByExample.BiconnectedBridgeTree.has_sequence
-private theorem factPSKDDDAXHGXN : ¬(Finite TopologyByExample.BridgeProfiles.BingH) :=
-  propLogic2LID34P6SCUI _ _ factWOCDMQ2O7JOS (fun _ ↦ «conditional_rule.finite-implies-not-has-nontrivial-convergent-sequence» (X := (TopologyByExample.BridgeProfiles.BingH)))
+private theorem fact2JBD6FBRELN5 : ∃ s : Set TopologyByExample.BridgeProfiles.BingH, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s := TopologyByExample.BiconnectedBridgeTree.closed_discrete
+private theorem factHAQYMPROSJ3U : TopologyByExample.HasClosedPoint TopologyByExample.BridgeProfiles.BingH :=
+  propLogic2ONNXVYZFURY _ _ fact2JBD6FBRELN5 (fun h1 ↦ «conditional_rule.closed-discrete-continuum-implies-has-closed-point» (X := (TopologyByExample.BridgeProfiles.BingH)) (h1 := h1))
+private theorem factEEHACVMT6TCZ : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_paracompactSpace
+private theorem factN7WBXEEO6YPM : ¬(CompactSpace TopologyByExample.BridgeProfiles.BingH) :=
+  propLogicHSOW4744KAQM _ _ factEEHACVMT6TCZ (fun _ ↦ «conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.BridgeProfiles.BingH)))
 private theorem factUCYLKETUW5H6 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.BridgeProfiles.BingH) :=
-  propLogicU74K6WJ4ZIXV _ _ _ _ factABJBG2CJD4R5 factU7KX3ADSJFZT factPSKDDDAXHGXN (fun _ _ h3 ↦ «conditional_rule.ultraconnected-biconnected-not-dispersion-implies-finite» (X := (TopologyByExample.BridgeProfiles.BingH)) (h3 := h3))
+  propLogic4Y7JZ2XRXGXJ _ _ _ factHAQYMPROSJ3U factN7WBXEEO6YPM (fun _ _ ↦ «conditional_rule.ultraconnected-has-closed-point-implies-compact» (X := (TopologyByExample.BridgeProfiles.BingH)))
 private theorem factHCTWPXFLA37K : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.BingH) :=
   propLogicZZGHTQPGM6GV _ _ _ factR2AKNB36HK7U factUCYLKETUW5H6 (fun _ _ ↦ «conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := (TopologyByExample.BridgeProfiles.BingH)))
 private theorem factFXUPEVXPF7EG : ¬(TotallyDisconnectedSpace TopologyByExample.BridgeProfiles.BingH) :=
   propLogic35ABAMOZBBM3 _ _ _ factGGA3GS2NPKAW factVM2PBW2YAOH6 (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.BridgeProfiles.BingH)))
 private theorem factX7BLFFTUHMDA : ¬(TotallySeparatedSpace TopologyByExample.BridgeProfiles.BingH) :=
   propLogicBTI3WTX5LYSO _ _ factFXUPEVXPF7EG (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.BridgeProfiles.BingH)))
-private theorem factEEHACVMT6TCZ : ¬(ParacompactSpace TopologyByExample.BridgeProfiles.BingH) := TopologyByExample.BridgeProfiles.BingH.not_paracompactSpace
-private theorem factN7WBXEEO6YPM : ¬(CompactSpace TopologyByExample.BridgeProfiles.BingH) :=
-  propLogicHSOW4744KAQM _ _ factEEHACVMT6TCZ (fun _ ↦ «conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.BridgeProfiles.BingH)))
 private theorem factBHD2XILP5ZFA : ¬(IndiscreteTopology TopologyByExample.BridgeProfiles.BingH) :=
   propLogicBTI3WTX5LYSO _ _ factN7WBXEEO6YPM (fun _ ↦ «conditional_rule.indiscrete-implies-compact» (X := (TopologyByExample.BridgeProfiles.BingH)))
 private theorem factM5XKEM332FZR : ¬(ZeroDimensionalSpace TopologyByExample.BridgeProfiles.BingH) :=

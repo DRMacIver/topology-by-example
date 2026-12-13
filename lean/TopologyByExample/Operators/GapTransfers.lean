@@ -37,7 +37,7 @@ open scoped unitInterval
 
 namespace TopologyByExample.GapTransfers
 
-universe u
+universe u v
 
 /-! ### Pure cardinality transfer theorems -/
 
@@ -158,17 +158,32 @@ theorem cardinalityLessThanContinuum_sum_iff :
   exact add_lt_of_lt aleph0_le_continuum hX hY
 
 /-- A product of nonempty spaces has cardinality less than `𝔠` iff both factors do. -/
-theorem cardinalityLessThanContinuum_prod_iff [Nonempty X] [Nonempty Y] :
-    #(X × Y) < (𝔠 : Cardinal.{u}) ↔ #X < 𝔠 ∧ #Y < 𝔠 := by
+theorem cardinalityLessThanContinuum_prod_iff {X : Type u} {Y : Type v}
+    [Nonempty X] [Nonempty Y] :
+    #(X × Y) < (𝔠 : Cardinal.{max u v}) ↔
+      #X < (𝔠 : Cardinal.{u}) ∧ #Y < (𝔠 : Cardinal.{v}) := by
   refine ⟨fun h ↦ ?_, fun ⟨hX, hY⟩ ↦ ?_⟩
   · obtain ⟨x₀⟩ := ‹Nonempty X›
     obtain ⟨y₀⟩ := ‹Nonempty Y›
-    exact ⟨(mk_le_of_injective (f := fun x : X ↦ (x, y₀))
-        fun _ _ h' ↦ congrArg Prod.fst h').trans_lt h,
-      (mk_le_of_injective (f := fun y : Y ↦ (x₀, y))
-        fun _ _ h' ↦ congrArg Prod.snd h').trans_lt h⟩
-  · rw [mk_prod, lift_id, lift_id]
-    exact mul_lt_of_lt aleph0_le_continuum hX hY
+    have hX : Cardinal.lift.{v, u} #X < Cardinal.lift.{v, u} (𝔠 : Cardinal.{u}) := by
+      have hle : Cardinal.lift.{v, u} #X ≤ #(X × Y) := by
+        rw [← mk_uLift.{u, v}]
+        exact mk_le_of_injective (f := fun x : ULift.{v, u} X ↦ (x.down, y₀)) fun _ _ h' ↦
+          ULift.ext (congrArg Prod.fst h')
+      exact hle.trans_lt (by simpa [lift_continuum] using h)
+    have hY : Cardinal.lift.{u, v} #Y < Cardinal.lift.{u, v} (𝔠 : Cardinal.{v}) := by
+      have hle : Cardinal.lift.{u, v} #Y ≤ #(X × Y) := by
+        rw [← mk_uLift.{v, u}]
+        exact mk_le_of_injective (f := fun y : ULift.{u, v} Y ↦ (x₀, y.down)) fun _ _ h' ↦
+          ULift.ext (congrArg Prod.snd h')
+      exact hle.trans_lt (by simpa [lift_continuum] using h)
+    exact ⟨lift_lt.mp hX, lift_lt.mp hY⟩
+  · rw [mk_prod]
+    have hX' : Cardinal.lift.{v, u} #X < (𝔠 : Cardinal.{max u v}) := by
+      simpa [lift_continuum] using lift_lt.{u, v}.mpr hX
+    have hY' : Cardinal.lift.{u, v} #Y < (𝔠 : Cardinal.{max u v}) := by
+      simpa [lift_continuum] using lift_lt.{v, u}.mpr hY
+    exact mul_lt_of_lt aleph0_le_continuum hX' hY'
 
 /-- The open extension has cardinality less than `𝔠` iff the base space does. -/
 theorem cardinalityLessThanContinuum_openExtension_iff :
