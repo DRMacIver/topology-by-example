@@ -6,7 +6,7 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Wallace.SeparationInterface
+public import TopologyByExample.Spaces.Wallace.SeparationInterface
 public import Mathlib.Data.Nat.Nth
 
 /-!

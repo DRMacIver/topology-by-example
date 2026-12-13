@@ -6,7 +6,7 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Wallace.UniformKronecker
+public import TopologyByExample.Spaces.Wallace.UniformKronecker
 
 /-!
 # A character with a prescribed half-turn value

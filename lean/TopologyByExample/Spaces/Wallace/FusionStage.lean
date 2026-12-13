@@ -6,8 +6,8 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Wallace.FiniteCombinatorics
-public import TopologyByExample.OpenProblems.Solutions.Wallace.UniformKronecker
+public import TopologyByExample.Spaces.Wallace.FiniteCombinatorics
+public import TopologyByExample.Spaces.Wallace.UniformKronecker
 public import Mathlib.Data.Finset.Lattice.Basic
 
 /-!

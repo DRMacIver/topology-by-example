@@ -6,8 +6,8 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Wallace.ConcreteClosure
-public import TopologyByExample.OpenProblems.Solutions.Wallace.SeparationInterface
+public import TopologyByExample.Spaces.Wallace.ConcreteClosure
+public import TopologyByExample.Spaces.Wallace.SeparationInterface
 
 /-!
 # From the local fusions to the Wallace counterexample

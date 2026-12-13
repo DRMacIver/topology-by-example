@@ -6,7 +6,7 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Wallace.FullTopologyMain
+public import TopologyByExample.Spaces.Wallace.FullTopologyMain
 
 /-!
 # The concrete Wallace counterexample

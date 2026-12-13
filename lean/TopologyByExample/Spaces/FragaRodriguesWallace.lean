@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Wallace.TychonoffWallace
-public import TopologyByExample.OpenProblems.Solutions.TbeOp0667.NoOmegaBounded
+public import TopologyByExample.Spaces.Wallace.TychonoffWallace
+public import TopologyByExample.Spaces.Wallace.NoOmegaBounded
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 

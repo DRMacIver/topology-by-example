@@ -6,8 +6,8 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Wallace.BlockFilters
-public import TopologyByExample.OpenProblems.Solutions.Wallace.TransfiniteExtension
+public import TopologyByExample.Spaces.Wallace.BlockFilters
+public import TopologyByExample.Spaces.Wallace.TransfiniteExtension
 
 /-!
 # Concrete triangular data and block-density ultrafilters

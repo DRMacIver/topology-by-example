@@ -6,10 +6,10 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Wallace.ConcreteClosure
-public import TopologyByExample.OpenProblems.Solutions.Wallace.CountableDisjointization
-public import TopologyByExample.OpenProblems.Solutions.Wallace.FusionSchedule
-public import TopologyByExample.OpenProblems.Solutions.Wallace.BoundedIndependentMap
+public import TopologyByExample.Spaces.Wallace.ConcreteClosure
+public import TopologyByExample.Spaces.Wallace.CountableDisjointization
+public import TopologyByExample.Spaces.Wallace.FusionSchedule
+public import TopologyByExample.Spaces.Wallace.BoundedIndependentMap
 
 /-!
 # The concrete countable block schedule around one nonzero vector

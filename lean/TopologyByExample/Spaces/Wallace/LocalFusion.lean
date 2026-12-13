@@ -6,13 +6,13 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Wallace.ConcreteLocalSetup
-public import TopologyByExample.OpenProblems.Solutions.Wallace.BlockLimit
-public import TopologyByExample.OpenProblems.Solutions.Wallace.GlobalAssembly
-public import TopologyByExample.OpenProblems.Solutions.Wallace.FusionSchedule
-public import TopologyByExample.OpenProblems.Solutions.Wallace.FusionStage
-public import TopologyByExample.OpenProblems.Solutions.Wallace.FusionLimit
-public import TopologyByExample.OpenProblems.Solutions.Wallace.InitialCharacter
+public import TopologyByExample.Spaces.Wallace.ConcreteLocalSetup
+public import TopologyByExample.Spaces.Wallace.BlockLimit
+public import TopologyByExample.Spaces.Wallace.GlobalAssembly
+public import TopologyByExample.Spaces.Wallace.FusionSchedule
+public import TopologyByExample.Spaces.Wallace.FusionStage
+public import TopologyByExample.Spaces.Wallace.FusionLimit
+public import TopologyByExample.Spaces.Wallace.InitialCharacter
 public import Mathlib.Data.Finset.Lattice.Basic
 public import Mathlib.Data.Finset.SDiff
 

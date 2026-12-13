@@ -6,7 +6,7 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Wallace.NontrivialSequences
+public import TopologyByExample.Spaces.Wallace.NontrivialSequences
 
 /-!
 # Full topological consequences of the character construction

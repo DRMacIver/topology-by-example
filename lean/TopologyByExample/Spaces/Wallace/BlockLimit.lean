@@ -6,8 +6,8 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Wallace.BlockFilters
-public import TopologyByExample.OpenProblems.Solutions.Wallace.FusionSchedule
+public import TopologyByExample.Spaces.Wallace.BlockFilters
+public import TopologyByExample.Spaces.Wallace.FusionSchedule
 public import Mathlib.Analysis.Normed.Group.AddCircle
 
 /-!

@@ -6,7 +6,7 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Wallace.FiniteCombinatorics
+public import TopologyByExample.Spaces.Wallace.FiniteCombinatorics
 
 /-!
 # Transport of bounded independence through injective homomorphisms

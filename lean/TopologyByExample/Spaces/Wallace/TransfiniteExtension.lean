@@ -6,7 +6,7 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Wallace.TriangularPreprocess
+public import TopologyByExample.Spaces.Wallace.TriangularPreprocess
 
 /-!
 # Transfinite extension of a local circle-valued character

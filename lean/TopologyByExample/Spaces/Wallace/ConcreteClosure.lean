@@ -6,8 +6,8 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Wallace.ConcreteData
-public import TopologyByExample.OpenProblems.Solutions.Wallace.CountableClosure
+public import TopologyByExample.Spaces.Wallace.ConcreteData
+public import TopologyByExample.Spaces.Wallace.CountableClosure
 
 /-!
 # Concrete countable dependency closures

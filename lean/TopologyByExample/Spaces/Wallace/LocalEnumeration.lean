@@ -7,7 +7,7 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 module
 
 public import Mathlib.Data.Finsupp.Encodable
-public import TopologyByExample.OpenProblems.Solutions.Wallace.ConcreteClosure
+public import TopologyByExample.Spaces.Wallace.ConcreteClosure
 
 /-!
 # Enumeration of a countable local free group

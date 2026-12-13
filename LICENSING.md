@@ -97,7 +97,7 @@ their text is not reproduced.
   `FusionStage`, `GlobalAssembly`, `InitialCharacter`, `LocalEnumeration`, `LocalFusion`, `Main`,
   `MathlibFoundations`, `NontrivialSequences`, `Result`, `SeparationInterface`,
   `TransfiniteExtension`, `TriangularPreprocess`, `TychonoffWallace`, `UniformKronecker`), as the
-  files of the same names in `lean/TopologyByExample/OpenProblems/Solutions/Wallace/`. Their headers
+  files of the same names in `lean/TopologyByExample/Spaces/Wallace/`. Their headers
   keep the original copyright holders and authors and add the porter; each module docstring has a
   Provenance section naming the upstream file and listing that file's changes. Changes, in
   summary: ported from Lean 4.30.0 and Mathlib `v4.30.0` to this repository's Lean and Mathlib pin

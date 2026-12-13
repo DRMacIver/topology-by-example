@@ -6,8 +6,8 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Wallace.ConcreteFusionRun
-public import TopologyByExample.OpenProblems.Solutions.Wallace.FullTopology
+public import TopologyByExample.Spaces.Wallace.ConcreteFusionRun
+public import TopologyByExample.Spaces.Wallace.FullTopology
 
 /-!
 # The full free-Abelian group theorem
