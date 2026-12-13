@@ -28,7 +28,6 @@ public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.PuncturedFedorchuk
-public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.Torus
@@ -55,7 +54,6 @@ public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
-public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
@@ -63,6 +61,7 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.Effros
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -111,7 +110,6 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
@@ -318,14 +316,14 @@ theorem fact4 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : 
 theorem fact5 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T1Space ((Circle × Circle) ⊕ (TopologyByExample.DoubleFedorchuk.Space branchAxiom1)) :=
   propLogic25 _ _ _ (fact3 branchAxiom1) (fact4 branchAxiom1) («conditional_rule.sum-t1» (X := (Circle × Circle)) (Y := (TopologyByExample.DoubleFedorchuk.Space branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact6 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (Circle × Circle) :=
-  propLogic2 _ _ (fact1 branchAxiom1) (fact1 branchAxiom1) (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (Circle)) (Y := (Circle)))
+theorem fact6 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.KCSpace Circle :=
+  propLogic1 _ _ (fact1 branchAxiom1) (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (Circle)))
 @[nolint unusedArguments]
-theorem fact7 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.KCSpace (Circle × Circle) :=
-  propLogic1 _ _ (fact6 branchAxiom1) (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (Circle × Circle)))
+theorem fact7 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.UniqueSequentialLimitsSpace Circle :=
+  propLogic0 _ _ (fact6 branchAxiom1) (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (Circle)))
 @[nolint unusedArguments]
 theorem fact8 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.UniqueSequentialLimitsSpace (Circle × Circle) :=
-  propLogic0 _ _ (fact7 branchAxiom1) (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (Circle × Circle)))
+  propLogic2 _ _ (fact7 branchAxiom1) (fact7 branchAxiom1) (fun _ _ ↦ «conditional_rule.product-unique-sequential-limits.forward» (X := (Circle)) (Y := (Circle)))
 @[nolint unusedArguments]
 theorem fact9 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.SequentiallyDiscreteSpace (TopologyByExample.DoubleFedorchuk.Space branchAxiom1) := TopologyByExample.DoubleFedorchuk.sequentiallyDiscreteSpace branchAxiom1
 @[nolint unusedArguments]

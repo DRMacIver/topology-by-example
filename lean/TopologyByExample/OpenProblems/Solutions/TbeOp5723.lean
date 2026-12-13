@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedRS
 
 /-!
 # TBE-OP-5723: the right order topology on the rational unit interval is its Scott topology

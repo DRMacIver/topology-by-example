@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0893
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0473.alpha1_nonfrechet_square
+notes: >-
+  In the group of TBE-OP-0473 every countable subspace is first countable. Apply this to the union
+  of the ranges of a countable family of convergent sequences and their common limit to obtain α₁.
+  The failure of countable tightness in the square rules out the Fréchet–Urysohn property there.
+  Claude Opus 5.5 reviewed the Lean proof.

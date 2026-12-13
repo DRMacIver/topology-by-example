@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0138
+resolution: independent
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0138.independentOfZFC
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Nyikos, Classic Problem I, Related (2), in Problems from Topology Proceedings, p. 70 (PDF p. 76).
+  Reduce to the nonempty version in TbeOp2647 by reversing the alternatives and observing that every
+  nonempty finite Hausdorff space has a singleton local π-base at each point. Transfer the existing
+  equivalence with CH and the corresponding independence certificate. Claude Opus 5.5 reviewed the
+  Lean proof.

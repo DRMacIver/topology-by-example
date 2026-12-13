@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.MetricSpace.Polish
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
 
 /-!
 # Solution to TBE-OP-5386

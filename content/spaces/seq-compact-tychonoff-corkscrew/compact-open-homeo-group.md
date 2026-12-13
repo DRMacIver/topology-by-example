@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.OpenProblems.Solutions.TbeOp6009.disproved
+lean: TopologyByExample.OpenProblems.Solutions.TbeOp6009.not_compactOpenHomeoGroup
 ---
 The isolated points are dense by [scatteredness](scattered.md). The upper end $x$ is approached by the sequence of isolated points $(0,0)$ in successively higher levels. It has no compact neighbourhood, since every neighbourhood contains an entire closed level. Each level is a deleted ordinal square, which is noncompact because the missing corner lies in its closure in the full Hausdorff square.
 

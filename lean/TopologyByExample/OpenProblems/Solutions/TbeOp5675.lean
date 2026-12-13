@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedNOPQ
 
 /-!
 # TBE-OP-5675: the nested rectangles space is not homogeneous

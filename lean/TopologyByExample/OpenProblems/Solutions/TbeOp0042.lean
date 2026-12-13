@@ -5,6 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
+public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.OpenProblems.Solutions.Morita.ConjecturesBC
 
 /-!

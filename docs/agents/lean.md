@@ -133,13 +133,51 @@ solutions. If a group fails to import, the script splits it recursively. A
 linter failure always fails the run. The script removes its temporary modules
 on exit and never modifies the library's import list.
 
-**Open-problem solutions.** `lean/lakefile.toml` configures
-`globs = ["TopologyByExample", "TopologyByExample.OpenProblems.Solutions.+"]`, so every module placed under
-`lean/TopologyByExample/OpenProblems/Solutions/` is built automatically by `lake build --wfail` without editing
-`TopologyByExample.lean` or `OpenProblems/Solutions.lean`. CI's `lake lint` step also lints every added or
-modified non-generated, non-`Wip` module on pull requests and pushes, and all solution modules
-on clean runs. On PRs and pushes each changed module keeps its own environment under one
-`lake env`, with two processes at a time and two Lean threads each. The root lint runs alone.
+Keep theorem statements, short attributions and proof explanations in Lean.
+Put longer source discussions in the relevant study note and link to it from
+the module docstring. Editing a bibliography then leaves the compiled module
+and all its dependants unchanged.
+
+### Keeping solution builds incremental
+
+Use the catalogue entry's `lean_module` for the statement import. The namespace of
+the declaration may differ from its module. For example, `RealBoxProductNormal`
+lives in the namespace `TopologyByExample.OpenProblems.FrontierMined`, and its
+module is `TopologyByExample.OpenProblems.FrontierMined.Questions`. Importing
+`TopologyByExample.OpenProblems` would make a solution depend on every example
+imported by the catalogue.
+
+Keep shared proof helpers independent of the problem catalogue where possible.
+Import the modules defining the particular spaces, theorems and instances they
+use. When adding results to a widely imported space, consider a separate module
+that imports the space and proves the new results. This lets Lake reuse compiled
+statements and solutions that only depend on the definition.
+
+The library never imports a problem statement or a submitted solution. Initially
+put the entire proof in `OpenProblems/Solutions/`. When the library needs a
+result from it, move the reusable construction or theorem into `Spaces/` or
+`Theorems/` and state it there in mathematical terms. The solution imports
+that module and applies the result to the catalogue statement. Keep the
+contributor's authorship and disclosure with the extracted work. The same
+dependency rule applies to generated checks and study certificates. Import
+discovery uses the module defining a declaration, even if the declaration's
+namespace still records its origin in a solution.
+
+Lake builds `TopologyByExample` and `TopologyByExample.OpenProblems` independently.
+The `TopologyByExample.OpenProblems.+` glob also builds every submission. Adding
+a solution needs no change to either root. CI checks added and modified
+non-generated modules outside `Wip/` on pull requests and pushes. It checks all
+solutions on clean runs. Large changes share the clean lint driver's bounded
+batches, which split recursively when modules cannot be imported together.
+
+Run `uv run python -m topology_by_example.lean_dependencies --commits 100 --csv work/imports.csv --dot work/imports.dot`
+from the repository root to inspect the graph. Each edge points from importer
+to dependency. The report replays the most recent first-parent changes touching
+the Lean library against today's graph. An edit counts a change to the file
+itself. An invalidation counts a change to the file or any of its dependencies,
+at most once per commit. Exposure multiplies this count by the number of
+downstream modules. Scores overlap and should not be summed. Lake may reuse
+an unchanged public interface, so use timings to verify suspected costs.
 
 **Slice algorithm in Lean.** `Slices/Basic.lean` and `Slices/Horn.lean` are the generic framework:
 properties `P : Fin n → SpaceProperty`, rows `Fin n → Bool`, Horn clauses, `SliceData` (clauses in

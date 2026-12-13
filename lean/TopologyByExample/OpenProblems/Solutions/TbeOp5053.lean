@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
 
 /-!
 # TBE-OP-5053: a compact $T_0$ space with open homeomorphism orbits is $T_1$

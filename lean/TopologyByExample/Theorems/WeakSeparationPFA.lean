@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
-public import TopologyByExample.OpenProblems.Solutions.CompactSequentiality
+public import TopologyByExample.Theorems.CompactSequentiality
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.KCSquare
 

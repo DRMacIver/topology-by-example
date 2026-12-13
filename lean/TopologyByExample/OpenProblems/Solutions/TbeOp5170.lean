@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
+public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.OpenProblems.Solutions.Sweep30E1Ops
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers

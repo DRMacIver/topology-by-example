@@ -5,12 +5,33 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.OpenProblems.Conditional.Splits
+public import TopologyByExample.OpenProblems.Conditional.UnderDiamond
+public import TopologyByExample.OpenProblems.Conditional.UnderMartinsAxiom
+public import TopologyByExample.OpenProblems.Links
+public import TopologyByExample.OpenProblems.Solutions
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Admissions
+public import TopologyByExample.OpenProblems.FrontierMined.CWComplexes
+public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
+public import TopologyByExample.OpenProblems.FrontierMined.Domains
+public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
+public import TopologyByExample.OpenProblems.FrontierMined.Implications
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
+public import TopologyByExample.OpenProblems.FrontierMined.NamedDEF
+public import TopologyByExample.OpenProblems.FrontierMined.NamedGHI
+public import TopologyByExample.OpenProblems.FrontierMined.NamedJKLM
+public import TopologyByExample.OpenProblems.FrontierMined.NamedNOPQ
+public import TopologyByExample.OpenProblems.FrontierMined.NamedRS
+public import TopologyByExample.OpenProblems.FrontierMined.NamedTUVWXYZ
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
+public import TopologyByExample.OpenProblems.FrontierMined.Questions
 public import TopologyByExample.OpenProblems.CompactProfiles
 public import TopologyByExample.OpenProblems.CompactOpenQuestions
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
+public import TopologyByExample.OpenProblems.PolishProfiles
 public import TopologyByExample.OpenProblems.DomainProfiles
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.OpenProblems.BetaNatAndUltrafilters
@@ -58,7 +79,7 @@ group properties, continuum predicates, and dimension predicates live in
 The problem modules cover the core modules and the four-wave
 sweep of the project's reference collection:
 
-* **Core modules (11):** `CompactProfiles`, `FrontierMined`, `SetTheoreticFlagship`,
+* **Core modules:** the study profiles, the `FrontierMined` subject modules, `SetTheoreticFlagship`,
   `BetaNatAndUltrafilters`, `SelectionAndReals`, `CompactaAndHomogeneity`, `GeneralAndOrdered`,
   `CpTheoryAndFunctionSpaces`, `TopologicalGroups`, `ContinuaAndDimension`, and
   `CardinalInvariantsAndPartitions`.

@@ -5,8 +5,27 @@ Authors: Lucas Wiman
 -/
 module
 
+public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.Theorems.KappaDowker
 
 /-!
-# Thin compatibility shim re-exporting `TopologyByExample.Theorems.KappaDowker`
+# TBE-OP-0019
+
+The construction and proof are in `TopologyByExample.Theorems.KappaDowker`.
+
+This file was written by Claude (Anthropic's AI model) working under the direction of
+Lucas Wiman (lucaswiman).
 -/
+
+@[expose] public section
+
+namespace TopologyByExample.OpenProblems.Solutions.TbeOp0019
+
+open TopologyByExample.KappaDowker
+
+/-- **Atsuji–Rudin.** A normal `T₁` space whose product with every normal `T₁` space is normal is
+discrete. -/
+theorem proved : SetTheoreticFlagship.MoritaConjectureA :=
+  fun X _ _ _ ↦ discrete_of_normal_products X
+
+end TopologyByExample.OpenProblems.Solutions.TbeOp0019

@@ -2,6 +2,12 @@
 
     uv run tools/mine_study_profiles.py homeomorphism-groups --require t2,compact -o work/h.json
 
+    uv run tools/mine_study_profiles.py --all-studies -o work/all-studies.json
+
+The second command looks for complete unconditional profiles across all sparse
+studies. It includes combinations with outstanding catalogue questions so that
+each matching solution can be checked and credited separately.
+
 The output is a research queue. Search misses, hits and exclusions all
 require individual mathematical review before publication.
 """
@@ -99,15 +105,48 @@ def screen(content, study, required=()):
     return goals, excluded
 
 
+def inventory_search(content):
+    """Find unrepresented profiles across all sparse studies in one construction pass."""
+    goals, recipes = {}, {}
+    for sid, study in sorted(content.slices.items()):
+        if not study.sparse:
+            continue
+        m = study.sparse.manifest
+        recipes[sid] = {}
+        witnessed = {w["pattern"] for w in m["witnesses"]}
+        ambient = [(p, True) for p in m.get("ambient", ())]
+        for pattern in sorted(set(m["candidate_patterns"]) - witnessed):
+            goals[sid, pattern] = ambient + [
+                (p, bit == "1") for p, bit in zip(m["properties"], pattern, strict=True)]
+    operators = [k for k, op in content.operators.items() if not op.stub and op.arity in (1, 2)]
+    result = profile_search(content, goals, deeper=0, near_limit=0,
+                            min_status="lean", operators=operators)
+    for (sid, pattern), match in result.pop("candidates").items():
+        recipes[sid][pattern] = match["recipe"]
+    return {"recipes": recipes, "searched": len(goals), **result}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("study")
+    parser.add_argument("study", nargs="?")
+    parser.add_argument("--all-studies", action="store_true",
+                        help="test every complete sparse profile on named spaces and all unary and binary constructions")
     parser.add_argument("--require", default="", help="comma-separated study literals, ~ for false")
     parser.add_argument("--sums", action="store_true",
                         help="close the witness inventory under finite sums (requires iff-all transfers)")
-    parser.add_argument("--deeper", type=int, default=12)
+    parser.add_argument("--deeper", type=int)
     parser.add_argument("-o", "--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.all_studies:
+        if args.study or args.require or args.sums or args.deeper is not None:
+            parser.error("--all-studies cannot be combined with single-study options")
+        result = inventory_search(load_content())
+        args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+        return
+    if not args.study:
+        parser.error("specify a study or --all-studies")
+    if args.deeper is None:
+        args.deeper = 12
     content = load_content()
     study = content.slices.get(args.study)
     if not study or not study.sparse:

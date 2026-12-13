@@ -13,7 +13,7 @@ Anchor module for the Lean resolutions of problems from the open-problems catalo
 
 Individual solution modules live under `TopologyByExample/OpenProblems/Solutions/` (for example,
 `TbeOp4824.lean` and any helper directories) and are discovered and built automatically via the
-`TopologyByExample.OpenProblems.Solutions.+` glob in `lean/lakefile.toml`. Contributors do **not**
+`TopologyByExample.OpenProblems.+` glob in `lean/lakefile.toml`. Contributors do **not**
 need to add imports to this file or to `lean/TopologyByExample.lean`; keeping this file free of a
 hand-maintained import list prevents merge conflicts between concurrent solution pull requests.
 Each verified resolution is paired with a per-problem YAML record in

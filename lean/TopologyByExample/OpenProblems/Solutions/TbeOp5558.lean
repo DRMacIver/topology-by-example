@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 
 /-!
 # TBE-OP-5558: the closed-ray topology on the first uncountable ordinal is rigid

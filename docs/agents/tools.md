@@ -223,6 +223,17 @@ proves its length, endpoint bounds and strict ordering in one traversal. Small
 tables retain direct lookup functions. Every lookup and ordering certificate is
 checked by Lean's kernel.
 
+The common topology proof lives in `Generated.StudyTheory.topology_satisfies`.
+Each `CandidateTable` repeats the literal clause data so the Boolean certificate
+can build independently. Lean checks that the shared prefix agrees by definitional
+equality. Only the ambient hypotheses need a study-specific proof in `CandidateCoverage`.
+
+Keep witness proof indices in insertion order. Fill each shard once, then prefer
+shards and groups already using the same spaces, subject to a size limit. Appending a row preserves earlier assignments.
+Shared facts use names derived from their space and property. Each half of the shards
+has its own `WitnessShared` module if needed, so a shared proof change can affect
+at most half the shards through this import. The same fact can occur in both halves.
+
 A large inventory is rendered by the bundle as `WitnessCore`, parallel `WitnessShardNN`
 modules and an `AllWitnessRows` facade. In the shards each shared fact whose tactic
 script has the engine's usual shape is rewritten as an equivalent term (other facts keep
