@@ -1,0 +1,54 @@
+\begin{longtable}{rlll}
+\caption{The thirty-two properties of the finite $T_0$ classification (\texttt{Slices/FiniteT0/Profile.lean}).}\label{tab:properties-32}\\
+\toprule
+\# & Property & Lean Coordinate & Order / Topological Meaning \\
+\midrule
+\endfirsthead
+\toprule
+\# & Property & Lean Coordinate & Order / Topological Meaning \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\footnotesize\itshape Continued on next page}\\
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{4}{l}{\textbf{Part I: The 23 Projected Properties (Exact 230-Row Lean Classification)}} \\
+\midrule
+1 & Discrete & \texttt{discrete} & Every singleton is open (antichain) \\
+2 & Indiscrete & \texttt{indiscrete} & Only $\emptyset$ and $X$ are open ($|X|\le 1$) \\
+3 & Empty & \texttt{empty} & $|X| = 0$ \\
+4 & Singleton & \texttt{sizeOne} & $|X| = 1$ \\
+5 & Almost discrete & \texttt{almostDiscrete} & Every open set is closed (here: discrete) \\
+6 & Uniquely homogeneous & \texttt{uniquelyHomogeneous} & Transitive free $\mathrm{Aut}(P)$-action \\
+7 & Rigid & \texttt{rigid} & $|\mathrm{Aut}(P)| = 1$ \\
+8 & Abelian homeo.\ group & \texttt{abelianHomeomorphismGroup} & $\mathrm{Aut}(P)$ is abelian \\
+9 & Normal & \texttt{normal} & Unique minimal element below every $x$ \\
+10 & Completely normal & \texttt{completelyNormal} & Every subspace is normal (down-sets are chains) \\
+11 & Semiregular & \texttt{semiregular} & Regular open sets form a basis \\
+12 & Extremally disconnected & \texttt{extremallyDisconnected} & Unique maximal element above every $x$ \\
+13 & Covering dim.\ $\le 1$ & \texttt{dimAtMostOne} & Minimal-element cover criterion \\
+14 & Connected & \texttt{connected} & Connected comparability graph \\
+15 & Hereditarily connected & \texttt{hereditarilyConnected} & Total order (chain) \\
+16 & Hyperconnected & \texttt{hyperconnected} & Unique maximum (top element $\top$) \\
+17 & Ultraconnected & \texttt{ultraconnected} & Unique minimum (bottom element $\bot$) \\
+18 & Biconnected & \texttt{biconnected} & Connected, no two disjoint non-trivial conn.\ subspaces \\
+19 & Dispersion point & \texttt{hasDispersionPoint} & Point whose removal leaves a totally disconnected space \\
+20 & Fixed-point property & \texttt{fixedPointProperty} & Every order-preserving $f\colon P\to P$ has a fixed point \\
+21 & Homeo.\ FPP & \texttt{homeomorphismFixedPointProperty} & Every $h\in\mathrm{Aut}(P)$ has a fixed point \\
+22 & $H$-space & \texttt{hSpace} & Some component has a 1-point Stong core \\
+23 & Euler char.\ zero & \texttt{eulerCharacteristicZero} & $\chi(X) = \sum_{k\ge 0}(-1)^k c_k(P) = 0$ \\
+\midrule
+\multicolumn{4}{l}{\textbf{Part II: The 9 Homotopy and Homology Properties (Full 32-Property Study)}} \\
+\midrule
+24 & Simply connected & \texttt{simplyConnected} & Nonempty, path-connected, $\pi_1(X) = 1$ \\
+25 & Aspherical & \texttt{aspherical} & $\pi_n(X, x) = 0$ for all $n\ge 2$ and $x\in X$ \\
+26 & Abelian $\pi_1$ & \texttt{abelianFundamentalGroup} & $\pi_1(X, x)$ is abelian for every $x\in X$ \\
+27 & Finite $\pi_1$ & \texttt{finiteFundamentalGroup} & $\pi_1(X, x)$ is finite for every $x\in X$ \\
+28 & Torsion-free $\pi_1$ & \texttt{torsionFreeFundamentalGroup} & $\pi_1(X, x)$ is torsion-free for every $x\in X$ \\
+29 & Acyclic & \texttt{acyclic} & Nonempty, path-connected, $\tilde{H}_*(X;\Z) = 0$ \\
+30 & Rationally acyclic & \texttt{rationallyAcyclic} & Nonempty, path-connected, $\tilde{H}_*(X;\Q) = 0$ \\
+31 & Torsion-free homology & \texttt{torsionFreeHomology} & $H_n(X;\Z)$ is torsion-free for all $n\ge 0$ \\
+32 & Trivial $H_1$ & \texttt{trivialFirstHomology} & $H_1(X;\Z) = 0$ \\
+\end{longtable}

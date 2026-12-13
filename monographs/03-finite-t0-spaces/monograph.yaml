@@ -1,0 +1,27 @@
+id: 03-finite-t0-spaces
+series: Topology by Example
+status: series
+volume: 3
+title: Finite T0 Spaces
+subtitle: Order, Homotopy, and a Classification of Thirty-Two Properties of Finite Spaces
+version: "0.1.0"
+date: "2026-12-13"
+summary: >-
+  Volume 3 of the Topology by Example series, studying finite T0 topological spaces
+  (equivalently, finite partially ordered sets equipped with the upper-set Alexandroff
+  topology) across thirty-two point-set, order-theoretic, symmetry, fixed-point,
+  homotopy, and homology properties. On the twenty-three projected properties omitting
+  fundamental-group and homology invariants, Lean 4 certificates establish an exact
+  classification of 230 realisable profiles via 52 valid clauses, a sparse decision-tree
+  cover, and 230 kernel-checked finite poset witnesses (0 to 213 points, supported by
+  six beat-core fixed-point search certificates). Across all thirty-two properties,
+  unconditional Lean 4 obstruction theorems---combining Stong's beat-point dismantling
+  theorem, McCord's weak homotopy equivalence, the finite-poset Lefschetz fixed-point
+  theorem, Hatcher's Proposition 2.45 for aspherical finite spaces, the Hurewicz-Whitehead
+  acyclicity rule, and the dim-at-most-1 fixed-point simple-connectedness theorem---reduce
+  the universe to at most 2,260 realisable profiles. Explicit finite poset constructions
+  (including presentation complexes, Moore spaces, the binary icosahedral and Higman
+  acyclic complexes, and graph-of-spaces Kan-Thurston blocks) computationally witness all
+  2,260 allowed profiles, accompanied by layered Sugiyama and force-directed edge-bundled
+  Hasse diagrams of the principal base spaces and an account of the deferred 93-point
+  open-problem space finite-presentation-22851dff.

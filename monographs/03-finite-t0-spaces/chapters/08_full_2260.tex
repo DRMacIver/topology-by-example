@@ -1,0 +1,48 @@
+\chapter{The 32-Property Classification: 2,260 Profiles}
+\label{ch:full-2260}
+
+Restoring the nine fundamental-group and homology properties expands the finite $T_0$ classification from $230$ projected profiles to a universe of \textbf{2,260} allowed profiles. Here the upper bound is completely certified in Lean~4, while the matching lower bound of $2{,}260$ finite poset witnesses has been achieved computationally and reduced aggressively to shrink witness sizes toward eventual full kernel certification.
+
+\section{The Unconditional Lean~4 Upper Bound}
+
+Combining the 52 projected clauses and 17 typed rules from \texttt{Slices/FiniteT0/Audit.lean}, wrapped canonical content implications, elementary finite-poset component rules, Hatcher's Proposition~2.45 and its corollaries (\cref{thm:hatcher-245,cor:hatcher-245}), the Hurewicz--Whitehead acyclicity rule (\cref{thm:hurewicz-acyclic}), and Conjecture~C1 (\cref{thm:conjecture-c1}) yields $113$ unconditionally proved rules (\texttt{Wip/FiniteT0FullUpperBoundRules.lean}). A greedy prime-implicate projection selects $83$ clauses over the 32 coordinates that are each subsumed by one of the $113$ proved rules, and \texttt{decide +kernel} verifies a sparse cover leaving exactly $2{,}260$ candidate rows (\texttt{Wip/FiniteT0FullUpperBoundFinal.lean}).
+
+\begin{theorem}[Unconditional 32-property upper bound]
+\label{thm:upper-bound-2260}
+Let $\mathrm{realisedRows} \subseteq \{0,1\}^{32}$ denote the set of 32-coordinate profiles realised by finite $T_0$ spaces. Then
+\[
+  |\mathrm{realisedRows}| \;\le\; 2{,}260
+\]
+(\texttt{TopologyByExample.FinitePoset.FullUpperBound.ncard\_realisedRows\_le}).
+\end{theorem}
+
+\Cref{tab:bound-ladder-32} (\cref{app:census}) traces how each mathematical layer cuts down the allowed space: starting from $19{,}051$ rows left by the 23-property Lean export alone, canonical implications reduce the count to $4{,}620$, elementary finite rules to $3{,}146$, Hatcher's Proposition~2.45 and its corollaries to $2{,}332$, the Hurewicz--Whitehead rule to $2{,}320$, and Conjecture~C1 removes the final $60$ unwitnessed dimension-$\le 1$ fixed-point profiles to reach $2{,}260$.
+
+\section{Structured Recipe Search and Computational Witness Coverage}
+
+To realise all $2{,}260$ allowed profiles, the study developed a structured algebraic-topological recipe language (\texttt{tools/finite\_poset\_constructions.py}) together with specialised hard-row builders (\texttt{tools/finite\_t0\_hard\_rows.py}). Every recipe builds a finite poset from atomic base spaces using homotopy-controlled operators:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Presentation complexes} (\texttt{presentation}): given a finite presentation $\langle g_1, \dots, g_m \mid r_1, \dots, r_k \rangle$, builds a 1-skeleton as a wedge of 4-point circles $C_4$, attaches each relator of length $L$ via the non-Hausdorff mapping cylinder of a crown $C_{2L}$ onto its edge path, and cones off each crown by a single maximal point. This yields finite $T_0$ models of $\R P^2$ ($13$ pts), $M(\Z/3,1)$ ($17$ pts), the torus ($24$ pts), Klein bottle ($24$ pts), genus-2 surface ($46$ pts), $S_{3b}$ ($37$ pts), the binary icosahedral complex $P(2I)$ ($77$ pts), and the Higman complex $K$ ($97$ pts).
+  \item \textbf{Wedges, products, suspensions, and disjoint unions:} wedges at a common maximal point realise free products on $\pi_1$ and add reduced homology; product orders realise direct products on $\pi_1$ and K\"unneth products on homology; suspensions shift homology and yield simply connected spaces when applied to connected inputs.
+  \item \textbf{Graphs of finite spaces} (\cref{ch:hard-rows-open}): glue finite vertex and edge posets via order-preserving attaching maps to realise all $148$ Kan--Thurston rows (aspherical spaces with nonabelian torsion-free $\pi_1$ and perfect or torsion homology) and all $40$ perfect-$\pi_1$ torsion rows.
+  \item \textbf{Decorations} (\texttt{tools/finite\_poset\_decorate.py}): apply beat-point attachments, semiregularisation, and twin-copy symmetries to sweep every compatible point-set and automorphism fibre over each homotopy key.
+\end{itemize}
+
+All $2{,}260$ allowed profiles have explicit finite poset witnesses computed by this pipeline. Crucially, the study distinguishes between verification levels:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Lean-certified upper bound:} \cref{thm:upper-bound-2260} ($\le 2{,}260$) is 100\% proved in Lean~4.
+  \item \textbf{Computational lower bound (2,260/2,260):} every allowed row has an explicit finite poset whose 17 order coordinates, Euler characteristic, integral homology (via sparse Smith normal form on the order complex), automorphism group, and fixed-point property (via SAT / propagation) are computed directly, and whose $\pi_1$ and asphericity are established by transfer rules, edge-path presentations, Todd--Coxeter coset enumeration, Knuth--Bendix rewriting, permutation representations, or one-relator / small-cancellation criteria \cite{lyndon-schupp1977}.
+  \item \textbf{Single literature hypothesis:} the asphericity of the 97-point Higman presentation complex $K$ (and hence of the Kan--Thurston rows constructed from $K$) rests on the published result of Dyer--Vasquez \cite{dyer-vasquez1973} as cited in Baumslag--Dyer--Heller \cite{bdh1980}, which is not yet formalised in Lean~4.
+\end{enumerate}
+
+\section{Multi-Target Witness Reduction and Lean Replay Certificates}
+
+Initial constructions for the hardest rows reached up to $6{,}786$ points, far too large for direct Lean kernel checking. A multi-target test-case reducer (\texttt{tools/finite\_t0\_reduce.py}) shrinks all $2{,}260$ witnesses simultaneously using delta-debugging block deletions, single-point deletions (automatically classified as beat-point or weak-point deletions), cover contractions and deletions, chain-to-$V$ rewrites, component swaps, and recipe thinning, ordered shortlex by (cardinality, comparable pairs, canonical encoding).
+
+In parallel, substantial Lean~4 replay machinery has been built under \texttt{Wip/FiniteT0Reduction*.lean} to verify individual hard certificates inside the Lean kernel:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Fixed-point pruning and LRAT/RUP refutations:} domain-pruning failed-image probes certify $\FPP$ directly in Lean on large posets---including the 84-, 93-, 138-, and 142-point samples and a 296-point Higman core (\texttt{FiniteT0ReductionPendingFPPWtw02d}, 4,815 probes).
+  \item \textbf{Group-theoretic and homological obstructions:} Lean modules check Tietze derivations, permutation actions with integral weights (proving infinitude), cyclic-subgroup coset tables, HNN torsion-freeness via Britton's lemma, free-abelian torus obstructions, and regular-cover Euler/homology obstructions for asphericity.
+  \item \textbf{Simplicial collapses and Quillen fibre contractions:} Lean modules certify weak homotopy preservation for finite simplicial collapse sequences and Quillen fibre criteria \cite{quillen1978}.
+\end{itemize}
+Upgrading the remaining computational witnesses of the 2,260 rows into a complete kernel-checked Lean~4 lower bound---matching \cref{thm:exact-230} for the 23 projected properties---is the natural next milestone for Volume~3.

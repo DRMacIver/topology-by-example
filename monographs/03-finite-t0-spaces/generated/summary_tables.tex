@@ -1,0 +1,38 @@
+\begin{table}[htbp]
+\centering
+\caption{Size distribution of the 230 Lean-certified projected witnesses (\texttt{Slices/FiniteT0/Witnesses/}).}\label{tab:witness-230-sizes}
+\begin{tabular}{lrr}
+\toprule
+Cardinality band & Witnesses & Share of 230 \\
+\midrule
+0--4 points & 24 & 10.4\% \\
+5--7 points & 85 & 37.0\% \\
+8--10 points & 58 & 25.2\% \\
+11--20 points & 29 & 12.6\% \\
+21--40 points & 21 & 9.1\% \\
+41--120 points & 12 & 5.2\% \\
+121--213 points & 1 & 0.4\% \\
+\midrule
+\textbf{Total} (max 213 pts, 3,440 pts combined) & \textbf{230} & \textbf{100.0\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Reduction ladder for the 32-property finite $T_0$ upper bound (\texttt{FullUpperBound.ncard\_realisedRows\_le}).}\label{tab:bound-ladder-32}
+\begin{tabular}{lr}
+\toprule
+Proved Theory Layer Added & Remaining Allowed Profiles \\
+\midrule
+Lean export of 23-property clauses + 17 typed rules & 19,051 \\
++ Canonical content implications (wrapped for finite $T_0$) & 4,620 \\
++ Elementary finite order and component rules & 3,146 \\
++ Aspherical abelian torus Euler rule & 3,082 \\
++ Hatcher Prop.~2.45 (aspherical $\Rightarrow$ torsion-free $\pi_1$) & 2,428 \\
++ Prop.~2.45 corollaries (torsion-free homology, $\chi\neq 0$, acyclicity) & 2,332 \\
++ Hurewicz--Whitehead rule (simply connected $\land$ acyclic $\Rightarrow$ aspherical) & 2,320 \\
++ Conjecture C1 ($\dim\le 1 \land \mathrm{FPP} \Rightarrow$ simply connected) & \textbf{2,260} \\
+\bottomrule
+\end{tabular}
+\end{table}

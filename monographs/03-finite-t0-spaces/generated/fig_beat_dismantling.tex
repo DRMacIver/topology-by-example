@@ -1,0 +1,57 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % Stage 1: Decorated C4 (6 points, two beat points b1, b2)
+  \begin{scope}[shift={(0,0)}]
+    \draw[boxrule, rounded corners=2pt, fill=boxbg!50] (0,0) rectangle (3.6,2.8);
+    \node[font=\scriptsize\sffamily\bfseries, text=linknavy] at (1.8,2.55) {1. Decorated $C_4$ (6 pts)};
+    \coordinate (a0) at (0.8,0.6);
+    \coordinate (a1) at (2.0,0.6);
+    \coordinate (b0) at (0.8,1.55);
+    \coordinate (b1) at (2.0,1.55);
+    \coordinate (u1) at (2.95,1.55);
+    \coordinate (u2) at (2.95,2.15);
+    \draw[linknavy!85, line width=0.8pt] (a0)--(b0) (a0)--(b1) (a1)--(b0) (a1)--(b1);
+    \draw[amber, line width=0.85pt, densely dashed] (a1)--(u1) (u1)--(u2);
+    \filldraw[draw=linknavy, fill=linknavy] (a0) circle (2.4pt) (a1) circle (2.4pt);
+    \filldraw[draw=linknavy, fill=white, line width=0.8pt] (b0) circle (2.4pt) (b1) circle (2.4pt);
+    \filldraw[draw=amber, fill=amber!35, line width=0.8pt] (u1) circle (2.6pt) (u2) circle (2.6pt);
+    \node[font=\tiny\sffamily, text=amber, anchor=west] at (3.02,2.15) {$x_2$};
+    \node[font=\tiny\sffamily, text=amber, anchor=west] at (3.02,1.55) {$x_1$};
+    \node[font=\tiny\sffamily, text=black!65] at (1.8,0.22) {$x_2$ is down-beat ($\hat{D}_{x_2}=\{x_1\}$)};
+  \end{scope}
+  \draw[-{Stealth[length=5pt]}, accentteal, line width=0.9pt] (3.75,1.4) -- (4.55,1.4)
+    node[midway, above, font=\tiny\sffamily, text=accentteal] {delete $x_2$};
+
+  % Stage 2: 5 points, x1 is down-beat
+  \begin{scope}[shift={(4.7,0)}]
+    \draw[boxrule, rounded corners=2pt, fill=boxbg!50] (0,0) rectangle (3.6,2.8);
+    \node[font=\scriptsize\sffamily\bfseries, text=linknavy] at (1.8,2.55) {2. Intermediate (5 pts)};
+    \coordinate (a0) at (0.8,0.6);
+    \coordinate (a1) at (2.0,0.6);
+    \coordinate (b0) at (0.8,1.55);
+    \coordinate (b1) at (2.0,1.55);
+    \coordinate (u1) at (2.95,1.55);
+    \draw[linknavy!85, line width=0.8pt] (a0)--(b0) (a0)--(b1) (a1)--(b0) (a1)--(b1);
+    \draw[amber, line width=0.85pt, densely dashed] (a1)--(u1);
+    \filldraw[draw=linknavy, fill=linknavy] (a0) circle (2.4pt) (a1) circle (2.4pt);
+    \filldraw[draw=linknavy, fill=white, line width=0.8pt] (b0) circle (2.4pt) (b1) circle (2.4pt);
+    \filldraw[draw=amber, fill=amber!35, line width=0.8pt] (u1) circle (2.6pt);
+    \node[font=\tiny\sffamily, text=amber, anchor=west] at (3.02,1.55) {$x_1$};
+    \node[font=\tiny\sffamily, text=black!65] at (1.8,0.22) {$x_1$ is down-beat ($\hat{D}_{x_1}=\{a_1\}$)};
+  \end{scope}
+  \draw[-{Stealth[length=5pt]}, accentteal, line width=0.9pt] (8.45,1.4) -- (9.25,1.4)
+    node[midway, above, font=\tiny\sffamily, text=accentteal] {delete $x_1$};
+
+  % Stage 3: Minimal core C4 (4 points, no beat points)
+  \begin{scope}[shift={(9.4,0)}]
+    \draw[boxrule, rounded corners=2pt, fill=boxbg!50] (0,0) rectangle (3.6,2.8);
+    \node[font=\scriptsize\sffamily\bfseries, text=linknavy] at (1.8,2.55) {3. Minimal Core $C_4$ (4 pts)};
+    \coordinate (a0) at (1.1,0.65);
+    \coordinate (a1) at (2.5,0.65);
+    \coordinate (b0) at (1.1,1.75);
+    \coordinate (b1) at (2.5,1.75);
+    \draw[linknavy!85, line width=0.85pt] (a0)--(b0) (a0)--(b1) (a1)--(b0) (a1)--(b1);
+    \filldraw[draw=linknavy, fill=linknavy] (a0) circle (2.5pt) (a1) circle (2.5pt);
+    \filldraw[draw=linknavy, fill=white, line width=0.85pt] (b0) circle (2.5pt) (b1) circle (2.5pt);
+    \node[font=\tiny\sffamily, text=black!65] at (1.8,0.22) {No beat points (Stong core)};
+  \end{scope}
+\end{tikzpicture}

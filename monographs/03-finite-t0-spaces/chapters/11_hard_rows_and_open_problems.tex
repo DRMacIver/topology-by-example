@@ -1,0 +1,81 @@
+\chapter{Graphs of Finite Spaces, Hard Rows, and Open Problems}
+\label{ch:hard-rows-open}
+
+Even after deploying all standard operators (wedges, products, suspensions, disjoint unions, presentation complexes, and beat-point decorations), $200$ of the $2{,}260$ allowed profiles lay beyond elementary constructions:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{148 Kan--Thurston rows:} aspherical finite $T_0$ spaces whose fundamental group is nonabelian (hence infinite and torsion-free) and whose homology is perfect ($H_1 = 0$), has torsion, or is rationally acyclic.
+  \item \textbf{40 perfect-$\pi_1$ torsion rows:} non-aspherical spaces with $H_1 = 0$ and infinite, nonabelian $\pi_1$ with torsion.
+  \item \textbf{12 remaining connected rows:} two rationally acyclic, non-aspherical homotopy types with $\FPP$.
+\end{itemize}
+All $200$ rows are witnessed computationally (\texttt{tools/finite\_t0\_hard\_rows.py}) by $24$ base spaces ($37$ to $6{,}786$ points) constructed as \emph{finite graphs of spaces} built from the 97-point Higman complex $K$ (\cref{fig:acyclic-complexes}).
+
+\section{Graphs of Finite Spaces as Posets}
+
+\begin{construction}[Finite graph of spaces]
+\label{const:graph-of-spaces}
+Let $\Gamma$ be a finite graph with a finite poset $V_v$ assigned to each vertex $v$, a finite poset $E_e$ assigned to each edge $e = (v, w)$, and order-preserving attaching maps $f_e \colon E_e \to V_v$ and $g_e \colon E_e \to V_w$. Form the disjoint union $\bigsqcup_v V_v \sqcup \bigsqcup_e E_e$ and adjoin the covering relations $x < y$ whenever $x \in E_e$ and either $y \in V_v$ with $f_e(x) \le y$ or $y \in V_w$ with $g_e(x) \le y$, taking the transitive closure.
+\end{construction}
+
+Because points in distinct edge posets or distinct vertex posets are incomparable, every chain in the resulting finite poset lies either inside a single vertex poset or inside one edge poset together with one of its endpoints. By McCord's theorem and Barmak's mapping-cylinder lemma \cite{barmak2011}, the order complex realises the iterated double mapping cylinder (the classical topological graph of spaces). Consequently:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Asphericity (Whitehead / BDH \cite{bdh1980,hatcher2002}):} If every vertex and edge space is connected and aspherical and every attaching map induces an injection on $\pi_1$, then the graph of spaces is aspherical, with $\pi_1$ equal to the fundamental group of the corresponding graph of groups.
+  \item \textbf{Torsion-freeness (Bass--Serre \cite{serre1980}):} Every finite-order element of the fundamental group of a graph of groups fixes a vertex of the Bass--Serre tree and is conjugate into a vertex group; thus if every vertex group is torsion-free, so is $\pi_1$.
+  \item \textbf{Homology via Mayer--Vietoris:} When the pieces have free homology, $H_n \cong \operatorname{coker} \varphi_n \oplus \ker \varphi_{n-1}$ for $\varphi_n \colon \bigoplus_e H_n(E_e) \to \bigoplus_v H_n(V_v)$. Using determinant-$2$ maps between torus edges $C_8 \times C_4$ or $C_8 \times C_8$ and vertex pieces $W = T^2 \cup_{u=a} K$ or $P = K \times C_4$ forces $H_1 = 0$ (via a unimodular $H_1$ map) while injecting $\Z/2$ torsion into $H_2$ (via $\det = 2$ on $H_2$)!
+\end{itemize}
+
+\section{The Kan--Thurston Hard-Row Architectures}
+
+\Cref{fig:graph-of-spaces} illustrates six core graph-of-spaces blocks from \texttt{tools/finite\_t0\_hard\_rows.py} (building on Higman's complex $K$ with loop $a \in G$ of infinite order, $P = K \times C_4$ of $388$ points with $\pi_1 = G \times \Z$, and $W = T^2 \cup_{u=a} K$):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $X_7$ ($109$ pts): glues $K$ to $C_4$ along $a = c^2$, giving $H_1 = \Z/2$, $H_2 = 0$, $\chi = 1$, and $\pi_1 = G *_{a=c^2} \Z$ (aspherical, rationally acyclic, torsion in $H_1$).
+  \item $X_A$ ($198$ pts): Baumslag--Dyer--Heller's group-theoretic suspension $K \cup_a K$ \cite{bdh1980}, with $H_1 = 0$, $H_2 = \Z$, $\chi = 2$, $\pi_1 = G *_{\Z} G$.
+  \item $X_8$ ($537$ pts) and $WTW$ ($298$ pts): determinant-$2$ torus gluings producing $H_1 = 0$ with $2$-torsion in $H_2$ ($H_2 = \Z/2$ for $X_8$ with $\chi = 1$; $H_2 = \Z \oplus \Z/2$ for $WTW$ with $\chi = 2$).
+  \item $X_B$ ($792$ pts) and $X_C$ ($856$ pts): glue two copies of $P = K \times C_4$ along a torus edge with swapped coordinates $(a_1, t_1) \leftrightarrow (t_2, a_2)$, realising aspherical homology $3$-spheres ($H_1 = H_2 = 0$, $H_3 = \Z$, $\chi = 0$ for $X_B$) and $2$-torsion in $H_2$ with $\chi = 0$ ($H_2 = \Z/2$, $H_3 = \Z$ for $X_C$).
+\end{itemize}
+Further combinations ($PPP$ at $1{,}196$ pts, $C_{2\mathrm{sym}}$ at $1{,}324$ pts, $X_B \cup_K X_B$ at $1{,}681$ pts, $X_C \cup_K X_B$ at $1{,}745$ pts) supply negative Euler characteristics and $\Z/2$-symmetric fixed-point-free automorphisms, completing all $148$ Kan--Thurston rows. The $40$ perfect-$\pi_1$ torsion rows and $12$ remaining connected rows are realised by wedges of $P(2I)$, $S_{3b}$, $M(\Z/2,2)$, $S^2$, and $S^3$.
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_graph_of_spaces}
+  \caption{Graph-of-spaces architectures for six principal Kan--Thurston blocks ($X_7, X_A, X_8, X_B, X_C, WTW$) built from the 97-point Higman complex $K$, $P = K \times C_4$, and $W = T^2 \cup_{u=a} K$.}
+  \label{fig:graph-of-spaces}
+\end{figure}
+
+\section{The Deferred 93-Point Open-Problem Space (\texttt{22851dff})}
+
+During the December~2026 replay of $660$ pending candidate posets produced by the multi-target witness reducer (\texttt{notes/finite-spaces-study/pending-pool-resolution.md}), $659$ candidates achieved complete computed profiles, leaving exactly \emph{one} irreducible mystery: the 93-point space \texttt{finite-presentation-22851dff} (recorded in \texttt{content/spaces/finite-presentation-22851dff/} and formalised in \texttt{Spaces/FinitePresentation22851dff.lean}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_open_22851dff}
+  \caption{Bundled Hasse diagram of the 93-point open-problem space \texttt{finite-presentation-22851dff} ($93$ points, $213$ covers, layer profile $42$--$45$--$6$).}
+  \label{fig:open-22851dff}
+\end{figure}
+
+Its poset (\cref{fig:open-22851dff}) consists of two relator crowns of lengths $20$ and $22$ (points $0\text{--}39$ and $40\text{--}83$) glued through $9$ incidence and cone points ($84\text{--}92$). Lean~4 certifies that this exact 93-point space is path-connected and \emph{integrally acyclic} ($\tilde{H}_*(X; \Z) = 0$, $\chi = 1$, hence $\FPP$), and that its fundamental group has the balanced length-21 presentation
+\[
+  \pi_1(X) \;\cong\; \langle a, b \mid AbbAbAABBA,\; AAAbbABAbaB \rangle \qquad (A = a^{-1},\; B = b^{-1}),
+\]
+whose abelianisation is trivial (checked in \texttt{Wip/FiniteT0ReductionGroupPerfectCandidate.lean}).
+
+\begin{openproblem}[Fundamental group and asphericity of \texttt{finite-presentation-22851dff}]
+\label{open:22851dff}
+Let $G = \langle a, b \mid AbbAbAABBA,\; AAAbbABAbaB \rangle$ be the fundamental group of the 93-point acyclic space $X = \text{\texttt{finite-presentation-22851dff}}$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Is $G$ trivial (equivalently, is $X$ simply connected, or is $G$ abelian)?
+  \item Is $G$ finite?
+  \item Is $G$ torsion-free?
+  \item Is $X$ aspherical?
+\end{enumerate}
+\end{openproblem}
+
+Extensive computational attacks have left \cref{open:22851dff} completely open: multiple ACE coset-enumeration schedules reached $120$ million coset allocations without closing over the trivial subgroup (though $32$ of $48$ trials on two-generator subgroups found index $1$); exhaustive permutation-representation searches found no noncommuting images in degrees $8$ through $15$ and no transitive noncommuting actions in degrees $16$ through $18$; and the presentation lies beyond the published census of short balanced perfect-group presentations through total length $17$ \cite{havas-ramsay2003} and outside the selected length-24 tables. Depending on the resolution of $G$, this 93-point space fits five distinct allowed rows of the 32-property study---and would shrink the incumbent witness for three of them.
+
+\section{Open Directions for Volume 3}
+
+As a first draft (`v0.1.0`) of Volume~3, this monograph establishes a complete Lean-certified classification of the 23 projected properties ($230$ profiles) and an unconditional Lean-certified upper bound of $2{,}260$ profiles on all $32$ properties, backed by computational witnesses for every allowed profile. Three clear mathematical milestones define the road to Version~1.0:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Kernel-certified 32-property lower bound:} Extend the Lean~4 witness-replay infrastructure (\texttt{Wip/FiniteT0Reduction*.lean}, \texttt{FiniteT0FullHomologyCert*.lean}, \texttt{FiniteT0FullPi1Cert*.lean}) to certify all $2{,}260$ reduced witnesses inside Lean, upgrading \cref{thm:upper-bound-2260} from an inequality $\le 2{,}260$ to an exact equality $= 2{,}260$.
+  \item \textbf{Formalising Higman's complex asphericity:} Formalise the Dyer--Vasquez / Baumslag--Dyer--Heller proof \cite{dyer-vasquez1973,bdh1980} that Higman's presentation complex $K$ is aspherical, removing the sole remaining literature hypothesis behind the $148$ Kan--Thurston rows.
+  \item \textbf{Resolving \texttt{finite-presentation-22851dff}:} Determine whether the balanced length-21 presentation of \cref{open:22851dff} defines the trivial group or a nontrivial perfect group (and if nontrivial, whether it is finite, torsion-free, or aspherical).
+\end{enumerate}

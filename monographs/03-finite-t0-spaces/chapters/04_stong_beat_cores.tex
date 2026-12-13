@@ -1,0 +1,69 @@
+\chapter{Stong's Theory: Beat Points, Dismantling, and $H$-Spaces}
+\label{ch:stong-beat-cores}
+
+Whereas weak homotopy equivalence of finite $T_0$ spaces is governed by the geometric realisation of their order complexes (\cref{ch:mccord-homology}), genuine \emph{homotopy equivalence} of finite $T_0$ spaces is completely rigid and combinatorial. In 1966, Robert Stong \cite{stong1966} showed that every finite $T_0$ space deformation retracts onto a unique minimal core obtained by iteratively removing \emph{beat points}. This theory is formalised in \texttt{Slices/FiniteT0/BeatDefs.lean}, \texttt{Beat.lean}, \texttt{Stong.lean}, and \texttt{DismantleCode.lean}.
+
+\section{Up-Beat and Down-Beat Points}
+
+\begin{definition}[Beat points and minimal cores]
+\label{def:beat-point}
+Let $(P, \le)$ be a finite poset and $x \in P$. Write $\hat{U}_x = \{y \in P : x < y\}$ for the strict upper set of $x$ and $\hat{D}_x = \{y \in P : y < x\}$ for the strict lower set of $x$.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $x$ is an \emph{up-beat point} if $\hat{U}_x$ has a unique minimum element $u$ (i.e., $x$ has a unique upper cover $u$, and every $y > x$ satisfies $y \ge u$).
+  \item $x$ is a \emph{down-beat point} if $\hat{D}_x$ has a unique maximum element $d$ (i.e., $x$ has a unique lower cover $d$, and every $y < x$ satisfies $y \le d$).
+  \item $x$ is a \emph{beat point} if it is either an up-beat point or a down-beat point.
+  \item A finite poset with no beat points is called a \emph{minimal finite space} or \emph{Stong core}.
+\end{itemize}
+\end{definition}
+
+If $x$ is a down-beat point with unique lower cover $d$, define the retraction $r \colon P \to P \setminus \{x\}$ by $r(x) = d$ and $r(y) = y$ for $y \neq x$. Because $r$ is order-preserving and satisfies $i \circ r \le \mathrm{id}_P$ pointwise (where $i \colon P \setminus \{x\} \hookrightarrow P$ is the inclusion), \cref{prop:combinatorial-homotopy} immediately implies that $P \setminus \{x\}$ is a \emph{strong deformation retract} of $P$! Dually, deleting an up-beat point retracts $x$ upward to its unique upper cover $u$ with $\mathrm{id}_P \le i \circ r$.
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_beat_dismantling}
+  \caption{Beat-point dismantling of a 6-point decorated circle onto its unique 4-point Stong core $C_4$. Each deletion of a beat point ($x_2$, then $x_1$) is a strong deformation retraction preserving homotopy type and the fixed-point property.}
+  \label{fig:beat-dismantling}
+\end{figure}
+
+\section{Stong's Theorem and Uniqueness of the Core}
+
+Iteratively deleting beat points in any order must terminate at a Stong core $P_{\mathrm{core}} \subseteq P$ (\cref{fig:beat-dismantling}). Remarkably, the resulting core is independent of the deletion order up to order isomorphism \cite{stong1966,barmak2011}.
+
+\begin{theorem}[Stong's theorem]
+\label{thm:stong}
+Let $X$ be a finite $T_0$ space with no beat points (a Stong core).
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Every continuous map $f \colon X \to X$ that is homotopic to $\mathrm{id}_X$ is equal to $\mathrm{id}_X$ (\texttt{Slices/FiniteT0/Stong.lean}).
+  \item Consequently, two Stong cores are homotopy equivalent if and only if they are homeomorphic (order-isomorphic).
+  \item Every finite $T_0$ space $Y$ is homotopy equivalent to a Stong core $Y_{\mathrm{core}}$ obtained by deleting beat points, and $Y_{\mathrm{core}}$ is unique up to homeomorphism.
+  \item A finite $T_0$ space $Y$ is contractible if and only if it is \emph{dismantlable}, i.e., its Stong core is a single point $\{*\}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Fixed Points and Finite $H$-Spaces}
+
+Beat-point dismantling exerts dramatic control over both the fixed-point property and $H$-space structures:
+
+\begin{theorem}[Beat-point invariance of FPP]
+\label{thm:beat-fpp}
+If $x$ is a beat point of a finite $T_0$ space $X$, then $X$ has the fixed-point property if and only if $X \setminus \{x\}$ has the fixed-point property (\texttt{orderFixedPointProperty\_erase\_iff}). Hence $X$ has the fixed-point property if and only if its Stong core $X_{\mathrm{core}}$ does.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Because $X \setminus \{x\}$ is a retract of $X$, the forward direction holds for any retract of any space. Conversely, if $f \colon X \to X$ is order-preserving and $r \colon X \to X \setminus \{x\}$ is the beat-point retraction (say $r(x) = d < x$), then $r \circ f|_{X \setminus \{x\}}$ has a fixed point $y \in X \setminus \{x\}$. Either $f(y) = y$ directly, or $f(y) = x$ and $y = d$, in which case $d < x$ implies $x = f(d) \le f(x)$, so iterating $f$ on the finite chain $x \le f(x) \le f^2(x) \le \cdots$ reaches a fixed point of $f$.
+\end{proof}
+
+Even stronger is Stong's collapse of finite $H$-spaces (\texttt{contractibleSpace\_of\_admitsHSpaceStructure}):
+
+\begin{theorem}[Characterisation of finite $H$-spaces]
+\label{thm:finite-hspaces}
+Let $X$ be a finite $T_0$ space.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item If $X$ is connected and admits an $H$-space structure (a continuous multiplication $\mu \colon X \times X \to X$ with a two-sided homotopy identity $e \in X$), then $X$ is contractible!
+  \item In general, a finite $T_0$ space $X$ admits an $H$-space structure if and only if the connected component of the identity element $e$ is contractible (i.e., some connected component of $X$ has a 1-point Stong core).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Weak points vs.\ beat points]
+Following Barmak and Minian \cite{barmak-minian2007,barmak2011}, a point $x \in P$ is called a \emph{weak point} if either $\hat{U}_x$ or $\hat{D}_x$ is contractible (dismantlable), rather than merely having a unique minimum or maximum. Deleting a weak point preserves the \emph{weak homotopy type} (and therefore $\pi_1$, asphericity, all homology groups, and $\chi$), though it need not preserve homotopy type, $H$-space structure, or the fixed-point property. Weak-point reduction plays a major role in the computational witness reducer (\cref{ch:full-2260}), while beat-point deletion is the workhorse of the Lean-certified 230-row classification (\cref{ch:projected-230}).
+\end{remark}

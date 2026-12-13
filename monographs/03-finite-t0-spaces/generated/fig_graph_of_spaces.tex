@@ -1,0 +1,74 @@
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  vspace/.style={draw=linknavy, fill=boxbg, rounded corners=3pt, line width=0.8pt,
+                 minimum width=1.60cm, minimum height=0.72cm, align=center, font=\scriptsize\sffamily},
+  espace/.style={draw=accentteal, fill=accentteal!10, rounded corners=2pt, line width=0.7pt,
+                 minimum width=1.22cm, minimum height=0.52cm, align=center, font=\tiny\sffamily},
+  maparr/.style={-{Stealth[length=4.5pt]}, linknavy!85, line width=0.75pt},
+]
+  % Panel 1: X7 (109 pts)
+  \begin{scope}[shift={(0, 3.8)}]
+    \node[anchor=west, font=\scriptsize\sffamily\bfseries, text=linknavy] at (0, 1.05)
+      {$X_7$ (109 pts): $H_1=\mathbb{Z}/2$, $H_2=0$, $\chi=1$};
+    \node[vspace] (k1) at (0.95, 0.25) {$K$\\[-2pt]{\tiny 97 pts, $\pi_1=G$}};
+    \node[espace] (e1) at (3.45, 0.25) {$C_8$\\[-2pt]{\tiny circle edge}};
+    \node[vspace] (c1) at (5.95, 0.25) {$C_4$\\[-2pt]{\tiny 4 pts, $\pi_1=\mathbb{Z}$}};
+    \draw[maparr] (e1) -- node[above=2pt, font=\tiny] {$a$} (k1);
+    \draw[maparr] (e1) -- node[above=2pt, font=\tiny] {$c^2$} (c1);
+  \end{scope}
+
+  % Panel 2: XA (198 pts)
+  \begin{scope}[shift={(7.5, 3.8)}]
+    \node[anchor=west, font=\scriptsize\sffamily\bfseries, text=linknavy] at (0, 1.05)
+      {$X_A$ (198 pts): $H_1=0$, $H_2=\mathbb{Z}$, $\chi=2$};
+    \node[vspace] (ka) at (0.95, 0.25) {$K_1$\\[-2pt]{\tiny 97 pts}};
+    \node[espace] (ea) at (3.45, 0.25) {$C_4$\\[-2pt]{\tiny circle edge}};
+    \node[vspace] (kb) at (5.95, 0.25) {$K_2$\\[-2pt]{\tiny 97 pts}};
+    \draw[maparr] (ea) -- node[above=2pt, font=\tiny] {$a_1$} (ka);
+    \draw[maparr] (ea) -- node[above=2pt, font=\tiny] {$\rho(a_2)$} (kb);
+  \end{scope}
+
+  % Panel 3: X8 (537 pts)
+  \begin{scope}[shift={(0, 1.9)}]
+    \node[anchor=west, font=\scriptsize\sffamily\bfseries, text=linknavy] at (0, 1.05)
+      {$X_8$ (537 pts): $H_1=0$, $H_2=\mathbb{Z}/2$, $\chi=1$};
+    \node[vspace] (w) at (0.95, 0.25) {$W = T^2\cup_{u=a}K$\\[-2pt]{\tiny $H_1=\mathbb{Z},\,H_2=\mathbb{Z}$}};
+    \node[espace] (e8) at (3.55, 0.25) {$C_8\times C_4$\\[-2pt]{\tiny torus edge}};
+    \node[vspace] (p) at (6.05, 0.25) {$P = K\times C_4$\\[-2pt]{\tiny 388 pts, $G\times\mathbb{Z}$}};
+    \draw[maparr] (e8) -- node[above=2pt, font=\tiny] {$(2u,v)$} (w);
+    \draw[maparr] (e8) -- node[above=2pt, font=\tiny] {$(t,a)$} (p);
+  \end{scope}
+
+  % Panel 4: XB (792 pts)
+  \begin{scope}[shift={(7.5, 1.9)}]
+    \node[anchor=west, font=\scriptsize\sffamily\bfseries, text=linknavy] at (0, 1.05)
+      {$X_B$ (792 pts): $H_1=H_2=0$, $H_3=\mathbb{Z}$, $\chi=0$};
+    \node[vspace] (p1) at (0.95, 0.25) {$P_1 = K\times C_4$\\[-2pt]{\tiny 388 pts}};
+    \node[espace] (eb) at (3.45, 0.25) {$T^2 = C_4^2$\\[-2pt]{\tiny 16 pts}};
+    \node[vspace] (p2) at (5.95, 0.25) {$P_2 = K\times C_4$\\[-2pt]{\tiny 388 pts}};
+    \draw[maparr] (eb) -- node[above=2pt, font=\tiny] {$(a_1,t_1)$} (p1);
+    \draw[maparr] (eb) -- node[above=2pt, font=\tiny] {$(t_2,a_2)$} (p2);
+  \end{scope}
+
+  % Panel 5: XC (856 pts)
+  \begin{scope}[shift={(0, 0.0)}]
+    \node[anchor=west, font=\scriptsize\sffamily\bfseries, text=linknavy] at (0, 1.05)
+      {$X_C$ (856 pts): $H_1=0$, $H_2=\mathbb{Z}/2$, $H_3=\mathbb{Z}$, $\chi=0$};
+    \node[vspace] (q1) at (0.95, 0.25) {$P_1 = K\times C_4$\\[-2pt]{\tiny 388 pts}};
+    \node[espace] (ec) at (3.50, 0.25) {$C_8\times C_8$\\[-2pt]{\tiny det-2 torus}};
+    \node[vspace] (q2) at (6.05, 0.25) {$P_2 = K\times C_4$\\[-2pt]{\tiny 388 pts}};
+    \draw[maparr] (ec) -- node[above=2pt, font=\tiny] {$(2a_1,t_1)$} (q1);
+    \draw[maparr] (ec) -- node[above=2pt, font=\tiny] {$(2t_2,a_2)$} (q2);
+  \end{scope}
+
+  % Panel 6: WTW (298 pts)
+  \begin{scope}[shift={(7.5, 0.0)}]
+    \node[anchor=west, font=\scriptsize\sffamily\bfseries, text=linknavy] at (0, 1.05)
+      {$WTW$ (298 pts): $H_1=0$, $H_2=\mathbb{Z}\oplus\mathbb{Z}/2$, $\chi=2$};
+    \node[vspace] (w1) at (0.95, 0.25) {$W_1$\\[-2pt]{\tiny $T^2_1\cup K_1$}};
+    \node[espace] (ew) at (3.45, 0.25) {$C_8\times C_8$\\[-2pt]{\tiny torus edge}};
+    \node[vspace] (w2) at (5.95, 0.25) {$W_2$\\[-2pt]{\tiny $T^2_2\cup K_2$}};
+    \draw[maparr] (ew) -- node[above=2pt, font=\tiny] {$(2u_1,v_1)$} (w1);
+    \draw[maparr] (ew) -- node[above=2pt, font=\tiny] {$(v_2,2u_2)$} (w2);
+  \end{scope}
+\end{tikzpicture}

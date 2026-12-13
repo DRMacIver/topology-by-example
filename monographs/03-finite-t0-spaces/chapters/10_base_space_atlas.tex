@@ -1,0 +1,88 @@
+\chapter{An Illustrated Atlas of Finite $T_0$ Base Spaces}
+\label{ch:base-space-atlas}
+
+Every one of the $230$ Lean-certified projected profiles and all $2{,}260$ full 32-property profiles is assembled from a remarkably small library of atomic base spaces by applying suspensions, products, wedges, disjoint unions, graphs of spaces, and beat-point decorations. This chapter presents an illustrated atlas of the principal base spaces ($11$ to $97$ points), rendered directly from their exact repository definitions via the Sugiyama layout and edge-bundling pipeline of \cref{ch:diagram-methods}. \Cref{tab:base-spaces} (\cref{app:census}) summarises their numerical invariants and verification status.
+
+\section{Small Homotopy and Fixed-Point Base Models}
+
+\Cref{fig:small-models} gathers four compact base models of $11$ to $14$ points that recur throughout both the 230-row and 2,260-row classifications:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{11-point circle ($C_{11}$):} $11$ points, $17$ covers, layer profile $4$--$4$--$3$ (\texttt{CIRCLE\_ELEVEN\_COVERS} in \texttt{tools/finite\_t0\_fpp\_models.py}). Weakly equivalent to $S^1$, it provides a compact height-2 circle block used by the witness reducer to replace larger circle models during recipe thinning.
+  \item \textbf{Minimal 13-point $\R P^2$:} $13$ points, $24$ covers, layer profile $4$--$6$--$3$, realised as the finite presentation complex of $\langle a \mid a^2 \rangle$. As proved by Barmak and Minian \cite{barmak-minian2007,barmak2011}, $13$ is the minimum possible cardinality of a finite $T_0$ space weakly equivalent to $\R P^2$. It has $\pi_1 \cong \Z/2$, $\chi = 1$, rational acyclicity, and hence $\FPP$ (\cref{thm:lefschetz-finite}), while failing asphericity and integral acyclicity.
+  \item \textbf{14-point double-mapping-cylinder circle (\texttt{circle-model}):} $14$ points, $26$ covers, layer profile $4$--$6$--$4$. Constructed as the double mapping cylinder of degree-1 and degree-2 maps from a circle, it is weakly equivalent to $S^1$ ($\chi = 0$, $\pi_1 \cong \Z$, aspherical) and serves as the base for five rigid and semiregular circle decorations in the 230-row Lean witnesses.
+  \item \textbf{\texttt{z3-sweep-242} ($S^1 \sqcup S^1$):} $14$ points, $14$ covers, layer profile $5$--$7$--$2$. Discovered directly by the Z3 solver-guided search (\texttt{tools/data/finite\_poset\_bases.json}), this disconnected space collapses to two circles, illustrating how solver search uncovers asymmetric minimal witnesses with $\chi = 0$ and nontrivial symmetry profiles. Notice the single dashed long-span cover jumping directly from $h = 0$ to $h = 2$.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_small_models_grid}
+  \caption{Four small base spaces ($11$ to $14$ points): the 11-point circle $C_{11}$, the minimal 13-point model of $\R P^2$, the 14-point double mapping cylinder circle, and the Z3-discovered 2-circle witness \texttt{z3-sweep-242}.}
+  \label{fig:small-models}
+\end{figure}
+
+\section{Rigid Posets and Classical Surface Models}
+\label{sec:atlas-surfaces}
+
+\Cref{fig:rigid-surfaces} pairs two asymmetric rigid building blocks with two classical aspherical surface models:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Rigid rooted tree ($14$ pts, $18$ covers, layers $1$--$6$--$7$):} A single minimal root at $h = 0$ makes this space ultraconnected, normal, and contractible ($\chi = 1$, $\FPP$), while the asymmetric branching across layers $h = 1$ and $h = 2$ kills every nontrivial order automorphism (\texttt{rigid}).
+  \item \textbf{Product torus $T^2 = C_4 \times C_4$ ($16$ pts, $32$ covers, layers $4$--$8$--$4$):} The product order of two minimal 4-point circles. Its order complex realises $S^1 \times S^1 = T^2$, giving an aspherical finite space with $\pi_1 \cong \Z^2$ (abelian, infinite, torsion-free), torsion-free homology, and $\chi = 0$. The bundled Hasse diagram reveals the clean bilateral symmetry of the $4$--$8$--$4$ product layers.
+  \item \textbf{Rigid bicycle ($17$ pts, $18$ covers, layers $9$--$8$):} A height-1 poset ($\dim \le 1$) whose order complex is a graph of Euler characteristic $-1$, hence homotopy equivalent to $S^1 \vee S^1$ with free nonabelian fundamental group $F_2$ and trivial automorphism group.
+  \item \textbf{Klein bottle presentation complex ($24$ pts, $48$ covers, layers $8$--$11$--$5$):} Built from $\langle a, b \mid aba^{-1}b \rangle$, this 24-point poset is aspherical with infinite, torsion-free, \emph{nonabelian} $\pi_1 \cong \Z \rtimes \Z$, $\chi = 0$, and $H_1 = \Z \oplus \Z/2$ (providing torsion in homology together with asphericity!). Alongside it, the 17-point presentation complex of $\langle a \mid a^3 \rangle$ models the Moore space $M(\Z/3, 1)$ ($17$ pts, $34$ covers, layers $6$--$8$--$3$), supplying odd-prime torsion in both $\pi_1$ and $H_1$.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_rigid_and_surfaces}
+  \caption{Rigid building blocks and classical surface models ($14$ to $24$ points): the rigid rooted tree, the product torus $C_4 \times C_4$, the rigid bicycle $S^1 \vee S^1$, and the 24-point Klein bottle presentation complex.}
+  \label{fig:rigid-surfaces}
+\end{figure}
+
+\section{The Projective Plane Face Poset and the 33-Point Moore Space}
+
+\Cref{fig:rp2-moore} displays two of the most important Stong cores in the Lean~4 library---both certified with map-search FPP proofs in \texttt{Witnesses/Core00.lean} and \texttt{Witnesses/Core02.lean}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{6-vertex $\R P^2$ face poset (\texttt{core00}, $31$ pts, $60$ covers, layers $6$--$15$--$10$):} The face poset of the minimal 6-vertex triangulation of $\R P^2$ (half of the icosahedron): $6$ vertices at $h = 0$, $15$ edges at $h = 1$, and $10$ triangles at $h = 2$, giving $\chi = 6 - 15 + 10 = 1$. It is rationally acyclic ($\tilde{H}_*(\R P^2; \Q) = 0$) with $H_1 = \Z/2$, $\pi_1 = \Z/2$, and $\dim = 2$ (each triangle lies above $3$ minimal vertices).
+  \item \textbf{33-point Moore space $M(\Z/2, 2)$ (\texttt{core02}, $33$ pts, $72$ covers, layers $2$--$6$--$15$--$10$):} Found by Z3 search seeded with the $\R P^2$ face poset (\texttt{z3-trial-dimension-one}), this poset places two minimal suspension points at $h = 0$ beneath the entire 31-point $\R P^2$ face poset! The bundled diagram makes this structure unmistakable: the two dark minimal nodes at $h = 0$ fan cleanly upward into the $6$ vertices at $h = 1$, forming the non-Hausdorff suspension $\Sigma \R P^2 \simeq M(\Z/2, 2)$. Consequently it is \emph{simply connected}, rationally acyclic (hence $\FPP$), has $H_2 = \Z/2$ (not acyclic, not aspherical), and---because it has only two minimal elements---satisfies $\dim(X) \le 1$ despite having height $3$!
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_rp2_and_moore}
+  \caption{Bundled Hasse diagrams of \texttt{core00} (the 31-point face poset of $\R P^2$) and \texttt{core02} (the 33-point Z3 witness \texttt{z3-trial-dimension-one}, realising $\Sigma\R P^2 \simeq M(\Z/2,2)$ with $\dim \le 1$).}
+  \label{fig:rp2-moore}
+\end{figure}
+
+\section{Balanced $S_3$ Complex and Genus-2 Surface}
+
+\Cref{fig:s3b-genus2} illustrates two larger presentation complexes ($37$ and $46$ points) where edge bundling clarifies the relator structure:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Balanced $S_3$ complex $S_{3b}$ ($37$ pts, $80$ covers, layers $14$--$17$--$6$):} Built from the balanced presentation $\langle a, b \mid a^2,\, aba b^{-2} \rangle$ (\texttt{tools/finite\_t0\_hard\_rows.py}). Unlike the standard 3-relator presentation $\langle a, b \mid a^2, b^2, (ab)^3 \rangle$ (which has $\chi = 2$ and $H_2 = \Z$), the balanced 2-relator presentation has $\chi = 1$, $H_1 = \Z/2$, and $H_2 = 0$, making $S_{3b}$ \emph{rationally acyclic} (hence $\FPP$) with finite \emph{nonabelian} fundamental group $\pi_1 \cong S_3$!
+  \item \textbf{Genus-2 surface presentation complex ($46$ pts, $96$ covers, layers $16$--$21$--$9$):} Realises the closed orientable surface $\Sigma_2$ via $\langle a_1, b_1, a_2, b_2 \mid [a_1, b_1][a_2, b_2] \rangle$. It is aspherical with torsion-free nonabelian $\pi_1$, torsion-free homology, and $\chi = -2$.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_s3b_and_genus2}
+  \caption{Bundled Hasse diagrams of the 37-point balanced $S_3$ complex $S_{3b}$ (rationally acyclic with finite nonabelian $\pi_1 \cong S_3$) and the 46-point genus-2 surface presentation complex $\Sigma_2$.}
+  \label{fig:s3b-genus2}
+\end{figure}
+
+\section{Acyclic Non-Contractible Presentation Complexes}
+
+Separating \texttt{acyclic} ($\tilde{H}_*(X; \Z) = 0$) from \texttt{simplyConnected} requires finite $T_0$ spaces whose fundamental groups are nontrivial \emph{perfect} groups ($G = [G, G]$, so $H_1 = G^{\mathrm{ab}} = 0$) with balanced presentations (so $H_2 = 0$ as well). \Cref{fig:acyclic-complexes} renders the two flagship acyclic non-contractible base spaces of the study using full-width Sugiyama + FDEB hub-confluent bundling:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Binary icosahedral complex $P(2I)$ ($77$ pts, $178$ covers, layers $34$--$37$--$6$):} Presentation complex of $\langle r, s \mid r^2 = s^3 = (s^{-1}r)^5 \rangle$, whose fundamental group is the binary icosahedral group $2I$ of order $120$ (finite, nonabelian, perfect, with torsion). It is integrally acyclic ($\tilde{H}_*(P(2I); \Z) = 0$, $\chi = 1$, hence $\FPP$), yet \emph{not} aspherical (by \cref{thm:hatcher-245}, since $\pi_1$ has torsion). Notice the $6$ maximal nodes at $h = 2$, into which the bundled relator crowns fan cleanly.
+  \item \textbf{Higman presentation complex $K$ ($97$ pts, $216$ covers, layers $40$--$45$--$12$):} Presentation complex of Higman's 4-generator, 4-relator group \cite{higman1951}
+  \[
+    G \;=\; \langle a, b, c, d \mid aba^{-1} = b^2,\; bcb^{-1} = c^2,\; cdc^{-1} = d^2,\; dad^{-1} = a^2 \rangle.
+  \]
+  $G$ is infinite, nonabelian, torsion-free, and has no nontrivial finite quotients; $K$ is integrally acyclic ($\chi = 1$, $\FPP$) and serves as the fundamental building block for all $148$ Kan--Thurston aspherical rows (\cref{ch:hard-rows-open}). Its asphericity is a published result of Dyer--Vasquez \cite{dyer-vasquez1973} as cited in Baumslag--Dyer--Heller \cite{bdh1980}.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_acyclic_complexes}
+  \caption{Full-width layered Hasse diagrams with force-directed and hub-confluent edge bundling: the 77-point binary icosahedral complex $P(2I)$ (acyclic, $|\pi_1| = 120$, not aspherical) and the 97-point Higman presentation complex $K$ (acyclic, infinite torsion-free nonabelian $\pi_1 = G$).}
+  \label{fig:acyclic-complexes}
+\end{figure}
