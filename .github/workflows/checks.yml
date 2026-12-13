@@ -5,6 +5,8 @@
 # builds and CI"): Lake re-elaborates every changed module and every module whose imports' public interface
 # changed, and replays the stored messages of the rest, so `lake build --wfail` still fails on any warning, old
 # or new. A weekly scheduled run, and a manual run with `clean` ticked, build the library from scratch instead.
+# On a pull request the Lean job builds and lints only when Lean inputs change; when only discovery inputs
+# change it runs discovery on main's cached build of the base commit (see the job's first step).
 
 name: Checks
 
@@ -76,6 +78,10 @@ jobs:
     runs-on: ubuntu-latest
     # Clean runs also lint nearly 3,000 solution modules after a full build.
     timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.clean) && 360 || 180 }}
+    # `actions: read` lets a pull request look up main's build cache and Checks runs.
+    permissions:
+      contents: read
+      actions: read
     env:
       # 'true' on the scheduled run and on a manual run with `clean` ticked.
       CLEAN: ${{ github.event_name == 'schedule' || inputs.clean == true }}
@@ -83,32 +89,65 @@ jobs:
       - uses: actions/checkout@v7
 
       # Branch protection requires this job by name, so we filter inside the job rather than at
-      # workflow level: on a pull request that touches no Lean or discovery inputs,
-      # skip cache restores and Lean compilation while keeping the required status check green.
-      # Pushes to main, scheduled clean builds and manual runs always execute in full.
+      # workflow level, and a skipped step still leaves the check green. On a pull request:
+      #   build   — the Lean build or lint can change: lean/ (except the separate Textbooks
+      #             package and Markdown), the scripts the build and lint steps run, this file.
+      #             Generated Lean is committed and the Python job checks it is up to date, so a
+      #             content/ or crosswalk change that alters it shows up under lean/.
+      #   library — the steps that need a compiled library (discovery) or Mathlib's sources (the
+      #             Counterexamples test) also read content/, data/, the open-problem catalogue and
+      #             the Python package. If only these changed, they run on main's cached build of
+      #             the base commit, with no Lean compilation and no lint.
+      # Otherwise nothing Lean runs. Pushes to main, clean and manual runs always do everything.
+      # `base` is the commit whose main build to restore: a pull request's merge commit's first
+      # parent (the payload's base.sha can lag behind it), or a push's previous main tip.
       - name: Check whether Lean inputs changed
         id: scope
         env:
           EVENT: ${{ github.event_name }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
-          if [ "$EVENT" != "pull_request" ] || [ "$CLEAN" = "true" ] || [ -z "$BASE_SHA" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
+          base=
+          if [ "$EVENT" = pull_request ]; then
+            # The checkout is shallow, so read the parent from the commit object itself.
+            base=$(git cat-file -p HEAD | sed -n 's/^parent //p' | head -n 1)
+            base=${base:-$BASE_SHA}
+          elif [ "$EVENT" = push ] && [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != 0000000000000000000000000000000000000000 ]; then
+            base=$BEFORE_SHA
+          fi
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          if [ "$EVENT" != pull_request ] || [ "$CLEAN" = true ] || [ -z "$base" ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+            echo "library=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '^(lean/|content/|data/crosswalks/steen-seebach--mathlib/|data/open-problems/solutions/|notes/open-problems-survey/catalogue\.json|src/topology_by_example/|tools/(prune_lean_cache\.py|theory_pipeline\.py|lean_env_export\.lean|lean_build_profile\.py|gen_finite_t0_compact\.py)|\.github/workflows/checks\.yml$)'; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
+          git fetch --no-tags --depth=1 origin "$base"
+          changed=$(git diff --name-only "$base" HEAD)
+          # The finite T₀ benchmark step below reads this list.
+          printf '%s\n' "$changed" > "$RUNNER_TEMP/changed-inputs"
+          build_paths='^(lean/|tools/(prune_lean_cache|lean_solution_lint|lean_build_profile|gen_finite_t0_compact|gen_finite_t0_catalogue)\.py$|\.github/workflows/checks\.yml$)'
+          not_build='^lean/(Textbooks/|.*\.md$)'
+          library_paths='^(content/|data/|notes/open-problems-survey/|src/topology_by_example/|tools/(theory_pipeline\.py|lean_env_export\.lean)$|tests/test_mathlib_crosswalk_data\.py$|pyproject\.toml$|uv\.lock$)'
+          not_library='^src/topology_by_example/site/'
+          if grep -Ev "$not_build" <<< "$changed" | grep -Eq "$build_paths"; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+            echo "library=true" >> "$GITHUB_OUTPUT"
+          elif grep -Ev "$not_library" <<< "$changed" | grep -Eq "$library_paths"; then
+            echo "build=false" >> "$GITHUB_OUTPUT"
+            echo "library=true" >> "$GITHUB_OUTPUT"
+            echo "No Lean inputs changed; running discovery on main's build of $base, without building or linting."
           else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "No Lean inputs changed in this pull request; skipping Lean build and lint."
+            echo "build=false" >> "$GITHUB_OUTPUT"
+            echo "library=false" >> "$GITHUB_OUTPUT"
+            echo "No Lean or discovery inputs changed in this pull request; skipping the Lean job's steps."
           fi
 
       # The toolchain and the dependencies with their prebuilt oleans (Mathlib's from its cache),
       # keyed on the toolchain and the manifest. Saved, on a miss, as soon as they are verified.
       - name: Restore the toolchain and dependencies
         id: deps
-        if: steps.scope.outputs.run == 'true'
+        if: steps.scope.outputs.library == 'true'
         uses: actions/cache/restore@v6
         with:
           path: |
@@ -118,7 +157,7 @@ jobs:
 
       # Used only to install elan (the toolchain comes from lean/lean-toolchain); the steps below
       # run Lake themselves, so that the build can use our own cache and never builds Mathlib.
-      - if: steps.scope.outputs.run == 'true'
+      - if: steps.scope.outputs.library == 'true'
         uses: leanprover/lean-action@v1
         with:
           lake-package-directory: lean
@@ -137,7 +176,7 @@ jobs:
       # the job stops here.
       - name: Mathlib's prebuilt cache
         id: mathlib
-        if: steps.scope.outputs.run == 'true'
+        if: steps.scope.outputs.library == 'true'
         working-directory: lean
         env:
           DEPS_HIT: ${{ steps.deps.outputs.cache-hit }}
@@ -153,11 +192,11 @@ jobs:
       # not make the next run fetch them again. Batteries' lint driver (`lake lint`) is built
       # first so that the entry includes it: this compiles its C only, about 15 s, once per entry.
       - name: Build the lint driver
-        if: steps.scope.outputs.run == 'true' && steps.deps.outputs.cache-hit != 'true'
+        if: steps.scope.outputs.library == 'true' && steps.deps.outputs.cache-hit != 'true'
         working-directory: lean
         run: lake build batteries/runLinter
       - name: Save the toolchain and dependencies
-        if: steps.scope.outputs.run == 'true' && steps.deps.outputs.cache-hit != 'true'
+        if: steps.scope.outputs.library == 'true' && steps.deps.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
         with:
           path: |
@@ -168,37 +207,115 @@ jobs:
       # Our own build output (lean/.lake/build) is cached under a prefix naming everything that
       # must discard it wholesale: toolchain, manifest, lakefile (bump v1 to discard it by hand).
       # Main saves under prefix + commit + run attempt (+ "-clean" for a clean run), so
-      # reruns can publish too. Restore the newest matching entry and let Lake's content
-      # hashes decide what to rebuild. Skipped on a clean run; after a toolchain, manifest or lakefile
-      # change it finds nothing, so those runs build from scratch too.
+      # reruns can publish too. Restore the base commit's entry (any attempt) if there is one,
+      # else the newest matching entry, and let Lake's content hashes decide what to rebuild.
+      # Skipped on a clean run; after a toolchain, manifest or lakefile change it finds nothing,
+      # so those runs build from scratch too.
       - name: Build cache key
         id: keys
-        if: steps.scope.outputs.run == 'true'
+        if: steps.scope.outputs.library == 'true'
+        env:
+          BASE: ${{ steps.scope.outputs.base }}
         run: |
           prefix='lean-build-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/lakefile.toml') }}-'
           suffix=; if [ "$CLEAN" = true ]; then suffix=-clean; fi
           echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
           echo "key=$prefix$GITHUB_SHA-$GITHUB_RUN_ATTEMPT$suffix" >> "$GITHUB_OUTPUT"
+          if [ -n "$BASE" ]; then echo "base=$prefix$BASE-" >> "$GITHUB_OUTPUT"; fi
+
+      # Main's runs are serialized by the concurrency group, so a push finds its parent's build
+      # already saved (or never coming). A pull request can start while main is still building
+      # its base commit (the merge that preceded it): restoring an older entry then rebuilds
+      # everything that merge changed. So wait, up to 30 minutes, until the base's entry appears
+      # or no Checks run on main for the base commit is still running its Lean job; then restore
+      # whatever is newest. An API error ends the wait early with a warning.
+      - name: Wait for main's build of the base commit
+        if: >-
+          steps.scope.outputs.library == 'true' && env.CLEAN != 'true'
+          && github.event_name == 'pull_request' && steps.keys.outputs.base != ''
+        timeout-minutes: 35
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BASE: ${{ steps.scope.outputs.base }}
+          BASE_KEY: ${{ steps.keys.outputs.base }}
+        run: |
+          deadline=$((SECONDS + 30 * 60))
+          while :; do
+            if ! cached=$(gh api "repos/$GH_REPO/actions/caches?ref=refs/heads/main&key=$BASE_KEY" --jq '.total_count'); then
+              echo "::warning::could not list caches; not waiting for main's build of $BASE"
+              exit 0
+            fi
+            if [ "$cached" -gt 0 ]; then
+              echo "main's build of $BASE is cached"
+              exit 0
+            fi
+            if ! runs=$(gh api "repos/$GH_REPO/actions/workflows/checks.yml/runs?head_sha=$BASE&branch=main&event=push" \
+                --jq '.workflow_runs[] | select(.status != "completed") | .id'); then
+              echo "::warning::could not list main's runs; not waiting for main's build of $BASE"
+              exit 0
+            fi
+            building=
+            for run in $runs; do
+              # Empty until the job is created, so a queued run counts as building.
+              status=$(gh api "repos/$GH_REPO/actions/runs/$run/jobs" \
+                --jq '.jobs[] | select(.name == "Lean (lake build --wfail, lake lint)") | .status' || echo unknown)
+              if [ "$status" != completed ]; then building=$run; fi
+            done
+            if [ -z "$building" ]; then
+              echo "No Checks run on main is building $BASE; using the newest cached build"
+              exit 0
+            fi
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "::warning::main's build of $BASE (run $building) did not finish within 30 minutes; using the newest cached build"
+              exit 0
+            fi
+            echo "Waiting for main's build of $BASE (run $building)"
+            sleep 60
+          done
+
       - name: Restore our build
         id: build-cache
-        if: steps.scope.outputs.run == 'true' && env.CLEAN != 'true'
+        if: steps.scope.outputs.library == 'true' && env.CLEAN != 'true'
         uses: actions/cache/restore@v6
         with:
           path: lean/.lake/build
           key: ${{ steps.keys.outputs.key }}
-          restore-keys: ${{ steps.keys.outputs.prefix }}
+          restore-keys: |
+            ${{ steps.keys.outputs.base }}
+            ${{ steps.keys.outputs.prefix }}
 
       # Delete the outputs of modules whose source no longer exists (deleted or renamed), so that
       # the cache does not keep them. Lake never uses them (an import of a missing module fails).
       - name: Prune outputs of deleted modules
-        if: steps.scope.outputs.run == 'true' && steps.build-cache.outputs.cache-matched-key != ''
+        if: steps.scope.outputs.build == 'true' && steps.build-cache.outputs.cache-matched-key != ''
         run: python3 tools/prune_lean_cache.py
+
+      # When no Lean input changed, the base commit's build is this commit's build. Discovery
+      # needs it complete and current (it refuses stale oleans), so check that without building;
+      # if main has no complete build of the base, skip discovery here (main runs it after merge).
+      - name: Check main's build of the base commit
+        id: library
+        if: steps.scope.outputs.build != 'true' && steps.scope.outputs.library == 'true'
+        working-directory: lean
+        env:
+          MATCHED: ${{ steps.build-cache.outputs.cache-matched-key }}
+          BASE_KEY: ${{ steps.keys.outputs.base }}
+        run: |
+          if [ -z "$BASE_KEY" ] || [[ "$MATCHED" != "$BASE_KEY"* ]]; then
+            echo "::warning::main's build of the base commit is not cached; skipping discovery"
+          elif ! lake build --no-build --wfail > "$RUNNER_TEMP/no-build.log" 2>&1; then
+            tail -n 40 "$RUNNER_TEMP/no-build.log"
+            echo "::warning::main's cached build of the base commit is incomplete; skipping discovery"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
 
       # Warnings, including Mathlib's standard linter set, are errors. Modules that are up to date
       # replay their stored messages, so an old warning fails the build as a new one does.
       - name: lake build --wfail
         id: build
-        if: steps.scope.outputs.run == 'true'
+        if: steps.scope.outputs.build == 'true'
         working-directory: lean
         run: |
           if [ "$CLEAN" = true ]; then
@@ -215,7 +332,7 @@ jobs:
       # only unrelated dependencies from the library build above cached.
       - name: Check finite T₀ benchmark scope
         id: table-scope
-        if: steps.scope.outputs.run == 'true'
+        if: steps.scope.outputs.build == 'true'
         shell: python
         env:
           EVENT: ${{ github.event_name }}
@@ -290,12 +407,10 @@ jobs:
       # immediately); on scheduled/manual clean runs we lint every OpenProblems/Solutions module as
       # well. Large diffs use the same bounded batches as clean runs.
       - name: lake lint
-        if: steps.scope.outputs.run == 'true'
+        if: steps.scope.outputs.build == 'true'
         working-directory: lean
         env:
-          EVENT: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          BEFORE_SHA: ${{ github.event.before }}
+          DIFF_BASE: ${{ steps.scope.outputs.base }}
         run: |
           if [ "$CLEAN" = true ]; then
             lake lint -- --no-build TopologyByExample TopologyByExample.OpenProblems
@@ -306,12 +421,8 @@ jobs:
           lake lint -- --no-build TopologyByExample.Core
           extra_mods=()
           diff_base=""
-          if [ "$EVENT" = "pull_request" ] && [ -n "$BASE_SHA" ]; then
-            diff_base="$BASE_SHA"
-          elif [ "$EVENT" = "push" ] && [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
-            if git -C .. fetch --no-tags --depth=1 origin "$BEFORE_SHA" 2>/dev/null; then
-              diff_base="$BEFORE_SHA"
-            fi
+          if [ -n "$DIFF_BASE" ] && git -C .. fetch --no-tags --depth=1 origin "$DIFF_BASE" 2>/dev/null; then
+            diff_base="$DIFF_BASE"
           fi
           if [ -n "$diff_base" ]; then
             while IFS= read -r path; do
@@ -343,20 +454,20 @@ jobs:
       # declarations the crosswalk takes from Mathlib's Counterexamples (which has no prebuilt
       # cache) are checked against those sources. The dependency glob names the two files uv
       # needs, so that setup-uv does not walk the multi-gigabyte lean/.lake tree.
-      - if: steps.scope.outputs.run == 'true'
+      - if: steps.scope.outputs.library == 'true'
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           cache-dependency-glob: |
             pyproject.toml
             uv.lock
       - name: Mathlib Counterexamples declarations
-        if: steps.scope.outputs.run == 'true'
+        if: steps.scope.outputs.library == 'true'
         run: uv run pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
 
       # Cache only the query state. Re-read the declarations and recheck the
       # applications on this commit even when every SAT model can be reused.
       - name: Restore theory queries
-        if: steps.scope.outputs.run == 'true'
+        if: (steps.scope.outputs.build == 'true' || steps.library.outputs.ready == 'true')
         uses: actions/cache/restore@v6
         with:
           path: work/theory/state.sqlite
@@ -364,7 +475,7 @@ jobs:
           restore-keys: theory-v1-${{ runner.os }}-
 
       - name: Harvest theorems and replay consequences
-        if: steps.scope.outputs.run == 'true'
+        if: (steps.scope.outputs.build == 'true' || steps.library.outputs.ready == 'true')
         run: |
           flags=()
           if [ "$CLEAN" = true ]; then flags+=(--audit); fi
@@ -372,7 +483,7 @@ jobs:
           cat work/theory/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload discovery report and Lean certificates
-        if: always() && steps.scope.outputs.run == 'true' && hashFiles('work/theory/rules.json') != ''
+        if: always() && (steps.scope.outputs.build == 'true' || steps.library.outputs.ready == 'true') && hashFiles('work/theory/rules.json') != ''
         uses: actions/upload-artifact@v7
         with:
           name: theory-discovery
@@ -386,7 +497,7 @@ jobs:
             work/theory/proofs/
 
       - name: Save theory queries
-        if: steps.scope.outputs.run == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (steps.scope.outputs.build == 'true' || steps.library.outputs.ready == 'true') && github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/cache/save@v6
         with:
           path: work/theory/state.sqlite

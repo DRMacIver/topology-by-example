@@ -226,7 +226,9 @@ uv run python -m topology_by_example.site serve [--build] [--port N]   # preview
 ```
 
 Continuous integration runs full `uv run pytest` (including content validation, generated-file
-freshness and strict/draft site builds), `lake build --wfail` and `lake lint`. Pages builds its
+freshness and strict/draft site builds), `lake build --wfail` and `lake lint`; on a pull request the Lean
+job builds and lints only when Lean inputs change, waiting for main's cached build of the base commit
+(`docs/agents/lean.md`). Pages builds its
 deployment artifact with `site build --strict` (`.github/workflows/`). The test suite is described
 in `docs/agents/tools.md`. The textbook Lake package (`lean/Textbooks`) is built by a separate
 path-filtered workflow, `.github/workflows/textbooks.yml`, which is not a required check.

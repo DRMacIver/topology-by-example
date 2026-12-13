@@ -473,7 +473,9 @@ SQL
    bounds how many distinct shared reductions to replay, default eight.
 
 Checks restores only the SAT state, runs discovery after the Lean build,
-and uploads the report and proofs. Main pushes save the next snapshot. Clean
+and uploads the report and proofs. A pull request that changes discovery inputs but
+no Lean input runs discovery on main's cached build of the base commit instead
+(`docs/agents/lean.md`). Main pushes save the next snapshot. Clean
 runs also perform the cold audit. A cache miss merely makes the scan do more
 work. For the original bounded experiments and their historical inputs see
 [the experiment log](../notes/composition-experiments.md).
