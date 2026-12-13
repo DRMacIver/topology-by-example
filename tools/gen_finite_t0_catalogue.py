@@ -33,6 +33,7 @@ SMALL_ORDERS = {
     **{f"PairedOrders{i}": partial(paired.rows, i) for i in range(len(paired.FAMILIES))},
     "SmallKlein": small_klein.rows,
     "SmallGroups": small_groups.rows,
+    "SmallGroupsEight": small_groups.eight_rows,
     "KleinCircles": klein_circles.rows,
     "SeifertRows": seifert.rows,
     "JoinedRow": joined.rows,

@@ -48,6 +48,9 @@ def test_concrete_catalogue():
     for w, down in catalogue.small_groups.rows().items():
         assert plan.direct[w].namespace == "SmallGroups"
         assert costs[w][0] == len(down)
+    for w, down in catalogue.small_groups.eight_rows().items():
+        assert plan.direct[w].namespace == "SmallGroupsEight"
+        assert costs[w][0] == len(down)
     for index in range(len(catalogue.paired.FAMILIES)):
         for w, down in catalogue.paired.rows(index).items():
             assert plan.direct[w].namespace == f"PairedOrders{index}"

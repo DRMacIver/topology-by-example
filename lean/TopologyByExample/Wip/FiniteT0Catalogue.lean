@@ -58,6 +58,7 @@ public import TopologyByExample.Wip.FiniteT0PairedOrders5
 public import TopologyByExample.Wip.FiniteT0PairedOrders6
 public import TopologyByExample.Wip.FiniteT0SmallKlein
 public import TopologyByExample.Wip.FiniteT0SmallGroups
+public import TopologyByExample.Wip.FiniteT0SmallGroupsEight
 public import TopologyByExample.Wip.FiniteT0KleinCircles
 public import TopologyByExample.Wip.FiniteT0SeifertRows
 public import TopologyByExample.Wip.FiniteT0JoinedRow
@@ -617,19 +618,19 @@ def row2149065856 : Certified 2149065856 :=
 
 /-- A finite model of profile 2181046272. -/
 def row2181046272 : Certified 2181046272 :=
-  .ofCode SmallGroups.row2181046272
+  .ofCode SmallGroupsEight.row2181046272
 
 /-- A finite model of profile 2181046400. -/
 def row2181046400 : Certified 2181046400 :=
-  .ofCode SmallGroups.row2181046400
+  .ofCode SmallGroupsEight.row2181046400
 
 /-- A finite model of profile 2181047296. -/
 def row2181047296 : Certified 2181047296 :=
-  .ofCode SmallGroups.row2181047296
+  .ofCode SmallGroupsEight.row2181047296
 
 /-- A finite model of profile 2181047424. -/
 def row2181047424 : Certified 2181047424 :=
-  .ofCode SmallGroups.row2181047424
+  .ofCode SmallGroupsEight.row2181047424
 
 /-- A finite model of profile 2182094848. -/
 def row2182094848 : Certified 2182094848 :=

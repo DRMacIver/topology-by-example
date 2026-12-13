@@ -198,7 +198,9 @@ def test_small_groups():
     import gen_finite_t0_small_groups as groups
 
     assert groups.OUTPUT.read_text() == groups.generate()
-    orders = groups.rows()
+    assert groups.EIGHT.read_text() == groups.generate(eight=True)
+    assert not groups.rows().keys() & groups.eight_rows().keys()
+    orders = groups.rows() | groups.eight_rows()
     assert len(orders) == 10
     cores, _ = groups.cosets.reuse.torsion.partition(orders)
     assert sorted(map(len, cores)) == [64, 64, 88]
