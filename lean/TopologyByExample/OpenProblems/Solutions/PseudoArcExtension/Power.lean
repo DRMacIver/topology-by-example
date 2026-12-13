@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Solutions.PseudoArcExtension.Ambient
 public import TopologyByExample.OpenProblems.Solutions.PseudoArcExtension.Approximation
 public import TopologyByExample.OpenProblems.Solutions.PseudoArcExtension.Cube
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 import TopologyByExample.Spaces.HilbertCube
 import Mathlib.Analysis.Complex.Tietze
 

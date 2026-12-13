@@ -128,7 +128,9 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   `data/open-problems/solutions/<PROBLEM-ID>.yaml` (see `data/open-problems/solutions/README.md`). Put the Lean
   proof under `lean/TopologyByExample/OpenProblems/Solutions/` — do **not** edit `lean/TopologyByExample.lean`
   or `lean/TopologyByExample/OpenProblems/Solutions.lean`, as `lean/lakefile.toml` builds all modules under
-  `OpenProblems/Solutions/` automatically via `globs`, keeping concurrent PRs conflict-free. Credit the human
+  `OpenProblems/Solutions/` automatically via `globs`, keeping concurrent PRs conflict-free. The main library and generated checks must never import
+  `OpenProblems`. Move reusable mathematics into its subject module and let the solution apply it to the
+  catalogue statement. Credit the human
   operator (`David R. MacIver` / `github: DRMacIver` for owner-directed sessions, or the external contributor's
   own name/handle), disclose `agent` and `model` — where `model` lists only the AI model name(s) with version
   when known, separated by ` / ` in alphabetical order, with no harness name, effort setting, or role
@@ -207,7 +209,7 @@ uv run tools/textbook_import.py audit | scaffold | check | list   # Tier-2 raw t
 uv run tools/neighborhood.py nearest | what-if | cross-join       # space neighbors, impact oracle & literature/Lean cross-join
 uv run tools/sharpness.py [--property P] [--search] [--sources]   # theorem sharpness & redundant-hypothesis miner
 uv run tools/mine_conjectures.py transfers | implications [--try-refute]   # operator-transfer & implication conjecture miner
-uv run tools/expand_open_problems.py mine | admit      # mine & admit triaged open-problem batches into FrontierMined.lean + catalogue.json
+uv run tools/expand_open_problems.py mine | admit      # mine & admit triaged open-problem batches into FrontierMined/Admissions.lean + catalogue.json
 uv run tools/pick_problem.py [--bias uniform|flagship|accessible|frontier|zfc|short] [--format text|json|prompt]   # pick random open problem(s)
 uv run tools/gen_field_guides.py --out work/field-guides          # compact conceptual cheat-sheets (operator matrix, taxonomy, atlas, gaps)
 uv run tools/new_space.py <id> --name "…" --pibase S…          # scaffold staging/spaces/<id>/ (+ Lean stub in Wip/)

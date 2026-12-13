@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CompactAbelianFinite
-import TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.Effros
+import TopologyByExample.Theorems.Effros
 
 /-!
 # Compact metrizable uniquely homogeneous spaces

@@ -5,6 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
+public import TopologyByExample.OpenProblems.FrontierMined.NamedNOPQ
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 public import TopologyByExample.OpenProblems.Solutions.TbeOp5699
 public import TopologyByExample.Theorems.PolishSpacesPseudoArc
 public import TopologyByExample.Theorems.PolishSpacesOperators

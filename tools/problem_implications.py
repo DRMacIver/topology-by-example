@@ -234,7 +234,7 @@ def proof(x, y):
 def is_literature_zfc(item):
     return (item["logical_type"].startswith("Type A")
             and item["provenance"] in {"literature", "literature-and-frontier"}
-            and not item["lean_module"].endswith(".FrontierMined"))
+            and ".FrontierMined." not in item["lean_module"])
 
 
 def read_problem_shapes(root):

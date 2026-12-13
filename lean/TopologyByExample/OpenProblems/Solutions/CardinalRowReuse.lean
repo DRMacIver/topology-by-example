@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
+public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 import TopologyByExample.Cardinals.SpacesAdvanced
 import TopologyByExample.Spaces.CompactHausdorffBatch4Independence

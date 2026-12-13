@@ -11,7 +11,8 @@ import pytest
 from topology_by_example.content import load_content
 from topology_by_example.expand_open_problems import (
     ExistingOpenProblemsIndex,
-    FRONTIER_MODULE,
+    ADMISSIONS_MODULE,
+    FRONTIER_NAMESPACE,
     admit_triaged_batch,
     find_partial_profile_suspects,
     format_triage_prompt,
@@ -24,7 +25,7 @@ from topology_by_example.mine_conjectures import (
     mine_implication_conjectures,
     mine_transfer_conjectures,
 )
-from topology_by_example.open_problems import load_open_problems_catalogue
+from topology_by_example.open_problems import is_frontier_module, load_open_problems_catalogue
 
 FIXTURE = Path(__file__).parent / "fixtures" / "content"
 
@@ -125,7 +126,8 @@ def test_compound_properties_do_not_shadow_their_first_predicate(toy_content, tm
     props["gamma"] = replace(props["gamma"], lean="IsEmpty X ∨ ToyGamma X")
     query = synthesize_existence_prop(toy_content, [("alpha", True), ("gamma", True)])
     assert "(IsEmpty X ∨ ToyGamma X)" in query
-    frontier = tmp_path / "FrontierMined.lean"
+    frontier = tmp_path / "FrontierMined" / "Admissions.lean"
+    frontier.parent.mkdir()
     frontier.write_text(
         f"def Both : Prop := {query}\n"
         "def Single : Prop := ∃ (X : Type) (_ : TopologicalSpace X), ToyBeta X\n"
@@ -135,6 +137,42 @@ def test_compound_properties_do_not_shadow_their_first_predicate(toy_content, tm
         ("Both", (("alpha", True), ("gamma", True))),
         ("Single", (("beta", True),)),
     ]
+
+
+def test_frontier_submodule_index_and_reconstruction(toy_content, tmp_path):
+    from topology_by_example.reconstruction import generated_targets
+
+    frontier = tmp_path / "FrontierMined" / "Admissions.lean"
+    frontier.parent.mkdir()
+    frontier.write_text("")
+    part = tmp_path / "FrontierMined" / "Polish.lean"
+    name = "PolishSpacesRowMUAExample"
+    prop = synthesize_existence_prop(toy_content, [("alpha", True)])
+    part.write_text(f"def {name} : Prop := {prop}\n")
+    index = ExistingOpenProblemsIndex(toy_content, tmp_path / "catalogue.json", frontier)
+    assert index.existing_queries == [(name, (("alpha", True),))]
+    item = {"id": "toy", "lean_module": f"{FRONTIER_NAMESPACE}.Polish",
+            "lean_name": f"{FRONTIER_NAMESPACE}.{name}", "locator": ""}
+    rows, cells, skipped = generated_targets(toy_content, [item], tmp_path)
+    assert list(rows["toy"]) == [("alpha", True)]
+    assert not cells and not skipped
+
+
+@pytest.mark.integration
+def test_catalogue_locations():
+    catalogue = load_open_problems_catalogue()
+    root = Path(__file__).resolve().parents[1]
+    entries = [p for p in catalogue.problems if is_frontier_module(p.lean_module)]
+    assert entries and {p.id for p in entries} == {
+        p.id for p in catalogue.problems if p.lean_name.startswith(FRONTIER_NAMESPACE + ".")
+    }
+    sources = {}
+    for entry in catalogue.problems:
+        path = Path("lean", *entry.lean_module.split(".")).with_suffix(".lean")
+        assert path.as_posix() == entry.lean_file
+        if path not in sources:
+            sources[path] = (root / path).read_text().splitlines()
+        assert entry.short_lean_name in sources[path][entry.lean_line - 1]
 
 
 def test_lean_prop_synthesizers(toy_content):
@@ -156,7 +194,7 @@ def test_lean_prop_synthesizers(toy_content):
 
 
 def test_mine_and_admit_roundtrip(tmp_path, toy_content):
-    # Create minimal fake catalogue.json and FrontierMined.lean
+    # Create minimal fake catalogue.json and FrontierMined/Admissions.lean
     cat_path = tmp_path / "catalogue.json"
     cat_path.write_text(
         json.dumps(
@@ -187,9 +225,9 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
                         "locator": "Existing",
                         "axioms_or_forcing_note": "",
                         "status_notes": "",
-                        "lean_name": f"{FRONTIER_MODULE}.ExistingDef",
-                        "lean_module": FRONTIER_MODULE,
-                        "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined.lean",
+                        "lean_name": f"{FRONTIER_NAMESPACE}.ExistingDef",
+                        "lean_module": ADMISSIONS_MODULE,
+                        "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
                         "lean_line": 10,
                     }
                 ],
@@ -198,12 +236,13 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
         ),
         encoding="utf-8",
     )
-    lean_path = tmp_path / "FrontierMined.lean"
+    lean_path = tmp_path / "FrontierMined" / "Admissions.lean"
+    lean_path.parent.mkdir()
     lean_path.write_text(
         "module\n\npublic import TopologyByExample.OpenProblems.Definitions\n\n"
-        f"namespace {FRONTIER_MODULE}\n\n"
+        f"namespace {FRONTIER_NAMESPACE}\n\n"
         "/-- Existing def. -/\ndef ExistingDef : Prop := True\n\n"
-        f"end {FRONTIER_MODULE}\n",
+        f"end {FRONTIER_NAMESPACE}\n",
         encoding="utf-8",
     )
     sol_dir = tmp_path / "solutions"
@@ -315,6 +354,7 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
     assert updated_lean.splitlines()[lean_line - 1].startswith("def TestHardConjecture : Prop :=")
 
     loaded = load_open_problems_catalogue(cat_path, sol_dir)
+    assert loaded.by_id["TBE-OP-0011"].lean_module == ADMISSIONS_MODULE
     assert loaded.total == 2
     assert "TBE-OP-0011" in loaded.by_id
     assert loaded.by_id["TBE-OP-0011"].tier == "B"

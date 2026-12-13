@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.SmallClasses
-import TopologyByExample.OpenProblems.Solutions.CompactOpenPermutations
+import TopologyByExample.Theorems.CompactOpenPermutations
 
 /-!
 # Compact-open homeomorphism groups of scattered anticompact spaces

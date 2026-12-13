@@ -51,6 +51,42 @@ _TOPOLOGY_IMPORTS = ("TopologyByExample.Prelude", "TopologyByExample.Crosswalk.A
 COVERAGE_CHUNK_SIZE = 1024
 
 
+def _balanced(values, index, offset=0):
+    if len(values) == 1:
+        return values[0]
+    half = len(values) // 2
+    mid = offset + half
+    return f"(if {index} < {mid} then {_balanced(values[:half], index, offset)} else {_balanced(values[half:], index, mid)})"
+
+
+def _clause_table(clauses, n, *, expose, ambient_count=0):
+    """Keep the shared prefix definitionally identical in both independent Lean modules."""
+    k = len(clauses)
+    fin = lambda x: f"⟨{x}, of_decide_eq_true rfl⟩"
+    cls = [
+        "[" + ", ".join(f"({fin(abs(l) - 1)}, {str(l > 0).lower()})" for l in cl) + "]"
+        for cl in clauses
+    ]
+
+    base = k - ambient_count
+    prefix = ""
+    if expose and 0 < base < k:
+        prefix = (
+            "/-- The study-independent clauses, in canonical order. -/\n@[expose]\n"
+            f"noncomputable def commonClauses ({'i' if base > 1 else '_i'} : Fin {base}) : List (Literal {n}) := "
+            + _balanced(cls[:base], "i.val") + "\n"
+        )
+        body = (f"if h : i.val < {base} then commonClauses ⟨i.val, h⟩ else "
+                + _balanced(cls[base:], "i.val", base))
+    else:
+        body = _balanced(cls, "i.val")
+    return (
+        prefix + "/-- The clauses of the encoded Boolean theory, indexed in certificate order. -/\n"
+        + ("@[expose]\n" if expose else "")
+        + f"noncomputable def clauses ({'i' if k > 1 else '_i'} : Fin {k}) : List (Literal {n}) := {body}\n"
+    )
+
+
 def _render_body(d, *, topology_body=None, expose_interface=False, expose_clauses=False):
     """Generate the non-import source directly, without parsing generated Lean."""
     n = len(d["variables"])
@@ -61,18 +97,7 @@ def _render_body(d, *, topology_body=None, expose_interface=False, expose_clause
         raise ValueError("certificate tables must be nonempty")
     fin = lambda x: f"⟨{x}, of_decide_eq_true rfl⟩"
 
-    def balanced(values, index, offset=0):
-        if len(values) == 1:
-            return values[0]
-        half = len(values) // 2
-        mid = offset + half
-        return f"(if {index} < {mid} then {balanced(values[:half], index, offset)} else {balanced(values[half:], index, mid)})"
-
     rows = [sum((b == "1") << i for i, b in enumerate(r)) for r in d["patterns"]]
-    cls = [
-        "[" + ", ".join(f"({fin(abs(l) - 1)}, {str(l > 0).lower()})" for l in cl) + "]"
-        for cl in d["clauses"]
-    ]
     description = (
         "Generated candidate coverage for an encoded Boolean theory. Clause satisfaction\n"
         "is an assumption; this file does not assert topological realizability."
@@ -98,7 +123,7 @@ namespace SparseStudyCertificate
         s += (
             "/-- The natural-number encoding of each candidate, with the first coordinate as bit zero. -/\n"
             f"def rowValue ({'i' if m > 1 else '_i'} : Fin {m}) : Nat := "
-            + balanced(row_strs, "i.val")
+            + _balanced(row_strs, "i.val")
             + "\n"
         )
     else:
@@ -108,7 +133,7 @@ namespace SparseStudyCertificate
             s += (
                 f"/-- Chunk {ridx} of `rowValue` covering candidate indices `{rlo}` to `{rhi - 1}`. -/\n"
                 f"def rowValueChunk{ridx} ({r_idx_name} : Fin {m}) : Nat := "
-                + balanced(row_strs[rlo:rhi], "i.val", rlo)
+                + _balanced(row_strs[rlo:rhi], "i.val", rlo)
                 + "\n"
             )
 
@@ -128,19 +153,12 @@ namespace SparseStudyCertificate
     s += (
         "/-- The inclusion of the ordered study coordinates into the full Boolean theory. -/\n"
         f"def projection ({'i' if q > 1 else '_i'} : Fin {q}) : Fin {n} := "
-        + balanced(list(map(fin, d["coordinates"])), "i.val")
+        + _balanced(list(map(fin, d["coordinates"])), "i.val")
         + "\n"
     )
     if expose_interface:
         s += "end\n"
-    s += (
-        "/-- The clauses of the encoded Boolean theory, indexed in certificate order. -/\n"
-        + ("@[expose]\n" if expose_clauses else "")
-        +
-        f"noncomputable def clauses ({'i' if k > 1 else '_i'} : Fin {k}) : List (Literal {n}) := "
-        + balanced(cls, "i.val")
-        + "\n"
-    )
+    s += _clause_table(d["clauses"], n, expose=expose_clauses, ambient_count=len(d.get("ambient", ())))
 
     def tree(t):
         if t[0] == "accept":
@@ -337,7 +355,7 @@ def _satisfies_term(clause, proof):
     return f"{lit('cons', clause[0])} (Or.imp_right ({rest}) ({proof}))"
 
 
-def render_topology(c, d, *, expose_interface=False, shared_theory=None, facts_only=False):
+def render_topology(c, d, *, expose_interface=False, shared_theory=None, shared_prefix=False):
     """Connect canonical implication proofs to the encoded Boolean clauses."""
     ts = [
         t
@@ -345,12 +363,6 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, facts_o
         if t.kind == "implication" and t.status == "lean" and not t.axioms
     ]
     ics = {(x.characterisation, x.property, x.value): x for x in induced_clauses(c)}
-
-    def balanced(xs, off=0):
-        if len(xs) == 1:
-            return xs[0]
-        h = len(xs) // 2
-        return f"(if i.val < {off + h} then {balanced(xs[:h], off)} else {balanced(xs[h:], off + h)})"
 
     def prop(v):
         return c.conditions[v[1:]].lean if v.startswith("?") else _expr(c, v, "X")
@@ -363,7 +375,7 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, facts_o
         "/-- The topological proposition represented by each coordinate of the full Boolean theory. -/\n"
         f"def proposition (X : Type u) [TopologicalSpace X] ({'i' if shared_theory or len(d['variables']) > 1 else '_i'} : Fin {len(d['variables'])}) : Prop := "
         + (f"{shared_theory}.proposition X i" if shared_theory else
-           balanced([f"({prop(v)})" for v in d["variables"]]))
+           _balanced([f"({prop(v)})" for v in d["variables"]], "i.val"))
         + "\n"
     )
     s += "/-- The truth values of the full Boolean theory on a topological space. -/\n"
@@ -415,7 +427,7 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, facts_o
                 else _induced(c, ics[(t.induced_by, *t.conclusion)])
             )
             lines[0] = lines[0].replace("example ", f"theorem rule{j} ", 1)
-        if facts_only:
+        if shared_prefix:
             lines[0] = "private " + lines[0]
         s += ("-- Retain the uniform rule signature, including topology instances for cardinality rules.\n"
               "@[nolint unusedArguments]\n" + "\n".join(lines) + "\n")
@@ -469,11 +481,12 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, facts_o
             )
             + "]"
         )
-        visibility = "" if facts_only else "private "
-        s += f"{visibility}theorem satisfies{j} (X : Type u) [TopologicalSpace X] : Satisfies {cl} (topologyRow X) :=\n  {_satisfies_term(d['clauses'][j], f'clause{j} X')}\n"
+        s += f"private theorem satisfies{j} (X : Type u) [TopologicalSpace X] : Satisfies {cl} (topologyRow X) :=\n  {_satisfies_term(d['clauses'][j], f'clause{j} X')}\n"
 
-    if facts_only:
-        return s
+    if shared_prefix:
+        if not d["clauses"]:
+            return s
+        s += _clause_table(d["clauses"], len(d["variables"]), expose=True)
 
     def _satisfies_tree(lo, hi, lower, upper, depth):
         if hi - lo == 1:
@@ -486,11 +499,9 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, facts_o
                 call_args = f"X h_amb_{amb_index[ap]}"
             else:
                 call_args = "X"
-            provider = (shared_theory + "." if shared_theory and
-                        not d["origins"][lo].startswith("ambient:") else "")
             return (
                 f"Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) "
-                f"({pinned} : i = ⟨{lo}, of_decide_eq_true rfl⟩).symm ({provider}satisfies{lo} {call_args})"
+                f"({pinned} : i = ⟨{lo}, of_decide_eq_true rfl⟩).symm (satisfies{lo} {call_args})"
             )
         mid = lo + (hi - lo) // 2
         h = f"h{depth}"
@@ -501,7 +512,19 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, facts_o
 
     num_clauses = len(d["clauses"])
     chunk_size = 128
-    if num_clauses <= chunk_size:
+    base = num_clauses - len(ambient)
+    if shared_theory and base:
+        s += f"theorem topology_satisfies (X : Type u) [TopologicalSpace X]{amb_binders} : ∀ i, Satisfies (clauses i) (topologyRow X) := "
+        if ambient:
+            s += (
+                f"fun i ↦\n  if h : i.val < {base} then by\n"
+                "    rw [clauses, dite_eq_left h]\n"
+                f"    exact {shared_theory}.topology_satisfies X ⟨i.val, h⟩\n  else "
+                + _satisfies_tree(base, num_clauses, "(Nat.not_lt.mp h)", None, 0) + "\n"
+            )
+        else:
+            s += f"{shared_theory}.topology_satisfies X\n"
+    elif num_clauses <= chunk_size:
         s += (
             f"theorem topology_satisfies (X : Type u) [TopologicalSpace X]{amb_binders} : ∀ i, Satisfies (clauses i) (topologyRow X) := fun i ↦\n  "
             + _satisfies_tree(0, num_clauses, None, None, 0)
@@ -546,6 +569,8 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, facts_o
             + _dispatch_satisfies(0, len(chunks), None, None, 0)
             + "\n"
         )
+    if shared_prefix:
+        return s
     s += f"theorem topology_coverage (X : Type u) [TopologicalSpace X]{amb_binders} : ∃ j, (fun i ↦ topologyRow X (projection i)) = candidates j :=\n  coverage (topologyRow X) (topology_satisfies X{amb_args})\n"
     return s
 
@@ -633,8 +658,11 @@ def render_complete(content, data, *, topology=False, imports=None):
 def render_shared_theory(content, module):
     """Emit the common topology-to-Boolean facts once, without a study certificate."""
     data = canonical_theory(content)
-    body = render_topology(content, data, expose_interface=True, facts_only=True)
-    modules = [*_TOPOLOGY_IMPORTS, _FRAMEWORK, *needed_hand_written_modules(body)]
+    body = render_topology(content, data, expose_interface=True, shared_prefix=True)
+    # Proof terms cite their providers explicitly. Pulling in every global
+    # instance here makes unrelated new instances invalidate every study.
+    modules = [*_TOPOLOGY_IMPORTS, _FRAMEWORK,
+               *needed_hand_written_modules(body, include_core_instances=False)]
     # Only property definitions occur in the exported interface. Proof providers
     # remain private so every study need not load their full public environments.
     interface = "\n".join(line for line in body.splitlines() if line.startswith("def proposition "))

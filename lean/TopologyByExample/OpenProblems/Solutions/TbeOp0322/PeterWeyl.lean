@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Solutions.TbeOp0322.Regular
-import TopologyByExample.OpenProblems.Solutions.CompactAbelian.L2ConvolutionBasic
+import TopologyByExample.Theorems.CompactAbelian.L2ConvolutionBasic
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
 import Mathlib.Topology.UrysohnsLemma
