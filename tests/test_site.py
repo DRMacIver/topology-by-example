@@ -2370,7 +2370,7 @@ def test_bibliography_page_and_backlinks(tmp_path):
 
 @needs_node
 def test_example_finder(built):
-    """Only verified matches, single-regime cases and proof-backed contradictions."""
+    """Separate partial matches, respect assumptions and suppress suggestions on contradiction."""
     import subprocess
 
     html = (built.out / "find.html").read_text(encoding="utf-8")
@@ -2384,8 +2384,17 @@ const spaces = [{c: 'tF'}, {c: 'tf', r: ['CH']}, {c: 'tu'}, {c: 'tf', e: [1]},
 const answer = findExamples({spaces, theorems: []}, [[0, true], [1, false]]);
 assert.deepEqual(answer.examples.map(x => x.space), [spaces[0]]);
 assert.deepEqual(answer.conditional.map(x => x.space), [spaces[1], spaces[5]]);
+assert.deepEqual(answer.possible, [{space: spaces[2], unknown: [1]}]);
+const partial = [{c:'tUU'}, {c:'utf', r:['CH']}, {c:'uuu'}, {c:'ufu'}, {c:'itu', cases:[{r:['CH'],l:[1]}]}];
+assert.deepEqual(findExamples({spaces:partial, props:[0,1,2], theorems:[]},
+  [[0,true],[1,true],[2,false]]).possible, [
+  {space:partial[1], unknown:[0], assumptions:['CH']},
+  {space:partial[4], unknown:[2], assumptions:['CH']},
+  {space:partial[0], unknown:[1,2]},
+]);
 const pins = [[0, true], [2, false]];
 const theorems = [{l:[0,5], z:0, u:'conditional'}, {l:[0,5]}, {l:[0,3], u:'a'}, {l:[2,5], u:'b'}];
+assert.deepEqual(findExamples({props:[0,1,2], spaces:partial, theorems}, pins).possible, []);
 assert.deepEqual(findExamples({props:[0,1,2], spaces:[], theorems}, pins).proof.map(s => s.rule.u), ['a','b']);
 assert.deepEqual(findExamples({props:[0,1,2], spaces:[], theorems:theorems.slice(0,3)}, pins).proof, []);
 """, str(built.out / "static/site.js")], check=True)

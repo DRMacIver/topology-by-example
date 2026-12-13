@@ -2121,30 +2121,37 @@
   }
 
   function findExamples(data, pins) {
-    var examples = [], conditional = [];
-    if (!pins.length) return { examples: [], conditional: [], proof: [] };
+    var examples = [], conditional = [], possible = [], proof = [];
+    if (!pins.length) return { examples, conditional, possible, proof };
     for (var space of data.spaces) {
-      var missing = [];
-      var hit = pins.every(function (pair) {
+      var independent = [], unknown = [];
+      var compatible = pins.every(function (pair) {
         var i = pair[0], code = space.c[i].toLowerCase();
-        if (code === "i") {
-          missing.push(2 * i + Number(pair[1]));
-          return true;
-        }
-        return code === (pair[1] ? "t" : "f") && !(space.e || []).includes(i);
+        if ((space.e || []).includes(i)) return false;
+        if (code === "u") unknown.push(i);
+        else if (code === "i") independent.push(2 * i + Number(pair[1]));
+        else return code === (pair[1] ? "t" : "f");
+        return true;
       });
-      if (!hit) continue;
-      if (missing.length) {
+      if (!compatible || unknown.length === pins.length) continue;
+      var rows = unknown.length ? possible : independent.length || space.r ? conditional : examples;
+      var item = { space };
+      if (unknown.length) item.unknown = unknown;
+      if (independent.length) {
         // Never combine cases taken from different sets of assumptions.
         for (var branch of space.cases || []) {
-          if (missing.every(function (lit) { return branch.l.includes(lit); }))
-            conditional.push({ space: space, assumptions: branch.r });
+          if (independent.every(function (lit) { return branch.l.includes(lit); }))
+            rows.push({ ...item, assumptions: branch.r });
         }
-      } else if (space.r) conditional.push({ space: space, assumptions: space.r });
-      else examples.push({ space: space });
+      } else {
+        if (space.r) item.assumptions = space.r;
+        rows.push(item);
+      }
     }
-    return { examples: examples, conditional: conditional,
-      proof: examples.length || conditional.length ? [] : finderConflict(data, pins) };
+    if (!examples.length && !conditional.length) proof = finderConflict(data, pins);
+    if (proof.length) possible = [];
+    possible.sort(function (a, b) { return a.unknown.length - b.unknown.length; });
+    return { examples, conditional, possible, proof };
   }
 
   function initFinder(box) {
@@ -2200,10 +2207,8 @@
       }
       var count = answer.examples.length;
       status.textContent = count ? count + (count === 1 ? " example" : " examples") + " in ZFC" :
-        "No unconditional example found.";
-      if (!count && !answer.conditional.length) {
-        results.innerHTML = '<p>No catalogue entry verifies every requested value, and the implication search found no contradiction. The question may still be settled in a <a href="monographs/index.html">monograph</a>.</p>';
-      }
+        answer.conditional.length ? "No unconditional example found." :
+        "No verified match found in the database.";
       function list(rows) {
         var ul = document.createElement("ul");
         results.append(ul);
@@ -2212,14 +2217,19 @@
           var batch = rows.slice(offset, offset + 10);
           for (var item of batch) {
             var sp = item.space;
-            var links = pairs.map(function (pair) {
+            var links = pairs.filter(function (pair) {
+              return !item.unknown || !item.unknown.includes(pair[0]);
+            }).map(function (pair) {
               var i = pair[0];
               var href = /[A-Z]/.test(sp.c[i]) ? sp.u : cellHrefPrefix(sp.u) + props[i].i;
               return '<a href="' + gridEsc(href) + '">' + gridEsc(label(i, pair[1])) + '</a>';
             });
             ul.insertAdjacentHTML("beforeend", '<li><a href="' + gridEsc(sp.u) + '">' + gridEsc(sp.n) + '</a>' +
               (item.assumptions ? '<div>Assuming ' + gridEsc(item.assumptions.join(" and ")) + '</div>' : '') +
-              '<div class="evidence">' + links.join(" · ") + '</div></li>');
+              '<div class="evidence">' + links.join(" · ") + '</div>' +
+              (item.unknown ? '<div>Unknown: ' + item.unknown.map(function (i) {
+                return gridEsc(props[i].n);
+              }).join(", ") + '</div>' : '') + '</li>');
           }
           offset += batch.length;
           button.hidden = offset >= rows.length;
@@ -2234,6 +2244,10 @@
       if (answer.conditional.length) {
         results.insertAdjacentHTML("beforeend", "<h2>Conditional examples</h2>");
         list(answer.conditional);
+      }
+      if (answer.possible.length) {
+        results.insertAdjacentHTML("beforeend", "<h2>Possible matches</h2>");
+        list(answer.possible);
       }
     }
     function load() {
