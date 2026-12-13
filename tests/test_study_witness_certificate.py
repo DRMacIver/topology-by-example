@@ -80,7 +80,7 @@ def test_compound_intermediate_fact_is_shared_across_shards():
     assert "¬(PreconnectedSpace ((Unit) ⊕ (Unit)))" in shared
     assert len(shards) == 2
     import re
-    fact = re.search(r"theorem (fact\d+) : ¬\(PreconnectedSpace \(\(Unit\) ⊕ \(Unit\)\)\)", shared)[1]
+    fact = re.search(r"theorem (fact[A-Z0-9]+) : ¬\(PreconnectedSpace \(\(Unit\) ⊕ \(Unit\)\)\)", shared)[1]
     assert all(f"Shared00.{fact}" in body for body in shards)
 
 
@@ -325,3 +325,25 @@ def test_realised_rows_split_on_the_index_without_fin_cases(m):
     assert text.count("Eq.subst (motive := fun j ↦ witnessRows j ∈ realisedRows)") == m
     for i in range(m):
         assert f"i = ⟨{i}, of_decide_eq_true rfl⟩).symm existsRow{i}" in text
+
+
+def test_appending_rows_preserves_shard_placement():
+    rows = [(str(i), recipe) for i, recipe in enumerate(
+        ["a", "b", "c", "d", "d", "sum(c, d)", "b", "a", "d"]
+    )]
+    placement = module.partition_witness_shards(rows, 4)
+    assert placement["3"] == placement["4"]
+    for end in range(1, len(rows)):
+        assert module.partition_witness_shards(rows[:end], 4) == {
+            p: placement[p] for p, _ in rows[:end]
+        }
+    manifest = [{"pattern": p, "recipe": r, "proof_index": i} for i, (p, r) in enumerate(rows)]
+    assert module.partition_witness_shards(manifest[::-1], 4) == placement
+
+
+def test_fact_name_independent_of_proof_order():
+    content = load_content()
+    first = module.SharedProof(content, stable_names=True)
+    second = module.SharedProof(content, stable_names=True)
+    second.prove("one-point-space", "connected")
+    assert first.prove("one-point-space", "t0") == second.prove("one-point-space", "t0")

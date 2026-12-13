@@ -1353,9 +1353,9 @@
     "classify": "TopologyByExample.Slices.CompactConnectedCWComplexes.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "19f5c6bea70b7b91e0f346dd66b5850833dcf64781add907cbb6bc12872cbe67",
-    "CandidateCoverage.lean": "15120336046fad9d23f1c373d2e99ce70f775857787f32ee976ddc7c58ce4420",
-    "AllWitnessRows.lean": "6e58277ee18e25016c894a3d800c3d96defbedf9f9a1eb4ce185666b5f61638e",
+    "CandidateTable.lean": "41e138da01a9caf57620f2343a42b8b405ce21e3c95e4f70d5db8e60ab1bed3c",
+    "CandidateCoverage.lean": "c4e2fa5298ec9a0e72fab313007ddaab0db379c22f9d8e12f017fd70f7404246",
+    "AllWitnessRows.lean": "601260d79b1337c42e26e8baddad9becc8fd9ba499ebd7e27bff24b5c4e33bf3",
     "StudyClassification.lean": "c9981933547c18a32a52b84546d637ea32902a821e567fe93d8813bd10d36391"
   },
   "ambient": [
@@ -1365,7 +1365,7 @@
   ],
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "f289a1de2713f47d2429fe4d0cba25dcb0b404a7411d25d10d769990d4ff3357"
+    "source_sha256": "c6ec160056c04af81e8db3292c90b8eaaf47742cd23b38cb437e4b1b0336b417"
   },
   "small_copies": true,
   "import_plan": {
@@ -1374,7 +1374,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactConnectedCWComplexes",
-        "body_sha256": "e393ce5779eac752650a52d6dfcbf6b9d21b18e9ecadcabde8cb858062946a05",
+        "body_sha256": "fe290056054e1de4d9a20ea551a093179ea691531400aba9972f2137bbbf8ec4",
         "imports": [
           {
             "kind": "public import",
@@ -1385,7 +1385,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.CompactConnectedCWComplexes",
-        "body_sha256": "7f3b95c2c824a2312787e6a59c71f08d3a7441e1c430a30069224b98f1b23e62",
+        "body_sha256": "56d0ae95057b632d8b27c262b39af88e51e21415d6e25134ffa06174d4dffe43",
         "imports": [
           {
             "kind": "public import",
@@ -4629,6 +4629,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.BiconnectedBridgeTreeRegularity"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.BiconnectedFiniteRemoval"
           },
           {
             "kind": "public import",
@@ -7937,6 +7941,10 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Theorems.PolishBiconnectedDispersion"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Theorems.PolishBiconnectedSeparators"
           },
           {
             "kind": "public import",

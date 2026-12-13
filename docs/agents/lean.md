@@ -118,6 +118,11 @@ solutions. If a group fails to import, the script splits it recursively. A
 linter failure always fails the run. The script removes its temporary modules
 on exit and never modifies the library's import list.
 
+Keep theorem statements, short attributions and proof explanations in Lean.
+Put longer source discussions in the relevant study note and link to it from
+the module docstring. Editing a bibliography then leaves the compiled module
+and all its dependants unchanged.
+
 ### Keeping solution builds incremental
 
 Use the catalogue entry's `lean_module` for the statement import. The namespace of
