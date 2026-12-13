@@ -1049,6 +1049,7 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ContinuousMapSecondCountable
 public import TopologyByExample.Theorems.ContinuumArcs
 public import TopologyByExample.Theorems.ContinuumwiseDenseSets
+public import TopologyByExample.Theorems.ConvergentFreeSequence
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CoreCompactPower
@@ -1417,6 +1418,7 @@ public import TopologyByExample.Theorems.NovakUltrafilterEmbedding
 public import TopologyByExample.Theorems.NowhereSeparable
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
+public import TopologyByExample.Theorems.OmegaOneFiniteAvoidance
 public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.OnePointCompactlyGenerated
 public import TopologyByExample.Theorems.OnePointCompletelyNormal
@@ -1625,6 +1627,8 @@ public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SlitCompletionContinuity
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SmallCountablyCompact
+public import TopologyByExample.Theorems.SmallDiagonal
+public import TopologyByExample.Theorems.SmallDiagonalReflection
 public import TopologyByExample.Theorems.SmallFiberEmbeddings
 public import TopologyByExample.Theorems.SorgenfreyBoxes
 public import TopologyByExample.Theorems.SorgenfreyMixedInterior

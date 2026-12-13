@@ -603,6 +603,15 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   locally compact, Hausdorff, not compact, not Lindelöf, not separable, not perfectly normal;
   totally separated and zero-dimensional; `ω₁ × (ω₁ + 1)` is not normal. Also a coherent sequence
   of finite-to-one functions on `ω₁` (`OmegaOne.coherentSeq`), used for Vaughan's space.
+- [OmegaOneFiniteAvoidance](TopologyByExample/Theorems/OmegaOneFiniteAvoidance.lean)
+  gives a uniform tail bound for avoiding finite sets along an unbounded subset
+  of the countable ordinals, including the case of marked finite-to-one rows.
+- [SmallDiagonal](TopologyByExample/Theorems/SmallDiagonal.lean) defines Hušek's
+  small diagonal. [SmallDiagonalReflection](TopologyByExample/Theorems/SmallDiagonalReflection.lean)
+  proves metrizability criteria using closed families and continuous maps,
+  the reduction to separable closures, and uniform splitting of nonmetrizable
+  compact subspaces. The reduction uses
+  [ConvergentFreeSequence](TopologyByExample/Theorems/ConvergentFreeSequence.lean).
 - `TopologyByExample/Spaces/DoubleArrow.lean`: Alexandroff's double arrow space
   `TopologyByExample.DoubleArrow` (a closed interval of `unitInterval ×ₗ Bool` with the order
   topology): a complete linear order, so compact and Hausdorff; first countable, separable,
