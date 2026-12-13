@@ -66,7 +66,7 @@
     {% if p.origin_authors %}
     <div><dt>Origin</dt><dd>{{ p.origin_authors|join(", ") }}</dd></div>
     {% endif %}
-    <div><dt>Reference</dt><dd>{{ site.catalogue_citation(p)|notation }}</dd></div>
+    <div><dt>Reference</dt><dd>{{ site.catalogue_citation_html(p, root) }}</dd></div>
     {% if parent_e %}
     <div><dt>Follow-up to</dt><dd><a href="{{ root }}{{ parent_e.page_path }}"><code>{{ parent_e.id }}</code>: {{ parent_e.title|notation }}</a> <span class="op-pill op-pill-status op-status-{{ parent_e.status }}">{{ "Solved" if parent_e.is_solved else "Open" }}</span></dd></div>
     {% endif %}

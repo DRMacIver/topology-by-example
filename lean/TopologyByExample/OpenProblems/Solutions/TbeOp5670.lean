@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedJKLM
 
 /-!
 # TBE-OP-5670: the modified telophase space is not bihomogeneous

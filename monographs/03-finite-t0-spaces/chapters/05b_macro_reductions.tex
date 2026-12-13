@@ -1,0 +1,158 @@
+\chapter{Macro-Reductions and Regime Decomposition of the 2,260 Profiles}
+\label{ch:macro-reductions}
+
+\begin{summarybox}[Chapter Roadmap]
+Chapters~\ref{ch:obstructions-order-symmetry}--\ref{ch:obstructions-asphericity-c1} proved all eighty-three irredundant exclusion clauses of \cref{app:theorems}, showing that every finite $T_0$ space realises one of at most $2{,}260$ profiles in $\{0,1\}^{32}$. Parts~\ref{part:operators} and~\ref{part:atlas} realise all $2{,}260$ profiles unconditionally by finite posets of cardinality at most $987$, leaving zero unresolved rows.
+
+To make a $2{,}260$-profile classification genuinely transparent rather than a flat catalogue, this chapter organises the entire realisable universe into eight pairwise disjoint \emph{macro-regimes} $\mathrm{R0}$--$\mathrm{R7}$ (\cref{tab:regimes}) and explains the structural reduction principles that collapse $2{,}260$ profiles to $274$ direct seed spaces and nine finite-poset operators. We give a complete hand classification of $\mathrm{R0}$, analyse the internal anatomy of $\mathrm{R1}$--$\mathrm{R7}$, and explain how the symmetry and semiregularity fibre multiplies each algebraic-topological core.
+\end{summarybox}
+
+\section{The Eight Macro-Regimes and the Operator Reduction Budget}
+\label{sec:regime-partition}
+
+The eighty-three obstruction theorems of Part~\ref{part:obstructions} leave exactly $2{,}260$ consistent profiles in $\{0,1\}^{32}$. Rather than inspecting these $2{,}260$ profiles as an unstructured list, we partition them by a priority cascade of seven defining properties into eight pairwise disjoint \emph{macro-regimes}:
+\begin{description}[leftmargin=2.2em,itemsep=2pt]
+  \item[$\mathrm{R0}$] \emph{Discrete and indiscrete spaces:} discrete spaces (which include both indiscrete finite $T_0$ spaces, $\emptyset$ and $\{*\}$, by \cref{thm:obs-size-disc}).
+  \item[$\mathrm{R1}$] \emph{Normal or extremally disconnected non-discrete spaces:} non-discrete spaces that are normal or extremally disconnected.
+  \item[$\mathrm{R2}$] \emph{Disconnected non-discrete, non-normal, non-extremally-disconnected spaces:} disconnected spaces that are neither discrete, nor normal, nor extremally disconnected.
+  \item[$\mathrm{R3}$] \emph{Connected spaces of covering dimension at most $1$:} connected spaces of covering dimension at most $1$ that are neither discrete, nor normal, nor extremally disconnected.
+  \item[$\mathrm{R4}$] \emph{Connected simply connected spaces of covering dimension at least $2$:} connected, simply connected spaces of covering dimension at least $2$ that are neither discrete, nor normal, nor extremally disconnected.
+  \item[$\mathrm{R5}$] \emph{Connected aspherical non-simply-connected spaces ($\dim \ge 2$):} connected, aspherical, non-simply-connected spaces of covering dimension at least $2$ that are neither discrete, nor normal, nor extremally disconnected.
+  \item[$\mathrm{R6}$] \emph{Connected non-aspherical spaces with finite nontrivial fundamental group ($\dim \ge 2$):} connected, non-aspherical, non-simply-connected spaces of covering dimension at least $2$ with finite fundamental group that are neither discrete, nor normal, nor extremally disconnected.
+  \item[$\mathrm{R7}$] \emph{Connected non-aspherical spaces with infinite fundamental group ($\dim \ge 2$):} connected, non-aspherical spaces of covering dimension at least $2$ with infinite fundamental group that are neither discrete, nor normal, nor extremally disconnected.
+\end{description}
+
+Because every indiscrete finite $T_0$ space is discrete (\cref{thm:obs-size-disc}, Clauses~(5)--(6)), every normal finite $T_0$ space has $\dim \le 1$ (\cref{thm:obs-sep-order}, Clause~(18)), and every simply connected space is connected (\cref{thm:obs-elem-alg}, Clause~(32)), these eight regimes are pairwise disjoint and exhaust all $2{,}260$ realised profiles. \Cref{tab:regimes} records the exact profile count, direct seed count, operator-derived count, and maximum witness cardinality in each regime.
+
+\input{generated/regime_table}
+
+The global reduction from $2{,}260$ profiles to $274$ direct seeds is carried out by nine finite-poset operators whose transfer laws are proved in \cref{ch:operators}:
+\begin{center}
+\small
+\begin{tabular}{llr}
+\toprule
+Operator Family & Action on Finite Posets & Profiles Realised \\
+\midrule
+Direct seeds & Atomic base spaces (Part~\ref{part:atlas}) & 274 \\
+Distinct disjoint pairs & $P \sqcup Q$ with non-isomorphic components & 712 \\
+Largest-ideal fans & $\operatorname{Fan}_r(P)$ (symmetry and homeomorphism-group commutativity control) & 664 \\
+Self-unions & $P \sqcup P$ (free involution and $\chi$-doubling) & 252 \\
+Semiregular caps & $P^{\mathrm{sr}}$ (sparse semiregular completion) & 132 \\
+Twin decorations & Beat-point twin attachments (non-abelian homeomorphism group and homeomorphism fixed-point property) & 92 \\
+Sphere products & $(\Sigma C_4) \times P$ (killing asphericity while preserving the fundamental group) & 77 \\
+Circle products & $C_4 \times P$ (forcing $\chi = 0$ and adding a $\Z$ factor to the fundamental group) & 39 \\
+Rigidifications & Automorphism-breaking leaf attachments & 11 \\
+Zigzag fences & Rigid semiregular decoration fences & 7 \\
+\midrule
+\textbf{Total} & $274$ seeds $+$ $1{,}986$ operator-derived (max $987$ pts) & \textbf{2,260} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Nearly $88\%$ of all $2{,}260$ profiles ($1{,}986 / 2{,}260 = 87.9\%$) are produced automatically from the $274$ direct seeds by these nine operators, and every single witness across all eight regimes has at most $987$ points (\cref{tab:witness-2260-sizes}).
+
+\section{The Symmetry and Semiregularity Fibre}
+\label{sec:symmetry-fibre}
+
+Before analysing $\mathrm{R0}$--$\mathrm{R7}$ individually, we highlight the single most pervasive multiplicative structure across the entire classification: the decoupling of \emph{automorphism symmetry and semiregularity} from \emph{weak homotopy type}.
+
+Consider any connected or disconnected finite $T_0$ space $X$ with $|X| \ge 2$ that is not completely normal (which holds throughout $\mathrm{R2}$--$\mathrm{R7}$). The four properties---rigidity, commutativity of the homeomorphism group, the homeomorphism fixed-point property, and semiregularity---are \emph{not} weak homotopy invariants: beat-point decorations preserve homotopy type, covering dimension, the fixed-point property, $H$-space structure, all homotopy groups, all homology groups, and Euler characteristic, while freely tuning $\Aut(X)$ and semiregularity.
+
+By \cref{thm:obs-symmetry}, the only unconditional constraints linking rigidity, commutativity of the homeomorphism group, and the homeomorphism fixed-point property for $|X| \ge 2$ are that every rigid space has an abelian homeomorphism group (Clause~(16)) and has the homeomorphism fixed-point property (Clause~(48)), together with the fact that the fixed-point property implies the homeomorphism fixed-point property (Clause~(35)). Consequently:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item On every algebraic-topological core with the homeomorphism fixed-point property (and in particular on every core with the fixed-point property), rigidity and commutativity of the homeomorphism group take three allowed combinations---rigid with abelian homeomorphism group, non-rigid with abelian homeomorphism group, or non-rigid with non-abelian homeomorphism group---and each combines independently with semiregularity (either holding or failing), yielding a \textbf{six-way symmetry and semiregularity fibre} over each fixed homotopy and homology core.
+  \item Whenever the fixed-point property fails, the additional four states in which the homeomorphism fixed-point property also fails---non-rigid, with abelian or non-abelian homeomorphism group, and either semiregular or non-semiregular---also open up, expanding the fibre to up to $6 + 4 = 10$ states.
+\end{itemize}
+In \cref{ch:operators}, the beat-point decoration operators (largest-ideal fans $\operatorname{Fan}_r(P)$, semiregular caps $P^{\mathrm{sr}}$, twin decorations, rigidifications, and zigzag fences) traverse this fibre systematically without altering the underlying weak homotopy type. This single mechanism explains why a handful of homotopy/homology cores in each regime $\mathrm{R2}$--$\mathrm{R7}$ account for hundreds of distinct $32$-property profiles.
+
+\section{Regime-by-Regime Structural Analysis}
+\label{sec:regime-analysis}
+
+We now walk through all eight macro-regimes $\mathrm{R0}$--$\mathrm{R7}$, showing how the obstruction theorems of Chapters~\ref{ch:obstructions-order-symmetry}--\ref{ch:obstructions-asphericity-c1} shape each stratum.
+
+\subsection{Regime $\mathrm{R0}$: Discrete and Indiscrete Spaces (4 Profiles)}
+
+\begin{proposition}[Complete hand classification of $\mathrm{R0}$]
+\label{prop:r0-four}
+Every discrete finite $T_0$ space realises one of exactly four profiles in $\{0,1\}^{32}$, witnessed by $\emptyset$, $\{*\}$, $D_2$, and $D_3$.
+\end{proposition}
+
+\begin{proof}
+Let $X$ be a discrete finite $T_0$ space. By \cref{thm:obs-size-disc,thm:obs-sep-order,thm:obs-normal-ed-homotopy}, $X$ is completely normal, normal, semiregular, extremally disconnected, of covering dimension at most $1$, and aspherical, with finite, abelian, and torsion-free fundamental group, torsion-free integral homology, and trivial first integral homology ($H_1(X; \Z) = 0$), while failing to be almost discrete (Clause~(1)). Every remaining property depends solely on the cardinality $n = |X|$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item $n = 0$ ($\emptyset$): empty, indiscrete, connected, hereditarily connected, hyperconnected, ultraconnected, biconnected, uniquely homogeneous, and rigid, with an abelian homeomorphism group and vanishing Euler characteristic ($\chi(\emptyset) = 0$); it has no dispersion point and fails the homeomorphism fixed-point property, the fixed-point property, $H$-space structure, simple connectedness, integral acyclicity, and rational acyclicity.
+  \item $n = 1$ ($\{*\}$): a singleton, hence nonempty with $\chi(\{*\}) = 1 \neq 0$, and satisfies every remaining property: it is indiscrete, connected, hereditarily connected, hyperconnected, ultraconnected, biconnected, has a dispersion point, is uniquely homogeneous and rigid with an abelian homeomorphism group, has both the homeomorphism fixed-point property and the fixed-point property, is an $H$-space, and is simply connected, integrally acyclic, and rationally acyclic.
+  \item $n = 2$ ($D_2$): disconnected and non-indiscrete; its homeomorphism group is $\Aut(D_2) \cong S_2 \cong \Z/2\Z$, so $D_2$ is uniquely homogeneous with an abelian homeomorphism group, yet is neither rigid nor has the homeomorphism fixed-point property; it is an $H$-space (with contractible components) and satisfies $\chi(D_2) = 2 \neq 0$.
+  \item $n \ge 3$ ($D_n$, witnessed by $D_3$): agrees with $D_2$ on every property except that $\Aut(D_n) \cong S_n$ is non-abelian and fails unique homogeneity, so $D_n$ is neither uniquely homogeneous nor has an abelian homeomorphism group, with $\chi(D_n) = n \neq 0$.
+\end{itemize}
+No further split occurs for $n \ge 3$, giving exactly $4$ profiles, all realised by direct seeds of cardinality at most $3$.
+\end{proof}
+
+\subsection{Regime $\mathrm{R1}$: Normal or Extremally Disconnected Non-Discrete Spaces (70 Profiles)}
+
+Every space $X$ in $\mathrm{R1}$ is non-discrete (so $|X| \ge 2$) and is either normal or extremally disconnected. By \cref{thm:obs-normal-ed-homotopy}, \emph{every connected component of $X$ is contractible}. This collapses the entire algebraic-topological half of the profile:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item Every space in $\mathrm{R1}$ is an $H$-space and is aspherical, with finite, abelian, and torsion-free fundamental group, torsion-free integral homology, and trivial first integral homology ($H_1(X; \Z) = 0$); moreover $\chi(X) = |\pi_0(X)| \ge 1$, so the Euler characteristic never vanishes.
+  \item If $X$ is connected, then $X$ is contractible, forcing the fixed-point property, the homeomorphism fixed-point property, simple connectedness, integral acyclicity, and rational acyclicity; if $X$ is disconnected, all five of these properties fail.
+\end{itemize}
+Thus all $70$ profiles in $\mathrm{R1}$ vary purely in the point-set, order, connectedness, and symmetry coordinates! Three sharper obstructions from \cref{ch:obstructions-order-symmetry} carve $\mathrm{R1}$ down to exactly $70$ profiles:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Semiregularity kills extremal disconnectedness:} By Clause~(46), every semiregular, extremally disconnected finite $T_0$ space is discrete, so no extremally disconnected space in $\mathrm{R1}$ can be semiregular.
+  \item \emph{Symmetry Exclusion Rule:} When a space is both completely normal and semiregular, Clauses~(76) and~(80) forbid rigidity and force any space with an abelian homeomorphism group to have the homeomorphism fixed-point property.
+  \item \emph{Biconnectedness and dispersion points:} By \cref{lem:bic-dp-structure}, the connected biconnected spaces in $\mathrm{R1}$ are precisely $C_3$, the fans $V_k$ ($k \ge 1$, which are almost discrete, completely normal, and ultraconnected, with a dispersion point), and the co-fans $\Lambda_k$ ($k \ge 2$, which are extremally disconnected and hyperconnected, with a dispersion point).
+\end{enumerate}
+Because every component is a small rooted poset (tree, fan, co-fan, or bounded-height lattice), all $70$ profiles in $\mathrm{R1}$ are realised by tiny posets of at most $16$ points ($55$ direct seeds and $15$ operator-derived spaces).
+
+\subsection{Regime $\mathrm{R2}$: Disconnected Non-Discrete, Non-Normal, Non-Extremally-Disconnected Spaces (1,220 Profiles)}
+
+Regime $\mathrm{R2}$ accounts for \textbf{54.0\% of the entire classification} ($1{,}220$ of $2{,}260$ profiles), yet requires only \textbf{13 direct seeds}---the remaining $1{,}207$ profiles ($98.9\%$) are generated mechanically by operators (chiefly distinct disjoint pairs $P \sqcup Q$ and self-unions $P \sqcup P$)!
+
+Why is $\mathrm{R2}$ both so large and so completely reducible? On any disconnected space, all ten connectedness-entailing properties fail identically: connectedness, hereditary connectedness, hyperconnectedness, ultraconnectedness, biconnectedness, existence of a dispersion point, the fixed-point property, simple connectedness, integral acyclicity, and rational acyclicity. By definition of $\mathrm{R2}$, the space is also nonempty, not a singleton, non-indiscrete, non-discrete, not almost discrete, non-normal, not completely normal, not extremally disconnected, and not uniquely homogeneous. Only thirteen properties remain active: covering dimension at most $1$ and semiregularity; rigidity, commutativity of the homeomorphism group, and the homeomorphism fixed-point property; and the eight algebraic-topological properties ($H$-space structure, asphericity, finite fundamental group, abelian fundamental group, torsion-free fundamental group, torsion-free integral homology, trivial first integral homology, and vanishing Euler characteristic).
+In a disconnected space $P \sqcup Q$, these thirteen properties decouple dramatically compared to connected spaces:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{$H$-space decoupling:} By \cref{thm:finite-hspaces}(2), adjoining a single isolated point $\{*\}$ (or any contractible component) turns a non-$H$-space into an $H$-space without affecting covering dimension at most $1$, asphericity, finiteness, commutativity, or torsion-freeness of the fundamental group, torsion-free integral homology, or triviality of $H_1(X; \Z)$! The sole surviving restriction linking $H$-space structure to asphericity is Clause~(79): no finite $T_0$ $H$-space is simultaneously aspherical, has abelian fundamental group on every component, and has vanishing Euler characteristic.
+  \item \textbf{Euler characteristic balancing:} Because $\chi(P \sqcup Q) = \chi(P) + \chi(Q)$, taking disjoint unions of components with positive and negative Euler characteristics (e.g., adjoining $C_4$ with $\chi = 0$, $\{*\}$ with $\chi = 1$, or a figure-eight wedge with $\chi = -1$) independently toggles vanishing Euler characteristic on or off, subject only to Clauses~(77) and~(79).
+  \item \textbf{Full ten-way symmetry and semiregularity fibre:} Because the fixed-point property and complete normality both fail, every algebraic-topological core in $\mathrm{R2}$ admits the full ten-state symmetry and semiregularity fibre (varying rigidity, commutativity of the homeomorphism group, the homeomorphism fixed-point property, and semiregularity), with self-unions $P \sqcup P$ providing free involutions (breaking the homeomorphism fixed-point property) and distinct pairs $P \sqcup Q$ separating component orbits.
+\end{itemize}
+Consequently, combining connected seeds from $\mathrm{R3}$--$\mathrm{R7}$ via disjoint unions sweeps out almost the entirety of $\mathrm{R2}$ with witnesses up to $660$ points.
+
+\subsection{Regime $\mathrm{R3}$: Connected Spaces of Covering Dimension $\le 1$ (182 Profiles)}
+
+In $\mathrm{R3}$, spaces are connected, non-normal, not extremally disconnected, and have Lebesgue covering dimension exactly $1$ (every point lies above at most two minimal elements, and at least one point lies above two). Two flagship theorems from \cref{ch:obstructions-asphericity-c1} govern $\mathrm{R3}$ completely:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Free Fundamental Group Theorem (\cref{thm:obs-dim1-alg}):} Every space $P \in \mathrm{R3}$ has $\pi_1(P) \cong F_r$ for some $r \ge 0$. This immediately forces the fundamental group to be torsion-free (Clause~(27)), eliminates all finite nontrivial fundamental groups (so finiteness of the fundamental group and triviality of $H_1(P; \Z)$ are each equivalent to simple connectedness, the latter by Clause~(61)), forces every aspherical space to have torsion-free integral homology (Clause~(60)), and forces every aspherical space with vanishing Euler characteristic to have abelian fundamental group (Clause~(82), since $\chi(\bigvee^r S^1) = 1 - r = 0$ forces $r = 1$).
+  \item \textbf{Simple Connectedness from the Fixed-Point Property (\cref{thm:conjecture-c1}):} Clause~(59) forces every space with the fixed-point property to be simply connected. In particular, no non-simply-connected space in $\mathrm{R3}$ can have the fixed-point property or be rationally acyclic.
+\end{enumerate}
+What survives? Spaces with $r = 0$ (simply connected, e.g., suspensions $\Sigma C_4 \simeq S^2$ and Moore-like wedges built over two minimal points), spaces with $r = 1$ ($\pi_1 \cong \Z$, e.g., $C_4 \simeq S^1$ and $C_4 \vee \Sigma C_4$), and spaces with $r \ge 2$ ($\pi_1 \cong F_r$, non-abelian free group, e.g., $6$-point wedges of two circles and higher-dimensional attachments over a $1$-dimensional minimal-point nerve). Crossing these homotopy and homology cores with the symmetry and semiregularity fibre yields all $182$ profiles ($36$ seeds and $146$ operator-derived witnesses, max $600$ points).
+
+\subsection{Regimes $\mathrm{R4}$--$\mathrm{R7}$: Higher-Dimensional Connected Spaces ($\dim \ge 2$)}
+
+The final four regimes partition all connected finite $T_0$ spaces of covering dimension $\dim(X) \ge 2$ (which are necessarily non-discrete, non-normal, not extremally disconnected, not biconnected, and without a dispersion point) along the two fundamental homotopy invariants, the fundamental group $\pi_1(X)$ and asphericity:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Regime $\mathrm{R4}$: Simply connected ($82$ profiles, $11$ seeds, max $428$ pts).}
+  Since $\pi_1(X) = 1$, the fundamental group is automatically finite, abelian, and torsion-free, and $H_1(X; \Z) = 0$. By \cref{cor:hatcher-245} (Clause~(64)) and the Hurewicz--Whitehead criterion (\cref{thm:hurewicz-acyclic}, Clause~(65)), inside $\mathrm{R4}$ a space is aspherical if and only if it is integrally acyclic, which in turn holds if and only if it is rationally acyclic with torsion-free integral homology.
+  Furthermore, any connected $H$-space is contractible (\cref{thm:finite-hspaces}(1)), so every $H$-space in $\mathrm{R4}$ is integrally acyclic, aspherical, and has the fixed-point property; whereas non-contractible acyclic spaces (which are weakly contractible, e.g., a $9$-point contractible-core-free acyclic poset, or beat-free collapsible complexes of covering dimension at least $2$) separate integrally acyclic spaces from $H$-spaces. Among non-aspherical simply connected spaces, varying rational acyclicity (e.g., rationally acyclic Moore spaces with torsion in $H_2$, which still have the fixed-point property by \cref{thm:lefschetz-finite}), torsion-free integral homology, vanishing Euler characteristic, and the fixed-point property against the symmetry and semiregularity fibre accounts for all $82$ profiles from only $11$ seeds.
+
+  \item \textbf{Regime $\mathrm{R5}$: Aspherical, non-simply-connected ($162$ profiles, $47$ seeds, max $950$ pts).}
+  By Hatcher's Proposition~2.45 (\cref{thm:hatcher-245}), the fundamental group is torsion-free, which together with non-simple-connectedness forces the fundamental group to be infinite (Clauses~(71)--(72), (81)) and rules out $H$-space structure (Clauses~(62)--(63)). The regime splits cleanly into two parts:
+  \begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+    \item \emph{Abelian fundamental group:} By \cref{cor:hatcher-245} (Clauses~(66) and~(83)), $|\Ord(X)| \simeq T^r$ for some $r \ge 1$, forcing torsion-free integral homology, nontrivial first integral homology ($H_1(X; \Z) \neq 0$), vanishing Euler characteristic ($\chi(X) = 0$), and failure of rational acyclicity.
+    \item \emph{Non-abelian torsion-free fundamental group:} Here all combinations of integral acyclicity, rational acyclicity, torsion-free integral homology, trivial first integral homology, vanishing Euler characteristic, and the fixed-point property consistent with \cref{thm:obs-elem-alg,thm:lefschetz-finite} occur! Realising the integrally acyclic and rationally acyclic slices requires finite poset models of aspherical acyclic $2$-complexes with non-trivial torsion-free perfect fundamental groups (such as Higman's $4$-generator group~\cite{higman1951} and Dyer--Vasquez / Baumslag--Dyer--Heller constructions~\cite{dyer-vasquez1973,bdh1980,kan-thurston1976}), developed in \cref{ch:flagship-acyclic-3manifolds}.
+  \end{enumerate}
+
+  \item \textbf{Regime $\mathrm{R6}$: Non-aspherical with finite nontrivial fundamental group ($152$ profiles, $30$ seeds, max $931$ pts).}
+  Because $\pi_1(X)$ is finite and nontrivial, the fundamental group is not torsion-free (Clause~(71)) and $X$ cannot be an $H$-space (Clause~(63)). By Clause~(68), a non-simply-connected space cannot have both an abelian fundamental group and trivial first integral homology, and by Clause~(73), torsion-free integral homology forces $H_1(X; \Z) = 0$ (so torsion-free integral homology forces a non-abelian, hence finite \emph{perfect}, fundamental group such as the binary icosahedral group $\mathrm{SL}(2, 5)$!). Finite poset models of the real projective plane $\mathbb{R}P^2$ ($\pi_1 \cong \Z/2\Z$, rationally acyclic with the fixed-point property), lens spaces, and homology $3$-spheres with $\pi_1 \cong \mathrm{SL}(2, 5)$ (integrally acyclic with the fixed-point property) anchor the $30$ seeds of $\mathrm{R6}$, while sphere products and beat-point decorations sweep out all $152$ profiles.
+
+  \item \textbf{Regime $\mathrm{R7}$: Non-aspherical with infinite fundamental group ($388$ profiles, $78$ seeds, max $987$ pts).}
+  This is the largest connected regime ($388$ profiles) and the least constrained by obstructions: simple connectedness, finiteness of the fundamental group, and $H$-space structure all fail, while commutativity and torsion-freeness of the fundamental group, integral acyclicity, rational acyclicity, torsion-free integral homology, triviality of $H_1(X; \Z)$, vanishing Euler characteristic, and the fixed-point property can all vary freely subject only to \cref{thm:lefschetz-finite,thm:obs-elem-alg}. In particular, taking products $C_4 \times P$ and $(\Sigma C_4) \times P$ with seeds from $\mathrm{R5}$ and $\mathrm{R6}$ (along with $78$ dedicated seeds for rationally acyclic and integrally acyclic spaces with non-aspherical infinite fundamental group, including infinite torsion-containing perfect groups) produces all $388$ profiles, with the largest witness in the entire monograph attaining $987$ points.
+\end{itemize}
+
+\section{From Obstructions to Realisation}
+\label{sec:obstructions-to-realisation}
+
+The regime decomposition of \cref{tab:regimes} completes Part~\ref{part:obstructions}. On the obstruction side, every impossible boolean profile in $\{0,1\}^{32}$ is ruled out by one of the eighty-three theorems proved in Chapters~\ref{ch:obstructions-order-symmetry}--\ref{ch:obstructions-asphericity-c1}, establishing the exact upper bound of $2{,}260$ profiles. On the constructive side, the eight regimes reduce the matching lower bound to two transparent ingredients:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Part~\ref{part:operators} (\cref{ch:operators}):} the calculus of the nine finite-poset operators, proving exact transfer laws for disjoint unions, products, suspensions, wedges, semiregular caps, fans, twin decorations, rigidifications, and presentation complexes;
+  \item \textbf{Part~\ref{part:atlas} (Chapters~\ref{ch:atlas-small-surfaces}--\ref{ch:open-problems}):} the atlas of $274$ direct seed spaces, from the elementary small spaces of $\mathrm{R0}$ and $\mathrm{R1}$ to the flagship aspherical acyclic complexes, finite-perfect-group homology spheres, and Higman-type $2$-complexes of $\mathrm{R4}$--$\mathrm{R7}$.
+\end{enumerate}
+Together, Parts~\ref{part:obstructions}--\ref{part:atlas} close the $32$-property classification of finite $T_0$ spaces completely: $2{,}260$ upper bound, $2{,}260$ explicit finite-poset witnesses, and $0$ unresolved profiles.

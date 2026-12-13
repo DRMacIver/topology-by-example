@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.Operators.Product
+public import TopologyByExample.OpenProblems.FrontierMined.Implications
 public import TopologyByExample.Theorems.SpaceProperties.PseudoArcPowerDim
 import TopologyByExample.Spaces.PseudoArc
 

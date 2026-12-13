@@ -1,6 +1,6 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.CoreProductTransfers.opcRationalsSquare_not_kcSpace
+lean: TopologyByExample.CantorDoubleLimits.rationalSquare
 ---
-If $\mathbb{Q}^* \times \mathbb{Q}^*$ were [KC](../../properties/kc-space.md), then the compact space $\mathbb{Q}^*$ would have a [KC square](../../properties/kc-square.md) and hence be Hausdorff, contradicting that $\mathbb{Q}^*$ is [not semiregular](../opc-rationals/semiregular.md). $\blacksquare$
+The diagonal is compact as the continuous image of the compact factor. It is not closed, since the [one-point compactification of the rationals](../opc-rationals/index.md) is not Hausdorff. $\blacksquare$

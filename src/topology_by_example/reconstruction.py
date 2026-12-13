@@ -15,7 +15,9 @@ import re
 from . import REPO_ROOT
 from .content import Content, Literal
 from .content_lean import _implication, _lit, needed_hand_written_modules
-from .expand_open_problems import MINED_SUPPLEMENTS, synthesize_existence_prop, synthesize_space_property_prop
+from .expand_open_problems import (
+    MINED_SUPPLEMENTS, synthesize_existence_prop, synthesize_space_property_prop,
+)
 from .open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions
 
 PROFILE_PREFIXES = tuple(module.removesuffix("s") for module in MINED_SUPPLEMENTS
@@ -262,10 +264,13 @@ def failed_literal(content, seed, goal, extra):
 def generated_targets(content, problems, directory=REPO_ROOT / "lean/TopologyByExample/OpenProblems"):
     """Read generated problems in their own modules so short names cannot collide."""
     rows, cells, skipped = {}, {}, []
-    for module in ("FrontierMined", *MINED_SUPPLEMENTS):
+    paths = sorted((directory / "FrontierMined").glob("*.lean"))
+    paths.extend(directory / f"{name}.lean" for name in MINED_SUPPLEMENTS)
+    for path in paths:
+        module = ".".join(path.relative_to(directory).with_suffix("").parts)
         subset = [p for p in problems if p["lean_module"] == f"TopologyByExample.OpenProblems.{module}"]
         if subset:
-            found, named, rest = targets(content, subset, (directory / f"{module}.lean").read_text())
+            found, named, rest = targets(content, subset, path.read_text())
             rows.update(found)
             cells.update(named)
             skipped.extend(rest)

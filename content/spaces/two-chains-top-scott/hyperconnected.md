@@ -1,6 +1,9 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.twoChainsTopScottSpace_preirreducibleSpace
+lean: TopologyByExample.TwoChainsTopScottSpace.preirreducibleSpace
 ---
-Every nonempty open set contains the top element, so any two nonempty open sets intersect. $\blacksquare$
+## Proof
+
+All open sets are upward closed, so every nonempty open set
+contains the greatest element $\top$. $\blacksquare$

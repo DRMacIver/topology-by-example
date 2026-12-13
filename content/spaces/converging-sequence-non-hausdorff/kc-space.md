@@ -1,6 +1,12 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.TailCleanup2MainClosures.convergingSequenceNonHausdorff_kcSpace
+lean: TopologyByExample.ConvergingSequenceNonHausdorff.kc
 ---
-Every compact subset $K$ is closed: outside the distinguished limit points every point is isolated, and if a sequence in $K$ approaches a limit point $p \notin K$, its terms form an infinite closed discrete subset of $K$ in the subspace topology, contradicting compactness. Hence the space is a KC-space. $\blacksquare$
+Each copy $Y\times\{n\}$ is clopen, since it is open in the product and
+its complement contains a tail neighbourhood of $\infty$. A compact
+set $K$ therefore meets each copy in a compact set, closed there because
+[$Y$ is KC](../opc-sequential-fan/kc-space.md). Thus the complement of
+$K$ is open at every product point it contains. If $\infty\notin K$,
+then $K$ is compact in the product, so its complement is also a
+neighbourhood of $\infty$. $\blacksquare$

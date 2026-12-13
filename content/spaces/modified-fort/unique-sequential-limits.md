@@ -1,6 +1,6 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.TailCleanupMainClosures.modifiedFort_not_uniqueSequentialLimitsSpace
+lean: TopologyByExample.CantorDoubleLimits.fort
 ---
-Any injective sequence of points of $\mathbb{R}$ leaves every finite subset of $\mathbb{R}$ and therefore converges to both adjoined points $\infty_0$ and $\infty_1$. $\blacksquare$
+Every neighbourhood of either added point contains all but finitely many real points. The sequence of natural numbers therefore converges to both. $\blacksquare$

@@ -1,6 +1,9 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.MediumCluster1MainClosures.CrossFan.not_ccc
+lean: TopologyByExample.CrossFan.not_ccc
 ---
-The singletons of the points in row $0$ form a family of cardinality $\mathfrak{c}$ of pairwise disjoint nonempty open sets. $\blacksquare$
+## Proof
+
+The singletons in the row $\{0\}\times\mathbb N^{\mathbb N}$ form
+an uncountable family of pairwise disjoint nonempty open sets.

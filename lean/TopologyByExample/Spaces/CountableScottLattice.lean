@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp0626.Closed
+public import TopologyByExample.Spaces.CountableScottLattice.Closed
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.ScottCompleteLattice
 

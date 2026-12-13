@@ -1,8 +1,12 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.MainClosures.knasterOmegaOnePlusOneBouquet_cardinal_eq
+lean: TopologyByExample.BouquetClassical.closed_card
 ---
 ## Proof
 
-The base $[0, \omega_1]$ has cardinality $\aleph_1 \le \mathfrak{c}$ and each open petal embeds in $\mathbb{R}^2$, giving cardinality at most $\mathfrak{c}$. Conversely, a single petal contains a point over every element of the Cantor set, giving cardinality at least $\mathfrak{c}$. $\blacksquare$
+The closed ordinal interval $[0,\omega_1]$ has size $\aleph_1$.
+The [punctured fan](../punctured-knaster-kuratowski-fan/cardinality-c.md)
+has size $\mathfrak c$, and removing the foot does not change this. The bouquet
+consists of the feet, the apex and one such open petal per index.
+There are at most $\mathfrak c$ indices, and a single petal gives the lower bound. $\blacksquare$

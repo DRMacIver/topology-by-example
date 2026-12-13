@@ -70,6 +70,12 @@ class RenderedReference:
     edition: str | None = None
     year: int | None = None
     publisher: str | None = None
+    journal: str | None = None
+    volume: str | None = None
+    number: str | None = None
+    pages: str | None = None
+    doi: str | None = None
+    source_url: str | None = None
 
     @property
     def short_authors(self) -> str:
@@ -180,6 +186,12 @@ def record_references(record: Any, ctx: ReferenceContext | None = None) -> list[
         out.append(RenderedReference(
             r.source, r.locator.strip(), r.note, url, origin,
             tuple(e.get("authors") or ()), e.get("title"), e.get("edition"), e.get("year"), e.get("publisher"),
+            e.get("journal"),
+            str(e["volume"]) if e.get("volume") is not None else None,
+            str(e["number"]) if e.get("number") is not None else None,
+            str(e["pages"]) if e.get("pages") is not None else None,
+            e.get("doi"),
+            e.get("url"),
         ))
     return out
 

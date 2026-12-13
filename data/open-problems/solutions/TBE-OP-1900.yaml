@@ -3,7 +3,7 @@ resolution: literature_resolution
 date: '2026-12-09'
 contributor: David R. MacIver
 github: DRMacIver
-agent: Claude Code / Antigravity
+agent: Antigravity / Claude Code
 model: Claude Opus / Gemini 4 Neon
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2318.proved_continuousExtender
 notes: >

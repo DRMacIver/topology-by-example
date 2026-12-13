@@ -1,0 +1,345 @@
+\chapter{Beat-Point Dismantling, McCord's Theorem, and the Lefschetz Theorem}
+\label{ch:obstructions-stong-mccord}
+
+\begin{summarybox}[Chapter Roadmap]
+This chapter develops the three classical pillars of the algebraic topology of finite $T_0$ spaces and proves twenty-five of the eighty-three exclusion clauses of \cref{app:theorems}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Beat-point dismantling, Stong cores, and finite $H$-spaces} (\cref{thm:stong,thm:beat-fpp,thm:finite-hspaces}), yielding the contractible-component obstructions for normal and extremally disconnected spaces (\cref{thm:obs-normal-ed-homotopy}, Clauses~19--20, 24--25, 47, and~49);
+  \item \textbf{McCord's weak homotopy equivalence and order-complex homology} (\cref{thm:mccord,thm:homology-bridge,thm:euler-comb}), identifying singular homology and homotopy groups of any finite $T_0$ space $X$ with those of the finite simplicial complex $|\Ord(X)|$;
+  \item \textbf{The finite-poset Lefschetz fixed-point theorem} (\cref{thm:lefschetz-finite}, Clause~36: every rationally acyclic finite $T_0$ space has the fixed-point property), proved from first principles via the Hopf trace formula on $C_*(\Ord(P); \Q)$;
+  \item \textbf{Elementary homotopy, homology, and $H$-space obstructions} (\cref{thm:obs-elem-alg}, Clauses~32, 37--38, 40--43, 62--63, 67--74, and~81).
+\end{enumerate}
+\end{summarybox}
+
+\section{Beat Points, Dismantling, and Stong's Theorem}
+\label{sec:stong-dismantling}
+
+In arbitrary topological spaces, homotopy equivalence is an infinite-dimensional relation with no canonical minimal representatives. Stong~\cite{stong1966} discovered that inside the category of finite $T_0$ spaces, every homotopy type contains a \emph{unique} minimal representative up to homeomorphism, obtained by iteratively deleting a single combinatorial type of vertex called a beat point.
+
+\begin{definition}[Beat points and Stong cores \cite{stong1966}]
+\label{def:beat-point}
+Let $(P, \le)$ be a finite poset and $x \in P$. Write $\hat{U}_x = \{y \in P : x < y\}$ and $\hat{D}_x = \{y \in P : y < x\}$ for the strict principal upper and lower sets of $x$.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $x$ is an \emph{up-beat point} if $\hat{U}_x$ has a unique minimum element $u$ (i.e., $x < u$ and every $y > x$ satisfies $y \ge u$).
+  \item $x$ is a \emph{down-beat point} if $\hat{D}_x$ has a unique maximum element $d$ (i.e., $d < x$ and every $y < x$ satisfies $y \le d$).
+  \item $x$ is a \emph{beat point} if it is either an up-beat point or a down-beat point.
+  \item A finite poset with no beat points is called a \emph{minimal finite space} or \emph{Stong core}.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}[Beat-point deletion is a strong deformation retraction]
+\label{lem:beat-sdr}
+If $x$ is a beat point of a finite $T_0$ space $P$, then $P \setminus \{x\}$ is a strong deformation retract of $P$.
+\end{lemma}
+
+\begin{proof}
+Suppose $x$ is a down-beat point with unique greatest strict lower bound $d \in \hat{D}_x$. Define $r \colon P \to P \setminus \{x\}$ by $r(x) = d$ and $r(y) = y$ for all $y \neq x$, and let $i \colon P \setminus \{x\} \hookrightarrow P$ be the inclusion. We check that $r$ is order-preserving: let $a < b$ in $P$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item If $a \neq x$ and $b \neq x$, then $r(a) = a < b = r(b)$.
+  \item If $b = x$, then $a \in \hat{D}_x$, so $r(a) = a \le d = r(x)$ by definition of $d$.
+  \item If $a = x$, then $r(x) = d < x < b = r(b)$ by transitivity.
+\end{itemize}
+Clearly $r \circ i = \mathrm{id}_{P \setminus \{x\}}$, and $(i \circ r)(y) \le y$ for all $y \in P$ with equality for $y \neq x$. By \cref{prop:combinatorial-homotopy}(2), the straight-step homotopy $H(y, 0) = (i \circ r)(y)$ and $H(y, t) = y$ for $t \in (0, 1]$ is a continuous homotopy from $i \circ r$ to $\mathrm{id}_P$ that fixes every point of $P \setminus \{x\}$ at all times $t \in [0, 1]$. Thus $P \setminus \{x\}$ is a strong deformation retract of $P$. The up-beat case is order-dual: defining $r(x) = u$ (the unique minimum of $\hat{U}_x$) gives an order-preserving retraction with $\mathrm{id}_P \le i \circ r$ pointwise (\cref{fig:beat-dismantling}).
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_beat_dismantling}
+  \caption{Beat-point dismantling of a 6-point decorated circle onto its unique 4-point Stong core $C_4$. Each deletion of a beat point ($x_2$, then $x_1$) is a strong deformation retraction preserving homotopy type and the fixed-point property.}
+  \label{fig:beat-dismantling}
+\end{figure}
+
+\begin{theorem}[Stong's theorem \cite{stong1966}]
+\label{thm:stong}
+Let $X$ be a finite $T_0$ space with no beat points (a Stong core).
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Every continuous map $f \colon X \to X$ that is homotopic to $\mathrm{id}_X$ is equal to $\mathrm{id}_X$.
+  \item Two Stong cores are homotopy equivalent if and only if they are homeomorphic (order-isomorphic).
+  \item Every finite $T_0$ space $Y$ is homotopy equivalent to a Stong core $Y_{\mathrm{core}}$ obtained by iteratively deleting beat points, and $Y_{\mathrm{core}}$ is unique up to homeomorphism.
+  \item A finite $T_0$ space $Y$ is contractible if and only if it is \emph{dismantlable}, i.e., its Stong core is a single point $\{*\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By \cref{prop:combinatorial-homotopy}(3), $f \simeq \mathrm{id}_X$ means there exists a finite comparability fence $\mathrm{id}_X = f_0 \le f_1 \ge f_2 \le \cdots \ge f_{2k} = f$ in $C(X, X)$. By induction on the length of the fence, it suffices to prove that any order-preserving $g \colon X \to X$ satisfying $g \le \mathrm{id}_X$ pointwise (or dually $g \ge \mathrm{id}_X$ pointwise) must equal $\mathrm{id}_X$.
+
+Assume $g \le \mathrm{id}_X$ pointwise, and suppose for contradiction that $g \neq \mathrm{id}_X$. Since $X$ is finite, choose $x \in X$ minimal with respect to $\le$ such that $g(x) < x$. Then for every $y \in \hat{D}_x$ (so $y < x$), minimality of $x$ gives $g(y) = y$. Because $g$ is order-preserving, $y = g(y) \le g(x)$ for every $y \in \hat{D}_x$, while $g(x) \in \hat{D}_x$ since $g(x) < x$. Thus $g(x)$ is the unique maximum element of $\hat{D}_x$, making $x$ a down-beat point of $X$---contradicting that $X$ is a Stong core. The case $g \ge \mathrm{id}_X$ is order-dual: choosing $x$ maximal with $g(x) > x$ makes $g(x)$ the unique minimum of $\hat{U}_x$, so $x$ is an up-beat point, again a contradiction.
+
+(2) Clearly homeomorphic spaces are homotopy equivalent. Conversely, let $X$ and $Y$ be Stong cores and let $g \colon X \to Y$ and $h \colon Y \to X$ be continuous maps with $h \circ g \simeq \mathrm{id}_X$ and $g \circ h \simeq \mathrm{id}_Y$. By~(1) applied to $X$ and $Y$, we have $h \circ g = \mathrm{id}_X$ and $g \circ h = \mathrm{id}_Y$ on the nose, so $g$ and $h$ are inverse homeomorphisms.
+
+(3) Since $Y$ is finite, repeatedly removing a beat point (if one exists) strictly decreases cardinality and must terminate at a Stong core $Y_{\mathrm{core}}$. By \cref{lem:beat-sdr}, each deletion is a strong deformation retraction, so $Y_{\mathrm{core}}$ is a strong deformation retract of $Y$ (in particular $Y \simeq Y_{\mathrm{core}}$). If $Y_{\mathrm{core}}'$ is any other Stong core homotopy equivalent to $Y$, then $Y_{\mathrm{core}} \simeq Y \simeq Y_{\mathrm{core}}'$, so $Y_{\mathrm{core}} \cong Y_{\mathrm{core}}'$ by~(2).
+
+(4) A space $Y$ is contractible if and only if $Y \simeq \{*\}$. Since $\{*\}$ has no beat points (it is a Stong core),~(3) implies $Y \simeq \{*\} \iff Y_{\mathrm{core}} \cong \{*\}$.
+\end{proof}
+
+\section{Beat-Point Invariance of the Fixed-Point Property, Finite $H$-Spaces, and Contractible Components}
+\label{sec:fpp-hspaces-normal-ed}
+
+Beat-point dismantling interacts cleanly with both the fixed-point property and $H$-space structures, yielding our first block of algebraic-topological exclusions.
+
+\begin{theorem}[Beat-point invariance of the fixed-point property \cite{barmak2011}]
+\label{thm:beat-fpp}
+If $x$ is a beat point of a finite $T_0$ space $X$, then $X$ has the fixed-point property if and only if $X \setminus \{x\}$ has the fixed-point property. Consequently, $X$ has the fixed-point property if and only if its Stong core $X_{\mathrm{core}}$ has the fixed-point property; in particular, every contractible finite $T_0$ space has the fixed-point property.
+\end{theorem}
+
+\begin{proof}
+Let $i \colon X \setminus \{x\} \hookrightarrow X$ be the inclusion and $r \colon X \to X \setminus \{x\}$ the beat-point retraction of \cref{lem:beat-sdr}. If $X$ has the fixed-point property and $g \colon X \setminus \{x\} \to X \setminus \{x\}$ is continuous, then $i \circ g \circ r \colon X \to X$ fixes some $y \in X$; since its image lies in $X \setminus \{x\}$, we have $y \in X \setminus \{x\}$ and $g(y) = (i \circ g \circ r)(y) = y$.
+
+Conversely, suppose $X \setminus \{x\}$ has the fixed-point property, and assume $x$ is a down-beat point with $r(x) = d < x$ (the up-beat case is order-dual). Let $f \colon X \to X$ be any order-preserving map. The composite $r \circ f \circ i \colon X \setminus \{x\} \to X \setminus \{x\}$ is order-preserving and therefore fixes some $y \in X \setminus \{x\}$. If $f(y) \neq x$, then $f(y) = r(f(y)) = y$, so $y$ is a fixed point of $f$. If $f(y) = x$, then $y = r(f(y)) = r(x) = d < x$. Since $f$ is order-preserving, $d < x$ implies $x = f(d) \le f(x)$. By induction, $x \le f(x) \le f^2(x) \le \cdots$ is an increasing sequence in the finite poset $X$, which must stabilise at some $k \ge 0$ with $f^k(x) = f^{k+1}(x)$, giving a fixed point of $f$. Applying this inductively along a dismantling to $X_{\mathrm{core}}$ proves that the fixed-point property depends only on $X_{\mathrm{core}}$, and $\{*\}$ trivially has the fixed-point property.
+\end{proof}
+
+\begin{theorem}[Characterisation of finite $H$-spaces \cite{stong1966}]
+\label{thm:finite-hspaces}
+Let $X$ be a finite $T_0$ space.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item If $X$ is connected and admits an $H$-space structure, then $X$ is contractible.
+  \item In general, $X$ admits an $H$-space structure if and only if at least one connected component of $X$ is contractible (equivalently, has a $1$-point Stong core).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $(\mu, e)$ be an $H$-space structure on a connected finite $T_0$ space $X$, and let $r \colon X \to X_{\mathrm{core}}$ be a strong deformation retraction onto its Stong core $X_{\mathrm{core}}$ with inclusion $i \colon X_{\mathrm{core}} \hookrightarrow X$ (\cref{thm:stong}(3)). Set $e_0 = r(e) \in X_{\mathrm{core}}$ and define $\mu_0 \colon X_{\mathrm{core}} \times X_{\mathrm{core}} \to X_{\mathrm{core}}$ by $\mu_0(x, y) = r(\mu(i(x), i(y)))$. Since $i \circ r \simeq \mathrm{id}_X$, both $\mu_0(e_0, -)$ and $\mu_0(-, e_0)$ are homotopic to $r \circ i = \mathrm{id}_{X_{\mathrm{core}}}$. By \cref{thm:stong}(1), this forces exact equalities
+\[
+  \mu_0(e_0, y) \;=\; y \qquad \text{and} \qquad \mu_0(x, e_0) \;=\; x \qquad \text{for all } x, y \in X_{\mathrm{core}}.
+\]
+Now whenever $a \le b$ in $X_{\mathrm{core}}$, order-preservation of $\mu_0$ gives $\mu_0(a, y) \le \mu_0(b, y)$ for all $y \in X_{\mathrm{core}}$, so $\mu_0(a, -) \simeq \mu_0(b, -)$ by \cref{prop:combinatorial-homotopy}(2). Because $X$ is connected, its retract $X_{\mathrm{core}}$ is connected, so every $x \in X_{\mathrm{core}}$ is joined to $e_0$ by a finite comparability fence $e_0 = x_0 \le x_1 \ge \cdots \ge x_{2k} = x$. Walking along the fence yields $\mu_0(x, -) \simeq \mu_0(e_0, -) = \mathrm{id}_{X_{\mathrm{core}}}$. Applying \cref{thm:stong}(1) a second time gives $\mu_0(x, -) = \mathrm{id}_{X_{\mathrm{core}}}$ on the nose. Evaluating at $y = e_0$ produces
+\[
+  x \;=\; \mu_0(x, e_0) \;=\; \mathrm{id}_{X_{\mathrm{core}}}(e_0) \;=\; e_0.
+\]
+Thus $X_{\mathrm{core}} = \{e_0\}$, so $X$ is contractible by \cref{thm:stong}(4).
+
+(2) If $X$ admits an $H$-space structure $(\mu, e)$, let $C \subseteq X$ be the connected component of $e$. Since $C \times C$ is connected and contains $(e, e)$, its continuous image $\mu(C \times C)$ is connected and contains $\mu(e, e) = e$, so $\mu(C \times C) \subseteq C$. Restricting $\mu$ to $C \times C$ makes $C$ a connected $H$-space (since homotopies $C \times [0,1] \to X$ starting at $\mathrm{id}_C$ remain inside the connected component $C$), so $C$ is contractible by~(1).
+
+Conversely, suppose some connected component $C \subseteq X$ is contractible, and fix a point $e \in C$. Because $C$ is contractible, the constant map $c_e \colon C \to C$ is homotopic to $\mathrm{id}_C$ via a homotopy $H \colon C \times [0,1] \to C$. Define $\mu \colon X \times X \to X$ by
+\[
+  \mu(x, y) \;=\;
+  \begin{cases}
+    y & \text{if } x \in C,\\
+    x & \text{if } x \notin C \text{ and } y \in C,\\
+    e & \text{if } x \notin C \text{ and } y \notin C.
+  \end{cases}
+\]
+Because $C$ is clopen in $X$, the four quadrants $C \times C$, $C \times (X \setminus C)$, $(X \setminus C) \times C$, and $(X \setminus C) \times (X \setminus C)$ form a clopen partition of $X \times X$. On the union $C \times X$, $\mu(x, y) = y$ is continuous; on $(X \setminus C) \times C$, $\mu(x, y) = x$ is continuous; on $(X \setminus C) \times (X \setminus C)$, $\mu(x, y) = e$ is constant and hence continuous. Therefore $\mu$ is continuous everywhere, and since $e \in C$, we have $\mu(e, y) = y$ and $\mu(x, e) = x$ identically for all $x, y \in X$! Thus $(X, \mu, e)$ is an $H$-space (in fact, a strict unital magma).
+\end{proof}
+
+Combining \cref{cor:normal-ed-contractible} with \cref{thm:finite-hspaces} immediately yields all six clauses of the normal and extremally disconnected homotopy family.
+
+\begin{theorem}[Contractible components of normal and extremally disconnected spaces]
+\label{thm:obs-normal-ed-homotopy}
+Let $X$ be a finite $T_0$ space. The following six exclusion clauses hold:
+\begin{enumerate}[leftmargin=2.4em,itemsep=2pt]
+  \item[(19)] Every normal space is aspherical.
+  \item[(20)] Every normal space has a finite fundamental group.
+  \item[(24)] Every extremally disconnected space is aspherical.
+  \item[(25)] Every extremally disconnected space has a finite fundamental group.
+  \item[(47)] Every extremally disconnected space is either discrete or an $H$-space.
+  \item[(49)] Every normal space is either empty or an $H$-space.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \cref{cor:normal-ed-contractible}, if $X$ is normal, then every connected component $C$ of $X$ has a unique minimum element $\bot_C$, so the constant map $c_{\bot_C} \le \mathrm{id}_C$ is homotopic to $\mathrm{id}_C$ (\cref{prop:combinatorial-homotopy}(2)) and $C$ is contractible. Dually, if $X$ is extremally disconnected, then every connected component $C$ of $X$ has a unique maximum element $\top_C$, so $\mathrm{id}_C \le c_{\top_C}$ and again $C$ is contractible.
+
+\medskip
+\noindent\emph{Clauses~(19), (20), (24), (25):} On any contractible connected component $C$, all homotopy groups $\pi_n(C, x)$ vanish for all $n \ge 1$ and all $x \in C$. Because $\pi_n(X, x) = \pi_n(C, x)$ for $x \in C$, both normality and extremal disconnectedness imply that $\pi_n(X, x) = 0$ for all $n \ge 2$ (so $X$ is aspherical) and that $\pi_1(X, x) = 1$ (which is finite) at every $x \in X$ (vacuously if $X = \emptyset$).
+
+\medskip
+\noindent\emph{Clause~(49):} If $X$ is normal and nonempty, then $X$ has at least one connected component $C$, which is contractible. By \cref{thm:finite-hspaces}(2), $X$ admits an $H$-space structure.
+
+\medskip
+\noindent\emph{Clause~(47):} If $X$ is extremally disconnected and not discrete, then $X \neq \emptyset$ (since $\emptyset$ is discrete). Hence $X$ has at least one connected component $C$, which is contractible, so $X$ is an $H$-space by \cref{thm:finite-hspaces}(2).
+\end{proof}
+
+\section{McCord's Theorem, Order-Complex Homology, and Euler Characteristic}
+\label{sec:mccord-homology}
+
+While Stong's theorem governs exact homotopy types of finite $T_0$ spaces, their weak homotopy types---and in particular all homotopy groups $\pi_n$ and singular homology groups $H_n$---are governed by McCord's theorem~\cite{mccord1966}, which links every finite poset to a finite simplicial complex.
+
+\begin{definition}[Order complex and McCord map \cite{mccord1966}]
+\label{def:order-complex}
+For a finite poset $(P, \le)$, the \emph{order complex} $\Ord(P)$ is the abstract simplicial complex whose vertices are the elements of $P$ and whose $k$-simplices are the strictly increasing chains $x_0 < x_1 < \cdots < x_k$ in $P$. Each point $z$ of the geometric realisation $|\Ord(P)|$ lies in the interior of a unique open simplex $\operatorname{supp}(z) = (x_0 < x_1 < \cdots < x_k)$. With the upper-set topology on $P$, the \emph{McCord map} $\mu_P \colon |\Ord(P)| \to P$ is defined by
+\[
+  \mu_P(z) \;=\; x_k \;=\; \max\operatorname{supp}(z).
+\]
+\end{definition}
+
+\begin{theorem}[McCord's weak homotopy equivalence theorem \cite{mccord1966}]
+\label{thm:mccord}
+For every finite $T_0$ space $X$, the McCord map $\mu_X \colon |\Ord(X)| \to X$ is continuous and is a weak homotopy equivalence: it induces a bijection $\pi_0(|\Ord(X)|) \xrightarrow{\cong} \pi_0(X)$, isomorphisms $\pi_n(|\Ord(X)|, z) \xrightarrow{\cong} \pi_n(X, \mu_X(z))$ for all $n \ge 1$ and $z \in |\Ord(X)|$, and isomorphisms $H_n(|\Ord(X)|; A) \xrightarrow{\cong} H_n(X; A)$ for every abelian group $A$ and every $n \ge 0$.
+\end{theorem}
+
+\begin{proof}
+We verify continuity and the local weak-equivalence hypothesis of McCord's basis-like open cover theorem~\cite[Theorem~6]{mccord1966}. For any $x \in X$ and any $z \in |\Ord(X)|$ with support chain $\operatorname{supp}(z) = (x_0 < x_1 < \cdots < x_k)$, since $\up{x}$ is upward-closed we have
+\[
+  \mu_X(z) \in \up{x} \;\iff\; x \le x_k \;\iff\; \operatorname{supp}(z) \cap \up{x} \neq \emptyset.
+\]
+Hence $\mu_X^{-1}(\up{x})$ is the union of all open simplices of $|\Ord(X)|$ that have at least one vertex in $\up{x}$, i.e., the open star $\operatorname{st}(|\Ord(\up{x})|)$ of the closed subcomplex $|\Ord(\up{x})|$. Its complement in $|\Ord(X)|$ is the closed subcomplex $|\Ord(X \setminus \up{x})|$, so $\mu_X^{-1}(\up{x})$ is open in $|\Ord(X)|$ for every $x \in X$. Because $\{\up{x} : x \in X\}$ is a basis for the upper-set topology on $X$, $\mu_X$ is continuous.
+
+Next, consider the open cover $\mathcal{U} = \{\up{x} : x \in X\}$ of $X$. Every $\up{x}$ has least element $x$ and is therefore contractible (\cref{prop:combinatorial-homotopy}(2)). On the other hand, the open star $\operatorname{st}(|\Ord(\up{x})|)$ deformation retracts linearly along each simplex onto the closed subcomplex $|\Ord(\up{x})|$ (every point $z \in \operatorname{st}(|\Ord(\up{x})|)$ has barycentric weights summing to $t > 0$ on vertices in $\up{x}$ and $1 - t$ on vertices outside $\up{x}$, and rescaling the $\up{x}$-weights to $1$ linearly gives a strong deformation retraction onto $|\Ord(\up{x})|$). Moreover, $|\Ord(\up{x})|$ is a simplicial cone with apex $x$ (every chain in $\up{x}$ not containing $x$ extends uniquely to a chain starting at $x$), so $|\Ord(\up{x})|$ is contractible. Consequently, $\mu_X^{-1}(\up{x})$ is contractible, and the restriction $\mu_X \colon \mu_X^{-1}(\up{x}) \to \up{x}$ is a map between contractible spaces and therefore a weak homotopy equivalence.
+
+Finally, the open cover $\mathcal{U}$ is \emph{basis-like}: whenever $z \in U \cap V$ with $U, V \in \mathcal{U}$, we have $\up{z} \in \mathcal{U}$ and $z \in \up{z} \subseteq U \cap V$. By McCord's local-to-global gluing theorem~\cite[Theorem~6]{mccord1966}, $\mu_X \colon |\Ord(X)| \to X$ is a weak homotopy equivalence. Since any weak homotopy equivalence induces isomorphisms on all singular homology groups with arbitrary coefficients~\cite[Proposition~4.21]{hatcher2002}, $H_n(|\Ord(X)|; A) \xrightarrow{\cong} H_n(X; A)$ follows immediately.
+\end{proof}
+
+\begin{remark}[Order-dual McCord conventions]
+\label{rem:mccord-convention}
+In the upper-set topology on $(X, \le)$ (where $\up{x}$ is open and $\dn{x}$ is closed), $\mu_X(z) = \max\operatorname{supp}(z)$ is continuous with $\mu_X^{-1}(\up{x}) = \operatorname{st}(|\Ord(\up{x})|)$, whereas in the lower-set topology (used in~\cite{mccord1966,barmak2011}), $\mu_X(z) = \min\operatorname{supp}(z)$ is continuous with $\mu_X^{-1}(\dn{x}) = \operatorname{st}(|\Ord(\dn{x})|)$. Both conventions share the exact same order complex $\Ord(X) = \Ord(X^{\mathrm{op}})$.
+\end{remark}
+
+\begin{theorem}[Simplicial-to-singular homology bridge]
+\label{thm:homology-bridge}
+For every finite $T_0$ space $X$ and every commutative ring $R$, the singular homology $H_*(X; R)$ is naturally isomorphic to the simplicial homology $H_*(\Ord(X); R)$ of the finite chain complex $C_*(\Ord(X); R)$. In particular, every $H_n(X; \Z)$ is a finitely generated abelian group, and $H_n(X; \Z) = 0$ for all $n$ strictly greater than the height of $(X, \le)$.
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:mccord}, $H_n(X; R) \cong H_n(|\Ord(X)|; R)$. By the equivalence of singular and simplicial homology for simplicial complexes~\cite[Theorem~2.27]{hatcher2002}, $H_n(|\Ord(X)|; R) \cong H_n(C_*(\Ord(X); R))$. Because $X$ is finite, each chain group $C_n(\Ord(X); \Z)$ is a free abelian group of finite rank $c_n(X)$ (the number of strictly increasing chains $x_0 < x_1 < \cdots < x_n$), and $C_n(\Ord(X); \Z) = 0$ whenever $n$ exceeds the maximum chain length (height) of $(X, \le)$. Every subquotient of a finitely generated free abelian group is finitely generated, giving the final assertions.
+\end{proof}
+
+\begin{corollary}[Combinatorial Euler characteristic]
+\label{thm:euler-comb}
+For every finite $T_0$ space $X$, the Euler characteristic equals the alternating count of nonempty strictly increasing chains in $(X, \le)$:
+\[
+  \chi(X) \;=\; \sum_{k \ge 0} (-1)^k \dim_{\Q} H_k(X; \Q) \;=\; \sum_{k \ge 0} (-1)^k c_k(X).
+\]
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:homology-bridge} with $R = \Q$, $H_k(X; \Q) \cong H_k(C_*(\Ord(X); \Q))$, where $C_k = C_k(\Ord(X); \Q)$ has finite dimension $c_k(X)$ and vanishes for $k > |X|$. Let $Z_k = \ker(\partial_k)$ and $B_k = \operatorname{im}(\partial_{k+1})$ (with $B_{-1} = 0$). By the rank--nullity theorem on $\partial_k \colon C_k \to B_{k-1}$ and the definition $H_k = Z_k / B_k$, we have
+\[
+  c_k(X) \;=\; \dim_{\Q} Z_k + \dim_{\Q} B_{k-1} \qquad \text{and} \qquad \dim_{\Q} H_k \;=\; \dim_{\Q} Z_k - \dim_{\Q} B_k.
+\]
+Taking the alternating sum over all $k \ge 0$ telescopes the boundary dimensions:
+\[
+  \sum_{k \ge 0} (-1)^k c_k(X)
+  \;=\; \sum_{k \ge 0} (-1)^k \dim_{\Q} Z_k - \sum_{k \ge 0} (-1)^k \dim_{\Q} B_k
+  \;=\; \sum_{k \ge 0} (-1)^k \dim_{\Q} H_k(X; \Q). \qedhere
+\]
+\end{proof}
+
+\section{The Finite-Poset Lefschetz Fixed-Point Theorem}
+\label{sec:lefschetz-finite}
+
+On a general compact polyhedron, the classical Lefschetz fixed-point theorem requires iterated barycentric subdivision and simplicial approximation. On a finite poset, however, every continuous self-map $f \colon P \to P$ is already a simplicial map $\Ord(f) \colon \Ord(P) \to \Ord(P)$! This collapses the proof of the Lefschetz fixed-point theorem to a pure linear-algebraic trace calculation and establishes Clause~(36) of \cref{app:theorems}.
+
+\begin{theorem}[Finite-poset Lefschetz fixed-point theorem; Clause~(36)]
+\label{thm:lefschetz-finite}
+Let $P$ be a finite poset and $f \colon P \to P$ an order-preserving map. If the Lefschetz number
+\[
+  \Lambda(f) \;=\; \sum_{k \ge 0} (-1)^k \operatorname{tr}\!\bigl(f_* \colon H_k(\Ord(P); \Q) \to H_k(\Ord(P); \Q)\bigr)
+\]
+is nonzero, then $f$ has a fixed point in $P$. In particular, Clause~(36) holds: every rationally acyclic finite $T_0$ space has the fixed-point property.
+\end{theorem}
+
+\begin{proof}
+We first prove the \emph{Hopf trace formula}: for any chain map $\phi_* \colon C_* \to C_*$ on a bounded chain complex $(C_*, \partial_*)$ of finite-dimensional $\Q$-vector spaces,
+\[
+  \sum_{k \ge 0} (-1)^k \operatorname{tr}(\phi_k \colon C_k \to C_k)
+  \;=\; \sum_{k \ge 0} (-1)^k \operatorname{tr}\!\bigl(H_k(\phi) \colon H_k(C_*) \to H_k(C_*)\bigr).
+\]
+Indeed, for each $k \ge 0$, $\phi_k$ restricts to endomorphisms of $Z_k = \ker \partial_k$ and $B_k = \operatorname{im} \partial_{k+1}$, fitting into two short exact sequences of finite-dimensional $\Q$-vector spaces with compatible endomorphisms:
+\[
+  0 \longrightarrow Z_k \longrightarrow C_k \xrightarrow{\;\partial_k\;} B_{k-1} \longrightarrow 0
+  \qquad \text{and} \qquad
+  0 \longrightarrow B_k \longrightarrow Z_k \longrightarrow H_k(C_*) \longrightarrow 0.
+\]
+Because the trace of an endomorphism is additive on short exact sequences (choosing a basis of the subspace and extending to the ambient space puts the matrix in block upper-triangular form), we obtain
+\[
+  \operatorname{tr}(\phi_k)
+  \;=\; \operatorname{tr}(\phi|_{Z_k}) + \operatorname{tr}(\phi|_{B_{k-1}})
+  \;=\; \operatorname{tr}(H_k(\phi)) + \operatorname{tr}(\phi|_{B_k}) + \operatorname{tr}(\phi|_{B_{k-1}}).
+\]
+Multiplying by $(-1)^k$ and summing over $k \ge 0$ (using $B_{-1} = 0$ and $B_k = 0$ for $k > |P|$) telescopes the $\operatorname{tr}(\phi|_{B_k})$ terms to zero, proving the Hopf trace formula.
+
+Now apply this to the simplicial chain map $C_*(f)$ on $C_*(\Ord(P); \Q)$. Fix the standard basis of $C_k(\Ord(P); \Q)$ consisting of all strictly increasing chains $\sigma = (x_0 < x_1 < \cdots < x_k)$ in $P$. Since $f$ is order-preserving, $f(x_0) \le f(x_1) \le \cdots \le f(x_k)$, so the induced simplicial chain map acts on the basis by
+\[
+  C_k(f)(x_0 < x_1 < \cdots < x_k) \;=\;
+  \begin{cases}
+    (f(x_0) < f(x_1) < \cdots < f(x_k)) & \text{if } f(x_0), \dots, f(x_k) \text{ are pairwise distinct},\\
+    0 & \text{otherwise}.
+  \end{cases}
+\]
+Suppose for contradiction that $f$ has no fixed point in $P$. We claim that every diagonal entry of the matrix of $C_k(f)$ in this basis is zero. Indeed, a basis chain $\sigma = (x_0 < \cdots < x_k)$ can contribute a nonzero diagonal entry only if $C_k(f)(\sigma) = \sigma$, which means $f$ restricts to a strictly increasing map from the finite chain $\{x_0 < \cdots < x_k\}$ onto itself. Since the only order-preserving bijection of a finite total order onto itself is the identity, this forces $f(x_0) = x_0$, contradicting that $f$ is fixed-point-free. Consequently, $\operatorname{tr}(C_k(f)) = 0$ for every $k \ge 0$, and the Hopf trace formula gives $\Lambda(f) = 0$, contradicting $\Lambda(f) \neq 0$.
+
+Finally, suppose $P$ is rationally acyclic. Then $P$ is nonempty and path-connected, so $H_0(\Ord(P); \Q) \cong \Q$ (generated by the class of any vertex $x \in P$, which is fixed by $f_*$ since $f(x)$ lies in the same path component as $x$, so $f_* = \mathrm{id}_{\Q}$ on $H_0$), while $H_k(\Ord(P); \Q) = 0$ for all $k \ge 1$. Hence for every continuous (order-preserving) $f \colon P \to P$, we have $\Lambda(f) = \operatorname{tr}(\mathrm{id}_{\Q}) = 1 \neq 0$, so $f$ has a fixed point. Thus $P$ has the fixed-point property, proving Clause~(36).
+\end{proof}
+
+\section{Elementary Homotopy, Homology, and $H$-Space Obstructions}
+\label{sec:obs-elem-alg}
+
+We close this chapter by proving all eighteen remaining elementary algebraic-topological clauses of \cref{app:theorems}. Every proof rests on McCord's theorem (\cref{thm:mccord}), the finite-generation theorem (\cref{thm:homology-bridge}), the universal coefficient theorem, the Hurewicz isomorphism $H_1(C; \Z) \cong \pi_1(C, x)^{\mathrm{ab}}$ on each connected component $C$, and Stong's characterisation of connected finite $H$-spaces (\cref{thm:finite-hspaces}(1)).
+
+\begin{theorem}[Elementary homotopy, homology, and $H$-space obstructions]
+\label{thm:obs-elem-alg}
+Let $X$ be a finite $T_0$ space. The following eighteen exclusion clauses hold:
+\begin{enumerate}[leftmargin=2.4em,itemsep=2pt]
+  \item[(32)] Every simply connected space is connected.
+  \item[(37)] Every simply connected space has a finite fundamental group.
+  \item[(38)] Every simply connected space has a torsion-free fundamental group.
+  \item[(40)] Every integrally acyclic space is rationally acyclic.
+  \item[(41)] Every integrally acyclic space has torsion-free integral homology.
+  \item[(42)] Every integrally acyclic space has vanishing first integral homology ($H_1(X; \Z) = 0$).
+  \item[(43)] No rationally acyclic space has Euler characteristic $\chi(X) = 0$.
+  \item[(62)] Every connected $H$-space has an abelian fundamental group.
+  \item[(63)] Every connected $H$-space is integrally acyclic.
+  \item[(67)] Every rationally acyclic space with an abelian fundamental group has a finite fundamental group.
+  \item[(68)] Every space with an abelian fundamental group and $H_1(X; \Z) = 0$ has a finite fundamental group.
+  \item[(69)] Every space with an abelian fundamental group and torsion-free integral homology has a torsion-free fundamental group.
+  \item[(70)] Every space with an abelian fundamental group and $H_1(X; \Z) = 0$ has a torsion-free fundamental group.
+  \item[(71)] Every space whose fundamental group is both finite and torsion-free has an abelian fundamental group.
+  \item[(72)] Every space whose fundamental group is both finite and torsion-free has $H_1(X; \Z) = 0$.
+  \item[(73)] Every space with a finite fundamental group and torsion-free integral homology has $H_1(X; \Z) = 0$.
+  \item[(74)] Every rationally acyclic space with torsion-free integral homology is integrally acyclic.
+  \item[(81)] Every connected space with an abelian fundamental group and $H_1(X; \Z) = 0$ is either empty or simply connected.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $X = \bigsqcup_{i=1}^m X_i$ for the decomposition of $X$ into its connected components (with $m = 0$ if $X = \emptyset$). In a finite $T_0$ space, connected components coincide with path components (\cref{thm:order-connectedness}(1) and \cref{prop:combinatorial-homotopy}(2)). Hence $H_n(X; \Z) \cong \bigoplus_{i=1}^m H_n(X_i; \Z)$ for all $n \ge 0$, and on each component $X_i$ with basepoint $x_i \in X_i$, the Hurewicz theorem~\cite[Theorem~2A.1]{hatcher2002} gives a canonical isomorphism
+\[
+  H_1(X_i; \Z) \;\cong\; \pi_1(X_i, x_i)^{\mathrm{ab}} \;=\; \pi_1(X, x_i)^{\mathrm{ab}}.
+\]
+Moreover, since $\Q$ is a flat $\Z$-module, the universal coefficient theorem for homology~\cite[Theorem~3A.3]{hatcher2002} gives $H_n(X; \Q) \cong H_n(X; \Z) \otimes_{\Z} \Q$ for all $n \ge 0$, and each $H_n(X; \Z)$ is finitely generated by \cref{thm:homology-bridge}.
+
+\medskip
+\noindent\emph{Clauses~(32), (37), (38):} If $X$ is simply connected, then by definition $X$ is nonempty, path-connected (hence connected, proving~(32)), and $\pi_1(X, x) = 1$ for every $x \in X$. The trivial group is both finite (proving~(37)) and torsion-free (proving~(38)).
+
+\medskip
+\noindent\emph{Clauses~(40)--(42):} If $X$ is integrally acyclic, then $X$ is nonempty and path-connected with $H_0(X; \Z) \cong \Z$ and $H_n(X; \Z) = 0$ for all $n \ge 1$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item Tensoring with $\Q$ gives $\tilde{H}_n(X; \Q) \cong \tilde{H}_n(X; \Z) \otimes_{\Z} \Q = 0$ for all $n \ge 0$, so $X$ is rationally acyclic, proving~(40).
+  \item Both $\Z$ and $0$ are torsion-free abelian groups, so $H_n(X; \Z)$ is torsion-free for all $n \ge 0$, proving~(41).
+  \item Taking $n = 1$ gives $H_1(X; \Z) = 0$, proving~(42).
+\end{itemize}
+
+\medskip
+\noindent\emph{Clause~(43):} If $X$ is rationally acyclic, then $H_0(X; \Q) \cong \Q$ and $H_k(X; \Q) = 0$ for all $k \ge 1$. By \cref{thm:euler-comb},
+\[
+  \chi(X) \;=\; \sum_{k \ge 0} (-1)^k \dim_{\Q} H_k(X; \Q) \;=\; 1 \;\neq\; 0,
+\]
+contradicting $\chi = 0$.
+
+\medskip
+\noindent\emph{Clauses~(62) and~(63):} Suppose $X$ is connected and admits an $H$-space structure. By \cref{thm:finite-hspaces}(1), $X$ is contractible (and nonempty, as an $H$-space carries a basepoint $e \in X$). Hence $\pi_1(X, x) = 1$ is abelian (proving~(62)), and $X$ is nonempty, path-connected, and satisfies $\tilde{H}_n(X; \Z) = 0$ for all $n \ge 0$ (proving~(63)).
+
+\medskip
+\noindent\emph{Clause~(67):} Suppose $\pi_1(X, x)$ is abelian for all $x \in X$ and $X$ is rationally acyclic. Then $X$ is nonempty and path-connected, and $H_1(X; \Q) \cong H_1(X; \Z) \otimes_{\Z} \Q = 0$. Since $H_1(X; \Z)$ is finitely generated (\cref{thm:homology-bridge}), its tensor product with $\Q$ vanishes if and only if $H_1(X; \Z)$ has rank $0$, i.e., $H_1(X; \Z)$ is a finite abelian group. Because $\pi_1(X, x)$ is abelian, the Hurewicz isomorphism yields $\pi_1(X, x) \cong \pi_1(X, x)^{\mathrm{ab}} \cong H_1(X; \Z)$, so $\pi_1(X, x)$ is finite.
+
+\medskip
+\noindent\emph{Clauses~(68) and~(70):} Suppose $\pi_1(X, x)$ is abelian for all $x \in X$ and $H_1(X; \Z) = 0$. For every connected component $X_i$ and $x_i \in X_i$, $H_1(X_i; \Z)$ is a direct summand of $H_1(X; \Z) = 0$, so $H_1(X_i; \Z) = 0$. By abelianness and Hurewicz, $\pi_1(X, x_i) \cong \pi_1(X_i, x_i)^{\mathrm{ab}} \cong H_1(X_i; \Z) = 0$. The trivial group is both finite (proving~(68)) and torsion-free (proving~(70)).
+
+\medskip
+\noindent\emph{Clause~(69):} Suppose $\pi_1(X, x)$ is abelian for all $x \in X$ and $H_*(X; \Z)$ is torsion-free. On every connected component $X_i$ with basepoint $x_i \in X_i$, $\pi_1(X, x_i) \cong \pi_1(X_i, x_i)^{\mathrm{ab}} \cong H_1(X_i; \Z)$, which is a direct summand of the torsion-free group $H_1(X; \Z)$ and is therefore torsion-free. Thus $X$ has a torsion-free fundamental group.
+
+\medskip
+\noindent\emph{Clauses~(71) and~(72):} Suppose $\pi_1(X, x)$ is both finite and torsion-free for every $x \in X$. In any finite group $G$, every element $g \in G$ has finite order dividing $|G|$; hence if $G$ is torsion-free, then $G = \{1\}$ is trivial. Thus $\pi_1(X, x) = 1$ for every $x \in X$, which is abelian (proving~(71)), and $H_1(X; \Z) \cong \bigoplus_{i=1}^m \pi_1(X_i, x_i)^{\mathrm{ab}} = 0$ (proving~(72)).
+
+\medskip
+\noindent\emph{Clause~(73):} Suppose $\pi_1(X, x)$ is finite for every $x \in X$ and $H_*(X; \Z)$ is torsion-free. For each connected component $X_i$, the group $\pi_1(X_i, x_i)$ is finite, so its quotient $H_1(X_i; \Z) \cong \pi_1(X_i, x_i)^{\mathrm{ab}}$ is finite (every element is torsion). On the other hand, $H_1(X_i; \Z)$ is a direct summand of the torsion-free group $H_1(X; \Z)$ and hence torsion-free. Therefore $H_1(X_i; \Z) = 0$ for every $i$, giving $H_1(X; \Z) = \bigoplus_{i=1}^m H_1(X_i; \Z) = 0$.
+
+\medskip
+\noindent\emph{Clause~(74):} Suppose $X$ is rationally acyclic and has torsion-free integral homology. Then $X$ is nonempty and path-connected, and for every $n \ge 1$ the finitely generated abelian group $H_n(X; \Z)$ (\cref{thm:homology-bridge}) satisfies $H_n(X; \Z) \otimes_{\Z} \Q \cong H_n(X; \Q) = 0$. By the structure theorem for finitely generated abelian groups, $H_n(X; \Z)$ is purely torsion; since it is also torsion-free, $H_n(X; \Z) = 0$ for all $n \ge 1$. Hence $X$ is integrally acyclic.
+
+\medskip
+\noindent\emph{Clause~(81):} Suppose $X$ is connected, has an abelian fundamental group, has $H_1(X; \Z) = 0$, and is nonempty. Because $X$ is a finite $T_0$ space, connectedness implies path-connectedness. By the argument of Clauses~(68) and~(70), $\pi_1(X, x) \cong H_1(X; \Z) = 0$ for every $x \in X$. Therefore $X$ is simply connected.
+\end{proof}
+
+Chapters~\ref{ch:obstructions-order-symmetry} and~\ref{ch:obstructions-stong-mccord} have now proved $46 + 25 = 71$ of the $83$ irredundant clauses in \cref{app:theorems}. The final twelve clauses---governed by Hatcher's asphericity theorem, the Hurewicz--Whitehead theorem, and the freeness of $\pi_1$ in covering dimension at most $1$---are the subject of \cref{ch:obstructions-asphericity-c1}.

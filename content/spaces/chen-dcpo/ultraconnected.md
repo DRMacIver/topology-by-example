@@ -1,6 +1,10 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.Theorems.MediumCluster9MainClosures.chenDcpo_ultraconnectedSpace
+lean: TopologyByExample.ChenDcpo.ultraconnectedSpace
 ---
-The dcpo has a least element $\bot$, which lies in the Scott closure of every nonempty subset; hence any two nonempty closed sets intersect at $\bot$. $\blacksquare$
+## Proof
+
+The [least point](compact.md), at height zero with every letter
+omitted, has only the whole space as an open neighbourhood. Thus it
+lies in the closure of every singleton. $\blacksquare$

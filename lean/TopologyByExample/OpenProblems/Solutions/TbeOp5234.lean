@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
+public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.OmegaOne

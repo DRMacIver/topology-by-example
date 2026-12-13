@@ -5,8 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.Sweep29BSober
+public import TopologyByExample.Spaces.VanDouwenCompact
+public import TopologyByExample.OpenProblems.FrontierMined.NamedTUVWXYZ
+public import TopologyByExample.Theorems.ScatteredSobriety
 
 /-!
 # TBE-OP-5789: van Douwen's anti-Hausdorff Fréchet space is not sober

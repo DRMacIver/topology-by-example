@@ -1,6 +1,9 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.natTopScottSpace_preirreducibleSpace
+lean: TopologyByExample.NatTopScottSpace.preirreducibleSpace
 ---
-Every nonempty open set contains $\infty$, so any two nonempty open sets intersect. $\blacksquare$
+## Proof
+
+All open sets are upward closed, so every nonempty open set
+contains the greatest element $\top$. $\blacksquare$

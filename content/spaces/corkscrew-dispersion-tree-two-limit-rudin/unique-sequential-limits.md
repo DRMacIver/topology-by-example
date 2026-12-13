@@ -1,6 +1,8 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.MediumCluster3MainClosures.cdtTwoLimitRudin_not_uniqueSequentialLimitsSpace
+lean: TopologyByExample.EmbeddedDoubleLimits.corkscrew
 ---
-The base subspace contains a copy of the sequence with two limits, so a single sequence converges to two distinct points in the space. $\blacksquare$
+Stage zero contains the [sequence with two limits](../two-limit-sequence/index.md).
+Its inclusion is continuous and injective, so the sequence still converges
+to two distinct points in the tree. $\blacksquare$

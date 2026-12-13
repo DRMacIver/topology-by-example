@@ -1,6 +1,12 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.DispersionFedorchukMainClosures.KnasterOmegaOneTychonoffBouquetClosures.not_countablyTightSpace
+lean: TopologyByExample.BouquetClassical.sum_not_tight
 ---
-The one-point compactification $\omega_1 + 1$ embeds into the Tychonoff plank $T$, which embeds as a closed subspace of the bouquet. In $\omega_1 + 1$, the top point $\omega_1$ lies in the closure of $\omega_1$, yet every countable subset of $\omega_1$ is bounded above by some $\alpha < \omega_1$ and its closure lies inside the compact initial segment $[0, \alpha]$, missing $\omega_1$. Since countable tightness is hereditary, the bouquet is not countably tight. $\blacksquare$
+## Proof
+
+Take the row at height zero of the plank in the index space.
+The base embedding gives a copy of $[0,\omega_1]$ in the bouquet. Its last point
+lies in the closure of the smaller ordinals, but every countable subset of them
+is bounded below $\omega_1$. Countable tightness passes to subspaces, so it
+fails here. $\blacksquare$

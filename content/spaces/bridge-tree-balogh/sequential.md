@@ -1,8 +1,10 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.BridgeProfiles.BaloghOnly.not_sequentialSpace
+lean: TopologyByExample.BiconnectedBridgeTree.not_sequential
 ---
 ## Proof
 
-The bridge attached to a point of $S$ embeds as a closed subspace, and its spine $\{p\} \times P$ embeds as a closed subspace homeomorphic to the single ultrafilter space for $\mathcal{U}$. Sequentiality is hereditary to closed subspaces. Every compact subset of the single ultrafilter space is finite, so every convergent sequence is eventually constant; if it were sequential, every singleton would be open, contradicting that $\infty$ is not isolated. $\blacksquare$
+The starting space is nonempty and $T_1$, so the tree contains the same
+[closed copy of the ultrafilter space](../bridge-tree-point/sequential.md) as the
+tree over a point. This copy fails sequentiality, which passes to closed subspaces. $\blacksquare$

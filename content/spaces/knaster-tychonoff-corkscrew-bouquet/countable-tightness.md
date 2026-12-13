@@ -1,6 +1,12 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.MediumCluster8MainClosures.KnasterTychonoffCorkscrewBouquet.not_countablyTightSpace
+lean: TopologyByExample.BouquetClassical.cork_not_tight
 ---
-The closed subspace $\beta(D)$ is homeomorphic to the Tychonoff corkscrew, which fails countable tightness (as it contains a copy of $\omega_1 + 1$ with limit point $\omega_1$). Since countable tightness is hereditary, $B(D)$ fails countable tightness. $\blacksquare$
+## Proof
+
+Take the row at height zero of a deleted plank quadrant of the corkscrew.
+The base embedding gives a copy of $[0,\omega_1]$ in the bouquet. Its last point
+lies in the closure of the smaller ordinals, but every countable subset of them
+is bounded below $\omega_1$. Countable tightness passes to subspaces, so it
+fails here. $\blacksquare$

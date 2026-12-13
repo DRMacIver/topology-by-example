@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0382
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0382.ccc_nonpseudocompact_no_remote
+notes: >-
+  The compact factor consists of edge labellings subject to triangle constraints. A Δ-system
+  argument establishes countable cellularity. A remote point would yield finite bounds on the labels
+  in each compact copy, contradicting the constraints built for the projected ultrafilter. See also
+  A. Dow, Two results on special points (2003), for background on the ultrafilter cofinalities.
+  Claude Opus 5.5 reviewed the Lean proof.

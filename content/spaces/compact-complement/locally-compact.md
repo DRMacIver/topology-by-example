@@ -1,6 +1,17 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.TailCleanupMainClosures.compactComplement_locallyCompactSpace
+lean: TopologyByExample.LocalMore.compact_complement
 ---
-Given a point $r$ in an open set $V = \mathbb{R} \setminus C$ with $C$ Euclidean-compact, choose $\varepsilon > 0$ with $B(r, \varepsilon) \cap C = \emptyset$ and $M$ with $C \subseteq \overline{B}(r, M)$. Then $K = \mathbb{R} \setminus (B(r, M + 1) \setminus \overline{B}(r, \varepsilon/2))$ is Euclidean-closed (hence compact), contained in $V$, and contains the open neighbourhood $\mathbb{R} \setminus (\overline{B}(r, M + 1) \setminus B(r, \varepsilon/2))$ of $r$. $\blacksquare$
+## Proof
+
+Every Euclidean closed set $F$ is compact in this topology. Indeed, choose
+one member of an open cover that meets $F$, unless $F$ is empty. Its complement
+is Euclidean compact, so the remaining part of $F$ is Euclidean compact and
+has a finite subcover.
+
+Given a basic neighbourhood $\mathbb{R}\setminus K$ of $x$, enlarge the
+Euclidean compact set $K$ to a Euclidean compact set $L$ whose interior
+contains $K$ and which still misses $x$. Then
+$\mathbb{R}\setminus\operatorname{int} L$ is a compact neighbourhood of
+$x$ contained in $\mathbb{R}\setminus K$. $\blacksquare$

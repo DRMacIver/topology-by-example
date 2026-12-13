@@ -1,17 +1,17 @@
 ---
-name: A closed extension reflects countable tightness
+name: Countable tightness and closed extensions
 kind: transfer
 operator: closed-extension
 clauses:
   - [~result.countable-tightness, arg1.countable-tightness]
+lean_proof: "fun _ ↦ TopologyByExample.ClosedExtension.tightness_reflect"
 status: lean
-lean: TopologyByExample.ClosedExtension.countablyTightSpace_of_closedExtension
-lean_proof: "fun _ ↦ TopologyByExample.ClosedExtension.countablyTightSpace_of_closedExtension (X := X)"
+lean: TopologyByExample.ClosedExtension.tightness_reflect
 ---
 ## Statement
 
-If $X^+$ has [countable tightness](../properties/countable-tightness.md), then so does $X$.
+If the [closed extension](../operators/closed-extension.md) $X^+$ has [countable tightness](../properties/countable-tightness.md), then $X$ has countable tightness.
 
 ## Proof
 
-Let $A \subseteq X$ and $x \in \overline{A}$ in $X$. Because the inclusion $X \hookrightarrow X^+$ is continuous, $x \in \overline{A}$ in $X^+$. By countable tightness of $X^+$, there is a countable subset $C \subseteq A$ with $x \in \overline{C}$ in $X^+$. Since $X \hookrightarrow X^+$ is an embedding, $x \in \overline{C}$ in $X$. $\blacksquare$
+Countable tightness passes to every subspace, since the subspace closure of a set is the trace of its ambient closure. $\blacksquare$

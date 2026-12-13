@@ -1,6 +1,13 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.OpenProblemSpacesMainClosures.uncountableJohnstone_hyperconnected
+lean: TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo.preirreducibleSpace
 ---
-Every nonempty Scott-open set $U$ contains some point, hence by upward closure contains a top element $\infty_\alpha$ for some $\alpha < \omega_1$, and since $\infty_\alpha$ is the supremum of its column $\{(\alpha, \beta) : \beta < \omega_1\}$, $U$ contains $(\alpha, \beta_0)$ for some $\beta_0 < \omega_1$, and hence by upward closure contains $\infty_\gamma$ for every $\gamma \ge \beta_0$. Given two nonempty Scott-open sets $U$ and $V$ with corresponding thresholds $\beta_1$ and $\beta_2$, the point $\infty_{\max(\beta_1, \beta_2)}$ belongs to $U \cap V$. Thus the space is [hyperconnected](../../properties/hyperconnected.md). $\blacksquare$
+## Proof
+
+Write $I=\omega_1$ for the column indices. A nonempty Scott open set
+contains the top of some column, since it is upward closed. That top
+is the supremum of the directed set of lower points in the same
+column, so the open set contains one of them, say $(i,j)$. By the
+order relation it then contains $(k,\infty)$ for every $k\ge j$ in $I$.
+Any two such tails intersect. $\blacksquare$

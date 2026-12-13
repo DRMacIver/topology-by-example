@@ -384,18 +384,21 @@ def layout(nodes: list[str], edges: list[tuple[str, str]], labels: dict[str, str
     def transpose(rows: list[list[str]]) -> list[list[str]]:
         """Swap neighbours in a layer while that removes crossings."""
         rows = [list(r) for r in rows]
-        c = _crossings(rows, down)
+        # Only pairs incident to the two swapped nodes can change their crossing
+        # order. Recounting the entire graph per swap is prohibitive for the catalogue.
+        pos = {n: i for row in rows for i, n in enumerate(row)}
         improved = True
-        while improved and c:
+        while improved:
             improved = False
             for r in rows:
                 for j in range(len(r) - 1):
-                    r[j], r[j + 1] = r[j + 1], r[j]
-                    c2 = _crossings(rows, down)
-                    if c2 < c:
-                        c, improved = c2, True
-                    else:
-                        r[j], r[j + 1] = r[j + 1], r[j]
+                    a, b = r[j:j + 2]
+                    gain = sum((pos[x] > pos[y]) - (pos[x] < pos[y])
+                               for adj in (up, down) for x in adj[a] for y in adj[b])
+                    if gain > 0:
+                        r[j], r[j + 1] = b, a
+                        pos[a], pos[b] = j + 1, j
+                        improved = True
         return rows
 
     rows = transpose(rows)
@@ -586,7 +589,7 @@ def render_svg(lay: Layout, nodes: dict[str, NodeInfo], edges: list[EdgeInfo], s
     for r in lay.routes:
         e = info[(r.source, r.target)]
         cls = "dag-edge" + (" dag-chain" if e.chain else "") + (" dag-pending" if e.pending else "")
-        inner = (f'<title>{escape(e.title)}</title><path class="dag-hit" d="{r.path}"/>'
+        inner = (f'<title>{escape(e.title)}</title><path class="dag-hit" data-from="{escape(e.source)}" data-to="{escape(e.target)}" d="{r.path}"/>'
                  f'<path class="dag-line" d="{r.path}"/><path class="dag-head" d="{r.head}"/>')
         if e.href:
             out.append(f'<a class="{cls}" href="{escape(e.href)}" aria-label="{escape(e.title)}">{inner}</a>')
@@ -601,7 +604,8 @@ def render_svg(lay: Layout, nodes: dict[str, NodeInfo], edges: list[EdgeInfo], s
         spans = "".join(f'<tspan x="{_f(b.x)}" y="{_f(y0 + i * lh)}">{escape(t)}</tspan>'
                         for i, t in enumerate(b.lines))
         cls = "dag-node" + (" dag-isolated" if n in lay.isolated else "")
-        inner = (f'<rect x="{_f(b.x - b.w / 2)}" y="{_f(b.y)}" width="{_f(b.w)}" height="{_f(b.h)}" rx="5"/>'
+        inner = (f'<rect x="{_f(b.x - b.w / 2)}" y="{_f(b.y)}" width="{_f(b.w)}" height="{_f(b.h)}" '
+                 f'rx="5" id="{svg_id}-node-{escape(n)}"/>'
                  f'<text text-anchor="middle" dominant-baseline="central">{spans}</text>')
         if ni.href:
             out.append(f'<a class="{cls}" href="{escape(ni.href)}" aria-label="{escape(ni.title)}">{inner}</a>')

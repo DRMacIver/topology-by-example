@@ -1,8 +1,17 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.BridgeProfiles.Point.not_secondCategory
+lean: TopologyByExample.BiconnectedBridgeTree.meagre
+lean_proof: "fun h => h TopologyByExample.BiconnectedBridgeTree.meagre"
 ---
 ## Proof
 
-Because $H$ is perfectly normal, the open set $O$ of ordinary points of $H$ is a countable union $O = \bigcup_{k \in \mathbb{N}} K_k$ of closed subsets of $H$. The bridge tree is covered by the closed sets $S$, $\{a_n : n \in \mathbb{N}\}$, and the sets $B_k$ of children whose ordinary coordinate lies in $K_k$, which are closed because their preimage in each bridge is either $K_k$ or $K_k \cup \{e\}$. Given any nonempty open set $U$ and $x \in U$, the preimage of $U$ in the bridge at $x$ is an open neighbourhood of $e$; intersecting it with the open complement of any closed set $K \subseteq O$ still contains $(p, n)$ for ultrafilter-many $n$, yielding a child of $x$ in $U$ outside $S$, $\{a_n : n \in \mathbb{N}\}$, and $B_k$. Hence each piece of the countable closed cover has empty interior, so the space is meagre in itself. $\blacksquare$
+Give the initial vertices depth zero and each new child depth one more than its parent.
+The vertices of depth at most $n$ form a closed set. They include the entire starting
+space, and their preimage in each bridge is either the whole bridge or a subset of
+$\{e\}\cup\{r_j:j\in\mathbb N\}$, whose subsets are all closed.
+
+Every open set containing a vertex $w$ also contains a child of $w$. Its preimage
+in the bridge attached there contains $e$, hence contains $(p,j)$ for a set of
+indices in $\mathcal U$. Iteration gives vertices of arbitrarily large depth.
+Thus the closed sets above have empty interior and their countable union is the tree. $\blacksquare$

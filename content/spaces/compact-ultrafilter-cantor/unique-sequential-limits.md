@@ -1,8 +1,6 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.MainClosures.compactUltrafilterCantor_not_uniqueSequentialLimitsSpace
+lean: TopologyByExample.CantorDoubleLimits.ultra
 ---
-## Proof
-
-Choose a sequence $x^{(n)} \to 0^{\omega}$ in $C \setminus \{0^{\omega}\}$ and put $y_1 = (1, 0, 0, \dots)$ and $y_2 = (0, 1, 1, \dots)$. The sequence $(x^{(n)}, y_1)$ converges in $X$ to both $(0^{\omega}, y_1)$ and $(0^{\omega}, y_2)$. $\blacksquare$
+Write $c$ for the all-zero sequence and $c_n$ for the sequence with a single $1$ in position $n$. The two binary expansions $u=(1,0,0,\ldots)$ and $v=(0,1,1,\ldots)$ have the same height $1/2$. Thus $(c_n,u)$ tends to both $(c,u)$ and $(c,v)$ in the fibre space. Indeed, $c_n$ tends to $c$ through other fibres, where the neighbourhood condition on the second coordinate tests only the height. The continuous inclusion into the extension preserves both limits and keeps them distinct. $\blacksquare$

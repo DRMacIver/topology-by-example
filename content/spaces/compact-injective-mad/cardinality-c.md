@@ -1,6 +1,9 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.MediumCluster3MainClosures.injectiveMAD_cardinality_c
+lean: TopologyByExample.InjectiveMAD.cardinality_compactification
 ---
-The underlying set is $\mathcal{P}(\mathbb{N})$ together with the point at infinity, which has cardinality $\mathfrak{c}$. $\blacksquare$
+## Proof
+
+Adjoining one point to the power set of $\mathbb N$ leaves its
+cardinality $\mathfrak c$ unchanged.

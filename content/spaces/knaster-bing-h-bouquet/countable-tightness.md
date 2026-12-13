@@ -1,6 +1,9 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.Theorems.T1BiconnectedBingMainClosures.KnasterBingHBouquet.not_countablyTightSpace
+lean: TopologyByExample.BingSupport.bouquet_not_tight
 ---
-The base subspace is homeomorphic to Bing's Example H, in which the principal point $p_0$ lies in the closure of the set of points with finitely many odd coordinates but not in the closure of any countable subset of it. Since countable tightness is hereditary, $X$ does not have countable tightness. $\blacksquare$
+## Proof
+
+The base map $\beta$ embeds the starting space in the bouquet.
+Countable tightness passes to subspaces and [fails in Bing’s Example H](../bing-example-h/countable-tightness.md). $\blacksquare$

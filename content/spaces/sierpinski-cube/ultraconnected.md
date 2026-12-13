@@ -1,6 +1,10 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.MediumCluster1MainClosures.SierpinskiCube.ultraconnectedSpace
+lean: TopologyByExample.SierpinskiCube.ultraconnectedSpace
 ---
-Every nonempty closed set in the cube of the Sierpiński space is downward closed in the coordinatewise order and therefore contains the bottom point $(0, 0, 0)$. Any two nonempty closed sets thus meet at $(0, 0, 0)$. $\blacksquare$
+## Proof
+
+A basic neighbourhood of $(0,0,0)$ contains a product of open
+neighbourhoods of $0$. Each factor must be the whole Sierpiński
+space. Thus $(0,0,0)$ belongs to every singleton closure. $\blacksquare$

@@ -1,8 +1,9 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.MediumCluster10.hartModifiedCocountable_not_countablyTightSpace
+lean: TopologyByExample.HartModifiedCocountable.not_tight
 ---
-## Proof
-
-A point $r$ in the left summand lies in the closure of $\mathbb{R} \setminus \{r\}$, because every open neighbourhood of $r$ omits only countably many points of $\mathbb{R}$. Yet for any countable subset $C \subseteq \mathbb{R} \setminus \{r\}$, the set $X \setminus C$ is an open neighbourhood of $r$ disjoint from $C$, so $r \notin \overline{C}$. Hence the space fails countable tightness. $\blacksquare$
+The real part $Y$ is dense, since every nonempty open set has countable
+complement. Every countable subset of $Y$ is closed, since its complement
+contains the whole attached sequence $Z$. Thus $\infty$ lies in the
+closure of $Y$ but in the closure of no countable subset of $Y$. $\blacksquare$

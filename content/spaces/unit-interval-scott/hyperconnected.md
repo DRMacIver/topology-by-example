@@ -1,6 +1,9 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.unitIntervalScottSpace_preirreducibleSpace
+lean: TopologyByExample.UnitIntervalScottSpace.preirreducibleSpace
 ---
-Every nonempty open set contains $1$, so any two nonempty open sets intersect. $\blacksquare$
+## Proof
+
+All open sets are upward closed, so every nonempty open set
+contains the greatest element $1$. $\blacksquare$

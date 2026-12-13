@@ -1,17 +1,17 @@
 ---
-name: A closed extension reflects sequentiality
+name: Sequentiality and closed extensions
 kind: transfer
 operator: closed-extension
 clauses:
   - [~result.sequential, arg1.sequential]
+lean_proof: "fun _ ↦ TopologyByExample.ClosedExtension.sequential_reflect"
 status: lean
-lean: TopologyByExample.ClosedExtension.sequentialSpace_of_closedExtension
-lean_proof: "fun _ ↦ TopologyByExample.ClosedExtension.sequentialSpace_of_closedExtension (X := X)"
+lean: TopologyByExample.ClosedExtension.sequential_reflect
 ---
 ## Statement
 
-If $X^+$ is [sequential](../properties/sequential.md), then so is $X$.
+If the [closed extension](../operators/closed-extension.md) $X^+$ is [sequential](../properties/sequential.md), then $X$ is sequential.
 
 ## Proof
 
-Write $p$ for the added point of $X^+$, and let $F \subseteq X$ be sequentially closed in $X$. We show that $F$ is sequentially closed in $X^+$. Let $(u_n)$ be a sequence in $F$ converging to $z \in X^+$. Because $\{p\}$ is open in $X^+$ and disjoint from $F$, we cannot have $z = p$; thus $z \in X$. Since the inclusion $X \hookrightarrow X^+$ is an embedding, $(u_n)$ converges to $z$ in $X$, so $z \in F$. Because $X^+$ is sequential, $F$ is closed in $X^+$, and hence closed in $X$. $\blacksquare$
+The old space is closed. A sequentially closed subset of it is sequentially closed in the extension, since limits stay in the old space and convergence there agrees with ambient convergence. Sequentiality makes this subset closed in the extension and hence in $X$. $\blacksquare$

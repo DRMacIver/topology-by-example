@@ -1477,6 +1477,9 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             if p.name != "README.md":
                 c.problems.append(f"{p.relative_to(root)}: a space is a directory spaces/<id>/ with index.md")
     _set_member_types(c, c.spaces)
+    if any(s.sparse is not None and s.sparse.witnesses_path is not None for s in c.slices.values()):
+        from .sparse_studies import ensure_sparse_manifests
+        ensure_sparse_manifests(c)
     return c
 
 

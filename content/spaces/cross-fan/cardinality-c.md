@@ -1,6 +1,10 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.MediumCluster1MainClosures.CrossFan.cardinality_c
+lean: TopologyByExample.CrossFan.cardinality
 ---
-The space consists of the two limit points $p$ and $q$ together with the grid $\mathbb{N} \times \mathbb{N}^{\mathbb{N}}$, which has cardinality $\aleph_0 \cdot \mathfrak{c} = \mathfrak{c}$. $\blacksquare$
+## Proof
+
+Each row has the cardinality of $\mathbb N^{\mathbb N}$, namely
+$\mathfrak c$. Taking countably many rows and adding two points
+does not increase that cardinality.

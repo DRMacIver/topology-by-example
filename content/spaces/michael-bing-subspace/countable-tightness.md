@@ -1,6 +1,16 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.Theorems.T1BiconnectedBingMainClosures.BingExampleG.michael_not_countablyTightSpace
+lean: TopologyByExample.BingSupport.michael_not_tight
 ---
-Let $A \subseteq X$ be the set of points with finite support. Every basic neighbourhood of the principal point $p_0$ fixes only finitely many coordinates $F$, and the point supported on $\{q \in F : 0 \in q\}$ lies in $A$ and in that neighbourhood, so $p_0 \in \overline{A}$. For any countable subset $C \subseteq A$, the union $\bigcup_{x \in C} \operatorname{supp}(x)$ is countable, so there exists $q \subseteq \mathbb{R}$ with $0 \in q$ outside this union; the open neighbourhood $\{y \in X : q \in \operatorname{supp}(y)\}$ of $p_0$ is then disjoint from $C$. Hence $p_0 \notin \overline{C}$, so the space does not have countable tightness. $\blacksquare$
+## Proof
+
+Let $A$ be the set of points of finite support. Every basic neighbourhood
+of $x_0$ meets $A$, since one may keep the finitely many specified coordinates
+and put zero elsewhere. For every $q\subseteq\mathbb R$ containing zero,
+some neighbourhood of $x_0$ forces $q$ into the support.
+
+There are uncountably many such $q$, including all sets $\{0,r\}$ for
+$r\in\mathbb R$. For any countable $C\subseteq A$, the union of the supports of
+its points is countable. Choosing $q$ outside this union gives a neighbourhood
+of $x_0$ missing $C$, although $x_0\in\overline A$. $\blacksquare$

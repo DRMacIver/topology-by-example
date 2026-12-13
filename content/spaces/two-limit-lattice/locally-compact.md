@@ -1,6 +1,12 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.TailCleanupMainClosures.twoLimitLattice_not_locallyCompactSpace
+lean: TopologyByExample.LocalMore.lattice
 ---
-Consider the open neighbourhood of the column limit obtained by deleting the row limit. Any neighbourhood $K$ of the column limit contained in it contains all columns from some index $N$ onwards. Covering $K$ by the open tail from column $N + 1$ onwards together with the isolated singletons of all remaining lattice points yields an open cover with no finite subcover, since column $N$ is infinite. $\blacksquare$
+## Proof
+
+Consider the neighbourhood of the column limit obtained by deleting the
+row limit. Any smaller neighbourhood $K$ contains some full column $C_m$.
+Deleting the column limit and all columns beyond $m$ from $K$ leaves
+a closed discrete subspace of $K$ containing $C_m$. It is infinite, so
+$K$ cannot be compact. $\blacksquare$

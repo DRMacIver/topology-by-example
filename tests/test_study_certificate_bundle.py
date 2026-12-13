@@ -264,14 +264,17 @@ def test_shared_theory_retains_ambient_hypotheses():
     assert "public import TopologyByExample.Slices.Sparse" in table
     assert "public import TopologyByExample.Slices.SparseStudy.CandidateTable" in source
     assert module.bundle_source_names(sources).index("CandidateTable.lean") < module.bundle_source_names(sources).index("CandidateCoverage.lean")
-    assert "Synthetic.SharedTheory.satisfies0 X" in source
+    assert "Synthetic.SharedTheory.topology_satisfies X" in source
+    assert "satisfies0" not in source
+    assert "def commonClauses" in table
     assert "theorem rule0" not in source
     assert "h_amb_0 : CompactSpace X" in source
     assert "h_amb : CompactSpace X" in source
     assert module.proof_interface(manifest)["ambient"] == ["compact"]
     shared = module.render_shared_theory(content, "Synthetic.SharedTheory")
     assert manifest["shared_theory"]["source_sha256"] == hashlib.sha256(shared.encode()).hexdigest()
-    assert "theorem satisfies0" in shared
+    assert "private theorem satisfies0" in shared
+    assert "theorem topology_satisfies" in shared
     assert "h_amb" not in shared
 
 

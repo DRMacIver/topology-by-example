@@ -1,6 +1,6 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.OpenProblemSpacesMainClosures.kuleszaSpace_not_scattered
+lean: TopologyByExample.ScatteredGaps.kulesza
 ---
-Kulesza's space is nonempty and has no isolated points: every basic neighbourhood of a point constrains only finitely many coordinates, so altering any unconstrained coordinate yields a distinct point in the same neighbourhood. Thus the whole space is a nonempty dense-in-itself subset, so it is not [scattered](../../properties/scattered.md). $\blacksquare$
+All sequences with entries in $\{0,1\}$ satisfy the defining conditions because neither ordinal is a limit ordinal. They form a copy of Cantor space, which has no isolated point since a basic neighbourhood restricts only finitely many coordinates. $\blacksquare$

@@ -1,8 +1,11 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.MainClosures.baloghBouquet_not_ccc
+lean: TopologyByExample.KnasterDowkerBouquet.not_ccc
+lean_proof: "by have := TopologyByExample.BouquetClassical.balogh_un; exact TopologyByExample.KnasterDowkerBouquet.not_ccc"
 ---
 ## Proof
 
-The open petals indexed by the uncountable base space form an uncountable family of pairwise disjoint non-empty open sets. $\blacksquare$
+Balogh’s space has underlying set $\mathcal P(\mathbb N)\times\mathbb N$, of size $\mathfrak c$.
+The open petals therefore form an uncountable pairwise disjoint family of
+nonempty open sets. $\blacksquare$

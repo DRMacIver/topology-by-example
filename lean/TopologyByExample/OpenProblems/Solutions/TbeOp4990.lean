@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.CWComplexes
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Theorems.CWComplexOperators
 public import TopologyByExample.Theorems.PolishSpacesOperators

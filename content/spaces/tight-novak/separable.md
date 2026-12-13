@@ -1,8 +1,12 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.MainClosures.tightNovak_separableSpace
+lean: TopologyByExample.TightNovak.separableSpace
 ---
 ## Proof
 
-The countable set of principal ultrafilters is dense in the Novak space, and the countable-tightness modification preserves closures of countable sets, so the principal ultrafilters remain dense in the tight Novak space. $\blacksquare$
+The principal ultrafilters form a [countable dense set](../novak-space/separable.md)
+in the original topology. The closure of a countable set is unchanged
+by the modification. Indeed its original closure is still closed,
+and any closed set containing the countable set must contain that
+original closure by [definition](index.md).

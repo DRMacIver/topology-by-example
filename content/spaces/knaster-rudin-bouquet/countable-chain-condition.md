@@ -1,8 +1,11 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.MediumCluster10.knasterRudinBouquet_not_ccc
+lean: TopologyByExample.KnasterDowkerBouquet.not_ccc
+lean_proof: "by have := TopologyByExample.BouquetClassical.rudin_un; exact TopologyByExample.KnasterDowkerBouquet.not_ccc"
 ---
 ## Proof
 
-The distinct punctured fibres $\pi(x, K^{\circ})$ as $x$ ranges over the uncountable index space form an uncountable family of pairwise disjoint non-empty open sets. Hence the bouquet fails the countable chain condition. $\blacksquare$
+[Rudin’s space](../rudin-dowker-space/results/cardinal-comparisons.md) has size at least $\mathfrak c$.
+The open petals therefore form an uncountable pairwise disjoint family of
+nonempty open sets. $\blacksquare$

@@ -1,6 +1,15 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.DispersionFedorchukMainClosures.UltrafilterFanPowerClosures.kcSquare
+lean: TopologyByExample.KCSquareAttachments.fan_power
 ---
-Every compact subset of the space meets the ultrafilter cap $N$ in a finite set, and the closed base $D$ is Hausdorff. Partitioning any compact subset $C \subseteq X \times X$ into its intersections with $D \times D$, $F_1 \times F_2$, and finitely many slices $\{n\} \times D$ and $D \times \{m\}$ (where $F_1, F_2 \subseteq N$ are finite) expresses $C$ as a finite union of closed sets. Hence $X \times X$ is KC. $\blacksquare$
+The copy of $D$ is closed and Hausdorff. Suppose a compact set $C$ meets
+the natural-number summand in an infinite set. Split that intersection
+into two infinite parts and choose a part $B$ outside $F$. For each $n\in B$
+the set $(X\setminus B)\cup\{n\}$ is open, since it contains $D$ and its
+trace on the naturals belongs to $F$. These sets cover $C$ but no finite
+subfamily covers $B$.
+
+Thus $C$ is the disjoint union of its compact trace on $D$ and finitely
+many other points. Both pieces are closed in $X$ and Hausdorff, so $C$
+is [closed and Hausdorff](../../properties/kc-square.md). $\blacksquare$

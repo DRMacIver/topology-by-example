@@ -1,6 +1,9 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.omegaOneSuccScottSpace_preirreducibleSpace
+lean: TopologyByExample.OmegaOneSuccScottSpace.preirreducibleSpace
 ---
-Every nonempty open set contains $\omega_1$, so any two nonempty open sets intersect. $\blacksquare$
+## Proof
+
+All open sets are upward closed, so every nonempty open set
+contains the greatest element $\omega_1$. $\blacksquare$

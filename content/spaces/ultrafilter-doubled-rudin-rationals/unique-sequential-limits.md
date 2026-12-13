@@ -1,6 +1,9 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.Theorems.T1BiconnectedBingMainClosures.UltrafilterDoubledRudinRationals.not_uniqueSequentialLimitsSpace
+lean: TopologyByExample.MultipleLimits.rudin
 ---
-Fixing $x_0$ in Rudin's Dowker space, the sequence $(\operatorname{base}(x_0, \frac{1}{n+1}))_{n \in \mathbb{N}}$ converges to both $\operatorname{base}(x_0, 0)$ and $\operatorname{dup}(x_0, 0)$. Since these two points are distinct, $X$ does not have unique sequential limits. $\blacksquare$
+Fix $r\in R$. The points $(r,1/(n+1))$ converge to $(r,0)$ in $U$ and
+never equal it. In the first copy they therefore converge to the first
+copy of $(r,0)$, and also to its twin, whose neighbourhoods contain
+punctured neighbourhoods in the first copy. $\blacksquare$

@@ -23,8 +23,6 @@ cells:
   - {space: hewitt-tpd-rudin-bernstein, property: cardinality-c}
   - {space: khalimsky-omega-one, property: cardinality-c}
   - {space: khalimsky-omega-one, property: cardinality-less-than-c}
-  - {space: knaster-rudin-bouquet, property: cardinality-at-most-2-to-c}
-  - {space: knaster-rudin-bouquet, property: cardinality-c}
   - {space: moore-zfc-l-space, property: cardinality-c}
   - {space: moore-zfc-l-space, property: cardinality-less-than-c}
   - {space: ordinal-fan, property: cardinality-c}

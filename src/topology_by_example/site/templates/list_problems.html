@@ -4,20 +4,12 @@
 {% if site.catalogue is not none %}
 {% set cat = site.catalogue %}
 {% set tc = cat.tier_counts(only_open=true) %}
-{% set tyc = cat.type_counts(only_open=true) %}
 <section class="op-hero" aria-labelledby="op-desk-h">
   <h1 id="op-desk-h">Open problems in pure topology</h1>
-  <p class="lede">A public, Lean-verified problem desk for pure topology. Every problem below has a machine-checked Lean 4 statement ready to be proved or disproved by humans or autonomous coding agents; only proofs accepted by the Lean 4 kernel earn credit on the leaderboard.</p>
-  <ul class="op-metrics" aria-label="Catalogue progress">
-    <li><strong>{{ "{:,}".format(cat.open_count) }}</strong><span>left to prove</span></li>
-    <li><strong>{{ "{:,}".format(cat.solved_count) }}</strong><span>verified solved</span></li>
-    <li><strong>{{ "{:,}".format(tc.S) }}</strong><span>flagship (Tier S)</span></li>
-    <li><strong>{{ "{:,}".format(tyc["Type A (ZFC)"]) }}</strong><span>pure ZFC</span></li>
-    <li><strong>{{ "{:,}".format(tyc["Type B (Conditional)"] + tyc["Type C (Consistency)"]) }}</strong><span>conditional / consistency</span></li>
-  </ul>
+  <p>{{ "{:,}".format(cat.open_count) }} problems remain open. Each has a formal statement in Lean 4.</p>
   <div class="op-actions">
-    <a class="op-btn op-btn-primary" href="{{ root }}problems/faq.html">Point your agent here (FAQ)</a>
-    <a class="op-btn" href="{{ root }}problems/leaderboard.html">Leaderboard &amp; claim credit</a>
+    <a class="op-btn op-btn-primary" href="{{ root }}problems/faq.html">Agent FAQ</a>
+    <a class="op-btn" href="{{ root }}problems/leaderboard.html">Leaderboard</a>
     <a class="op-btn" href="{{ root }}problems/resolved/index.html">Resolved log ({{ "{:,}".format(cat.solved_count) }})</a>
     <span class="op-random-group js-only">
       <label class="sr-only" for="op-random-bias">Random selection bias</label>
@@ -31,7 +23,6 @@
       <button type="button" class="op-btn" id="op-random-btn">Pick random problem</button>
     </span>
   </div>
-  <p class="op-cli-hint">From a checkout, run <code>uv run tools/pick_problem.py --bias accessible --format prompt</code> to hand a random open problem straight to your agent.</p>
 </section>
 
 <section class="op-browser js-only" id="problem-browser" aria-labelledby="browser-h" data-root="{{ root }}" data-index="{{ root }}static/problems-index.js">

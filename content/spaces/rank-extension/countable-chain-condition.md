@@ -1,6 +1,11 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.MediumCluster3MainClosures.rankExtension_not_ccc
+lean: TopologyByExample.RankExtension.not_ccc
 ---
-The space contains uncountably many isolated points (one at each ordinal stage below $\omega_1$), whose singletons form an uncountable family of pairwise disjoint nonempty open sets. $\blacksquare$
+## Proof
+
+The countable ordinals form an open copy of $\omega_1$.
+The disjoint family of nonempty open sets witnessing the failure of the
+[countable chain condition](../omega-one/countable-chain-condition.md)
+remains open in the extension.

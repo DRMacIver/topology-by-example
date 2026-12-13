@@ -1,6 +1,9 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.natUpperSpace_preirreducibleSpace
+lean: TopologyByExample.NatUpperSpace.preirreducibleSpace
 ---
-Any two nonempty open sets $\uparrow m$ and $\uparrow n$ intersect at $\max(m, n)$. $\blacksquare$
+## Proof
+
+Given a point in each of two nonempty open sets, their maximum
+belongs to both sets because each is upward closed. $\blacksquare$

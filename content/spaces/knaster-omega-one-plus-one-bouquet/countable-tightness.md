@@ -1,8 +1,12 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.MainClosures.knasterOmegaOnePlusOneBouquet_not_countablyTightSpace
+lean: TopologyByExample.BouquetClassical.closed_not_tight
 ---
 ## Proof
 
-The ordinal space $[0, \omega_1]$ embeds as a closed subspace (the base of the bouquet). Its top point $\omega_1$ lies in the closure of $[0, \omega_1)$ but not in the closure of any countable subset of $[0, \omega_1)$, so the space is not countably tight. $\blacksquare$
+The index space itself is $[0,\omega_1]$.
+The base embedding gives a copy of $[0,\omega_1]$ in the bouquet. Its last point
+lies in the closure of the smaller ordinals, but every countable subset of them
+is bounded below $\omega_1$. Countable tightness passes to subspaces, so it
+fails here. $\blacksquare$

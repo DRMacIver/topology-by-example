@@ -3,4 +3,8 @@ value: true
 status: lean
 lean: TopologyByExample.Spaces.RationalIntervalsUpperSetSpace.preirreducibleSpace
 ---
-Every nonempty open set is a nonempty upper set under reverse inclusion. Given two nonempty open sets $U$ and $V$ with elements $(a, b) \in U$ and $(c, d) \in V$, the interval $(\min(a, c) - 1, \max(b, d) + 1)$ contains both $(a, b)$ and $(c, d)$ and therefore lies in $U \cap V$. $\blacksquare$
+## Proof
+
+Given intervals $(a,b)$ and $(c,d)$ in two nonempty open sets, the
+interval $(\min(a,c),\max(b,d))$ belongs to both, since the open sets
+are upward closed under inclusion. $\blacksquare$

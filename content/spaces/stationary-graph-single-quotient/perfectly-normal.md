@@ -1,5 +1,14 @@
 ---
-value: unknown
-problem: stationary-graph-and-moore-l-space-questions
+value: false
+status: lean
+lean: TopologyByExample.StationaryGraph.SpaceTS.not_perfectlyNormalSpace
 ---
-Whether this space satisfies [Perfectly normal](../../properties/perfectly-normal.md) is recorded as an [open question](../../problems/stationary-graph-and-moore-l-space-questions.md).
+## Proof
+
+In the [uncollapsed fibre of height $1$](countable-tightness.md), choose
+$\alpha$ approached from below by earlier points of the fibre. A neighbourhood
+of its image contains the images of all points of the fibre in some
+$(\beta,\alpha]$. Countably many such lower bounds have supremum below
+$\alpha$, by its uncountable cofinality. Hence any countable intersection
+of neighbourhoods still contains an earlier point. The singleton is closed
+but not a $G_\delta$ set. $\blacksquare$

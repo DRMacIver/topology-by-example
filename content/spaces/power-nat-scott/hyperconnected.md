@@ -1,6 +1,9 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.powerNatScottSpace_preirreducibleSpace
+lean: TopologyByExample.PowerNatScottSpace.preirreducibleSpace
 ---
-Every nonempty open set contains $\mathbb{N}$, so any two nonempty open sets intersect. $\blacksquare$
+## Proof
+
+All open sets are upward closed, so every nonempty open set
+contains the greatest element $\mathbb N$. $\blacksquare$

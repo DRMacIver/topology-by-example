@@ -1,8 +1,8 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.MediumCluster10.cofiniteRightRayOmegaOnePlusOne_not_uniqueSequentialLimitsSpace
+lean: TopologyByExample.CofiniteRightRayOmegaOnePlusOne.not_unique
 ---
-## Proof
-
-Every non-empty open set contains a cofinite subset of the tail above any ordinal, so the sequence of finite ordinals $(n)_{n \in \mathbb{N}}$ converges to every finite ordinal $m \in \mathbb{N}$ (and indeed to $0$ and $1$). Hence sequential limits are not unique. $\blacksquare$
+The sequence of finite ordinals converges to both $0$ and $1$.
+A basic neighbourhood of either begins at or before that point and
+removes only finitely many terms from the remaining tail. $\blacksquare$

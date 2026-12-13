@@ -1,6 +1,8 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.NewHelperBaseMainClosures.novakCofiniteExtension_not_uniqueSequentialLimits
+lean: TopologyByExample.MultipleLimits.novak
 ---
-Any injective sequence in $A$ is eventually contained in every nonempty open set and therefore converges to every point of the space. $\blacksquare$
+Choose an injective sequence in $A$. Every nonempty open set contains
+all but finitely many points of $A$, so the sequence converges to every
+point of the extension. $\blacksquare$

@@ -5,11 +5,14 @@ cases:
   value: true
   status: lean
   lean: TopologyByExample.OrdinalCardinalities.continuum_of_ch
-  lean_proof: "TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.TailCleanup2MainClosures.rankExtension_cardinality"
+  lean_proof: "TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.RankExtension.cardinality"
 - axioms: [~ch]
   value: false
   status: lean
   lean: TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch
-  lean_proof: "TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.TailCleanup2MainClosures.rankExtension_cardinality"
+  lean_proof: "TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.RankExtension.cardinality"
 ---
-The space is indexed by $\omega_1$ with countably many points at each level, so it has cardinality $\aleph_1$. Under [the continuum hypothesis](../../axioms/ch.md) this equals $\mathfrak{c}$; if the continuum hypothesis fails, then $\aleph_1 < \mathfrak{c}$. $\blacksquare$
+## Proof
+
+Adding two points to the set of countable ordinals leaves its
+cardinality $\aleph_1$ unchanged. This cardinal equals $\mathfrak c$ under the continuum hypothesis and is strictly smaller otherwise.

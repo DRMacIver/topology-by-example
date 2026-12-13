@@ -1,9 +1,13 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.MediumCluster10.knasterNyikosBouquet_cardinal_eq_continuum
-lean_proof: 'by exact TopologyByExample.MediumCluster10.knasterNyikosBouquet_cardinal_eq_continuum required_pos_diamond'
+lean: TopologyByExample.BouquetClassical.nyikos_card
+lean_proof: "TopologyByExample.BouquetClassical.nyikos_card required_pos_diamond"
 ---
 ## Proof
 
-Under the diamond principle, the continuum hypothesis holds, so Nyikos's diamond Dowker space has cardinality $\aleph_1 = \mathfrak{c}$. Each punctured fibre has cardinality $\mathfrak{c}$, so the bouquet has cardinality at least $\mathfrak{c}$ and at most $1 + \mathfrak{c} \cdot \mathfrak{c} = \mathfrak{c}$. $\blacksquare$
+Under diamond the [Nyikos space](../nyikos-diamond-dowker/cardinality-c.md) has size $\mathfrak c$.
+The [punctured fan](../punctured-knaster-kuratowski-fan/cardinality-c.md)
+has size $\mathfrak c$, and removing the foot does not change this. The bouquet
+consists of the feet, the apex and one such open petal per index.
+There are at most $\mathfrak c$ indices, and a single petal gives the lower bound. $\blacksquare$

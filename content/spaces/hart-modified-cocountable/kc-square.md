@@ -1,8 +1,15 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.MediumCluster10.hartModifiedCocountable_kcSquare
+lean: TopologyByExample.KCSquareAttachments.hart
 ---
-## Proof
+The copy of $Z$ is closed and Hausdorff. Collapse it to one point,
+keeping the other points distinct, and give the image the cocountable
+topology. This map is continuous because the inverse image of a countable
+set is countable and its trace on $Z$ is either empty or all of $Z$.
 
-Let $K \subseteq X \times X$ be compact. Its projections $K_1, K_2 \subseteq X$ are compact, hence countable (every compact subset of $X$ is countable because the cocountable sets on the left summand have no infinite compact subsets). For any point $(x, y) \notin K$, if $x$ lies in the left summand $\mathbb{R}$, then $U = (\mathbb{N}^* \cup (K_1 \setminus \{x\}))^c$ is an open neighbourhood of $x$ meeting $K_1$ only at $x$, and the vertical slice $K_x = \{b : (x, b) \in K\}$ is compact in $X$, hence closed in $X$ (as $X$ is KC), so $U \times K_x^c$ is an open neighbourhood of $(x, y)$ disjoint from $K$. The symmetric argument handles $y \in \mathbb{R}$. Finally, if both $x, y \in \mathbb{N}^*$, then $K \cap (\mathbb{N}^* \times \mathbb{N}^*)$ is compact in the Hausdorff space $\mathbb{N}^* \times \mathbb{N}^*$, hence closed there, giving open neighbourhoods $U_0, V_0 \subseteq \mathbb{N}^*$ of $x, y$ whose product misses $K$; extending them by $(\mathbb{R} \setminus K_1)$ and $(\mathbb{R} \setminus K_2)$ yields open neighbourhoods in $X$ whose product misses $K$. Thus $K$ is closed in $X \times X$. $\blacksquare$
+A compact set in a cocountable space is finite, since otherwise it contains
+a countably infinite closed discrete subspace. Thus a compact set in Hart's
+space meets $Y$ in a finite set. Its trace on $Z$ is compact and hence closed
+in $Z$. These two traces are closed and Hausdorff, so their disjoint union
+is [closed and Hausdorff](../../properties/kc-square.md) as required. $\blacksquare$

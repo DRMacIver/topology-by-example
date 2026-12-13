@@ -1,6 +1,9 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.realScottSpace_preirreducibleSpace
+lean: TopologyByExample.RealScottSpace.preirreducibleSpace
 ---
-Any two nonempty upper rays $(a, \infty)$ and $(b, \infty)$ intersect at $\max(a, b) + 1$. $\blacksquare$
+## Proof
+
+The open sets are upper sets. Given a point in each of two nonempty
+open sets, the larger of the points belongs to both. $\blacksquare$

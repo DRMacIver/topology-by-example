@@ -1,6 +1,12 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.DispersionFedorchukMainClosures.KnasterOmegaOneTychonoffBouquetClosures.cardinality_c
+lean: TopologyByExample.BouquetClassical.sum_card
 ---
-The base space $\omega_1 \sqcup T$ has cardinality at most $\mathfrak{c}$, and each petal interior is homeomorphic to the punctured Knaster–Kuratowski fan minus one point, which has cardinality $\mathfrak{c}$. Thus the bouquet has cardinality $1 + |\omega_1 \sqcup T| \cdot (1 + \mathfrak{c}) = \mathfrak{c}$. $\blacksquare$
+## Proof
+
+The ordinal space and the plank each have size $\aleph_1$, so their disjoint sum does too.
+The [punctured fan](../punctured-knaster-kuratowski-fan/cardinality-c.md)
+has size $\mathfrak c$, and removing the foot does not change this. The bouquet
+consists of the feet, the apex and one such open petal per index.
+There are at most $\mathfrak c$ indices, and a single petal gives the lower bound. $\blacksquare$

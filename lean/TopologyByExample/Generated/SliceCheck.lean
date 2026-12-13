@@ -134,6 +134,7 @@ public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosSpace
 public import TopologyByExample.Spaces.FedorchukSpine
 public import TopologyByExample.Spaces.FilippovDisk
+public import TopologyByExample.Spaces.FinitePresentation22851dff
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
@@ -172,7 +173,6 @@ public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
-public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
@@ -205,7 +205,6 @@ public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
-public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
@@ -213,6 +212,7 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.Effros
 public import TopologyByExample.Theorems.EllentuckVanDouwen
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -251,6 +251,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -261,7 +262,6 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SplittingNumber
 public import TopologyByExample.Theorems.StationaryGraphTail
 public import TopologyByExample.Theorems.StationaryGraphTopology
@@ -2171,6 +2171,31 @@ noncomputable example := @TopologyByExample.VanDouwenOmega.countablyMetacompactS
 /-- info: 'TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
+-- problem finite-presentation-22851dff-asphericity: TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_aspherical_of_simplyConnected
+noncomputable example := @TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_aspherical_of_simplyConnected
+/-- info: 'TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_aspherical_of_simplyConnected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_aspherical_of_simplyConnected
+-- problem finite-presentation-22851dff-fundamental-group-finiteness: TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+noncomputable example := @TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+/-- info: 'TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+-- problem finite-presentation-22851dff-fundamental-group-torsion: TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+noncomputable example := @TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+/-- info: 'TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+-- problem finite-presentation-22851dff-simple-connectedness: TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+noncomputable example := @TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+/-- info: 'TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpacePi1
+-- problem finite-presentation-22851dff-simple-connectedness: TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_abelian_iff_simplyConnected
+noncomputable example := @TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_abelian_iff_simplyConnected
+/-- info: 'TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_abelian_iff_simplyConnected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_abelian_iff_simplyConnected
 -- problem franklin-rajagopalan-complete-normality: TopologyByExample.FranklinRajagopalan.instNormalSpace
 noncomputable example := @TopologyByExample.FranklinRajagopalan.instNormalSpace
 /-- info: 'TopologyByExample.FranklinRajagopalan.instNormalSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/

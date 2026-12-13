@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Sweep29BSober
+public import TopologyByExample.Theorems.ScatteredSobriety
 
 /-!
 # Sobriety of hyperconnected T₁ spaces

@@ -1,6 +1,8 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.TailCleanupMainClosures.alteredLongRay_not_countablyTightSpace
+lean: TopologyByExample.AlteredLongRay.not_tight
 ---
-The point $\infty$ lies in the closure of the open long ray $L$, since every basic neighbourhood $U_\alpha$ contains $(\alpha, 1/2)$. Any countable subset of $L$ has ordinal coordinates bounded below some $\beta < \omega_1$, and $U_\beta$ is an open neighbourhood of $\infty$ disjoint from it. $\blacksquare$
+Every basic neighbourhood $U_\alpha$ of $\infty$ meets $L$, for instance
+at $(\alpha,1/2)$. For a countable subset of $L$ the first coordinates
+have a countable ordinal bound $\beta$, so $U_{\beta+1}$ misses that subset. $\blacksquare$

@@ -1,8 +1,11 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.MediumCluster10.knasterRudinBouquet_not_countablyTightSpace
+lean: TopologyByExample.BouquetClassical.rudin_not_tight
 ---
 ## Proof
 
-Rudin's Dowker space embeds into the bouquet via the base map $\beta$. Since Rudin's Dowker space fails countable tightness (its points have uncountable character along the $\omega_1$-box structure) and countable tightness is hereditary, the bouquet does not have countable tightness. $\blacksquare$
+Countable tightness would pass to the embedded copy of Rudin’s Dowker space.
+That Hausdorff [P-space](../rudin-dowker-space/p-space.md) would then be
+[discrete](../../theorems/countable-tightness-t1-p-space-implies-discrete.md),
+contradicting its [failure of countable paracompactness](../rudin-dowker-space/countably-paracompact.md). $\blacksquare$

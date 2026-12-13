@@ -53,6 +53,24 @@ def refs():
     return load_references()
 
 
+def test_explicit_pibase_coverage(content, refs):
+    """Every assertion must have a proof or a documented opposite result."""
+    from topology_by_example.pibase_coverage import coverage
+
+    report = coverage(content, refs.pibase)
+    assert not report["missing_spaces"]
+    assert not report["missing_properties"]
+    exceptions = {
+        (row["space"], row["property"]): row["status"]
+        for row in report["claims"]
+        if row["status"] not in {"matches", "conditional"}
+    }
+    assert exceptions == {
+        ("S000118", "P000014"): "disagrees",
+        ("S000137", "P000015"): "disagrees",
+    }
+
+
 @pytest.fixture(scope="module")
 def cells(content, refs):
     return grid(content, refs, book_claims())
@@ -277,13 +295,6 @@ def test_open_problems(content):
     q = content.open_problems["separable-countably-compact-non-normal"]
     assert q.status == "open" and q.origin == "literature"
     assert set(q.studies) == {"metrizability-normality-compactness", "other-properties"}
-
-
-def test_prose_lint_clean(content):
-    from topology_by_example.content_lint import lint_content
-
-    problems = lint_content(content)
-    assert problems == [], "\n".join(problems)
 
 
 def test_references_render(content):

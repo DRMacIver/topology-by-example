@@ -1,8 +1,12 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.MainClosures.baloghBouquet_cardinal_eq
+lean: TopologyByExample.BouquetClassical.balogh_card
 ---
 ## Proof
 
-The space is the disjoint union of the apex, the base copy of Balogh's Dowker space (of cardinality $\mathfrak{c}$), and $\mathfrak{c}$-many open petals each of cardinality at most $|\mathbb{R}^2| = \mathfrak{c}$, giving cardinality $\mathfrak{c}$. $\blacksquare$
+Balogh’s space has underlying set $\mathcal P(\mathbb N)\times\mathbb N$, of size $\mathfrak c$.
+The [punctured fan](../punctured-knaster-kuratowski-fan/cardinality-c.md)
+has size $\mathfrak c$, and removing the foot does not change this. The bouquet
+consists of the feet, the apex and one such open petal per index.
+There are at most $\mathfrak c$ indices, and a single petal gives the lower bound. $\blacksquare$

@@ -1,6 +1,17 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.TailCleanupMainClosures.naturalsContinuumPower_not_countablyTightSpace
+lean: TopologyByExample.NaturalsContinuumPower.not_tight
 ---
-The constant zero function lies in the closure of the set $A$ of functions taking the value $0$ at only finitely many coordinates, since every basic open neighbourhood constrains only finitely many coordinates. For any countable subset $C \subseteq A$, the union of the zero sets of functions in $C$ is countable, so some coordinate $r_0$ lies outside it; the open neighbourhood $\{f : f(r_0) = 0\}$ of $0$ is then disjoint from $C$. $\blacksquare$
+Choose $\omega_1$ distinct coordinates. By using the values $0$ and $1$
+there and copying a fixed chosen coordinate elsewhere we embed the
+[Cantor cube of weight $\aleph_1$](../cantor-cube-omega-one/index.md).
+Restriction to the chosen coordinates followed by replacing every nonzero
+entry by $1$ is a continuous left inverse.
+
+Let $A$ be the set of points of this cube with finite support. Every
+basic neighbourhood of the constant $1$ meets $A$, since it constrains
+only finitely many coordinates. No countable subset of $A$ has this
+property, as its supports together miss some coordinate. Applying the continuous left
+inverse to a putative countable witness in the embedded copy would
+give such a witness in the cube. $\blacksquare$

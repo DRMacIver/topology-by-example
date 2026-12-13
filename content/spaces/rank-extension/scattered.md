@@ -1,6 +1,6 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.MediumCluster3MainClosures.rankExtension_scatteredSpace
+lean: TopologyByExample.ScatteredGaps.rank
 ---
-Every nonempty subset $A$ has a point of minimal rank in the ordinal-indexed hierarchy, and that point has a neighbourhood meeting no other point of $A$ of the same or higher rank, so it is isolated in $A$. $\blacksquare$
+The countable ordinals form an open scattered subspace, since the least element of any nonempty subset can be isolated by an initial segment. Thus every subset meeting the ordinals has a relatively isolated point. The two remaining points form a discrete subspace. $\blacksquare$

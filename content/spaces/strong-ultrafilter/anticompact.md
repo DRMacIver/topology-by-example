@@ -1,6 +1,17 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.TailCleanupMainClosures.strongUltrafilter_anticompactSpace
+lean: TopologyByExample.StrongUltrafilter.anticompact
 ---
-For a compact subset $K$, covering $K$ by $\mathbb{N}$ together with the open sets $\mathbb{N} \cup \{F\}$ for free ultrafilters $F$ shows that $K$ contains only finitely many free ultrafilters $F_1, \dots, F_m$. If $K \cap \mathbb{N}$ were infinite, partitioning it into $m + 1$ pairwise disjoint infinite pieces would yield an infinite piece $P \subseteq K \cap \mathbb{N}$ belonging to none of $F_1, \dots, F_m$; then $(\mathbb{N} \setminus P) \cup \{F_1, \dots, F_m\}$ together with the isolated singletons of $P$ would be an open cover of $K$ with no finite subcover. $\blacksquare$
+The free ultrafilters form a closed discrete subspace $M$, since the
+natural numbers are isolated and $\mathbb N\cup\{F\}$ is open for each
+$F\in M$. Thus a compact set $K$ contains only finitely many members of
+$M$.
+
+Suppose $K\cap\mathbb N$ were infinite. For each of those finitely many
+ultrafilters in turn, split the current infinite set into two infinite
+parts and retain a part outside the ultrafilter. The final infinite
+set $B$ belongs to none of the ultrafilters in $K$, since subsets of
+a nonmember cannot be members. Thus $K\cap\widetilde B=B$.
+As $\widetilde B$ is [clopen](results/clopen-sets.md), this would make
+the infinite discrete space $B$ compact. $\blacksquare$

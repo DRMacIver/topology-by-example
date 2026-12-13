@@ -1,8 +1,12 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.MediumCluster10.knasterTychonoffPlankBouquet_not_countablyTightSpace
+lean: TopologyByExample.BouquetClassical.plank_not_tight
 ---
 ## Proof
 
-The deleted Tychonoff plank embeds into the bouquet via the base map $\beta$. Since the deleted Tychonoff plank does not have countable tightness and countable tightness is hereditary, the bouquet does not have countable tightness. $\blacksquare$
+Take the row at height zero of the plank in the index space.
+The base embedding gives a copy of $[0,\omega_1]$ in the bouquet. Its last point
+lies in the closure of the smaller ordinals, but every countable subset of them
+is bounded below $\omega_1$. Countable tightness passes to subspaces, so it
+fails here. $\blacksquare$

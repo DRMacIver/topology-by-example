@@ -1,6 +1,11 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.Theorems.T1BiconnectedBingMainClosures.UltrafilterCantorChain.not_uniqueSequentialLimitsSpace
+lean: TopologyByExample.MultipleLimits.ultra
 ---
-Choose a sequence $(u_n)$ of points in $C \setminus \{c_0\}$ converging to $c_0 \in C$. Then the sequence $(\ell_{1, u_n})$ converges to $\ell_{1, c_0}$ by continuity of $\ell_1$, and also converges to $\ell_{0, c_0}$ because every open neighbourhood of $\ell_{0, c_0}$ contains $\ell_1(W \setminus \{c_0\})$ for some open neighbourhood $W$ of $c_0$ in $C$. Since $\ell_{1, c_0} \neq \ell_{0, c_0}$, $X$ does not have unique sequential limits. $\blacksquare$
+Let $c$ be the constant zero sequence and $c_n$ the sequence with a
+single $1$ in position $n$. Then $c_n\to c$ and $c_n\ne c$ for every $n$.
+By continuity of the layer inclusion, $\ell_{1,c_n}\to\ell_{1,c}$.
+Every neighbourhood of $\ell_{0,c}$ contains the points $\ell_{1,d}$
+for $d$ in some punctured neighbourhood of $c$, so $\ell_{1,c_n}$
+also tends to $\ell_{0,c}$. $\blacksquare$

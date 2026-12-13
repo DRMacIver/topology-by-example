@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1538
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0316.k_omega
+notes: >-
+  The defining sequence of compact sets is a countable compact cover. The σ-compact comparison for
+  TBE-OP-0316 therefore gives all three equivalences at each finite dimension bound. Claude Opus 5.5
+  reviewed the Lean proof.

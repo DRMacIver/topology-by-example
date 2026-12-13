@@ -1,8 +1,8 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.MediumCluster10.hartModifiedCocountable_not_sequentiallyDiscreteSpace
+lean: TopologyByExample.HartModifiedCocountable.not_seq_discrete
 ---
-## Proof
-
-The right summand $\mathbb{N}^*$, the one-point compactification of $\mathbb{N}$, embeds into the space, and the sequence of finite points in $\mathbb{N}^*$ converges to $\infty$. Hence the space is not sequentially discrete. $\blacksquare$
+In the attached copy of $Z$, the natural numbers in their usual order
+converge to $\infty$. The inclusion is continuous by the open-set
+criterion, and no term equals the limit. $\blacksquare$

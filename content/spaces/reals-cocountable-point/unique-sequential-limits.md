@@ -1,8 +1,6 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.MediumCluster10.realsCocountablePoint_uniqueSequentialLimitsSpace
+lean: TopologyByExample.SinglePointUnique.reals
 ---
-## Proof
-
-Every sequence converging to $\infty$ must be eventually constant at $\infty$: if a sequence takes infinitely many real values, removing its countable set of real values from $X$ leaves an open neighbourhood of $\infty$ missing those terms. Meanwhile, $\mathbb{R}$ is an open Hausdorff subspace of $X$, so any sequence converging to a real point has a unique limit in $\mathbb{R}$ and cannot also converge to $\infty$. Hence sequential limits are unique. $\blacksquare$
+A sequence converging to a real point has a tail in the open real line. Its real limit is unique by Hausdorffness, and [no sequence of reals converges to the added point](results/no-sequence-converges-to-infinity.md). $\blacksquare$

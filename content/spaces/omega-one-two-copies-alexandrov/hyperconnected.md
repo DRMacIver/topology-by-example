@@ -1,6 +1,11 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.omegaOneTwoCopiesAlexSpace_preirreducibleSpace
+lean: TopologyByExample.OmegaOneTwoCopiesAlexSpace.preirreducibleSpace
 ---
-Given points $(\alpha, b_1) \in U$ and $(\beta, b_2) \in V$ in two open sets, $(\max(\alpha, \beta) + 1, 0)$ lies strictly above both in the specialisation order and therefore belongs to $U \cap V$. $\blacksquare$
+## Proof
+
+Choose a point in each of two nonempty open sets. The successor of
+the larger of their ordinal coordinates is still countable. Either
+point at this successor level lies above both chosen points and
+therefore belongs to both open sets. $\blacksquare$

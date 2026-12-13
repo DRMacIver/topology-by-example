@@ -1,6 +1,11 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.DispersionFedorchukMainClosures.KnasterOmegaOneTychonoffBouquetClosures.not_ccc
+lean: TopologyByExample.KnasterDowkerBouquet.not_ccc
+lean_proof: "by have := TopologyByExample.BouquetClassical.sum_un; exact TopologyByExample.KnasterDowkerBouquet.not_ccc"
 ---
-The open petal interiors form a pairwise disjoint family of nonempty open sets indexed by the uncountable base space $\omega_1 \sqcup T$, so the space does not satisfy the countable chain condition. $\blacksquare$
+## Proof
+
+The ordinal space and the plank each have size $\aleph_1$, so their disjoint sum does too.
+The open petals therefore form an uncountable pairwise disjoint family of
+nonempty open sets. $\blacksquare$

@@ -1,6 +1,8 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.specRealSpace_preirreducibleSpace
+lean: TopologyByExample.SpecRealSpace.preirreducibleSpace
 ---
-Every nonempty open set contains the generic point, so any two nonempty open sets intersect. $\blacksquare$
+## Proof
+
+Every nonempty open set contains the generic point $\eta$. $\blacksquare$

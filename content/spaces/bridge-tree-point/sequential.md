@@ -1,8 +1,20 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.BridgeProfiles.Point.not_sequentialSpace
+lean: TopologyByExample.BiconnectedBridgeTree.not_sequential
 ---
 ## Proof
 
-The bridge attached to a point of $S$ embeds as a closed subspace, and its spine $\{p\} \times P$ embeds as a closed subspace homeomorphic to the single ultrafilter space for $\mathcal{U}$. Sequentiality is hereditary to closed subspaces. Every compact subset of the single ultrafilter space is finite, so every convergent sequence is eventually constant; if it were sequential, every singleton would be open, contradicting that $\infty$ is not isolated. $\blacksquare$
+In the bridge attached to a point of the starting space, $\{p\}\times P$ is a closed
+copy of $P$. Indeed the bridge embeds as a closed subspace. The attaching map
+identifies no two of its points, and every closed subset of that bridge has closed
+image. Its trace on the starting space is at most a singleton, and its preimage
+in any other bridge lies in $\{e\}\cup\{r_n:n\in\mathbb N\}$, all of whose subsets
+are closed. Here we only need the starting space to be nonempty and $T_1$.
+
+The natural numbers are dense in $P$, yet no sequence of them converges to
+$\infty$. Such a sequence would eventually avoid each singleton and so have
+an injective subsequence. The even and odd terms of that subsequence have
+disjoint ranges. The ultrafilter contains the complement of at least one range,
+contradicting convergence. Thus $\mathbb N$ is sequentially closed in $P$ without
+being closed. Sequentiality passes to closed subspaces, proving the claim. $\blacksquare$

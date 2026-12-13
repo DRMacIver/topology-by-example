@@ -1,6 +1,9 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.TailCleanupMainClosures.cohenModifiedPlank_not_countablyTightSpace
+lean: TopologyByExample.CohenModifiedPlank.not_tight
 ---
-At the top-edge point $(0, \omega_1)$, neighbourhoods coincide with product neighbourhoods, so $(0, \omega_1)$ lies in the closure of $\{0\} \times [0, \omega_1)$. Any countable subset of $\{0\} \times [0, \omega_1)$ is bounded in the second coordinate below some $\beta < \omega_1$, and the open neighbourhood $\omega_1 \times (\beta, \omega_1]$ of $(0, \omega_1)$ misses it. $\blacksquare$
+Every neighbourhood of $(0,\omega_1)$ contains points below the top edge
+on the vertical line through $0$. For any countable set of points below
+the edge, their second coordinates have a countable ordinal bound $\beta$.
+The neighbourhood $\{0\}\times(\beta,\omega_1]$ misses all of them. $\blacksquare$

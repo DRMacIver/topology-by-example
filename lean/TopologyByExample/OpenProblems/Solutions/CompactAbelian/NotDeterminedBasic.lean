@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.Defs
+public import TopologyByExample.Theorems.CompactAbelian.Defs
 public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 public import Mathlib.Topology.UniformSpace.CompactConvergence
 public import Mathlib.Topology.UrysohnsLemma

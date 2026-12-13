@@ -2,12 +2,7 @@
 property: second-countable
 value: true
 status: lean
-lean: TopologyByExample.FamilyMainClosures.incidence_secondCountableTopology
+lean: TopologyByExample.Spaces.Incidence.second
+lean_proof: TopologyByExample.Spaces.Incidence.second M.S
 ---
-Let $U$ be a nonempty open set. Its complement is covered by finitely many blocks $B_i$ ($i \in I$)
-together with a finite set $F$. For each $i \in I$ such that $U$ meets $B_i$, the remainder
-$B_i \setminus U$ is finite. Letting $I_0 = \{i \in I : B_i \cap U = \emptyset\}$ and
-$F' = F \cup \bigcup_{i \in I \setminus I_0} (B_i \setminus U)$, we obtain
-$U = X \setminus ((\bigcup_{i \in I_0} B_i) \cup F')$ with both $I_0$ and $F'$ finite. Since $G$
-is countable, there are only countably many finite subsets of $G$, so the entire topology is
-countable and in particular has a countable base. $\blacksquare$
+Every proper closed set is covered by finitely many blocks and finitely many points. Each block in this cover either lies in the closed set or meets it only finitely, by the condition on open sets in a block. Hence the closed set is a finite union of blocks and singletons. The group is countable, so there are only countably many such unions and thus only countably many open sets. $\blacksquare$

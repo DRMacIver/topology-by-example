@@ -2,9 +2,12 @@
 
 A sparse study extends a normal study with `sparse: {certificate: certificates/<id>/manifest.json}`.
 The path is relative to the content root and may not escape it. The referenced JSON
-is a generated artifact: ordered property ids, candidate patterns, reconstructed
+is a gitignored generated artifact: ordered property ids, candidate patterns, reconstructed
 witness recipes, canonical mathematical-input digest, stable Lean module/declaration
-names and generated-source digests. It is never hand-maintained canonical data.
+names and generated-source digests. It is never hand-maintained canonical data, and is
+generated on demand from the tracked `content/certificates/<id>/witnesses.json` (which
+records only the selected witness recipes in `proof_index` order, `module_prefix`, and
+per-study generator flags) whenever missing or stale.
 Sparse studies omit `base_spaces`, `top_space`, `combine`, `chains` and dense
 `conditional` completeness claims. They do not assume closure under any operator.
 
@@ -127,16 +130,20 @@ its own projection, finite cover and explicit ambient hypotheses. The manifest's
 proof identity and checked for source freshness alongside the local source hashes.
 
 Run `PYTHONPATH=src:tools uv run python tools/gen_study_bundles.py` to regenerate
-all installed bundles from their selected recipes and write the common theory once.
-`--check` compares the expected sources and both manifests; `--output-root work/NAME`
+all installed bundles from their selected recipes and write the common theory once
+(pass `--manifests-only` to refresh only the gitignored `manifest.json` files).
+`--check` compares the expected sources and manifests; `--output-root work/NAME`
 prepares a generated delta without changing a running build's inputs. Generate
 content/slice assertions afterwards with `tools/gen_content_check.py`. Standalone
 bundles can still contain their complete theory, or opt into a generated common
 module with `--shared-theory-module`.
 
-The canonical manifest already contains the selected recipes. Do not maintain a
-second recipe inventory for publication. `sparse_studies.selected_inventory`
-validates its table schema and returns the ordinary generator inventory shape:
+Each study's tracked `content/certificates/<id>/witnesses.json` holds the selected
+recipes in `proof_index` order, while `content/certificates/<id>/manifest.json` is
+gitignored and rebuilt on demand by `load_content()` (extracting any `import_plan`
+from the existing Lean bundle files on disk). Do not commit `manifest.json` copies
+under `content/certificates/` or `lean/TopologyByExample/Slices/`. `sparse_studies.selected_inventory`
+validates the manifest table schema and returns the ordinary generator inventory shape:
 `{properties, rows: [{pattern, verified_witnesses: [recipe]}]}`. It restores
 `proof_index` order, which can differ from the manifest's encoded-word order;
 this preserves declaration numbering and exact proof-source bytes.

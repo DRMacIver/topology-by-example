@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0644
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0644.not_cp_homeo_implies_lp_homeo
+notes: >-
+  The isolated points of one space form growing square blocks. The other space has an additional
+  sequence converging to the distinguished point. Permuting minima of row maxima and values on the
+  sequence gives the homeomorphism. A Baire category argument yields a compact exhaustion cofinal
+  among compact subsets of one weak dual. In the other, scaled finite sums of evaluations escape any
+  proposed exhaustion. Claude Opus 5.5 reviewed the Lean proof.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1655
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0928.not_lewis
+notes: >-
+  Negative answer adapting A. Illanes, Topology Proceedings 32 (2008), 55–74, Theorems 3.1–3.2. The
+  counterexample of TBE-OP-0928 transfers to the Vietoris space of nonempty connected closed sets
+  through the identity on the underlying sets. Claude Opus 5.5 reviewed the Lean proof.

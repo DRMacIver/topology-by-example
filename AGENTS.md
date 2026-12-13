@@ -45,9 +45,10 @@ derived from them (`docs/agents/design.md`).
 - **Prose.** Reader-facing prose (the bodies of `content/`) is mathematical exposition for a mathematician, written
   to [`content/STYLE.md`](content/STYLE.md): no project-internal framing (slices, base spaces, rows,
   "asserted"/"derived"), no inline citations (they go in each record's `references`, shown at the bottom of the
-  page), no talk of Lean or Mathlib (the site links each item to its Lean), definitions stated straight with no
+  page), no reference from the informal mathematics to the Lean formalisations (the site links each item to its
+  Lean; the front page may say that the project is formalised in Lean), definitions stated straight with no
   disclaimers, all in our own words. Use mathematical terms such as "slice", "base space", "instance" and "derived set"
-  freely in their mathematical senses. The lint checks code, π-Base IDs and typesetting. Prose is
+  freely in their mathematical senses. Prose is
   written or polished in one pass and its mathematical content checked in a separate, independent pass by the
   strongest model available; a prose rewrite never touches front matter, and never overwrites the owner's own
   edits to a page.
@@ -128,7 +129,9 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   `data/open-problems/solutions/<PROBLEM-ID>.yaml` (see `data/open-problems/solutions/README.md`). Put the Lean
   proof under `lean/TopologyByExample/OpenProblems/Solutions/` — do **not** edit `lean/TopologyByExample.lean`
   or `lean/TopologyByExample/OpenProblems/Solutions.lean`, as `lean/lakefile.toml` builds all modules under
-  `OpenProblems/Solutions/` automatically via `globs`, keeping concurrent PRs conflict-free. Credit the human
+  `OpenProblems/Solutions/` automatically via `globs`, keeping concurrent PRs conflict-free. The main library and generated checks must never import
+  `OpenProblems`. Move reusable mathematics into its subject module and let the solution apply it to the
+  catalogue statement. Credit the human
   operator (`David R. MacIver` / `github: DRMacIver` for owner-directed sessions, or the external contributor's
   own name/handle), disclose `agent` and `model` — where `model` lists only the AI model name(s) with version
   when known, separated by ` / ` in alphabetical order, with no harness name, effort setting, or role
@@ -207,7 +210,7 @@ uv run tools/textbook_import.py audit | scaffold | check | list   # Tier-2 raw t
 uv run tools/neighborhood.py nearest | what-if | cross-join       # space neighbors, impact oracle & literature/Lean cross-join
 uv run tools/sharpness.py [--property P] [--search] [--sources]   # theorem sharpness & redundant-hypothesis miner
 uv run tools/mine_conjectures.py transfers | implications [--try-refute]   # operator-transfer & implication conjecture miner
-uv run tools/expand_open_problems.py mine | admit      # mine & admit triaged open-problem batches into FrontierMined.lean + catalogue.json
+uv run tools/expand_open_problems.py mine | admit      # mine & admit triaged open-problem batches into FrontierMined/Admissions.lean + catalogue.json
 uv run tools/pick_problem.py [--bias uniform|flagship|accessible|frontier|zfc|short] [--format text|json|prompt]   # pick random open problem(s)
 uv run tools/gen_field_guides.py --out work/field-guides          # compact conceptual cheat-sheets (operator matrix, taxonomy, atlas, gaps)
 uv run tools/new_space.py <id> --name "…" --pibase S…          # scaffold staging/spaces/<id>/ (+ Lean stub in Wip/)
@@ -223,7 +226,9 @@ uv run python -m topology_by_example.site serve [--build] [--port N]   # preview
 ```
 
 Continuous integration runs full `uv run pytest` (including content validation, generated-file
-freshness and strict/draft site builds), `lake build --wfail` and `lake lint`. Pages builds its
+freshness and strict/draft site builds), `lake build --wfail` and `lake lint`; on a pull request the Lean
+job builds and lints only when Lean inputs change, waiting for main's cached build of the base commit
+(`docs/agents/lean.md`). Pages builds its
 deployment artifact with `site build --strict` (`.github/workflows/`). The test suite is described
 in `docs/agents/tools.md`. The textbook Lake package (`lean/Textbooks`) is built by a separate
 path-filtered workflow, `.github/workflows/textbooks.yml`, which is not a required check.

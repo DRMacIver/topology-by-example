@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1605
+resolution: literature_resolution
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CantorOrbit.not_1605
+notes: >-
+  Use Dranishnikov's product of antipodal double covers (1990, Theorem 1).
+  The orbit projection is an open map with Cantor fibers. A mod-two count
+  on products of hemispheres and Walsh inversion show that every continuous
+  real function is constant on some fiber. No interval function can be
+  surjective on all the fibers.

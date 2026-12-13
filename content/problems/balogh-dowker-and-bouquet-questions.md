@@ -3,7 +3,7 @@ name: "Convergence, local compactness, and dispersion questions on Balogh's Dowk
 origin: here
 literature_search: "We have not found a complete published determination of these individual convergence, local compactness, and dispersion properties for these specific constructions, and we have not searched exhaustively."
 status: open
-properties: [anticompact, cardinality-at-most-2-to-c, cardinality-c, countable-tightness, extremally-disconnected, first-countable, frechet-urysohn, fully-normal, fully-t4, has-countable-dispersion-set, locally-compact, locally-relatively-compact, second-category, sequential, sequentially-discrete, weakly-locally-compact]
+properties: [anticompact, cardinality-at-most-2-to-c, cardinality-c, countable-tightness, extremally-disconnected, first-countable, frechet-urysohn, has-countable-dispersion-set, locally-compact, locally-relatively-compact, second-category, sequential, sequentially-discrete, weakly-locally-compact]
 cells:
   - {space: balogh-arc-space, property: countable-tightness}
   - {space: balogh-arc-space, property: frechet-urysohn}
@@ -45,8 +45,6 @@ cells:
   - {space: metric-port-bouquet-ordinal, property: countable-tightness}
   - {space: metric-port-bouquet-ordinal, property: first-countable}
   - {space: metric-port-bouquet-ordinal, property: frechet-urysohn}
-  - {space: metric-port-bouquet-ordinal, property: fully-normal}
-  - {space: metric-port-bouquet-ordinal, property: fully-t4}
   - {space: metric-port-bouquet-ordinal, property: has-countable-dispersion-set}
   - {space: metric-port-bouquet-ordinal, property: sequential}
 ---
