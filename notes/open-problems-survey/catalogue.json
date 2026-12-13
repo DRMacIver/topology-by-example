@@ -3514,8 +3514,8 @@
       ],
       "source_id": "todorcevic-1989-partition",
       "locator": "Ch. 3, Conjecture (M); also moore-l-space-problem, Conjecture 4",
-      "axioms_or_forcing_note": "Moore's (2006) ZFC L-space L has an uncountable discrete subspace in L × L (Theorem 7.12), leaving Conjecture (M) and Moore's Conjecture 4 (under PFA, every regular space whose square has countable spread is hereditarily separable and hereditarily Lindelöf) wide open.",
-      "status_notes": "Flagship surviving open problem of the S/L-space theory after Moore's 2006 L-space solution.",
+      "axioms_or_forcing_note": "Moore's (2006) ZFC L-space L has an uncountable discrete subspace in L × L (Theorem 7.12), leaving Conjecture (M) and Moore's Conjecture 4 (under PFA, every regular space whose square has countable spread is hereditarily separable and hereditarily Lindelöf) open; both were later refuted in ZFC (Shani 2016, crediting an earlier announcement of Peng and Wu).",
+      "status_notes": "Refuted in ZFC (Shani 2016, crediting an earlier announcement of Peng and Wu); formerly the flagship surviving open problem of the S/L-space theory after Moore's 2006 L-space solution.",
       "rank": 18,
       "id": "TBE-OP-0018"
     },
@@ -11458,7 +11458,7 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 89,
       "tier": "A",
-      "statement_prose": "Is every monotonically normal space a K_0-space (meaning every closed subspace admits an open-set extension operator sending the empty set to the empty set and preserving disjointness)?",
+      "statement_prose": "Is every monotonically normal space a K_0-space (meaning every closed subspace admits an open-set extension operator sending the empty set to the empty set and preserving finite intersections of open sets)?",
       "standing_assumptions": [
         "Monotonically normal T_1 space"
       ],
