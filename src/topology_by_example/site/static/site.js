@@ -2097,12 +2097,11 @@
 
   // A partial assignment can refute a clause or force its last unknown literal.
   // Keep just the dependency chain of a conflict, in proof order.
-  function finderConflict(data, pins) {
-    var rules = data.theorems.filter(function (t) { return t.u && t.z !== 0; });
+  function finderConflict(data, pins, rules, clauses) {
     var values = new Int8Array(data.props.length).fill(-1);
     pins.forEach(function (pair) { values[pair[0]] = Number(pair[1]); });
     var reasons = new Map();
-    var conflict = propagate(rules.map(function (t) { return t.l; }), values, reasons);
+    var conflict = propagate(clauses, values, reasons);
     var steps = [];
     function explain(index, conclusion) {
       var rule = rules[index];
@@ -2148,8 +2147,23 @@
         rows.push(item);
       }
     }
-    if (!examples.length && !conditional.length) proof = finderConflict(data, pins);
-    if (proof.length) possible = [];
+    var rules = data.theorems.filter(function (t) { return t.u && t.z !== 0; });
+    var clauses = rules.map(function (t) { return t.l; });
+    if (!examples.length && !conditional.length) proof = finderConflict(data, pins, rules, clauses);
+    // A missing value can still conflict with a combination of known facts.
+    possible = proof.length ? [] : possible.filter(function (item) {
+      var sp = item.space;
+      var values = new Int8Array(sp.c.length).fill(-1);
+      for (var i = 0; i < sp.c.length; i++) {
+        if (sp.e && sp.e.includes(i)) continue;
+        var code = sp.c[i].toLowerCase();
+        if (code === "t" || code === "f") values[i] = Number(code === "t");
+      }
+      var branch = (sp.cases || []).find(function (c) { return c.r === item.assumptions; });
+      if (branch) branch.l.forEach(function (lit) { values[lit >> 1] = lit & 1; });
+      pins.forEach(function (pair) { values[pair[0]] = Number(pair[1]); });
+      return propagate(clauses, values) === -1;
+    });
     possible.sort(function (a, b) { return a.unknown.length - b.unknown.length; });
     return { examples, conditional, possible, proof };
   }
@@ -2176,8 +2190,8 @@
       options.innerHTML = hits.map(function (i) {
         var name = gridEsc(props[i].n);
         return '<li><a href="' + gridEsc(props[i].u) + '">' + name + '</a>' +
-          '<button data-yes="' + i + '" aria-label="Has ' + name + '">Has</button>' +
-          '<button data-no="' + i + '" aria-label="Lacks ' + name + '">Lacks</button></li>';
+          '<button data-yes="' + i + '" aria-label="Require property: ' + name + '">Has</button>' +
+          '<button data-no="' + i + '" aria-label="Exclude property: ' + name + '">Lacks</button></li>';
       }).join("") || "<li>No more matching properties.</li>";
       options.scrollTop = 0;
     }

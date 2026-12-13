@@ -2392,6 +2392,10 @@ assert.deepEqual(findExamples({spaces:partial, props:[0,1,2], theorems:[]},
   {space:partial[4], unknown:[2], assumptions:['CH']},
   {space:partial[0], unknown:[1,2]},
 ]);
+// A and B imply C. Only the first candidate has a known B, so only it conflicts.
+const candidates = [{c:'ttu'}, {c:'tuu'}, {c:'tuf'}];
+const query = {props:[0,1,2], spaces:candidates, theorems:[{l:[0,2,5], u:'abc'}]};
+assert.deepEqual(findExamples(query, [[0,true],[2,false]]).possible.map(x => x.space), [candidates[1]]);
 const pins = [[0, true], [2, false]];
 const theorems = [{l:[0,5], z:0, u:'conditional'}, {l:[0,5]}, {l:[0,3], u:'a'}, {l:[2,5], u:'b'}];
 assert.deepEqual(findExamples({props:[0,1,2], spaces:partial, theorems}, pins).possible, []);

@@ -164,6 +164,8 @@ and negative requirements by property ID. `findExamples` matches verified values
 assumptions separately. Independent cells must all match in one recorded case with identical assumptions.
 The finder does not combine additional case assumptions with a conditional construction. If there is no match,
 `finderConflict` traces unit propagation through verified ZFC clauses to a contradiction, linking each step.
+Possible matches have at least one verified match and one unknown. They are sorted by the number of unknowns
+after propagating the query together with each candidate's known facts to discard contradictions.
 This is incomplete. An unsuccessful search says nothing about whether the combination is possible or open.
 Without JavaScript the page links to the grid and monographs.
 
