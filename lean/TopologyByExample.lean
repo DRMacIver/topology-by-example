@@ -232,6 +232,7 @@ public import TopologyByExample.Spaces.CollapsedSpine
 public import TopologyByExample.Spaces.ColumnLimitGrid
 public import TopologyByExample.Spaces.ColumnLimitProfile
 public import TopologyByExample.Spaces.CombSpace
+public import TopologyByExample.Spaces.CompactBooleanHomeoSpace
 public import TopologyByExample.Spaces.CompactCantorBiconnected
 public import TopologyByExample.Spaces.CompactComplement
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
@@ -455,6 +456,7 @@ public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.InjectiveMAD
 public import TopologyByExample.Spaces.InjectiveMADCompact
 public import TopologyByExample.Spaces.IntegerBroom
+public import TopologyByExample.Spaces.IntegerShiftRigidSpace
 public import TopologyByExample.Spaces.InterlaceCompact
 public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.IntervalTwoPoints
@@ -695,6 +697,7 @@ public import TopologyByExample.Spaces.Swingle
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.T1CoreCompactCopies
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
+public import TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace
 public import TopologyByExample.Spaces.Tangora
 public import TopologyByExample.Spaces.TangoraConnected
 public import TopologyByExample.Spaces.TangoraProperties

@@ -66,6 +66,7 @@ public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.HyperbolicRegion
 public import TopologyByExample.Spaces.HyperbolicRegionProperties
 public import TopologyByExample.Spaces.IndiscretePair
+public import TopologyByExample.Spaces.IntegerShiftRigidSpace
 public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LongCircle
@@ -805,6 +806,23 @@ example : Nonempty TopologyByExample.HyperbolicRegion :=
     inferInstance
 -- Condition nontrivial of hyperbolic-region
 example : Nontrivial TopologyByExample.HyperbolicRegion :=
+    inferInstance
+-- integer-shift-rigid-space
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.IntegerShiftRigidSpace.Point := inferInstance
+-- integer-shift-rigid-space: countable-homeomorphism-group = true
+example : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.IntegerShiftRigidSpace.Point :=
+    TopologyByExample.Spaces.IntegerShiftRigidSpace.countableHomeomorphismGroup
+-- integer-shift-rigid-space: t2 = true
+example : T2Space TopologyByExample.Spaces.IntegerShiftRigidSpace.Point :=
+    TopologyByExample.Spaces.IntegerShiftRigidSpace.t2Space
+-- integer-shift-rigid-space: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.IntegerShiftRigidSpace.Point) :=
+    TopologyByExample.Spaces.IntegerShiftRigidSpace.not_torsionHomeomorphismGroup
+-- Condition nonempty of integer-shift-rigid-space
+example : Nonempty TopologyByExample.Spaces.IntegerShiftRigidSpace.Point :=
+    inferInstance
+-- Condition nontrivial of integer-shift-rigid-space
+example : Nontrivial TopologyByExample.Spaces.IntegerShiftRigidSpace.Point :=
     inferInstance
 -- irred-suslin-fedorchuk-77
 noncomputable example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.IrredSuslinFedorchuk77.Space required_pos_binary_2d_souslin_2d_tree required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) := inferInstance

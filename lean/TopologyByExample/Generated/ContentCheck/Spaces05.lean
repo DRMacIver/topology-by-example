@@ -31,6 +31,7 @@ public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CollapsedSpine
 public import TopologyByExample.Spaces.CombSpace
+public import TopologyByExample.Spaces.CompactBooleanHomeoSpace
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
@@ -538,6 +539,29 @@ noncomputable example := @TopologyByExample.DeletedCombSpace.not_joined_top_orig
 assert_standard_axioms TopologyByExample.DeletedCombSpace.not_joined_top_origin
 -- Condition nonempty of comb-space
 example : Nonempty TopologyByExample.CombSpace :=
+    inferInstance
+-- compact-boolean-homeo-space
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.CompactBooleanHomeoSpace.Point := inferInstance
+-- compact-boolean-homeo-space: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.CompactBooleanHomeoSpace.Point :=
+    TopologyByExample.Spaces.CompactBooleanHomeoSpace.abelianHomeomorphismGroup
+-- compact-boolean-homeo-space: compact = true
+example : CompactSpace TopologyByExample.Spaces.CompactBooleanHomeoSpace.Point :=
+    TopologyByExample.Spaces.CompactBooleanHomeoSpace.compactSpace
+-- compact-boolean-homeo-space: countable-homeomorphism-group = false
+example : ¬(TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.CompactBooleanHomeoSpace.Point) :=
+    TopologyByExample.Spaces.CompactBooleanHomeoSpace.not_countableHomeomorphismGroup
+-- compact-boolean-homeo-space: t2 = true
+example : T2Space TopologyByExample.Spaces.CompactBooleanHomeoSpace.Point :=
+    TopologyByExample.Spaces.CompactBooleanHomeoSpace.t2Space
+-- compact-boolean-homeo-space: torsion-homeomorphism-group = true
+example : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.CompactBooleanHomeoSpace.Point :=
+    TopologyByExample.Spaces.CompactBooleanHomeoSpace.torsionHomeomorphismGroup
+-- Condition nonempty of compact-boolean-homeo-space
+example : Nonempty TopologyByExample.Spaces.CompactBooleanHomeoSpace.Point :=
+    inferInstance
+-- Condition nontrivial of compact-boolean-homeo-space
+example : Nontrivial TopologyByExample.Spaces.CompactBooleanHomeoSpace.Point :=
     inferInstance
 -- cross-fan
 noncomputable example : TopologicalSpace TopologyByExample.CrossFan := inferInstance

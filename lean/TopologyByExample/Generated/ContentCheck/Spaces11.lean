@@ -86,6 +86,7 @@ public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
+public import TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.Torus
 public import TopologyByExample.Spaces.UltrafilterCofinite
@@ -2540,6 +2541,26 @@ example : Nonempty TopologyByExample.SplitOriginHewittCorkscrew.Space :=
     inferInstance
 -- Condition nontrivial of split-origin-hewitt-corkscrew
 example : Nontrivial TopologyByExample.SplitOriginHewittCorkscrew.Space :=
+    inferInstance
+-- t2-torsion-non-compact-open-double
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.DoublePoint := inferInstance
+-- t2-torsion-non-compact-open-double: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.DoublePoint) :=
+    TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.double_not_compactOpenHomeoGroup
+-- t2-torsion-non-compact-open-double: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.DoublePoint) :=
+    TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.double_not_hfpp
+-- t2-torsion-non-compact-open-double: t2 = true
+example : T2Space TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.DoublePoint :=
+    TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.double_t2Space
+-- t2-torsion-non-compact-open-double: torsion-homeomorphism-group = true
+example : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.DoublePoint :=
+    TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.double_torsionHomeomorphismGroup
+-- Condition nonempty of t2-torsion-non-compact-open-double
+example : Nonempty TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.DoublePoint :=
+    inferInstance
+-- Condition nontrivial of t2-torsion-non-compact-open-double
+example : Nontrivial TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.DoublePoint :=
     inferInstance
 -- torus
 noncomputable example : TopologicalSpace (Circle × Circle) := inferInstance
