@@ -140,6 +140,7 @@ public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.CountablyMetacompactProducts
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
+public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DendriteRetractions
@@ -397,6 +398,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
     Subsingleton X :=
     TopologyByExample.HomeoGroups.admitsGroup_hfpp_subsingleton
+-- admits-topological-group-structure-implies-abelian-fundamental-group: Every space admitting a topological group structure has abelian fundamental groups
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
+    TopologyByExample.AbelianFundamentalGroupSpace X :=
+    TopologyByExample.admitsTopologicalGroupStructure_abelianFundamentalGroup
 -- admits-topological-group-structure-w-space-implies-embeds-in-w-group: Every groupable $W$-space embeds in a topological $W$-group
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.WSpace X] :
     TopologyByExample.EmbedsInWGroup X :=
@@ -508,6 +513,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.Alpha.Space .o
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.CountableNetwork X] :
     TopologyByExample.CountableKNetwork X :=
     TopologyByExample.CountableKNetwork.of_anticompact
+-- anticompact-implies-well-filtered: Every anticompact space is well-filtered
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] :
+    TopologyByExample.WellFilteredSpace X :=
+    TopologyByExample.anticompact_wellFilteredSpace
 -- anticompact-sequentially-compact-implies-finite: Sequentially compact anticompact spaces are finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [SeqCompactSpace X] :
     Finite X :=
@@ -1716,6 +1725,10 @@ example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [T2Space X]
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [ZeroDimensionalSpace X] [T1Space X] [Nonempty X] :
     TopologyByExample.AdmitsHSpaceStructure X :=
     TopologyByExample.admitsHSpace_of_firstCountable_zeroDimensional
+-- fixed-point-property-implies-t0: Every space with the fixed point property is T₀
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] :
+    T0Space X :=
+    TopologyByExample.fixedPointProperty_t0Space
 -- frechet-urysohn-implies-sequential: Fréchet–Urysohn spaces are sequential
 example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
     SequentialSpace X :=
@@ -1974,6 +1987,10 @@ assert_standard_axioms TopologyByExample.CardinalFunctions.cardinal_le_two_power
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [LindelofSpace X] :
     TopologicalSpace.SeparableSpace X :=
     inferInstance
+-- linearly-orderable-implies-aspherical: Every linearly orderable space is aspherical
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    TopologyByExample.AsphericalSpace X :=
+    TopologyByExample.linearlyOrderable_aspherical h1
 -- linearly-orderable-implies-radial: Linearly orderable spaces are radial
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.RadialSpace X :=

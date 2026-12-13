@@ -167,6 +167,7 @@ public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CuratedHundredResolutions
+public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact
@@ -2806,6 +2807,10 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] :
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] :
     R1Space X :=
     inferInstance
+-- regular-implies-well-filtered: Every regular space is well-filtered
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] :
+    TopologyByExample.WellFilteredSpace X :=
+    TopologyByExample.regular_wellFilteredSpace
 -- regular-lindelof-implies-normal: Regular Lindelöf spaces are normal
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
     NormalSpace X :=
@@ -3744,11 +3749,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_abelian_fundamental_group : TopologyByExample.AbelianFundamentalGroupSpace Empty := (i_1 v_subsingleton)
     exact v_abelian_fundamental_group
   have s2 : TopologyByExample.AbelianFundamentalGroupSpace Unit := by
-    have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → TopologyByExample.AbelianFundamentalGroupSpace Unit := by
+    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Unit := TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique
+    have i_1 : (TopologyByExample.AdmitsTopologicalGroupStructure Unit) → TopologyByExample.AbelianFundamentalGroupSpace Unit := by
       intro h1
-      exact (TopologyByExample.CWComplexes.subsingleton_abelianFundamentalGroup : TopologyByExample.AbelianFundamentalGroupSpace Unit)
-    have v_abelian_fundamental_group : TopologyByExample.AbelianFundamentalGroupSpace Unit := (i_1 v_subsingleton)
+      exact (TopologyByExample.admitsTopologicalGroupStructure_abelianFundamentalGroup : TopologyByExample.AbelianFundamentalGroupSpace Unit)
+    have v_abelian_fundamental_group : TopologyByExample.AbelianFundamentalGroupSpace Unit := (i_1 v_admits_topological_group_structure)
     exact v_abelian_fundamental_group
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff h.some).2 s1
@@ -4542,11 +4547,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1
       exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
     have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
-    have i_2 : (TopologyByExample.RigidSpace Unit) → T0Space Unit := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have i_2 : (TopologyByExample.FixedPointProperty Unit) → T0Space Unit := by
       intro h1
-      exact (TopologyByExample.rigid_t0Space : T0Space Unit)
-    have v_t0 : T0Space Unit := (i_2 v_rigid)
+      exact (TopologyByExample.fixedPointProperty_t0Space : T0Space Unit)
+    have v_t0 : T0Space Unit := (i_2 v_fixed_point_property)
     have i_3 : (SecondCountableTopology Unit) → (T0Space Unit) → Cardinal.mk Unit ≤ 2 ^ Cardinal.continuum := by
       intro h1 h2
       exact (TopologyByExample.cardinalityAtMostTwoToContinuum_of_secondCountable_t0 : Cardinal.mk Unit ≤ 2 ^ Cardinal.continuum)
@@ -4706,11 +4711,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1
       exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
     have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
-    have i_2 : (TopologyByExample.RigidSpace Unit) → T0Space Unit := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have i_2 : (TopologyByExample.FixedPointProperty Unit) → T0Space Unit := by
       intro h1
-      exact (TopologyByExample.rigid_t0Space : T0Space Unit)
-    have v_t0 : T0Space Unit := (i_2 v_rigid)
+      exact (TopologyByExample.fixedPointProperty_t0Space : T0Space Unit)
+    have v_t0 : T0Space Unit := (i_2 v_fixed_point_property)
     have i_3 : (SecondCountableTopology Unit) → (T0Space Unit) → Cardinal.mk Unit ≤ 2 ^ Cardinal.continuum := by
       intro h1 h2
       exact (TopologyByExample.cardinalityAtMostTwoToContinuum_of_secondCountable_t0 : Cardinal.mk Unit ≤ 2 ^ Cardinal.continuum)
@@ -4744,11 +4749,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1
       exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
     have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
-    have i_2 : (TopologyByExample.RigidSpace Unit) → T0Space Unit := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have i_2 : (TopologyByExample.FixedPointProperty Unit) → T0Space Unit := by
       intro h1
-      exact (TopologyByExample.rigid_t0Space : T0Space Unit)
-    have v_t0 : T0Space Unit := (i_2 v_rigid)
+      exact (TopologyByExample.fixedPointProperty_t0Space : T0Space Unit)
+    have v_t0 : T0Space Unit := (i_2 v_fixed_point_property)
     have i_3 : (SecondCountableTopology Unit) → (T0Space Unit) → Cardinal.mk Unit ≤ Cardinal.continuum := by
       intro h1 h2
       exact (TopologyByExample.CompactHausdorff.secondCountable_t0_cardinalityAtMostContinuum : Cardinal.mk Unit ≤ Cardinal.continuum)
@@ -4830,11 +4835,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1
       exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
     have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
-    have i_2 : (TopologyByExample.RigidSpace Unit) → T0Space Unit := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have i_2 : (TopologyByExample.FixedPointProperty Unit) → T0Space Unit := by
       intro h1
-      exact (TopologyByExample.rigid_t0Space : T0Space Unit)
-    have v_t0 : T0Space Unit := (i_2 v_rigid)
+      exact (TopologyByExample.fixedPointProperty_t0Space : T0Space Unit)
+    have v_t0 : T0Space Unit := (i_2 v_fixed_point_property)
     have i_3 : (SecondCountableTopology Unit) → (T0Space Unit) → Cardinal.mk Unit ≤ Cardinal.continuum := by
       intro h1 h2
       exact (TopologyByExample.CompactHausdorff.secondCountable_t0_cardinalityAtMostContinuum : Cardinal.mk Unit ≤ Cardinal.continuum)
@@ -7250,11 +7255,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1
       exact (TopologyByExample.completelyRegularSpace_of_admitsGroup : CompletelyRegularSpace Unit)
     have v_completely_regular : CompletelyRegularSpace Unit := (i_1 v_admits_topological_group_structure)
-    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
-    have i_2 : (TopologyByExample.RigidSpace Unit) → T0Space Unit := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have i_2 : (TopologyByExample.FixedPointProperty Unit) → T0Space Unit := by
       intro h1
-      exact (TopologyByExample.rigid_t0Space : T0Space Unit)
-    have v_t0 : T0Space Unit := (i_2 v_rigid)
+      exact (TopologyByExample.fixedPointProperty_t0Space : T0Space Unit)
+    have v_t0 : T0Space Unit := (i_2 v_fixed_point_property)
     have i_3 : (CompletelyRegularSpace Unit) → (T0Space Unit) → TopologyByExample.FunctionallyHausdorffSpace Unit := by
       intro h1 h2
       exact (inferInstance : TopologyByExample.FunctionallyHausdorffSpace Unit)
@@ -11631,11 +11636,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_t0 : T0Space Empty := (i_1 v_rigid)
     exact v_t0
   have s2 : T0Space Unit := by
-    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
-    have i_1 : (TopologyByExample.RigidSpace Unit) → T0Space Unit := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have i_1 : (TopologyByExample.FixedPointProperty Unit) → T0Space Unit := by
       intro h1
-      exact (TopologyByExample.rigid_t0Space : T0Space Unit)
-    have v_t0 : T0Space Unit := (i_1 v_rigid)
+      exact (TopologyByExample.fixedPointProperty_t0Space : T0Space Unit)
+    have v_t0 : T0Space Unit := (i_1 v_fixed_point_property)
     exact v_t0
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.t0Space_iff h.some).2 s1
@@ -11867,11 +11872,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1
       exact (inferInstance : ZeroDimensionalSpace Unit)
     have v_zero_dimensional : ZeroDimensionalSpace Unit := (i_2 v_discrete)
-    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
-    have i_3 : (TopologyByExample.RigidSpace Unit) → T0Space Unit := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have i_3 : (TopologyByExample.FixedPointProperty Unit) → T0Space Unit := by
       intro h1
-      exact (TopologyByExample.rigid_t0Space : T0Space Unit)
-    have v_t0 : T0Space Unit := (i_3 v_rigid)
+      exact (TopologyByExample.fixedPointProperty_t0Space : T0Space Unit)
+    have v_t0 : T0Space Unit := (i_3 v_fixed_point_property)
     have i_4 : (ZeroDimensionalSpace Unit) → (T0Space Unit) → TotallySeparatedSpace Unit := by
       intro h1 h2
       exact (inferInstance : TotallySeparatedSpace Unit)
@@ -12195,11 +12200,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1
       exact (TopologyByExample.completelyRegularSpace_of_admitsGroup : CompletelyRegularSpace Unit)
     have v_completely_regular : CompletelyRegularSpace Unit := (i_1 v_admits_topological_group_structure)
-    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
-    have i_2 : (TopologyByExample.RigidSpace Unit) → T0Space Unit := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have i_2 : (TopologyByExample.FixedPointProperty Unit) → T0Space Unit := by
       intro h1
-      exact (TopologyByExample.rigid_t0Space : T0Space Unit)
-    have v_t0 : T0Space Unit := (i_2 v_rigid)
+      exact (TopologyByExample.fixedPointProperty_t0Space : T0Space Unit)
+    have v_t0 : T0Space Unit := (i_2 v_fixed_point_property)
     have i_3 : (CompletelyRegularSpace Unit) → (T0Space Unit) → TopologyByExample.FunctionallyHausdorffSpace Unit := by
       intro h1 h2
       exact (inferInstance : TopologyByExample.FunctionallyHausdorffSpace Unit)

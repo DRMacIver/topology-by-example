@@ -137,6 +137,7 @@ public import TopologyByExample.Theorems.CountablyInfinite
 public import TopologyByExample.Theorems.CountablyMetacompactProducts
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
+public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DendriteArcAttachments
 public import TopologyByExample.Theorems.DendriteFiniteBoundaries
@@ -928,6 +929,10 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [ZeroDimensional
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
     ¬(HereditarilyLindelofSpace X) :=
     TopologyByExample.SizeTwoGapResolutions.not_hereditarilyLindelofSpace_of_containsBetaNat
+-- contains-beta-nat-implies-not-hereditarily-paracompact: No hereditarily paracompact space contains a copy of βℕ
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
+    ¬(TopologyByExample.HereditarilyParacompactSpace X) :=
+    TopologyByExample.containsBetaNat_not_hereditarilyParacompact
 -- contains-beta-nat-implies-not-scattered: Spaces containing $\beta\mathbb{N}$ are not scattered
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
     ¬(TopologyByExample.ScatteredSpace X) :=
@@ -1759,6 +1764,10 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologicalSpac
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [TopologyByExample.CountablyTightSpace X] :
     FirstCountableTopology X :=
     TopologyByExample.CompactHausdorff.linearlyOrderable_countablyTight_firstCountable h1
+-- linearly-orderable-implies-abelian-fundamental-group: Every linearly orderable space has abelian fundamental groups
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    TopologyByExample.AbelianFundamentalGroupSpace X :=
+    TopologyByExample.linearlyOrderable_abelianFundamentalGroup h1
 -- linearly-orderable-implies-go-space: Every linearly orderable space is a GO-space
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.GeneralizedOrderedSpace X :=
