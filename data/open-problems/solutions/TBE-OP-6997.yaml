@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6997
+resolution: independent
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6717.op6997
+forcing_declaration: TopologyByExample.Forcing.splittingNumberEqAleph1IndependentOfZFC
+notes: >-
+  For dyadic compacta a σ-locally finite base is equivalent to first countability. This reduces
+  the question to TBE-OP-5004, equivalent to the splitting number differing from ℵ₁. The
+  forcing certificates give opposite truth values for the cardinal sentence in countable
+  transitive models of ZFC. Lean proves the topological equivalence in the ambient universe.
