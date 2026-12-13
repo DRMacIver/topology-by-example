@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0568
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0568.proved
+notes: >-
+  Affirmative answer for the stated natural exponents p ≥ 3. The argument adapts the finite torus
+  obstruction of R. Wang, Comparisons of benchmark equivalence relations, arXiv:2610.35025v2, §4,
+  Theorem 4.7. Variation estimates on cylinders and resampling give half-turns with summable changes
+  in variation, contradicting a Borel reduction. Claude Opus 5.5 reviewed the Lean proof.
