@@ -62,7 +62,21 @@ theorem visit_sound (P : List ℕ → Prop) (n : ℕ) (q rest : List (List ℕ))
 
 /-- The star of a vertex (equal indices) or an edge. -/
 def starList (c : Code) (i j : ℕ) :=
-  (levelTuples c 4).filter fun t ↦ (tmask t).testBit i && (tmask t).testBit j
+  selectFlags 7 (levelTuples c 4) (2 ^ i ||| 2 ^ j)
+
+theorem starList_eq (c : Code) (i j : ℕ) : starList c i j =
+    (levelTuples c 4).filter (fun t ↦ (tmask t).testBit i && (tmask t).testBit j) := by
+  rw [starList, selectFlags_eq]
+  apply congrArg (fun p ↦ (levelTuples c 4).filter p)
+  funext t
+  apply Bool.eq_iff_iff.mpr
+  rw [sub, beq_iff_eq, Bool.and_eq_true]
+  have h : (2 ^ i ||| 2 ^ j) &&& tmask t = (2 ^ i ||| 2 ^ j) ↔
+      subMask (2 ^ i ||| 2 ^ j) (tmask t) = true := Nat.beq_eq.symm.to_iff
+  rw [h, subMask_eq_true]
+  simp only [Nat.testBit_lor, Nat.testBit_two_pow, Bool.or_eq_true, decide_eq_true_eq]
+  exact ⟨fun f ↦ ⟨f _ (.inl rfl), f _ (.inr rfl)⟩,
+    fun h k hk ↦ hk.elim (fun e ↦ e ▸ h.1) (fun e ↦ e ▸ h.2)⟩
 
 /-- Check connectivity at every comparable pair, allowing equal vertices. -/
 def connected (c : Code) (fuel : ℕ) : Bool :=
@@ -102,12 +116,15 @@ theorem search_sound (d : D.Genuine) (valid : (levelTuples c 4).all (validT c) =
   let R := fun a b ↦ D.Adj a b ∧ D.inc x a ∧ D.inc y a ∧ D.inc x b ∧ D.inc y b
   have repr (u) (hx : D.inc x u) (hy : D.inc y u) : ∃ a ∈ L, tmask a = mask u := by
     obtain ⟨a, ha, ea⟩ := represented u
-    refine ⟨a, List.mem_filter.mpr ⟨ha, ?_⟩, ea⟩
+    refine ⟨a, ?_, ea⟩
+    rw [show L = _ from starList_eq c x.val y.val]
+    refine List.mem_filter.mpr ⟨ha, ?_⟩
     rw [ea, Bool.and_eq_true, LinkCheck.bit, LinkCheck.bit]
     exact ⟨(d.inc _ _).mp hx, (d.inc _ _).mp hy⟩
   have readFlag (a) (ha : a ∈ L) :
       validT c a = true ∧ a.length = 4 ∧
       ∃ u, mask u = tmask a ∧ D.inc x u ∧ D.inc y u := by
+    rw [show L = _ from starList_eq c x.val y.val] at ha
     obtain ⟨mem, bits⟩ := List.mem_filter.mp ha
     have v := List.all_eq_true.mp valid a mem
     have len := (mem_levelTuples.mp mem).2
