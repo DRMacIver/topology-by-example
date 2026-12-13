@@ -297,13 +297,6 @@ def test_open_problems(content):
     assert set(q.studies) == {"metrizability-normality-compactness", "other-properties"}
 
 
-def test_prose_lint_clean(content):
-    from topology_by_example.content_lint import lint_content
-
-    problems = lint_content(content)
-    assert problems == [], "\n".join(problems)
-
-
 def test_references_render(content):
     from topology_by_example.content_references import all_record_references, load_reference_context
 

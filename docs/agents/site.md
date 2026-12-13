@@ -126,8 +126,7 @@ say the construction in words: the operator's `phrase` (`"the product of {arg1} 
 ..."; a product of a space with itself is "the square of X", `build.SQUARE_OPERATORS`), the words before "of" linking to the operator, each argument by its subject form, or, for a member, by its
 `example_name` linked to the member's section (in a formula, without its article: "Discrete space $\mathbb{N}$ ×
 ..."). The build fails if a declaration the content names is missing. Reader-facing pages
-other than About, Errata and the Lean pages carry no Lean identifiers, source ids or internal vocabulary (tested), and
-the real-content build runs the prose lint (`SiteConfig.lint`).
+other than About, Errata and the Lean pages carry no Lean identifiers (tested).
 
 **Navigation.** Every page has a slim header (the site's name; on narrow screens a Menu button) and a **sidebar**,
 `<nav id="site-nav" aria-label="Site">`, in groups (`build.NAV_GROUPS`): a "find a page" box (searches names and

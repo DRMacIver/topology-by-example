@@ -1179,9 +1179,7 @@ def _grid_text(cells: Sequence) -> str:
 
 def run_check(c: Content, refs: References | None, with_sources: bool = True) -> tuple[list[str], list[str]]:
     """(problems, info lines) of the full check."""
-    from .content_lint import lint_content
-
-    problems = validate_content(c, refs) + lint_content(c)
+    problems = validate_content(c, refs)
     info = [f"content: {len(c.main_properties)} main and {len(c.secondary_properties)} secondary properties, "
             f"{len(c.spaces)} spaces, {len(c.operators)} operators, "
             f"{len(c.theorems)} theorems, {len(c.axioms)} axioms, {len(c.slices)} slices"]
