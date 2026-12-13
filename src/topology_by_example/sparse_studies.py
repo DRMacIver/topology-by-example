@@ -85,52 +85,48 @@ def check_solution(content, problem_id, properties, pattern, ambient=()):
         raise ValueError(f"{problem_id} does not establish the full study pattern and ambient hypotheses")
 
 
-def partition_witness_shards(witnesses, shard_count: int) -> dict[str, int]:
-    """Deterministically assign each witness pattern to a shard by rarest constituent space.
+def witness_group_size(shard_count: int) -> int:
+    """Use two independent groups when each can share at least two shards."""
+    return (shard_count + 1) // 2 if shard_count >= 4 else shard_count
 
-    Clustering witnesses that share rare base spaces into the same shard eliminates most
-    cross-shard duplicate fact proofs and halves per-shard `Spaces/*` imports while keeping
-    shard sizes balanced.
+
+def partition_witness_shards(witnesses, shard_count: int) -> dict[str, int]:
+    """Place witnesses in permanent proof-index order.
+
+    Prefer a shard already using the same spaces. Only earlier rows influence
+    placement, so appending a witness never moves an existing proof.
     """
-    from collections import Counter
     from .content import expr_spaces, parse_expr
 
-    items = [
-        (w["pattern"], w["recipe"]) if isinstance(w, dict) else (w[0], w[1])
-        for w in witnesses
-    ]
-    if shard_count <= 1 or not items:
-        return {pattern: 0 for pattern, _ in items}
-    # Keep all named witnesses on their original shards when adding a solution.
-    # With fewer named witnesses than shards use the usual balanced assignment,
-    # so that every shard is present in the generated interface.
-    solutions = sorted(p for p, recipe in items if solution_id(recipe))
-    if solutions and len(items) - len(solutions) >= shard_count:
-        result = partition_witness_shards([(p, r) for p, r in items if not solution_id(r)], shard_count)
-        result.update((p, i % shard_count) for i, p in enumerate(solutions))
-        return result
-    space_freq: Counter[str] = Counter()
-    item_spaces: dict[str, list[str]] = {}
-    for pattern, recipe in items:
-        sp = sorted(expr_spaces(parse_expr(recipe)))
-        item_spaces[pattern] = sp
-        space_freq.update(sp)
-    ordered = sorted(
-        items,
-        key=lambda item: (
-            sorted(item_spaces[item[0]], key=lambda s: (space_freq[s], s)),
-            item[1],
-            item[0],
-        ),
+    items = sorted(
+        (w["proof_index"], w["pattern"], w["recipe"]) if isinstance(w, dict)
+        else (i, w[0], w[1])
+        for i, w in enumerate(witnesses)
     )
-    n = len(ordered)
-    result: dict[str, int] = {}
-    for shard_idx in range(shard_count):
-        lo = shard_idx * n // shard_count
-        hi = (shard_idx + 1) * n // shard_count
-        for pattern, _ in ordered[lo:hi]:
-            result[pattern] = shard_idx
+    if shard_count <= 1:
+        return {pattern: 0 for _, pattern, _ in items}
+    spaces = [set() for _ in range(shard_count)]
+    group_size = witness_group_size(shard_count)
+    groups = [set(), set()]
+    sizes = [0] * shard_count
+    result = {}
+    for index, pattern, recipe in items:
+        used = set() if solution_id(recipe) else set(expr_spaces(parse_expr(recipe)))
+        # Fill every shard first. A little slack thereafter lets related
+        # recipes stay together even when they arrive in the same round.
+        limit = 1 if index < shard_count else index // shard_count + 3
+        shard = min(
+            (i for i, size in enumerate(sizes) if size < limit),
+            key=lambda i: (len(used - spaces[i]), len(used - groups[i // group_size]),
+                           sizes[i], len(spaces[i]), i),
+        )
+        sizes[shard] += 1
+        spaces[shard].update(used)
+        groups[shard // group_size].update(used)
+        result[pattern] = shard
     return result
+
+
 # These fields only affect presentation or provenance, not generated proof statements.
 _PRESENTATION = frozenset({"body", "path", "name", "aliases", "references", "cross_ids", "sources",
                           "forms", "role", "example", "example_name", "hypothesis_phrase", "order", "notes",

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1608
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1608.disproved
+notes: >-
+  Adapt the alternating shears of Carl R. Seaquist, A continuous decomposition of the plane into
+  acyclic continua each of which contains an arc, Topology Proceedings 25 (2000), 277–284, Theorem
+  1.1. Bounded differences in successive coordinate charts define the classes. Each is a nested
+  intersection of topological squares and has connected complement. Choosing affine branches of the
+  triangular wave gives segments in the classes, and matching a late phase makes the projection
+  open. The two halves of a segment witness decomposability of a subcontinuum. Claude Opus 5.5
+  reviewed the Lean proof.

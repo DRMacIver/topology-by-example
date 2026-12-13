@@ -5,6 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
+public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
 public import TopologyByExample.OpenProblems.Solutions.CoSober.SmythBlocks
 
 /-!

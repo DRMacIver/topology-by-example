@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0985
+resolution: independent
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0985.independent
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  See Dow’s Question 1 in Problems from Topology Proceedings, p. 99. The whole counterexample is the
+  required open piece. TbeOp0382.not_remote_of_open_ccc disproves the conclusion and
+  TbeOp0382.dow_conditional_iff_not_ch gives the equivalence in the ambient set universe. The two
+  countable transitive models in the certificate disagree on the negated CH sentence. The separate
+  conjecture with a weight bound is not addressed. Claude Opus 5.5 reviewed the Lean proof.

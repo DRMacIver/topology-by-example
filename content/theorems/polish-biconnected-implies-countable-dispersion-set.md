@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [completely-metrizable, separable, biconnected]
 conclusion: has-countable-dispersion-set
 status: lean
-lean: instance
+lean: TopologyByExample.hasCountableDispersionSet_of_polishSpace_biconnected
 ---
 ## Statement
 

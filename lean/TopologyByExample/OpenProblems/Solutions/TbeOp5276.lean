@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.Sweep30E2Wedges
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
+public import TopologyByExample.Theorems.WedgeAndTailProperties
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.PseudoArc

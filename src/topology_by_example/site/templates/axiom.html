@@ -41,7 +41,7 @@
 {% if uses.consistency %}
 <section class="references" aria-labelledby="consistency-refs-h">
   <h2 id="consistency-refs-h">References for joint consistency</h2>
-  <ul>{% for r in uses.consistency %}{% for ref in site.references(r) %}<li>{{ site.reference_html(ref) }}</li>{% endfor %}{% endfor %}</ul>
+  <ul>{% for r in uses.consistency %}{% for ref in site.references(r) %}<li>{{ site.reference_html(ref, root) }}</li>{% endfor %}{% endfor %}</ul>
 </section>
 {% endif %}
 {% endblock %}

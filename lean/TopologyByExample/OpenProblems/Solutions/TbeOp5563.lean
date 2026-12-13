@@ -5,7 +5,9 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
 public import TopologyByExample.Theorems.ClopenTransversalSeedPorts
 import TopologyByExample.Theorems.PolishSpacesCore
 

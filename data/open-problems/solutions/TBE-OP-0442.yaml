@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0442
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0442.disproved
+notes: >-
+  Use a matrix coloring at ω₂ to arrange copies of the plane. Coordinate projections yield a
+  discrete family of pairs of functions detected by the area of a triangle. For individual scalar
+  functions, any finite list of values can be preserved on a segment. Thinning finite supports and
+  matching them by the coloring bounds hereditary Lindelöf degree by ℵ₁. The coloring proof draws on
+  Shelah, Colouring and non-productivity of ℵ₂-c.c., §1, and Moore’s oscillation method. Claude Opus
+  5.5 reviewed the Lean proof.

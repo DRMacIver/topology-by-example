@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Analysis.Real.Cardinality
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 public import TopologyByExample.OpenProblems.Solutions.Sweep30BConstructions
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 

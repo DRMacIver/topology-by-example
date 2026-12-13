@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.OpenProblems.Solutions.Sweep29HTwoHomogeneous
+public import TopologyByExample.Theorems.StrongTwoHomogeneity
 
 /-!
 # Strong two-homogeneity in compact connected spaces

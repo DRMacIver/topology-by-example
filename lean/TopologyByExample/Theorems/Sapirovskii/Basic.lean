@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Theorems.CardinalInvariantDefinitions
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.SuccessorCardinalStages

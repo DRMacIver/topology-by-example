@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0316
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0316.proved
+notes: >-
+  Adapt the product obstruction of Banakh and Zdomskyy, Closed locally path-connected subspaces of
+  finite-dimensional groups are locally compact, Lemma 2.1 and §3. Maximal products of marked
+  continua give a closed Gδ subgroup containing no nondegenerate continuum. Countably many functions
+  then separate distinct cosets. A simultaneous refinement argument on the countable cube controls
+  frontiers on each compact piece, giving the upper bound on large inductive dimension. Closed sum
+  and normal-space arguments give the other comparisons. Claude Opus 5.5 reviewed the Lean proof.

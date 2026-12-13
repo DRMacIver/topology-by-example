@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 
 from topology_by_example.discovery import signed
+from topology_by_example.portfolios import attach_evidence, portfolio
 from topology_by_example.problem_links import link_proofs, negate
 from topology_by_example.theory_engine import Engine, guidance, untag
 from topology_by_example.problem_parameters import ASSUMPTIONS, in_model
@@ -65,6 +66,28 @@ def query(data, report, args):
 def _query(data, report, args):
     if args.want and not args.space:
         raise ValueError('--want requires --space')
+    if args.rank == 'portfolio':
+        cached = report.get('portfolio')
+        if (cached and args.limit == cached['budget'] and args.pool_limit is None
+                and not args.screen and not args.restrict):
+            result = cached
+        else:
+            engine = Engine.load(data)
+            result = portfolio(engine, report, args.limit, pool_limit=args.pool_limit,
+                               screens=[literals(engine, s) for s in args.screen or ()],
+                               restrict=literals(engine, args.restrict) if args.restrict else ())
+            attach_evidence(result, report, data['links'])
+        if args.details:
+            return result
+        counts = ('goals', 'marginal', 'unique', 'shared_with_earlier', 'alternatives')
+        return dict(hypothetical=True, budget=result['budget'], search=result['search'],
+                    eligible=result['eligible'], pool_groups=result['pool_groups'],
+                    restrictions=result['restrictions'], rejected=len(result['rejected']),
+                    screening=[dict(profile=s['profile'], refuted=len(s['refuted']),
+                                    undecided=s['undecided']) for s in result['screening']],
+                    applications_checked=result['applications_checked'],
+                    selected=[dict(rank=c['rank'], forbid=c['forbid'],
+                                   **{k: len(c[k]) for k in counts}) for c in result['selected']])
     if args.rank:
         if getattr(args, 'restrict', None) or getattr(args, 'screen', None):
             engine = Engine.load(data)
@@ -133,20 +156,27 @@ def main():
     parser.add_argument('--output', type=Path, default=ROOT / 'work/theory', help='scan directory')
     parser.add_argument('--limit', type=int, default=5)
     parser.add_argument('--restrict', help='compare conjecture coverage with extra signed hypotheses')
-    parser.add_argument('--screen', help='test a hypothetical example and suggest restrictions excluding it')
+    parser.add_argument('--pool-limit', type=int, help='consider only the first N groups including alternatives')
+    parser.add_argument('--details', action='store_true', help='show portfolio routes and certificates')
+    parser.add_argument('--screen', action='append', help='test a hypothetical example and suggest restrictions excluding it')
     parser.add_argument('--want', help='look up one property on --space including available proofs')
     parser.add_argument('--model', action='store_true', help='reason inside one model, including Type C formulas')
     parser.add_argument('--assuming', choices=sorted(ASSUMPTIONS), help='model satisfying this extra hypothesis')
     group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument('--rank', choices=['hubs', 'conjectures', 'obligations'])
+    group.add_argument('--rank', choices=['portfolio', 'hubs', 'conjectures', 'obligations'])
     group.add_argument('--problem', help='inspect a catalogue ID or study/pattern')
     group.add_argument('--space', help='inspect a named, constructed or existential source')
     group.add_argument('--answer', help='assume an answer, e.g. ~TBE-OP-5003')
     group.add_argument('--forbid', help='assume no space has these signed properties')
     group.add_argument('--witness', help='assume one space has these signed properties')
     args = parser.parse_args()
-    if (args.restrict or args.screen) and args.rank != 'conjectures':
-        parser.error('--restrict and --screen require --rank conjectures')
+    if (args.restrict or args.screen) and args.rank not in ('portfolio', 'conjectures'):
+        parser.error('--restrict and --screen require --rank conjectures or portfolio')
+    if args.rank != 'portfolio':
+        if args.pool_limit is not None or args.details or len(args.screen or ()) > 1:
+            parser.error('--pool-limit, --details and multiple examples require --rank portfolio')
+        if args.screen:
+            args.screen, = args.screen
     try:
         with gzip.open(args.output / 'engine.json.gz', 'rt') as f:
             data = json.load(f)

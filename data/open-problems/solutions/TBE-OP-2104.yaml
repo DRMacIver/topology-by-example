@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2104
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0677.not_tychonoff_tightness_square
+notes: >-
+  The countably compact group in TBE-OP-0677 is a subspace of a Cantor cube and hence Tychonoff. Its
+  tightness is at most 𝔠⁺⁺ while its square has tightness 𝔠⁺⁺⁺. This answers Arhangel’skii’s Problem
+  24 in Problems from Topology Proceedings, p. 132. Claude Opus 5.5 reviewed the Lean proof.

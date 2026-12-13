@@ -1,0 +1,11 @@
+problem_id: TBE-OP-0158
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.AnalyticHost.no_cp_irrationals_host
+notes: >-
+  The embedding criterion would force Baire space to be σ-compact, contrary to the Baire category
+  theorem. Claude Opus 5.5 reviewed the Lean proof.

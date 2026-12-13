@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
 public import TopologyByExample.OpenProblems.Solutions.TbeOp0051.Refinement
-public import TopologyByExample.OpenProblems.Solutions.Wallace.FullTopologyMain
+public import TopologyByExample.Spaces.Wallace.FullTopologyMain
 
 /-!
 # Free countably compact abelian groups

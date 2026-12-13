@@ -2,6 +2,8 @@
 name: Realcompact
 aliases: []
 role: secondary
+cross_ids:
+  pi-base: P000162
 lean: TopologyByExample.RealcompactSpace X
 lean_invariant: TopologyByExample.Homeomorph.realcompactSpace_iff
 definition_note:

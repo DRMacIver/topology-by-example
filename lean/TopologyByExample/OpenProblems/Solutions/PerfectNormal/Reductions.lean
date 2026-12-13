@@ -5,6 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
+public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 public import TopologyByExample.OpenProblems.Solutions.PerfectNormal.Faithfulness
 public import TopologyByExample.OpenProblems.Conditional.UnderDiamond
 public import TopologyByExample.OpenProblems.Conditional.UnderMartinsAxiom

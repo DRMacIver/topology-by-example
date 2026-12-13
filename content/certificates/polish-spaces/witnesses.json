@@ -922,6 +922,134 @@
     {
       "pattern": "0000000000001000000100000011111",
       "recipe": "interlaced-intervals-plus-baire-and-point"
+    },
+    {
+      "pattern": "0000000000001000000000000000000",
+      "recipe": "sum(circle, high-dim-dispersion-polish-space)"
+    },
+    {
+      "pattern": "0000010000011000000000000000000",
+      "recipe": "sum(cantor-set, high-dim-dispersion-polish-space)"
+    },
+    {
+      "pattern": "0000010000011000001000000000000",
+      "recipe": "product(discrete-naturals-times-opc-discrete-naturals, high-dim-dispersion-polish-space)"
+    },
+    {
+      "pattern": "1001110000011010001000000001111",
+      "recipe": "complete-erdos-dispersion-space"
+    },
+    {
+      "pattern": "1001110000011010001000000000011",
+      "recipe": "countable-dimensional-erdos-star"
+    },
+    {
+      "pattern": "1001110000011010001000000000000",
+      "recipe": "erdos-star"
+    },
+    {
+      "pattern": "1001110000011010001000000000111",
+      "recipe": "finite-erdos-star"
+    },
+    {
+      "pattern": "0000000000000000001000000000011",
+      "recipe": "sum(countable-dimensional-erdos-star, irrational-coordinate-plane)"
+    },
+    {
+      "pattern": "0000000000000000001011010000000",
+      "recipe": "countable-power(four-real-lines)"
+    },
+    {
+      "pattern": "0000000000000000110011010001111",
+      "recipe": "product(discrete-naturals, dyadic-solenoid)"
+    },
+    {
+      "pattern": "0000000000000001110011010000111",
+      "recipe": "product(cantor-set, circle-cross-rp3)"
+    },
+    {
+      "pattern": "0000000000000001110011010001111",
+      "recipe": "product(cantor-set, circle)"
+    },
+    {
+      "pattern": "0000000000001000000000000000011",
+      "recipe": "sum(circle, countable-dimensional-erdos-star)"
+    },
+    {
+      "pattern": "0000000000001000000000000000111",
+      "recipe": "sum(circle, finite-erdos-star)"
+    },
+    {
+      "pattern": "0000000000001000000100000000011",
+      "recipe": "sum(closed-interval-two-points, countable-dimensional-erdos-star)"
+    },
+    {
+      "pattern": "0000000000001000000100000000111",
+      "recipe": "sum(closed-interval-two-points, finite-erdos-star)"
+    },
+    {
+      "pattern": "0000010000000000000000000000011",
+      "recipe": "sum(countable-dimensional-erdos-star, pseudo-arc)"
+    },
+    {
+      "pattern": "0000010000000000000000000000111",
+      "recipe": "sum(finite-erdos-star, pseudo-arc)"
+    },
+    {
+      "pattern": "0000010000001000000000000000000",
+      "recipe": "sum(arcless-hereditarily-decomposable-continuum, erdos-star)"
+    },
+    {
+      "pattern": "0000010000001000000000000000011",
+      "recipe": "sum(arcless-hereditarily-decomposable-continuum, countable-dimensional-erdos-star)"
+    },
+    {
+      "pattern": "0000010000001000000000000000111",
+      "recipe": "sum(arcless-hereditarily-decomposable-continuum, finite-erdos-star)"
+    },
+    {
+      "pattern": "0000010000010000001000000000011",
+      "recipe": "product(baire-space, countable-dimensional-erdos-star)"
+    },
+    {
+      "pattern": "0000010000011000000000000000011",
+      "recipe": "sum(cantor-set, countable-dimensional-erdos-star)"
+    },
+    {
+      "pattern": "0000010000011000000000000000111",
+      "recipe": "sum(cantor-set, finite-erdos-star)"
+    },
+    {
+      "pattern": "0000010000011000000100000000011",
+      "recipe": "sum(countable-dimensional-erdos-star, discrete-naturals-times-opc-discrete-naturals)"
+    },
+    {
+      "pattern": "0000010000011000000100000000111",
+      "recipe": "sum(discrete-naturals-times-opc-discrete-naturals, finite-erdos-star)"
+    },
+    {
+      "pattern": "0000010000011000001000000000011",
+      "recipe": "product(countable-dimensional-erdos-star, discrete-naturals-times-opc-discrete-naturals)"
+    },
+    {
+      "pattern": "0000010000011000001000000000111",
+      "recipe": "product(discrete-naturals, finite-erdos-star)"
+    },
+    {
+      "pattern": "0000011100011000000000000001111",
+      "recipe": "wedge(cantor-set, complete-erdos-space)"
+    },
+    {
+      "pattern": "0000011100011000000100000000011",
+      "recipe": "sum(discrete-naturals-times-opc-discrete-naturals, rsw-section-sum)"
+    },
+    {
+      "pattern": "0000011100011000000100000000111",
+      "recipe": "sum(discrete-naturals-times-opc-discrete-naturals, rsw-two-coordinate-section)"
+    },
+    {
+      "pattern": "1000000000000000001011010000000",
+      "recipe": "product(dyadic-solenoid, real-power)"
     }
   ]
 }

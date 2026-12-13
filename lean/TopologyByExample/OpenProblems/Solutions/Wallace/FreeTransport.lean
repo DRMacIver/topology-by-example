@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
-public import TopologyByExample.OpenProblems.Solutions.Wallace.FullTopologyMain
+public import TopologyByExample.Spaces.Wallace.FullTopologyMain
 
 /-!
 # Transporting a group topology between free abelian groups of the same rank

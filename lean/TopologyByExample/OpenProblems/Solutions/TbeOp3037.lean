@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric
+public import TopologyByExample.OpenProblems.CompactaAndHomogeneity
+public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Fusion
 import Mathlib.SetTheory.Cardinal.Arithmetic
 
 /-!
