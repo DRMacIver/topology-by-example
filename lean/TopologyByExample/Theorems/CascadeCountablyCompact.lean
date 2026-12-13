@@ -98,7 +98,7 @@ def IsKCascadeCountablyCompact (k : ℕ) (X : Type*) [TopologicalSpace X] : Prop
     ∃ x : X, IsCascadeLimit k Set.univ p h x
 
 /-- A Schreier-barrier cascade `p`-limit point of `h : Finset ℕ → X`, using the Schreier barrier
-`𝒮 = {{m} ∪ s : m ∈ ℕ, s ⊆ {n | m < n}, |s| = m}` whose slice at `{m}` is `[ℕ \ (m+1)]^m`. -/
+`𝒮 = { {m} ∪ s : m ∈ ℕ, s ⊆ {n | m < n}, |s| = m }` whose slice at `{m}` is `[ℕ \ (m+1)]^m`. -/
 def IsSchreierCascadeLimit {X : Type*} [TopologicalSpace X]
     (p : Ultrafilter ℕ) (h : Finset ℕ → X) (x : X) : Prop :=
   ∃ A ∈ (p : Filter ℕ), ∃ z : ℕ → X,

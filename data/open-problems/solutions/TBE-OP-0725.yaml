@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0725
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0809.normal_iff_metrizable
+notes: >-
+  Normality gives separability of the underlying space by the theorem for TBE-OP-0809. Evaluations
+  on a countable dense set suffice by the Lipschitz estimate for distance functions. A metric
+  inducing the Wijsman topology gives normality in the converse direction. Claude Opus 5.5 reviewed
+  the Lean proof.

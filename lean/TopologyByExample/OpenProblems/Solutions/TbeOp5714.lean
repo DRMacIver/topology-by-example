@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.LinearHomeomorphisms
+public import TopologyByExample.OpenProblems.FrontierMined.NamedRS
+public import TopologyByExample.Theorems.LinearHomeomorphisms
 
 /-!
 # TBE-OP-5714: the countable power of the real line is strongly 2-homogeneous

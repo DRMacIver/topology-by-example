@@ -12,4 +12,4 @@ Under coordinatewise addition, $S$ is a commutative, Hausdorff, countably compac
 
 ## Proof
 
-Addition on $S$ is the restriction of continuous commutative addition on the topological group $G$, so $S$ is a commutative topological monoid with two-sided cancellation inherited from $G$. It is [Hausdorff](t2.md) and [countably compact](countably-compact.md). Fixing any basis generator $e_i \in S$, no element $y \in S$ satisfies $e_i + y = 0$ because $(e_i + y)(i) = 1 + y(i) \ge 1 > 0$, so $S$ is not a group. $\blacksquare$
+Addition on $S$ is the restriction of continuous commutative addition on the topological group $G$, so $S$ is a commutative topological monoid with two-sided cancellation inherited from $G$. It is [Hausdorff](../t2.md) and [countably compact](../countably-compact.md). Fixing any basis generator $e_i \in S$, no element $y \in S$ satisfies $e_i + y = 0$ because $(e_i + y)(i) = 1 + y(i) \ge 1 > 0$, so $S$ is not a group. $\blacksquare$

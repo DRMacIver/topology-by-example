@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1097
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.AnalyticHost.no_iterated_cp_irrationals_host
+notes: >-
+  The embedding criterion would make the first function space σ-compact. Evaluation at the constant
+  sequences maps it continuously onto a countable product of real lines, which is not σ-compact.
+  Claude Opus 5.5 reviewed the Lean proof.

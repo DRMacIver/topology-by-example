@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
 import TopologyByExample.OpenProblems.Solutions.Sweep29E1Witnesses
 import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
 import TopologyByExample.Spaces.DoubleArrow

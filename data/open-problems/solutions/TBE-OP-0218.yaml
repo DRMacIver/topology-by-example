@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0218
+resolution: literature_resolution
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0218.not_roscoeAcyclicMonotoneNormality
+notes: >-
+  Formalizes M. E. Rudin's counterexample (Proc. Amer. Math. Soc. 119 (1993), 303–307) on the
+  ternary tree of height ω + 1. Nodes are isolated and a basic neighbourhood of a branch consists of
+  its nodes above a level together with the cone over one fixed sibling at each later level. The
+  space is T₁ and satisfies the Borges condition. For any monotone open-neighbourhood operator a
+  diagonal argument finds a node with branches through its three children whose assigned
+  neighbourhoods start below the node, which gives a 3-cycle. The Lean space replaces each node by a
+  discrete set of copies and uses the mirror-image sibling, which does not change the argument.
+  Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics and the Lean
+  independently.

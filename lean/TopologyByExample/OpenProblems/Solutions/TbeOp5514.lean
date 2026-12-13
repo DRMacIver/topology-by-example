@@ -5,10 +5,10 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
 import TopologyByExample.OpenProblems.Solutions.TbeOp5690
 import TopologyByExample.OpenProblems.Solutions.TbeOp5694
-import TopologyByExample.Spaces.OscillatoryGraph
+public import TopologyByExample.Spaces.OscillatoryGraph
 import TopologyByExample.Theorems.PolishSpacesOperators2
 
 /-!

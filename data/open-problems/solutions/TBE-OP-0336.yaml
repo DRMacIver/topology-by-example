@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0336
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0336.not_two_to_one
+notes: >-
+  Negative answer following J. W. Heath, Proc. Amer. Math. Soc. 124 (1996), 3571–3578, §2, Lemmas
+  1–2 and Theorem 1. Crooked circle maps of degree two yield nested intersecting subcontinua. A
+  hypothetical two-to-one map would force uniformly separated pairs on a connected preimage.
+  Transporting labels around a double turn separates that preimage. Claude Opus 5.5 reviewed the
+  Lean proof.

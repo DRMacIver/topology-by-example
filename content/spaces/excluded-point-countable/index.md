@@ -9,7 +9,7 @@ witness: {X: "Bool"}
 example: "the two-point set $\\{0, 1\\}$ as ordinary points, giving a three-point space"
 cross_ids:
   steen-seebach: [13, 14]
-  pi-base: [S000011, S000012]
+  pi-base: S000011
 construction: base
 forms:
   subject: the excluded point topology on a countable set

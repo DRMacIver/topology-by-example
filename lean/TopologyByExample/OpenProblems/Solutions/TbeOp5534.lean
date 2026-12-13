@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.ClopenTranslationSwap
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
+public import TopologyByExample.Theorems.ClopenTranslationSwap
 
 /-!
 # TBE-OP-5534: the countable power of an uncountable discrete space is strongly locally homogeneous

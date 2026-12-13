@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0498
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0498.proved
+notes: >-
+  Affirmative answer. See M. Sobolewski, Topology Appl. 154 (2007), 2983–2987. The proof adapts A.
+  Illanes, Pseudo-homotopies of the pseudo-arc, Theorem 3 and p. 634, to the concrete pseudo-arc.
+  Folding an arc approximation and extending nonvanishing functions would give a field on a square
+  with impossible boundary signs. Claude Opus 5.5 reviewed the Lean proof.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0696
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0696.subcontinua
+notes: >-
+  R. Cauty, Sur l'approximation interne des dendroïdes par des arbres (preprint, 2007), Corollary 1.
+  Use small retractions onto trees from TBE-OP-0718 and the cube argument of TBE-OP-0508.
+  Interpolation supplies short paths between nearby subcontinua. Taking unions over a connected
+  family of deformations fills the higher faces without increasing the Hausdorff distance bound.
+  Claude Opus 5.5 reviewed the Lean proof.

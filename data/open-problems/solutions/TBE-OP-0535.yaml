@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0535
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0535.solution
+notes: >-
+  For this affirmative answer see Watson, Topology Appl. 20 (1985), 237–243,
+  doi:10.1016/0166-8641(85)90091-4, and Bailey and Gruenhage, §§1–2
+  (https://webhome.auburn.edu/~gruengf/preprints/sharp2.pdf). The formal proof uses a separate
+  construction. Each point records a limit of a sequence of finite sets of earlier coordinates
+  together with its own markers. Finite positive conditions give clopen neighborhoods. A diagonal
+  subsequence argument supplies a cluster point for every sequence of nonempty basic open sets.
+  Claude Opus 5.5 reviewed the Lean proof.

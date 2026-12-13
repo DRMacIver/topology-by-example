@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 public import Mathlib.Topology.Metrizable.Uniformity
-public import TopologyByExample.OpenProblems.Solutions.ClopenTranslationSwap
+public import TopologyByExample.Theorems.ClopenTranslationSwap
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost

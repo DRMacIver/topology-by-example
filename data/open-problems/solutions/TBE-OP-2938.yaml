@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2938
+resolution: disproved
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AlexManifolds.not_2938
+notes: >-
+  The Hilbert cube is a homogeneous metric continuum and is strongly
+  infinite-dimensional. Every closed partition admits maps with arbitrarily
+  small fibers onto compact Euclidean subspaces, which have property C and
+  hence are weakly infinite-dimensional. This contradicts the Alexandroff
+  condition for WID.
