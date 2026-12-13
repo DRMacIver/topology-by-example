@@ -90,11 +90,11 @@ theorem baloghSpaces : BaloghSpaces :=
   baloghSpaces_of (fun _ hκ ξs hξ => exists_nbhdSystem hκ ξs hξ) (fun _ hκ => mainLemma hκ)
 
 /-- **Morita's conjecture M(b)** (Chiba–Przymusiński–Rudin and Balogh). -/
-theorem moritaConjectureB : OpenProblems.SetTheoreticFlagship.MoritaConjectureB :=
+theorem moritaConjectureB : TopologyByExample.Morita.MoritaConjectureB :=
   moritaConjectureB_of_baloghSpaces baloghSpaces
 
 /-- **Morita's conjecture M(c)**, from M(b) by Morita's implication. -/
-theorem moritaConjectureC : OpenProblems.SetTheoreticFlagship.MoritaConjectureC :=
+theorem moritaConjectureC : TopologyByExample.Morita.MoritaConjectureC :=
   moritaConjectureC_of_baloghSpaces baloghSpaces
 
 end TopologyByExample.Morita

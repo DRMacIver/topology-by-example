@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
+public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.OpenProblems.Solutions.RigidPseudoArcTree.Fibres
 public import TopologyByExample.OpenProblems.Solutions.RigidPseudoArcTree.Geometry
 public import TopologyByExample.OpenProblems.Solutions.RigidPseudoArcTree.Limit

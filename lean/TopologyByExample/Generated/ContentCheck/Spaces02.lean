@@ -41,7 +41,9 @@ public import TopologyByExample.Spaces.DeletedIntegerContinuum
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+public import TopologyByExample.Spaces.ErdosStars
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -82,19 +84,27 @@ public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
+public import TopologyByExample.Spaces.TorsionNormal
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UniversalDendrite
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BouquetClassical
+public import TopologyByExample.Theorems.BouquetClassicalProfiles
+public import TopologyByExample.Theorems.BridgeClassical
+public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CWPunctures
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
@@ -110,13 +120,22 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CountableEndomorphisms
+public import TopologyByExample.Theorems.CountableSpread
+public import TopologyByExample.Theorems.CoverGames
+public import TopologyByExample.Theorems.CoverMore
+public import TopologyByExample.Theorems.CoverMorePara
+public import TopologyByExample.Theorems.CozeroComplements
+public import TopologyByExample.Theorems.CozeroMore
+public import TopologyByExample.Theorems.CutMore
+public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
+public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.DimensionOrigins
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
-public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
@@ -125,8 +144,15 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+public import TopologyByExample.Theorems.Effros
+public import TopologyByExample.Theorems.EmbeddedDoubleLimits
+public import TopologyByExample.Theorems.EndomorphismMore
+public import TopologyByExample.Theorems.EuclideanCharts
+public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FilterAttachment
+public import TopologyByExample.Theorems.FixedFree
+public import TopologyByExample.Theorems.FixedMore
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
@@ -136,6 +162,7 @@ public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.HomotopyMoreCross
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
@@ -146,11 +173,18 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalMoreObstructions
+public import TopologyByExample.Theorems.LocalMoreRays
+public import TopologyByExample.Theorems.LocalOrder
+public import TopologyByExample.Theorems.LocalProperties
+public import TopologyByExample.Theorems.LocalSeparation
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.ManyOriginsCardinality
+public import TopologyByExample.Theorems.MengerIntervals
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
 public import TopologyByExample.Theorems.MetricOrbitCounts
+public import TopologyByExample.Theorems.MoreCompressions
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
 public import TopologyByExample.Theorems.Morita.Balogh.Setup
@@ -158,14 +192,20 @@ public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.MultipleOriginArcs
+public import TopologyByExample.Theorems.NetworkExtensions
+public import TopologyByExample.Theorems.Networks
+public import TopologyByExample.Theorems.NoetherianValues
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+public import TopologyByExample.Theorems.OrderMoreCozero
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.ParaClosures
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
@@ -177,11 +217,17 @@ public import TopologyByExample.Theorems.PolishSpacesSmallStrata
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
+public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RearrangementNumber.Riemann
+public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
+public import TopologyByExample.Theorems.ScatteredGaps
+public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
@@ -191,6 +237,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineCurveArcs
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 public import TopologyByExample.Theorems.SplittingNumber
@@ -204,16 +251,19 @@ public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.TailActions
+public import TopologyByExample.Theorems.TailCompactness
 public import TopologyByExample.Theorems.TailHomeoFixed
+public import TopologyByExample.Theorems.TightMore
+public import TopologyByExample.Theorems.TightMoreOrdinals
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
-public import TopologyByExample.OpenProblems.Solutions.TailSweep
-public import TopologyByExample.OpenProblems.Solutions.TbeOp4927
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -324,6 +374,14 @@ example (I : Type u) :
 example (I : Type u) :
     TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) :=
     TopologyByExample.LineWithOrigins.countablyMetacompactSpace
+-- Family value lines-with-origins/cozero-complemented: cozero-complemented = true when nonempty
+example (I : Type u) [h_nonempty : Nonempty I] :
+    TopologyByExample.CozeroComplementedSpace (TopologyByExample.LineWithOrigins I) :=
+    TopologyByExample.CozeroMore.lines
+-- Family value lines-with-origins/developable: developable = true
+example (I : Type u) :
+    TopologyByExample.Develop.Developable (TopologyByExample.LineWithOrigins I) :=
+    TopologyByExample.Develop.lines
 -- Family value lines-with-origins/finite-dimensional: finite-dimensional = true when finite, nonempty
 example (I : Type u) [h_finite : Finite I] [h_nonempty : Nonempty I] :
     TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I) :=
@@ -332,6 +390,18 @@ example (I : Type u) [h_finite : Finite I] [h_nonempty : Nonempty I] :
 example (I : Type u) :
     FirstCountableTopology (TopologyByExample.LineWithOrigins I) :=
     TopologyByExample.LineWithOrigins.firstCountableTopology
+-- Family value lines-with-origins/fixed-point-property: fixed-point-property = false when nonempty
+example (I : Type u) [h_nonempty : Nonempty I] :
+    ¬(TopologyByExample.FixedPointProperty (TopologyByExample.LineWithOrigins I)) :=
+    TopologyByExample.LineWithOrigins.not_fixedPointProperty
+-- Family value lines-with-origins/has-cut-point: has-cut-point = true when nonempty
+example (I : Type u) [h_nonempty : Nonempty I] :
+    TopologyByExample.HasCutPoint (TopologyByExample.LineWithOrigins I) :=
+    TopologyByExample.CutMore.origins
+-- Family value lines-with-origins/hereditarily-paracompact: hereditarily-paracompact = true when finite
+example (I : Type u) [h_finite : Finite I] :
+    TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.LineWithOrigins I) :=
+    TopologyByExample.CoverMore.lines
 -- Family value lines-with-origins/locally-arc-connected: locally-arc-connected = true
 example (I : Type u) :
     TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.LineWithOrigins I) :=
@@ -340,6 +410,10 @@ example (I : Type u) :
 example (I : Type u) :
     LocallyCompactSpace (TopologyByExample.LineWithOrigins I) :=
     TopologyByExample.LineWithOrigins.locallyCompactSpace
+-- Family value lines-with-origins/locally-one-euclidean: locally-one-euclidean = true
+example (I : Type u) :
+    TopologyByExample.LocalModels.Charts (TopologyByExample.LineWithOrigins I) ℝ :=
+    TopologyByExample.LocalModels.line_origins
 -- Family value lines-with-origins/locally-relatively-compact: locally-relatively-compact = true when finite
 example (I : Type u) [h_finite : Finite I] :
     TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.LineWithOrigins I) :=
@@ -352,6 +426,10 @@ example (I : Type u) [h_nonempty : Nonempty I] :
 example (I : Type u) [h_nontrivial : Nontrivial I] :
     ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins I)) :=
     TopologyByExample.not_arcConnectedSpace_lineWithOrigins
+-- Family value lines-with-origins/not-closed-retracts: closed-retracts = false when nontrivial
+example (I : Type u) [h_nontrivial : Nontrivial I] :
+    ¬(TopologyByExample.ClosedRetracts (TopologyByExample.LineWithOrigins I)) :=
+    TopologyByExample.WithOrigins.not_closedRetracts
 -- Family value lines-with-origins/not-countable-extent: countable-extent = false when uncountable
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(∀ s : Set (TopologyByExample.LineWithOrigins I), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
@@ -360,6 +438,10 @@ example (I : Type u) [h_uncountable : Uncountable I] :
 example (I : Type u) [h_infinite : Infinite I] :
     ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.LineWithOrigins I)) :=
     TopologyByExample.LineWithOrigins.not_countablyParacompactSpace
+-- Family value lines-with-origins/not-cut-point-space: cut-point-space = false when nontrivial
+example (I : Type u) [h_nontrivial : Nontrivial I] :
+    ¬(TopologyByExample.CutPointSpace (TopologyByExample.LineWithOrigins I)) :=
+    TopologyByExample.CutMore.not_origins
 -- Family value lines-with-origins/not-finite-dimensional: finite-dimensional = false when infinite
 example (I : Type u) [h_infinite : Infinite I] :
     ¬(TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I)) :=
@@ -372,10 +454,18 @@ example (I : Type u) [h_infinite : Infinite I] :
 example (I : Type u) [h_nonempty : Nonempty I] :
     ¬(TopologyByExample.PseudocompactSpace (TopologyByExample.LineWithOrigins I)) :=
     TopologyByExample.LineWithOrigins.not_pseudocompactSpace
+-- Family value lines-with-origins/not-semi-hausdorff: semi-hausdorff = false when nontrivial
+example (I : Type u) [h_nontrivial : Nontrivial I] :
+    ¬(TopologyByExample.SemiHausdorffSpace (TopologyByExample.LineWithOrigins I)) :=
+    TopologyByExample.LineWithOrigins.not_semiHausdorff
 -- Family value lines-with-origins/not-semiregular: semiregular = false when nontrivial
 example (I : Type u) [h_nontrivial : Nontrivial I] :
     ¬(TopologyByExample.SemiregularSpace (TopologyByExample.LineWithOrigins I)) :=
     TopologyByExample.LineWithOrigins.not_semiregularSpace
+-- Family value lines-with-origins/not-simply-connected: simply-connected = false when nontrivial
+example (I : Type u) [h_nontrivial : Nontrivial I] :
+    ¬(SimplyConnectedSpace (TopologyByExample.LineWithOrigins I)) :=
+    TopologyByExample.HomotopyMore.lines
 -- Family value lines-with-origins/paracompact: paracompact = true when finite
 example (I : Type u) [h_finite : Finite I] :
     ParacompactSpace (TopologyByExample.LineWithOrigins I) :=
@@ -392,6 +482,10 @@ example (I : Type u) [h_countable : Countable I] :
 example (I : Type u) :
     TopologicalSpace.SeparableSpace (TopologyByExample.LineWithOrigins I) :=
     TopologyByExample.LineWithOrigins.separableSpace
+-- Family value lines-with-origins/sigma-locally-finite-k-network: sigma-locally-finite-k-network = true when uncountable
+example (I : Type u) [h_uncountable : Uncountable I] :
+    TopologyByExample.SigmaLocallyFiniteKNetwork (TopologyByExample.LineWithOrigins I) :=
+    TopologyByExample.LineWithOrigins.sigmaLocallyFiniteKNetwork
 -- Family value lines-with-origins/t1: t1 = true
 example (I : Type u) :
     T1Space (TopologyByExample.LineWithOrigins I) :=
@@ -431,12 +525,24 @@ example : PreconnectedSpace TopologyByExample.AlteredLongRay :=
 -- altered-long-ray: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.AlteredLongRay), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.AlteredLongRay.not_countableChainCondition
+-- altered-long-ray: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.AlteredLongRay) :=
+    TopologyByExample.AlteredLongRay.not_tight
+-- altered-long-ray: cut-point-space = false
+example : ¬(TopologyByExample.CutPointSpace TopologyByExample.AlteredLongRay) :=
+    TopologyByExample.CutMore.alteredEnd
 -- altered-long-ray: functionally-hausdorff = true
 example : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.AlteredLongRay :=
     TopologyByExample.AlteredLongRay.functionallyHausdorffSpace
+-- altered-long-ray: has-cut-point = true
+example : TopologyByExample.HasCutPoint TopologyByExample.AlteredLongRay :=
+    TopologyByExample.CutMore.altered
 -- altered-long-ray: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.AlteredLongRay) :=
     TopologyByExample.AlteredLongRay.not_locallyConnectedSpace
+-- altered-long-ray: locally-orderable = true
+example : TopologyByExample.LocallyOrderableSpace TopologyByExample.AlteredLongRay :=
+    TopologyByExample.LocalMore.altered
 -- altered-long-ray: path-connected = false
 example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.AlteredLongRay) :=
     TopologyByExample.AlteredLongRay.not_pathPreconnectedSpace
@@ -449,6 +555,9 @@ example : SeqCompactSpace TopologyByExample.AlteredLongRay :=
 -- altered-long-ray: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.AlteredLongRay) :=
     TopologyByExample.AlteredLongRay.not_totallyPathDisconnectedSpace
+-- altered-long-ray: weakly-lindelof = true
+example : TopologyByExample.WeaklyLindelofSpace TopologyByExample.AlteredLongRay :=
+    TopologyByExample.AlteredLongRay.weaklyLindelof
 -- Result altered-long-ray/not-regular-at-infinity: Not regular at the added point
 noncomputable example := @TopologyByExample.AlteredLongRay.not_regular_at_infty
 assert_standard_axioms TopologyByExample.AlteredLongRay.not_regular_at_infty
@@ -472,6 +581,9 @@ example : ¬(TopologyByExample.CoreCompactSpace TopologyByExample.BranchingChain
 -- branching-chains-scott: countable = true
 example : Countable TopologyByExample.BranchingChains.Point :=
     inferInstance
+-- branching-chains-scott: paracompact = false
+example : ¬(ParacompactSpace TopologyByExample.BranchingChains.Point) :=
+    TopologyByExample.BranchingChains.not_paracompactSpace
 -- branching-chains-scott: scott = true
 example : TopologyByExample.ScottTopologySpace TopologyByExample.BranchingChains.Point :=
     inferInstance
@@ -492,18 +604,42 @@ noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Balogh
 -- bridge-tree-balogh: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.BaloghOnly :=
     TopologyByExample.BridgeProfiles.BaloghOnly.biconnectedSpace
+-- bridge-tree-balogh: cardinality-c = true
+example : Cardinal.mk TopologyByExample.BridgeProfiles.BaloghOnly = Cardinal.continuum :=
+    TopologyByExample.BridgeProfiles.BaloghOnly.treeCard
+-- bridge-tree-balogh: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.BridgeProfiles.BaloghOnly, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.BiconnectedBridgeTree.closed_discrete
 -- bridge-tree-balogh: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.BridgeProfiles.BaloghOnly :=
     TopologyByExample.BridgeProfiles.BaloghOnly.completelyNormalSpace
+-- bridge-tree-balogh: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.BaloghOnly), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BiconnectedBridgeTree.not_ccc
 -- bridge-tree-balogh: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.BaloghOnly) :=
     TopologyByExample.BridgeProfiles.BaloghOnly.not_countablyMetacompactSpace
+-- bridge-tree-balogh: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.BaloghOnly :=
+    TopologyByExample.BiconnectedBridgeTree.countable_dispersion
 -- bridge-tree-balogh: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.BaloghOnly) :=
     TopologyByExample.BridgeProfiles.BaloghOnly.not_hasDispersionPoint
+-- bridge-tree-balogh: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.BridgeProfiles.BaloghOnly :=
+    TopologyByExample.BiconnectedBridgeTree.has_sequence
 -- bridge-tree-balogh: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.BaloghOnly :=
     TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
+-- bridge-tree-balogh: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.BridgeProfiles.BaloghOnly) :=
+    TopologyByExample.BiconnectedBridgeTree.not_radial
+-- bridge-tree-balogh: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BridgeProfiles.BaloghOnly)) :=
+    fun h => h TopologyByExample.BiconnectedBridgeTree.meagre
+-- bridge-tree-balogh: sequential = false
+example : ¬(SequentialSpace TopologyByExample.BridgeProfiles.BaloghOnly) :=
+    TopologyByExample.BiconnectedBridgeTree.not_sequential
 -- bridge-tree-balogh: t2 = true
 example : T2Space TopologyByExample.BridgeProfiles.BaloghOnly :=
     TopologyByExample.BridgeProfiles.BaloghOnly.t2Space
@@ -518,21 +654,45 @@ noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Corksc
 -- bridge-tree-corkscrew: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew :=
     TopologyByExample.BridgeProfiles.Corkscrew.biconnectedSpace
+-- bridge-tree-corkscrew: cardinality-c = true
+example : Cardinal.mk TopologyByExample.BridgeProfiles.Corkscrew = Cardinal.continuum :=
+    TopologyByExample.BridgeProfiles.Corkscrew.treeCard
+-- bridge-tree-corkscrew: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.BridgeProfiles.Corkscrew, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.BiconnectedBridgeTree.closed_discrete
+-- bridge-tree-corkscrew: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.Corkscrew), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BiconnectedBridgeTree.not_ccc
+-- bridge-tree-corkscrew: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+    TopologyByExample.BridgeProfiles.Corkscrew.not_tightness
 -- bridge-tree-corkscrew: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew :=
     TopologyByExample.BridgeProfiles.Corkscrew.countablyMetacompactSpace
 -- bridge-tree-corkscrew: functionally-hausdorff = false
 example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
     TopologyByExample.BridgeProfiles.Corkscrew.not_functionallyHausdorffSpace
+-- bridge-tree-corkscrew: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.BridgeProfiles.Corkscrew :=
+    TopologyByExample.BridgeProfiles.Corkscrew.dispersion
 -- bridge-tree-corkscrew: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.BridgeProfiles.Corkscrew) :=
     TopologyByExample.BridgeProfiles.Corkscrew.not_hasDispersionPoint
+-- bridge-tree-corkscrew: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.BridgeProfiles.Corkscrew :=
+    TopologyByExample.BiconnectedBridgeTree.has_sequence
 -- bridge-tree-corkscrew: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.Corkscrew :=
     TopologyByExample.BridgeProfiles.Corkscrew.homeomorphismFixedPointProperty
+-- bridge-tree-corkscrew: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+    TopologyByExample.BiconnectedBridgeTree.not_radial
 -- bridge-tree-corkscrew: regular = true
 example : RegularSpace TopologyByExample.BridgeProfiles.Corkscrew :=
     TopologyByExample.BridgeProfiles.Corkscrew.regularSpace
+-- bridge-tree-corkscrew: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BridgeProfiles.Corkscrew)) :=
+    fun h => h TopologyByExample.BiconnectedBridgeTree.meagre
 -- bridge-tree-corkscrew: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
     TopologyByExample.BridgeProfiles.Corkscrew.not_stronglyConnectedSpace
@@ -634,6 +794,9 @@ example : TopologyByExample.HomogeneousSpace TopologyByExample.OpenProblemFronti
 -- compact-t1-homogeneous-non-bihomogeneous-int: hyperconnected = true
 example : PreirreducibleSpace TopologyByExample.OpenProblemFrontierSpaces.CompactT1HomogeneousNonBihomogeneousInt :=
     TopologyByExample.OpenProblems.Solutions.TbeOp4927.preirreducibleSpace
+-- compact-t1-homogeneous-non-bihomogeneous-int: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.OpenProblemFrontierSpaces.CompactT1HomogeneousNonBihomogeneousInt :=
+    TopologyByExample.NoetherianValues.integers
 -- compact-t1-homogeneous-non-bihomogeneous-int: t1 = true
 example : T1Space TopologyByExample.OpenProblemFrontierSpaces.CompactT1HomogeneousNonBihomogeneousInt :=
     inferInstance
@@ -863,6 +1026,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     ¬(Countable X) := by
   exact not_countable
+-- discrete-power-set-reals: cardinality-2-to-c = true
+example : Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.PowerSetReals = 2 ^ Cardinal.continuum :=
+    TopologyByExample.DiscreteSourceCardinalities.powerSetReals_cardinal
 -- discrete-power-set-reals: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.PowerSetReals ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.DiscreteSourceCardinalities.powerSetReals_atMost
@@ -895,6 +1061,9 @@ example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.DiscreteRation
 -- discrete-rational-extension: locally-compact = false
 example : ¬(LocallyCompactSpace TopologyByExample.DiscreteRationalExtension) :=
     TopologyByExample.PolishSpaces.discreteRationalExtension_not_locallyCompact
+-- discrete-rational-extension: menger = false
+example : ¬(TopologyByExample.CoverGames.Wins .point .fin .sequence TopologyByExample.DiscreteRationalExtension) :=
+    TopologyByExample.MengerMore.discrete_rational
 -- discrete-rational-extension: nowhere-locally-compact = false
 example : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.DiscreteRationalExtension) :=
     TopologyByExample.PolishSpaces.discreteRationalExtension_not_nowhereLocallyCompact
@@ -950,6 +1119,60 @@ example : Cardinal.mk (WithDiscreteTopology ℝ) = Cardinal.continuum :=
 -- Condition nontrivial of discrete-reals
 example : Nontrivial (WithDiscreteTopology ℝ) :=
     inferInstance
+-- discrete-three
+noncomputable example : TopologicalSpace (Fin 3) := inferInstance
+-- member discrete-three of discrete-spaces: hypothesis finite, nontrivial; witness X := Fin 3
+noncomputable example : TopologicalSpace (Fin 3) := inferInstance
+noncomputable example : DiscreteTopology (Fin 3) := inferInstance
+example : Finite (Fin 3) :=
+    inferInstance
+example : Nontrivial (Fin 3) :=
+    inferInstance
+-- discrete-three: discrete = true, from discrete-spaces/discrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    DiscreteTopology X := by
+  exact inferInstance
+-- discrete-three: finite = true, from discrete-spaces/finite, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    Finite X := by
+  exact inferInstance
+-- discrete-three: nonempty = true, from discrete-spaces/nonempty-nontrivial, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    Nonempty X := by
+  exact inferInstance
+-- discrete-three: subsingleton = false, from discrete-spaces/nontrivial, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    ¬(Subsingleton X) := by
+  exact not_subsingleton X
+-- discrete-three: at-least-four-points = false
+example : ¬(4 ≤ Cardinal.mk (Fin 3)) :=
+    TopologyByExample.SmallCardinalities.not_four (TopologyByExample.SmallCardinalities.fin_three)
+-- discrete-three: at-least-three-points = true
+example : 3 ≤ Cardinal.mk (Fin 3) :=
+    (TopologyByExample.SmallCardinalities.fin_three).ge
+-- erdos-star
+noncomputable example : TopologicalSpace TopologyByExample.ErdosStar.Space := inferInstance
+-- erdos-star: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ErdosStar.Space :=
+    TopologyByExample.ErdosStar.isCompletelyMetrizableSpace
+-- erdos-star: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.ErdosStar.Space :=
+    TopologyByExample.ErdosStar.fixedPointProperty
+-- erdos-star: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.ErdosStar.Space :=
+    TopologyByExample.ErdosStar.hasDispersionPoint
+-- erdos-star: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.ErdosStar.Space) :=
+    TopologyByExample.ErdosStar.not_rigid
+-- erdos-star: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.ErdosStar.Space :=
+    TopologyByExample.ErdosStar.separableSpace
+-- erdos-star: weakly-infinite-dimensional = false
+example : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.ErdosStar.Space) :=
+    TopologyByExample.ErdosStar.not_weaklyInfiniteDimensional
+-- Condition nonempty of erdos-star
+example : Nonempty TopologyByExample.ErdosStar.Space :=
+    ⟨TopologyByExample.ErdosStar.tip⟩
 -- extended-topologists-sine-curve
 noncomputable example : TopologicalSpace TopologyByExample.ExtendedTopologistsSineCurve := inferInstance
 -- extended-topologists-sine-curve: arc-connected = true
@@ -964,6 +1187,9 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Extende
 -- extended-topologists-sine-curve: contractible = false
 example : ¬(ContractibleSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
     TopologyByExample.PolishSpaces.extendedSineCurve_not_contractible
+-- extended-topologists-sine-curve: embeddable-in-euclidean-space = true
+example : TopologyByExample.EuclideanEmbeddable TopologyByExample.ExtendedTopologistsSineCurve :=
+    TopologyByExample.EuclideanEmbeddable.planar
 -- extended-topologists-sine-curve: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.ExtendedTopologistsSineCurve) :=
     TopologyByExample.PolishSpaces.extendedSineCurve_not_embeddableInRealLine
@@ -973,6 +1199,9 @@ example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.ExtendedTopo
 -- extended-topologists-sine-curve: has-countable-dispersion-set = true
 example : TopologyByExample.HasCountableDispersionSet TopologyByExample.ExtendedTopologistsSineCurve :=
     TopologyByExample.PolishSpaces.extendedSineCurve_hasCountableDispersionSet
+-- extended-topologists-sine-curve: has-cut-point = true
+example : TopologyByExample.HasCutPoint TopologyByExample.ExtendedTopologistsSineCurve :=
+    TopologyByExample.CutMore.extendedSine
 -- extended-topologists-sine-curve: homogeneous = false
 example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
     TopologyByExample.PolishSpaces.extendedSineCurve_not_homogeneous
@@ -982,6 +1211,9 @@ example : ¬(LocallyConnectedSpace TopologyByExample.ExtendedTopologistsSineCurv
 -- extended-topologists-sine-curve: rigid = false
 example : ¬(TopologyByExample.RigidSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
     TopologyByExample.PolishSpaces.extendedSineCurve_not_rigid
+-- extended-topologists-sine-curve: simply-connected = false
+example : ¬(SimplyConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
+    TopologyByExample.HomotopyMore.extended
 -- Condition nonempty of extended-topologists-sine-curve
 example : Nonempty TopologyByExample.ExtendedTopologistsSineCurve :=
     inferInstance
@@ -1092,6 +1324,9 @@ example : TopologyByExample.AbelianHomeomorphismGroup Bool :=
 -- finite-discrete: admits-topological-group-structure = true
 example : TopologyByExample.AdmitsTopologicalGroupStructure Bool :=
     TopologyByExample.PolishSpaces.bool_admitsTopologicalGroupStructure
+-- finite-discrete: at-least-three-points = false
+example : ¬(3 ≤ Cardinal.mk Bool) :=
+    TopologyByExample.SmallCardinalities.not_three Cardinal.mk_bool
 -- finite-discrete: embeddable-in-real-line = true
 example : TopologyByExample.EmbeddableInRealLine Bool :=
     TopologyByExample.PolishSpaces.bool_embeddableInRealLine
@@ -1138,6 +1373,9 @@ example : ¬(CompactSpace (Set.Ico (0 : ℝ) 1)) :=
 -- half-open-interval: countable-homeomorphism-group = false
 example : ¬(TopologyByExample.CountableHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.HomeoGroups.halfOpenInterval_not_countableHomeo
+-- half-open-interval: cut-point-space = false
+example : ¬(TopologyByExample.CutPointSpace (Set.Ico (0 : ℝ) 1)) :=
+    TopologyByExample.CutMore.half
 -- half-open-interval: cw-complex = true
 example : TopologyByExample.CWComplexSpace (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.CWManifolds.halfOpenInterval_cwComplexSpace
@@ -1165,6 +1403,9 @@ example : ∃ o : LinearOrder (Set.Ico (0 : ℝ) 1), @OrderTopology (Set.Ico (0 
 -- half-open-interval: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.locallyArcConnectedSpace_halfOpenInterval
+-- half-open-interval: locally-half-line = true
+example : TopologyByExample.LocalModels.Charts (Set.Ico (0 : ℝ) 1) (Set.Ici (0 : ℝ)) :=
+    TopologyByExample.LocalModels.half_open
 -- half-open-interval: metrizable = true
 example : TopologicalSpace.MetrizableSpace (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.HalfOpenInterval.metrizableSpace
@@ -1212,6 +1453,9 @@ example : T1Space TopologyByExample.HewittStarDoubledCircle :=
 -- hewitt-star-doubled-circle: t2 = false
 example : ¬(T2Space TopologyByExample.HewittStarDoubledCircle) :=
     TopologyByExample.HewittStarDoubledCircle.not_t2Space
+-- hewitt-star-doubled-circle: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.HewittStarDoubledCircle) :=
+    TopologyByExample.EmbeddedDoubleLimits.circle
 -- Condition nonempty of hewitt-star-doubled-circle
 example : Nonempty TopologyByExample.HewittStarDoubledCircle :=
     inferInstance
@@ -1304,12 +1548,24 @@ example : BaireSpace TopologyByExample.KTopology :=
 -- k-topology: connected = true
 example : PreconnectedSpace TopologyByExample.KTopology :=
     TopologyByExample.KTopology.preconnectedSpace
+-- k-topology: cozero-complemented = true
+example : TopologyByExample.CozeroComplementedSpace TopologyByExample.KTopology :=
+    TopologyByExample.CozeroMore.kLine
+-- k-topology: cut-point-space = true
+example : TopologyByExample.CutPointSpace TopologyByExample.KTopology :=
+    TopologyByExample.KTopology.cutPointSpace
+-- k-topology: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.KTopology) :=
+    TopologyByExample.KTopology.not_fixedPointProperty
 -- k-topology: functionally-hausdorff = true
 example : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KTopology :=
     TopologyByExample.KTopology.functionallyHausdorffSpace
 -- k-topology: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.KTopology) :=
     TopologyByExample.KTopology.not_locallyConnectedSpace
+-- k-topology: locally-orderable = true
+example : TopologyByExample.LocallyOrderableSpace TopologyByExample.KTopology :=
+    TopologyByExample.LocalOrder.kTopology
 -- k-topology: path-connected = false
 example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.KTopology) :=
     TopologyByExample.KTopology.not_pathPreconnectedSpace
@@ -1325,9 +1581,18 @@ example : SecondCountableTopology TopologyByExample.KTopology :=
 -- k-topology: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.KTopology) :=
     TopologyByExample.KTopology.not_semiregularSpace
+-- k-topology: separable-compression = true
+example : TopologyByExample.SeparableCompression TopologyByExample.KTopology :=
+    TopologyByExample.SeparableCompression.k
 -- k-topology: sigma-compact = true
 example : SigmaCompactSpace TopologyByExample.KTopology :=
     TopologyByExample.KTopology.instSigmaCompactSpace
+-- k-topology: sigma-connected = true
+example : TopologyByExample.RadialMore.SigmaConnected TopologyByExample.KTopology :=
+    TopologyByExample.RadialMore.kTopology
+-- k-topology: strongly-choquet = true
+example : TopologyByExample.StronglyChoquetSpace TopologyByExample.KTopology :=
+    TopologyByExample.StronglyChoquetSpace.kTopology
 -- k-topology: t2 = true
 example : T2Space TopologyByExample.KTopology :=
     TopologyByExample.KTopology.instT2Space
@@ -1351,18 +1616,42 @@ example : Nonempty TopologyByExample.KTopology :=
     inferInstance
 -- knaster-deleted-plank-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.KnasterDeletedPlankBouquet := inferInstance
+-- knaster-deleted-plank-bouquet: baire = true
+example : BaireSpace TopologyByExample.KnasterDeletedPlankBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.baire
+-- knaster-deleted-plank-bouquet: cardinality-c = true
+example : Cardinal.mk TopologyByExample.KnasterDeletedPlankBouquet = Cardinal.continuum :=
+    TopologyByExample.BouquetClassical.deleted_card
 -- knaster-deleted-plank-bouquet: completely-regular = true
 example : CompletelyRegularSpace TopologyByExample.KnasterDeletedPlankBouquet :=
     TopologyByExample.KnasterDeletedPlankBouquet.completelyRegularSpace
+-- knaster-deleted-plank-bouquet: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.KnasterDeletedPlankBouquet), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    by have := TopologyByExample.BouquetClassical.deleted_un; exact TopologyByExample.KnasterDowkerBouquet.not_ccc
+-- knaster-deleted-plank-bouquet: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.KnasterDeletedPlankBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.dim_zero
+-- knaster-deleted-plank-bouquet: countable-extent = false
+example : ¬(∀ s : Set TopologyByExample.KnasterDeletedPlankBouquet, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    by have := TopologyByExample.BouquetClassical.deleted_un; exact TopologyByExample.KnasterDowkerBouquet.not_extent
+-- knaster-deleted-plank-bouquet: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.KnasterDeletedPlankBouquet) :=
+    TopologyByExample.BouquetClassical.deleted_not_tight
 -- knaster-deleted-plank-bouquet: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.KnasterDeletedPlankBouquet :=
     TopologyByExample.KnasterDeletedPlankBouquet.countablyMetacompactSpace
 -- knaster-deleted-plank-bouquet: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.KnasterDeletedPlankBouquet :=
     TopologyByExample.KnasterDeletedPlankBouquet.hasDispersionPoint
+-- knaster-deleted-plank-bouquet: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.KnasterDeletedPlankBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.sequence
 -- knaster-deleted-plank-bouquet: normal = false
 example : ¬(NormalSpace TopologyByExample.KnasterDeletedPlankBouquet) :=
     TopologyByExample.KnasterDeletedPlankBouquet.not_normalSpace
+-- knaster-deleted-plank-bouquet: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.KnasterDeletedPlankBouquet) :=
+    TopologyByExample.BouquetClassical.deleted_not_radial
 -- knaster-deleted-plank-bouquet: t2 = true
 example : T2Space TopologyByExample.KnasterDeletedPlankBouquet :=
     TopologyByExample.KnasterDeletedPlankBouquet.t2Space
@@ -1374,15 +1663,36 @@ example : Nontrivial TopologyByExample.KnasterDeletedPlankBouquet :=
     inferInstance
 -- knaster-omega-one-tychonoff-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet := inferInstance
+-- knaster-omega-one-tychonoff-bouquet: baire = true
+example : BaireSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.baire
+-- knaster-omega-one-tychonoff-bouquet: cardinality-c = true
+example : Cardinal.mk TopologyByExample.KnasterOmegaOneTychonoffBouquet = Cardinal.continuum :=
+    TopologyByExample.BouquetClassical.sum_card
 -- knaster-omega-one-tychonoff-bouquet: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet) :=
     TopologyByExample.KnasterOmegaOneTychonoffBouquet.not_completelyNormalSpace
+-- knaster-omega-one-tychonoff-bouquet: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.KnasterOmegaOneTychonoffBouquet), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    by have := TopologyByExample.BouquetClassical.sum_un; exact TopologyByExample.KnasterDowkerBouquet.not_ccc
+-- knaster-omega-one-tychonoff-bouquet: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.dim_zero
+-- knaster-omega-one-tychonoff-bouquet: countable-extent = false
+example : ¬(∀ s : Set TopologyByExample.KnasterOmegaOneTychonoffBouquet, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    by have := TopologyByExample.BouquetClassical.sum_un; exact TopologyByExample.KnasterDowkerBouquet.not_extent
+-- knaster-omega-one-tychonoff-bouquet: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet) :=
+    TopologyByExample.BouquetClassical.sum_not_tight
 -- knaster-omega-one-tychonoff-bouquet: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet :=
     TopologyByExample.KnasterOmegaOneTychonoffBouquet.countablyMetacompactSpace
 -- knaster-omega-one-tychonoff-bouquet: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.KnasterOmegaOneTychonoffBouquet :=
     TopologyByExample.KnasterOmegaOneTychonoffBouquet.hasDispersionPoint
+-- knaster-omega-one-tychonoff-bouquet: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.KnasterOmegaOneTychonoffBouquet :=
+    TopologyByExample.KnasterDowkerBouquet.sequence
 -- knaster-omega-one-tychonoff-bouquet: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet) :=
     TopologyByExample.KnasterOmegaOneTychonoffBouquet.not_locallyConnectedSpace
@@ -1392,6 +1702,9 @@ example : NormalSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet :=
 -- knaster-omega-one-tychonoff-bouquet: paracompact = false
 example : ¬(ParacompactSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet) :=
     TopologyByExample.KnasterOmegaOneTychonoffBouquet.not_paracompactSpace
+-- knaster-omega-one-tychonoff-bouquet: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet) :=
+    TopologyByExample.BouquetClassical.sum_not_radial
 -- knaster-omega-one-tychonoff-bouquet: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.KnasterOmegaOneTychonoffBouquet) :=
     TopologyByExample.KnasterOmegaOneTychonoffBouquet.not_stronglyConnectedSpace
@@ -1423,10 +1736,32 @@ example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.countablyMetacompactSpace
+-- line-countably-many-origins: cozero-complemented = true, from lines-with-origins/cozero-complemented, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    TopologyByExample.CozeroComplementedSpace (TopologyByExample.LineWithOrigins I) := by
+  have h_nontrivial : Nontrivial I := inferInstance
+  have h_nonempty : Nonempty I := inferInstance
+  exact TopologyByExample.CozeroMore.lines
+-- line-countably-many-origins: developable = true, from lines-with-origins/developable, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    TopologyByExample.Develop.Developable (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.Develop.lines
 -- line-countably-many-origins: first-countable = true, from lines-with-origins/first-countable, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     FirstCountableTopology (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.firstCountableTopology
+-- line-countably-many-origins: fixed-point-property = false, from lines-with-origins/fixed-point-property, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    ¬(TopologyByExample.FixedPointProperty (TopologyByExample.LineWithOrigins I)) := by
+  have h_nontrivial : Nontrivial I := inferInstance
+  have h_nonempty : Nonempty I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_fixedPointProperty
+-- line-countably-many-origins: has-cut-point = true, from lines-with-origins/has-cut-point, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    TopologyByExample.HasCutPoint (TopologyByExample.LineWithOrigins I) := by
+  have h_nontrivial : Nontrivial I := inferInstance
+  have h_nonempty : Nonempty I := inferInstance
+  exact TopologyByExample.CutMore.origins
 -- line-countably-many-origins: locally-arc-connected = true, from lines-with-origins/locally-arc-connected, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.LineWithOrigins I) := by
@@ -1435,6 +1770,10 @@ example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     LocallyCompactSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.locallyCompactSpace
+-- line-countably-many-origins: locally-one-euclidean = true, from lines-with-origins/locally-one-euclidean, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    TopologyByExample.LocalModels.Charts (TopologyByExample.LineWithOrigins I) ℝ := by
+  exact TopologyByExample.LocalModels.line_origins
 -- line-countably-many-origins: nonempty = true, from lines-with-origins/nonempty, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     Nonempty (TopologyByExample.LineWithOrigins I) := by
@@ -1446,10 +1785,20 @@ example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
   have h_nontrivial : Nontrivial I := inferInstance
   exact TopologyByExample.not_arcConnectedSpace_lineWithOrigins
+-- line-countably-many-origins: closed-retracts = false, from lines-with-origins/not-closed-retracts, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    ¬(TopologyByExample.ClosedRetracts (TopologyByExample.LineWithOrigins I)) := by
+  have h_nontrivial : Nontrivial I := inferInstance
+  exact TopologyByExample.WithOrigins.not_closedRetracts
 -- line-countably-many-origins: countably-paracompact = false, from lines-with-origins/not-countably-paracompact, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.LineWithOrigins I)) := by
   exact TopologyByExample.LineWithOrigins.not_countablyParacompactSpace
+-- line-countably-many-origins: cut-point-space = false, from lines-with-origins/not-cut-point-space, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    ¬(TopologyByExample.CutPointSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_nontrivial : Nontrivial I := inferInstance
+  exact TopologyByExample.CutMore.not_origins
 -- line-countably-many-origins: finite-dimensional = false, from lines-with-origins/not-finite-dimensional, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     ¬(TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I)) := by
@@ -1464,11 +1813,21 @@ example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
   have h_nontrivial : Nontrivial I := inferInstance
   have h_nonempty : Nonempty I := inferInstance
   exact TopologyByExample.LineWithOrigins.not_pseudocompactSpace
+-- line-countably-many-origins: semi-hausdorff = false, from lines-with-origins/not-semi-hausdorff, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    ¬(TopologyByExample.SemiHausdorffSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_nontrivial : Nontrivial I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_semiHausdorff
 -- line-countably-many-origins: semiregular = false, from lines-with-origins/not-semiregular, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     ¬(TopologyByExample.SemiregularSpace (TopologyByExample.LineWithOrigins I)) := by
   have h_nontrivial : Nontrivial I := inferInstance
   exact TopologyByExample.LineWithOrigins.not_semiregularSpace
+-- line-countably-many-origins: simply-connected = false, from lines-with-origins/not-simply-connected, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    ¬(SimplyConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_nontrivial : Nontrivial I := inferInstance
+  exact TopologyByExample.HomotopyMore.lines
 -- line-countably-many-origins: path-connected = true, from lines-with-origins/path-connected, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     TopologyByExample.PathPreconnectedSpace (TopologyByExample.LineWithOrigins I) := by
@@ -1502,10 +1861,35 @@ example (I : Type u) [h_uncountable : Uncountable I] :
 example (I : Type u) [h_uncountable : Uncountable I] :
     TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.countablyMetacompactSpace
+-- line-power-set-many-origins: cozero-complemented = true, from lines-with-origins/cozero-complemented, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    TopologyByExample.CozeroComplementedSpace (TopologyByExample.LineWithOrigins I) := by
+  have h_infinite : Infinite I := inferInstance
+  have h_nontrivial : Nontrivial I := inferInstance
+  have h_nonempty : Nonempty I := inferInstance
+  exact TopologyByExample.CozeroMore.lines
+-- line-power-set-many-origins: developable = true, from lines-with-origins/developable, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    TopologyByExample.Develop.Developable (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.Develop.lines
 -- line-power-set-many-origins: first-countable = true, from lines-with-origins/first-countable, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     FirstCountableTopology (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.firstCountableTopology
+-- line-power-set-many-origins: fixed-point-property = false, from lines-with-origins/fixed-point-property, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.FixedPointProperty (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  have h_nontrivial : Nontrivial I := inferInstance
+  have h_nonempty : Nonempty I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_fixedPointProperty
+-- line-power-set-many-origins: has-cut-point = true, from lines-with-origins/has-cut-point, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    TopologyByExample.HasCutPoint (TopologyByExample.LineWithOrigins I) := by
+  have h_infinite : Infinite I := inferInstance
+  have h_nontrivial : Nontrivial I := inferInstance
+  have h_nonempty : Nonempty I := inferInstance
+  exact TopologyByExample.CutMore.origins
 -- line-power-set-many-origins: locally-arc-connected = true, from lines-with-origins/locally-arc-connected, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.LineWithOrigins I) := by
@@ -1514,6 +1898,10 @@ example (I : Type u) [h_uncountable : Uncountable I] :
 example (I : Type u) [h_uncountable : Uncountable I] :
     LocallyCompactSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.locallyCompactSpace
+-- line-power-set-many-origins: locally-one-euclidean = true, from lines-with-origins/locally-one-euclidean, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    TopologyByExample.LocalModels.Charts (TopologyByExample.LineWithOrigins I) ℝ := by
+  exact TopologyByExample.LocalModels.line_origins
 -- line-power-set-many-origins: nonempty = true, from lines-with-origins/nonempty, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     Nonempty (TopologyByExample.LineWithOrigins I) := by
@@ -1527,6 +1915,12 @@ example (I : Type u) [h_uncountable : Uncountable I] :
   have h_infinite : Infinite I := inferInstance
   have h_nontrivial : Nontrivial I := inferInstance
   exact TopologyByExample.not_arcConnectedSpace_lineWithOrigins
+-- line-power-set-many-origins: closed-retracts = false, from lines-with-origins/not-closed-retracts, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.ClosedRetracts (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  have h_nontrivial : Nontrivial I := inferInstance
+  exact TopologyByExample.WithOrigins.not_closedRetracts
 -- line-power-set-many-origins: countable-extent = false, from lines-with-origins/not-countable-extent, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(∀ s : Set (TopologyByExample.LineWithOrigins I), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := by
@@ -1536,6 +1930,12 @@ example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.LineWithOrigins I)) := by
   have h_infinite : Infinite I := inferInstance
   exact TopologyByExample.LineWithOrigins.not_countablyParacompactSpace
+-- line-power-set-many-origins: cut-point-space = false, from lines-with-origins/not-cut-point-space, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.CutPointSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  have h_nontrivial : Nontrivial I := inferInstance
+  exact TopologyByExample.CutMore.not_origins
 -- line-power-set-many-origins: finite-dimensional = false, from lines-with-origins/not-finite-dimensional, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I)) := by
@@ -1553,12 +1953,24 @@ example (I : Type u) [h_uncountable : Uncountable I] :
   have h_nontrivial : Nontrivial I := inferInstance
   have h_nonempty : Nonempty I := inferInstance
   exact TopologyByExample.LineWithOrigins.not_pseudocompactSpace
+-- line-power-set-many-origins: semi-hausdorff = false, from lines-with-origins/not-semi-hausdorff, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.SemiHausdorffSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  have h_nontrivial : Nontrivial I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_semiHausdorff
 -- line-power-set-many-origins: semiregular = false, from lines-with-origins/not-semiregular, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.SemiregularSpace (TopologyByExample.LineWithOrigins I)) := by
   have h_infinite : Infinite I := inferInstance
   have h_nontrivial : Nontrivial I := inferInstance
   exact TopologyByExample.LineWithOrigins.not_semiregularSpace
+-- line-power-set-many-origins: simply-connected = false, from lines-with-origins/not-simply-connected, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(SimplyConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  have h_nontrivial : Nontrivial I := inferInstance
+  exact TopologyByExample.HomotopyMore.lines
 -- line-power-set-many-origins: path-connected = true, from lines-with-origins/path-connected, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     TopologyByExample.PathPreconnectedSpace (TopologyByExample.LineWithOrigins I) := by
@@ -1567,10 +1979,17 @@ example (I : Type u) [h_uncountable : Uncountable I] :
 example (I : Type u) [h_uncountable : Uncountable I] :
     TopologicalSpace.SeparableSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.separableSpace
+-- line-power-set-many-origins: sigma-locally-finite-k-network = true, from lines-with-origins/sigma-locally-finite-k-network, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    TopologyByExample.SigmaLocallyFiniteKNetwork (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.LineWithOrigins.sigmaLocallyFiniteKNetwork
 -- line-power-set-many-origins: t1 = true, from lines-with-origins/t1, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     T1Space (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.t1Space
+-- line-power-set-many-origins: cardinality-2-to-c = true
+example : Cardinal.mk (TopologyByExample.LineWithOrigins (Set ℝ)) = 2 ^ Cardinal.continuum :=
+    TopologyByExample.ManyOriginsCardinality.cardinal
 -- line-power-set-many-origins: cardinality-at-most-2-to-c = true
 example : Cardinal.mk (TopologyByExample.LineWithOrigins (Set ℝ)) ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.ManyOriginsCardinality.atMost
@@ -1580,6 +1999,9 @@ example : ¬(Cardinal.mk (TopologyByExample.LineWithOrigins (Set ℝ)) = Cardina
 -- line-power-set-many-origins: cardinality-less-than-c = false
 example : ¬(Cardinal.mk (TopologyByExample.LineWithOrigins (Set ℝ)) < Cardinal.continuum) :=
     TopologyByExample.ManyOriginsCardinality.not_less
+-- line-power-set-many-origins: closed-discrete-continuum = true
+example : ∃ s : Set (TopologyByExample.LineWithOrigins (Set ℝ)), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.CoverMore.origins
 -- line-power-set-many-origins: weight-at-most-c = false
 example : ¬(TopologyByExample.WeightAtMostContinuum (TopologyByExample.LineWithOrigins (Set ℝ))) :=
     TopologyByExample.ManyOriginsCardinality.not_weightAtMostContinuum
@@ -1605,6 +2027,15 @@ example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.countablyMetacompactSpace
+-- line-two-origins: cozero-complemented = true, from lines-with-origins/cozero-complemented, for every parameter of the hypothesis
+example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
+    TopologyByExample.CozeroComplementedSpace (TopologyByExample.LineWithOrigins I) := by
+  have h_nonempty : Nonempty I := inferInstance
+  exact TopologyByExample.CozeroMore.lines
+-- line-two-origins: developable = true, from lines-with-origins/developable, for every parameter of the hypothesis
+example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
+    TopologyByExample.Develop.Developable (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.Develop.lines
 -- line-two-origins: finite-dimensional = true, from lines-with-origins/finite-dimensional, for every parameter of the hypothesis
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I) := by
@@ -1614,6 +2045,20 @@ example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     FirstCountableTopology (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.firstCountableTopology
+-- line-two-origins: fixed-point-property = false, from lines-with-origins/fixed-point-property, for every parameter of the hypothesis
+example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
+    ¬(TopologyByExample.FixedPointProperty (TopologyByExample.LineWithOrigins I)) := by
+  have h_nonempty : Nonempty I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_fixedPointProperty
+-- line-two-origins: has-cut-point = true, from lines-with-origins/has-cut-point, for every parameter of the hypothesis
+example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
+    TopologyByExample.HasCutPoint (TopologyByExample.LineWithOrigins I) := by
+  have h_nonempty : Nonempty I := inferInstance
+  exact TopologyByExample.CutMore.origins
+-- line-two-origins: hereditarily-paracompact = true, from lines-with-origins/hereditarily-paracompact, for every parameter of the hypothesis
+example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
+    TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.CoverMore.lines
 -- line-two-origins: locally-arc-connected = true, from lines-with-origins/locally-arc-connected, for every parameter of the hypothesis
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.LineWithOrigins I) := by
@@ -1622,6 +2067,10 @@ example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     LocallyCompactSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.locallyCompactSpace
+-- line-two-origins: locally-one-euclidean = true, from lines-with-origins/locally-one-euclidean, for every parameter of the hypothesis
+example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
+    TopologyByExample.LocalModels.Charts (TopologyByExample.LineWithOrigins I) ℝ := by
+  exact TopologyByExample.LocalModels.line_origins
 -- line-two-origins: locally-relatively-compact = true, from lines-with-origins/locally-relatively-compact, for every parameter of the hypothesis
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.LineWithOrigins I) := by
@@ -1635,15 +2084,31 @@ example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
   exact TopologyByExample.not_arcConnectedSpace_lineWithOrigins
+-- line-two-origins: closed-retracts = false, from lines-with-origins/not-closed-retracts, for every parameter of the hypothesis
+example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
+    ¬(TopologyByExample.ClosedRetracts (TopologyByExample.LineWithOrigins I)) := by
+  exact TopologyByExample.WithOrigins.not_closedRetracts
+-- line-two-origins: cut-point-space = false, from lines-with-origins/not-cut-point-space, for every parameter of the hypothesis
+example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
+    ¬(TopologyByExample.CutPointSpace (TopologyByExample.LineWithOrigins I)) := by
+  exact TopologyByExample.CutMore.not_origins
 -- line-two-origins: pseudocompact = false, from lines-with-origins/not-pseudocompact, for every parameter of the hypothesis
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     ¬(TopologyByExample.PseudocompactSpace (TopologyByExample.LineWithOrigins I)) := by
   have h_nonempty : Nonempty I := inferInstance
   exact TopologyByExample.LineWithOrigins.not_pseudocompactSpace
+-- line-two-origins: semi-hausdorff = false, from lines-with-origins/not-semi-hausdorff, for every parameter of the hypothesis
+example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
+    ¬(TopologyByExample.SemiHausdorffSpace (TopologyByExample.LineWithOrigins I)) := by
+  exact TopologyByExample.LineWithOrigins.not_semiHausdorff
 -- line-two-origins: semiregular = false, from lines-with-origins/not-semiregular, for every parameter of the hypothesis
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     ¬(TopologyByExample.SemiregularSpace (TopologyByExample.LineWithOrigins I)) := by
   exact TopologyByExample.LineWithOrigins.not_semiregularSpace
+-- line-two-origins: simply-connected = false, from lines-with-origins/not-simply-connected, for every parameter of the hypothesis
+example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
+    ¬(SimplyConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
+  exact TopologyByExample.HomotopyMore.lines
 -- line-two-origins: paracompact = true, from lines-with-origins/paracompact, for every parameter of the hypothesis
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     ParacompactSpace (TopologyByExample.LineWithOrigins I) := by
@@ -1694,10 +2159,35 @@ example (I : Type u) [h_uncountable : Uncountable I] :
 example (I : Type u) [h_uncountable : Uncountable I] :
     TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.countablyMetacompactSpace
+-- line-uncountably-many-origins: cozero-complemented = true, from lines-with-origins/cozero-complemented, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    TopologyByExample.CozeroComplementedSpace (TopologyByExample.LineWithOrigins I) := by
+  have h_infinite : Infinite I := inferInstance
+  have h_nontrivial : Nontrivial I := inferInstance
+  have h_nonempty : Nonempty I := inferInstance
+  exact TopologyByExample.CozeroMore.lines
+-- line-uncountably-many-origins: developable = true, from lines-with-origins/developable, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    TopologyByExample.Develop.Developable (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.Develop.lines
 -- line-uncountably-many-origins: first-countable = true, from lines-with-origins/first-countable, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     FirstCountableTopology (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.firstCountableTopology
+-- line-uncountably-many-origins: fixed-point-property = false, from lines-with-origins/fixed-point-property, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.FixedPointProperty (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  have h_nontrivial : Nontrivial I := inferInstance
+  have h_nonempty : Nonempty I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_fixedPointProperty
+-- line-uncountably-many-origins: has-cut-point = true, from lines-with-origins/has-cut-point, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    TopologyByExample.HasCutPoint (TopologyByExample.LineWithOrigins I) := by
+  have h_infinite : Infinite I := inferInstance
+  have h_nontrivial : Nontrivial I := inferInstance
+  have h_nonempty : Nonempty I := inferInstance
+  exact TopologyByExample.CutMore.origins
 -- line-uncountably-many-origins: locally-arc-connected = true, from lines-with-origins/locally-arc-connected, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.LineWithOrigins I) := by
@@ -1706,6 +2196,10 @@ example (I : Type u) [h_uncountable : Uncountable I] :
 example (I : Type u) [h_uncountable : Uncountable I] :
     LocallyCompactSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.locallyCompactSpace
+-- line-uncountably-many-origins: locally-one-euclidean = true, from lines-with-origins/locally-one-euclidean, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    TopologyByExample.LocalModels.Charts (TopologyByExample.LineWithOrigins I) ℝ := by
+  exact TopologyByExample.LocalModels.line_origins
 -- line-uncountably-many-origins: nonempty = true, from lines-with-origins/nonempty, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     Nonempty (TopologyByExample.LineWithOrigins I) := by
@@ -1719,6 +2213,12 @@ example (I : Type u) [h_uncountable : Uncountable I] :
   have h_infinite : Infinite I := inferInstance
   have h_nontrivial : Nontrivial I := inferInstance
   exact TopologyByExample.not_arcConnectedSpace_lineWithOrigins
+-- line-uncountably-many-origins: closed-retracts = false, from lines-with-origins/not-closed-retracts, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.ClosedRetracts (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  have h_nontrivial : Nontrivial I := inferInstance
+  exact TopologyByExample.WithOrigins.not_closedRetracts
 -- line-uncountably-many-origins: countable-extent = false, from lines-with-origins/not-countable-extent, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(∀ s : Set (TopologyByExample.LineWithOrigins I), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := by
@@ -1728,6 +2228,12 @@ example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.LineWithOrigins I)) := by
   have h_infinite : Infinite I := inferInstance
   exact TopologyByExample.LineWithOrigins.not_countablyParacompactSpace
+-- line-uncountably-many-origins: cut-point-space = false, from lines-with-origins/not-cut-point-space, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.CutPointSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  have h_nontrivial : Nontrivial I := inferInstance
+  exact TopologyByExample.CutMore.not_origins
 -- line-uncountably-many-origins: finite-dimensional = false, from lines-with-origins/not-finite-dimensional, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I)) := by
@@ -1745,12 +2251,24 @@ example (I : Type u) [h_uncountable : Uncountable I] :
   have h_nontrivial : Nontrivial I := inferInstance
   have h_nonempty : Nonempty I := inferInstance
   exact TopologyByExample.LineWithOrigins.not_pseudocompactSpace
+-- line-uncountably-many-origins: semi-hausdorff = false, from lines-with-origins/not-semi-hausdorff, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.SemiHausdorffSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  have h_nontrivial : Nontrivial I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_semiHausdorff
 -- line-uncountably-many-origins: semiregular = false, from lines-with-origins/not-semiregular, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.SemiregularSpace (TopologyByExample.LineWithOrigins I)) := by
   have h_infinite : Infinite I := inferInstance
   have h_nontrivial : Nontrivial I := inferInstance
   exact TopologyByExample.LineWithOrigins.not_semiregularSpace
+-- line-uncountably-many-origins: simply-connected = false, from lines-with-origins/not-simply-connected, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(SimplyConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  have h_nontrivial : Nontrivial I := inferInstance
+  exact TopologyByExample.HomotopyMore.lines
 -- line-uncountably-many-origins: path-connected = true, from lines-with-origins/path-connected, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     TopologyByExample.PathPreconnectedSpace (TopologyByExample.LineWithOrigins I) := by
@@ -1759,6 +2277,10 @@ example (I : Type u) [h_uncountable : Uncountable I] :
 example (I : Type u) [h_uncountable : Uncountable I] :
     TopologicalSpace.SeparableSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.separableSpace
+-- line-uncountably-many-origins: sigma-locally-finite-k-network = true, from lines-with-origins/sigma-locally-finite-k-network, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    TopologyByExample.SigmaLocallyFiniteKNetwork (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.LineWithOrigins.sigmaLocallyFiniteKNetwork
 -- line-uncountably-many-origins: t1 = true, from lines-with-origins/t1, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     T1Space (TopologyByExample.LineWithOrigins I) := by
@@ -1774,6 +2296,9 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Topology
 -- miller-biconnected-set: completely-metrizable = false
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.MillerBiconnectedSet) :=
     TopologyByExample.MillerBiconnectedSet.not_isCompletelyMetrizableSpace required_pos_ch
+-- miller-biconnected-set: embeddable-in-euclidean-space = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.EuclideanEmbeddable TopologyByExample.MillerBiconnectedSet :=
+    TopologyByExample.EuclideanEmbeddable.planar_subspace
 -- miller-biconnected-set: has-dispersion-point = false
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.MillerBiconnectedSet) :=
     TopologyByExample.MillerBiconnectedSet.not_hasDispersionPoint required_pos_ch
@@ -2049,15 +2574,39 @@ example : Nontrivial TopologyByExample.OmegaOneTailNovakIndiscrete :=
     TopologyByExample.OmegaOneTailNovakIndiscrete.nontrivial
 -- opc-rationals
 noncomputable example : TopologicalSpace (OnePoint ℚ) := inferInstance
+-- opc-rationals: alpha-4 = false
+example : ¬(TopologyByExample.Alpha.Space .four (OnePoint ℚ)) :=
+    TopologyByExample.Alpha.opcRationals
+-- opc-rationals: countable-endomorphisms = false
+example : ¬(TopologyByExample.CountableEndomorphisms (OnePoint ℚ)) :=
+    TopologyByExample.MoreEndomorphisms.rationals
+-- opc-rationals: countable-k-network = true
+example : TopologyByExample.CountableKNetwork (OnePoint ℚ) :=
+    TopologyByExample.OpcRationals.countableKNetwork
 -- opc-rationals: countable = true
 example : Countable (OnePoint ℚ) :=
     TopologyByExample.OpcRationals.countable
 -- opc-rationals: first-countable = false
 example : ¬(FirstCountableTopology (OnePoint ℚ)) :=
     TopologyByExample.OpcRationals.not_firstCountableTopology
+-- opc-rationals: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty (OnePoint ℚ) :=
+    TopologyByExample.OpcRationals.fixedPointProperty
+-- opc-rationals: frechet-urysohn = true
+example : FrechetUrysohnSpace (OnePoint ℚ) :=
+    TopologyByExample.OpcRationals.frechet
 -- opc-rationals: has-isolated-point = false
 example : ¬(TopologyByExample.HasIsolatedPoint (OnePoint ℚ)) :=
     TopologyByExample.OpcRationals.not_hasIsolatedPoint
+-- opc-rationals: hereditarily-paracompact = false
+example : ¬(TopologyByExample.HereditarilyParacompactSpace (OnePoint ℚ)) :=
+    TopologyByExample.CoverMore.opc
+-- opc-rationals: locally-hausdorff = false
+example : ¬(TopologyByExample.LocallyHausdorffSpace (OnePoint ℚ)) :=
+    TopologyByExample.LocallyHausdorffSpace.rationals
+-- opc-rationals: semi-hausdorff = false
+example : ¬(TopologyByExample.SemiHausdorffSpace (OnePoint ℚ)) :=
+    TopologyByExample.OpcRationals.not_semiHausdorff
 -- opc-rationals: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace (OnePoint ℚ)) :=
     TopologyByExample.OpcRationals.not_semiregularSpace
@@ -2124,9 +2673,15 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
     TopologyByExample.SmallFedorchuk.t2Space required_pos_diamond
 -- solomon-scattered
 noncomputable example : TopologicalSpace TopologyByExample.SolomonScattered := inferInstance
+-- solomon-scattered: cardinality-c = true
+example : Cardinal.mk TopologyByExample.SolomonScattered = Cardinal.continuum :=
+    TopologyByExample.CoverMore.solomon
 -- solomon-scattered: completely-regular = true
 example : CompletelyRegularSpace TopologyByExample.SolomonScattered :=
     TopologyByExample.SolomonScattered.completelyRegularSpace
+-- solomon-scattered: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread TopologyByExample.SolomonScattered) :=
+    TopologyByExample.SolomonScattered.not_countableSpread
 -- solomon-scattered: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.SolomonScattered) :=
     TopologyByExample.SolomonScattered.not_countablyMetacompactSpace
@@ -2200,12 +2755,18 @@ example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.StrongParallel
 -- strong-parallel-line: hereditarily-lindelof = true
 example : HereditarilyLindelofSpace TopologyByExample.StrongParallelLine :=
     TopologyByExample.StrongParallelLine.hereditarilyLindelofSpace
+-- strong-parallel-line: locally-orderable = false
+example : ¬(TopologyByExample.LocallyOrderableSpace TopologyByExample.StrongParallelLine) :=
+    TopologyByExample.LocalMore.strong_parallel
 -- strong-parallel-line: metacompact = true
 example : TopologyByExample.MetacompactSpace TopologyByExample.StrongParallelLine :=
     TopologyByExample.StrongParallelLine.metacompactSpace
 -- strong-parallel-line: pseudocompact = true
 example : TopologyByExample.PseudocompactSpace TopologyByExample.StrongParallelLine :=
     TopologyByExample.StrongParallelLine.pseudocompactSpace
+-- strong-parallel-line: rothberger = false
+example : ¬(TopologyByExample.CoverGames.Wins .point .one .sequence TopologyByExample.StrongParallelLine) :=
+    TopologyByExample.CoverGames.strong_parallel
 -- strong-parallel-line: second-countable = false
 example : ¬(SecondCountableTopology TopologyByExample.StrongParallelLine) :=
     TopologyByExample.StrongParallelLine.not_secondCountableTopology
@@ -2308,9 +2869,27 @@ example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.To
 -- torsion-homeo-non-compact-open-space: compact = true
 example : CompactSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
     TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.compact
+-- torsion-homeo-non-compact-open-space: connected = true
+example : PreconnectedSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.preconnectedSpace
 -- torsion-homeo-non-compact-open-space: countable = true
 example : Countable TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
     TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.countable
+-- torsion-homeo-non-compact-open-space: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.hasIsolatedPoint
+-- torsion-homeo-non-compact-open-space: hyperconnected = false
+example : ¬(PreirreducibleSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.not_preirreducibleSpace
+-- torsion-homeo-non-compact-open-space: noetherian = false
+example : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point) :=
+    TopologyByExample.NoetherianValues.leaves
+-- torsion-homeo-non-compact-open-space: normal = false
+example : ¬(NormalSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.not_normalSpace
+-- torsion-homeo-non-compact-open-space: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point) :=
+    TopologyByExample.ScatteredGaps.markers
 -- torsion-homeo-non-compact-open-space: t-d = true
 example : TopologyByExample.TDSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point :=
     TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.td
@@ -2443,6 +3022,9 @@ example : TopologyByExample.DSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
 -- two-omega-one-top-scott: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.TwoOmegaOneTopScottSpace) :=
     TopologyByExample.TwoOmegaOneTopScottSpace.not_firstCountableTopology
+-- two-omega-one-top-scott: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.preirreducibleSpace
 -- two-omega-one-top-scott: noetherian = true
 example : TopologicalSpace.NoetherianSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
     TopologyByExample.TwoOmegaOneTopScottSpace.instNoetherianSpace
@@ -2458,11 +3040,20 @@ example : ¬(TopologyByExample.TDSpace TopologyByExample.TwoOmegaOneTopScottSpac
 -- two-omega-one-top-scott: t0 = true
 example : T0Space TopologyByExample.TwoOmegaOneTopScottSpace :=
     TopologyByExample.TwoOmegaOneTopScottSpace.instT0Space
+-- two-omega-one-top-scott: ultraconnected = false
+example : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.TwoOmegaOneTopScottSpace) :=
+    TopologyByExample.TwoOmegaOneTopScottSpace.not_ultraconnectedSpace
 -- Condition nonempty of two-omega-one-top-scott
 example : Nonempty TopologyByExample.TwoOmegaOneTopScottSpace :=
     inferInstance
 -- tychonoff-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.TychonoffCorkscrew.Space := inferInstance
+-- tychonoff-corkscrew: basically-disconnected = false
+example : ¬(TopologyByExample.BasicallyDisconnectedSpace TopologyByExample.TychonoffCorkscrew.Space) :=
+    TopologyByExample.TychonoffCorkscrew.not_basic
+-- tychonoff-corkscrew: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.TychonoffCorkscrew.Space = Cardinal.aleph 1 :=
+    TopologyByExample.TychonoffCorkscrew.cardinality
 -- tychonoff-corkscrew: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.TychonoffCorkscrew.Space ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.TychonoffCorkscrew.cardinality
@@ -2484,6 +3075,12 @@ example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk Topol
 -- tychonoff-corkscrew: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.TychonoffCorkscrew.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.TychonoffCorkscrew.not_countableChainCondition
+-- tychonoff-corkscrew: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.TychonoffCorkscrew.Space :=
+    TopologyByExample.BouquetClassical.cork_dim
+-- tychonoff-corkscrew: countable-extent = true
+example : ∀ s : Set TopologyByExample.TychonoffCorkscrew.Space, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
+    TopologyByExample.CoverMore.corkscrew
 -- tychonoff-corkscrew: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.TychonoffCorkscrew.Space :=
     TopologyByExample.TychonoffCorkscrew.countablyMetacompactSpace
@@ -2502,12 +3099,27 @@ example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.TychonoffCorks
 -- tychonoff-corkscrew: pseudocompact = true
 example : TopologyByExample.PseudocompactSpace TopologyByExample.TychonoffCorkscrew.Space :=
     TopologyByExample.TychonoffCorkscrew.pseudocompactSpace
+-- tychonoff-corkscrew: pseudonormal = false
+example : ¬(TopologyByExample.PseudonormalSpace TopologyByExample.TychonoffCorkscrew.Space) :=
+    TopologyByExample.TychonoffCorkscrew.not_pseudonormal
 -- tychonoff-corkscrew: regular = true
 example : RegularSpace TopologyByExample.TychonoffCorkscrew.Space :=
     inferInstance
 -- tychonoff-corkscrew: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.TychonoffCorkscrew.Space :=
     TopologyByExample.TychonoffCorkscrew.scatteredSpace
+-- tychonoff-corkscrew: strongly-kc = false
+example : ¬(TopologyByExample.StronglyKCSpace TopologyByExample.TychonoffCorkscrew.Space) :=
+    TopologyByExample.TychonoffCorkscrew.not_stronglyKC
+-- tychonoff-corkscrew: submetacompact = false
+example : ¬(TopologyByExample.SubmetacompactSpace TopologyByExample.TychonoffCorkscrew.Space) :=
+    TopologyByExample.TychonoffCorkscrew.not_submeta
+-- tychonoff-corkscrew: weakly-lindelof = true
+example : TopologyByExample.WeaklyLindelofSpace TopologyByExample.TychonoffCorkscrew.Space :=
+    TopologyByExample.TychonoffCorkscrew.weaklyLindelof
+-- tychonoff-corkscrew: well-based = true
+example : TopologyByExample.RadialMore.WellBased TopologyByExample.TychonoffCorkscrew.Space :=
+    TopologyByExample.RadialMore.corkscrew
 -- Result tychonoff-corkscrew/closed-plank: The closed plank quadrants
 noncomputable example := @TopologyByExample.TychonoffCorkscrew.closedEmbedding_chart
 assert_standard_axioms TopologyByExample.TychonoffCorkscrew.closedEmbedding_chart
@@ -2543,6 +3155,9 @@ example : ContractibleSpace TopologyByExample.UniversalDendriteConstruction.Spac
 -- wazewski-universal-dendrite: countable-dense-homogeneous = false
 example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
     TopologyByExample.PolishSpaces.universalDendrite_not_countableDenseHomogeneous
+-- wazewski-universal-dendrite: cw-complex = false
+example : ¬(TopologyByExample.CWComplexSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
+    TopologyByExample.CWComplexes.universalDendrite_not_cw
 -- wazewski-universal-dendrite: dim-at-most-one = true
 example : TopologyByExample.DimAtMostOneSpace TopologyByExample.UniversalDendriteConstruction.Space :=
     TopologyByExample.PolishSpaces.universalDendrite_dimAtMostOne

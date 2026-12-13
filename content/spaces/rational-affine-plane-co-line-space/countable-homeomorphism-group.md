@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.OpenProblems.Solutions.TbeOp5701.proved
+lean: TopologyByExample.OpenProblems.Solutions.TbeOp5701.countableHomeomorphismGroup
 ---
 Every homeomorphism takes lines to lines. Indeed, a nondegenerate line is infinite and has the cofinite topology. Its image is a proper closed set, hence covered by finitely many lines. One of them meets the image in an infinite closed subset and must contain the whole image. Applying the same argument to the inverse shows that the image is the entire line, since two distinct lines have at most one point in common.
 

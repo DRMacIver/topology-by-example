@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0160
+resolution: disproved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0160.not_at363RaikovCompletePreservedByHomeoGroups
+notes: >-
+  Let P be the positive hyperreals, a linear order with no largest element in which every countable
+  set is bounded above. On finitely supported functions on P take the tail topology, in which a
+  basic neighbourhood of a function consists of the functions agreeing with it below a given index.
+  The group of finitely supported functions from P to the hyperreals is closed in every Hausdorff
+  group into which it embeds, since a coherent family of restrictions to initial segments has finite
+  support. The even-parity subgroup of the finitely supported functions from P to ℤ/2 is not closed
+  in the Hausdorff group of all such functions, since its closure contains functions of odd parity,
+  so it is not Raĭkov-complete. Both spaces are coded bijectively by finite lists of pairs of
+  positive hyperreals, and the codings give a homeomorphism. The printed wording of the problem was
+  not consulted. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics and
+  the Lean independently.

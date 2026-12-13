@@ -43,7 +43,10 @@ namespace TopologyByExample.Spaces.NovakCofiniteExtension
 public abbrev A := _root_.CofiniteTopology ℝ
 
 /-- Cofinite-trace extension of a space `X` by an uncountable cofinite space. -/
-public abbrev Extension (X : Type) := X ⊕ A
+@[expose] public def Extension (X : Type) := X ⊕ A
+
+public instance (X : Type) : Nonempty (Extension X) :=
+  inferInstanceAs (Nonempty (X ⊕ A))
 
 variable {X : Type} [TopologicalSpace X]
 

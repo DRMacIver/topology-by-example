@@ -2,6 +2,8 @@
 name: P-space
 aliases: []
 role: secondary
+cross_ids:
+  pi-base: P000147
 lean: TopologyByExample.PSpace X
 lean_invariant: TopologyByExample.Homeomorph.pSpace_iff
 definition_note:

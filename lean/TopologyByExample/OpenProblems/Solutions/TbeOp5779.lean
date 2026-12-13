@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedTUVWXYZ
 
 /-!
 # TBE-OP-5779: the sum of two closed intervals has a fixed-point-free homeomorphism

@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedGHI
+public import TopologyByExample.OpenProblems.FrontierMined.NamedTUVWXYZ
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
 public import TopologyByExample.OpenProblems.Solutions.Sweep29FIrrationalPlane
 public import TopologyByExample.OpenProblems.Solutions.HedgehogSweep
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3

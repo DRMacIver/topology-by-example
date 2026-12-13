@@ -5,6 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
+public import TopologyByExample.Theorems.BetaNatRemainder
 public import TopologyByExample.Theorems.Sapirovskii.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
 public import Mathlib.Topology.TietzeExtension

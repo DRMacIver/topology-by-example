@@ -140,4 +140,12 @@ instance semiregularSpace [Nontrivial X] : SemiregularSpace (OpenExtension X) :=
 
 end OpenExtension
 
+/-- An infinite set of ordinary points gives an infinite excluded point space. -/
+theorem openExtension_not_finite {X : Type*} [Infinite X] :
+    ¬ Finite (OpenExtension X) := by
+  intro h
+  have : Finite X :=
+    Finite.of_injective (β := OpenExtension X) _ (Option.some_injective X)
+  exact not_finite X
+
 end TopologyByExample

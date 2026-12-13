@@ -6,8 +6,8 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Opit2Ch38To55
-public import TopologyByExample.OpenProblems.Solutions.Wallace.FullTopologyMain
-public import TopologyByExample.OpenProblems.Solutions.TbeOp0667.NoOmegaBounded
+public import TopologyByExample.Spaces.Wallace.FullTopologyMain
+public import TopologyByExample.Spaces.Wallace.NoOmegaBounded
 
 /-!
 # A countably compact abelian group with no `ω`-bounded group topology, in ZFC
@@ -22,7 +22,7 @@ an unrefereed preprint), whose Lean companion is ported in
 `TopologyByExample.OpenProblems.Solutions.Wallace.*`; their paper does not mention Comfort's
 question. That it admits no `ω`-bounded Hausdorff group topology is
 `finsupp_int_not_isOmegaBounded`, from
-`TopologyByExample.OpenProblems.Solutions.TbeOp0667.NoOmegaBounded`: an elementary argument
+`TopologyByExample.Spaces.Wallace.NoOmegaBounded`: an elementary argument
 written by the agents that may well be known and is not claimed as new.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of

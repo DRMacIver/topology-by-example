@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.ClopenTranslationSwap
+public import TopologyByExample.OpenProblems.FrontierMined.NamedRS
+public import TopologyByExample.Theorems.ClopenTranslationSwap
 
 /-!
 # TBE-OP-5705: the homeomorphism group of the countable power of the rationals is not abelian

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0769
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0769.disproved
+notes: >-
+  The ideals are defined by nullity of vertical sections of Borel hulls over two disjoint sets with
+  no Borel separator. Each forcing can be refined to a single fibre. In the join, dense sets
+  associated to nodes of trees obstruct a master condition. The result concerns the catalogue
+  statement. The complete wording of the cited book question was unavailable, and the construction
+  does not establish a version requiring coanalyticity on analytic sets. Claude Opus 5.5 reviewed
+  the Lean proof.

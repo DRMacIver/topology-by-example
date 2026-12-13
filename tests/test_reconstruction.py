@@ -66,3 +66,22 @@ def test_failed_literal_proof_uses_only_the_conflict_core(toy, sign):
     assert {'Toy.Left', 'Toy.Right'} <= set(learned.imports)
     assert ('Classical.byContradiction' in learned.proof) == (not sign)
     assert 'have deny' in learned.proof
+
+
+def test_consequences_import_catalogue_modules_not_namespaces(toy, monkeypatch):
+    from topology_by_example import consequences
+
+    problems = {
+        key: {'lean_name': f'Example.Questions.{key}', 'lean_module': f'Example.Group{key}'}
+        for key in ('A', 'B')
+    }
+    seed = [('alpha', True), ('beta', True)]
+    rows = {'A': seed, 'B': seed[::-1]}
+    cert, _ = consequences.reduction(toy, seed, rows, ('A', 'B'), problems, [], 'reduction')
+    assert {'Example.GroupA', 'Example.GroupB'} <= set(cert.imports)
+    assert 'Example.Questions' not in cert.imports
+
+    monkeypatch.setattr(consequences, 'existence_proof', lambda *a, **kw: ([], '', 'proof'))
+    cert = consequences.witness(toy, 'A', seed, [], 'witness', problems['B'])
+    assert cert.imports == ('Example.GroupB',)
+    assert 'theorem result : Example.Questions.B' in cert.body

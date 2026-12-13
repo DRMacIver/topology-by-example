@@ -101,12 +101,12 @@ theorem cprDichotomy : CprDichotomy := by
 /-- **Morita's conjecture M(b)**, from Balogh's spaces: Morita's theorem on P-spaces and CPR
 Proposition 1 supply the other two ingredients. -/
 theorem moritaConjectureB_of_baloghSpaces (hB : BaloghSpaces) :
-    OpenProblems.SetTheoreticFlagship.MoritaConjectureB :=
+    TopologyByExample.Morita.MoritaConjectureB :=
   moritaConjectureB_of moritaPTheorem hB cprDichotomy
 
 /-- **Morita's conjecture M(c)**, from Balogh's spaces. -/
 theorem moritaConjectureC_of_baloghSpaces (hB : BaloghSpaces) :
-    OpenProblems.SetTheoreticFlagship.MoritaConjectureC :=
+    TopologyByExample.Morita.MoritaConjectureC :=
   moritaConjectureC_of moritaPTheorem hB cprDichotomy
 
 end TopologyByExample.Morita

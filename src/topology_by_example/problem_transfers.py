@@ -12,7 +12,7 @@ from itertools import combinations
 
 from .content_lean import _lit
 from .discovery import IncrementalSAT, signed
-from .harvesting import Certificate
+from .harvesting import CATALOGUE_IMPORTS, Certificate
 from .problem_terms import Dictionary, Shape, fingerprint, head
 from .problem_parameters import split_prefix
 from .problem_projections import parameter_projection, project, projection
@@ -200,7 +200,7 @@ def proposals(content, extra, data, records, terms, probes, active, *, view=None
     bridges = {}
 
     def item(label, proof, info, theorem='result'):
-        return Certificate(label, ('TopologyByExample',),
+        return Certificate(label, CATALOGUE_IMPORTS,
                            'set_option linter.unusedVariables false\n' + proof, theorem), info
 
     for k in sorted(active):

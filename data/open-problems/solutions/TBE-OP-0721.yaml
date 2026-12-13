@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0721
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved0721
+notes: >-
+  Use the graph quotient of TBE-OP-0172. Circle maps obtained from two cycles in a finite graph
+  admit no nontrivial integral relation modulo maps with a continuous real angle. This excludes both
+  alternatives of the question by passage to a finite stage of a solenoid and descent along
+  tree-like fibers. Claude Opus 5.5 reviewed the Lean proof.

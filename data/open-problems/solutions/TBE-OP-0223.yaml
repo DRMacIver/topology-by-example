@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0223
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0223.proved0223
+notes: >-
+  Finite cut tests give a point-finite open shrinking for each increasing countable open cover. A
+  point meeting unboundedly many levels would give a continuous limit of centers avoiding each
+  member of the cover. Apply this shrinking to the existing Dow–Junnila–Pelant σ-point-finite
+  refinements. Claude Opus 5.5 reviewed the Lean proof.
