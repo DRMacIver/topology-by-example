@@ -210,11 +210,12 @@ groups its columns by study (`Site.property_groups`, a list of (`ColumnGroup`, p
 has no group, and each property joins the first remaining study (in `study_order`) that lists it; the main
 properties no study lists follow in the named groups of `content/property-groups.yaml` ("Further compactness
 properties"), then under "Other properties". The properties index uses the same groups. The implications page
-(`implications/index.html`) groups all Lean-verified unconditional single-property implications in ZFC by
-weakly connected component, including supporting properties. Mutually implying properties share a node.
-`hierarchy.property_overview` reduces the order on those nodes and keeps all direct proofs below each diagram.
-The legacy `diagram` field does not control this page. Large components have a property selector and zoom
-controls. Hovering or focusing a property traces paths in both directions.
+(`implications/index.html`) draws overlapping topics from `site/implication_topics.py`. These selections
+only control presentation. `hierarchy.property_overview` contracts equivalent properties and reduces all
+Lean-verified unconditional single-property implications in ZFC together before selecting arrows for
+each topic. Proofs across topics are listed separately under each diagram. A new property with arrows
+but no diagram gets a neighbourhood diagram automatically. The legacy `diagram` field is ignored.
+The topic filter searches property names and aliases. Hover or focus a property to trace its arrows.
 
 Generator: `src/topology_by_example/site/` (`build.py` views and pages, `publish.py` the Lean-only rule,
 `render.py` Markdown with TeX emitted as `\(...\)`/`\[...\]` in `.math` elements for MathJax, linted at build

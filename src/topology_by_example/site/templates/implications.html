@@ -5,26 +5,21 @@
 <h1>Implications</h1>
 {% set ov = site.implications %}
 {% if ov.diagrams %}
-<p>Follow the arrows down from stronger properties to weaker ones. Each arrow links to a proof in ZFC. Where a chain of arrows proves an implication, the diagram omits the shortcut.</p>
-{% if ov.diagrams|length > 1 %}
-<nav class="diagram-links" aria-label="Connected components">
-{% for d in ov.diagrams %}<a href="#component-{{ d.key }}">{{ d.label }}</a>{% endfor %}
-</nav>
-{% endif %}
+<p>Arrows point from stronger properties to weaker ones. Select a property to read its definition or an arrow to see the proof.</p>
+<div class="diagram-browser">
+<nav aria-label="Implication topics">
+<input type="search" class="js-only" placeholder="Find a topic or property" aria-label="Find a topic or property">
+<div class="diagram-links">
 {% for d in ov.diagrams %}
-<section class="hasse" aria-labelledby="component-{{ d.key }}">
-<h2 id="component-{{ d.key }}">{{ d.label }} <span class="group-count">{{ d.properties|length }}</span></h2>
-{% if d.properties|length > 20 %}
-<div class="diagram-tools js-only">
-<label>Go to property
-<select>{% for p in d.properties %}<option value="{{ d.representative[p] }}"{% if p == d.key %} selected{% endif %}>{{ site.plain("property", p) }}</option>{% endfor %}</select>
-</label>
-<button type="button" data-zoom="out" aria-label="Zoom out">−</button>
-<button type="button" data-zoom="in" aria-label="Zoom in">+</button>
-<button type="button" data-zoom="fit">Fit diagram</button>
-<button type="button" data-zoom="reset">Actual size</button>
+<a href="#topic-{{ d.key }}" data-properties="{% for p in d.properties %}{{ site.filter_text('property', p) }} | {% endfor %}">{{ d.label }}</a>
+{% endfor %}
+<span hidden>No matching topics.</span>
 </div>
-{% endif %}
+</nav>
+<div>
+{% for d in ov.diagrams %}
+<section class="hasse" id="topic-{{ d.key }}" aria-labelledby="heading-{{ d.key }}">
+<h2 id="heading-{{ d.key }}">{{ d.label }}</h2>
 <figure class="dag"><div class="dag-scroll" tabindex="0" aria-label="{{ d.label }}">{{ d.svg }}</div></figure>
 {% for p in d.properties if d.representative[p] != p %}
 <p>{{ site.link("property", p, root) }} and {{ site.link("property", d.representative[p], root) }} are equivalent and share a box.</p>
@@ -35,8 +30,16 @@
   {% if d.other %}<h3>Other direct proofs</h3>
   <ul class="theorems">{% for t in d.other %}<li>{{ site.theorem_ref(t, root) }}</li>{% endfor %}</ul>{% endif %}
 </details>
+{% if d.outside %}
+<details class="dag-list">
+<summary>Connections to other properties</summary>
+<ul>{% for t in d.outside %}<li>{{ site.link("theorem", t, root) }}</li>{% endfor %}</ul>
+</details>
+{% endif %}
 </section>
 {% endfor %}
+</div>
+</div>
 {% if ov.isolated %}
 <details class="dag-list"><summary>Properties with no recorded arrows</summary>
 <ul>{% for p in ov.isolated %}<li>{{ site.link("property", p, root) }}</li>{% endfor %}</ul></details>

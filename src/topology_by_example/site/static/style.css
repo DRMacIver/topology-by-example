@@ -867,7 +867,6 @@ table.op-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--rule
 }
 
 /* Exploration and navigation within long articles */
-.diagram-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 1rem 0; }
 .diagram-links, .diagram-link, .section-menu { font-size: 0.9rem; }
 .diagram-link { margin: 0 0 0.65rem; }
 .section-menu { margin: 0.75rem 0 1rem; }
@@ -920,19 +919,23 @@ table.op-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--rule
   #find-options { max-height: 30vh; }
 }
 
-/* Connected implication diagrams */
-.hasse .dag-scroll { max-height: 68vh; }
-.diagram-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; font-size: 0.9rem; }
-.diagram-tools label { max-width: 100%; }
-.diagram-tools select, .diagram-tools button { max-width: 100%; padding: 0.35rem 0.6rem; min-height: 2.2rem; }
-.diagram-tools button { background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 3px;
-  color: var(--accent); cursor: pointer; min-width: 2.2rem; }
-.diagram-tools button:hover { background: var(--surface-2); }
-.diagram-tools + figure .dag-scroll { border: 1px solid var(--rule); height: 68vh; }
-.js .diagram-tools + figure svg { max-width: none; min-width: 0; cursor: grab; }
-.js .diagram-tools + figure svg:active { cursor: grabbing; }
-.js .diagram-tools + figure svg a { cursor: pointer; }
-.hasse .dag-edge .dag-line { opacity: 0.42; }
+/* Implications by topic */
+.diagram-browser { display: grid; grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
+  max-width: 65rem; gap: 2rem; margin: 1.5rem 0; }
+.diagram-browser input { padding: 0.45rem 0.6rem; width: 100%; background: var(--bg);
+  border: 1px solid var(--rule-strong); border-radius: 3px; font-size: 0.92rem; }
+.diagram-links { position: relative; margin-top: 0.5rem; max-height: 65vh; overflow-y: auto; }
+.diagram-links a:not([hidden]) { display: block; padding: 0.32rem 0.6rem; text-decoration: none; color: var(--fg); }
+.diagram-links a:hover { text-decoration: underline; }
+.diagram-links a[aria-current] { background: var(--surface-2); color: var(--accent); font-weight: 600; }
+.hasse h2 { margin-top: 0; font-size: 1.2rem; }
+.hasse figure.dag { margin-block: 1.1rem; }
+.hasse .dag-svg { margin-inline: auto; }
+.hasse .dag-list { margin-block: 0.4rem; }
+@media (max-width: 65rem) {
+  .diagram-browser { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .diagram-links { max-height: 9rem; border-bottom: 1px solid var(--rule); }
+}
 .hasse .dag-edge:is(.traced, :hover, :focus-visible) .dag-line { opacity: 1; stroke: var(--accent); stroke-width: 2.5; }
 .hasse .dag-edge.traced .dag-head { fill: var(--accent); }
 .hasse rect.related { stroke: var(--accent); }

@@ -6,7 +6,7 @@
 {{ m.crumb("properties/index.html", "Properties") }}
 <h1>{{ site.name("property", rid) }}</h1>
 {% for diagram in site.implications.diagrams if rid in diagram.properties %}
-<p class="diagram-link"><a href="{{ root }}implications/index.html#dag-properties-{{ diagram.key }}-node-{{ diagram.representative[rid] }}">View the implication diagram</a></p>
+{% if loop.first %}<p class="diagram-link">Implication diagrams · {% endif %}<a href="{{ root }}implications/index.html#dag-properties-{{ diagram.key }}-node-{{ diagram.representative[rid] }}">{{ diagram.label }}</a>{% if loop.last %}</p>{% else %} · {% endif %}
 {% endfor %}
 {% set shown = site.shown_aliases(p.name, p.aliases) %}{% if shown %}<p class="aliases">Also: {% for a in shown %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
 {% if site.lean_href("property", rid, root) %}<p class="see-lean-line">{{ site.see_lean("property", rid, root) }}</p>{% endif %}

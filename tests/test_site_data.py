@@ -158,11 +158,28 @@ def test_implications_page(built, content):
     svgs = re.findall(r'<svg class="dag-svg" id="dag-properties-([a-z0-9-]+)".*?</svg>', page, re.S)
     ov = built.site.implications
     assert svgs == [d.key for d in ov.diagrams]
-    assert sorted(ov.isolated + [p for d in ov.diagrams for p in d.properties]) == sorted(content.properties)
+    from topology_by_example.site.implication_topics import TOPICS
+    assert all(set(ps.split()) <= content.properties.keys() for _, _, ps in TOPICS)
+    assert len(svgs) == len(set(svgs))
+    appearances = [p for d in ov.diagrams for p in d.properties]
+    assert set(ov.isolated).isdisjoint(appearances)
+    assert set(ov.isolated).union(appearances) == set(content.properties)
+    assert appearances.count("t2") > 1
+    assert all(len(d.properties) <= 18 for d in ov.diagrams)
     expected = {tid: implication_of(t.forbidden()) for tid, t in content.theorems.items()
                 if t.kind == "implication" and t.status == "lean" and not t.conditions and not t.axioms}
     expected = {tid: e for tid, e in expected.items() if e}
-    assert sorted(t for d in ov.diagrams for t in d.theorems + d.other) == sorted(expected)
+    assert {t for d in ov.diagrams for t in d.theorems + d.other + d.outside} == set(expected)
+    representatives = {p: r for d in ov.diagrams for p, r in d.representative.items()}
+    graph = {p: set() for p in representatives.values()}
+    for a, b in expected.values():
+        if representatives[a] != representatives[b]:
+            graph[representatives[a]].add(representatives[b])
+    for p in graph:
+        for a in graph:
+            if p in graph[a]:
+                graph[a].update(graph[p])
+    assert all(p not in graph[p] for p in graph)
     for d in ov.diagrams:
         svg = re.search(rf'<svg class="dag-svg" id="dag-properties-{d.key}".*?</svg>', page, re.S).group(0)
         nodes = re.findall(r'<a class="dag-node[^"]*" href="\.\./properties/([a-z0-9-]+)\.html"', svg)
@@ -172,30 +189,15 @@ def test_implications_page(built, content):
             assert f'href="../implications/index.html#dag-properties-{d.key}-node-{rep}"' in text
         edges = re.findall(r'<a class="dag-edge[^"]*" href="\.\./theorems/([a-z0-9-]+)\.html"', svg)
         assert edges == d.theorems
-        graph = {p: set() for p in nodes}
-        for tid in edges:
-            a, b = expected[tid]
-            graph[d.representative[a]].add(d.representative[b])
-        connected = {d.key}
-        while True:
-            before = len(connected)
-            for a, targets in graph.items():
-                if a in connected or targets & connected:
-                    connected.update(targets | {a})
-            if len(connected) == before:
-                break
-        assert connected == set(nodes)
-        for p in nodes:
-            for a in nodes:
-                if p in graph[a]:
-                    graph[a].update(graph[p])
-        assert all(p not in graph[p] for p in nodes)
-        for tid in d.theorems + d.other:
-            a, b = (d.representative[p] for p in expected[tid])
-            assert a == b or b in graph[a]
+        for tid in d.theorems + d.other + d.outside:
+            a, b = (representatives[p] for p in expected[tid])
             assert f'href="../theorems/{tid}.html"' in page
+            if tid in d.outside:
+                assert (a in nodes) != (b in nodes)
+            else:
+                assert a in nodes and b in nodes
             if tid in d.theorems:
-                assert not any(b in graph[mid] for mid in graph[a])
+                assert a != b and not any(b in graph[mid] for mid in graph[a])
 
 
 @pytest.mark.integration

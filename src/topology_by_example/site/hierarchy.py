@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING
 from markupsafe import Markup
 
 from .dag import EdgeInfo, Layout, NodeInfo, Style, layout, render_svg, transitive_reduction
+from .implication_topics import TOPICS
 
 if TYPE_CHECKING:
     from .build import ImpossibleView, Site
@@ -151,7 +152,7 @@ def draw(site: Site, props: list[str], edges: list[EdgeInfo], root: str, svg_id:
 
 @dataclass
 class OverviewDiagram:
-    """A connected component of the order on equivalence classes of properties."""
+    """A topic in the order on equivalence classes of properties."""
 
     key: str
     label: str
@@ -159,6 +160,7 @@ class OverviewDiagram:
     representative: dict[str, str]
     theorems: list[str]
     other: list[str]
+    outside: list[str]
     svg: Markup
 
 
@@ -200,37 +202,47 @@ def property_overview(site: Site, root: str) -> Overview:
 
     reach = {p: _reachable(p, outgoing) for p in props}
     rep = {p: min(q for q in reach[p] if p in reach[q]) for p in props}
-    components = []
-    seen = set()
-    for p in props:
-        if neighbours[p] and p not in seen:
-            component = _reachable(p, neighbours)
-            seen.update(component)
-            components.append([q for q in props if q in component])
+    # Reduce once, before selecting topics. An arrow omitted because its proof
+    # goes through another topic must not reappear as a cover in this one.
+    classes = list(dict.fromkeys(rep.values()))
+    pairs = {tid: (rep[a], rep[b]) for tid, (a, b) in arrows.items()}
+    reduced, _ = transitive_reduction(classes, [e for e in pairs.values() if e[0] != e[1]])
+    remaining = set(reduced)
+    covers = {}
+    for tid, pair in pairs.items():
+        if pair in remaining:
+            covers[tid] = pair
+            remaining.remove(pair)
 
     diagrams = []
-    for ps in sorted(components, key=len, reverse=True):
-        hub = max(ps, key=lambda p: len(neighbours[p]))
-        key = rep[hub]
-        label = names[hub] + " and related properties" if len(ps) > 2 else " and ".join(names[p] for p in ps)
+    shown = set()
+
+    def add_topic(key: str, label: str, selection: set[str]) -> None:
+        drawn = [tid for tid, (a, b) in covers.items() if a in selection and b in selection]
+        used = {p for tid in drawn for p in covers[tid]}
+        used.update(a for a, b in pairs.values() if a == b and a in selection)
+        if not used:
+            return
+        ps = [p for p in props if rep[p] in used]
         members = {p: rep[p] for p in ps}
         nodes = list(dict.fromkeys(members.values()))
         labels = {n: " ⇔ ".join(names[p] for p in ps if rep[p] == n) for n in nodes}
-        pairs = {tid: (rep[a], rep[b]) for tid, (a, b) in arrows.items() if a in members}
-        reduced, _ = transitive_reduction(nodes, [e for e in pairs.values() if e[0] != e[1]])
-        remaining = set(reduced)
-        drawn, other, edges = [], [], []
-        for tid, pair in pairs.items():
-            if pair in remaining:
-                remaining.remove(pair)
-                drawn.append(tid)
-                edges.append(EdgeInfo(*pair, root + site.href("theorem", tid), site.plain("theorem", tid)))
-            else:
-                other.append(tid)
+        other = [tid for tid, (a, b) in pairs.items() if a in used and b in used and tid not in covers]
+        outside = [tid for tid, (a, b) in pairs.items() if (a in used) != (b in used)]
+        edges = [EdgeInfo(*covers[t], root + site.href("theorem", t), site.plain("theorem", t)) for t in drawn]
         info = {n: NodeInfo(labels[n], root + site.href("property", n), labels[n]) for n in nodes}
-        style = Style(budget_down=2800) if len(nodes) > 20 else Style()
-        lay = layout(nodes, reduced, labels, style, direction="down")
+        lay = layout(nodes, [covers[t] for t in drawn], labels, Style(budget_down=560), direction="down")
         svg = render_svg(lay, info, edges, f"dag-properties-{key}", label,
                          "Arrows point down from stronger to weaker properties. The proofs are linked below.")
-        diagrams.append(OverviewDiagram(key, label, ps, members, drawn, other, Markup(svg)))
-    return Overview(diagrams, [p for p in props if p not in seen])
+        diagrams.append(OverviewDiagram(key, label, ps, members, drawn, other, outside, Markup(svg)))
+        shown.update(ps)
+
+    for key, label, selection in TOPICS:
+        add_topic(key, label, {rep[p] for p in selection.split() if p in rep})
+
+    # New properties and synthetic catalogues need no editorial configuration.
+    for p in props:
+        if p not in shown and neighbours[p]:
+            adjacent = {b if a == rep[p] else a for a, b in covers.values() if rep[p] in (a, b)}
+            add_topic("around-" + p, names[p], adjacent | {rep[p]})
+    return Overview(diagrams, [p for p in props if not neighbours[p]])

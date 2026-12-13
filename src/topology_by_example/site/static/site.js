@@ -2338,9 +2338,7 @@
   }
 
   function initHasse(section) {
-    var frame = section.querySelector(".dag-scroll");
-    var svg = frame.querySelector("svg");
-    var picker = section.querySelector("select");
+    var svg = section.querySelector("svg");
     var prefix = svg.id + "-node-";
     var nodes = new Map();
     svg.querySelectorAll(".dag-node rect").forEach(function (rect) {
@@ -2386,68 +2384,60 @@
     }
     svg.addEventListener("mouseover", preview);
     svg.addEventListener("focusin", preview);
-    function restore() { trace(picker ? picker.value : null); }
+    function restore() { trace(null); }
     svg.addEventListener("mouseleave", restore);
     svg.addEventListener("focusout", restore);
-    if (!picker) return;
+  }
 
-    // Native touch scrolling handles phones. Allow mouse dragging on the
-    // background without intercepting property or theorem links.
-    frame.addEventListener("pointerdown", function (event) {
-      if (event.pointerType !== "mouse" || event.button !== 0 || event.target.closest("a") ||
-          event.target === frame) return;
-      event.preventDefault();
-      svg.setPointerCapture(event.pointerId);
-      var left = frame.scrollLeft + event.clientX;
-      var top = frame.scrollTop + event.clientY;
-      svg.onpointermove = function (e) {
-        frame.scrollLeft = left - e.clientX;
-        frame.scrollTop = top - e.clientY;
-      };
-      svg.onlostpointercapture = function () { svg.onpointermove = null; };
-    });
-    var size = svg.viewBox.baseVal;
-    var scale = 1;
-    function centre() {
-      var box = nodes.get(picker.value).getBBox();
-      frame.scrollLeft = (box.x + box.width / 2) * scale - frame.clientWidth / 2;
-      frame.scrollTop = (box.y + box.height / 2) * scale - frame.clientHeight / 2;
-      restore();
+  function initDiagramBrowser(box) {
+    var sections = box.querySelectorAll(".hasse");
+    var menu = box.querySelector(".diagram-links");
+    var links = menu.querySelectorAll("a");
+    var input = box.querySelector("input");
+    function filter() {
+      var count = 0;
+      links.forEach(function (a) {
+        a.hidden = !matches(a.textContent + " " + a.dataset.properties, input.value);
+        if (!a.hidden) count++;
+      });
+      menu.querySelector("span").hidden = count > 0;
     }
-    function zoom(value) {
-      scale = value;
-      svg.style.width = size.width * scale + "px";
+    function show() {
+      var target = document.getElementById(location.hash.slice(1));
+      var selected = (target && target.closest(".hasse")) || sections[0];
+      sections.forEach(function (section) { section.hidden = section !== selected; });
+      links.forEach(function (link) {
+        if (link.hash !== "#" + selected.id) {
+          link.removeAttribute("aria-current");
+          return;
+        }
+        link.setAttribute("aria-current", "location");
+        if (link.hidden) { input.value = ""; filter(); }
+        if (link.offsetTop < menu.scrollTop ||
+            link.offsetTop + link.offsetHeight > menu.scrollTop + menu.clientHeight)
+          menu.scrollTop = link.offsetTop - menu.clientHeight / 2;
+      });
     }
-    function jump() {
-      var hash = location.hash.slice(1);
-      if (hash.startsWith(prefix) && nodes.has(hash.slice(prefix.length))) {
-        picker.value = hash.slice(prefix.length);
-      }
-      zoom(1);
-      centre();
-    }
-    jump();
-    window.addEventListener("hashchange", jump);
-    picker.onchange = function () {
-      if (scale < 0.75) zoom(1);
-      centre();
+    input.oninput = filter;
+    input.onkeydown = function (event) {
+      var first = menu.querySelector("a:not([hidden])");
+      if (event.key === "Enter" && first) first.click();
     };
-    section.querySelectorAll("[data-zoom]").forEach(function (button) {
-      button.onclick = function () {
-        var x = (frame.scrollLeft + Math.min(svg.clientWidth, frame.clientWidth) / 2) / scale;
-        var y = (frame.scrollTop + Math.min(svg.clientHeight, frame.clientHeight) / 2) / scale;
-        var action = button.dataset.zoom;
-        if (action === "reset") { zoom(1); centre(); return; }
-        var fit = Math.min(frame.clientWidth / size.width, frame.clientHeight / size.height, 1);
-        zoom(action === "fit" ? fit : Math.max(fit, Math.min(2, scale * (action === "in" ? 1.4 : 1 / 1.4))));
-        frame.scrollLeft = x * scale - frame.clientWidth / 2;
-        frame.scrollTop = y * scale - frame.clientHeight / 2;
-      };
+    menu.addEventListener("click", function (event) {
+      var link = event.target.closest("a");
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (link.hash !== location.hash) history.pushState(null, "", link.hash);
+      show();
     });
+    window.addEventListener("hashchange", show);
+    sections.forEach(initHasse);
+    show();
   }
 
   function init() {
-    document.querySelectorAll(".hasse").forEach(initHasse);
+    var diagrams = document.querySelector(".diagram-browser");
+    if (diagrams) initDiagramBrowser(diagrams);
     initContents();
     var finder = document.getElementById("finder");
     if (finder) {
