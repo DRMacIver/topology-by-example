@@ -4,6 +4,9 @@
 separates the verified removal and graph results from the informal
 reductions. The Polish existence question remains unresolved.
 
+For the finite-dimensionality question under countable dense homogeneity,
+see the [CDH research handoff](../cdh-dimension/README.md).
+
 For the two-core question see the [equivalence to unrestricted
 Polish existence](two-core-equivalence.md), the
 [countable graph refinement](two-core-countable-graph.md) and the
