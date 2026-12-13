@@ -3,12 +3,10 @@
 
 \begin{summarybox}[Chapter Summary]
 \textbf{Study properties defined and motivated (Families~4 and~5, 11 properties):}
-$H$-space ($H\text{-sp.}$), simply connected ($\mathrm{SC}$), aspherical
-($\mathrm{Asph}$), abelian $\pi_1$ ($\mathrm{Ab}\pi_1$), finite $\pi_1$
-($\mathrm{Fin}\pi_1$), torsion-free $\pi_1$ ($\mathrm{TF}\pi_1$); integrally
-acyclic ($\mathrm{Acyc}$), rationally acyclic ($\Q\text{-Acyc}$), torsion-free
-integral homology ($\mathrm{TF}H$), trivial first homology ($H_1 = 0$), and
-vanishing Euler characteristic ($\chi = 0$).\\
+$H$-space, simply connected, aspherical, abelian fundamental group, finite
+fundamental group, torsion-free fundamental group; integrally acyclic,
+rationally acyclic, torsion-free integral homology, trivial first integral
+homology ($H_1 = 0$), and vanishing Euler characteristic ($\chi = 0$).\\
 \textbf{Central theme:} Homotopy between continuous maps of finite $T_0$ spaces
 reduces to finite fences in the pointwise order
 (\cref{prop:combinatorial-homotopy}), finite $H$-spaces are precisely those
@@ -91,7 +89,7 @@ $f = f_0 \le f_1 \ge \cdots \ge f_{2k} = g$.
 We now define the first property of Family~4---$H$-space structure---and prove
 Stong's sharp characterisation of finite $H$-spaces.
 
-\begin{definition}[$H$-space ($H\text{-sp.}$)]
+\begin{definition}[$H$-space]
 \label{def:h-space}
 A topological space $X$ admits an \textbf{$H$-space structure} if there exist a
 basepoint $e \in X$ and a continuous multiplication $\mu \colon X \times X \to X$
@@ -208,22 +206,22 @@ This bridge motivates the remaining ten properties of Families~4 and~5.
 \label{def:homotopy-homology-props}
 Let $X$ be a finite $T_0$ space.
 \begin{enumerate}
-  \item \textbf{Simply connected ($\mathrm{SC}$):} $X$ is nonempty,
+  \item \textbf{Simply connected:} $X$ is nonempty,
         path-connected, and $\pi_1(X, x) = 1$ for every $x \in X$.
-  \item \textbf{Aspherical ($\mathrm{Asph}$):} $\pi_n(X, x) = 0$ for all
+  \item \textbf{Aspherical:} $\pi_n(X, x) = 0$ for all
         $n \ge 2$ and all $x \in X$. (Equivalently, each connected component of
         $|\Ord(X)|$ is an Eilenberg--MacLane space $K(\pi, 1)$.)
-  \item \textbf{Abelian $\pi_1$ ($\mathrm{Ab}\pi_1$):} $\pi_1(X, x)$ is abelian
+  \item \textbf{Abelian fundamental group:} $\pi_1(X, x)$ is abelian
         for every $x \in X$.
-  \item \textbf{Finite $\pi_1$ ($\mathrm{Fin}\pi_1$):} $\pi_1(X, x)$ is finite
+  \item \textbf{Finite fundamental group:} $\pi_1(X, x)$ is finite
         for every $x \in X$.
-  \item \textbf{Torsion-free $\pi_1$ ($\mathrm{TF}\pi_1$):} $\pi_1(X, x)$ has
+  \item \textbf{Torsion-free fundamental group:} $\pi_1(X, x)$ has
         no nontrivial element of finite order for every $x \in X$.
-  \item \textbf{Integrally acyclic ($\mathrm{Acyc}$):} $X$ is nonempty,
+  \item \textbf{Integrally acyclic:} $X$ is nonempty,
         path-connected, and $\tilde{H}_n(X; \Z) = 0$ for all $n \ge 0$.
-  \item \textbf{Rationally acyclic ($\Q\text{-Acyc}$):} $X$ is nonempty,
+  \item \textbf{Rationally acyclic:} $X$ is nonempty,
         path-connected, and $\tilde{H}_n(X; \Q) = 0$ for all $n \ge 0$.
-  \item \textbf{Torsion-free homology ($\mathrm{TF}H$):} $H_n(X; \Z)$ is
+  \item \textbf{Torsion-free homology:} $H_n(X; \Z)$ is
         torsion-free for all $n \ge 0$.
   \item \textbf{Trivial first homology ($H_1 = 0$):} $H_1(X; \Z) = 0$.
   \item \textbf{Vanishing Euler characteristic ($\chi = 0$):} $\chi(X) = 0$.
@@ -239,18 +237,22 @@ Families~4 and~5.
 \label{prop:elem-homotopy-homology}
 For every finite $T_0$ space $X$:
 \begin{enumerate}
-  \item $\mathrm{Acyc} \iff (\Q\text{-Acyc} \land \mathrm{TF}H)$.
-  \item $\mathrm{Acyc} \implies (H_1 = 0)$, and $\Q\text{-Acyc} \implies
-        (\mathrm{C} \land \neg\emptyset \land (\chi \neq 0))$.
-  \item $\mathrm{SC} \implies (\mathrm{C} \land \neg\emptyset \land
-        \mathrm{Fin}\pi_1 \land \mathrm{Ab}\pi_1 \land \mathrm{TF}\pi_1 \land
-        (H_1 = 0))$.
-  \item $(\mathrm{Fin}\pi_1 \land \mathrm{TF}\pi_1) \implies (\mathrm{Ab}\pi_1
-        \land (H_1 = 0))$, and together with nonempty connectedness implies
-        $\mathrm{SC}$.
-  \item $(\mathrm{Ab}\pi_1 \land (H_1 = 0)) \implies (\mathrm{Fin}\pi_1 \land
-        \mathrm{TF}\pi_1)$, and together with nonempty connectedness implies
-        $\mathrm{SC}$.
+  \item $X$ is integrally acyclic if and only if $X$ is rationally acyclic and
+        has torsion-free integral homology.
+  \item Every integrally acyclic space has trivial first integral homology
+        ($H_1(X; \Z) = 0$). Every rationally acyclic space is nonempty and
+        connected with nonvanishing Euler characteristic ($\chi(X) = 1 \neq 0$).
+  \item Every simply connected space is nonempty and connected, has a finite,
+        abelian, torsion-free fundamental group, and has trivial first integral
+        homology.
+  \item If $X$ has both a finite and a torsion-free fundamental group at every
+        basepoint, then its fundamental group is abelian (in fact trivial) and
+        $H_1(X; \Z) = 0$; if $X$ is also nonempty and connected, then $X$ is
+        simply connected.
+  \item If $X$ has an abelian fundamental group at every basepoint and
+        $H_1(X; \Z) = 0$, then its fundamental group is finite and torsion-free
+        (in fact trivial); if $X$ is also nonempty and connected, then $X$ is
+        simply connected.
 \end{enumerate}
 \end{proposition}
 
@@ -280,7 +282,7 @@ If $X$ is also nonempty and connected, then $X$ is simply connected.
 \pi_1(C)^{\mathrm{ab}}$. If $H_1(X; \Z) = 0$ and every $\pi_1(C)$ is abelian,
 then $\pi_1(C) = \pi_1(C)^{\mathrm{ab}} = 0$ on every component $C$, so
 $\pi_1(X, x) = 1$ for all $x \in X$, which is finite and torsion-free (and
-gives $\mathrm{SC}$ when $X$ is nonempty and connected).
+makes $X$ simply connected when $X$ is nonempty and connected).
 \end{proof}
 
 % ============================================================================
@@ -298,8 +300,9 @@ $i, j \in \{1, 2\}$. Its strictly increasing chains consist of $c_0 = 4$
 vertices and $c_1 = 4$ edges ($c_k = 0$ for $k \ge 2$), so $|\Ord(C_4)|$ is a
 $4$-cycle graph homeomorphic to $S^1$. Hence $\chi(C_4) = 4 - 4 = 0$,
 $\pi_1(C_4) \cong \Z$ (abelian, infinite, torsion-free), $\pi_n(C_4) = 0$ for
-$n \ge 2$ ($\mathrm{Asph}$ holds), $H_0(C_4; \Z) \cong H_1(C_4; \Z) \cong \Z$,
-and $H_k = 0$ for $k \ge 2$ ($\mathrm{TF}H$ holds, $H_1 \neq 0$, not acyclic).
+$n \ge 2$ (so $C_4$ is aspherical), $H_0(C_4; \Z) \cong H_1(C_4; \Z) \cong \Z$,
+and $H_k = 0$ for $k \ge 2$ (so $C_4$ has torsion-free homology, $H_1 \neq 0$,
+and is not acyclic).
 Because $C_4$ has no beat points and $|C_4| > 1$, $C_4$ fails $H$-space by
 \cref{thm:finite-hspaces}.
 \end{example}
@@ -311,11 +314,11 @@ chain counts are $c_0 = 6$ vertices, $c_1 = 4 + 4 + 4 = 12$ edges (four between
 each pair of layers), and $c_2 = 2 \cdot 2 \cdot 2 = 8$ triangles
 $(a_i < b_j < c_k)$, giving $\chi(\Sigma C_4) = 6 - 12 + 8 = 2 \neq 0$.
 Geometrically, $|\Ord(\Sigma C_4)|$ is the boundary of the octahedron,
-homeomorphic to $S^2$. Thus $\pi_1(\Sigma C_4) = 1$ ($\mathrm{SC}$,
-$\mathrm{Ab}\pi_1$, $\mathrm{Fin}\pi_1$, $\mathrm{TF}\pi_1$), while
-$\pi_2(\Sigma C_4) \cong \Z \neq 0$ (failing $\mathrm{Asph}$);
-$H_0 \cong H_2 \cong \Z$ and $H_1 = 0$ ($\mathrm{TF}H$ and $H_1 = 0$, but not
-rationally acyclic). Since $\Sigma C_4$ is a $6$-point Stong core, it is not
+homeomorphic to $S^2$. Thus $\pi_1(\Sigma C_4) = 1$ (so $\Sigma C_4$ is simply
+connected, with abelian, finite, and torsion-free fundamental group), while
+$\pi_2(\Sigma C_4) \cong \Z \neq 0$ (so $\Sigma C_4$ is not aspherical);
+$H_0 \cong H_2 \cong \Z$ and $H_1 = 0$ (giving torsion-free homology and
+$H_1 = 0$, though not rational acyclicity). Since $\Sigma C_4$ is a $6$-point Stong core, it is not
 an $H$-space.
 \end{example}
 
@@ -329,10 +332,10 @@ from~$1$ to~$2$, and $16$ from~$0$ to~$2$), and $c_2 = 8 \cdot 2 \cdot 2 = 32$
 points), whence $\chi(C_4 \times C_4) = 16 - 48 + 32 = 0$. Since
 $|\Ord(X \times Y)| \cong |\Ord(X)| \times |\Ord(Y)|$, we have
 $|\Ord(C_4 \times C_4)| \cong S^1 \times S^1 = T^2$. Thus
-$\pi_1 \cong \Z^2$ ($\mathrm{Ab}\pi_1$, $\mathrm{TF}\pi_1$, not
-$\mathrm{Fin}\pi_1$), $\pi_n = 0$ for $n \ge 2$ ($\mathrm{Asph}$),
-$H_0 \cong H_2 \cong \Z$, $H_1 \cong \Z^2$ ($\mathrm{TF}H$, $H_1 \neq 0$,
-$\chi = 0$), and $C_4 \times C_4$ is a $16$-point Stong core (not an $H$-space).
+$\pi_1 \cong \Z^2$ (abelian and torsion-free, but infinite), $\pi_n = 0$ for
+$n \ge 2$ (so $C_4 \times C_4$ is aspherical), $H_0 \cong H_2 \cong \Z$,
+$H_1 \cong \Z^2$ (torsion-free homology, $H_1 \neq 0$, and $\chi = 0$), and
+$C_4 \times C_4$ is a $16$-point Stong core (not an $H$-space).
 \end{example}
 
 \begin{example}[The $31$-point face poset of $\R P^2$ (rationally acyclic with torsion)]
@@ -344,14 +347,14 @@ $6\text{--}15\text{--}10$. Its chains are $c_1 = 15 \cdot 2 + 10 \cdot 3 +
 10 \cdot 3 = 90$ edges and $c_2 = 10 \cdot 6 = 60$ flags
 (vertex $<$ edge $<$ triangle), giving $\chi = 31 - 90 + 60 = 1 \neq 0$.
 Because $|\Ord(P(\R P^2))|$ is the barycentric subdivision of $\R P^2$, it is
-homeomorphic to $\R P^2$: hence $\pi_1 \cong \Z/2$ ($\mathrm{Ab}\pi_1$ and
-$\mathrm{Fin}\pi_1$, failing $\mathrm{TF}\pi_1$ and $\mathrm{SC}$),
-$\pi_2 \cong \Z \neq 0$ (failing $\mathrm{Asph}$), $H_0 \cong \Z$,
-$H_1 \cong \Z/2$, and $H_k = 0$ for $k \ge 2$. Therefore $P(\R P^2)$ is
-\emph{rationally acyclic} ($\Q\text{-Acyc}$) yet fails $\mathrm{Acyc}$,
-$\mathrm{TF}H$, and $H_1 = 0$---and by the finite-poset Lefschetz fixed-point
-theorem (\cref{thm:lefschetz-finite}), $P(\R P^2)$ satisfies $\FPP$ despite
-being non-contractible and not an $H$-space!
+homeomorphic to $\R P^2$: hence $\pi_1 \cong \Z/2$ (abelian and finite, failing
+torsion-freeness and simple connectedness), $\pi_2 \cong \Z \neq 0$ (so
+$P(\R P^2)$ is not aspherical), $H_0 \cong \Z$, $H_1 \cong \Z/2$, and $H_k = 0$
+for $k \ge 2$. Therefore $P(\R P^2)$ is \emph{rationally acyclic} yet fails
+integral acyclicity, torsion-free homology, and $H_1 = 0$---and by the
+finite-poset Lefschetz fixed-point theorem (\cref{thm:lefschetz-finite}),
+$P(\R P^2)$ satisfies the fixed-point property despite being non-contractible
+and not an $H$-space!
 \end{example}
 
 \begin{table}[htbp]
@@ -383,9 +386,10 @@ implications among all thirty-two study properties inside the category of
 finite $T_0$ spaces (\cref{fig:implication-hasse}). Every arrow in this web
 represents an unconditional single-property implication proved in
 Parts~\ref{part:foundations} and~\ref{part:obstructions}; multi-property
-conjunctive obstructions (such as $\mathrm{SR} \land \mathrm{ED} \implies
-\mathrm{Disc}$, $\mathrm{SC} \land \mathrm{Acyc} \implies \mathrm{Asph}$, and
-$\dim \le 1 \land \FPP \implies \mathrm{SC}$) are developed systematically in
+conjunctive obstructions (such as that every semiregular, extremally
+disconnected space is discrete, every simply connected integrally acyclic space
+is aspherical, and every space of covering dimension at most $1$ with the
+fixed-point property is simply connected) are developed systematically in
 Part~\ref{part:obstructions}.
 
 \begin{figure}[htbp]

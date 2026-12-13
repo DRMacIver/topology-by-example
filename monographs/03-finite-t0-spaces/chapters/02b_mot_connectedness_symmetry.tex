@@ -3,12 +3,10 @@
 
 \begin{summarybox}[Chapter Summary]
 \textbf{Study properties defined and motivated (Families~2 and~3, 12 properties):}
-connected ($\mathrm{C}$), hereditarily connected ($\mathrm{HC}$),
-hyperconnected ($\mathrm{Hyp}$), ultraconnected ($\mathrm{Ult}$), biconnected
-($\mathrm{Bic}$), dispersion point ($\mathrm{DP}$), covering dimension
-$\dim \le 1$; uniquely homogeneous ($\mathrm{UH}$), rigid ($\mathrm{Rig}$),
-abelian homeomorphism group ($\mathrm{AbAut}$), homeomorphism fixed-point
-property ($\HFPP$), and fixed-point property ($\FPP$).\\
+connected, hereditarily connected, hyperconnected, ultraconnected, biconnected,
+having a dispersion point, covering dimension at most one ($\dim \le 1$);
+uniquely homogeneous, rigid, abelian homeomorphism group, the homeomorphism
+fixed-point property, and the fixed-point property.\\
 \textbf{Central theme:} In finite $T_0$ spaces, connectedness reduces to the
 comparability graph (\cref{thm:order-connectedness}), dispersion points force
 height-$\le 1$ stars, Lebesgue covering dimension counts minimal elements
@@ -65,14 +63,14 @@ condition on closed sets). All four admit immediate poset translations.
 \label{def:connectedness-family}
 Let $X$ be a topological space.
 \begin{enumerate}
-  \item $X$ is \textbf{connected} ($\mathrm{C}$) if $X$ cannot be written as
+  \item $X$ is \textbf{connected} if $X$ cannot be written as
         the union of two disjoint nonempty open (equivalently, clopen) subsets.
         Under this standard convention, $\emptyset$ is vacuously connected.
-  \item $X$ is \textbf{hereditarily connected} ($\mathrm{HC}$) if every
+  \item $X$ is \textbf{hereditarily connected} if every
         subspace $Y \subseteq X$ is connected.
-  \item $X$ is \textbf{hyperconnected} ($\mathrm{Hyp}$) if $X$ is nonempty and
+  \item $X$ is \textbf{hyperconnected} if $X$ is nonempty and
         no two nonempty open subsets of $X$ are disjoint.
-  \item $X$ is \textbf{ultraconnected} ($\mathrm{Ult}$) if $X$ is nonempty and
+  \item $X$ is \textbf{ultraconnected} if $X$ is nonempty and
         no two nonempty closed subsets of $X$ are disjoint.
 \end{enumerate}
 \end{definition}
@@ -84,15 +82,15 @@ $X$ and an undirected edge between $x \neq y$ whenever $x < y$ or $y < x$.
 \label{thm:order-connectedness}
 Let $X$ be a finite $T_0$ space with specialisation poset $(X, \le)$.
 \begin{enumerate}
-  \item \textbf{Connected ($\mathrm{C}$):} $X$ is connected if and only if the
+  \item \textbf{Connected:} $X$ is connected if and only if the
         comparability graph of $(X, \le)$ is connected---equivalently, any two
         points $x, y \in X$ are joined by a finite zig-zag fence
         $x = x_0 \le x_1 \ge x_2 \le \cdots \le x_n = y$.
-  \item \textbf{Hereditarily connected ($\mathrm{HC}$):} $X$ is hereditarily
+  \item \textbf{Hereditarily connected:} $X$ is hereditarily
         connected if and only if $(X, \le)$ is a total order (a finite chain).
-  \item \textbf{Hyperconnected ($\mathrm{Hyp}$):} $X$ is hyperconnected if and
+  \item \textbf{Hyperconnected:} $X$ is hyperconnected if and
         only if $(X, \le)$ has a unique greatest element $\top$.
-  \item \textbf{Ultraconnected ($\mathrm{Ult}$):} $X$ is ultraconnected if and
+  \item \textbf{Ultraconnected:} $X$ is ultraconnected if and
         only if $(X, \le)$ has a unique least element $\bot$.
 \end{enumerate}
 \end{theorem}
@@ -128,17 +126,15 @@ global least element.
 \end{proof}
 
 Comparing \cref{thm:order-connectedness} with \cref{thm:order-separation}
-immediately reveals two tight links between Families~1 and~2:
-\[
-  \mathrm{Ult} \;\Longleftrightarrow\; (\neg\emptyset \land \mathrm{C} \land T_4^*),
-  \qquad
-  \mathrm{Hyp} \;\Longleftrightarrow\; (\neg\emptyset \land \mathrm{C} \land \mathrm{ED}).
-\]
+immediately reveals two tight links between Families~1 and~2: a finite $T_0$
+space is ultraconnected if and only if it is nonempty, connected, and normal;
+and it is hyperconnected if and only if it is nonempty, connected, and
+extremally disconnected.
 On the $3$-point stars of \cref{fig:elementary-zoo}, $V$ is ultraconnected but
 not hyperconnected, $\Lambda$ is hyperconnected but not ultraconnected, and
 $C_3$ is both (indeed hereditarily connected). The empty space $\emptyset$ is
-connected and hereditarily connected, yet fails $\mathrm{Hyp}$ and
-$\mathrm{Ult}$ because both require nonemptiness.
+connected and hereditarily connected, yet fails hyperconnectedness and
+ultraconnectedness because both require nonemptiness.
 
 % ============================================================================
 \section{Biconnectedness and Dispersion Points}
@@ -151,14 +147,14 @@ single point is removed---famously constructing the Knaster--Kuratowski fan
 (Cantor's leaky tent)~\cite{steen-seebach-ref}. In finite $T_0$ spaces, both
 notions take an unexpectedly crisp combinatorial form.
 
-\begin{definition}[Biconnectedness ($\mathrm{Bic}$) and dispersion points ($\mathrm{DP}$)]
+\begin{definition}[Biconnectedness and dispersion points]
 \label{def:bic-dp}
 Let $X$ be a topological space.
 \begin{enumerate}
-  \item $X$ is \textbf{biconnected} ($\mathrm{Bic}$) if $X$ is connected and
+  \item $X$ is \textbf{biconnected} if $X$ is connected and
         cannot be partitioned into two disjoint connected subspaces each
         containing at least two points.
-  \item $X$ \textbf{has a dispersion point} ($\mathrm{DP}$) if $X$ is connected
+  \item $X$ \textbf{has a dispersion point} if $X$ is connected
         and there exists $p \in X$ such that $X \setminus \{p\}$ is totally
         disconnected (every connected component of $X \setminus \{p\}$ is a
         singleton).
@@ -167,12 +163,11 @@ Let $X$ be a topological space.
 
 Pay close attention to the boundary cases of \cref{def:bic-dp}(2):
 \begin{itemize}
-  \item The \textbf{singleton $\{*\}$ has a dispersion point} ($\mathrm{DP}$
-        holds), because $\{*\}$ is connected and $\{*\} \setminus \{*\} =
-        \emptyset$ is vacuously totally disconnected.
-  \item The \textbf{empty space $\emptyset$ does not have a dispersion point}
-        ($\emptyset \land \mathrm{DP} \implies \bot$), because no point
-        $p \in \emptyset$ exists.
+  \item The \textbf{singleton $\{*\}$ has a dispersion point}, because $\{*\}$
+        is connected and $\{*\} \setminus \{*\} = \emptyset$ is vacuously
+        totally disconnected.
+  \item The \textbf{empty space $\emptyset$ does not have a dispersion point},
+        because no point $p \in \emptyset$ exists.
 \end{itemize}
 By contrast, both $\emptyset$ and $\{*\}$ are biconnected (neither has enough
 points to be partitioned into two subsets of size at least $2$).
@@ -186,9 +181,9 @@ Let $X$ be a finite $T_0$ space.
         either $X$ is a singleton, or $X$ is an upward star
         $V_n = \{p < s_1, \dots, s_n\}$ ($n \ge 1$), or $X$ is a downward star
         $\Lambda_n = \{a_1, \dots, a_n < p\}$ ($n \ge 1$).
-  \item Every finite $T_0$ space with a dispersion point is biconnected
-        ($\mathrm{DP} \implies \mathrm{Bic}$), has height at most $1$, is
-        either ultraconnected or hyperconnected, and is therefore contractible.
+  \item Every finite $T_0$ space with a dispersion point is biconnected,
+        has height at most $1$, is either ultraconnected or hyperconnected,
+        and is therefore contractible.
   \item If $X$ has a dispersion point and is rigid, then $X$ is either the
         singleton $\{*\}$ or the Sierpi\'nski space $\mathbb{S}$ (in
         particular, hereditarily connected).
@@ -212,8 +207,8 @@ $U = \emptyset$ (so $X$ is $\{*\}$ or a downward star $\Lambda_n$).
 connected. Without loss of generality $p \in A$; then $B \subseteq X \setminus
 \{p\}$ is a connected subset of an antichain, so $|B| \le 1$. Thus $X$ is
 biconnected. By~(1), $X$ has height at most $1$ and has either a global minimum
-$p$ ($\mathrm{Ult}$, hence $T_4^*$) or a global maximum $p$ ($\mathrm{Hyp}$,
-hence $\mathrm{ED}$), so $X$ is contractible by
+$p$ (making $X$ ultraconnected, hence normal) or a global maximum $p$ (making
+$X$ hyperconnected, hence extremally disconnected), so $X$ is contractible by
 \cref{cor:normal-ed-contractible}.
 
 (3) Write $X \setminus \{p\} = L \sqcup U$ as in~(1), with at least one of $L$
@@ -260,7 +255,7 @@ elements of $(X, \le)$. Then the Lebesgue covering dimension of $X$ is
 \]
 (with the convention $\dim(\emptyset) = -1$). In particular:
 \begin{enumerate}
-  \item $\dim(X) \le 0$ if and only if $X$ is normal ($T_4^*$);
+  \item $\dim(X) \le 0$ if and only if $X$ is normal;
   \item $\dim(X) \le 1$ if and only if every point $x \in X$ lies above at most
         two minimal elements of $(X, \le)$.
 \end{enumerate}
@@ -309,7 +304,8 @@ $\dim(\Lambda_3) = 2$.
 Notice why $\dim(X) \le 1$ is such a powerful property in our classification:
 it allows spaces of arbitrary homotopy dimension (such as $S^2$ and $S^3$), yet
 in Part~\ref{part:obstructions} we prove that $\dim(X) \le 1$ combined with
-$\FPP$ forces simple connectedness, cutting out sixty profiles in one theorem.
+the fixed-point property forces simple connectedness, cutting out sixty
+profiles in one theorem.
 
 % ============================================================================
 \section{Automorphism Symmetry and Fixed-Point Properties}
@@ -327,17 +323,17 @@ $\Aut(X)$, and two measuring the existence of fixed points.
 \label{def:symmetry-fpp}
 Let $X$ be a finite $T_0$ space with specialisation poset $(X, \le)$.
 \begin{enumerate}
-  \item $X$ is \textbf{uniquely homogeneous} ($\mathrm{UH}$) if for every
+  \item $X$ is \textbf{uniquely homogeneous} if for every
         $x, y \in X$, there exists a \emph{unique} homeomorphism
         $h \in \Aut(X)$ such that $h(x) = y$ (i.e., $\Aut(X)$ acts regularly---
         transitively and freely---on $X$).
-  \item $X$ is \textbf{rigid} ($\mathrm{Rig}$) if $\Aut(X) = \{\mathrm{id}_X\}$.
-  \item $X$ has \textbf{abelian homeomorphism group} ($\mathrm{AbAut}$) if
+  \item $X$ is \textbf{rigid} if $\Aut(X) = \{\mathrm{id}_X\}$.
+  \item $X$ has \textbf{abelian homeomorphism group} if
         $\Aut(X)$ is an abelian group.
-  \item $X$ has the \textbf{homeomorphism fixed-point property} ($\HFPP$) if
+  \item $X$ has the \textbf{homeomorphism fixed-point property} if
         every homeomorphism $h \in \Aut(X)$ fixes at least one point
         ($\exists x \in X,\; h(x) = x$).
-  \item $X$ has the \textbf{fixed-point property} ($\FPP$) if every continuous
+  \item $X$ has the \textbf{fixed-point property} if every continuous
         (order-preserving) self-map $f \colon X \to X$ fixes at least one point
         ($\exists x \in X,\; f(x) = x$).
 \end{enumerate}
@@ -356,15 +352,18 @@ Let $X$ be a finite $T_0$ space.
   \item \textbf{Unique homogeneity:} $X$ is uniquely homogeneous if and only if
         $X$ is discrete of cardinality $0$, $1$, or $2$ (i.e.,
         $X \in \{\emptyset, \{*\}, D_2\}$).
-  \item \textbf{Discrete abelian $\Aut$:} If $X$ is discrete and $\Aut(X)$ is
-        abelian, then $|X| \le 2$ (so $X$ is uniquely homogeneous).
-  \item \textbf{Discrete $\HFPP$:} If $X$ is discrete and satisfies $\HFPP$,
-        then $|X| = 1$.
+  \item \textbf{Discrete spaces with abelian automorphism group:} If $X$ is
+        discrete and $\Aut(X)$ is abelian, then $|X| \le 2$ (so $X$ is uniquely
+        homogeneous).
+  \item \textbf{Discrete spaces with the homeomorphism fixed-point property:}
+        If $X$ is discrete and satisfies the homeomorphism fixed-point
+        property, then $|X| = 1$.
   \item \textbf{Rigidity consequences:} If $X$ is rigid, then $\Aut(X)$ is
-        abelian; if moreover $X \neq \emptyset$, then $X$ satisfies $\HFPP$.
-  \item \textbf{Fixed-point property consequences:} $\FPP$ implies $\HFPP$,
-        nonemptiness, and connectedness ($\FPP \implies \HFPP \land \neg\emptyset
-        \land \mathrm{C}$).
+        abelian; if moreover $X \neq \emptyset$, then $X$ satisfies the
+        homeomorphism fixed-point property.
+  \item \textbf{Fixed-point property consequences:} Every finite $T_0$ space
+        with the fixed-point property is nonempty and connected and satisfies
+        the homeomorphism fixed-point property.
 \end{enumerate}
 \end{theorem}
 
@@ -382,38 +381,43 @@ $S_{|X|-1}$, which is trivial (free action) if and only if $|X| \le 2$.
 (2) For a discrete space $X$, $\Aut(X) \cong S_{|X|}$, which is abelian if and
 only if $|X| \le 2$.
 
-(3) The empty space $\emptyset$ fails $\HFPP$ vacuously (the empty bijection
-has no fixed point in $\emptyset$). For a discrete space $X$ with $|X| \ge 2$,
-any cyclic permutation of all $|X|$ points is a fixed-point-free homeomorphism.
-Hence $\mathrm{Disc} \land \HFPP \implies |X| = 1$.
+(3) The empty space $\emptyset$ fails the homeomorphism fixed-point property
+vacuously (the empty bijection has no fixed point in $\emptyset$). For a
+discrete space $X$ with $|X| \ge 2$, any cyclic permutation of all $|X|$ points
+is a fixed-point-free homeomorphism. Hence a discrete space with the
+homeomorphism fixed-point property must be a singleton ($|X| = 1$).
 
 (4) The trivial group $\{\mathrm{id}_X\}$ is abelian, and when $X \neq \emptyset$
 its unique element $\mathrm{id}_X$ fixes every point of $X$.
 
-(5) Every homeomorphism is a continuous self-map, so $\FPP \implies \HFPP$, and
-$\emptyset$ fails $\HFPP$ as in~(3). If $X$ is disconnected, write
-$X = A \sqcup B$ with nonempty clopen sets $A, B$ and pick $a \in A, b \in B$;
-the map sending $A \mapsto b$ and $B \mapsto a$ is continuous and
-fixed-point-free, contradicting $\FPP$.
+(5) Every homeomorphism is a continuous self-map, so the fixed-point property
+implies the homeomorphism fixed-point property, and $\emptyset$ fails the
+latter as in~(3). If $X$ is disconnected, write $X = A \sqcup B$ with nonempty
+clopen sets $A, B$ and pick $a \in A, b \in B$; the map sending $A \mapsto b$
+and $B \mapsto a$ is continuous and fixed-point-free, contradicting the
+fixed-point property.
 \end{proof}
 
 \begin{example}[Symmetry and fixed points on small archetypes]
 On the archetypes of \cref{fig:elementary-zoo}:
 \begin{itemize}
   \item $D_2$ is uniquely homogeneous with $\Aut(D_2) \cong \Z/2$ (abelian),
-        not rigid, and fails $\HFPP$ (the swap has no fixed point).
+        not rigid, and fails the homeomorphism fixed-point property (the swap
+        has no fixed point).
   \item Every finite chain $C_n$ ($n \ge 1$) is rigid (an order automorphism
         preserves height, and there is a unique element at each height) and
-        satisfies $\FPP$ (by Tarski's fixed-point theorem, or because every
-        chain is contractible).
+        satisfies the fixed-point property (by Tarski's fixed-point theorem, or
+        because every chain is contractible).
   \item The stars $V$ and $\Lambda$ satisfy $\Aut(V) \cong \Aut(\Lambda) \cong
-        \Z/2$ (abelian, non-rigid), and both satisfy $\FPP$ (and hence $\HFPP$,
-        as the apex is fixed by every automorphism).
+        \Z/2$ (abelian, non-rigid), and both satisfy the fixed-point property
+        (and hence the homeomorphism fixed-point property, as the apex is fixed
+        by every automorphism).
   \item The $4$-point crown $C_4 = \{a_1, a_2\} < \{b_1, b_2\}$ has
         $\Aut(C_4) \cong \Z/2 \times \Z/2$ (the two minimal elements and two
         maximal elements can be swapped independently, since every $a_i < b_j$).
-        Thus $\Aut(C_4)$ is abelian, yet $C_4$ fails $\HFPP$ (swapping both
-        pairs simultaneously is fixed-point-free) and hence fails $\FPP$.
+        Thus $\Aut(C_4)$ is abelian, yet $C_4$ fails the homeomorphism
+        fixed-point property (swapping both pairs simultaneously is
+        fixed-point-free) and hence fails the fixed-point property.
 \end{itemize}
 \end{example}
 
@@ -442,8 +446,10 @@ $\Lambda_3$ & 1 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 & 1 & 1 \\
 
 Look at the last row of \cref{tab:family23-examples}: the $4$-point downward
 claw $\Lambda_3 = \{a_1, a_2, a_3 < t\}$ has $\Aut(\Lambda_3) \cong S_3$
-(nonabelian), $\dim(\Lambda_3) = 2$ (failing $\dim \le 1$), yet satisfies
-$\mathrm{Hyp}$, $\mathrm{DP}$, $\HFPP$, and $\FPP$. Meanwhile $\Sigma C_4$
+(nonabelian), $\dim(\Lambda_3) = 2$ (failing $\dim \le 1$), yet is
+hyperconnected, has a dispersion point, and satisfies both the homeomorphism
+fixed-point property and the fixed-point property. Meanwhile $\Sigma C_4$
 has three $2$-element antichain layers with every element of a lower layer
 below every element of a higher layer, so $\Aut(\Sigma C_4) \cong (\Z/2)^3$
-is abelian while failing $\HFPP$ (swapping every layer simultaneously).
+is abelian while failing the homeomorphism fixed-point property (swapping every
+layer simultaneously).

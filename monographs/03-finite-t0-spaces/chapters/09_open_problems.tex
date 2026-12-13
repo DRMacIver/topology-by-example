@@ -44,9 +44,9 @@ In the Hasse diagram (\cref{fig:open-22851dff}), $X_{93}$ has $93$ points, $213$
   \label{fig:open-22851dff}
 \end{figure}
 
-\begin{proposition}[Acyclicity, $\FPP$, and fundamental group presentation of $X_{93}$]
+\begin{proposition}[Acyclicity, the fixed-point property, and fundamental group presentation of $X_{93}$]
 \label{prop:x93-acyclic}
-The space $X_{93}$ (\cref{fig:open-22851dff}) is path-connected, integrally acyclic ($\tilde{H}_n(X_{93}; \Z) = 0$ for all $n \ge 0$), has Euler characteristic $\chi(X_{93}) = 1$, and satisfies the fixed-point property $\FPP$. Its fundamental group has the balanced $2$-generator, $2$-relator presentation of total length $21$
+The space $X_{93}$ (\cref{fig:open-22851dff}) is path-connected, integrally acyclic ($\tilde{H}_n(X_{93}; \Z) = 0$ for all $n \ge 0$), has Euler characteristic $\chi(X_{93}) = 1$, and satisfies the fixed-point property. Its fundamental group has the balanced $2$-generator, $2$-relator presentation of total length $21$
 \[
   \pi_1(X_{93}) \;\cong\; \langle a, b \mid AbbAbAABBA,\; AAAbbABAbaB \rangle \qquad (A = a^{-1},\; B = b^{-1}),
 \]
@@ -67,13 +67,13 @@ Counting the net exponents of $a$ and $b$ in $r_1 = AbbAbAABBA$ (five $A$'s, thr
   \qquad
   \det(M) \;=\; (-5)(1) - (1)(-4) \;=\; -1 \in \Z^\times.
 \]
-Since $M$ is invertible over $\Z$, we have $H_1(X_{93}; \Z) \cong \pi_1(X_{93})^{\mathrm{ab}} \cong \Z^2 / M\Z^2 = 0$. From $\chi(X_{93}) = \operatorname{rank} H_0 - \operatorname{rank} H_1 + \operatorname{rank} H_2 = 1 - 0 + \operatorname{rank} H_2 = 1$, the free abelian group $H_2(X_{93}; \Z)$ has rank $0$ and therefore vanishes. Thus $\tilde{H}_n(X_{93}; \Z) = 0$ for all $n \ge 0$. Finally, since $X_{93}$ is integrally (hence rationally) acyclic, the finite-space Lefschetz fixed-point theorem (\cref{thm:lefschetz-finite}) implies that $X_{93}$ has $\FPP$.
+Since $M$ is invertible over $\Z$, we have $H_1(X_{93}; \Z) \cong \pi_1(X_{93})^{\mathrm{ab}} \cong \Z^2 / M\Z^2 = 0$. From $\chi(X_{93}) = \operatorname{rank} H_0 - \operatorname{rank} H_1 + \operatorname{rank} H_2 = 1 - 0 + \operatorname{rank} H_2 = 1$, the free abelian group $H_2(X_{93}; \Z)$ has rank $0$ and therefore vanishes. Thus $\tilde{H}_n(X_{93}; \Z) = 0$ for all $n \ge 0$. Finally, since $X_{93}$ is integrally (hence rationally) acyclic, the finite-space Lefschetz fixed-point theorem (\cref{thm:lefschetz-finite}) implies that $X_{93}$ has the fixed-point property.
 \end{proof}
 
 \section{Interrelations Among the Four Open Questions on $X_{93}$}
 \label{sec:x93-open}
 
-Although \cref{prop:x93-acyclic} settles twenty-eight of the thirty-two study properties of $X_{93}$ (including connectedness, non-normality, non-semiregularity, $\dim > 1$, rigidity, $\FPP$, $H_1 = 0$, integral and rational acyclicity, torsion-free homology, and $\chi = 1$), the four non-homological homotopy invariants remain open:
+Although \cref{prop:x93-acyclic} settles twenty-eight of the thirty-two study properties of $X_{93}$ (including connectedness, non-normality, non-semiregularity, $\dim > 1$, rigidity, the fixed-point property, $H_1 = 0$, integral and rational acyclicity, torsion-free homology, and $\chi = 1$), the four non-homological homotopy invariants remain open:
 
 \begin{openproblem}[Fundamental group and asphericity of $X_{93}$]
 \label{open:22851dff}
@@ -89,7 +89,7 @@ Let $G = \langle a, b \mid AbbAbAABBA,\; AAAbbABAbaB \rangle = \pi_1(X_{93})$.
 These four questions are tightly coupled by the obstruction theorems of \cref{ch:obstructions-asphericity-c1}. Because $H_1(X_{93}; \Z) = G^{\mathrm{ab}} = 0$, the group $G$ is \emph{perfect} ($G = [G, G]$), so $G$ is abelian if and only if $G = 1$. Moreover:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Hurewicz--Whitehead collapse (\cref{thm:hurewicz-acyclic}):} If (1) holds ($G = 1$), then $X_{93}$ is simply connected and integrally acyclic, hence weakly contractible and aspherical; thus (1) forces (2), (3), and (4) to hold simultaneously.
-  \item \textbf{Hatcher's Proposition~2.45 (\cref{thm:hatcher-245} and \cref{cor:hatcher-245}):} If (4) holds ($X_{93}$ is aspherical), then $G$ is automatically torsion-free, so (4) $\implies$ (3). Furthermore, by \cref{cor:hatcher-245}(1), an aspherical finite $T_0$ space with finite $\pi_1$ is simply connected, so under (4) we have (2) $\iff$ (1).
+  \item \textbf{Hatcher's Proposition~2.45 (\cref{thm:hatcher-245} and \cref{cor:hatcher-245}):} If (4) holds ($X_{93}$ is aspherical), then $G$ is automatically torsion-free, so (4) implies (3). Furthermore, by \cref{cor:hatcher-245}(1), an aspherical finite $T_0$ space with finite $\pi_1$ is simply connected, so under (4) statement (2) holds if and only if (1) holds.
   \item \textbf{Finite nontrivial perfect groups:} If (2) holds while (1) fails (so $G$ is a nontrivial finite perfect group, such as $A_5$ or $\mathrm{SL}_2(\mathbb{F}_5)$), then every nontrivial element of $G$ has finite order, refuting (3) and hence refuting (4).
 \end{itemize}
 Consequently, out of the $2^4 = 16$ formal truth assignments to questions (1)--(4), only five are mathematically consistent:
@@ -97,7 +97,7 @@ Consequently, out of the $2^4 = 16$ formal truth assignments to questions (1)--(
 \small
 \begin{tabular}{cccc l}
 \toprule
-(1) $G = 1$ & (2) Fin.\ $G$ & (3) TF $G$ & (4) Asph. & Geometric / group-theoretic scenario \\
+(1) $G = 1$ & (2) Finite $G$ & (3) Torsion-free $G$ & (4) Aspherical & Geometric / group-theoretic scenario \\
 \midrule
 $\mathbf{T}$ & $\mathbf{T}$ & $\mathbf{T}$ & $\mathbf{T}$ & Weakly contractible ($X_{93} \simeq *$) \\
 $\mathbf{F}$ & $\mathbf{T}$ & $\mathbf{F}$ & $\mathbf{F}$ & Nontrivial finite perfect group $G$ \\
@@ -126,10 +126,10 @@ While \cref{thm:global-2260} completely settles the \emph{existence} problem for
 
 \begin{openproblem}[Minimal finite $T_0$ models with the fixed-point property]
 \label{open:min-fpp-surfaces}
-For a given finite CW-complex $K$---such as the $2$-sphere $S^2$ ($\chi = 2$), the $2$-torus $T^2$ ($\chi = 0$), the Klein bottle $K^2$ ($\chi = 0$), or the closed orientable surface $\Sigma_2$ of genus~$2$ ($\chi = -2$)---what is the minimum cardinality of a finite $T_0$ space $X$ with $|\Ord(X)| \simeq K$ that satisfies the fixed-point property $\FPP$? In particular:
+For a given finite CW-complex $K$---such as the $2$-sphere $S^2$ ($\chi = 2$), the $2$-torus $T^2$ ($\chi = 0$), the Klein bottle $K^2$ ($\chi = 0$), or the closed orientable surface $\Sigma_2$ of genus~$2$ ($\chi = -2$)---what is the minimum cardinality of a finite $T_0$ space $X$ with $|\Ord(X)| \simeq K$ that satisfies the fixed-point property? In particular:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item Without $\FPP$, Barmak and Minian \cite{barmak-minian2007,barmak2011} established sharp minimal cardinalities for small spheres (e.g.\ $|S^2|_{\min} = 6$ via $\Sigma C_4$). How many points are required to add $\FPP$ to $S^2$, $T^2$, $K^2$, and $\Sigma_2$?
-  \item Is $23$ the exact minimum cardinality of a finite $T_0$ model of the Klein bottle $K^2$ with $\FPP$?
+  \item Without the fixed-point property, Barmak and Minian \cite{barmak-minian2007,barmak2011} established sharp minimal cardinalities for small spheres (e.g.\ $|S^2|_{\min} = 6$ via $\Sigma C_4$). How many points are required to add the fixed-point property to $S^2$, $T^2$, $K^2$, and $\Sigma_2$?
+  \item Is $23$ the exact minimum cardinality of a finite $T_0$ model of the Klein bottle $K^2$ with the fixed-point property?
 \end{enumerate}
 \end{openproblem}
 
@@ -149,22 +149,22 @@ with $1{,}976$ of the $2{,}260$ profiles satisfying $\mu(r) < 200$. How sharply 
 
 Substantial reductions in $\max_r \mu(r)$ would likely come from two directions: (i) finding smaller base models for the torsion-homology, aspherical, $H_1 = 0$ seam cores (currently $416$ to $634$ points before rigid/semiregular lifting), and (ii) designing direct symmetry-breaking decorations that avoid the $2\times$ to $3\times$ cardinality overhead of general-purpose product-layer orbit separation (\cref{thm:op-product}(4c)) and full rigid semiregular completion (\cref{prop:sparse-semireg}(2)--(3)).
 
-\begin{remark}[Benchmark upper bounds vs.\ non-$\FPP$ minima]
-To frame \cref{open:min-fpp-surfaces,open:min-acyclic-nonasph,open:minimax-2260} quantitatively, the table below records the sharpest known cardinalities in the present monograph alongside classical minimal finite $T_0$ models without $\FPP$ \cite{barmak-minian2007,barmak2011}:
+\begin{remark}[Benchmark upper bounds vs.\ minima without the fixed-point property]
+To frame \cref{open:min-fpp-surfaces,open:min-acyclic-nonasph,open:minimax-2260} quantitatively, the table below records the sharpest known cardinalities in the present monograph alongside classical minimal finite $T_0$ models without the fixed-point property \cite{barmak-minian2007,barmak2011}:
 \begin{center}
 \small
 \begin{tabular}{lcc l}
 \toprule
-Target class / homotopy type & Without $\FPP$ & With $\FPP$ (upper bound) & Status \\
+Target class / homotopy type & Without fixed-pt & With fixed-pt (bound) & Status \\
 \midrule
-$2$-sphere $S^2$ & $6$ ($\Sigma C_4$, exact) & open & Minimal $\FPP$ model unknown \\
-$2$-torus $T^2$ & $16$ (\cref{prop:torus-16}) & open & Minimal $\FPP$ model unknown \\
+$2$-sphere $S^2$ & $6$ ($\Sigma C_4$, exact) & open & Minimal fixed-point model unknown \\
+$2$-torus $T^2$ & $16$ (\cref{prop:torus-16}) & open & Minimal fixed-point model unknown \\
 Klein bottle $K^2$ & $16$ (\cref{prop:klein-16-24}) & $23$ (\cref{thm:klein-23}) & Is $23$ exact minimum? \\
-Genus-$2$ surface $\Sigma_2$ & $46$ (\cref{ex:genus2-46}) & open & Minimal $\FPP$ model unknown \\
-Acyclic, non-aspherical & $84$ (\cref{thm:acyclic84}) & $84$ (auto.\ $\FPP$) & Is $n_{\mathrm{ac}} < 50$ possible? \\
+Genus-$2$ surface $\Sigma_2$ & $46$ (\cref{ex:genus2-46}) & open & Minimal fixed-point model unknown \\
+Acyclic, non-aspherical & $84$ (\cref{thm:acyclic84}) & $84$ (automatic) & Is $n_{\mathrm{ac}} < 50$ possible? \\
 Worst of $2{,}260$ profiles & --- & $987$ & Is $\max_r \mu(r) \le 300$? \\
 \bottomrule
 \end{tabular}
 \end{center}
-Notice that for $S^2$, $T^2$, $K^2$, and $\Sigma_2$, the classical minimal finite $T_0$ models all admit fixed-point-free automorphisms (or beat-retract onto a fixed-point-free core), so achieving $\FPP$ forces genuine extra combinatorial complexity beyond the homotopy-minimal core. By contrast, every integrally acyclic finite $T_0$ space automatically satisfies $\FPP$ by \cref{thm:lefschetz-finite}, so the minimality problem for acyclic non-aspherical spaces (\cref{open:min-acyclic-nonasph}) is purely a question of minimising the size of a finite poset with $\tilde{H}_*(X; \Z) = 0$ and $\pi_n(X) \neq 0$ for some $n \ge 2$.
+Notice that for $S^2$, $T^2$, $K^2$, and $\Sigma_2$, the classical minimal finite $T_0$ models all admit fixed-point-free automorphisms (or beat-retract onto a fixed-point-free core), so achieving the fixed-point property forces genuine extra combinatorial complexity beyond the homotopy-minimal core. By contrast, every integrally acyclic finite $T_0$ space automatically satisfies the fixed-point property by \cref{thm:lefschetz-finite}, so the minimality problem for acyclic non-aspherical spaces (\cref{open:min-acyclic-nonasph}) is purely a question of minimising the size of a finite poset with $\tilde{H}_*(X; \Z) = 0$ and $\pi_n(X) \neq 0$ for some $n \ge 2$.
 \end{remark}

@@ -3,10 +3,8 @@
 
 \begin{summarybox}[Chapter Summary]
 \textbf{Study properties defined and motivated (Family~1, 9 properties):}
-empty ($\emptyset$), singleton ($|X|=1$), indiscrete ($\mathrm{Ind}$), discrete
-($\mathrm{Disc}$), almost discrete ($\mathrm{ADisc}$), normal ($T_4^*$),
-completely normal ($T_5^*$), semiregular ($\mathrm{SR}$), and extremally
-disconnected ($\mathrm{ED}$).\\
+empty, singleton, indiscrete, discrete, almost discrete, normal, completely
+normal, semiregular, and extremally disconnected.\\
 \textbf{Central theme:} Although higher point-separation axioms ($T_1$, $T_2$,
 $T_3^*$, $T_{3.5}^*$) collapse to discreteness in finite $T_0$ spaces
 (\cref{prop:ambient-finite-t0}), unbundled closed-set separation, regularity of
@@ -38,11 +36,11 @@ become vacuous. Four properties of Family~1 capture these extremal regimes.
 \label{def:size-ind-disc}
 Let $X$ be a finite $T_0$ topological space.
 \begin{enumerate}
-  \item $X$ is \textbf{empty} ($\emptyset$) if $|X| = 0$.
-  \item $X$ is a \textbf{singleton} ($|X| = 1$) if $X$ has exactly one point.
-  \item $X$ is \textbf{indiscrete} ($\mathrm{Ind}$) if the only open subsets of
+  \item $X$ is \textbf{empty} if $|X| = 0$.
+  \item $X$ is a \textbf{singleton} if $|X| = 1$.
+  \item $X$ is \textbf{indiscrete} if the only open subsets of
         $X$ are $\emptyset$ and $X$.
-  \item $X$ is \textbf{discrete} ($\mathrm{Disc}$) if every subset of $X$ is
+  \item $X$ is \textbf{discrete} if every subset of $X$ is
         open (equivalently, every singleton $\{x\}$ is open, i.e., every point
         of $X$ is isolated).
 \end{enumerate}
@@ -52,11 +50,8 @@ In unrestricted topology, indiscrete spaces exist in every cardinality and form
 the opposite extreme from discrete spaces. Imposing $T_0$ separation collapses
 indiscreteness completely: if $|X| \ge 2$ and $x \neq y$, then $T_0$ supplies
 an open set containing one of $x, y$ and omitting the other, which is neither
-$\emptyset$ nor $X$. Consequently, for a finite $T_0$ space,
-\[
-  \mathrm{Ind} \;\Longleftrightarrow\; |X| \le 1 \;\Longleftrightarrow\;
-  (\emptyset \lor |X|=1).
-\]
+$\emptyset$ nor $X$. Consequently, a finite $T_0$ space is indiscrete if and only if $|X| \le 1$,
+that is, if and only if $X$ is empty or a singleton.
 In particular, every indiscrete finite $T_0$ space is automatically discrete.
 
 Discreteness, by contrast, occurs in every finite cardinality $n \ge 0$ via the
@@ -66,9 +61,8 @@ is discrete if and only if every element of $(X, \le)$ is maximal, i.e.,
 $(X, \le)$ is an \emph{antichain} (no strict inequalities $x < y$ exist). As we
 saw in \cref{prop:ambient-finite-t0}(4), discreteness also coincides with $T_1$,
 $T_2$, $T_3^*$, $T_{3.5}^*$, and metrizability, as well as with the condition
-that every open set is closed (if every upper set is also a lower set, then
-$x \le y \implies y \in \up{x} \implies x \in \up{y} \implies y \le x \implies
-x = y$).
+that every open set is closed (if every upper set is also a lower set, then $x \le y$ gives $y \in \up{x}$,
+hence $x \in \up{y}$, so $y \le x$ and thus $x = y$).
 
 % ============================================================================
 \section{Almost Discrete Spaces: A Unique Non-Isolated Point}
@@ -83,9 +77,9 @@ one-point compactification of a discrete space or the Fort space~\cite{steen-see
 it to mean a space with \emph{exactly one non-isolated point}. Our study adopts
 the latter, genuinely non-degenerate notion.
 
-\begin{definition}[Almost discrete space ($\mathrm{ADisc}$)]
+\begin{definition}[Almost discrete space]
 \label{def:almost-discrete}
-A topological space $X$ is \textbf{almost discrete} ($\mathrm{ADisc}$) if it
+A topological space $X$ is \textbf{almost discrete} if it
 has \emph{exactly one non-isolated point}: there exists $p \in X$ such that
 $\{p\}$ is not open, and $\{x\}$ is open for every $x \in X \setminus \{p\}$.
 \end{definition}
@@ -110,20 +104,20 @@ Let $X$ be a finite $T_0$ space.
         maximal elements strictly above $p$, and $I$ is a (possibly empty)
         antichain of isolated points incomparable to $p$ and to $S$.
   \item \textbf{Disjointness from discreteness:} No discrete space is almost
-        discrete ($\mathrm{Disc} \land \mathrm{ADisc} \implies \bot$). In
-        particular, $\emptyset$ and $\{*\}$ fail $\mathrm{ADisc}$, and every
-        almost discrete finite $T_0$ space has $|X| \ge 2$.
+        discrete. In particular, neither $\emptyset$ nor $\{*\}$ is almost
+        discrete, and every almost discrete finite $T_0$ space has $|X| \ge 2$.
   \item \textbf{Forced separation and symmetry:} Every almost discrete finite
-        $T_0$ space is completely normal ($T_5^*$, hence normal $T_4^*$), has
-        covering dimension $\dim(X) = 0 \le 1$, and satisfies $\HFPP$.
-  \item \textbf{The $\mathrm{ED}$/$\mathrm{SR}$ dichotomy:} Let $X$ be almost
-        discrete with unique nonmaximal point $p$ and $S = \up{p} \setminus \{p\}$.
+        $T_0$ space is completely normal (and hence normal), has covering
+        dimension $\dim(X) = 0 \le 1$, and satisfies the homeomorphism
+        fixed-point property.
+  \item \textbf{The extremal-disconnectedness/semiregularity dichotomy:} Let
+        $X$ be almost discrete with unique nonmaximal point $p$ and
+        $S = \up{p} \setminus \{p\}$.
         \begin{itemize}
           \item If $|S| = 1$ (so $X \cong \mathbb{S} \sqcup D_{|I|}$), then $X$
-                is extremally disconnected ($\mathrm{ED}$) and \emph{not}
-                semiregular ($\neg\mathrm{SR}$).
-          \item If $|S| \ge 2$, then $X$ is semiregular ($\mathrm{SR}$) and
-                \emph{not} extremally disconnected ($\neg\mathrm{ED}$).
+                is extremally disconnected and \emph{not} semiregular.
+          \item If $|S| \ge 2$, then $X$ is semiregular and \emph{not}
+                extremally disconnected.
         \end{itemize}
 \end{enumerate}
 \end{proposition}
@@ -139,16 +133,17 @@ element of $I$ lies below $p$ (since elements of $I$ are maximal). Thus the
 only strict order relations in $X$ are $p < s$ for $s \in S$.
 
 (2) In a discrete space every point is isolated, so no non-isolated point $p$
-exists; hence $\mathrm{Disc} \land \mathrm{ADisc} \implies \bot$, and
+exists; hence no discrete space is almost discrete, and
 $|X| = 1 + |S| + |I| \ge 2$.
 
 (3) Every element $x \in X$ has principal down-set $\dn{x} = \{p, x\}$ (if
 $x \in S$) or $\dn{x} = \{x\}$ (if $x \in \{p\} \cup I$). In every case $\dn{x}$
-is a chain of length at most $2$, so $X$ is completely normal ($T_5^*$) by
+is a chain of length at most $2$, so $X$ is completely normal by
 \cref{thm:order-separation}(4), and every element lies above a unique minimal
 element (so $\dim(X) = 0$). Moreover, any order automorphism
 $h \in \Aut(X)$ preserves nonmaximality; since $p$ is the unique nonmaximal
-element of $X$, every $h \in \Aut(X)$ satisfies $h(p) = p$, proving $\HFPP$.
+element of $X$, every $h \in \Aut(X)$ satisfies $h(p) = p$, proving the
+homeomorphism fixed-point property.
 
 (4) Suppose $|S| = 1$, say $S = \{s\}$. Then every element of $\{p, s\}$ lies
 below the unique maximal element $s$, and every $x \in I$ lies below the unique
@@ -158,7 +153,7 @@ $\Int(\cl{\{s\}}) = \{p, s\} \neq \{s\}$; thus $\{s\}$ is not regular open and
 cannot be a union of regular open sets, so $X$ is not semiregular.
 
 Now suppose $|S| \ge 2$. Then $p$ lies below at least two distinct maximal
-elements, so $X$ fails $\mathrm{ED}$ by \cref{thm:order-separation}(5). To see
+elements, so $X$ is not extremally disconnected by \cref{thm:order-separation}(5). To see
 that $X$ is semiregular, we check that every minimal open neighbourhood
 $\up{x}$ is regular open ($\Int(\cl{\up{x}}) = \up{x}$):
 \begin{itemize}
@@ -180,10 +175,12 @@ The smallest almost discrete finite $T_0$ space is the $2$-point Sierpi\'nski
 space $\mathbb{S} = \{0 < 1\}$ ($|S| = 1, |I| = 0$): it is connected,
 hereditarily connected, rigid, extremally disconnected, and not semiregular.
 Adding an isolated point gives $\mathbb{S} \sqcup \{*\}$ ($|S| = 1, |I| = 1$),
-which is disconnected, still $\mathrm{ADisc}$, $\mathrm{ED}$, and rigid.
-Increasing $|S|$ to $2$ gives the $3$-point $V$-poset $V = \{p < s_1, p < s_2\}$
-($|S| = 2, |I| = 0$): it is connected, ultraconnected, completely normal,
-semiregular, non-rigid ($\Aut(V) \cong \Z/2$), and satisfies $\FPP$ and $\HFPP$.
+which is disconnected, still almost discrete, extremally disconnected, and
+rigid. Increasing $|S|$ to $2$ gives the $3$-point $V$-poset
+$V = \{p < s_1, p < s_2\}$ ($|S| = 2, |I| = 0$): it is connected,
+ultraconnected, completely normal, semiregular, non-rigid
+($\Aut(V) \cong \Z/2$), and satisfies both the fixed-point property and the
+homeomorphism fixed-point property.
 \end{example}
 
 % ============================================================================
@@ -209,10 +206,10 @@ Let $X$ be a topological space.
         normal (equivalently, any two separated subsets $A, B \subseteq X$,
         meaning $\cl{A} \cap B = \emptyset = A \cap \cl{B}$, admit disjoint
         open neighbourhoods~\cite{engelking1989}).
-  \item $X$ is \textbf{semiregular} ($\mathrm{SR}$) if its regular open sets
+  \item $X$ is \textbf{semiregular} if its regular open sets
         (open sets $U$ satisfying $U = \Int(\cl{U})$) form a basis for the
         topology.
-  \item $X$ is \textbf{extremally disconnected} ($\mathrm{ED}$) if the closure
+  \item $X$ is \textbf{extremally disconnected} if the closure
         $\cl{U}$ of every open subset $U \subseteq X$ is open (equivalently,
         any two disjoint open subsets have disjoint closures).
 \end{enumerate}
@@ -225,27 +222,27 @@ and discreteness axioms in Family~1.
 \label{thm:order-separation}
 Let $X$ be a finite $T_0$ space with specialisation poset $(X, \le)$.
 \begin{enumerate}
-  \item \textbf{Indiscrete ($\mathrm{Ind}$):} $X$ is indiscrete if and only if
+  \item \textbf{Indiscrete:} $X$ is indiscrete if and only if
         $|X| \le 1$.
-  \item \textbf{Discrete ($\mathrm{Disc}$):} $X$ is discrete if and only if
-        $(X, \le)$ is an antichain ($\forall a, b,\, a \le b \implies a = b$).
-  \item \textbf{Almost discrete ($\mathrm{ADisc}$):} $X$ is almost discrete if
+  \item \textbf{Discrete:} $X$ is discrete if and only if
+        $(X, \le)$ is an antichain (whenever $a \le b$, we have $a = b$).
+  \item \textbf{Almost discrete:} $X$ is almost discrete if
         and only if $(X, \le)$ has a unique nonmaximal element.
-  \item \textbf{Normal ($T_4^*$):} $X$ is normal if and only if every point
+  \item \textbf{Normal:} $X$ is normal if and only if every point
         $x \in X$ lies above a unique minimal element of $(X, \le)$
         (equivalently, every connected component of $X$ has a unique least
         element $\bot$). Moreover, in a normal finite $T_0$ space, any two
         disjoint closed sets are separated by \emph{clopen} sets.
-  \item \textbf{Completely normal ($T_5^*$):} $X$ is completely normal if and
+  \item \textbf{Completely normal:} $X$ is completely normal if and
         only if for every $x \in X$, the principal lower set $\dn{x}$ is a
         chain (equivalently, no two incomparable elements of $X$ share a common
         upper bound, i.e., $(X, \le)$ is a disjoint union of rooted trees
         growing upward).
-  \item \textbf{Extremally disconnected ($\mathrm{ED}$):} $X$ is extremally
+  \item \textbf{Extremally disconnected:} $X$ is extremally
         disconnected if and only if every point $x \in X$ lies below a unique
         maximal element of $(X, \le)$ (equivalently, every connected component
         of $X$ has a unique greatest element $\top$).
-  \item \textbf{Semiregular ($\mathrm{SR}$):} $X$ is semiregular if and only if
+  \item \textbf{Semiregular:} $X$ is semiregular if and only if
         every minimal open neighbourhood $\up{x}$ is regular open, i.e.,
         for all $x, y \in X$:
         \[
@@ -344,12 +341,13 @@ $C \times [0, 1]$ if $\top \in U$ and $U \times [0, 1)$ if $\top \notin U$).
 \label{sec:semiregularity-examples}
 % ============================================================================
 
-Among the nine properties of Family~1, semiregularity ($\mathrm{SR}$) is the
-most combinatorially subtle. Unlike $T_4^*$ and $\mathrm{ED}$, it is not
-self-dual under reversing the partial order: the $V$-poset $\{p < s_1, p < s_2\}$
-is semiregular, whereas its order-dual $\Lambda = \{a_1 < t, a_2 < t\}$ is not.
-The criterion of \cref{thm:order-separation}(7) yields two especially useful
-tests for checking $\mathrm{SR}$ by hand:
+Among the nine properties of Family~1, semiregularity is the most
+combinatorially subtle. Unlike normality and extremal disconnectedness, it is
+not self-dual under reversing the partial order: the $V$-poset
+$\{p < s_1, p < s_2\}$ is semiregular, whereas its order-dual
+$\Lambda = \{a_1 < t, a_2 < t\}$ is not. The criterion of
+\cref{thm:order-separation}(7) yields two especially useful tests for checking
+semiregularity by hand:
 
 \begin{proposition}[Consequences of semiregularity in finite $T_0$ spaces]
 \label{prop:sr-consequences}
@@ -358,7 +356,7 @@ Let $X$ be a finite $T_0$ space.
   \item If $X$ is semiregular, then every nonmaximal element of $(X, \le)$ lies
         below at least two distinct maximal elements of $(X, \le)$.
   \item If $X$ is both semiregular and extremally disconnected, then $X$ is
-        discrete ($\mathrm{SR} \land \mathrm{ED} \implies \mathrm{Disc}$).
+        discrete.
   \item A $2$-layer poset (height at most $1$) is semiregular if and only if
         every minimal element $x$ that is not maximal lies below at least two
         maximal elements (i.e., $|M_x| \ge 2$ where
@@ -384,7 +382,8 @@ Necessity of $|M_x| \ge 2$ for every minimal nonmaximal $x$ is~(1). If
 $x \neq y$ are distinct minimal nonmaximal elements with $M_y \subseteq M_x$,
 then every $z \ge y$ either equals $y$ (which shares any $m \in M_y \subseteq M_x$
 as an upper bound with $x$) or belongs to $M_y \subseteq M_x$ (hence lies above
-$x$); thus $y \in \Int(\cl{\up{x}}) \setminus \up{x}$, violating $\mathrm{SR}$.
+$x$); thus $y \in \Int(\cl{\up{x}}) \setminus \up{x}$, contradicting
+semiregularity.
 Conversely, assume $|M_x| \ge 2$ for all minimal nonmaximal $x$ and
 $M_y \not\subseteq M_x$ for all distinct minimal nonmaximal $x \neq y$. For any
 isolated point $p$ (both minimal and maximal), $\up{p} = \{p\}$ is clopen and
@@ -396,7 +395,7 @@ any minimal nonmaximal element $x$, $\up{x} = \{x\} \cup M_x$; if
 $y \in \Int(\cl{\up{x}})$, then every maximal $m \ge y$ must meet $\up{x}$ and
 hence belong to $M_x$. If $y$ is maximal then $y \in M_x \subseteq \up{x}$; if
 $y$ is minimal nonmaximal then $M_y \subseteq M_x$, which by assumption forces
-$y = x \in \up{x}$. Thus every $\up{x}$ is regular open, proving $\mathrm{SR}$.
+$y = x \in \up{x}$. Thus every $\up{x}$ is regular open, proving that $X$ is semiregular.
 \end{proof}
 
 Notice how cleanly~(3) decides small $2$-layer spaces: in the $4$-point crown
@@ -429,10 +428,9 @@ $C_6$ (6-crown) & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
 \end{table}
 
 \Cref{tab:family1-examples} illustrates how cleanly the nine properties of
-Family~1 separate small posets. Notice in particular how $T_4^*$ and $T_5^*$
-diverge as soon as a connected component has a unique bottom element $\bot$
-together with a diamond $\{a, b\} < c$ above it: the $5$-point diamond
-$\{\bot < a, b < \top\}$ is normal ($T_4^*$, since every element lies above
-$\bot$) and extremally disconnected ($\mathrm{ED}$, since every element lies
-below $\top$), yet fails complete normality ($T_5^*$) because $\dn{\top}$ is
-not a chain.
+Family~1 separate small posets. Notice in particular how normality and complete
+normality diverge as soon as a connected component has a unique bottom element
+$\bot$ together with a diamond $\{a, b\} < c$ above it: the $5$-point diamond
+$\{\bot < a, b < \top\}$ is normal (since every element lies above $\bot$) and
+extremally disconnected (since every element lies below $\top$), yet fails
+complete normality because $\dn{\top}$ is not a chain.

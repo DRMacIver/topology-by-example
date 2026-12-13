@@ -150,8 +150,8 @@ elements are closed points, and maximal elements are open (isolated) points.
 Note that swapping $X$ for $X^{\mathrm{op}}$ preserves the order complex
 $\Ord(X)$ (hence all homotopy and homology invariants), connectedness,
 biconnectedness, dispersion points, and automorphism groups, while exchanging
-normality ($T_4^*$) with extremal disconnectedness ($\mathrm{ED}$) and
-ultraconnectedness ($\mathrm{Ult}$) with hyperconnectedness ($\mathrm{Hyp}$).
+normality with extremal disconnectedness and ultraconnectedness with
+hyperconnectedness.
 \end{remark}
 
 % ============================================================================
@@ -255,7 +255,8 @@ $C(X, Y)$ is $T_0$.
 
 Because of \cref{prop:ambient-finite-t0}, all topological diversity among
 finite $T_0$ spaces concentrates in five genuinely non-trivial arenas:
-unbundled separation and regularity ($T_4^*, T_5^*, \mathrm{SR}, \mathrm{ED}$),
+unbundled separation and regularity (normality, complete normality,
+semiregularity, and extremal disconnectedness),
 connectedness and covering dimension, automorphism symmetry and fixed-point
 properties, homotopy and fundamental groups, and singular homology and Euler
 characteristic.
@@ -277,34 +278,33 @@ strictly to the following conventions:
         are lower sets, minimal elements are closed points, and maximal
         elements are isolated (open) points. Hasse diagrams are always drawn
         upward: $x < y$ places $y$ above $x$.
-  \item \textbf{Unbundled separation:} Normality ($T_4^*$), complete normality
-        ($T_5^*$), semiregularity ($\mathrm{SR}$), and extremal
-        disconnectedness ($\mathrm{ED}$) do \emph{not} assume $T_1$ or $T_2$.
-  \item \textbf{Almost discrete ($\mathrm{ADisc}$):} A space $X$ is
+  \item \textbf{Unbundled separation:} Normality, complete normality,
+        semiregularity, and extremal disconnectedness do \emph{not} assume
+        $T_1$ or $T_2$.
+  \item \textbf{Almost discrete:} A space $X$ is
         \emph{almost discrete} if it has \emph{exactly one non-isolated point},
         i.e., there exists $p \in X$ such that $\{p\}$ is not open and $\{x\}$
         is open for every $x \neq p$. In a finite $T_0$ space, this means
         $(X, \le)$ has a unique nonmaximal element. In particular, discrete
         spaces---including $\emptyset$ and $\{*\}$---are \emph{never} almost
         discrete.
-  \item \textbf{Connectedness and dispersion points ($\mathrm{C}, \mathrm{DP}$):}
+  \item \textbf{Connectedness and dispersion points:}
         A space $X$ is connected if it cannot be partitioned into two disjoint
         nonempty clopen subsets (so $\emptyset$ is vacuously connected). A
-        space $X$ \emph{has a dispersion point} ($\mathrm{DP}$) if $X$ is
+        space $X$ \emph{has a dispersion point} if $X$ is
         connected and there exists $p \in X$ such that $X \setminus \{p\}$ is
         totally disconnected. Under this definition, the singleton $\{*\}$
         \emph{has} a dispersion point (since $\{*\} \setminus \{*\} = \emptyset$
         is totally disconnected), whereas $\emptyset$ does \emph{not} (since no
         point $p \in \emptyset$ exists).
   \item \textbf{Componentwise homotopy and homology quantification:} Simple
-        connectedness ($\mathrm{SC}$), integral acyclicity ($\mathrm{Acyc}$),
-        and rational acyclicity ($\Q\text{-Acyc}$) require $X$ to be
-        \emph{nonempty and path-connected}. By contrast, asphericity
-        ($\mathrm{Asph}$: $\pi_n(X, x) = 0$ for all $n \ge 2$ and all
-        $x \in X$) and the three fundamental-group properties ($\mathrm{Ab}\pi_1$,
-        $\mathrm{Fin}\pi_1$, $\mathrm{TF}\pi_1$) quantify universally over all
-        basepoints $x \in X$; they therefore hold on a disjoint union if and
-        only if they hold on every component, and hold vacuously on $\emptyset$.
+        connectedness, integral acyclicity, and rational acyclicity require $X$
+        to be \emph{nonempty and path-connected}. By contrast, asphericity
+        ($\pi_n(X, x) = 0$ for all $n \ge 2$ and all $x \in X$) and the three
+        fundamental-group properties (abelian, finite, and torsion-free
+        fundamental group) quantify universally over all basepoints $x \in X$;
+        they therefore hold on a disjoint union if and only if they hold on
+        every component, and hold vacuously on $\emptyset$.
 \end{itemize}
 
 \paragraph{The $5$-block $32$-bit profile vector.}
@@ -350,27 +350,20 @@ Our thirty-two study properties (\cref{app:properties}) organise into five
 thematic families corresponding to the five blocks of the profile vector:
 \begin{enumerate}
   \item \textbf{Size, discreteness, and separation ($9$ properties):}
-        empty ($\emptyset$), singleton ($|X|=1$), indiscrete ($\mathrm{Ind}$),
-        discrete ($\mathrm{Disc}$), almost discrete ($\mathrm{ADisc}$),
-        normal ($T_4^*$), completely normal ($T_5^*$), semiregular
-        ($\mathrm{SR}$), and extremally disconnected ($\mathrm{ED}$).
+        empty, singleton, indiscrete, discrete, almost discrete, normal,
+        completely normal, semiregular, and extremally disconnected.
   \item \textbf{Connectedness and covering dimension ($7$ properties):}
-        connected ($\mathrm{C}$), hereditarily connected ($\mathrm{HC}$),
-        hyperconnected ($\mathrm{Hyp}$), ultraconnected ($\mathrm{Ult}$),
-        biconnected ($\mathrm{Bic}$), dispersion point ($\mathrm{DP}$), and
-        Lebesgue covering dimension at most one ($\dim \le 1$).
+        connected, hereditarily connected, hyperconnected, ultraconnected,
+        biconnected, having a dispersion point, and Lebesgue covering dimension
+        at most one ($\dim \le 1$).
   \item \textbf{Symmetry and fixed points ($5$ properties):}
-        uniquely homogeneous ($\mathrm{UH}$), rigid ($\mathrm{Rig}$), abelian
-        homeomorphism group ($\mathrm{AbAut}$), homeomorphism fixed-point
-        property ($\HFPP$), and fixed-point property ($\FPP$).
+        uniquely homogeneous, rigid, abelian homeomorphism group, the
+        homeomorphism fixed-point property, and the fixed-point property.
   \item \textbf{Homotopy and fundamental groups ($6$ properties):}
-        $H$-space ($H\text{-sp.}$), simply connected ($\mathrm{SC}$),
-        aspherical ($\mathrm{Asph}$), abelian $\pi_1$ ($\mathrm{Ab}\pi_1$),
-        finite $\pi_1$ ($\mathrm{Fin}\pi_1$), and torsion-free $\pi_1$
-        ($\mathrm{TF}\pi_1$).
+        $H$-space, simply connected, aspherical, abelian fundamental group,
+        finite fundamental group, and torsion-free fundamental group.
   \item \textbf{Homology and Euler characteristic ($5$ properties):}
-        integrally acyclic ($\mathrm{Acyc}$), rationally acyclic
-        ($\Q\text{-Acyc}$), torsion-free integral homology ($\mathrm{TF}H$),
+        integrally acyclic, rationally acyclic, torsion-free integral homology,
         trivial first integral homology ($H_1 = 0$), and vanishing Euler
         characteristic ($\chi = 0$).
 \end{enumerate}
@@ -408,7 +401,8 @@ Proposition~2.45 (that the fundamental group of a finite-dimensional aspherical
 complex is torsion-free~\cite{hatcher2002}) together with its homological
 corollaries cuts the count to $2{,}332$; Hurewicz--Whitehead acyclicity brings
 it to $2{,}320$; and finally our dimension-$\le 1$ fixed-point theorem
-($\dim \le 1 \land \FPP \implies \mathrm{SC}$) eliminates the last $60$
+(every finite $T_0$ space of covering dimension at most $1$ with the
+fixed-point property is simply connected) eliminates the last $60$
 impossible profiles to hit $2{,}260$ on the nose.
 
 \begin{summarybox}[Four Algebraic-Topological Strata of the $2{,}260$ Profiles]
