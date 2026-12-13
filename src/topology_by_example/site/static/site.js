@@ -440,6 +440,43 @@
     return next;
   }
 
+  // Return the index of a conflicting clause, or -1. The finder also records
+  // the clause responsible for each forced literal to reconstruct a proof.
+  function propagate(clauses, arr, reasons) {
+    var changed = true;
+    while (changed) {
+      changed = false;
+      for (var i = 0; i < clauses.length; i++) {
+        var lits = clauses[i];
+        var sat = false;
+        var undecCount = 0;
+        var undecP = -1;
+        var undecV = 0;
+        for (var j = 0; j < lits.length; j++) {
+          var code = lits[j];
+          var p = code >> 1;
+          var v = code & 1;
+          var cur = arr[p];
+          if (cur === v) { sat = true; break; }
+          if (cur === -1) {
+            undecCount++;
+            if (undecCount > 1) break;
+            undecP = p;
+            undecV = v;
+          }
+        }
+        if (sat) continue;
+        if (undecCount === 0) return i;
+        if (undecCount === 1) {
+          arr[undecP] = undecV;
+          if (reasons) reasons.set(undecP, i);
+          changed = true;
+        }
+      }
+    }
+    return -1;
+  }
+
   /* Deduce all property values (0 or 1) wholly determined by ``pins`` under the ZFC unconditional
      implication theorems in ``data.theorems`` (via unit propagation + failed-literal probing).
      Returns { values: { propIdx: 0 | 1 }, contradiction: bool }. Pure: tested in Node. */
@@ -478,39 +515,7 @@
     }
     if (contra || !zfcClauses.length) return { values: arrToObj(base), contradiction: contra };
 
-    function unitProp(arr) {
-      var changed = true;
-      while (changed) {
-        changed = false;
-        for (var i = 0; i < zfcClauses.length; i++) {
-          var lits = zfcClauses[i];
-          var sat = false;
-          var undecCount = 0;
-          var undecP = -1;
-          var undecV = 0;
-          for (var j = 0; j < lits.length; j++) {
-            var code = lits[j];
-            var p = code >> 1;
-            var v = code & 1;
-            var cur = arr[p];
-            if (cur === v) { sat = true; break; }
-            if (cur === -1) {
-              undecCount++;
-              if (undecCount > 1) break;
-              undecP = p;
-              undecV = v;
-            }
-          }
-          if (sat) continue;
-          if (undecCount === 0) return true;
-          if (undecCount === 1) {
-            arr[undecP] = undecV;
-            changed = true;
-          }
-        }
-      }
-      return false;
-    }
+    function unitProp(arr) { return propagate(zfcClauses, arr) !== -1; }
 
     if (unitProp(base)) return { values: arrToObj(base), contradiction: true };
 
@@ -1618,10 +1623,15 @@
   // diagram) opens it, on arrival and on navigation within the page; without the script the
   // link still lands on the <details>.
   function openTarget() {
-    var id = decodeURIComponent(location.hash.slice(1));
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); }
+    catch (e) { return; }
     var el = id && document.getElementById(id);
     if (!el) return;
     var opened = false;
+    if (el.matches(".dag-node rect")) el.scrollIntoView({ block: "center", inline: "center" });
+    var proof = el.matches(".cell-detail") && el.querySelector("details.derivation");
+    if (proof && !proof.open) { proof.open = true; opened = true; }
     for (var p = el.parentElement; p; p = p.parentElement) {
       if (p.tagName === "DETAILS" && !p.open) { p.open = true; opened = true; }
     }
@@ -2085,7 +2095,230 @@
     });
   }
 
+  // A partial assignment can refute a clause or force its last unknown literal.
+  // Keep just the dependency chain of a conflict, in proof order.
+  function finderConflict(data, pins) {
+    var rules = data.theorems.filter(function (t) { return t.u && t.z !== 0; });
+    var values = new Int8Array(data.props.length).fill(-1);
+    pins.forEach(function (pair) { values[pair[0]] = Number(pair[1]); });
+    var reasons = new Map();
+    var conflict = propagate(rules.map(function (t) { return t.l; }), values, reasons);
+    var steps = [];
+    function explain(index, conclusion) {
+      var rule = rules[index];
+      for (var code of rule.l) {
+        var prop = code >> 1;
+        if (reasons.has(prop)) {
+          var reason = reasons.get(prop);
+          reasons.delete(prop);
+          explain(reason, prop);
+        }
+      }
+      steps.push({ rule: rule, property: conclusion, value: Boolean(values[conclusion]) });
+    }
+    if (conflict !== -1) explain(conflict, null);
+    return steps;
+  }
+
+  function findExamples(data, pins) {
+    var examples = [], conditional = [];
+    if (!pins.length) return { examples: [], conditional: [], proof: [] };
+    for (var space of data.spaces) {
+      var missing = [];
+      var hit = pins.every(function (pair) {
+        var i = pair[0], code = space.c[i].toLowerCase();
+        if (code === "i") {
+          missing.push(2 * i + Number(pair[1]));
+          return true;
+        }
+        return code === (pair[1] ? "t" : "f") && !(space.e || []).includes(i);
+      });
+      if (!hit) continue;
+      if (missing.length) {
+        // Never combine cases taken from different sets of assumptions.
+        for (var branch of space.cases || []) {
+          if (missing.every(function (lit) { return branch.l.includes(lit); }))
+            conditional.push({ space: space, assumptions: branch.r });
+        }
+      } else if (space.r) conditional.push({ space: space, assumptions: space.r });
+      else examples.push({ space: space });
+    }
+    return { examples: examples, conditional: conditional,
+      proof: examples.length || conditional.length ? [] : finderConflict(data, pins) };
+  }
+
+  function initFinder(box) {
+    var data = window.TBX_GRID;
+    var search = box.querySelector("#find-property");
+    var options = box.querySelector("#find-options");
+    var selected = box.querySelector("#find-selected");
+    var status = box.querySelector("#find-status");
+    var results = box.querySelector("#find-results");
+    var pins = new Map();
+    var props = data.props;
+    var order = props.map(function (_, i) { return i; });
+    function label(i, value) { return (value ? "" : "Not ") + props[i].n; }
+    function showOptions() {
+      var q = search.value.trim();
+      var hits = order.filter(function (i) {
+        return !pins.has(i) && matches(props[i].i + " " + props[i].f, q);
+      });
+      if (q) hits.sort(function (a, b) {
+        return Number(fold(props[b].n).startsWith(fold(q))) - Number(fold(props[a].n).startsWith(fold(q)));
+      });
+      options.innerHTML = hits.map(function (i) {
+        var name = gridEsc(props[i].n);
+        return '<li><a href="' + gridEsc(props[i].u) + '">' + name + '</a>' +
+          '<button data-yes="' + i + '" aria-label="Has ' + name + '">Has</button>' +
+          '<button data-no="' + i + '" aria-label="Lacks ' + name + '">Lacks</button></li>';
+      }).join("") || "<li>No more matching properties.</li>";
+      options.scrollTop = 0;
+    }
+    function render() {
+      var pairs = Array.from(pins);
+      showOptions();
+      selected.innerHTML = pairs.map(function (pair) {
+        var i = pair[0], name = gridEsc(label(i, pair[1]));
+        return '<button data-remove="' + i + '" aria-label="Remove ' + name + '">' + name +
+          ' <span aria-hidden="true">×</span></button>';
+      }).join("") + (pairs.length > 1 ? '<button data-clear>Clear all</button>' : "");
+      results.replaceChildren();
+      if (!pairs.length) {
+        status.textContent = "Select Has or Lacks to start searching.";
+        results.innerHTML = '<p>Matches link to the evidence for each property. Results that need extra assumptions appear separately.</p>';
+        return;
+      }
+      var answer = findExamples(data, pairs);
+      if (answer.proof.length) {
+        status.textContent = "Impossible in ZFC";
+        results.innerHTML = "<p>These implications rule out the requested combination.</p><ol>" +
+          answer.proof.map(function (step) {
+            return '<li><a href="' + gridEsc(step.rule.u) + '">' + gridEsc(step.rule.n) + "</a>" +
+              (step.property === null ? " — contradiction" : " ⇒ " + gridEsc(label(step.property, step.value))) + "</li>";
+          }).join("") + "</ol>";
+        return;
+      }
+      var count = answer.examples.length;
+      status.textContent = count ? count + (count === 1 ? " example" : " examples") + " in ZFC" :
+        "No unconditional example found.";
+      if (!count && !answer.conditional.length) {
+        results.innerHTML = '<p>No catalogue entry verifies every requested value, and the implication search found no contradiction. The question may still be settled in a <a href="monographs/index.html">monograph</a>.</p>';
+      }
+      function list(rows) {
+        var ul = document.createElement("ul");
+        results.append(ul);
+        var offset = 0;
+        function more() {
+          var batch = rows.slice(offset, offset + 10);
+          for (var item of batch) {
+            var sp = item.space;
+            var links = pairs.map(function (pair) {
+              var i = pair[0];
+              var href = /[A-Z]/.test(sp.c[i]) ? sp.u : cellHrefPrefix(sp.u) + props[i].i;
+              return '<a href="' + gridEsc(href) + '">' + gridEsc(label(i, pair[1])) + '</a>';
+            });
+            ul.insertAdjacentHTML("beforeend", '<li><a href="' + gridEsc(sp.u) + '">' + gridEsc(sp.n) + '</a>' +
+              (item.assumptions ? '<div>Assuming ' + gridEsc(item.assumptions.join(" and ")) + '</div>' : '') +
+              '<div class="evidence">' + links.join(" · ") + '</div></li>');
+          }
+          offset += batch.length;
+          button.hidden = offset >= rows.length;
+        }
+        var button = document.createElement("button");
+        button.textContent = "Show more";
+        button.onclick = more;
+        results.append(button);
+        more();
+      }
+      if (count) list(answer.examples);
+      if (answer.conditional.length) {
+        results.insertAdjacentHTML("beforeend", "<h2>Conditional examples</h2>");
+        list(answer.conditional);
+      }
+    }
+    function load() {
+      pins.clear();
+      var query = new URLSearchParams(location.hash.slice(1));
+      query.forEach(function (v, id) {
+        var i = props.findIndex(function (p) { return p.i === id; });
+        if (i >= 0 && (v === "1" || v === "0")) pins.set(i, v === "1");
+      });
+      render();
+    }
+    box.querySelector("#find-jump").onclick = function () { status.focus(); };
+    search.oninput = showOptions;
+    box.addEventListener("click", function (event) {
+      var button = event.target.closest("button");
+      if (!button) return;
+      var d = button.dataset;
+      if ("remove" in d) pins.delete(+d.remove);
+      else if ("clear" in d) pins.clear();
+      else if ("yes" in d || "no" in d) pins.set(+(d.yes || d.no), "yes" in d);
+      else return;
+      search.value = "";
+      var query = new URLSearchParams();
+      pins.forEach(function (v, i) { query.set(props[i].i, v ? "1" : "0"); });
+      location.hash = query.toString();
+      search.focus({ preventScroll: true });
+    });
+    window.addEventListener("hashchange", load);
+    load();
+  }
+
+  // Keep the source order and the full page usable without JavaScript.
+  function initContents() {
+    var main = document.querySelector("main");
+    if (!main || !main.querySelector("h1") || document.body.classList.contains("wide-page") ||
+        main.querySelector(".hero, .diagram-links, .op-toc, .page-contents, .op-browser, .op-resolved-browser")) return;
+    var headings = Array.from(main.querySelectorAll("h2")).filter(function (h) {
+      return !h.closest("details, nav, .cell-detail, .result-detail, [data-filter-group], .sr-only, .theorems");
+    });
+    if (headings.length < 3 || headings.length > 30 || main.scrollHeight < 1500) return;
+    var menu = document.createElement("details");
+    menu.className = "section-menu";
+    menu.innerHTML = '<summary>On this page</summary><nav aria-label="On this page"></nav>';
+    var nav = menu.querySelector("nav");
+    var links = headings.map(function (h, i) {
+      if (!h.id) h.id = "section-" + (i + 1);
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      var title = h.cloneNode(true);
+      title.querySelectorAll(".group-count, .draft-label, mjx-assistive-mml").forEach(function (el) { el.remove(); });
+      a.textContent = title.textContent.trim();
+      nav.appendChild(a);
+      return a;
+    });
+    var wide = window.matchMedia("(min-width: 80rem)");
+    function place() {
+      menu.open = wide.matches;
+      if (wide.matches) main.after(menu);
+      else main.querySelector("h1").after(menu);
+    }
+    place();
+    wide.addEventListener("change", place);
+    nav.addEventListener("click", function () { if (!wide.matches) menu.open = false; });
+    function update() {
+      var current = -1;
+      headings.forEach(function (h, i) { if (h.getBoundingClientRect().top <= 80) current = i; });
+      links.forEach(function (a, i) {
+        if (current === i) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+
   function init() {
+    initContents();
+    var finder = document.getElementById("finder");
+    if (finder) {
+      if (window.TBX_GRID) initFinder(finder);
+      else window.addEventListener("load", function () {
+        if (window.TBX_GRID) initFinder(finder);
+        else finder.textContent = "The catalogue data could not be loaded.";
+      });
+    }
     initMenu();
     initTargets();
     initCopyButtons();
@@ -2103,6 +2336,7 @@
     module.exports = {
       decideCombination: decideCombination,
       decisionHtml: decisionHtml,
+      findExamples: findExamples,
       gridRowMatches: gridRowMatches,
       reorderGridItems: reorderGridItems,
       computeDeterminedByPins: computeDeterminedByPins,

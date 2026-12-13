@@ -150,11 +150,13 @@ def test_study_diagrams(built, content):
 
 
 @pytest.mark.integration
-def test_properties_index_diagram(built, content):
-    """The properties index draws the implications between single main properties, one diagram per
+def test_implications_page(built, content):
+    """The implications page draws the implications between single main properties, one diagram per
     study's group of columns, the named groups joining the diagram their ``diagram`` field names, and
     lists the implications between properties of different diagrams."""
-    page = (built.out / "properties" / "index.html").read_text(encoding="utf-8")
+    index = (built.out / "properties/index.html").read_text(encoding="utf-8")
+    assert 'href="../implications/index.html"' in index and "dag-properties-" not in index
+    page = (built.out / "implications/index.html").read_text(encoding="utf-8")
     svgs = re.findall(r'<svg class="dag-svg" id="dag-properties-([a-z0-9-]+)".*?</svg>', page, re.S)
     assert svgs == [SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, DOMAIN_THEORY_STUDY, WIP_STUDY,
                     WEAK_STUDY, "further-separation", "cardinality"]
@@ -171,6 +173,9 @@ def test_properties_index_diagram(built, content):
         svg = rendered.group(0)
         nodes = re.findall(r'<a class="dag-node[^"]*" href="\.\./properties/([a-z0-9-]+)\.html"', svg)
         assert sorted(nodes) == sorted(d.properties)
+        for pid in nodes:
+            text = (built.out / "properties" / f"{pid}.html").read_text(encoding="utf-8")
+            assert f'href="../implications/index.html#dag-properties-{d.key}-node-{pid}"' in text
         edges = re.findall(r'<a class="dag-edge[^"]*" href="\.\./theorems/([a-z0-9-]+)\.html"', svg)
         assert edges == d.theorems
     assert len(ov.theorems) >= 10 and ov.between
@@ -187,27 +192,29 @@ def test_properties_index_diagram(built, content):
 @pytest.mark.integration
 def test_front_page_lists(built, content):
     """The front page introduces the site (from content/home.md), features its chosen items, and
-    lists every published study, in order, with its one-line summary and a link to its page; it
+    lists published volumes and companions. The full list is on the monographs index. The front page
     carries no study's lists or decide control. Each study's page lists exactly the combinations
     that occur and its minimal impossible combinations, each example linking the spaces of the
     package's answer (a basic example: the space itself)."""
     html = (built.out / "index.html").read_text(encoding="utf-8")
     assert built.site.front_studies == PUBLISHED_MONOS
-    assert re.findall(r'<li class="study-card" id="monograph-([a-z0-9-]+)"', html) == [
+    assert 'id="wip-monographs-h"' not in html
+    monos_html = (built.out / "monographs/index.html").read_text(encoding="utf-8")
+    assert re.findall(r'<li class="study-card" id="monograph-([a-z0-9-]+)"', monos_html) == [
         "01-separation-connectedness-covering", "02-compact-hausdorff", "03-finite-t0-spaces",
         "set-theory-by-example",
         "cardinal-invariants", "compact-connected-cw-complexes", "homeomorphism-groups",
         "non-hausdorff-domain-theory", "other-properties", "polish-spaces", "weak-separation",
     ]
-    monos_html = (built.out / "monographs/index.html").read_text(encoding="utf-8")
     assert 'id="monograph-cardinal-invariants"' in monos_html
     assert 'id="monograph-set-theory-by-example"' in monos_html
     assert "decide-data" not in html and 'id="x-' not in html and 'id="c-' not in html
     for sid in built.site.front_studies:
         s = content.slices[sid]
         mono = built.site.monograph_by_slice[sid]
-        block = re.search(rf'<li class="study-card" id="monograph-{mono.id}">.*?</li>', html, re.S).group(0)
-        assert f'href="{mono.page_href}"' in block
+        block = re.search(rf'<li class="study-card" id="monograph-{mono.id}">.*?</li>', monos_html, re.S).group(0)
+        assert f'href="../{mono.page_href}"' in block
+        assert (f'id="monograph-{mono.id}"' in html) == (mono.status != "wip")
         page = (built.out / mono.page_href).read_text(encoding="utf-8")
         occ = re.findall(rf'<li id="c-{sid}-([01]+)" data-combo="\1"', page)
         if sid == SPARSE_STUDY:
@@ -842,7 +849,7 @@ def test_attribution_and_authorship(built):
     assert 'href="https://topology.pi-base.org"' in credit
     index = (built.out / "index.html").read_text(encoding="utf-8")
     hero = re.search(r'<section class="hero".*?</section>', index, re.S).group(0)
-    assert 'href="https://topology.pi-base.org"' in hero and "about.html#pi-base-credit" in hero
+    assert 'href="https://topology.pi-base.org/theorems"' in hero and "about.html#pi-base-credit" in hero
 
 
 @pytest.mark.integration
@@ -1071,12 +1078,13 @@ def test_bibliography_states_each_year_once(built):
 
 @pytest.mark.integration
 def test_front_page_and_navigation(built, content):
-    """The real front page: the introduction and every featured item of content/home.md (all
-    published), with counts in the sidebar and study links in the monographs section."""
+    """The real front page has a short selection from content/home.md, with counts in the sidebar and study links in the monographs section."""
     html = (built.out / "index.html").read_text(encoding="utf-8")
     assert built.exclusions.featured == []
     feat = re.search(r'<ul class="featured-list">(.*?)</ul>', html, re.S).group(1)
-    assert len(re.findall(r"<li>", feat)) == len(content.home.featured) >= 4
+    assert len(re.findall(r"<li>", feat)) == 4
+    assert 'href="monographs/' not in feat
+    assert 'href="find.html"' in html and 'href="implications/index.html"' in html
     nav = re.search(r'<nav id="site-nav".*?</nav>', html, re.S).group(0)
     for label, records in (("Spaces", content.spaces), ("Properties", content.properties),
                            ("Theorems", content.theorems)):
@@ -1147,12 +1155,12 @@ def test_monograph_series_and_wip_pages(built):
     for anchor in ('id="role-forcing"', 'id="role-cardinals"', 'id="role-axioms"', 'id="role-textbooks"'):
         assert anchor in lean_idx
     assert "Engelking" in lean_idx and "Halbeisen" in lean_idx
-    # Notable theorems & monograph highlights render across theorems, home, and monographs
+    # Keep extended highlights on the theorem and monograph pages.
     thms = (built.out / "theorems" / "index.html").read_text(encoding="utf-8")
     assert 'id="notable-h"' in thms and "Arhangel’skiĭ’s cardinality theorem" in thms
     assert "Hofmann–Mislove theorem" in thms and "Dow–Juhász cardinality bound" in thms
     front = (built.out / "index.html").read_text(encoding="utf-8")
-    assert 'id="notable-front-h"' in front
+    assert 'id="notable-front-h"' not in front
     assert "Notable theorems in this monograph" in ch and "Arhangel’skiĭ’s cardinality theorem" in ch
     assert "Fifteen countable transitive forcing models" in stbe
     assert "The Classic Six classification" in card

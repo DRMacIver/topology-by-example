@@ -287,6 +287,7 @@ def test_results_with_several_hypotheses(tmp_path, monkeypatch):
 def test_space_page_shows_derivations(built):
     html = (built.out / "spaces" / "pair.html").read_text(encoding="utf-8")
     # pair = s110 + s001 is a sum: every value is derived through the sum transfer theorems
+    assert '<details class="derivation"><summary>' in html
     assert 'id="p-alpha"' in html and "Follows from the theorem" in html
     # the reason of a derived value: the premises of its last step, linked to the derivation
     assert '<a href="#p-alpha">Because the toy space s001 is not alpha</a>' in html
@@ -1570,7 +1571,7 @@ def test_every_page_has_the_site_menu_and_landmarks(built):
     study = (built.out / "monographs" / "toy.html").read_text(encoding="utf-8")
     nav = re.search(r'<nav id="site-nav".*?</nav>', study, re.S).group(0)
     assert 'href="../monographs/toy.html" aria-current="page"' in nav  # the study itself, under Studies
-    for heading in ("Explore", "Results", "Frontier", "About"):
+    for heading in ("Catalogue", "Explore", "Research", "About"):
         assert f'<p class="nav-heading" id="nav-{heading.lower()}">{heading}</p>' in nav
     # a page without the menu is reported by the checker
     (built.out / "bare.html").write_text('<html><body><main id="main"><p>x</p></main></body></html>')
@@ -2103,10 +2104,12 @@ def test_site_monographs(tmp_path):
     assert "Topology by Example 1: Toy Volume" in idx_html
     assert 'href="monographs/01-toy-volume.html"' in idx_html
     assert 'href="monographs/01-toy-volume.pdf"' in idx_html
-    assert "Work-in-progress monographs" in idx_html
-    assert 'href="monographs/other-properties.html"' in idx_html
-    assert 'href="monographs/other-properties.pdf"' in idx_html
-    assert "Topology by Example WIP: Other Properties" in idx_html
+    assert "other-properties.html" not in idx_html
+    listing = (res_m.out / "monographs/index.html").read_text(encoding="utf-8")
+    assert "Work-in-progress monographs" in listing
+    assert 'href="../monographs/other-properties.html"' in listing
+    assert 'href="../monographs/other-properties.pdf"' in listing
+    assert "Topology by Example WIP: Other Properties" in listing
     assert "Version 0.1.0 · 2026-12-05" in idx_html
     vol_html = (res_m.out / "monographs" / "01-toy-volume.html").read_text(encoding="utf-8")
     assert "Download PDF" in vol_html
@@ -2153,7 +2156,7 @@ def test_site_monographs(tmp_path):
     )
     assert "Notable theorems" in (res_hl.out / "theorems" / "index.html").read_text(encoding="utf-8")
     assert "Alpha implies Beta" in (res_hl.out / "theorems" / "index.html").read_text(encoding="utf-8")
-    assert "Notable theorems" in (res_hl.out / "index.html").read_text(encoding="utf-8")
+    assert "Notable theorems" not in (res_hl.out / "index.html").read_text(encoding="utf-8")
     assert "Notable theorems in this monograph" in (res_hl.out / "monographs" / "01-toy-volume.html").read_text(encoding="utf-8")
     assert "Standalone highlight" in (res_hl.out / "monographs" / "other-properties.html").read_text(encoding="utf-8")
     mono_idx = (res_hl.out / "monographs" / "index.html").read_text(encoding="utf-8")
@@ -2363,3 +2366,26 @@ def test_bibliography_page_and_backlinks(tmp_path):
     assert "(Theorem 1)" in bib_html
     assert 'id="bib-toy-book"' in bib_html
     assert "ISBN 0-000-00000-0." in bib_html
+
+
+@needs_node
+def test_example_finder(built):
+    """Only verified matches, single-regime cases and proof-backed contradictions."""
+    import subprocess
+
+    html = (built.out / "find.html").read_text(encoding="utf-8")
+    assert 'id="find-property"' in html and 'src="static/grid-data.js"' in html
+    subprocess.run([node(), "-e", """
+const { findExamples } = require(process.argv[1]);
+const assert = require('node:assert/strict');
+const spaces = [{c: 'tF'}, {c: 'tf', r: ['CH']}, {c: 'tu'}, {c: 'tf', e: [1]},
+                {c: 'ii', cases: [{r: ['CH'], l: [1]}, {r: ['¬CH'], l: [2]}]},
+                {c: 'ii', cases: [{r: ['CH'], l: [1, 2]}]}];
+const answer = findExamples({spaces, theorems: []}, [[0, true], [1, false]]);
+assert.deepEqual(answer.examples.map(x => x.space), [spaces[0]]);
+assert.deepEqual(answer.conditional.map(x => x.space), [spaces[1], spaces[5]]);
+const pins = [[0, true], [2, false]];
+const theorems = [{l:[0,5], z:0, u:'conditional'}, {l:[0,5]}, {l:[0,3], u:'a'}, {l:[2,5], u:'b'}];
+assert.deepEqual(findExamples({props:[0,1,2], spaces:[], theorems}, pins).proof.map(s => s.rule.u), ['a','b']);
+assert.deepEqual(findExamples({props:[0,1,2], spaces:[], theorems:theorems.slice(0,3)}, pins).proof, []);
+""", str(built.out / "static/site.js")], check=True)

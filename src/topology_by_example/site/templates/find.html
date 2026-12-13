@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Find an example{% endblock %}
+{% block main %}
+<h1>Find an example</h1>
+<p>Choose properties a space must have or must lack. Leave everything else unspecified.</p>
+<noscript>Enable JavaScript to search combinations, or browse the <a href="grid.html">grid</a> and the <a href="monographs/index.html">monographs</a>.</noscript>
+<div id="finder" class="js-only">
+  <div class="criteria">
+    <label for="find-property">Add a property</label>
+    <input id="find-property" type="search" autocomplete="off" placeholder="Search by name or alias">
+    <button type="button" id="find-jump">Skip to results</button>
+    <ul id="find-options" aria-label="Available properties"></ul>
+  </div>
+  <div class="answers">
+    <div id="find-selected" aria-label="Selected properties" role="group"></div>
+    <p id="find-status" role="status" tabindex="-1"></p>
+    <div id="find-results"></div>
+  </div>
+</div>
+<script defer src="static/grid-data.js"></script>
+{% endblock %}

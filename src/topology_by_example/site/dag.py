@@ -601,7 +601,8 @@ def render_svg(lay: Layout, nodes: dict[str, NodeInfo], edges: list[EdgeInfo], s
         spans = "".join(f'<tspan x="{_f(b.x)}" y="{_f(y0 + i * lh)}">{escape(t)}</tspan>'
                         for i, t in enumerate(b.lines))
         cls = "dag-node" + (" dag-isolated" if n in lay.isolated else "")
-        inner = (f'<rect x="{_f(b.x - b.w / 2)}" y="{_f(b.y)}" width="{_f(b.w)}" height="{_f(b.h)}" rx="5"/>'
+        inner = (f'<rect x="{_f(b.x - b.w / 2)}" y="{_f(b.y)}" width="{_f(b.w)}" height="{_f(b.h)}" '
+                 f'rx="5" id="{svg_id}-node-{escape(n)}"/>'
                  f'<text text-anchor="middle" dominant-baseline="central">{spans}</text>')
         if ni.href:
             out.append(f'<a class="{cls}" href="{escape(ni.href)}" aria-label="{escape(ni.title)}">{inner}</a>')

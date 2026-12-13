@@ -2,13 +2,10 @@
 {% import "_macros.html" as m with context %}
 {% block title %}Home{% endblock %}
 {% block main %}
-{% set n = site.counts %}
 <section class="hero" aria-labelledby="hero-h">
   <h1 id="hero-h">{{ site.config.title }}</h1>
   <div class="lede">{{ site.home_body(root) }}</div>
-  <p class="credit">The catalogue builds on Steen and Seebach’s <cite>Counterexamples in Topology</cite>
-  and <a href="{{ site.pibase_site }}">π-Base</a>.
-  <a href="{{ root }}about.html#pi-base-credit">Sources and attribution</a> ·
+  <p class="credit"><a href="{{ root }}about.html#pi-base-credit">Sources and attribution</a> ·
   <a href="{{ root }}about.html#lean">How Lean checks the proofs</a></p>
 </section>
 
@@ -27,7 +24,7 @@
 {% if site.monographs %}
 <section class="front-monographs" aria-labelledby="monographs-h">
   <h2 id="monographs-h">Monographs</h2>
-  <p>Self-contained mathematical monographs in the <cite>Topology by Example</cite> series, versioned and backed by Lean 4 formalisations. Each volume’s page provides an interactive combination lookup, verified examples, and obstruction theorems alongside the PDF edition.</p>
+  <p><a href="{{ root }}monographs/index.html">All monographs, including works in progress</a></p>
   {% if site.series_monographs %}
   <ul class="study-cards">
   {% for mono in site.series_monographs %}
@@ -44,19 +41,6 @@
   <p>Standalone monographs providing shared mathematical foundations—such as set-theoretic forcing and independence—that underpin the numbered volumes.</p>
   <ul class="study-cards">
   {% for mono in site.companion_monographs %}
-    <li class="study-card" id="monograph-{{ mono.id }}">
-      {% if mono.page_href %}<a class="card-link" href="{{ root }}{{ mono.page_href }}">{{ mono.full_title }}</a>{% elif mono.pdf_href %}<a class="card-link" href="{{ root }}{{ mono.pdf_href }}">{{ mono.full_title }} (PDF)</a>{% else %}<strong>{{ mono.full_title }}</strong>{% endif %}
-      <p class="study-props">Version {{ mono.version }} · {{ mono.date }}{% if mono.subtitle %} · {{ mono.subtitle }}{% endif %}{% if mono.pdf_href and mono.page_href %} · <a href="{{ root }}{{ mono.pdf_href }}">PDF</a>{% endif %}</p>
-      {% if mono.slice and mono.slice in site.c.slices %}<p class="study-count">{{ m.study_line(mono.slice) }}</p>{% elif mono.summary %}<p class="study-count">{{ mono.summary }}</p>{% endif %}
-    </li>
-  {% endfor %}
-  </ul>
-  {% endif %}
-  {% if site.wip_monographs %}
-  <h3 id="wip-monographs-h">Work-in-progress monographs</h3>
-  <p>Unnumbered drafts under active restructuring; these may be split, merged, or retired rather than graduating directly into numbered volumes.</p>
-  <ul class="study-cards">
-  {% for mono in site.wip_monographs %}
     <li class="study-card" id="monograph-{{ mono.id }}">
       {% if mono.page_href %}<a class="card-link" href="{{ root }}{{ mono.page_href }}">{{ mono.full_title }}</a>{% elif mono.pdf_href %}<a class="card-link" href="{{ root }}{{ mono.pdf_href }}">{{ mono.full_title }} (PDF)</a>{% else %}<strong>{{ mono.full_title }}</strong>{% endif %}
       <p class="study-props">Version {{ mono.version }} · {{ mono.date }}{% if mono.subtitle %} · {{ mono.subtitle }}{% endif %}{% if mono.pdf_href and mono.page_href %} · <a href="{{ root }}{{ mono.pdf_href }}">PDF</a>{% endif %}</p>
@@ -84,22 +68,4 @@
 </section>
 {% endif %}
 
-{% set notable_front = site.front_notable_theorems(root) %}
-{% if notable_front %}
-<section class="front-highlights" aria-labelledby="notable-front-h">
-  <h2 id="notable-front-h">Notable theorems</h2>
-  <p>Landmark results from across the library, each proved in full. <a href="{{ root }}{{ site.page_path('theorem') }}">Browse all {{ "{:,}".format(n.theorems) }} theorems</a>.</p>
-  <ul class="highlight-cards">
-  {% for c in notable_front %}
-    <li class="highlight-card">
-      <a class="highlight-title" href="{{ c.href }}">{{ c.title }}</a>
-      <p>{{ c.blurb }}</p>
-      {% if c.monograph_title or c.axioms %}
-      <p class="highlight-meta">{% if c.monograph_href %}<a href="{{ c.monograph_href }}">{{ c.monograph_title }}</a>{% elif c.monograph_title %}{{ c.monograph_title }}{% endif %}{% if c.monograph_title and c.axioms %} · {% endif %}{% if c.axioms %}Assumes {% for a in c.axioms %}{{ a }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
-      {% endif %}
-    </li>
-  {% endfor %}
-  </ul>
-</section>
-{% endif %}
 {% endblock %}
