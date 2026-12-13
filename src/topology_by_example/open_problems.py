@@ -411,26 +411,7 @@ class OpenProblemsCatalogue:
 def _load_source_citations(repo_root: Path) -> dict[str, SourceCitation]:
     citations: dict[str, SourceCitation] = {}
 
-    # 1. data/sources/index.yaml
-    idx_path = repo_root / "data" / "sources" / "index.yaml"
-    if idx_path.is_file():
-        raw = safe_load_yaml(idx_path.read_text(encoding="utf-8"))
-        if isinstance(raw, dict):
-            entries = raw.get("sources", raw)
-            if isinstance(entries, dict):
-                for sid, info in entries.items():
-                    if not isinstance(info, dict):
-                        continue
-                    authors = info.get("authors") or info.get("author") or info.get("editors") or ""
-                    if isinstance(authors, list):
-                        authors = ", ".join(str(a) for a in authors)
-                    title = str(info.get("title") or sid)
-                    year = str(info.get("year") or "")
-                    citations[str(sid)] = SourceCitation(
-                        source_id=str(sid), title=title, authors=str(authors), year=year
-                    )
-
-    # 2. notes/reference-index/sources/*.json
+    # 1. notes/reference-index/sources/*.json (fallback)
     ref_dir = repo_root / "notes" / "reference-index" / "sources"
     if ref_dir.is_dir():
         for f in sorted(ref_dir.glob("*.json")):
@@ -449,7 +430,7 @@ def _load_source_citations(repo_root: Path) -> dict[str, SourceCitation]:
                 year=str(jd.get("year") or ""),
             )
 
-    # 3. notes/open-problems-survey/{acquired-books,tier3-acquired-references}.json
+    # 2. notes/open-problems-survey/{acquired-books,tier3-acquired-references}.json (fallback)
     survey_dir = repo_root / "notes" / "open-problems-survey"
     for fname in ("acquired-books.json", "tier3-acquired-references.json"):
         jf = survey_dir / fname
@@ -478,6 +459,31 @@ def _load_source_citations(repo_root: Path) -> dict[str, SourceCitation]:
                     authors=str(authors),
                     year=str(item.get("year") or ""),
                 )
+
+    # 3. data/sources/index.yaml (authoritative bibliography; list of mappings)
+    idx_path = repo_root / "data" / "sources" / "index.yaml"
+    if idx_path.is_file():
+        raw = safe_load_yaml(idx_path.read_text(encoding="utf-8"))
+        items: list[tuple[str, dict]] = []
+        if isinstance(raw, list):
+            for info in raw:
+                if isinstance(info, dict) and info.get("id"):
+                    items.append((str(info["id"]), info))
+        elif isinstance(raw, dict):
+            entries = raw.get("sources", raw)
+            if isinstance(entries, dict):
+                for sid, info in entries.items():
+                    if isinstance(info, dict):
+                        items.append((str(sid), info))
+        for sid, info in items:
+            authors = info.get("authors") or info.get("author") or info.get("editors") or ""
+            if isinstance(authors, list):
+                authors = ", ".join(str(a) for a in authors)
+            title = str(info.get("title") or sid)
+            year = str(info.get("year") or "")
+            citations[sid] = SourceCitation(
+                source_id=sid, title=title, authors=str(authors), year=year
+            )
 
     return citations
 
