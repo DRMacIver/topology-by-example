@@ -254,7 +254,8 @@ class KnuthBendix:
         del self.rules[lhs]
         self.lengths = {len(k) for k in self.rules}
 
-    def complete(self) -> None:
+    def complete(self, *, until: tuple[Word, ...] = ()) -> None:
+        """Optionally stop once the requested words have proofs, even for infinite groups."""
         k = self.pres.gens
         for l in range(2 * k):
             self.add_rule((l, inv_letter(l)), (), [])
@@ -267,6 +268,8 @@ class KnuthBendix:
         for i, r in enumerate(self.pres.rels):
             push_eq(tuple(r), (), [((), i, False)])
         while pending:
+            if until and all(self.membership(w) is not None for w in until):
+                return
             if len(self.rules) > self.max_rules:
                 raise RuntimeError("Knuth-Bendix: too many rules")
             _, _, u, v, proof = heapq.heappop(pending)
@@ -493,6 +496,144 @@ def certify_coset_table(pres: Pres, transitions: list[list[int]]) -> tuple[Deriv
     ])
     assert check_derivation(derivation) and check_coset_table(derivation, table)
     return derivation, table
+
+
+def enumerate_cosets_with_proofs(
+    pres: Pres, max_cosets: int = 15000,
+) -> tuple[Derivation, CosetTable] | None:
+    """Enumerate cosets of the trivial subgroup by scanning relators at each row.
+
+    Count even temporary rows against the limit. Return None on exhaustion.
+    A transition i --x--> j carries a proof of reps[i] x reps[j]⁻¹ = 1.
+    Parent links carry the same proof for the empty word. Thus redirecting
+    edges after coincidences only needs concatenation and inversion of proofs.
+    """
+    if max_cosets < 1:
+        return None
+    derivation = Derivation(pres)
+    reps: list[Word] = [()]
+    parents: list[tuple[int, list[Factor]]] = [(0, [])]
+    rows: list[dict[int, tuple[int, list[Factor]]]] = [{}]
+    jobs: deque[tuple[int, int, int, list[Factor]]] = deque()
+
+    def save(i, word, j, proof):
+        target = free_reduce(reps[i] + word + inv_word(reps[j]))
+        if not target:
+            return []
+        return [((), derivation.add_lemma(target, proof), False)]
+
+    def root(i):
+        path = []
+        while parents[i][0] != i:
+            path.append(i)
+            i = parents[i][0]
+        proof = []
+        for node in reversed(path):
+            parent, link = parents[node]
+            proof = link if parent == i else save(node, (), i, link + proof)
+            parents[node] = (i, proof)
+        return i, proof
+
+    def redirect(i, letter, j, proof):
+        a, left = root(i)
+        b, right = root(j)
+        if (a, b) != (i, j):
+            proof = save(a, (letter,), b, inverse_factors(left) + proof + right)
+        return a, b, proof
+
+    def merge(i, j, proof):
+        a, left = root(i)
+        b, right = root(j)
+        if a == b:
+            return
+        if (a, b) != (i, j):
+            proof = save(a, (), b, inverse_factors(left) + proof + right)
+        if b < a:
+            a, b = b, a
+            proof = inverse_factors(proof)
+        parents[b] = (a, inverse_factors(proof))
+        jobs.extend((b, x, k, p) for x, (k, p) in rows[b].items())
+        rows[b].clear()
+
+    def flush():
+        while jobs:
+            i, x, j, proof = jobs.popleft()
+            i, j, proof = redirect(i, x, j, proof)
+            if x in rows[i]:
+                k, other = rows[i][x]
+                merge(k, j, inverse_factors(other) + proof)
+            else:
+                rows[i][x] = (j, proof)
+                jobs.append((j, x ^ 1, i, inverse_factors(proof)))
+
+    def edge(i, x):
+        if x not in rows[i]:
+            return None
+        _, j, proof = redirect(i, x, *rows[i][x])
+        rows[i][x] = (j, proof)
+        return j, proof
+
+    def define(i, x):
+        j = len(reps)
+        if j >= max_cosets:
+            return False
+        reps.append(free_reduce(reps[i] + (x,)))
+        parents.append((j, []))
+        rows.append({})
+        jobs.append((i, x, j, []))
+        flush()
+        return True
+
+    def scan(start, rel, index):
+        # Read from both ends until at most one unknown transition remains.
+        a = b = start
+        i, j = 0, len(rel) - 1
+        left, right = [], []
+        while True:
+            while i <= j and (step := edge(a, rel[i])) is not None:
+                a, proof = step
+                left.extend(proof)
+                i += 1
+            while i <= j and (step := edge(b, rel[j] ^ 1)) is not None:
+                b, proof = step
+                right.extend(proof)
+                j -= 1
+            if i >= j:
+                break
+            if not define(a, rel[i]):
+                return False
+        proof = inverse_factors(left) + [(reps[start], index, False)] + right
+        if i == j:
+            jobs.append((a, rel[i], b, save(a, (rel[i],), b, proof)))
+        elif a != b:
+            merge(a, b, save(a, (), b, proof))
+        flush()
+        return True
+
+    width = 2 * pres.gens
+    c = 0
+    while c < len(rows):
+        for index, rel in enumerate(pres.rels):
+            if root(c)[0] != c:
+                break
+            if not scan(c, rel, index):
+                return None
+        if root(c)[0] == c:
+            for x in range(width):
+                if edge(c, x) is None and not define(c, x):
+                    return None
+        c += 1
+
+    live = [i for i in range(len(rows)) if root(i)[0] == i]
+    number = {v: i for i, v in enumerate(live)}
+    edges = [[edge(i, x) for x in range(0, width, 2)] for i in live]
+    reduced, proofs = derivation.pruned([p for row in edges for _, p in row])
+    flat = iter(proofs)
+    table = CosetTable([reps[i] for i in live], [
+        [(number[j], next(flat)) for j, _ in row] for row in edges
+    ])
+    assert check_derivation(reduced) and check_coset_table(reduced, table)
+    return reduced, table
 
 
 def check_coset_table(d: Derivation, t: CosetTable) -> bool:
@@ -736,10 +877,11 @@ def no_long_decl(text: str) -> str:
 class Bundle:
     """A presentation, its Knuth--Bendix completion and the claims made against it."""
 
-    def __init__(self, name: str, pres: Pres):
+    def __init__(self, name: str, pres: Pres, *, until: tuple[Word, ...] = ()):
         self.name = name
         self.pres = pres
-        self.kb = complete(pres)
+        self.kb = KnuthBendix(pres)
+        self.kb.complete(until=until)
         self.claims: list[list[Factor]] = []
         self.deriv: Derivation | None = None
         self.final: list[list[Factor]] = []

@@ -95,13 +95,24 @@ theorem blockOp_tree (v : blockOpCode.Space) (hv : v ≠ TreeData.rootPoint bloc
     blockOpLabel ((TreeData.tree blockOpTree_check).edge v hv) = 1 :=
   label_tree_edge blockOpTree_check treeCheck_blockOp (by simp [bsVals]) v hv
 
+-- Keep the presentation abstract while transporting a generator. Otherwise the
+-- kernel compares the concrete triangle relations during each transport.
+private theorem transport_generator {c : Code} {t : TreeData} (ht : t.check c = true)
+    {P Q : Pres} (he : edgePres c t = P) {DP DQ : Derivation} {T : Tietze}
+    (hP : DP.check P = true) (hQ : DQ.check Q = true) (h : T.check P Q DP DQ = true)
+    {i : ℕ} (hi : i < T.bwd.length) {w : List ℕ} (hw : T.bwd.getD i [] = w) :
+    ((fundamentalGroupMulEquiv t ht).trans
+      ((Pres.congrMulEquiv he).trans (Tietze.mulEquiv hP hQ h))).symm (Q.elem [2 * i]) =
+      (fundamentalGroupMulEquiv t ht).symm ((edgePres c t).elem w) := by
+  rw [MulEquiv.symm_trans_apply, MulEquiv.symm_trans_apply,
+    Tietze.mulEquiv_symm_elem hP hQ h hi, Pres.congrMulEquiv_symm_elem, hw]
+
 theorem blockOp_hol_b : loopHom (holonomy isCocycle_blockOpLabel) _
     (blockOpPi1.symm (bsPres.elem [0])) = b := by
   have h1 : blockOpPi1.symm (bsPres.elem [2 * 0]) = (fundamentalGroupMulEquiv _ _).symm
       ((edgePres blockOpCode blockOpTree).elem [2 * 9 + 1]) := by
-    simp only [blockOpPi1, MulEquiv.symm_trans_apply, Tietze.mulEquiv_symm_elem _ _ _
-      (show 0 < blockOpTietze.bwd.length by decide), Pres.congrMulEquiv_symm_elem]
-    rfl
+    exact transport_generator blockOpTree_check blockOpEdge_eq blockOpDeriv_check
+      blockOpTargetDeriv_check blockOpTietze_check (i := 0) (by decide) rfl
   rw [show [0] = [2 * 0] from rfl, h1, loopHom_symm_elem_odd _ _ blockOp_tree (by decide +kernel),
     blockOpLabel, codeLabel_edgeEquiv_symm_of_eq _ blockOpPairs_eq, packedLabel_eq,
     show packedCode blockOpTabs 3 (blockOpPairs.getD 9 (0, 0)).1
@@ -112,9 +123,8 @@ theorem blockOp_hol_s : loopHom (holonomy isCocycle_blockOpLabel) _
     (blockOpPi1.symm (bsPres.elem [2])) = s := by
   have h1 : blockOpPi1.symm (bsPres.elem [2 * 1]) = (fundamentalGroupMulEquiv _ _).symm
       ((edgePres blockOpCode blockOpTree).elem [2 * 24 + 1]) := by
-    simp only [blockOpPi1, MulEquiv.symm_trans_apply, Tietze.mulEquiv_symm_elem _ _ _
-      (show 1 < blockOpTietze.bwd.length by decide), Pres.congrMulEquiv_symm_elem]
-    rfl
+    exact transport_generator blockOpTree_check blockOpEdge_eq blockOpDeriv_check
+      blockOpTargetDeriv_check blockOpTietze_check (i := 1) (by decide) rfl
   rw [show [2] = [2 * 1] from rfl, h1,
     loopHom_symm_elem_odd _ _ blockOp_tree (by decide +kernel),
     blockOpLabel, codeLabel_edgeEquiv_symm_of_eq _ blockOpPairs_eq, packedLabel_eq,

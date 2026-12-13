@@ -116,3 +116,23 @@ def test_matrix_and_integer_representations():
 
 def test_examples_file_is_up_to_date():
     assert gc.main(["--check"]) == 0
+
+
+@pytest.mark.parametrize(("p", "order"), [
+    (pres(1, ["aa"], "a"), 2),
+    (S3, 6),
+    (pres(3, ["CaBCaBB", "CaBaBaBC", "CbAcbAcA"], "abc"), 120),
+])
+def test_enumeration_proves_upper_and_lower_bounds(p, order):
+    d, table = gc.enumerate_cosets_with_proofs(p)
+    assert len(table.reps) == order
+    assert gc.check_derivation(d)
+    assert gc.check_coset_table(d, table)
+    action = gc.relabel_bfs(gc.regular_rep(table, p.gens))
+    assert gc.check_perm_rep(p, action)
+    assert gc.transitivity_tree(action) is not None
+
+
+def test_enumeration_stops_at_temporary_row_limit():
+    assert gc.enumerate_cosets_with_proofs(pres(1, [], "a"), 8) is None
+    assert gc.enumerate_cosets_with_proofs(S3, 2) is None

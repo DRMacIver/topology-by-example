@@ -20,6 +20,56 @@ def test_only_compiled_project_modules_are_timed():
     assert profile.module_times(log) == {"TopologyByExample.A": 2.3, "TopologyByExample.B": .241}
 
 
+def test_full_table_reuses_clauses_without_importing_every_projected_witness():
+    cold, _ = profile.table_inputs(profile.ROOT / "lean")
+    prefix = "TopologyByExample.Slices.FiniteT0."
+    assert prefix + "UpperBoundClauses" in cold
+    assert prefix + "Witnesses" not in cold
+    assert 0 < sum(m.startswith(prefix + "Witnesses.Batch") for m in cold) <= 3
+
+
+def test_table_build_is_cold_only_for_the_table(tmp_path):
+    lean = tmp_path / "lean"
+    table = "TopologyByExample.Wip.FiniteT0Compact"
+    catalogue = "TopologyByExample.Wip.FiniteT0Catalogue"
+    helper = "TopologyByExample.Wip.Helper"
+    slice_module = "TopologyByExample.Slices.FiniteT0.Code"
+    base = "TopologyByExample.Base"
+    sources = {
+        table: f"module\npublic import {catalogue}\n",
+        catalogue: f"module\npublic import {helper}\nimport Mathlib\n",
+        helper: f"module\nimport {slice_module}\n",
+        slice_module: f"module\nimport {base}\n",
+        base: "module\n",
+        "TopologyByExample.Wip.Unrelated": "",
+    }
+    for name, text in sources.items():
+        path = lean / Path(*name.split(".")).with_suffix(".lean")
+        path.parent.mkdir(exist_ok=True, parents=True)
+        path.write_text(text)
+        for folder, ext in [("lib/lean", ".olean"), ("ir", ".c")]:
+            artifact = lean / ".lake/build" / folder / path.relative_to(lean).with_suffix(ext)
+            artifact.parent.mkdir(exist_ok=True, parents=True)
+            artifact.write_text(name)
+    (lean / ".lake/packages").mkdir()
+    for file in ["lean-toolchain", "lakefile.toml", "lake-manifest.json", "TopologyByExample.lean"]:
+        (lean / file).touch()
+    cold, warm = profile.table_inputs(lean)
+    assert cold == {table, catalogue, helper, slice_module} and warm == {base}
+    assert profile.table_changed(lean, ["tools/gen_finite_t0_catalogue.py"])
+    assert profile.table_changed(lean, ["lean/TopologyByExample/Wip/Helper.lean"])
+    assert not profile.table_changed(lean, ["lean/TopologyByExample/Wip/Unrelated.lean"])
+    target = tmp_path / "scratch"
+    target.mkdir()
+    profile.stage_table(lean, target, cold, warm)
+    assert (target / ".lake/packages").samefile(lean / ".lake/packages")
+    assert {p.stem for p in (target / "TopologyByExample").rglob("*.lean")} == {
+        "FiniteT0Compact", "FiniteT0Catalogue", "Helper", "Code", "Base"}
+    assert sorted(p.name for p in (target / ".lake/build").rglob("*") if p.is_file()) == [
+        "Base.c", "Base.olean"]
+    assert len(list((lean / ".lake/build").rglob("*.olean"))) == len(sources)
+
+
 def test_cold_build_moves_only_own_output(tmp_path):
     build = tmp_path / ".lake/build"
     build.mkdir(parents=True)
@@ -58,3 +108,23 @@ def test_cpu_model_records_linux_hardware_and_tolerates_missing_metadata(tmp_pat
     assert profile.cpu_model(cpuinfo=cpuinfo) == "Example processor"
     cpuinfo.unlink()
     assert profile.cpu_model(cpuinfo=cpuinfo) is None
+
+
+def test_critical_path_uses_slowest_chain_and_skips_cached_imports(tmp_path):
+    package = tmp_path / "TopologyByExample" / "Wip"
+    package.mkdir(parents=True)
+    modules = {
+        "FiniteT0Compact": (1, ["A", "B"]),
+        "A": (5, ["Shared"]),
+        "B": (3, ["C", "Shared"]),
+        "C": (4, ["Shared"]),
+        "Shared": (2, ["Warm"]),
+    }
+    times = {}
+    for name, (seconds, deps) in modules.items():
+        times[f"TopologyByExample.Wip.{name}"] = seconds
+        (package / f"{name}.lean").write_text(
+            "".join(f"public import TopologyByExample.Wip.{dep}\n" for dep in deps))
+    elapsed, path = profile.critical_path(tmp_path, times)
+    assert elapsed == 10
+    assert [name.split(".")[-1] for name in path] == ["Shared", "C", "B", "FiniteT0Compact"]

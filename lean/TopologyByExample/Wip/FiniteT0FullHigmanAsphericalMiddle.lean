@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Wip.FiniteT0FastUpperMask
 public import TopologyByExample.Wip.FiniteT0FullHigmanAsphericalPieces
 
 /-!
@@ -140,11 +141,11 @@ theorem mem_range_circleXA (y : xaCode.Space) :
 theorem upper_blockXA (i : Bool) (a b : xaCode.Space) (hab : a ≤ b)
     (ha : a ∈ range (blockXA i)) : b ∈ range (blockXA i) := by
   rw [mem_range_blockXA] at ha ⊢
-  have h : ∀ i (a b : xaCode.Space), a ≤ b →
-      (bif i then blockXA1Mask else blockXA0Mask).testBit a.val = true →
-      (bif i then blockXA1Mask else blockXA0Mask).testBit b.val = true := by
-    decide +kernel
-  exact h i a b hab ha
+  have check : xaCode.upperMask (bif i then blockXA1Mask else blockXA0Mask) = true := by
+    cases i <;> decide +kernel
+  have up := Code.isUpperSet_of_upperMask check
+  simpa only [Finset.mem_coe, Code.mem_maskSet] using
+    up hab (by simpa only [Finset.mem_coe, Code.mem_maskSet] using ha)
 
 theorem cover_blockXA (a : xaCode.Space) :
     a ∈ range (blockXA false) ∨ a ∈ range (blockXA true) := by

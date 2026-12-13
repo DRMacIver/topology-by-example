@@ -33,7 +33,8 @@ Everything is written for `decide +kernel`: lists and trees are traversed with t
 `brecOn`), and masks are numerals. The `l…` list functions are the recursor versions of the
 usual ones (`lmap_eq` and so on).
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
 -/
 
@@ -155,8 +156,22 @@ def extendAll (i row : ℕ) (acc : List (List ℕ)) : List (List ℕ) :=
 def tuplesAux (rows : List ℕ) : ℕ → List (List ℕ) → List (List ℕ) :=
   rows.rec (fun _ acc ↦ acc) fun r _ ih i acc ↦ ih (i + 1) (extendAll i r acc)
 
+/-- Store the possible tails of a chain together with its largest label. -/
+abbrev ChainBlock := ℕ × List (List ℕ)
+
+/-- Scan the blocks from largest to smallest, collecting the selected chains
+in increasing order. -/
+def collectChains (p : ℕ → Bool) (bs : List ChainBlock) : List (List ℕ) → List (List ℕ) :=
+  bs.rec (fun acc ↦ acc) fun b _ ih acc ↦
+    ih (bif p b.1 then lapp (lmap (b.1 :: ·) b.2) acc else acc)
+
+/-- Compute each block by testing the new row against the labels of the existing blocks. -/
+def chainBlocks (rows : List ℕ) : ℕ → List ChainBlock → List (List ℕ) :=
+  rows.rec (fun _ bs ↦ [] :: collectChains (fun _ ↦ true) bs [])
+    fun r _ ih i bs ↦ ih (i + 1) ((i, [] :: collectChains (bit r) bs []) :: bs)
+
 /-- Every valid tuple of `c` (the empty one included). -/
-def allTuples (c : Code) : List (List ℕ) := tuplesAux c.rows 0 [[]]
+def allTuples (c : Code) : List (List ℕ) := chainBlocks c.rows 0 []
 
 /-- The valid tuples of `c` with `L` labels: the chains with `L` points. -/
 def levelTuples (c : Code) (L : ℕ) : List (List ℕ) :=

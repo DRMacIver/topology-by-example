@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Slices.FiniteT0.Code
 public import TopologyByExample.Slices.FiniteT0.MapSearch
 public import TopologyByExample.Slices.FiniteT0.Symmetry
 
@@ -28,8 +29,8 @@ certificates into the order-theoretic map properties of `Slices/FiniteT0/Maps.le
 * The negations follow from explicit maps: a monotone map without fixed points, or
   automorphisms that move a point, move every point, or fail to commute.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 
 @[expose] public section
@@ -39,13 +40,12 @@ namespace TopologyByExample.FinitePoset.MapSearch
 /-! ### Masks, counts and lists -/
 
 /-- The mask of the points `v < k` satisfying `p`. -/
-def maskOf (p : ℕ → Bool) : ℕ → ℕ
-  | 0 => 0
-  | v + 1 => Nat.lor (maskOf p v) (cond (p v) (Nat.shiftLeft 1 v) 0)
+def maskOf (p : ℕ → Bool) (k : ℕ) : ℕ :=
+  k.rec 0 fun v ih ↦ Nat.lor ih (cond (p v) (Nat.shiftLeft 1 v) 0)
 
 theorem testBit_maskOf (p : ℕ → Bool) (b : ℕ) :
     ∀ k, (maskOf p k).testBit b = (decide (b < k) && p b)
-  | 0 => by rw [maskOf, Nat.zero_testBit, decide_eq_false (Nat.not_lt_zero b), Bool.false_and]
+  | 0 => by simp [maskOf]
   | k + 1 => by
     change (maskOf p k ||| cond (p k) (1 <<< k) 0).testBit b = _
     rw [Nat.testBit_or, testBit_maskOf p b k]
@@ -60,19 +60,11 @@ theorem testBit_maskOf (p : ℕ → Bool) (b : ℕ) :
       · simp [h', show ¬b < k + 1 by omega]
 
 /-- The number of bits of `m` below `k`. -/
-def pcBelow (m : ℕ) : ℕ → ℕ
-  | 0 => 0
-  | k + 1 => Nat.add (pcBelow m k) (cond (bit m k) 1 0)
+def pcBelow (m k : ℕ) : ℕ := popc k m
 
-theorem pcBelow_eq_card (m : ℕ) :
-    ∀ k, pcBelow m k = ((Finset.range k).filter fun b ↦ m.testBit b = true).card
-  | 0 => rfl
-  | k + 1 => by
-    change pcBelow m k + cond (bit m k) 1 0 = _
-    rw [pcBelow_eq_card m k, Finset.range_add_one, Finset.filter_insert, bit_eq]
-    cases h : m.testBit k
-    · simp
-    · simp [Finset.card_insert_of_notMem]
+theorem pcBelow_eq_card (m k : ℕ) :
+    pcBelow m k = ((Finset.range k).filter fun b ↦ m.testBit b = true).card :=
+  popc_eq_card k m
 
 /-- Whether `p i (l[i])` holds for every entry of `l`, indices counted from `k`. -/
 def listAll (p : ℕ → ℕ → Bool) : ℕ → List ℕ → Bool
