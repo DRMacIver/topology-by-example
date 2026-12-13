@@ -8052,8 +8052,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 6 (Gruenhage), Question 3.1(b), p. 91; also todorcevic-1989-partition, Ch. 3, Conjecture (M)",
-      "axioms_or_forcing_note": "Refuted under CH (Michael's bow-tie space) and under MA(ω_1) (Ciesielski), and requires b = ω_2; consistency with PFA remains open.",
-      "status_notes": "Open whether consistent.",
+      "axioms_or_forcing_note": "ZFC refutation; no forcing hypothesis is used.",
+      "status_notes": "Negative in ZFC. A cosmic space is hereditarily separable and hereditarily Lindelöf, so the cosmic form of Conjecture (M) implies the original form, which TBE-OP-0018 refutes with a regular nonseparable T₁ space, built from Shani's two-column coloring, whose square has countable spread. The refutation uses no hypothesis beyond ZFC, so the consistency question has a negative answer.",
       "rank": 179,
       "id": "TBE-OP-0179"
     },
@@ -64193,8 +64193,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 16 (Gruenhage-Moore), Question 17(a), p. 155; OPIT I Ch. 6, Question 3.1(b), p. 91",
-      "axioms_or_forcing_note": "False under CH (Michael's bow-tie space) and MA(aleph_1) (Ciesielski); consistency under PFA is open.",
-      "status_notes": "Open consistency problem; closely linked to Todorcevic's theorem on compacta whose squares have countable spread.",
+      "axioms_or_forcing_note": "ZFC refutation; no forcing hypothesis is used.",
+      "status_notes": "Negative in ZFC. A square of countable spread has no uncountable discrete subspace, so the statement implies the cosmic form of Todorčević's Conjecture (M) (TBE-OP-0179), which is refuted through the original form (TBE-OP-0018) by a regular nonseparable T₁ space, built from Shani's two-column coloring, whose square has countable spread.",
       "rank": 2185,
       "id": "TBE-OP-2185"
     },
