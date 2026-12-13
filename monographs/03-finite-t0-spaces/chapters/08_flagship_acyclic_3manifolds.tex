@@ -1,0 +1,118 @@
+\chapter{Acyclic Complexes, Higman's Group, and Aspherical 3-Manifold Cores}
+\label{ch:flagship-acyclic-3manifolds}
+
+Realising the hardest strata of the 2,260-profile classification---acyclic non-contractible spaces, aspherical spaces with perfect or torsion homology (the Kan--Thurston sector \cite{kan-thurston1976}), and fixed-point models of non-rationally-acyclic spaces---requires genuinely deep finite posets of $23$ to $161$ points. In this chapter we construct each flagship space and prove its algebraic-topological properties in full.
+
+\section{Acyclic Non-Contractible Complexes: $P(2I)$ and Higman's Group}
+
+Separating integral acyclicity ($\tilde{H}_*(X; \Z) = 0$) from simple connectedness requires finite $T_0$ spaces whose fundamental groups are nontrivial \emph{perfect} groups ($G = [G, G]$, so $H_1 = 0$) with balanced presentations (so $\chi = 1$ and $H_2 = 0$).
+
+\begin{example}[77-point binary icosahedral complex $P(2I)$]
+The presentation $\langle r, s \mid r^2 = s^3 = (s^{-1}r)^5 \rangle$ defines the binary icosahedral group $2I$ of order $120$ (the double cover of $A_5$). Since $2I$ is perfect ($[2I, 2I] = 2I$) and the presentation is balanced ($2$ generators, $2$ relators), its finite presentation complex $P(2I)$ ($77$ pts, $178$ covers, layers $34$--$37$--$6$, \cref{fig:acyclic-complexes}) has $H_1 = 0$, $\chi = 1$, and $H_2 = 0$, so it is \emph{integrally acyclic} (and hence has $\FPP$ by \cref{thm:lefschetz-finite}), with finite nonabelian $\pi_1$ having torsion, and is therefore \emph{not} aspherical (\cref{thm:hatcher-245}).
+\end{example}
+
+\begin{theorem}[Higman's group and the 161-point aspherical Higman block model]
+\label{thm:higman-aspherical}
+Let $G$ be Higman's 4-generator, 4-relator group \cite{higman1951}:
+\[
+  G \;=\; \langle a, b, c, d \mid aba^{-1} = b^2,\; bcb^{-1} = c^2,\; cdc^{-1} = d^2,\; dad^{-1} = a^2 \rangle.
+\]
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $G$ is infinite, torsion-free, nonabelian, and perfect ($G = [G, G]$).
+  \item The 97-point presentation complex $K$ of $G$ (\cref{fig:acyclic-complexes}) is integrally acyclic ($\tilde{H}_*(K; \Z) = 0$, $\chi = 1$, $\FPP$).
+  \item There exists a 161-point finite $T_0$ space $H_{161}$ (the Higman block model) that is integrally acyclic, \emph{aspherical}, and satisfies $\pi_1(H_{161}) \cong G$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Abelianising the four relations yields $b = b^2$, $c = c^2$, $d = d^2$, $a = a^2$, so $G^{\mathrm{ab}} = 1$ and $G$ is perfect. Let $B = \langle x, y \mid xyx^{-1} = y^2 \rangle = BS(1, 2)$ be the solvable Baumslag--Solitar group, which is an HNN extension of $\Z = \langle y \rangle$ along multiplication by $2$ (isomorphic to the affine group $\Z[\tfrac{1}{2}] \rtimes \Z$). Hence $B$ is torsion-free and both $x$ and $y$ have infinite order in $B$. Form the amalgamated free product $T = B_1 *_{\Z} B_2$ of two copies of $B$ identifying $y_1 = x_2$, i.e., $T = \langle a, b, c \mid aba^{-1} = b^2,\, bcb^{-1} = c^2 \rangle$. By Bass--Serre theory \cite{serre1980}, an amalgam of torsion-free groups over a common subgroup is torsion-free, and the subgroup $\langle a, c \rangle \le T$ is free of rank $2$ (by normal forms in $T$, no nontrivial reduced word in $a, c$ collapses to $1$). Finally, $G \cong T_1 *_{F_2} T_2$ is the amalgam of two copies of $T$ along the free rank-$2$ subgroup $\langle a, c \rangle$, so $G$ is again torsion-free and contains $B$ (hence is infinite and nontrivial; being nontrivial and perfect, $G$ is nonabelian).
+
+(2) The presentation has $4$ generators and $4$ relators, so $\chi(K) = 1 - 4 + 4 = 1$; since $H_1(K; \Z) = G^{\mathrm{ab}} = 0$ and $K$ is 2-dimensional, $H_2(K; \Z)$ is free abelian of rank $\chi(K) - 1 = 0$, so $K$ is integrally acyclic.
+
+(3) Build a finite $T_0$ model $M_B$ of the presentation complex of $BS(1, 2)$: its universal cover is the product of the Bass--Serre tree of $BS(1, 2)$ with $\R$, which is contractible, so $M_B$ is aspherical. Gluing two copies of $M_B$ along the $\pi_1$-injective circle $C_4$ (identifying $y_1 = x_2$) gives an aspherical finite $T_0$ model $M_T$ of $T$ by Whitehead's open-cover gluing theorem \cite{bdh1980,hatcher2002}. Gluing two copies of $M_T$ along the $\pi_1$-injective wedge of two circles $C_4 \vee C_4$ (carrying $a$ and $c$) yields the 161-point finite $T_0$ space $H_{161}$ (or its order dual), which is aspherical with $\pi_1(H_{161}) \cong T *_{F_2} T \cong G$ and integrally acyclic by Mayer--Vietoris.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_acyclic_complexes}
+  \caption{Full-width Hasse diagrams of the 77-point binary icosahedral complex $P(2I)$ (acyclic, $|\pi_1| = 120$, not aspherical) and the 97-point Higman presentation complex $K$ (acyclic, infinite torsion-free nonabelian $\pi_1 = G$).}
+  \label{fig:acyclic-complexes}
+\end{figure}
+
+\section{Aspherical 3-Manifold Cores: The 70-Point Torus Bundle and 80-Point Seifert Sphere}
+
+To realise all aspherical profiles with homology torsion or negative Euler characteristic below $1{,}000$ points, two remarkably compact height-$3$ finite posets (\cref{fig:seifert-bundle}) serve as core building blocks:
+
+\begin{theorem}[70-point aspherical torus bundle]
+\label{thm:bundle-70}
+There exists a 70-point height-$3$ finite $T_0$ space $B_{70}$ ($213$ covers, layers $9$--$27$--$26$--$8$, \cref{fig:seifert-bundle}) that is aspherical, has nonabelian infinite torsion-free fundamental group, $\chi(B_{70}) = 0$, and nontrivial torsion in integral homology.
+\end{theorem}
+
+\begin{proof}
+$B_{70}$ admits an order-preserving projection $p \colon B_{70} \to C_4$ onto the 4-point circle whose fibre over a layer-$2$ point is the 16-point torus $C_4 \times C_4$. Unwrapping the base circle $C_4$ into the infinite alternating fence $\widetilde{C}_4 = \Z$ ($2k < 2k \pm 1$) and pulling back $p$ yields an infinite covering space $\widetilde{B} \to B_{70}$. Any continuous map $S^n \to \widetilde{B}$ ($n \ge 2$) has compact image and therefore lands inside a finite strip $\widetilde{B}_{[-N, N]}$ over $[-N, N] \subseteq \widetilde{C}_4$. Starting from the central torus fibre $C_4 \times C_4$, each inclusion of a shorter strip into the next longer strip has contractible (dismantlable) inverse principal ideals or filters (according to the parity of the newly added layer, verified across all $70$ local fibres by beat-point deletions). By Quillen's fibre theorem (\cref{thm:quillen-fibre}), every finite strip is weakly homotopy equivalent to the torus $C_4 \times C_4$, hence aspherical! Thus $\pi_n(\widetilde{B}) = 0$ for all $n \ge 2$, proving that $B_{70}$ is aspherical. Direct chain-complex computation on $\Ord(B_{70})$ shows torsion in $H_1(B_{70}; \Z)$, which by \cref{cor:hatcher-245}(2) immediately forces $\pi_1(B_{70})$ to be nonabelian (and infinite, torsion-free by \cref{thm:hatcher-245}).
+\end{proof}
+
+\begin{theorem}[80-point aspherical Seifert homology sphere and 82-point split sphere]
+\label{thm:seifert-80}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item There exists an 80-point palindromic height-$3$ finite $T_0$ space $M_{80}$ ($255$ covers, layers $10$--$30$--$30$--$10$, \cref{fig:seifert-bundle}) with $\pi_1(M_{80}) \cong \langle a, b \mid aba = bab,\, (ab)^3 = a^7 \rangle$ that is aspherical, has $\chi(M_{80}) = 0$, $H_1 = 0$, $H_2 = 0$, $H_3 = \Z$, and fails $\FPP$ (admitting a free order symmetry).
+  \item Splitting a single maximal cell of $M_{80}$ into two pieces meeting along a common face yields a rigid 82-point finite $T_0$ space $M_{82}$ weakly homotopy equivalent to $M_{80}$ that satisfies $\FPP$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Edge-path reduction on a spanning tree of $\Ord(M_{80})$ gives the presentation $\pi_1(M_{80}) \cong \langle a, b \mid aba = bab,\, (ab)^3 = a^7 \rangle$. Notice that $z = (ab)^3 = a^7$ commutes with both $a$ and $ab$, hence is central in $\pi_1(M_{80})$. An explicit affine action of $a, b$ on $42$ copies of $\Z^2$ (permuting the $42$ sheets and acting by $(x, y) \mapsto (x + u, y + vx + w)$) satisfies both relations, with $z$ acting by vertical translation $(0, 4)$ on every sheet (proving $z$ has infinite order) and $ab^3 a^3 b^3 a^2$ preserving sheet $0$ while translating it by $(2, 16)$ (proving $\langle z \rangle$ has infinite index). Consequently $\pi_1(M_{80})$ is \emph{one-ended}: any function $f \colon \pi_1(M_{80}) \to \Z$ differing from each right translate on only finitely many elements is constant on at least one coset of $\langle z \rangle$ avoiding the exceptional set of $z$, and right-translation compares all other cosets with this one, showing $f$ is constant off a finite set.
+
+Next, $\Ord(M_{80})$ is a closed oriented 3-dimensional pseudomanifold of $540$ tetrahedra and $1{,}080$ triangles (each triangle incident to two oppositely oriented tetrahedra) with connected vertex and edge stars. Lifting to the universal cover $\widetilde{M}$, any integral $2$-cycle specifies integer differences between adjacent oriented tetrahedra; two forest eliminations on each vertex link give local $3$-chain primitives, connectivity of edge stars makes overlap differences constant, and simple connectivity adjusts the constants globally. One-endedness forces the global solution to be constant off a finite set; subtracting that constant produces a finite $3$-chain bounding the $2$-cycle, so $H_2(\widetilde{M}; \Z) = 0$. Similarly, any $3$-cycle on $\widetilde{M}$ has constant coefficient on all tetrahedra, hence vanishes since $|\pi_1(M_{80})| = \infty$, giving $H_3(\widetilde{M}; \Z) = 0$. Thus $\widetilde{M}$ is simply connected and integrally acyclic, so $M_{80}$ is aspherical by \cref{thm:hurewicz-acyclic}.
+
+(2) Collapsing the two split pieces and their common face back to the original cell defines an order-preserving map $M_{82} \to M_{80}$ whose non-trivial fibre is an 11-point poset dismantling to a point by $10$ beat deletions; hence $M_{82} \to M_{80}$ is a weak homotopy equivalence by \cref{thm:quillen-fibre}. Direct verification shows $M_{82}$ is rigid and its unique generator of $H_3(M_{82}; \Q) \cong \Q$ has full support on all $82$ points. For any order-preserving $f \colon M_{82} \to M_{82}$, if $f$ is not surjective then $f$ misses at least one point and therefore induces $0$ on $H_3(M_{82}; \Q)$, giving Lefschetz number $\Lambda(f) = 1 - 0 = 1 \neq 0$ and a fixed point by \cref{thm:lefschetz-finite}; if $f$ is surjective then $f$ is a bijection on the finite poset $M_{82}$, hence an order automorphism (since it cannot strictly increase the number of comparable pairs), hence $f = \mathrm{id}$ by rigidity!
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_seifert_and_bundle}
+  \caption{Hasse diagrams of the two aspherical 3-manifold base orders: the 70-point torus bundle and the palindromic 80-point Seifert homology sphere (layers $10$--$30$--$30$--$10$).}
+  \label{fig:seifert-bundle}
+\end{figure}
+
+\section{The 23-Point Fixed-Point Klein Bottle and 84-Point Acyclic Non-Aspherical Space}
+
+\Cref{fig:klein23-acyclic84} displays two further compact flagship orders that close two of the most delicate homotopy sectors:
+
+\begin{example}[23-point fixed-point Klein bottle]
+A height-$2$ poset $K_{23}$ ($23$ pts, $46$ covers, layers $5$--$11$--$7$) that satisfies $\FPP$ directly and is connected to the 16-point Klein bottle $K_{16}$ by a 4-step zigzag of order-preserving maps $K_{23} \leftarrow P_{26} \to P_{24} \leftarrow P_{30} \to K_{16}$, each of whose principal-ideal fibres dismantles to a point. By \cref{thm:quillen-fibre}, $K_{23}$ has the exact weak homotopy type of the Klein bottle (aspherical, infinite nonabelian torsion-free $\pi_1 \cong \Z \rtimes \Z$, $\chi = 0$, homology torsion) together with $\FPP$.
+\end{example}
+
+\begin{theorem}[84-point acyclic non-aspherical Higman space]
+\label{thm:acyclic-84}
+There exists an 84-point height-$4$ finite $T_0$ space $A_{84}$ ($231$ covers, layers $25$--$37$--$11$--$8$--$3$, \cref{fig:klein23-acyclic84}) that is integrally acyclic ($\tilde{H}_*(A_{84}; \Z) = 0$, $\chi = 1$, $\FPP$) with Higman fundamental group $\pi_1(A_{84}) \cong G$ (infinite, torsion-free, nonabelian), yet is \emph{not} aspherical ($\pi_2(A_{84}) \neq 0$).
+\end{theorem}
+
+\begin{proof}
+Edge-path reduction identifies $\pi_1(A_{84}) \cong G$ (so $\pi_1$ is infinite, torsion-free, nonabelian, and perfect), and simplicial homology computation verifies $\tilde{H}_*(A_{84}; \Z) = 0$. To prove that $A_{84}$ is not aspherical, select three pairs of vertices forming $2^3 = 8$ triangles whose alternating sum defines an octahedral $2$-cycle $z$ lifting to the universal cover $\widetilde{A}_{84}$. Assign each lifted triangle a coefficient in $\Z/3$ given by the product of a fixed base-triangle weight and a sign depending on the group element $g \in G$ attached to its initial lifted vertex: the sign alternates $(-1)^k$ along powers $g = c^{-k}$ of the inverse of the third Higman generator (well-defined because $c$ has infinite order in $G$) and vanishes off $\langle c \rangle$. Direct verification of the alternating face sum over every tetrahedron of $\Ord(A_{84})$ shows that this defines a $\Z/3$-valued $2$-cocycle on $\widetilde{A}_{84}$ (vanishing on all $2$-boundaries) whose pairing with the lifted octahedral cycle $z$ equals $1 \not\equiv 0 \pmod{3}$. Hence $H_2(\widetilde{A}_{84}; \Z) \neq 0$, and by the Hurewicz theorem $\pi_2(A_{84}) \cong \pi_2(\widetilde{A}_{84}) \cong H_2(\widetilde{A}_{84}; \Z) \neq 0$.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_klein23_and_acyclic84}
+  \caption{Hasse diagrams of the 23-point fixed-point Klein bottle and the 84-point acyclic non-aspherical Higman space ($5$ layers).}
+  \label{fig:klein23-acyclic84}
+\end{figure}
+
+\section{Graphs of Finite Spaces and Double-Mapping-Cylinder Gluings}
+
+Finally, \cref{fig:graph-of-spaces} summarises the conceptual graph-of-spaces architectures (\cref{const:graph-of-spaces}) that realise the Kan--Thurston profiles (aspherical spaces with nonabelian torsion-free $\pi_1$ and perfect or torsion homology) by gluing Higman's complex $K$, $P = K \times C_4$, and $W = T^2 \cup_{u=a} K$ along $\pi_1$-injective circle and torus edges:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $X_7$ ($109$ pts): $K \cup_{a=c^2} C_4$ gives $H_1 = \Z/2$, $H_2 = 0$, $\chi = 1$.
+  \item $X_A$ ($198$ pts): Baumslag--Dyer--Heller's suspension $K \cup_a K$ \cite{bdh1980} gives $H_1 = 0$, $H_2 = \Z$, $\chi = 2$.
+  \item $X_8$ ($537$ pts) and $WTW$ ($298$ pts): determinant-$2$ torus gluings produce $H_1 = 0$ with $2$-torsion in $H_2$.
+  \item $X_B$ ($792$ pts) and $X_C$ ($856$ pts): swapping coordinates $(a_1, t_1) \leftrightarrow (t_2, a_2)$ between two copies of $P = K \times C_4$ produces aspherical homology $3$-spheres ($H_1 = H_2 = 0$, $H_3 = \Z$, $\chi = 0$) and $2$-torsion in $H_2$ with $\chi = 0$.
+\end{itemize}
+Within the compact 2,260-space catalogue (\cref{tab:witness-2260-sizes}), gluing $B_{70}$ directly to $M_{80}$ along a $\pi_1$-injective 4-point circle seam yields a 154-point aspherical double mapping cylinder (which retracts onto $M_{80}$, failing $\FPP$, and carries homology torsion with $H_1 = 0$), and gluing two copies of this 154-point cylinder along their common circle via the half-turn yields a 304-point aspherical space with a free involution exchanging the two halves---bringing all $2{,}260$ witnesses comfortably under $987$ points.
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_graph_of_spaces}
+  \caption{Graph-of-spaces architectures for six principal Kan--Thurston blocks ($X_7, X_A, X_8, X_B, X_C, WTW$) built from Higman's complex $K$, $P = K \times C_4$, and $W = T^2 \cup_{u=a} K$.}
+  \label{fig:graph-of-spaces}
+\end{figure}

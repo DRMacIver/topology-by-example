@@ -1,0 +1,69 @@
+\chapter{Homotopy, Homology, and the Implication Web}
+\label{ch:mot-homotopy-homology}
+
+The remaining eleven properties of our study---two in the projected cohort ($H$-space and vanishing Euler characteristic) and all nine properties of the full 32-property cohort---belong to algebraic topology. Because every finite $T_0$ space $X$ is weakly homotopy equivalent to the finite simplicial complex $|\Ord(X)|$ (\cref{thm:mccord}), these invariants behave with full geometric richness while remaining completely determined by the finite poset $(X, \le)$.
+
+\section{$H$-Spaces and the Combinatorial Euler Characteristic}
+
+\begin{definition}[$H$-space and Euler characteristic]
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item A space $X$ admits an \emph{$H$-space structure} if there exist a basepoint $e \in X$ and a continuous multiplication $\mu \colon X \times X \to X$ such that both $\mu(e, -)$ and $\mu(-, e)$ are homotopic to $\mathrm{id}_X$.
+  \item For a finite $T_0$ space $X$, the \emph{Euler characteristic} is
+  \[
+    \chi(X) \;=\; \sum_{k \ge 0} (-1)^k \dim_{\Q} H_k(X; \Q) \;=\; \sum_{k \ge 0} (-1)^k c_k(X),
+  \]
+  where $c_k(X)$ counts strictly increasing chains $x_0 < x_1 < \cdots < x_k$ in $(X, \le)$ (\cref{ch:obstructions-stong-mccord}). The study records the binary property $\chi(X) = 0$.
+\end{itemize}
+\end{definition}
+
+As we prove in \cref{thm:finite-hspaces}, a finite $T_0$ space is an $H$-space if and only if some connected component of $X$ is contractible (dismantles to a single point). Thus $H$-space structure is a genuine homotopy invariant---unlike weak homotopy invariants, it can change under weak-point deletion---and it belongs naturally to the 23-property projected study alongside $\chi = 0$.
+
+\section{The Nine Homotopy and Homology Properties}
+
+\begin{definition}[Homotopy and homology study properties]
+Let $X$ be a finite $T_0$ space.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Simply connected ($\mathrm{SC}$):} $X$ is nonempty, path-connected, and $\pi_1(X, x) = 1$ for every $x \in X$.
+  \item \textbf{Aspherical ($\mathrm{Asph}$):} $\pi_n(X, x) = 0$ for all $n \ge 2$ and all $x \in X$.
+  \item \textbf{Abelian $\pi_1$ ($\mathrm{Ab}\pi_1$):} $\pi_1(X, x)$ is abelian for every $x \in X$.
+  \item \textbf{Finite $\pi_1$ ($\mathrm{Fin}\pi_1$):} $\pi_1(X, x)$ is finite for every $x \in X$.
+  \item \textbf{Torsion-free $\pi_1$ ($\mathrm{TF}\pi_1$):} $\pi_1(X, x)$ has no nontrivial element of finite order for every $x \in X$.
+  \item \textbf{Acyclic ($\mathrm{Acyc}$):} $X$ is nonempty, path-connected, and $\tilde{H}_n(X; \Z) = 0$ for all $n \ge 0$.
+  \item \textbf{Rationally acyclic ($\Q\text{-Acyc}$):} $X$ is nonempty, path-connected, and $\tilde{H}_n(X; \Q) = 0$ for all $n \ge 0$.
+  \item \textbf{Torsion-free homology ($\mathrm{TF}H$):} $H_n(X; \Z)$ is torsion-free for all $n \ge 0$.
+  \item \textbf{Trivial first homology ($H_1 = 0$):} $H_1(X; \Z) = 0$.
+\end{enumerate}
+\end{definition}
+
+Because singular homology of a finite $T_0$ space is finitely generated in every degree and vanishes above the height of $(X, \le)$ (\cref{thm:homology-bridge}), the universal coefficient theorem immediately connects integral acyclicity, rational acyclicity, and torsion-free homology:
+
+\begin{proposition}[Elementary homology and homotopy implications]
+\label{prop:elem-homotopy-homology}
+For every finite $T_0$ space $X$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $\mathrm{Acyc} \iff (\Q\text{-Acyc} \land \mathrm{TF}H)$.
+  \item $\mathrm{Acyc} \implies (H_1 = 0)$ and $\Q\text{-Acyc} \implies (\chi \neq 0)$.
+  \item $\mathrm{SC} \implies (\mathrm{C} \land \mathrm{Fin}\pi_1 \land \mathrm{Ab}\pi_1 \land \mathrm{TF}\pi_1 \land (H_1 = 0))$.
+  \item $(\mathrm{Fin}\pi_1 \land \mathrm{TF}\pi_1) \implies (\mathrm{Ab}\pi_1 \land (H_1 = 0))$, and together with nonempty connectedness implies $\mathrm{SC}$.
+  \item $(\mathrm{Ab}\pi_1 \land (H_1 = 0)) \implies (\mathrm{Fin}\pi_1 \land \mathrm{TF}\pi_1)$ (on every component, $H_1 \cong \pi_1^{\mathrm{ab}} = \pi_1$, so $\pi_1 = 1$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since $H_n(X; \Z)$ is finitely generated, $H_n(X; \Q) \cong H_n(X; \Z) \otimes_{\Z} \Q = 0$ holds if and only if $H_n(X; \Z)$ is finite torsion; adding torsion-freeness forces $H_n(X; \Z) = 0$ for all $n \ge 1$.
+(2) Immediate from $\tilde{H}_1(X; \Z) = 0$ and $\chi(X) = \dim_\Q H_0(X;\Q) = 1$.
+(3) Trivial $\pi_1$ is finite, abelian, and torsion-free, and by Hurewicz $H_1(X; \Z) \cong \pi_1(X)^{\mathrm{ab}} = 0$.
+(4) The only finite torsion-free group is the trivial group, so $\pi_1(X, x) = 1$ on every component; hence $H_1(X; \Z) = \bigoplus_i \pi_1(X_i)^{\mathrm{ab}} = 0$.
+(5) On each component $X_i$, abelianness of $\pi_1(X_i)$ gives $\pi_1(X_i) \cong \pi_1(X_i)^{\mathrm{ab}} \cong H_1(X_i; \Z) = 0$.
+\end{proof}
+
+\section{The Direct Implication Web}
+
+\Cref{fig:implication-hasse} summarises the principal direct implications linking the thirty-two study properties inside the category of finite $T_0$ spaces.
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_implication_hasse}
+  \caption{Direct implications among the thirty-two study properties of finite $T_0$ spaces. Navy boxes denote properties in the 23-property projected cohort; teal boxes denote the nine homotopy and homology properties.}
+  \label{fig:implication-hasse}
+\end{figure}

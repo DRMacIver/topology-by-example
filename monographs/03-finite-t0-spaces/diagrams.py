@@ -747,23 +747,23 @@ def build_fig_small_models_grid() -> str:
     p_sw = poset_from_order(fpc.build({"op": "stored", "name": "z3-sweep-242"}))
 
     t1 = render_poset_tikz(
-        p_c11, width=5.1, height=2.5, title=r"11-Point FPP Circle ($C_{11}$)",
-        subtitle=r"11 pts, 17 covers; $S^1$ with FPP (Lean-certified)",
+        p_c11, width=5.1, height=2.5, title=r"11-Point Fixed-Point Circle ($C_{11}$)",
+        subtitle=r"11 pts, 17 covers; $S^1$ with FPP, $\pi_1=\mathbb{Z}$, $\chi=0$",
         use_bundling=False, node_radius_pt=2.1, edge_opacity=0.72, edge_width_pt=0.65,
     )
     t2 = render_poset_tikz(
-        p_rp2, width=5.1, height=2.5, title=r"Minimal $\mathbb{R}P^2$ (Presentation $\langle a \mid a^2\rangle$)",
-        subtitle=r"13 pts, 24 covers; $\pi_1=\mathbb{Z}/2$, $\chi=1$",
+        p_rp2, width=5.1, height=2.5, title=r"Minimal $\mathbb{R}P^2$ ($\langle a \mid a^2\rangle$)",
+        subtitle=r"13 pts, 24 covers; $\pi_1=\mathbb{Z}/2$, $\mathbb{Q}$-acyclic, $\chi=1$",
         use_bundling=True, node_radius_pt=2.1, edge_opacity=0.62, edge_width_pt=0.65,
     )
     t3 = render_poset_tikz(
         p_cm, width=5.1, height=2.5, title=r"Double Mapping Cylinder Circle",
-        subtitle=r"14 pts, 26 covers; rigid-decoration $S^1$ block",
+        subtitle=r"14 pts, 26 covers; $S^1$ with FPP, $\pi_1=\mathbb{Z}$, $\chi=0$",
         use_bundling=True, node_radius_pt=2.1, edge_opacity=0.62, edge_width_pt=0.65,
     )
     t4 = render_poset_tikz(
-        p_sw, width=5.1, height=2.5, title=r"\texttt{z3-sweep-242} ($S^1 \sqcup S^1$)",
-        subtitle=r"14 pts, 14 covers; Z3-discovered 2-circle witness",
+        p_sw, width=5.1, height=2.5, title=r"14-Point Two-Circle Model ($S^1 \sqcup S^1$)",
+        subtitle=r"14 pts, 14 covers; disconnected, aspherical, $\chi=0$",
         use_bundling=False, node_radius_pt=2.1, edge_opacity=0.75, edge_width_pt=0.65,
     )
     return (
@@ -816,13 +816,13 @@ def build_fig_rp2_and_moore() -> str:
 
     t1 = render_poset_tikz(
         p_rp2_face, width=5.6, height=3.1,
-        title=r"6-Vertex $\mathbb{R}P^2$ Face Poset (\texttt{core00})",
-        subtitle=r"31 pts, 60 covers; FPP, $\mathbb{Q}$-acyclic, $\pi_1=\mathbb{Z}/2$",
+        title=r"6-Vertex $\mathbb{R}P^2$ Face Poset",
+        subtitle=r"31 pts, 60 covers; FPP, $\mathbb{Q}$-acyclic, $\pi_1=\mathbb{Z}/2$, $\dim=2$",
         use_bundling=True, node_radius_pt=1.7, edge_opacity=0.52, edge_width_pt=0.52,
     )
     t2 = render_poset_tikz(
         p_moore, width=5.6, height=3.1,
-        title=r"Moore Space $M(\mathbb{Z}/2,2)$ (\texttt{core02})",
+        title=r"33-Point Moore Space $M(\mathbb{Z}/2,2) = \Sigma\mathbb{R}P^2$",
         subtitle=r"33 pts, 72 covers; FPP, simply conn., $\dim\le 1$, $H_2=\mathbb{Z}/2$",
         use_bundling=True, node_radius_pt=1.7, edge_opacity=0.50, edge_width_pt=0.50,
     )
@@ -863,19 +863,19 @@ def build_fig_acyclic_complexes() -> str:
     t2 = render_poset_tikz(
         p_hig, width=12.6, height=3.2,
         title=r"Higman Presentation Complex $K$ (97 pts, 216 covers)",
-        subtitle=r"Integrally acyclic, infinite torsion-free nonabelian $\pi_1 = G$ (161-pt block model proved aspherical in Lean)",
+        subtitle=r"Integrally acyclic, infinite torsion-free nonabelian $\pi_1 = G$ (aspherical 161-pt block model)",
         use_bundling=True, node_radius_pt=1.35, edge_opacity=0.38, edge_width_pt=0.42,
     )
     return f"{t1}\n\n\\vspace{{10pt}}\n\n{t2}"
 
 
 def build_fig_open_22851dff() -> str:
-    """Wide bundled Hasse diagram of the 93-point open-problem space 22851dff."""
+    """Wide bundled Hasse diagram of the 93-point open-problem space X_93."""
     p_93 = poset_from_order(sample_22851dff_order())
     return render_poset_tikz(
         p_93, width=12.6, height=3.4,
-        title=r"The 93-Point Open-Problem Space (\texttt{finite-presentation-22851dff})",
-        subtitle=r"93 pts, 213 covers; acyclic, $\pi_1 = \langle a,b \mid AbbAbAABBA,\, AAAbbABAbaB\rangle$ (triviality open)",
+        title=r"The 93-Point Acyclic Presentation Space $X_{93}$ (93 pts, 213 covers)",
+        subtitle=r"Integrally acyclic, $\pi_1 = \langle a,b \mid AbbAbAABBA,\, AAAbbABAbaB\rangle$ (triviality open)",
         use_bundling=True, node_radius_pt=1.35, edge_opacity=0.38, edge_width_pt=0.42,
     )
 
@@ -973,14 +973,14 @@ def build_fig_seifert_and_bundle() -> str:
 
     t1 = render_poset_tikz(
         p_b70, width=12.6, height=3.5,
-        title=r"70-Point Torus Bundle (\texttt{SmallOrders.bundle}, 213 covers)",
-        subtitle=r"Aspherical (Lean periodic fence cover), nonabelian torsion-free $\pi_1$, homology torsion",
+        title=r"70-Point Torus Bundle (70 pts, 213 covers)",
+        subtitle=r"Aspherical (periodic fence cover), nonabelian torsion-free $\pi_1$, homology torsion",
         use_bundling=True, node_radius_pt=1.45, edge_opacity=0.38, edge_width_pt=0.42,
     )
     t2 = render_poset_tikz(
         p_s80, width=12.6, height=3.5,
-        title=r"80-Point Seifert Homology Sphere (\texttt{SmallOrders.sphere}, 255 covers)",
-        subtitle=r"Aspherical (Lean dual-link 540-tetrahedron proof), $\pi_1=\langle a,b\mid aba=bab,\,(ab)^3=a^7\rangle$, layers 10--30--30--10",
+        title=r"80-Point Seifert Homology Sphere (80 pts, 255 covers)",
+        subtitle=r"Aspherical (dual-link 540-tetrahedron proof), $\pi_1=\langle a,b\mid aba=bab,\,(ab)^3=a^7\rangle$, layers 10--30--30--10",
         use_bundling=True, node_radius_pt=1.40, edge_opacity=0.36, edge_width_pt=0.40,
     )
     return f"{t1}\n\n\\vspace{{10pt}}\n\n{t2}"
@@ -993,17 +993,96 @@ def build_fig_klein23_and_acyclic84() -> str:
 
     t1 = render_poset_tikz(
         p_k23, width=5.6, height=3.6,
-        title=r"23-Point FPP Klein Bottle (\texttt{SmallKlein.core00})",
-        subtitle=r"23 pts, 46 covers; FPP + aspherical (Lean 4-map comparison)",
+        title=r"23-Point Fixed-Point Klein Bottle",
+        subtitle=r"23 pts, 46 covers; FPP, aspherical, $\pi_1=\mathbb{Z}\rtimes\mathbb{Z}$",
         use_bundling=True, node_radius_pt=1.8, edge_opacity=0.52, edge_width_pt=0.55,
     )
     t2 = render_poset_tikz(
         p_a84, width=6.4, height=3.6,
-        title=r"84-Point Acyclic Non-Aspherical Order (\texttt{Acyclic84.code})",
+        title=r"84-Point Acyclic Non-Aspherical Higman Space",
         subtitle=r"84 pts, 231 covers; acyclic, Higman $\pi_1$, $\pi_2\neq 0$ ($\mathbb{Z}/3$ cocycle)",
         use_bundling=True, node_radius_pt=1.35, edge_opacity=0.36, edge_width_pt=0.40,
     )
     return f"\\begin{{tabular}}{{cc}}\n{t1} &\n{t2}\n\\end{{tabular}}"
+
+
+def build_fig_implication_hasse() -> str:
+    """Clean TikZ Hasse diagram of direct implications among the finite T0 properties."""
+    return r"""\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  pnode/.style={draw=linknavy, fill=boxbg, rounded corners=2pt, line width=0.65pt,
+                inner sep=3pt, font=\scriptsize\sffamily, align=center},
+  hnode/.style={draw=accentteal, fill=accentteal!10, rounded corners=2pt, line width=0.65pt,
+                inner sep=3pt, font=\scriptsize\sffamily, align=center},
+  imp/.style={-{Stealth[length=4pt]}, linknavy!80, line width=0.65pt},
+]
+  % Left column: Discreteness, separation, symmetry
+  \node[pnode] (ind) at (0.0, 5.4) {Indiscrete\\($|X|\le 1$)};
+  \node[pnode] (uh)  at (0.0, 4.1) {Uniq.\ Homog.};
+  \node[pnode] (disc) at (0.0, 2.8) {Discrete $\Leftrightarrow$ Almost Disc.};
+  \node[pnode] (sr)  at (-1.7, 1.4) {Semiregular};
+  \node[pnode] (cn)  at (0.2, 1.4) {Compl.\ Normal};
+  \node[pnode] (ed)  at (2.2, 1.4) {Ext.\ Disconn.};
+  \node[pnode] (norm) at (0.2, 0.2) {Normal ($\dim=0$)};
+  \node[pnode] (dim1) at (0.2, -1.0) {$\dim \le 1$};
+
+  \draw[imp] (ind) -- (uh);
+  \draw[imp] (uh) -- (disc);
+  \draw[imp] (disc) -- (sr);
+  \draw[imp] (disc) -- (cn);
+  \draw[imp] (disc) -- (ed);
+  \draw[imp] (cn) -- (norm);
+  \draw[imp] (norm) -- (dim1);
+
+  % Middle column: Connectedness, fixed points, symmetry
+  \node[pnode] (hc)  at (4.6, 5.4) {Her.\ Conn.\\(Chain)};
+  \node[pnode] (rig) at (4.6, 4.1) {Rigid};
+  \node[pnode] (ab)  at (4.6, 2.8) {Abelian $\mathrm{Aut}$};
+  \node[pnode] (hyp) at (6.7, 4.1) {Hyperconn.};
+  \node[pnode] (ult) at (8.7, 4.1) {Ultraconn.};
+  \node[pnode] (disp) at (6.7, 2.8) {Disp.\ Point};
+  \node[pnode] (bic) at (6.7, 1.4) {Biconnected};
+  \node[pnode] (conn) at (6.7, 0.2) {Connected};
+  \node[pnode] (fpp) at (4.6, 1.4) {$\mathrm{FPP}$};
+  \node[pnode] (hfpp) at (4.6, 0.2) {$\mathrm{HFPP}$};
+
+  \draw[imp] (hc) -- (rig);
+  \draw[imp] (rig) -- (ab);
+  \draw[imp] (uh) -- (ab);
+  \draw[imp] (hc) -- (hyp);
+  \draw[imp] (hc) -- (ult);
+  \draw[imp] (hc) to[out=205,in=70] (cn);
+  \draw[imp] (hyp) -- (ed);
+  \draw[imp] (ult) to[out=230,in=15] (norm);
+  \draw[imp] (hyp) -- (conn);
+  \draw[imp] (ult) -- (conn);
+  \draw[imp] (disp) -- (bic);
+  \draw[imp] (bic) -- (conn);
+  \draw[imp] (fpp) -- (conn);
+  \draw[imp] (fpp) -- (hfpp);
+
+  % Right column: Homotopy and Homology
+  \node[hnode] (acyc) at (11.5, 5.4) {Acyclic};
+  \node[hnode] (qacyc) at (11.5, 4.1) {$\mathbb{Q}$-Acyclic};
+  \node[hnode] (tfh)  at (13.3, 4.1) {TF Homology};
+  \node[hnode] (h1z)  at (13.3, 2.8) {$H_1 = 0$};
+  \node[hnode] (sc)   at (10.3, 2.8) {Simply Conn.};
+  \node[hnode] (asph) at (11.8, 1.4) {Aspherical};
+  \node[hnode] (finpi) at (9.6, 1.4) {Finite $\pi_1$};
+  \node[hnode] (tfpi) at (11.8, 0.2) {TF $\pi_1$};
+  \node[hnode] (abpi) at (9.6, 0.2) {Abelian $\pi_1$};
+
+  \draw[imp] (acyc) -- (qacyc);
+  \draw[imp] (acyc) -- (tfh);
+  \draw[imp] (acyc) -- (h1z);
+  \draw[imp] (qacyc) to[out=205,in=35] (fpp);
+  \draw[imp] (sc) -- (conn);
+  \draw[imp] (sc) -- (finpi);
+  \draw[imp] (sc) -- (abpi);
+  \draw[imp] (sc) -- (tfpi);
+  \draw[imp] (sc) -- (h1z);
+  \draw[imp] (asph) -- (tfpi);
+\end{tikzpicture}"""
 
 
 def build_all_diagrams() -> dict[str, str]:
@@ -1011,6 +1090,7 @@ def build_all_diagrams() -> dict[str, str]:
     return {
         "fig_elementary_zoo.tex": build_fig_elementary_zoo() + "\n",
         "fig_beat_dismantling.tex": build_fig_beat_dismantling() + "\n",
+        "fig_implication_hasse.tex": build_fig_implication_hasse() + "\n",
         "fig_small_models_grid.tex": build_fig_small_models_grid() + "\n",
         "fig_rigid_and_surfaces.tex": build_fig_rigid_and_surfaces() + "\n",
         "fig_rp2_and_moore.tex": build_fig_rp2_and_moore() + "\n",

@@ -1,6 +1,6 @@
 \begin{table}[htbp]
 \centering
-\caption{Size distribution of the 230 Lean-certified projected witnesses (\texttt{Slices/FiniteT0/Witnesses/}).}\label{tab:witness-230-sizes}
+\caption{Cardinality distribution of the 230 witnesses of the 23-property projected classification.}\label{tab:witness-230-sizes}
 \begin{tabular}{lrr}
 \toprule
 Cardinality band & Witnesses & Share of 230 \\
@@ -20,7 +20,7 @@ Cardinality band & Witnesses & Share of 230 \\
 
 \begin{table}[htbp]
 \centering
-\caption{Size distribution of all 2,260 Lean-certified 32-property witnesses (\texttt{Wip/FiniteT0Catalogue.lean}, \texttt{Compact.ncard\_realisedRows = 2260}).}\label{tab:witness-2260-sizes}
+\caption{Cardinality distribution of all 2,260 witnesses of the complete 32-property classification.}\label{tab:witness-2260-sizes}
 \begin{tabular}{lrr}
 \toprule
 Cardinality band & Witnesses & Share of 2,260 \\
@@ -40,19 +40,19 @@ Cardinality band & Witnesses & Share of 2,260 \\
 
 \begin{table}[htbp]
 \centering
-\caption{Reduction ladder for the 32-property finite $T_0$ upper bound (\texttt{FullUpperBound.ncard\_realisedRows\_le}).}\label{tab:bound-ladder-32}
+\caption{Deduction ladder for the 32-property finite $T_0$ upper bound.}\label{tab:bound-ladder-32}
 \begin{tabular}{lr}
 \toprule
-Proved Theory Layer Added & Remaining Allowed Profiles \\
+Obstruction Layer Added & Remaining Consistent Profiles \\
 \midrule
-Lean export of 23-property clauses + 17 typed rules & 19,051 \\
-+ Canonical content implications (wrapped for finite $T_0$) & 4,620 \\
-+ Elementary finite order and component rules & 3,146 \\
+The 52 projected clauses + 17 elementary algebraic rules & 19,051 \\
++ Standard homology and homotopy implications & 4,620 \\
++ Elementary finite-poset component and torsion rules & 3,146 \\
 + Aspherical abelian torus Euler rule & 3,082 \\
 + Hatcher Prop.~2.45 (aspherical $\Rightarrow$ torsion-free $\pi_1$) & 2,428 \\
 + Prop.~2.45 corollaries (torsion-free homology, $\chi\neq 0$, acyclicity) & 2,332 \\
 + Hurewicz--Whitehead rule (simply connected $\land$ acyclic $\Rightarrow$ aspherical) & 2,320 \\
-+ Conjecture C1 ($\dim\le 1 \land \mathrm{FPP} \Rightarrow$ simply connected) & \textbf{2,260} \\
++ Dimension-$\le 1$ fixed-point theorem ($\dim\le 1 \land \FPP \Rightarrow$ simply connected) & \textbf{2,260} \\
 \bottomrule
 \end{tabular}
 \end{table}

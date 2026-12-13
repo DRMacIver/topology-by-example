@@ -1,0 +1,175 @@
+\chapter{The Calculus of Finite Poset Operators}
+\label{ch:operators}
+
+\begin{summarybox}[Chapter Roadmap]
+To generate all $230$ projected profiles and all $2{,}260$ full 32-property profiles (with every witness of at most $987$ points) from a compact library of base spaces, our classification deploys four families of finite-poset operators:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Classical binary and suspension operators:} disjoint union ($P \sqcup Q$), product order ($P \times Q$), non-Hausdorff suspension ($\Sigma P$), and maximal-point wedge ($P \vee Q$).
+  \item \emph{Beat-point decoration and symmetry operators:} sparse semiregular completion ($P^{\mathrm{sr}}$), largest-ideal fans ($\operatorname{Fan}_r(P)$), zigzag-fence rigidification, product-layer orbit separation, and colour-refinement commutativity.
+  \item \emph{Presentation complexes:} finite poset models of arbitrary finite group presentations $\langle g_1, \dots, g_m \mid r_1, \dots, r_k \rangle$.
+  \item \emph{Graphs of finite spaces and Quillen fibre comparisons:} finite posets realising iterated double mapping cylinders, with Whitehead asphericity and Quillen beat-fibre weak equivalences.
+\end{enumerate}
+\Cref{tab:operator-transfers} summarises the transfer behaviour of the principal operators; the sections below give exact definitions and complete proofs of every transfer law.
+\end{summarybox}
+
+\input{generated/operator_table}
+
+\section{Disjoint Unions and Product Orders}
+
+\begin{theorem}[Transfer laws for disjoint unions $P \sqcup Q$]
+\label{thm:op-sum}
+Let $P$ and $Q$ be nonempty finite $T_0$ spaces, and form the incomparable disjoint sum $P \sqcup Q$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $P \sqcup Q$ is never connected (hence never hereditarily connected, hyperconnected, ultraconnected, biconnected, having a dispersion point, $\FPP$, simply connected, acyclic, or rationally acyclic).
+  \item $P \sqcup Q$ preserves and reflects discreteness, normality, complete normality, semiregularity, extremal disconnectedness, $\dim \le 1$, asphericity, abelian/finite/torsion-free $\pi_1$, torsion-free homology, and $H_1 = 0$.
+  \item $P \sqcup Q$ is an $H$-space if and only if at least one of $P$ or $Q$ is an $H$-space, and $\chi(P \sqcup Q) = \chi(P) + \chi(Q)$.
+  \item If $P$ and $Q$ are connected and no component of $Q$ is order-isomorphic to $P$ (for instance, when $|P| \neq |Q|$ or when $P$ has a homotopy or homology property that $Q$ lacks), then $\Aut(P \sqcup Q) \cong \Aut(P) \times \Aut(Q)$; in particular, $P \sqcup Q$ is rigid (resp.\ has abelian $\Aut$) iff both $P$ and $Q$ do.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $P$ and $Q$ are complementary nonempty clopen subsets of $P \sqcup Q$, so $P \sqcup Q$ is disconnected; every property listed implies connectedness.
+
+(2) Because $P$ and $Q$ are clopen and incomparable, every local order condition (antichain, unique minimum below each point, principal down-sets being chains, common-upper-bound semiregularity, unique maximum above each point, at most $2$ minimal elements below each point) holds in $P \sqcup Q$ iff it holds in both $P$ and $Q$. Homotopy groups $\pi_n(P \sqcup Q, x)$ depend only on the component of $x$, while $H_n(P \sqcup Q; \Z) \cong H_n(P; \Z) \oplus H_n(Q; \Z)$, giving the exact transfer for asphericity, $\pi_1$, torsion-free homology, and $H_1 = 0$.
+
+(3) Immediate from \cref{thm:finite-hspaces}(2) and additivity of chain counts $c_k(P \sqcup Q) = c_k(P) + c_k(Q)$.
+
+(4) Any $\sigma \in \Aut(P \sqcup Q)$ permutes connected components by order isomorphism; if $P$ is not isomorphic to any component of $Q$, then $\sigma$ preserves $P$ and $Q$ setwise, yielding $\Aut(P \sqcup Q) \cong \Aut(P) \times \Aut(Q)$.
+\end{proof}
+
+\begin{theorem}[Transfer laws for product orders $P \times Q$]
+\label{thm:op-product}
+Let $P$ and $Q$ be nonempty finite $T_0$ spaces equipped with the product partial order $(p_1, q_1) \le (p_2, q_2) \iff p_1 \le p_2 \land q_1 \le q_2$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $|\Ord(P \times Q)| \cong |\Ord(P)| \times |\Ord(Q)|$; hence $\pi_n(P \times Q, (p, q)) \cong \pi_n(P, p) \times \pi_n(Q, q)$ for all $n \ge 1$, $P \times Q$ is aspherical (resp.\ simply connected, abelian/finite/torsion-free $\pi_1$, acyclic, rationally acyclic, $H$-space) if and only if both $P$ and $Q$ are, and $\chi(P \times Q) = \chi(P)\,\chi(Q)$.
+  \item By the K\"unneth theorem, if $P$ and $Q$ both have torsion-free homology then so does $P \times Q$; if either has torsion in some degree and both are nonempty, then $P \times Q$ has torsion.
+  \item \textbf{Product layers with $C_4$ or $\Sigma C_4$:} Let $F \in \{C_4, \Sigma C_4\}$ (so $F$ has two points at each height level and a free involution swapping each pair) and let $P$ be rigid and semiregular with $n$ points and $m$ maxima. Then $F \times P$ fails semiregularity (the two minimal points of $F$ share the same maximal upper bounds), has a free involution, and has abelian $\Aut(F \times P)$ (all automorphisms preserve the second coordinate by rigidity of $P$ and act by commuting level swaps on $F$). Adjoining an upper leaf above each nonmaximum of $F \times P$ gives a semiregular space of size $2|F|n - 2m$ preserving the free involution and abelian $\Aut$. Adjoining one lower leaf below one member of each two-point level before adding upper leaves breaks every swap and produces a rigid semiregular space of size $3|F|n - 2m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The triangulation of a product of simplices identifies $|\Ord(P \times Q)|$ homeomorphically with $|\Ord(P)| \times |\Ord(Q)|$ \cite{barmak2011}. By McCord's theorem (\cref{thm:mccord}), homotopy groups split as direct products and $\chi$ multiplies. For $H$-spaces, a product of two spaces with contractible components has a contractible component, and conversely the projections show each factor inherits a contractible component.
+
+(2) Immediate from the split short exact sequence $0 \to \bigoplus_{i+j=n} H_i(P) \otimes H_j(Q) \to H_n(P \times Q) \to \bigoplus_{i+j=n-1} \operatorname{Tor}_1^{\Z}(H_i(P), H_j(Q)) \to 0$.
+
+(3) In $F \times P$, two maximal points $(f_1, p_1)$ and $(f_2, p_2)$ satisfy $p_1 = p_2$ if and only if they share a lower bound with a distinct partner having the same strict upper set. Semiregularity of $P$ recovers every $p \in P$ from the maximal elements above it, and rigidity of $P$ forces every $\sigma \in \Aut(F \times P)$ to fix the second coordinate of every point, leaving only swaps within the two-point levels of $F$, which commute. Adding upper leaves at nonmaxima restores semiregularity (\cref{prop:sparse-semireg}) while preserving the level swaps; adding a lower leaf below one element of each pair creates new minimal points uniquely characterised by having a unique upper cover, so every automorphism preserves the marked subset and cannot swap any pair, yielding rigidity.
+\end{proof}
+
+\section{Non-Hausdorff Suspension and Maximal-Point Wedges}
+
+\begin{definition}[Non-Hausdorff suspension $\Sigma P$]
+Given a finite poset $P$, its \emph{non-Hausdorff suspension} $\Sigma P$ is obtained by adjoining two incomparable new elements $s_+, s_-$ lying strictly above every element of $P$ ($x < s_+$ and $x < s_-$ for all $x \in P$).
+\end{definition}
+
+\begin{theorem}[Transfer laws for non-Hausdorff suspension $\Sigma P$]
+\label{thm:op-suspension}
+Let $P$ be a finite $T_0$ space with $k = |\pi_0(P)| \ge 1$ connected components $P_1, \dots, P_k$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $|\Ord(\Sigma P)|$ is homeomorphic to the simplicial suspension of $|\Ord(P)|$, so $\tilde{H}_{n+1}(\Sigma P; \Z) \cong \tilde{H}_n(P; \Z)$ for all $n \ge 0$, $\chi(\Sigma P) = 2 - \chi(P)$, and $\Sigma P$ is connected, fails semiregularity (when $P \neq \emptyset$), and is never rigid (swapping $s_+$ and $s_-$ is a nontrivial automorphism).
+  \item $\pi_1(\Sigma P)$ is free of rank $k - 1$; in particular, $\Sigma P$ is simply connected if and only if $P$ is connected.
+  \item $\Sigma P$ is aspherical if and only if every connected component $P_i$ of $P$ is integrally acyclic.
+  \item If $P$ has $\FPP$, then $\Sigma P$ has $\FPP$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Every chain in $\Sigma P$ is either a chain in $P$ or a chain in $P$ topped by $s_+$ or $s_-$, so $\Ord(\Sigma P)$ is the join $\Ord(P) * \{s_+, s_-\}$ (the simplicial suspension). The Mayer--Vietoris sequence for the two contractible cones $\Ord(P \cup \{s_+\})$ and $\Ord(P \cup \{s_-\})$ meeting along $\Ord(P)$ gives $\tilde{H}_{n+1}(\Sigma P) \cong \tilde{H}_n(P)$ and $\chi(\Sigma P) = 2 - \chi(P)$.
+
+(2) Each cone $\Ord(P \cup \{s_\pm\})$ is contractible; collapsing one cone to a point shows $|\Ord(\Sigma P)| \simeq \bigvee_{i=1}^k \Sigma|\Ord(P_i)| \vee \bigvee_{j=1}^{k-1} S^1$. Each $\Sigma|\Ord(P_i)|$ is simply connected by Seifert--van Kampen over the two cones on connected $|\Ord(P_i)|$, so $\pi_1(\Sigma P) \cong F_{k-1}$.
+
+(3) If every $P_i$ is integrally acyclic, then each $\Sigma P_i$ is simply connected and integrally acyclic, hence contractible (\cref{thm:hurewicz-acyclic}), leaving $|\Ord(\Sigma P)| \simeq \bigvee_{j=1}^{k-1} S^1$, which is aspherical. Conversely, if some $P_i$ has $\tilde{H}_n(P_i; \Z) \neq 0$, then $\Sigma P_i$ is a simply connected homotopy retract of $\Sigma P$ with $\tilde{H}_{n+1}(\Sigma P_i; \Z) \neq 0$; by the Hurewicz theorem its lowest nonvanishing homotopy group $\pi_m(\Sigma P_i)$ ($m \ge 2$) is nonzero, so $\pi_m(\Sigma P) \neq 0$ and $\Sigma P$ is not aspherical.
+
+(4) Let $f \colon \Sigma P \to \Sigma P$ be order-preserving. If $f(s_+) = s_+$ or $f(s_-) = s_-$ we are done. If $f(s_+) \in P$ or $f(s_-) \in P$, say $f(s_+) = q \in P$, then $f(P) \subseteq \dn{q} \subseteq P$, so $f|_P \colon P \to P$ has a fixed point by $\FPP$ of $P$. The only remaining case is $f(s_+) = s_-$ and $f(s_-) = s_+$; then for every $x \in P$, $f(x) \le f(s_+) = s_-$ and $f(x) \le f(s_-) = s_+$, forcing $f(x) \in P$ (since $s_+$ and $s_-$ are incomparable!), so again $f|_P \colon P \to P$ has a fixed point!
+\end{proof}
+
+\begin{definition}[Maximal-point wedge $P \vee Q$]
+Given finite posets $P$ and $Q$ with chosen maximal elements $p_0 \in P$ and $q_0 \in Q$, the \emph{wedge} $P \vee Q$ is the quotient of $P \sqcup Q$ identifying $p_0$ and $q_0$ into a single maximal element $w$.
+\end{definition}
+
+\begin{theorem}[Transfer laws for maximal-point wedges $P \vee Q$]
+\label{thm:op-wedge}
+Let $P$ and $Q$ be connected finite $T_0$ spaces with maximal basepoints $p_0, q_0$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Every chain in $P \vee Q$ lies entirely in $P$ or entirely in $Q$, so $|\Ord(P \vee Q)| = |\Ord(P)| \vee |\Ord(Q)|$. Hence $\tilde{H}_n(P \vee Q) \cong \tilde{H}_n(P) \oplus \tilde{H}_n(Q)$, $\chi(P \vee Q) = \chi(P) + \chi(Q) - 1$, $\pi_1(P \vee Q) \cong \pi_1(P) * \pi_1(Q)$, and $P \vee Q$ is aspherical if and only if both $P$ and $Q$ are aspherical.
+  \item $P \vee Q$ has $\FPP$ if and only if both $P$ and $Q$ have $\FPP$.
+  \item \textbf{Direct rigid wedge:} If $P$ and $Q$ are rigid and semiregular, $p_0$ and $q_0$ have largest principal ideals in $P$ and $Q$ respectively with $|\dn{p_0}|, |\dn{q_0}| \ge 2$, $P \setminus \{p_0\}$ is connected, and no order-preserving retraction maps $P$ into $Q$ (for instance, when $|P| > |Q|$ or when $P$ has torsion in $\pi_1$ or homology that $Q$ lacks), then $P \vee Q$ (of size $|P| + |Q| - 1$) is rigid.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Because $w$ is maximal, no element of $P \setminus \{w\}$ is comparable to any element of $Q \setminus \{w\}$, so $\Ord(P \vee Q) = \Ord(P) \cup_{\{w\}} \Ord(Q)$. Van Kampen gives $\pi_1(P \vee Q) \cong \pi_1(P) * \pi_1(Q)$, Mayer--Vietoris splits reduced homology, and since $P$ and $Q$ are retracts of $P \vee Q$ (collapsing the other summand to $w$) while a wedge $K(G,1) \vee K(H,1)$ is a $K(G*H,1)$ \cite{hatcher2002}, asphericity transfers both ways.
+
+(2) Since $P$ and $Q$ are retracts of $P \vee Q$, $\FPP$ of $P \vee Q$ implies $\FPP$ of both $P$ and $Q$. Conversely, suppose $P$ and $Q$ have $\FPP$, and let $f \colon P \vee Q \to P \vee Q$ be order-preserving. If $f(w) = w$ we are done. Otherwise, by symmetry assume $f(w) \in P \setminus \{w\}$, and let $r_P \colon P \vee Q \to P$ be the retraction sending all of $Q$ to $w$ (order-preserving because $w$ is maximal). Then $r_P \circ f|_P \colon P \to P$ has a fixed point $x \in P$. If $f(x) \in P$, then $f(x) = r_P(f(x)) = x$. If $f(x) \in Q \setminus \{w\}$, then $x = r_P(f(x)) = w$, giving $f(w) \in Q \setminus \{w\}$, which contradicts $f(w) \in P \setminus \{w\}$.
+
+(3) The glued vertex $w$ has $|\dn{w}| = |\dn{p_0}| + |\dn{q_0}| - 1 > \max(|\dn{p_0}|, |\dn{q_0}|)$, strictly larger than $|\dn{x}|$ for every other $x \in P \vee Q$. Hence every $\sigma \in \Aut(P \vee Q)$ fixes $w$. Since $P \setminus \{w\}$ is connected, $\sigma(P \setminus \{w\})$ lies wholly inside $P \setminus \{w\}$ or wholly inside $Q \setminus \{w\}$. The latter case would make $r_Q \circ \sigma|_P$ a retraction of $P$ into $Q$ (impossible). Hence $\sigma$ preserves $P$ and $Q$ setwise, and rigidity of $P$ and $Q$ forces $\sigma = \mathrm{id}$.
+\end{proof}
+
+\section{Beat-Point Decorations and Symmetry Control}
+
+The following three propositions provide complete, cardinality-efficient control over semiregularity, rigidity, and commutativity of $\Aut(P)$ without changing homotopy type or $\FPP$.
+
+\begin{proposition}[Sparse semiregular completion]
+\label{prop:sparse-semireg}
+Let $P$ be a finite poset, and let $S(P)$ be the set of nonmaximal elements $y \in P$ that fail to be the infimum of their strict upper bounds (i.e., there exists $x \not\ge y$ lying below every $z > y$). Form $P^{\mathrm{sr}}$ by adjoining one new maximal element $\ell_y$ directly above each $y \in S(P)$ ($\dn{\ell_y} = \dn{y} \cup \{\ell_y\}$). Then:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $P^{\mathrm{sr}}$ dismantles onto $P$ by deleting all down-beat points $\ell_y$, preserving homotopy type, $\FPP$, and $H$-space status.
+  \item $P^{\mathrm{sr}}$ is semiregular.
+  \item Every $\sigma \in \Aut(P)$ preserves $S(P)$ and extends to $P^{\mathrm{sr}}$ via $\sigma(\ell_y) = \ell_{\sigma(y)}$; if no maximal element of $P$ is a down-beat point, then $\Aut(P^{\mathrm{sr}}) \cong \Aut(P)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Each $\ell_y$ has unique lower cover $y$, so deleting all $\ell_y$ is a sequence of beat-point deletions.
+
+(2) To verify the common-upper-bound criterion of \cref{thm:order-separation}(6), fix $x \in P^{\mathrm{sr}}$ and let $y \in P^{\mathrm{sr}}$ be maximal among elements not satisfying $x \le y$; we show $y$ is maximal in $P^{\mathrm{sr}}$ (so $z = y \ge y$ shares no upper bound with $x$). If $y \in P$ were nonmaximal in $P$ and $x \in P$, then by maximality of $y$ every $z > y$ in $P$ satisfies $x \le z$, so $y \in S(P)$ and $\ell_y > y$ has $x \not\le \ell_y$ (since $\dn{\ell_y} = \dn{y} \cup \{\ell_y\}$), contradicting maximality of $y$. If $x = \ell_w$ is new, then $x$ is maximal so any $z > y$ already satisfies $x \not\le z$. Hence $y$ is maximal in $P^{\mathrm{sr}}$.
+
+(3) Membership in $S(P)$ is order-invariant. When no old maximal element of $P$ has a unique lower cover, the new points $\ell_y$ are precisely the down-beat maximal elements of $P^{\mathrm{sr}}$, so every automorphism of $P^{\mathrm{sr}}$ preserves $P$ and is uniquely determined by its restriction to $P$.
+\end{proof}
+
+\begin{proposition}[Largest-ideal fans]
+\label{prop:fans}
+Let $P$ be a rigid finite poset and $m \in P$ a maximal element of largest principal lower set $\dn{m}$. Adjoining $r \in \{1, 2, 3\}$ incomparable maximal elements $t_1, \dots, t_r$ directly above $m$ yields a space $\operatorname{Fan}_r(P)$ homotopy equivalent to $P$ with $\Aut(\operatorname{Fan}_r(P)) \cong S_r$. For $r = 1$, $\operatorname{Fan}_1(P)$ is rigid and non-semiregular; for $r \in \{2, 3\}$, semiregularity is preserved and $\Aut \cong \Z/2$ or $S_3$.
+\end{proposition}
+
+\begin{proof}
+Each $t_i$ is a down-beat point over $m$ with $|\dn{t_i}| = |\dn{m}| + 1 > |\dn{x}|$ for all $x \in P$. Hence every automorphism preserves $\{t_1, \dots, t_r\}$ and restricts to an automorphism of $P$; by rigidity of $P$ it fixes $P$ pointwise and permutes $\{t_1, \dots, t_r\}$ arbitrarily. For $r = 1$, $t_1$ is the unique element above $m$, violating semiregularity; for $r \ge 2$, $m$ lies below two incomparable maximal points $t_1, t_2$, preserving \cref{thm:order-separation}(6).
+\end{proof}
+
+\begin{proposition}[Zigzag-fence rigidification and colour-refinement commutativity]
+\label{prop:fence-colour}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Let $P$ be a connected finite poset of size $n$ with $m$ maxima. Attach a $2k$-point alternating zigzag $v_1 < p_1 > v_2 < p_2 > \cdots > v_k < p_k$ beneath $P$, labelled by $\lambda(v_i), \lambda(p_i) \in P$ with $\lambda(v_i) \le \lambda(p_i), \lambda(p_{i-1})$, covering every element of $P$ and placing every minimal element of $P$ on a peak, with each path point $q$ lying below $\{x \in P : \lambda(q) \le x\}$. Then the enlarged poset retracts onto $P$ (preserving homotopy type) and is rigid; adding one upper leaf above each nonmaximum yields a rigid semiregular space of size $2(n + 2k) - m$.
+  \item For any finite poset $P$, define iterated colours $c_0(x) = 0$ and $c_{t+1}(x) = \bigl(c_t(x),\, \sum_{y \le x} c_t(y),\, \sum_{y \ge x} c_t(y)\bigr)$. Every $\sigma \in \Aut(P)$ preserves $c_t$ for all $t$. If at some round $t$ every colour class has size at most $2$, then $\Aut(P)$ is an elementary abelian $2$-group.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Extending $\lambda$ by the identity on $P$ gives an order-preserving retraction $r$ onto $P$ with $i \circ r \ge \mathrm{id}$ (since $q < \lambda(q)$ for every path point $q$), hence a homotopy equivalence by \cref{prop:combinatorial-homotopy}(2). In the enlarged poset, the valleys $v_i$ are precisely the minimal elements, the peaks $p_i$ are precisely the nonminimal elements whose strict predecessors are all minimal, and $p_k$ is uniquely distinguished as the sole peak with only one predecessor ($v_k$). By induction backwards along the path, every automorphism fixes every $p_i$ and $v_i$, and therefore fixes every $x \in P$ as the least element of $P$ above $\{q : \lambda(q) = x\}$.
+
+(2) Order automorphisms preserve $\dn{x}$ and $\up{x}$, hence commute with colour refinement. If every colour class has size $\le 2$, then every orbit of $\Aut(P)$ has size $\le 2$, so $\sigma^2 = \mathrm{id}$ for all $\sigma \in \Aut(P)$, which implies $\sigma\tau = (\sigma\tau)^{-1} = \tau^{-1}\sigma^{-1} = \tau\sigma$ for all $\sigma, \tau \in \Aut(P)$.
+\end{proof}
+
+\section{Presentation Complexes, Graphs of Spaces, and Quillen's Fibre Theorem}
+
+To build finite $T_0$ spaces with prescribed fundamental groups and higher homology, we use three general geometric constructions:
+
+\begin{construction}[Finite presentation complex]
+\label{const:pres-complex}
+Given a finite group presentation $\langle g_1, \dots, g_m \mid r_1, \dots, r_k \rangle$, start with a wedge of $m$ minimal 4-point circles $C_4$ at a common basepoint $v$ (a height-1 poset of $1 + 3m$ points whose order complex is $\bigvee_{i=1}^m S^1$). For each relator $r_j$ of word length $L_j$, let $C_{2L_j}$ be a crown of $L_j$ minimal and $L_j$ maximal points, let $\varphi_j \colon C_{2L_j} \to \bigvee_{i=1}^m C_4$ be the order-preserving map reading the word $r_j$ around the 1-skeleton, form the non-Hausdorff mapping cylinder of $\varphi_j$ (placing $x < y$ whenever $x \in C_{2L_j}$ and $\varphi_j(x) \le y$), and cap $C_{2L_j}$ with a single maximal cone point $c_j$ above all points of $C_{2L_j}$.
+\end{construction}
+
+By Barmak's mapping-cylinder lemma \cite{barmak2011}, the order complex of this finite poset is homotopy equivalent to the classical 2-dimensional CW presentation complex of $\langle g_1, \dots, g_m \mid r_1, \dots, r_k \rangle$, so its fundamental group is presented by $\langle g_1, \dots, g_m \mid r_1, \dots, r_k \rangle$ and its Euler characteristic is $1 - m + k$.
+
+\begin{construction}[Finite graph of spaces]
+\label{const:graph-of-spaces}
+Given a finite graph $\Gamma$ with vertex posets $\{V_v\}$, edge posets $\{E_e\}$, and order-preserving attaching maps $f_e \colon E_e \to V_v$ and $g_e \colon E_e \to V_w$ for each edge $e = (v, w)$, form $\bigsqcup_v V_v \sqcup \bigsqcup_e E_e$ and adjoin $x < y$ whenever $x \in E_e$ and either $y \in V_v$ with $f_e(x) \le y$ or $y \in V_w$ with $g_e(x) \le y$, taking the transitive closure.
+\end{construction}
+
+Because distinct vertex posets and distinct edge posets are mutually incomparable, every chain lies inside a single vertex poset or inside one edge poset together with one of its endpoints. Hence the order complex is the union of the mapping cylinders of $f_e$ and $g_e$, glued along the vertex and edge complexes---the topological graph of spaces. When every vertex and edge space is connected and aspherical and every attaching map is $\pi_1$-injective, Whitehead's union theorem \cite{bdh1980,hatcher2002} implies that the graph of spaces is aspherical, with $\pi_1$ equal to the fundamental group of the corresponding graph of groups (hence torsion-free whenever all vertex groups are torsion-free, by Bass--Serre theory \cite{serre1980}).
+
+Finally, comparing two finite posets of different sizes that do not share a Stong core uses Quillen's fibre theorem \cite{quillen1978,barmak2011}:
+
+\begin{theorem}[Quillen's fibre theorem for finite posets \cite{quillen1978}]
+\label{thm:quillen-fibre}
+Let $f \colon P \to Q$ be an order-preserving map between finite posets. If for every $q \in Q$ the fibre $f^{-1}(\dn{q})$ (respectively, $f^{-1}(\up{q})$) is contractible (dismantlable to a point), then $f$ is a weak homotopy equivalence, preserving all nine homotopy and homology coordinates and $\chi$.
+\end{theorem}

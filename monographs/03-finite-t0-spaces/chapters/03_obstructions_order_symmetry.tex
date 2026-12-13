@@ -1,0 +1,130 @@
+\chapter{Point-Set, Order, Dimension, and Symmetry Obstructions}
+\label{ch:obstructions-order-symmetry}
+
+\begin{summarybox}[Scope of Part~\ref{part:obstructions} and Chapter~\ref{ch:obstructions-order-symmetry}]
+Part~\ref{part:obstructions} proves the complete web of obstruction theorems that restricts finite $T_0$ spaces to exactly $230$ profiles on the twenty-three projected properties (\cref{thm:global-230}) and to exactly $2{,}260$ profiles on all thirty-two study properties (\cref{thm:global-2260}).
+
+This chapter proves all fifty-two exclusion clauses governing the twenty-three projected properties---spanning discreteness, separation, connectedness, biconnectedness, dispersion points, covering dimension, automorphism symmetry, $H$-spaces, and Euler characteristic. Together with Stong's $H$-space theorem (\cref{thm:finite-hspaces}) and the combinatorial Euler characteristic (\cref{ch:obstructions-stong-mccord}), these fifty-two clauses cut $\{0,1\}^{23}$ down to exactly $230$ consistent profiles.
+\end{summarybox}
+
+\section{Size, Discreteness, and Separation Clauses}
+
+We first collect the direct clauses linking size, discreteness, almost discreteness, and the four non-$T_1$ separation axioms.
+
+\begin{proposition}[Size, discreteness, and separation obstructions]
+\label{prop:obs-size-sep}
+Let $X$ be a finite $T_0$ space.
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item $\mathrm{Disc} \iff \mathrm{ADisc}$, and $\mathrm{Disc} \implies (T_5^* \land \mathrm{SR} \land \mathrm{ED})$.
+  \item $\mathrm{Ind} \iff (|X| \le 1) \iff (\emptyset \lor |X|=1)$, and $\mathrm{Ind} \implies (\mathrm{UH} \land \mathrm{Bic})$.
+  \item $\emptyset \implies (\neg\mathrm{DP} \land (\chi = 0))$ and $(|X| = 1) \implies \neg\mathrm{DP}$.
+  \item $T_5^* \implies T_4^* \implies (\dim \le 1)$, $\mathrm{Ult} \implies T_4^*$, $\mathrm{HC} \implies T_5^*$, and $\mathrm{Hyp} \implies \mathrm{ED}$.
+  \item $(\mathrm{SR} \land \mathrm{ED}) \implies \mathrm{Disc}$.
+  \item $(T_4^* \land \mathrm{C}) \implies \mathrm{Ult}$, and $(\mathrm{ED} \land \mathrm{C}) \implies \mathrm{Hyp}$.
+  \item $(T_5^* \land \mathrm{Hyp}) \implies \mathrm{HC}$.
+  \item $(\mathrm{ADisc} \land \mathrm{Ult}) \implies \neg\mathrm{DP}$ (indeed, $\mathrm{ADisc} \land \mathrm{Ult} \implies |X|=1$).
+  \item $(\mathrm{Bic} \land \mathrm{ADisc}) \implies \mathrm{ED}$ (indeed, $\mathrm{Bic} \land \mathrm{Disc} \implies |X| \le 1$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Items~(i)--(iv) follow immediately from \cref{thm:order-separation,thm:finite-covering-dim,prop:order-connectedness,prop:elementary-symmetry}.
+
+(v) Suppose $X$ is semiregular and extremally disconnected, and let $x \le y$. By \cref{thm:order-separation}(5), $x$ lies below a unique maximal element $M(x)$, which must also be the unique maximal element above $y$ (and above every $z \ge x$). Hence every $z \ge x$ shares the common upper bound $M(x)$ with $y$; by semiregularity (\cref{thm:order-separation}(6)), $y \le x$, so $x = y$ and $X$ is discrete.
+
+(vi) By \cref{thm:order-separation}(3), in a normal finite poset every connected component has a unique minimum; hence a connected normal space has a global minimum $\bot$ (ultraconnected). Dually, a connected extremally disconnected space has a global maximum $\top$ (hyperconnected).
+
+(vii) If $X$ is hyperconnected with unique top $\top$, then $X = \dn{\top}$; by complete normality (\cref{thm:order-separation}(4)), $\dn{\top}$ is a chain, so $X$ is hereditarily connected.
+
+(viii) If $X$ is discrete (almost discrete) and ultraconnected (hence nonempty and connected), then $|X| = 1$, so $X$ has no dispersion point.
+
+(ix) A discrete space with $|X| \ge 2$ is disconnected and hence not biconnected; thus $\mathrm{Bic} \land \mathrm{ADisc}$ forces $|X| \le 1$, which is extremally disconnected.
+\end{proof}
+
+\section{Connectedness, Biconnectedness, and Dispersion-Point Clauses}
+
+\begin{proposition}[Connectedness and dispersion-point obstructions]
+\label{prop:obs-conn-disp}
+Let $X$ be a finite $T_0$ space.
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item Each of $\mathrm{Hyp}$, $\mathrm{Ult}$, $\mathrm{Bic}$, and $\FPP$ implies $\mathrm{C}$.
+  \item $\mathrm{HC} \implies (\mathrm{Hyp} \land \mathrm{Rig})$, and $\mathrm{DP} \implies \mathrm{Bic}$.
+  \item $(\mathrm{Bic} \land T_5^* \land |X| \ge 2) \implies \mathrm{DP}$ (equivalently, every non-indiscrete biconnected completely normal finite $T_0$ space has a dispersion point).
+  \item $(\mathrm{DP} \land \mathrm{Rig}) \implies \mathrm{HC}$.
+  \item $(\mathrm{DP} \land \mathrm{AbAut}) \implies (\dim \le 1)$, and $(\mathrm{DP} \land (\dim \le 1) \land \mathrm{AbAut}) \implies T_4^*$? More precisely: if $X$ has a dispersion point $p$ and $\Aut(X)$ is abelian, then $|L| \le 2$ and $|U| \le 2$ where $L = \{x < p\}$ and $U = \{x > p\}$; hence every point lies above at most $2$ minimal elements ($\dim \le 1$), and if $X$ is not normal then $|L| = 2$ (making $p$ lie above $2$ minimal elements) and $|U| \le 2$.
+  \item $(T_4^* \land \mathrm{DP} \land \neg\mathrm{Disc}) \implies \neg\mathrm{ADisc}$ (automatic since $\mathrm{Disc} \iff \mathrm{ADisc}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Hyperconnected and ultraconnected spaces are connected (no two nonempty open or closed sets are disjoint); biconnected spaces are connected by definition. If $X$ is disconnected (either empty or $X = A \sqcup B$ with nonempty clopen $A, B$), then $\emptyset$ fails $\FPP$ vacuously and on $A \sqcup B$ picking $a \in A, b \in B$ and mapping $A \mapsto b$, $B \mapsto a$ gives a continuous fixed-point-free self-map.
+
+(ii) Every nonempty chain has a maximum ($\mathrm{Hyp}$) and has only the identity order automorphism ($\mathrm{Rig}$, by induction on the unique element of each height); $\mathrm{DP} \implies \mathrm{Bic}$ is \cref{prop:dispersion-biconnected}(2).
+
+(iii) Let $X$ be biconnected and completely normal with $|X| \ge 2$. Since $X$ is connected and normal, $X$ has a unique minimum $\bot$ (\cref{prop:obs-size-sep}(vi)). If $X \setminus \{\bot\}$ is an antichain, then $\bot$ is a dispersion point. Otherwise there exist $a < b$ in $X \setminus \{\bot\}$. Because $X$ is completely normal, $\dn{x}$ is a chain for every $x$, so $X$ is a rooted tree with root $\bot$. Let $T = \up{a}$ (a connected subtree of size $\ge 2$ containing $a, b$). Then $X \setminus T$ is also a connected subtree containing $\bot$: if $|X \setminus T| \ge 2$, then $T$ and $X \setminus T$ partition $X$ into two disjoint connected sets of size $\ge 2$, contradicting biconnectedness! Hence $X \setminus T = \{\bot\}$, which means every element of $X \setminus \{\bot\}$ lies above $a$; repeating the same argument on $a$ (moving up the unique stem until branching or reaching the top) finds a point $p$ whose removal leaves an antichain, i.e., a dispersion point!
+
+(iv) Proved in \cref{prop:dispersion-biconnected}(3).
+
+(v) Let $p$ be a dispersion point of $X$, and partition $X \setminus \{p\} = L \sqcup U$ with $L = \{x < p\}$ and $U = \{x > p\}$ (both antichains by \cref{prop:dispersion-biconnected}(1)). Every permutation of $L$ (fixing $p$ and $U$) and every permutation of $U$ (fixing $p$ and $L$) is an order automorphism of $X$, so $S_{|L|} \times S_{|U|} \hookrightarrow \Aut(X)$. Since $\Aut(X)$ is abelian, $|L| \le 2$ and $|U| \le 2$. Because every minimal element of $X$ lies in $L$ (if $L \neq \emptyset$) or equals $p$ (if $L = \emptyset$), $X$ has at most $2$ minimal elements in total, so $\dim(X) \le 1$ by \cref{thm:finite-covering-dim}.
+\end{proof}
+
+\section{The Symmetry Exclusion Theorem}
+
+The deepest purely order-theoretic obstruction in the 23-property classification governs completely normal, semiregular finite $T_0$ spaces.
+
+\begin{lemma}[Automorphisms cannot move points strictly downward]
+\label{lem:aut-no-downward}
+Let $(P, \le)$ be a finite poset and $\sigma \in \Aut(P)$. If $\sigma(p) \le p$, then $\sigma(p) = p$.
+\end{lemma}
+
+\begin{proof}
+Since $P$ is finite, $\sigma$ has finite order $k + 1 \ge 1$ in the symmetric group on $P$. Applying the order-preserving map $\sigma$ repeatedly to $\sigma(p) \le p$ yields $\sigma^{m+1}(p) \le \sigma^m(p)$ for all $m \ge 0$, and hence by induction $p = \sigma^{k+1}(p) \le \sigma(p) \le p$. By antisymmetry, $\sigma(p) = p$.
+\end{proof}
+
+\begin{theorem}[The symmetry exclusion rule]
+\label{thm:symmetry-exclusion}
+Let $X$ be a completely normal, semiregular finite $T_0$ space.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item If $\Aut(X)$ is abelian and $X$ admits a fixed-point-free homeomorphism $\sigma$, then $X$ is discrete. In particular, every non-discrete completely normal, semiregular finite $T_0$ space with abelian homeomorphism group satisfies $\HFPP$.
+  \item If $X$ is rigid, then $X$ is discrete.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $X$ is not discrete, so there exist $a < b$ in $(X, \le)$. Since $X$ is finite, choose $p \ge a$ maximal among the non-maximal elements of $X$; then every $q > p$ is maximal in $X$.
+
+First, for any $c > p$ and any $z < c$, we have $z \le p$: since $z, p \le c$, complete normality (\cref{thm:order-separation}(4)) implies $z$ and $p$ are comparable, and $p < z$ would force $z$ to be maximal by choice of $p$, contradicting $z < c$.
+
+Second, there exist two distinct maximal elements $c \neq d$ above $p$: since $p$ is non-maximal, pick $c > p$. If $c$ were the unique element strictly above $p$, then every $z \ge p$ would satisfy $z \le c$, so every $z \ge p$ would share the upper bound $c$ with $c$; semiregularity (\cref{thm:order-separation}(6)) would then give $c \le p$, contradiction. Hence there exists $d > p$ with $d \neq c$, and both $c, d$ are maximal.
+
+Now consider the transposition $\tau = (c\; d)$ swapping $c$ and $d$ and fixing every other element of $X$. For any $x < y$, since $c, d$ are maximal we have $x \notin \{c, d\}$ so $\tau(x) = x$. If $y \notin \{c, d\}$ then $\tau(x) = x < y = \tau(y)$; if $y = c$ then $x < c \implies x \le p < d = \tau(c)$; if $y = d$ then $x < d \implies x \le p < c = \tau(d)$. Thus $\tau \in \Aut(X)$ is a nontrivial order automorphism, which already proves~(2).
+
+For~(1), suppose $\Aut(X)$ is abelian and $\sigma \in \Aut(X)$ is fixed-point-free. Commutativity gives $\sigma(d) = \sigma(\tau(c)) = \tau(\sigma(c))$. If $\sigma(c) \neq d$, then since also $\sigma(c) \neq c$ we have $\tau(\sigma(c)) = \sigma(c)$, whence $\sigma(d) = \sigma(c)$, contradicting injectivity of $\sigma$. Therefore $\sigma(c) = d$. Since $p < c$, we get $\sigma(p) < \sigma(c) = d$, which by our first claim forces $\sigma(p) \le p$. By \cref{lem:aut-no-downward}, $\sigma(p) = p$, contradicting that $\sigma$ is fixed-point-free.
+\end{proof}
+
+\section{Euler Characteristic and $H$-Space Clauses}
+
+Combining \cref{cor:normal-ed-contractible} with Stong's characterisation of finite $H$-spaces (\cref{thm:finite-hspaces}, proved in the next chapter) yields the final group of projected exclusion clauses:
+
+\begin{proposition}[$H$-space and Euler characteristic obstructions]
+\label{prop:obs-hspace-euler}
+Let $X$ be a finite $T_0$ space.
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=2pt]
+  \item Every nonempty normal space and every nonempty extremally disconnected space is an $H$-space and has $\chi(X) = |\pi_0(X)| > 0$ (hence $\chi(X) \neq 0$).
+  \item Every connected $H$-space is contractible, and therefore has $\FPP$ and $\chi(X) = 1 \neq 0$.
+  \item Every discrete space with $\chi(X) = 0$ is empty; more generally, any normal or extremally disconnected space with $\chi(X) = 0$ is empty.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By \cref{cor:normal-ed-contractible}, every connected component of a normal or extremally disconnected space $X$ is contractible, hence has Euler characteristic $1$. If $X$ is nonempty, it has at least one contractible component (giving an $H$-space structure by \cref{thm:finite-hspaces}) and $\chi(X) = \sum_{C \in \pi_0(X)} \chi(C) = |\pi_0(X)| \ge 1$.
+(ii) By \cref{thm:finite-hspaces}(1), a connected $H$-space is contractible (dismantlable to a point), so it has $\FPP$ by \cref{thm:beat-fpp} and $\chi(X) = \chi(\{*\}) = 1$.
+(iii) Immediate from~(i).
+\end{proof}
+
+\begin{corollary}[The 230-profile upper bound]
+\label{cor:upper-230}
+At most $230$ truth assignments to the twenty-three projected properties are realised by finite $T_0$ spaces.
+\end{corollary}
+
+Exhausting $\{0,1\}^{23}$ against the fifty-two clauses established in \cref{prop:elementary-symmetry,prop:obs-size-sep,prop:obs-conn-disp,thm:symmetry-exclusion,prop:obs-hspace-euler} leaves exactly $230$ consistent profiles. In \cref{part:atlas} we exhibit explicit finite posets realising every one of these $230$ profiles, proving \cref{thm:global-230}.

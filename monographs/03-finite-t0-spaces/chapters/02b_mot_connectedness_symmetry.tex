@@ -1,0 +1,83 @@
+\chapter{Connectedness, Dispersion Points, Fixed Points, and Symmetry}
+\label{ch:mot-connectedness-symmetry}
+
+This chapter defines and characterises the connectedness, fixed-point, and homeomorphism-group properties of our study inside the category of finite $T_0$ spaces.
+
+\section{Connectedness, Chains, Hyperconnectedness, and Ultraconnectedness}
+
+\begin{proposition}[Order characterisations of connectedness]
+\label{prop:order-connectedness}
+Let $X$ be a finite $T_0$ space with specialisation poset $(X, \le)$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Connected ($\mathrm{C}$):} $X$ is connected if and only if the comparability graph of $(X, \le)$ is connected (equivalently, any two points are joined by a finite zig-zag fence $x = x_0 \le x_1 \ge \cdots \le x_n = y$).
+  \item \textbf{Hereditarily connected ($\mathrm{HC}$):} Every subspace of $X$ is connected if and only if $(X, \le)$ is a total order (a finite chain).
+  \item \textbf{Hyperconnected ($\mathrm{Hyp}$):} $X$ is nonempty and no two nonempty open sets are disjoint if and only if $(X, \le)$ has a unique maximum $\top$.
+  \item \textbf{Ultraconnected ($\mathrm{Ult}$):} $X$ is nonempty and no two nonempty closed sets are disjoint if and only if $(X, \le)$ has a unique minimum $\bot$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) A subset $U \subseteq X$ is clopen if and only if it is both upward-closed and downward-closed, i.e., a union of connected components of the comparability graph.
+
+(2) If $a, b \in X$ are incomparable, then the 2-point subspace $\{a, b\}$ is discrete and hence disconnected. Conversely, every subset of a chain is a chain and hence connected by~(1).
+
+(3) If $X$ has a maximum $\top$, then $\top$ belongs to every nonempty upper set, so any two nonempty open sets meet at $\top$. Conversely, if $X$ is nonempty and finite, let $c, d$ be maximal elements; then $\{c\}$ and $\{d\}$ are nonempty open sets, so hyperconnectedness forces $c = d$, giving a unique maximum $\top$.
+
+(4) Order-dual to~(3): distinct minimal elements are disjoint nonempty closed singletons, so ultraconnectedness is equivalent to having a unique minimum $\bot$.
+\end{proof}
+
+\section{Biconnectedness and Dispersion Points}
+
+Recall that a space $X$ is \emph{biconnected} ($\mathrm{Bic}$) if it is connected and cannot be partitioned into two disjoint connected subspaces each having at least two points; a point $p \in X$ is a \emph{dispersion point} ($\mathrm{DP}$) if $X$ is connected, $|X| \ge 2$, and $X \setminus \{p\}$ is totally disconnected \cite{steen-seebach-ref}.
+
+\begin{proposition}[Dispersion points and biconnectedness in finite $T_0$ spaces]
+\label{prop:dispersion-biconnected}
+Let $X$ be a finite $T_0$ space.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item A point $p \in X$ is a dispersion point if and only if $X$ is connected, $|X| \ge 2$, and $X \setminus \{p\}$ is an antichain (equivalently, every strict comparison in $X$ has $p$ as one of its endpoints).
+  \item If $X$ has a dispersion point, then $X$ is biconnected.
+  \item If $X$ has a dispersion point and is rigid, then $X$ is a finite chain of size $2$ or $3$ (in particular, hereditarily connected).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) A finite $T_0$ space is totally disconnected if and only if its comparability graph has no edges, i.e., it is an antichain.
+
+(2) Suppose $p$ is a dispersion point of $X$ and $X = A \sqcup B$ with $A, B$ connected. Without loss of generality $p \in A$; then $B \subseteq X \setminus \{p\}$ is a connected subset of an antichain, so $|B| \le 1$.
+
+(3) Partition $X \setminus \{p\}$ into $L = \{x : x < p\}$ and $U = \{x : p < x\}$ (every point of $X \setminus \{p\}$ is comparable to $p$ since $X$ is connected and $X \setminus \{p\}$ is an antichain). Any permutation of $L$ or of $U$ fixing $p$ is an order automorphism of $X$. Hence rigidity forces $|L| \le 1$ and $|U| \le 1$, so $X$ is a chain of size $2$ or $3$.
+\end{proof}
+
+\section{Fixed-Point Properties and Automorphism Symmetry}
+
+\begin{definition}[Fixed-point and symmetry properties]
+Let $X$ be a finite $T_0$ space with specialisation poset $(X, \le)$.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Fixed-point property ($\FPP$):} Every continuous (order-preserving) map $f \colon X \to X$ has a fixed point $f(x) = x$.
+  \item \textbf{Homeomorphism fixed-point property ($\HFPP$):} Every homeomorphism (order automorphism) $h \in \Aut(X)$ has a fixed point.
+  \item \textbf{Rigid ($\mathrm{Rig}$):} $\Aut(X) = \{\mathrm{id}_X\}$.
+  \item \textbf{Abelian homeomorphism group ($\mathrm{AbAut}$):} $\Aut(X)$ is an abelian group.
+  \item \textbf{Uniquely homogeneous ($\mathrm{UH}$):} For every $x, y \in X$, there exists a \emph{unique} $h \in \Aut(X)$ with $h(x) = y$.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}[Elementary symmetry characterisations]
+\label{prop:elementary-symmetry}
+Let $X$ be a finite $T_0$ space.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $X$ is uniquely homogeneous if and only if $X$ is discrete of cardinality $0$, $1$, or $2$.
+  \item If $X$ is discrete and $\Aut(X)$ is abelian, then $|X| \le 2$ (hence $X$ is uniquely homogeneous).
+  \item If $X$ is discrete and satisfies $\HFPP$, then $|X| = 1$.
+  \item If $X$ is rigid and nonempty, then $X$ satisfies $\HFPP$ and has abelian $\Aut(X)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) If $X$ is uniquely homogeneous and nonempty, then $\Aut(X)$ acts transitively on $X$, so every point has the same height in $(X, \le)$; hence $X$ is an antichain (discrete) and $\Aut(X) \cong S_{|X|}$. The stabiliser of a point in $S_n$ is $S_{n-1}$, which is trivial iff $n \le 2$.
+
+(2) For discrete $X$, $\Aut(X) = S_{|X|}$, which is abelian iff $|X| \le 2$.
+
+(3) $\emptyset$ fails $\HFPP$ vacuously (the empty bijection has no fixed point in $\emptyset$), and for $|X| \ge 2$ a cyclic permutation of the discrete space $X$ has no fixed point.
+
+(4) Immediate since $\Aut(X) = \{\mathrm{id}_X\}$ is abelian and $\mathrm{id}_X$ fixes every element of nonempty $X$.
+\end{proof}

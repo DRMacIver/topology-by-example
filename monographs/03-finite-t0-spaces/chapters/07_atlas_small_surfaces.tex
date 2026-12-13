@@ -1,0 +1,97 @@
+\chapter{Atlas of Small Models, Rigid Posets, and Classical Surfaces}
+\label{ch:atlas-small-surfaces}
+
+Part~\ref{part:atlas} presents the atomic finite $T_0$ base spaces that, combined via the operator calculus of \cref{ch:operators}, realise all $230$ projected profiles and all $2{,}260$ full 32-property profiles. Throughout this chapter and the next, every base space is illustrated by its upward-oriented Hasse diagram (filled dark nodes for minimal closed points at $h = 0$, tinted nodes for interior points, open rings for maximal open points, and dashed arcs for covers skipping a layer), with numerical invariants collected in \cref{tab:base-spaces} (\cref{app:census}).
+
+\section{Small Homotopy and Fixed-Point Models ($11$--$14$ Points)}
+
+\Cref{fig:small-models} illustrates four compact base models of $11$ to $14$ points:
+
+\begin{example}[11-point fixed-point circle $C_{11}$]
+A height-$2$ poset of $11$ points and $17$ covering relations (layer profile $4$--$4$--$3$) weakly equivalent to $S^1$ ($\pi_1 \cong \Z$, aspherical, torsion-free homology, $\chi = 0$) that nevertheless satisfies the fixed-point property $\FPP$. While Barmak \cite{barmak2011} showed that every connected finite CW-complex admits a finite $T_0$ model with $\FPP$ and exhibited a 14-point model of $S^1$ (after G.\ Kun), $C_{11}$ achieves the same homotopy type and $\FPP$ on three fewer points and is minimal among FPP models of $S^1$.
+\end{example}
+
+\begin{example}[Minimal 13-point projective plane $\R P^2$]
+The finite presentation complex (\cref{const:pres-complex}) of $\langle a \mid a^2 \rangle$ has $13$ points and $24$ covering relations (layers $4$--$6$--$3$). By Barmak and Minian \cite{barmak-minian2007,barmak2011}, $13$ is the minimum possible cardinality of any finite $T_0$ space weakly equivalent to $\R P^2$. It has $\pi_1 \cong \Z/2$ (finite, abelian, with torsion), $H_1 \cong \Z/2$, $H_k = 0$ for $k \ge 2$, $\chi = 1$, and rational acyclicity; hence it automatically enjoys $\FPP$ by \cref{thm:lefschetz-finite}, while failing asphericity (\cref{thm:hatcher-245}) and integral acyclicity.
+\end{example}
+
+\begin{example}[14-point double-mapping-cylinder circle]
+Constructed as the core of the double non-Hausdorff mapping cylinder of degree-$1$ and degree-$2$ maps from a circle ($14$ points, $26$ covers, layers $4$--$6$--$4$), this space is weakly equivalent to $S^1$ ($\chi = 0$, $\pi_1 \cong \Z$, aspherical) with $\FPP$, serving as a compact Stong core for rigid and semiregular circle decorations.
+\end{example}
+
+\begin{example}[14-point two-circle model $S^1 \sqcup S^1$]
+A disconnected 14-point poset with $14$ covering relations (layers $5$--$7$--$2$, including one cover jumping directly from $h = 0$ to $h = 2$) whose two components collapse to two circles. It realises $\chi = 0$, asphericity, abelian infinite torsion-free $\pi_1$, and torsion-free homology with asymmetric non-rigid symmetry.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_small_models_grid}
+  \caption{Four small base spaces ($11$ to $14$ points): the 11-point fixed-point circle $C_{11}$, the minimal 13-point model of $\R P^2$, the 14-point double mapping cylinder circle, and the 14-point asymmetric two-circle model $S^1 \sqcup S^1$.}
+  \label{fig:small-models}
+\end{figure}
+
+\section{Rigid Posets and Classical Surface Models ($14$--$24$ Points)}
+\label{sec:atlas-surfaces}
+
+\Cref{fig:rigid-surfaces} pairs two asymmetric rigid building blocks with two classical aspherical surface models:
+
+\begin{example}[14-point rigid rooted tree]
+A height-$2$ poset of $14$ points and $18$ covering relations (layers $1$--$6$--$7$) with a unique minimal root at $h = 0$. It is ultraconnected, normal, and contractible ($\chi = 1$, $\FPP$, $H$-space), while the distinct upper-degree branching of its height-$1$ nodes forces $\Aut = \{1\}$ (rigid).
+\end{example}
+
+\begin{example}[16-point product torus $T^2 = C_4 \times C_4$]
+The product order (\cref{thm:op-product}) of two minimal 4-point circles has $16$ points and $32$ covering relations (layers $4$--$8$--$4$). Its order complex realises $S^1 \times S^1 = T^2$, giving an aspherical finite space with $\pi_1 \cong \Z^2$ (abelian, infinite, torsion-free), torsion-free homology ($H_1 = \Z^2, H_2 = \Z$), and $\chi = 0$.
+\end{example}
+
+\begin{example}[17-point rigid bicycle $S^1 \vee S^1$]
+A height-$1$ poset of $17$ points and $18$ covering relations (layers $9$--$8$). Because its height is $1$, its covering dimension satisfies $\dim \le 1$ and its order complex is a connected graph of Euler characteristic $17 - 18 = -1$, hence homotopy equivalent to $S^1 \vee S^1$ (aspherical, free nonabelian $\pi_1 \cong F_2$, torsion-free homology). Asymmetric cycle lengths kill every nontrivial automorphism, making it rigid.
+\end{example}
+
+\begin{example}[24-point Klein bottle and 17-point Moore space $M(\Z/3, 1)$]
+The finite presentation complex of $\langle a, b \mid aba^{-1}b \rangle$ ($24$ pts, $48$ covers, layers $8$--$11$--$5$) models the Klein bottle $K^2$: aspherical, infinite torsion-free \emph{nonabelian} $\pi_1 \cong \Z \rtimes \Z$, $\chi = 0$, and $H_1 \cong \Z \oplus \Z/2$ (realising homology torsion together with asphericity). Alongside it, the 17-point presentation complex of $\langle a \mid a^3 \rangle$ (layers $6$--$8$--$3$, $34$ covers) models $M(\Z/3, 1)$ with $\pi_1 \cong \Z/3$, $H_1 \cong \Z/3$, $\chi = 1$, and rational acyclicity.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_rigid_and_surfaces}
+  \caption{Rigid building blocks and classical surface models ($14$ to $24$ points): the rigid rooted tree, the product torus $C_4 \times C_4$, the rigid bicycle $S^1 \vee S^1$, and the 24-point Klein bottle presentation complex.}
+  \label{fig:rigid-surfaces}
+\end{figure}
+
+\section{The Projective Plane Face Poset, Moore Space $M(\Z/2,2)$, and the Six Projected Cores}
+
+\Cref{fig:rp2-moore} displays two fundamental Stong cores of $31$ and $33$ points:
+
+\begin{example}[31-point face poset of $\R P^2$]
+The face poset of the minimal 6-vertex triangulation of $\R P^2$ (antipodal quotient of the icosahedron) has $6$ vertices ($h=0$), $15$ edges ($h=1$), and $10$ triangles ($h=2$), giving $31$ points, $60$ covers, and $\chi = 6 - 15 + 10 = 1$. It is rationally acyclic ($\FPP$), has $\pi_1 = H_1 = \Z/2$, and has covering dimension $\dim = 2$ (each triangle covers $3$ minimal vertices).
+\end{example}
+
+\begin{example}[33-point Moore space $M(\Z/2, 2)$ with $\dim \le 1$]
+Placing two incomparable minimal suspension points at $h = 0$ beneath the entire 31-point $\R P^2$ face poset yields the non-Hausdorff suspension $\Sigma \R P^2 \simeq M(\Z/2, 2)$ ($33$ points, $72$ covers, layers $2$--$6$--$15$--$10$). By \cref{thm:op-suspension}, it is simply connected, rationally acyclic (hence $\FPP$), has $H_2 = \Z/2$ (neither acyclic nor aspherical), and---because it has only two minimal elements---satisfies $\dim(X) \le 1$ (\cref{thm:finite-covering-dim}) despite having height $3$! This demonstrates the sharpness of \cref{thm:conjecture-c1}: $\dim \le 1$ and $\FPP$ force simple connectedness, but do not force acyclicity or contractibility.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_rp2_and_moore}
+  \caption{Hasse diagrams of the 31-point face poset of $\R P^2$ and the 33-point Moore space $\Sigma\R P^2 \simeq M(\Z/2,2)$ (which satisfies $\dim \le 1$ despite height $3$).}
+  \label{fig:rp2-moore}
+\end{figure}
+
+Across the entire 230-profile projected classification (\cref{thm:global-230}, \cref{tab:witness-230-sizes}), every non-contractible space with $\FPP$ dismantles onto one of just six Stong cores: the 31-point $\R P^2$ face poset, a 9-point minimal FPP core, the 33-point Moore space $M(\Z/2,2)$, a 51-point higher-symmetry FPP core, the 14-point circle model, and an 18-point rigidified FPP core.
+
+\section{Balanced $S_3$ Complex and Genus-2 Surface ($37$--$46$ Points)}
+
+\begin{example}[37-point balanced $S_3$ complex $S_{3b}$]
+Consider the balanced 2-generator, 2-relator presentation $\langle a, b \mid a^2,\, aba b^{-2} \rangle$. From $a^2 = 1$ and $aba^{-1} = b^2$, conjugating twice gives $b = a^2 b a^{-2} = b^4$, so $b^3 = 1$; thus $\langle b \rangle$ is normal of order dividing $3$ and the group has order at most $6$. The surjection $a \mapsto (12)$, $b \mapsto (123)$ onto $S_3$ proves $\pi_1(S_{3b}) \cong S_3$. Because the presentation is balanced, $\chi(S_{3b}) = 1 - 2 + 2 = 1$, with $H_1 = S_3^{\mathrm{ab}} = \Z/2$ and $H_2 = 0$; hence $S_{3b}$ ($37$ pts, $80$ covers, layers $14$--$17$--$6$, \cref{fig:s3b-genus2}) is \emph{rationally acyclic} (therefore $\FPP$) with finite \emph{nonabelian} $\pi_1$.
+\end{example}
+
+\begin{example}[46-point genus-2 surface $\Sigma_2$]
+The finite presentation complex of $\langle a_1, b_1, a_2, b_2 \mid [a_1, b_1][a_2, b_2] \rangle$ ($46$ pts, $96$ covers, layers $16$--$21$--$9$, \cref{fig:s3b-genus2}) realises the closed orientable surface of genus $2$: aspherical, infinite torsion-free nonabelian $\pi_1$, torsion-free homology ($H_1 = \Z^4, H_2 = \Z$), and $\chi = -2$.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_s3b_and_genus2}
+  \caption{Hasse diagrams of the 37-point balanced $S_3$ complex $S_{3b}$ (rationally acyclic with finite nonabelian $\pi_1 \cong S_3$) and the 46-point genus-2 surface presentation complex $\Sigma_2$.}
+  \label{fig:s3b-genus2}
+\end{figure}

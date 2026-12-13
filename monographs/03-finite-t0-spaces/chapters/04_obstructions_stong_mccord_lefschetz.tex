@@ -1,0 +1,119 @@
+\chapter{Beat-Point Dismantling, McCord's Theorem, and the Lefschetz Theorem}
+\label{ch:obstructions-stong-mccord}
+
+We now develop the three classical pillars of the algebraic topology of finite spaces: Stong's theory of beat-point dismantling and minimal cores \cite{stong1966}, McCord's weak homotopy equivalence between a finite poset and its order complex \cite{mccord1966}, and the finite-poset Lefschetz fixed-point theorem.
+
+\section{Beat Points and Stong's Theorem}
+
+\begin{definition}[Beat points and Stong cores]
+\label{def:beat-point}
+Let $(P, \le)$ be a finite poset and $x \in P$. Write $\hat{U}_x = \{y \in P : x < y\}$ and $\hat{D}_x = \{y \in P : y < x\}$.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $x$ is an \emph{up-beat point} if $\hat{U}_x$ has a unique minimum element $u$ (every $y > x$ satisfies $y \ge u$).
+  \item $x$ is a \emph{down-beat point} if $\hat{D}_x$ has a unique maximum element $d$ (every $y < x$ satisfies $y \le d$).
+  \item $x$ is a \emph{beat point} if it is either an up-beat point or a down-beat point.
+  \item A finite poset with no beat points is called a \emph{minimal finite space} or \emph{Stong core}.
+\end{itemize}
+\end{definition}
+
+If $x$ is a down-beat point with unique lower cover $d$, define $r \colon P \to P \setminus \{x\}$ by $r(x) = d$ and $r(y) = y$ for $y \neq x$. For any $y < x$, we have $y \le d = r(x)$, and for any $x < z$, we have $r(x) = d < x < z = r(z)$; hence $r$ is order-preserving and satisfies $i \circ r \le \mathrm{id}_P$ pointwise (where $i \colon P \setminus \{x\} \hookrightarrow P$ is the inclusion). By \cref{prop:combinatorial-homotopy}(2), $P \setminus \{x\}$ is a \emph{strong deformation retract} of $P$. Dually, deleting an up-beat point gives a strong deformation retraction with $\mathrm{id}_P \le i \circ r$ (\cref{fig:beat-dismantling}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_beat_dismantling}
+  \caption{Beat-point dismantling of a 6-point decorated circle onto its unique 4-point Stong core $C_4$. Each deletion of a beat point ($x_2$, then $x_1$) is a strong deformation retraction preserving homotopy type and the fixed-point property.}
+  \label{fig:beat-dismantling}
+\end{figure}
+
+\begin{theorem}[Stong's theorem \cite{stong1966}]
+\label{thm:stong}
+Let $X$ be a finite $T_0$ space with no beat points (a Stong core).
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Every continuous map $f \colon X \to X$ that is homotopic to $\mathrm{id}_X$ is equal to $\mathrm{id}_X$.
+  \item Two Stong cores are homotopy equivalent if and only if they are homeomorphic (order-isomorphic).
+  \item Every finite $T_0$ space $Y$ is homotopy equivalent to a Stong core $Y_{\mathrm{core}}$ obtained by iteratively deleting beat points, and $Y_{\mathrm{core}}$ is unique up to homeomorphism.
+  \item A finite $T_0$ space $Y$ is contractible if and only if it is \emph{dismantlable}, i.e., its Stong core is a single point $\{*\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By \cref{prop:combinatorial-homotopy}(3), it suffices to show that any order-preserving $f \colon X \to X$ with $f \le \mathrm{id}_X$ (or dually $f \ge \mathrm{id}_X$) equals $\mathrm{id}_X$. Suppose by induction on height that $f(y) = y$ for all $y < x$. Then for every $y \in \hat{D}_x$ we have $y = f(y) \le f(x) \le x$. If $f(x) < x$, then $f(x)$ would be a greatest element of $\hat{D}_x$, making $x$ a down-beat point---contradicting that $X$ is a core. Hence $f(x) = x$. The case $f \ge \mathrm{id}_X$ is order-dual (ruling out up-beat points by downward induction on height).
+
+(2) If $g \colon X \to Y$ and $h \colon Y \to X$ are homotopy inverses between Stong cores, then $h \circ g \simeq \mathrm{id}_X$ and $g \circ h \simeq \mathrm{id}_Y$, so $h \circ g = \mathrm{id}_X$ and $g \circ h = \mathrm{id}_Y$ by~(1).
+
+(3) Since $Y$ is finite, iteratively removing beat points terminates at a Stong core $Y_{\mathrm{core}}$ which is a strong deformation retract of $Y$. Uniqueness up to homeomorphism follows from~(2).
+
+(4) Contractibility means homotopy equivalence to the Stong core $\{*\}$, which by~(3) is equivalent to $Y_{\mathrm{core}} \cong \{*\}$.
+\end{proof}
+
+\section{Beat-Point Invariance of $\FPP$ and Finite $H$-Spaces}
+
+\begin{theorem}[Beat-point invariance of $\FPP$]
+\label{thm:beat-fpp}
+If $x$ is a beat point of a finite $T_0$ space $X$, then $X$ has the fixed-point property if and only if $X \setminus \{x\}$ has the fixed-point property. Hence $X$ has $\FPP$ if and only if its Stong core $X_{\mathrm{core}}$ has $\FPP$.
+\end{theorem}
+
+\begin{proof}
+Since $X \setminus \{x\}$ is a retract of $X$, if $X$ has $\FPP$ then so does $X \setminus \{x\}$ (given $g \colon X \setminus \{x\} \to X \setminus \{x\}$, any fixed point of $i \circ g \circ r$ lies in $X \setminus \{x\}$ and is fixed by $g$). Conversely, assume $X \setminus \{x\}$ has $\FPP$ and $x$ is a down-beat point with retraction $r(x) = d < x$ (the up-beat case is dual). For any order-preserving $f \colon X \to X$, the self-map $r \circ f|_{X \setminus \{x\}}$ fixes some $y \in X \setminus \{x\}$. If $f(y) \neq x$ then $f(y) = r(f(y)) = y$. If $f(y) = x$, then $y = r(x) = d < x$, so $x = f(d) \le f(x)$. By induction, $x \le f(x) \le f^2(x) \le \cdots$ is an increasing sequence in the finite poset $X$, which must stabilise at a fixed point $f^k(x) = f^{k+1}(x)$.
+\end{proof}
+
+\begin{theorem}[Characterisation of finite $H$-spaces \cite{stong1966}]
+\label{thm:finite-hspaces}
+Let $X$ be a finite $T_0$ space.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item If $X$ is connected and admits an $H$-space structure, then $X$ is contractible.
+  \item In general, $X$ admits an $H$-space structure if and only if some connected component of $X$ is contractible (i.e., has a 1-point Stong core).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Passing to the Stong core $X_{\mathrm{core}}$ (which is a deformation retract of $X$ and therefore inherits an $H$-space structure $(\mu, e)$), both $\mu(e, -)$ and $\mu(-, e)$ are homotopic to $\mathrm{id}_{X_{\mathrm{core}}}$, hence \emph{equal} to $\mathrm{id}_{X_{\mathrm{core}}}$ by \cref{thm:stong}(1). Whenever $x \le y$ in $X_{\mathrm{core}}$, the maps $\mu(x, -) \le \mu(y, -)$ are pointwise comparable and hence homotopic. Since $X_{\mathrm{core}}$ is connected, every $x \in X_{\mathrm{core}}$ is joined to $e$ by a comparability fence $e = x_0 \le x_1 \ge \cdots \ge x_{2k} = x$, giving $\mu(x, -) \simeq \mu(e, -) = \mathrm{id}_{X_{\mathrm{core}}}$ and therefore $\mu(x, -) = \mathrm{id}_{X_{\mathrm{core}}}$ by \cref{thm:stong}(1). Evaluating at $e$ gives $x = \mu(x, e) = e$, so $X_{\mathrm{core}} = \{e\}$.
+
+(2) If $X$ has an $H$-space structure $(\mu, e)$, let $C$ be the connected component of $e$; since $C \times C$ is connected and contains $(e, e)$, $\mu(C \times C) \subseteq C$, making $C$ a connected $H$-space and hence contractible by~(1). Conversely, if a component $C \subseteq X$ is contractible with retraction $r \colon C \to \{e\}$ homotopic to $\mathrm{id}_C$, define $\mu \colon X \times X \to X$ by $\mu(x, y) = y$ if $x \in C$, $\mu(x, y) = x$ if $x \notin C, y \in C$, and $\mu(x, y) = e$ if $x, y \notin C$. Because $C$ is clopen, $\mu$ is continuous and satisfies $\mu(e, y) = y$ and $\mu(x, e) = x$ on the nose!
+\end{proof}
+
+\section{McCord's Theorem and Order-Complex Homology}
+
+\begin{definition}[Order complex and McCord map]
+\label{def:order-complex}
+For a finite poset $(P, \le)$, the \emph{order complex} $\Ord(P)$ is the abstract simplicial complex whose $k$-simplices are the strictly increasing chains $x_0 < x_1 < \cdots < x_k$ in $P$. The \emph{McCord map} $\mu_P \colon |\Ord(P)| \to P$ sends each point $z \in |\Ord(P)|$ to the minimum element $x_0$ of the unique open simplex containing $z$.
+\end{definition}
+
+\begin{theorem}[McCord's theorem \cite{mccord1966}]
+\label{thm:mccord}
+For every finite $T_0$ space $X$, the McCord map $\mu_X \colon |\Ord(X)| \to X$ is continuous and is a weak homotopy equivalence: it induces a bijection on $\pi_0$, isomorphisms $\pi_n(|\Ord(X)|, z) \xrightarrow{\cong} \pi_n(X, \mu_X(z))$ for all $n \ge 1$, and isomorphisms $H_n(|\Ord(X)|; A) \xrightarrow{\cong} H_n(X; A)$ for every abelian group $A$.
+\end{theorem}
+
+\begin{proof}[Outline via McCord's basis-like cover theorem]
+For any $x \in X$, a point $z \in |\Ord(X)|$ with support chain $x_0 < \cdots < x_k$ satisfies $\mu_X(z) \in \up{x} \iff x \le x_0 \iff \{x_0, \dots, x_k\} \subseteq \up{x}$, so $\mu_X^{-1}(\up{x})$ is the union of all open simplices lying in $|\Ord(\up{x})|$---an open subset of $|\Ord(X)|$ (proving continuity) that deformation retracts linearly onto the cone apex $x$ (so $\mu_X^{-1}(\up{x})$ is contractible). Meanwhile $\up{x}$ has least element $x$, so $\up{x}$ is also contractible. Thus $\mu_X$ restricts to a weak homotopy equivalence over every member of the open cover $\mathcal{U} = \{\up{x} : x \in X\}$. Because $\mathcal{U}$ is \emph{basis-like} (whenever $z \in U \cap V$ with $U, V \in \mathcal{U}$, we have $\up{z} \in \mathcal{U}$ and $z \in \up{z} \subseteq U \cap V$), McCord's open-cover gluing theorem \cite[Theorem~6]{mccord1966} implies that $\mu_X$ is a global weak homotopy equivalence.
+\end{proof}
+
+\begin{theorem}[Simplicial-to-singular homology bridge and combinatorial Euler characteristic]
+\label{thm:homology-bridge}
+For every finite $T_0$ space $X$ and every commutative ring $R$, the simplicial chain complex $C_*(\Ord(X); R)$ computes the singular homology $H_*(X; R)$. Consequently, the Euler characteristic of $X$ is given by the alternating count of nonempty chains:
+\[
+  \chi(X) \;=\; \sum_{k \ge 0} (-1)^k \dim_{\Q} H_k(X; \Q) \;=\; \sum_{k \ge 0} (-1)^k c_k(X),
+\]
+where $c_k(X)$ is the number of strictly increasing chains $x_0 < x_1 < \cdots < x_k$ in $(X, \le)$.
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:mccord}, $H_*(X; R) \cong H_*(|\Ord(X)|; R) \cong H_*(C_*(\Ord(X); R))$. Over $R = \Q$, each chain group $C_k(\Ord(X); \Q)$ has finite dimension $c_k(X)$ and vanishes for $k > |X|$. By rank--nullity on the boundary maps $\partial_k \colon C_k \to C_{k-1}$, we have $c_k = \dim Z_k + \dim B_{k-1}$ and $\dim H_k = \dim Z_k - \dim B_k$, so taking the alternating sum telescopes the boundary dimensions to give $\sum_k (-1)^k \dim H_k = \sum_k (-1)^k c_k$.
+\end{proof}
+
+\section{The Finite-Poset Lefschetz Fixed-Point Theorem}
+
+\begin{theorem}[Finite-poset Lefschetz fixed-point theorem]
+\label{thm:lefschetz-finite}
+Let $P$ be a finite poset and $f \colon P \to P$ an order-preserving map. If the Lefschetz number
+\[
+  \Lambda(f) \;=\; \sum_{k \ge 0} (-1)^k \operatorname{tr}\!\bigl(f_* \colon H_k(\Ord(P); \Q) \to H_k(\Ord(P); \Q)\bigr)
+\]
+is nonzero, then $f$ has a fixed point in $P$. In particular, every rationally acyclic finite $T_0$ space has the fixed-point property.
+\end{theorem}
+
+\begin{proof}
+We first verify the Hopf trace formula: for any chain map $\phi_*$ on a bounded complex $(C_*, \partial_*)$ of finite-dimensional $\Q$-vector spaces, $\sum_k (-1)^k \operatorname{tr}(\phi_k) = \sum_k (-1)^k \operatorname{tr}(H_k(\phi))$. Indeed, from the short exact sequences $0 \to Z_k \to C_k \xrightarrow{\partial_k} B_{k-1} \to 0$ and $0 \to B_k \to Z_k \to H_k \to 0$, additivity of trace yields $\operatorname{tr}(\phi_k) = \operatorname{tr}(\phi|_{Z_k}) + \operatorname{tr}(\phi|_{B_{k-1}}) = \operatorname{tr}(H_k(\phi)) + \operatorname{tr}(\phi|_{B_k}) + \operatorname{tr}(\phi|_{B_{k-1}})$; taking the alternating sum telescopes the $B_k$ terms to zero.
+
+Now apply this to the simplicial chain map $C_*(f)$ on $C_*(\Ord(P); \Q)$, whose standard basis consists of strictly increasing chains $\sigma = (x_0 < x_1 < \cdots < x_k)$ (with $C_k(f)(\sigma) = (f(x_0) < \cdots < f(x_k))$ if all $f(x_i)$ are distinct, and $0$ if $f$ collapses two elements of $\sigma$). Suppose for contradiction that $f$ has no fixed point in $P$. Could any basis chain $\sigma$ satisfy $C_k(f)(\sigma) = \pm \sigma$? If so, $f$ would restrict to an order-preserving bijection from the finite total order $\{x_0, \dots, x_k\}$ onto itself; the only order-preserving bijection of a finite chain is the identity, so $f(x_0) = x_0$, a contradiction! Therefore every diagonal entry of $C_k(f)$ is zero, giving $\operatorname{tr}(C_k(f)) = 0$ for all $k$ and hence $\Lambda(f) = 0$. Finally, if $P$ is rationally acyclic, then $H_0(\Ord(P); \Q) \cong \Q$ with $f_* = \mathrm{id}$ and $H_k(\Ord(P); \Q) = 0$ for all $k \ge 1$, so $\Lambda(f) = 1 \neq 0$, forcing every order-preserving $f \colon P \to P$ to have a fixed point.
+\end{proof}
