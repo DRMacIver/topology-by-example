@@ -1,0 +1,12 @@
+problem_id: TBE-OP-6907
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6697.Giant.op6907
+notes: >-
+  Use the rigid tree of TBE-OP-6697 indexed by the product of the real line with its double
+  power set. The ultrafilter labels distinguish the nodes, and each bounded set of rows is
+  closed and discrete.
