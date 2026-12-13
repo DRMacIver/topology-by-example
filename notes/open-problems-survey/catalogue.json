@@ -15574,8 +15574,8 @@
       ],
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.4.12, p. 657",
-      "axioms_or_forcing_note": "Open in ZFC; specific compacta without convergent sequences are known to be l-equivalent to ones with convergent sequences.",
-      "status_notes": "Published in Arhangel'skii (1990a); linear-equivalence strengthening of CompactTEquivToCompactWithConvergentSeq.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Disproved for the statement as catalogued: βℕ is not l-equivalent to any compact Hausdorff space with a nontrivial convergent sequence. The argument is the classical one that c₀ is not complemented in ℓ∞ = C(βℕ) (Phillips 1940, in the form of Whitley's 1966 proof with an almost disjoint family). The printed wording of Open Problem 4.4.12 was not checked, and no source stating this as an answer to that problem was located.",
       "rank": 446,
       "id": "TBE-OP-0446"
     },
