@@ -7517,8 +7517,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 3.6.3, Sec. 3.6, p. 193",
-      "axioms_or_forcing_note": "ZFC (a central problem on whether Raikov completeness is a purely topological invariant in the class of topological groups).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Disproved for the statement as catalogued. Let P be the positive hyperreals, a linear order with no largest element in which every countable set is bounded. With the tail topology, the group of finitely supported functions from P to the hyperreals is Raĭkov-complete, the even-parity subgroup of the finitely supported functions from P to ℤ/2 is not (it is not closed in the Hausdorff group of all such functions), and the two groups are homeomorphic. The printed wording of Open Problem 3.6.3 was not consulted, and no published resolution was located in a brief search.",
       "rank": 160,
       "id": "TBE-OP-0160"
     },
