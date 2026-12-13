@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3503
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0442.disproved3503
+notes: >-
+  Use the space of TBE-OP-0442. The factor has spread bounded by its hereditary Lindelöf degree,
+  which is at most ℵ₁. Transport the discrete family of size ℵ₂ in the square to the two-element
+  indexed power. This ZFC counterexample to the higher-cardinal assertion leaves the countable case
+  open. Claude Opus 5.5 reviewed the Lean proof.
