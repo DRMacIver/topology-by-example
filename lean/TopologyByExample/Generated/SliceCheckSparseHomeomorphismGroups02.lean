@@ -33,6 +33,7 @@ import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 import TopologyByExample.Spaces.PeriodicComponents
 import TopologyByExample.Spaces.PostOfficeMetric
 import TopologyByExample.Spaces.RealProjectivePlane
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
 import TopologyByExample.Theorems.AlexandrovSpaces

@@ -65,6 +65,7 @@ public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatHewittStar
+public import TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace
 public import TopologyByExample.Spaces.PolishInterlace
 public import TopologyByExample.Spaces.PolishInterlaceExamples
 public import TopologyByExample.Spaces.PuncturedFedorchuk
@@ -72,6 +73,7 @@ public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
+public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.StationaryGraphQuotients
@@ -1272,6 +1274,26 @@ example : Nonempty TopologyByExample.OpenNatHewittStar :=
 -- Condition nontrivial of open-nat-hewitt-star
 example : Nontrivial TopologyByExample.OpenNatHewittStar :=
     TopologyByExample.OpenNatHewittStar.nontrivial
+-- open-orbits-infinitely-many-non-compact-open-space
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace.Point := inferInstance
+-- open-orbits-infinitely-many-non-compact-open-space: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace.not_compactOpenHomeoGroup
+-- open-orbits-infinitely-many-non-compact-open-space: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace.not_finitelyManyOrbitsSpace
+-- open-orbits-infinitely-many-non-compact-open-space: open-orbits = true
+example : TopologyByExample.OpenOrbitsSpace TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace.openOrbitsSpace
+-- open-orbits-infinitely-many-non-compact-open-space: t2 = true
+example : T2Space TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace.t2Space
+-- Condition nonempty of open-orbits-infinitely-many-non-compact-open-space
+example : Nonempty TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace.Point :=
+    inferInstance
+-- Condition nontrivial of open-orbits-infinitely-many-non-compact-open-space
+example : Nontrivial TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace.Point :=
+    inferInstance
 -- rational-sequence-topology
 noncomputable example : TopologicalSpace TopologyByExample.RationalSequence := inferInstance
 -- rational-sequence-topology: cardinality-c = true

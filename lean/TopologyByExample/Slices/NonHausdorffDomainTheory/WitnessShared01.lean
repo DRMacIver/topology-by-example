@@ -82,6 +82,7 @@ public import TopologyByExample.Spaces.PosetTwoZeros
 public import TopologyByExample.Spaces.Rationals
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
+public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.ScaleDcpo
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc

@@ -104,6 +104,7 @@ public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealDirectSum
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RigidAttachments
+public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
@@ -117,6 +118,7 @@ public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SpecialLuzinSpace
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StarMetrization
+public import TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.UnitInterval
@@ -2580,6 +2582,32 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of special-luzin-set
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.SpecialLuzinSpace :=
     TopologyByExample.SpecialLuzinSpace.nontrivial required_pos_ch
+-- t2-cyclic-torsion-non-compact-open-space
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point := inferInstance
+-- t2-cyclic-torsion-non-compact-open-space: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.abelianHomeomorphismGroup
+-- t2-cyclic-torsion-non-compact-open-space: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.not_compactOpenHomeoGroup
+-- t2-cyclic-torsion-non-compact-open-space: countable-homeomorphism-group = true
+example : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.countableHomeomorphismGroup
+-- t2-cyclic-torsion-non-compact-open-space: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.not_finitelyManyOrbitsSpace
+-- t2-cyclic-torsion-non-compact-open-space: t2 = true
+example : T2Space TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.t2Space
+-- t2-cyclic-torsion-non-compact-open-space: torsion-homeomorphism-group = true
+example : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.torsionHomeomorphismGroup
+-- Condition nonempty of t2-cyclic-torsion-non-compact-open-space
+example : Nonempty TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point :=
+    inferInstance
+-- Condition nontrivial of t2-cyclic-torsion-non-compact-open-space
+example : Nontrivial TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point :=
+    inferInstance
 -- tadpole
 noncomputable example : TopologicalSpace TopologyByExample.Tadpole := inferInstance
 -- tadpole: aspherical = true

@@ -82,6 +82,7 @@ public import TopologyByExample.Spaces.SolomonScattered
 public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SwingleProfiles
+public import TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 public import TopologyByExample.Spaces.TorsionNormal
@@ -2861,6 +2862,38 @@ example : Nonempty TopologyByExample.SwingleArensGlobal :=
 -- Condition nontrivial of swingle-arens-global
 example : Nontrivial TopologyByExample.SwingleArensGlobal :=
     TopologyByExample.SwingleArensGlobal.nontrivial
+-- t2-torsion-non-compact-open-space
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.Point := inferInstance
+-- t2-torsion-non-compact-open-space: abelian-homeomorphism-group = false
+example : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.not_abelianHomeomorphismGroup
+-- t2-torsion-non-compact-open-space: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.not_compactOpenHomeoGroup
+-- t2-torsion-non-compact-open-space: compact = false
+example : ¬(CompactSpace TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.not_compactSpace
+-- t2-torsion-non-compact-open-space: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.not_connectedSpace
+-- t2-torsion-non-compact-open-space: countable-homeomorphism-group = false
+example : ¬(TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.not_countableHomeomorphismGroup
+-- t2-torsion-non-compact-open-space: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.homeomorphismFixedPointProperty
+-- t2-torsion-non-compact-open-space: t2 = true
+example : T2Space TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.t2Space
+-- t2-torsion-non-compact-open-space: torsion-homeomorphism-group = true
+example : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.torsionHomeomorphismGroup
+-- Condition nonempty of t2-torsion-non-compact-open-space
+example : Nonempty TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.Point :=
+    inferInstance
+-- Condition nontrivial of t2-torsion-non-compact-open-space
+example : Nontrivial TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.Point :=
+    inferInstance
 -- torsion-homeo-non-compact-open-space
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point := inferInstance
 -- torsion-homeo-non-compact-open-space: compact-open-homeo-group = false
