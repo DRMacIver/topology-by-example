@@ -37,8 +37,8 @@ code runs by `decide +kernel`, using the kernel's arithmetic on numerals for the
 * `TopologyByExample.FinitePoset.allIdx`, `anyIdx`, `orIdx`: indexed traversals of a list of
   masks, with their specifications.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 
 @[expose] public section
@@ -140,30 +140,75 @@ theorem testBit_orIdx {f : ℕ → ℕ → ℕ} {l : List ℕ} {k j : ℕ} :
 /-! ### Bit tests and bit counting -/
 
 /-- Bit `j` of `m`, written with operations that the kernel evaluates on numerals. -/
-def bit (m j : ℕ) : Bool := Nat.beq ((m >>> j) &&& 1) 1
+def bit (m j : ℕ) : Bool := Nat.beq (Nat.land (Nat.shiftRight m j) 1) 1
 
 /-- `bit` is `Nat.testBit`. -/
 @[simp] theorem bit_eq_testBit (m j : ℕ) : bit m j = m.testBit j := by
-  rw [bit, Nat.testBit, Nat.and_comm 1, Nat.and_one_is_mod]
+  change Nat.beq ((m >>> j) &&& 1) 1 = _
+  rw [Nat.testBit, Nat.and_comm 1, Nat.and_one_is_mod]
   rcases Nat.mod_two_eq_zero_or_one (m >>> j) with h | h
   · simp [h]; rfl
   · simp [h]
 
-/-- The number of the bits `0, …, k - 1` set in `m`. -/
-def popc : ℕ → ℕ → ℕ
-  | 0, _ => 0
-  | k + 1, m => popc k m + if bit m k then 1 else 0
+/-- Clearing the low bit removes exactly one element of the support. -/
+private theorem clear_low_bit (m : ℕ) (hm : m ≠ 0) :
+    ∃ j, m.testBit j = true ∧ ∀ i,
+      (m &&& (m - 1)).testBit i = true ↔ i ≠ j ∧ m.testBit i = true := by
+  by_cases odd : m % 2 = 1
+  · refine ⟨0, Nat.mod_two_eq_one_iff_testBit_zero.mp odd, ?_⟩
+    intro i
+    rw [Nat.testBit_and, Bool.and_eq_true]
+    cases i with
+    | zero =>
+      have h : (m - 1).testBit 0 ≠ true := fun h ↦ by
+        have := Nat.mod_two_eq_one_iff_testBit_zero.mpr h
+        omega
+      simp [h]
+    | succ i =>
+      rw [Nat.testBit_succ, Nat.testBit_succ, show (m - 1) / 2 = m / 2 by omega]
+      simp
+  · obtain ⟨j, hj, he⟩ := clear_low_bit (m / 2) (by omega)
+    refine ⟨j + 1, by rwa [Nat.testBit_succ], ?_⟩
+    rintro (_ | i)
+    · simp [odd]
+    · rw [Nat.testBit_and, Nat.testBit_succ, Nat.testBit_succ,
+        show (m - 1) / 2 = m / 2 - 1 by omega, ← Nat.testBit_and, he]
+      simp
+termination_by m
+
+/-- Count set bits by clearing one per step, up to the given fuel. -/
+def countBits (k : ℕ) : ℕ → ℕ :=
+  k.rec (fun _ ↦ 0) fun _ ih m ↦ bif Nat.beq m 0 then 0 else
+    Nat.succ (ih (Nat.land m (Nat.sub m 1)))
+
+private theorem countBits_eq {s : Finset ℕ} {k m : ℕ} (hk : s.card ≤ k)
+    (hs : ∀ i, i ∈ s ↔ m.testBit i = true) : countBits k m = s.card := by
+  induction k generalizing s m with
+  | zero => exact (Nat.eq_zero_of_le_zero hk).symm
+  | succ k ih =>
+    change (bif Nat.beq m 0 then 0 else Nat.succ (countBits k (m &&& (m - 1)))) = _
+    by_cases h : m = 0
+    · have : s = ∅ := by ext i; simp [hs, h]
+      simp [this, h]
+    rw [Bool.eq_false_iff.mpr (mt Nat.beq_eq.mp h), Bool.cond_false]
+    obtain ⟨j, hj, he⟩ := clear_low_bit m h
+    have hc := Finset.card_erase_add_one ((hs j).mpr hj)
+    rw [ih (s := s.erase j) (by omega)]
+    · exact hc
+    intro i
+    rw [Finset.mem_erase, he, hs]
+
+/-- The number of bits set in the low `k` positions of `m`. -/
+def popc (k m : ℕ) : ℕ := countBits k (Nat.land m (Nat.sub (Nat.pow 2 k) 1))
 
 /-- `popc k m` counts the set bits below `k`. -/
 theorem popc_eq_card (k m : ℕ) :
     popc k m = ((Finset.range k).filter fun i ↦ m.testBit i = true).card := by
-  induction k with
-  | zero => simp [popc]
-  | succ k ih =>
-    rw [popc, ih, Finset.range_add_one, Finset.filter_insert, bit_eq_testBit]
-    split_ifs with h
-    · rw [Finset.card_insert_of_notMem (by simp)]
-    · rfl
+  apply countBits_eq
+  · exact (Finset.card_filter_le _ _).trans (Finset.card_range k).le
+  intro i
+  change _ ↔ (m &&& (2 ^ k - 1)).testBit i = true
+  simp
 
 /-! ### Mask lemmas -/
 

@@ -48,8 +48,8 @@ starting state: it is one of the accepted maps. The certificates themselves are 
 * `TopologyByExample.FinitePoset.MapSearch.Problem.run`: the checker.
 * `TopologyByExample.FinitePoset.MapSearch.Problem.run_sound`: its soundness.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 
 @[expose] public section
@@ -646,10 +646,14 @@ def check : ℕ → ℕ → List ℕ → Option (List ℕ)
         | _ => none)
       none
 
-/-- Whether bit `j` of block `i` of `ups` is bit `i` of block `j` of `downs`, for all points. -/
+/-- Check the transpose one column at a time. Pad each down-set to width
+`n + 1`, so bit `w` of an up-set repeated at stride `n` aligns with
+the first bit of padded row `w`. -/
 def upsValid : Bool :=
-  natAll (fun v ↦ natAll (fun w ↦ !xor (bit (blk P.n P.ups v) w) (bit (blk P.n P.downs w) v)) P.n)
-    P.n
+  let rows := buildState (P.n + 1) (blk P.n P.downs) P.n
+  let mask := buildState (P.n + 1) (fun _ ↦ 1) P.n
+  natAll (fun v ↦ Nat.beq ((rows >>> v) &&& mask)
+    ((ones P.n * blk P.n P.ups v) &&& mask)) P.n
 
 /-- Run a certificate from the state `S`: the blocks are well formed and the whole certificate
 checks. -/
@@ -684,10 +688,16 @@ theorem rel_lt (hwf : P.downs < 2 ^ (P.n * P.n)) {i j : ℕ} (h : P.Rel i j) :
 
 theorem ups_spec (hups : P.upsValid = true) {v w : ℕ} (hv : v < P.n) (hw : w < P.n) :
     (blk P.n P.ups v).testBit w = (blk P.n P.downs w).testBit v := by
-  have := natAll_sound (natAll_sound hups v hv) w hw
-  rw [bit_eq, bit_eq] at this
-  revert this
-  cases (blk P.n P.ups v).testBit w <;> cases (blk P.n P.downs w).testBit v <;> simp
+  have eq := Nat.beq_eq.mp (natAll_sound hups v hv)
+  have bitEq := congrArg (fun x : ℕ ↦ x.testBit (w * (P.n + 1))) eq
+  have mask : (buildState (P.n + 1) (fun _ ↦ 1) P.n).testBit (w * (P.n + 1)) = true := by
+    simpa [hw] using testBit_buildState_block (fun _ ↦ 1)
+      (x := w) (Nat.zero_lt_succ P.n) P.n
+  rw [Nat.testBit_land, Nat.testBit_land, mask, Bool.and_true, Bool.and_true,
+    Nat.testBit_shiftRight, Nat.add_comm v, testBit_buildState_block _ (Nat.lt_succ_of_lt hv),
+    decide_eq_true hw, Bool.true_and, Nat.mul_succ, testBit_mul_block (blk_lt _ _ _) hw w _
+      (fun _ h ↦ mod_eq_zero_of_testBit_ones h), testBit_ones_mul hw, Bool.true_and] at bitEq
+  exact bitEq.symm
 
 section Sound
 
