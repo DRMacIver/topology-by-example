@@ -25,7 +25,7 @@ import gen_finite_t0_klein_circles as klein_circles
 
 LIMIT = 1000
 DECORATED_MODELS = {w | bits for w in seam.BASE_WORDS for bits in (0, 1024, 1024 | 128)}
-DECORATED_MODELS.update(paired.FAMILIES[i][0] | bits for i in paired.SPARSE
+DECORATED_MODELS.update(word | bits for word, *_ in paired.FAMILIES
                         for bits in (1024, 1024 | 128))
 SMALL_ORDERS = {
     **{f"SeamRows{i}": partial(seam.rows, i) for i in range(4)},

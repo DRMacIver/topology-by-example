@@ -134,10 +134,6 @@ assert_standard_axioms pairedData
     return order, body
 
 
-# Families 0 and 3 also supply literal orders to the pair certificates.
-SPARSE = {1, 2, 4, 5, 6}
-
-
 def completions(words):
     """Add the semiregular models after the two direct proofs."""
     blocks = {}
@@ -158,9 +154,7 @@ assert_standard_axioms row{target}
 
 def generate(index):
     _, s, g, m = FAMILIES[index]
-    imports = ["PairedSeeds", "FastPerm", "FastPairs", "FastPieces"]
-    if index in SPARSE:
-        imports.append("SparseSemi")
+    imports = ["PairedSeeds", "FastPerm", "FastPairs", "FastPieces", "SparseSemi"]
     header = finite.graphs.header(imports, f"Two exchanged {g}-point orders on a {s}-point sphere",
                                   """Use duality to check the gluings as open wedges.
 The map and automorphism certificates use the original orientation.""")
@@ -173,9 +167,9 @@ The map and automorphism certificates use the original orientation.""")
 open PairedBlocks MapSearch
 """, *stages]
     orders = rows(index)
-    direct = sorted(w for w in orders if index not in SPARSE or not w & 1024)
+    direct = sorted(w for w in orders if not w & 1024)
     text = finite.row_body(body, namespace, [("paired", order)], orders, direct,
-                           derived=completions(direct) if index in SPARSE else None,
+                           derived=completions(direct),
                            try_squares=True, reuse_free_aut=True, sat_maps=True,
                            reverse_domains=True, compact_maps=True)
     return compact.reuse_upper_sets(compact.column_checks(text), packed=True)

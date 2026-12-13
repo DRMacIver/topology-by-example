@@ -241,7 +241,7 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=207, sparse=14, duplicate=2, pair=712, double=252, twins=92,
+    assert kinds == dict(code=203, sparse=18, duplicate=2, pair=712, double=252, twins=92,
                          cap=132, rigid=11, fan=664, fence=7, product=116, wedge=31, structural=20)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
