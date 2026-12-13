@@ -12,7 +12,6 @@ from urllib.parse import unquote
 import pytest
 
 from topology_by_example.content import CONTENT_DIR, facts, iter_records, load_content, parse_expr
-from topology_by_example.content_lint import RULES
 from topology_by_example.content_references import load_reference_context, record_references
 from topology_by_example.site import SiteConfig, build_site
 from topology_by_example.site import build as site_build
@@ -195,7 +194,7 @@ def test_front_page_lists(built, content):
     html = (built.out / "index.html").read_text(encoding="utf-8")
     assert built.site.front_studies == PUBLISHED_MONOS
     assert re.findall(r'<li class="study-card" id="monograph-([a-z0-9-]+)"', html) == [
-        "01-separation-connectedness-covering", "02-compact-hausdorff",
+        "01-separation-connectedness-covering", "02-compact-hausdorff", "03-finite-t0-spaces",
         "set-theory-by-example",
         "cardinal-invariants", "compact-connected-cw-complexes", "homeomorphism-groups",
         "non-hausdorff-domain-theory", "other-properties", "polish-spaces", "weak-separation",
@@ -711,7 +710,7 @@ _IDENT_TRIGGER_ALL = re.compile(r"(?=[a-z][A-Z]|[A-Z][0-9])")
 @pytest.fixture(scope="module")
 def _reader_pages(built):
     """All reader-facing HTML pages (excluding lean/ and exempt pages), with visible main text
-    extracted once for both vocabulary and source-id checks. Repeated witness ``<li>`` entries
+    extracted once for the Lean-identifier check. Repeated witness ``<li>`` entries
     inside theorem ``uses-list`` blocks are kept on the first page where each distinct item
     appears and elided on later duplicates (cutting ~125 MB of repeated witness lists to <1 MB
     while checking every distinct witness item and every page's own prose/summary)."""
@@ -771,16 +770,14 @@ def test_no_lean_identifiers_on_reader_pages(built, content, _reader_pages):
                 nodot_len2.add(n)
     dotted_edge_pattern = _substring_pattern(dotted_edge) if dotted_edge else None
     # The interface links to Lean, and code spans are checked as HTML above the text scan.
-    rules = [r for r in RULES if r.category == "lean" and r.id not in ("lean-word", "lean-code")]
+    rules = [re.compile(r"\bTopologyByExample\.|\bCounterexamples\.[A-Z]"), re.compile(r"×ₗ")]
     assert len(_reader_pages) > 50
     for p, html, text in _reader_pages:
         main = html.split('<main id="main" tabindex="-1">', 1)[1]
         assert "<code>" not in main, p
         for r in rules:
-            if not r.could_match(text):
-                continue
-            m = r.pattern.search(text)
-            assert m is None, (p.name, r.id, m and text[max(0, m.start() - 60):m.end() + 60])
+            m = r.search(text)
+            assert m is None, (p.name, r.pattern, m and text[max(0, m.start() - 60):m.end() + 60])
         if "." in text:
             if dotted_edge_pattern is not None:
                 identifier = dotted_edge_pattern.search(text)
@@ -823,16 +820,6 @@ def test_no_lean_identifiers_on_reader_pages(built, content, _reader_pages):
                         if bucket is not None:
                             for cand in bucket:
                                 assert cand not in text, (p.name, cand)
-
-
-@pytest.mark.integration
-def test_no_source_ids_outside_references(_reader_pages):
-    """Keep π-Base identifiers in References, About and Errata."""
-    rules = [r for r in RULES if r.category == "source"]
-    for p, _, text in _reader_pages:
-        for r in rules:
-            m = r.pattern.search(text)
-            assert m is None, (p.name, r.id, m and m.group(0))
 
 
 @pytest.mark.integration

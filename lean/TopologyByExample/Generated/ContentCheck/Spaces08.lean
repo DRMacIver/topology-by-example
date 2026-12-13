@@ -81,6 +81,7 @@ public import TopologyByExample.Spaces.RayExtensionRudinArc
 public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.RealsContinuumPower
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.ScottArensSquare
 public import TopologyByExample.Spaces.SierpinskiCircle

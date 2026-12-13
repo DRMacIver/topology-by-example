@@ -39,6 +39,7 @@ import TopologyByExample.Spaces.PolishInterlace
 import TopologyByExample.Spaces.PolishLineGap
 import TopologyByExample.Spaces.RSWPol
 import TopologyByExample.Spaces.RigidAttachments
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Spaces.SineCurves
 import TopologyByExample.Theorems.AlexandrovSpaces

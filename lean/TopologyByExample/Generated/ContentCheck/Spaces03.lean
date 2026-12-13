@@ -50,6 +50,7 @@ public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FilippovDisk
+public import TopologyByExample.Spaces.FinitePresentation22851dff
 public import TopologyByExample.Spaces.FragaRodriguesWallace
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -842,6 +843,20 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of filippov-disk
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.FilippovDisk required_pos_ch) :=
     TopologyByExample.FilippovDisk.nontrivial required_pos_ch
+-- finite-presentation-22851dff
+noncomputable example : TopologicalSpace TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space := inferInstance
+-- finite-presentation-22851dff: acyclic = true
+example : TopologyByExample.AcyclicSpace TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space :=
+    TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_acyclic
+-- finite-presentation-22851dff: finite = true
+example : Finite TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space :=
+    inferInstance
+-- finite-presentation-22851dff: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space :=
+    TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpace_pathPreconnectedSpace
+-- finite-presentation-22851dff: t0 = true
+example : T0Space TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space :=
+    inferInstance
 -- fraga-rodrigues-countably-compact-group
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesGroup := inferInstance
 -- fraga-rodrigues-countably-compact-group: admits-topological-group-structure = true

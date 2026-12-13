@@ -130,6 +130,7 @@ import TopologyByExample.Spaces.RationalSequence
 import TopologyByExample.Spaces.RationalSequenceCompactification
 import TopologyByExample.Spaces.RayExtensionBernsteinCone
 import TopologyByExample.Spaces.RealExtensions
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.ScottArensBernsteinSpace
 import TopologyByExample.Spaces.ScottArensSquare
 import TopologyByExample.Spaces.SequentialFan

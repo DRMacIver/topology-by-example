@@ -37,8 +37,6 @@ disagree with the front matter, leave both alone and report it.
 
 The following are editorial guidelines. Use ordinary mathematical vocabulary freely,
 including "slice", "base space", "instance", "derived set" and names such as "Kelley space".
-The automated checks cover Lean and Mathlib mentions, code spans, declaration names,
-Lean notation, π-Base IDs and mathematical typesetting.
 
 1. **Project-internal framing.** Avoid internal study ids (`S1`), terms for roles in the
    project ("slice", "base space", "top space", "row"), bit-strings used as row ids,
@@ -50,18 +48,17 @@ Lean notation, π-Base IDs and mathematical typesetting.
    "π-Base", π-Base ids, "Example N", page numbers. *Reason:* every page has a References
    section generated from the record's `references` and cross-ids. Names of spaces and theorems
    that are people's names (Sorgenfrey line, Arens–Fort space, Lindelöf) are not citations.
-3. **Lean, Mathlib and verification status.** The words Lean and Mathlib, declaration names,
-   code spans of any kind, how Mathlib represents something, "the Lean proof takes a different
-   route", and whether a result is verified, formalised or only claimed. *Reason:* the site
-   links each page to its Lean proof and shows the status from the front matter. If a Lean
-   proof uses a different mathematical idea worth knowing, state the idea as mathematics in an
-   aside (see "Asides and remarks").
+3. **The formalisation.** The informal mathematics does not refer to the Lean formalisations:
+   no declaration names or code spans, no account of how Mathlib represents something or that
+   "the Lean proof takes a different route", and no remark on whether a result is verified,
+   formalised or only claimed. *Reason:* the site links each page to its Lean proof and shows
+   the status from the front matter. If a Lean proof uses a different mathematical idea worth
+   knowing, state the idea as mathematics in an aside (see "Asides and remarks"). This is a
+   rule for the content pages; the front page may say that the project is formalised in Lean.
 
 A terminology note may say that other authors use a word differently: say so as terminology
 ("Some authors include regularity in the definition"), with the citation in `references` (ask for
-it to be added if missing; do not add it yourself). Exemptions from the lint
-(`content/lint-exemptions.yaml`, `{file, rule, match, reason}`) are for the project owner to
-approve, never for a rewrite to add.
+it to be added if missing; do not add it yourself).
 
 ## Proofs
 
@@ -290,8 +287,7 @@ A link to a file that does not exist fails the site build.
   in bodies and front matter: the separation axioms T₀, T₁, T₂, T₂½, T₃, T₃½, T₄, T₅, T₆, R₀, R₁
   as names, and symbols as prefixes of words (σ-compact, ω-bounded, ℵ₁-compact). In YAML, quote
   a string containing TeX with single quotes (`'$G_\delta$'`), so that backslashes are not
-  escapes. The lint rejects `_` or `^` between letters, digits or brackets outside mathematics,
-  and a relation (=, <, ≤, ∈, …) between Unicode mathematical symbols.
+  escapes.
 
 ## Examples
 

@@ -49,6 +49,7 @@ import TopologyByExample.Spaces.MisraPart04
 import TopologyByExample.Spaces.MisraPart05
 import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.OmegaOnePower
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.SplitIntervalPseudoArc
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness

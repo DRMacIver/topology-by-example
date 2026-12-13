@@ -1,0 +1,157 @@
+\chapter{Preface}
+\label{ch:preface}
+
+If one restricts attention to Hausdorff spaces, finite topology is trivial:
+every finite $T_1$ space is discrete, its homeomorphism group is a symmetric
+group, and its homotopy theory reduces to counting points. Drop the $T_1$ axiom
+while keeping $T_0$, however, and a remarkably rich mathematical universe
+emerges. As Paul Alexandroff observed in 1937~\cite{alexandroff1937}, finite
+$T_0$ topological spaces are canonically isomorphic to finite partially ordered
+sets, with continuous maps corresponding precisely to order-preserving
+functions. Thirty years later, Robert Stong~\cite{stong1966} and Michael
+McCord~\cite{mccord1966} revealed that this finite combinatorial category
+captures the entire weak homotopy theory of finite simplicial complexes: every
+finite polyhedron is weakly homotopy equivalent to a finite $T_0$ space (its
+face poset), and conversely every finite $T_0$ space $X$ admits a weak homotopy
+equivalence $|\Ord(X)| \to X$ from the geometric realisation of its order
+complex. Finite $T_0$ spaces thus form a genuine bridge between finite order
+theory, permutation group symmetry, and algebraic topology~\cite{barmak2011}.
+
+This third volume of \emph{Topology by Example} delivers a complete,
+self-contained classification of finite $T_0$ topological spaces across
+thirty-two binary properties spanning size, discreteness, unbundled separation,
+connectedness, covering dimension, automorphism symmetry, fixed-point theory,
+homotopy, fundamental groups, singular homology, and Euler characteristic.
+Unlike Volumes~1 and~2, where infinite constructions, cardinal invariants, and
+set-theoretic independence beyond $\ZFC$ govern the frontier, finite $T_0$
+spaces live entirely inside finite combinatorics and algebraic topology. Every
+one of the $2^{32}$ truth assignments to our thirty-two properties is settled
+unconditionally in $\ZFC$:
+\begin{quote}
+  \emph{Exactly $2{,}260$ profiles are realised by finite $T_0$ spaces. An
+  irredundant core of $83$ obstruction clauses is both necessary and sufficient
+  for realisability, and every one of the $2{,}260$ profiles is witnessed by a
+  finite $T_0$ space of at most $987$ points, generated systematically from
+  $274$ seed spaces via $9$ finite poset operators. Zero profiles remain
+  unresolved.}
+\end{quote}
+
+The interplay between point-set order properties and algebraic-topological
+invariants produces sharp, often unexpected obstructions and constructions:
+\begin{itemize}
+  \item Every normal or extremally disconnected connected finite $T_0$ space is
+        contractible, and every finite $T_0$ $H$-space has a contractible
+        connected component (a one-point Stong core).
+  \item Every rationally acyclic finite $T_0$ space has the fixed-point
+        property (by the finite-poset Lefschetz fixed-point theorem), yet
+        non-contractible rationally acyclic spaces such as the $31$-point face
+        poset of $\R P^2$ and the $33$-point Moore space $M(\Z/2,2)$ also have
+        the fixed-point property.
+  \item In Lebesgue covering dimension at most one (every point lies above at
+        most two minimal elements), the fixed-point property forces simple
+        connectedness, eliminating sixty otherwise consistent profiles in a
+        single theorem.
+  \item Realising aspherical finite $T_0$ spaces with nonabelian torsion-free
+        fundamental groups and perfect or torsion homology draws on deep
+        constructions from combinatorial group theory and $3$-manifold
+        topology, including Higman's infinite group with no nontrivial finite
+        quotients~\cite{higman1951,bdh1980}, Baumslag--Solitar complexes,
+        finite torus bundles, and Seifert homology spheres.
+\end{itemize}
+
+To recover a finite $T_0$ space it suffices to know which points cover
+which others. In small examples we draw these covers directly. For a surface
+we can often remove all crossings by cutting along a seam and marking the
+points to be identified. For larger spaces we draw the pieces of a construction
+or use an array in which each dot records one cover.
+
+\section*{Authorship, Provenance, and Formal Verification}
+
+Transparency about how this book was produced is essential. This monograph has
+no human author. It is an AI-generated mathematical text produced under the
+direction and planning of David R.~MacIver, backed throughout by machine-checked
+proofs in Lean~4. The underlying library of finite $T_0$ spaces, operator
+transfer theorems, obstruction proofs, homotopy and homology certificates, and
+global exhaustion certificates was built collaboratively by AI systems working
+under the direction and review of David R.~MacIver.
+
+Why should a mathematician trust an exhaustive classification of thirty-two
+properties yielding $2{,}260$ profiles? Not on the strength of prose alone, but
+because every mathematical claim entering the classification is formally
+verified in Lean~4 against a pinned snapshot of Mathlib, using only Lean's
+standard axioms. Hand-compiled tables of counterexamples are notoriously
+vulnerable to subtle convention drift: whether separation axioms are bundled
+with $T_1$, whether almost discrete means ``every open set is closed'' or
+``a unique non-isolated point'', whether the singleton has a dispersion point,
+or how componentwise homotopy properties behave on disconnected or empty spaces.
+Formal verification eliminates that failure mode: every property is defined
+once as a homeomorphism-invariant predicate, every one of the $83$ obstruction
+clauses, every property evaluation on all $274$ seeds, every transfer law for
+the $9$ operators, and the global exhaustion theorem certifying that every
+finite $T_0$ space realises one of the $2{,}260$ tabulated profiles are checked
+mechanically by the Lean kernel. At the same time, the main text of this book
+is written as a self-contained mathematical exposition that can be read without
+any knowledge of Lean.
+
+\section*{Audience and Prerequisites}
+
+This monograph is written for advanced undergraduates, beginning graduate
+students, and working mathematicians who have completed a first course in
+point-set topology and an introductory course in algebraic topology (fundamental
+groups, covering spaces, and simplicial or singular homology at the level of
+Hatcher~\cite{hatcher2002}), together with basic group theory and partial
+orders. No prior familiarity with finite topological spaces, Stong's beat-point
+theory, McCord's theorem, or combinatorial group theory is assumed: every
+order-theoretic characterisation, dismantling argument, and simplicial bridge
+is developed from first principles in Parts~\ref{part:foundations}
+and~\ref{part:obstructions}.
+
+\section*{How to Read This Monograph}
+
+The volume is structured so that it can be read sequentially as a self-contained
+treatise on finite $T_0$ spaces or consulted selectively as a reference atlas:
+\begin{itemize}
+  \item \textbf{Chapter~\ref{ch:introduction}} establishes Alexandroff's
+        categorical equivalence between finite $T_0$ spaces and finite posets,
+        proves the ambient collapse of classical point-set properties under
+        finiteness and $T_0$, fixes our standing conventions (upper-set
+        topology, edge cases, and the $5$-block $32$-bit profile vector), and
+        states the Global Classification Theorem (\cref{thm:global-2260}).
+  \item \textbf{Part~\ref{part:foundations} (Chapters~2--4)} motivates,
+        defines, and characterises all thirty-two study properties inside the
+        category of finite posets: Chapter~\ref{ch:mot-order-separation}
+        (Family~1: size, discreteness, almost discreteness, and separation),
+        Chapter~\ref{ch:mot-connectedness-symmetry} (Families~2 and~3:
+        connectedness, dispersion points, Lebesgue covering dimension,
+        automorphism symmetry, and fixed-point properties), and
+        Chapter~\ref{ch:mot-homotopy-homology} (Families~4 and~5:
+        combinatorial homotopy, $H$-spaces, fundamental groups, homology,
+        Euler characteristic, and the direct implication web).
+  \item \textbf{Part~\ref{part:obstructions} (Chapters~5--8)} develops the
+        complete obstruction theory: point-set, order, dimension, and symmetry
+        obstructions (Chapter~5); Stong's beat-point dismantling, McCord's
+        theorem, and the finite-poset Lefschetz fixed-point theorem
+        (Chapter~6); asphericity, Hatcher's Proposition~2.45, and the
+        dimension-$\le 1$ fixed-point theorem (Chapter~7); and the
+        macro-reductions certifying the exact upper bound of $2{,}260$
+        profiles (Chapter~8).
+  \item \textbf{Part~\ref{part:operators} (Chapter~9)} presents the calculus of
+        the nine finite poset operators---disjoint union, product, non-Hausdorff
+        suspension, wedge, sparse semiregularisation, fans, fence colouring,
+        presentation complexes, and graphs of spaces---together with their
+        exact property transfer laws.
+  \item \textbf{Part~\ref{part:atlas} (Chapters~10--12)} surveys the witness
+        atlas and frontier: elementary spaces, surfaces, projective planes, and
+        Moore spaces (Chapter~10); acyclic non-contractible complexes, Higman's
+        group, and aspherical $3$-manifold models (Chapter~11); and open
+        problems concerning minimal cardinalities and unresolved finite models
+        (Chapter~12).
+  \item \textbf{Appendices~A--E} collect the master reference tables: the
+        thirty-two study properties (\cref{app:properties}), the complete
+        $83$-clause irredundant exclusion core (\cref{app:theorems}), the
+        principal base spaces and complete $274$-seed inventory
+        (\cref{app:spaces}), the complete master index of all $2{,}260$
+        realised profiles by macro-regime (\cref{app:combinations}), and the
+        witness census, deduction ladder, literature provenance, and formal
+        cross-references (\cref{app:provenance}).
+\end{itemize}

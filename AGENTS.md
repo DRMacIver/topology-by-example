@@ -45,9 +45,10 @@ derived from them (`docs/agents/design.md`).
 - **Prose.** Reader-facing prose (the bodies of `content/`) is mathematical exposition for a mathematician, written
   to [`content/STYLE.md`](content/STYLE.md): no project-internal framing (slices, base spaces, rows,
   "asserted"/"derived"), no inline citations (they go in each record's `references`, shown at the bottom of the
-  page), no talk of Lean or Mathlib (the site links each item to its Lean), definitions stated straight with no
+  page), no reference from the informal mathematics to the Lean formalisations (the site links each item to its
+  Lean; the front page may say that the project is formalised in Lean), definitions stated straight with no
   disclaimers, all in our own words. Use mathematical terms such as "slice", "base space", "instance" and "derived set"
-  freely in their mathematical senses. The lint checks code, π-Base IDs and typesetting. Prose is
+  freely in their mathematical senses. Prose is
   written or polished in one pass and its mathematical content checked in a separate, independent pass by the
   strongest model available; a prose rewrite never touches front matter, and never overwrites the owner's own
   edits to a page.
