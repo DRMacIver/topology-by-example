@@ -9160,8 +9160,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 14 (Collins-Reed-Roscoe), Problem 5, p. 249",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Metric spaces, GO-spaces, stratifiable spaces, and elastic spaces are all acyclically monotonically normal; closely tied to van Douwen's K_0-space question. Literature check 2026-12-09: reported resolved (no, in ZFC) by M. E. Rudin, 'A cyclic monotonically normal space which is not K_0', Proc. Amer. Math. Soc. 119 (1993), no. 1, 303-307 (title as cited by later papers; the paper itself was not reached); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Disproved in ZFC by M. E. Rudin, A cyclic monotonically normal space which is not K₀, Proc. Amer. Math. Soc. 119 (1993), 303–307: her space on the ternary tree of height ω + 1 is T₁ and monotonically normal, and every monotone open-neighbourhood operator on it has a 3-cycle. The Lean proof formalizes that counterexample. The K₀ question (TBE-OP-0300) is not addressed.",
       "rank": 218,
       "id": "TBE-OP-0218"
     },
