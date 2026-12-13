@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CubeIsolatedPoint
-public import TopologyByExample.OpenProblems.Solutions.SolenoidProducts
-public import TopologyByExample.OpenProblems.Solutions.TbeOp5105
+public import TopologyByExample.Theorems.SolenoidProducts
+public import TopologyByExample.Theorems.IndecomposableHomogeneity
 
 /-!
 # Isolated points, Cantor cubes and solenoids

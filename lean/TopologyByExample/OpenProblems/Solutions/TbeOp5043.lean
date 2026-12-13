@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!

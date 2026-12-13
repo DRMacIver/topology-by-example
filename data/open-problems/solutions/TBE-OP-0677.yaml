@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0677
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0677.not_group_tightness_square
+notes: >-
+  Encode a pattern matrix by pairs of bits and apply additive functionals depending on countably
+  many rows to its columns. Each common countable support gives a compact piece. Realizing matrices
+  between two supports rules out a left-separated sequence of length 𝔠⁺⁺⁺. The paired rows in the
+  square witness the larger tightness. See Shakhmatov, L8, in Problems from Topology Proceedings, p.
+  34. Claude Opus 5.5 reviewed the Lean proof.

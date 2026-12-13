@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3346
+resolution: disproved
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.SingularFibers.not_3346
+notes: >-
+  The resolution of a product of a zero-dimensional compactum and
+  the interval is strongly infinite-dimensional. Every closed weakly
+  infinite-dimensional subspace has dimension zero, but the lifted
+  copy of complete Erdős space is weakly infinite-dimensional and
+  has dimension one.

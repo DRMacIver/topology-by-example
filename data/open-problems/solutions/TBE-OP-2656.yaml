@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2656
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2656.uniquelyHomogeneous
+notes: >-
+  Build a group of pairs of fractional linear transformations and use the topology induced by the
+  orbit of zero. A recursion of length continuum ensures that each continuous map from a dense
+  kernel to the space is constant or a left translation. Thus every homeomorphism is a left
+  translation. Some do not commute, whereas uniqueness would identify left and right translations
+  for any semitopological group structure. Claude Opus 5.5 reviewed the Lean proof.

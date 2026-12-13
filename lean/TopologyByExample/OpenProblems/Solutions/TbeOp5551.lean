@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.StronglyLocallyHomogeneousCdh
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
+public import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh
 
 /-!
 # TBE-OP-5551: `S¹ × ℝP³` is countable dense homogeneous

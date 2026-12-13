@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0445
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0445.disproved
+notes: >-
+  Dow, Junnila and Pelant, Weak covering properties of weak topologies, Proc. London Math. Soc. (3)
+  75 (1997), 349–368, doi:10.1112/S0024611597000385, prove failure even for the weak covering
+  property. Here indicators of initial segments form a closed discrete family. Pressing down bounds
+  on the countably many ultrafilter probes at each cut gives a single indicator belonging to
+  uncountably many members at every level of a proposed refinement. Claude Opus 5.5 reviewed the
+  Lean proof.

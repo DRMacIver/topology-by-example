@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.Sweep29BSober
+public import TopologyByExample.OpenProblems.FrontierMined.NamedJKLM
+public import TopologyByExample.Theorems.ScatteredSobriety
 
 /-!
 # TBE-OP-5671: the modified telophase space is sober

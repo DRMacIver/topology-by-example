@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0339
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved0339
+notes: >-
+  The quotient in TBE-OP-0172 has dimension one and two circle maps independent modulo maps
+  admitting continuous real angles. On a solenoid every pair is dependent. An open and closed
+  continuous surjection with tree-like fibers would preserve this dependence, contradicting the two
+  maps. Claude Opus 5.5 reviewed the Lean proof.

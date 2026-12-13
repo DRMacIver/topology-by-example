@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2062
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2062.no_rational_distances
+notes: >-
+  See Sipacheva, Nonequality of dimensions for metric groups, Topology Appl. 155 (2008), §3. Shift
+  one isolated coordinate while fixing its limit values. The fixed points cannot be a countable
+  intersection of clopen sets, whereas a rational-valued compatible metric would give such an
+  intersection by testing displacements at irrational thresholds. Claude Opus 5.5 reviewed the Lean
+  proof.

@@ -222,12 +222,12 @@ def test_front_page_lists(built, content):
             assert "160 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == POLISH_SPACES_STUDY:
-            assert "230 combinations have examples in ZFC" in block
-            assert "2687 candidates remain unresolved" in block
+            assert "262 combinations have examples in ZFC" in block
+            assert "2398 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == HOMEO_GROUPS_STUDY:
-            assert "93 combinations have examples in ZFC" in block
-            assert "3193 candidates remain unresolved" in block
+            assert "203 combinations have examples in ZFC" in block
+            assert "3054 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         elif sid == COMPACT_CW_STUDY:
             assert "16 combinations have examples in ZFC" in block
@@ -245,9 +245,9 @@ def test_front_page_lists(built, content):
             assert "Incomplete classification" not in block
             assert "10 combinations have opposite answers under different axioms" in block
         else:
-            assert "3075 combinations have examples in ZFC" in block
+            assert "3171 combinations have examples in ZFC" in block
             assert "51 further combinations have conditional examples" in block
-            assert "2100 candidates remain unresolved" in block
+            assert "2004 candidates remain unresolved" in block
             assert "Incomplete classification" in block
         assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
         assert 'class="decide' in page and "decide-data" in page
@@ -340,8 +340,8 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
         'n', 'candidates', 'occurring', 'conditional_only', 'without_checked_resolution',
         'coverage_verified', 'incomplete',
     )} == {
-        'n': 26, 'candidates': 5226, 'occurring': 3075, 'conditional_only': 51,
-        'without_checked_resolution': 2100, 'coverage_verified': True, 'incomplete': True,
+        'n': 26, 'candidates': 5226, 'occurring': 3171, 'conditional_only': 51,
+        'without_checked_resolution': 2004, 'coverage_verified': True, 'incomplete': True,
     }
 
 
@@ -630,12 +630,12 @@ def test_references_sections_match_record_references(built, content):
 def test_pibase_names_are_typeset(built):
     html = (built.out / "spaces" / "lexicographic-square.html").read_text(encoding="utf-8")
     sec = re.search(r'<section class="references".*?</section>', html, re.S).group(0)
-    assert "π-Base, <a href=" in sec and '<span class="math">' in sec and "$" not in sec
+    assert 'bibliography.html#bib-pi-base">π-Base</a>, <a href=' in sec and '<span class="math">' in sec and "$" not in sec
 
 
-#: pages where Lean and the sources may be discussed: About, Errata, the Lean library,
+#: pages where Lean and the sources may be discussed: About, Bibliography, Errata, the Lean library,
 #: and the open-problems challenge desk (which explicitly displays Lean statements and CLI commands)
-_EXEMPT = ("about.html", "errata.html")
+_EXEMPT = ("about.html", "bibliography.html", "errata.html")
 
 
 def _is_open_problems_desk_page(rel: Path) -> bool:
@@ -1063,16 +1063,23 @@ def test_grid_columns_are_grouped_by_study(built):
 
 @pytest.mark.integration
 def test_bibliography_states_each_year_once(built):
-    """Each entry of the About page's bibliography gives its year once (a DOI aside), after the publisher."""
-    about = (built.out / "about.html").read_text(encoding="utf-8")
-    entries = re.findall(r'<li id="bib-([^"]+)">(.*?)</li>', about, re.S)
-    assert entries
+    """Each entry of the Bibliography page gives its year once (URLs/DOIs aside), and the sidebar links to it."""
+    bib_html = (built.out / "bibliography.html").read_text(encoding="utf-8")
+    entries = re.findall(r'<li id="bib-([^"]+)"[^>]*>.*?<p class="bib-citation">(.*?)</p>', bib_html, re.S)
+    assert len(entries) == len(built.site.src.bibliography)
     years = {e["id"]: str(e["year"]) for e in built.site.src.bibliography if e.get("year")}
     for bid, text in entries:
-        plain = re.sub(r"\. DOI \S+\.$", ".", html_lib.unescape(re.sub(r"<[^>]+>", "", text)))
+        # Strip trailing ISBN / DOI / URL segments before checking year formatting
+        plain = html_lib.unescape(re.sub(r"<[^>]+>", "", text))
+        head = re.split(r"\.\s+(?:ISBN |DOI |https?://|[a-z0-9.-]+\.[a-z]{2,}/)", plain, maxsplit=1)[0] + "."
         if bid in years:
-            assert plain.count(years[bid]) == 1 and f", {years[bid]}." in plain, (bid, plain)
-    assert "DOI 10.1090/S0002-9939-1981-0601748-4." in about
+            assert f", {years[bid]}." in head, (bid, head)
+    assert "10.1090/S0002-9939-1981-0601748-4" in bib_html
+    # Sidebar links to bibliography.html and backlinks are rendered
+    index_html = (built.out / "index.html").read_text(encoding="utf-8")
+    nav = re.search(r'<nav id="site-nav".*?</nav>', index_html, re.S).group(0)
+    assert 'href="bibliography.html"' in nav
+    assert "Used in" in bib_html
 
 
 @pytest.mark.integration

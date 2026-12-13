@@ -16,8 +16,8 @@ Morita's conjecture M(b) says that a normal `T₁` space `X` is metrizable whene
 normal for every normal `T₁` space `Y` whose products with all metrizable spaces are normal; his
 conjecture M(c) says that a normal `T₁` space `X` is metrizable and `σ`-locally compact whenever
 `X × Y` is normal for every normal `T₁` countably paracompact space `Y`. This file proves, with no
-hypotheses, that the statement `OpenProblems.SetTheoreticFlagship.MoritaConjectureB` implies the
-statement `OpenProblems.SetTheoreticFlagship.MoritaConjectureC`
+hypotheses, that the statement `TopologyByExample.Morita.MoritaConjectureB` implies the
+statement `TopologyByExample.Morita.MoritaConjectureC`
 (`TopologyByExample.Morita.moritaConjectureC_of_moritaConjectureB`).
 
 It discharges the two hypotheses of
@@ -68,8 +68,8 @@ theorem hurewiczHyp : HurewiczHyp := fun _ _ _ h ↦
 /-- Morita's conjecture M(b) implies his conjecture M(c). This does not prove either
 conjecture. -/
 theorem moritaConjectureC_of_moritaConjectureB
-    (hB : OpenProblems.SetTheoreticFlagship.MoritaConjectureB) :
-    OpenProblems.SetTheoreticFlagship.MoritaConjectureC :=
+    (hB : TopologyByExample.Morita.MoritaConjectureB) :
+    TopologyByExample.Morita.MoritaConjectureC :=
   moritaConjectureC_of_moritaConjectureB_of_hyps michaelTypeHyp hurewiczHyp hB
 
 end TopologyByExample.Morita
