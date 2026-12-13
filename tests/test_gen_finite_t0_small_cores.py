@@ -236,3 +236,30 @@ def test_acyclic84():
     assert len(bubble.ORDER) == 84
     assert bubble.presentation().tree.root == 56
     assert bubble.OUTPUT.read_text() == bubble.generate()
+
+
+def test_bubble_cocycle():
+    from itertools import combinations, product
+
+    import gen_finite_t0_bubble as bubble
+
+    assert bubble.OUTPUT.read_text() == bubble.generate()
+    labels = bubble.labels()
+    weights = bubble.weights()
+    tetrahedra = list(bubble.flags(labels))
+    assert len(tetrahedra) == 437
+    twists = set()
+    for a, b, c, d in tetrahedra:
+        value = weights.get((b, c, d), 0)
+        if value and labels[a, b]:
+            twists.add((a, b))
+            assert labels[a, b] == (5,)
+            value = -value
+        value -= weights.get((a, c, d), 0)
+        value += weights.get((a, b, d), 0)
+        value -= weights.get((a, b, c), 0)
+        assert value % 3 == 0
+    assert twists == {(24, 50)}
+    for t in product((20, 24), (55, 60), (62, 80)):
+        assert all(not labels[e] for e in combinations(t, 2))
+        assert weights.get(t, 0) == int(t == (24, 60, 80))
