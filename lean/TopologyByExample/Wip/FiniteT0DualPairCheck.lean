@@ -83,9 +83,51 @@ theorem unit (pos : List ℕ) (m : ℕ) : colour pos m * colour pos m = 1 := by
   unfold colour
   split <;> decide
 
+/-- Union of the vertex sets in a list of flags. -/
+def support (ts : List (List ℕ)) : ℕ := ts.rec 0 fun t _ m ↦ tmask t ||| m
+
+/-- Split the list into intervals and prune intervals missing a required vertex. -/
+def selectFlags (depth : ℕ) : List (List ℕ) → ℕ → List (List ℕ) :=
+  depth.rec (fun ts m ↦ lfilter (fun t ↦ sub m (tmask t)) ts) fun _ ih ts m ↦
+    bif subMask m (support ts) then
+      let k := llen ts / 2
+      lapp (ih (ts.take k) m) (ih (ts.drop k) m)
+    else []
+
+private theorem in_support {ts : List (List ℕ)} {t : List ℕ} (ht : t ∈ ts) {i : ℕ}
+    (h : (tmask t).testBit i = true) : (support ts).testBit i = true := by
+  induction ts with
+  | nil => contradiction
+  | cons u ts ih =>
+    change (tmask u ||| support ts).testBit i = true
+    rw [Nat.testBit_lor, Bool.or_eq_true]
+    rcases List.mem_cons.mp ht with rfl | hm
+    · exact Or.inl h
+    · exact Or.inr (ih hm)
+
+theorem selectFlags_eq (d : ℕ) (ts : List (List ℕ)) (m : ℕ) :
+    selectFlags d ts m = ts.filter (fun t ↦ sub m (tmask t)) := by
+  induction d generalizing ts with
+  | zero => exact lfilter_eq _ _
+  | succ d ih =>
+    let k := llen ts / 2
+    change (bif subMask m (support ts) then
+      lapp (selectFlags d (ts.take k) m) (selectFlags d (ts.drop k) m) else []) = _
+    cases h : subMask m (support ts) with
+    | false =>
+      apply Eq.symm
+      apply List.filter_eq_nil_iff.mpr
+      intro t ht e
+      rw [sub, beq_iff_eq] at e
+      have hm : subMask m (tmask t) = true := Nat.beq_eq.mpr e
+      exact Bool.false_ne_true (h.symm.trans (subMask_eq_true.mpr fun i hi ↦
+        in_support ht (subMask_eq_true.mp hm i hi)))
+    | true =>
+      rw [Bool.cond_true, lapp_eq, ih, ih, ← List.filter_append, List.take_append_drop]
+
 /-- Check one triangle against a complete enumeration of tetrahedra. -/
 def pair (flags : List (List ℕ)) (pos : List ℕ) (m : ℕ) : Bool :=
-  match flags.filter (fun t ↦ sub m (tmask t)) with
+  match selectFlags 7 flags m with
   | [a, b] => tmask a != tmask b &&
       pairing (delta m) (faces a) * colour pos (tmask a) ==
       -(pairing (delta m) (faces b) * colour pos (tmask b))
@@ -96,7 +138,7 @@ theorem pair_sound {pos : List ℕ} (ok : (levelTuples c 4).all (validT c) = tru
     ∃ a b : Chain c.Space 4, a ≠ b ∧
       (∀ t : Chain c.Space 4, t = a ∨ t = b ↔ r.carrier ⊆ t.carrier) ∧
       incidence r a * colour pos (mask a) = -(incidence r b * colour pos (mask b)) := by
-  unfold pair at h
+  rw [pair, selectFlags_eq] at h
   split at h
   next s t eq =>
     simp only [Bool.and_eq_true, bne_iff_ne, beq_iff_eq] at h

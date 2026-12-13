@@ -21,7 +21,8 @@ The specifications of the computations of
   are the alternating sum over its labels of the masks with one label removed.
 * `sum_eq_zero_of_isZero`: a formal sum that `isZero` accepts vanishes in every additive group.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
 -/
 
@@ -155,9 +156,50 @@ theorem mem_tuplesAux (c : Code) (rs : List ℕ) (i : ℕ) (acc : List (List ℕ
           simp only [extendable, bit_eq_testBit, hr]
           exact ((List.pairwise_cons.mp hl).1 b (by simp)).2
 
+private theorem collectChains_append (bs : List ChainBlock) (xs : List (List ℕ)) :
+    collectChains (fun _ ↦ true) bs xs = collectChains (fun _ ↦ true) bs [] ++ xs := by
+  induction bs generalizing xs with
+  | nil => rfl
+  | cons b bs ih =>
+    let ts := lmap (b.1 :: ·) b.2
+    change collectChains (fun _ ↦ true) bs (lapp ts xs) =
+      collectChains (fun _ ↦ true) bs (lapp ts []) ++ xs
+    rw [ih, ih (lapp ts []), lapp_eq, lapp_eq, List.append_nil, List.append_assoc]
+
+private theorem filter_collectChains (row : ℕ) (bs : List ChainBlock) (xs : List (List ℕ)) :
+    (collectChains (fun _ ↦ true) bs xs).filter (extendable row) =
+      collectChains (bit row) bs (xs.filter (extendable row)) := by
+  induction bs generalizing xs with
+  | nil => rfl
+  | cons b bs ih =>
+    change (collectChains (fun _ ↦ true) bs (lapp (lmap (b.1 :: ·) b.2) xs)).filter
+        (extendable row) =
+      collectChains (bit row) bs (bif bit row b.1 then lapp (lmap (b.1 :: ·) b.2)
+        (xs.filter (extendable row)) else xs.filter (extendable row))
+    rw [ih, lapp_eq, List.filter_append]
+    cases h : bit row b.1 <;> rw [bit_eq_testBit] at h <;>
+      simp [List.filter_map, Function.comp_def, extendable, h]
+
+theorem chainBlocks_eq (rows : List ℕ) (i : ℕ) (bs : List ChainBlock) :
+    chainBlocks rows i bs = tuplesAux rows i ([] :: collectChains (fun _ ↦ true) bs []) := by
+  induction rows generalizing i bs with
+  | nil => rfl
+  | cons r rs ih =>
+    change chainBlocks rs (i + 1) ((i, [] :: collectChains (bit r) bs []) :: bs) =
+      tuplesAux rs (i + 1) (extendAll i r ([] :: collectChains (fun _ ↦ true) bs []))
+    rw [ih]
+    congr 1
+    change [] :: collectChains (fun _ ↦ true) bs
+      (lapp (lmap (i :: ·) ([] :: collectChains (bit r) bs [])) []) = _
+    rw [collectChains_append]
+    simp only [extendAll, lapp_eq, lmap_eq, lfilter_eq, List.filter_cons, filter_collectChains,
+      List.append_nil]
+    rfl
+
 /-- Every good tuple with labels below `c.n` is listed by `allTuples`. -/
 theorem mem_allTuples {c : Code} {l : List ℕ} (hl : Good c l) (hlt : ∀ x ∈ l, x < c.n) :
     l ∈ allTuples c := by
+  rw [allTuples, chainBlocks_eq]
   refine mem_tuplesAux c c.rows 0 [[]] (by simp) (fun l _ h ↦ ?_) l hl (by simpa [Code.n] using hlt)
   cases l with
   | nil => simp
