@@ -108,5 +108,124 @@ The obstruction is finding even one family that works simultaneously at all
 points of a separable compactum. Choosing tests separately for each point
 would be vacuous, since a single closed singleton suffices at that point.
 
+## Splitting compact families
+
+Let $T$ be compact Hausdorff with at most $\aleph_1$ open sets separating
+ordered pairs. Let $K_t\subseteq X$ have closed graph in $T\times X$.
+There are two further Lean results.
+
+* In `captures_nonmetrizable`, the set
+  $B=\{t:K_t\text{ is nonmetrizable}\}$ has capture in $T$.
+  In particular, for metric $T$, every uncountable subset of $B$ has an
+  uncountable part whose closure is contained in $B$. This closure contains
+  a Cantor set. For arbitrary $T$ as above, $B$ is Lindelöf by applying
+  `Captures.lindelof` with the complements of the separating opens.
+* In `compact_split`, given any uncountable $S\subseteq B$, there are
+  disjoint closed $D_0,D_1\subseteq X$ and a compact $L\subseteq B$ such that
+  $L\cap S$ is uncountable and both $K_t\cap D_i$ are nonmetrizable for
+  **every** $t\in L$. The preliminary conclusion with just uncountably many
+  successful indices requires no topology on the indices (`uniform_split`).
+
+To prove the first assertion take the triples $(t,x,y)$ with $x,y\in K_t$
+and $x\ne y$. They have capture, since the ambient product is compact and
+we pull back the off-diagonal and impose a closed condition. Capture passes
+to continuous images, to intersections with closed sets and to inverse
+images under continuous maps from compact spaces to Hausdorff spaces.
+
+Cover these triples by the open sets on which a single continuous real
+function distinguishes $x$ and $y$. Use the stage argument above with the
+closed tests pulled back from $T$. Stop before the final boundedness step.
+We have an increasing sequence of open unions, each using countably many
+functions, that together cover the triples above all metrizable members.
+Above a nonmetrizable member no stage can suffice, since the functions
+would embed it into a countable product of lines. Nor can all stages together
+suffice there, by boundedness on the closed slice of triples over that
+parameter. Consequently $B$ is exactly the projection of the part left over,
+which is relatively closed in the triples. This is `Captures.parameters`.
+With a countable separating family one can use `countable_tests` directly,
+so a single countable list of functions works simultaneously on all
+metrizable members.
+
+For the second assertion, every nonmetrizable member has two distinct
+points having no relatively second countable neighbourhood. Indeed,
+deleting one point leaves a space with capture by pairing with the deleted
+point. If it is locally second countable it is Lindelöf by
+`Captures.hereditarily`. Indeed a right-separated sequence of
+length $\omega_1$ would have uncountably many terms in a compact set
+covered by finitely many second countable patches. Countably many patches
+and the deleted point would now cover the member. Its off-diagonal would
+be a countable union of second countable pieces, a contradiction.
+
+Choose a pair of such points per index. Compact capture and a finite cover
+by rectangles with disjoint coordinate closures give one rectangle working
+uncountably often. The closures split those members, since a compact
+metrizable piece would give a second countable neighbourhood of the
+chosen point. Apply the first assertion successively to the two restricted
+families and intersect the two compact parameter sets.
+
+## Applying the split to arbitrary decisions on a dense set
+
+Here is an informal consequence for the separable case. By
+[Dow and Hart, Lemma 2.10](https://arxiv.org/pdf/1109.1736#page=8)
+we can start with a separable nonmetrizable csD compactum $X$ and a metric
+compact quotient $p:X\to M$ with a perfect set $P$ of nonmetrizable fibres.
+Fix a countable dense $D$ and **any** family $\mathcal E$ of at most
+$\aleph_1$ subsets of $D$. Write $e(d)$ for the membership vector of $d$.
+Form the compact graph
+$$
+G=\overline{\{(p(d),e(d),d):d\in D\}}
+\subseteq M\times 2^{\mathcal E}\times X.
+$$
+Let $K_{t,u}$ be the section in the last coordinate. For each $t\in P$
+at least one such section is nonmetrizable. Indeed these sections cover
+$p^{-1}(t)$ by compactness. Use as closed tests the projections to $X$
+of the graph over $t$ restricted to individual finite patterns on
+$\mathcal E$. For a point in $K_{t,u}$ its cell is contained in $K_{t,u}$,
+by compactness over all finite restrictions of $u$. If every section were
+metrizable, the closed-test theorem on $p^{-1}(t)$ would contradict the
+choice of $P$.
+
+Select one successful label per $t\in P$ and apply `compact_split` to the
+graph with parameter space $M\times 2^{\mathcal E}$. The resulting compact
+set of labels projects onto a compact subset of $M$ meeting $P$ uncountably.
+Thus even after these arbitrary decisions there is a Cantor set of base
+points in $P$ at each of which **the same two disjoint closed sets** cut
+nonmetrizable pieces out of a single compatible section. The label $u$
+can depend on the base point.
+
+## The countable limit obstruction
+
+For a metric parameter space one can repeat the split down a binary tree.
+Within each compact perfect parameter patch, handle the finitely many current
+members in turn, shrinking to a perfect patch after each split. Retain two
+disjoint small perfect parameter patches for the next round, with diameters
+tending to zero. The resulting Cantor set of parameters supports a tree
+of nonmetrizable closed pieces in every fibre, with disjoint siblings.
+The choices at each finite level depend only on the finite parameter patch.
+Compactness guarantees nonempty intersections along infinite branches.
+
+There is a concrete reason why nonmetrizability at the limit needs more
+work. **Conditionally** on any nonmetrizable csD compactum $N$, take the
+compact metric tree of finite and infinite binary words, coding a finite
+word by padding it forever with a third symbol. Replace every isolated
+finite word by a copy of $N$ and leave every infinite word a singleton.
+Equivalently take the product with $N$ and collapse the fibres over infinite
+words. The equivalence relation is closed, so the quotient is compact Hausdorff.
+It is csD. For uncountably many distinct pairs projecting off the diagonal,
+a fixed positive lower bound on projected distance works uncountably often.
+In the remaining case uncountably many pairs are in a single copy of $N$,
+where its small diagonal applies.
+
+The inverse image of every prefix cylinder is nonmetrizable, yet every
+infinite branch has singleton intersection. Taking this as a constant family
+over the Cantor set makes the failure uniform in the parameters. If siblings
+are required to cover the parent, a variant uses the Cantor set as base
+and replaces a countable dense set of points by copies of $N$. Fix a point of $N$ and take the closed
+subspace of $2^\omega\times N^\omega$ where coordinate $n$ equals that
+fixed point off the $n$th base point. The same pair argument applies. Every prefix cylinder
+is still nonmetrizable, while only countably many branches are nonmetrizable
+at the limit. These examples concern the inference from finite levels alone.
+Neither supplies a ZFC counterexample to problem 17.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
