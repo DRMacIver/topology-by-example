@@ -323,7 +323,9 @@ private theorem chain {δ : Ω} (hEq : Step e L A B Eq δ) (hGt : Step e L A B (
   exact ⟨fun m ↦ (seq m).1, fun m ↦ (seq m).2, fun m ↦ hgood m,
     fun m ↦ hrel m n (Fin.le_last m), fun m ↦ hcount m⟩
 
-private theorem blockOsc_of (he : CoherentFTO e) (hL : LowerTraceAxioms L) :
+/-- Coherent finite-to-one functions and a lower trace give simultaneous oscillation
+on all finite blocks. -/
+public theorem blockOsc_of (he : CoherentFTO e) (hL : LowerTraceAxioms L) :
     BlockOsc (osc e L) := by
   intro k l A B hA hB n
   obtain ⟨F₁, hF₁, h₁⟩ := stepEq e L A B he hL

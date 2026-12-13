@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2447
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2447.proved
+notes: >-
+  Under CH, enumerate the open-cover requirements and growth bounds in a recursion of length ω₁. At
+  each stage construct a pair of generators with large joint coordinates, preserving the earlier
+  covers by arranging finite-prefix conditions on integer linear combinations. This gives a
+  Rothberger subgroup whose square fails Menger-boundedness. Claude Opus 5.5 reviewed the Lean
+  proof.

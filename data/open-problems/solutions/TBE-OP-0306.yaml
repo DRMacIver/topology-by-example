@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0306
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.AnalyticHost.sigmaCompact_of_analytic_host
+notes: >-
+  Extract a monotone family of bounds from the host parametrization. Prove σ-compactness of
+  metrizable images and then use a countable diagonal argument. For the latter implications see
+  Ferrando, Kąkol and Śliwa, RACSAM 115 (2021), article 90, Theorems 13 and 15, and Okunev, On
+  analyticity in cosmic spaces (1993), Theorem 1.5. Claude Opus 5.5 reviewed the Lean proof.

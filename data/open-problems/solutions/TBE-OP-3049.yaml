@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3049
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.LeftCosetRepresentation.homogeneousTychonoffCosetOfLeftTopologicalGroup
+notes: >-
+  Act on the space by the free group on its points. Use the orbit map and the first positive initial
+  letter of left translates of a reduced word to obtain a Hausdorff topology with continuous left
+  translations. The generator map gives a continuous section. Banakh attributes a related
+  representation with discrete stabilizer to Protasov and Vasil’eva. The formal proof uses a direct
+  construction. Claude Opus 5.5 reviewed the Lean proof.

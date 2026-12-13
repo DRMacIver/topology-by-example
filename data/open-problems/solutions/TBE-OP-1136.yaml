@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1136
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0454.not_denseCountablyCompactSequentialSubgroup
+notes: >-
+  The compact nonabelian group in TBE-OP-0454 has no dense sequential subgroup, since a sequential
+  subgroup would be countably tight. The same obstruction applies with countable compactness
+  imposed. Claude Opus 5.5 reviewed the Lean proof.

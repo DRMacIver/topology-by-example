@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
 import all TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
 
 /-!

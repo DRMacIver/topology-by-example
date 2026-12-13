@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Domains
 public import TopologyByExample.OpenProblems.Solutions.CoSober.VanDouwen
 
 /-!

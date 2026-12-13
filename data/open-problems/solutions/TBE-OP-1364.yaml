@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1364
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0607.disproved1364
+notes: >-
+  The same Hattori space as in TBE-OP-0607 has uncountably many one-sided points in every nonempty
+  interval. It is countable dense homogeneous and falls outside the proposed types. Claude Opus 5.5
+  reviewed the Lean proof.

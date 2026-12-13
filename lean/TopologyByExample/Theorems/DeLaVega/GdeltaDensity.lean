@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Theorems.SeparationAndHomogeneity
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Spaces.OmegaOne
 

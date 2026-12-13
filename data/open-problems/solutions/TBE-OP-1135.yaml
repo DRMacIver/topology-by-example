@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1135
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0454.not_denseCountablyCompactCountablyTightSubgroup
+notes: >-
+  The central extension constructed for TBE-OP-0232 has no countably tight dense subgroup. This
+  addresses the subgroup question in Problem 9.8.2. The question about arbitrary dense subspaces is
+  separate. Claude Opus 5.5 reviewed the Lean proof.

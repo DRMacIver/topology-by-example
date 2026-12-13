@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.DowVanMillEDDowker
-public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric
+public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Fusion
 public import TopologyByExample.Spaces.T1CoreCompactCopies
 public import TopologyByExample.Spaces.RudinPart02
 public import TopologyByExample.Theorems.PolishSpacesCore

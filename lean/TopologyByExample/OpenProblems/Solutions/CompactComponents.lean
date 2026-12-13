@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
+public import TopologyByExample.OpenProblems.FrontierMined.Questions
 public import TopologyByExample.Spaces.CompactSuslinInterval
 import TopologyByExample.Theorems.CompactPerfectlyNormalSeparable
 

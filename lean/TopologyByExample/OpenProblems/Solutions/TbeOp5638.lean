@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedGHI
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 import TopologyByExample.Spaces.IrrationalCoordinatePlane
 

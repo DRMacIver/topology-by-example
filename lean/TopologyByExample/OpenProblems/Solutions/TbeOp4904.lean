@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
 public import TopologyByExample.OpenProblems.Solutions.BranchingTree.FixedPoint
 public import TopologyByExample.OpenProblems.Solutions.BranchingTree.Noncompact
 

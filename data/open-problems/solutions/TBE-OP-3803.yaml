@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3803
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0607.disproved3803
+notes: >-
+  Question 4.13 of Chatyrko and Karassev explicitly includes the Sorgenfrey line. Take the ordinary
+  set to be empty and identify its Hattori topology with the Sorgenfrey topology. The conclusion
+  then contradicts Evgenii Pavlov’s TBE-OP-0412. This specialization does not decide the
+  Bernstein-only case. Claude Opus 5.5 reviewed the Lean proof.

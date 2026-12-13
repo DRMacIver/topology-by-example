@@ -2,6 +2,8 @@
 name: Fixed-point property
 aliases: [has the fixed-point property]
 role: secondary
+cross_ids:
+  pi-base: P000089
 lean: TopologyByExample.FixedPointProperty X
 lean_invariant: TopologyByExample.Homeomorph.fixedPointProperty_iff
 forms:
