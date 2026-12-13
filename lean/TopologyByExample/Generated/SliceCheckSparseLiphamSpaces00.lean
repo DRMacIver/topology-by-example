@@ -149,8 +149,8 @@ open Set Filter Topology Cardinal
 set_option maxRecDepth 20000
 
 example : Fin 872 → Fin 19 → Bool := TopologyByExample.Slices.LiphamSpaces.Candidates.candidates
-example : Fin 16 → Fin 19 → Bool := TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows
-example : (Fin 19 → Bool) → TopologyByExample.Slices.Sparse.Outcome 16 872 := TopologyByExample.Slices.LiphamSpaces.Classification.classify
+example : Fin 18 → Fin 19 → Bool := TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows
+example : (Fin 19 → Bool) → TopologyByExample.Slices.Sparse.Outcome 18 872 := TopologyByExample.Slices.LiphamSpaces.Classification.classify
 example (X : Type u) [TopologicalSpace X] :
     TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow X ⟨0, by decide⟩ =
       @decide (T2Space X) (Classical.propDecidable _) := rfl
@@ -219,10 +219,12 @@ example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨0, of_d
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨1, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (44096 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨2, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (60480 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨3, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (73792 : Nat).testBit j.val) := rfl
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨4, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (126016 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals) = (fun j : Fin 19 ↦ (42048 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises2
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UltrafilterCantorChain) = (fun j : Fin 19 ↦ (44096 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises13
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.CompactUltrafilterDoubledCantor) = (fun j : Fin 19 ↦ (60480 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises10
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UltrafilterRudinDowker) = (fun j : Fin 19 ↦ (73792 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises14
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.CompactUltrafilterTopology) = (fun j : Fin 19 ↦ (126016 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises1
 example (r : Fin 19 → Bool) : TopologyByExample.Slices.LiphamSpaces.Classification.classify r =
     TopologyByExample.Slices.Sparse.classify TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows TopologyByExample.Slices.LiphamSpaces.Candidates.candidates r := rfl
 example (r : Fin 19 → Bool) :
@@ -230,7 +232,7 @@ example (r : Fin 19 → Bool) :
       TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows TopologyByExample.Slices.LiphamSpaces.Candidates.candidates r (TopologyByExample.Slices.LiphamSpaces.Classification.classify r) := TopologyByExample.Slices.LiphamSpaces.Classification.classify_correct r
 example (X : Type u) [TopologicalSpace X] (h_amb_0 : Nontrivial X) (h_amb_1 : T1Space X) (h_amb_2 : TopologyByExample.BiconnectedSpace X) (h_amb_3 : ¬ TopologyByExample.HasDispersionPoint X) :
     ∃ i, TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow X = TopologyByExample.Slices.LiphamSpaces.Candidates.candidates i := TopologyByExample.Slices.LiphamSpaces.Classification.topology_cover X h_amb_0 h_amb_1 h_amb_2 h_amb_3
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.realisedRows.ncard ∈ Set.Icc 16 872 := TopologyByExample.Slices.LiphamSpaces.Classification.bounds
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.realisedRows.ncard ∈ Set.Icc 18 872 := TopologyByExample.Slices.LiphamSpaces.Classification.bounds
 assert_standard_axioms TopologyByExample.Slices.LiphamSpaces.Classification.classify_correct
 assert_standard_axioms TopologyByExample.Slices.LiphamSpaces.Classification.topology_cover
 assert_standard_axioms TopologyByExample.Slices.LiphamSpaces.Classification.bounds

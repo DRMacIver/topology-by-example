@@ -69,6 +69,7 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.AlexandroffSquare
 public import TopologyByExample.Spaces.AppertSpace
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
+public import TopologyByExample.Spaces.AsymmetricBaireMillerSet
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BernsteinConnectedSet
@@ -197,6 +198,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactBiconnectedObstructions
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactInterior
@@ -254,6 +256,7 @@ public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic3
+public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
@@ -1829,6 +1832,11 @@ open Set Filter Topology Cardinal
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+private abbrev «conditional_rule.biconnected-implies-connected» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] ↦ (inferInstance : PreconnectedSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» :=
   fun (X : Type _) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] [LocallyConnectedSpace X] ↦ (TopologyByExample.BiconnectedSpace.subsingleton_of_locallyConnectedSpace : Subsingleton X)
 
@@ -1864,6 +1872,11 @@ private abbrev «conditional_rule.completely-regular-t0-lindelof-implies-realcom
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+private abbrev «conditional_rule.connected-second-countable-baire-countable-dense-homogeneous-implies-homogeneous» :=
+  fun (X : Type _) [TopologicalSpace X] [PreconnectedSpace X] [SecondCountableTopology X] [BaireSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] ↦ (TopologyByExample.PolishSpaces.connected_secondCountable_baire_countableDenseHomogeneous_homogeneous : TopologyByExample.HomogeneousSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.lindelof-metrizable-implies-separable» :=
   fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [LindelofSpace X] ↦ (inferInstance : TopologicalSpace.SeparableSpace X)
 
@@ -1891,6 +1904,11 @@ private abbrev «conditional_rule.metrizable-implies-regular» :=
 @[nolint unusedArguments]
 private abbrev «conditional_rule.metrizable-implies-t2» :=
   fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] ↦ (inferInstance : T2Space X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.metrizable-weakly-locally-compact-implies-completely-metrizable» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [WeaklyLocallyCompactSpace X] ↦ (TopologyByExample.isCompletelyMetrizableSpace_of_metrizableSpace_of_weaklyLocallyCompactSpace : TopologicalSpace.IsCompletelyMetrizableSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1964,6 +1982,11 @@ private abbrev «conditional_rule.sigma-compact-implies-lindelof» :=
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+private abbrev «conditional_rule.sigma-compact-t2-normal-biconnected-implies-subsingleton» :=
+  fun (X : Type _) [TopologicalSpace X] [SigmaCompactSpace X] [T2Space X] [NormalSpace X] [TopologyByExample.BiconnectedSpace X] ↦ (TopologyByExample.subsingleton_of_sigmaCompactSpace_of_t2Space_of_normalSpace_of_biconnectedSpace : Subsingleton X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.t0-regular-implies-urysohn» :=
   fun (X : Type _) [TopologicalSpace X] [T0Space X] [RegularSpace X] ↦ (TopologyByExample.t25Space_of_t0Space_of_regularSpace : T25Space X)
 
@@ -2018,6 +2041,15 @@ private theorem propLogic9 (P1 P2 P3 P4 : Prop) : (P4) → (P2) → (¬(P3)) →
   classical
   tauto
 private theorem propLogic10 (P1 P2 P3 : Prop) : (P3) → (¬(P1)) → ((P2) → (P3) → (P1)) → (¬(P2)) := by
+  classical
+  tauto
+private theorem propLogic11 (P1 P2 P3 : Prop) : (P2) → (¬(P1)) → ((P2) → (P3) → (P1)) → (¬(P3)) := by
+  classical
+  tauto
+private theorem propLogic12 (P1 P2 P3 P4 P5 : Prop) : (P5) → (P2) → (P1) → (¬(P4)) → ((P3) → (P5) → (P2) → (P1) → (P4)) → (¬(P3)) := by
+  classical
+  tauto
+private theorem propLogic13 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P5) → (P1) → (¬(P4)) → ((P2) → (P5) → (P1) → (P3) → (P4)) → (¬(P3)) := by
   classical
   tauto
 
@@ -2780,6 +2812,389 @@ open conditionalProof1 in
 theorem conditionalWitness1 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : (Nontrivial TopologyByExample.DoubledBaireMillerSet) ∧ (T1Space TopologyByExample.DoubledBaireMillerSet) ∧ (TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBaireMillerSet) ∧ (¬ TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBaireMillerSet) ∧ (¬(T2Space TopologyByExample.DoubledBaireMillerSet)) ∧ (¬(RegularSpace TopologyByExample.DoubledBaireMillerSet)) ∧ (¬(CompletelyRegularSpace TopologyByExample.DoubledBaireMillerSet)) ∧ (¬(NormalSpace TopologyByExample.DoubledBaireMillerSet)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.DoubledBaireMillerSet)) ∧ (FirstCountableTopology TopologyByExample.DoubledBaireMillerSet) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.DoubledBaireMillerSet) ∧ (SecondCountableTopology TopologyByExample.DoubledBaireMillerSet) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.DoubledBaireMillerSet)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DoubledBaireMillerSet)) ∧ (LindelofSpace TopologyByExample.DoubledBaireMillerSet) ∧ (ParacompactSpace TopologyByExample.DoubledBaireMillerSet) ∧ (BaireSpace TopologyByExample.DoubledBaireMillerSet) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.DoubledBaireMillerSet) ∧ (¬(CompactSpace TopologyByExample.DoubledBaireMillerSet)) ∧ (¬(SigmaCompactSpace TopologyByExample.DoubledBaireMillerSet)) ∧ (¬(LocallyConnectedSpace TopologyByExample.DoubledBaireMillerSet)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.DoubledBaireMillerSet)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DoubledBaireMillerSet)) :=
   ⟨(fact3 branchAxiom1), (fact4 branchAxiom1), (fact5 branchAxiom1), (fact6 branchAxiom1), (fact7 branchAxiom1), (fact10 branchAxiom1), (fact14 branchAxiom1), (fact16 branchAxiom1), (fact18 branchAxiom1), (fact19 branchAxiom1), (fact20 branchAxiom1), (fact11 branchAxiom1), (fact21 branchAxiom1), (fact22 branchAxiom1), (fact12 branchAxiom1), (fact23 branchAxiom1), (fact24 branchAxiom1), (fact25 branchAxiom1), (fact27 branchAxiom1), (fact26 branchAxiom1), (fact28 branchAxiom1), (fact29 branchAxiom1), (fact30 branchAxiom1)⟩
 assert_standard_axioms conditionalWitness1
+
+namespace conditionalProof2
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact0 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.AsymmetricBaireMillerSet) := TopologyByExample.AsymmetricBaireMillerSet.not_hasDispersionPoint branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem condition1 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty TopologyByExample.AsymmetricBaireMillerSet := by
+  have h3 : Nonempty TopologyByExample.AsymmetricBaireMillerSet := TopologyByExample.AsymmetricBaireMillerSet.nonempty branchAxiom1
+  exact h3
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact2 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Subsingleton TopologyByExample.AsymmetricBaireMillerSet) := by
+  have h4 : Nonempty TopologyByExample.AsymmetricBaireMillerSet := (condition1 branchAxiom1)
+  have h5 : (Subsingleton TopologyByExample.AsymmetricBaireMillerSet) → (TopologyByExample.HasDispersionPoint TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * - h4
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    let : Nonempty TopologyByExample.AsymmetricBaireMillerSet := h4
+    intro h1
+    let : Subsingleton TopologyByExample.AsymmetricBaireMillerSet := h1
+    exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.AsymmetricBaireMillerSet)
+  have h2 : ¬(Subsingleton TopologyByExample.AsymmetricBaireMillerSet) := propLogic0 (TopologyByExample.HasDispersionPoint TopologyByExample.AsymmetricBaireMillerSet) (Subsingleton TopologyByExample.AsymmetricBaireMillerSet) (fact0 branchAxiom1) h5
+  exact h2
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact3 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.AsymmetricBaireMillerSet := by
+  have h6 : (¬(Subsingleton TopologyByExample.AsymmetricBaireMillerSet)) → (Nontrivial TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1
+    exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial TopologyByExample.AsymmetricBaireMillerSet)
+  have h1 : Nontrivial TopologyByExample.AsymmetricBaireMillerSet := propLogic1 (Nontrivial TopologyByExample.AsymmetricBaireMillerSet) (Subsingleton TopologyByExample.AsymmetricBaireMillerSet) (fact2 branchAxiom1) h6
+  exact h1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact4 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet := TopologyByExample.AsymmetricBaireMillerSet.metrizableSpace
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact5 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space TopologyByExample.AsymmetricBaireMillerSet := by
+  have h9 : (TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet) → (T2Space TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet := h1
+    exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space TopologyByExample.AsymmetricBaireMillerSet)
+  have h8 : T2Space TopologyByExample.AsymmetricBaireMillerSet := propLogic2 (TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet) (T2Space TopologyByExample.AsymmetricBaireMillerSet) (fact4 branchAxiom1) h9
+  exact h8
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact6 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T1Space TopologyByExample.AsymmetricBaireMillerSet := by
+  have h10 : (T2Space TopologyByExample.AsymmetricBaireMillerSet) → (T1Space TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1
+    let : T2Space TopologyByExample.AsymmetricBaireMillerSet := h1
+    exact («conditional_rule.t2-implies-t1» (X := X) : T1Space TopologyByExample.AsymmetricBaireMillerSet)
+  have h7 : T1Space TopologyByExample.AsymmetricBaireMillerSet := propLogic3 (T1Space TopologyByExample.AsymmetricBaireMillerSet) (T2Space TopologyByExample.AsymmetricBaireMillerSet) (fact5 branchAxiom1) h10
+  exact h7
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact7 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace TopologyByExample.AsymmetricBaireMillerSet := TopologyByExample.AsymmetricBaireMillerSet.biconnectedSpace branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact8 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.AsymmetricBaireMillerSet := by
+  have h12 : (¬(TopologyByExample.HasDispersionPoint TopologyByExample.AsymmetricBaireMillerSet)) → (¬ TopologyByExample.HasDispersionPoint TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1
+    exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.AsymmetricBaireMillerSet)
+  have h11 : ¬ TopologyByExample.HasDispersionPoint TopologyByExample.AsymmetricBaireMillerSet := propLogic1 (¬ TopologyByExample.HasDispersionPoint TopologyByExample.AsymmetricBaireMillerSet) (TopologyByExample.HasDispersionPoint TopologyByExample.AsymmetricBaireMillerSet) (fact0 branchAxiom1) h12
+  exact h11
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact9 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : RegularSpace TopologyByExample.AsymmetricBaireMillerSet := by
+  have h14 : (TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet) → (RegularSpace TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet := h1
+    exact («conditional_rule.metrizable-implies-regular» (X := X) : RegularSpace TopologyByExample.AsymmetricBaireMillerSet)
+  have h13 : RegularSpace TopologyByExample.AsymmetricBaireMillerSet := propLogic2 (TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet) (RegularSpace TopologyByExample.AsymmetricBaireMillerSet) (fact4 branchAxiom1) h14
+  exact h13
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact10 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ParacompactSpace TopologyByExample.AsymmetricBaireMillerSet := by
+  have h18 : (TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet) → (ParacompactSpace TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet := h1
+    exact («conditional_rule.metrizable-implies-paracompact» (X := X) : ParacompactSpace TopologyByExample.AsymmetricBaireMillerSet)
+  have h17 : ParacompactSpace TopologyByExample.AsymmetricBaireMillerSet := propLogic2 (TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet) (ParacompactSpace TopologyByExample.AsymmetricBaireMillerSet) (fact4 branchAxiom1) h18
+  exact h17
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact11 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : NormalSpace TopologyByExample.AsymmetricBaireMillerSet := by
+  have h19 : (ParacompactSpace TopologyByExample.AsymmetricBaireMillerSet) → (T2Space TopologyByExample.AsymmetricBaireMillerSet) → (NormalSpace TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1 h2
+    let : ParacompactSpace TopologyByExample.AsymmetricBaireMillerSet := h1
+    let : T2Space TopologyByExample.AsymmetricBaireMillerSet := h2
+    exact («conditional_rule.paracompact-t2-implies-normal» (X := X) : NormalSpace TopologyByExample.AsymmetricBaireMillerSet)
+  have h16 : NormalSpace TopologyByExample.AsymmetricBaireMillerSet := propLogic4 (NormalSpace TopologyByExample.AsymmetricBaireMillerSet) (ParacompactSpace TopologyByExample.AsymmetricBaireMillerSet) (T2Space TopologyByExample.AsymmetricBaireMillerSet) (fact10 branchAxiom1) (fact5 branchAxiom1) h19
+  exact h16
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact12 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : R0Space TopologyByExample.AsymmetricBaireMillerSet := by
+  have h21 : (RegularSpace TopologyByExample.AsymmetricBaireMillerSet) → (R0Space TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1
+    let : RegularSpace TopologyByExample.AsymmetricBaireMillerSet := h1
+    exact («conditional_rule.regular-implies-r0» (X := X) : R0Space TopologyByExample.AsymmetricBaireMillerSet)
+  have h20 : R0Space TopologyByExample.AsymmetricBaireMillerSet := propLogic3 (R0Space TopologyByExample.AsymmetricBaireMillerSet) (RegularSpace TopologyByExample.AsymmetricBaireMillerSet) (fact9 branchAxiom1) h21
+  exact h20
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact13 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompletelyRegularSpace TopologyByExample.AsymmetricBaireMillerSet := by
+  have h22 : (NormalSpace TopologyByExample.AsymmetricBaireMillerSet) → (R0Space TopologyByExample.AsymmetricBaireMillerSet) → (CompletelyRegularSpace TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1 h2
+    let : NormalSpace TopologyByExample.AsymmetricBaireMillerSet := h1
+    let : R0Space TopologyByExample.AsymmetricBaireMillerSet := h2
+    exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace TopologyByExample.AsymmetricBaireMillerSet)
+  have h15 : CompletelyRegularSpace TopologyByExample.AsymmetricBaireMillerSet := propLogic4 (CompletelyRegularSpace TopologyByExample.AsymmetricBaireMillerSet) (NormalSpace TopologyByExample.AsymmetricBaireMillerSet) (R0Space TopologyByExample.AsymmetricBaireMillerSet) (fact11 branchAxiom1) (fact12 branchAxiom1) h22
+  exact h15
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact14 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : PerfectlyNormalSpace TopologyByExample.AsymmetricBaireMillerSet := by
+  have h24 : (TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet) → (PerfectlyNormalSpace TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet := h1
+    exact («conditional_rule.metrizable-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace TopologyByExample.AsymmetricBaireMillerSet)
+  have h23 : PerfectlyNormalSpace TopologyByExample.AsymmetricBaireMillerSet := propLogic2 (TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet) (PerfectlyNormalSpace TopologyByExample.AsymmetricBaireMillerSet) (fact4 branchAxiom1) h24
+  exact h23
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact15 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet := TopologyByExample.AsymmetricBaireMillerSet.secondCountableTopology
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact16 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : FirstCountableTopology TopologyByExample.AsymmetricBaireMillerSet := by
+  have h26 : (SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet) → (FirstCountableTopology TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1
+    let : SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet := h1
+    exact («conditional_rule.second-countable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.AsymmetricBaireMillerSet)
+  have h25 : FirstCountableTopology TopologyByExample.AsymmetricBaireMillerSet := propLogic3 (FirstCountableTopology TopologyByExample.AsymmetricBaireMillerSet) (SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet) (fact15 branchAxiom1) h26
+  exact h25
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact17 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace TopologyByExample.AsymmetricBaireMillerSet := by
+  have h28 : (SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet) → (TopologicalSpace.SeparableSpace TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1
+    let : SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet := h1
+    exact («conditional_rule.second-countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace TopologyByExample.AsymmetricBaireMillerSet)
+  have h27 : TopologicalSpace.SeparableSpace TopologyByExample.AsymmetricBaireMillerSet := propLogic2 (SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet) (TopologicalSpace.SeparableSpace TopologyByExample.AsymmetricBaireMillerSet) (fact15 branchAxiom1) h28
+  exact h27
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact18 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.AsymmetricBaireMillerSet) := TopologyByExample.AsymmetricBaireMillerSet.not_isCompletelyMetrizableSpace branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact19 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : LindelofSpace TopologyByExample.AsymmetricBaireMillerSet := by
+  have h30 : (SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet) → (LindelofSpace TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1
+    let : SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet := h1
+    exact («conditional_rule.second-countable-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.AsymmetricBaireMillerSet)
+  have h29 : LindelofSpace TopologyByExample.AsymmetricBaireMillerSet := propLogic3 (LindelofSpace TopologyByExample.AsymmetricBaireMillerSet) (SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet) (fact15 branchAxiom1) h30
+  exact h29
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact20 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : BaireSpace TopologyByExample.AsymmetricBaireMillerSet := TopologyByExample.AsymmetricBaireMillerSet.baireSpace branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact21 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HasCountableDispersionSet TopologyByExample.AsymmetricBaireMillerSet := TopologyByExample.AsymmetricBaireMillerSet.hasCountableDispersionSet branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact22 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(WeaklyLocallyCompactSpace TopologyByExample.AsymmetricBaireMillerSet) := by
+  have h33 : (TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet) → (WeaklyLocallyCompactSpace TopologyByExample.AsymmetricBaireMillerSet) → (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1 h2
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet := h1
+    let : WeaklyLocallyCompactSpace TopologyByExample.AsymmetricBaireMillerSet := h2
+    exact («conditional_rule.metrizable-weakly-locally-compact-implies-completely-metrizable» (X := X) : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.AsymmetricBaireMillerSet)
+  have h32 : ¬(WeaklyLocallyCompactSpace TopologyByExample.AsymmetricBaireMillerSet) := propLogic11 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.AsymmetricBaireMillerSet) (TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet) (WeaklyLocallyCompactSpace TopologyByExample.AsymmetricBaireMillerSet) (fact4 branchAxiom1) (fact18 branchAxiom1) h33
+  exact h32
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact23 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompactSpace TopologyByExample.AsymmetricBaireMillerSet) := by
+  have h34 : (CompactSpace TopologyByExample.AsymmetricBaireMillerSet) → (WeaklyLocallyCompactSpace TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1
+    let : CompactSpace TopologyByExample.AsymmetricBaireMillerSet := h1
+    exact («conditional_rule.compact-implies-weakly-locally-compact» (X := X) : WeaklyLocallyCompactSpace TopologyByExample.AsymmetricBaireMillerSet)
+  have h31 : ¬(CompactSpace TopologyByExample.AsymmetricBaireMillerSet) := propLogic5 (CompactSpace TopologyByExample.AsymmetricBaireMillerSet) (WeaklyLocallyCompactSpace TopologyByExample.AsymmetricBaireMillerSet) (fact22 branchAxiom1) h34
+  exact h31
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact24 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(SigmaCompactSpace TopologyByExample.AsymmetricBaireMillerSet) := by
+  have h36 : (SigmaCompactSpace TopologyByExample.AsymmetricBaireMillerSet) → (T2Space TopologyByExample.AsymmetricBaireMillerSet) → (NormalSpace TopologyByExample.AsymmetricBaireMillerSet) → (TopologyByExample.BiconnectedSpace TopologyByExample.AsymmetricBaireMillerSet) → (Subsingleton TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1 h2 h3 h4
+    let : SigmaCompactSpace TopologyByExample.AsymmetricBaireMillerSet := h1
+    let : T2Space TopologyByExample.AsymmetricBaireMillerSet := h2
+    let : NormalSpace TopologyByExample.AsymmetricBaireMillerSet := h3
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.AsymmetricBaireMillerSet := h4
+    exact («conditional_rule.sigma-compact-t2-normal-biconnected-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.AsymmetricBaireMillerSet)
+  have h35 : ¬(SigmaCompactSpace TopologyByExample.AsymmetricBaireMillerSet) := propLogic12 (TopologyByExample.BiconnectedSpace TopologyByExample.AsymmetricBaireMillerSet) (NormalSpace TopologyByExample.AsymmetricBaireMillerSet) (SigmaCompactSpace TopologyByExample.AsymmetricBaireMillerSet) (Subsingleton TopologyByExample.AsymmetricBaireMillerSet) (T2Space TopologyByExample.AsymmetricBaireMillerSet) (fact5 branchAxiom1) (fact11 branchAxiom1) (fact7 branchAxiom1) (fact2 branchAxiom1) h36
+  exact h35
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact25 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LocallyConnectedSpace TopologyByExample.AsymmetricBaireMillerSet) := by
+  have h38 : (TopologyByExample.BiconnectedSpace TopologyByExample.AsymmetricBaireMillerSet) → (T2Space TopologyByExample.AsymmetricBaireMillerSet) → (LocallyConnectedSpace TopologyByExample.AsymmetricBaireMillerSet) → (Subsingleton TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1 h2 h3
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.AsymmetricBaireMillerSet := h1
+    let : T2Space TopologyByExample.AsymmetricBaireMillerSet := h2
+    let : LocallyConnectedSpace TopologyByExample.AsymmetricBaireMillerSet := h3
+    exact («conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.AsymmetricBaireMillerSet)
+  have h37 : ¬(LocallyConnectedSpace TopologyByExample.AsymmetricBaireMillerSet) := propLogic8 (TopologyByExample.BiconnectedSpace TopologyByExample.AsymmetricBaireMillerSet) (LocallyConnectedSpace TopologyByExample.AsymmetricBaireMillerSet) (Subsingleton TopologyByExample.AsymmetricBaireMillerSet) (T2Space TopologyByExample.AsymmetricBaireMillerSet) (fact7 branchAxiom1) (fact5 branchAxiom1) (fact2 branchAxiom1) h38
+  exact h37
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact26 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.AsymmetricBaireMillerSet) := TopologyByExample.AsymmetricBaireMillerSet.not_homogeneousSpace branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact27 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : PreconnectedSpace TopologyByExample.AsymmetricBaireMillerSet := by
+  have h41 : (TopologyByExample.BiconnectedSpace TopologyByExample.AsymmetricBaireMillerSet) → (PreconnectedSpace TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.AsymmetricBaireMillerSet := h1
+    exact («conditional_rule.biconnected-implies-connected» (X := X) : PreconnectedSpace TopologyByExample.AsymmetricBaireMillerSet)
+  have h40 : PreconnectedSpace TopologyByExample.AsymmetricBaireMillerSet := propLogic2 (TopologyByExample.BiconnectedSpace TopologyByExample.AsymmetricBaireMillerSet) (PreconnectedSpace TopologyByExample.AsymmetricBaireMillerSet) (fact7 branchAxiom1) h41
+  exact h40
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact28 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.AsymmetricBaireMillerSet) := by
+  have h42 : (PreconnectedSpace TopologyByExample.AsymmetricBaireMillerSet) → (SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet) → (BaireSpace TopologyByExample.AsymmetricBaireMillerSet) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.AsymmetricBaireMillerSet) → (TopologyByExample.HomogeneousSpace TopologyByExample.AsymmetricBaireMillerSet) := by
+    clear * -
+    let X : Type _ := TopologyByExample.AsymmetricBaireMillerSet
+    intro h1 h2 h3 h4
+    let : PreconnectedSpace TopologyByExample.AsymmetricBaireMillerSet := h1
+    let : SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet := h2
+    let : BaireSpace TopologyByExample.AsymmetricBaireMillerSet := h3
+    let : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.AsymmetricBaireMillerSet := h4
+    exact («conditional_rule.connected-second-countable-baire-countable-dense-homogeneous-implies-homogeneous» (X := X) : TopologyByExample.HomogeneousSpace TopologyByExample.AsymmetricBaireMillerSet)
+  have h39 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.AsymmetricBaireMillerSet) := propLogic13 (BaireSpace TopologyByExample.AsymmetricBaireMillerSet) (PreconnectedSpace TopologyByExample.AsymmetricBaireMillerSet) (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.AsymmetricBaireMillerSet) (TopologyByExample.HomogeneousSpace TopologyByExample.AsymmetricBaireMillerSet) (SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet) (fact27 branchAxiom1) (fact15 branchAxiom1) (fact20 branchAxiom1) (fact26 branchAxiom1) h42
+  exact h39
+end conditionalProof2
+open conditionalProof2 in
+theorem conditionalWitness2 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : (Nontrivial TopologyByExample.AsymmetricBaireMillerSet) ∧ (T1Space TopologyByExample.AsymmetricBaireMillerSet) ∧ (TopologyByExample.BiconnectedSpace TopologyByExample.AsymmetricBaireMillerSet) ∧ (¬ TopologyByExample.HasDispersionPoint TopologyByExample.AsymmetricBaireMillerSet) ∧ (T2Space TopologyByExample.AsymmetricBaireMillerSet) ∧ (RegularSpace TopologyByExample.AsymmetricBaireMillerSet) ∧ (CompletelyRegularSpace TopologyByExample.AsymmetricBaireMillerSet) ∧ (NormalSpace TopologyByExample.AsymmetricBaireMillerSet) ∧ (PerfectlyNormalSpace TopologyByExample.AsymmetricBaireMillerSet) ∧ (FirstCountableTopology TopologyByExample.AsymmetricBaireMillerSet) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.AsymmetricBaireMillerSet) ∧ (SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.AsymmetricBaireMillerSet)) ∧ (LindelofSpace TopologyByExample.AsymmetricBaireMillerSet) ∧ (ParacompactSpace TopologyByExample.AsymmetricBaireMillerSet) ∧ (BaireSpace TopologyByExample.AsymmetricBaireMillerSet) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.AsymmetricBaireMillerSet) ∧ (¬(CompactSpace TopologyByExample.AsymmetricBaireMillerSet)) ∧ (¬(SigmaCompactSpace TopologyByExample.AsymmetricBaireMillerSet)) ∧ (¬(LocallyConnectedSpace TopologyByExample.AsymmetricBaireMillerSet)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.AsymmetricBaireMillerSet)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.AsymmetricBaireMillerSet)) :=
+  ⟨(fact3 branchAxiom1), (fact6 branchAxiom1), (fact7 branchAxiom1), (fact8 branchAxiom1), (fact5 branchAxiom1), (fact9 branchAxiom1), (fact13 branchAxiom1), (fact11 branchAxiom1), (fact14 branchAxiom1), (fact16 branchAxiom1), (fact17 branchAxiom1), (fact15 branchAxiom1), (fact4 branchAxiom1), (fact18 branchAxiom1), (fact19 branchAxiom1), (fact10 branchAxiom1), (fact20 branchAxiom1), (fact21 branchAxiom1), (fact23 branchAxiom1), (fact24 branchAxiom1), (fact25 branchAxiom1), (fact26 branchAxiom1), (fact28 branchAxiom1)⟩
+assert_standard_axioms conditionalWitness2
 
 end «sparse.lipham-spaces»
 

@@ -70,6 +70,7 @@ public import TopologyByExample.Spaces.ArensPlane
 public import TopologyByExample.Spaces.ArensSpace
 public import TopologyByExample.Spaces.ArensSquare
 public import TopologyByExample.Spaces.ArithmeticProgression
+public import TopologyByExample.Spaces.AsymmetricBaireMillerSet
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaireSpace
@@ -674,10 +675,12 @@ public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Spaces.UltrafilterCofinite
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
+public import TopologyByExample.Spaces.UltrafilterDiscreteExtension
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Spaces.UncountableJohnstone
 public import TopologyByExample.Spaces.UncountablePetalBouquet
 public import TopologyByExample.Spaces.UniformCorkscrewCone
+public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.UniversalDendrite

@@ -98,7 +98,7 @@ theorem exists_baire_enumeration (hCH : continuum.{0} = aleph 1) :
   exact ⟨Function.invFun e, (Function.leftInverse_invFun e.injective).surjective⟩
 
 /-- Every local curve has nowhere-dense trace in `MillerPlane.carrier`. -/
-private theorem isNowhereDense_localCurve {Δ : Set (ℝ × ℝ)} (J : LocalCurve Δ) :
+theorem isNowhereDense_localCurve {Δ : Set (ℝ × ℝ)} (J : LocalCurve Δ) :
     IsNowhereDense ((Subtype.val : carrier → ℝ × ℝ) ⁻¹' J.curve) := by
   have hcl : IsClosed ((Subtype.val : carrier → ℝ × ℝ) ⁻¹' J.curve) :=
     J.isCompact_curve.isClosed.preimage continuous_subtypeVal
@@ -143,7 +143,7 @@ private theorem isNowhereDense_localCurve {Δ : Set (ℝ × ℝ)} (J : LocalCurv
   exact not_le_of_gt Cardinal.aleph0_lt_continuum hcard
 
 /-- Every singleton in `MillerPlane.carrier` is nowhere dense. -/
-private theorem isNowhereDense_singleton_carrier (x : carrier) :
+theorem isNowhereDense_singleton_carrier (x : carrier) :
     IsNowhereDense ({x} : Set carrier) := by
   rw [IsNowhereDense, isClosed_singleton.closure_eq]
   by_contra hne

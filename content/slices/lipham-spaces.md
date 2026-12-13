@@ -36,6 +36,9 @@ sparse:
   - recipe: doubled-baire-miller-set
     axioms:
     - ch
+  - recipe: asymmetric-baire-miller-set
+    axioms:
+    - ch
 lean:
   module: TopologyByExample.Slices.LiphamSpaces.StudyClassification
   correctness: TopologyByExample.Slices.LiphamSpaces.Classification.classify_correct
@@ -79,10 +82,11 @@ candidate combinations.
 
 ## Examples in ZFC
 
-In ZFC, 16 of the 872 candidate combinations are currently realised:
+In ZFC, 18 of the 872 candidate combinations are currently realised:
 
-- nine non-Hausdorff ultrafilter and doubled constructions spanning compactness, paracompactness,
-  local connectedness, separability, Lindelöfness, homogeneity, and countable dispersion sets: the
+- eleven non-Hausdorff ultrafilter and doubled constructions spanning compactness, paracompactness,
+  local connectedness, separability, Lindelöfness, homogeneity, countable dense homogeneity, and
+  countable dispersion sets: the
   [free ultrafilter topology](../spaces/free-ultrafilter-topology/index.md), the
   [compactified free ultrafilter topology on $\mathbb{N}$](../spaces/compact-ultrafilter-topology/index.md),
   the [compact ultrafilter doubled Cantor space](../spaces/compact-ultrafilter-doubled-cantor/index.md)
@@ -96,9 +100,14 @@ In ZFC, 16 of the 872 candidate combinations are currently realised:
   [ultrafilter-attached doubled product of Rudin's Dowker space and the rationals](../spaces/ultrafilter-doubled-rudin-rationals/index.md)
   (non-separable, non-Lindelöf, non-paracompact, not locally connected), the
   [ultrafilter closed extension of Rudin's Dowker space](../spaces/ultrafilter-rudin-dowker/index.md)
-  (locally connected, separable, non-Lindelöf, non-homogeneous), and the
+  (locally connected, separable, non-Lindelöf, non-homogeneous), the
+  [ultrafilter discrete extension by $\omega_1$](../spaces/ultrafilter-discrete-extension/index.md)
+  (locally connected, separable, non-Lindelöf, homogeneous, countable dense homogeneous), the
   [countably incomplete uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$](../spaces/uniform-ultrafilter-omega1/index.md)
-  (homogeneous, locally connected, non-separable, with no countable dispersion set);
+  (homogeneous, locally connected, non-separable, with no countable dispersion set), and the
+  [uniform ultrafilter doubled Cantor space](../spaces/uniform-ultrafilter-doubled-cantor/index.md)
+  (non-separable, non-Lindelöf, non-paracompact, not locally connected, non-homogeneous, with no
+  countable dispersion set);
 - one Hausdorff, non-regular construction: the
   [ultrafilter corkscrew tree over the non-Urysohn space](../spaces/ultrafilter-corkscrew-tree-non-urysohn/index.md);
 - six non-separable, non-first-countable, non-Baire, non-homogeneous ultrafilter bridge trees
@@ -117,17 +126,20 @@ In ZFC, 16 of the 872 candidate combinations are currently realised:
   [bridge tree over a point](../spaces/bridge-tree-point/index.md)
   ($T_6 \land \mathrm{Para}$).
 
-Under the [continuum hypothesis](../axioms/ch.md), 2 additional candidate combinations are realised:
+Under the [continuum hypothesis](../axioms/ch.md), 3 additional candidate combinations are realised:
 the [complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md)
-(completely metrizable, non-separable, Baire, non-homogeneous, with a countable dispersion set)
-and the [doubled-point Baire Miller biconnected set](../spaces/doubled-baire-miller-set/index.md)
+(completely metrizable, non-separable, Baire, non-homogeneous, with a countable dispersion set),
+the [doubled-point Baire Miller biconnected set](../spaces/doubled-baire-miller-set/index.md)
 (non-Hausdorff, second countable, paracompact, Baire, non-homogeneous, non-CDH, with a countable
-dispersion set). Together, these eighteen witnesses realise both truth values of all nineteen
-studied properties.
+dispersion set), and the
+[asymmetric Baire Miller biconnected set](../spaces/asymmetric-baire-miller-set/index.md)
+(separable, metrizable, Baire, non-completely-metrizable, non-homogeneous, non-CDH, with a
+countable dispersion set). Together, these twenty-one witnesses realise both truth values of all
+nineteen studied properties.
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 16 of the 872 candidate combinations are
-realised in ZFC, 2 additional candidate combinations are realised under $\mathsf{CH}$, and 854
+This is a work-in-progress partial classification: 18 of the 872 candidate combinations are
+realised in ZFC, 3 additional candidate combinations are realised under $\mathsf{CH}$, and 851
 candidate combinations remain without a checked resolution. An unresolved candidate records only
 the absence of an example or refutation here, not an open problem in the literature.

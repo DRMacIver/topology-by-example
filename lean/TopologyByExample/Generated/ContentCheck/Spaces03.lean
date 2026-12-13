@@ -97,6 +97,7 @@ public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.TranslationHomeoFixed
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.UltrafilterAttachment
+public import TopologyByExample.Spaces.UltrafilterDiscreteExtension
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
@@ -1955,6 +1956,44 @@ example : Nonempty TopologyByExample.UltrafilterCap.fanPoint :=
     inferInstance
 -- Condition nontrivial of ultrafilter-attachment-punctured-fan-point
 example : Nontrivial TopologyByExample.UltrafilterCap.fanPoint :=
+    inferInstance
+-- ultrafilter-discrete-extension
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterDiscreteExtension := inferInstance
+-- ultrafilter-discrete-extension: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterDiscreteExtension :=
+    TopologyByExample.UltrafilterDiscreteExtension.biconnectedSpace
+-- ultrafilter-discrete-extension: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterDiscreteExtension :=
+    TopologyByExample.UltrafilterDiscreteExtension.countableDenseHomogeneousSpace
+-- ultrafilter-discrete-extension: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterDiscreteExtension :=
+    TopologyByExample.UltrafilterDiscreteExtension.hasCountableDispersionSet
+-- ultrafilter-discrete-extension: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension) :=
+    TopologyByExample.UltrafilterDiscreteExtension.not_hasDispersionPoint
+-- ultrafilter-discrete-extension: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterDiscreteExtension :=
+    TopologyByExample.UltrafilterDiscreteExtension.homogeneousSpace
+-- ultrafilter-discrete-extension: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.UltrafilterDiscreteExtension) :=
+    TopologyByExample.UltrafilterDiscreteExtension.not_lindelofSpace
+-- ultrafilter-discrete-extension: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension :=
+    TopologyByExample.UltrafilterDiscreteExtension.locallyConnectedSpace
+-- ultrafilter-discrete-extension: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterDiscreteExtension :=
+    TopologyByExample.UltrafilterDiscreteExtension.separableSpace
+-- ultrafilter-discrete-extension: t1 = true
+example : T1Space TopologyByExample.UltrafilterDiscreteExtension :=
+    TopologyByExample.UltrafilterDiscreteExtension.t1Space
+-- ultrafilter-discrete-extension: t2 = false
+example : ¬(T2Space TopologyByExample.UltrafilterDiscreteExtension) :=
+    TopologyByExample.UltrafilterDiscreteExtension.not_t2Space
+-- Condition nonempty of ultrafilter-discrete-extension
+example : Nonempty TopologyByExample.UltrafilterDiscreteExtension :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-discrete-extension
+example : Nontrivial TopologyByExample.UltrafilterDiscreteExtension :=
     inferInstance
 
 end TopologyByExample.Generated.ContentCheck.Spaces03

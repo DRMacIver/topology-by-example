@@ -8,8 +8,8 @@ lean: TopologyByExample.not_cdh_of_separable_locallyConnected_lindelof_homogeneo
 ---
 ## Statement
 
-No [separable](../properties/separable.md), [locally connected](../properties/locally-connected.md), [Lindelöf](../properties/lindelof.md), [homogeneous](../properties/homogeneous.md), [$](../properties/t1.md), [nondegenerate](../properties/nondegenerate.md), [biconnected](../properties/biconnected.md) space is [countable dense homogeneous](../properties/countable-dense-homogeneous.md).
+No [separable](../properties/separable.md), [locally connected](../properties/locally-connected.md), [Lindelöf](../properties/lindelof.md), [homogeneous](../properties/homogeneous.md), [$T_1$](../properties/t1.md), [nondegenerate](../properties/nondegenerate.md), [biconnected](../properties/biconnected.md) space is [countable dense homogeneous](../properties/countable-dense-homogeneous.md).
 
 ## Proof
 
-As above, $ is countable, and since $ is connected, $, and nondegenerate, no singleton is open. Hence both $ and  \setminus \{x_0\}$ are countable dense subsets of $, yet no bijection of $ can map $ onto a proper subset. $\blacksquare$
+As above, $X$ is countable, and since $X$ is connected, $T_1$, and nondegenerate, no singleton is open. Hence both $X$ and $X \setminus \{x_0\}$ are countable dense subsets of $X$, yet no bijection of $X$ can map $X$ onto a proper subset. $\blacksquare$

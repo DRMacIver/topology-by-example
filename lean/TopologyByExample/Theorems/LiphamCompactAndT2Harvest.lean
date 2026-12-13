@@ -511,7 +511,7 @@ theorem hasCountableDispersionSet [TotallyDisconnectedSpace B] :
   exact isTotallyDisconnected_compl_apex (B := B) (B₀ := univ) Filter.univ_mem
 
 /-- `UltrafilterCorkscrewTree B` is not first-countable. -/
-theorem not_firstCountableTopology [T1Space B] :
+theorem not_firstCountableTopology :
     ¬FirstCountableTopology (UltrafilterCorkscrewTree B) := by
   intro hfc
   obtain ⟨U, hUbasis⟩ := exists_antitone_basis (𝓝 (.apex 0 : UltrafilterCorkscrewTree B))

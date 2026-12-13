@@ -8,8 +8,8 @@ lean: TopologyByExample.sigmaCompactSpace_of_separable_locallyConnected_lindelof
 ---
 ## Statement
 
-Every [separable](../properties/separable.md), [locally connected](../properties/locally-connected.md), [Lindelöf](../properties/lindelof.md), [homogeneous](../properties/homogeneous.md), [$](../properties/t1.md), [nondegenerate](../properties/nondegenerate.md), [biconnected](../properties/biconnected.md) space is [$\sigma569Xcompact](../properties/sigma-compact.md).
+Every [separable](../properties/separable.md), [locally connected](../properties/locally-connected.md), [Lindelöf](../properties/lindelof.md), [homogeneous](../properties/homogeneous.md), [$T_1$](../properties/t1.md), [nondegenerate](../properties/nondegenerate.md), [biconnected](../properties/biconnected.md) space is [$\sigma$-compact](../properties/sigma-compact.md).
 
 ## Proof
 
-Such a space $ has a nonempty countable open subset $. By homogeneity, the autohomeomorphic translates of $ form an open cover of $; by the Lindelöf property, countably many of them cover $, so $ is countable and therefore a countable union of compact singletons. $\blacksquare$
+Such a space $X$ has a nonempty countable open subset $U$. By homogeneity, the autohomeomorphic translates of $U$ form an open cover of $X$; by the Lindelöf property, countably many of them cover $X$, so $X$ is countable and therefore a countable union of compact singletons. $\blacksquare$

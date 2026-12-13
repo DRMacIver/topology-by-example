@@ -112,6 +112,7 @@ public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.UniformCorkscrewCone
+public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.WeakPPointDeletion
@@ -1847,6 +1848,53 @@ example : Nonempty TopologyByExample.UniformConeCorkscrew.Space :=
 -- Condition nontrivial of uniform-corkscrew-cone
 example : Nontrivial TopologyByExample.UniformConeCorkscrew.Space :=
     inferInstance
+-- uniform-ultrafilter-doubled-cantor
+noncomputable example : TopologicalSpace TopologyByExample.UniformUltrafilterDoubledCantor := inferInstance
+-- uniform-ultrafilter-doubled-cantor: baire = false
+example : ¬(BaireSpace TopologyByExample.UniformUltrafilterDoubledCantor) :=
+    TopologyByExample.UniformUltrafilterDoubledCantor.not_baireSpace
+-- uniform-ultrafilter-doubled-cantor: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UniformUltrafilterDoubledCantor :=
+    TopologyByExample.UniformUltrafilterDoubledCantor.biconnectedSpace
+-- uniform-ultrafilter-doubled-cantor: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.UniformUltrafilterDoubledCantor) :=
+    TopologyByExample.UniformUltrafilterDoubledCantor.not_firstCountableTopology
+-- uniform-ultrafilter-doubled-cantor: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.UniformUltrafilterDoubledCantor) :=
+    TopologyByExample.UniformUltrafilterDoubledCantor.not_hasCountableDispersionSet
+-- uniform-ultrafilter-doubled-cantor: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UniformUltrafilterDoubledCantor) :=
+    TopologyByExample.UniformUltrafilterDoubledCantor.not_hasDispersionPoint
+-- uniform-ultrafilter-doubled-cantor: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UniformUltrafilterDoubledCantor) :=
+    TopologyByExample.UniformUltrafilterDoubledCantor.not_homogeneousSpace
+-- uniform-ultrafilter-doubled-cantor: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.UniformUltrafilterDoubledCantor) :=
+    TopologyByExample.UniformUltrafilterDoubledCantor.not_lindelofSpace
+-- uniform-ultrafilter-doubled-cantor: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.UniformUltrafilterDoubledCantor) :=
+    TopologyByExample.UniformUltrafilterDoubledCantor.not_locallyConnectedSpace
+-- uniform-ultrafilter-doubled-cantor: paracompact = false
+example : ¬(ParacompactSpace TopologyByExample.UniformUltrafilterDoubledCantor) :=
+    TopologyByExample.UniformUltrafilterDoubledCantor.not_paracompactSpace
+-- uniform-ultrafilter-doubled-cantor: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.UniformUltrafilterDoubledCantor) :=
+    TopologyByExample.UniformUltrafilterDoubledCantor.not_separableSpace
+-- uniform-ultrafilter-doubled-cantor: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.UniformUltrafilterDoubledCantor) :=
+    TopologyByExample.UniformUltrafilterDoubledCantor.not_sigmaCompactSpace
+-- uniform-ultrafilter-doubled-cantor: t1 = true
+example : T1Space TopologyByExample.UniformUltrafilterDoubledCantor :=
+    TopologyByExample.UniformUltrafilterDoubledCantor.t1Space
+-- uniform-ultrafilter-doubled-cantor: t2 = false
+example : ¬(T2Space TopologyByExample.UniformUltrafilterDoubledCantor) :=
+    TopologyByExample.UniformUltrafilterDoubledCantor.not_t2Space
+-- Condition nonempty of uniform-ultrafilter-doubled-cantor
+example : Nonempty TopologyByExample.UniformUltrafilterDoubledCantor :=
+    inferInstance
+-- Condition nontrivial of uniform-ultrafilter-doubled-cantor
+example : Nontrivial TopologyByExample.UniformUltrafilterDoubledCantor :=
+    TopologyByExample.UniformUltrafilterDoubledCantor.nontrivial
 -- uniform-ultrafilter-omega1
 noncomputable example : TopologicalSpace TopologyByExample.UniformUltrafilterOmegaOne := inferInstance
 -- uniform-ultrafilter-omega1: baire = false
