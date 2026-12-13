@@ -251,14 +251,6 @@ def row1140858880 : Certified 1140858880 :=
 def row1140859008 : Certified 1140859008 :=
   .ofCode PairedOrders4.row1140859008
 
-/-- A finite model of profile 1140859904. -/
-def row1140859904 : Certified 1140859904 :=
-  .ofCode PairedOrders4.row1140859904
-
-/-- A finite model of profile 1140860032. -/
-def row1140860032 : Certified 1140860032 :=
-  .ofCode PairedOrders4.row1140860032
-
 /-- A finite model of profile 1149247616. -/
 def row1149247616 : Certified 1149247616 :=
   .ofCode SeamRows2.row1149247616
@@ -318,14 +310,6 @@ def row1677729792 : Certified 1677729792 :=
 /-- A finite model of profile 1677729920. -/
 def row1677729920 : Certified 1677729920 :=
   .ofCode PairedOrders1.row1677729920
-
-/-- A finite model of profile 1677730816. -/
-def row1677730816 : Certified 1677730816 :=
-  .ofCode PairedOrders1.row1677730816
-
-/-- A finite model of profile 1677730944. -/
-def row1677730944 : Certified 1677730944 :=
-  .ofCode PairedOrders1.row1677730944
 
 /-- A finite model of profile 1731204288. -/
 def row1731204288 : Certified 1731204288 :=
@@ -791,14 +775,6 @@ def row3221233664 : Certified 3221233664 :=
 def row3221233792 : Certified 3221233792 :=
   .ofCode PairedOrders5.row3221233792
 
-/-- A finite model of profile 3221234688. -/
-def row3221234688 : Certified 3221234688 :=
-  .ofCode PairedOrders5.row3221234688
-
-/-- A finite model of profile 3221234816. -/
-def row3221234816 : Certified 3221234816 :=
-  .ofCode PairedOrders5.row3221234816
-
 /-- A finite model of profile 3222282368. -/
 def row3222282368 : Certified 3222282368 :=
   .ofCode ReducedCovers2.row3222282368
@@ -814,14 +790,6 @@ def row3288342528 : Certified 3288342528 :=
 /-- A finite model of profile 3288342656. -/
 def row3288342656 : Certified 3288342656 :=
   .ofCode PairedOrders6.row3288342656
-
-/-- A finite model of profile 3288343552. -/
-def row3288343552 : Certified 3288343552 :=
-  .ofCode PairedOrders6.row3288343552
-
-/-- A finite model of profile 3288343680. -/
-def row3288343680 : Certified 3288343680 :=
-  .ofCode PairedOrders6.row3288343680
 
 /-- A finite model of profile 3296731264. -/
 def row3296731264 : Certified 3296731264 :=
@@ -882,14 +850,6 @@ def row3825213440 : Certified 3825213440 :=
 /-- A finite model of profile 3825213568. -/
 def row3825213568 : Certified 3825213568 :=
   .ofCode PairedOrders2.row3825213568
-
-/-- A finite model of profile 3825214464. -/
-def row3825214464 : Certified 3825214464 :=
-  .ofCode PairedOrders2.row3825214464
-
-/-- A finite model of profile 3825214592. -/
-def row3825214592 : Certified 3825214592 :=
-  .ofCode PairedOrders2.row3825214592
 
 /-- A finite model of profile 3833602048. -/
 def row3833602048 : Certified 3833602048 :=
@@ -967,6 +927,14 @@ def row3884187623 : Certified 3884187623 :=
 def row77079744 : Certified 77079744 :=
   FixedWedge.splitKlein
 
+/-- A finite model of profile 1140859904. -/
+def row1140859904 : Certified 1140859904 :=
+  PairedOrders4.row1140859904
+
+/-- A finite model of profile 1140860032. -/
+def row1140860032 : Certified 1140860032 :=
+  PairedOrders4.row1140860032
+
 /-- A finite model of profile 1149247488. -/
 def row1149247488 : Certified 1149247488 :=
   SeamRows2.row1149247488
@@ -987,9 +955,33 @@ def row1150297280 : Certified 1150297280 :=
 def row1150821568 : Certified 1150821568 :=
   FixedWedge.splitTorsion
 
+/-- A finite model of profile 1677730816. -/
+def row1677730816 : Certified 1677730816 :=
+  PairedOrders1.row1677730816
+
+/-- A finite model of profile 1677730944. -/
+def row1677730944 : Certified 1677730944 :=
+  PairedOrders1.row1677730944
+
 /-- A finite model of profile 1687692480. -/
 def row1687692480 : Certified 1687692480 :=
   FixedWedge.splitFree
+
+/-- A finite model of profile 3221234688. -/
+def row3221234688 : Certified 3221234688 :=
+  PairedOrders5.row3221234688
+
+/-- A finite model of profile 3221234816. -/
+def row3221234816 : Certified 3221234816 :=
+  PairedOrders5.row3221234816
+
+/-- A finite model of profile 3288343552. -/
+def row3288343552 : Certified 3288343552 :=
+  PairedOrders6.row3288343552
+
+/-- A finite model of profile 3288343680. -/
+def row3288343680 : Certified 3288343680 :=
+  PairedOrders6.row3288343680
 
 /-- A finite model of profile 3296731136. -/
 def row3296731136 : Certified 3296731136 :=
@@ -1006,6 +998,14 @@ def row3296732288 : Certified 3296732288 :=
 /-- A finite model of profile 3299869888. -/
 def row3299869888 : Certified 3299869888 :=
   FixedWedge.isolatedTorsion
+
+/-- A finite model of profile 3825214464. -/
+def row3825214464 : Certified 3825214464 :=
+  PairedOrders2.row3825214464
+
+/-- A finite model of profile 3825214592. -/
+def row3825214592 : Certified 3825214592 :=
+  PairedOrders2.row3825214592
 
 /-- A finite model of profile 3836740800. -/
 def row3836740800 : Certified 3836740800 :=
@@ -9522,10 +9522,6 @@ def row3291480192 : Certified 3291480192 :=
 def row3291480256 : Certified 3291480256 :=
   FastSum.distinctSum row3834650816 row3341811904 (by decide +kernel)
 
-/-- A finite model of profile 3291481088. -/
-def row3291481088 : Certified 3291481088 :=
-  FastSum.distinctSum row3834651648 row3341817024 (by decide +kernel)
-
 /-- A finite model of profile 3291481216. -/
 def row3291481216 : Certified 3291481216 :=
   FastSum.distinctSum row3833603200 row3341817024 (by decide +kernel)
@@ -9609,6 +9605,10 @@ def row3222806528 : Certified 3222806528 :=
 /-- A finite model of profile 3222806656. -/
 def row3222806656 : Certified 3222806656 :=
   Fan.certified 2 row3222806720 (by decide +kernel)
+
+/-- A finite model of profile 3291481088. -/
+def row3291481088 : Certified 3291481088 :=
+  Fan.certified 3 row3291481216 (by decide +kernel)
 
 /-- A finite model of profile 3759677440. -/
 def row3759677440 : Certified 3759677440 :=

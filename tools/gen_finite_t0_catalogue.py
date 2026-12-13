@@ -24,7 +24,9 @@ import gen_finite_t0_seam_rows as seam
 import gen_finite_t0_klein_circles as klein_circles
 
 LIMIT = 1000
-SEAM_MODELS = {w | bits for w in seam.BASE_WORDS for bits in (0, 1024, 1024 | 128)}
+DECORATED_MODELS = {w | bits for w in seam.BASE_WORDS for bits in (0, 1024, 1024 | 128)}
+DECORATED_MODELS.update(paired.FAMILIES[i][0] | bits for i in paired.SPARSE
+                        for bits in (1024, 1024 | 128))
 SMALL_ORDERS = {
     **{f"SeamRows{i}": partial(seam.rows, i) for i in range(4)},
     "BubbleRows": bubble.rows,
@@ -174,7 +176,7 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
             m = sum(not any(b >> i & 1 for b in down[i + 1:]) for i in range(n))
             source = compact.doubles.Source(n, w, name)
             offer(w, n, m, result.direct, source)
-            if w not in SEAM_MODELS and result.direct.get(w) == source:
+            if w not in DECORATED_MODELS and result.direct.get(w) == source:
                 sources[w] = source
     for w, (_, n, m) in SPLIT_WEDGES.items():
         offer(w, n, m, result.direct, compact.doubles.Source(n, w, "SplitWedges"))
@@ -255,11 +257,11 @@ def recipes(p: compact.Plan) -> dict[int, str]:
     roots = p.direct.keys() - compact.MARKED - compact.STRUCTURAL.keys() - compact.FIXED_WEDGES.keys()
     roots.difference_update(SPLIT_WEDGES)
     roots.update(w for w, source in p.direct.items() if source.namespace in SMALL_ORDERS)
-    # Decorated seam orders support general model operations, but have no literal Code.
-    roots.difference_update(SEAM_MODELS)
+    # Decorated orders support general model operations, but have no literal Code.
+    roots.difference_update(DECORATED_MODELS)
     entries = {w: f".ofCode {compact.row(p.direct[w])}" for w in sorted(roots)}
     for w, source in sorted(p.direct.items()):
-        if w in SEAM_MODELS:
+        if w in DECORATED_MODELS:
             entries[w] = compact.row(source)
         elif source.namespace == "SplitWedges":
             entries[w] = SPLIT_WEDGES[w][0]

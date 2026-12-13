@@ -134,15 +134,17 @@ assert_standard_axioms complete
 
 open Code
 
-/-- If deleting the diagonal bit never gives another row, there are no down beats. -/
+/-- Detect down beats at maxima by deleting the diagonal bit in each maximal row. -/
 theorem noBeat {c : Code}
-    (h : allIdx (fun i r ↦ !(c.rows.contains (r ^^^ 2 ^ i))) c.rows 0 = true)
-    (x : c.Space) : ¬ IsDownBeatPoint x := by
+    (h : allIdx (fun i r ↦ bit c.nonMaxMask i || !(c.rows.contains (r ^^^ 2 ^ i)))
+      c.rows 0 = true)
+    (x : c.Space) (hm : IsMax x) : ¬ IsDownBeatPoint x := by
   intro hx
   obtain ⟨y, hy, hg⟩ := hx
   have hn := (allIdx_points (P := fun z : c.Space ↦
-    (c.row z.val ^^^ 2 ^ z.val) ∉ c.rows) (fun _ ↦ by simp)).mp h x
-  apply hn
+    ¬ IsMax z ∨ (c.row z.val ^^^ 2 ^ z.val) ∉ c.rows)
+    (fun z ↦ by simp [testBit_nonMaxMask z])).mp h x
+  apply hn.resolve_left (not_not.mpr hm)
   have eq : c.row x.val ^^^ 2 ^ x.val = c.row y.val := by
     refine Nat.eq_of_testBit_eq fun i ↦ ?_
     rw [Nat.testBit_xor, Nat.testBit_two_pow]

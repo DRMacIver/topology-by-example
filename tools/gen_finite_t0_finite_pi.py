@@ -776,7 +776,8 @@ def row_body(body: list[str], namespace: str, cores: list[tuple[str, Order]],
              rows: dict[int, Order], words: list[int], *, try_squares: bool = False,
              fixed: tuple[projected.CoreClass, ...] = (), reuse_free_aut: bool = False,
              sat_maps: bool = False, reverse_domains: bool = False,
-             compact_maps: bool = False, core_maps: dict[Order, Order] | None = None) -> str:
+             compact_maps: bool = False, core_maps: dict[Order, Order] | None = None,
+             derived: dict[int, str] | None = None) -> str:
     claims = []
     gen = projected.Generator([])
     gen.cores.extend(fixed)
@@ -791,6 +792,11 @@ def row_body(body: list[str], namespace: str, cores: list[tuple[str, Order]],
         # Packed search tables can span hundreds of lines.
         body.append("\n\n".join(pi.gc.no_long_decl(block) for block in item.text.split("\n\n")))
         reduced.append_row(body, claims, item.name, word, graphs.named_pieces(down, cores))
+    if derived:
+        assert not derived.keys() & set(words)
+        body.extend(derived.values())
+        claims.extend(f"row{w}" for w in derived)
+        words = [*words, *derived]
     chain = " <|\n    ".join(f".cons {name}.mem" for name in claims)
     body.append(projected.wrap(f"""/-- Full words certified in this part. -/
 def words : List ℕ := {projected.nat_list(words)}

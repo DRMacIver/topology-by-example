@@ -37,7 +37,7 @@ def completed(index):
         if w & 128:
             model = f"(.ofCode {model})"
         target = w | 1024
-        beat = ("fun _ x _ ↦ SparseSemi.noBeat (c := " + code + ") (by decide +kernel) x"
+        beat = ("fun _ ↦ SparseSemi.noBeat (c := " + code + ") (by decide +kernel)"
                 if w & 128 else "fun h ↦ Bool.false_ne_true h |>.elim")
         body.append(f"""/-- The sparse completion of the {len(order)}-point order. -/
 def row{target} : Certified {target} := by

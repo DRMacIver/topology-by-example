@@ -37,7 +37,7 @@ assert_standard_axioms row3296732160
 /-- The sparse completion of the 304-point order. -/
 def row3296732288 : Certified 3296732288 := by
   exact SparseSemi.complete (.ofCode SeamRows0.row3296731264)
-    (fun _ x _ ↦ SparseSemi.noBeat (c := SeamOrders.seamCode) (by decide +kernel) x)
+    (fun _ ↦ SparseSemi.noBeat (c := SeamOrders.seamCode) (by decide +kernel))
     (by decide +kernel)
 
 assert_standard_axioms row3296732288

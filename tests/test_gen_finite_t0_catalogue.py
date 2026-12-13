@@ -35,6 +35,7 @@ def test_concrete_catalogue():
     assert costs[3297779904] == (154, 20)
     assert costs[3297780928] == (211, 77)
     assert costs[3297771520] == (237, 32)
+    assert costs[3291481088] == (176, 73)
     assert costs[3833602176] == (80, 10)
     assert costs[3834651776] == (113, 42)
     assert costs[2776642688] == (6, 4)
@@ -205,7 +206,7 @@ def test_concrete_catalogue():
             else:
                 assert term == gen.STRUCTURAL[w][1] + "Model"
             kinds["structural"] += 1
-        elif w in plan.direct and w in catalogue.SEAM_MODELS:
+        elif w in plan.direct and w in catalogue.DECORATED_MODELS:
             assert term == gen.row(plan.direct[w])
             if w & 1024:
                 assert w - 1024 in plan.direct
@@ -237,8 +238,8 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=217, sparse=4, duplicate=2, pair=713, double=252, twins=92,
-                         cap=132, rigid=11, fan=663, fence=7, product=116, wedge=31, structural=20)
+    assert kinds == dict(code=207, sparse=14, duplicate=2, pair=712, double=252, twins=92,
+                         cap=132, rigid=11, fan=664, fence=7, product=116, wedge=31, structural=20)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
 
