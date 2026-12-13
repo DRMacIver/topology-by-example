@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.ClopenTranslationSwap
+public import TopologyByExample.OpenProblems.FrontierMined.NamedRS
+public import TopologyByExample.Theorems.ClopenTranslationSwap
 
 /-!
 # TBE-OP-5706: the countable power of the rationals is strongly locally homogeneous

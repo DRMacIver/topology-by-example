@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.Morita.Statements
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Theorems.Metacompactness
@@ -231,22 +232,12 @@ def MoritaConjectureA : Prop :=
 /-- Morita's conjecture M(b) [van-mill-reed-1990-open-problems, Ch. 10, M(b), p. 189]: is a normal
 `T₁` space `X` metrizable whenever `X × Y` is normal for every normal `T₁` space `Y` whose product
 with every metrizable space is normal? -/
-def MoritaConjectureB : Prop :=
-  ∀ (X : Type) [TopologicalSpace X], NormalSpace X → T1Space X →
-    (∀ (Y : Type) [TopologicalSpace Y], NormalSpace Y → T1Space Y →
-      (∀ (M : Type) [TopologicalSpace M], MetrizableSpace M → NormalSpace (Y × M)) →
-      NormalSpace (X × Y)) →
-    MetrizableSpace X
+def MoritaConjectureB : Prop := TopologyByExample.Morita.MoritaConjectureB
 
 /-- Morita's conjecture M(c) [van-mill-reed-1990-open-problems, Ch. 10, M(c), p. 189]: is a normal
 `T₁` space `X` metrizable and `σ`-locally compact whenever `X × Y` is normal for every normal `T₁`
 countably paracompact space `Y`? -/
-def MoritaConjectureC : Prop :=
-  ∀ (X : Type) [TopologicalSpace X], NormalSpace X → T1Space X →
-    (∀ (Y : Type) [TopologicalSpace Y], NormalSpace Y → T1Space Y →
-      CountablyParacompactSpace Y → NormalSpace (X × Y)) →
-    MetrizableSpace X ∧
-      ∃ F : ℕ → Set X, (∀ n, IsClosed (F n) ∧ LocallyCompactSpace (F n)) ∧ ⋃ n, F n = univ
+def MoritaConjectureC : Prop := TopologyByExample.Morita.MoritaConjectureC
 
 /-- M. E. Rudin's Conjecture 5 on `σ`-disjoint bases [van-mill-reed-1990-open-problems, Ch. 10,
 Conjecture 5, p. 187; pearl-2007-open-problems-ii, Ch. 27, Problem 14, p. 236]: is every normal

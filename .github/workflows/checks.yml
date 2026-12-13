@@ -245,8 +245,7 @@ jobs:
       # to main we also lint every added or modified non-generated, non-Wip module under
       # `lean/TopologyByExample/` (catching OpenProblems/Solutions, Forcing, Axioms, etc.
       # immediately); on scheduled/manual clean runs we lint every OpenProblems/Solutions module as
-      # well. Clean runs amortize repeated imports across batches. Keep PR
-      # and push checks in each changed module's individual environment.
+      # well. Large diffs use the same bounded batches as clean runs.
       - name: lake lint
         if: steps.scope.outputs.run == 'true'
         working-directory: lean
@@ -256,7 +255,7 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
         run: |
           if [ "$CLEAN" = true ]; then
-            lake lint -- --no-build TopologyByExample
+            lake lint -- --no-build TopologyByExample TopologyByExample.OpenProblems
             lake env python3 ../tools/lean_solution_lint.py
             exit 0
           fi
@@ -289,8 +288,12 @@ jobs:
 
           if [ "${#extra_mods[@]}" -gt 0 ]; then
             echo "Linting ${#extra_mods[@]} additional module(s)"
-            printf '%s\0' "${extra_mods[@]}" | LEAN_NUM_THREADS=2 lake env \
-              xargs -0 -n 1 -P 2 .lake/packages/batteries/.lake/build/bin/runLinter --no-build
+            if [ "${#extra_mods[@]}" -gt 32 ]; then
+              LEAN_NUM_THREADS=2 lake env python3 ../tools/lean_solution_lint.py "${extra_mods[@]}"
+            else
+              printf '%s\0' "${extra_mods[@]}" | LEAN_NUM_THREADS=2 lake env \
+                xargs -0 -n 1 -P 2 .lake/packages/batteries/.lake/build/bin/runLinter --no-build
+            fi
           fi
 
       # With the Mathlib sources now in lean/.lake, run the one test the Python job skips: the

@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
 public import TopologyByExample.OpenProblems.Solutions.TbeOp5590
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Operators.Product

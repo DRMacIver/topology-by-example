@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedGHI
+public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 
 /-!
 # TBE-OP-5636: the integer broom does not have open homeomorphism orbits

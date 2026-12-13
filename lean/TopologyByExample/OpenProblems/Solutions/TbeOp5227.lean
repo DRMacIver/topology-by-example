@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
 public import TopologyByExample.Spaces.SeqCompactNonUrysohn
 public import TopologyByExample.Theorems.Compactness
 

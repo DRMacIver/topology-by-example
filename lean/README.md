@@ -1986,8 +1986,9 @@ closed point is compact.
 and `Theorems/NotT1BiconnectedNoDispersion` proves that every non-T₁ biconnected space without a
 dispersion point has exactly three points (hence is finite and completely normal).
 `Theorems/CompactBiconnectedObstructions` proves that every compact Hausdorff, weakly locally
-compact Hausdorff, or σ-compact normal Hausdorff biconnected space has at most one point, along
-with Miller's finite-removal theorem and the Polish countable-separator obstruction.
+compact Hausdorff, or σ-compact normal Hausdorff biconnected space has at most one point.
+`Theorems/BiconnectedFiniteRemoval` proves Miller's finite-removal theorem and
+`Theorems/PolishBiconnectedSeparators` proves the Polish countable-separator obstruction.
 `Theorems/CorkscrewDispersionTree`, `Spaces/CorkscrewDispersionTreeUnit`, and
 `Spaces/CorkscrewDispersionTreeRudin` construct regular, strongly connected dispersion-point
 spaces (both countably metacompact and non-countably-metacompact) in ZFC.

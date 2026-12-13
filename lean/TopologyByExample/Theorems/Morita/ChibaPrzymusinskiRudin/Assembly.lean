@@ -13,7 +13,7 @@ public import TopologyByExample.Theorems.Morita.BImpliesC
 # Assembling Morita's conjecture M(b) from three statements
 
 This file shows that Morita's conjecture M(b)
-(`OpenProblems.SetTheoreticFlagship.MoritaConjectureB`), and hence M(c), follows from three
+(`TopologyByExample.Morita.MoritaConjectureB`), and hence M(c), follows from three
 statements:
 
 * `MoritaPTheorem`: the product of a normal Morita P-space with a metrizable space is normal;
@@ -56,7 +56,7 @@ def CprDichotomy : Prop :=
 /-- Morita's conjecture M(b) follows from Morita's theorem on P-spaces, Balogh's spaces and the
 CPR dichotomy. -/
 theorem moritaConjectureB_of (hP : MoritaPTheorem) (hB : BaloghSpaces) (hD : CprDichotomy) :
-    OpenProblems.SetTheoreticFlagship.MoritaConjectureB := by
+    TopologyByExample.Morita.MoritaConjectureB := by
   intro X _ hN hT hX
   rcases hD X hN hT hX with hM | ⟨A, hA, y, hy, hy'⟩
   · exact hM
@@ -69,7 +69,7 @@ theorem moritaConjectureB_of (hP : MoritaPTheorem) (hB : BaloghSpaces) (hD : Cpr
 /-- Morita's conjecture M(c) follows from Morita's theorem on P-spaces, Balogh's spaces and the
 CPR dichotomy. -/
 theorem moritaConjectureC_of (hP : MoritaPTheorem) (hB : BaloghSpaces) (hD : CprDichotomy) :
-    OpenProblems.SetTheoreticFlagship.MoritaConjectureC :=
+    TopologyByExample.Morita.MoritaConjectureC :=
   Morita.moritaConjectureC_of_moritaConjectureB (moritaConjectureB_of hP hB hD)
 
 end TopologyByExample.Morita

@@ -5,7 +5,10 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Spaces.ArensSpace
+public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+public import TopologyByExample.Theorems.HomeomorphismGroupCore
 
 /-!
 # Two obstructions to open homeomorphism orbits
