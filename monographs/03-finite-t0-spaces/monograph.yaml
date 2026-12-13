@@ -23,6 +23,6 @@ summary: >-
   2,260 profiles occur, with every certified witness having at most 987 points
   (1,976 below 200 points) and zero unproven literature hypotheses, including
   Lean 4 asphericity proofs for the 161-point Higman block model, the 70-point
-  torus bundle, and the 80-point Seifert homology sphere. Accompanied by layered
-  Sugiyama and force-directed edge-bundled Hasse diagrams of the principal base
-  spaces and an account of the 93-point open-problem space finite-presentation-22851dff.
+  torus bundle, and the 80-point Seifert homology sphere. Accompanied by Hasse
+  diagrams of the principal base spaces and an account of the 93-point
+  open-problem space finite-presentation-22851dff.
