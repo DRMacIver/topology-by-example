@@ -7,11 +7,11 @@ Topology*, with every published result proved in [Lean 4](https://lean-lang.org)
 [Mathlib](https://github.com/leanprover-community/mathlib4).
 
 What began as a formalised counterexample catalogue has grown into a multi-volume mathematical
-library and research programme spanning **714 topological spaces**, **148 properties**, **2,578
-theorems**, **10 Lean-backed LaTeX monographs**, a **171,000-line countable-transitive-model
+library and research programme spanning **731 topological spaces**, **302 properties**, **3,250
+theorems**, **10 Lean-backed LaTeX monographs**, a **187,000-line countable-transitive-model
 forcing and independence library** (15 models of ZFC, including Gödel's $L$, Laver, and
 Baumgartner's $\mathsf{PFA}$ model), a **cardinal-functions classification library**, a public
-**6,416-problem formalized open-problems desk** (1,549 recorded solutions), and **two full
+**6,600-problem formalized open-problems desk** (1,678 recorded solutions), and **two full
 formalised textbooks** (Engelking's *General Topology* and Halbeisen's *Combinatorial Set Theory*).
 
 It builds on two earlier works: Steen & Seebach's book, and [π-Base](https://topology.pi-base.org),
@@ -23,7 +23,7 @@ to a π-Base entry links to it. π-Base does not endorse this project.
 
 **Read it at the [published site][site].**
 
-Contributions are welcome — including Lean 4 proofs for any of the 4,600+ remaining open problems
+Contributions are welcome — including Lean 4 proofs for any of the 4,900+ remaining open problems
 on the [Open Problems desk](https://topologybyexample.com/problems/). See
 [Contributing](#contributing) below.
 
@@ -112,6 +112,10 @@ deployment to the site (`monographs/README.md`):
     studies 15 properties of arbitrary spaces. All 420 signed pairs are decided.
     Of 249 candidate profiles, 218 have ZFC constructions. Diamond supplies all 31 others,
     ten of which are excluded under PFA together with $\mathfrak t=\mathfrak c$.
+  - ***Compact Connected CW-Complexes*** (`compact-connected-cw-complexes`, v0.1.1): 19 algebraic,
+    dimensional, and symmetry properties under the ambient compact connected CW-complex hypothesis
+    (1,228 candidates, 16 ZFC witnesses, Hurewicz and Mayer–Vietoris homology obstructions, and
+    1-dimensional finite connected graph classification).
   - ***Other Properties*** (`other-properties`, v0.3.1): 26-property consolidation of the six
     earlier foundational studies (3,171 ZFC + 51 conditional out of 5,226 candidates).
 
@@ -120,8 +124,8 @@ deployment to the site (`monographs/README.md`):
 `content/` holds our canonical definitions, space studies, theorems, axioms, operators, and
 monograph-backed classifications (schema in [`content/README.md`](content/README.md)):
 
-- **714 spaces** (670 individual spaces + 13 parameterised families covering 44 rows), **148
-  properties** (68 main, 80 supporting), **2,578 theorems**, **16 constructions/operators**,
+- **731 spaces** (684 individual spaces + 13 parameterised families covering 47 rows), **302
+  properties** (68 main, 234 supporting), **3,250 theorems**, **16 constructions/operators**,
   **21 set-theoretic axioms** (with 16 formally certified joint-consistency regimes), **10
   in-depth grid/monograph open questions**, and **86 pinned source differences** against Steen &
   Seebach and π-Base.
@@ -137,13 +141,13 @@ monograph-backed classifications (schema in [`content/README.md`](content/README
 A public, Lean-verified open-problems desk for pure topology ([browse on the
 site](https://topologybyexample.com/problems/)):
 
-- **6,416 formalized open problems** across 10 domains (set-theoretic topology, continua &
+- **6,600 formalized open problems** across 10 domains (set-theoretic topology, continua &
   dimension, $C_p$-theory, $\beta\mathbb{N}$ & ultrafilters, topological groups, cardinal
   invariants, selection principles, general & ordered topology, compacta & homogeneity, and
   automated frontier-mined conjectures) in `notes/open-problems-survey/catalogue.json` and
   `lean/TopologyByExample/OpenProblems/`.
-- **1,549 resolutions** recorded in `data/open-problems/solutions/` (387 literature
-  formalisations, 742 proofs, 392 disproofs and 28 independence results), aggregated automatically onto the public leaderboard.
+- **1,678 resolutions** recorded in `data/open-problems/solutions/` (420 literature
+  formalisations, 778 proofs, 450 disproofs and 30 independence results), aggregated automatically onto the public leaderboard.
 - Built-in CLI sampler for humans and AI agents:
   ```sh
   uv run tools/pick_problem.py --bias accessible --type zfc --format prompt
@@ -162,8 +166,9 @@ against the pinned Mathlib snapshot (built in a separate Lake package; see
 - **Halbeisen** (`lean/Textbooks/Halbeisen/`): *Combinatorial Set Theory* (3rd ed.), all 29
   chapters — 67 consolidated modules, ~96,000 lines, 3,318 declarations.
 
-Combined with `lean/TopologyByExample/` (~1.82M lines across 2,291 modules), the repository holds
-over **2.07 million lines of Lean 4**.
+Combined with `lean/TopologyByExample/` (~2.68M lines across 5,817 modules) and its imported
+proof subpackages (`HilbertSmith/`, `Vaught/`, `OAI/`: ~333k lines across 1,266 modules), the
+repository holds over **3.26 million lines of Lean 4**.
 
 ## Authorship
 
@@ -189,6 +194,8 @@ lean/
   TopologyByExample/       canonical Lean 4 library on pinned Mathlib: Spaces/, Theorems/,
                            Operators/, Axioms/, Slices/, Forcing/, Cardinals/, OpenProblems/,
                            Generated/, Crosswalk/, and Wip/ (see lean/README.md)
+  HilbertSmith/, Vaught/,  isolated imported Lean proof subpackages used by OpenProblems/Solutions/
+  OAI/                     (p-adic Hilbert–Smith, infinitary Vaught counterexample, fixed points)
   Textbooks/               isolated Tier-2 Lake package: Engelking/ and Halbeisen/
 notes/                     maintained roadmap (ROADMAP.md), monograph roadmap, open-problems
                            catalogue, and historical working notes (see notes/README.md)
