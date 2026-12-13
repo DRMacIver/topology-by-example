@@ -216,7 +216,7 @@ def test_paired_seeds():
 
 def test_paired_orders():
     import gen_finite_t0_paired_orders as pairs
-    from finite_t0_reduce import is_semiregular
+    from finite_t0_reduce import decoration_values
 
     words = set()
     for index, (_, s, g, m) in enumerate(pairs.FAMILIES):
@@ -224,7 +224,7 @@ def test_paired_orders():
         core = list(pairs.steps(s, g, m))[-1][0]
         assert len(core) == s + 2 * (g - 1) + 28 * m
         for w, order in pairs.rows(index).items():
-            assert is_semiregular(order) == bool(w & 1024)
+            assert decoration_values(order, with_automorphisms=False)["semiregular"] == bool(w & 1024)
             _, kept = pairs.projected.dismantle(order)
             sub = pairs.projected.restrict(order, list(pairs.projected.bits(kept)))
             assert pairs.projected.isomorphism(sub, core) is not None
@@ -269,11 +269,11 @@ def test_bubble_cocycle():
 
 def test_bubble_rows():
     import gen_finite_t0_bubble_rows as rows
-    from finite_t0_reduce import is_semiregular
+    from finite_t0_reduce import decoration_values
 
     assert rows.OUTPUT.read_text() == rows.generate()
     for word, order in rows.rows().items():
-        assert is_semiregular(order) == bool(word & 1024)
+        assert decoration_values(order, with_automorphisms=False)["semiregular"] == bool(word & 1024)
         _, kept = rows.finite.projected.dismantle(order)
         assert kept == (1 << 84) - 1
 
