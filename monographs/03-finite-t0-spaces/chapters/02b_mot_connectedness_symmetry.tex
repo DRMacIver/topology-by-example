@@ -1,83 +1,449 @@
-\chapter{Connectedness, Dispersion Points, Fixed Points, and Symmetry}
+\chapter{Connectedness, Covering Dimension, Symmetry, and Fixed Points}
 \label{ch:mot-connectedness-symmetry}
 
-This chapter defines and characterises the connectedness, fixed-point, and homeomorphism-group properties of our study inside the category of finite $T_0$ spaces.
+\begin{summarybox}[Chapter Summary]
+\textbf{Study properties defined and motivated (Families~2 and~3, 12 properties):}
+connected ($\mathrm{C}$), hereditarily connected ($\mathrm{HC}$),
+hyperconnected ($\mathrm{Hyp}$), ultraconnected ($\mathrm{Ult}$), biconnected
+($\mathrm{Bic}$), dispersion point ($\mathrm{DP}$), covering dimension
+$\dim \le 1$; uniquely homogeneous ($\mathrm{UH}$), rigid ($\mathrm{Rig}$),
+abelian homeomorphism group ($\mathrm{AbAut}$), homeomorphism fixed-point
+property ($\HFPP$), and fixed-point property ($\FPP$).\\
+\textbf{Central theme:} In finite $T_0$ spaces, connectedness reduces to the
+comparability graph (\cref{thm:order-connectedness}), dispersion points force
+height-$\le 1$ stars, Lebesgue covering dimension counts minimal elements
+rather than chain length (\cref{thm:finite-covering-dim}), and homeomorphism
+symmetry is the permutation group theory of finite posets
+(\cref{thm:unique-homog}).
+\end{summarybox}
 
+This chapter covers the next two thematic families of our classification:
+Family~2 (connectedness, extreme connectedness, dispersion points, and Lebesgue
+covering dimension) and Family~3 (automorphism symmetry and fixed-point
+properties). Before proving their order-theoretic characterisations, we
+introduce the ten small canonical finite $T_0$ spaces that serve as running
+examples throughout the monograph.
+
+% ============================================================================
+\section{The Ten Elementary Canonical Archetypes}
+\label{sec:elementary-archetypes}
+% ============================================================================
+
+\Cref{fig:elementary-zoo} displays ten small finite $T_0$ spaces
+($0 \le |X| \le 8$) that anchor Parts~\ref{part:foundations}--\ref{part:atlas}:
+the empty space $\emptyset$, the singleton $\{*\}$, the $2$-point discrete
+space $D_2$, the Sierpi\'nski space $\mathbb{S}$ ($2$-point chain), the
+order-dual $3$-point stars $V$ (ultraconnected, completely normal, semiregular)
+and $\Lambda$ (hyperconnected, extremally disconnected, non-normal), the
+$3$-point chain $C_3$ (hereditarily connected, biconnected without a dispersion
+point, rigid), the $4$-point crown $C_4$ (the minimal finite model of the
+circle $S^1$), the $6$-point suspension $\Sigma C_4$ (the minimal finite model
+of $S^2$), and the $8$-point double suspension $\Sigma^2 C_4$ (the minimal
+finite model of $S^3$)~\cite{mccord1966,barmak2011}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_elementary_zoo}
+  \caption{Ten elementary canonical finite $T_0$ spaces ($0$ to $8$ points).
+  Filled dark nodes denote minimal (closed) points, tinted nodes denote
+  interior points, and open white-centred nodes denote maximal (open) points.}
+  \label{fig:elementary-zoo}
+\end{figure}
+
+% ============================================================================
 \section{Connectedness, Chains, Hyperconnectedness, and Ultraconnectedness}
+\label{sec:order-connectedness}
+% ============================================================================
 
-\begin{proposition}[Order characterisations of connectedness]
-\label{prop:order-connectedness}
-Let $X$ be a finite $T_0$ space with specialisation poset $(X, \le)$.
-\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Connected ($\mathrm{C}$):} $X$ is connected if and only if the comparability graph of $(X, \le)$ is connected (equivalently, any two points are joined by a finite zig-zag fence $x = x_0 \le x_1 \ge \cdots \le x_n = y$).
-  \item \textbf{Hereditarily connected ($\mathrm{HC}$):} Every subspace of $X$ is connected if and only if $(X, \le)$ is a total order (a finite chain).
-  \item \textbf{Hyperconnected ($\mathrm{Hyp}$):} $X$ is nonempty and no two nonempty open sets are disjoint if and only if $(X, \le)$ has a unique maximum $\top$.
-  \item \textbf{Ultraconnected ($\mathrm{Ult}$):} $X$ is nonempty and no two nonempty closed sets are disjoint if and only if $(X, \le)$ has a unique minimum $\bot$.
+In general topology, connectedness sits at the base of a hierarchy of stronger
+indivisibility axioms~\cite{steen-seebach-ref}: hereditary connectedness (every
+subspace is connected), hyperconnectedness (irreducibility in algebraic
+geometry: every nonempty open set is dense), and ultraconnectedness (the dual
+condition on closed sets). All four admit immediate poset translations.
+
+\begin{definition}[Connectedness, hereditary, hyper-, and ultraconnectedness]
+\label{def:connectedness-family}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is \textbf{connected} ($\mathrm{C}$) if $X$ cannot be written as
+        the union of two disjoint nonempty open (equivalently, clopen) subsets.
+        Under this standard convention, $\emptyset$ is vacuously connected.
+  \item $X$ is \textbf{hereditarily connected} ($\mathrm{HC}$) if every
+        subspace $Y \subseteq X$ is connected.
+  \item $X$ is \textbf{hyperconnected} ($\mathrm{Hyp}$) if $X$ is nonempty and
+        no two nonempty open subsets of $X$ are disjoint.
+  \item $X$ is \textbf{ultraconnected} ($\mathrm{Ult}$) if $X$ is nonempty and
+        no two nonempty closed subsets of $X$ are disjoint.
 \end{enumerate}
-\end{proposition}
+\end{definition}
+
+Recall that the \emph{comparability graph} of a poset $(X, \le)$ has vertex set
+$X$ and an undirected edge between $x \neq y$ whenever $x < y$ or $y < x$.
+
+\begin{theorem}[Order characterisations of connectedness]
+\label{thm:order-connectedness}
+Let $X$ be a finite $T_0$ space with specialisation poset $(X, \le)$.
+\begin{enumerate}
+  \item \textbf{Connected ($\mathrm{C}$):} $X$ is connected if and only if the
+        comparability graph of $(X, \le)$ is connected---equivalently, any two
+        points $x, y \in X$ are joined by a finite zig-zag fence
+        $x = x_0 \le x_1 \ge x_2 \le \cdots \le x_n = y$.
+  \item \textbf{Hereditarily connected ($\mathrm{HC}$):} $X$ is hereditarily
+        connected if and only if $(X, \le)$ is a total order (a finite chain).
+  \item \textbf{Hyperconnected ($\mathrm{Hyp}$):} $X$ is hyperconnected if and
+        only if $(X, \le)$ has a unique greatest element $\top$.
+  \item \textbf{Ultraconnected ($\mathrm{Ult}$):} $X$ is ultraconnected if and
+        only if $(X, \le)$ has a unique least element $\bot$.
+\end{enumerate}
+\end{theorem}
 
 \begin{proof}
-(1) A subset $U \subseteq X$ is clopen if and only if it is both upward-closed and downward-closed, i.e., a union of connected components of the comparability graph.
+(1) A subset $U \subseteq X$ is clopen if and only if $U$ is both upward-closed
+and downward-closed, i.e., $U$ is a union of connected components of the
+comparability graph of $(X, \le)$. Hence $X$ admits no partition into two
+nonempty clopen sets if and only if its comparability graph has at most one
+connected component. (Note that by \cref{prop:ambient-finite-t0}(5), this is
+also equivalent to path-connectedness.)
 
-(2) If $a, b \in X$ are incomparable, then the 2-point subspace $\{a, b\}$ is discrete and hence disconnected. Conversely, every subset of a chain is a chain and hence connected by~(1).
+(2) If $a, b \in X$ are incomparable, then the $2$-point subspace
+$\{a, b\} \subseteq X$ carries the discrete topology $D_2$ and is therefore
+disconnected. Conversely, if $(X, \le)$ is a total order, then every subspace
+$Y \subseteq X$ is also a total order, so its comparability graph is a complete
+graph and hence connected by~(1).
 
-(3) If $X$ has a maximum $\top$, then $\top$ belongs to every nonempty upper set, so any two nonempty open sets meet at $\top$. Conversely, if $X$ is nonempty and finite, let $c, d$ be maximal elements; then $\{c\}$ and $\{d\}$ are nonempty open sets, so hyperconnectedness forces $c = d$, giving a unique maximum $\top$.
+(3) If $(X, \le)$ has a greatest element $\top$, then $X$ is nonempty and
+$\top$ belongs to every nonempty upper set, so any two nonempty open sets
+intersect at $\top$. Conversely, suppose $X$ is hyperconnected. Since $X$ is
+nonempty and finite, $(X, \le)$ has at least one maximal element. If $c, d$ are
+maximal elements, then $\{c\} = \up{c}$ and $\{d\} = \up{d}$ are nonempty open
+sets, so hyperconnectedness forces $\{c\} \cap \{d\} \neq \emptyset$, whence
+$c = d$. Thus $(X, \le)$ has a unique maximal element $\top$; because $X$ is
+finite, every element lies below some maximal element, so $x \le \top$ for all
+$x \in X$.
 
-(4) Order-dual to~(3): distinct minimal elements are disjoint nonempty closed singletons, so ultraconnectedness is equivalent to having a unique minimum $\bot$.
+(4) Order-dual to~(3): distinct minimal elements give disjoint nonempty closed
+singletons $\{a\} = \dn{a}$ and $\{b\} = \dn{b}$, so ultraconnectedness is
+equivalent to $X$ having a unique minimal element $\bot$, which is then a
+global least element.
 \end{proof}
 
-\section{Biconnectedness and Dispersion Points}
+Comparing \cref{thm:order-connectedness} with \cref{thm:order-separation}
+immediately reveals two tight links between Families~1 and~2:
+\[
+  \mathrm{Ult} \;\Longleftrightarrow\; (\neg\emptyset \land \mathrm{C} \land T_4^*),
+  \qquad
+  \mathrm{Hyp} \;\Longleftrightarrow\; (\neg\emptyset \land \mathrm{C} \land \mathrm{ED}).
+\]
+On the $3$-point stars of \cref{fig:elementary-zoo}, $V$ is ultraconnected but
+not hyperconnected, $\Lambda$ is hyperconnected but not ultraconnected, and
+$C_3$ is both (indeed hereditarily connected). The empty space $\emptyset$ is
+connected and hereditarily connected, yet fails $\mathrm{Hyp}$ and
+$\mathrm{Ult}$ because both require nonemptiness.
 
-Recall that a space $X$ is \emph{biconnected} ($\mathrm{Bic}$) if it is connected and cannot be partitioned into two disjoint connected subspaces each having at least two points; a point $p \in X$ is a \emph{dispersion point} ($\mathrm{DP}$) if $X$ is connected, $|X| \ge 2$, and $X \setminus \{p\}$ is totally disconnected \cite{steen-seebach-ref}.
+% ============================================================================
+\section{Biconnectedness and Dispersion Points}
+\label{sec:biconnected-dispersion}
+% ============================================================================
+
+In 1921, Bronis\l{}aw Knaster and Kazimierz Kuratowski introduced biconnected
+spaces and dispersion points to study how fragile connectedness can be when a
+single point is removed---famously constructing the Knaster--Kuratowski fan
+(Cantor's leaky tent)~\cite{steen-seebach-ref}. In finite $T_0$ spaces, both
+notions take an unexpectedly crisp combinatorial form.
+
+\begin{definition}[Biconnectedness ($\mathrm{Bic}$) and dispersion points ($\mathrm{DP}$)]
+\label{def:bic-dp}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is \textbf{biconnected} ($\mathrm{Bic}$) if $X$ is connected and
+        cannot be partitioned into two disjoint connected subspaces each
+        containing at least two points.
+  \item $X$ \textbf{has a dispersion point} ($\mathrm{DP}$) if $X$ is connected
+        and there exists $p \in X$ such that $X \setminus \{p\}$ is totally
+        disconnected (every connected component of $X \setminus \{p\}$ is a
+        singleton).
+\end{enumerate}
+\end{definition}
+
+Pay close attention to the boundary cases of \cref{def:bic-dp}(2):
+\begin{itemize}
+  \item The \textbf{singleton $\{*\}$ has a dispersion point} ($\mathrm{DP}$
+        holds), because $\{*\}$ is connected and $\{*\} \setminus \{*\} =
+        \emptyset$ is vacuously totally disconnected.
+  \item The \textbf{empty space $\emptyset$ does not have a dispersion point}
+        ($\emptyset \land \mathrm{DP} \implies \bot$), because no point
+        $p \in \emptyset$ exists.
+\end{itemize}
+By contrast, both $\emptyset$ and $\{*\}$ are biconnected (neither has enough
+points to be partitioned into two subsets of size at least $2$).
 
 \begin{proposition}[Dispersion points and biconnectedness in finite $T_0$ spaces]
 \label{prop:dispersion-biconnected}
 Let $X$ be a finite $T_0$ space.
-\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item A point $p \in X$ is a dispersion point if and only if $X$ is connected, $|X| \ge 2$, and $X \setminus \{p\}$ is an antichain (equivalently, every strict comparison in $X$ has $p$ as one of its endpoints).
-  \item If $X$ has a dispersion point, then $X$ is biconnected.
-  \item If $X$ has a dispersion point and is rigid, then $X$ is a finite chain of size $2$ or $3$ (in particular, hereditarily connected).
+\begin{enumerate}
+  \item A point $p \in X$ is a dispersion point if and only if $X$ is nonempty,
+        connected, and $X \setminus \{p\}$ is an antichain. Equivalently,
+        either $X$ is a singleton, or $X$ is an upward star
+        $V_n = \{p < s_1, \dots, s_n\}$ ($n \ge 1$), or $X$ is a downward star
+        $\Lambda_n = \{a_1, \dots, a_n < p\}$ ($n \ge 1$).
+  \item Every finite $T_0$ space with a dispersion point is biconnected
+        ($\mathrm{DP} \implies \mathrm{Bic}$), has height at most $1$, is
+        either ultraconnected or hyperconnected, and is therefore contractible.
+  \item If $X$ has a dispersion point and is rigid, then $X$ is either the
+        singleton $\{*\}$ or the Sierpi\'nski space $\mathbb{S}$ (in
+        particular, hereditarily connected).
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(1) A finite $T_0$ space is totally disconnected if and only if its comparability graph has no edges, i.e., it is an antichain.
+(1) By \cref{thm:order-connectedness}(1), a finite $T_0$ space is totally
+disconnected if and only if its comparability graph has no edges, i.e., it is
+an antichain. Thus $p \in X$ is a dispersion point iff $X$ is nonempty,
+connected, and $X \setminus \{p\}$ is an antichain. Partition
+$X \setminus \{p\}$ into $L = \{x \in X : x < p\}$ and $U = \{x \in X : p < x\}$;
+every point of $X \setminus \{p\}$ lies in $L \cup U$ because $X$ is connected
+and $X \setminus \{p\}$ has no internal comparisons. Could both $L$ and $U$ be
+nonempty? If $a \in L$ and $b \in U$, then $a < p < b$ implies $a < b$ by
+transitivity, contradicting that $X \setminus \{p\}$ is an antichain! Therefore
+either $L = \emptyset$ (so $X$ is $\{*\}$ or an upward star $V_n$) or
+$U = \emptyset$ (so $X$ is $\{*\}$ or a downward star $\Lambda_n$).
 
-(2) Suppose $p$ is a dispersion point of $X$ and $X = A \sqcup B$ with $A, B$ connected. Without loss of generality $p \in A$; then $B \subseteq X \setminus \{p\}$ is a connected subset of an antichain, so $|B| \le 1$.
+(2) Suppose $p$ is a dispersion point of $X$ and $X = A \sqcup B$ with $A, B$
+connected. Without loss of generality $p \in A$; then $B \subseteq X \setminus
+\{p\}$ is a connected subset of an antichain, so $|B| \le 1$. Thus $X$ is
+biconnected. By~(1), $X$ has height at most $1$ and has either a global minimum
+$p$ ($\mathrm{Ult}$, hence $T_4^*$) or a global maximum $p$ ($\mathrm{Hyp}$,
+hence $\mathrm{ED}$), so $X$ is contractible by
+\cref{cor:normal-ed-contractible}.
 
-(3) Partition $X \setminus \{p\}$ into $L = \{x : x < p\}$ and $U = \{x : p < x\}$ (every point of $X \setminus \{p\}$ is comparable to $p$ since $X$ is connected and $X \setminus \{p\}$ is an antichain). Any permutation of $L$ or of $U$ fixing $p$ is an order automorphism of $X$. Hence rigidity forces $|L| \le 1$ and $|U| \le 1$, so $X$ is a chain of size $2$ or $3$.
+(3) Write $X \setminus \{p\} = L \sqcup U$ as in~(1), with at least one of $L$
+and $U$ empty. Any permutation of $L$ (or of $U$) fixing $p$ is an order
+automorphism of $X$. Hence rigidity forces $|L| \le 1$ and $|U| \le 1$, leaving
+only $|X| = 1$ ($\{*\}$) or $|X| = 2$ ($\mathbb{S}$).
 \end{proof}
 
-\section{Fixed-Point Properties and Automorphism Symmetry}
+\begin{example}[Biconnectedness without a dispersion point]
+The $3$-point chain $C_3 = \{0 < 1 < 2\}$ is connected and has $|C_3| = 3$, so
+it cannot be partitioned into two subsets each of size at least $2$; hence
+$C_3$ is biconnected. However, removing any single point of $C_3$ leaves a
+$2$-point chain $\mathbb{S}$ (which is connected, not an antichain), so $C_3$
+has \emph{no dispersion point}. By contrast, the $4$-point crown
+$C_4 = \{a_1, a_2\} < \{b_1, b_2\}$ partitions into the two connected
+$2$-point subspaces $\{a_1, b_1\}$ and $\{a_2, b_2\}$, so $C_4$ fails
+biconnectedness.
+\end{example}
 
-\begin{definition}[Fixed-point and symmetry properties]
+% ============================================================================
+\section{Lebesgue Covering Dimension vs.\ Poset Height}
+\label{sec:covering-dim}
+% ============================================================================
+
+A topological space $X$ has \emph{Lebesgue covering dimension} $\dim(X) \le n$
+if every finite open cover $\mathcal{U}$ of $X$ admits an open refinement
+$\mathcal{V}$ of order at most $n$---meaning that every point $x \in X$
+belongs to at most $n + 1$ distinct members of $\mathcal{V}$ (with
+$\dim(\emptyset) = -1$)~\cite{engelking1989}.
+
+In algebraic geometry and combinatorics, one often associates a poset $(P, \le)$
+with its \emph{height} (or \emph{Krull dimension}), the maximum length $k$ of a
+strictly increasing chain $x_0 < x_1 < \cdots < x_k$---which equals the
+simplicial dimension of the order complex $\Ord(P)$. A crucial surprise of
+finite topology is that Lebesgue covering dimension does \emph{not} equal poset
+height! Instead, $\dim(X)$ is governed purely by minimal elements.
+
+\begin{theorem}[Minimal-element formula for covering dimension]
+\label{thm:finite-covering-dim}
+Let $X$ be a finite $T_0$ space and let $M(X)$ denote the set of minimal
+elements of $(X, \le)$. Then the Lebesgue covering dimension of $X$ is
+\[
+  \dim(X) \;=\; \max_{x \in X} \bigl|\{m \in M(X) : m \le x\}\bigr| - 1
+\]
+(with the convention $\dim(\emptyset) = -1$). In particular:
+\begin{enumerate}
+  \item $\dim(X) \le 0$ if and only if $X$ is normal ($T_4^*$);
+  \item $\dim(X) \le 1$ if and only if every point $x \in X$ lies above at most
+        two minimal elements of $(X, \le)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $X = \emptyset$, both sides equal $-1$. Assume $X \neq \emptyset$ and
+consider the canonical open cover $\mathcal{M} = \{\up{m} : m \in M(X)\}$.
+Because $X$ is finite, every $x \in X$ lies above some minimal element
+$m \in M(X)$, so $\mathcal{M}$ covers $X$; moreover, if $m, m' \in M(X)$ are
+distinct then $m \notin \up{m'}$, so the sets $\up{m}$ ($m \in M(X)$) are
+pairwise distinct.
+
+First, $\mathcal{M}$ refines \emph{every} open cover $\mathcal{U}$ of $X$: for
+each $m \in M(X)$, choose $U_m \in \mathcal{U}$ with $m \in U_m$; since $U_m$
+is open, $\up{m} \subseteq U_m$. Hence
+\[
+  \dim(X) \;\le\; \operatorname{ord}(\mathcal{M}) \;=\;
+  \max_{x \in X} \bigl|\{m \in M(X) : x \in \up{m}\}\bigr| - 1.
+\]
+Conversely, let $\mathcal{V}$ be any open refinement of $\mathcal{M}$. For each
+$m \in M(X)$, pick $V_m \in \mathcal{V}$ with $m \in V_m$. Since $\mathcal{V}$
+refines $\mathcal{M}$, there exists $m' \in M(X)$ with $V_m \subseteq \up{m'}$;
+then $m \in \up{m'}$ gives $m' \le m$, which by minimality of $m$ forces
+$m' = m$. On the other hand, $m \in V_m$ and $V_m$ open give
+$\up{m} \subseteq V_m$, so $V_m = \up{m}$! Thus $\mathcal{M} \subseteq
+\mathcal{V}$, proving that every open refinement $\mathcal{V}$ of $\mathcal{M}$
+has order at least $\operatorname{ord}(\mathcal{M})$. Therefore
+$\dim(X) = \operatorname{ord}(\mathcal{M})$, and~(1)--(2) follow directly from
+\cref{thm:order-separation}(4).
+\end{proof}
+
+\begin{example}[Covering dimension versus order-complex dimension]
+For any finite chain $C_n$ ($n \ge 1$), there is a single minimal element, so
+$\dim(C_n) = 0$ even though $C_n$ has height $n - 1$. More strikingly, the
+$6$-point $2$-sphere $\Sigma C_4$ and the $8$-point $3$-sphere $\Sigma^2 C_4$
+(\cref{fig:elementary-zoo}) each have only \emph{two} minimal elements in
+total, so $\dim(\Sigma C_4) = \dim(\Sigma^2 C_4) = 1$, even though their order
+complexes $|\Ord(\Sigma C_4)| \cong S^2$ and $|\Ord(\Sigma^2 C_4)| \cong S^3$
+have geometric dimensions $2$ and $3$! Conversely, the $4$-point downward claw
+$\Lambda_3 = \{a_1, a_2, a_3 < t\}$ has height $1$ (its order complex is a
+$1$-dimensional tree), yet $t$ lies above three minimal elements, giving
+$\dim(\Lambda_3) = 2$.
+\end{example}
+
+Notice why $\dim(X) \le 1$ is such a powerful property in our classification:
+it allows spaces of arbitrary homotopy dimension (such as $S^2$ and $S^3$), yet
+in Part~\ref{part:obstructions} we prove that $\dim(X) \le 1$ combined with
+$\FPP$ forces simple connectedness, cutting out sixty profiles in one theorem.
+
+% ============================================================================
+\section{Automorphism Symmetry and Fixed-Point Properties}
+\label{sec:symmetry-fpp}
+% ============================================================================
+
+By \cref{thm:alexandroff-correspondence}(3), the homeomorphism group of a
+finite $T_0$ space $X$ is the finite permutation group $\Aut(X, \le)$ of order
+automorphisms of its specialisation poset, while continuous self-maps
+$f \colon X \to X$ are order-preserving self-maps. Family~3 probes five
+fundamental properties of these two monoids: three measuring the symmetry of
+$\Aut(X)$, and two measuring the existence of fixed points.
+
+\begin{definition}[Symmetry and fixed-point properties (Family~3)]
+\label{def:symmetry-fpp}
 Let $X$ be a finite $T_0$ space with specialisation poset $(X, \le)$.
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Fixed-point property ($\FPP$):} Every continuous (order-preserving) map $f \colon X \to X$ has a fixed point $f(x) = x$.
-  \item \textbf{Homeomorphism fixed-point property ($\HFPP$):} Every homeomorphism (order automorphism) $h \in \Aut(X)$ has a fixed point.
-  \item \textbf{Rigid ($\mathrm{Rig}$):} $\Aut(X) = \{\mathrm{id}_X\}$.
-  \item \textbf{Abelian homeomorphism group ($\mathrm{AbAut}$):} $\Aut(X)$ is an abelian group.
-  \item \textbf{Uniquely homogeneous ($\mathrm{UH}$):} For every $x, y \in X$, there exists a \emph{unique} $h \in \Aut(X)$ with $h(x) = y$.
-\end{itemize}
+\begin{enumerate}
+  \item $X$ is \textbf{uniquely homogeneous} ($\mathrm{UH}$) if for every
+        $x, y \in X$, there exists a \emph{unique} homeomorphism
+        $h \in \Aut(X)$ such that $h(x) = y$ (i.e., $\Aut(X)$ acts regularly---
+        transitively and freely---on $X$).
+  \item $X$ is \textbf{rigid} ($\mathrm{Rig}$) if $\Aut(X) = \{\mathrm{id}_X\}$.
+  \item $X$ has \textbf{abelian homeomorphism group} ($\mathrm{AbAut}$) if
+        $\Aut(X)$ is an abelian group.
+  \item $X$ has the \textbf{homeomorphism fixed-point property} ($\HFPP$) if
+        every homeomorphism $h \in \Aut(X)$ fixes at least one point
+        ($\exists x \in X,\; h(x) = x$).
+  \item $X$ has the \textbf{fixed-point property} ($\FPP$) if every continuous
+        (order-preserving) self-map $f \colon X \to X$ fixes at least one point
+        ($\exists x \in X,\; f(x) = x$).
+\end{enumerate}
 \end{definition}
 
-\begin{proposition}[Elementary symmetry characterisations]
-\label{prop:elementary-symmetry}
+In general topology, uniquely homogeneous spaces include topological groups
+such as $S^1$ with rigidified metrics, and rigid spaces require intricate
+Cook-continuum constructions. In finite $T_0$ spaces, unique homogeneity
+collapses dramatically, while rigidity and abelianness of $\Aut(X)$ remain
+genuinely rich and interact subtly with separation and fixed points.
+
+\begin{theorem}[Uniquely homogeneous and elementary symmetry characterisations]
+\label{thm:unique-homog}
 Let $X$ be a finite $T_0$ space.
-\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item $X$ is uniquely homogeneous if and only if $X$ is discrete of cardinality $0$, $1$, or $2$.
-  \item If $X$ is discrete and $\Aut(X)$ is abelian, then $|X| \le 2$ (hence $X$ is uniquely homogeneous).
-  \item If $X$ is discrete and satisfies $\HFPP$, then $|X| = 1$.
-  \item If $X$ is rigid and nonempty, then $X$ satisfies $\HFPP$ and has abelian $\Aut(X)$.
+\begin{enumerate}
+  \item \textbf{Unique homogeneity:} $X$ is uniquely homogeneous if and only if
+        $X$ is discrete of cardinality $0$, $1$, or $2$ (i.e.,
+        $X \in \{\emptyset, \{*\}, D_2\}$).
+  \item \textbf{Discrete abelian $\Aut$:} If $X$ is discrete and $\Aut(X)$ is
+        abelian, then $|X| \le 2$ (so $X$ is uniquely homogeneous).
+  \item \textbf{Discrete $\HFPP$:} If $X$ is discrete and satisfies $\HFPP$,
+        then $|X| = 1$.
+  \item \textbf{Rigidity consequences:} If $X$ is rigid, then $\Aut(X)$ is
+        abelian; if moreover $X \neq \emptyset$, then $X$ satisfies $\HFPP$.
+  \item \textbf{Fixed-point property consequences:} $\FPP$ implies $\HFPP$,
+        nonemptiness, and connectedness ($\FPP \implies \HFPP \land \neg\emptyset
+        \land \mathrm{C}$).
 \end{enumerate}
-\end{proposition}
+\end{theorem}
 
 \begin{proof}
-(1) If $X$ is uniquely homogeneous and nonempty, then $\Aut(X)$ acts transitively on $X$, so every point has the same height in $(X, \le)$; hence $X$ is an antichain (discrete) and $\Aut(X) \cong S_{|X|}$. The stabiliser of a point in $S_n$ is $S_{n-1}$, which is trivial iff $n \le 2$.
+(1) If $X \in \{\emptyset, \{*\}, D_2\}$, then $\Aut(X) = S_{|X|}$ acts
+regularly on $X$ (vacuously for $\emptyset$, trivially for $\{*\}$, and via
+$\{\mathrm{id}, \tau\}$ on $D_2$). Conversely, suppose $X$ is uniquely
+homogeneous and nonempty. Because $\Aut(X)$ acts transitively on $X$ and every
+order automorphism preserves maximality, the existence of at least one maximal
+element in finite nonempty $(X, \le)$ implies that \emph{every} element of $X$
+is maximal. Thus $(X, \le)$ is an antichain (discrete), so
+$\Aut(X) \cong S_{|X|}$. The stabiliser of a point in $S_{|X|}$ is
+$S_{|X|-1}$, which is trivial (free action) if and only if $|X| \le 2$.
 
-(2) For discrete $X$, $\Aut(X) = S_{|X|}$, which is abelian iff $|X| \le 2$.
+(2) For a discrete space $X$, $\Aut(X) \cong S_{|X|}$, which is abelian if and
+only if $|X| \le 2$.
 
-(3) $\emptyset$ fails $\HFPP$ vacuously (the empty bijection has no fixed point in $\emptyset$), and for $|X| \ge 2$ a cyclic permutation of the discrete space $X$ has no fixed point.
+(3) The empty space $\emptyset$ fails $\HFPP$ vacuously (the empty bijection
+has no fixed point in $\emptyset$). For a discrete space $X$ with $|X| \ge 2$,
+any cyclic permutation of all $|X|$ points is a fixed-point-free homeomorphism.
+Hence $\mathrm{Disc} \land \HFPP \implies |X| = 1$.
 
-(4) Immediate since $\Aut(X) = \{\mathrm{id}_X\}$ is abelian and $\mathrm{id}_X$ fixes every element of nonempty $X$.
+(4) The trivial group $\{\mathrm{id}_X\}$ is abelian, and when $X \neq \emptyset$
+its unique element $\mathrm{id}_X$ fixes every point of $X$.
+
+(5) Every homeomorphism is a continuous self-map, so $\FPP \implies \HFPP$, and
+$\emptyset$ fails $\HFPP$ as in~(3). If $X$ is disconnected, write
+$X = A \sqcup B$ with nonempty clopen sets $A, B$ and pick $a \in A, b \in B$;
+the map sending $A \mapsto b$ and $B \mapsto a$ is continuous and
+fixed-point-free, contradicting $\FPP$.
 \end{proof}
+
+\begin{example}[Symmetry and fixed points on small archetypes]
+On the archetypes of \cref{fig:elementary-zoo}:
+\begin{itemize}
+  \item $D_2$ is uniquely homogeneous with $\Aut(D_2) \cong \Z/2$ (abelian),
+        not rigid, and fails $\HFPP$ (the swap has no fixed point).
+  \item Every finite chain $C_n$ ($n \ge 1$) is rigid (an order automorphism
+        preserves height, and there is a unique element at each height) and
+        satisfies $\FPP$ (by Tarski's fixed-point theorem, or because every
+        chain is contractible).
+  \item The stars $V$ and $\Lambda$ satisfy $\Aut(V) \cong \Aut(\Lambda) \cong
+        \Z/2$ (abelian, non-rigid), and both satisfy $\FPP$ (and hence $\HFPP$,
+        as the apex is fixed by every automorphism).
+  \item The $4$-point crown $C_4 = \{a_1, a_2\} < \{b_1, b_2\}$ has
+        $\Aut(C_4) \cong \Z/2 \times \Z/2$ (the two minimal elements and two
+        maximal elements can be swapped independently, since every $a_i < b_j$).
+        Thus $\Aut(C_4)$ is abelian, yet $C_4$ fails $\HFPP$ (swapping both
+        pairs simultaneously is fixed-point-free) and hence fails $\FPP$.
+\end{itemize}
+\end{example}
+
+\begin{table}[htbp]
+\centering
+\caption{Families~2 and~3 profiles ($7 + 5$ properties) on small canonical
+finite $T_0$ spaces.}
+\label{tab:family23-examples}
+\begin{tabular}{lccccccc|ccccc}
+\toprule
+Space & $\mathrm{C}$ & $\mathrm{HC}$ & $\mathrm{Hyp}$ & $\mathrm{Ult}$ & $\mathrm{Bic}$ & $\mathrm{DP}$ & $\dim\le 1$ & $\mathrm{UH}$ & $\mathrm{Rig}$ & $\mathrm{AbAut}$ & $\HFPP$ & $\FPP$ \\
+\midrule
+$\emptyset$ & 1 & 1 & 0 & 0 & 1 & 0 & 1 & 1 & 1 & 1 & 0 & 0 \\
+$\{*\}$ & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+$D_2$ & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 0 & 1 & 0 & 0 \\
+$\mathbb{S}$ & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 1 & 1 \\
+$V$ & 1 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 0 & 1 & 1 & 1 \\
+$\Lambda$ & 1 & 0 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 1 & 1 \\
+$C_3$ & 1 & 1 & 1 & 1 & 1 & 0 & 1 & 0 & 1 & 1 & 1 & 1 \\
+$C_4$ & 1 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 1 & 0 & 0 \\
+$\Sigma C_4$ & 1 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 1 & 0 & 0 \\
+$\Lambda_3$ & 1 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Look at the last row of \cref{tab:family23-examples}: the $4$-point downward
+claw $\Lambda_3 = \{a_1, a_2, a_3 < t\}$ has $\Aut(\Lambda_3) \cong S_3$
+(nonabelian), $\dim(\Lambda_3) = 2$ (failing $\dim \le 1$), yet satisfies
+$\mathrm{Hyp}$, $\mathrm{DP}$, $\HFPP$, and $\FPP$. Meanwhile $\Sigma C_4$
+has three $2$-element antichain layers with every element of a lower layer
+below every element of a higher layer, so $\Aut(\Sigma C_4) \cong (\Z/2)^3$
+is abelian while failing $\HFPP$ (swapping every layer simultaneously).

@@ -1,118 +1,438 @@
-\chapter{Specialisation Orders, Separation, and Covering Dimension}
+\chapter{Size, Discreteness, and Order-Theoretic Separation}
 \label{ch:mot-order-separation}
 
-We begin Part~\ref{part:foundations} by establishing the categorical equivalence between finite $T_0$ spaces and finite partially ordered sets, introducing the ten elementary canonical archetypes, and proving the exact order-theoretic characterisations of discreteness, separation, regularity, and Lebesgue covering dimension.
+\begin{summarybox}[Chapter Summary]
+\textbf{Study properties defined and motivated (Family~1, 9 properties):}
+empty ($\emptyset$), singleton ($|X|=1$), indiscrete ($\mathrm{Ind}$), discrete
+($\mathrm{Disc}$), almost discrete ($\mathrm{ADisc}$), normal ($T_4^*$),
+completely normal ($T_5^*$), semiregular ($\mathrm{SR}$), and extremally
+disconnected ($\mathrm{ED}$).\\
+\textbf{Central theme:} Although higher point-separation axioms ($T_1$, $T_2$,
+$T_3^*$, $T_{3.5}^*$) collapse to discreteness in finite $T_0$ spaces
+(\cref{prop:ambient-finite-t0}), unbundled closed-set separation, regularity of
+open sets, and the presence of a unique non-isolated point translate into
+vivid, exact combinatorial conditions on the specialisation poset
+(\cref{thm:order-separation}).
+\end{summarybox}
 
-\section{The Alexandroff Equivalence and Combinatorial Homotopy}
-\label{sec:alexandroff-equiv}
+We begin Part~\ref{part:foundations} with the first nine properties of our
+thirty-two-property classification: size degeneracies, discreteness and almost
+discreteness, unbundled normality and complete normality, semiregularity, and
+extremal disconnectedness. In general topology~\cite{engelking1989,steen-seebach-ref},
+these axioms control function extension, Stone--Cech compactifications, Boolean
+algebras of regular open sets, and one-point compactifications. Inside the
+Alexandroff category of finite $T_0$ spaces, each of them acquires a crisp
+combinatorial meaning in terms of minimal elements, maximal elements, principal
+down-sets, and common upper bounds.
 
-\begin{definition}[Specialisation order and upper-set topology]
-\label{def:specialisation-order}
-Let $X$ be a finite $T_0$ topological space. For $x, y \in X$, define $x \le y$ if $x \in \cl{\{y\}}$ (equivalently, $y \in U_x$, where $U_x$ is the minimal open neighbourhood of $x$). Conversely, given a finite partially ordered set $(P, \le)$, the \emph{upper-set topology} on $P$ declares $U \subseteq P$ to be open if and only if $U$ is upward-closed: whenever $x \in U$ and $x \le y$, we have $y \in U$.
+% ============================================================================
+\section{Size Degeneracies, Indiscreteness, and Discreteness}
+\label{sec:size-discreteness}
+% ============================================================================
+
+Every complete classification of topological spaces must track the degenerate
+boundary cases where quantifiers over points, pairs of points, or open sets
+become vacuous. Four properties of Family~1 capture these extremal regimes.
+
+\begin{definition}[Size, indiscreteness, and discreteness]
+\label{def:size-ind-disc}
+Let $X$ be a finite $T_0$ topological space.
+\begin{enumerate}
+  \item $X$ is \textbf{empty} ($\emptyset$) if $|X| = 0$.
+  \item $X$ is a \textbf{singleton} ($|X| = 1$) if $X$ has exactly one point.
+  \item $X$ is \textbf{indiscrete} ($\mathrm{Ind}$) if the only open subsets of
+        $X$ are $\emptyset$ and $X$.
+  \item $X$ is \textbf{discrete} ($\mathrm{Disc}$) if every subset of $X$ is
+        open (equivalently, every singleton $\{x\}$ is open, i.e., every point
+        of $X$ is isolated).
+\end{enumerate}
 \end{definition}
 
-\begin{theorem}[Alexandroff correspondence \cite{alexandroff1937}]
-\label{thm:alexandroff-correspondence}
-The assignment $X \mapsto (X, \le)$ is an isomorphism between the category of finite $T_0$ topological spaces with continuous maps and the category of finite partially ordered sets with order-preserving maps. Under this isomorphism:
-\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item For each $x \in X$, the minimal open neighbourhood is the principal upper set $\up{x} = \{y \in X : x \le y\}$, and the closure of $\{x\}$ is the principal lower set $\dn{x} = \{y \in X : y \le x\}$.
-  \item A singleton $\{x\}$ is closed if and only if $x$ is minimal in $(X,\le)$, and open if and only if $x$ is maximal in $(X,\le)$.
-  \item Homeomorphisms $X \to X$ are precisely order automorphisms of $(X,\le)$, so $\mathrm{Homeo}(X) \cong \Aut(X,\le)$.
-  \item The product topology on $X \times Y$ corresponds to the product partial order $(x_1, y_1) \le (x_2, y_2) \iff x_1 \le x_2 \land y_1 \le y_2$, and the disjoint union $X \sqcup Y$ corresponds to the incomparable sum of posets.
-\end{enumerate}
-\end{theorem}
+In unrestricted topology, indiscrete spaces exist in every cardinality and form
+the opposite extreme from discrete spaces. Imposing $T_0$ separation collapses
+indiscreteness completely: if $|X| \ge 2$ and $x \neq y$, then $T_0$ supplies
+an open set containing one of $x, y$ and omitting the other, which is neither
+$\emptyset$ nor $X$. Consequently, for a finite $T_0$ space,
+\[
+  \mathrm{Ind} \;\Longleftrightarrow\; |X| \le 1 \;\Longleftrightarrow\;
+  (\emptyset \lor |X|=1).
+\]
+In particular, every indiscrete finite $T_0$ space is automatically discrete.
 
-\begin{proof}
-Reflexivity and transitivity of $\le$ follow from $x \in \cl{\{x\}}$ and $\cl{\cl{\{z\}}} = \cl{\{z\}}$; antisymmetry is precisely the $T_0$ axiom ($x \in \cl{\{y\}}$ and $y \in \cl{\{x\}}$ imply $x = y$). A subset $U \subseteq X$ is open if and only if $U = \bigcup_{x \in U} U_x = \bigcup_{x \in U} \up{x}$, i.e., $U$ is an upper set. Conversely, in the upper-set topology on $(P, \le)$, the minimal open neighbourhood of $x$ is $\up{x}$ and the closure of $\{y\}$ is $\dn{y}$, recovering $\le$. A map $f \colon X \to Y$ is continuous if and only if $f^{-1}(\up{f(x)}) \supseteq \up{x}$ for all $x$, which says $x \le x' \Rightarrow f(x) \le f(x')$. Items~(2)--(4) follow immediately from~(1).
-\end{proof}
+Discreteness, by contrast, occurs in every finite cardinality $n \ge 0$ via the
+$n$-point discrete space $D_n$. By \cref{thm:alexandroff-correspondence}(2), a
+singleton $\{x\}$ is open if and only if $x$ is maximal in $(X, \le)$. Thus $X$
+is discrete if and only if every element of $(X, \le)$ is maximal, i.e.,
+$(X, \le)$ is an \emph{antichain} (no strict inequalities $x < y$ exist). As we
+saw in \cref{prop:ambient-finite-t0}(4), discreteness also coincides with $T_1$,
+$T_2$, $T_3^*$, $T_{3.5}^*$, and metrizability, as well as with the condition
+that every open set is closed (if every upper set is also a lower set, then
+$x \le y \implies y \in \up{x} \implies x \in \up{y} \implies y \le x \implies
+x = y$).
 
-\begin{proposition}[Combinatorial homotopy criterion \cite{stong1966}]
-\label{prop:combinatorial-homotopy}
-Let $f, g \colon X \to Y$ be continuous (order-preserving) maps between finite $T_0$ spaces.
-\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item The specialisation order on the compact-open function space $C(X, Y)$ is the pointwise order $f \le g \iff \forall x \in X,\; f(x) \le g(x)$.
-  \item If $f \le g$ pointwise, then $f \simeq g$ via the straight-step homotopy $H(x, 0) = f(x)$ and $H(x, t) = g(x)$ for $t \in (0, 1]$.
-  \item In general, $f \simeq g$ if and only if there exists a finite fence $f = f_0 \le f_1 \ge f_2 \le \cdots \ge f_{2k} = g$ in $C(X, Y)$.
+% ============================================================================
+\section{Almost Discrete Spaces: A Unique Non-Isolated Point}
+\label{sec:almost-discrete}
+% ============================================================================
+
+In general topology, the phrase ``almost discrete'' is used in two distinct
+ways in the literature. Some authors use it as a synonym for ``every open set
+is closed'' (partition topologies, which collapse to discrete spaces under
+$T_0$), while others---following the terminology for spaces such as the
+one-point compactification of a discrete space or the Fort space~\cite{steen-seebach-ref}---use
+it to mean a space with \emph{exactly one non-isolated point}. Our study adopts
+the latter, genuinely non-degenerate notion.
+
+\begin{definition}[Almost discrete space ($\mathrm{ADisc}$)]
+\label{def:almost-discrete}
+A topological space $X$ is \textbf{almost discrete} ($\mathrm{ADisc}$) if it
+has \emph{exactly one non-isolated point}: there exists $p \in X$ such that
+$\{p\}$ is not open, and $\{x\}$ is open for every $x \in X \setminus \{p\}$.
+\end{definition}
+
+Under Alexandroff's correspondence, the isolated points of a finite $T_0$ space
+are precisely the maximal elements of $(X, \le)$. Therefore, $X$ is almost
+discrete if and only if $(X, \le)$ has a \emph{unique nonmaximal element} $p$.
+This yields a complete, transparent classification of all almost discrete
+finite $T_0$ spaces.
+
+\begin{proposition}[Structure of almost discrete finite $T_0$ spaces]
+\label{prop:almost-discrete-structure}
+Let $X$ be a finite $T_0$ space.
+\begin{enumerate}
+  \item $X$ is almost discrete if and only if $(X, \le)$ has a unique
+        nonmaximal element $p$. Equivalently, $X$ decomposes as a disjoint
+        union
+        \[
+          X \;=\; (\{p\} \cup S) \;\sqcup\; I,
+        \]
+        where $S = \up{p} \setminus \{p\}$ is a \emph{nonempty} antichain of
+        maximal elements strictly above $p$, and $I$ is a (possibly empty)
+        antichain of isolated points incomparable to $p$ and to $S$.
+  \item \textbf{Disjointness from discreteness:} No discrete space is almost
+        discrete ($\mathrm{Disc} \land \mathrm{ADisc} \implies \bot$). In
+        particular, $\emptyset$ and $\{*\}$ fail $\mathrm{ADisc}$, and every
+        almost discrete finite $T_0$ space has $|X| \ge 2$.
+  \item \textbf{Forced separation and symmetry:} Every almost discrete finite
+        $T_0$ space is completely normal ($T_5^*$, hence normal $T_4^*$), has
+        covering dimension $\dim(X) = 0 \le 1$, and satisfies $\HFPP$.
+  \item \textbf{The $\mathrm{ED}$/$\mathrm{SR}$ dichotomy:} Let $X$ be almost
+        discrete with unique nonmaximal point $p$ and $S = \up{p} \setminus \{p\}$.
+        \begin{itemize}
+          \item If $|S| = 1$ (so $X \cong \mathbb{S} \sqcup D_{|I|}$), then $X$
+                is extremally disconnected ($\mathrm{ED}$) and \emph{not}
+                semiregular ($\neg\mathrm{SR}$).
+          \item If $|S| \ge 2$, then $X$ is semiregular ($\mathrm{SR}$) and
+                \emph{not} extremally disconnected ($\neg\mathrm{ED}$).
+        \end{itemize}
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(1) The compact-open subbasis consists of sets $W(K, U) = \{h \in C(X, Y) : h(K) \subseteq U\}$ for compact $K \subseteq X$ and open $U \subseteq Y$. Since every subset of $X$ is compact, $W(\{x\}, \up{f(x)}) = \{h : f(x) \le h(x)\}$ is open, so the minimal open neighbourhood of $f$ in $C(X, Y)$ is $\bigcap_{x \in X} W(\{x\}, \up{f(x)}) = \{h : f \le h\}$.
+(1) By \cref{thm:alexandroff-correspondence}(2), $x$ is isolated iff $x$ is
+maximal in $(X, \le)$. Thus $X$ has a unique non-isolated point $p$ iff $p$ is
+the unique nonmaximal element of $(X, \le)$. Since $p$ is not maximal,
+$S = \{s \in X : p < s\}$ is nonempty. Every element of $S$ and every element
+of $I = X \setminus (\{p\} \cup S)$ is maximal, so both $S$ and $I$ are
+antichains, no element of $I$ lies above $p$ (by definition of $S$), and no
+element of $I$ lies below $p$ (since elements of $I$ are maximal). Thus the
+only strict order relations in $X$ are $p < s$ for $s \in S$.
 
-(2) For any upper set $U \subseteq Y$, $f \le g$ implies $f^{-1}(U) \subseteq g^{-1}(U)$, so $H^{-1}(U) = (f^{-1}(U) \times [0,1]) \cup (g^{-1}(U) \times (0, 1])$, which is open in $X \times [0,1]$.
+(2) In a discrete space every point is isolated, so no non-isolated point $p$
+exists; hence $\mathrm{Disc} \land \mathrm{ADisc} \implies \bot$, and
+$|X| = 1 + |S| + |I| \ge 2$.
 
-(3) By the exponential law for locally compact Hausdorff $[0,1]$, homotopies $X \times [0,1] \to Y$ correspond bijectively to paths $[0,1] \to C(X, Y)$. By \cref{prop:ambient-finite-t0}(4), two points of the finite $T_0$ space $C(X, Y)$ are joined by a path if and only if they lie in the same connected component of its comparability graph.
+(3) Every element $x \in X$ has principal down-set $\dn{x} = \{p, x\}$ (if
+$x \in S$) or $\dn{x} = \{x\}$ (if $x \in \{p\} \cup I$). In every case $\dn{x}$
+is a chain of length at most $2$, so $X$ is completely normal ($T_5^*$) by
+\cref{thm:order-separation}(4), and every element lies above a unique minimal
+element (so $\dim(X) = 0$). Moreover, any order automorphism
+$h \in \Aut(X)$ preserves nonmaximality; since $p$ is the unique nonmaximal
+element of $X$, every $h \in \Aut(X)$ satisfies $h(p) = p$, proving $\HFPP$.
+
+(4) Suppose $|S| = 1$, say $S = \{s\}$. Then every element of $\{p, s\}$ lies
+below the unique maximal element $s$, and every $x \in I$ lies below the unique
+maximal element $x$, so $X$ is extremally disconnected by
+\cref{thm:order-separation}(5). However, $\cl{\{s\}} = \{p, s\}$ is open, so
+$\Int(\cl{\{s\}}) = \{p, s\} \neq \{s\}$; thus $\{s\}$ is not regular open and
+cannot be a union of regular open sets, so $X$ is not semiregular.
+
+Now suppose $|S| \ge 2$. Then $p$ lies below at least two distinct maximal
+elements, so $X$ fails $\mathrm{ED}$ by \cref{thm:order-separation}(5). To see
+that $X$ is semiregular, we check that every minimal open neighbourhood
+$\up{x}$ is regular open ($\Int(\cl{\up{x}}) = \up{x}$):
+\begin{itemize}
+  \item For $x \in I$, $\up{x} = \{x\}$ is clopen, hence regular open.
+  \item For $x = p$, $\up{p} = \{p\} \cup S$ is clopen (it is a connected
+        component of $X$), hence regular open.
+  \item For $s \in S$, $\up{s} = \{s\}$ has closure $\cl{\{s\}} = \{p, s\}$.
+        Choose a second element $s' \in S \setminus \{s\}$; then
+        $s' \in \up{p} \setminus \{p, s\}$, so $\up{p} \not\subseteq \{p, s\}$
+        and therefore $p \notin \Int(\{p, s\})$. Thus
+        $\Int(\cl{\{s\}}) = \{s\}$, so $\{s\}$ is regular open.
+\end{itemize}
+Hence the basis $\{\up{x} : x \in X\}$ consists entirely of regular open sets,
+proving that $X$ is semiregular.
 \end{proof}
 
-\section{The Ten Elementary Canonical Archetypes}
-\label{sec:elementary-archetypes}
+\begin{example}[Canonical almost discrete spaces]
+The smallest almost discrete finite $T_0$ space is the $2$-point Sierpi\'nski
+space $\mathbb{S} = \{0 < 1\}$ ($|S| = 1, |I| = 0$): it is connected,
+hereditarily connected, rigid, extremally disconnected, and not semiregular.
+Adding an isolated point gives $\mathbb{S} \sqcup \{*\}$ ($|S| = 1, |I| = 1$),
+which is disconnected, still $\mathrm{ADisc}$, $\mathrm{ED}$, and rigid.
+Increasing $|S|$ to $2$ gives the $3$-point $V$-poset $V = \{p < s_1, p < s_2\}$
+($|S| = 2, |I| = 0$): it is connected, ultraconnected, completely normal,
+semiregular, non-rigid ($\Aut(V) \cong \Z/2$), and satisfies $\FPP$ and $\HFPP$.
+\end{example}
 
-\Cref{fig:elementary-zoo} displays ten small finite $T_0$ spaces ($0 \le |X| \le 8$) that anchor the entire study: the empty space $\emptyset$, the singleton $\{*\}$, the 2-point discrete space $D_2$, the Sierpi\'nski space $\mathbb{S}$ (2-point chain), the dual 3-point spaces $V$ (ultraconnected, normal, not hyperconnected) and $\Lambda$ (hyperconnected, extremally disconnected, not normal), the 3-point chain $C_3$ (hereditarily connected and rigid), the 4-point crown $C_4$ (minimal finite circle $S^1$), the 6-point suspension $\Sigma C_4$ (minimal finite $S^2$), and the 8-point double suspension $\Sigma^2 C_4$ (minimal finite $S^3$) \cite{mccord1966,barmak2011}.
-
-\begin{figure}[htbp]
-  \centering
-  \input{generated/fig_elementary_zoo}
-  \caption{Ten elementary canonical finite $T_0$ spaces ($0$ to $8$ points). Filled dark nodes denote minimal (closed) points, tinted nodes denote interior points, and open white-centred nodes denote maximal (open) points.}
-  \label{fig:elementary-zoo}
-\end{figure}
-
-\section{Separation Axioms and Regularity in Finite Posets}
+% ============================================================================
+\section{Normality, Complete Normality, and Extremal Disconnectedness}
 \label{sec:order-separation}
+% ============================================================================
 
-\begin{theorem}[Order characterisations of separation axioms]
+In classical general topology, normality ($T_4$) and complete normality ($T_5$)
+are often bundled with $T_1$ so that Urysohn's lemma and Tietze's extension
+theorem separate points~\cite{engelking1989}. Because $T_1$ collapses finite
+$T_0$ spaces to discrete spaces, bundling $T_1$ would empty these axioms of
+content. Leaving them \emph{unbundled} (written $T_4^*$ and $T_5^*$, following
+Volume~1) unlocks a rich order-theoretic hierarchy.
+
+\begin{definition}[Unbundled separation, semiregularity, and extremal disconnectedness]
+\label{def:unbundled-sep}
+Let $X$ be a topological space.
+\begin{enumerate}
+  \item $X$ is \textbf{normal} ($T_4^*$) if any two disjoint closed subsets
+        $A, B \subseteq X$ admit disjoint open neighbourhoods $U \supseteq A$
+        and $V \supseteq B$.
+  \item $X$ is \textbf{completely normal} ($T_5^*$) if every subspace of $X$ is
+        normal (equivalently, any two separated subsets $A, B \subseteq X$,
+        meaning $\cl{A} \cap B = \emptyset = A \cap \cl{B}$, admit disjoint
+        open neighbourhoods~\cite{engelking1989}).
+  \item $X$ is \textbf{semiregular} ($\mathrm{SR}$) if its regular open sets
+        (open sets $U$ satisfying $U = \Int(\cl{U})$) form a basis for the
+        topology.
+  \item $X$ is \textbf{extremally disconnected} ($\mathrm{ED}$) if the closure
+        $\cl{U}$ of every open subset $U \subseteq X$ is open (equivalently,
+        any two disjoint open subsets have disjoint closures).
+\end{enumerate}
+\end{definition}
+
+We now assemble the exact order-theoretic characterisations of all separation
+and discreteness axioms in Family~1.
+
+\begin{theorem}[Order characterisations of Family~1 separation axioms]
 \label{thm:order-separation}
 Let $X$ be a finite $T_0$ space with specialisation poset $(X, \le)$.
-\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Discrete and almost discrete:} $X$ is discrete if and only if $X$ is an antichain ($\forall a,b,\, a \le b \Rightarrow a = b$). Moreover, $X$ is almost discrete (every open set is closed) if and only if $X$ is discrete.
-  \item \textbf{Indiscrete:} $X$ is indiscrete (the only open sets are $\emptyset$ and $X$) if and only if $|X| \le 1$.
-  \item \textbf{Normal ($T_4^*$):} $X$ is normal if and only if every point lies above a unique minimal element (equivalently, every connected component of $X$ has a unique least element $\bot$). In a normal finite $T_0$ space, every two disjoint closed sets are separated by clopen sets.
-  \item \textbf{Completely normal ($T_5^*$):} $X$ is completely normal if and only if for every $x \in X$, the principal lower set $\dn{x}$ is a chain (equivalently, no two incomparable elements have a common upper bound).
-  \item \textbf{Extremally disconnected ($\mathrm{ED}$):} $X$ is extremally disconnected (the closure of every open set is open) if and only if every point lies below a unique maximal element (equivalently, every connected component has a unique greatest element $\top$).
-  \item \textbf{Semiregular ($\mathrm{SR}$):} $X$ is semiregular (the regular open sets $U = \Int(\cl{U})$ form a basis) if and only if for all $x, y \in X$, whenever every $z \ge y$ shares a common upper bound with $x$, we have $x \le y$.
+\begin{enumerate}
+  \item \textbf{Indiscrete ($\mathrm{Ind}$):} $X$ is indiscrete if and only if
+        $|X| \le 1$.
+  \item \textbf{Discrete ($\mathrm{Disc}$):} $X$ is discrete if and only if
+        $(X, \le)$ is an antichain ($\forall a, b,\, a \le b \implies a = b$).
+  \item \textbf{Almost discrete ($\mathrm{ADisc}$):} $X$ is almost discrete if
+        and only if $(X, \le)$ has a unique nonmaximal element.
+  \item \textbf{Normal ($T_4^*$):} $X$ is normal if and only if every point
+        $x \in X$ lies above a unique minimal element of $(X, \le)$
+        (equivalently, every connected component of $X$ has a unique least
+        element $\bot$). Moreover, in a normal finite $T_0$ space, any two
+        disjoint closed sets are separated by \emph{clopen} sets.
+  \item \textbf{Completely normal ($T_5^*$):} $X$ is completely normal if and
+        only if for every $x \in X$, the principal lower set $\dn{x}$ is a
+        chain (equivalently, no two incomparable elements of $X$ share a common
+        upper bound, i.e., $(X, \le)$ is a disjoint union of rooted trees
+        growing upward).
+  \item \textbf{Extremally disconnected ($\mathrm{ED}$):} $X$ is extremally
+        disconnected if and only if every point $x \in X$ lies below a unique
+        maximal element of $(X, \le)$ (equivalently, every connected component
+        of $X$ has a unique greatest element $\top$).
+  \item \textbf{Semiregular ($\mathrm{SR}$):} $X$ is semiregular if and only if
+        every minimal open neighbourhood $\up{x}$ is regular open, i.e.,
+        for all $x, y \in X$:
+        \[
+          \bigl(\forall z \ge y,\; \exists w \in X,\; x \le w \land z \le w\bigr)
+          \;\Longrightarrow\; x \le y.
+        \]
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1) If every open set is closed, then $\up{x}$ is a lower set; hence $x \le y \Rightarrow y \in \up{x} \Rightarrow x \in \up{y} \Rightarrow y \le x \Rightarrow x = y$, so $X$ is an antichain and every singleton $\{x\} = \up{x}$ is open.
+Items~(1)--(3) were proved in \cref{sec:size-discreteness} and
+\cref{prop:almost-discrete-structure}(1).
 
-(2) If $|X| \ge 2$ and $x \neq y$, then $T_0$ provides an open set containing one and not the other, which is neither $\emptyset$ nor $X$.
+(4) Suppose $X$ is normal, and let $m_1, m_2$ be minimal elements of $(X, \le)$
+with $m_1 \le x$ and $m_2 \le x$. If $m_1 \neq m_2$, then $\{m_1\}$ and
+$\{m_2\}$ are disjoint closed singletons. Any open set containing $m_1$
+contains $\up{m_1} \ni x$, and any open set containing $m_2$ contains
+$\up{m_2} \ni x$, so no disjoint open neighbourhoods separate $\{m_1\}$ and
+$\{m_2\}$, contradicting normality. Thus every $x \in X$ lies above a unique
+minimal element $m(x)$ (existence holds because $X$ is finite). Since
+$x \le y \implies m(x) \le y \implies m(x) = m(y)$, the function $x \mapsto m(x)$
+is constant on every connected component of the comparability graph, so each
+connected component has a unique least element. Conversely, suppose every
+$x \in X$ lies above a unique minimal element $m(x)$, and let $A, B \subseteq X$
+be disjoint closed (lower) sets. Define $U = \{x \in X : m(x) \in A\}$. Because
+$m$ is constant on comparability components, $U$ is both upward-closed and
+downward-closed, hence clopen. If $a \in A$, then $m(a) \le a$ and $A$ is a
+lower set, so $m(a) \in A$, giving $A \subseteq U$. Similarly, if $b \in B$,
+then $m(b) \in B$, so $m(b) \notin A$ (as $A \cap B = \emptyset$), giving
+$B \subseteq X \setminus U$. Thus $U$ and $X \setminus U$ are disjoint clopen
+sets separating $A$ and $B$.
 
-(3) Distinct minimal elements $a \neq b$ are disjoint closed singletons; if $a, b \le x$, then every open set containing $a$ and every open set containing $b$ both contain $x$, violating normality. Conversely, if every $x \in X$ lies above a unique minimal element $m(x)$, then for any disjoint closed (lower) sets $S, T$, the set $U = \{x \in X : m(x) \in S\}$ is both upward-closed and downward-closed (since $x \le y \implies m(x) = m(y)$), hence clopen, with $S \subseteq U$ and $U \cap T = \emptyset$.
+(5) By \cref{def:unbundled-sep}(2), $X$ is completely normal iff every subspace
+$Y \subseteq X$ is normal. If two incomparable elements $a, b \in X$ share a
+common upper bound $x$, then the $3$-point subspace $Y = \{a, b, x\}$ has two
+distinct minimal elements $a, b$ both below $x$, so $Y$ fails normality by~(4).
+Conversely, if $\dn{x}$ is a chain for every $x \in X$, then for any subspace
+$Y \subseteq X$ and any $x \in Y$, the minimal elements of $Y$ below $x$ lie in
+the finite chain $\dn{x} \cap Y$, so there is a unique least one; hence $Y$ is
+normal by~(4).
 
-(4) A space is completely normal if and only if every subspace is normal \cite{engelking1989}. If $a, b < x$ with $a, b$ incomparable, then $\{a, b, x\}$ has two minimal elements $a, b$ below $x$ and fails normality by~(3). Conversely, if every $\dn{x}$ is a chain, then in every subspace $Y \subseteq X$ the minimal elements of $Y$ below any $x \in Y$ lie in the chain $\dn{x}$, so there is a unique one, and $Y$ is normal by~(3).
+(6) Notice that extremal disconnectedness is the exact order-dual of normality:
+open sets in $X$ are closed sets in $X^{\mathrm{op}}$, and two disjoint open
+sets in $X$ have disjoint closures iff the corresponding two disjoint closed
+sets in $X^{\mathrm{op}}$ have disjoint open neighbourhoods in
+$X^{\mathrm{op}}$. Applying~(4) to $X^{\mathrm{op}}$ gives the result
+immediately. Directly: for any open set $U$, $\cl{U} = \bigcup_{u \in U} \dn{u}$.
+If distinct maximal elements $c \neq d$ lie above $x$, then $U = \{c\}$ is open
+with $x \in \cl{U}$ and $d \in \up{x} \setminus \cl{U}$, so $\cl{U}$ is not
+upward-closed (not open). Conversely, if every $x \in X$ lies below a unique
+maximal element $M(x)$, then $y \in \cl{U} \iff \up{y} \cap U \neq \emptyset
+\iff M(y) \in U$; since $y \le z \implies M(y) = M(z)$, $\cl{U}$ is
+upward-closed (open).
 
-(5) For any open set $U$, $\cl{U} = \bigcup_{u \in U} \dn{u}$. If distinct maximal elements $c \neq d$ lie above $x$, then $U = \{c\}$ is open with $x \in \cl{U}$ and $d \in \up{x} \setminus \cl{U}$, so $\cl{U}$ is not upward-closed (not open). Conversely, if every $x$ lies below a unique maximal element $M(x)$, then for every open $U$, $y \in \cl{U} \iff M(y) \in U$, which is upward-closed because $y \le z \implies M(y) = M(z)$.
-
-(6) For any open set $U$, $w \in \cl{U} \iff \up{w} \cap U \neq \emptyset$, so $y \in \Int(\cl{U}) \iff \forall z \ge y,\; \up{z} \cap U \neq \emptyset$. Because $\up{x}$ is the smallest open neighbourhood of $x$, the regular open sets form a basis at $x$ if and only if $\Int(\cl{\up{x}}) = \up{x}$ for every $x \in X$, which reads: $(\forall z \ge y,\; \exists w,\, x \le w \land z \le w) \implies x \le y$.
+(7) For any open set $U \subseteq X$, a point $w$ lies in $\cl{U}$ iff
+$\up{w} \cap U \neq \emptyset$, and a point $y$ lies in $\Int(\cl{U})$ iff
+$\up{y} \subseteq \cl{U}$, i.e., $\forall z \ge y,\; \up{z} \cap U \neq \emptyset$.
+Because $\up{x}$ is the unique smallest open neighbourhood of $x$, the regular
+open sets form a basis at $x$ iff there is a regular open set $V$ with
+$x \in V \subseteq \up{x}$, which forces $V = \up{x}$ and hence
+$\Int(\cl{\up{x}}) = \up{x}$. Since $\up{x} \subseteq \Int(\cl{\up{x}})$ holds
+always, $\Int(\cl{\up{x}}) = \up{x}$ is equivalent to the reverse inclusion:
+whenever $y \in \Int(\cl{\up{x}})$---meaning $\forall z \ge y$,
+$\up{z} \cap \up{x} \neq \emptyset$ (there exists $w$ with $x \le w$ and
+$z \le w$)---we must have $y \in \up{x}$, i.e., $x \le y$.
 \end{proof}
+
+Normality and extremal disconnectedness have an immediate and dramatic
+homotopy-theoretic consequence: they force every connected component to be
+contractible!
 
 \begin{corollary}[Normal or extremally disconnected components are contractible]
 \label{cor:normal-ed-contractible}
-Every connected component of a normal (respectively, extremally disconnected) finite $T_0$ space has a unique bottom element $\bot$ (respectively, top element $\top$), and is therefore contractible.
+Every connected component of a normal (respectively, extremally disconnected)
+finite $T_0$ space $X$ has a unique least element $\bot$ (respectively,
+greatest element $\top$), and is therefore contractible.
 \end{corollary}
 
 \begin{proof}
-In a component with least element $\bot$, the constant map $c_\bot$ satisfies $c_\bot \le \mathrm{id}$ pointwise, so $c_\bot \simeq \mathrm{id}$ by \cref{prop:combinatorial-homotopy}(2). The top-element case is dual ($\mathrm{id} \le c_\top$).
+Let $C$ be a connected component of $X$. If $X$ is normal, then $C$ has a
+unique least element $\bot$ by \cref{thm:order-separation}(4). Define
+$H \colon C \times [0, 1] \to C$ by $H(x, 0) = \bot$ and $H(x, t) = x$ for
+$t \in (0, 1]$. For any upper set $U \subseteq C$, if $\bot \in U$ then $U = C$
+and $H^{-1}(U) = C \times [0, 1]$ is open; if $\bot \notin U$ then
+$H^{-1}(U) = U \times (0, 1]$, which is open in $C \times [0, 1]$. Thus $H$ is
+a continuous homotopy from the constant map $c_\bot$ to $\mathrm{id}_C$,
+proving that $C$ is contractible. If $X$ is extremally disconnected, $C$ has a
+unique greatest element $\top$ by \cref{thm:order-separation}(6), and
+$H(x, t) = x$ for $t \in [0, 1)$, $H(x, 1) = \top$ similarly gives a continuous
+homotopy from $\mathrm{id}_C$ to $c_\top$ (since $H^{-1}(U)$ equals
+$C \times [0, 1]$ if $\top \in U$ and $U \times [0, 1)$ if $\top \notin U$).
 \end{proof}
 
-\section{Lebesgue Covering Dimension vs.\ Poset Height}
-\label{sec:covering-dim}
+% ============================================================================
+\section{Semiregularity and Small Worked Examples}
+\label{sec:semiregularity-examples}
+% ============================================================================
 
-For finite $T_0$ spaces, Lebesgue covering dimension does \emph{not} coincide with the height (Krull dimension) of the poset, and is instead governed solely by minimal elements.
+Among the nine properties of Family~1, semiregularity ($\mathrm{SR}$) is the
+most combinatorially subtle. Unlike $T_4^*$ and $\mathrm{ED}$, it is not
+self-dual under reversing the partial order: the $V$-poset $\{p < s_1, p < s_2\}$
+is semiregular, whereas its order-dual $\Lambda = \{a_1 < t, a_2 < t\}$ is not.
+The criterion of \cref{thm:order-separation}(7) yields two especially useful
+tests for checking $\mathrm{SR}$ by hand:
 
-\begin{theorem}[Minimal-element formula for covering dimension]
-\label{thm:finite-covering-dim}
-Let $X$ be a finite $T_0$ space and let $M(X)$ denote its set of minimal elements. Then the Lebesgue covering dimension of $X$ is
-\[
-  \dim(X) \;=\; \max_{x \in X} \bigl|\{m \in M(X) : m \le x\}\bigr| - 1
-\]
-(with $\dim(\emptyset) = -1$). In particular:
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item $\dim(X) \le 0$ if and only if $X$ is normal;
-  \item $\dim(X) \le 1$ if and only if every point $x \in X$ lies above at most two minimal elements.
-\end{itemize}
-\end{theorem}
+\begin{proposition}[Consequences of semiregularity in finite $T_0$ spaces]
+\label{prop:sr-consequences}
+Let $X$ be a finite $T_0$ space.
+\begin{enumerate}
+  \item If $X$ is semiregular, then every nonmaximal element of $(X, \le)$ lies
+        below at least two distinct maximal elements of $(X, \le)$.
+  \item If $X$ is both semiregular and extremally disconnected, then $X$ is
+        discrete ($\mathrm{SR} \land \mathrm{ED} \implies \mathrm{Disc}$).
+  \item A $2$-layer poset (height at most $1$) is semiregular if and only if
+        every minimal element $x$ that is not maximal lies below at least two
+        maximal elements (i.e., $|M_x| \ge 2$ where
+        $M_x = \{m \text{ maximal} : x < m\}$), and for any distinct minimal
+        nonmaximal elements $x \neq y$, $M_y \not\subseteq M_x$.
+\end{enumerate}
+\end{proposition}
 
 \begin{proof}
-Every open set containing a minimal element $m$ contains $\up{m}$. Therefore, if $\mathcal{U}$ is any open cover of $X$, choosing for each $m \in M(X)$ an open set $U_m \in \mathcal{U}$ with $m \in U_m$ yields $\up{m} \subseteq U_m$, so the canonical open cover $\mathcal{M} = \{\up{m} : m \in M(X)\}$ refines every open cover of $X$. Conversely, any open cover $\mathcal{V}$ refining $\mathcal{M}$ must contain, for each $m \in M(X)$, some $V_m \in \mathcal{V}$ with $m \in V_m$; then $\up{m} \subseteq V_m$, and since $V_m \subseteq \up{m'}$ for some $m' \in M(X)$ forces $m' \le m$ and hence $m' = m$, we obtain $V_m = \up{m}$. Thus $\mathcal{M}$ is the unique minimal open refinement of itself, so $\dim(X) = \operatorname{ord}(\mathcal{M}) = \max_{x \in X} |\{m \in M(X) : x \in \up{m}\}| - 1$.
+(1) Suppose $y \in X$ is not maximal, and suppose for contradiction that $y$
+lies below a unique maximal element $m$ (so $y < m$ and every $z \ge y$
+satisfies $z \le m$). Applying the semiregularity criterion of
+\cref{thm:order-separation}(7) with $x = m$ and $y$: for every $z \ge y$, the
+common upper bound $w = m$ satisfies $m \le w$ and $z \le w$, so
+semiregularity forces $m \le y$, contradicting $y < m$.
+
+(2) Immediate from~(1) and \cref{thm:order-separation}(6): in an extremally
+disconnected space every element lies below a unique maximal element, so~(1)
+leaves no nonmaximal elements, making $X$ an antichain (discrete).
+
+(3) Let $X$ have height at most $1$ (every element is minimal or maximal).
+Necessity of $|M_x| \ge 2$ for every minimal nonmaximal $x$ is~(1). If
+$x \neq y$ are distinct minimal nonmaximal elements with $M_y \subseteq M_x$,
+then every $z \ge y$ either equals $y$ (which shares any $m \in M_y \subseteq M_x$
+as an upper bound with $x$) or belongs to $M_y \subseteq M_x$ (hence lies above
+$x$); thus $y \in \Int(\cl{\up{x}}) \setminus \up{x}$, violating $\mathrm{SR}$.
+Conversely, assume $|M_x| \ge 2$ for all minimal nonmaximal $x$ and
+$M_y \not\subseteq M_x$ for all distinct minimal nonmaximal $x \neq y$. For any
+isolated point $p$ (both minimal and maximal), $\up{p} = \{p\}$ is clopen and
+hence regular open. For any non-isolated maximal element $m$, $\up{m} = \{m\}$;
+if $y < m$ then $y$ is minimal nonmaximal, so $|M_y| \ge 2$ gives a maximal
+$m' \neq m$ with $y < m'$, whence $z = m' \ge y$ shares no upper bound with $m$
+and $y \notin \Int(\cl{\{m\}})$; thus $\Int(\cl{\{m\}}) = \{m\}$. Finally, for
+any minimal nonmaximal element $x$, $\up{x} = \{x\} \cup M_x$; if
+$y \in \Int(\cl{\up{x}})$, then every maximal $m \ge y$ must meet $\up{x}$ and
+hence belong to $M_x$. If $y$ is maximal then $y \in M_x \subseteq \up{x}$; if
+$y$ is minimal nonmaximal then $M_y \subseteq M_x$, which by assumption forces
+$y = x \in \up{x}$. Thus every $\up{x}$ is regular open, proving $\mathrm{SR}$.
 \end{proof}
+
+Notice how cleanly~(3) decides small $2$-layer spaces: in the $4$-point crown
+$C_4 = \{a_1, a_2\} < \{b_1, b_2\}$ where every $a_i < b_j$, we have
+$M_{a_1} = M_{a_2} = \{b_1, b_2\}$, so $a_2 \in \Int(\cl{\up{a_1}}) \setminus
+\up{a_1}$ and $C_4$ is \emph{not} semiregular! By contrast, the $6$-point crown
+$C_6$ (a $6$-cycle of $3$ minimal and $3$ maximal elements, each minimal below
+$2$ maximal elements with distinct $2$-element sets $M_a$) \emph{is}
+semiregular.
+
+\begin{table}[htbp]
+\centering
+\caption{Family~1 profiles ($9$ properties) on small canonical finite $T_0$ spaces.}
+\label{tab:family1-examples}
+\begin{tabular}{lccccccccc}
+\toprule
+Space & $\emptyset$ & $|X|=1$ & $\mathrm{Ind}$ & $\mathrm{Disc}$ & $\mathrm{ADisc}$ & $T_4^*$ & $T_5^*$ & $\mathrm{SR}$ & $\mathrm{ED}$ \\
+\midrule
+$\emptyset$ & 1 & 0 & 1 & 1 & 0 & 1 & 1 & 1 & 1 \\
+$\{*\}$ & 0 & 1 & 1 & 1 & 0 & 1 & 1 & 1 & 1 \\
+$D_2$ & 0 & 0 & 0 & 1 & 0 & 1 & 1 & 1 & 1 \\
+$\mathbb{S}$ (2-chain) & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 0 & 1 \\
+$V = \{p < s_1, s_2\}$ & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 0 \\
+$\Lambda = \{a_1, a_2 < t\}$ & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 \\
+$C_3$ (3-chain) & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 0 & 1 \\
+$C_4$ (4-crown) & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+$C_6$ (6-crown) & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:family1-examples} illustrates how cleanly the nine properties of
+Family~1 separate small posets. Notice in particular how $T_4^*$ and $T_5^*$
+diverge as soon as a connected component has a unique bottom element $\bot$
+together with a diamond $\{a, b\} < c$ above it: the $5$-point diamond
+$\{\bot < a, b < \top\}$ is normal ($T_4^*$, since every element lies above
+$\bot$) and extremally disconnected ($\mathrm{ED}$, since every element lies
+below $\top$), yet fails complete normality ($T_5^*$) because $\dn{\top}$ is
+not a chain.

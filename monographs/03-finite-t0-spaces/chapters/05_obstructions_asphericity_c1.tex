@@ -1,64 +1,264 @@
 \chapter{Asphericity, Hurewicz--Whitehead, and Simple Connectedness in Dimension One}
 \label{ch:obstructions-asphericity-c1}
 
-Completing the obstruction theory over all thirty-two properties ($2{,}260$ profiles) requires three deeper algebraic-topological theorems: Hatcher's Proposition~2.45 for finite-dimensional aspherical complexes, the Hurewicz--Whitehead acyclicity criterion, and the theorem that covering dimension at most one together with the fixed-point property forces simple connectedness.
+\begin{summarybox}[Chapter Roadmap]
+This chapter proves the final twelve irredundant exclusion clauses of \cref{app:theorems}, completing the full eighty-three-clause obstruction theory for finite $T_0$ spaces across all thirty-two study properties:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Hatcher's Proposition~2.45 and its five corollaries} (\cref{thm:hatcher-245,cor:hatcher-245}, Clauses~39, 64, 66, 77, 79, and~83): every finite-dimensional aspherical complex has torsion-free $\pi_1$, forcing abelian-$\pi_1$ aspherical components to be tori $T^r$;
+  \item \textbf{The Hurewicz--Whitehead acyclicity criterion} (\cref{thm:hurewicz-acyclic}, Clause~65): every simply connected integrally acyclic finite $T_0$ space is aspherical;
+  \item \textbf{The Free Fundamental Group Theorem in covering dimension~$\le 1$} (\cref{thm:obs-dim1-alg}, Clauses~27, 60, 61, and~82): every connected finite $T_0$ space of covering dimension at most $1$ has a free fundamental group $F_r$;
+  \item \textbf{Simple connectedness from $\FPP$ in covering dimension~$\le 1$} (\cref{thm:conjecture-c1}, Clause~59): combining the no-cycles lemma (\cref{lem:c1-acyclic}) and the unsplit-overlaps lemma (\cref{lem:c1-unsplit}) forces the free-group rank $r$ to vanish.
+\end{enumerate}
+We close in \cref{sec:deduction-ladder} with the complete eighty-three-clause deduction ladder down to the exact upper bound of $2{,}260$ profiles.
+\end{summarybox}
 
 \section{Hatcher's Proposition 2.45 and Its Corollaries}
+\label{sec:hatcher-245}
 
-\begin{theorem}[Torsion-freeness of $\pi_1$ for aspherical finite $T_0$ spaces \cite{hatcher2002}]
+A finite $T_0$ space $X$ has a finite-dimensional simplicial model $|\Ord(X)|$ (\cref{thm:mccord}). That finite-dimensionality imposes a profound algebraic restriction on aspherical spaces, originally observed by P.~A.~Smith and presented in Hatcher~\cite[Proposition~2.45]{hatcher2002}: no nontrivial finite group can act freely on a finite-dimensional contractible CW-complex.
+
+\begin{theorem}[Torsion-freeness of $\pi_1$ for aspherical finite $T_0$ spaces; Clause~(39) \cite{hatcher2002}]
 \label{thm:hatcher-245}
-Let $X$ be an aspherical finite $T_0$ space. Then for every $x \in X$, the fundamental group $\pi_1(X, x)$ is torsion-free.
+Let $X$ be an aspherical finite $T_0$ space. Then for every $x \in X$, the fundamental group $\pi_1(X, x)$ is torsion-free. That is, Clause~(39) holds:
+\[
+  \mathrm{Asph} \;\Rightarrow\; \mathrm{TF}\pi_1.
+\]
 \end{theorem}
 
 \begin{proof}
-Suppose for contradiction that $G = \pi_1(X, x)$ contains a nontrivial finite cyclic subgroup $C_p$ of prime order $p$. Let $K = |\Ord(X_0)|$ be the finite-dimensional simplicial model of the component $X_0$ containing $x$ (\cref{thm:mccord}). Since $X_0$ is aspherical, the universal cover $\widetilde{K}$ is contractible, and the quotient $Y = \widetilde{K} / C_p$ is a CW-complex of finite dimension $d = \dim(K) < \infty$ with universal cover $\widetilde{K}$ and fundamental group $C_p$. Hence $Y$ is a $K(C_p, 1)$, so its homology coincides with the group homology $H_*(C_p; \Z)$. Since $Y$ has no cells above dimension $d$, $H_k(Y; \Z) = 0$ for all $k > d$. Yet the standard periodic free $\Z[C_p]$-resolution of $\Z$ gives $H_{2m-1}(C_p; \Z) \cong \Z/p \neq 0$ for every $m \ge 1$ \cite{hatcher2002}, a contradiction.
+Fix $x \in X$, let $X_0$ be the connected component of $x$, and let $K = |\Ord(X_0)|$ be the connected finite simplicial complex weakly homotopy equivalent to $X_0$ (\cref{thm:mccord}). Then $G = \pi_1(X, x) \cong \pi_1(K, z)$ (where $\mu_X(z) = x$), $K$ has finite dimension $d = \dim(K) \le |X_0| - 1 < \infty$, and $\pi_n(K, z) \cong \pi_n(X_0, x) = 0$ for all $n \ge 2$.
+
+Suppose for contradiction that $G$ contains a nontrivial element of finite order. Raising it to a suitable power produces an element of prime order $p$, generating a cyclic subgroup $C_p \le G$ of order $p$. Let $p_{\mathrm{univ}} \colon \widetilde{K} \to K$ be the universal covering space of $K$. Because $K$ is a connected $d$-dimensional CW-complex, $\widetilde{K}$ inherits a $d$-dimensional CW-complex structure on which $G$ acts freely and cellularly by deck transformations. Moreover, $\pi_1(\widetilde{K}) = 1$ and $\pi_n(\widetilde{K}) \cong \pi_n(K) = 0$ for all $n \ge 2$, so by Whitehead's theorem~\cite[Theorem~4.5]{hatcher2002} the CW-complex $\widetilde{K}$ is contractible.
+
+Consider the intermediate covering space $Y = \widetilde{K} / C_p$. Because $C_p$ acts freely and cellularly on $\widetilde{K}$, the quotient $Y$ is a CW-complex of dimension $d < \infty$ with universal cover $\widetilde{K}$ (contractible) and fundamental group $\pi_1(Y) \cong C_p$; in other words, $Y$ is a $d$-dimensional Eilenberg--MacLane space $K(C_p, 1)$. On the one hand, since $Y$ has no cells in dimension strictly greater than $d$, its cellular chain complex vanishes above degree $d$, forcing
+\[
+  H_k(Y; \Z) \;=\; 0 \qquad \text{for all } k > d.
+\]
+On the other hand, any two CW-complexes of type $K(C_p, 1)$ are homotopy equivalent~\cite[Theorem~1B.9]{hatcher2002}, so $H_*(Y; \Z)$ coincides with the homology of the infinite lens space $L^\infty_p = S^\infty / C_p$ (equivalently, the group homology $H_*(C_p; \Z)$ computed from the standard $2$-periodic free $\Z[C_p]$-resolution of $\Z$~\cite[Example~2.43]{hatcher2002}):
+\[
+  H_{2m-1}(Y; \Z) \;\cong\; H_{2m-1}(C_p; \Z) \;\cong\; \Z / p\Z \;\neq\; 0 \qquad \text{for every } m \ge 1.
+\]
+Choosing $m$ so that $2m - 1 > d$ yields a contradiction. Therefore $\pi_1(X, x)$ has no nontrivial torsion elements.
 \end{proof}
 
-\begin{corollary}[Corollaries of \cref{thm:hatcher-245}]
+\begin{corollary}[Corollaries of Hatcher's Proposition~2.45]
 \label{cor:hatcher-245}
-Let $X$ be an aspherical finite $T_0$ space.
-\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Finite $\pi_1$ forces acyclicity and $\chi > 0$:} If $\pi_1(X, x)$ is finite on every component, then being torsion-free it is trivial on every component. Hence every component is simply connected and aspherical, therefore weakly contractible (integrally acyclic); if $X$ is nonempty then $\chi(X) = |\pi_0(X)| > 0$.
-  \item \textbf{Abelian $\pi_1$ forces torsion-free homology:} If $\pi_1(X, x)$ is abelian on every component, then being finitely generated (as $|\Ord(X)|$ is a finite simplicial complex) and torsion-free, each component has $\pi_1(X_i) \cong \Z^{r_i}$. Since $K(\Z^{r_i}, 1) \simeq T^{r_i}$ is unique up to homotopy equivalence among CW-complexes, each component has $H_k(X_i; \Z) \cong H_k(T^{r_i}; \Z) \cong \Z^{\binom{r_i}{k}}$, which is torsion-free.
-  \item \textbf{Torus Euler rule:} If $X$ is connected, aspherical, and has infinite abelian $\pi_1(X) \cong \Z^r$ ($r \ge 1$), then $\chi(X) = \chi(T^r) = (1 - 1)^r = 0$.
+Let $X$ be a finite $T_0$ space. The following five exclusion clauses hold:
+\begin{enumerate}[leftmargin=2.4em,itemsep=2pt]
+  \item[(64)] $\mathrm{SC} \wedge \mathrm{Asph} \Rightarrow \mathrm{Acyc}$.
+  \item[(66)] $\mathrm{Asph} \wedge \mathrm{Ab}\pi_1 \Rightarrow \mathrm{TF}H$.
+  \item[(77)] $\mathrm{Asph} \wedge \mathrm{Fin}\pi_1 \wedge (\chi = 0) \Rightarrow \emptyset$.
+  \item[(79)] $H\text{-sp.} \wedge \mathrm{Asph} \wedge \mathrm{Ab}\pi_1 \wedge (\chi = 0) \Rightarrow \bot$.
+  \item[(83)] $\mathrm{C} \wedge \mathrm{Asph} \wedge \mathrm{Ab}\pi_1 \Rightarrow \mathrm{Fin}\pi_1 \vee (\chi = 0)$.
 \end{enumerate}
 \end{corollary}
 
-\section{The Hurewicz--Whitehead Acyclicity Theorem}
+\begin{proof}
+We establish all five clauses in order, writing $X = \bigsqcup_{i=1}^m X_i$ for the connected-component decomposition of $X$ ($m = 0$ if $X = \emptyset$).
 
-\begin{theorem}[Hurewicz--Whitehead acyclicity criterion]
+\medskip
+\noindent\emph{Clause~(64):} Suppose $X$ is simply connected ($\mathrm{SC}$) and aspherical ($\mathrm{Asph}$). Then $X$ is nonempty and path-connected, and by McCord's theorem (\cref{thm:mccord}) the connected finite simplicial complex $K = |\Ord(X)|$ satisfies $\pi_n(K) = 0$ for all $n \ge 1$. Applying Whitehead's theorem~\cite[Theorem~4.5]{hatcher2002} to the constant map $K \to \{*\}$ shows that $K$ is contractible. Hence $\tilde{H}_n(X; \Z) \cong \tilde{H}_n(K; \Z) = 0$ for all $n \ge 0$, so $X$ is integrally acyclic ($\mathrm{Acyc}$).
+
+\medskip
+\noindent\emph{Clause~(66):} Suppose $X$ is aspherical and $\pi_1(X, x)$ is abelian for every $x \in X$. For each connected component $X_i$, let $K_i = |\Ord(X_i)|$. Since $K_i$ is a connected finite simplicial complex, its fundamental group $G_i = \pi_1(K_i) \cong \pi_1(X_i)$ is finitely generated (by the edges outside a spanning tree of its $1$-skeleton). By hypothesis $G_i$ is abelian, and by \cref{thm:hatcher-245} $G_i$ is torsion-free. By the structure theorem for finitely generated abelian groups, $G_i \cong \Z^{r_i}$ for some integer $r_i \ge 0$.
+
+Now both $K_i$ and the $r_i$-dimensional torus $T^{r_i} = (S^1)^{r_i}$ (with $T^0 = \{*\}$) are connected CW-complexes of type $K(\Z^{r_i}, 1)$. By uniqueness of Eilenberg--MacLane CW-complexes up to homotopy equivalence~\cite[Theorem~1B.9]{hatcher2002}, $K_i \simeq T^{r_i}$. By the K\"unneth theorem,
+\[
+  H_k(X_i; \Z) \;\cong\; H_k(K_i; \Z) \;\cong\; H_k(T^{r_i}; \Z) \;\cong\; \Z^{\binom{r_i}{k}} \qquad \text{for all } k \ge 0,
+\]
+which is a free (hence torsion-free) abelian group. Taking the direct sum over all components $i = 1, \dots, m$ shows that $H_k(X; \Z) \cong \bigoplus_{i=1}^m H_k(X_i; \Z)$ is torsion-free for every $k \ge 0$, proving $\mathrm{TF}H$.
+
+\medskip
+\noindent\emph{Clause~(77):} Suppose $X$ is aspherical, has finite $\pi_1$ on every component, and satisfies $\chi(X) = 0$. On each component $X_i$, the group $\pi_1(X_i)$ is both finite and torsion-free (\cref{thm:hatcher-245}), hence trivial. Thus each component $X_i$ is simply connected and aspherical, hence integrally acyclic by Clause~(64), giving $\chi(X_i) = 1$. Summing over all components yields
+\[
+  0 \;=\; \chi(X) \;=\; \sum_{i=1}^m \chi(X_i) \;=\; m \;=\; |\pi_0(X)|,
+\]
+so $m = 0$ and $X = \emptyset$.
+
+\medskip
+\noindent\emph{Clause~(79):} Suppose for contradiction that $X$ is an $H$-space, is aspherical, has abelian $\pi_1$, and satisfies $\chi(X) = 0$. Because $X$ is an $H$-space, \cref{thm:finite-hspaces}(2) implies that at least one connected component $X_1$ of $X$ is contractible, so $\chi(X_1) = 1$. For every remaining component $X_i$ ($2 \le i \le m$), the proof of Clause~(66) shows that $|\Ord(X_i)| \simeq T^{r_i}$ for some integer $r_i \ge 0$. The Euler characteristic of the $r_i$-torus is
+\[
+  \chi(X_i) \;=\; \chi(T^{r_i}) \;=\; \sum_{k=0}^{r_i} (-1)^k \binom{r_i}{k} \;=\;
+  \begin{cases}
+    1 & \text{if } r_i = 0,\\
+    (1 - 1)^{r_i} = 0 & \text{if } r_i \ge 1.
+  \end{cases}
+\]
+In particular, $\chi(X_i) \ge 0$ for every component $X_i$. Summing over all components gives
+\[
+  \chi(X) \;=\; \chi(X_1) + \sum_{i=2}^m \chi(X_i) \;\ge\; 1 \;>\; 0,
+\]
+contradicting $\chi(X) = 0$.
+
+\medskip
+\noindent\emph{Clause~(83):} Suppose $X$ is connected, aspherical, and has abelian $\pi_1$. If $X = \emptyset$, then $\chi(\emptyset) = 0$ (and $\mathrm{Fin}\pi_1$ holds vacuously). If $X \neq \emptyset$, then as in Clause~(66) we have $\pi_1(X) \cong \Z^r$ and $|\Ord(X)| \simeq T^r$ for some $r \ge 0$. If $r = 0$, then $\pi_1(X) = 1$ is finite ($\mathrm{Fin}\pi_1$). If $r \ge 1$, then $\chi(X) = \chi(T^r) = (1 - 1)^r = 0$. Thus $\mathrm{Fin}\pi_1 \vee (\chi = 0)$ always holds.
+\end{proof}
+
+\section{The Hurewicz--Whitehead Acyclicity Criterion}
+\label{sec:hurewicz-acyclic}
+
+Clause~(64) above shows that $\mathrm{SC} \wedge \mathrm{Asph} \Rightarrow \mathrm{Acyc}$. The converse implication---Clause~(65)---follows directly from the classical Hurewicz theorem.
+
+\begin{theorem}[Hurewicz--Whitehead acyclicity criterion; Clause~(65)]
 \label{thm:hurewicz-acyclic}
-Every simply connected, integrally acyclic finite $T_0$ space is aspherical.
+Every simply connected, integrally acyclic finite $T_0$ space is aspherical. That is, Clause~(65) holds:
+\[
+  \mathrm{SC} \wedge \mathrm{Acyc} \;\Rightarrow\; \mathrm{Asph}.
+\]
 \end{theorem}
 
 \begin{proof}
-Let $X$ be simply connected and integrally acyclic ($\tilde{H}_n(X; \Z) = 0$ for all $n \ge 0$). By McCord's theorem (\cref{thm:mccord}), the finite simplicial complex $K = |\Ord(X)|$ is also simply connected and integrally acyclic. We prove $\pi_n(K) = 0$ for all $n \ge 1$ by strong induction on $n$: the base case $n = 1$ holds by simple connectedness, and if $\pi_k(K) = 0$ for all $1 \le k < n$ ($n \ge 2$), then the Hurewicz theorem \cite[Theorem~4.32]{hatcher2002} yields an isomorphism $\pi_n(K) \xrightarrow{\cong} H_n(K; \Z) = 0$. Hence $\pi_n(X) \cong \pi_n(K) = 0$ for all $n \ge 2$, so $X$ is aspherical.
+Let $X$ be simply connected ($\mathrm{SC}$) and integrally acyclic ($\mathrm{Acyc}$). Then $X$ is nonempty and path-connected, $\pi_1(X, x) = 1$, and $\tilde{H}_n(X; \Z) = 0$ for all $n \ge 0$. By McCord's theorem (\cref{thm:mccord}), the connected finite simplicial complex $K = |\Ord(X)|$ is also simply connected and satisfies $H_n(K; \Z) = 0$ for all $n \ge 1$.
+
+We prove by strong induction on $n \ge 1$ that $\pi_n(K) = 0$. The base case $n = 1$ holds by simple connectedness of $K$. For the inductive step, let $n \ge 2$ and assume $\pi_k(K) = 0$ for all $1 \le k < n$, so that $K$ is $(n-1)$-connected. By the Hurewicz theorem~\cite[Theorem~4.32]{hatcher2002}, the Hurewicz homomorphism
+\[
+  h_n \colon \pi_n(K) \xrightarrow{\;\cong\;} H_n(K; \Z)
+\]
+is an isomorphism. Since $H_n(K; \Z) = 0$, we obtain $\pi_n(K) = 0$. By induction, $\pi_n(X, x) \cong \pi_n(K) = 0$ for all $n \ge 2$, so $X$ is aspherical.
 \end{proof}
 
-\section{Simple Connectedness in Covering Dimension at Most One}
+\section{Free Fundamental Groups in Covering Dimension at Most One}
+\label{sec:dim1-free-pi1}
 
-We now prove the final major obstruction of the 32-property classification: in Lebesgue covering dimension at most $1$, the fixed-point property forces simple connectedness. Let $P$ be a finite poset, let $M(P)$ denote its set of minimal elements, and let $G(P)$ be the \emph{minimal-point graph} on vertex set $M(P)$ in which distinct $m, n \in M(P)$ are adjacent whenever $\up{m} \cap \up{n} \neq \emptyset$. For any $x \in P$, write $M(x) = \{m \in M(P) : m \le x\}$; by \cref{thm:finite-covering-dim}, $\dim(P) \le 1$ means $1 \le |M(x)| \le 2$ for every $x \in P$.
+A remarkable phenomenon separates covering dimension $\dim(P) \le 1$ from higher covering dimensions: although a finite $T_0$ space with $\dim(P) \le 1$ can have arbitrary height and non-trivial higher homotopy groups (for instance, the minimal $2$-sphere $\Sigma C_4$ has only two minimal elements and therefore $\dim(\Sigma C_4) = 1$!), its fundamental group is \emph{always free}.
+
+Let $P$ be a finite poset, let $M(P)$ denote its set of minimal elements, and for each $x \in P$ write $M(x) = \{m \in M(P) : m \le x\}$. By \cref{thm:finite-covering-dim}, $\dim(P) \le 1$ means that $1 \le |M(x)| \le 2$ for every $x \in P$, or equivalently that the canonical minimal-point open cover $\mathcal{U} = \{\up{m} : m \in M(P)\}$ has \emph{empty triple intersections}: $\up{m_1} \cap \up{m_2} \cap \up{m_3} = \emptyset$ for any three distinct $m_1, m_2, m_3 \in M(P)$.
+
+Associated to any finite poset $P$ with $\dim(P) \le 1$, define its \emph{overlap multigraph} $\Gamma(P)$ as follows:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item the vertices of $\Gamma(P)$ are the minimal elements $m \in M(P)$;
+  \item for each unordered pair $\{m, n\}$ of distinct minimal elements and each connected component $C$ of the pairwise overlap $U_{mn} = \up{m} \cap \up{n}$, there is an edge $e_C$ joining $m$ and $n$.
+\end{itemize}
+Notice that the underlying simple graph of $\Gamma(P)$ is the \emph{minimal-point graph} $G(P)$ (where $m \neq n$ are adjacent whenever $U_{mn} \neq \emptyset$). Because $\dim(P) \le 1$, every pairwise overlap $U_{mn}$ is an upper set (if $x \in U_{mn}$ and $y \ge x$, then $m, n \le y$, so $y \in U_{mn}$), and distinct pairwise overlaps $U_{mn}$ and $U_{m'n'}$ are disjoint.
+
+\begin{theorem}[Free fundamental groups in covering dimension $\le 1$]
+\label{thm:obs-dim1-alg}
+Let $P$ be a finite $T_0$ space with Lebesgue covering dimension $\dim(P) \le 1$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Structure theorem:} For every connected component $P_0$ of $P$ and every basepoint $x_0 \in P_0$, the fundamental group $\pi_1(P_0, x_0)$ is a free group $F_r$ of rank
+  \[
+    r \;=\; |E(\Gamma(P_0))| - |M(P_0)| + 1,
+  \]
+  where $|E(\Gamma(P_0))| = \sum_{\{m,n\}} |\pi_0(\up{m} \cap \up{n})|$ is the total number of connected components of pairwise overlaps in $P_0$.
+\end{enumerate}
+Consequently, the following four exclusion clauses of \cref{app:theorems} hold for every finite $T_0$ space $P$:
+\begin{enumerate}[leftmargin=2.4em,itemsep=2pt]
+  \item[(27)] $(\dim \le 1) \Rightarrow \mathrm{TF}\pi_1$.
+  \item[(60)] $(\dim \le 1) \wedge \mathrm{Asph} \Rightarrow \mathrm{TF}H$.
+  \item[(61)] $(\dim \le 1) \wedge (H_1 = 0) \Rightarrow \mathrm{Fin}\pi_1$.
+  \item[(82)] $(\dim \le 1) \wedge \mathrm{C} \wedge \mathrm{Asph} \wedge (\chi = 0) \Rightarrow \mathrm{Ab}\pi_1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Proof of~(1):} Let $P_0$ be a connected component of $P$, and fix a basepoint $m_0 \in M(P_0)$. Because $P_0$ is connected, every pair of vertices in $M(P_0)$ is joined by a comparability fence in $P_0$; passing to the sequence of minimal elements below the vertices of that fence shows that the overlap multigraph $\Gamma = \Gamma(P_0)$ is connected. Fix a spanning tree $T$ of $\Gamma$, and orient every edge $e_C \in E(\Gamma)$ from one endpoint $s(e_C) \in M(P_0)$ to the other $t(e_C) \in M(P_0)$. There are precisely $r = |E(\Gamma)| - |M(P_0)| + 1$ non-tree edges $E(\Gamma) \setminus E(T)$.
+
+We prove $\pi_1(P_0, m_0) \cong F_r$ by constructing a natural bijection $\operatorname{Hom}(\pi_1(P_0, m_0), H) \cong H^r$ for every group $H$ (which yields $\pi_1(P_0, m_0) \cong F_r$ by the Yoneda lemma; geometrically, this is the Seifert--van Kampen theorem applied to the contractible open cover $\{\up{m} : m \in M(P_0)\}$ whose pairwise overlaps $C$ map trivially into $\pi_1(\up{m}) = 1$ and have empty triple intersections).
+
+By McCord's theorem (\cref{thm:mccord}), $\pi_1(P_0, m_0) \cong \pi_1(|\Ord(P_0)|, m_0)$. By the standard edge-path presentation of the fundamental group of a simplicial complex~\cite{hatcher2002}, a group homomorphism $\rho \colon \pi_1(|\Ord(P_0)|, m_0) \to H$ corresponds bijectively to an equivalence class of \emph{$1$-cocycles} $L \colon \{(a, b) \in P_0^2 : a < b\} \to H$ satisfying the triangle identity
+\[
+  L(a, c) \;=\; L(a, b)\,L(b, c) \qquad \text{whenever } a < b < c,
+\]
+where two $1$-cocycles $L, L'$ are equivalent (cohomologous) if and only if there exists a gauge function $\Phi \colon P_0 \to H$ with $\Phi(m_0) = 1$ such that $L'(a, b) = \Phi(a)^{-1}\,L(a, b)\,\Phi(b)$ for all $a < b$.
+
+Given any $1$-cocycle $L$, extend $L$ to all pairs $a \le b$ by setting $\varepsilon(a, a) = 1$ and $\varepsilon(a, b) = L(a, b)$ for $a < b$, so $\varepsilon(a, c) = \varepsilon(a, b)\,\varepsilon(b, c)$ for all $a \le b \le c$. For each $m \in M(P_0)$, define the local potential $\psi_m \colon \up{m} \to H$ by $\psi_m(x) = \varepsilon(m, x)$; it satisfies $\psi_m(y) = \psi_m(x)\,\varepsilon(x, y)$ whenever $m \le x \le y$. For each oriented edge $e_C = (m \to n)$ of $\Gamma$ (corresponding to a connected component $C$ of $U_{mn}$) and any $x \in C$, define the transition element
+\[
+  \tau_{mn}(x) \;=\; \psi_m(x)\,\psi_n(x)^{-1} \;\in\; H.
+\]
+Whenever $x \le y$ in $C$, we compute
+\[
+  \tau_{mn}(y) \;=\; \psi_m(x)\varepsilon(x, y)\bigl(\psi_n(x)\varepsilon(x, y)\bigr)^{-1} \;=\; \psi_m(x)\psi_n(x)^{-1} \;=\; \tau_{mn}(x).
+\]
+Thus $\tau_{mn}$ is constant along all comparabilities in $C$. Since $C$ is a connected component of $U_{mn}$, $\tau_{mn}(x)$ takes a single constant value $\tau(e_C) \in H$ for all $x \in C$.
+
+Under a gauge transformation $L'(a, b) = \Phi(a)^{-1} L(a, b) \Phi(b)$ with $\Phi(m_0) = 1$, we have $\psi'_m(x) = \Phi(m)^{-1}\psi_m(x)\Phi(x)$, so $\tau'(e_C) = \Phi(m)^{-1}\tau(e_C)\Phi(n)$. Walking outward from the root $m_0$ along the spanning tree $T$ of $\Gamma$ uniquely determines values $g(m) \in H$ for all $m \in M(P_0)$ with $g(m_0) = 1$ such that $g(m)^{-1}\tau(e)g(n) = 1$ for every tree edge $e = (m \to n) \in E(T)$. Setting $\Phi(x) = \psi_{\mu(x)}(x)^{-1} g(\mu(x))^{-1}$ (for a chosen $\mu(x) \in M(x)$) normalises $L$ to a unique canonical representative in its cohomology class whose transition values are $1$ on $E(T)$ and $\tilde{\tau}(e) = g(s(e))^{-1}\tau(e)g(t(e)) \in H$ on the $r$ non-tree edges $e \in E(\Gamma) \setminus E(T)$.
+
+Conversely, given any $r$-tuple $(h_e)_{e \in E(\Gamma) \setminus E(T)} \in H^r$, set $h_e = 1$ for $e \in E(T)$ and define $L(a, b)$ for $a < b$ in $P_0$ by:
+\[
+  L(a, b) \;=\;
+  \begin{cases}
+    1 & \text{if } M(a) = M(b),\\
+    1 & \text{if } M(a) = \{s(e_C)\} \text{ and } b \in C \subseteq U_{s(e_C), t(e_C)},\\
+    h_{e_C}^{-1} & \text{if } M(a) = \{t(e_C)\} \text{ and } b \in C \subseteq U_{s(e_C), t(e_C)}.
+  \end{cases}
+\]
+To verify the triangle identity $L(a, c) = L(a, b) L(b, c)$ for $a < b < c$, note that $\dim(P_0) \le 1$ forces $1 \le |M(a)| \le |M(b)| \le |M(c)| \le 2$, leaving only four cases for $(|M(a)|, |M(b)|, |M(c)|)$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item $(1, 1, 1)$ or $(2, 2, 2)$: $M(a) = M(b) = M(c)$, so $1 = 1 \cdot 1$.
+  \item $(1, 1, 2)$: $M(a) = M(b) \subsetneq M(c)$, so $L(a, b) = 1$ and $L(a, c) = L(b, c)$ (both depend only on $M(a)$ and the component $C$ containing $c$).
+  \item $(1, 2, 2)$: $M(a) \subsetneq M(b) = M(c)$, and $b < c$ implies $b$ and $c$ lie in the \emph{same} connected component $C$ of $U_{mn}$; hence $L(b, c) = 1$ and $L(a, c) = L(a, b)$.
+\end{itemize}
+For this $1$-cocycle, $\psi_{s(e_C)}(x) = 1$ and $\psi_{t(e_C)}(x) = h_{e_C}^{-1}$ on $C$, recovering $\tau(e_C) = h_{e_C}$. Moreover, two such cocycles with the same non-tree labels $(h_e)$ are identical, and any gauge transformation preserving $\tau(e) = 1$ on $T$ with $\Phi(m_0) = 1$ has $\Phi(m) = 1$ for all $m \in M(P_0)$, fixing every $h_e$. Thus $\operatorname{Hom}(\pi_1(P_0, m_0), H) \cong H^r$ naturally in $H$, proving $\pi_1(P_0, m_0) \cong F_r$.
+
+\medskip
+\noindent\textbf{Proof of the four exclusion clauses:} Write $P = \bigsqcup_{i=1}^k P_i$ for the connected components of $P$. By~(1), $\pi_1(P_i) \cong F_{r_i}$ for each $i = 1, \dots, k$.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Clause~(27):} Every free group $F_{r_i}$ is torsion-free~\cite{lyndon-schupp1977}, so $\pi_1(P, x)$ is torsion-free for every $x \in P$ ($\mathrm{TF}\pi_1$).
+  \item \emph{Clause~(61):} If $H_1(P; \Z) = 0$, then on every component $P_i$ we have $\Z^{r_i} \cong F_{r_i}^{\mathrm{ab}} \cong H_1(P_i; \Z) = 0$, forcing $r_i = 0$. Hence $\pi_1(P_i) \cong F_0 = 1$ is finite on every component ($\mathrm{Fin}\pi_1$).
+  \item \emph{Clause~(60):} If $P$ is aspherical, then for each component $P_i$ the finite simplicial complex $|\Ord(P_i)|$ is a CW-complex of type $K(F_{r_i}, 1)$. Since the wedge of $r_i$ circles $\bigvee^{r_i} S^1$ (a point if $r_i = 0$) is also a CW-complex of type $K(F_{r_i}, 1)$, uniqueness of Eilenberg--MacLane spaces~\cite[Theorem~1B.9]{hatcher2002} yields $|\Ord(P_i)| \simeq \bigvee^{r_i} S^1$. Thus $H_0(P_i; \Z) \cong \Z$, $H_1(P_i; \Z) \cong \Z^{r_i}$, and $H_n(P_i; \Z) = 0$ for all $n \ge 2$, all of which are torsion-free. Summing over $i$ proves $\mathrm{TF}H$.
+  \item \emph{Clause~(82):} Suppose $P$ is connected, aspherical, has $\dim(P) \le 1$, and satisfies $\chi(P) = 0$. If $P = \emptyset$, $\mathrm{Ab}\pi_1$ holds vacuously. If $P \neq \emptyset$, then as in Clause~(60) we have $|\Ord(P)| \simeq \bigvee^r S^1$, whose Euler characteristic is
+  \[
+    \chi(P) \;=\; \chi\!\left(\bigvee\nolimits^r S^1\right) \;=\; 1 - r.
+  \]
+  The hypothesis $\chi(P) = 0$ therefore forces $r = 1$, so $\pi_1(P) \cong F_1 \cong \Z$, which is abelian ($\mathrm{Ab}\pi_1$). \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Simple Connectedness from $\FPP$ in Covering Dimension at Most One}
+\label{sec:conjecture-c1}
+
+We now prove the final exclusion clause of the entire thirty-two-property classification: Clause~(59), asserting that in Lebesgue covering dimension at most $1$, the fixed-point property forces simple connectedness. By \cref{thm:obs-dim1-alg}(1), a connected finite $T_0$ space $P$ with $\dim(P) \le 1$ is simply connected if and only if its overlap multigraph $\Gamma(P)$ is a tree---that is, if and only if:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item the underlying simple minimal-point graph $G(P)$ is acyclic (\cref{lem:c1-acyclic}), and
+  \item every nonempty pairwise overlap $U_{mn} = \up{m} \cap \up{n}$ is connected, so $\Gamma(P)$ has no parallel edges (\cref{lem:c1-unsplit}).
+\end{enumerate}
+Both properties are forced by $\FPP$: any cycle in $G(P)$ yields a fixed-point-free retraction onto a crown, while any disconnected pairwise overlap yields a fixed-point-free retraction onto a $4$-point crown $C_4$.
 
 \begin{lemma}[No cycles in the minimal-point graph]
 \label{lem:c1-acyclic}
-If $P$ is a finite poset with $\dim(P) \le 1$ and $\FPP$, then $G(P)$ is acyclic.
+If $P$ is a finite poset with $\dim(P) \le 1$ and $\FPP$, then the minimal-point graph $G(P)$ is acyclic.
 \end{lemma}
 
 \begin{proof}
-Suppose for contradiction that $G(P)$ contains a cycle, and let $C = (m_0, m_1, \dots, m_{g-1}, m_0)$ be a cycle of minimum length $g \ge 3$ (the girth of $G(P)$). Because $C$ has minimum length, $C$ is \emph{isometric} in $G(P)$: for all $0 \le i, j < g$, $\operatorname{dist}_{G(P)}(m_i, m_j) = \min(|i - j|, g - |i - j|)$ (otherwise a shorter path between $m_i$ and $m_j$ combined with one of the two arcs of $C$ would yield a cycle of length strictly less than $g$).
+Suppose for contradiction that $G(P)$ contains a cycle, and let $C = (m_0, m_1, \dots, m_{g-1}, m_0)$ be a cycle of minimum length $g \ge 3$ (the girth of $G(P)$). Because $C$ has minimum length, $C$ is \emph{isometric} in $G(P)$: for all $0 \le i, j < g$, the graph distance in $G(P)$ equals the cycle distance,
+\[
+  \operatorname{dist}_{G(P)}(m_i, m_j) \;=\; \min(|i - j|,\, g - |i - j|),
+\]
+for otherwise a shorter path in $G(P)$ between $m_i$ and $m_j$ combined with one of the two arcs of $C$ would form a closed walk containing a simple cycle of length strictly less than $g$.
 
-For each $i \in \Z/g\Z$, choose a common upper bound $u_i \in \up{m_i} \cap \up{m_{i+1}}$; the $2g$ points $\{m_i, u_i : i \in \Z/g\Z\}$ form an embedded $2g$-crown $C_{2g} \subseteq P$. Define a graph homomorphism $\pi \colon M(P) \to C$ by projecting each $m \in M(P)$ onto $C$ using the distance pair $\bigl(\operatorname{dist}_{G(P)}(m, m_0),\, \operatorname{dist}_{G(P)}(m, m_1)\bigr)$ (sending off-component minimal elements to $m_0$): because $C$ is isometric, $\pi(m_i) = m_i$ and adjacent minimal elements map to equal or adjacent vertices of $C$. Now define $r \colon P \to C_{2g}$ by setting $r(x) = m_k$ if $\pi(M(x)) = \{m_k\}$, and $r(x) = u_k$ if $\pi(M(x)) = \{m_k, m_{k+1}\}$. Whenever $x \le y$, we have $M(x) \subseteq M(y)$ and hence $\pi(M(x)) \subseteq \pi(M(y))$; thus either $r(x) = r(y)$ or $r(x) = m_k < u_k = r(y)$ or $r(x) = m_k < u_{k-1} = r(y)$, so $r$ is order-preserving. Composing $r$ with the fixed-point-free cyclic shift $m_k \mapsto m_{k+1}$, $u_k \mapsto u_{k+1}$ of $C_{2g}$ produces a fixed-point-free order-preserving self-map of $P$, contradicting $\FPP$.
+For each $i \in \Z/g\Z$, choose a common upper bound $u_i \in \up{m_i} \cap \up{m_{i+1}}$. The $2g$ elements $\{m_i, u_i : i \in \Z/g\Z\}$ form an embedded $2g$-crown $C_{2g} \subseteq P$ (all $m_i$ are distinct minimal elements; all $u_i$ are distinct because $M(u_i) = \{m_i, m_{i+1}\}$ by $\dim(P) \le 1$, and $g \ge 3$ ensures $\{m_i, m_{i+1}\} \neq \{m_j, m_{j+1}\}$ for $i \neq j$).
+
+We construct a graph retraction $\pi \colon M(P) \to C$ sending adjacent minimal elements to equal or adjacent vertices of $C$ (with $\pi(m_i) = m_i$ on $C$). Let $q = \lfloor g/2 \rfloor$, and for each $m \in M(P)$ write $d_0(m) = \operatorname{dist}_{G(P)}(m, m_0)$ and $d_1(m) = \operatorname{dist}_{G(P)}(m, m_1)$ (putting $d_0(m) = d_1(m) = \infty$ if $m$ lies outside the connected component of $C$). Because $m_0$ and $m_1$ are adjacent in $G(P)$, $|d_0(m) - d_1(m)| \le 1$ for every $m$ in the component of $C$. Define $\pi \colon M(P) \to C$ by:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item if $d_0(m) = \infty$, set $\pi(m) = m_0$;
+  \item if $d_0(m) \le q$ and $d_1(m) \le d_0(m)$, set $\pi(m) = m_{d_0(m)}$ (moving along the upper arc $m_0, m_1, \dots, m_q$);
+  \item if $d_0(m) \le q$ and $d_1(m) > d_0(m)$, set $\pi(m) = m_{g - d_0(m)}$ (moving along the lower arc $m_0, m_{g-1}, \dots, m_{g-q}$, with $m_g = m_0$);
+  \item if $d_0(m) > q$, set $\pi(m) = m_q$.
+\end{itemize}
+Because $C$ is isometric in $G(P)$, $\pi(m_i) = m_i$ for every $i \in \Z/g\Z$. Moreover, if $m, n \in M(P)$ are adjacent in $G(P)$, then $|d_0(m) - d_0(n)| \le 1$ and $|d_1(m) - d_1(n)| \le 1$. Checking each boundary transition shows that $\pi(m)$ and $\pi(n)$ are either equal or adjacent in $C$ (note that at $d_0 = 0$ both arcs meet at $m_0$, at $d_0 = q$ the two arcs meet at $m_q$ if $g$ is even or at the adjacent vertices $m_q, m_{q+1}$ if $g$ is odd, and on $d_0(m) = d_0(n) = t \in \{1, \dots, q-1\}$ we cannot simultaneously have $d_1(m) \le t - 1$ and $d_1(n) = t + 1$ since $|d_1(m) - d_1(n)| \le 1$).
+
+Now define $r \colon P \to C_{2g}$ as follows: for each $x \in P$, since $\dim(P) \le 1$ we have $1 \le |M(x)| \le 2$, and if $M(x) = \{m, n\}$ then $m$ and $n$ are adjacent in $G(P)$. Hence $\pi(M(x))$ is either a singleton $\{m_k\}$ or an adjacent pair $\{m_k, m_{k+1}\}$ on $C$. Set
+\[
+  r(x) \;=\;
+  \begin{cases}
+    m_k & \text{if } \pi(M(x)) = \{m_k\},\\
+    u_k & \text{if } \pi(M(x)) = \{m_k, m_{k+1}\}.
+  \end{cases}
+\]
+Whenever $x \le y$ in $P$, we have $M(x) \subseteq M(y)$ and therefore $\pi(M(x)) \subseteq \pi(M(y))$. Thus either $r(x) = r(y)$, or $r(x) = m_k < u_k = r(y)$, or $r(x) = m_k < u_{k-1} = r(y)$; in all cases $r(x) \le r(y)$, so $r$ is order-preserving (continuous). Finally, let $\sigma \colon C_{2g} \to C_{2g}$ be the order-preserving cyclic shift $\sigma(m_k) = m_{k+1}$, $\sigma(u_k) = u_{k+1}$ ($k \in \Z/g\Z$). Because $\sigma$ has no fixed point in $C_{2g}$, the composite $f = \sigma \circ r \colon P \to P$ is a continuous self-map of $P$ with no fixed point, contradicting $\FPP$.
 \end{proof}
 
 \begin{lemma}[Pairwise overlaps are unsplit]
 \label{lem:c1-unsplit}
-If $P$ is a finite poset with $\dim(P) \le 1$ and $\FPP$, then for any distinct minimal elements $m \neq n$, the overlap $U_{mn} = \up{m} \cap \up{n}$ cannot be partitioned into two nonempty subsets $C$ and $D$ with no comparability between $C$ and $D$.
+If $P$ is a finite poset with $\dim(P) \le 1$ and $\FPP$, then for any distinct minimal elements $m \neq n$, the pairwise overlap $U_{mn} = \up{m} \cap \up{n}$ is connected (cannot be partitioned into two nonempty subsets $C$ and $D$ with no comparability between $C$ and $D$).
 \end{lemma}
 
 \begin{proof}
-Suppose for contradiction that $U_{mn} = C \sqcup D$ with $a \in C$, $b \in D$, and no element of $C$ comparable to any element of $D$. Because $\dim(P) \le 1$, every $x \in U_{mn}$ has $M(x) = \{m, n\}$, so any $y \ge x$ also lies in $U_{mn}$ and therefore in the same piece ($C$ or $D$) as $x$.
+Suppose for contradiction that $U_{mn} = C \sqcup D$ with $a \in C$, $b \in D$, and no element of $C$ comparable to any element of $D$. Because $\dim(P) \le 1$, every $x \in U_{mn}$ satisfies $M(x) = \{m, n\}$. If $x \in C$ and $y \ge x$, then $m, n \le x \le y$ implies $y \in U_{mn}$, and comparability $x \le y$ prevents $y \in D$; hence $y \in C$. Similarly $D$ is upward-closed in $P$.
 
-Since $G(P)$ is acyclic by \cref{lem:c1-acyclic}, removing the edge $mn$ from $G(P)$ separates $m$ from $n$. Let $S \subseteq M(P)$ be the connected component of $m$ in $G(P) \setminus \{mn\}$ and set $T = M(P) \setminus S$ (so $n \in T$). Because $mn$ is the unique edge of $G(P)$ between $S$ and $T$, every $x \in P \setminus U_{mn}$ satisfies either $M(x) \subseteq S$ or $M(x) \subseteq T$. Define $f \colon P \to \{m, n, a, b\}$ by
+By \cref{lem:c1-acyclic}, the minimal-point graph $G(P)$ is acyclic (a forest). Since $U_{mn} \neq \emptyset$, $mn$ is an edge of $G(P)$, and deleting $mn$ separates $m$ from $n$. Let $S \subseteq M(P)$ be the connected component of $m$ in $G(P) \setminus \{mn\}$, and set $T = M(P) \setminus S$ (so $n \in T$). Because $mn$ is the \emph{unique} edge of $G(P)$ joining $S$ to $T$, any point $x \in P \setminus U_{mn}$ (which has $|M(x)| \le 2$ and $M(x) \neq \{m, n\}$) satisfies either $M(x) \subseteq S$ or $M(x) \subseteq T$.
+
+Define $f \colon P \to \{m, n, a, b\}$ by
 \[
   f(x) \;=\;
   \begin{cases}
@@ -68,30 +268,53 @@ Since $G(P)$ is acyclic by \cref{lem:c1-acyclic}, removing the edge $mn$ from $G
     m & \text{if } x \notin U_{mn} \text{ and } M(x) \subseteq T.
   \end{cases}
 \]
-To see that $f$ is order-preserving, let $x \le y$. If $x \in C$ (resp.\ $x \in D$), then $y \in C$ (resp.\ $y \in D$), so $f(x) = f(y)$. If $x \notin U_{mn}$ and $y \in U_{mn}$, then $f(x) \in \{m, n\}$ while $f(y) \in \{a, b\}$, and both $m, n$ lie below both $a, b$. If $x, y \notin U_{mn}$, then $M(x) \subseteq M(y)$ forces both sets to lie on the same side of $S \sqcup T$, so $f(x) = f(y)$. Finally, $f$ has no fixed point: $f(C) = \{b\} \subseteq D$, $f(D) = \{a\} \subseteq C$, $f(\{x \notin U_{mn} : M(x) \subseteq S\}) = \{n\}$ (with $M(n) = \{n\} \subseteq T$), and $f(\{x \notin U_{mn} : M(x) \subseteq T\}) = \{m\}$ (with $M(m) = \{m\} \subseteq S$). This contradicts $\FPP$.
+We verify that $f$ is order-preserving: let $x \le y$ in $P$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item If $x \in C$ (resp.\ $x \in D$), then $y \in C$ (resp.\ $y \in D$) since $C$ and $D$ are upward-closed, so $f(x) = f(y)$.
+  \item If $x \notin U_{mn}$ and $y \in U_{mn}$, then $f(x) \in \{m, n\}$ while $f(y) \in \{a, b\}$, and both $m, n$ lie below both $a, b$ (as $a, b \in U_{mn}$), so $f(x) < f(y)$.
+  \item If $x, y \notin U_{mn}$, then $M(x) \subseteq M(y)$ forces both $M(x)$ and $M(y)$ to lie in the same side of the partition $S \sqcup T$, so $f(x) = f(y)$.
+\end{itemize}
+Finally, $f$ has no fixed point: $f(C) = \{b\} \subseteq D$ (disjoint from $C$), $f(D) = \{a\} \subseteq C$ (disjoint from $D$), for $x \notin U_{mn}$ with $M(x) \subseteq S$ we have $f(x) = n$ whereas $M(n) = \{n\} \subseteq T$, and for $x \notin U_{mn}$ with $M(x) \subseteq T$ we have $f(x) = m$ whereas $M(m) = \{m\} \subseteq S$. Thus $f$ is a fixed-point-free continuous self-map of $P$, contradicting $\FPP$.
 \end{proof}
 
-\begin{theorem}[Dimension at most one and $\FPP$ imply simple connectedness]
+\begin{theorem}[Dimension at most one and $\FPP$ imply simple connectedness; Clause~(59)]
 \label{thm:conjecture-c1}
-Every finite $T_0$ space $P$ of Lebesgue covering dimension at most $1$ that has the fixed-point property is simply connected.
+Every finite $T_0$ space $P$ of Lebesgue covering dimension at most $1$ that has the fixed-point property is simply connected. That is, Clause~(59) holds:
+\[
+  (\dim \le 1) \wedge \FPP \;\Rightarrow\; \mathrm{SC}.
+\]
 \end{theorem}
 
 \begin{proof}
-Since $P$ has $\FPP$, $P$ is nonempty and connected. By \cref{lem:c1-acyclic,lem:c1-unsplit}, $G(P)$ is a tree and every pairwise overlap $U_{mn} = \up{m} \cap \up{n}$ is unsplit. To prove $\pi_1(P) = 1$, it suffices to show that for every group $H$, every $1$-cocycle $L \colon \{(a, b) \in P^2 : a < b\} \to H$ satisfying the triangle identity $L(a, c) = L(a, b)\,L(b, c)$ for $a < b < c$ is a coboundary, i.e., $L(a, b) = \Phi(a)^{-1}\Phi(b)$ for some $\Phi \colon P \to H$ (applying this to the universal edge-path group $H = \pi_1(P)$ forces every loop to have trivial holonomy).
-
-Extend $L$ to $\varepsilon(a, b)$ for all $a \le b$ by setting $\varepsilon(a, a) = 1$, so $\varepsilon(a, c) = \varepsilon(a, b)\varepsilon(b, c)$ for all $a \le b \le c$. On each principal upper set $\up{m}$ ($m \in M(P)$), define the chart potential $\psi_m(x) = \varepsilon(m, x)$, which satisfies $\psi_m(y) = \psi_m(x)\varepsilon(x, y)$ whenever $m \le x \le y$. On each overlap $U_{mn}$ ($m \neq n$), define the transition element $\tau_{mn}(x) = \psi_m(x)\,\psi_n(x)^{-1} \in H$. For any $x \le y$ in $U_{mn}$,
+Because $P$ has $\FPP$, $P$ is nonempty and connected (\cref{thm:obs-symmetry}, Clause~(31)), hence path-connected. By \cref{lem:c1-acyclic}, the minimal-point graph $G(P)$ is connected and acyclic, i.e., a tree, so $|E(G(P))| = |M(P)| - 1$. By \cref{lem:c1-unsplit}, every nonempty pairwise overlap $U_{mn} = \up{m} \cap \up{n}$ has $|\pi_0(U_{mn})| = 1$, so the overlap multigraph $\Gamma(P)$ has no parallel edges and coincides with the tree $G(P)$. In particular,
 \[
-  \tau_{mn}(y) \;=\; \psi_m(x)\varepsilon(x, y)\bigl(\psi_n(x)\varepsilon(x, y)\bigr)^{-1} \;=\; \psi_m(x)\psi_n(x)^{-1} \;=\; \tau_{mn}(x).
+  r \;=\; |E(\Gamma(P))| - |M(P)| + 1 \;=\; (|M(P)| - 1) - |M(P)| + 1 \;=\; 0.
 \]
-Thus for any fixed $x_0 \in U_{mn}$, the set $\{z \in U_{mn} : \tau_{mn}(z) = \tau_{mn}(x_0)\}$ is nonempty and closed under both upward and downward comparisons in $U_{mn}$. Since $U_{mn}$ is unsplit (\cref{lem:c1-unsplit}), $\tau_{mn}$ takes a constant value $t(m, n) \in H$ on $U_{mn}$, with $t(n, m) = t(m, n)^{-1}$.
-
-Because $G(P)$ is a tree, fix a root $r \in M(P)$ and define $g(m) \in H$ as the product of the edge labels $t$ along the unique path in $G(P)$ from $r$ to $m$. Then $g(n) = g(m)\,t(m, n)$ for every edge $mn$ of $G(P)$. Choose for each $x \in P$ a minimal element $\mu(x) \in M(P)$ with $\mu(x) \le x$, and set $\Phi(x) = g(\mu(x))\,\psi_{\mu(x)}(x)$. For any $a < b$ in $P$, we have $\mu(a) \le a < b$ and $\mu(b) \le b$. Either $\mu(a) = \mu(b)$, or $\mu(a)$ and $\mu(b)$ are adjacent in $G(P)$ (both below $b$), in which case
-\[
-  g(\mu(b))\,\psi_{\mu(b)}(b) \;=\; g(\mu(a))\,t(\mu(a), \mu(b))\,\psi_{\mu(b)}(b) \;=\; g(\mu(a))\,\psi_{\mu(a)}(b).
-\]
-In either case $\Phi(b) = g(\mu(a))\,\psi_{\mu(a)}(b) = g(\mu(a))\,\psi_{\mu(a)}(a)\,\varepsilon(a, b) = \Phi(a)\,L(a, b)$, so $L(a, b) = \Phi(a)^{-1}\Phi(b)$. Hence every $1$-cocycle is a coboundary, and $P$ is simply connected.
+By the Free Fundamental Group Theorem (\cref{thm:obs-dim1-alg}(1)), $\pi_1(P, x) \cong F_0 = 1$ for every $x \in P$. Therefore $P$ is simply connected ($\mathrm{SC}$).
 \end{proof}
 
-\section{The Complete 83-Clause Deduction Ladder}
+\begin{remark}[Sharpness of \cref{thm:conjecture-c1} in covering dimension $2$]
+\label{rem:c1-sharp-dim2}
+The hypothesis $\dim(P) \le 1$ in \cref{thm:conjecture-c1} is sharp: as we construct in Part~\ref{part:atlas}, there exist finite $T_0$ spaces of covering dimension $2$ that are rationally acyclic (hence satisfy $\FPP$ by the Lefschetz theorem, \cref{thm:lefschetz-finite}) yet are \emph{not} simply connected---for instance, finite models of the real projective plane $\mathbb{R}P^2$ ($\pi_1 \cong \Z/2\Z$) and of acyclic $2$-complexes with non-trivial perfect fundamental groups such as the binary icosahedral group $\mathrm{SL}(2, 5)$ or Higman's group~\cite{higman1951}.
+\end{remark}
 
-Combining the order, separation, connectedness, and symmetry clauses (\cref{ch:obstructions-order-symmetry}), the elementary algebraic implications (\cref{prop:elem-homotopy-homology}), Stong's theorem and the Lefschetz theorem (\cref{ch:obstructions-stong-mccord}), Hatcher's Proposition~2.45 and its corollaries (\cref{thm:hatcher-245,cor:hatcher-245}), the Hurewicz--Whitehead theorem (\cref{thm:hurewicz-acyclic}), and \cref{thm:conjecture-c1} yields eighty-three irredundant clauses over the thirty-two study properties. \Cref{tab:bound-ladder-32} (\cref{app:census}) displays the exact reduction ladder from $19{,}051$ down to \textbf{2,260} consistent profiles.
+\section{The Complete 83-Clause Deduction Ladder}
+\label{sec:deduction-ladder}
+
+We have now proved all eighty-three irredundant exclusion clauses of \cref{app:theorems}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $46$ point-set, order, dimension, connectedness, and symmetry clauses in \cref{ch:obstructions-order-symmetry} (\cref{thm:obs-size-disc,thm:obs-sep-order,thm:obs-conn-bic-dp,thm:obs-symmetry});
+  \item $25$ dismantling, $H$-space, Lefschetz, and elementary algebraic-topological clauses in \cref{ch:obstructions-stong-mccord} (\cref{thm:obs-normal-ed-homotopy,thm:lefschetz-finite,thm:obs-elem-alg});
+  \item $12$ asphericity, Hurewicz--Whitehead, and dimension-$\le 1$ clauses in \cref{ch:obstructions-asphericity-c1} (\cref{thm:hatcher-245,cor:hatcher-245,thm:hurewicz-acyclic,thm:obs-dim1-alg,thm:conjecture-c1}).
+\end{itemize}
+\Cref{tab:bound-ladder-32} (\cref{app:provenance}) records the exact progressive collapse of the $2^{32} = 4{,}294{,}967{,}296$ boolean assignments under these obstruction layers:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Point-set, order, symmetry, and elementary algebraic obstructions cut $2^{32}$ down to $19{,}051$ consistent profiles.
+  \item Adding the full homology and homotopy implication web reduces $19{,}051$ to $4{,}620$, and elementary finite-poset component and torsion rules cut $4{,}620$ to $3{,}146$.
+  \item The aspherical abelian torus Euler rule (Clause~(83)) trims $64$ profiles to $3{,}082$.
+  \item Hatcher's Proposition~2.45 (Clause~(39)) eliminates $654$ profiles, dropping the bound to $2{,}428$; its corollaries (Clauses~(64), (66), (77), (79)) eliminate $96$ more, reaching $2{,}332$.
+  \item The Hurewicz--Whitehead acyclicity criterion (Clause~(65)) eliminates $12$ profiles, leaving $2{,}320$.
+  \item Finally, the dimension-$\le 1$ fixed-point theorem (\cref{thm:conjecture-c1}, Clause~(59)) eliminates the last $60$ impossible profiles, arriving at the exact tight upper bound of \textbf{2,260} profiles.
+\end{enumerate}
+
+Every one of these $83$ clauses is irredundant: removing any single clause admits at least one unrealisable boolean profile in $\{0,1\}^{32}$. In the next chapter (\cref{ch:macro-reductions}) we decompose the surviving $2{,}260$ profiles into eight disjoint macro-regimes and explain how $274$ direct seed spaces and nine finite-poset operators realise every single one of them.

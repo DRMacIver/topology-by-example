@@ -1,35 +1,85 @@
 \chapter{Acyclic Complexes, Higman's Group, and Aspherical 3-Manifold Cores}
 \label{ch:flagship-acyclic-3manifolds}
 
-Realising the hardest strata of the 2,260-profile classification---acyclic non-contractible spaces, aspherical spaces with perfect or torsion homology (the Kan--Thurston sector \cite{kan-thurston1976}), and fixed-point models of non-rationally-acyclic spaces---requires genuinely deep finite posets of $23$ to $161$ points. In this chapter we construct each flagship space and prove its algebraic-topological properties in full.
+Realising the deepest strata of the $2{,}260$-profile classification---integrally acyclic non-contractible spaces, aspherical spaces with perfect or torsion homology (the Kan--Thurston sector \cite{kan-thurston1976}), acyclic spaces that fail asphericity, and fixed-point models of non-rationally-acyclic aspherical $3$-manifolds---requires flagship finite posets ranging from $70$ to $462$ points. In this chapter we construct each flagship family and give self-contained mathematical proofs of their fundamental groups, asphericity, homology, fixed-point behaviour, and automorphism groups.
 
-\section{Acyclic Non-Contractible Complexes: $P(2I)$ and Higman's Group}
+\begin{summarybox}[Roadmap of \cref{ch:flagship-acyclic-3manifolds}]
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{Acyclic complexes and Higman gluings (\cref{sec:flagship-acyclic}):} $P(2I)$ ($77$ pts, $|\pi_1| = 120$), Higman's group $G$ and its 97-point complex $K$, the 161-point aspherical Higman block model $H_{161}$ via Bass--Serre amalgamation, the 235/167-point bundle attachment, and the 326/190-point Higman double.
+  \item \emph{The 70-point aspherical torus bundle (\cref{sec:flagship-bundle-70}):} periodic unwrapping over $\widetilde{C}_4 = \Z$ and inductive Quillen fibre contraction onto the central torus $C_4 \times C_4$.
+  \item \emph{The 80-point aspherical Seifert homology sphere (\cref{sec:flagship-seifert-80}):} presentation $\langle a, b \mid aba = bab,\, (ab)^3 = a^7 \rangle$, 42-sheet affine $\Z^2$ action proving one-endedness, and dual link-forest elimination on $540$ tetrahedra proving asphericity.
+  \item \emph{Cell-splitting and retract-support Lefschetz $\FPP$ (\cref{sec:flagship-split-cylinders}):} the rigid 82-point FPP sphere $M_{82}$, the 154/156-point glued cylinders $C_{154}$ and $C_{156}$, and rigid wedges on $226$, $323$, and $326$ points.
+  \item \emph{The 84-point acyclic non-aspherical Higman order (\cref{sec:flagship-acyclic-84}):} octahedral $2$-cycle in the universal cover detected by an explicit $\Z/3$-valued twisted $2$-cocycle supported on $\langle c \rangle$.
+  \item \emph{Exchanged-cylinder seam models (\cref{sec:flagship-seam-models}):} gluing two copies of $C_{154}$ by a half-turn on $C_4$ ($304$ and $462$ points), colour-refinement commutativity of $\Aut$, and semiregular completions ($416$ and $634$ points).
+\end{enumerate}
+\end{summarybox}
 
-Separating integral acyclicity ($\tilde{H}_*(X; \Z) = 0$) from simple connectedness requires finite $T_0$ spaces whose fundamental groups are nontrivial \emph{perfect} groups ($G = [G, G]$, so $H_1 = 0$) with balanced presentations (so $\chi = 1$ and $H_2 = 0$).
+% ============================================================================
+\section{Acyclic Complexes: Binary Icosahedral $P(2I)$, Higman $K$, and the 161-Point Aspherical Higman Block Model}
+\label{sec:flagship-acyclic}
+% ============================================================================
 
-\begin{example}[77-point binary icosahedral complex $P(2I)$]
-The presentation $\langle r, s \mid r^2 = s^3 = (s^{-1}r)^5 \rangle$ defines the binary icosahedral group $2I$ of order $120$ (the double cover of $A_5$). Since $2I$ is perfect ($[2I, 2I] = 2I$) and the presentation is balanced ($2$ generators, $2$ relators), its finite presentation complex $P(2I)$ ($77$ pts, $178$ covers, layers $34$--$37$--$6$, \cref{fig:acyclic-complexes}) has $H_1 = 0$, $\chi = 1$, and $H_2 = 0$, so it is \emph{integrally acyclic} (and hence has $\FPP$ by \cref{thm:lefschetz-finite}), with finite nonabelian $\pi_1$ having torsion, and is therefore \emph{not} aspherical (\cref{thm:hatcher-245}).
-\end{example}
+Separating integral acyclicity ($\widetilde{H}_*(X; \Z) = 0$) from simple connectedness requires connected finite $T_0$ spaces whose fundamental groups are nontrivial \emph{perfect} groups ($G = [G, G]$, so $H_1(X; \Z) = G^{\mathrm{ab}} = 0$) admitting balanced presentations (equal numbers of generators and relators, so $\chi(X) = 1$ and $H_2(X; \Z) = 0$).
 
-\begin{theorem}[Higman's group and the 161-point aspherical Higman block model]
+\begin{proposition}[77-point binary icosahedral complex $P(2I)$]
+\label{prop:p2i}
+Let $2I = \langle r, s \mid r^2 = s^3 = (s^{-1}r)^5 \rangle$ be the binary icosahedral group of order $120$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $2I$ is a finite, nonabelian, perfect group ($[2I, 2I] = 2I$).
+  \item The finite presentation complex (\cref{const:pres-complex}) of $\langle r, s \mid r^2 s^{-3},\, r^2 (s^{-1}r)^{-5} \rangle$ collapses to a 77-point height-$2$ Stong core $P(2I)$ ($178$ covers, layers $34$--$37$--$6$, \cref{fig:acyclic-complexes}) that is integrally acyclic ($\widetilde{H}_*(P(2I); \Z) = 0$, $\chi = 1$), satisfies $\FPP$, has finite nonabelian $\pi_1 \cong 2I$ with torsion, and is not aspherical.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Write the abelianisation $2I^{\mathrm{ab}}$ additively, denoting the images of $r$ and $s$ by $\bar{r}$ and $\bar{s}$. The relations $r^2 = s^3 = (s^{-1}r)^5$ become
+\[
+  2\bar{r} \;=\; 3\bar{s} \;=\; 5(\bar{r} - \bar{s}).
+\]
+From $2\bar{r} = 5\bar{r} - 5\bar{s}$ we obtain $3\bar{r} = 5\bar{s}$, whence $6\bar{r} = 10\bar{s}$. On the other hand, multiplying $2\bar{r} = 3\bar{s}$ by $3$ yields $6\bar{r} = 9\bar{s}$. Subtracting gives $\bar{s} = 0$, so $2\bar{r} = 0$ and $3\bar{r} = 0$, whence $\bar{r} = \bar{r}(3 - 2) = 0$. Thus $2I^{\mathrm{ab}} = 0$, so $2I$ is perfect. Quotienting by the central element $z = r^2 = s^3$ of order $2$ gives the icosahedral presentation $\langle r, s \mid r^2 = s^3 = (s^{-1}r)^5 = 1 \rangle \cong A_5$ of order $60$, so $2I$ is a nontrivial finite central extension of $A_5$ of order $120$ (the binary icosahedral group inside $\mathrm{SU}(2)$), hence nonabelian.
+
+(2) Because the presentation $\langle r, s \mid r^2 s^{-3},\, r^2 (s^{-1}r)^{-5} \rangle$ has $2$ generators and $2$ relators, its $2$-dimensional presentation complex $P(2I)$ has $\chi(P(2I)) = 1 - 2 + 2 = 1$ and $H_1(P(2I); \Z) \cong 2I^{\mathrm{ab}} = 0$. Since $P(2I)$ is $2$-dimensional, $H_2(P(2I); \Z)$ is free abelian of rank $\chi(P(2I)) - 1 + \operatorname{rank}(H_1(P(2I); \Z)) = 0$, so $H_2(P(2I); \Z) = 0$ and $H_k(P(2I); \Z) = 0$ for all $k \ge 3$. Thus $P(2I)$ is integrally acyclic, hence rationally acyclic and $\FPP$ by \cref{thm:lefschetz-finite}. Because $|\pi_1(P(2I))| = 120$ is finite and nontrivial, $\pi_1$ has torsion and $P(2I)$ fails asphericity by \cref{thm:hatcher-245}.
+\end{proof}
+
+To obtain an integrally acyclic finite space that is also \emph{aspherical}, \cref{thm:hatcher-245} forces $\pi_1$ to be an infinite, torsion-free, perfect group. Higman's celebrated 4-generator, 4-relator group \cite{higman1951} supplies both a 97-point acyclic presentation complex and a 161-point aspherical block model. Throughout this section we write $x^y = yxy^{-1}$ for left conjugation, so Higman's four relations read $b^a = b^2$, $c^b = c^2$, $d^c = d^2$, and $a^d = a^2$.
+
+\begin{theorem}[Higman's group, the 97-point complex $K$, and the 161-point aspherical Higman block model]
 \label{thm:higman-aspherical}
-Let $G$ be Higman's 4-generator, 4-relator group \cite{higman1951}:
+Let $G$ be Higman's group \cite{higman1951}:
 \[
   G \;=\; \langle a, b, c, d \mid aba^{-1} = b^2,\; bcb^{-1} = c^2,\; cdc^{-1} = d^2,\; dad^{-1} = a^2 \rangle.
 \]
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item $G$ is infinite, torsion-free, nonabelian, and perfect ($G = [G, G]$).
-  \item The 97-point presentation complex $K$ of $G$ (\cref{fig:acyclic-complexes}) is integrally acyclic ($\tilde{H}_*(K; \Z) = 0$, $\chi = 1$, $\FPP$).
+  \item $G$ has no nontrivial finite quotients; in particular, $G$ is perfect ($G = [G, G]$).
+  \item $G$ is infinite, torsion-free, and nonabelian.
+  \item The 97-point presentation complex $K$ of $G$ ($216$ covers, layers $40$--$45$--$12$, \cref{fig:acyclic-complexes}) is integrally acyclic ($\widetilde{H}_*(K; \Z) = 0$, $\chi(K) = 1$, $\FPP$).
   \item There exists a 161-point finite $T_0$ space $H_{161}$ (the Higman block model) that is integrally acyclic, \emph{aspherical}, and satisfies $\pi_1(H_{161}) \cong G$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1) Abelianising the four relations yields $b = b^2$, $c = c^2$, $d = d^2$, $a = a^2$, so $G^{\mathrm{ab}} = 1$ and $G$ is perfect. Let $B = \langle x, y \mid xyx^{-1} = y^2 \rangle = BS(1, 2)$ be the solvable Baumslag--Solitar group, which is an HNN extension of $\Z = \langle y \rangle$ along multiplication by $2$ (isomorphic to the affine group $\Z[\tfrac{1}{2}] \rtimes \Z$). Hence $B$ is torsion-free and both $x$ and $y$ have infinite order in $B$. Form the amalgamated free product $T = B_1 *_{\Z} B_2$ of two copies of $B$ identifying $y_1 = x_2$, i.e., $T = \langle a, b, c \mid aba^{-1} = b^2,\, bcb^{-1} = c^2 \rangle$. By Bass--Serre theory \cite{serre1980}, an amalgam of torsion-free groups over a common subgroup is torsion-free, and the subgroup $\langle a, c \rangle \le T$ is free of rank $2$ (by normal forms in $T$, no nontrivial reduced word in $a, c$ collapses to $1$). Finally, $G \cong T_1 *_{F_2} T_2$ is the amalgam of two copies of $T$ along the free rank-$2$ subgroup $\langle a, c \rangle$, so $G$ is again torsion-free and contains $B$ (hence is infinite and nontrivial; being nontrivial and perfect, $G$ is nonabelian).
+(1) Suppose for contradiction that $\varphi \colon G \to F$ is a homomorphism to a finite group $F$ with nontrivial image, and let $\bar{a}, \bar{b}, \bar{c}, \bar{d}$ be the images of the four generators, with finite orders $m_a, m_b, m_c, m_d \ge 1$. Not all four orders equal $1$, so the product $m_a m_b m_c m_d$ is divisible by at least one prime; let $p$ be the \emph{smallest} prime dividing $m_a m_b m_c m_d$.
 
-(2) The presentation has $4$ generators and $4$ relators, so $\chi(K) = 1 - 4 + 4 = 1$; since $H_1(K; \Z) = G^{\mathrm{ab}} = 0$ and $K$ is 2-dimensional, $H_2(K; \Z)$ is free abelian of rank $\chi(K) - 1 = 0$, so $K$ is integrally acyclic.
+Notice first that in any finite group, a relation $xyx^{-1} = y^2$ implies that $y$ and $y^2$ have the same order, so $\gcd(2, |y|) = 1$ and $|y|$ is odd. Hence $m_a, m_b, m_c, m_d$ are all odd, and therefore $p \ge 3$. By the cyclic symmetry of Higman's four relations, assume without loss of generality that $p \mid m_b$. From $\bar{a}\bar{b}\bar{a}^{-1} = \bar{b}^2$, induction on $k \ge 1$ gives
+\[
+  \bar{a}^k \bar{b} \bar{a}^{-k} \;=\; \bar{b}^{2^k}.
+\]
+Setting $k = m_a$ yields $\bar{b} = \bar{a}^{m_a} \bar{b} \bar{a}^{-m_a} = \bar{b}^{2^{m_a}}$, so $\bar{b}^{2^{m_a} - 1} = 1$. Thus $m_b \mid (2^{m_a} - 1)$, and since $p \mid m_b$ we have $2^{m_a} \equiv 1 \pmod{p}$. Let $r = \operatorname{ord}_p(2)$ be the multiplicative order of $2$ modulo $p$. Then $r \mid m_a$, and by Fermat's little theorem $r \mid (p - 1)$. Since $p \ge 3$ we have $2 \not\equiv 1 \pmod{p}$, so $r > 1$. Choosing any prime divisor $q$ of $r$, we obtain $q \mid r \mid (p - 1)$ (hence $q < p$) and $q \mid r \mid m_a$, contradicting the minimality of $p$. Therefore $G$ admits no nontrivial finite quotient. In particular, $G^{\mathrm{ab}}$ has no nontrivial finite quotient, and directly abelianising the four relations gives $b = b^2$, $c = c^2$, $d = d^2$, $a = a^2$, so $G^{\mathrm{ab}} = 1$.
 
-(3) Build a finite $T_0$ model $M_B$ of the presentation complex of $BS(1, 2)$: its universal cover is the product of the Bass--Serre tree of $BS(1, 2)$ with $\R$, which is contractible, so $M_B$ is aspherical. Gluing two copies of $M_B$ along the $\pi_1$-injective circle $C_4$ (identifying $y_1 = x_2$) gives an aspherical finite $T_0$ model $M_T$ of $T$ by Whitehead's open-cover gluing theorem \cite{bdh1980,hatcher2002}. Gluing two copies of $M_T$ along the $\pi_1$-injective wedge of two circles $C_4 \vee C_4$ (carrying $a$ and $c$) yields the 161-point finite $T_0$ space $H_{161}$ (or its order dual), which is aspherical with $\pi_1(H_{161}) \cong T *_{F_2} T \cong G$ and integrally acyclic by Mayer--Vietoris.
+(2) Consider the solvable Baumslag--Solitar group $B = \langle x, y \mid xyx^{-1} = y^2 \rangle = BS(1, 2)$, which is the HNN extension of $\Z = \langle y \rangle$ along multiplication by $2$ (isomorphic to the affine group $\Z[\tfrac{1}{2}] \rtimes \Z$). Hence $B$ is torsion-free and both $x$ and $y$ have infinite order in $B$. Form the amalgamated free product of two copies of $B$ identifying the second generator of the first copy with the first generator of the second:
+\[
+  K_2 \;=\; B_1 *_{\Z} B_2 \;=\; \langle a, b, c \mid aba^{-1} = b^2,\; bcb^{-1} = c^2 \rangle.
+\]
+By Bass--Serre theory \cite{serre1980}, an amalgamated product of torsion-free groups over a common subgroup is torsion-free. We claim that the subgroup $\langle a, c \rangle \le K_2$ is free of rank $2$. Indeed, in $B_1 = \langle a, b \mid aba^{-1} = b^2 \rangle$, no nontrivial power $a^k$ lies in $\langle b \rangle$ (projecting onto $B_1 / \langle\langle b \rangle\rangle \cong \Z$ sends $a \mapsto 1$); likewise in $B_2 = \langle b, c \mid bcb^{-1} = c^2 \rangle$, no nontrivial power $c^k$ lies in $\langle b \rangle$ (in $\Z[\tfrac{1}{2}] \rtimes \Z$, the normal closure of $c$ is $\Z[\tfrac{1}{2}]$ while $b$ projects to $1 \in \Z$). Therefore every alternating word $a^{k_1} c^{\ell_1} \cdots a^{k_m} c^{\ell_m}$ with nonzero exponents is reduced in the amalgamated product $B_1 *_{\langle b \rangle} B_2$, hence nontrivial by the normal form theorem \cite{lyndon-schupp1977,serre1980}.
+
+Now take two copies of $K_2$, namely $K_2^{(1)} = \langle a, b, c \mid aba^{-1} = b^2,\, bcb^{-1} = c^2 \rangle$ and $K_2^{(2)} = \langle c, d, a \mid cdc^{-1} = d^2,\, dad^{-1} = a^2 \rangle$, and amalgamate them along the isomorphic free rank-$2$ subgroup $F_2 = \langle a, c \rangle$:
+\[
+  G \;\cong\; K_2^{(1)} *_{F_2} K_2^{(2)}.
+\]
+By Bass--Serre theory, $G$ is torsion-free and contains $B$ as a subgroup, so $G$ is infinite and nontrivial. Being nontrivial and perfect, $G$ is nonabelian.
+
+(3) The presentation of $G$ has $4$ generators and $4$ relators, so its $2$-dimensional presentation complex $K$ ($97$ points, $216$ covers, layers $40$--$45$--$12$) has $\chi(K) = 1 - 4 + 4 = 1$ and $H_1(K; \Z) = G^{\mathrm{ab}} = 0$. Since $K$ is $2$-dimensional, $H_2(K; \Z)$ is free abelian of rank $\chi(K) - 1 = 0$, so $\widetilde{H}_*(K; \Z) = 0$ and $K$ satisfies $\FPP$ by \cref{thm:lefschetz-finite}.
+
+(4) The presentation complex of $BS(1, 2)$ has universal cover homeomorphic to the product of the Bass--Serre tree of $BS(1, 2)$ with $\R$, which is contractible, so its finite $T_0$ model $M_B$ is aspherical. By \cref{const:graph-of-spaces}, gluing two copies of $M_B$ along a $\pi_1$-injective circle $C_4$ (identifying the $y$-circle of the first copy with the $x$-circle of the second) produces an aspherical finite $T_0$ model $M_{K_2}$ of $K_2$ by Whitehead's open-cover gluing theorem \cite{bdh1980,hatcher2002}. Gluing two copies of $M_{K_2}$ along the $\pi_1$-injective wedge of two circles $C_4 \vee C_4$ carrying the free subgroup $\langle a, c \rangle$ yields, after beat-point reduction, the 161-point finite $T_0$ space $H_{161}$. By Whitehead's union theorem, $H_{161}$ is aspherical with $\pi_1(H_{161}) \cong K_2^{(1)} *_{F_2} K_2^{(2)} \cong G$, and Mayer--Vietoris on the two amalgamations confirms $\widetilde{H}_*(H_{161}; \Z) = 0$.
 \end{proof}
 
 \begin{figure}[htbp]
@@ -39,34 +89,157 @@ Let $G$ be Higman's 4-generator, 4-relator group \cite{higman1951}:
   \label{fig:acyclic-complexes}
 \end{figure}
 
-\section{Aspherical 3-Manifold Cores: The 70-Point Torus Bundle and 80-Point Seifert Sphere}
+The aspherical acyclic block $H_{161}$ serves as a universal building block for Kan--Thurston style graphs of spaces (\cref{const:graph-of-spaces}). Two compact double-mapping-cylinder constructions built directly from $H_{161}$ populate twenty-two profiles in the classification:
 
-To realise all aspherical profiles with homology torsion or negative Euler characteristic below $1{,}000$ points, two remarkably compact height-$3$ finite posets (\cref{fig:seifert-bundle}) serve as core building blocks:
+\begin{proposition}[The 235/167-point bundle attachment and the 326/190-point Higman double]
+\label{prop:higman-gluings}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Bundle attachment.} Gluing a $\pi_1$-injective circle in $H_{161}$ to a marked $\pi_1$-injective circle in the 70-point aspherical torus bundle $B_{70}$ (\cref{thm:bundle-70}) via a double mapping cylinder produces a 235-point aspherical space that beat-reduces to a rigid 167-point core $C_{167}$ with $H_1(C_{167}; \Z)$ torsion-bearing (computed by collapsing the acyclic summand $H_{161}$ to a point, leaving a 75-point mapping cone including the $4$-point seam). Its $25$ maxima contain no down-beat points, so adjoining $142$ upper leaves via \cref{prop:sparse-semireg} produces a rigid semiregular space on $309$ points.
+  \item \emph{Higman double.} Gluing two copies of $H_{161}$ along a $\pi_1$-injective 4-point circle with one attaching map precomposed by the half-turn of $C_4$ produces a 326-point aspherical double mapping cylinder that beat-reduces to a 190-point core $D_{190}$ with $H_1(D_{190}; \Z) = 0$, $H_2(D_{190}; \Z) \cong \Z$, $\chi(D_{190}) = 2$, and $\Aut(D_{190}) \cong \Z/2$ generated by a free involution exchanging the two copies.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Because both circle attaching maps induce injections on fundamental groups (every generator of $G$ has infinite order, and the marked circle in $B_{70}$ is $\pi_1$-injective), Whitehead's union theorem implies that the 235-point double mapping cylinder is aspherical. Beat deletions reduce it to the 167-point rigid core $C_{167}$ while preserving homotopy type (\cref{thm:stong}). Because $H_{161}$ is integrally acyclic, the long exact sequence of the pair (or Mayer--Vietoris) shows that collapsing $H_{161}$ to a point induces an isomorphism on reduced integral homology in all degrees; the quotient is a 75-point mapping cone over the $4$-point seam, directly certifying the homology profile of $C_{167}$. Since none of the $25$ maxima of $C_{167}$ is a down-beat point, \cref{prop:sparse-semireg} adjoins $142$ upper leaves while preserving rigidity.
+
+(2) Precomposing one attaching map $C_4 \to H_{161}$ with the half-turn automorphism of $C_4$ preserves $\pi_1$-injectivity, so the 326-point double mapping cylinder is aspherical by Whitehead's union theorem. Since both ends $H_{161}$ are integrally acyclic, the Mayer--Vietoris sequence reduces to isomorphisms $\widetilde{H}_{k+1}(D_{190}; \Z) \cong \widetilde{H}_k(C_4; \Z)$ for all $k \ge 0$, yielding $H_1(D_{190}; \Z) = 0$, $H_2(D_{190}; \Z) \cong \Z$, $H_k(D_{190}; \Z) = 0$ ($k \ge 3$), and $\chi(D_{190}) = 2$. Beat deletions reduce the cylinder to the 190-point core $D_{190}$, whose automorphism group consists solely of the identity and the free involution swapping the two copies of $H_{161}$ while acting as the half-turn on the seam.
+
+Decorating $D_{190}$ yields all symmetry and semiregularity variants: adding upper leaves at all $158$ nonmaxima preserves the free involution; marking one point of each orbit with a lower leaf before adding upper leaves produces a rigid semiregular variant; placing a single new maximum above a point of largest principal lower set fixes that maximum and its predecessor (breaking the free involution and giving a rigid non-semiregular space); and placing two new maxima at that same point yields $\Aut \cong \Z/2$ generated by their transposition.
+\end{proof}
+
+More generally, \cref{fig:graph-of-spaces} illustrates six conceptual graph-of-spaces architectures (\cref{const:graph-of-spaces}) built from Higman's complex $K$, the product $P = K \times C_4$, and $W = T^2 \cup_{u=a} K$ along $\pi_1$-injective circle and torus edges: $X_7$ ($109$ points, $K \cup_{a=c^2} C_4$, $H_1 = \Z/2$, $H_2 = 0$, $\chi = 1$); $X_A$ ($198$ points, Baumslag--Dyer--Heller's suspension $K \cup_a K$ \cite{bdh1980}, $H_1 = 0$, $H_2 = \Z$, $\chi = 2$); $X_8$ ($537$ points) and $WTW$ ($298$ points) using determinant-$2$ torus gluings to realise $H_1 = 0$ with $2$-torsion in $H_2$; and $X_B$ ($792$ points) and $X_C$ ($856$ points), swapping coordinates $(a_1, t_1) \leftrightarrow (t_2, a_2)$ between two copies of $P = K \times C_4$ to obtain aspherical homology $3$-spheres ($H_1 = H_2 = 0$, $H_3 = \Z$, $\chi = 0$) and $2$-torsion in $H_2$ with $\chi = 0$. In the next two sections we replace these larger blocks by remarkably compact height-$3$ aspherical $3$-manifold cores of $70$ and $80$ points.
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_graph_of_spaces}
+  \caption{Graph-of-spaces architectures for six principal Kan--Thurston blocks ($X_7, X_A, X_8, X_B, X_C, WTW$) built from Higman's complex $K$, $P = K \times C_4$, and $W = T^2 \cup_{u=a} K$.}
+  \label{fig:graph-of-spaces}
+\end{figure}
+
+% ============================================================================
+\section{The 70-Point Aspherical Torus Bundle}
+\label{sec:flagship-bundle-70}
+% ============================================================================
+
+To realise aspherical profiles with homology torsion at minimal cardinality, we construct a 70-point height-$3$ finite poset $B_{70}$ fibering over the 4-point circle $C_4$ with $2$-torus fibre $C_4 \times C_4$ (\cref{fig:seifert-bundle}). Rather than identifying $B_{70}$ with a triangulated $3$-manifold via sequences of bistellar moves, we prove its asphericity directly from the poset structure using periodic unwrapping and Quillen's fibre theorem.
 
 \begin{theorem}[70-point aspherical torus bundle]
 \label{thm:bundle-70}
-There exists a 70-point height-$3$ finite $T_0$ space $B_{70}$ ($213$ covers, layers $9$--$27$--$26$--$8$, \cref{fig:seifert-bundle}) that is aspherical, has nonabelian infinite torsion-free fundamental group, $\chi(B_{70}) = 0$, and nontrivial torsion in integral homology.
+There exists a 70-point height-$3$ finite $T_0$ space $B_{70}$ ($213$ covering relations, layers $9$--$27$--$26$--$8$, \cref{fig:seifert-bundle}) that is aspherical, has nonabelian infinite torsion-free fundamental group, $\chi(B_{70}) = 0$, and nontrivial torsion in integral homology.
 \end{theorem}
 
 \begin{proof}
-$B_{70}$ admits an order-preserving projection $p \colon B_{70} \to C_4$ onto the 4-point circle whose fibre over a layer-$2$ point is the 16-point torus $C_4 \times C_4$. Unwrapping the base circle $C_4$ into the infinite alternating fence $\widetilde{C}_4 = \Z$ ($2k < 2k \pm 1$) and pulling back $p$ yields an infinite covering space $\widetilde{B} \to B_{70}$. Any continuous map $S^n \to \widetilde{B}$ ($n \ge 2$) has compact image and therefore lands inside a finite strip $\widetilde{B}_{[-N, N]}$ over $[-N, N] \subseteq \widetilde{C}_4$. Starting from the central torus fibre $C_4 \times C_4$, each inclusion of a shorter strip into the next longer strip has contractible (dismantlable) inverse principal ideals or filters (according to the parity of the newly added layer, verified across all $70$ local fibres by beat-point deletions). By Quillen's fibre theorem (\cref{thm:quillen-fibre}), every finite strip is weakly homotopy equivalent to the torus $C_4 \times C_4$, hence aspherical! Thus $\pi_n(\widetilde{B}) = 0$ for all $n \ge 2$, proving that $B_{70}$ is aspherical. Direct chain-complex computation on $\Ord(B_{70})$ shows torsion in $H_1(B_{70}; \Z)$, which by \cref{cor:hatcher-245}(2) immediately forces $\pi_1(B_{70})$ to be nonabelian (and infinite, torsion-free by \cref{thm:hatcher-245}).
+Label the four points of the circle $C_4$ cyclically by $\{0, 1, 2, 3\}$ with minimal points $0, 2$ and maximal points $1, 3$ (so $0, 2 < 1, 3$). The poset $B_{70}$ admits an order-preserving projection $p \colon B_{70} \to C_4$ whose fibre $p^{-1}(2)$ over the minimal point $2 \in C_4$ is isomorphic to the 16-point product torus $C_4 \times C_4$ (\cref{prop:torus-16}).
+
+\emph{Step 1: Unwrapping the base circle.} Let $\widetilde{C}_4$ be the infinite alternating fence on $\Z$ defined by the covering relations $2k < 2k - 1$ and $2k < 2k + 1$ for every $k \in \Z$. The periodic projection $\pi \colon \widetilde{C}_4 \to C_4$ given by $\pi(m) = m \bmod 4$ is a local homeomorphism (every principal open set $\up{m}$ maps isomorphically onto $\up{\pi(m)}$) and therefore an infinite-sheeted covering map. Form the pullback poset
+\[
+  \widetilde{B} \;=\; \{(x, m) \in B_{70} \times \widetilde{C}_4 : p(x) = \pi(m)\}
+\]
+with the product order. Since $\pi$ is a covering map, the first-coordinate projection $\widetilde{B} \to B_{70}$ is a covering map of Alexandroff spaces (hence induces a covering map $|\Ord(\widetilde{B})| \to |\Ord(B_{70})|$ on order complexes, which induces isomorphisms on $\pi_n$ for all $n \ge 2$).
+
+\emph{Step 2: Reduction to finite strips by compactness.} Let $n \ge 2$ and let $\alpha \colon S^n \to |\Ord(\widetilde{B})|$ be any continuous map (or equivalently a cubical representative $[0, 1]^n \to |\Ord(\widetilde{B})|$). Because $S^n$ is compact, $\alpha(S^n)$ meets only finitely many simplices of $\Ord(\widetilde{B})$ and therefore lies inside $|\Ord(\widetilde{B}_{[-N, N]})|$ for some integer $N \ge 1$, where for any integer interval $[a, b] \subseteq \Z$ we write
+\[
+  \widetilde{B}_{[a, b]} \;=\; \{(x, m) \in \widetilde{B} : a \le m \le b\}.
+\]
+To prove $\pi_n(\widetilde{B}) = 0$, it therefore suffices to show that every finite strip $\widetilde{B}_{[a, b]}$ containing layer $2$ is aspherical.
+
+\emph{Step 3: Inductive fibre-theorem contraction onto layer $2$.} Start from the single-layer subposet $\widetilde{B}_{[2, 2]} \cong p^{-1}(2) \cong C_4 \times C_4$, which is weakly homotopy equivalent to $T^2$ and hence aspherical (\cref{prop:torus-16}). Grow the interval $[a, b]$ one integer layer at a time in either direction:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item When adjoining an \emph{odd} (maximal) layer $b + 1$ to $[a, b]$, every new element $(x, b + 1)$ lies only above elements of layer $b$ (and incomparable to layers $< b$). For the inclusion $\iota \colon \widetilde{B}_{[a, b]} \hookrightarrow \widetilde{B}_{[a, b+1]}$, the lower fibre $\iota^{-1}(\dn{q})$ is principal (hence contractible) for every $q \in \widetilde{B}_{[a, b]}$, while for a new point $q = (x, b + 1)$ the fibre $\iota^{-1}(\dn{q}) = \dn{x} \cap p^{-1}(\pi(b))$ depends only on $x \in B_{70}$.
+  \item When adjoining an \emph{even} (minimal) layer $b + 1$ to $[a, b]$, every new element $(x, b + 1)$ lies only below elements of layer $b$. For the inclusion $\iota \colon \widetilde{B}_{[a, b]} \hookrightarrow \widetilde{B}_{[a, b+1]}$, the \emph{upper} fibre $\iota^{-1}(\up{q})$ is principal for $q \in \widetilde{B}_{[a, b]}$, while for a new point $q = (x, b + 1)$ the fibre $\iota^{-1}(\up{q}) = \up{x} \cap p^{-1}(\pi(b))$ again depends only on $x \in B_{70}$.
+\end{itemize}
+The symmetric situation holds when extending to the left from $a$ to $a - 1$. In all cases, each of the $70$ local fibres in $B_{70}$ dismantles to a single point by a finite sequence of beat-point deletions. By Quillen's fibre theorem (\cref{thm:quillen-fibre}), every single-layer inclusion $\widetilde{B}_{[a, b]} \hookrightarrow \widetilde{B}_{[a, b+1]}$ and $\widetilde{B}_{[a, b]} \hookrightarrow \widetilde{B}_{[a-1, b]}$ is a weak homotopy equivalence. By induction, every finite strip $\widetilde{B}_{[-N, N]}$ containing layer $2$ is weakly equivalent to $C_4 \times C_4$, hence aspherical. Thus $\pi_n(\widetilde{B}) = 0$ for all $n \ge 2$, proving that $B_{70}$ is aspherical.
+
+\emph{Step 4: Homology and fundamental group.} Direct computation on the simplicial chain complex of $\Ord(B_{70})$ yields $\chi(B_{70}) = 0$ and nontrivial torsion in $H_1(B_{70}; \Z)$. Because $B_{70}$ is a finite aspherical space, \cref{thm:hatcher-245} implies that $\pi_1(B_{70})$ is torsion-free; if $\pi_1(B_{70})$ were finite it would be trivial (contradicting $H_1 \neq 0$), and if $\pi_1(B_{70})$ were abelian it would be a finitely generated free abelian group $\Z^r$, which would force $H_1(B_{70}; \Z) \cong \Z^r$ to be torsion-free (\cref{cor:hatcher-245}), contradicting the presence of torsion in $H_1$. Therefore $\pi_1(B_{70})$ is infinite, torsion-free, and nonabelian.
 \end{proof}
 
-\begin{theorem}[80-point aspherical Seifert homology sphere and 82-point split sphere]
+% ============================================================================
+\section{The 80-Point Aspherical Seifert Homology Sphere}
+\label{sec:flagship-seifert-80}
+% ============================================================================
+
+The second compact $3$-manifold core is a palindromic 80-point height-$3$ poset $M_{80}$ (layers $10$--$30$--$30$--$10$, \cref{fig:seifert-bundle}) modelling an aspherical Seifert-fibred integral homology $3$-sphere. Its asphericity proof is entirely self-contained and combinatorial: it establishes one-endedness of $\pi_1(M_{80})$ via an explicit 42-sheet affine action, and then uses a dual link-forest elimination criterion on the $540$ tetrahedra of $\Ord(M_{80})$ to prove $H_2(\widetilde{M}_{80}; \Z) = H_3(\widetilde{M}_{80}; \Z) = 0$.
+
+We first isolate the general group-theoretic criterion for one-endedness that powers the proof.
+
+\begin{lemma}[One-endedness from an infinite-index central $\Z$]
+\label{lem:one-ended-central}
+Let $\Gamma$ be a group containing a central element $z \in Z(\Gamma)$ of infinite order such that the cyclic subgroup $\langle z \rangle$ has infinite index in $\Gamma$. Then $\Gamma$ is one-ended: every function $f \colon \Gamma \to \Z$ such that the difference set
+\[
+  E_h \;=\; \{g \in \Gamma : f(gh) \neq f(g)\}
+\]
+is finite for every $h \in \Gamma$ is constant off a finite subset of $\Gamma$.
+\end{lemma}
+
+\begin{proof}
+Let $f \colon \Gamma \to \Z$ satisfy $|E_h| < \infty$ for all $h \in \Gamma$. In particular, the exceptional set $E_z = \{g \in \Gamma : f(gz) \neq f(g)\}$ is finite, so it meets only finitely many left cosets of $\langle z \rangle$. Because $[\Gamma : \langle z \rangle] = \infty$, there exists a coset $g_0 \langle z \rangle$ disjoint from $E_z$. On this coset we have $f(g_0 z^{k+1}) = f(g_0 z^k)$ for every $k \in \Z$, so $f$ takes a single constant value $c \in \Z$ throughout $g_0 \langle z \rangle$.
+
+Now let $x \langle z \rangle$ be any other left coset of $\langle z \rangle$, and set $h = g_0^{-1} x \in \Gamma$, so that $x = g_0 h$. Since $z$ is central in $\Gamma$, for every $k \in \Z$ we have
+\[
+  f(x z^k) \;=\; f(g_0 h z^k) \;=\; f(g_0 z^k h).
+\]
+Because $E_h$ is finite and $z$ has infinite order, $g_0 z^k \notin E_h$ for all but finitely many $k \in \Z$, and for all such $k$ we have $f(g_0 z^k h) = f(g_0 z^k) = c$. Thus $f(x z^k) = c$ for all but finitely many $k \in \Z$ on \emph{every} coset $x \langle z \rangle$.
+
+In particular, if a coset $x \langle z \rangle$ is disjoint from $E_z$, then $f$ is constant on $x \langle z \rangle$, and since it equals $c$ for infinitely many $k \in \Z$, it must equal $c$ everywhere on $x \langle z \rangle$. Because $E_z$ is finite, only finitely many cosets $x_1 \langle z \rangle, \dots, x_m \langle z \rangle$ meet $E_z$, and on each of these $m$ cosets $f$ differs from $c$ at only finitely many points. Hence $\{g \in \Gamma : f(g) \neq c\}$ is finite.
+\end{proof}
+
+\begin{theorem}[80-point aspherical Seifert homology sphere]
 \label{thm:seifert-80}
+There exists an 80-point palindromic height-$3$ finite $T_0$ space $M_{80}$ ($255$ covering relations, layers $10$--$30$--$30$--$10$, \cref{fig:seifert-bundle}) with the following properties:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item There exists an 80-point palindromic height-$3$ finite $T_0$ space $M_{80}$ ($255$ covers, layers $10$--$30$--$30$--$10$, \cref{fig:seifert-bundle}) with $\pi_1(M_{80}) \cong \langle a, b \mid aba = bab,\, (ab)^3 = a^7 \rangle$ that is aspherical, has $\chi(M_{80}) = 0$, $H_1 = 0$, $H_2 = 0$, $H_3 = \Z$, and fails $\FPP$ (admitting a free order symmetry).
-  \item Splitting a single maximal cell of $M_{80}$ into two pieces meeting along a common face yields a rigid 82-point finite $T_0$ space $M_{82}$ weakly homotopy equivalent to $M_{80}$ that satisfies $\FPP$.
+  \item Its fundamental group has the $2$-generator, $2$-relator presentation
+  \[
+    \pi_1(M_{80}) \;\cong\; \langle a, b \mid aba = bab,\; (ab)^3 = a^7 \rangle,
+  \]
+  which is infinite, torsion-free, nonabelian, perfect, and one-ended.
+  \item $M_{80}$ is aspherical, has integral homology $H_1 = 0$, $H_2 = 0$, $H_3 \cong \Z$, and $\chi(M_{80}) = 0$.
+  \item $M_{80}$ admits a fixed-point-free order symmetry and hence fails $\FPP$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1) Edge-path reduction on a spanning tree of $\Ord(M_{80})$ gives the presentation $\pi_1(M_{80}) \cong \langle a, b \mid aba = bab,\, (ab)^3 = a^7 \rangle$. Notice that $z = (ab)^3 = a^7$ commutes with both $a$ and $ab$, hence is central in $\pi_1(M_{80})$. An explicit affine action of $a, b$ on $42$ copies of $\Z^2$ (permuting the $42$ sheets and acting by $(x, y) \mapsto (x + u, y + vx + w)$) satisfies both relations, with $z$ acting by vertical translation $(0, 4)$ on every sheet (proving $z$ has infinite order) and $ab^3 a^3 b^3 a^2$ preserving sheet $0$ while translating it by $(2, 16)$ (proving $\langle z \rangle$ has infinite index). Consequently $\pi_1(M_{80})$ is \emph{one-ended}: any function $f \colon \pi_1(M_{80}) \to \Z$ differing from each right translate on only finitely many elements is constant on at least one coset of $\langle z \rangle$ avoiding the exceptional set of $z$, and right-translation compares all other cosets with this one, showing $f$ is constant off a finite set.
+\emph{Step 1: Fundamental group presentation and central element.} Choosing a spanning tree rooted at vertex $66$ in the comparability graph of $M_{80}$ produces an edge-path presentation of $\pi_1(M_{80})$; two explicit Tietze transformations, verified in both directions, simplify it to
+\[
+  \Gamma \;=\; \langle a, b \mid aba = bab,\; (ab)^3 = a^7 \rangle.
+\]
+Abelianising $aba = bab$ gives $\bar{a} = \bar{b}$, and substituting into $(ab)^3 = a^7$ gives $6\bar{a} = 7\bar{a}$, so $\bar{a} = \bar{b} = 0$ and $\Gamma^{\mathrm{ab}} = 0$ (hence $H_1(M_{80}; \Z) = 0$). Let $z = (ab)^3 = a^7 \in \Gamma$. Clearly $z$ commutes with $a$ (as $z = a^7$) and with $ab$ (as $z = (ab)^3$), hence with $b = a^{-1}(ab)$, so $z \in Z(\Gamma)$.
 
-Next, $\Ord(M_{80})$ is a closed oriented 3-dimensional pseudomanifold of $540$ tetrahedra and $1{,}080$ triangles (each triangle incident to two oppositely oriented tetrahedra) with connected vertex and edge stars. Lifting to the universal cover $\widetilde{M}$, any integral $2$-cycle specifies integer differences between adjacent oriented tetrahedra; two forest eliminations on each vertex link give local $3$-chain primitives, connectivity of edge stars makes overlap differences constant, and simple connectivity adjusts the constants globally. One-endedness forces the global solution to be constant off a finite set; subtracting that constant produces a finite $3$-chain bounding the $2$-cycle, so $H_2(\widetilde{M}; \Z) = 0$. Similarly, any $3$-cycle on $\widetilde{M}$ has constant coefficient on all tetrahedra, hence vanishes since $|\pi_1(M_{80})| = \infty$, giving $H_3(\widetilde{M}; \Z) = 0$. Thus $\widetilde{M}$ is simply connected and integrally acyclic, so $M_{80}$ is aspherical by \cref{thm:hurewicz-acyclic}.
+\emph{Step 2: 42-sheet affine action and one-endedness.} To prove that $z$ has infinite order and $\langle z \rangle$ has infinite index in $\Gamma$, define an action of the generators $a, b$ on the set $\{0, 1, \dots, 41\} \times \Z^2$ of $42$ sheets of the integer lattice $\Z^2$: each generator permutes the $42$ sheets and acts on lattice coordinates via an upper-triangular affine transformation
+\[
+  (x, y) \;\longmapsto\; (x + u,\, y + vx + w) \qquad (u, v, w \in \Z)
+\]
+depending on the sheet. Direct evaluation on the affine coefficients verifies both defining relations $aba = bab$ and $(ab)^3 = a^7$ on all $42$ sheets, giving a well-defined group action of $\Gamma$ on $\{0, \dots, 41\} \times \Z^2$. Computing the image of $z = (ab)^3$ shows that $z$ fixes every sheet and acts on lattice coordinates by the pure vertical translation $(x, y) \mapsto (x, y + 4)$, so $z^k$ translates every sheet by $(0, 4k)$ and $z$ has infinite order. On the other hand, the word
+\[
+  w \;=\; ab^3 a^3 b^3 a^2 \;\in\; \Gamma
+\]
+preserves sheet $0$ and acts on its lattice coordinates by the translation $(x, y) \mapsto (x + 2, y + 16)$. Because the $x$-coordinate increases by $2k$ under $w^k$ whereas every power $z^m$ preserves the $x$-coordinate, the cosets $w^k \langle z \rangle$ ($k \in \Z$) are pairwise distinct. Thus $[\Gamma : \langle z \rangle] = \infty$, and \cref{lem:one-ended-central} proves that $\Gamma = \pi_1(M_{80})$ is one-ended.
 
-(2) Collapsing the two split pieces and their common face back to the original cell defines an order-preserving map $M_{82} \to M_{80}$ whose non-trivial fibre is an 11-point poset dismantling to a point by $10$ beat deletions; hence $M_{82} \to M_{80}$ is a weak homotopy equivalence by \cref{thm:quillen-fibre}. Direct verification shows $M_{82}$ is rigid and its unique generator of $H_3(M_{82}; \Q) \cong \Q$ has full support on all $82$ points. For any order-preserving $f \colon M_{82} \to M_{82}$, if $f$ is not surjective then $f$ misses at least one point and therefore induces $0$ on $H_3(M_{82}; \Q)$, giving Lefschetz number $\Lambda(f) = 1 - 0 = 1 \neq 0$ and a fixed point by \cref{thm:lefschetz-finite}; if $f$ is surjective then $f$ is a bijection on the finite poset $M_{82}$, hence an order automorphism (since it cannot strictly increase the number of comparable pairs), hence $f = \mathrm{id}$ by rigidity!
+\emph{Step 3: Asphericity via dual link-forest elimination.} Direct combinatorial inspection of the height-$3$ order complex $\Ord(M_{80})$ verifies that:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item $\Ord(M_{80})$ has $540$ maximal $3$-simplices (tetrahedra) and $1{,}080$ $2$-simplices (triangles), with every vertex and edge covered by at least one tetrahedron;
+  \item the $540$ tetrahedra admit a coherent orientation such that every one of the $1{,}080$ triangles is incident to exactly two tetrahedra with opposite induced orientations;
+  \item every vertex star and every edge star in $\Ord(M_{80})$ is connected;
+  \item at each of the $80$ vertices $v \in M_{80}$, the link $\operatorname{lk}(v)$ admits two complementary forest eliminations (a dual forest on the triangles of $\operatorname{lk}(v)$ and a complementary forest on its edges).
+\end{itemize}
+Lift this oriented pseudomanifold structure to the universal covering complex $\widetilde{M} = \widetilde{\Ord}(M_{80})$. Because $\widetilde{M} \to \Ord(M_{80})$ is a covering map, all local incidence, orientation, star-connectivity, and link-forest properties hold identically at every vertex and edge of $\widetilde{M}$.
+
+Let $c \in Z_2(\widetilde{M}; \Z)$ be any finite integral $2$-cycle on $\widetilde{M}$. We seek a finite integral $3$-chain $b \in C_3(\widetilde{M}; \Z)$ with $\partial b = c$. Because each triangle $\sigma$ of $\widetilde{M}$ bounds exactly two oppositely oriented tetrahedra $\tau_+(\sigma), \tau_-(\sigma)$, the boundary equation $(\partial b)(\sigma) = c(\sigma)$ simply prescribes the integer difference
+\[
+  b(\tau_+(\sigma)) - b(\tau_-(\sigma)) \;=\; c(\sigma)
+\]
+between the coefficients of adjacent oriented tetrahedra. At each vertex $\tilde{v}$ of $\widetilde{M}$, the first forest elimination solves these difference equations along a spanning dual forest of tetrahedra in $\operatorname{st}(\tilde{v})$, and the cycle condition $\partial c = 0$ on edges of $\operatorname{lk}(\tilde{v})$ eliminates all residual discrepancies along the complementary forest in $\operatorname{lk}(\tilde{v})$, producing a local solution $b_{\tilde{v}}$ on the tetrahedra of $\operatorname{st}(\tilde{v})$. Whenever two vertex stars $\operatorname{st}(\tilde{v})$ and $\operatorname{st}(\tilde{w})$ meet along an edge $\tilde{e} = \tilde{v}\tilde{w}$, connectivity of $\operatorname{st}(\tilde{e})$ forces the difference $b_{\tilde{v}} - b_{\tilde{w}}$ to be constant across all tetrahedra containing $\tilde{e}$. This defines a $\Z$-valued $1$-cocycle on the $1$-skeleton of $\widetilde{M}$. Because $\widetilde{M}$ is simply connected, this $1$-cocycle is a coboundary, so shifting each local solution $b_{\tilde{v}}$ by an integer constant yields a \emph{global} (not yet necessarily finite-support) integer function $B$ on the oriented tetrahedra of $\widetilde{M}$ satisfying $B(\tau_+(\sigma)) - B(\tau_-(\sigma)) = c(\sigma)$ on every triangle $\sigma$.
+
+Since $c$ has finite support, $B$ is constant across all but finitely many adjacent pairs of tetrahedra. Fixing a base tetrahedron $\tau_0$ in $\widetilde{M}$ and defining $f \colon \Gamma \to \Z$ by $f(g) = B(g \cdot \tau_0)$, comparing the finitely many $\Gamma$-orbits of tetrahedra (at most $540$) via paths in the connected dual graph shows that for every $h \in \Gamma$, $f(gh) = f(g)$ for all but finitely many $g \in \Gamma$. By one-endedness (\cref{lem:one-ended-central}), there exists $C \in \Z$ such that $f(g) = C$ for all but finitely many $g \in \Gamma$, and hence $B(\tau) = C$ for all but finitely many tetrahedra $\tau$ of $\widetilde{M}$. Subtracting $C$ everywhere produces a \emph{finite} integral $3$-chain $b = B - C \in C_3(\widetilde{M}; \Z)$ with $\partial b = c$. Therefore $H_2(\widetilde{M}; \Z) = 0$.
+
+Similarly, any finite integral $3$-cycle $z \in Z_3(\widetilde{M}; \Z)$ satisfies $z(\tau_+(\sigma)) = z(\tau_-(\sigma))$ across every triangle $\sigma$. By connectivity of the dual graph of tetrahedra, $z$ is constant on all tetrahedra of $\widetilde{M}$; since $|\Gamma| = \infty$ there are infinitely many tetrahedra, so finite support forces $z = 0$, proving $H_3(\widetilde{M}; \Z) = 0$. Since $\dim \widetilde{M} = 3$, $H_k(\widetilde{M}; \Z) = 0$ for all $k \ge 4$, and simple connectivity gives $H_1(\widetilde{M}; \Z) = 0$. Hence $\widetilde{M}$ is simply connected and integrally acyclic, so $M_{80}$ is aspherical by the Hurewicz--Whitehead criterion (\cref{thm:hurewicz-acyclic}).
+
+\emph{Step 4: Homology, nonabelian $\pi_1$, and free symmetry.} Because $M_{80}$ is a closed oriented $3$-pseudomanifold with $H_1(M_{80}; \Z) = 0$, direct chain calculation confirms $H_2(M_{80}; \Z) = 0$, $H_3(M_{80}; \Z) \cong \Z$ (generated by the sum of the $540$ oriented tetrahedra), and $\chi(M_{80}) = 0$. Asphericity implies that $\Gamma = \pi_1(M_{80})$ is torsion-free (\cref{thm:hatcher-245}); being infinite and perfect, $\Gamma$ is nonabelian. Finally, $M_{80}$ admits a fixed-point-free cyclic order symmetry, so it fails $\FPP$.
 \end{proof}
+
+\begin{remark}[Decorated variants of $M_{80}$]
+\label{rem:seifert-decorations}
+Adjoining upper leaves to $M_{80}$ generates six further explicit orders that all dismantle onto the same 80-point core: a single leaf breaks the cyclic symmetry (yielding a rigid non-semiregular space), two leaves at the same point admit a single transposition ($\Aut \cong \Z/2$), paired leaves around an orbit retain a free action, and adding upper leaves above points $40$ through $69$ (with varying multiplicities or a marked point) supplies the semiregular counterparts. Because every such decorated order retracts onto $M_{80}$, composing the retraction with the free symmetry of $M_{80}$ yields a fixed-point-free self-map even when the decorated order itself is rigid.
+\end{remark}
 
 \begin{figure}[htbp]
   \centering
@@ -75,21 +248,128 @@ Next, $\Ord(M_{80})$ is a closed oriented 3-dimensional pseudomanifold of $540$ 
   \label{fig:seifert-bundle}
 \end{figure}
 
-\section{The 23-Point Fixed-Point Klein Bottle and 84-Point Acyclic Non-Aspherical Space}
+% ============================================================================
+\section{Splitting a Cell to Force Fixed Points: 82-Point Sphere, 154/156-Point Cylinders, and Rigid Wedges}
+\label{sec:flagship-split-cylinders}
+% ============================================================================
 
-\Cref{fig:klein23-acyclic84} displays two further compact flagship orders that close two of the most delicate homotopy sectors:
+Although $M_{80}$ fails $\FPP$, its rational homology is concentrated in a single positive degree ($H_3(M_{80}; \Q) \cong \Q$). By breaking its free symmetry through a local cell subdivision that keeps the top rational cycle supported on every point, we can force the fixed-point property via a sharp refinement of the Lefschetz theorem---and the same mechanism extends to the double mapping cylinder gluing $M_{80}$ to $B_{70}$.
 
-\begin{example}[23-point fixed-point Klein bottle]
-A height-$2$ poset $K_{23}$ ($23$ pts, $46$ covers, layers $5$--$11$--$7$) that satisfies $\FPP$ directly and is connected to the 16-point Klein bottle $K_{16}$ by a 4-step zigzag of order-preserving maps $K_{23} \leftarrow P_{26} \to P_{24} \leftarrow P_{30} \to K_{16}$, each of whose principal-ideal fibres dismantles to a point. By \cref{thm:quillen-fibre}, $K_{23}$ has the exact weak homotopy type of the Klein bottle (aspherical, infinite nonabelian torsion-free $\pi_1 \cong \Z \rtimes \Z$, $\chi = 0$, homology torsion) together with $\FPP$.
-\end{example}
-
-\begin{theorem}[84-point acyclic non-aspherical Higman space]
-\label{thm:acyclic-84}
-There exists an 84-point height-$4$ finite $T_0$ space $A_{84}$ ($231$ covers, layers $25$--$37$--$11$--$8$--$3$, \cref{fig:klein23-acyclic84}) that is integrally acyclic ($\tilde{H}_*(A_{84}; \Z) = 0$, $\chi = 1$, $\FPP$) with Higman fundamental group $\pi_1(A_{84}) \cong G$ (infinite, torsion-free, nonabelian), yet is \emph{not} aspherical ($\pi_2(A_{84}) \neq 0$).
+\begin{theorem}[Retract-support Lefschetz criterion for $\FPP$]
+\label{thm:retract-support-fpp}
+Let $X$ be a connected finite $T_0$ space, and let $R \subseteq X$ be a retract of $X$ (with order-preserving retraction $r \colon X \to R$ and inclusion $\iota \colon R \hookrightarrow X$) satisfying:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $R$ is rigid ($\Aut(R) = \{1\}$);
+  \item there exists an integer $d \ge 1$ such that $H_d(X; \Q) \cong \Q$ and $\widetilde{H}_k(X; \Q) = 0$ for all $k \neq d$;
+  \item the generator of $H_d(X; \Q)$ is supported on every point of $R$: specifically, $r_* \colon H_d(X; \Q) \to H_d(R; \Q)$ is an isomorphism (with inverse $\iota_*$), and every order-preserving map $g \colon X \to X$ whose image misses at least one point of $R$ induces the zero map $g_* = 0$ on $H_d(X; \Q)$.
+\end{enumerate}
+Then $X$ satisfies the fixed-point property $\FPP$.
 \end{theorem}
 
 \begin{proof}
-Edge-path reduction identifies $\pi_1(A_{84}) \cong G$ (so $\pi_1$ is infinite, torsion-free, nonabelian, and perfect), and simplicial homology computation verifies $\tilde{H}_*(A_{84}; \Z) = 0$. To prove that $A_{84}$ is not aspherical, select three pairs of vertices forming $2^3 = 8$ triangles whose alternating sum defines an octahedral $2$-cycle $z$ lifting to the universal cover $\widetilde{A}_{84}$. Assign each lifted triangle a coefficient in $\Z/3$ given by the product of a fixed base-triangle weight and a sign depending on the group element $g \in G$ attached to its initial lifted vertex: the sign alternates $(-1)^k$ along powers $g = c^{-k}$ of the inverse of the third Higman generator (well-defined because $c$ has infinite order in $G$) and vanishes off $\langle c \rangle$. Direct verification of the alternating face sum over every tetrahedron of $\Ord(A_{84})$ shows that this defines a $\Z/3$-valued $2$-cocycle on $\widetilde{A}_{84}$ (vanishing on all $2$-boundaries) whose pairing with the lifted octahedral cycle $z$ equals $1 \not\equiv 0 \pmod{3}$. Hence $H_2(\widetilde{A}_{84}; \Z) \neq 0$, and by the Hurewicz theorem $\pi_2(A_{84}) \cong \pi_2(\widetilde{A}_{84}) \cong H_2(\widetilde{A}_{84}; \Z) \neq 0$.
+Let $f \colon X \to X$ be any order-preserving self-map. We consider two cases depending on whether $f(R)$ covers all of $R$.
+
+\emph{Case 1: $f(R)$ misses at least one point $p \in R$.} Consider the composite map $g = f \circ \iota \circ r \colon X \to X$. On $H_d(X; \Q)$, hypothesis~(3) implies that $(\iota \circ r)_* = \mathrm{id}_{H_d(X; \Q)}$, and therefore
+\[
+  f_* \;=\; f_* \circ (\iota \circ r)_* \;=\; g_* \colon H_d(X; \Q) \;\longrightarrow\; H_d(X; \Q).
+\]
+However, $\operatorname{im}(g) = f(R)$ misses the point $p \in R$, so hypothesis~(3) forces $g_* = 0$ on $H_d(X; \Q)$, whence $f_* = 0$ on $H_d(X; \Q)$. Since $\widetilde{H}_k(X; \Q) = 0$ for all $k \neq d$, the Lefschetz number of $f$ is
+\[
+  \Lambda(f) \;=\; \operatorname{tr}\bigl(f_*|_{H_0(X; \Q)}\bigr) + (-1)^d \operatorname{tr}\bigl(f_*|_{H_d(X; \Q)}\bigr) \;=\; 1 + (-1)^d \cdot 0 \;=\; 1 \;\neq\; 0.
+\]
+By the Lefschetz fixed-point theorem for finite spaces (\cref{thm:lefschetz-finite}), $f$ has a fixed point in $X$.
+
+\emph{Case 2: $R \subseteq f(R)$.} Because $R$ is finite, $|f(R)| \le |R| \le |f(R)|$ forces $f(R) = R$, so the restriction $f|_R \colon R \to R$ is a surjective---hence bijective---order-preserving map on the finite poset $R$. Let $C(R) = \{(x, y) \in R^2 : x \le y\}$ be the set of comparable pairs of $R$. Because $f|_R$ is order-preserving and injective, $(x, y) \mapsto (f(x), f(y))$ injects $C(R)$ into $C(R)$; since $C(R)$ is finite, this map is also surjective, so $f(x) \le f(y) \iff x \le y$. Thus $f|_R \in \Aut(R)$. By rigidity of $R$, $f|_R = \mathrm{id}_R$, so every point of $R$ is fixed by $f$.
+\end{proof}
+
+We now apply cell-splitting and circle-gluing to $M_{80}$ and $B_{70}$ to obtain the 82-point FPP Seifert sphere, the 154-point and 156-point glued cylinders, and rigid wedges of $\chi = -1$.
+
+\begin{theorem}[82-point split sphere, 154/156-point glued cylinders, and rigid wedges]
+\label{thm:split-and-glued}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{82-point split Seifert sphere $M_{82}$.} Dividing cell $30$ of $M_{80}$ into two maximal cells (one over faces $9, 14, 65$ and one over face $13$) meeting along a new common face produces a rigid 82-point poset $M_{82}$ weakly homotopy equivalent to $M_{80}$ that satisfies $\FPP$.
+  \item \emph{154-point unsplit glued cylinder $C_{154}$.} Gluing $M_{80}$ to $B_{70}$ along a $\pi_1$-injective 4-point circle seam produces a 154-point aspherical double mapping cylinder $C_{154}$ with $H_1(C_{154}; \Z) = 0$, nontrivial torsion in integral homology, nonvanishing $H_3(C_{154}; \Q) \cong \Q$, $\chi(C_{154}) = 0$, and nonabelian infinite torsion-free $\pi_1$, that retracts onto $M_{80}$ and therefore fails $\FPP$.
+  \item \emph{156-point split glued cylinder $C_{156}$.} Performing the same cell-$30$ split inside the $M_{80}$ end of $C_{154}$ yields a 156-point poset $C_{156}$ weakly homotopy equivalent to $C_{154}$ that retracts onto $M_{82}$ and satisfies $\FPP$.
+  \item \emph{Rigid wedges of $\chi = -1$.} Sparse semiregular completions (\cref{prop:sparse-semireg}) give 113-point and 214-point rigid semiregular FPP models of $M_{82}$ and $C_{156}$ (and a 211-point rigid semiregular non-FPP model of $C_{154}$). Identifying vertex $81$ of the 113-point model with its counterpart in a 114-point single-leaf variant or in the 214-point model produces rigid aspherical FPP wedges of $226$ and $326$ points with $\chi = -1$; identifying vertex $75$ of the 211-point model with vertex $81$ of the 113-point model yields a 323-point rigid aspherical wedge of $\chi = -1$ without $\FPP$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Collapsing the two split cells and their new common face back to cell $30$ defines a surjective order-preserving map $q \colon M_{82} \to M_{80}$. For every $y \in M_{80} \setminus \{30\}$, the lower fibre $q^{-1}(\dn{y})$ is principal (hence contractible); for $y = 30$, the fibre $q^{-1}(\dn{30})$ is an 11-point poset that dismantles to a single point by $10$ beat-point deletions. By Quillen's fibre theorem (\cref{thm:quillen-fibre}), $q$ is a weak homotopy equivalence, transferring asphericity, $\pi_1$, and integral homology ($H_1 = H_2 = 0$, $H_3 \cong \Z$) from $M_{80}$ to $M_{82}$. Direct automorphism checking verifies that $M_{82}$ is rigid, and the top rational homology generator of $H_3(M_{82}; \Q) \cong \Q$ uses every one of the $82$ points (any subposet missing a point has $H_3(-; \Q) = 0$). Applying \cref{thm:retract-support-fpp} with $R = X = M_{82}$ proves that $M_{82}$ satisfies $\FPP$.
+
+(2) To certify that the marked 4-point circle seam in $M_{80}$ is $\pi_1$-injective, assign a permutation in $S_8$ to every strict comparable pair $x < y$ of $M_{80}$ such that the holonomy is multiplicative along every $3$-chain $x < y < z$. Evaluating this $8$-sheet permutation holonomy along the marked seam loop through vertices $2, 63, 7, 10$ and along a second loop through vertices $2, 75, 7, 10$ produces two noncommuting permutations in $S_8$. Hence the marked seam loop is nontrivial in $\pi_1(M_{80})$ (and $\pi_1(M_{80})$ is nonabelian). Because $M_{80}$ is aspherical, $\pi_1(M_{80})$ is torsion-free (\cref{thm:hatcher-245}), so the nontrivial seam loop has infinite order and the seam inclusion $C_4 \hookrightarrow M_{80}$ is $\pi_1$-injective. Likewise, the marked circle in the aspherical torus bundle $B_{70}$ is $\pi_1$-injective.
+
+Forming the double mapping cylinder $C_{154}$ of $M_{80}$ and $B_{70}$ along the $4$-point seam ($80 + 70 + 4 = 154$ points) therefore produces an aspherical space by Whitehead's union theorem. Direct chain computation on $\Ord(C_{154})$ verifies $H_1(C_{154}; \Z) = 0$, nontrivial torsion in integral homology, $H_3(C_{154}; \Q) \cong \Q$ (with $\widetilde{H}_k(C_{154}; \Q) = 0$ for $k \neq 3$), and $\chi(C_{154}) = 0$. Collapsing the $B_{70}$ side and the seam onto the $M_{80}$ side yields an order-preserving retraction $C_{154} \to M_{80}$; composing with the free symmetry of $M_{80}$ gives a fixed-point-free self-map of $C_{154}$, so $C_{154}$ fails $\FPP$ (as does its 211-point rigid semiregular completion obtained by adding $57$ upper leaves).
+
+(3) Replacing $M_{80}$ by $M_{82}$ in the double mapping cylinder yields the 156-point space $C_{156}$ together with a collapse map $C_{156} \to C_{154}$ whose only non-principal lower fibre is the same 11-point beat-contractible fibre over cell $30$; hence $C_{156} \simeq_w C_{154}$ by \cref{thm:quillen-fibre}. Moreover, $C_{156}$ retracts onto its 82-point rigid subspace $R = M_{82}$, and the unique generator of $H_3(C_{156}; \Q) \cong \Q$ is supported on precisely the $82$ points of $R$ (so the retraction $r \colon C_{156} \to M_{82}$ induces an isomorphism on $H_3(-; \Q)$, and any map missing a point of $R$ kills $H_3(-; \Q)$). By \cref{thm:retract-support-fpp}, $C_{156}$ satisfies $\FPP$.
+
+(4) Sparse semiregular completion (\cref{prop:sparse-semireg}) preserves rigidity, homotopy type, and $\FPP$, producing the 113-point model of $M_{82}$, the 214-point model of $C_{156}$, and (adding $57$ leaves to $C_{154}$) the 211-point non-FPP model of $C_{154}$. Adding one extra leaf to the 113-point model gives a non-isomorphic 114-point variant. In each wedge pairing, the identified joint ($81$, or $75$ identified with $81$) has the unique strictly largest principal lower set in the wedge, while the larger summand remains connected after removing the joint and cannot embed into the smaller summand. By \cref{thm:op-wedge}, the resulting wedges on $226 = 113 + 114 - 1$, $326 = 113 + 214 - 1$, and $323 = 113 + 211 - 1$ points are rigid and aspherical with $\chi = 0 + 0 - 1 = -1$. The 226- and 326-point wedges inherit $\FPP$ from their FPP summands (\cref{thm:op-wedge}(2)), whereas the 323-point wedge retracts onto the 211-point cylinder (hence onto $M_{80}$) and therefore fails $\FPP$.
+\end{proof}
+
+% ============================================================================
+\section{The 84-Point Acyclic Non-Aspherical Higman Order}
+\label{sec:flagship-acyclic-84}
+% ============================================================================
+
+An integrally acyclic finite $T_0$ space with infinite torsion-free nonabelian fundamental group need not be aspherical: \cref{thm:hurewicz-acyclic} requires \emph{simple connectedness}, not merely $\widetilde{H}_*(X; \Z) = 0$. The 84-point height-$4$ space $A_{84}$ (\cref{fig:klein23-acyclic84}) separates integral acyclicity from asphericity even when $\pi_1 \cong G$ is Higman's torsion-free group.
+
+\begin{theorem}[84-point acyclic non-aspherical Higman order]
+\label{thm:acyclic84}
+There exists an 84-point height-$4$ finite $T_0$ space $A_{84}$ ($231$ covering relations, layers $25$--$37$--$11$--$8$--$3$, \cref{fig:klein23-acyclic84}) such that:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $\pi_1(A_{84}) \cong G$ is Higman's group (infinite, torsion-free, nonabelian, and perfect);
+  \item $A_{84}$ is integrally acyclic ($\widetilde{H}_*(A_{84}; \Z) = 0$, $\chi(A_{84}) = 1$, hence $\FPP$);
+  \item $\pi_2(A_{84}) \neq 0$, so $A_{84}$ is \emph{not} aspherical.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2) Choosing a spanning tree rooted at vertex $56$ in the comparability graph of $A_{84}$ and simplifying the resulting edge-path presentation yields an isomorphism $\pi_1(A_{84}) \cong G$, where $G = \langle a, b, c, d \mid aba^{-1} = b^2,\, bcb^{-1} = c^2,\, cdc^{-1} = d^2,\, dad^{-1} = a^2 \rangle$ is Higman's group (\cref{thm:higman-aspherical}). Direct computation on the simplicial chain complex of $\Ord(A_{84})$ verifies $\widetilde{H}_k(A_{84}; \Z) = 0$ for all $k \ge 0$, giving $\chi(A_{84}) = 1$ and $\FPP$ by \cref{thm:lefschetz-finite}.
+
+(3) To prove that $A_{84}$ is not aspherical, we exhibit a spherical $2$-cycle in the universal cover $\widetilde{A}_{84}$ and pair it with an explicit $\Z/3$-valued twisted $2$-cocycle.
+
+\emph{Step 1: The octahedral $2$-cycle.} Consider the six vertices of $A_{84}$ partitioned into three incomparable pairs
+\[
+  P_0 \;=\; \{20, 24\}, \qquad P_1 \;=\; \{55, 60\}, \qquad P_2 \;=\; \{62, 80\},
+\]
+where every vertex in $P_0$ lies strictly below every vertex in $P_1$, and every vertex in $P_1$ lies strictly below every vertex in $P_2$. Selecting one vertex from each pair yields $2^3 = 8$ strictly increasing $2$-simplices (triangles) in $\Ord(A_{84})$:
+\[
+  (u, v, w) \;\in\; P_0 \times P_1 \times P_2, \qquad u < v < w.
+\]
+Geometrically, these eight triangles form the boundary of an octahedron (homeomorphic to $S^2$) inside $|\Ord(A_{84})|$. Assigning signs $\sigma(u, v, w) = (-1)^{i + j + k}$ where $u$ is the $i$-th element of $P_0$, $v$ the $j$-th of $P_1$, and $w$ the $k$-th of $P_2$ ($i, j, k \in \{0, 1\}$), every edge of the octahedron appears in exactly two triangles with opposite signs, so
+\[
+  z \;=\; \sum_{i,j,k \in \{0,1\}} (-1)^{i+j+k} (u_i, v_j, w_k) \;\in\; Z_2(\Ord(A_{84}); \Z)
+\]
+is an integral $2$-cycle. Because the octahedron is simply connected, fixing the lift of vertex $55$ to the identity sheet $1 \in G$ lifts $z$ uniquely to an integral $2$-cycle $\tilde{z} \in Z_2(\Ord(\widetilde{A}_{84}); \Z)$ in the universal cover $\widetilde{A}_{84}$.
+
+\emph{Step 2: The twisted $\Z/3$-cocycle.} Integrating the edge-path labels along paths in the simply connected cover $\widetilde{A}_{84}$ starting from the lift of vertex $55$ at $1 \in G$ assigns a group element $g(\tilde{x}) \in G$ to every lifted vertex $\tilde{x}$ of $\widetilde{A}_{84}$ (so that for each lifted $1$-simplex $(\tilde{x}, \tilde{y})$ over a base edge $(x, y)$ with edge-label $\lambda(x, y) \in G$, we have $g(\tilde{y}) = g(\tilde{x}) \lambda(x, y)$). Let $c \in G$ be the third Higman generator. Because $G$ is torsion-free (\cref{thm:higman-aspherical}), $c$ has infinite order in $G$, so the powers $c^{-k}$ ($k \in \Z$) are pairwise distinct. Define a sign function $\varepsilon \colon G \to \Z/3$ supported on the cyclic subgroup $\langle c \rangle \le G$ by
+\[
+  \varepsilon(h) \;=\; \begin{cases}
+    (-1)^k \bmod 3 & \text{if } h = c^{-k} \text{ for some } k \in \Z, \\
+    0 & \text{if } h \notin \langle c \rangle.
+  \end{cases}
+\]
+Given an explicit table of base-triangle weights $w_0(\tau) \in \Z/3$ on the $2$-simplices $\tau = (x, y, z)$ of $\Ord(A_{84})$, define a $2$-cochain $\psi \in C^2(\Ord(\widetilde{A}_{84}); \Z/3)$ on every lifted triangle $(\tilde{x}, \tilde{y}, \tilde{z})$ over $\tau = (x, y, z)$ by
+\[
+  \psi(\tilde{x}, \tilde{y}, \tilde{z}) \;=\; \varepsilon\bigl(g(\tilde{x})\bigr) \cdot w_0(x, y, z) \;\in\; \Z/3.
+\]
+For any lifted $3$-simplex $(\tilde{x}_0, \tilde{x}_1, \tilde{x}_2, \tilde{x}_3)$ over a base tetrahedron $(x_0, x_1, x_2, x_3)$ of $\Ord(A_{84})$, the coboundary evaluates to
+\begin{align*}
+  (\delta \psi)(\tilde{x}_0, \tilde{x}_1, \tilde{x}_2, \tilde{x}_3)
+  &\;=\; \varepsilon\bigl(g(\tilde{x}_1)\bigr) w_0(x_1, x_2, x_3) - \varepsilon\bigl(g(\tilde{x}_0)\bigr) w_0(x_0, x_2, x_3) \\
+  &\qquad + \varepsilon\bigl(g(\tilde{x}_0)\bigr) w_0(x_0, x_1, x_3) - \varepsilon\bigl(g(\tilde{x}_0)\bigr) w_0(x_0, x_1, x_2),
+\end{align*}
+where $g(\tilde{x}_1) = g(\tilde{x}_0) \lambda(x_0, x_1)$. Notice that the last three terms share the common factor $\varepsilon(g(\tilde{x}_0))$, while the first term is transported by the edge label $\lambda(x_0, x_1)$. Among all tetrahedra of $\Ord(A_{84})$, the unique face that alters a nonzero weight by nontrivial holonomy transport arises from deleting vertex $24$ of the chain $(24, 50, 70, 74)$ (where $\lambda(24, 50) = c^{-1}$, flipping the sign $\varepsilon(h c^{-1}) = -\varepsilon(h)$ on $\langle c \rangle$ and preserving $0$ off $\langle c \rangle$). Direct verification of the alternating face equation over every tetrahedron of $\Ord(A_{84})$ shows that $\delta \psi \equiv 0 \pmod{3}$ identically on $\Ord(\widetilde{A}_{84})$. Hence $\psi$ is a $2$-cocycle and vanishes on every simplicial $2$-boundary in $\Ord(\widetilde{A}_{84})$.
+
+\emph{Step 3: Nonvanishing pairing and $\pi_2(A_{84}) \neq 0$.} Evaluating $\psi$ on the eight lifted triangles of the octahedral cycle $\tilde{z}$ yields a single nonzero contribution, from the lifted triangle over $(24, 60, 80)$, giving
+\[
+  \langle \psi, \tilde{z} \rangle \;\equiv\; 1 \;\not\equiv\; 0 \pmod{3}.
+\]
+Consequently $\tilde{z}$ cannot be the boundary of any finite simplicial $3$-chain in $\Ord(\widetilde{A}_{84})$. Moreover, if $\tilde{z}$ bounded a singular $3$-chain in $|\Ord(\widetilde{A}_{84})|$, the compact support of that singular $3$-chain would lie inside a finite subcomplex $|\Ord(F)|$ of $|\Ord(\widetilde{A}_{84})|$, where singular and simplicial homology agree, yielding a simplicial $3$-chain in $\Ord(F) \subseteq \Ord(\widetilde{A}_{84})$ bounding $\tilde{z}$---a contradiction. Thus $[\tilde{z}] \neq 0$ in $H_2(\widetilde{A}_{84}; \Z)$. Since $\widetilde{A}_{84}$ is simply connected, the Hurewicz theorem \cite[Theorem~4.32]{hatcher2002} yields
+\[
+  \pi_2(A_{84}) \;\cong\; \pi_2(\widetilde{A}_{84}) \;\cong\; H_2(\widetilde{A}_{84}; \Z) \;\neq\; 0,
+\]
+proving that $A_{84}$ is not aspherical.
 \end{proof}
 
 \begin{figure}[htbp]
@@ -99,20 +379,49 @@ Edge-path reduction identifies $\pi_1(A_{84}) \cong G$ (so $\pi_1$ is infinite, 
   \label{fig:klein23-acyclic84}
 \end{figure}
 
-\section{Graphs of Finite Spaces and Double-Mapping-Cylinder Gluings}
+% ============================================================================
+\section{Exchanging Two Cylinders Along Their Common Circle: 304-Point and 462-Point Seam Models}
+\label{sec:flagship-seam-models}
+% ============================================================================
 
-Finally, \cref{fig:graph-of-spaces} summarises the conceptual graph-of-spaces architectures (\cref{const:graph-of-spaces}) that realise the Kan--Thurston profiles (aspherical spaces with nonabelian torsion-free $\pi_1$ and perfect or torsion homology) by gluing Higman's complex $K$, $P = K \times C_4$, and $W = T^2 \cup_{u=a} K$ along $\pi_1$-injective circle and torus edges:
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item $X_7$ ($109$ pts): $K \cup_{a=c^2} C_4$ gives $H_1 = \Z/2$, $H_2 = 0$, $\chi = 1$.
-  \item $X_A$ ($198$ pts): Baumslag--Dyer--Heller's suspension $K \cup_a K$ \cite{bdh1980} gives $H_1 = 0$, $H_2 = \Z$, $\chi = 2$.
-  \item $X_8$ ($537$ pts) and $WTW$ ($298$ pts): determinant-$2$ torus gluings produce $H_1 = 0$ with $2$-torsion in $H_2$.
-  \item $X_B$ ($792$ pts) and $X_C$ ($856$ pts): swapping coordinates $(a_1, t_1) \leftrightarrow (t_2, a_2)$ between two copies of $P = K \times C_4$ produces aspherical homology $3$-spheres ($H_1 = H_2 = 0$, $H_3 = \Z$, $\chi = 0$) and $2$-torsion in $H_2$ with $\chi = 0$.
-\end{itemize}
-Within the compact 2,260-space catalogue (\cref{tab:witness-2260-sizes}), gluing $B_{70}$ directly to $M_{80}$ along a $\pi_1$-injective 4-point circle seam yields a 154-point aspherical double mapping cylinder (which retracts onto $M_{80}$, failing $\FPP$, and carries homology torsion with $H_1 = 0$), and gluing two copies of this 154-point cylinder along their common circle via the half-turn yields a 304-point aspherical space with a free involution exchanging the two halves---bringing all $2{,}260$ witnesses comfortably under $987$ points.
+The final flagship family resolves the remaining aspherical profiles with $H_1 = 0$, integral homology torsion, nonvanishing rational homology, a fixed-point-free symmetry, and abelian (versus nonabelian) automorphism group across both $\chi = 0$ and $\chi < 0$.
 
-\begin{figure}[htbp]
-  \centering
-  \input{generated/fig_graph_of_spaces}
-  \caption{Graph-of-spaces architectures for six principal Kan--Thurston blocks ($X_7, X_A, X_8, X_B, X_C, WTW$) built from Higman's complex $K$, $P = K \times C_4$, and $W = T^2 \cup_{u=a} K$.}
-  \label{fig:graph-of-spaces}
-\end{figure}
+\begin{construction}[304-point and 462-point exchanged-cylinder seam models]
+\label{const:seam-304-462}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Take two disjoint copies $C^{(0)}, C^{(1)}$ of the 154-point aspherical glued cylinder $C_{154}$ (\cref{thm:split-and-glued}(2)). Identify the $4$-point circle seam $S^{(0)} \subseteq C^{(0)}$ with the $4$-point circle seam $S^{(1)} \subseteq C^{(1)}$ via the \emph{half-turn} automorphism of $C_4$ that swaps both minimal elements and both maximal elements of $C_4$. This yields a 304-point finite $T_0$ space $D_{304}$ ($154 + 154 - 4 = 304$) in which $C^{(0)}$ and $C^{(1)}$ are open subspaces intersecting precisely in the common circle $S \cong C_4$.
+  \item Select a pair of maximal points $m^{(0)} \in C^{(0)}$ and $m^{(1)} \in C^{(1)}$ exchanged by the swap involution of $D_{304}$. Attach one copy of the 80-point Seifert sphere $M_{80}$ at $m^{(0)}$ and an identical copy of $M_{80}$ at $m^{(1)}$, identifying one point at each attachment. This yields a 462-point finite $T_0$ space $D_{462}$ ($304 + 2(80 - 1) = 462$).
+\end{enumerate}
+\end{construction}
+
+\begin{theorem}[Properties of the 304-point and 462-point seam models and their completions]
+\label{thm:seam-304-462}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Both $D_{304}$ and $D_{462}$ are aspherical, have infinite torsion-free nonabelian fundamental group, vanishing first homology $H_1 = 0$, nontrivial torsion in integral homology, and nonvanishing positive-degree rational homology, with Euler characteristics $\chi(D_{304}) = 0$ and $\chi(D_{462}) = -2$.
+  \item Both $D_{304}$ and $D_{462}$ fail $\FPP$ (admitting a fixed-point-free involution exchanging the two halves), are non-semiregular, and have \emph{abelian} automorphism groups (elementary abelian $2$-groups).
+  \item Adding two upper leaves above each of two exchanged minima of $D_{304}$ or $D_{462}$ preserves homotopy type, non-semiregularity, and failure of $\FPP$, while producing a \emph{nonabelian} automorphism group.
+  \item Sparse semiregular completion (\cref{prop:sparse-semireg}) yields semiregular models on $416$ points (from $D_{304}$) and $634$ points (from $D_{462}$), together with semiregular completions of the two decorated variants, preserving the abelian/nonabelian status of $\Aut$ and the fixed-point-free symmetry in all four cases.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) In $D_{304} = C^{(0)} \cup_S C^{(1)}$, both $C^{(0)}$ and $C^{(1)}$ are open subspaces meeting in the $4$-point circle $S \cong C_4$. Under the retraction $C_{154} \to M_{80}$, the seam $S$ maps onto the marked loop of $M_{80}$ whose nontriviality (hence infinite order) was established in the proof of \cref{thm:split-and-glued}(2). Therefore both inclusions $S \hookrightarrow C^{(0)}$ and $S \hookrightarrow C^{(1)}$ are $\pi_1$-injective. Because $C^{(0)}$, $C^{(1)}$, and $S$ are aspherical, Whitehead's open-cover gluing theorem \cite{bdh1980,hatcher2002} proves that $D_{304}$ is aspherical, with $\pi_1(D_{304}) \cong \pi_1(C_{154}) *_{\Z} \pi_1(C_{154})$ infinite, torsion-free, and nonabelian.
+
+For homology of $D_{304}$, every homomorphism $\pi_1(D_{304}) \to A$ into an abelian group restricts to a homomorphism on each copy of $\pi_1(C_{154})$, which is trivial because $H_1(C_{154}; \Z) = 0$; hence $H_1(D_{304}; \Z) = \pi_1(D_{304})^{\mathrm{ab}} = 0$. For every degree $k \ge 2$, the circle seam satisfies $H_k(S; \Z) = 0$, so the Mayer--Vietoris sequence for $D_{304} = C^{(0)} \cup_S C^{(1)}$ gives an injection
+\[
+  H_k(C^{(0)}; \Z) \oplus H_k(C^{(1)}; \Z) \;\hookrightarrow\; H_k(D_{304}; \Z) \qquad (k \ge 2).
+\]
+In particular, both the integral homology torsion and the nonzero rational homology class of $C_{154}$ survive in $D_{304}$, and $\chi(D_{304}) = \chi(C_{154}) + \chi(C_{154}) - \chi(C_4) = 0 + 0 - 0 = 0$.
+
+For $D_{462}$, attaching each copy of the aspherical space $M_{80}$ at a single maximal point ($m^{(0)}$ and $m^{(1)}$) forms two successive open wedges (\cref{thm:op-wedge}), preserving asphericity, $H_1 = 0$, integral homology torsion, and positive-degree rational homology, while changing the Euler characteristic by $\chi(M_{80}) - 1 = -1$ per attachment, giving $\chi(D_{462}) = 0 - 1 - 1 = -2$. Because $\pi_1$ is nonabelian on each connected space, neither space is an $H$-space (\cref{thm:finite-hspaces}).
+
+(2) Exchanging $C^{(0)}$ and $C^{(1)}$ acts on the common seam $S$ by the half-turn automorphism of $C_4$ (which swaps both minima and both maxima) and leaves no point fixed; on $D_{462}$, this involution extends by swapping the two attached copies of $M_{80}$. Hence both $D_{304}$ and $D_{462}$ admit a fixed-point-free involution and fail $\FPP$.
+
+To prove that $\Aut(D_{304})$ and $\Aut(D_{462})$ are abelian, we apply the colour-refinement criterion (\cref{prop:fence-colour}(2)): starting from the constant colouring $c_0 \equiv 0$, each round updates the colour of every point $x$ from $c_t(x)$ and the sum of the colours of all comparable points. Every order automorphism preserves the colours at every round, and after finitely many rounds every final colour class in $D_{304}$ (and likewise in $D_{462}$) has cardinality at most $2$. Consequently every automorphism $\sigma$ satisfies $\sigma^2 = \mathrm{id}$, so $\Aut(D_{304})$ and $\Aut(D_{462})$ are elementary abelian $2$-groups.
+
+Non-semiregularity of both cores is witnessed directly by the pair of points $(0, 40)$ inside the first copy of $C_{154}$: point $40$ has at least one strict upper bound, and point $0$ lies below every strict upper bound of point $40$ without lying below point $40$ itself, violating the common-upper-bound criterion of \cref{thm:order-separation}(6).
+
+(3) Pick two minimal points $u^{(0)} \in C^{(0)}$ and $u^{(1)} \in C^{(1)}$ exchanged by the free involution, neither of which lies above point $40$, and adjoin two incomparable maximal leaves directly above $u^{(0)}$ and two above $u^{(1)}$. All four leaves are down-beat points, so deleting them recovers the original core and preserves all homotopy and homology invariants as well as the non-$H$-space property. Because neither $u^{(0)}$ nor $u^{(1)}$ lies above point $40$, the witness $(0, 40)$ to non-semiregularity survives. The free involution extends by swapping the two pairs of leaves, while the transposition $\tau$ exchanging only the two leaves above $u^{(0)}$ does not commute with the free involution (conjugating $\tau$ by the exchange gives the transposition of the two leaves above $u^{(1)}$), yielding a nonabelian automorphism group.
+
+(4) Applying sparse semiregular completion (\cref{prop:sparse-semireg}) adds one maximal leaf above each nonmaximal point that is not the infimum of its strict upper bounds, producing semiregular spaces of $416$ points (from $D_{304}$) and $634$ points (from $D_{462}$). Every automorphism of the base space preserves the selection rule and extends uniquely to the new leaves, so the free involution and any noncommuting symmetries are preserved. For the two undecorated cores $D_{304}$ and $D_{462}$, no old maximal point has a greatest strict lower bound (no old maximum is a down-beat point), whereas every new leaf has a unique lower cover; hence every automorphism of the completion restricts to the base core and is uniquely determined by that restriction, preserving commutativity of $\Aut$ on the $416$- and $634$-point completions.
+\end{proof}

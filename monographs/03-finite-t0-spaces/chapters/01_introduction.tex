@@ -1,74 +1,439 @@
 \chapter{The Finite $T_0$ Landscape and Classification Overview}
 \label{ch:introduction}
 
-Every classification in this monograph takes place inside the category of finite $T_0$ topological spaces. Before Part~\ref{part:foundations} motivates and defines the thirty-two properties that subdivide this category, we record the elementary ambient consequences of finiteness and $T_0$ separation, fix our standing order-theoretic and edge-case conventions, and state the two global classification theorems proved in this volume.
+\begin{summarybox}[Chapter Summary]
+\textbf{Ambient category:} Finite $T_0$ topological spaces, canonically
+isomorphic to finite partially ordered sets via Alexandroff's correspondence
+(\cref{thm:alexandroff-correspondence}).\\
+\textbf{Ambient collapse:} Finiteness together with $T_0$ automatically forces
+compactness, paracompactness, Lindel\"ofness, first- and second-countability,
+separability, scatteredness, and local path-connectedness, and collapses $T_1$,
+$T_2$, $T_3^*$, $T_{3.5}^*$, and metrizability to discreteness
+(\cref{prop:ambient-finite-t0}).\\
+\textbf{Headline theorem:} Across thirty-two study properties organised in five
+blocks ($9+7+5+6+5$), exactly $2{,}260$ profiles are realised, cut out by $83$
+irredundant obstruction clauses and witnessed by finite $T_0$ spaces of at most
+$987$ points built from $274$ seeds and $9$ operators (\cref{thm:global-2260}).
+\end{summarybox}
 
+Every classification in this monograph takes place inside the category of
+finite $T_0$ topological spaces and continuous maps. To a reader trained on
+metric spaces and manifolds, a finite topological space can at first seem
+degenerate: if every singleton is closed ($T_1$), then every subset is a finite
+union of closed singletons and the topology collapses to the discrete topology.
+Dropping $T_1$ while retaining the Kolmogorov axiom $T_0$ changes the picture
+completely. A finite $T_0$ topology is neither trivial nor amorphous: it is
+precisely a partial order on its underlying finite set.
+
+Before Part~\ref{part:foundations} motivates and defines the thirty-two
+properties that subdivide this category, this opening chapter establishes the
+foundational equivalence between finite $T_0$ spaces and finite posets, proves
+the ambient collapse of classical covering, countability, and higher
+point-separation axioms, fixes our standing conventions and the $32$-bit
+profile notation, and states the Global Classification Theorem proved across
+the rest of the volume.
+
+% ============================================================================
+\section{Alexandroff's Equivalence: Finite $T_0$ Spaces and Finite Posets}
+\label{sec:alexandroff-equiv}
+% ============================================================================
+
+In 1937, Paul Alexandroff~\cite{alexandroff1937} observed that any topological
+space in which arbitrary intersections of open sets are open---in particular,
+every finite topological space---is completely determined by the minimal open
+neighbourhoods of its points.
+
+\begin{definition}[Specialisation order and upper-set topology]
+\label{def:specialisation-order}
+Let $X$ be a finite $T_0$ topological space. Since $X$ has only finitely many
+open subsets, every point $x \in X$ has a unique smallest open neighbourhood
+\[
+  U_x \;=\; \bigcap \{ U \subseteq X : U \text{ is open and } x \in U \}.
+\]
+The \emph{specialisation order} on $X$ is the binary relation $\le$ defined by
+\[
+  x \le y \;\iff\; x \in \cl{\{y\}} \;\iff\; y \in U_x.
+\]
+Conversely, given a finite partially ordered set $(P, \le)$, the
+\emph{upper-set topology} (or \emph{Alexandroff topology}) on $P$ declares a
+subset $U \subseteq P$ to be open if and only if $U$ is upward-closed:
+whenever $x \in U$ and $x \le y$, we have $y \in U$. For each $x \in P$, we
+write $\up{x} = \{y \in P : x \le y\}$ for the principal upper set and
+$\dn{x} = \{y \in P : y \le x\}$ for the principal lower set.
+\end{definition}
+
+Let us verify the equivalence $x \in \cl{\{y\}} \iff y \in U_x$ in
+\cref{def:specialisation-order}: a point $x$ lies in $\cl{\{y\}}$ if and only
+if every open neighbourhood of $x$ meets $\{y\}$, which holds if and only if
+the smallest open neighbourhood $U_x$ contains $y$.
+
+\begin{theorem}[Alexandroff's categorical equivalence \cite{alexandroff1937}]
+\label{thm:alexandroff-correspondence}
+The assignments $X \mapsto (X, \le)$ and $(P, \le) \mapsto (P, \tau_{\mathrm{up}})$
+define mutually inverse isomorphisms between the category of finite $T_0$
+topological spaces with continuous maps and the category of finite partially
+ordered sets with order-preserving maps. Under this isomorphism:
+\begin{enumerate}
+  \item For every $x \in X$, the minimal open neighbourhood of $x$ is the
+        principal upper set $U_x = \up{x}$, and the closure of $\{x\}$ is the
+        principal lower set $\cl{\{x\}} = \dn{x}$. Open sets are precisely
+        upper sets, and closed sets are precisely lower sets.
+  \item A singleton $\{x\}$ is closed if and only if $x$ is minimal in
+        $(X, \le)$, and open (i.e., $x$ is an isolated point) if and only if
+        $x$ is maximal in $(X, \le)$.
+  \item Homeomorphisms $X \to X$ are precisely order automorphisms of
+        $(X, \le)$, giving a canonical group isomorphism
+        $\mathrm{Homeo}(X) \cong \Aut(X, \le)$.
+  \item Subspaces $Y \subseteq X$ correspond to induced subposets
+        $(Y, \le|_{Y})$; finite products $X \times Y$ correspond to product
+        posets $(x_1, y_1) \le (x_2, y_2) \iff x_1 \le x_2 \land y_1 \le y_2$;
+        and disjoint unions $X \sqcup Y$ correspond to incomparable sums of
+        posets.
+  \item Reversing the partial order produces the \emph{order-dual} finite $T_0$
+        space $X^{\mathrm{op}} = (X, \ge)$, whose open sets are the closed
+        sets of $X$ and whose closed sets are the open sets of $X$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $X$ be a finite $T_0$ space. For every $x \in X$, $x \in U_x$ gives
+reflexivity $x \le x$. If $x \le y$ and $y \le z$, then $y \in U_x$, so $U_x$
+is an open neighbourhood of $y$, whence $U_y \subseteq U_x$; since $z \in U_y$,
+we obtain $z \in U_x$, proving transitivity $x \le z$. If $x \le y$ and
+$y \le x$, then $y \in U_x$ and $x \in U_y$, so $x$ and $y$ lie in exactly the
+same open sets; by the $T_0$ axiom, $x = y$, proving antisymmetry. Thus
+$(X, \le)$ is a finite poset.
+
+A subset $U \subseteq X$ is open in $X$ if and only if $U_x \subseteq U$ for
+every $x \in U$, which by definition of $\le$ says that $x \in U$ and
+$x \le y$ imply $y \in U$, i.e., $U$ is an upper set of $(X, \le)$. Conversely,
+given any finite poset $(P, \le)$, the collection of upper sets contains
+$\emptyset$ and $P$ and is closed under arbitrary unions and intersections, so
+it defines a topology $\tau_{\mathrm{up}}$ on $P$. In this topology, $\up{x}$
+is the smallest upper set containing $x$, so $U_x = \up{x}$, and the induced
+specialisation order $x \le' y \iff y \in \up{x} \iff x \le y$ recovers the
+original partial order. Antisymmetry of $\le$ ensures that if $x \neq y$,
+either $x \not\le y$ (so $y \notin \up{x}$ while $x \in \up{x}$) or $y \not\le x$
+(so $x \notin \up{y}$ while $y \in \up{y}$); hence $(P, \tau_{\mathrm{up}})$ is
+$T_0$. Thus the two constructions are mutually inverse bijections on objects.
+
+For morphisms, let $f \colon X \to Y$ be a map between finite $T_0$ spaces. If
+$f$ is continuous and $x \le x'$ in $X$, then $f^{-1}(\up{f(x)})$ is an open
+neighbourhood of $x$, so $\up{x} \subseteq f^{-1}(\up{f(x)})$, whence
+$x' \in \up{x}$ implies $f(x') \in \up{f(x)}$, i.e., $f(x) \le f(x')$.
+Conversely, if $f$ is order-preserving and $V \subseteq Y$ is an upper set,
+then $x \in f^{-1}(V)$ and $x \le x'$ imply $f(x) \le f(x')$, hence
+$f(x') \in V$, so $f^{-1}(V)$ is an upper set (open in $X$). Since composition
+and identity maps are preserved on the nose, we obtain a categorical
+isomorphism.
+
+Items~(1)--(5) follow directly: (1) closed sets are complements of upper sets,
+which are lower sets, and the smallest lower set containing $x$ is $\dn{x}$;
+(2) $\{x\} = \dn{x}$ iff $x$ is minimal, and $\{x\} = \up{x}$ iff $x$ is
+maximal; (3) a continuous bijection with continuous inverse is an
+order-preserving bijection with order-preserving inverse, i.e., an order
+automorphism; (4) the minimal open neighbourhood of $y \in Y$ in the subspace
+topology is $\up{y} \cap Y$, the minimal open neighbourhood of $(x, y)$ in
+$X \times Y$ is $\up{x} \times \up{y}$, and the minimal open neighbourhood of a
+point in $X \sqcup Y$ is its principal upper set in its summand; (5) the upper
+sets of $(X, \ge)$ are the lower sets of $(X, \le)$.
+\end{proof}
+
+\begin{remark}[Upper-set versus lower-set conventions in the literature]
+Some authors---notably Stong~\cite{stong1966}, McCord~\cite{mccord1966}, and
+Barmak~\cite{barmak2011}---take principal \emph{lower} sets $\dn{x}$ as minimal
+open neighbourhoods ($x \le y \iff x \in U_y$), which is order-dual to our
+convention. We follow the standard general-topology specialisation convention
+$x \le y \iff x \in \cl{\{y\}}$ (as in domain theory, algebraic geometry, and
+\cite{steen-seebach-ref}), under which open sets are upper sets, minimal
+elements are closed points, and maximal elements are open (isolated) points.
+Note that swapping $X$ for $X^{\mathrm{op}}$ preserves the order complex
+$\Ord(X)$ (hence all homotopy and homology invariants), connectedness,
+biconnectedness, dispersion points, and automorphism groups, while exchanging
+normality ($T_4^*$) with extremal disconnectedness ($\mathrm{ED}$) and
+ultraconnectedness ($\mathrm{Ult}$) with hyperconnectedness ($\mathrm{Hyp}$).
+\end{remark}
+
+% ============================================================================
 \section{Ambient Consequences of Finiteness and $T_0$ Separation}
 \label{sec:ambient-finite-t0}
+% ============================================================================
 
-In unrestricted general topology, covering properties, countability axioms, and local connectedness split into a delicate web of independent notions. Inside the ambient category of finite $T_0$ spaces, this entire lower scaffolding collapses immediately, directing all structural richness toward order theory, automorphism symmetry, fixed-point theory, and algebraic topology.
+In unrestricted general topology, covering axioms, countability axioms, local
+connectedness, and separation axioms form an intricate lattice of independent
+properties~\cite{engelking1989,steen-seebach-ref}. Inside the ambient category
+of finite $T_0$ spaces, this entire lower layer collapses at once. Recording
+these ambient facts up front explains why none of these properties appears as
+an independent axis in our thirty-two-property study.
 
-\begin{proposition}[Ambient consequences of finiteness and $T_0$]
+\begin{proposition}[Standing ambient collapse for finite $T_0$ spaces]
 \label{prop:ambient-finite-t0}
 Let $X$ be a finite $T_0$ topological space. Then:
-\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item $X$ is \emph{Alexandroff-discrete}: arbitrary intersections of open sets are open, and every point $x \in X$ has a unique minimal open neighbourhood $U_x = \bigcap \{U \subseteq X : U \text{ open},\; x \in U\}$.
-  \item $X$ is compact, locally compact, paracompact, Lindel\"of, $\sigma$-compact, first-countable, second-countable, and separable.
-  \item $X$ is $T_1$ if and only if $X$ is discrete; hence $T_1 \Leftrightarrow T_2 \Leftrightarrow T_3 \Leftrightarrow T_{3.5} \Leftrightarrow \mathrm{metrizable} \Leftrightarrow \mathrm{discrete}$.
-  \item $X$ is connected if and only if $X$ is path-connected; moreover, $X$ is locally path-connected (every minimal open neighbourhood $U_x$ is path-connected).
-  \item Every connected component of $X$ is clopen, and $X$ decomposes canonically as the finite disjoint union of its connected components.
-  \item For any finite $T_0$ space $Y$, the continuous function space $C(X, Y)$ with the compact-open topology is again a finite $T_0$ space.
+\begin{enumerate}
+  \item \textbf{Alexandroff-discreteness:} Arbitrary intersections of open sets
+        are open, and every $x \in X$ has a unique minimal open neighbourhood
+        $U_x = \up{x}$.
+  \item \textbf{Covering and countability:} $X$ is compact, locally compact,
+        paracompact, Lindel\"of, $\sigma$-compact, first-countable,
+        second-countable, and separable.
+  \item \textbf{Scatteredness:} $X$ is scattered---every nonempty subspace
+        $Y \subseteq X$ contains at least one isolated point of $Y$.
+  \item \textbf{Collapse of point separation and metrizability:} The following
+        conditions on $X$ are pairwise equivalent:
+        \[
+          T_1 \;\Longleftrightarrow\; T_2 \;\Longleftrightarrow\;
+          T_3^* \;\Longleftrightarrow\; T_{3.5}^* \;\Longleftrightarrow\;
+          \text{metrizable} \;\Longleftrightarrow\; \text{discrete},
+        \]
+        where $T_3^*$ (regular) and $T_{3.5}^*$ (completely regular) are taken
+        in the unbundled sense (not assuming $T_1$).
+  \item \textbf{Local path-connectedness and components:} Every minimal open
+        neighbourhood $U_x$ is path-connected, so $X$ is locally
+        path-connected. Consequently, $X$ is connected if and only if $X$ is
+        path-connected, every connected component of $X$ is clopen, and $X$
+        decomposes canonically as the finite disjoint union of its connected
+        components.
+  \item \textbf{Function spaces:} For any finite $T_0$ space $Y$, the
+        continuous function space $C(X, Y)$ with the compact-open topology is
+        again a finite $T_0$ space.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(1) A finite space has at most $2^{|X|}$ subsets, so every family of open sets is finite; hence arbitrary intersections of open sets are open, and $U_x$ is open.
+(1) A finite space has at most $2^{|X|}$ subsets, so every family of open sets
+has at most $2^{|X|}$ distinct members; hence arbitrary intersections of open
+sets are finite intersections and therefore open, giving $U_x = \up{x}$.
 
-(2) Any open cover of $X$ has at most $2^{|X|}$ distinct members, so it is already finite (giving compactness, Lindel\"ofness, $\sigma$-compactness, and paracompactness). Every $x \in X$ has the compact open neighbourhood $U_x$ (local compactness), the countable (indeed finite) neighbourhood base $\{U_x\}$ (first countability), the finite global base $\{U_x : x \in X\}$ (second countability), and the finite dense subset $X$ (separability).
+(2) Any open cover of $X$ has at most $2^{|X|}$ distinct members, so it admits
+a finite subcover (giving compactness, Lindel\"ofness, $\sigma$-compactness,
+and paracompactness, as every finite open cover is trivially locally finite).
+Every $x \in X$ has the compact open neighbourhood $U_x$ (local compactness)
+and the finite neighbourhood basis $\{U_x\}$ (first-countability); the finite
+family $\{U_x : x \in X\}$ is a countable basis for the topology
+(second-countability), and $X$ itself is a countable dense subset
+(separability).
 
-(3) If $X$ is $T_1$, every singleton $\{x\}$ is closed; because $X$ is finite, every subset is a finite union of singletons, hence closed, so every subset is open and $X$ is discrete. Conversely, every discrete space is metrizable (by the $0$--$1$ metric) and hence $T_1$--$T_{3.5}$.
+(3) Let $Y \subseteq X$ be nonempty. Because $Y$ is a finite nonempty poset
+under the induced order, $Y$ possesses a maximal element $y \in Y$. By
+\cref{thm:alexandroff-correspondence}(2) and~(4), $\{y\} = \up{y} \cap Y$ is
+open in $Y$, so $y$ is an isolated point of $Y$.
 
-(4) For any $x \in X$ and $y \in U_x$, the map $\gamma \colon [0,1] \to U_x$ defined by $\gamma(0) = x$ and $\gamma(t) = y$ for $t \in (0, 1]$ is continuous: for any open $V \subseteq U_x$, if $x \in V$ then $U_x \subseteq V$ so $\gamma^{-1}(V) = [0,1]$, while if $x \notin V$ then $\gamma^{-1}(V)$ is either $(0,1]$ (if $y \in V$) or $\emptyset$ (if $y \notin V$). Thus every $U_x$ is path-connected, making $X$ locally path-connected. Consequently, every path component of $X$ is open (hence clopen), so path components coincide with connected components.
+(4) Every discrete space is metrizable (by the $0$--$1$ discrete metric), and
+every metrizable space is $T_2$, $T_1$, $T_3^*$, and $T_{3.5}^*$. If $X$ is
+$T_1$, every singleton $\{x\}$ is closed; since $X$ is finite, every subset is
+a finite union of closed singletons, hence closed, so every subset is open and
+$X$ is discrete. It remains to show that unbundled regularity ($T_3^*$: every
+point and disjoint closed set admit disjoint open neighbourhoods) forces $X$ to
+be discrete. Suppose for contradiction that $X$ is regular ($T_3^*$) and not
+discrete, so there exist $x < y$ in $(X, \le)$. Since $y \not\le x$, the point
+$y$ does not belong to the closed set $F = \dn{x}$. By regularity, there exist
+disjoint open sets $U \ni y$ and $V \supseteq \dn{x}$. Since $x \in V$ and $V$
+is upward-closed, $x < y$ forces $y \in V$, contradicting $U \cap V = \emptyset$.
+Thus $T_3^*$ already forces $(X, \le)$ to be an antichain, i.e., discrete.
 
-(5) By~(4), each connected component is open and its complement is a union of the remaining components, hence also open; since $X$ is finite, there are finitely many components.
+(5) Fix $x \in X$ and any $y \in U_x$ (so $x \le y$). Define
+$\gamma \colon [0, 1] \to U_x$ by $\gamma(0) = x$ and $\gamma(t) = y$ for
+$t \in (0, 1]$. For any open subset $V \subseteq U_x$, if $x \in V$ then
+$U_x \subseteq V$ so $\gamma^{-1}(V) = [0, 1]$ is open in $[0, 1]$; if
+$x \notin V$ then $\gamma^{-1}(V)$ is either $(0, 1]$ (when $y \in V$) or
+$\emptyset$ (when $y \notin V$), both open in $[0, 1]$. Hence $\gamma$ is a
+continuous path from $x$ to $y$ inside $U_x$. Since $y \in U_x$ was arbitrary,
+$U_x$ is path-connected, making $X$ locally path-connected. Therefore every
+path component of $X$ is open, and its complement (a union of the remaining
+path components) is also open; hence path components are clopen and coincide
+with connected components. Since $X$ is finite, there are finitely many
+components and $X$ is their topological disjoint union.
 
-(6) Since $X$ and $Y$ are finite, $C(X, Y)$ is a finite subset of $Y^X$. Evaluation at each $x \in X$ separates distinct functions $f \neq g$ because $Y$ is $T_0$: if $f(x) \neq g(x)$, say $U \subseteq Y$ is open with $f(x) \in U$ and $g(x) \notin U$, then $\{h \in C(X, Y) : h(x) \in U\}$ is a compact-open neighbourhood of $f$ not containing $g$.
+(6) Since $X$ and $Y$ are finite, $C(X, Y)$ is a finite subset of $Y^X$. If
+$f, g \in C(X, Y)$ are distinct, choose $x \in X$ with $f(x) \neq g(x)$. By
+$T_0$ separation in $Y$, there is an open set $U \subseteq Y$ containing
+exactly one of $f(x)$ and $g(x)$. Because $\{x\}$ is compact in $X$, the
+subbasic compact-open set $W(\{x\}, U) = \{h \in C(X, Y) : h(x) \in U\}$ is
+open in $C(X, Y)$ and contains exactly one of $f$ and $g$, proving that
+$C(X, Y)$ is $T_0$.
 \end{proof}
 
-\section{Standing Conventions and Edge Cases}
-\label{sec:conventions}
+Because of \cref{prop:ambient-finite-t0}, all topological diversity among
+finite $T_0$ spaces concentrates in five genuinely non-trivial arenas:
+unbundled separation and regularity ($T_4^*, T_5^*, \mathrm{SR}, \mathrm{ED}$),
+connectedness and covering dimension, automorphism symmetry and fixed-point
+properties, homotopy and fundamental groups, and singular homology and Euler
+characteristic.
 
-Throughout this volume we adopt the following uniform conventions:
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Upper-set convention:} Every finite $T_0$ space $X$ is identified with its specialisation poset $(X, \le)$, where $x \le y \iff x \in \cl{\{y\}} \iff y \in U_x$. Open sets are upper sets ($\up{x}$ is the minimal open neighbourhood of $x$), closed sets are lower sets ($\dn{x} = \cl{\{x\}}$), minimal elements are the closed points, and maximal elements are the open points.
-  \item \textbf{Unbundled separation:} Normality ($T_4^*$), complete normality ($T_5^*$), semiregularity, and extremal disconnectedness do \emph{not} assume $T_1$ or $T_2$.
-  \item \textbf{Componentwise homotopy quantification:} Simple connectedness, integral acyclicity, and rational acyclicity require the space to be \emph{nonempty and path-connected}. By contrast, asphericity ($\pi_n(X, x) = 0$ for all $n \ge 2$ and all $x \in X$) and the three fundamental-group properties (abelian, finite, and torsion-free $\pi_1(X, x)$) quantify universally over all basepoints $x \in X$; they hold on a disjoint union if and only if they hold on every component, and hold vacuously on $\emptyset$.
-  \item \textbf{The empty space $\emptyset$ and singleton $\{*\}$:} The empty space is discrete, indiscrete, almost discrete, uniquely homogeneous, rigid, abelian-$\Aut$, normal, completely normal, semiregular, extremally disconnected, $\dim \le 1$, connected, hereditarily connected, biconnected, aspherical, abelian/finite/torsion-free $\pi_1$, torsion-free homology, trivial $H_1$, and $\chi = 0$; it \emph{fails} singleton, hyperconnected, ultraconnected, dispersion point, $\FPP$, $\HFPP$, $H$-space, simply connected, acyclic, and rationally acyclic. The singleton $\{*\}$ satisfies every property except empty, dispersion point (which requires $|X| \ge 2$ in our convention), and $\chi = 0$ (since $\chi(\{*\}) = 1$).
+% ============================================================================
+\section{Standing Conventions, Edge Cases, and the 32-Bit Profile Vector}
+\label{sec:conventions}
+% ============================================================================
+
+Precision on boundary cases is essential in an exhaustive classification: a
+single convention mismatch on $\emptyset$, $\{*\}$, or disconnected spaces
+would shift dozens of clauses and profiles. Throughout this volume we adhere
+strictly to the following conventions:
+
+\begin{itemize}
+  \item \textbf{Upper-set and Hasse conventions:} Every finite $T_0$ space $X$
+        is identified with its specialisation poset $(X, \le)$ of
+        \cref{def:specialisation-order}. Open sets are upper sets, closed sets
+        are lower sets, minimal elements are closed points, and maximal
+        elements are isolated (open) points. Hasse diagrams are always drawn
+        upward: $x < y$ places $y$ above $x$.
+  \item \textbf{Unbundled separation:} Normality ($T_4^*$), complete normality
+        ($T_5^*$), semiregularity ($\mathrm{SR}$), and extremal
+        disconnectedness ($\mathrm{ED}$) do \emph{not} assume $T_1$ or $T_2$.
+  \item \textbf{Almost discrete ($\mathrm{ADisc}$):} A space $X$ is
+        \emph{almost discrete} if it has \emph{exactly one non-isolated point},
+        i.e., there exists $p \in X$ such that $\{p\}$ is not open and $\{x\}$
+        is open for every $x \neq p$. In a finite $T_0$ space, this means
+        $(X, \le)$ has a unique nonmaximal element. In particular, discrete
+        spaces---including $\emptyset$ and $\{*\}$---are \emph{never} almost
+        discrete.
+  \item \textbf{Connectedness and dispersion points ($\mathrm{C}, \mathrm{DP}$):}
+        A space $X$ is connected if it cannot be partitioned into two disjoint
+        nonempty clopen subsets (so $\emptyset$ is vacuously connected). A
+        space $X$ \emph{has a dispersion point} ($\mathrm{DP}$) if $X$ is
+        connected and there exists $p \in X$ such that $X \setminus \{p\}$ is
+        totally disconnected. Under this definition, the singleton $\{*\}$
+        \emph{has} a dispersion point (since $\{*\} \setminus \{*\} = \emptyset$
+        is totally disconnected), whereas $\emptyset$ does \emph{not} (since no
+        point $p \in \emptyset$ exists).
+  \item \textbf{Componentwise homotopy and homology quantification:} Simple
+        connectedness ($\mathrm{SC}$), integral acyclicity ($\mathrm{Acyc}$),
+        and rational acyclicity ($\Q\text{-Acyc}$) require $X$ to be
+        \emph{nonempty and path-connected}. By contrast, asphericity
+        ($\mathrm{Asph}$: $\pi_n(X, x) = 0$ for all $n \ge 2$ and all
+        $x \in X$) and the three fundamental-group properties ($\mathrm{Ab}\pi_1$,
+        $\mathrm{Fin}\pi_1$, $\mathrm{TF}\pi_1$) quantify universally over all
+        basepoints $x \in X$; they therefore hold on a disjoint union if and
+        only if they hold on every component, and hold vacuously on $\emptyset$.
 \end{itemize}
 
+\paragraph{The $5$-block $32$-bit profile vector.}
+Every finite $T_0$ space $X$ determines a $32$-bit Boolean profile recording
+which of our thirty-two study properties hold on $X$, written in five
+space-separated blocks of lengths $9$, $7$, $5$, $6$, and $5$ matching the five
+families listed in \cref{sec:global-theorems}:
+\[
+  \underbrace{b_1 \cdots b_9}_{\text{Family 1 (9)}} \;\;
+  \underbrace{b_{10} \cdots b_{16}}_{\text{Family 2 (7)}} \;\;
+  \underbrace{b_{17} \cdots b_{21}}_{\text{Family 3 (5)}} \;\;
+  \underbrace{b_{22} \cdots b_{27}}_{\text{Family 4 (6)}} \;\;
+  \underbrace{b_{28} \cdots b_{32}}_{\text{Family 5 (5)}},
+\]
+where $1$ denotes true and $0$ denotes false in the exact numbering of
+\cref{app:properties}. \Cref{tab:edge-cases} records the complete $32$-bit
+profiles of the two degenerate boundary spaces $\emptyset$ and $\{*\}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete $32$-bit profiles of the empty space $\emptyset$ and the
+singleton $\{*\}$ in the $5$-block format ($9\;7\;5\;6\;5$).}
+\label{tab:edge-cases}
+\begin{tabular}{llll}
+\toprule
+Block & Properties (in bit order) & $\emptyset$ & $\{*\}$ \\
+\midrule
+1 (9 bits) & $\emptyset,\; |X|=1,\; \mathrm{Ind},\; \mathrm{Disc},\; \mathrm{ADisc},\; T_4^*,\; T_5^*,\; \mathrm{SR},\; \mathrm{ED}$ & \texttt{101101111} & \texttt{011101111} \\
+2 (7 bits) & $\mathrm{C},\; \mathrm{HC},\; \mathrm{Hyp},\; \mathrm{Ult},\; \mathrm{Bic},\; \mathrm{DP},\; \dim\le 1$ & \texttt{1100101} & \texttt{1111111} \\
+3 (5 bits) & $\mathrm{UH},\; \mathrm{Rig},\; \mathrm{AbAut},\; \HFPP,\; \FPP$ & \texttt{11100} & \texttt{11111} \\
+4 (6 bits) & $H\text{-sp.},\; \mathrm{SC},\; \mathrm{Asph},\; \mathrm{Ab}\pi_1,\; \mathrm{Fin}\pi_1,\; \mathrm{TF}\pi_1$ & \texttt{001111} & \texttt{111111} \\
+5 (5 bits) & $\mathrm{Acyc},\; \Q\text{-Acyc},\; \mathrm{TF}H,\; H_1=0,\; \chi=0$ & \texttt{00111} & \texttt{11110} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
 \section{The Global Classification Theorem}
 \label{sec:global-theorems}
+% ============================================================================
 
-Our thirty-two study properties (\cref{app:properties}) organise naturally into five thematic families:
-\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Size, discreteness, and separation ($9$ properties):} empty, singleton, indiscrete, discrete, almost discrete, normal ($T_4^*$), completely normal ($T_5^*$), semiregular, and extremally disconnected.
-  \item \textbf{Connectedness and dimension ($7$ properties):} connected, hereditarily connected, hyperconnected, ultraconnected, biconnected, having a dispersion point, and covering dimension $\dim \le 1$.
-  \item \textbf{Symmetry and fixed points ($5$ properties):} uniquely homogeneous, rigid, abelian homeomorphism group, homeomorphism fixed-point property ($\HFPP$), and fixed-point property ($\FPP$).
-  \item \textbf{Homotopy and fundamental groups ($6$ properties):} $H$-space, simply connected, aspherical, abelian $\pi_1$, finite $\pi_1$, and torsion-free $\pi_1$.
-  \item \textbf{Homology and Euler characteristic ($5$ properties):} integrally acyclic, rationally acyclic, torsion-free integral homology, trivial first integral homology ($H_1 = 0$), and vanishing Euler characteristic ($\chi = 0$).
+Our thirty-two study properties (\cref{app:properties}) organise into five
+thematic families corresponding to the five blocks of the profile vector:
+\begin{enumerate}
+  \item \textbf{Size, discreteness, and separation ($9$ properties):}
+        empty ($\emptyset$), singleton ($|X|=1$), indiscrete ($\mathrm{Ind}$),
+        discrete ($\mathrm{Disc}$), almost discrete ($\mathrm{ADisc}$),
+        normal ($T_4^*$), completely normal ($T_5^*$), semiregular
+        ($\mathrm{SR}$), and extremally disconnected ($\mathrm{ED}$).
+  \item \textbf{Connectedness and covering dimension ($7$ properties):}
+        connected ($\mathrm{C}$), hereditarily connected ($\mathrm{HC}$),
+        hyperconnected ($\mathrm{Hyp}$), ultraconnected ($\mathrm{Ult}$),
+        biconnected ($\mathrm{Bic}$), dispersion point ($\mathrm{DP}$), and
+        Lebesgue covering dimension at most one ($\dim \le 1$).
+  \item \textbf{Symmetry and fixed points ($5$ properties):}
+        uniquely homogeneous ($\mathrm{UH}$), rigid ($\mathrm{Rig}$), abelian
+        homeomorphism group ($\mathrm{AbAut}$), homeomorphism fixed-point
+        property ($\HFPP$), and fixed-point property ($\FPP$).
+  \item \textbf{Homotopy and fundamental groups ($6$ properties):}
+        $H$-space ($H\text{-sp.}$), simply connected ($\mathrm{SC}$),
+        aspherical ($\mathrm{Asph}$), abelian $\pi_1$ ($\mathrm{Ab}\pi_1$),
+        finite $\pi_1$ ($\mathrm{Fin}\pi_1$), and torsion-free $\pi_1$
+        ($\mathrm{TF}\pi_1$).
+  \item \textbf{Homology and Euler characteristic ($5$ properties):}
+        integrally acyclic ($\mathrm{Acyc}$), rationally acyclic
+        ($\Q\text{-Acyc}$), torsion-free integral homology ($\mathrm{TF}H$),
+        trivial first integral homology ($H_1 = 0$), and vanishing Euler
+        characteristic ($\chi = 0$).
 \end{enumerate}
+
+The main theorem of this volume settles all $2^{32} = 4{,}294{,}967{,}296$
+Boolean combinations of these thirty-two properties unconditionally.
 
 \begin{theorem}[Complete 32-property classification of finite $T_0$ spaces]
 \label{thm:global-2260}
-Among all $2^{32}$ truth assignments to these thirty-two properties, \textbf{exactly 2,260} profiles are realised by finite $T_0$ topological spaces. Eighty-three unconditional exclusion clauses derived from the theorems of \cref{part:obstructions} are both necessary and sufficient for realisability, and every one of the $2{,}260$ profiles is realised by a finite $T_0$ space of at most $987$ points ($1{,}976$ strictly below $200$ points; $229{,}671$ points combined).
+Among all $2^{32}$ truth assignments to the thirty-two study properties,
+\textbf{exactly $2{,}260$ profiles} are realised by finite $T_0$ topological
+spaces. Specifically:
+\begin{enumerate}
+  \item \textbf{Upper bound (obstruction completeness):} An irredundant core of
+        $83$ unconditional exclusion clauses derived from the theorems of
+        \cref{part:obstructions} holds for every finite $T_0$ space and
+        restricts the space of consistent truth assignments to at most
+        $2{,}260$ profiles.
+  \item \textbf{Lower bound (witness completeness):} Every one of the $2{,}260$
+        consistent profiles is realised by an explicit finite $T_0$ space of at
+        most $987$ points ($1{,}976$ witnesses have strictly fewer than $200$
+        points; the $2{,}260$ witnesses total $229{,}671$ points combined),
+        generated systematically from a basis of $274$ seed spaces via the $9$
+        finite poset operators of \cref{part:operators}.
+\end{enumerate}
 \end{theorem}
 
-\begin{summarybox}[Structure of the $2{,}260$ Realised Profiles]
-The $2{,}260$ profiles organise naturally into four broad algebraic-topological strata:
-\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Elementary and contractible-component profiles:} spaces that are empty, discrete, normal, extremally disconnected, or $H$-spaces (where at least one component dismantles to a point).
-  \item \textbf{Classical 1- and 2-dimensional homotopy profiles:} spaces built from circles $C_4$, spheres $\Sigma C_4, \Sigma^2 C_4$, projective planes $\R P^2$, Moore spaces $M(\Z/2,2)$ and $M(\Z/3,1)$, tori $T^2$, Klein bottles $K^2$, higher-genus surfaces $\Sigma_2$, and their wedges, products, suspensions, and disjoint unions.
-  \item \textbf{Acyclic non-contractible and perfect-$\pi_1$ profiles:} spaces built from the 77-point binary icosahedral complex $P(2I)$, the 37-point balanced $S_3$ complex $S_{3b}$, the 97-point Higman presentation complex $K$, the 161-point aspherical Higman block model, and the 84-point acyclic non-aspherical Higman space.
-  \item \textbf{Aspherical 3-manifold and Kan--Thurston profiles:} aspherical spaces with nonabelian torsion-free $\pi_1$ and perfect or torsion homology, realised compactly via the 70-point torus bundle, the 80-point Seifert homology sphere, the 82-point split Seifert sphere, and their double-mapping-cylinder gluings.
+The reduction from $2^{32}$ candidates down to $2{,}260$ proceeds through a
+sharp sequence of mathematical thresholds recorded in
+\cref{tab:bound-ladder-32} (Appendix~B): point-set, order, symmetry, and
+elementary algebraic obstructions leave $19{,}051$ candidates; standard
+homology and homotopy implications drop this to $4{,}620$; componentwise
+torsion and abelian torus Euler rules reach $3{,}082$; Hatcher's
+Proposition~2.45 (that the fundamental group of a finite-dimensional aspherical
+complex is torsion-free~\cite{hatcher2002}) together with its homological
+corollaries cuts the count to $2{,}332$; Hurewicz--Whitehead acyclicity brings
+it to $2{,}320$; and finally our dimension-$\le 1$ fixed-point theorem
+($\dim \le 1 \land \FPP \implies \mathrm{SC}$) eliminates the last $60$
+impossible profiles to hit $2{,}260$ on the nose.
+
+\begin{summarybox}[Four Algebraic-Topological Strata of the $2{,}260$ Profiles]
+Every one of the $2{,}260$ realised profiles falls into one of four broad
+structural strata explored across Parts~\ref{part:operators}
+and~\ref{part:atlas}:
+\begin{enumerate}
+  \item \textbf{Elementary and contractible-component profiles:} spaces that
+        are empty, discrete, almost discrete, normal, extremally disconnected,
+        or $H$-spaces (where at least one connected component dismantles to a
+        point).
+  \item \textbf{Classical $1$- and $2$-dimensional homotopy profiles:} spaces
+        built from circles $C_4$, spheres $\Sigma C_4$ and $\Sigma^2 C_4$,
+        projective planes $\R P^2$, Moore spaces $M(\Z/2,2)$ and $M(\Z/3,1)$,
+        tori $T^2$, Klein bottles $K^2$, higher-genus surfaces $\Sigma_2$, and
+        their wedges, products, suspensions, and disjoint unions.
+  \item \textbf{Acyclic non-contractible and perfect-$\pi_1$ profiles:} spaces
+        built from the $77$-point binary icosahedral complex $P(2I)$, the
+        $37$-point balanced $S_3$ complex $S_{3b}$, the $97$-point Higman
+        presentation complex $K$, the $161$-point aspherical Higman block
+        model, and the $84$-point acyclic non-aspherical Higman space.
+  \item \textbf{Aspherical $3$-manifold and Kan--Thurston profiles:} aspherical
+        spaces with nonabelian torsion-free $\pi_1$ and perfect or torsion
+        homology, realised compactly via the $70$-point torus bundle, the
+        $80$-point Seifert homology sphere, the $82$-point split Seifert sphere,
+        and their double-mapping-cylinder gluings.
 \end{enumerate}
 \end{summarybox}
