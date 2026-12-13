@@ -6,71 +6,10 @@
 <section class="hero" aria-labelledby="hero-h">
   <h1 id="hero-h">{{ site.config.title }}</h1>
   <div class="lede">{{ site.home_body(root) }}</div>
-  <p class="credit">This site builds on two earlier works: Steen and Seebach’s <cite>Counterexamples in Topology</cite>,
-  and <a href="{{ site.pibase_site }}">π-Base</a>, a community database of topological spaces, properties and
-  theorems, which covers far more of them than this site does.
-  <a href="{{ root }}about.html#pi-base-credit">What this site owes π-Base</a>.</p>
-  <ul class="stats" aria-label="What is here">
-    {% if n.families %}<li><a href="{{ root }}grid.html"><strong>{{ n.spaces }}</strong> row{{ "s" if n.spaces != 1 }} of the grid</a></li>
-    <li><a href="{{ root }}{{ site.page_path('space') }}"><strong>{{ n.space_pages }}</strong> page{{ "s" if n.space_pages != 1 }} of spaces</a></li>
-    {% else %}<li><a href="{{ root }}{{ site.page_path('space') }}"><strong>{{ n.spaces }}</strong> space{{ "s" if n.spaces != 1 }}</a></li>{% endif %}
-    <li><a href="{{ root }}{{ site.page_path('property') }}"><strong>{{ n.main_properties }}</strong> main propert{{ "ies" if n.main_properties != 1 else "y" }}{% if n.supporting_properties %} and {{ n.supporting_properties }} supporting{% endif %}</a></li>
-    <li><a href="{{ root }}{{ site.page_path('theorem') }}"><strong>{{ "{:,}".format(n.theorems) }}</strong> theorem{{ "s" if n.theorems != 1 }}</a></li>
-    <li><a href="{{ root }}{{ site.page_path('slice') }}"><strong>{{ n.monographs }}</strong> monograph{{ "s" if n.monographs != 1 }}</a></li>
-    {% if n.axioms %}<li><a href="{{ root }}{{ site.page_path('axiom') }}"><strong>{{ n.axioms }}</strong> axiom{{ "s" if n.axioms != 1 }} beyond ZFC</a></li>{% endif %}
-    <li><a href="{{ root }}{{ site.page_path('problem') }}"><strong>{{ "{:,}".format(n.open_problems) }}</strong> open problem{{ "s" if n.open_problems != 1 }}{% if n.solved_problems %} ({{ "{:,}".format(n.solved_problems) }} solved){% endif %}</a></li>
-  </ul>
-</section>
-
-<section class="pillars" aria-labelledby="diff-h">
-  <h2 id="diff-h">What is different here</h2>
-  <ul class="pillar-list">
-    <li><p class="pillar-title">Checked by computer</p>
-      <p>{% if site.drafts %}In a published build every result shown is proved in the Lean proof assistant; this draft build also shows results not yet proved there, labelled “not yet formalised”.{% else %}Every theorem and every known property value shown here is proved in the Lean proof assistant and checked against its library of mathematics, Mathlib. A space may have a partial profile: other values are marked “currently unknown”.{% endif %}
-      <a href="{{ root }}about.html#lean">What “proved in Lean” means</a></p></li>
-    <li><p class="pillar-title">Every combination</p>
-      <p>Each monograph examines a chosen set of properties and determines which combinations of them occur, giving either an example space or a theorem that rules the combination out, with any open or unresolved combinations marked explicitly.</p></li>
-    <li><p class="pillar-title">Clear about the limits</p>
-      <p>Results that need axioms beyond ZFC state them explicitly; where an answer is independent of ZFC, both sides are given, consistency is backed by formal forcing models in Lean, and researched questions that remain open are listed as open problems.</p></li>
-  </ul>
-  <p class="lineage">The site grew out of <cite>Counterexamples in Topology</cite>, with modern definitions; where a value proved here differs from the book’s or from π-Base’s, the <a href="{{ root }}errata.html">errata page</a> records it. <a href="{{ root }}about.html">More about the site</a>.</p>
-</section>
-
-<section class="ways-in" aria-labelledby="ways-h">
-  <h2 id="ways-h">Ways in</h2>
-  <ul class="cards">
-    <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('space') }}">Browse the spaces</a>
-      <p>{% if n.families %}{{ n.spaces }} grid row{{ "s" if n.spaces != 1 }} across {{ n.space_pages }} page{{ "s" if n.space_pages != 1 }}: {{ n.single_spaces }} individual space{{ "s" if n.single_spaces != 1 }} and {{ n.families }} parameterised famil{{ "ies" if n.families != 1 else "y" }} ({{ n.members }} row{{ "s" if n.members != 1 }} between them). Each page gives the definition and proofs of its known properties.{% else %}{{ n.spaces }} space{{ "s" if n.spaces != 1 }}, each with its definition and proofs of its known properties.{% endif %}</p></li>
-    <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('property') }}">Look up a property</a>
-      <p>Its definition, the theorems about it, and which spaces have it.</p></li>
-    {% if site.monographs or site.c.slices %}
-    <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('slice') }}">Read the monographs &amp; decide combinations</a>
-      <p>Explore the <cite>Topology by Example</cite> monographs, download PDF editions, or pick properties to see an example or obstruction theorem.</p></li>
-    {% endif %}
-    <li class="card"><a class="card-link" href="{{ root }}grid.html">See everything at once</a>
-      <p>The grid: every space against every property, each entry linked to its proof or current status.</p></li>
-    {% if site.catalogue is not none %}
-    <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('problem') }}">Open problems — left to prove</a>
-      <p>{{ "{:,}".format(n.open_problems) }} formalized open problem{{ "s" if n.open_problems != 1 }} in pure topology ready for humans and AI agents to prove in Lean 4{% if n.solved_problems %} ({{ "{:,}".format(n.solved_problems) }} solved){% endif %}. See the <a href="{{ root }}problems/leaderboard.html">leaderboard</a>, <a href="{{ root }}problems/resolved/index.html">resolved log</a>, or <a href="{{ root }}problems/faq.html">agent FAQ</a>.</p></li>
-    {% elif site.c.open_problems %}
-    <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('problem') }}">What is not known</a>
-      <p>{% if n.open_problems %}{{ n.open_problems }} open problem{{ "s" if n.open_problems != 1 }} met along the way, with what is known about each.{% else %}Problems met along the way, and how they were solved.{% endif %}</p></li>
-    {% endif %}
-    {% set stbe = site.monograph_by_id.get("set-theory-by-example") %}
-    {% if stbe and stbe.page_href %}
-    <li class="card"><a class="card-link" href="{{ root }}{{ stbe.page_href }}">Set theory &amp; forcing models</a>
-      <p>Fifteen machine-checked countable transitive models of ZFC, van Douwen’s diagram, syntactic independence for nineteen axioms, and certified joint-consistency regimes.</p></li>
-    {% endif %}
-    {% set card_mono = site.monograph_by_id.get("cardinal-invariants") %}
-    {% if card_mono and card_mono.page_href %}
-    <li class="card"><a class="card-link" href="{{ root }}{{ card_mono.page_href }}">Cardinal functions</a>
-      <p>Fifteen classical topological cardinal invariants, Pospíšil, Arhangel’skiĭ, and Hajnal–Juhász inequalities, tropical witness calculus, and the Classic Six classification.</p></li>
-    {% endif %}
-    {% if site.lean_modules %}
-    <li class="card"><a class="card-link" href="{{ root }}lean/index.html">Explore the Lean 4 library</a>
-      <p>Browse {{ "{:,}".format(site.lean_modules|length) }} formalised Lean modules—spaces, theorems, certificates, forcing models, cardinal functions, open problems{% if site.textbooks %}, and {{ site.textbooks|length }} complete formalised textbooks{% endif %}.</p></li>
-    {% endif %}
-  </ul>
+  <p class="credit">The catalogue builds on Steen and Seebach’s <cite>Counterexamples in Topology</cite>
+  and <a href="{{ site.pibase_site }}">π-Base</a>.
+  <a href="{{ root }}about.html#pi-base-credit">Sources and attribution</a> ·
+  <a href="{{ root }}about.html#lean">How Lean checks the proofs</a></p>
 </section>
 
 {% if featured %}

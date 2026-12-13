@@ -1085,20 +1085,20 @@ def test_bibliography_states_each_year_once(built):
 @pytest.mark.integration
 def test_front_page_and_navigation(built, content):
     """The real front page: the introduction and every featured item of content/home.md (all
-    published), counts from the content, ways in; the sidebar lists every published study."""
+    published), with counts in the sidebar and study links in the monographs section."""
     html = (built.out / "index.html").read_text(encoding="utf-8")
     assert built.exclusions.featured == []
     feat = re.search(r'<ul class="featured-list">(.*?)</ul>', html, re.S).group(1)
     assert len(re.findall(r"<li>", feat)) == len(content.home.featured) >= 4
-    n = built.site.counts
-    assert f"<strong>{n['spaces']}</strong> rows of the grid" in html
-    assert f"<strong>{n['space_pages']}</strong> pages of spaces" in html
-    assert (f"<strong>{n['main_properties']}</strong> main properties and {n['supporting_properties']} supporting"
-            in html)
-    assert f"<strong>{len(built.site.c.theorems):,}</strong> theorems" in html
     nav = re.search(r'<nav id="site-nav".*?</nav>', html, re.S).group(0)
+    for label, records in (("Spaces", content.spaces), ("Properties", content.properties),
+                           ("Theorems", content.theorems)):
+        assert f'{label} <span class="nav-count">{len(records)}</span>' in nav
+    assert 'class="nav-sub"' not in nav
+    monos = (built.out / "monographs/index.html").read_text(encoding="utf-8")
+    mono_nav = re.search(r'<nav id="site-nav".*?</nav>', monos, re.S).group(0)
     for sid in built.site.front_studies:
-        assert f'href="{built.site.page_path("slice", sid)}"' in nav
+        assert f'href="../{built.site.page_path("slice", sid)}"' in mono_nav
     assert 'href="lean/index.html"' in nav
     # the search index names every listed space
     text = (built.out / "static" / "search-index.js").read_text(encoding="utf-8")

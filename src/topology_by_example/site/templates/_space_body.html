@@ -12,7 +12,7 @@
   {{ m.legend(family=member, members=(site.members(sp.family)|length if member else 2)) }}
   <div class="table-scroll" role="region" aria-labelledby="{{ A('row-cap') }}" tabindex="0">
   <table class="detail">
-    <caption id="{{ A('row-cap') }}">{{ site.name("space", rid) }}: every property, its value, and how it is known: proved directly{% if member %} or for the family{% endif %}, or the reason it follows from other values</caption>
+    <caption id="{{ A('row-cap') }}" class="sr-only">{{ site.name("space", rid) }}: every property, its value, and how it is known: proved directly{% if member %} or for the family{% endif %}, or the reason it follows from other values</caption>
     <thead><tr><th scope="col">Property</th><th scope="col">Value</th><th scope="col">How</th></tr></thead>
     <tbody>
     {% for p in site.property_order %}{% set cell = site.cell[(rid, p)] %}

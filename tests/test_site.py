@@ -1594,14 +1594,16 @@ def test_front_page_introduces_and_features(built, built_raw):
     html = (built.out / "index.html").read_text(encoding="utf-8")
     # the introduction is content/home.md's body, its links resolved
     assert 'A toy introduction that links <a href="properties/alpha.html">the property alpha</a>' in html
-    # counts from the content
-    assert "<strong>5</strong> spaces" in html and "<strong>4</strong> theorems" in html
-    # ways in, then the featured items in order, each a link and a sentence
+    # Counts remain in the navigation without a second list below the introduction.
+    assert 'class="stats"' not in html
+    assert 'Spaces <span class="nav-count">5</span>' in html
+    assert 'Theorems <span class="nav-count">4</span>' in html
+    # The featured items in order, each a link and a sentence
     feat = re.search(r'<ul class="featured-list">(.*?)</ul>', html, re.S).group(1)
     assert re.findall(r'<a href="([^"]+)">', feat) == ["spaces/s011.html", "properties/beta.html",
                                                        "spaces/s011.html#p-beta"]
     assert '<span class="math">\\(\\beta\\)</span>' in feat
-    assert html.index('id="ways-h"') < html.index('id="featured-h"') < html.index('id="monographs-h"')
+    assert html.index('id="hero-h"') < html.index('id="featured-h"') < html.index('id="monographs-h"')
     # a featured item whose page a publishing build leaves out is dropped, and reported
     raw = (built_raw.out / "index.html").read_text(encoding="utf-8")
     assert "spaces/s011.html" not in raw and built_raw.exclusions.featured == ["spaces/s011/index.md", "spaces/s011/beta.md"]
@@ -2120,9 +2122,9 @@ def test_site_monographs(tmp_path):
     wip_html = (res_m.out / "monographs" / "other-properties.html").read_text(encoding="utf-8")
     assert "Work-in-progress collection." in wip_html
     assert 'href="../monographs/other-properties.pdf"' in wip_html
-    # Standalone monographs appear in sidebar nav and Quick Find search
-    nav = re.search(r'<nav id="site-nav".*?</nav>', idx_html, re.S).group(0)
-    assert 'href="monographs/other-properties.html"' in nav
+    # Standalone monographs appear in the monograph sidebar and Quick Find search
+    nav = re.search(r'<nav id="site-nav".*?</nav>', vol_html, re.S).group(0)
+    assert 'href="../monographs/other-properties.html"' in nav
     search_js = (res_m.out / "static" / "search-index.js").read_text(encoding="utf-8")
     assert '"monographs/other-properties.html"' in search_js
     # Forcing, Cardinals, and Axioms modules get dedicated Lean roles

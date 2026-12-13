@@ -132,9 +132,9 @@ the real-content build runs the prose lint (`SiteConfig.lint`).
 **Navigation.** Every page has a slim header (the site's name; on narrow screens a Menu button) and a **sidebar**,
 `<nav id="site-nav" aria-label="Site">`, in groups (`build.NAV_GROUPS`): a "find a page" box (searches names and
 aliases in `static/search-index.js`, written at build time and loaded on first use, as a script so that it works from
-`file://`), Home, *Explore* (Spaces, Properties, the grid, Constructions), *Results* (Theorems, Studies with each study
-beneath), *Frontier* (Open problems, Axioms beyond ZFC), *About* (About, Errata, the Lean library); the current
-section and page carry `aria-current`. It is sticky on wide screens and folds behind the Menu button below 56rem.
+`file://`), Home, *Explore* (Spaces, Properties, the grid, Constructions), *Results* (Theorems, Monographs),
+*Frontier* (Open problems, Axioms beyond ZFC), *About* (About, Errata, the Lean library); the current
+section and page carry `aria-current`. Only the current section shows its child links. The sidebar is sticky on wide screens and folds behind the Menu button below 56rem.
 **It works without JavaScript**: an inline script in each page's head adds the class `js` to `<html>` before the page
 is drawn, so script-only controls (`.js-only`: the Menu button, filter boxes, the decide control and the combination
 filters) are laid out from the start and hidden without a script, while the no-script fallbacks (`.no-js-only`: a
@@ -142,9 +142,8 @@ Menu link to `#site-nav`, which shows itself as the link's `:target`) are hidden
 `check.check_site` requires on every page a skip link to `#main` first, the site menu and exactly one
 `<main id="main">`. Output directories are named as the reader meets them (`build.OUT_DIRS`: slices under `studies/`,
 operators under `constructions/`; content directories keep their names). **The front page** introduces the site from
-`content/home.md` (its body; see `content/README.md`), then states what is different (computed/generic copy), counts
-(from the content: the grid's rows, the pages they are on (one per space that is not a member, one per family),
-the main properties and the supporting (secondary) ones, theorems, studies, open problems), "ways in", the **featured items** of `home.md` (a publishing build drops one whose page it does not
+`content/home.md` (its body; see `content/README.md`), credits its sources, then shows the **featured items**
+of `home.md` (a publishing build drops one whose page it does not
 show, listed under exclusions), and one line per study (`study_order`) linking its page; each study's lists and decide
 control are on its own page, and the studies list gives each one's summary and links into its sections. **Leading on:**
 a breadcrumb above each record's title; on a space page, "Spaces most like this one" (`Site.similar_spaces`: at most

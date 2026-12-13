@@ -21,12 +21,14 @@
 </section>
 {% endif %}
 
+{% set ts = site.theorems_for_property(rid) %}
+{% if ts %}
 <section aria-labelledby="thm-h">
-  {% set ts = site.theorems_for_property(rid) %}
   <h2 id="thm-h">Theorems <span class="group-count">{{ ts|length }}</span></h2>
   {% if ts|length > 8 %}{{ m.filter_box("prop-theorems", "theorems") }}{% endif %}
-  {% if ts %}<div id="prop-theorems">{{ m.theorem_groups(ts, h=3, intro=false) }}</div>{% else %}<p>None yet.</p>{% endif %}
+  <div id="prop-theorems">{{ m.theorem_groups(ts, h=3, intro=false) }}</div>
 </section>
+{% endif %}
 
 {% if p.main %}
 <section aria-labelledby="col-h">
@@ -34,7 +36,7 @@
   {{ m.filter_box("col-table", "spaces") }}
   <div class="table-scroll" id="col-table" role="region" aria-labelledby="col-cap" tabindex="0">
   <table class="detail">
-    <caption id="col-cap">{{ site.name("property", rid) }}: its value on every space, and how it is known</caption>
+    <caption id="col-cap" class="sr-only">{{ site.name("property", rid) }}: its value on every space, and how it is known</caption>
     <thead><tr><th scope="col">Space</th><th scope="col">Value</th><th scope="col">How</th></tr></thead>
     <tbody>
     {% for sid in site.space_order %}{% set cell = site.cell[(sid, rid)] %}
