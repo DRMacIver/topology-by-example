@@ -1,7 +1,7 @@
 \chapter{Homotopy, Homology, and the Implication Web}
 \label{ch:mot-homotopy-homology}
 
-The remaining eleven properties of our study---two in the projected cohort ($H$-space and vanishing Euler characteristic) and all nine properties of the full 32-property cohort---belong to algebraic topology. Because every finite $T_0$ space $X$ is weakly homotopy equivalent to the finite simplicial complex $|\Ord(X)|$ (\cref{thm:mccord}), these invariants behave with full geometric richness while remaining completely determined by the finite poset $(X, \le)$.
+The remaining eleven properties of our study belong to algebraic topology: six governing homotopy and fundamental groups ($H$-space, simple connectedness, asphericity, and abelian, finite, and torsion-free $\pi_1$) and five governing singular homology and Euler characteristic (integral and rational acyclicity, torsion-free homology, trivial $H_1$, and vanishing Euler characteristic $\chi = 0$). Because every finite $T_0$ space $X$ is weakly homotopy equivalent to the finite simplicial complex $|\Ord(X)|$ (\cref{thm:mccord}), these invariants behave with full geometric richness while remaining completely determined by the finite poset $(X, \le)$.
 
 \section{$H$-Spaces and the Combinatorial Euler Characteristic}
 
@@ -16,9 +16,9 @@ The remaining eleven properties of our study---two in the projected cohort ($H$-
 \end{itemize}
 \end{definition}
 
-As we prove in \cref{thm:finite-hspaces}, a finite $T_0$ space is an $H$-space if and only if some connected component of $X$ is contractible (dismantles to a single point). Thus $H$-space structure is a genuine homotopy invariant---unlike weak homotopy invariants, it can change under weak-point deletion---and it belongs naturally to the 23-property projected study alongside $\chi = 0$.
+As we prove in \cref{thm:finite-hspaces}, a finite $T_0$ space is an $H$-space if and only if some connected component of $X$ is contractible (dismantles to a single point). Thus $H$-space structure is a genuine homotopy invariant---unlike weak homotopy invariants, it can change under weak-point deletion.
 
-\section{The Nine Homotopy and Homology Properties}
+\section{Fundamental Groups, Asphericity, and Homology}
 
 \begin{definition}[Homotopy and homology study properties]
 Let $X$ be a finite $T_0$ space.
@@ -64,6 +64,6 @@ For every finite $T_0$ space $X$:
 \begin{figure}[htbp]
   \centering
   \input{generated/fig_implication_hasse}
-  \caption{Direct implications among the thirty-two study properties of finite $T_0$ spaces. Navy boxes denote properties in the 23-property projected cohort; teal boxes denote the nine homotopy and homology properties.}
+  \caption{Direct implications among the thirty-two study properties of finite $T_0$ spaces. Navy boxes denote point-set, order, connectedness, and symmetry properties; teal boxes denote homotopy and homology properties.}
   \label{fig:implication-hasse}
 \end{figure}

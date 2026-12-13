@@ -2,9 +2,9 @@
 \label{ch:obstructions-order-symmetry}
 
 \begin{summarybox}[Scope of Part~\ref{part:obstructions} and Chapter~\ref{ch:obstructions-order-symmetry}]
-Part~\ref{part:obstructions} proves the complete web of obstruction theorems that restricts finite $T_0$ spaces to exactly $230$ profiles on the twenty-three projected properties (\cref{thm:global-230}) and to exactly $2{,}260$ profiles on all thirty-two study properties (\cref{thm:global-2260}).
+Part~\ref{part:obstructions} proves the complete web of obstruction theorems that restricts finite $T_0$ spaces to exactly $2{,}260$ profiles across all thirty-two study properties (\cref{thm:global-2260}).
 
-This chapter proves all fifty-two exclusion clauses governing the twenty-three projected properties---spanning discreteness, separation, connectedness, biconnectedness, dispersion points, covering dimension, automorphism symmetry, $H$-spaces, and Euler characteristic. Together with Stong's $H$-space theorem (\cref{thm:finite-hspaces}) and the combinatorial Euler characteristic (\cref{ch:obstructions-stong-mccord}), these fifty-two clauses cut $\{0,1\}^{23}$ down to exactly $230$ consistent profiles.
+This chapter proves the point-set, order-theoretic, dimensional, and symmetry obstructions---spanning discreteness, separation, connectedness, biconnectedness, dispersion points, covering dimension, automorphism symmetry, $H$-spaces, and Euler characteristic.
 \end{summarybox}
 
 \section{Size, Discreteness, and Separation Clauses}
@@ -70,7 +70,7 @@ Let $X$ be a finite $T_0$ space.
 
 \section{The Symmetry Exclusion Theorem}
 
-The deepest purely order-theoretic obstruction in the 23-property classification governs completely normal, semiregular finite $T_0$ spaces.
+The deepest purely order-theoretic obstruction in our classification governs completely normal, semiregular finite $T_0$ spaces.
 
 \begin{lemma}[Automorphisms cannot move points strictly downward]
 \label{lem:aut-no-downward}
@@ -104,7 +104,7 @@ For~(1), suppose $\Aut(X)$ is abelian and $\sigma \in \Aut(X)$ is fixed-point-fr
 
 \section{Euler Characteristic and $H$-Space Clauses}
 
-Combining \cref{cor:normal-ed-contractible} with Stong's characterisation of finite $H$-spaces (\cref{thm:finite-hspaces}, proved in the next chapter) yields the final group of projected exclusion clauses:
+Combining \cref{cor:normal-ed-contractible} with Stong's characterisation of finite $H$-spaces (\cref{thm:finite-hspaces}, proved in the next chapter) yields the $H$-space and Euler characteristic obstructions:
 
 \begin{proposition}[$H$-space and Euler characteristic obstructions]
 \label{prop:obs-hspace-euler}
@@ -121,10 +121,3 @@ Let $X$ be a finite $T_0$ space.
 (ii) By \cref{thm:finite-hspaces}(1), a connected $H$-space is contractible (dismantlable to a point), so it has $\FPP$ by \cref{thm:beat-fpp} and $\chi(X) = \chi(\{*\}) = 1$.
 (iii) Immediate from~(i).
 \end{proof}
-
-\begin{corollary}[The 230-profile upper bound]
-\label{cor:upper-230}
-At most $230$ truth assignments to the twenty-three projected properties are realised by finite $T_0$ spaces.
-\end{corollary}
-
-Exhausting $\{0,1\}^{23}$ against the fifty-two clauses established in \cref{prop:elementary-symmetry,prop:obs-size-sep,prop:obs-conn-disp,thm:symmetry-exclusion,prop:obs-hspace-euler} leaves exactly $230$ consistent profiles. In \cref{part:atlas} we exhibit explicit finite posets realising every one of these $230$ profiles, proving \cref{thm:global-230}.

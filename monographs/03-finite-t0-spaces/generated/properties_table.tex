@@ -1,5 +1,5 @@
 \begin{longtable}{rlll}
-\caption{The thirty-two properties of the finite $T_0$ classification.}\label{tab:properties-32}\\
+\caption{The thirty-two properties of the finite $T_0$ classification, organised into five mathematical families.}\label{tab:properties-32}\\
 \toprule
 \# & Property & Symbol & Order / Topological Characterisation \\
 \midrule
@@ -14,41 +14,50 @@
 \endfoot
 \bottomrule
 \endlastfoot
-\multicolumn{4}{l}{\textbf{Part I: The 23 Projected Properties (Exact 230-Profile Classification)}} \\
+\multicolumn{4}{l}{\textbf{Size, Discreteness, and Separation}} \\
 \midrule
-1 & Discrete & $\mathrm{Disc}$ & Every singleton is open (antichain) \\
-2 & Indiscrete & $\mathrm{Ind}$ & Only $\emptyset$ and $X$ are open ($|X|\le 1$) \\
-3 & Empty & $\emptyset$ & $|X| = 0$ \\
-4 & Singleton & $|X|=1$ & $|X| = 1$ \\
+1 & Empty & $\emptyset$ & $|X| = 0$ \\
+2 & Singleton & $|X|=1$ & $|X| = 1$ \\
+3 & Indiscrete & $\mathrm{Ind}$ & Only $\emptyset$ and $X$ are open ($|X|\le 1$) \\
+4 & Discrete & $\mathrm{Disc}$ & Every singleton is open (antichain) \\
 5 & Almost discrete & $\mathrm{ADisc}$ & Every open set is closed (equivalently, discrete) \\
-6 & Uniquely homogeneous & $\mathrm{UH}$ & Transitive free $\Aut(P)$-action ($D_n$, $n\le 2$) \\
-7 & Rigid & $\mathrm{Rig}$ & $|\Aut(P)| = 1$ \\
-8 & Abelian homeo.\ group & $\mathrm{AbAut}$ & $\Aut(P)$ is abelian \\
-9 & Normal & $T_4^*$ & Unique minimal element below every $x$ \\
-10 & Completely normal & $T_5^*$ & Every subspace is normal (principal down-sets are chains) \\
-11 & Semiregular & $\mathrm{SR}$ & Regular open sets form a basis \\
-12 & Extremally disconnected & $\mathrm{ED}$ & Unique maximal element above every $x$ \\
-13 & Covering dim.\ $\le 1$ & $\dim\le 1$ & Every point lies above at most two minimal elements \\
-14 & Connected & $\mathrm{C}$ & Connected comparability graph (iff path-connected) \\
-15 & Hereditarily connected & $\mathrm{HC}$ & Total order (finite chain) \\
-16 & Hyperconnected & $\mathrm{Hyp}$ & Nonempty with unique maximum $\top$ \\
-17 & Ultraconnected & $\mathrm{Ult}$ & Nonempty with unique minimum $\bot$ \\
-18 & Biconnected & $\mathrm{Bic}$ & Connected, no two disjoint non-trivial conn.\ subspaces \\
-19 & Dispersion point & $\mathrm{DP}$ & Connected, $|X|\ge 2$, some $X\setminus\{p\}$ an antichain \\
-20 & Fixed-point property & $\FPP$ & Every order-preserving $f\colon P\to P$ has a fixed point \\
-21 & Homeo.\ FPP & $\HFPP$ & Every $h\in\Aut(P)$ has a fixed point \\
+6 & Normal & $T_4^*$ & Unique minimal element below every $x$ \\
+7 & Completely normal & $T_5^*$ & Every subspace is normal (principal down-sets are chains) \\
+8 & Semiregular & $\mathrm{SR}$ & Regular open sets form a basis \\
+9 & Extremally disconnected & $\mathrm{ED}$ & Unique maximal element above every $x$ \\
+\midrule
+\multicolumn{4}{l}{\textbf{Connectedness and Covering Dimension}} \\
+\midrule
+10 & Connected & $\mathrm{C}$ & Connected comparability graph (iff path-connected) \\
+11 & Hereditarily connected & $\mathrm{HC}$ & Total order (finite chain) \\
+12 & Hyperconnected & $\mathrm{Hyp}$ & Nonempty with unique maximum $\top$ \\
+13 & Ultraconnected & $\mathrm{Ult}$ & Nonempty with unique minimum $\bot$ \\
+14 & Biconnected & $\mathrm{Bic}$ & Connected, no two disjoint non-trivial conn.\ subspaces \\
+15 & Dispersion point & $\mathrm{DP}$ & Connected, $|X|\ge 2$, some $X\setminus\{p\}$ an antichain \\
+16 & Covering dim.\ $\le 1$ & $\dim\le 1$ & Every point lies above at most two minimal elements \\
+\midrule
+\multicolumn{4}{l}{\textbf{Symmetry and Fixed Points}} \\
+\midrule
+17 & Uniquely homogeneous & $\mathrm{UH}$ & Transitive free $\Aut(P)$-action ($D_n$, $n\le 2$) \\
+18 & Rigid & $\mathrm{Rig}$ & $|\Aut(P)| = 1$ \\
+19 & Abelian homeo.\ group & $\mathrm{AbAut}$ & $\Aut(P)$ is abelian \\
+20 & Homeo.\ FPP & $\HFPP$ & Every $h\in\Aut(P)$ has a fixed point \\
+21 & Fixed-point property & $\FPP$ & Every order-preserving $f\colon P\to P$ has a fixed point \\
+\midrule
+\multicolumn{4}{l}{\textbf{Homotopy and Fundamental Groups}} \\
+\midrule
 22 & $H$-space & $H$-sp. & Some connected component has a 1-point Stong core \\
-23 & Euler char.\ zero & $\chi=0$ & $\chi(P) = \sum_{k\ge 0}(-1)^k c_k(P) = 0$ \\
+23 & Simply connected & $\mathrm{SC}$ & Nonempty, path-connected, $\pi_1(X) = 1$ \\
+24 & Aspherical & $\mathrm{Asph}$ & $\pi_n(X, x) = 0$ for all $n\ge 2$ and $x\in X$ \\
+25 & Abelian $\pi_1$ & $\mathrm{Ab}\pi_1$ & $\pi_1(X, x)$ is abelian for every $x\in X$ \\
+26 & Finite $\pi_1$ & $\mathrm{Fin}\pi_1$ & $\pi_1(X, x)$ is finite for every $x\in X$ \\
+27 & Torsion-free $\pi_1$ & $\mathrm{TF}\pi_1$ & $\pi_1(X, x)$ is torsion-free for every $x\in X$ \\
 \midrule
-\multicolumn{4}{l}{\textbf{Part II: The 9 Homotopy and Homology Properties (Full 2,260-Profile Classification)}} \\
+\multicolumn{4}{l}{\textbf{Homology and Euler Characteristic}} \\
 \midrule
-24 & Simply connected & $\mathrm{SC}$ & Nonempty, path-connected, $\pi_1(X) = 1$ \\
-25 & Aspherical & $\mathrm{Asph}$ & $\pi_n(X, x) = 0$ for all $n\ge 2$ and $x\in X$ \\
-26 & Abelian $\pi_1$ & $\mathrm{Ab}\pi_1$ & $\pi_1(X, x)$ is abelian for every $x\in X$ \\
-27 & Finite $\pi_1$ & $\mathrm{Fin}\pi_1$ & $\pi_1(X, x)$ is finite for every $x\in X$ \\
-28 & Torsion-free $\pi_1$ & $\mathrm{TF}\pi_1$ & $\pi_1(X, x)$ is torsion-free for every $x\in X$ \\
-29 & Acyclic & $\mathrm{Acyc}$ & Nonempty, path-connected, $\tilde{H}_*(X;\Z) = 0$ \\
-30 & Rationally acyclic & $\Q\text{-Acyc}$ & Nonempty, path-connected, $\tilde{H}_*(X;\Q) = 0$ \\
-31 & Torsion-free homology & $\mathrm{TF}H$ & $H_n(X;\Z)$ is torsion-free for all $n\ge 0$ \\
-32 & Trivial $H_1$ & $H_1=0$ & $H_1(X;\Z) = 0$ \\
+28 & Acyclic & $\mathrm{Acyc}$ & Nonempty, path-connected, $\tilde{H}_*(X;\Z) = 0$ \\
+29 & Rationally acyclic & $\Q\text{-Acyc}$ & Nonempty, path-connected, $\tilde{H}_*(X;\Q) = 0$ \\
+30 & Torsion-free homology & $\mathrm{TF}H$ & $H_n(X;\Z)$ is torsion-free for all $n\ge 0$ \\
+31 & Trivial $H_1$ & $H_1=0$ & $H_1(X;\Z) = 0$ \\
+32 & Euler char.\ zero & $\chi=0$ & $\chi(P) = \sum_{k\ge 0}(-1)^k c_k(P) = 0$ \\
 \end{longtable}

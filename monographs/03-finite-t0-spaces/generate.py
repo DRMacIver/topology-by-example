@@ -2,14 +2,13 @@
 bibliography of Topology by Example 3: Finite T0 Spaces.
 
 Reads canonical metadata from monograph.yaml, computes exact witness size
-statistics from the 230-row and 2,260-row catalogues, and generates pure-ASCII
+statistics from the 2,260-row catalogue, and generates pure-ASCII
 LaTeX tables and bundled Hasse diagrams under generated/.
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
-import re
 import sys
 from pathlib import Path
 
@@ -23,7 +22,6 @@ from topology_by_example.monograph_bib import BibliographyError, cited_entries  
 from topology_by_example.yaml_load import safe_load_yaml  # noqa: E402
 
 GEN_DIR = MONOGRAPH_DIR / "generated"
-WITNESS_DIR = ROOT / "lean" / "TopologyByExample" / "Slices" / "FiniteT0" / "Witnesses"
 
 
 def _tex_escape(s: str) -> str:
@@ -61,46 +59,54 @@ def build_meta_tex() -> str:
 
 
 def build_properties_table() -> str:
-    """Clean mathematical catalogue of all 32 study properties."""
-    rows_23 = [
-        (1, "Discrete", r"$\mathrm{Disc}$", "Every singleton is open (antichain)"),
-        (2, "Indiscrete", r"$\mathrm{Ind}$", "Only $\\emptyset$ and $X$ are open ($|X|\\le 1$)"),
-        (3, "Empty", r"$\emptyset$", "$|X| = 0$"),
-        (4, "Singleton", r"$|X|=1$", "$|X| = 1$"),
-        (5, "Almost discrete", r"$\mathrm{ADisc}$", "Every open set is closed (equivalently, discrete)"),
-        (6, "Uniquely homogeneous", r"$\mathrm{UH}$", "Transitive free $\\Aut(P)$-action ($D_n$, $n\\le 2$)"),
-        (7, "Rigid", r"$\mathrm{Rig}$", "$|\\Aut(P)| = 1$"),
-        (8, "Abelian homeo.\\ group", r"$\mathrm{AbAut}$", "$\\Aut(P)$ is abelian"),
-        (9, "Normal", r"$T_4^*$", "Unique minimal element below every $x$"),
-        (10, "Completely normal", r"$T_5^*$", "Every subspace is normal (principal down-sets are chains)"),
-        (11, "Semiregular", r"$\mathrm{SR}$", "Regular open sets form a basis"),
-        (12, "Extremally disconnected", r"$\mathrm{ED}$", "Unique maximal element above every $x$"),
-        (13, "Covering dim.\\ $\\le 1$", r"$\dim\le 1$", "Every point lies above at most two minimal elements"),
-        (14, "Connected", r"$\mathrm{C}$", "Connected comparability graph (iff path-connected)"),
-        (15, "Hereditarily connected", r"$\mathrm{HC}$", "Total order (finite chain)"),
-        (16, "Hyperconnected", r"$\mathrm{Hyp}$", "Nonempty with unique maximum $\\top$"),
-        (17, "Ultraconnected", r"$\mathrm{Ult}$", "Nonempty with unique minimum $\\bot$"),
-        (18, "Biconnected", r"$\mathrm{Bic}$", "Connected, no two disjoint non-trivial conn.\\ subspaces"),
-        (19, "Dispersion point", r"$\mathrm{DP}$", "Connected, $|X|\\ge 2$, some $X\\setminus\\{p\\}$ an antichain"),
-        (20, "Fixed-point property", r"$\FPP$", "Every order-preserving $f\\colon P\\to P$ has a fixed point"),
-        (21, "Homeo.\\ FPP", r"$\HFPP$", "Every $h\\in\\Aut(P)$ has a fixed point"),
-        (22, "$H$-space", r"$H$-sp.", "Some connected component has a 1-point Stong core"),
-        (23, "Euler char.\\ zero", r"$\chi=0$", "$\\chi(P) = \\sum_{k\\ge 0}(-1)^k c_k(P) = 0$"),
-    ]
-    rows_9 = [
-        (24, "Simply connected", r"$\mathrm{SC}$", "Nonempty, path-connected, $\\pi_1(X) = 1$"),
-        (25, "Aspherical", r"$\mathrm{Asph}$", "$\\pi_n(X, x) = 0$ for all $n\\ge 2$ and $x\\in X$"),
-        (26, "Abelian $\\pi_1$", r"$\mathrm{Ab}\pi_1$", "$\\pi_1(X, x)$ is abelian for every $x\\in X$"),
-        (27, "Finite $\\pi_1$", r"$\mathrm{Fin}\pi_1$", "$\\pi_1(X, x)$ is finite for every $x\\in X$"),
-        (28, "Torsion-free $\\pi_1$", r"$\mathrm{TF}\pi_1$", "$\\pi_1(X, x)$ is torsion-free for every $x\\in X$"),
-        (29, "Acyclic", r"$\mathrm{Acyc}$", "Nonempty, path-connected, $\\tilde{H}_*(X;\\Z) = 0$"),
-        (30, "Rationally acyclic", r"$\Q\text{-Acyc}$", "Nonempty, path-connected, $\\tilde{H}_*(X;\\Q) = 0$"),
-        (31, "Torsion-free homology", r"$\mathrm{TF}H$", "$H_n(X;\\Z)$ is torsion-free for all $n\\ge 0$"),
-        (32, "Trivial $H_1$", r"$H_1=0$", "$H_1(X;\\Z) = 0$"),
+    """Clean mathematical catalogue of all 32 study properties in five natural families."""
+    groups = [
+        ("Size, Discreteness, and Separation", [
+            (1, "Empty", r"$\emptyset$", "$|X| = 0$"),
+            (2, "Singleton", r"$|X|=1$", "$|X| = 1$"),
+            (3, "Indiscrete", r"$\mathrm{Ind}$", "Only $\\emptyset$ and $X$ are open ($|X|\\le 1$)"),
+            (4, "Discrete", r"$\mathrm{Disc}$", "Every singleton is open (antichain)"),
+            (5, "Almost discrete", r"$\mathrm{ADisc}$", "Every open set is closed (equivalently, discrete)"),
+            (6, "Normal", r"$T_4^*$", "Unique minimal element below every $x$"),
+            (7, "Completely normal", r"$T_5^*$", "Every subspace is normal (principal down-sets are chains)"),
+            (8, "Semiregular", r"$\mathrm{SR}$", "Regular open sets form a basis"),
+            (9, "Extremally disconnected", r"$\mathrm{ED}$", "Unique maximal element above every $x$"),
+        ]),
+        ("Connectedness and Covering Dimension", [
+            (10, "Connected", r"$\mathrm{C}$", "Connected comparability graph (iff path-connected)"),
+            (11, "Hereditarily connected", r"$\mathrm{HC}$", "Total order (finite chain)"),
+            (12, "Hyperconnected", r"$\mathrm{Hyp}$", "Nonempty with unique maximum $\\top$"),
+            (13, "Ultraconnected", r"$\mathrm{Ult}$", "Nonempty with unique minimum $\\bot$"),
+            (14, "Biconnected", r"$\mathrm{Bic}$", "Connected, no two disjoint non-trivial conn.\\ subspaces"),
+            (15, "Dispersion point", r"$\mathrm{DP}$", "Connected, $|X|\\ge 2$, some $X\\setminus\\{p\\}$ an antichain"),
+            (16, "Covering dim.\\ $\\le 1$", r"$\dim\le 1$", "Every point lies above at most two minimal elements"),
+        ]),
+        ("Symmetry and Fixed Points", [
+            (17, "Uniquely homogeneous", r"$\mathrm{UH}$", "Transitive free $\\Aut(P)$-action ($D_n$, $n\\le 2$)"),
+            (18, "Rigid", r"$\mathrm{Rig}$", "$|\\Aut(P)| = 1$"),
+            (19, "Abelian homeo.\\ group", r"$\mathrm{AbAut}$", "$\\Aut(P)$ is abelian"),
+            (20, "Homeo.\\ FPP", r"$\HFPP$", "Every $h\\in\\Aut(P)$ has a fixed point"),
+            (21, "Fixed-point property", r"$\FPP$", "Every order-preserving $f\\colon P\\to P$ has a fixed point"),
+        ]),
+        ("Homotopy and Fundamental Groups", [
+            (22, "$H$-space", r"$H$-sp.", "Some connected component has a 1-point Stong core"),
+            (23, "Simply connected", r"$\mathrm{SC}$", "Nonempty, path-connected, $\\pi_1(X) = 1$"),
+            (24, "Aspherical", r"$\mathrm{Asph}$", "$\\pi_n(X, x) = 0$ for all $n\\ge 2$ and $x\\in X$"),
+            (25, "Abelian $\\pi_1$", r"$\mathrm{Ab}\pi_1$", "$\\pi_1(X, x)$ is abelian for every $x\\in X$"),
+            (26, "Finite $\\pi_1$", r"$\mathrm{Fin}\pi_1$", "$\\pi_1(X, x)$ is finite for every $x\\in X$"),
+            (27, "Torsion-free $\\pi_1$", r"$\mathrm{TF}\pi_1$", "$\\pi_1(X, x)$ is torsion-free for every $x\\in X$"),
+        ]),
+        ("Homology and Euler Characteristic", [
+            (28, "Acyclic", r"$\mathrm{Acyc}$", "Nonempty, path-connected, $\\tilde{H}_*(X;\\Z) = 0$"),
+            (29, "Rationally acyclic", r"$\Q\text{-Acyc}$", "Nonempty, path-connected, $\\tilde{H}_*(X;\\Q) = 0$"),
+            (30, "Torsion-free homology", r"$\mathrm{TF}H$", "$H_n(X;\\Z)$ is torsion-free for all $n\\ge 0$"),
+            (31, "Trivial $H_1$", r"$H_1=0$", "$H_1(X;\\Z) = 0$"),
+            (32, "Euler char.\\ zero", r"$\chi=0$", "$\\chi(P) = \\sum_{k\\ge 0}(-1)^k c_k(P) = 0$"),
+        ]),
     ]
     lines = [
         r"\begin{longtable}{rlll}",
-        r"\caption{The thirty-two properties of the finite $T_0$ classification.}\label{tab:properties-32}\\",
+        r"\caption{The thirty-two properties of the finite $T_0$ classification, organised into five mathematical families.}\label{tab:properties-32}\\",
         r"\toprule",
         r"\# & Property & Symbol & Order / Topological Characterisation \\",
         r"\midrule",
@@ -115,18 +121,14 @@ def build_properties_table() -> str:
         r"\endfoot",
         r"\bottomrule",
         r"\endlastfoot",
-        r"\multicolumn{4}{l}{\textbf{Part I: The 23 Projected Properties (Exact 230-Profile Classification)}} \\",
-        r"\midrule",
     ]
-    for idx, name, sym, desc in rows_23:
-        lines.append(f"{idx} & {name} & {sym} & {desc} \\\\")
-    lines.extend([
-        r"\midrule",
-        r"\multicolumn{4}{l}{\textbf{Part II: The 9 Homotopy and Homology Properties (Full 2,260-Profile Classification)}} \\",
-        r"\midrule",
-    ])
-    for idx, name, sym, desc in rows_9:
-        lines.append(f"{idx} & {name} & {sym} & {desc} \\\\")
+    for g_idx, (gname, rows) in enumerate(groups):
+        if g_idx > 0:
+            lines.append(r"\midrule")
+        lines.append(rf"\multicolumn{{4}}{{l}}{{\textbf{{{gname}}}}} \\")
+        lines.append(r"\midrule")
+        for idx, name, sym, desc in rows:
+            lines.append(f"{idx} & {name} & {sym} & {desc} \\\\")
     lines.append(r"\end{longtable}")
     return "\n".join(lines) + "\n"
 
@@ -174,29 +176,7 @@ def build_operator_table() -> str:
 
 
 def build_summary_tables() -> str:
-    """Data-backed tables for the 230-row and 2,260-row witness censuses and bound ladder."""
-    sizes: list[int] = []
-    if WITNESS_DIR.is_dir():
-        for f in sorted(WITNESS_DIR.glob("Batch*.lean")):
-            txt = f.read_text(encoding="utf-8")
-            for m in re.finditer(r"def w(\d+) : Code := .\[([^\]]*)\]", txt):
-                arr = m.group(2).strip()
-                n = 0 if not arr else len(arr.split(","))
-                sizes.append(n)
-    total_w = len(sizes)
-    total_pts = sum(sizes)
-    max_pts = max(sizes) if sizes else 0
-
-    buckets = [
-        ("0--4 points", sum(1 for n in sizes if 0 <= n <= 4)),
-        ("5--7 points", sum(1 for n in sizes if 5 <= n <= 7)),
-        ("8--10 points", sum(1 for n in sizes if 8 <= n <= 10)),
-        ("11--20 points", sum(1 for n in sizes if 11 <= n <= 20)),
-        ("21--40 points", sum(1 for n in sizes if 21 <= n <= 40)),
-        ("41--120 points", sum(1 for n in sizes if 41 <= n <= 120)),
-        ("121--213 points", sum(1 for n in sizes if n > 120)),
-    ]
-
+    """Data-backed tables for the 2,260-row witness census and deduction ladder."""
     tools_dir = str(ROOT / "tools")
     if tools_dir not in sys.path:
         sys.path.insert(0, tools_dir)
@@ -221,30 +201,12 @@ def build_summary_tables() -> str:
     lines = [
         r"\begin{table}[htbp]",
         r"\centering",
-        r"\caption{Cardinality distribution of the 230 witnesses of the 23-property projected classification.}\label{tab:witness-230-sizes}",
-        r"\begin{tabular}{lrr}",
-        r"\toprule",
-        r"Cardinality band & Witnesses & Share of 230 \\",
-        r"\midrule",
-    ]
-    for label, cnt in buckets:
-        pct = 100.0 * cnt / total_w if total_w else 0.0
-        lines.append(f"{label} & {cnt} & {pct:.1f}\\% \\\\")
-    lines.extend([
-        r"\midrule",
-        f"\\textbf{{Total}} (max {max_pts} pts, {total_pts:,} pts combined) & \\textbf{{{total_w}}} & \\textbf{{100.0\\%}} \\\\",
-        r"\bottomrule",
-        r"\end{tabular}",
-        r"\end{table}",
-        "",
-        r"\begin{table}[htbp]",
-        r"\centering",
-        r"\caption{Cardinality distribution of all 2,260 witnesses of the complete 32-property classification.}\label{tab:witness-2260-sizes}",
+        r"\caption{Cardinality distribution of all 2,260 witnesses of the 32-property classification.}\label{tab:witness-2260-sizes}",
         r"\begin{tabular}{lrr}",
         r"\toprule",
         r"Cardinality band & Witnesses & Share of 2,260 \\",
         r"\midrule",
-    ])
+    ]
     for label, cnt in full_buckets:
         pct = 100.0 * cnt / full_total if full_total else 0.0
         lines.append(f"{label} & {cnt} & {pct:.1f}\\% \\\\")
@@ -262,7 +224,7 @@ def build_summary_tables() -> str:
         r"\toprule",
         r"Obstruction Layer Added & Remaining Consistent Profiles \\",
         r"\midrule",
-        r"The 52 projected clauses + 17 elementary algebraic rules & 19,051 \\",
+        r"Point-set, order, symmetry, and elementary algebraic obstructions & 19,051 \\",
         r"+ Standard homology and homotopy implications & 4,620 \\",
         r"+ Elementary finite-poset component and torsion rules & 3,146 \\",
         r"+ Aspherical abelian torus Euler rule & 3,082 \\",
