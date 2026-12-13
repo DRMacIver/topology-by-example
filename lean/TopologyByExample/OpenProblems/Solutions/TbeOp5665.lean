@@ -5,6 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
+public import TopologyByExample.OpenProblems.FrontierMined.NamedJKLM
 public import TopologyByExample.OpenProblems.Solutions.TbeOp5591
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Theorems.HomeomorphismGroupCore

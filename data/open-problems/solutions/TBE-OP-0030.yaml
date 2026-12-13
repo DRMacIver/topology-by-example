@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0030
+resolution: proved
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.DimensionGap.proved_0030
+notes: >-
+  The lift of the unit square has a clopen basis and covering
+  dimension two. Each step uses a diagonal choice of labels to
+  give continuous sections of the ambient projection in every
+  neighborhood of the lifted space.

@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.Sweep29HTwoHomogeneous
+public import TopologyByExample.OpenProblems.FrontierMined.NamedTUVWXYZ
+public import TopologyByExample.Theorems.StrongTwoHomogeneity
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Theorems.CWComplexExclusions

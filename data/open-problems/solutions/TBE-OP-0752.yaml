@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0752
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0752.proved
+notes: >-
+  Adapt the matrix construction of Koszmider and Laustsen, A Banach space induced by an almost
+  disjoint family, admitting only few operators and decompositions, Theorem 2
+  (doi:10.1016/j.aim.2021.107613). A Borel matching argument and transfinite recursion control all
+  matrices with uniformly bounded absolute row sums. Subtracting a scalar multiple of the identity
+  makes every output agree with its value at infinity outside a fixed countable set of branch
+  points. Two coordinate maps give an explicit embedding of the space of convergent sequences,
+  isomorphic to c₀, whose image contains the entire remainder range. Claude Opus 5.5 reviewed the
+  Lean proof.

@@ -10,8 +10,8 @@ public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
-public import TopologyByExample.OpenProblems.Solutions.ClopenTranslationSwap
-public import TopologyByExample.OpenProblems.Solutions.TbeOp5061
+public import TopologyByExample.Theorems.ClopenTranslationSwap
+public import TopologyByExample.Spaces.UltrafilterCantorCube
 
 /-!
 # Two compact nonmetrizable Cantor cubes with an isolated point

@@ -370,12 +370,21 @@ The separable question remains unresolved.
 
 ### Verification of the universal countable dispersion theorem
 
-[`Conj5CountableDispersion.lean`](../../lean/TopologyByExample/Theorems/PolishBiconnectedDispersion.lean)
+[`PolishBiconnectedDispersion.lean`](../../lean/TopologyByExample/Theorems/PolishBiconnectedDispersion.lean)
 proves `TopologyByExample.exists_countable_dispersion_set_of_polishSpace_biconnected`:
 for every Polish biconnected X there exists a countable D with totally
 disconnected complement. It assumes neither a dispersion point nor a closed
-core. The module imports only the existing
-`Theorems.CompactBiconnectedObstructions`; its dependencies are unchanged.
+core. The proof uses two results beyond the compactness obstructions.
+
+* [Miller (1937), Theorem 4](https://doi.org/10.4064/fm-29-1-123-135)
+  gives the finite-removal result in [BiconnectedFiniteRemoval](../../lean/TopologyByExample/Theorems/BiconnectedFiniteRemoval.lean).
+  Removing any finite subset from a nontrivial T₁ biconnected space without a
+  dispersion point leaves a connected complement.
+* For the existence of a countable closed separator in a nontrivial Polish
+  biconnected space, see Lipham, [*Compactifications of indecomposable topological spaces*](https://etd.auburn.edu/bitstream/handle/10415/5638/dissertation.pdf?sequence=2#page=27)
+  (2016), §2.2, p. 22. [PolishBiconnectedSeparators](../../lean/TopologyByExample/Theorems/PolishBiconnectedSeparators.lean)
+  also proves that without a dispersion point there are uncountably many
+  countably infinite closed separators.
 
 The targeted warning-free endpoint build and endpoint environment lint pass.
 An independent scratch assertion restated exactly the Polish/biconnected

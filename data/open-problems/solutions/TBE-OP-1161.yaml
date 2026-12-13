@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1161
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0316.cech_complete
+notes: >-
+  Write the Čech remainder as a countable union of closed sets. Lindelöfness supplies countably many
+  functions separating the space from each of those sets. The resulting map to the Hilbert cube has
+  no fiber meeting both the space and its remainder. Its restriction is perfect onto its image, so
+  the comparison in TBE-OP-1162 applies. Claude Opus 5.5 reviewed the Lean proof.

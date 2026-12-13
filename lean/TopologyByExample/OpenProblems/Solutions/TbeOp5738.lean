@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.StronglyLocallyHomogeneousCdh
+public import TopologyByExample.OpenProblems.FrontierMined.NamedRS
+public import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh
 
 /-!
 # TBE-OP-5738: the Rubin–Schori–Walsh space is not strongly locally homogeneous

@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Analysis.Convex.Contractible
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 
 /-!
 # TBE-OP-5579: the countable metric hedgehog is contractible

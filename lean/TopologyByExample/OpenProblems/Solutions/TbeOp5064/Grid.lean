@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Solutions.TbeOp5064.Criteria
 public import TopologyByExample.OpenProblems.Solutions.TbeOp5064.Limit
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
 public import Mathlib.Topology.Instances.Real.Lemmas
 
 /-!

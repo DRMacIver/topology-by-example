@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0179
+resolution: literature_resolution
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0179.disproved
+notes: >-
+  Negative in ZFC. A cosmic space has a countable network, so it is hereditarily separable and
+  hereditarily Lindelöf. Hence the cosmic form of Conjecture (M) implies the original form, which
+  TbeOp0018.disproved refutes using the repository's formalization of the two-column coloring from
+  Assaf Shani, On Moore's partition (2016), Theorems 13–14 and Corollary 15. Shani credits Yinhe
+  Peng and Liuzhen Wu with an earlier announcement of the counterexample. The proof adds only the
+  implication between the two forms. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed
+  the mathematics and the Lean independently.

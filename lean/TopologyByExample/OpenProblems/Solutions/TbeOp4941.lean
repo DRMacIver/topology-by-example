@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Implications
 
 /-!
 # TBE-OP-4941: open homeomorphism orbits pass to a summand

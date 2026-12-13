@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0172
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0172.disproved
+notes: >-
+  Build a generic tower of finite connected graphs and a tower of covers dominating all pointed
+  finite covers. Identify coordinatewise adjacent threads. Pointed back-and-forth after contracting
+  one adjacency class and approximate lifting give homogeneity. A double cover splitting away from
+  one vertex forces indecomposability. Two separated cycles in a finite test graph obstruct
+  arbitrarily fine maps to the circle. The finite-graph approach draws on Panagiotopoulos and
+  Solecki, A combinatorial model for the Menger curve, arXiv:1803.02516. Claude Opus 5.5 reviewed
+  the Lean proof.

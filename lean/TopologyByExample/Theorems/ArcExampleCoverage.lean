@@ -9,7 +9,7 @@ public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CompactComplement
 public import TopologyByExample.Spaces.RadialPlane
-public import TopologyByExample.Theorems.IndiscreteCardinality
+public import TopologyByExample.Theorems.Indiscrete
 
 /-!
 # Further examples of injective paths

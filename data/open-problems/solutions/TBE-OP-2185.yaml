@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2185
+resolution: literature_resolution
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0179.disproved_squareNoUncountableDiscrete
+notes: >-
+  Negative in ZFC. The cardinality of a discrete subset is bounded by the spread, so the statement
+  implies the cosmic form of Todorčević's Conjecture (M). That form implies the original conjecture,
+  since cosmic spaces are hereditarily separable and hereditarily Lindelöf, and TbeOp0018.disproved
+  refutes the original conjecture using the repository's formalization of the two-column coloring
+  from Assaf Shani, On Moore's partition (2016), Theorems 13–14 and Corollary 15. Claude Fable 5.2
+  wrote the proof and Claude Opus 5.5 reviewed the mathematics and the Lean independently.

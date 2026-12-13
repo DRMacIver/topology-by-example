@@ -2,6 +2,8 @@
 value: false
 status: lean
 lean: TopologyByExample.NovakSpace.not_countablyTightSpace
+references:
+  - {source: pi-base, locator: "S000109, P000081"}
 ---
 Write $B=\beta\mathbb N$ and $X$ for Novák’s space. Every infinite closed subset of $B$ meets $X$. By the [universal property](../stone-cech-naturals/results/universal-property.md), a dense sequence in $B^3$ extends to a continuous map $B\to B^3$. Its image is compact and dense, so it is onto. Denote its first two coordinates by $u,v$. Each fibre of $(u,v)$ is infinite by the third coordinate, so $(u,v)[X]=B^2$.
 
