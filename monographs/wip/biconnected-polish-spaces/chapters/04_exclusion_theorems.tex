@@ -1,0 +1,28 @@
+\chapter{Exclusion Theory and Stratum Decompositions}
+\label{chap:exclusions}
+
+\section{Principal Lean-verified exclusions}
+
+Under the ambient nondegenerate biconnected Polish hypothesis, the Lean~4 implication library
+combines three families of exclusions to reduce the $4{,}096$ Boolean assignments to
+\BpCandCount\ candidates:
+\begin{enumerate}
+  \item \emph{Dimension chain:}
+    $\dim \le 1 \Rightarrow \mathrm{FDim} \Rightarrow \mathrm{CDim} \Rightarrow \mathrm{WID}$.
+  \item \emph{Homeomorphism-group chain:}
+    $\mathrm{Rig} \Rightarrow \mathrm{FinH} \Rightarrow \mathrm{CntH}$,
+    $\mathrm{Rig} \Rightarrow \mathrm{AbH}$, and $\mathrm{Rig} \Rightarrow \mathrm{HFPP}$.
+  \item \emph{Dispersion and homogeneity obstructions:}
+    $\mathrm{Disp} \Rightarrow \mathrm{HFPP}$,
+    $\mathrm{Hom} \Rightarrow \neg\mathrm{HFPP}$ (on nondegenerate spaces),
+    $\mathrm{CDH} \Rightarrow \mathrm{Hom}$, and
+    $\mathrm{Hom} \Rightarrow \neg\mathrm{CntH}$ (on Polish spaces without isolated points).
+\end{enumerate}
+
+\section{Structural stratum partitions}
+
+Tables~\ref{tab:bp-disp-strata}--\ref{tab:bp-sym-strata} partition the \BpCandCount\ candidates
+and verified $\ZFC$ witnesses by dispersion status, covering dimension, and homeomorphism-group
+structure.
+
+\input{generated/bucket_tables}

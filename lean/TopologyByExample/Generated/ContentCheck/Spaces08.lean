@@ -406,12 +406,18 @@ example : Nontrivial (TopologyByExample.CofinitePoint TopologyByExample.CodedCyl
     inferInstance
 -- complete-erdos-dispersion-space
 noncomputable example : TopologicalSpace TopologyByExample.CompleteErdosInfinity := inferInstance
+-- complete-erdos-dispersion-space: abelian-homeomorphism-group = false
+example : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.CompleteErdosInfinity) :=
+    TopologyByExample.CompleteErdosInfinity.not_abelianHomeomorphismGroup
 -- complete-erdos-dispersion-space: cardinality-c = true
 example : Cardinal.mk TopologyByExample.CompleteErdosInfinity = Cardinal.continuum :=
     TopologyByExample.CompleteErdosInfinity.cardinalityContinuum
 -- complete-erdos-dispersion-space: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompleteErdosInfinity :=
     inferInstance
+-- complete-erdos-dispersion-space: countable-homeomorphism-group = false
+example : ¬(TopologyByExample.CountableHomeomorphismGroup TopologyByExample.CompleteErdosInfinity) :=
+    TopologyByExample.CompleteErdosInfinity.not_countableHomeomorphismGroup
 -- complete-erdos-dispersion-space: dim-at-most-one = true
 example : TopologyByExample.DimAtMostOneSpace TopologyByExample.CompleteErdosInfinity :=
     TopologyByExample.PolishSpaces.completeErdosDispersion_dimAtMostOne

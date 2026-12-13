@@ -1558,6 +1558,10 @@ assert_standard_axioms TopologyByExample.exists_isClosedEmbedding_nat_of_not_cou
 -- non-normal-subspace-not-completely-normal: A space with a subspace that is not normal is not completely normal
 noncomputable example := @TopologyByExample.not_completelyNormalSpace_of_isInducing
 assert_standard_axioms TopologyByExample.not_completelyNormalSpace_of_isInducing
+-- nondegenerate-implies-not-subsingleton: Nondegenerate spaces do not have at most one point
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] :
+    ¬(Subsingleton X) :=
+    not_subsingleton_iff_nontrivial.2 inferInstance
 -- nondiscrete-frechet-urysohn-nontrivial-sequence: A nondiscrete Fréchet–Urysohn space has a nontrivial convergent sequence
 noncomputable example := @TopologyByExample.exists_tendsto_ne_of_not_discreteTopology
 assert_standard_axioms TopologyByExample.exists_tendsto_ne_of_not_discreteTopology
@@ -5276,6 +5280,26 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.noetherianSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.noetherianSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ ~nondegenerate
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    ¬(Nontrivial X) := by
+  have s1 : ¬(Nontrivial Empty) := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Nontrivial Empty) → ¬(Subsingleton Empty) := by
+      intro h1
+      exact (not_subsingleton_iff_nontrivial.2 inferInstance : ¬(Subsingleton Empty))
+    have v_nondegenerate : ¬(Nontrivial Empty) := fun hj ↦ (i_1 hj) v_subsingleton
+    exact v_nondegenerate
+  have s2 : ¬(Nontrivial Unit) := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Nontrivial Unit) → ¬(Subsingleton Unit) := by
+      intro h1
+      exact (not_subsingleton_iff_nontrivial.2 inferInstance : ¬(Subsingleton Unit))
+    have v_nondegenerate : ¬(Nontrivial Unit) := fun hj ↦ (i_1 hj) v_subsingleton
+    exact v_nondegenerate
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.nontrivial_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.nontrivial_iff h.some).1 hx)
 -- subsingleton-characterisation ⇒ normal
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     NormalSpace X := by

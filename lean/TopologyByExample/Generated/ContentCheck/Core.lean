@@ -542,6 +542,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- noetherian
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologicalSpace.NoetherianSpace X
+-- nondegenerate
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    Nontrivial X
 -- normal
 example (X : Type u) [TopologicalSpace X] : Prop :=
     NormalSpace X
@@ -1082,6 +1085,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologicalSpace.NoetherianSpace X) ↔ (TopologicalSpace.NoetherianSpace Y) :=
     TopologyByExample.Homeomorph.noetherianSpace_iff e
+-- nondegenerate
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (Nontrivial X) ↔ (Nontrivial Y) :=
+    TopologyByExample.Homeomorph.nontrivial_iff e
 -- normal
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (NormalSpace X) ↔ (NormalSpace Y) :=

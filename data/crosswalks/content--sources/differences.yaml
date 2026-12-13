@@ -2436,3 +2436,15 @@
   theirs: some property has no pi-base cross-id
   note: The KC square property and coherence have no pi-Base cross-id recorded
     here, so the full fifteen-property projection cannot be compared with pi-Base.
+- slice: biconnected-polish-spaces
+  source: pi-base
+  kind: columns
+  subject: biconnected-polish-spaces
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: Several dimension, symmetry, and homeomorphism-group properties (such as
+    dim-at-most-one, finite-dimensional, countable-dimensional, weakly-infinite-dimensional,
+    rigid, finite-homeomorphism-group, countable-homeomorphism-group, abelian-homeomorphism-group,
+    homeomorphism-fixed-point-property, homogeneous, countable-dense-homogeneous, and the
+    ambient property nondegenerate) have no pi-Base cross-id recorded here, so a full
+    column-by-column comparison against pi-Base is not defined for this slice.

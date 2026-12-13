@@ -375,6 +375,10 @@ theorem zeroDimensionalSpace_iff (e : X ≃ₜ Y) :
 theorem subsingleton_iff (e : X ≃ₜ Y) : Subsingleton X ↔ Subsingleton Y :=
   e.toEquiv.subsingleton_congr
 
+/-- Being nondegenerate (having at least two points) is invariant under homeomorphism. -/
+theorem nontrivial_iff (e : X ≃ₜ Y) : Nontrivial X ↔ Nontrivial Y :=
+  e.toEquiv.nontrivial_congr
+
 end Homeomorph
 
 /-- A space with at most one point is homeomorphic to the empty space or to the one-point

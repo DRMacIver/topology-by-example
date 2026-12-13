@@ -236,7 +236,7 @@ private theorem fact21 : ¬(TopologyByExample.HasIsolatedPoint (sp3)) :=
 private theorem fact22 : ¬(TopologyByExample.HomogeneousSpace (sp3)) :=
   have _h48 : Nonempty (ℕ → unitInterval) := condition0
   have _h49 : Nonempty TopologyByExample.RationalTangentDisc := condition1
-  propLogic258 _ _ _ _ _ Shared00.fact190 Shared01.fact248 («conditional_rule.sum-mismatch-not-homogeneous» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
+  propLogic257 _ _ _ _ _ Shared00.fact190 Shared01.fact248 («conditional_rule.sum-mismatch-not-homogeneous» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
 private theorem fact23 : ¬(TopologyByExample.BihomogeneousSpace (sp3)) :=
   propLogic6 _ _ fact22 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp3)))
 private theorem fact24 : SecondCountableTopology (sp3) :=
@@ -377,7 +377,7 @@ private theorem fact68 : ¬(TopologyByExample.RigidSpace (sp0)) :=
 private theorem fact69 : ¬(∃ o : LinearOrder (sp0), @OrderTopology (sp0) _ o.toPreorder) :=
   have _h167 : Nonempty (sp2) := condition39
   have _h168 : Nonempty TopologyByExample.CombSpace := condition40
-  propLogic238 _ _ _ _ _ Shared03.fact60 Shared03.fact90 («conditional_rule.product-linearly-orderable-compact-factors» (X := (sp2)) (Y := (TopologyByExample.CombSpace)))
+  propLogic237 _ _ _ _ _ Shared03.fact60 Shared03.fact90 («conditional_rule.product-linearly-orderable-compact-factors» (X := (sp2)) (Y := (TopologyByExample.CombSpace)))
 private theorem fact70 : ¬(TopologyByExample.EmbeddableInRealLine (sp0)) :=
   have _h171 : Nonempty (sp2) := condition39
   have _h172 : Nonempty TopologyByExample.CombSpace := condition40
@@ -644,12 +644,12 @@ private theorem fact155 : ¬(∃ o : LinearOrder (sp4), @OrderTopology (sp4) _ o
   have h383 : ¬(∃ o : LinearOrder (sp4), @OrderTopology (sp4) _ o.toPreorder) := propLogic24 (TopologyByExample.EmbeddableInRealLine (sp4)) (∃ o : LinearOrder (sp4), @OrderTopology (sp4) _ o.toPreorder) (SecondCountableTopology (sp4)) fact153 fact154 h390
   exact h383
 private theorem fact156 : TopologyByExample.FiniteDimensionalSpace (sp4) :=
-  propLogic211 _ _ _ _ _ _ _ _ Shared03.fact0 Shared01.fact236 («conditional_rule.product-dimension-discrete-or-compact-zd» (X := (ℕ)) (Y := (TopologyByExample.RationalTangentDisc)))
+  propLogic210 _ _ _ _ _ _ _ _ Shared03.fact0 Shared01.fact236 («conditional_rule.product-dimension-discrete-or-compact-zd» (X := (ℕ)) (Y := (TopologyByExample.RationalTangentDisc)))
 private theorem fact157 : TopologyByExample.CountableDimensionalSpace (sp4) :=
   propLogic44 _ _ _ Shared03.fact375 Shared01.fact232 (fun _ _ ↦ «conditional_rule.product-countable-dimensional-preserves» (X := (ℕ)) (Y := (TopologyByExample.RationalTangentDisc)))
 private theorem fact158 : NormalSpace (sp4) :=
   have _h397 : Nonempty ℕ := condition122
-  propLogic212 _ _ _ Shared03.fact0 Shared01.fact252 («conditional_rule.product-with-discrete-first-factor-normal» (X := (ℕ)) (Y := (TopologyByExample.RationalTangentDisc)))
+  propLogic211 _ _ _ Shared03.fact0 Shared01.fact252 («conditional_rule.product-with-discrete-first-factor-normal» (X := (ℕ)) (Y := (TopologyByExample.RationalTangentDisc)))
 private theorem fact159 : TopologyByExample.WeaklyInfiniteDimensionalSpace (sp4) :=
   propLogic17 _ _ _ fact158 fact156 (fun _ _ ↦ «conditional_rule.normal-finite-dimensional-implies-weakly-infinite-dimensional» (X := (sp4)))
 private theorem fact160 : TopologicalSpace.IsCompletelyMetrizableSpace (sp4) :=
@@ -676,7 +676,7 @@ private theorem fact166 : ¬(∃ o : LinearOrder TopologyByExample.RationalTange
     first
     | exact («conditional_rule.connected-linearly-orderable-separable-implies-embeddable-in-real-line» (X := X) (h2 := h2) : TopologyByExample.EmbeddableInRealLine TopologyByExample.RationalTangentDisc)
     | exact («conditional_rule.connected-linearly-orderable-separable-implies-embeddable-in-real-line» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : TopologyByExample.EmbeddableInRealLine TopologyByExample.RationalTangentDisc)
-  have h412 : ¬(∃ o : LinearOrder TopologyByExample.RationalTangentDisc, @OrderTopology TopologyByExample.RationalTangentDisc _ o.toPreorder) := propLogic260 (PreconnectedSpace TopologyByExample.RationalTangentDisc) (TopologyByExample.EmbeddableInRealLine TopologyByExample.RationalTangentDisc) (∃ o : LinearOrder TopologyByExample.RationalTangentDisc, @OrderTopology TopologyByExample.RationalTangentDisc _ o.toPreorder) (TopologicalSpace.SeparableSpace TopologyByExample.RationalTangentDisc) Shared01.fact230 Shared01.fact258 Shared01.fact235 h413
+  have h412 : ¬(∃ o : LinearOrder TopologyByExample.RationalTangentDisc, @OrderTopology TopologyByExample.RationalTangentDisc _ o.toPreorder) := propLogic259 (PreconnectedSpace TopologyByExample.RationalTangentDisc) (TopologyByExample.EmbeddableInRealLine TopologyByExample.RationalTangentDisc) (∃ o : LinearOrder TopologyByExample.RationalTangentDisc, @OrderTopology TopologyByExample.RationalTangentDisc _ o.toPreorder) (TopologicalSpace.SeparableSpace TopologyByExample.RationalTangentDisc) Shared01.fact230 Shared01.fact258 Shared01.fact235 h413
   exact h412
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -841,7 +841,7 @@ private theorem fact229 : ¬(TopologyByExample.HasIsolatedPoint ((ℝ) ⊕ (ℕ 
 private theorem fact230 : ¬(TopologyByExample.HomogeneousSpace ((ℝ) ⊕ (ℕ → Bool))) :=
   have _h546 : Nonempty ℝ := condition169
   have _h547 : Nonempty (ℕ → Bool) := condition208
-  propLogic234 _ _ _ Shared03.fact310 Shared03.fact463 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℝ)) (Y := (ℕ → Bool)))
+  propLogic233 _ _ _ Shared03.fact310 Shared03.fact463 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℝ)) (Y := (ℕ → Bool)))
 private theorem fact231 : ¬(TopologyByExample.BihomogeneousSpace ((ℝ) ⊕ (ℕ → Bool))) :=
   propLogic6 _ _ fact230 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := ((ℝ) ⊕ (ℕ → Bool))))
 private theorem fact232 : TopologyByExample.CountableDenseHomogeneousSpace ((ℝ) ⊕ (ℕ → Bool)) :=
@@ -921,7 +921,7 @@ private theorem fact264 : TopologyByExample.HasIsolatedPoint (sp5) :=
 private theorem fact265 : ¬(TopologyByExample.HomogeneousSpace (sp5)) :=
   have _h622 : Nonempty ℝ := condition169
   have _h623 : Nonempty TopologyByExample.MetricFan := condition243
-  propLogic234 _ _ _ Shared03.fact310 Shared03.fact164 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℝ)) (Y := (TopologyByExample.MetricFan)))
+  propLogic233 _ _ _ Shared03.fact310 Shared03.fact164 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℝ)) (Y := (TopologyByExample.MetricFan)))
 private theorem fact266 : ¬(TopologyByExample.BihomogeneousSpace (sp5)) :=
   propLogic6 _ _ fact265 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp5)))
 private theorem fact267 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp5)) :=
@@ -942,7 +942,7 @@ private theorem fact270 : ∃ o : LinearOrder (sp5), @OrderTopology (sp5) _ o.to
       let X : Type _ := ℝ
       let Y : Type _ := TopologyByExample.MetricFan
       exact («conditional_rule.sum-linearly-orderable-noncompact» (X := X) (Y := Y) : ((∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) → (∃ o : LinearOrder TopologyByExample.MetricFan, @OrderTopology TopologyByExample.MetricFan _ o.toPreorder) → (CompactSpace ℝ) ∨ (CompactSpace TopologyByExample.MetricFan) ∨ (∃ o : LinearOrder (sp5), @OrderTopology (sp5) _ o.toPreorder)))
-    have h633 : ∃ o : LinearOrder (sp5), @OrderTopology (sp5) _ o.toPreorder := propLogic232 (CompactSpace TopologyByExample.MetricFan) (CompactSpace ℝ) (∃ o : LinearOrder (sp5), @OrderTopology (sp5) _ o.toPreorder) (∃ o : LinearOrder TopologyByExample.MetricFan, @OrderTopology TopologyByExample.MetricFan _ o.toPreorder) (∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) Shared03.fact307 Shared03.fact163 Shared03.fact281 Shared03.fact139 h634
+    have h633 : ∃ o : LinearOrder (sp5), @OrderTopology (sp5) _ o.toPreorder := propLogic231 (CompactSpace TopologyByExample.MetricFan) (CompactSpace ℝ) (∃ o : LinearOrder (sp5), @OrderTopology (sp5) _ o.toPreorder) (∃ o : LinearOrder TopologyByExample.MetricFan, @OrderTopology TopologyByExample.MetricFan _ o.toPreorder) (∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) Shared03.fact307 Shared03.fact163 Shared03.fact281 Shared03.fact139 h634
     exact h633
 private theorem fact271 : TopologyByExample.EmbeddableInRealLine (sp5) :=
   propLogic59 _ _ _ Shared03.fact286 Shared03.fact157 («conditional_rule.sum-embeddable-in-real-line» (X := (ℝ)) (Y := (TopologyByExample.MetricFan)))
@@ -1028,7 +1028,7 @@ private theorem fact304 : ∃ o : LinearOrder ((ℝ) ⊕ (ℕ)), @OrderTopology 
       let X : Type _ := ℝ
       let Y : Type _ := ℕ
       exact («conditional_rule.sum-linearly-orderable-noncompact» (X := X) (Y := Y) : ((∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) → (∃ o : LinearOrder ℕ, @OrderTopology ℕ _ o.toPreorder) → (CompactSpace ℝ) ∨ (CompactSpace ℕ) ∨ (∃ o : LinearOrder ((ℝ) ⊕ (ℕ)), @OrderTopology ((ℝ) ⊕ (ℕ)) _ o.toPreorder)))
-    have h707 : ∃ o : LinearOrder ((ℝ) ⊕ (ℕ)), @OrderTopology ((ℝ) ⊕ (ℕ)) _ o.toPreorder := propLogic232 (CompactSpace ℕ) (CompactSpace ℝ) (∃ o : LinearOrder ((ℝ) ⊕ (ℕ)), @OrderTopology ((ℝ) ⊕ (ℕ)) _ o.toPreorder) (∃ o : LinearOrder ℕ, @OrderTopology ℕ _ o.toPreorder) (∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) Shared03.fact307 Shared00.fact141 Shared03.fact281 Shared03.fact2 h708
+    have h707 : ∃ o : LinearOrder ((ℝ) ⊕ (ℕ)), @OrderTopology ((ℝ) ⊕ (ℕ)) _ o.toPreorder := propLogic231 (CompactSpace ℕ) (CompactSpace ℝ) (∃ o : LinearOrder ((ℝ) ⊕ (ℕ)), @OrderTopology ((ℝ) ⊕ (ℕ)) _ o.toPreorder) (∃ o : LinearOrder ℕ, @OrderTopology ℕ _ o.toPreorder) (∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) Shared03.fact307 Shared00.fact141 Shared03.fact281 Shared03.fact2 h708
     exact h707
 private theorem fact305 : TopologyByExample.EmbeddableInRealLine ((ℝ) ⊕ (ℕ)) :=
   propLogic59 _ _ _ Shared03.fact286 Shared03.fact22 («conditional_rule.sum-embeddable-in-real-line» (X := (ℝ)) (Y := (ℕ)))
@@ -1102,7 +1102,7 @@ private theorem fact333 : ¬(TopologyByExample.HasIsolatedPoint (sp8)) :=
 private theorem fact334 : ¬(TopologyByExample.HomogeneousSpace (sp8)) :=
   have _h773 : Nonempty ℝ := condition169
   have _h774 : Nonempty ((ℕ → Bool) × (ℕ)) := condition312
-  propLogic234 _ _ _ Shared03.fact310 Shared00.fact295 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℝ)) (Y := ((ℕ → Bool) × (ℕ))))
+  propLogic233 _ _ _ Shared03.fact310 Shared00.fact295 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℝ)) (Y := ((ℕ → Bool) × (ℕ))))
 private theorem fact335 : ¬(TopologyByExample.BihomogeneousSpace (sp8)) :=
   propLogic6 _ _ fact334 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp8)))
 private theorem fact336 : TopologyByExample.CountableDenseHomogeneousSpace (sp8) :=
@@ -1123,7 +1123,7 @@ private theorem fact339 : ∃ o : LinearOrder (sp8), @OrderTopology (sp8) _ o.to
       let X : Type _ := ℝ
       let Y : Type _ := (ℕ → Bool) × (ℕ)
       exact («conditional_rule.sum-linearly-orderable-noncompact» (X := X) (Y := Y) : ((∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) → (∃ o : LinearOrder ((ℕ → Bool) × (ℕ)), @OrderTopology ((ℕ → Bool) × (ℕ)) _ o.toPreorder) → (CompactSpace ℝ) ∨ (CompactSpace ((ℕ → Bool) × (ℕ))) ∨ (∃ o : LinearOrder (sp8), @OrderTopology (sp8) _ o.toPreorder)))
-    have h784 : ∃ o : LinearOrder (sp8), @OrderTopology (sp8) _ o.toPreorder := propLogic261 (CompactSpace ((ℕ → Bool) × (ℕ))) (CompactSpace ℝ) (∃ o : LinearOrder ((ℕ → Bool) × (ℕ)), @OrderTopology ((ℕ → Bool) × (ℕ)) _ o.toPreorder) (∃ o : LinearOrder (sp8), @OrderTopology (sp8) _ o.toPreorder) (∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) Shared03.fact307 Shared00.fact293 Shared03.fact281 Shared02.fact396 h785
+    have h784 : ∃ o : LinearOrder (sp8), @OrderTopology (sp8) _ o.toPreorder := propLogic260 (CompactSpace ((ℕ → Bool) × (ℕ))) (CompactSpace ℝ) (∃ o : LinearOrder ((ℕ → Bool) × (ℕ)), @OrderTopology ((ℕ → Bool) × (ℕ)) _ o.toPreorder) (∃ o : LinearOrder (sp8), @OrderTopology (sp8) _ o.toPreorder) (∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) Shared03.fact307 Shared00.fact293 Shared03.fact281 Shared02.fact396 h785
     exact h784
 private theorem fact340 : TopologyByExample.EmbeddableInRealLine (sp8) :=
   propLogic151 _ _ _ Shared03.fact286 Shared00.fact289 («conditional_rule.sum-embeddable-in-real-line» (X := (ℝ)) (Y := ((ℕ → Bool) × (ℕ))))
@@ -1195,7 +1195,7 @@ private theorem fact368 : TopologyByExample.HasIsolatedPoint (sp9) :=
 private theorem fact369 : ¬(TopologyByExample.HomogeneousSpace (sp9)) :=
   have _h849 : Nonempty ℝ := condition169
   have _h850 : Nonempty ((ℕ → Bool) ⊕ (ℕ)) := condition347
-  propLogic234 _ _ _ Shared03.fact310 Shared01.fact440 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℝ)) (Y := ((ℕ → Bool) ⊕ (ℕ))))
+  propLogic233 _ _ _ Shared03.fact310 Shared01.fact440 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℝ)) (Y := ((ℕ → Bool) ⊕ (ℕ))))
 private theorem fact370 : ¬(TopologyByExample.BihomogeneousSpace (sp9)) :=
   propLogic6 _ _ fact369 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp9)))
 private theorem fact371 : TopologyByExample.CountableDenseHomogeneousSpace (sp9) :=
@@ -1216,7 +1216,7 @@ private theorem fact374 : ∃ o : LinearOrder (sp9), @OrderTopology (sp9) _ o.to
       let X : Type _ := ℝ
       let Y : Type _ := (ℕ → Bool) ⊕ (ℕ)
       exact («conditional_rule.sum-linearly-orderable-noncompact» (X := X) (Y := Y) : ((∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) → (∃ o : LinearOrder ((ℕ → Bool) ⊕ (ℕ)), @OrderTopology ((ℕ → Bool) ⊕ (ℕ)) _ o.toPreorder) → (CompactSpace ℝ) ∨ (CompactSpace ((ℕ → Bool) ⊕ (ℕ))) ∨ (∃ o : LinearOrder (sp9), @OrderTopology (sp9) _ o.toPreorder)))
-    have h860 : ∃ o : LinearOrder (sp9), @OrderTopology (sp9) _ o.toPreorder := propLogic261 (CompactSpace ((ℕ → Bool) ⊕ (ℕ))) (CompactSpace ℝ) (∃ o : LinearOrder ((ℕ → Bool) ⊕ (ℕ)), @OrderTopology ((ℕ → Bool) ⊕ (ℕ)) _ o.toPreorder) (∃ o : LinearOrder (sp9), @OrderTopology (sp9) _ o.toPreorder) (∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) Shared03.fact307 Shared01.fact434 Shared03.fact281 Shared01.fact401 h861
+    have h860 : ∃ o : LinearOrder (sp9), @OrderTopology (sp9) _ o.toPreorder := propLogic260 (CompactSpace ((ℕ → Bool) ⊕ (ℕ))) (CompactSpace ℝ) (∃ o : LinearOrder ((ℕ → Bool) ⊕ (ℕ)), @OrderTopology ((ℕ → Bool) ⊕ (ℕ)) _ o.toPreorder) (∃ o : LinearOrder (sp9), @OrderTopology (sp9) _ o.toPreorder) (∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) Shared03.fact307 Shared01.fact434 Shared03.fact281 Shared01.fact401 h861
     exact h860
 private theorem fact375 : TopologyByExample.EmbeddableInRealLine (sp9) :=
   propLogic151 _ _ _ Shared03.fact286 Shared01.fact417 («conditional_rule.sum-embeddable-in-real-line» (X := (ℝ)) (Y := ((ℕ → Bool) ⊕ (ℕ))))
@@ -1288,7 +1288,7 @@ private theorem fact403 : TopologyByExample.HasIsolatedPoint (sp7) :=
 private theorem fact404 : ¬(TopologyByExample.HomogeneousSpace (sp7)) :=
   have _h925 : Nonempty ℝ := condition169
   have _h926 : Nonempty ((OnePoint (ℕ)) ⊕ (ℕ)) := condition382
-  propLogic234 _ _ _ Shared03.fact310 Shared03.fact412 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℝ)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
+  propLogic233 _ _ _ Shared03.fact310 Shared03.fact412 («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℝ)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))
 private theorem fact405 : ¬(TopologyByExample.BihomogeneousSpace (sp7)) :=
   propLogic6 _ _ fact404 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp7)))
 private theorem fact406 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (sp7)) :=
@@ -1309,7 +1309,7 @@ private theorem fact409 : ∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.to
       let X : Type _ := ℝ
       let Y : Type _ := (OnePoint (ℕ)) ⊕ (ℕ)
       exact («conditional_rule.sum-linearly-orderable-noncompact» (X := X) (Y := Y) : ((∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) → (∃ o : LinearOrder ((OnePoint (ℕ)) ⊕ (ℕ)), @OrderTopology ((OnePoint (ℕ)) ⊕ (ℕ)) _ o.toPreorder) → (CompactSpace ℝ) ∨ (CompactSpace ((OnePoint (ℕ)) ⊕ (ℕ))) ∨ (∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder)))
-    have h936 : ∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder := propLogic261 (CompactSpace ((OnePoint (ℕ)) ⊕ (ℕ))) (CompactSpace ℝ) (∃ o : LinearOrder ((OnePoint (ℕ)) ⊕ (ℕ)), @OrderTopology ((OnePoint (ℕ)) ⊕ (ℕ)) _ o.toPreorder) (∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder) (∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) Shared03.fact307 Shared03.fact400 Shared03.fact281 Shared03.fact368 h937
+    have h936 : ∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder := propLogic260 (CompactSpace ((OnePoint (ℕ)) ⊕ (ℕ))) (CompactSpace ℝ) (∃ o : LinearOrder ((OnePoint (ℕ)) ⊕ (ℕ)), @OrderTopology ((OnePoint (ℕ)) ⊕ (ℕ)) _ o.toPreorder) (∃ o : LinearOrder (sp7), @OrderTopology (sp7) _ o.toPreorder) (∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) Shared03.fact307 Shared03.fact400 Shared03.fact281 Shared03.fact368 h937
     exact h936
 private theorem fact410 : TopologyByExample.EmbeddableInRealLine (sp7) :=
   propLogic151 _ _ _ Shared03.fact286 Shared03.fact384 («conditional_rule.sum-embeddable-in-real-line» (X := (ℝ)) (Y := ((OnePoint (ℕ)) ⊕ (ℕ))))

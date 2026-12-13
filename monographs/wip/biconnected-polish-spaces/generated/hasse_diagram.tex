@@ -1,0 +1,39 @@
+% Auto-generated implication Hasse diagram for biconnected Polish space properties
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.85cm and 1.1cm,
+  prop/.style={draw=linknavy!65, fill=boxbg, rounded corners=2pt, inner sep=3.4pt, font=\scriptsize\sffamily, align=center},
+  arr/.style={-{Stealth[length=2.1mm]}, thick, linknavy!80}
+]
+  % Row 1: Dimension chain
+  \node[prop] (dim1) {$\dim\le 1$};
+  \node[prop, right=of dim1] (fdim) {$\mathrm{FDim}$};
+  \node[prop, right=of fdim] (cdim) {$\mathrm{CDim}$};
+  \node[prop, right=of cdim] (wid) {$\mathrm{WID}$};
+  % Row 2: Dispersion & HFPP & Homogeneity
+  \node[prop, below=1.25cm of dim1] (disp) {$\mathrm{Disp}$};
+  \node[prop, right=of disp] (hfpp) {$\mathrm{HFPP}$};
+  \node[prop, right=of hfpp] (cdh) {$\mathrm{CDH}$};
+  \node[prop, right=of cdh] (hom) {$\mathrm{Hom}$};
+  % Row 3: Homeomorphism group chain
+  \node[prop, below=1.25cm of disp] (rig) {$\mathrm{Rig}$};
+  \node[prop, right=of rig] (finh) {$\mathrm{FinH}$};
+  \node[prop, right=of finh] (cnth) {$\mathrm{CntH}$};
+  \node[prop, right=of cnth] (abh) {$\mathrm{AbH}$};
+  % Dimension edges
+  \draw[arr] (dim1) -- (fdim);
+  \draw[arr] (fdim) -- (cdim);
+  \draw[arr] (cdim) -- (wid);
+  % Dispersion & homogeneity edges
+  \draw[arr] (disp) -- (hfpp);
+  \draw[arr] (cdh) -- (hom);
+  % Homeomorphism group edges
+  \draw[arr] (rig) -- (finh);
+  \draw[arr] (finh) -- (cnth);
+  \draw[arr] (rig) to[bend right=20] (abh);
+  \draw[arr] (rig) -- (hfpp);
+\end{tikzpicture}
+\caption{Principal positive implications among the twelve properties under the ambient nondegenerate biconnected Polish hypothesis. Negative exclusions---notably $\mathrm{Disp} \Rightarrow \neg\mathrm{Hom}$, $\mathrm{Hom} \Rightarrow \neg\mathrm{HFPP}$, and $\mathrm{Hom} \Rightarrow \neg\mathrm{CntH}$ (via Effros/Baire)---are discussed in \Cref{chap:exclusions}.}
+\label{fig:bp-hasse}
+\end{figure}

@@ -1693,6 +1693,10 @@ example (X : Type u) [TopologicalSpace X] [NormalSpace X] [ParacompactSpace X] [
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
     TopologyByExample.UltraconnectedSpace X :=
     TopologyByExample.ultraconnectedSpace_of_normalSpace_of_stronglyConnectedSpace
+-- not-subsingleton-implies-nondegenerate: Spaces without at most one point are nondegenerate
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(Subsingleton X)) :
+    Nontrivial X :=
+    not_subsingleton_iff_nontrivial.1 ‹¬ Subsingleton X›
 -- not-t1-biconnected-not-dispersion-implies-finite: Non-T₁ dispersion-free biconnected spaces are finite
 example (X : Type u) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExample.BiconnectedSpace X] (h3 : ¬(TopologyByExample.HasDispersionPoint X)) :
     Finite X :=

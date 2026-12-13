@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+import TopologyByExample.Generated.SliceCheckSparseBiconnectedPolishSpaces
 import TopologyByExample.Generated.SliceCheckSparseCompactConnectedCwComplexes00
 import TopologyByExample.Generated.SliceCheckSparseCompactConnectedCwComplexes01
 import TopologyByExample.Generated.SliceCheckSparseCompactConnectedCwComplexes02

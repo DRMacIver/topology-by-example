@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.WeakSeparation",
-  "input_sha256": "abd78ffd5cf7af45aa22ac59306d13302200895b3dc340dd229eed33e0846b54",
+  "input_sha256": "f75f1425225712422669679cf626cc4a86c4aed1fcdaf50facfe6093319cafc5",
   "properties": [
     "t1",
     "unique-sequential-limits",
@@ -1380,8 +1380,8 @@
     "classify": "TopologyByExample.Slices.WeakSeparation.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "dbaeb6b98b30585c09f71baedf06128cb0496c3702a1ee8dc7014c00bfc831e5",
-    "CandidateCoverage.lean": "0cbf3e644d7678d84d6241948ec59c2f957b3128954ca9985e9913451909e4ad",
+    "CandidateTable.lean": "2894f3f6ee762aaece65152c23b2e10e70768a78ff797f93be4a6032b75c7454",
+    "CandidateCoverage.lean": "98d4ff1d6d6c4cde6748207784f4a81b623a192930b61eee70c1d0a1f9d840f4",
     "WitnessCore.lean": "b246faf2a920f67231fe693d502711ad8a771030cb84ca2ec252d0d5e0d99bc4",
     "WitnessShared00.lean": "b5621fd6808ce2c066340c783ec45303bfbc740aa4170811e792439d73e058cf",
     "WitnessShared01.lean": "b5e0ab3c8921e42a2a0e333492c8883c31664c45d8631783b4faa7dd369afe92",
@@ -1408,7 +1408,7 @@
   },
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "5ab18e41078f5993b63ec3db1d075f3576498ed3eeab55ad2e531cf01dcf3054"
+    "source_sha256": "b40c589af8c9db33c647a974bd142d9bb9d556ae4a8a41c247ba7d19c7a58b29"
   },
   "small_copies": true,
   "import_plan": {
@@ -1417,7 +1417,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.WeakSeparation",
-        "body_sha256": "1cee1ebdbf62b891327ded49e9dd1a6a39d82f1602506d7fccd9a0b1c92a7547",
+        "body_sha256": "7d9b15f9d14ed5702c0b2bbc45bc8a454ab132def79d27cc819d4d9b8fa9a867",
         "imports": [
           {
             "kind": "public import",
@@ -1428,7 +1428,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.WeakSeparation",
-        "body_sha256": "8ef74b3ce3bcf61f0e5443ad7872894d061ae9e68ee5d96aceac93bf2b39a2fa",
+        "body_sha256": "ceb5b234dcbcbf282aadc7a0aacd15a80bce4c9b0aa060238645b2873aec2910",
         "imports": [
           {
             "kind": "public import",

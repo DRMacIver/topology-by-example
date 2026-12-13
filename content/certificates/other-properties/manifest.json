@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.OtherProperties",
-  "input_sha256": "abd78ffd5cf7af45aa22ac59306d13302200895b3dc340dd229eed33e0846b54",
+  "input_sha256": "f75f1425225712422669679cf626cc4a86c4aed1fcdaf50facfe6093319cafc5",
   "properties": [
     "t0",
     "t1",
@@ -20653,9 +20653,9 @@
     "classify": "TopologyByExample.Slices.OtherProperties.Classification.classify"
   },
   "source_sha256": {
-    "CandidateTable.lean": "b68dbc3c39bf1a75b78af4939675798455a71a108a9e7002665c581c4fbbc329",
-    "CandidateCoverage.lean": "d27fee9c0e1c835c808e75371552b18e524b89b78cf76c715c43001f4c628f60",
-    "WitnessCore.lean": "b2db6553ac635a9af9c9d2ce8427d5a929d07c1496a1f6fc3411bf2bd78a99b2",
+    "CandidateTable.lean": "95228e15963c504930c4e50c94d5bcf57e8375d7ad3bf7498fd15bf3e15641cb",
+    "CandidateCoverage.lean": "703fadd28d98723f3c946c2e83e4e01b9b30714c36450cf1f7a146c8073e46bd",
+    "WitnessCore.lean": "13f9442f8afe9e4dd2f3eee856a892f57490170fdcaededd0c4908d65f232f98",
     "WitnessShared00.lean": "829657843ba73ddee474b4b709e49134d21f7ebb2bf7d3e5953d91cc28a88bb8",
     "WitnessShared01.lean": "adb8a864ca771499eff3c5401b753ecac8bb87b817410c539f4d236da95a681b",
     "WitnessShared02.lean": "adb04fced1110a6759bdb41a8efdd05461901bacd463e45eb3ff0e633ad5c543",
@@ -20664,7 +20664,7 @@
     "WitnessShard01.lean": "fa42d41f5c4441191b77b8aed99e6c6d77e1e74740d9e75979f2aff3fa593e2c",
     "WitnessShard02.lean": "98d08affb8085e22853e6db2bd7c10dc5b90cadc2c56f60b984d25d5acb1cf0b",
     "WitnessShard03.lean": "0eea6c241434726497fffd75a2b5c07be4718af8aaeab1c9f6c3d0f04b3aab7a",
-    "WitnessShard04.lean": "58a93e804534bc870567d34a327fd7c267c585c776ca1f46bb806fafeca6f0a6",
+    "WitnessShard04.lean": "2a4d955c5419572179388ff84160bc92ff311f3ff820d8a00e04c7d809e207ac",
     "WitnessShard05.lean": "4b4b0164fab3148d9d7a88c40fcf3a5e6f689cadabaf6f557a89bbf0599b66a6",
     "WitnessShard06.lean": "c6b7fa16222855a98a5f914ba4851d91042154f16faef416a852f52b8745df38",
     "WitnessShard07.lean": "2a4b5daaabb39b93acd509bcb11a3b25fa77c8dbf60bb8f62e39385aa5c4240c",
@@ -20681,7 +20681,7 @@
   },
   "shared_theory": {
     "module": "TopologyByExample.Generated.StudyTheory",
-    "source_sha256": "5ab18e41078f5993b63ec3db1d075f3576498ed3eeab55ad2e531cf01dcf3054"
+    "source_sha256": "b40c589af8c9db33c647a974bd142d9bb9d556ae4a8a41c247ba7d19c7a58b29"
   },
   "import_plan": {
     "format": 1,
@@ -20689,7 +20689,7 @@
       "CandidateTable.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.OtherProperties",
-        "body_sha256": "1257b0763bf667ac963ed250dca3a3d5ca39fbdacc956e6fcd21bba55ece407e",
+        "body_sha256": "962a0ad83847ffaebc9000e6a2b77f1083832891cc3f0f193b603244783a381f",
         "imports": [
           {
             "kind": "public import",
@@ -20700,7 +20700,7 @@
       "CandidateCoverage.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.OtherProperties",
-        "body_sha256": "ae2cddb0d2feab2c2389fa33bd54796f51f729578adf3a0cb6c66d5ac17cc79c",
+        "body_sha256": "9580f537ad7845c507de918778c72271b2110bc3ef23bf5cf83d44d3a448e7fa",
         "imports": [
           {
             "kind": "public import",
@@ -20727,7 +20727,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.OtherProperties",
-        "body_sha256": "3c7fa4da76c18c1dd8c348955e9d08d263749ac81b62d3d811e613848eff5489",
+        "body_sha256": "b01f12ac326cd25515a23042a104ded09b306c1a610235e186f9c99247135366",
         "imports": [
           {
             "kind": "public import",
@@ -28126,7 +28126,7 @@
       "WitnessShard04.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.OtherProperties",
-        "body_sha256": "b9dba941040fdc593f7792642590ac90fd3257e3061859bec38cde4541750636",
+        "body_sha256": "16a9bc2897f28b17feef1b862f66c76ffa2393f4aebdb44ff5277446dfb794b3",
         "imports": [
           {
             "kind": "public import",
@@ -28751,6 +28751,10 @@
           {
             "kind": "import",
             "module": "TopologyByExample.Theorems.HewittRealcompactification"
+          },
+          {
+            "kind": "import",
+            "module": "TopologyByExample.Theorems.HomeomorphismGroupProperties"
           },
           {
             "kind": "import",
