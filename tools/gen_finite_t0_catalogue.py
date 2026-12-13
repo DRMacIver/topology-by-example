@@ -437,9 +437,10 @@ def generate(p: compact.Plan, count: int = 12) -> str:
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFence")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFan")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastProductLayers")
-    # Discover the long Seifert and finite-group chains before queuing all
+    # Discover the long Seifert, group and bubble proof chains before queuing all
     # the independent seed modules. Keep the same set of direct imports.
-    for name in reversed(("SplitJoinedRows", "SeamRows3", "SmallGroups")):
+    priority = ("SplitJoinedRows", "SeamRows3", "SmallGroups", "BubbleRows", "PairedOrders6")
+    for name in reversed(priority):
         line = f"public import TopologyByExample.Wip.FiniteT0{name}"
         imports.remove(line)
         imports.insert(0, line)

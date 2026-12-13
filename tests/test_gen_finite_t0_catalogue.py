@@ -6,6 +6,16 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import gen_finite_t0_catalogue as catalogue  # noqa: E402
+import gen_finite_t0_witnesses as projected  # noqa: E402
+
+
+def test_full_rows_project_to_witness_table():
+    # The projected table keeps the first 22 coordinates and the final Euler bit.
+    words = catalogue.compact.doubles.allowed()
+    assert all(0 <= w < 1 << 32 for w in words)
+    projections = {(w & ((1 << 22) - 1)) | ((w >> 31) << 22) for w in words}
+    assert len(projections) == 230
+    assert projections == {w.word for w in projected.parse_witnesses()}
 
 
 def test_concrete_catalogue():
