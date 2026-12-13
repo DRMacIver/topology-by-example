@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Domains
 public import TopologyByExample.OpenProblems.Solutions.SmythRat.Basic
 public import TopologyByExample.OpenProblems.Solutions.SmythRat.Rat
 public import TopologyByExample.OpenProblems.Solutions.SmythRat.Scott

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2203
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2203.proved
+notes: >-
+  I. Farah, Nonhomogeneity in products with βℕ-spaces, Topology Appl. 155 (2008), 273–276, Theorem 2
+  with exponent zero. We give a direct argument by proving the local dependence on one coordinate
+  needed from Theorem 4. A ccc factor cannot map onto an open subset of ℕ*. Applying the resulting
+  dependence on the first coordinate to an inverse homeomorphism contradicts the coexistence of a
+  weak P-point and a point accumulating a countable set. Claude Opus 5.5 reviewed the Lean proof.

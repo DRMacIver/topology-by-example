@@ -5,6 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
+public import TopologyByExample.OpenProblems.FrontierMined.CWComplexes
 public import TopologyByExample.OpenProblems.Solutions.Sweep29GFigureEightRP3
 
 /-!

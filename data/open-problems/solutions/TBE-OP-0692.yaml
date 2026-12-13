@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0692
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0692.not_moscowMishchenkoCompleteMetricEmbedPreservingDim
+notes: >-
+  The complete metric hedgehog with continuum many spines has covering dimension at most one. Each
+  neighbourhood of the vertex contains an uncountable discrete level. Its embedded image cannot lie
+  in a continuous image of a finite cube, since it would then be a continuous image of a subspace of
+  that cube and hence separable. Products of short paths would give cube maps separating opposite
+  faces in arbitrarily high dimensions. The argument follows Banakh and Zdomskyy, Key Lemma 1.1 and
+  Dimension Lemma 2.1. The attribution to Kulesza is based on his abstract and their discussion
+  after Remark 1.6. Claude Opus 5.5 reviewed the Lean proof.

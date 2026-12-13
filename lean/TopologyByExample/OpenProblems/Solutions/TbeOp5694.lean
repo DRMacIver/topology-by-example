@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedNOPQ
 
 /-!
 # TBE-OP-5694: the oscillatory punctiform graph is punctiform

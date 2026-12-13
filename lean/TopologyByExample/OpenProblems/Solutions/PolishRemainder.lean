@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
 public import TopologyByExample.OpenProblems.Solutions.Sweep29CRigidPolish
 public import TopologyByExample.Theorems.PolishSpacesSphereRP2
 public import TopologyByExample.Theorems.PolishSpacesOperators

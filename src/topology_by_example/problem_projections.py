@@ -7,7 +7,7 @@ of the operation are passed to the ordinary space calculus.
 from __future__ import annotations
 
 from .content_lean import _lit
-from .harvesting import Certificate
+from .harvesting import CATALOGUE_IMPORTS, Certificate
 from .problem_parameters import ASSUMPTIONS, specialise, split_prefix
 from .problem_terms import head, lower, quantifier, space_body
 
@@ -119,6 +119,6 @@ def project(content, key, name, spec, *, prefix=0, instance=(), guard=None):
         source = '@h ' + ' '.join(instance) if instance else 'h'
         code += f'theorem result {binder}(h : {name}) : {target} := by\n'
         code += '  obtain ⟨' + ', '.join(args) + '⟩ := ' + source + '\n  exact ' + witness
-    return (Certificate('project-' + key, ('TopologyByExample',), code, 'result'),
+    return (Certificate('project-' + key, CATALOGUE_IMPORTS, code, 'result'),
             dict(key=key, kind='projection', universal=universal, group=group, facts=list(facts),
                  parameters=prefix, instance=list(instance), requires=guard))

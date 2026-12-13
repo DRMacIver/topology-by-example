@@ -84,11 +84,11 @@ _INTRO = re.compile(r"intro (h\d+(?: h\d+)*)")
 _RULE_EXACT = re.compile(r"exact \((«[^»]+»(?: \([a-zA-Z]\w* := \w+\))*) : (.+)\)")
 _TACTIC_HAVE = re.compile(r"have (h\d+) : (.+) := by")
 _HAVE = re.compile(r"have (h\d+) : (.+?) := (.+)")
-_THEOREM_FACT = re.compile(r"theorem (fact\d+)")
+_THEOREM_FACT = re.compile(r"theorem (fact[A-Z0-9]+)")
 _H_TOKEN = re.compile(r"(?<![\w.])(h\d+)(?![\w.'])")
-_PROP_LOGIC_HEAD = re.compile(r"(.* := propLogic\d+ )")
+_PROP_LOGIC_HEAD = re.compile(r"(.* := propLogic[A-Z0-9]+ )")
 # A premise of a schema application: a name, or a shared fact applied to its axiom context.
-_PREMISE = r"(?:[\w.]+|\(fact\d+(?: branchAxiom\d+)+\))"
+_PREMISE = r"(?:[\w.]+|\(fact[A-Z0-9]+(?: branchAxiom\d+)+\))"
 _PREMISE_TAIL = re.compile(rf"(?: {_PREMISE})*")
 _UNBOUND_ALIAS = re.compile(r":= (?:[XYZW]|[ac]\d+)\)")
 _FREE_VAR = re.compile(r"\b[XYZW]\b")
@@ -251,7 +251,7 @@ def term_mode_declaration(declaration, binders=''):
                                         group_ends.append(pos + 1)
                             # Try shortest premise tail that matches `_PREMISE_TAIL` and leaves valid `_groups`.
                             # Actually we want the split where premises are the trailing `_PREMISE` tokens
-                            # (note: `factN` is bare identifier, `(factN branchAxiom1)` has `fact\d+ ` inside).
+                            # (note: `factN` is bare identifier, `(factN branchAxiom1)` has `fact[A-Z0-9]+ ` inside).
                             best_split = None
                             for g_end in reversed(group_ends):
                                 rem = before[g_end:]
@@ -259,7 +259,7 @@ def term_mode_declaration(declaration, binders=''):
                                     # Check if the group ending at g_end itself is a premise `(factN branchAxiom...)`
                                     cand_props = _groups(before[:g_end])
                                     if cand_props is not None:
-                                        if cand_props and re.fullmatch(r"\(fact\d+(?: branchAxiom\d+)+\)", cand_props[-1]):
+                                        if cand_props and re.fullmatch(r"\(fact[A-Z0-9]+(?: branchAxiom\d+)+\)", cand_props[-1]):
                                             continue
                                         best_split = (cand_props, rem)
                                         break
@@ -307,7 +307,7 @@ class SharedProof(ConditionalProof):
     hypothesis; recursively shared premises receive the same explicit binders.
     """
 
-    def __init__(self, content, axioms=(), *, logic_pool=None, term_mode=False):
+    def __init__(self, content, axioms=(), *, logic_pool=None, term_mode=False, stable_names=False):
         super().__init__(
             content, tuple(axioms),
             logic_pool={} if logic_pool is None else logic_pool,
@@ -315,6 +315,7 @@ class SharedProof(ConditionalProof):
         )
         self.declarations = []
         self._base_axioms = dict(self.ax)
+        self.stable_names = stable_names
         self.term_mode = term_mode
         self._conditions = {}
 
@@ -331,7 +332,7 @@ class SharedProof(ConditionalProof):
             self.lines, self.ax = [], dict(self._base_axioms)
             try:
                 proof, typ = super().condition(sid, cid)
-                name = 'condition' + str(len(self.declarations))
+                name = self._proof_name('condition', key, len(self.declarations))
                 declaration = (
                     f'theorem {name}{_binders(self.c, self.axioms)} : {typ} := by\n'
                     + '\n'.join('  ' + line for block in self.lines for line in block.splitlines())
@@ -371,7 +372,7 @@ class SharedProof(ConditionalProof):
                 # A recorded proof may concern the carrier's ambient order.
                 # In that case prove the quantified statement directly.
                 term = f'by first | exact {term} | exact ⟨inferInstance, inferInstance⟩'
-            name = 'fact' + str(len(self.declarations))
+            name = self._proof_name('fact', key, len(self.declarations))
             self.declarations.append(
                 f'theorem {name}{_binders(self.c, self.axioms)} : {target} := {term}'
             )
@@ -381,7 +382,7 @@ class SharedProof(ConditionalProof):
         self.lines, self.ax = [], dict(self._base_axioms)
         try:
             result = super().prove(sid, pid)
-            name = 'fact' + str(len(self.declarations))
+            name = self._proof_name('fact', key, len(self.declarations))
             order_props = ('linearly-orderable', 'complete-linearly-orderable')
             uses_order = d.value and (
                 pid in order_props or any(p in order_props for _, p, _ in d.premises)

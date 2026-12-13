@@ -1,0 +1,11 @@
+problem_id: TBE-OP-0111
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0223.disproved0111
+notes: >-
+  Use the finite cut refinement together with the closed discrete family of initial segment
+  indicators. Claude Opus 5.5 reviewed the Lean proof.

@@ -5,9 +5,10 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-import Mathlib.Order.Prod.Lex.Basic
-import Mathlib.Topology.Order.UpperLowerSetTopology
+public import TopologyByExample.Theorems.ClosedRayTopologies
+public import TopologyByExample.Theorems.HomeomorphismGroupCore
+public import Mathlib.Order.Prod.Lex.Basic
+public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
 
 /-!
 # TBE-OP-5054: a connected `T₀` space with infinitely many orbits and no HFPP

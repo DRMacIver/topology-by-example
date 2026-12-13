@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
+public import TopologyByExample.Theorems.ScottDefinitions
 public import TopologyByExample.Theorems.DomainTheoryProperties
 
 /-!

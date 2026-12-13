@@ -2301,3 +2301,71 @@ def test_jobs_default(monkeypatch):
         parallel.default_jobs()
     monkeypatch.delenv(parallel.JOBS_ENV)
     assert 1 <= parallel.default_jobs() <= parallel.MAX_DEFAULT_JOBS
+
+
+def test_bibliography_page_and_backlinks(tmp_path):
+    """The bibliography page is linked from the sidebar, formats books and journal articles,
+    generates backlinks to citing pages, and receives forward links from page References."""
+    from topology_by_example.content_references import ReferenceContext
+    from topology_by_example.site.build import Sources
+
+    content = leanify(_copy_fixture(tmp_path))
+    p = content / "spaces" / "s001" / "index.md"
+    p.write_text(p.read_text(encoding="utf-8").replace(
+        "\n---\n",
+        "\nreferences:\n  - {source: toy-paper, locator: 'Theorem 1'}\n---\n",
+        1,
+    ), encoding="utf-8")
+    bib = [
+        {
+            "id": "toy-paper",
+            "kind": "reference",
+            "authors": ["Ada Lovelace", "Grace Hopper"],
+            "title": "A Toy Topology Paper",
+            "journal": "Journal of Toy Topology",
+            "volume": 12,
+            "number": 3,
+            "pages": "45–67",
+            "year": 2024,
+            "doi": "10.1000/toy.2024",
+            "url": "https://example.org/toy-paper",
+        },
+        {
+            "id": "toy-book",
+            "kind": "reference",
+            "authors": ["N. Bourbaki"],
+            "title": "Toy General Topology",
+            "edition": "Second edition",
+            "series": "Toy Series, vol. 1",
+            "publisher": "Toy Press",
+            "year": 1989,
+            "isbn": "0-000-00000-0",
+        },
+    ]
+    sources = Sources(
+        bibliography=bib,
+        ref_ctx=ReferenceContext(bibliography={e["id"]: e for e in bib}),
+    )
+    res = build_site(tmp_path / "site", content, SiteConfig(), sources=sources)
+    assert check_site(res.out) == []
+
+    # Sidebar links to bibliography.html with count
+    index_html = (res.out / "index.html").read_text(encoding="utf-8")
+    nav = re.search(r'<nav id="site-nav".*?</nav>', index_html, re.S).group(0)
+    assert 'href="bibliography.html"' in nav
+
+    # Forward link from space References to bibliography.html#bib-toy-paper
+    space_html = (res.out / "spaces" / "s001.html").read_text(encoding="utf-8")
+    assert 'href="../bibliography.html#bib-toy-paper"' in space_html
+
+    # Bibliography page renders both citations and the automatic backlink to s001
+    bib_html = (res.out / "bibliography.html").read_text(encoding="utf-8")
+    assert 'id="bib-toy-paper"' in bib_html
+    assert "Journal of Toy Topology 12(3)" in bib_html
+    assert "pp. 45–67, 2024." in bib_html
+    assert 'href="https://doi.org/10.1000/toy.2024"' in bib_html
+    assert 'href="https://example.org/toy-paper"' in bib_html
+    assert 'href="spaces/s001.html"' in bib_html
+    assert "(Theorem 1)" in bib_html
+    assert 'id="bib-toy-book"' in bib_html
+    assert "ISBN 0-000-00000-0." in bib_html

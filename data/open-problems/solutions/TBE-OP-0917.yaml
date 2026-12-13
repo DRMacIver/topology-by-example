@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0917
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0917.proved
+notes: >-
+  Krzempek, Finite-to-one maps and dimension, Fund. Math. 182 (2004), Example 5.1 and Theorem 5.2,
+  gives a published solution. Here the scheduled tree of pseudo-arcs from TBE-OP-5371 is a different
+  witness. Baire category would give disjoint homeomorphic nonempty open sets. Dense marked points
+  distinguished by the maximal number of nondegenerate subcontinua meeting only at the point exclude
+  such a homeomorphism. Claude Opus 5.5 reviewed the Lean proof.

@@ -6,7 +6,8 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Solutions.HSpaceObstruction.Euler
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.CWComplexes
+public import TopologyByExample.OpenProblems.FrontierMined.NamedRS
 
 /-!
 # H-space obstructions for the sphere and the projective plane

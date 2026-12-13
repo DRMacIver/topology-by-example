@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
 import TopologyByExample.OpenProblems.Solutions.UniformCDH
 public import TopologyByExample.Spaces.ErdosProperties
 public import TopologyByExample.Theorems.PolishSpacesCore

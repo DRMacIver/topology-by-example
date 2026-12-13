@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Implications
 public import TopologyByExample.Theorems.SpaceProperties.OpenLongRayHomeo
 import TopologyByExample.Spaces.LongRay
 
