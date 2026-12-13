@@ -1,16 +1,16 @@
 ---
-name: Closed extensions and cardinality at most $2^{\mathfrak{c}}$
+name: A closed extension has cardinality at most $2^{\mathfrak{c}}$ iff the original space does
 kind: transfer
 operator: closed-extension
 rule: iff-all
 property: cardinality-at-most-2-to-c
 status: lean
-lean: TopologyByExample.GapTransfers.cardinalityAtMostTwoToContinuum_closedExtension_iff
+lean: TopologyByExample.CoreCardinalityTransfers.cardinalityAtMostTwoToContinuum_closedExtension_iff
 ---
 ## Statement
 
-The [closed extension](../operators/closed-extension.md) of $X$ has [cardinality at most $2^{\mathfrak{c}}$](../properties/cardinality-at-most-2-to-c.md) if and only if $X$ does.
+The [closed extension](../operators/closed-extension.md) of a space $X$ has [cardinality at most $2^{\mathfrak{c}}$](../properties/cardinality-at-most-2-to-c.md) if and only if $X$ has cardinality at most $2^{\mathfrak{c}}$.
 
 ## Proof
 
-Adjoining a single point changes the cardinality by $1$, which does not affect whether it is at most $2^{\mathfrak{c}}$. $\blacksquare$
+The closed extension adjoins one point, so $|X| \le |X^+| = |X| + 1$. Since $2^{\mathfrak{c}}$ is infinite, $|X| + 1 \le 2^{\mathfrak{c}}$ holds if and only if $|X| \le 2^{\mathfrak{c}}$. $\blacksquare$

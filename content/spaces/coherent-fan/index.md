@@ -1,6 +1,8 @@
 ---
 name: 'Coherent row fan'
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.CoherentFan.q⟩"}
 lean:
   type: TopologyByExample.CoherentFan
   module: TopologyByExample.Spaces.CoherentFan

@@ -34,6 +34,7 @@ import TopologyByExample.Spaces.NaturalsSupercontinuumPower
 import TopologyByExample.Spaces.PeriodicComponents
 import TopologyByExample.Spaces.PseudoArc
 import TopologyByExample.Spaces.RealLayeredSpace
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Spaces.SequentialFan
 import TopologyByExample.Spaces.SharpLayeredSpace

@@ -7,9 +7,13 @@
 {% set totals = site.grid_totals %}
 {% set default_cols = site.grid_default_checked %}
 {% set default_view = site.grid_default_view() %}
+<p>By default, the grid shows one space for each combination of the selected properties. Select a cell to see the proof or its current status.</p>
+<details class="overview">
+<summary>Grid totals and sources</summary>
 <p>Every space × every property: {{ "{:,}".format(totals.cells) }} main cells across {{ "{:,}".format(site.space_order|length) }} spaces and {{ site.property_order|length }} main properties{% if site.grid_all_properties|length > site.property_order|length %} (plus {{ site.grid_all_properties|length - site.property_order|length }} supporting properties){% endif %}, {{ "{:,}".format(totals.asserted) }} proved directly on their space’s page{% if totals.by_value.independent %}, {{ "{:,}".format(totals.derived) }} following from theorems and {{ totals.by_value.independent }} independent of ZFC{% else %} and {{ "{:,}".format(totals.derived) }} following from theorems{% endif %}{% if not site.drafts %}; these known values are proved in Lean{% if totals.by_value.independent %} (for an independent cell, each case){% endif %}{% endif %}{% if totals.by_value.unknown %}; {{ totals.by_value.unknown }} currently unknown{% if totals.open_explained %} ({% if totals.open_explained == totals.by_value.unknown %}each{% else %}{{ totals.open_explained }} of them{% endif %} on the list of <a href="{{ root }}{{ site.page_path('problem') }}">open problems</a>){% endif %}{% endif %}.
-Each combination shows a representative space; click any cell for its proof or derivation, or browse the <a href="{{ root }}{{ site.page_path('space') }}">full list of spaces</a>. Corrections to the sources are tracked on the <a href="{{ root }}errata.html">errata page</a>.</p>
-{{ m.legend() }}
+See the <a href="{{ root }}{{ site.page_path('space') }}">full list of spaces</a> and <a href="{{ root }}errata.html">source corrections</a>.</p>
+</details>
+<p class="legend">{{ site.value_html("true") }} · {{ site.value_html("false") }} · {{ site.value_html("independent") }}</p>
 {% set marks = site.grid_marks %}
 {% if marks.open %}<p class="legend nv-legend" role="note">{{ site.value_html("unknown") }}: no verified value is recorded. Researched questions link to the <a href="{{ root }}{{ site.page_path('problem') }}">open problems</a>.</p>{% endif %}
 {{ m.nv_legend(false, marks.expected) }}
@@ -74,7 +78,7 @@ Each combination shows a representative space; click any cell for its proof or d
 
 <div class="table-scroll matrix-scroll" role="region" aria-labelledby="grid-cap" tabindex="0">
 <table class="matrix grid dynamic-grid" id="grid-table">
-  <caption id="grid-cap">Representative space for each realized combination of the selected properties</caption>
+  <caption id="grid-cap" class="sr-only">Representative space for each realized combination of the selected properties</caption>
   <thead>
     <tr><th scope="col" class="corner">Space</th>{% for p in default_cols %}<th scope="col" class="{{ 'dh' if default_cols|length <= 8 else 'vh' }}"><span><a href="{{ root }}{{ site.href('property', p) }}">{{ site.name('property', p) }}</a></span></th>{% endfor %}</tr>
   </thead>

@@ -1,6 +1,6 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.SizeThreeGapResolutions.countableStar_hasCountableDispersionSet
+lean: TopologyByExample.Theorems.DispersionSetOnlyMainClosures.countableStar_hasCountableDispersionSet
 ---
-Removing the central wedge point together with the rational points on each of the countably many spokes removes a countable set and leaves a totally disconnected complement, since distinct spokes are separated by open sets and distinct points on the same spoke are separated by a deleted rational point. $\blacksquare$
+Removing the centre together with all points at rational distance along each of the countably many spokes yields a countable set $D$. The open spokes are pairwise disjoint open sets covering the complement of the centre, so any connected subset of $D^c$ lies in a single spoke and projects continuously and injectively to $\mathbb{R} \setminus \mathbb{Q}$, hence has at most one point. $\blacksquare$

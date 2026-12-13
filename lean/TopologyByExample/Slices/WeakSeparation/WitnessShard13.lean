@@ -75,6 +75,7 @@ import TopologyByExample.Theorems.KappaDowker.Normal
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
+import TopologyByExample.Theorems.MediumCluster3MainClosures
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Morita.Balogh.Basic
 import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -94,6 +95,7 @@ import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -200,10 +202,9 @@ private theorem factHQGGN3D7KOHS : ¬(TopologyByExample.KCSquare (spIYWH7MTGF6FS
   propLogicWFCSY5LTMVY4 _ _ _ Shared01.factTR74UBOZDQAB («conditional_rule.sum-kc-square» (X := (TopologyByExample.PosetTwoZeros)) (Y := (spMWQWZKF3LAQC)))
 private theorem factQJC4L7ZCX5LM : ¬(T2Space (spIYWH7MTGF6FS)) :=
   propLogicWFCSY5LTMVY4 _ _ _ Shared01.factVW6BVQPANVWH («conditional_rule.sum-t2» (X := (TopologyByExample.PosetTwoZeros)) (Y := (spMWQWZKF3LAQC)))
-private theorem fact3G7TWKCXWRM5 : TopologyByExample.KCSquare TopologyByExample.OrdinalFan := TopologyByExample.OrdinalFan.instKCSquare
-private theorem factILLEOBLBR47C : ¬(T2Space TopologyByExample.OrdinalFan) := TopologyByExample.OrdinalFan.not_t2Space
+private theorem factEPYHMQK3SGO5 : ¬(WeaklyLocallyCompactSpace TopologyByExample.OrdinalFan) := TopologyByExample.MediumCluster3MainClosures.ordinalFan_not_weaklyLocallyCompactSpace
 private theorem factETJRB76AHZ7C : ¬(CompactSpace TopologyByExample.OrdinalFan) :=
-  propLogicPO62FX7M2V75 _ _ _ fact3G7TWKCXWRM5 factILLEOBLBR47C (fun _ _ ↦ «conditional_rule.compact-kc-square-implies-t2» (X := (TopologyByExample.OrdinalFan)))
+  propLogicHSOW4744KAQM _ _ factEPYHMQK3SGO5 (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.OrdinalFan)))
 private theorem factIFECX3D2CN5A : ¬(CompactSpace (spMWQWZKF3LAQC)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factETJRB76AHZ7C («conditional_rule.sum-compact» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.FranklinCompact.Space)))
 private theorem factUZRAFG5FUXIQ : ¬(CompactSpace (spIYWH7MTGF6FS)) :=
@@ -215,18 +216,8 @@ private theorem fact4DBYU6G4MY5F : CountablyCompactSpace (spIYWH7MTGF6FS) :=
   propLogicKINAS5AIREAH _ _ _ Shared01.factLZ4QVRZFXXHZ factIR64JDSFI4Z2 («conditional_rule.sum-countably-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (spMWQWZKF3LAQC)))
 private theorem factQ4UQ4KRVBTYY : ¬(TopologyByExample.AnticompactSpace (spIYWH7MTGF6FS)) :=
   propLogicWFCSY5LTMVY4 _ _ _ Shared01.fact3K2VOVEFKPXC («conditional_rule.sum-anticompact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (spMWQWZKF3LAQC)))
-private theorem factODCF73VOTHS3 : TopologyByExample.KCSpace TopologyByExample.OrdinalFan :=
-  propLogicOVQ5B3QYRHE2 _ _ fact3G7TWKCXWRM5 (fun _ ↦ «conditional_rule.kc-square-implies-kc» (X := (TopologyByExample.OrdinalFan)))
-private theorem factAGBXYDNZFEMH : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.OrdinalFan :=
-  propLogic2ONNXVYZFURY _ _ factODCF73VOTHS3 (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (TopologyByExample.OrdinalFan)))
-private theorem factFASTWX2SKCV5 : T1Space TopologyByExample.OrdinalFan :=
-  propLogicOVQ5B3QYRHE2 _ _ factAGBXYDNZFEMH (fun _ ↦ «conditional_rule.unique-sequential-limits-implies-t1» (X := (TopologyByExample.OrdinalFan)))
-private theorem factEXLVNUS6FZIX : TopologyByExample.WellFilteredSpace TopologyByExample.OrdinalFan :=
-  propLogic2ONNXVYZFURY _ _ factODCF73VOTHS3 (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (TopologyByExample.OrdinalFan)))
-private theorem factMBGCNFSPFXSM : TopologyByExample.CoherentSpace TopologyByExample.OrdinalFan :=
-  propLogicOVQ5B3QYRHE2 _ _ factODCF73VOTHS3 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.OrdinalFan)))
 private theorem fact5TW2LXR4VGLY : ¬(LocallyCompactSpace TopologyByExample.OrdinalFan) :=
-  propLogic6HZANLTP7APJ _ _ _ _ _ factFASTWX2SKCV5 factEXLVNUS6FZIX factMBGCNFSPFXSM factILLEOBLBR47C (fun _ _ _ _ ↦ «conditional_rule.t1-well-filtered-coherent-locally-compact-implies-t2» (X := (TopologyByExample.OrdinalFan)))
+  propLogicHSOW4744KAQM _ _ factEPYHMQK3SGO5 (fun _ ↦ «conditional_rule.locally-compact-implies-weakly-locally-compact» (X := (TopologyByExample.OrdinalFan)))
 private theorem factBNM5WZGWELBL : ¬(LocallyCompactSpace (spMWQWZKF3LAQC)) :=
   propLogic6LDRQV7FJAA5 _ _ _ fact5TW2LXR4VGLY («conditional_rule.sum-locally-compact» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.FranklinCompact.Space)))
 private theorem factPIC4RPGWK3V5 : ¬(LocallyCompactSpace (spIYWH7MTGF6FS)) :=
@@ -264,6 +255,7 @@ private theorem fact2PZ4ISJVCHMK : ¬(TopologyByExample.KCSpace (spN4O7DNC5I2ZA)
   propLogicFV2LFWBCLOWO _ _ _ Shared01.factG5IHLEE3MM67 («conditional_rule.sum-kc-space» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem factNK6UQP7QXYGM : ¬(TopologyByExample.KCSquare (spN4O7DNC5I2ZA)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared01.factTR74UBOZDQAB («conditional_rule.sum-kc-square» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.PosetTwoZeros)))
+private theorem factILLEOBLBR47C : ¬(T2Space TopologyByExample.OrdinalFan) := TopologyByExample.OrdinalFan.not_t2Space
 private theorem factDK2SG3J5AXHW : ¬(T2Space (spN4O7DNC5I2ZA)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factILLEOBLBR47C («conditional_rule.sum-t2» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem factHIPLNJGRXAVD : ¬(CompactSpace (spN4O7DNC5I2ZA)) :=
@@ -286,14 +278,17 @@ private theorem factWUUCPW5WJKVQ : SequentialSpace (spN4O7DNC5I2ZA) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factPU5EFGJUYX6X Shared01.fact5AAX7NDZRMMR («conditional_rule.sum-sequential» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.PosetTwoZeros)))
 private theorem factEKFCBPOCWBHK : FrechetUrysohnSpace (spN4O7DNC5I2ZA) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factOK3RPM5D3DET Shared01.fact6GYLFOLZOLHY («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.PosetTwoZeros)))
+private theorem fact3G7TWKCXWRM5 : TopologyByExample.KCSquare TopologyByExample.OrdinalFan := TopologyByExample.OrdinalFan.instKCSquare
+private theorem factODCF73VOTHS3 : TopologyByExample.KCSpace TopologyByExample.OrdinalFan :=
+  propLogicOVQ5B3QYRHE2 _ _ fact3G7TWKCXWRM5 (fun _ ↦ «conditional_rule.kc-square-implies-kc» (X := (TopologyByExample.OrdinalFan)))
+private theorem factAGBXYDNZFEMH : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.OrdinalFan :=
+  propLogic2ONNXVYZFURY _ _ factODCF73VOTHS3 (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (TopologyByExample.OrdinalFan)))
 private theorem factH44D5WZ7NNFZ : ¬(FirstCountableTopology TopologyByExample.OrdinalFan) :=
   propLogicT6Q6UI2ZKA6R _ _ _ factAGBXYDNZFEMH factILLEOBLBR47C (fun _ _ ↦ «conditional_rule.first-countable-unique-sequential-limits-implies-t2» (X := (TopologyByExample.OrdinalFan)))
 private theorem factPSMC3D7DGFYI : ¬(FirstCountableTopology (spN4O7DNC5I2ZA)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factH44D5WZ7NNFZ («conditional_rule.sum-first-countable» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.PosetTwoZeros)))
-private theorem factBBQNPTOEH5UJ : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.OrdinalFan) :=
-  propLogicHSOW4744KAQM _ _ factILLEOBLBR47C (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.OrdinalFan)))
 private theorem fact3AHGWPX47NUB : ¬(DiscreteTopology TopologyByExample.OrdinalFan) :=
-  propLogicHSOW4744KAQM _ _ factBBQNPTOEH5UJ (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.OrdinalFan)))
+  propLogicHSOW4744KAQM _ _ factEPYHMQK3SGO5 (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (TopologyByExample.OrdinalFan)))
 private theorem factNWY22D6A4AW3 : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.OrdinalFan) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factOK3RPM5D3DET fact3AHGWPX47NUB (fun _ _ ↦ «conditional_rule.sequentially-discrete-frechet-urysohn-implies-discrete» (X := (TopologyByExample.OrdinalFan)))
 private theorem factZAX6QP36HUFO : ¬(TopologyByExample.SequentiallyDiscreteSpace (spN4O7DNC5I2ZA)) :=
@@ -396,6 +391,8 @@ private theorem factAKP4IQ5Q5FSH : ¬(TopologyByExample.SequentiallyDiscreteSpac
   propLogicWFCSY5LTMVY4 _ _ _ Shared01.factHFP3JZQ3GJ4B («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.MultiFan)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
 private theorem factOEPZ7VKRINPB : TopologyByExample.CountablyTightSpace (spJKZWPNFLSOQH) :=
   propLogicKINAS5AIREAH _ _ _ Shared01.factYOASZGDLHPCT Shared01.factI7FIDMT444HN («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.MultiFan)) (Y := ((TopologyByExample.LongRay) ⊕ (TopologyByExample.FranklinCompact.Space))))
+private theorem factFASTWX2SKCV5 : T1Space TopologyByExample.OrdinalFan :=
+  propLogicOVQ5B3QYRHE2 _ _ factAGBXYDNZFEMH (fun _ ↦ «conditional_rule.unique-sequential-limits-implies-t1» (X := (TopologyByExample.OrdinalFan)))
 private theorem factW4QHBKMWXZF2 : T1Space (sp3LMKWF6YBLSI) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared01.factAYXJTH4IA6D4 factFASTWX2SKCV5 («conditional_rule.sum-t1» (X := (TopologyByExample.MultiFan)) (Y := (TopologyByExample.OrdinalFan)))
 private theorem factGOJEEFSD5CH4 : ¬(TopologyByExample.UniqueSequentialLimitsSpace (sp3LMKWF6YBLSI)) :=
@@ -468,6 +465,8 @@ private theorem factABUWYW2SLJWK : ¬(T2Space (spMWQWZKF3LAQC)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factILLEOBLBR47C («conditional_rule.sum-t2» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.FranklinCompact.Space)))
 private theorem factY4TXMXUPMHAP : ¬(TopologyByExample.AnticompactSpace (spMWQWZKF3LAQC)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared01.factHAZ44ZT2Z2NG («conditional_rule.sum-anticompact» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.FranklinCompact.Space)))
+private theorem factMBGCNFSPFXSM : TopologyByExample.CoherentSpace TopologyByExample.OrdinalFan :=
+  propLogicOVQ5B3QYRHE2 _ _ factODCF73VOTHS3 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.OrdinalFan)))
 private theorem factKPY4U3YE46ZF : TopologyByExample.CoherentSpace (spMWQWZKF3LAQC) :=
   propLogicWZFWVUAVDWQS _ _ _ factMBGCNFSPFXSM Shared01.factQWKCPFDIPXQP («conditional_rule.sum-coherent» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.FranklinCompact.Space)))
 private theorem factGSRPH6XYU5AA : ¬(TopologyByExample.SequentiallyDiscreteSpace (spMWQWZKF3LAQC)) :=

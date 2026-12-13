@@ -116,6 +116,7 @@ import TopologyByExample.Spaces.RealExtensions
 import TopologyByExample.Spaces.RealsCocountablePoint
 import TopologyByExample.Spaces.RealsContinuumPower
 import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.ScatteredDoubleSolomon
 import TopologyByExample.Spaces.SequentialFan
 import TopologyByExample.Spaces.SolomonCovering

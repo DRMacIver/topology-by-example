@@ -35,6 +35,7 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.PseudoArc
 import TopologyByExample.Spaces.RayExtensionBernsteinCone
 import TopologyByExample.Spaces.RealLine
+public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.Telophase
@@ -115,6 +116,7 @@ import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -936,17 +938,15 @@ private theorem fact3TFUGTNLSTNJ : TopologyByExample.CompactOpenHomeoGroup (spJB
 private theorem factB5MH4FFS4CP4 : ¬(LocallyConnectedSpace TopologyByExample.PseudoArcConstruction.Space) := TopologyByExample.PseudoArcConstruction.not_locallyConnectedSpace
 private theorem factABQDUDOQLIZB : ¬(LocallyConnectedSpace (ℕ → TopologyByExample.PseudoArcConstruction.Space)) :=
   propLogicVSZOQKSYJEAT _ _ _ factB5MH4FFS4CP4 («conditional_rule.countable-power-locally-connected» (X := (TopologyByExample.PseudoArcConstruction.Space)))
-private theorem factZQSFFM3NNBZF : LocallyConnectedSpace Unit :=
-  propLogic2ONNXVYZFURY _ _ Shared01.fact7RZSVCYMOY77 (fun _ ↦ «conditional_rule.cw-complex-implies-locally-connected» (X := (Unit)))
 private theorem fact5KZGZYANGPWD : ¬(TopologyByExample.HomogeneousSpace (spJBPIJ6OONQLY)) :=
-  have _h664 : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := conditionNCWM4EBGMSKM
-  have _h665 : Nonempty Unit := condition5OMHYXXV3FMG
-  propLogicQWYIEXF7PNPU _ _ _ factABQDUDOQLIZB factZQSFFM3NNBZF («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (Unit)))
+  have _h662 : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := conditionNCWM4EBGMSKM
+  have _h663 : Nonempty Unit := condition5OMHYXXV3FMG
+  propLogicQWYIEXF7PNPU _ _ _ factABQDUDOQLIZB Shared01.factZQSFFM3NNBZF («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (Unit)))
 private theorem factBYFXHUFS2UKK : ¬(TopologyByExample.BihomogeneousSpace (spJBPIJ6OONQLY)) :=
   propLogicHSOW4744KAQM _ _ fact5KZGZYANGPWD (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (spJBPIJ6OONQLY)))
 private theorem fact2STGM6KSDES3 : ¬(PreconnectedSpace (spJBPIJ6OONQLY)) :=
-  have _h671 : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := conditionNCWM4EBGMSKM
-  have _h672 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h669 : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := conditionNCWM4EBGMSKM
+  have _h670 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (Unit)))
 private theorem factWYU3IXPJXOVW : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.PseudoArcConstruction.Space) := TopologyByExample.PolishSpaces.pseudoArc_not_hasCountableDispersionSet
 private theorem factF43IHOCOTB66 : ¬(TotallyDisconnectedSpace TopologyByExample.PseudoArcConstruction.Space) :=
@@ -980,8 +980,8 @@ private theorem factJOOIAMUVKFXG : TopologyByExample.OpenOrbitsSpace (ℕ → To
 private theorem factZR3MPGTLSMHI : TopologyByExample.OpenOrbitsSpace (spJBPIJ6OONQLY) :=
   propLogicWZFWVUAVDWQS _ _ _ factJOOIAMUVKFXG Shared01.factIQA5ETZ4WE6D («conditional_rule.sum-open-orbits» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (Unit)))
 private theorem factMWSHEV2OSYWR : TopologyByExample.HomeomorphismFixedPointProperty (spJBPIJ6OONQLY) :=
-  have _h702 : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := conditionNCWM4EBGMSKM
-  have _h703 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h700 : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := conditionNCWM4EBGMSKM
+  have _h701 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicGY2CZYN4FBJT _ _ _ _ Shared01.fact56263QZYBQ4A Shared01.factVI2MFZXAHSYN fact22GOI2P5YV46 («conditional_rule.sum-nd-hfpp-right» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (Unit)))
 private theorem factTFTEAY4XJBH7 : WeaklyLocallyCompactSpace TopologyByExample.PseudoArcConstruction.Space :=
   propLogic2ONNXVYZFURY _ _ factPI2Q42V52REO (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.PseudoArcConstruction.Space)))
@@ -1085,10 +1085,10 @@ private theorem factQUQ7B55NXP43 : ¬(TopologyByExample.HasDispersionPoint Topol
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionIS765K66R67R : Nonempty TopologyByExample.VanMill.Carrier := by
-  have h797 : Nonempty TopologyByExample.VanMill.Carrier := inferInstance
-  exact h797
+  have h795 : Nonempty TopologyByExample.VanMill.Carrier := inferInstance
+  exact h795
 private theorem factAAAXETB2E4QL : ¬(Subsingleton TopologyByExample.VanMill.Carrier) :=
-  have _h798 : Nonempty TopologyByExample.VanMill.Carrier := conditionIS765K66R67R
+  have _h796 : Nonempty TopologyByExample.VanMill.Carrier := conditionIS765K66R67R
   propLogicBTI3WTX5LYSO _ _ factQUQ7B55NXP43 (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem fact3R6NCJUCBCBF : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.VanMill.Carrier) :=
   propLogicZZGHTQPGM6GV _ _ _ factKU4H2MIWQI33 factAAAXETB2E4QL (fun _ _ ↦ «conditional_rule.admits-group-hfpp-implies-subsingleton» (X := (TopologyByExample.VanMill.Carrier)))

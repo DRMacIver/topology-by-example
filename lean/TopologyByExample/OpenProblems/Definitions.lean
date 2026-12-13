@@ -9,6 +9,7 @@ public import TopologyByExample.Theorems.BetaNatRemainder
 public import TopologyByExample.Theorems.SoberAndWellFiltered
 public import TopologyByExample.Theorems.SeparationAndHomogeneity
 public import TopologyByExample.Theorems.CardinalInvariantDefinitions
+public import TopologyByExample.Theorems.SmallDiagonal
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.ArcConnectedness
 public import Mathlib.Analysis.SpecialFunctions.Bernstein
@@ -271,12 +272,6 @@ containing neither a nontrivial convergent sequence nor an embedded copy of `β�
 def IsEfimovSpace (X : Type u) [TopologicalSpace X] : Prop :=
   Infinite X ∧ CompactSpace X ∧ T2Space X ∧
     ¬ HasNontrivialConvergentSequence X ∧ ¬ ContainsBetaNat X
-
-/-- A topological space `X` has a *small diagonal* (Hušek) if every uncountable subset of
-`(X × X) \ Δ` contains an uncountable subset whose closure is disjoint from the diagonal `Δ`. -/
-def HasSmallDiagonal (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ S : Set (X × X), ¬ S.Countable → (∀ p ∈ S, p.1 ≠ p.2) →
-    ∃ T ⊆ S, ¬ T.Countable ∧ ∀ p ∈ closure T, p.1 ≠ p.2
 
 /-- A topological space `X` is *monolithic* (Arhangel'skii) if for every subset `A ⊆ X`, the
 closure `closure A` has a network of cardinality at most `max ℵ₀ #A`. -/

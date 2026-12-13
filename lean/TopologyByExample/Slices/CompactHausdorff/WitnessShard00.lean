@@ -49,6 +49,7 @@ import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.DiscreteCompactExtension
 import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 import TopologyByExample.Theorems.DispersionPoint
+import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 import TopologyByExample.Theorems.DomainTheoryProperties
 import TopologyByExample.Theorems.DoubleJones
@@ -65,7 +66,6 @@ import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HasClosedPoint
 import TopologyByExample.Theorems.HewittRealcompactification
-import TopologyByExample.Theorems.HomeomorphismGroupProperties
 import TopologyByExample.Theorems.IndependentLinkedMatrix
 import TopologyByExample.Theorems.Indiscrete
 import TopologyByExample.Theorems.IntervalGaps
@@ -85,18 +85,17 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
-import TopologyByExample.Theorems.OpenProblemSpaceProperties
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
-import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -211,7 +210,7 @@ private theorem factXMDFCDCVDSFU : ¬(TopologyByExample.CountablyTightSpace (spG
 private theorem fact2NLJOCJBTMET : ¬(TopologyByExample.RadialSpace (spG4MNWOPE4KQO)) :=
   propLogicPJMUZAZIDRS5 _ _ _ _ _ _ _ Shared00.factFQRKGSYNHZJO Shared00.factU3GB6ULNG6PR Shared00.factSRRF2PPWFUPQ («conditional_rule.product-not-radial-non-countably-tight-convergent-sequence» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem factW3IJ4K3WGCWA : SeqCompactSpace (spG4MNWOPE4KQO) :=
-  propLogicZ5QG5UVBVFQI _ _ _ Shared00.factYGZG7QJKMZ7F Shared00.factO4I6DT6P2TF2 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
+  propLogicZ5QG5UVBVFQI _ _ _ Shared00.factYGZG7QJKMZ7F Shared00.factO4I6DT6P2TF2 (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem factHT7Y35MSYQJI : TopologyByExample.HasNontrivialConvergentSequence (spG4MNWOPE4KQO) :=
   have _h47 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
   have _h48 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
@@ -786,8 +785,9 @@ private theorem factZIUZUMO5D2CH : ¬(SecondCountableTopology (spDEPAQ42YKAAF)) 
   propLogicCOMKXTUXAOLK _ _ _ _ _ Shared00.fact4OMAANSW3OAS factGFWDHV3JJBYK factU4MM4N7RJPHZ («conditional_rule.wedge-second-countable» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (TopologyByExample.UniformCone (TopologyByExample.FortTwoToC.Space))))
 private theorem factDARFWRP44S6N : ¬(Finite (spDEPAQ42YKAAF)) :=
   propLogicHSOW4744KAQM _ _ factZIUZUMO5D2CH (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (spDEPAQ42YKAAF)))
+private theorem factIOXPBW44UDLG : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.OpenLongRay) := TopologyByExample.Theorems.DispersionSetOnlyMainClosures.openLongRay_not_hasCountableDispersionSet
 private theorem factRF3TNQLFR7JJ : ¬(Countable TopologyByExample.OpenLongRay) :=
-  propLogicHSOW4744KAQM _ _ fact4YRMU56EA6V5 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.OpenLongRay)))
+  propLogicHSOW4744KAQM _ _ factIOXPBW44UDLG (fun _ ↦ «conditional_rule.countable-implies-countable-dispersion-set» (X := (TopologyByExample.OpenLongRay)))
 private theorem factG7B3FT3CVSXA : ¬(Countable (OnePoint TopologyByExample.OpenLongRay)) :=
   propLogic65OWCPMFE6TS _ _ factRF3TNQLFR7JJ («conditional_rule.one-point-compactification-countable» (X := (TopologyByExample.OpenLongRay)))
 private theorem factJYMVFHE5DAUT : ¬(Countable (spDEPAQ42YKAAF)) :=
@@ -871,12 +871,10 @@ private theorem factQONFLZ6VPDVH : T2Space (TopologyByExample.UniformCone (Topol
   propLogic2ONNXVYZFURY _ _ Shared00.factCYRCHJDVSCFT (fun _ ↦ «conditional_rule.uniform-cone-t2» (X := (TopologyByExample.FortTwoToC.Space)))
 private theorem factSWXGEEXGEO3V : T2Space (spDEPAQ42YKAAF) :=
   propLogic6VE3T535C3BS _ _ _ _ _ Shared00.fact4OMAANSW3OAS factGFWDHV3JJBYK Shared00.factCPTUS6S7DHNH factQONFLZ6VPDVH («conditional_rule.wedge-t2» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (TopologyByExample.UniformCone (TopologyByExample.FortTwoToC.Space))))
-private theorem fact7WGR2H6BU5LN : TopologyByExample.HomogeneousSpace TopologyByExample.OpenLongRay := TopologyByExample.OpenProblemSpaceProperties.openLongRay_homogeneous
-private theorem factJGMRTY5VPD3P : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.OpenLongRay) := TopologyByExample.OpenProblemSpaceProperties.openLongRay_not_bihomogeneous
-private theorem factKMF6BCIPYUIU : ¬(TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.OpenLongRay) :=
-  propLogicBTI3WTX5LYSO _ _ factJGMRTY5VPD3P (fun _ ↦ «conditional_rule.strongly-2-homogeneous-implies-bihomogeneous» (X := (TopologyByExample.OpenLongRay)))
+private theorem factGTFHUQJPGITP : ¬(TotallyDisconnectedSpace TopologyByExample.OpenLongRay) :=
+  propLogicBTI3WTX5LYSO _ _ factIOXPBW44UDLG (fun _ ↦ «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X := (TopologyByExample.OpenLongRay)))
 private theorem factZRG74A3ZHJQU : ¬(TotallySeparatedSpace TopologyByExample.OpenLongRay) :=
-  propLogicCEAWPNL42FWE _ _ _ fact7WGR2H6BU5LN factKMF6BCIPYUIU (fun _ _ ↦ «conditional_rule.homogeneous-totally-separated-implies-strongly-2-homogeneous» (X := (TopologyByExample.OpenLongRay)))
+  propLogicBTI3WTX5LYSO _ _ factGTFHUQJPGITP (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.OpenLongRay)))
 private theorem factXATKMZWIIUR3 : ¬(TotallySeparatedSpace (OnePoint TopologyByExample.OpenLongRay)) :=
   propLogicFMFBO3QBI4TO _ _ factZRG74A3ZHJQU («conditional_rule.one-point-compactification-totally-separated» (X := (TopologyByExample.OpenLongRay)))
 private theorem factZR2DZV345IKW : ¬(TotallySeparatedSpace (spDEPAQ42YKAAF)) :=

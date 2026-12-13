@@ -106,6 +106,7 @@ import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -299,10 +300,9 @@ private theorem factFJMJPIHK5TPS : FrechetUrysohnSpace (spFEDV7V7SKCLA) :=
   propLogicQM2ZADIZB74N _ _ Shared01.factZCNBX3WFZOTG («conditional_rule.closed-extension-frechet-urysohn» (X := (ℕ → TopologyByExample.OmegaOne)))
 private theorem factVTT5HQ2VVCLC : FirstCountableTopology (spFEDV7V7SKCLA) :=
   propLogicKYWSBY647C7G _ _ Shared01.factC6NCEH3RY3P6 («conditional_rule.closed-extension-first-countable» (X := (ℕ → TopologyByExample.OmegaOne)))
-private theorem factSV4KYSM6YE5S : TopologyByExample.HasNontrivialConvergentSequence (spFEDV7V7SKCLA) :=
-  propLogicQM2ZADIZB74N _ _ Shared01.factGKTP4QDCOAAG («conditional_rule.closed-extension-has-nontrivial-convergent-sequence» (X := (ℕ → TopologyByExample.OmegaOne)))
 private theorem factLGW44BEOSFLT : ¬(TopologyByExample.SequentiallyDiscreteSpace (spFEDV7V7SKCLA)) :=
-  propLogicMWKKQGY7A2YT _ _ factSV4KYSM6YE5S (fun _ ↦ «conditional_rule.sequentially-discrete-implies-not-has-nontrivial-convergent-sequence» (X := (spFEDV7V7SKCLA)))
+  have _h124 : Nonempty (ℕ → TopologyByExample.OmegaOne) := conditionYVEBRT7F7AUD
+  propLogicR6E4PL2BOPDS _ («conditional_rule.closed-extension-not-sequentially-discrete» (X := (ℕ → TopologyByExample.OmegaOne)))
 private theorem fact6K7OGKJRPMH3 : ¬(T1Space (spDBO57WTNRW6R)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared01.factDO5G524BZ4VD («conditional_rule.sum-t1» (X := (TopologyByExample.FranklinCompact.Space)) (Y := (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne)))
 private theorem factC774OHUB5WPB : ¬(TopologyByExample.UniqueSequentialLimitsSpace (spDBO57WTNRW6R)) :=

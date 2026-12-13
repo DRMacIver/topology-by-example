@@ -44,6 +44,21 @@ seven PR-specific copies of roughly 1 GiB each left no shared build alongside th
 changes on each run. An active push build on main can finish saving its cache even
 when newer pushes arrive. Superseded runs on the same PR still cancel.
 
+On a pull request the Lean job builds and lints only when the diff from the merge commit's first
+parent touches `lean/` (except `lean/Textbooks/` and Markdown), the build and lint scripts
+(`tools/prune_lean_cache.py`, `tools/lean_solution_lint.py`, `tools/lean_build_profile.py`) or
+`checks.yml`. Generated Lean is committed and the Python job checks it is up to date, so a content or
+crosswalk change that alters it appears under `lean/`. When only discovery inputs change (`content/`,
+`data/`, `notes/open-problems-survey/`, the Python package outside `site/`, the theory pipeline and
+exporter, the Counterexamples test, `pyproject.toml`, `uv.lock`), the job restores main's build of the
+base commit, checks it with `lake build --no-build --wfail`, and runs the Counterexamples test and
+discovery without compiling or linting; if that build is missing or incomplete, discovery is skipped
+with a warning. Otherwise the job's steps are skipped and the required check still passes. Before
+restoring, a pull request waits up to 30 minutes for main's build of the base commit when a Checks run
+on main for that commit is still running its Lean job (a merge just before the PR's push would
+otherwise force a rebuild of everything it changed), then restores that commit's entry, or failing
+that the newest. Main needs no wait: its runs are serialized, so the parent's build is already saved.
+
 The cache prefix depends on the toolchain, manifest and lakefile. A run re-elaborates and
 kernel-checks every changed module, and a dependent
 only when the hash of an imported artefact (its public interface) changed; everything else is
@@ -86,6 +101,21 @@ Other CPU-intensive work on the machine must be recorded when comparing timings.
 Prefer paired before/after runs on the same machine; matching runner labels and
 CPU counts alone do not establish comparable hardware performance.
 Restored project artifacts and incremental runs are not cold-build measurements.
+
+**Finite T₀ classification.** The 32-coordinate target is
+`TopologyByExample.Wip.FiniteT0Compact`. Run `lake build --wfail` with that target
+for development. To time the full table with unrelated imports cached, run
+`python3 tools/lean_build_profile.py --cold-table --threads 4 --output work/table-profile`
+from the repository root after building the library. It stages a temporary package
+with the same sources and pinned dependencies. All transitive imports under
+`Wip/` and `Slices/FiniteT0/` start cold, including the projected table, supporting
+theory and upper bound. Lake checks that the other
+imports are already built before timing starts. The tool rejects a successful run
+if the rebuilt modules differ from the expected set. Setup and lint are excluded.
+Checks runs this measurement on pull requests changing the target or these
+dependencies, on manual runs and on the weekly clean run. The `finite-table-profile`
+artifact contains the log and timing report. The target remains outside the
+published library while under development.
 
 `--profile TopologyByExample.Theorems.Example` instead recompiles one already-built
 module into the measurement directory using Lake's module setup and compiler

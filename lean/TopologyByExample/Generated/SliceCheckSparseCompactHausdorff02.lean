@@ -55,6 +55,7 @@ import TopologyByExample.Spaces.OmegaOnePower
 import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 import TopologyByExample.Spaces.RationalSequence
 import TopologyByExample.Spaces.RationalSequenceCompactification
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.SplitIntervalPseudoArc
 import TopologyByExample.Spaces.StoneCechRemainder
 import TopologyByExample.Theorems.AlexandrovSpaces

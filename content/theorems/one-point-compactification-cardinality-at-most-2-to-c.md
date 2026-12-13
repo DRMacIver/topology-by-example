@@ -1,16 +1,16 @@
 ---
-name: One-point compactifications and cardinality at most $2^{\mathfrak{c}}$
+name: A one-point compactification has cardinality at most $2^{\mathfrak{c}}$ iff the original space does
 kind: transfer
 operator: one-point-compactification
 rule: iff-all
 property: cardinality-at-most-2-to-c
 status: lean
-lean: TopologyByExample.GapTransfers.cardinalityAtMostTwoToContinuum_onePoint_iff
+lean: TopologyByExample.CoreCardinalityTransfers.cardinalityAtMostTwoToContinuum_onePoint_iff
 ---
 ## Statement
 
-The [one-point compactification](../operators/one-point-compactification.md) of $X$ has [cardinality at most $2^{\mathfrak{c}}$](../properties/cardinality-at-most-2-to-c.md) if and only if $X$ does.
+The [one-point compactification](../operators/one-point-compactification.md) of a space $X$ has [cardinality at most $2^{\mathfrak{c}}$](../properties/cardinality-at-most-2-to-c.md) if and only if $X$ has cardinality at most $2^{\mathfrak{c}}$.
 
 ## Proof
 
-Adjoining the point at infinity changes the cardinality by $1$, which does not affect whether it is at most $2^{\mathfrak{c}}$. $\blacksquare$
+The one-point compactification adds a single point, so $|X| \le |X^*| = |X| + 1$. Since $2^{\mathfrak{c}}$ is infinite, $|X| + 1 \le 2^{\mathfrak{c}}$ holds if and only if $|X| \le 2^{\mathfrak{c}}$. $\blacksquare$

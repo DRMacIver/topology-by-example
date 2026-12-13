@@ -112,6 +112,7 @@ import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -491,8 +492,10 @@ private theorem factR6OQWXZJBNHM : TopologyByExample.UniqueSequentialLimitsSpace
   propLogicDA662PRTXB2T _ _ Shared01.fact7D4Q7BEJ37P5 («conditional_rule.one-point-compactification-kc-implies-unique-sequential-limits» (X := (TopologyByExample.OmegaOne)))
 private theorem factIKODL4PLY245 : TopologyByExample.UniqueSequentialLimitsSpace (sp3MDONCPYEDEL) :=
   propLogicIRMZMUXRMMDI _ _ _ Shared01.fact44PR63VOSBHR factR6OQWXZJBNHM (fun _ _ ↦ «conditional_rule.product-unique-sequential-limits.forward» (X := (TopologyByExample.OmegaOne)) (Y := (OnePoint TopologyByExample.OmegaOne)))
+private theorem factQ7HO7Q4B6QSJ : TopologyByExample.KCSquare (OnePoint TopologyByExample.OmegaOne) :=
+  propLogicOVQ5B3QYRHE2 _ _ factL544KUHROBJD (fun _ ↦ «conditional_rule.t2-implies-kc-square» (X := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factU442ZGW32LSJ : TopologyByExample.KCSquare (sp3MDONCPYEDEL) :=
-  propLogicOVQ5B3QYRHE2 _ _ fact66K3T6RQUCIL (fun _ ↦ «conditional_rule.t2-implies-kc-square» (X := (sp3MDONCPYEDEL)))
+  propLogicIRMZMUXRMMDI _ _ _ Shared01.factLPBO46ZYOS3Y factQ7HO7Q4B6QSJ (fun _ _ ↦ «conditional_rule.product-kc-square.forward» (X := (TopologyByExample.OmegaOne)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 -- 000000000111001: sum(odd-even, cross-fan)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

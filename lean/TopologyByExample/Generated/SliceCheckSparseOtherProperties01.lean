@@ -130,6 +130,7 @@ import TopologyByExample.Spaces.RayExtensionBernsteinCone
 import TopologyByExample.Spaces.RealExtensions
 import TopologyByExample.Spaces.RealsCocountablePoint
 import TopologyByExample.Spaces.RealsContinuumPower
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.ScottArensBernsteinSpace
 import TopologyByExample.Spaces.ScottArensSquare
 import TopologyByExample.Spaces.SequentialFan

@@ -40,6 +40,7 @@ public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
+public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SuslinCantorCone
 import TopologyByExample.Theorems.AlexandrovSpaces
@@ -65,6 +66,7 @@ import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.DiscreteCompactExtension
 import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 import TopologyByExample.Theorems.DispersionPoint
+import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 import TopologyByExample.Theorems.DomainTheoryProperties
 import TopologyByExample.Theorems.DoubleJones
@@ -107,6 +109,7 @@ import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -357,7 +360,7 @@ private theorem factAN3W6P5VSPGA : ¬(TopologyByExample.CountablyTightSpace (spI
 private theorem fact7WHZUM2D26SG : ¬(TopologyByExample.RadialSpace (spISGMT4DAJNNB)) :=
   propLogicPJMUZAZIDRS5 _ _ _ _ _ _ _ Shared01.factFQRKGSYNHZJO Shared01.factZURRHSNF35KK Shared01.factSRRF2PPWFUPQ («conditional_rule.product-not-radial-non-countably-tight-convergent-sequence» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factHUQSCKSTOTIL : SeqCompactSpace (spISGMT4DAJNNB) :=
-  propLogicZ5QG5UVBVFQI _ _ _ Shared01.factYGZG7QJKMZ7F Shared01.factMGP5QLGHJWZ5 (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
+  propLogicZ5QG5UVBVFQI _ _ _ Shared01.factYGZG7QJKMZ7F Shared01.factMGP5QLGHJWZ5 (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factGOJI7I5ZW2ZD : TopologyByExample.HasNontrivialConvergentSequence (spISGMT4DAJNNB) :=
   have _h173 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
   have _h174 : Nonempty (OnePoint TopologyByExample.OmegaOne) := conditionQ4554BANPSWP
@@ -632,7 +635,7 @@ private theorem factZX4WQ4D5NPMU : ¬(TopologyByExample.RadialSpace (spXV5JRSHAY
 private theorem factPNORORZDQESI : ¬(SeqCompactSpace (spXV5JRSHAY6KR)) :=
   have _h412 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
   have _h413 : Nonempty TopologyByExample.ContinuumCube := conditionUNXNLW4PTKIB
-  propLogicYVBQRYXDBRBZ _ _ _ Shared01.factW4YYHW3DIBXH («conditional_rule.product-sequentially-compact-reflection» (X := (ℕ → Bool)) (Y := (TopologyByExample.ContinuumCube)))
+  propLogicEORSNBC7IGRK _ _ _ Shared01.factW4YYHW3DIBXH («conditional_rule.product-sequentially-compact» (X := (ℕ → Bool)) (Y := (TopologyByExample.ContinuumCube)))
 private theorem factET2MIURLZAER : TopologyByExample.HasNontrivialConvergentSequence (spXV5JRSHAY6KR) :=
   have _h416 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
   have _h417 : Nonempty TopologyByExample.ContinuumCube := conditionUNXNLW4PTKIB
@@ -734,7 +737,7 @@ private theorem fact3QZVJT7Z6KG6 : TopologyByExample.CountablyTightSpace (spOJKB
 private theorem factXNCCEVWYSINN : TopologyByExample.RadialSpace (spOJKBE2ZUTJMA) :=
   propLogic2ONNXVYZFURY _ _ fact2ZH3OK6E7QC7 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := (spOJKBE2ZUTJMA)))
 private theorem factQNU6XZHXF4O3 : SeqCompactSpace (spOJKBE2ZUTJMA) :=
-  propLogic4Q5CNDSGR3JZ _ _ Shared01.factYGZG7QJKMZ7F Shared01.factYGZG7QJKMZ7F (fun _ _ ↦ «conditional_rule.product-sequentially-compact» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (TopologyByExample.FortTwoToC.Space)))
+  propLogic4Q5CNDSGR3JZ _ _ Shared01.factYGZG7QJKMZ7F Shared01.factYGZG7QJKMZ7F (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.FortTwoToC.Space)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem fact7E5Y4N575UNR : TopologyByExample.HasNontrivialConvergentSequence (spOJKBE2ZUTJMA) :=
   have _h518 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
   have _h519 : Nonempty TopologyByExample.FortTwoToC.Space := condition5OA4TI4T5EJ5
@@ -823,7 +826,7 @@ private theorem fact6KZEVT3S2YBH : ¬(TopologyByExample.RadialSpace (spGBOJWPCP7
 private theorem factBU63A6JNDDDA : ¬(SeqCompactSpace (spGBOJWPCP735I)) :=
   have _h603 : Nonempty TopologyByExample.ContinuumCube := conditionUNXNLW4PTKIB
   have _h604 : Nonempty TopologyByExample.Helly.Space := conditionMUVINPMIHQEM
-  propLogicNACS6WE5I6RT _ _ _ Shared01.factW4YYHW3DIBXH («conditional_rule.product-sequentially-compact-reflection» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.Helly.Space)))
+  propLogic6X4LPGK4BAIJ _ _ _ Shared01.factW4YYHW3DIBXH («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.Helly.Space)))
 private theorem factMBV2BHVGSUJV : TopologyByExample.HasNontrivialConvergentSequence (spGBOJWPCP735I) :=
   have _h607 : Nonempty TopologyByExample.ContinuumCube := conditionUNXNLW4PTKIB
   have _h608 : Nonempty TopologyByExample.Helly.Space := conditionMUVINPMIHQEM
@@ -883,10 +886,11 @@ private theorem factFNI2VQTJAKQW : CompactSpace (spGBOJWPCP735I) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared01.factFOH5VJXEUVIA Shared01.fact3IBJFTWI3RUR (fun _ _ ↦ «conditional_rule.product-compact.forward» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.Helly.Space)))
 private theorem factSYEONCYYMVFZ : T2Space (spGBOJWPCP735I) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared01.factFAWZ44ORGYQK Shared01.factCD4GP2WXJEGX (fun _ _ ↦ «conditional_rule.product-t2.forward» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.Helly.Space)))
-private theorem factS4K2O7LIUERN : ¬(Finite TopologyByExample.LexicographicSquare) :=
-  propLogicHSOW4744KAQM _ _ Shared01.factFC25QN5OA7H6 (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.LexicographicSquare)))
+private theorem factJNQAS4K46L2G : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.LexicographicSquare) := TopologyByExample.Theorems.DispersionSetOnlyMainClosures.lexicographicSquare_not_hasCountableDispersionSet
 private theorem factIMXRTS4PWGPG : ¬(Countable TopologyByExample.LexicographicSquare) :=
-  propLogicHSOW4744KAQM _ _ Shared01.factRFOIPKB3SASC (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.LexicographicSquare)))
+  propLogicHSOW4744KAQM _ _ factJNQAS4K46L2G (fun _ ↦ «conditional_rule.countable-implies-countable-dispersion-set» (X := (TopologyByExample.LexicographicSquare)))
+private theorem factS4K2O7LIUERN : ¬(Finite TopologyByExample.LexicographicSquare) :=
+  propLogicBTI3WTX5LYSO _ _ factIMXRTS4PWGPG (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (TopologyByExample.LexicographicSquare)))
 private theorem factUOTVWEITLQWO : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.LexicographicSquare) := TopologyByExample.LexicographicSquare.not_pathPreconnectedSpace
 private theorem fact5CIFJ77UID22 : ¬(LocallyPathConnectedSpace TopologyByExample.LexicographicSquare) :=
   propLogicZZGHTQPGM6GV _ _ _ Shared01.factR75275RWXWFY factUOTVWEITLQWO (fun _ _ ↦ «conditional_rule.connected-locally-path-connected-implies-path-connected» (X := (TopologyByExample.LexicographicSquare)))

@@ -1,6 +1,6 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.SizeThreeGapResolutions.circleTwoOrigins_hasCountableDispersionSet
+lean: TopologyByExample.Theorems.DispersionSetOnlyMainClosures.circleTwoOrigins_hasCountableDispersionSet
 ---
-Pulling back a countable dispersion set of the circle together with the doubled point removes a countable set whose complement maps continuously and injectively into a totally disconnected subset of the circle. $\blacksquare$
+Removing both origins together with the preimage of a countable dispersion set of the circle $S^1$ leaves a subspace that projects continuously and injectively into a totally disconnected subset of $S^1$, so the complement is totally disconnected. $\blacksquare$
