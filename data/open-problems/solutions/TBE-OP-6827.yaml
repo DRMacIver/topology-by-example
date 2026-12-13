@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6827
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6671.Rational.op6827
+notes: >-
+  Replace the rational points of the rational sequence space with clopen parts of the rigid tree
+  from TBE-OP-6651. Any sequence converging to a tree point is eventually constant. Each added
+  point is a limit of a sequence of tree points, so homeomorphisms preserve the tree. A closed
+  copy of the rational sequence space obstructs normality.
