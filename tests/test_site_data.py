@@ -195,7 +195,7 @@ def test_front_page_lists(built, content):
     html = (built.out / "index.html").read_text(encoding="utf-8")
     assert built.site.front_studies == PUBLISHED_MONOS
     assert re.findall(r'<li class="study-card" id="monograph-([a-z0-9-]+)"', html) == [
-        "01-separation-connectedness-covering", "02-compact-hausdorff",
+        "01-separation-connectedness-covering", "02-compact-hausdorff", "03-finite-t0-spaces",
         "set-theory-by-example",
         "cardinal-invariants", "compact-connected-cw-complexes", "homeomorphism-groups",
         "non-hausdorff-domain-theory", "other-properties", "polish-spaces", "weak-separation",

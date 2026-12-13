@@ -1,0 +1,356 @@
+\chapter{Point-Set, Order, Dimension, and Symmetry Obstructions}
+\label{ch:obstructions-order-symmetry}
+
+\begin{summarybox}[Scope of Part~\ref{part:obstructions} and Chapter~\ref{ch:obstructions-order-symmetry}]
+Part~\ref{part:obstructions} establishes the complete obstruction theory of finite $T_0$ spaces over the thirty-two study properties of \cref{tab:properties-32}. Together, the eighty-three irredundant exclusion clauses catalogued in \cref{app:theorems} eliminate all $4{,}294{,}965{,}036$ impossible boolean assignments in $\{0,1\}^{32}$, leaving precisely the $2{,}260$ realised profiles.
+
+This chapter proves the forty-six purely point-set, order-theoretic, dimensional, and symmetry clauses, organised into four main theorems:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Size, discreteness, almost-discreteness, and unique homogeneity} (\cref{thm:obs-size-disc}, Clauses~1--14 and~44--45);
+  \item \textbf{Separation axioms and order structure} (\cref{thm:obs-sep-order}, Clauses~18, 21--23, 26, 46, 50, 55--56, and~58);
+  \item \textbf{Connectedness, biconnectedness, and dispersion points} (\cref{thm:obs-conn-bic-dp}, Clauses~28--30, 33--34, 51--54, 57, 75, and~78), built on a complete structural classification of biconnected finite $T_0$ spaces (\cref{lem:bic-dp-structure});
+  \item \textbf{Symmetry and fixed-point exclusions} (\cref{thm:obs-symmetry}, Clauses~15--17, 31, 35, 48, 76, and~80), culminating in the Symmetry Exclusion Theorem for completely normal semiregular spaces.
+\end{enumerate}
+The remaining thirty-seven clauses depend on homotopy, homology, Stong's dismantling theory, McCord's theorem, Hatcher's asphericity criterion, and covering dimension~$\le 1$, and are proved in Chapters~\ref{ch:obstructions-stong-mccord} and~\ref{ch:obstructions-asphericity-c1}.
+\end{summarybox}
+
+\section{Size, Discreteness, Almost-Discreteness, and Unique Homogeneity}
+\label{sec:obs-size-disc}
+
+Throughout Part~\ref{part:obstructions}, we identify each finite $T_0$ space $X$ with its specialisation poset $(X, \le)$ via the Alexandroff correspondence (\cref{thm:alexandroff-correspondence}): open sets are upper sets, closed sets are lower sets, minimal open neighbourhoods are principal upper sets $\up{x}$, closures of singletons are principal lower sets $\dn{x}$, and $\mathrm{Homeo}(X) = \Aut(X, \le)$. In particular, a point $x \in X$ is \emph{isolated} (meaning $\{x\}$ is open) if and only if $x$ is maximal in $(X, \le)$.
+
+Two definitions from \cref{tab:properties-32} deserve explicit emphasis before we state the first block of clauses:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Almost discrete:} $X$ has \emph{exactly one} non-isolated point. In poset terms, $(X, \le)$ has a unique non-maximal element $p$. Every element of $X \setminus \{p\}$ is maximal, so $X$ decomposes canonically as a disjoint union
+  \[
+    X \;=\; \{p\} \;\sqcup\; U \;\sqcup\; D,
+  \]
+  where $U = \{y \in X : p < y\}$ is nonempty (since $p$ is non-maximal), $D = \{y \in X : y \not\ge p\}$ is a (possibly empty) set of points that are both minimal and maximal, and the only strict order relations in $X$ are $p < u$ for $u \in U$.
+  \item \textbf{Dispersion point and empty-space conventions:} A point $p \in X$ is a dispersion point if $X$ is connected and $X \setminus \{p\}$ is totally disconnected (an antichain in $(X, \le)$). Under this convention, a singleton $X = \{p\}$ has a dispersion point (since $X$ is connected and $X \setminus \{p\} = \emptyset$ is an antichain), whereas the empty space $\emptyset$ has no dispersion point (it contains no point $p$). Likewise, $\emptyset$ fails to have the homeomorphism fixed-point property, the fixed-point property, an $H$-space structure, simple connectedness, integral acyclicity, and rational acyclicity (all of which assert the existence of a point, fixed point, basepoint, or $1$-dimensional $H_0$), while universally quantified properties---being discrete, indiscrete, completely normal, normal, semiregular, extremally disconnected, connected, hereditarily connected, hyperconnected, ultraconnected, biconnected, uniquely homogeneous, rigid, or having an abelian homeomorphism group---hold vacuously on $\emptyset$.
+\end{itemize}
+
+\begin{theorem}[Size, discreteness, almost-discreteness, and unique homogeneity]
+\label{thm:obs-size-disc}
+Let $X$ be a finite $T_0$ space. The following sixteen exclusion clauses hold (numbered as in \cref{app:theorems}):
+\begin{enumerate}[leftmargin=2.4em,itemsep=2pt]
+  \item[(1)] No finite $T_0$ space is both discrete and almost discrete.
+  \item[(2)] Every discrete space is completely normal.
+  \item[(3)] Every discrete space is semiregular.
+  \item[(4)] Every discrete space is extremally disconnected.
+  \item[(5)] Every uniquely homogeneous space is discrete.
+  \item[(6)] Every indiscrete space is uniquely homogeneous.
+  \item[(7)] Every indiscrete space is biconnected.
+  \item[(8)] The empty space is indiscrete.
+  \item[(9)] Every singleton space is indiscrete.
+  \item[(10)] The empty space does not have a dispersion point.
+  \item[(11)] The empty space has Euler characteristic $\chi(X) = 0$.
+  \item[(12)] Every singleton space has a dispersion point.
+  \item[(13)] Every almost discrete space is completely normal.
+  \item[(14)] Every almost discrete space has the homeomorphism fixed-point property.
+  \item[(44)] Every discrete space with the homeomorphism fixed-point property is a singleton.
+  \item[(45)] Every discrete space with an abelian homeomorphism group is uniquely homogeneous.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We establish each clause directly from the poset characterisations of \cref{thm:order-separation,thm:unique-homog}.
+
+\medskip
+\noindent\emph{Clause~(1):} In a discrete space every singleton is open, so the number of non-isolated points is $0$. In an almost discrete space the number of non-isolated points is $1$. Hence no space is both discrete and almost discrete.
+
+\medskip
+\noindent\emph{Clauses~(2)--(4):} Suppose $X$ is discrete, so $(X, \le)$ is an antichain.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item For every $x \in X$, the principal lower set $\dn{x} = \{x\}$ is a chain of length $0$; by \cref{thm:order-separation}(4), $X$ is completely normal, proving~(2).
+  \item Every singleton $\{x\} = \up{x}$ is both open and closed, so $\Int(\cl{\up{x}}) = \Int(\{x\}) = \{x\} = \up{x}$; thus the regular open sets form a basis, proving~(3).
+  \item Every open set $U \subseteq X$ is closed, so $\cl{U} = U$ is open (equivalently, every $x \in X$ lies below the unique maximal element $x$); hence $X$ is extremally disconnected, proving~(4).
+\end{itemize}
+
+\medskip
+\noindent\emph{Clause~(5):} Suppose $X$ is uniquely homogeneous. If $X = \emptyset$, then $X$ is vacuously discrete. If $X \neq \emptyset$, then since $X$ is finite it contains at least one maximal element $m$. For any $x \in X$, unique homogeneity supplies an order automorphism $h \in \Aut(X)$ with $h(m) = x$. Because order automorphisms preserve maximal elements, every $x \in X$ is maximal; thus $(X, \le)$ is an antichain and $X$ is discrete.
+
+\medskip
+\noindent\emph{Clauses~(6)--(9):} By \cref{thm:order-separation}(2), a finite $T_0$ space is indiscrete if and only if $|X| \le 1$: indeed, if $|X| \le 1$ the only subsets of $X$ are $\emptyset$ and $X$ (proving~(8) and~(9)), whereas if $x \neq y$ in $X$ the $T_0$ axiom yields an open set containing one point and not the other, which is neither $\emptyset$ nor $X$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item If $|X| \le 1$, then $\Aut(X) = \{\mathrm{id}_X\}$. For any $x, y \in X$ we must have $x = y$, and $\mathrm{id}_X$ is the unique automorphism sending $x$ to $y$. Hence $X$ is uniquely homogeneous, proving~(6).
+  \item If $|X| \le 1$, then $X$ is connected (no separation into two nonempty clopen subsets exists) and cannot be partitioned into two disjoint subspaces each of cardinality at least $2$. Hence $X$ is biconnected, proving~(7).
+\end{itemize}
+
+\medskip
+\noindent\emph{Clauses~(10)--(12):} If $X = \emptyset$, there exists no element $p \in X$, so $X$ cannot have a dispersion point, proving~(10). Moreover, $\emptyset$ contains no chains of any length $k \ge 0$, so $c_k(\emptyset) = 0$ for all $k$ and $\chi(\emptyset) = \sum_{k \ge 0} (-1)^k c_k(\emptyset) = 0$, proving~(11). Conversely, if $|X| = 1$, say $X = \{p\}$, then $X$ is connected and $X \setminus \{p\} = \emptyset$ is totally disconnected, so $p$ is a dispersion point, proving~(12).
+
+\medskip
+\noindent\emph{Clauses~(13)--(14):} Let $X$ be almost discrete, with unique non-isolated (non-maximal) element $p$, so $X = \{p\} \sqcup U \sqcup D$ as above.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item For any $x \in X$ and any $z < x$, the element $z$ is non-maximal and therefore $z = p$. Consequently, $\dn{x} = \{x\}$ when $x \in \{p\} \cup D$, and $\dn{x} = \{p, x\}$ when $x \in U$. In every case $\dn{x}$ is a chain, so $X$ is completely normal by \cref{thm:order-separation}(4), proving~(13).
+  \item Every homeomorphism $h \in \Aut(X)$ maps non-isolated points to non-isolated points. Because $p$ is the unique non-isolated point of $X$, we must have $h(p) = p$ for every $h \in \Aut(X)$. Thus $X$ has the homeomorphism fixed-point property, proving~(14).
+\end{itemize}
+
+\medskip
+\noindent\emph{Clause~(44):} Suppose $X$ is discrete and has the homeomorphism fixed-point property. If $X = \emptyset$, the empty homeomorphism $\mathrm{id}_\emptyset \colon \emptyset \to \emptyset$ has no fixed point in $\emptyset$, contradicting the homeomorphism fixed-point property. If $|X| = n \ge 2$, then every bijection of $X$ is a homeomorphism; choosing a cyclic permutation of order $n$ yields a fixed-point-free homeomorphism, again contradicting the homeomorphism fixed-point property. Therefore $|X| = 1$.
+
+\medskip
+\noindent\emph{Clause~(45):} Suppose $X$ is discrete and $\Aut(X)$ is abelian. Since $X$ is discrete, $\Aut(X)$ is the full symmetric group $S_{|X|}$. For $|X| \ge 3$, the symmetric group $S_{|X|}$ is non-abelian (the transpositions $(1\;2)$ and $(2\;3)$ do not commute). Hence $|X| \le 2$. For $|X| \in \{0, 1\}$, $X$ is indiscrete and therefore uniquely homogeneous by~(6). For $|X| = 2$, say $X = \{a, b\}$, $\Aut(X) = \{\mathrm{id}_X, (a\;b)\}$ acts transitively and freely on $X$, so $X$ is uniquely homogeneous.
+\end{proof}
+
+\begin{remark}[Collapse of discrete spaces to four profiles]
+\label{rem:discrete-four}
+\Cref{thm:obs-size-disc} already determines the entire discrete universe. Every nonempty discrete space of cardinality $n \ge 3$ has the same profile as the $3$-point discrete space $D_3$ (disconnected, not uniquely homogeneous, with non-abelian homeomorphism group and without the homeomorphism fixed-point property, an $H$-space with $\chi = n \neq 0$, aspherical with trivial $\pi_1$ and torsion-free integral homology), while $n = 0, 1, 2$ give $\emptyset$, $\{*\}$, and $D_2$. Thus discrete spaces contribute exactly four realised profiles (Regime~$\mathrm{R0}$ of \cref{ch:macro-reductions}).
+\end{remark}
+
+\section{Separation Axioms and Order Structure}
+\label{sec:obs-sep-order}
+
+We next prove all ten clauses governing the four non-$T_1$ separation axioms (normality, complete normality, semiregularity, and extremal disconnectedness), covering dimension $\dim(X) \le 1$, and their interactions with connectedness, ultraconnectedness, hyperconnectedness, hereditary connectedness, and almost-discreteness.
+
+\begin{theorem}[Separation and order-structure obstructions]
+\label{thm:obs-sep-order}
+Let $X$ be a finite $T_0$ space. The following ten exclusion clauses hold:
+\begin{enumerate}[leftmargin=2.4em,itemsep=2pt]
+  \item[(18)] Every normal space has covering dimension $\dim(X) \le 1$.
+  \item[(21)] Every completely normal space is normal.
+  \item[(22)] Every ultraconnected space is normal.
+  \item[(23)] Every hereditarily connected space is completely normal.
+  \item[(26)] Every hyperconnected space is extremally disconnected.
+  \item[(46)] Every space that is both semiregular and extremally disconnected is discrete.
+  \item[(50)] Every almost discrete space is either semiregular or extremally disconnected.
+  \item[(55)] Every normal connected space is ultraconnected.
+  \item[(56)] Every completely normal hyperconnected space is hereditarily connected.
+  \item[(58)] Every extremally disconnected connected space is hyperconnected.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We prove each clause in order.
+
+\medskip
+\noindent\emph{Clause~(18):} By \cref{thm:order-separation}(3), a normal finite $T_0$ space has the property that every point $x \in X$ lies above a unique minimal element of $(X, \le)$. By the minimal-element formula for Lebesgue covering dimension (\cref{thm:finite-covering-dim}), this means $\dim(X) \le 0 \le 1$.
+
+\medskip
+\noindent\emph{Clause~(21):} Complete normality means that every subspace of $X$ is normal; taking the subspace $X$ itself yields normality. Equivalently, by \cref{thm:order-separation}(4), every principal lower set $\dn{x}$ is a chain, so it has a unique minimal element, which is the unique minimal element of $X$ below $x$.
+
+\medskip
+\noindent\emph{Clause~(22):} If $X = \emptyset$, then normality holds vacuously. If $X \neq \emptyset$ is ultraconnected, then no two nonempty closed subsets of $X$ are disjoint. In particular, any two minimal elements $m_1, m_2 \in X$ have closed singletons $\{m_1\}, \{m_2\}$, so $\{m_1\} \cap \{m_2\} \neq \emptyset$ and hence $m_1 = m_2$. Thus $X$ has a unique minimal element $\bot$, which is the unique minimal element below every $x \in X$, so $X$ is normal by \cref{thm:order-separation}(3).
+
+\medskip
+\noindent\emph{Clause~(23):} If $X$ is hereditarily connected, then by \cref{thm:order-connectedness}(2) the poset $(X, \le)$ is a chain (total order). Hence every principal lower set $\dn{x}$ is a chain, so $X$ is completely normal by \cref{thm:order-separation}(4).
+
+\medskip
+\noindent\emph{Clause~(26):} Order-dual to~(22). If $X = \emptyset$, extremal disconnectedness holds vacuously. If $X \neq \emptyset$ is hyperconnected, then no two nonempty open subsets are disjoint. Since maximal elements have open singletons, $X$ has a unique maximal element $\top$, which lies above every point of $X$. By \cref{thm:order-separation}(5), $X$ is extremally disconnected.
+
+\medskip
+\noindent\emph{Clause~(46):} Suppose $X$ is both semiregular and extremally disconnected. Let $x, y \in X$ satisfy $x \le y$. By \cref{thm:order-separation}(5), $x$ lies below a unique maximal element $M(x)$. Because $x \le y$, any maximal element above $y$ also lies above $x$, hence equals $M(x)$; likewise, for every $z \ge x$, any maximal element above $z$ equals $M(x)$. Therefore every $z \ge x$ shares the common upper bound $M(x)$ with $y$. Applying the order criterion for semiregularity (\cref{thm:order-separation}(6)) with the roles of $x$ and $y$ gives $y \le x$. By antisymmetry, $x = y$. Thus $(X, \le)$ is an antichain, so $X$ is discrete.
+
+\medskip
+\noindent\emph{Clause~(50):} Let $X$ be almost discrete, with canonical decomposition $X = \{p\} \sqcup U \sqcup D$, where $p$ is the unique non-maximal element, $U = \{y : p < y\} \neq \emptyset$, and every element of $D$ is both minimal and maximal. We split into two cases according to $|U|$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Case 1: $|U| = 1$, say $U = \{u\}$.} Then $p$ and $u$ lie below the unique maximal element $u$, while every $d \in D$ lies below the unique maximal element $d$. By \cref{thm:order-separation}(5), $X$ is extremally disconnected.
+  \item \emph{Case 2: $|U| \ge 2$.} We verify that $\Int(\cl{\up{x}}) = \up{x}$ for every $x \in X$, which by \cref{thm:order-separation}(6) implies semiregularity. For $d \in D$, $\up{d} = \{d\}$ is clopen, so $\Int(\cl{\up{d}}) = \{d\}$. For $p$, $\up{p} = \{p\} \cup U$ is both upward-closed and downward-closed (a connected component of $X$), hence clopen, so $\Int(\cl{\up{p}}) = \up{p}$. Finally, for $u \in U$, we have $\up{u} = \{u\}$ and $\cl{\{u\}} = \dn{u} = \{p, u\}$. Because $|U| \ge 2$, there exists $u' \in U \setminus \{u\}$ with $p < u'$, so $\up{p} \not\subseteq \{p, u\}$ and therefore $p \notin \Int(\{p, u\})$. Hence $\Int(\cl{\up{u}}) = \{u\} = \up{u}$. Thus every principal upper set is regular open and $X$ is semiregular.
+\end{itemize}
+In all cases, $X$ is either semiregular or extremally disconnected.
+
+\medskip
+\noindent\emph{Clause~(55):} Suppose $X$ is normal and connected. If $X = \emptyset$, ultraconnectedness holds vacuously. If $X \neq \emptyset$, let $m_1, m_2$ be minimal elements of $X$. Since $X$ is connected, $m_1$ and $m_2$ are joined by a finite comparability fence $m_1 = x_0 \le x_1 \ge x_2 \le \cdots \ge x_{2k} = m_2$. By \cref{thm:order-separation}(3), each point $x_i$ lies above a unique minimal element $m(x_i)$; whenever $a \le b$, the unique minimal element below $a$ also lies below $b$, so $m(a) = m(b)$. Walking along the fence gives $m_1 = m(x_0) = m(x_1) = \cdots = m(x_{2k}) = m_2$. Thus $X$ has a unique minimal element $\bot$, so every nonempty closed (lower) set contains $\bot$, and $X$ is ultraconnected.
+
+\medskip
+\noindent\emph{Clause~(56):} Suppose $X$ is completely normal and hyperconnected. If $X = \emptyset$, then $X$ is vacuously hereditarily connected. If $X \neq \emptyset$, then by \cref{thm:order-connectedness}(3) $X$ has a unique global maximum $\top$, so $X = \dn{\top}$. By complete normality (\cref{thm:order-separation}(4)), $\dn{\top}$ is a chain, so $X$ is hereditarily connected.
+
+\medskip
+\noindent\emph{Clause~(58):} Order-dual to~(55). If $X = \emptyset$, hyperconnectedness holds vacuously. If $X \neq \emptyset$ is extremally disconnected and connected, the function $x \mapsto M(x)$ assigning to each point the unique maximal element above it is constant along every comparability $a \le b$, hence constant on the connected comparability graph of $X$. Thus $X$ has a unique global maximum $\top$, so $X$ is hyperconnected.
+\end{proof}
+
+\begin{remark}[Asymmetry of semiregularity under order duality]
+\label{rem:sr-asymmetry}
+Normal and extremally disconnected finite $T_0$ spaces are exact order duals of one another, as are ultraconnected and hyperconnected spaces. Semiregularity, however, is \emph{not} self-dual: Clause~(46) shows that semiregular extremally disconnected spaces collapse completely to discrete spaces, whereas completely normal semiregular (and hence normal semiregular) spaces include arbitrarily large non-discrete spaces, beginning with the $3$-point fan $V$ (which is almost discrete with $|U| = 2$). That asymmetry is also the source of the Symmetry Exclusion Theorem in \cref{sec:obs-symmetry}.
+\end{remark}
+
+\section{Connectedness, Biconnectedness, and Dispersion Points}
+\label{sec:obs-conn-bic-dp}
+
+In general topology, biconnected spaces without dispersion points are famously subtle and delicate to construct. In the category of finite $T_0$ spaces, by contrast, biconnectedness and dispersion points admit a complete, elementary structural classification: every biconnected finite $T_0$ space of at least four points has a dispersion point, and every dispersion-point space is either a singleton, a fan $V_k$, or a co-fan $\Lambda_k$.
+
+For each integer $k \ge 1$, let $V_k$ denote the $(k+1)$-point \emph{fan} consisting of a unique bottom element $p$ strictly below an antichain $U = \{u_1, \dots, u_k\}$ of $k$ maximal elements, and let $\Lambda_k$ denote the order-dual $(k+1)$-point \emph{co-fan} consisting of an antichain $L = \{l_1, \dots, l_k\}$ of $k$ minimal elements strictly below a unique top element $p$. Note that $V_1 \cong \Lambda_1 \cong \mathbb{S}$ (the Sierpi\'nski space), while for $k \ge 2$ the fan $V_k$ and co-fan $\Lambda_k$ are non-homeomorphic.
+
+\begin{lemma}[Complete structure of biconnected and dispersion-point finite $T_0$ spaces]
+\label{lem:bic-dp-structure}
+Let $X$ be a finite $T_0$ space.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Dispersion-point spaces:} $X$ has a dispersion point if and only if $X$ is order-isomorphic to $\{*\}$, a fan $V_k$ ($k \ge 1$), or a co-fan $\Lambda_k$ ($k \ge 2$). In particular, $\Aut(V_k) \cong \Aut(\Lambda_k) \cong S_k$.
+  \item \textbf{Biconnected spaces of size $\ge 4$:} If $X$ is biconnected and $|X| \ge 4$, then $X$ has a dispersion point.
+  \item \textbf{All biconnected spaces:} $X$ is biconnected if and only if $X$ is order-isomorphic to $\emptyset$, $\{*\}$, the $3$-point chain $C_3$, a fan $V_k$ ($k \ge 1$), or a co-fan $\Lambda_k$ ($k \ge 2$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Clearly $\{*\}$, $V_k$, and $\Lambda_k$ are connected and deleting the apex $p$ leaves an antichain (empty for $\{*\}$, $U$ for $V_k$, $L$ for $\Lambda_k$), so $p$ is a dispersion point. Conversely, suppose $p \in X$ is a dispersion point, so $X$ is connected and $X \setminus \{p\}$ is an antichain. If $|X| = 1$, then $X \cong \{*\}$. Assume $|X| \ge 2$. Since $X$ is connected and no two distinct elements of $X \setminus \{p\}$ are comparable, every $x \in X \setminus \{p\}$ must be comparable to $p$. Partition $X \setminus \{p\}$ into $L = \{x \in X : x < p\}$ and $U = \{x \in X : p < x\}$. We cannot have both $L \neq \emptyset$ and $U \neq \emptyset$: if $a \in L$ and $b \in U$, then transitivity of $\le$ gives $a < p < b$, so $a < b$ in $X \setminus \{p\}$, contradicting that $X \setminus \{p\}$ is an antichain. Hence either $L = \emptyset$ and $U \neq \emptyset$ (so $X \cong V_{|U|}$), or $U = \emptyset$ and $L \neq \emptyset$ (so $X \cong \Lambda_{|L|}$, with $\Lambda_1 \cong V_1$). For $V_k$ (resp.\ $\Lambda_k$) with $k \ge 2$, the apex $p$ is the unique minimal (resp.\ maximal) element and is fixed by every automorphism, while every permutation of the $k$-element antichain $X \setminus \{p\}$ is an order automorphism; for $k = 1$, $\Aut(V_1) = \{\mathrm{id}\} \cong S_1$. Thus $\Aut(V_k) \cong \Aut(\Lambda_k) \cong S_k$.
+
+(2) Let $X$ be biconnected with $|X| \ge 4$, and let $G(X)$ be its comparability graph (edges between distinct comparable elements), which is connected by \cref{thm:order-connectedness}(1). We first claim that $G(X)$ contains no simple path of length~$3$, i.e., no four distinct vertices $v_0, v_1, v_2, v_3$ with $v_0 \sim v_1 \sim v_2 \sim v_3$ in $G(X)$. Indeed, if such a path existed, we could extend the tree $\{v_0 - v_1 - v_2 - v_3\}$ to a spanning tree $T$ of the connected graph $G(X)$. Deleting the middle edge $v_1 - v_2$ from $T$ splits $T$ into two disjoint connected subtrees $T_1 \ni v_0, v_1$ and $T_2 \ni v_2, v_3$, each having at least two vertices. Since connected subgraphs of $G(X)$ are connected subspaces of $X$, $X = V(T_1) \sqcup V(T_2)$ partitions $X$ into two disjoint connected subspaces of size at least $2$, contradicting biconnectedness.
+
+Now let $v_0 - v_1 - \cdots - v_\ell$ be a longest simple path in $G(X)$. By the claim, $\ell \le 2$. Since $G(X)$ is connected and $|X| \ge 4$, we cannot have $\ell = 0$ or $\ell = 1$; thus $\ell = 2$, giving a simple path $v_0 - v_1 - v_2$. Consider any remaining vertex $w \in X \setminus \{v_0, v_1, v_2\}$ (at least one exists since $|X| \ge 4$). By connectedness, $w$ is adjacent to some vertex; if $w$ had a neighbour $u \notin \{v_0, v_1, v_2\}$, then by connectedness some shortest path from $\{w, u\}$ to $\{v_0, v_1, v_2\}$ would create a simple path of length at least $3$. Likewise, $w$ cannot be adjacent to $v_0$ (else $w - v_0 - v_1 - v_2$ has length~$3$) or to $v_2$ (else $v_0 - v_1 - v_2 - w$ has length~$3$). Therefore every $w \in X \setminus \{v_0, v_1, v_2\}$ is adjacent solely to $v_1$, and no two such vertices are adjacent to each other. Finally, $v_0$ cannot be adjacent to $v_2$, else for any $w \in X \setminus \{v_0, v_1, v_2\}$ the path $w - v_1 - v_0 - v_2$ would have length~$3$. Consequently, $G(X)$ is a star centred at $p = v_1$, meaning $X \setminus \{p\}$ is an antichain, so $p$ is a dispersion point of $X$.
+
+(3) Every connected finite $T_0$ space with $|X| \le 3$ is automatically biconnected (no partition into two sets of size $\ge 2$ exists). The connected finite $T_0$ spaces of size at most $3$ are precisely $\emptyset$, $\{*\}$, $\mathbb{S} = V_1$, $C_3$, $V_2$, and $\Lambda_2$. Combining this with~(1) and~(2) yields the complete list.
+\end{proof}
+
+With \cref{lem:bic-dp-structure} in hand, all twelve connectedness, biconnectedness, and dispersion-point clauses follow in short order.
+
+\begin{theorem}[Connectedness, biconnectedness, and dispersion-point obstructions]
+\label{thm:obs-conn-bic-dp}
+Let $X$ be a finite $T_0$ space. The following twelve exclusion clauses hold:
+\begin{enumerate}[leftmargin=2.4em,itemsep=2pt]
+  \item[(28)] Every hyperconnected space is connected.
+  \item[(29)] Every ultraconnected space is connected.
+  \item[(30)] Every biconnected space is connected.
+  \item[(33)] Every hereditarily connected space is hyperconnected.
+  \item[(34)] Every space with a dispersion point is biconnected.
+  \item[(51)] Every almost discrete ultraconnected space has a dispersion point.
+  \item[(52)] Every biconnected space is either almost discrete or extremally disconnected.
+  \item[(53)] Every rigid space with a dispersion point is hereditarily connected.
+  \item[(54)] Every space with an abelian homeomorphism group and a dispersion point has covering dimension $\dim(X) \le 1$.
+  \item[(57)] Every biconnected space is either completely normal or has a dispersion point.
+  \item[(75)] Every normal space with a dispersion point is either discrete or almost discrete.
+  \item[(78)] Every space with covering dimension $\dim(X) \le 1$ and a dispersion point either has an abelian homeomorphism group or is normal.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We verify each clause in turn.
+
+\medskip
+\noindent\emph{Clauses~(28)--(30):} If $X = A \sqcup B$ were a separation into two nonempty clopen subsets, then $A$ and $B$ would be disjoint nonempty open sets (violating hyperconnectedness) and disjoint nonempty closed sets (violating ultraconnectedness); hence both hyperconnectedness and ultraconnectedness imply connectedness, proving~(28) and~(29). Every biconnected space is connected by definition, giving~(30).
+
+\medskip
+\noindent\emph{Clause~(33):} If $X$ is hereditarily connected, then $(X, \le)$ is a finite chain (\cref{thm:order-connectedness}(2)). If $X = \emptyset$, hyperconnectedness holds vacuously; if $X \neq \emptyset$, the finite chain $X$ has a unique maximum $\top$, so $X$ is hyperconnected by \cref{thm:order-connectedness}(3).
+
+\medskip
+\noindent\emph{Clause~(34):} Suppose $p \in X$ is a dispersion point, so $X$ is connected and $X \setminus \{p\}$ is an antichain. For any partition $X = A \sqcup B$ into two disjoint connected subspaces, without loss of generality $p \in A$; then $B \subseteq X \setminus \{p\}$ is a connected subset of an antichain, forcing $|B| \le 1$. Thus $X$ is biconnected.
+
+\medskip
+\noindent\emph{Clause~(51):} Suppose $X$ is almost discrete (with canonical decomposition $X = \{p\} \sqcup U \sqcup D$, $U \neq \emptyset$) and ultraconnected. Since $X \neq \emptyset$ and $X$ is ultraconnected, $X$ has a unique minimal element $\bot$ (\cref{thm:order-connectedness}(4)). Every element of $D$ is minimal, and $p$ is minimal (as every element of $X \setminus \{p\}$ is maximal, nothing lies strictly below $p$). Uniqueness of the minimal element therefore forces $D = \emptyset$ and $\bot = p$. Hence $X = \{p\} \sqcup U \cong V_{|U|}$ is a fan, so $p$ is a dispersion point by \cref{lem:bic-dp-structure}(1).
+
+\medskip
+\noindent\emph{Clause~(52):} By \cref{lem:bic-dp-structure}(3), every biconnected finite $T_0$ space is one of $\emptyset$, $\{*\}$, $C_3$, $V_k$ ($k \ge 1$), or $\Lambda_k$ ($k \ge 2$). Now $\emptyset$, $\{*\}$, $C_3$, and $\Lambda_k$ all have a unique maximal element (vacuously for $\emptyset$) and are therefore extremally disconnected, while every fan $V_k$ ($k \ge 1$) has unique non-maximal element $p$ and is therefore almost discrete.
+
+\medskip
+\noindent\emph{Clause~(53):} Suppose $X$ is rigid and has a dispersion point. By \cref{lem:bic-dp-structure}(1), $X$ is $\{*\}$, $V_k$ ($k \ge 1$), or $\Lambda_k$ ($k \ge 2$), with $\Aut(V_k) \cong \Aut(\Lambda_k) \cong S_k$. Rigidity forces $|S_k| = 1$, hence $k = 1$. Thus $X$ is either $\{*\}$ or $V_1 \cong \mathbb{S}$, both of which are chains and hence hereditarily connected.
+
+\medskip
+\noindent\emph{Clause~(54):} Suppose $\Aut(X)$ is abelian and $X$ has a dispersion point. By \cref{lem:bic-dp-structure}(1):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item If $X \cong \{*\}$ or $X \cong V_k$ ($k \ge 1$), then $X$ has a unique minimal element, so $\dim(X) = 0 \le 1$ by \cref{thm:finite-covering-dim}.
+  \item If $X \cong \Lambda_k$ ($k \ge 2$), then $\Aut(\Lambda_k) \cong S_k$. Because $\Aut(X)$ is abelian, $S_k$ is abelian, forcing $k = 2$. In $\Lambda_2$ every point lies above at most $2$ minimal elements, so $\dim(\Lambda_2) = 1 \le 1$.
+\end{itemize}
+
+\medskip
+\noindent\emph{Clause~(57):} By \cref{lem:bic-dp-structure}(3), every biconnected finite $T_0$ space other than $\emptyset$ and $C_3$ has a dispersion point, while both $\emptyset$ and the $3$-point chain $C_3$ are completely normal.
+
+\medskip
+\noindent\emph{Clause~(75):} Suppose $X$ is normal and has a dispersion point. By \cref{lem:bic-dp-structure}(1), $X$ is $\{*\}$, $V_k$ ($k \ge 1$), or $\Lambda_k$ ($k \ge 2$). In $\Lambda_k$ with $k \ge 2$, the top element $p$ lies above $k \ge 2$ distinct minimal elements, contradicting normality (\cref{thm:order-separation}(3)). Hence $X$ is either $\{*\}$ (which is discrete) or $V_k$ (which is almost discrete).
+
+\medskip
+\noindent\emph{Clause~(78):} Suppose $\dim(X) \le 1$ and $X$ has a dispersion point. By \cref{lem:bic-dp-structure}(1), if $X \cong \{*\}$ or $X \cong V_k$ ($k \ge 1$), then $X$ has a unique minimal element and is therefore normal. Otherwise $X \cong \Lambda_k$ for some $k \ge 2$. Since the apex $p$ lies above all $k$ minimal elements of $\Lambda_k$, the bound $\dim(X) \le 1$ (\cref{thm:finite-covering-dim}) forces $k = 2$. Then $\Aut(\Lambda_2) \cong S_2 \cong \Z/2\Z$ is abelian.
+\end{proof}
+
+\section{Symmetry and Fixed-Point Exclusions}
+\label{sec:obs-symmetry}
+
+The deepest purely order-theoretic obstruction in our classification governs completely normal, semiregular finite $T_0$ spaces. It shows that when a space is completely normal and semiregular, non-discreteness inevitably produces an order transposition swapping two maximal twins, which simultaneously rules out rigidity (Clause~76) and rules out fixed-point-free automorphisms whenever $\Aut(X)$ is abelian (Clause~80).
+
+We isolate two elementary lemmas that make the mechanism completely transparent.
+
+\begin{lemma}[Automorphisms cannot move points strictly downward]
+\label{lem:aut-no-downward}
+Let $(P, \le)$ be a finite poset and $\sigma \in \Aut(P)$. If $\sigma(p) \le p$ for some $p \in P$, then $\sigma(p) = p$.
+\end{lemma}
+
+\begin{proof}
+Because $P$ is finite, $\Aut(P)$ is a finite group, so $\sigma$ has finite order $k + 1 \ge 1$. Applying the order-preserving map $\sigma$ repeatedly to $\sigma(p) \le p$ yields a descending chain
+\[
+  p \;=\; \sigma^{k+1}(p) \;\le\; \sigma^k(p) \;\le\; \cdots \;\le\; \sigma^2(p) \;\le\; \sigma(p) \;\le\; p.
+\]
+By antisymmetry of $\le$, we conclude $\sigma(p) = p$.
+\end{proof}
+
+\begin{lemma}[Maximal twin transpositions in non-discrete completely normal semiregular spaces]
+\label{lem:max-twin-transposition}
+Let $X$ be a non-discrete, completely normal, semiregular finite $T_0$ space. Then there exist a non-maximal element $p \in X$ and two distinct maximal elements $c, d \in X$ strictly above $p$ such that:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item $\dn{c} \setminus \{c\} = \dn{d} \setminus \{d\} = \dn{p}$ (every element strictly below $c$ or $d$ lies below $p$);
+  \item the transposition $\tau = (c\; d)$ exchanging $c$ and $d$ and fixing every element of $X \setminus \{c, d\}$ is a nontrivial order automorphism in $\Aut(X)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Because $X$ is not discrete, $(X, \le)$ is not an antichain, so the set of non-maximal elements of $X$ is nonempty. Since $X$ is finite, choose $p \in X$ maximal among the non-maximal elements of $X$; by this maximality, every $q \in X$ with $q > p$ is maximal in $X$.
+
+We first prove that for any $q > p$ and any $z < q$, we have $z \le p$. Indeed, both $z$ and $p$ belong to the principal lower set $\dn{q}$, which is a chain by complete normality (\cref{thm:order-separation}(4)). Thus $z$ and $p$ are comparable. If $p < z$, then $z$ would be maximal in $X$ by our choice of $p$, contradicting $z < q$. Hence $z \le p$, which proves $\dn{q} \setminus \{q\} = \dn{p}$ for every $q > p$.
+
+We next show that there exist at least two distinct maximal elements strictly above $p$. Because $p$ is non-maximal, there exists at least one $c > p$. Suppose for contradiction that $c$ were the unique element strictly above $p$. Then every $z \ge p$ would satisfy either $z = p$ or $z = c$, so in either case $z \le c$; hence every $z \ge p$ would share the common upper bound $c$ with $c$. By the order criterion for semiregularity (\cref{thm:order-separation}(6)), this forces $c \le p$, contradicting $p < c$. Therefore there exists $d > p$ with $d \neq c$, and both $c$ and $d$ are maximal in $X$, establishing~(1).
+
+Finally, let $\tau = (c\; d) \colon X \to X$ swap $c$ and $d$ and fix every element of $X \setminus \{c, d\}$. Since $\tau^2 = \mathrm{id}_X$, to show $\tau \in \Aut(X)$ it suffices to verify that $x < y$ implies $\tau(x) < \tau(y)$. Because $c$ and $d$ are maximal, $x \notin \{c, d\}$, so $\tau(x) = x$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item If $y \notin \{c, d\}$, then $\tau(x) = x < y = \tau(y)$.
+  \item If $y = c$, then $x < c$ implies $x \le p$ by~(1), so $\tau(x) = x \le p < d = \tau(c)$.
+  \item If $y = d$, then $x < d$ implies $x \le p$ by~(1), so $\tau(x) = x \le p < c = \tau(d)$.
+\end{itemize}
+Thus $\tau \in \Aut(X)$ is a nontrivial order automorphism, proving~(2).
+\end{proof}
+
+We can now state and prove all eight symmetry and fixed-point exclusion clauses.
+
+\begin{theorem}[Symmetry and fixed-point obstructions]
+\label{thm:obs-symmetry}
+Let $X$ be a finite $T_0$ space. The following eight exclusion clauses hold:
+\begin{enumerate}[leftmargin=2.4em,itemsep=2pt]
+  \item[(15)] Every uniquely homogeneous space has an abelian homeomorphism group.
+  \item[(16)] Every rigid space has an abelian homeomorphism group.
+  \item[(17)] Every hereditarily connected space is rigid.
+  \item[(31)] Every space with the fixed-point property is connected.
+  \item[(35)] Every space with the fixed-point property has the homeomorphism fixed-point property.
+  \item[(48)] Every rigid space is either indiscrete or has the homeomorphism fixed-point property.
+  \item[(76)] Every rigid, completely normal, semiregular space is discrete (Symmetry Exclusion Rule, rigid form).
+  \item[(80)] Every completely normal, semiregular space with an abelian homeomorphism group is either discrete or has the homeomorphism fixed-point property (Symmetry Exclusion Rule, abelian form).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We establish each clause in turn.
+
+\medskip
+\noindent\emph{Clause~(15):} Suppose $X$ is uniquely homogeneous. By Clause~(5) of \cref{thm:obs-size-disc}, $X$ is discrete, so $\Aut(X) \cong S_{|X|}$. If $|X| \ge 3$, choosing any $x \in X$ leaves a nontrivial point stabiliser $\mathrm{Stab}_{\Aut(X)}(x) \cong S_{|X|-1}$, so there are at least two distinct automorphisms fixing $x$, contradicting uniqueness. Hence $|X| \le 2$, and $\Aut(X)$ is trivial or $\Z/2\Z$, hence abelian.
+
+\medskip
+\noindent\emph{Clause~(16):} If $X$ is rigid, then $\Aut(X) = \{\mathrm{id}_X\}$ is the trivial group, which is abelian.
+
+\medskip
+\noindent\emph{Clause~(17):} Suppose $X$ is hereditarily connected, so $(X, \le)$ is a finite chain $x_1 < x_2 < \cdots < x_n$ (empty if $n = 0$). Any order automorphism $\sigma \in \Aut(X)$ preserves strict inequalities and therefore maps the unique element of height $k$ (the $k$-th smallest element $x_k$) to itself for every $k = 1, \dots, n$. Thus $\sigma = \mathrm{id}_X$, so $X$ is rigid.
+
+\medskip
+\noindent\emph{Clause~(31):} Suppose $X$ has the fixed-point property. Then $X \neq \emptyset$ (the empty map $\mathrm{id}_\emptyset \colon \emptyset \to \emptyset$ has no fixed point in $\emptyset$). If $X$ were disconnected, say $X = A \sqcup B$ with nonempty clopen subsets $A$ and $B$, pick $a \in A$ and $b \in B$ and define $f \colon X \to X$ by $f(x) = b$ for $x \in A$ and $f(x) = a$ for $x \in B$. Because $A$ and $B$ are clopen, $f$ is continuous (it is constant on each clopen piece), and $f$ has no fixed point because $f(A) \subseteq B$ and $f(B) \subseteq A$, contradicting the fixed-point property. Hence $X$ is connected.
+
+\medskip
+\noindent\emph{Clause~(35):} Every homeomorphism $h \colon X \to X$ is a continuous self-map, so if every continuous self-map has a fixed point, then in particular every homeomorphism has a fixed point.
+
+\medskip
+\noindent\emph{Clause~(48):} Suppose $X$ is rigid and not indiscrete. By \cref{thm:order-separation}(2), not being indiscrete implies $|X| \ge 2$, and in particular $X$ is nonempty. Since $\Aut(X) = \{\mathrm{id}_X\}$, the unique homeomorphism $\mathrm{id}_X$ fixes every element of $X$, so $X$ has the homeomorphism fixed-point property.
+
+\medskip
+\noindent\emph{Clause~(76):} Suppose $X$ is completely normal, semiregular, and not discrete. By \cref{lem:max-twin-transposition}(2), $\Aut(X)$ contains a nontrivial transposition $\tau = (c\; d)$, so $X$ is not rigid. Taking the contrapositive shows that every rigid, completely normal, semiregular space is discrete.
+
+\medskip
+\noindent\emph{Clause~(80):} Suppose $X$ is completely normal, semiregular, has an abelian homeomorphism group, and is not discrete. We prove that every $\sigma \in \Aut(X)$ has a fixed point, establishing the homeomorphism fixed-point property.
+
+Let $p, c, d \in X$ and the transposition $\tau = (c\; d) \in \Aut(X)$ be given by \cref{lem:max-twin-transposition}. Assume for contradiction that $\sigma \in \Aut(X)$ is fixed-point-free. Because $\Aut(X)$ is abelian, $\sigma$ commutes with $\tau$, so
+\[
+  \sigma(d) \;=\; \sigma(\tau(c)) \;=\; \tau(\sigma(c)).
+\]
+Since $\sigma$ has no fixed point, $\sigma(c) \neq c$. If we also had $\sigma(c) \neq d$, then $\sigma(c) \notin \{c, d\}$ would imply $\tau(\sigma(c)) = \sigma(c)$, giving $\sigma(d) = \sigma(c)$, which contradicts the injectivity of $\sigma$ (as $c \neq d$). Therefore $\sigma(c) = d$.
+
+Now $p < c$ and $\sigma$ is order-preserving, so $\sigma(p) < \sigma(c) = d$. By \cref{lem:max-twin-transposition}(1), every element strictly below $d$ lies below $p$; hence $\sigma(p) \le p$. Applying \cref{lem:aut-no-downward} yields $\sigma(p) = p$, contradicting the assumption that $\sigma$ is fixed-point-free. Therefore no fixed-point-free automorphism exists, and $X$ has the homeomorphism fixed-point property.
+\end{proof}
+
+\begin{remark}[Sharpness of the Symmetry Exclusion Rule]
+\label{rem:sym-excl-sharpness}
+Both complete normality and semiregularity in Clauses~(76) and~(80) are sharp. Without semiregularity, every finite chain $C_n$ ($n \ge 2$) is non-discrete, completely normal, and rigid. Without complete normality, even among normal spaces, rigid semiregular non-discrete spaces exist, and a non-abelian homeomorphism group allows fixed-point-free homeomorphisms in completely normal semiregular spaces (for example, $V_2 \sqcup V_2$, where $\Aut(V_2 \sqcup V_2) \cong (\Z/2\Z) \wr S_2 \cong D_4$ is non-abelian and swaps the two copies of $V_2$ without fixed points).
+\end{remark}
+
+We have now proved all forty-six purely point-set, order-theoretic, dimensional, and symmetry clauses of \cref{app:theorems}. The remaining thirty-seven clauses live on the algebraic-topological side of the classification, where Stong's dismantling theory, McCord's weak homotopy equivalence, the Lefschetz trace formula, Hatcher's asphericity criterion, and the structure of $\pi_1$ in covering dimension at most $1$ take centre stage.

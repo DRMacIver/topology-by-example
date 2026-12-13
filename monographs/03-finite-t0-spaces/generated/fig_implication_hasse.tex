@@ -1,0 +1,75 @@
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  pnode/.style={draw=linknavy, fill=boxbg, rounded corners=2pt, line width=0.65pt,
+                inner sep=3pt, font=\scriptsize\sffamily, align=center},
+  hnode/.style={draw=accentteal, fill=accentteal!10, rounded corners=2pt, line width=0.65pt,
+                inner sep=3pt, font=\scriptsize\sffamily, align=center},
+  imp/.style={-{Stealth[length=4pt]}, linknavy!80, line width=0.65pt},
+]
+  % Left column: Discreteness, separation, symmetry
+  \node[pnode] (ind) at (0.0, 5.4) {Indiscrete\\($|X|\le 1$)};
+  \node[pnode] (uh)  at (0.0, 4.1) {Uniq.\ Homog.};
+  \node[pnode] (disc) at (0.0, 2.8) {Discrete $\Leftrightarrow$ Almost Disc.};
+  \node[pnode] (sr)  at (-1.7, 1.4) {Semiregular};
+  \node[pnode] (cn)  at (0.2, 1.4) {Compl.\ Normal};
+  \node[pnode] (ed)  at (2.2, 1.4) {Ext.\ Disconn.};
+  \node[pnode] (norm) at (0.2, 0.2) {Normal ($\dim=0$)};
+  \node[pnode] (dim1) at (0.2, -1.0) {$\dim \le 1$};
+
+  \draw[imp] (ind) -- (uh);
+  \draw[imp] (uh) -- (disc);
+  \draw[imp] (disc) -- (sr);
+  \draw[imp] (disc) -- (cn);
+  \draw[imp] (disc) -- (ed);
+  \draw[imp] (cn) -- (norm);
+  \draw[imp] (norm) -- (dim1);
+
+  % Middle column: Connectedness, fixed points, symmetry
+  \node[pnode] (hc)  at (4.6, 5.4) {Her.\ Conn.\\(Chain)};
+  \node[pnode] (rig) at (4.6, 4.1) {Rigid};
+  \node[pnode] (ab)  at (4.6, 2.8) {Abelian $\mathrm{Aut}$};
+  \node[pnode] (hyp) at (6.7, 4.1) {Hyperconn.};
+  \node[pnode] (ult) at (8.7, 4.1) {Ultraconn.};
+  \node[pnode] (disp) at (6.7, 2.8) {Disp.\ Point};
+  \node[pnode] (bic) at (6.7, 1.4) {Biconnected};
+  \node[pnode] (conn) at (6.7, 0.2) {Connected};
+  \node[pnode] (fpp) at (4.6, 1.4) {$\mathrm{FPP}$};
+  \node[pnode] (hfpp) at (4.6, 0.2) {$\mathrm{HFPP}$};
+
+  \draw[imp] (hc) -- (rig);
+  \draw[imp] (rig) -- (ab);
+  \draw[imp] (uh) -- (ab);
+  \draw[imp] (hc) -- (hyp);
+  \draw[imp] (hc) -- (ult);
+  \draw[imp] (hc) to[out=205,in=70] (cn);
+  \draw[imp] (hyp) -- (ed);
+  \draw[imp] (ult) to[out=230,in=15] (norm);
+  \draw[imp] (hyp) -- (conn);
+  \draw[imp] (ult) -- (conn);
+  \draw[imp] (disp) -- (bic);
+  \draw[imp] (bic) -- (conn);
+  \draw[imp] (fpp) -- (conn);
+  \draw[imp] (fpp) -- (hfpp);
+
+  % Right column: Homotopy and Homology
+  \node[hnode] (acyc) at (11.5, 5.4) {Acyclic};
+  \node[hnode] (qacyc) at (11.5, 4.1) {$\mathbb{Q}$-Acyclic};
+  \node[hnode] (tfh)  at (13.3, 4.1) {TF Homology};
+  \node[hnode] (h1z)  at (13.3, 2.8) {$H_1 = 0$};
+  \node[hnode] (sc)   at (10.3, 2.8) {Simply Conn.};
+  \node[hnode] (asph) at (11.8, 1.4) {Aspherical};
+  \node[hnode] (finpi) at (9.6, 1.4) {Finite $\pi_1$};
+  \node[hnode] (tfpi) at (11.8, 0.2) {TF $\pi_1$};
+  \node[hnode] (abpi) at (9.6, 0.2) {Abelian $\pi_1$};
+
+  \draw[imp] (acyc) -- (qacyc);
+  \draw[imp] (acyc) -- (tfh);
+  \draw[imp] (acyc) -- (h1z);
+  \draw[imp] (qacyc) to[out=205,in=35] (fpp);
+  \draw[imp] (sc) -- (conn);
+  \draw[imp] (sc) -- (finpi);
+  \draw[imp] (sc) -- (abpi);
+  \draw[imp] (sc) -- (tfpi);
+  \draw[imp] (sc) -- (h1z);
+  \draw[imp] (asph) -- (tfpi);
+\end{tikzpicture}

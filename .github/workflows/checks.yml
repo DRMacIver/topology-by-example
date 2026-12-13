@@ -124,7 +124,9 @@ jobs:
           fi
           git fetch --no-tags --depth=1 origin "$base"
           changed=$(git diff --name-only "$base" HEAD)
-          build_paths='^(lean/|tools/(prune_lean_cache|lean_solution_lint|lean_build_profile)\.py$|\.github/workflows/checks\.yml$)'
+          # The finite T₀ benchmark step below reads this list.
+          printf '%s\n' "$changed" > "$RUNNER_TEMP/changed-inputs"
+          build_paths='^(lean/|tools/(prune_lean_cache|lean_solution_lint|lean_build_profile|gen_finite_t0_compact|gen_finite_t0_catalogue)\.py$|\.github/workflows/checks\.yml$)'
           not_build='^lean/(Textbooks/|.*\.md$)'
           library_paths='^(content/|data/|notes/open-problems-survey/|src/topology_by_example/|tools/(theory_pipeline\.py|lean_env_export\.lean)$|tests/test_mathlib_crosswalk_data\.py$|pyproject\.toml$|uv\.lock$)'
           not_library='^src/topology_by_example/site/'
@@ -324,6 +326,49 @@ jobs:
           else
             lake build --wfail
           fi
+
+      # The 32-coordinate classification is a separate Lake target while being
+      # developed. Recheck its full import closure on changes to that work, with
+      # only unrelated dependencies from the library build above cached.
+      - name: Check finite T₀ benchmark scope
+        id: table-scope
+        if: steps.scope.outputs.build == 'true'
+        shell: python
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          import os
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, "tools")
+          from lean_build_profile import table_changed
+          event = os.environ["EVENT"]
+          run = event in {"schedule", "workflow_dispatch"}
+          if event == "pull_request":
+              path = Path(os.environ["RUNNER_TEMP"]) / "changed-inputs"
+              run = not path.exists() or table_changed(Path("lean"), path.read_text().splitlines())
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("run=" + str(run).lower(), file=output)
+
+      - name: Cold build of the finite T₀ classification
+        id: table-build
+        if: steps.table-scope.outputs.run == 'true'
+        run: |
+          python3 tools/lean_build_profile.py --cold-table --threads "$(nproc)" \
+            --output work/finite-table-profile || {
+              tail -100 work/finite-table-profile/build.log
+              exit 1
+            }
+
+      - name: Finite T₀ build measurements
+        if: ${{ !cancelled() && steps.table-build.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: finite-table-profile
+          path: |
+            work/finite-table-profile/build.log
+            work/finite-table-profile/result.json
+          if-no-files-found: warn
 
       - name: Cold build measurements
         if: ${{ !cancelled() && env.CLEAN == 'true' && steps.build.outcome != 'skipped' }}

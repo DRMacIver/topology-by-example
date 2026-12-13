@@ -11,6 +11,8 @@ series build tooling (`build.py`) for the *Topology by Example* monographs.
     *Topology by Example 1: Separation, Connectedness, and Covering*.
   - **Volume 2:** `02-compact-hausdorff/` —
     *Topology by Example 2: Compact Hausdorff Spaces*.
+  - **Volume 3:** `03-finite-t0-spaces/` —
+    *Topology by Example 3: Finite T0 Spaces*.
 - `monographs/companions/<slug>/` — standalone companion monographs
   (`status: companion`, no `volume` field) providing shared mathematical
   foundations for the series.
