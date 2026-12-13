@@ -10936,9 +10936,9 @@
         "R. Grant Woods"
       ],
       "source_id": "porter-woods-1988-extensions-absolutes",
-      "locator": "Sec. 6AC-6AD Notes, p. 773",
-      "axioms_or_forcing_note": "Known for omega (Kunen) and locally compact realcompact spaces of weight <= c (van Mill); open in full generality.",
-      "status_notes": "Major surviving open problem on Stone-Cech remainders.",
+      "locator": "Related variant. Exercises 6AC–6AD and the notes on p. 773 concern ordinary P-points.",
+      "axioms_or_forcing_note": "ZFC counterexample to this variant. See the proof for TBE-OP-2601.",
+      "status_notes": "The cited passage concerns ordinary P-points. The weak P-point variant here is false. A locally compact separable pseudocompact space can have a Cantor set as its Stone–Čech remainder.",
       "rank": 281,
       "id": "TBE-OP-0281"
     },
@@ -39720,9 +39720,9 @@
         "R. Grant Woods"
       ],
       "source_id": "porter-woods-1988-extensions-absolutes",
-      "locator": "Sec. 6AC-6AD Notes, p. 773",
-      "axioms_or_forcing_note": "Known when weight <= c (van Mill) or under additional cardinal bounds; open for arbitrary weight.",
-      "status_notes": "Surviving open problem.",
+      "locator": "Related variant. Exercises 6AC–6AD and the notes on p. 773 concern ordinary P-points.",
+      "axioms_or_forcing_note": "ZFC proof of this variant using Kunen’s weak P-point theorem.",
+      "status_notes": "The cited passage concerns ordinary P-points. The weak P-point variant here holds by the compact exhaustion argument of van Mill, Weak P-points in Čech–Stone compactifications (1982), p. 658 and Lemma 2.1.",
       "rank": 1310,
       "id": "TBE-OP-1310"
     },
@@ -75843,9 +75843,9 @@
         "R. Grant Woods"
       ],
       "source_id": "porter-woods-1988-extensions-absolutes",
-      "locator": "Sec. 6AC-6AD Notes, p. 773",
-      "axioms_or_forcing_note": "Open in ZFC even under the countable chain condition.",
-      "status_notes": "Surviving open problem.",
+      "locator": "Related variant. Exercises 6AC–6AD and the notes on p. 773 concern ordinary P-points.",
+      "axioms_or_forcing_note": "ZFC counterexample to this variant.",
+      "status_notes": "The cited passage concerns ordinary P-points. The weak P-point variant here is false even for a separable space. Removing a Cantor fiber from a product of cubes yields a locally compact ccc example with no weak P-point in its remainder.",
       "rank": 2601,
       "id": "TBE-OP-2601"
     },
