@@ -919,6 +919,7 @@ public import TopologyByExample.Theorems.ClopenComposition
 public import TopologyByExample.Theorems.ClopenCorrespondence
 public import TopologyByExample.Theorems.ClopenDispersionTreeCore
 public import TopologyByExample.Theorems.ClopenDispersionTreeCuts
+public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
 public import TopologyByExample.Theorems.ClopenDispersionTreePorts
 public import TopologyByExample.Theorems.ClopenDispersionTreeTopology
 public import TopologyByExample.Theorems.ClopenExamples
