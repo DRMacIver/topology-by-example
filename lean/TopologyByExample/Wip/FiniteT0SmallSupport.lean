@@ -82,12 +82,29 @@ private theorem fixed_of_missing_on_retract (h : C.Sound c (k + 2))
   rw [same, top_cycle_multiple h ha _ hy, map_smul, cochain_cycle _ valid, smul_eq_mul] at hz
   exact (mul_eq_zero.mp hz).resolve_right (by exact_mod_cast hne)
 
+/-- Sum only coefficients whose mask matches the selected simplex. -/
+def coefficientAt (m : ℕ) (s : List (ℕ × ℤ)) : ℤ :=
+  s.rec 0 fun p _ ih ↦ bif Nat.beq m p.1 then p.2 + ih else ih
+
+theorem coefficientAt_eq (m : ℕ) (s : List (ℕ × ℤ)) :
+    coefficientAt m s = pairing (coordinate m) s := by
+  induction s with
+  | nil => rfl
+  | cons p s ih =>
+    change (bif Nat.beq m p.1 then p.2 + coefficientAt m s else coefficientAt m s) =
+      p.2 * coordinate m p.1 + pairing (coordinate m) s
+    rw [ih]
+    by_cases e : m = p.1
+    · simp [coordinate, e]
+    · have h : Nat.beq m p.1 = false := Bool.eq_false_iff.mpr (mt Nat.beq_eq.mp e)
+      simp [coordinate, e, h]
+
 /-- The free cycle is carried by, and uses every vertex of, the initial segment. -/
 def supportedOn (C : Cert) (k n : ℕ) (ms : List ℕ) : Bool :=
   match C.blocks.filter Block.isFree with
   | [.free l b] => l == k + 1 && b.z.all (fun p ↦ p.1.all (· < n)) &&
       (List.range n).all fun v ↦ (ms.getD v 0).testBit v &&
-        decide (pairing (coordinate (ms.getD v 0)) (masks b.z) ≠ 0)
+        decide (coefficientAt (ms.getD v 0) (masks b.z) ≠ 0)
   | _ => false
 
 theorem fixedPointProperty_of_retractSupport (h : C.Sound c (k + 2))
@@ -112,7 +129,8 @@ theorem fixedPointProperty_of_retractSupport (h : C.Sound c (k + 2))
   unfold supportedOn at test
   split at test
   next l b ha =>
-    simp only [Bool.and_eq_true, beq_iff_eq, List.all_eq_true, decide_eq_true_eq] at test
+    simp only [Bool.and_eq_true, beq_iff_eq, List.all_eq_true, coefficientAt_eq,
+      decide_eq_true_eq] at test
     obtain ⟨⟨rfl, inside⟩, all⟩ := test
     obtain ⟨hm, hn⟩ := all v.val (List.mem_range.mpr v.lt)
     refine fixed_of_missing_on_retract h ha i r ?_ (fun _ _ ↦ hf _ _) v hv _

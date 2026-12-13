@@ -51,7 +51,7 @@ noncomputable def collapse : core00.Space →o sphere.Space :=
   let f (x : core00.Space) : sphere.Space :=
     ⟨image.getD x.val 0, (show ∀ y : core00.Space, image.getD y.val 0 < sphere.n by
       decide +kernel) x⟩
-  ⟨f, by unfold Monotone; decide +kernel⟩
+  ⟨f, Code.monotoneLabels f image rfl (fun _ ↦ rfl) (by decide +kernel)⟩
 
 /-- Principal upper sets of the split order. -/
 def ups : List ℕ := [4814684680942010560004097, 4827191494830993274044418,
@@ -180,7 +180,9 @@ noncomputable def core00Data : ComponentHomotopyData core00 :=
   ⟨⟨false, true, false, false, true, false, false, true, true⟩,
     Code.agrees_of_fibres HomologyCert.Free80.homotopy collapse ups
       (Code.upsOK_of_transposeOK (by decide +kernel)) entry
-      (by decide +kernel) (by decide +kernel) (by decide +kernel)⟩
+      (by decide +kernel)
+      (Code.fibreMasks collapse entry image rfl (fun _ ↦ rfl) (by decide +kernel))
+      (by decide +kernel)⟩
 
 /-- The search problem `core00Aut`. -/
 def core00Aut : Problem where

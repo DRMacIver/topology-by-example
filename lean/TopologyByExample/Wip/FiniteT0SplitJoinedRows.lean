@@ -54,7 +54,7 @@ noncomputable def collapse : core00.Space →o HomologyCert.Joined154.code.Space
     ⟨image.getD x.val 0, (show ∀ y : core00.Space,
         image.getD y.val 0 < HomologyCert.Joined154.code.n by
       decide +kernel) x⟩
-  ⟨f, by unfold Monotone; decide +kernel⟩
+  ⟨f, Code.monotoneLabels f image rfl (fun _ ↦ rfl) (by decide +kernel)⟩
 
 /-- Principal upper sets of the split order. -/
 def ups : List ℕ := [4814684680942010560004097, 45671926166590716193869978213878675357521936386,
@@ -359,7 +359,9 @@ noncomputable def core00Data : ComponentHomotopyData core00 :=
   ⟨⟨false, true, false, false, true, false, false, false, true⟩,
     Code.agrees_of_fibres SmallOrders.joined_homotopy collapse ups
       (Code.upsOK_of_transposeOK (by decide +kernel)) entry
-      (by decide +kernel) (by decide +kernel) (by decide +kernel)⟩
+      (by decide +kernel)
+      (Code.fibreMasks collapse entry image rfl (fun _ ↦ rfl) (by decide +kernel))
+      (by decide +kernel)⟩
 
 /-- Labels of the retraction onto the split Seifert order. -/
 def projectionLabels : List ℕ := [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
@@ -381,7 +383,7 @@ noncomputable def retract : core00.Space →o SplitRows.core00.Space :=
   let f (x : core00.Space) : SplitRows.core00.Space :=
     ⟨projectionLabels.getD x.val 0, (show ∀ y : core00.Space,
       projectionLabels.getD y.val 0 < SplitRows.core00.n by decide +kernel) x⟩
-  ⟨f, by unfold Monotone; decide +kernel⟩
+  ⟨f, Code.monotoneLabels f projectionLabels rfl (fun _ ↦ rfl) (by decide +kernel)⟩
 
 theorem core00_fpp : OrderFixedPointProperty core00.Space :=
   HomologyCert.fixedPointProperty_of_retractSupport (k := 3)

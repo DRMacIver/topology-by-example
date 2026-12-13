@@ -35,6 +35,33 @@ theorem HomotopyValues.Agrees.of_sameCoordinates {v : HomotopyValues} {X Y : Typ
   torsionFreeHomology := (e .torsionFreeHomology rfl).trans h.torsionFreeHomology
   trivialFirstHomology := (e .trivialFirstHomology rfl).trans h.trivialFirstHomology
 
+/-- Read the preimage of each principal ideal directly from its bit mask. -/
+theorem Code.fibreMasks {c d : Code} (f : c.Space →o d.Space)
+    (entry : d.Space → ℕ × ℕ × List (ℕ × ℕ)) (labels : List ℕ)
+    (len : labels.length = c.n) (lab : ∀ y, (f y).val = labels.getD y.val 0)
+    (h : ∀ a : d.Space, allIdx (fun i j ↦
+      bit (entry a).1 i == bit (d.row a.val) j) labels 0 = true) :
+    ∀ a y, y ∈ c.maskSet (entry a).1 ↔ f y ≤ a := by
+  intro a y
+  have hy : y.val < labels.length := len.symm ▸ y.lt
+  have e := beq_iff_eq.mp (allIdx_eq_true.mp (h a) y.val hy)
+  rw [Nat.zero_add, bit_eq_testBit, bit_eq_testBit] at e
+  rw [mem_maskSet, le_iff_testBit, lab, List.getD_eq_getElem _ _ hy, e]
+
+/-- Check a map between two different orders by reading its labels in sequence. -/
+theorem Code.monotoneLabels {c d : Code} (f : c.Space → d.Space) (labels : List ℕ)
+    (len : labels.length = c.n) (lab : ∀ y, (f y).val = labels.getD y.val 0)
+    (h : ∀ y : c.Space, allIdx (fun i j ↦
+      !bit (c.row y.val) i || bit (d.row (f y).val) j) labels 0 = true) :
+    Monotone f := by
+  intro x y hxy
+  have hx : x.val < labels.length := len.symm ▸ x.lt
+  have e := allIdx_eq_true.mp (h y) x.val hx
+  rw [Nat.zero_add, bit_eq_testBit, bit_eq_testBit, le_iff_testBit.mp hxy,
+    Bool.not_true, Bool.false_or] at e
+  rw [le_iff_testBit, lab x, List.getD_eq_getElem _ _ hx]
+  exact e
+
 /-- A mask, a surviving point and beat deletions for each inverse principal ideal. -/
 theorem Code.same_of_fibres {c d : Code}
     (f : c.Space →o d.Space) (ups : List ℕ) (hu : c.upsOK ups = true)

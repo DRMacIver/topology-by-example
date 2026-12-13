@@ -42,7 +42,7 @@ noncomputable def retract : core00.Space →o SplitRows.core00.Space :=
   let f (x : core00.Space) : SplitRows.core00.Space :=
     ⟨projectionLabels.getD x.val 0, (show ∀ y : core00.Space,
       projectionLabels.getD y.val 0 < SplitRows.core00.n by decide +kernel) x⟩
-  ⟨f, by unfold Monotone; decide +kernel⟩
+  ⟨f, Code.monotoneLabels f projectionLabels rfl (fun _ ↦ rfl) (by decide +kernel)⟩
 
 theorem core00_fpp : OrderFixedPointProperty core00.Space :=
   HomologyCert.fixedPointProperty_of_retractSupport (k := 3)
@@ -111,7 +111,7 @@ noncomputable def collapse : core00.Space →o {base}.Space :=
   let f (x : core00.Space) : {base}.Space :=
     ⟨image.getD x.val 0, (show ∀ y : core00.Space, image.getD y.val 0 < {base}.n by
       decide +kernel) x⟩
-  ⟨f, by unfold Monotone; decide +kernel⟩
+  ⟨f, Code.monotoneLabels f image rfl (fun _ ↦ rfl) (by decide +kernel)⟩
 
 /-- Principal upper sets of the split order. -/
 def ups : List ℕ := {list(projected.ups_of(order))}
@@ -128,7 +128,9 @@ noncomputable def core00Data : ComponentHomotopyData core00 :=
   ⟨⟨false, true, false, false, true, false, false, {torsion_free}, true⟩,
     Code.agrees_of_fibres {proof} collapse ups
       (Code.upsOK_of_transposeOK (by decide +kernel)) entry
-      (by decide +kernel) (by decide +kernel) (by decide +kernel)⟩
+      (by decide +kernel)
+      (Code.fibreMasks collapse entry image rfl (fun _ ↦ rfl) (by decide +kernel))
+      (by decide +kernel)⟩
 
 {fpp}
 assert_standard_axioms core00_fpp
