@@ -90,6 +90,7 @@ import TopologyByExample.Theorems.KappaDowker.Normal
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
+import TopologyByExample.Theorems.MediumCluster10MainClosures
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Morita.Balogh.Basic
 import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -109,6 +110,7 @@ import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -180,32 +182,25 @@ private theorem fact7FOUISHV5DPV : ¬(T1Space (spXEID2KXMGJ6S)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared01.factGZMDAKJ2SFR7 («conditional_rule.sum-t1» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.NoetherianMAD.Space)))
 private theorem factNKTPJTDB3M7R : ¬(T1Space (spDGAWPFOATSCT)) :=
   propLogicEORSNBC7IGRK _ _ _ fact7FOUISHV5DPV («conditional_rule.sum-t1» (X := (TopologyByExample.Telophase)) (Y := (spXEID2KXMGJ6S)))
-private theorem factTT7JNECQZ2KG : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.NoetherianMAD.Space) :=
-  propLogicZZGHTQPGM6GV _ _ _ Shared01.factBZJSLFKDJAVM Shared01.factZ3JRNHWQW4BB (fun _ _ ↦ «conditional_rule.countable-scott-implies-sequential» (X := (TopologyByExample.NoetherianMAD.Space)))
-private theorem factE5ESBRZYTDMV : ¬(Finite TopologyByExample.NoetherianMAD.Space) :=
-  propLogicHSOW4744KAQM _ _ factTT7JNECQZ2KG (fun _ ↦ «conditional_rule.finite-implies-scott» (X := (TopologyByExample.NoetherianMAD.Space)))
-private theorem factPX6QMXIZDMEM : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.NoetherianMAD.Space) :=
-  propLogicHXGCY2TARWSJ _ _ _ Shared01.factTUBW6C6GHV7H factE5ESBRZYTDMV (fun _ _ ↦ «conditional_rule.noetherian-unique-sequential-limits-implies-finite» (X := (TopologyByExample.NoetherianMAD.Space)))
+private theorem factPX6QMXIZDMEM : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.NoetherianMAD.Space) := TopologyByExample.MediumCluster10.noetherianMAD_not_uniqueSequentialLimitsSpace
 private theorem fact6PYXZF25ZFOF : ¬(TopologyByExample.UniqueSequentialLimitsSpace (spXEID2KXMGJ6S)) :=
   propLogicEORSNBC7IGRK _ _ _ factPX6QMXIZDMEM («conditional_rule.sum-unique-sequential-limits» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.NoetherianMAD.Space)))
 private theorem fact7WKEQH5BIECL : ¬(TopologyByExample.UniqueSequentialLimitsSpace (spDGAWPFOATSCT)) :=
   propLogicEORSNBC7IGRK _ _ _ fact6PYXZF25ZFOF («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.Telophase)) (Y := (spXEID2KXMGJ6S)))
 private theorem factAMFDDCFIPYOW : ¬(TopologyByExample.KCSpace TopologyByExample.NoetherianMAD.Space) :=
-  propLogic7P4VMALEVM6E _ _ _ Shared01.factTUBW6C6GHV7H factE5ESBRZYTDMV (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (TopologyByExample.NoetherianMAD.Space)))
+  propLogicHSOW4744KAQM _ _ factPX6QMXIZDMEM (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (TopologyByExample.NoetherianMAD.Space)))
 private theorem factEZMU5P3V43WL : ¬(TopologyByExample.KCSpace (spXEID2KXMGJ6S)) :=
   propLogicEORSNBC7IGRK _ _ _ factAMFDDCFIPYOW («conditional_rule.sum-kc-space» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.NoetherianMAD.Space)))
 private theorem fact6QAPAZVMX7XK : ¬(TopologyByExample.KCSpace (spDGAWPFOATSCT)) :=
   propLogicEORSNBC7IGRK _ _ _ factEZMU5P3V43WL («conditional_rule.sum-kc-space» (X := (TopologyByExample.Telophase)) (Y := (spXEID2KXMGJ6S)))
-private theorem factIHHSXD42DK67 : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.NoetherianMAD.Space :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared01.factTUBW6C6GHV7H (fun _ ↦ «conditional_rule.noetherian-implies-hereditarily-paracompact» (X := (TopologyByExample.NoetherianMAD.Space)))
-private theorem factFSMVANKBUM3U : ¬(T2Space TopologyByExample.NoetherianMAD.Space) :=
-  propLogic5KWLIOTEXS7A _ _ _ _ Shared01.factM6I5SVIYE4CE factIHHSXD42DK67 Shared01.factEC6AXT7B3WQ5 (fun _ _ _ ↦ «conditional_rule.compact-t2-hereditarily-paracompact-implies-frechet-urysohn» (X := (TopologyByExample.NoetherianMAD.Space)))
 private theorem factGO4G7K2WB5OE : ¬(TopologyByExample.KCSquare TopologyByExample.NoetherianMAD.Space) :=
-  propLogicZZGHTQPGM6GV _ _ _ Shared01.factM6I5SVIYE4CE factFSMVANKBUM3U (fun _ _ ↦ «conditional_rule.compact-kc-square-implies-t2» (X := (TopologyByExample.NoetherianMAD.Space)))
+  propLogicBTI3WTX5LYSO _ _ factAMFDDCFIPYOW (fun _ ↦ «conditional_rule.kc-square-implies-kc» (X := (TopologyByExample.NoetherianMAD.Space)))
 private theorem factQXEJFFUDH722 : ¬(TopologyByExample.KCSquare (spXEID2KXMGJ6S)) :=
   propLogicEORSNBC7IGRK _ _ _ factGO4G7K2WB5OE («conditional_rule.sum-kc-square» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.NoetherianMAD.Space)))
 private theorem fact7O3P7H7JLEV6 : ¬(TopologyByExample.KCSquare (spDGAWPFOATSCT)) :=
   propLogicEORSNBC7IGRK _ _ _ factQXEJFFUDH722 («conditional_rule.sum-kc-square» (X := (TopologyByExample.Telophase)) (Y := (spXEID2KXMGJ6S)))
+private theorem factFSMVANKBUM3U : ¬(T2Space TopologyByExample.NoetherianMAD.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factAMFDDCFIPYOW (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.NoetherianMAD.Space)))
 private theorem factOQDGXJSJ4BSJ : ¬(T2Space (spXEID2KXMGJ6S)) :=
   propLogicEORSNBC7IGRK _ _ _ factFSMVANKBUM3U («conditional_rule.sum-t2» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.NoetherianMAD.Space)))
 private theorem factRLFOLWTKW4PN : ¬(T2Space (spDGAWPFOATSCT)) :=
@@ -218,14 +213,8 @@ private theorem factF63NZN6KQBPX : ¬(CountablyCompactSpace (spXEID2KXMGJ6S)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared01.factGL4EX5AGHYFY («conditional_rule.sum-countably-compact» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.NoetherianMAD.Space)))
 private theorem factYIKLTI74BCLQ : ¬(CountablyCompactSpace (spDGAWPFOATSCT)) :=
   propLogicEORSNBC7IGRK _ _ _ factF63NZN6KQBPX («conditional_rule.sum-countably-compact» (X := (TopologyByExample.Telophase)) (Y := (spXEID2KXMGJ6S)))
-private theorem factTG4S4TD7D4DD : WeaklyLocallyCompactSpace TopologyByExample.NoetherianMAD.Space :=
-  propLogic2ONNXVYZFURY _ _ Shared01.factM6I5SVIYE4CE (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.NoetherianMAD.Space)))
-private theorem factF2O7UYY76KH2 : ¬(TopologyByExample.CWComplexSpace TopologyByExample.NoetherianMAD.Space) :=
-  propLogicHSOW4744KAQM _ _ Shared01.factZ3JRNHWQW4BB (fun _ ↦ «conditional_rule.cw-complex-implies-sequential» (X := (TopologyByExample.NoetherianMAD.Space)))
-private theorem factIZ57SXJ4BCWZ : ¬(DiscreteTopology TopologyByExample.NoetherianMAD.Space) :=
-  propLogicBTI3WTX5LYSO _ _ factF2O7UYY76KH2 (fun _ ↦ «conditional_rule.discrete-implies-cw-complex» (X := (TopologyByExample.NoetherianMAD.Space)))
 private theorem factIXJ4MNC62Q3Z : ¬(TopologyByExample.AnticompactSpace TopologyByExample.NoetherianMAD.Space) :=
-  propLogic7L4ZFDP6ZX4U _ _ _ _ Shared01.fact6Z42ATX3NRRR factTG4S4TD7D4DD factIZ57SXJ4BCWZ (fun _ _ _ ↦ «conditional_rule.anticompact-t1-weakly-locally-compact-implies-discrete» (X := (TopologyByExample.NoetherianMAD.Space)))
+  propLogicT6Q6UI2ZKA6R _ _ _ Shared01.fact6Z42ATX3NRRR factAMFDDCFIPYOW (fun _ _ ↦ «conditional_rule.anticompact-t1-implies-kc-space» (X := (TopologyByExample.NoetherianMAD.Space)))
 private theorem factSAGA62PFWOS2 : ¬(TopologyByExample.AnticompactSpace (spXEID2KXMGJ6S)) :=
   propLogicEORSNBC7IGRK _ _ _ factIXJ4MNC62Q3Z («conditional_rule.sum-anticompact» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.NoetherianMAD.Space)))
 private theorem factNLFXG65FSBMN : ¬(TopologyByExample.AnticompactSpace (spDGAWPFOATSCT)) :=
@@ -248,10 +237,8 @@ private theorem factZA2XLIB73GSW : ¬(FirstCountableTopology (spXEID2KXMGJ6S)) :
   propLogicEORSNBC7IGRK _ _ _ Shared01.factI2LCBSDFCM6W («conditional_rule.sum-first-countable» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.NoetherianMAD.Space)))
 private theorem factJ2ZBUMLIJAPS : ¬(FirstCountableTopology (spDGAWPFOATSCT)) :=
   propLogicEORSNBC7IGRK _ _ _ factZA2XLIB73GSW («conditional_rule.sum-first-countable» (X := (TopologyByExample.Telophase)) (Y := (spXEID2KXMGJ6S)))
-private theorem fact2W7AEAQAOOO6 : SeqCompactSpace TopologyByExample.NoetherianMAD.Space :=
-  propLogic2ONNXVYZFURY _ _ Shared01.factTUBW6C6GHV7H (fun _ ↦ «conditional_rule.noetherian-implies-sequentially-compact» (X := (TopologyByExample.NoetherianMAD.Space)))
 private theorem factEN3ONB5FERMI : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.NoetherianMAD.Space) :=
-  propLogic4Y7JZ2XRXGXJ _ _ _ fact2W7AEAQAOOO6 factE5ESBRZYTDMV (fun _ _ ↦ «conditional_rule.sequentially-discrete-sequentially-compact-implies-finite» (X := (TopologyByExample.NoetherianMAD.Space)))
+  propLogicHSOW4744KAQM _ _ factPX6QMXIZDMEM (fun _ ↦ «conditional_rule.sequentially-discrete-implies-unique-sequential-limits» (X := (TopologyByExample.NoetherianMAD.Space)))
 private theorem factUFN6P6UDRRIS : ¬(TopologyByExample.SequentiallyDiscreteSpace (spXEID2KXMGJ6S)) :=
   propLogicEORSNBC7IGRK _ _ _ factEN3ONB5FERMI («conditional_rule.sum-sequentially-discrete» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.NoetherianMAD.Space)))
 private theorem factIX2NMSPZS3YQ : ¬(TopologyByExample.SequentiallyDiscreteSpace (spDGAWPFOATSCT)) :=

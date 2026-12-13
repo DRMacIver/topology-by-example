@@ -1513,9 +1513,17 @@ theorem novakCofiniteExtension_coherent : CoherentSpace Spaces.NovakCofiniteExte
     have hcov : K₁ ∩ K₂ =
         (base '' (base ⁻¹' (K₁ ∩ K₂))) ∪ (extra '' (extra ⁻¹' (K₁ ∩ K₂))) := by
       ext z
-      cases z with
-      | inl x => simp [base, extra]
-      | inr a => simp [base, extra]
+      rcases z with x | a
+      · constructor
+        · intro h; exact Or.inl ⟨x, h, rfl⟩
+        · rintro (⟨y, hy, hxy⟩ | ⟨y, _, hxy⟩)
+          · exact (Sum.inl_injective hxy) ▸ hy
+          · exact (Sum.inr_ne_inl hxy).elim
+      · constructor
+        · intro h; exact Or.inr ⟨a, h, rfl⟩
+        · rintro (⟨y, _, hxy⟩ | ⟨y, hy, hxy⟩)
+          · exact (Sum.inl_ne_inr hxy).elim
+          · exact (Sum.inr_injective hxy) ▸ hy
     rw [hcov]
     exact (hb12.image isClosedEmbedding_base_novak.continuous).union
       (he12.image continuous_extra_novak)
