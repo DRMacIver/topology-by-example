@@ -205,7 +205,7 @@ covers have no column.}
 \label{sec:flagship-seifert-80}
 % ============================================================================
 
-The second compact $3$-manifold core is a palindromic 80-point height-$3$ poset $M_{80}$ (layers $10$--$30$--$30$--$10$, \cref{fig:seifert-bundle}) modelling an aspherical Seifert-fibred integral homology $3$-sphere. Its asphericity proof is entirely self-contained and combinatorial: it establishes one-endedness of $\pi_1(M_{80})$ via an explicit 42-sheet affine action, and then uses a dual link-forest elimination criterion on the $540$ tetrahedra of $\Ord(M_{80})$ to prove $H_2(\widetilde{M}_{80}; \Z) = H_3(\widetilde{M}_{80}; \Z) = 0$.
+The second compact $3$-manifold core is a palindromic 80-point height-$3$ poset $M_{80}$ (layers $10$--$30$--$30$--$10$, \cref{fig:seifert}) modelling an aspherical Seifert-fibred integral homology $3$-sphere. Its asphericity proof is entirely self-contained and combinatorial: it establishes one-endedness of $\pi_1(M_{80})$ via an explicit 42-sheet affine action, and then uses a dual link-forest elimination criterion on the $540$ tetrahedra of $\Ord(M_{80})$ to prove $H_2(\widetilde{M}_{80}; \Z) = H_3(\widetilde{M}_{80}; \Z) = 0$.
 
 We first isolate the general group-theoretic criterion for one-endedness that powers the proof.
 
@@ -232,7 +232,7 @@ In particular, if a coset $x \langle z \rangle$ is disjoint from $E_z$, then $f$
 
 \begin{theorem}[80-point aspherical Seifert homology sphere]
 \label{thm:seifert-80}
-There exists an 80-point palindromic height-$3$ finite $T_0$ space $M_{80}$ ($255$ covering relations, layers $10$--$30$--$30$--$10$, \cref{fig:seifert-bundle}) with the following properties:
+There exists an 80-point palindromic height-$3$ finite $T_0$ space $M_{80}$ ($255$ covering relations, layers $10$--$30$--$30$--$10$, \cref{fig:seifert}) with the following properties:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
   \item Its fundamental group has the $2$-generator, $2$-relator presentation
   \[
@@ -289,7 +289,7 @@ Adjoining upper leaves to $M_{80}$ generates six further explicit orders that al
 \end{remark}
 
 \paragraph{Following a chain through the three bands.}
-The two panels of \cref{fig:seifert-bundle} give the same 255 covers.
+The two panels of \cref{fig:seifert} give the same 255 covers.
 The left panel displays them individually. To continue a chain, take
 the column reached in one band as the row in the next.
 For example, start at $A_0$ and choose $G_0$ in the first band.
@@ -301,7 +301,7 @@ gives $A_4<G_4<J_0<P_2$.
 
 \begin{figure}[htbp]
   \centering
-  \input{generated/fig_seifert_and_bundle}
+  \input{generated/fig_seifert}
   \caption[The Seifert homology sphere]{\textbf{The Seifert homology sphere.} Each letter names five points,
 numbered 0 to 4 from top to bottom or left to right. Read the three
 bands in turn, from $A,B$ to $C,\ldots,H$, then to $I,\ldots,N$,
@@ -311,7 +311,7 @@ Each subsequent line shifts both dots one place to the right, wrapping
 around, so $G_4$ and $G_2$ cover $A_4$. The right panel records just
 the shifts $0,3$. Add each shift to the row index modulo five. A blank
 means no covers, whereas a zero gives five covers with equal indices.}
-  \label{fig:seifert-bundle}
+  \label{fig:seifert}
 \end{figure}
 
 % ============================================================================
@@ -377,11 +377,11 @@ Forming the double mapping cylinder $C_{154}$ of $M_{80}$ and $B_{70}$ along the
 \label{sec:flagship-acyclic-84}
 % ============================================================================
 
-An integrally acyclic finite $T_0$ space with infinite torsion-free nonabelian fundamental group need not be aspherical: \cref{thm:hurewicz-acyclic} requires \emph{simple connectedness}, not merely $\widetilde{H}_*(X; \Z) = 0$. The 84-point height-$4$ space $A_{84}$ (\cref{fig:klein23-acyclic84}) separates integral acyclicity from asphericity even when $\pi_1 \cong G$ is Higman's torsion-free group.
+An integrally acyclic finite $T_0$ space with infinite torsion-free nonabelian fundamental group need not be aspherical: \cref{thm:hurewicz-acyclic} requires \emph{simple connectedness}, not merely $\widetilde{H}_*(X; \Z) = 0$. The 84-point height-$4$ space $A_{84}$ (\cref{fig:acyclic84}) separates integral acyclicity from asphericity even when $\pi_1 \cong G$ is Higman's torsion-free group.
 
 \begin{theorem}[84-point acyclic non-aspherical Higman order]
 \label{thm:acyclic84}
-There exists an 84-point height-$4$ finite $T_0$ space $A_{84}$ ($231$ covering relations, layers $25$--$37$--$11$--$8$--$3$, \cref{fig:klein23-acyclic84}) such that:
+There exists an 84-point height-$4$ finite $T_0$ space $A_{84}$ ($231$ covering relations, layers $25$--$37$--$11$--$8$--$3$, \cref{fig:acyclic84}) such that:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
   \item $\pi_1(A_{84}) \cong G$ is Higman's group (infinite, torsion-free, nonabelian, and perfect);
   \item $A_{84}$ is integrally acyclic ($\widetilde{H}_*(A_{84}; \Z) = 0$, $\chi(A_{84}) = 1$, hence satisfies the fixed-point property);
@@ -440,15 +440,17 @@ proving that $A_{84}$ is not aspherical.
 
 \begin{figure}[htbp]
   \centering
-  \input{generated/fig_klein23_and_acyclic84}
+  \input{generated/fig_acyclic84}
   \caption[The five heights of the acyclic space]{\textbf{The five heights of the acyclic space.} Start with a point in the central column.
 Read left for its lower covers of height zero and right for
 \emph{all} its upper covers. For example, on row 25 the dot under
 0 on the left and the dots under 75 and 82 on the right give
 $0<25<75$ and $0<25<82$. The latter chain skips heights two and
 three. To find the other lower covers of 82, scan down column 82.
+Blank rows (73--77) are maximal points with no minimal lower covers;
+their lower covers appear in columns 73--77 above.
 The breaks between rows separate heights one, two and three.}
-  \label{fig:klein23-acyclic84}
+  \label{fig:acyclic84}
 \end{figure}
 
 % ============================================================================

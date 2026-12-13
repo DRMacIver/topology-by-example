@@ -854,7 +854,7 @@ def build_fig_graph_of_spaces() -> str:
     \node[anchor=west, font=\scriptsize\sffamily\bfseries, text=linknavy] at (0, 1.05)
       {$X_B$ (792 pts): $H_1=H_2=0$, $H_3=\mathbb{Z}$, $\chi=0$};
     \node[vspace] (p1) at (0.95, 0.25) {$P_1 = K\times C_4$\\[-2pt]{\tiny 388 pts}};
-    \node[espace] (eb) at (3.45, 0.25) {$T^2 = C_4^2$\\[-2pt]{\tiny 16 pts}};
+    \node[espace] (eb) at (3.45, 0.25) {$T^2 = C_4^2$\\[0pt]{\tiny 16 pts}};
     \node[vspace] (p2) at (5.95, 0.25) {$P_2 = K\times C_4$\\[-2pt]{\tiny 388 pts}};
     \draw[maparr] (eb) -- node[above=2pt, font=\tiny] {$(a_1,t_1)$} (p1);
     \draw[maparr] (eb) -- node[above=2pt, font=\tiny] {$(t_2,a_2)$} (p2);
@@ -974,8 +974,8 @@ def build_all_diagrams() -> dict[str, str]:
         "fig_rp2_and_moore.tex": build_fig_rp2_and_moore() + "\n",
         "fig_s3b_and_genus2.tex": build_fig_s3b_and_genus2() + "\n",
         "fig_acyclic_complexes.tex": build_fig_acyclic_complexes() + "\n",
-        "fig_seifert_and_bundle.tex": seifert() + "\n",
-        "fig_klein23_and_acyclic84.tex": acyclic() + "\n",
+        "fig_seifert.tex": seifert() + "\n",
+        "fig_acyclic84.tex": acyclic() + "\n",
         "fig_higman.tex": higman() + "\n",
         "fig_bundle.tex": bundle() + "\n",
         "fig_klein23.tex": klein_fans() + "\n",

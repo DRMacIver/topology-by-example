@@ -355,8 +355,8 @@ def build_base_spaces_table() -> str:
         (r"Genus-2 surface", 46, 96, "16--21--9", r"$\Sigma_2$", r"$\pi_1(\Sigma_2)$", r"$-2$", r"Fig.~\ref{fig:s3b-genus2}"),
         (r"Torus bundle", 70, 213, "9--27--26--8", r"Asph.\ bdl", r"Nonab.\ tf", r"$0$", r"Fig.~\ref{fig:bundle}"),
         (r"$P(2I)$", 77, 178, "34--37--6", r"Acyclic", r"$2I$ ($120$)", r"$1$", r"Fig.~\ref{fig:acyclic-complexes}"),
-        (r"Seifert sphere", 80, 255, "10--30--30--10", r"Asph.\ 3-mfd", r"Seifert", r"$0$", r"Fig.~\ref{fig:seifert-bundle}"),
-        (r"Acyclic non-asph.", 84, 231, "25--37--11--8--3", r"Acyclic, $\pi_2\neq 0$", r"$G$ (Higman)", r"$1$", r"Fig.~\ref{fig:klein23-acyclic84}"),
+        (r"Seifert sphere", 80, 255, "10--30--30--10", r"Asph.\ 3-mfd", r"Seifert", r"$0$", r"Fig.~\ref{fig:seifert}"),
+        (r"Acyclic non-asph.", 84, 231, "25--37--11--8--3", r"Acyclic, $\pi_2\neq 0$", r"$G$ (Higman)", r"$1$", r"Fig.~\ref{fig:acyclic84}"),
         (r"$X_{93}$ (open)", 93, 218, "42--45--6", r"Acyclic", r"Open", r"$1$", r"Fig.~\ref{fig:open-22851dff}"),
         (r"Higman $K$", 97, 216, "40--45--12", r"Acyclic", r"$G$ (Higman)", r"$1$", r"Fig.~\ref{fig:higman}"),
     ]
