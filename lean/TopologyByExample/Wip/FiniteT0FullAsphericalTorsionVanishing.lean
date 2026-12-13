@@ -162,7 +162,7 @@ theorem singularHomology_subsingleton_of_noSpecializationChain {X : Type u}
       exact hp.symm
 
 /-- Every cycle of positive degree bounds once the singular homology vanishes. -/
-private theorem exists_boundary_of_subsingleton {X : Type u} [TopologicalSpace X]
+theorem exists_boundary_of_subsingleton {X : Type u} [TopologicalSpace X]
     (R : Type) [CommRing R] (n : ℕ) [Subsingleton (SingularHomology R X (n + 1))]
     (c : ConcreteChain R X (n + 1)) (hc : concreteBoundary R X n c = 0) :
     ∃ b : ConcreteChain R X (n + 2), concreteBoundary R X (n + 1) b = c := by
@@ -201,8 +201,8 @@ private theorem subsingleton_of_forall_exists_boundary {X : Type u} [Topological
     rwa [concreteSingularChainComplex_d_succ]
   exact hex.isZero_homology
 
-/-- A singular chain lies in an open subspace containing the images of its simplices. -/
-private theorem exists_chain_subtype {X : Type u} [TopologicalSpace X] (R : Type) [CommRing R]
+/-- A singular chain lies in any subspace containing the images of its simplices. -/
+theorem exists_chain_subtype {X : Type u} [TopologicalSpace X] (R : Type) [CommRing R]
     {n : ℕ} (W : Set X) (c : ConcreteChain R X n)
     (hc : ∀ s ∈ c.support, range s ⊆ W) :
     ∃ c' : ConcreteChain R W n,
