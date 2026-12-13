@@ -247,7 +247,8 @@ section Topological
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 
-private theorem isEmbedding_of_leftInverse {f : X → Y} {g : Y → X}
+private theorem isEmbedding_of_leftInverse {X : Type u} {Y : Type v}
+    [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y} {g : Y → X}
     (hfg : Function.LeftInverse g f) (hf : Continuous f) (hg : Continuous g) :
     IsEmbedding f :=
   ⟨⟨by
@@ -257,11 +258,13 @@ private theorem isEmbedding_of_leftInverse {f : X → Y} {g : Y → X}
       refine ⟨g ⁻¹' U, hU.preimage hg, ?_⟩
       ext x; simp [hfg x]⟩, hfg.injective⟩
 
-private theorem isEmbedding_prodMk_left (y₀ : Y) :
+private theorem isEmbedding_prodMk_left {X : Type u} {Y : Type v}
+    [TopologicalSpace X] [TopologicalSpace Y] (y₀ : Y) :
     IsEmbedding (fun x : X ↦ (x, y₀)) :=
   isEmbedding_of_leftInverse (fun _ ↦ rfl) (continuous_id.prodMk continuous_const) continuous_fst
 
-private theorem isEmbedding_prodMk_right (x₀ : X) :
+private theorem isEmbedding_prodMk_right {X : Type u} {Y : Type v}
+    [TopologicalSpace X] [TopologicalSpace Y] (x₀ : X) :
     IsEmbedding (fun y : Y ↦ (x₀, y)) :=
   isEmbedding_of_leftInverse (fun _ ↦ rfl) (continuous_const.prodMk continuous_id) continuous_snd
 
@@ -901,7 +904,8 @@ theorem not_almostDiscreteSpace_power [Nontrivial X] :
 /-! ### Hereditary connectedness -/
 
 /-- A disjoint sum of two nonempty spaces is not hereditarily connected. -/
-theorem not_hereditarilyConnectedSpace_sum [Nonempty X] [Nonempty Y] :
+theorem not_hereditarilyConnectedSpace_sum {X : Type u} {Y : Type v}
+    [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     ¬HereditarilyConnectedSpace (X ⊕ Y) := by
   intro h
   obtain ⟨x⟩ := ‹Nonempty X›
@@ -914,7 +918,8 @@ theorem not_hereditarilyConnectedSpace_sum [Nonempty X] [Nonempty Y] :
     exact Sum.inl_ne_inr hx'
 
 /-- Hereditary connectedness is inherited by subspaces via embeddings. -/
-private theorem hereditarilyConnectedSpace_of_isEmbedding {f : X → Y} (hf : IsEmbedding f)
+private theorem hereditarilyConnectedSpace_of_isEmbedding {X : Type u} {Y : Type v}
+    [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y} (hf : IsEmbedding f)
     [hY : HereditarilyConnectedSpace Y] : HereditarilyConnectedSpace X := by
   rw [hereditarilyConnectedSpace_iff_isChain_isOpen]
   intro u hu v hv _
@@ -928,7 +933,8 @@ private theorem hereditarilyConnectedSpace_of_isEmbedding {f : X → Y} (hf : Is
   · exact Or.inr (preimage_mono hVU)
 
 /-- A product of nonempty spaces is hereditarily connected only if both factors are. -/
-theorem hereditarilyConnectedSpace_of_prod [Nonempty X] [Nonempty Y]
+theorem hereditarilyConnectedSpace_of_prod {X : Type u} {Y : Type v}
+    [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y]
     [HereditarilyConnectedSpace (X × Y)] :
     HereditarilyConnectedSpace X ∧ HereditarilyConnectedSpace Y := by
   obtain ⟨x₀⟩ := ‹Nonempty X›
