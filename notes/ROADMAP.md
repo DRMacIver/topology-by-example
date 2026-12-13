@@ -98,6 +98,7 @@ One full finishing gate covers each substantial integrated batch: `uv run pytest
 - [Monograph series roadmap](monograph-series-roadmap.md): focused-category strategy and Volume 3 (*Continua*) prospectus.
 - [Unified completion plan](../plans/unified-completion.md) and [programme history](../plans/unified-completion-history.md): historical execution plan for the 28-property automation programme (batches 1–7, superseded by Volume 1's complete 30-property classification).
 - [Study automation batch records](study-automation/): batches 1–7, dependency-bound proof reuse, connected long-plank pilot, and Miller support parcels.
+- [Biconnected CDH Polish spaces and dimension](connectedness-separation-study/cdh-dimension/README.md) records the library lemmas and the unresolved finite-stage question.
 - [Conjecture 5 formalisation](connectedness-separation-study/conjecture-5-formalization.md) and [publication pass](connectedness-separation-study/publication/plan.md).
 - [Literature requirements and credits](literature-integration/scope.json), [book item audit](grid-completion/book-construction-coverage.md), and [Example 32 details](grid-completion/book-32-coverage.md).
 - [Earlier backlog](backlog.md), [project design](../docs/agents/design.md), and [historical phase inventory](../docs/agents/state.md).

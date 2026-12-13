@@ -2020,6 +2020,11 @@ metacompact separation ladder.
 requiring the removed set to be closed or nonempty, and proves its basic
 implications and homeomorphism invariance. `Theorems/PolishBiconnectedDispersion`
 proves that every Polish biconnected space has this property.
+`Theorems/CdhInterpolation` moves countable sets into prescribed dense sets
+in second-countable CDH spaces. It gives dispersion sets and, in the nontrivial
+biconnected Polish case, closed separators inside every dense set. It also proves
+a neighbourhood shrinking lemma for monotone closed-valued operators commuting
+with homeomorphisms in second-countable Baire CDH spaces.
 `Theorems/InfiniteRemoval` thins any prescribed infinite set to a countably
 infinite deletion preserving preconnectedness under finite-deletion stability,
 second countability and complete normality. For a nontrivial Polish biconnected
