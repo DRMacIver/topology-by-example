@@ -125,6 +125,7 @@ import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
+import TopologyByExample.Theorems.LiphamZfcHarvest
 import TopologyByExample.Theorems.LocalMoreMetric
 import TopologyByExample.Theorems.LocalProperties
 import TopologyByExample.Theorems.LowerSetTopology
@@ -144,6 +145,9 @@ import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PathlessCone
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
@@ -2127,8 +2131,9 @@ private theorem fact4H7U3JC7TSGF : ¬(TopologyByExample.ScatteredSpace TopologyB
   propLogicLUB62NE7SVQD _ _ _ _ fact4TOJHRSVHWAZ factESZBE3CD5ZE4 factKXWVRTTNDQKO (fun _ h2 _ ↦ «conditional_rule.biconnected-not-dispersion-scattered-implies-locally-connected» (X := (TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)) (h2 := h2))
 private theorem factDOQKXMZJN3S5 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) :=
   propLogicHSOW4744KAQM _ _ fact4JPJWHLRUWNV (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)))
+private theorem factK3PS7GGKQ6IW : ¬(BaireSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) := TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_baireSpace
 private theorem factUMKRX35P3XOK : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) :=
-  propLogicHSOW4744KAQM _ _ factDOQKXMZJN3S5 (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)))
+  propLogicBTI3WTX5LYSO _ _ factK3PS7GGKQ6IW (fun _ ↦ «conditional_rule.completely-metrizable-implies-baire» (X := (TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)))
 private theorem factKLP3V453VJ4U : ¬(ParacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) :=
   propLogicBTI3WTX5LYSO _ _ factIA7X3A5KPLUY (fun _ ↦ «conditional_rule.paracompact-implies-countably-paracompact» (X := (TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals)))
 private theorem factG67SURNVDCR3 : T1Space TopologyByExample.CorkscrewDispersionTreeRudin := TopologyByExample.CorkscrewDispersionTreeRudin.t1Space
