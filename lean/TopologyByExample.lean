@@ -1610,6 +1610,7 @@ public import TopologyByExample.Theorems.WeissCountablyCompact
 public import TopologyByExample.Theorems.WellFilteredBridge
 public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WithTopology
+public import TopologyByExample.Theorems.YokoyamaDeGrootDual
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSetExtension
 public import TopologyByExample.Theorems.ZeroSets

@@ -1340,3 +1340,15 @@
     translations and constants as continuous self-maps without assuming CH.
     The proof here uses a countable cover of the graph and also treats
     countable deletions in the domain.
+
+- id: yokoyama-2026-degroot-dual
+  kind: reference
+  authors: [Tomoo Yokoyama]
+  title: A counterexample to a problem on de Groot dual iterations
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2612.08431
+  notes: >-
+    Preprint arXiv:2612.08431 (December 2026). Constructs a topology τ on
+    {z} ⊔ ℕ ⊔ (ℕ* × ℕ) satisfying τ^{ddd} ⊊ (τ ∧ τ^{dd})^d, answering
+    Problem 1.8 of M. M. Kovár (2005) negatively.
