@@ -42,6 +42,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch9Ivanov
 public import TopologyByExample.Spaces.CompactHausdorffBatch9MeasureFedorchuk
 public import TopologyByExample.Spaces.CompleteErdosInfinity
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
+public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DispersionCardinality
@@ -2131,6 +2132,23 @@ noncomputable example : TopologicalSpace (TopologyByExample.PolishLineGap.Space 
 -- reciprocal-deletion-plus-interval: linearly-orderable = false
 example : ¬(∃ o : LinearOrder (TopologyByExample.PolishLineGap.Space ⊕ unitInterval), @OrderTopology (TopologyByExample.PolishLineGap.Space ⊕ unitInterval) _ o.toPreorder) :=
     TopologyByExample.PolishLineGap.sumCompact_not_linearlyOrderable
+-- rigid-non-coherent
+noncomputable example : TopologicalSpace TopologyByExample.RigidNonCoherent := inferInstance
+-- rigid-non-coherent: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.RigidNonCoherent) :=
+    TopologyByExample.RigidNonCoherent.not_coherentSpace
+-- rigid-non-coherent: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidNonCoherent :=
+    inferInstance
+-- rigid-non-coherent: t0 = true
+example : T0Space TopologyByExample.RigidNonCoherent :=
+    inferInstance
+-- Condition nonempty of rigid-non-coherent
+example : Nonempty TopologyByExample.RigidNonCoherent :=
+    TopologyByExample.RigidNonCoherent.instNonempty
+-- Condition nontrivial of rigid-non-coherent
+example : Nontrivial TopologyByExample.RigidNonCoherent :=
+    TopologyByExample.RigidNonCoherent.instNontrivial
 -- scattered-plane-line-quotient
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHScattered.Single required_pos_ch) := inferInstance
 -- scattered-plane-line-quotient: first-countable = false

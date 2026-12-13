@@ -40,6 +40,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 public import TopologyByExample.Spaces.CompactHausdorffBatch8Fedorchuk77
 public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Basic
 public import TopologyByExample.Spaces.CountableMetricHedgehog
+public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DeletedIntegerContinuum
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
@@ -2757,6 +2758,23 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of miller-power-corkscrew-blowup
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.MillerPowerCorkscrewBlowUp required_pos_ch) :=
     TopologyByExample.MillerPowerCorkscrewBlowUp.nontrivial required_pos_ch
+-- omega-one-arens-fort
+noncomputable example : TopologicalSpace TopologyByExample.OmegaOneArensFort := inferInstance
+-- omega-one-arens-fort: p-space = true
+example : TopologyByExample.PSpace TopologyByExample.OmegaOneArensFort :=
+    inferInstance
+-- omega-one-arens-fort: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.OmegaOneArensFort) :=
+    TopologyByExample.OmegaOneArensFort.not_radialSpace
+-- omega-one-arens-fort: t2 = true
+example : T2Space TopologyByExample.OmegaOneArensFort :=
+    inferInstance
+-- Condition nonempty of omega-one-arens-fort
+example : Nonempty TopologyByExample.OmegaOneArensFort :=
+    TopologyByExample.OmegaOneArensFort.instNonempty
+-- Condition nontrivial of omega-one-arens-fort
+example : Nontrivial TopologyByExample.OmegaOneArensFort :=
+    TopologyByExample.OmegaOneArensFort.instNontrivial
 -- omega-one-tail-bernstein-indiscrete
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailBernsteinIndiscrete := inferInstance
 -- omega-one-tail-bernstein-indiscrete: arc-connected = false

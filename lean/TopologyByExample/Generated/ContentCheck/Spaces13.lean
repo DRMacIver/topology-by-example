@@ -41,6 +41,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 public import TopologyByExample.Spaces.CompactHausdorffBatch9MeasureFedorchuk
 public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DisjointCubes
 public import TopologyByExample.Spaces.DispersionCardinality
@@ -1912,6 +1913,26 @@ noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (ℝ �
 -- punctured-open-interval-open-extension: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (ℝ ⊕ ℝ)) :=
     TopologyByExample.arcConnectedSpace_openExtension_realSum
+-- real-indexed-sequential-fan
+noncomputable example : TopologicalSpace TopologyByExample.ContinuumSequentialFan := inferInstance
+-- real-indexed-sequential-fan: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ContinuumSequentialFan = Cardinal.continuum :=
+    TopologyByExample.ContinuumSequentialFan.card_eq_continuum
+-- real-indexed-sequential-fan: p-space = false
+example : ¬(TopologyByExample.PSpace TopologyByExample.ContinuumSequentialFan) :=
+    TopologyByExample.ContinuumSequentialFan.not_pSpace
+-- real-indexed-sequential-fan: t2 = true
+example : T2Space TopologyByExample.ContinuumSequentialFan :=
+    inferInstance
+-- real-indexed-sequential-fan: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.ContinuumSequentialFan) :=
+    TopologyByExample.ContinuumSequentialFan.not_weightAtMostContinuum
+-- Condition nonempty of real-indexed-sequential-fan
+example : Nonempty TopologyByExample.ContinuumSequentialFan :=
+    TopologyByExample.ContinuumSequentialFan.instNonempty
+-- Condition nontrivial of real-indexed-sequential-fan
+example : Nontrivial TopologyByExample.ContinuumSequentialFan :=
+    TopologyByExample.ContinuumSequentialFan.instNontrivial
 -- real-projective-plane
 noncomputable example : TopologicalSpace TopologyByExample.RealProjectivePlane := inferInstance
 -- real-projective-plane: abelian-fundamental-group = true

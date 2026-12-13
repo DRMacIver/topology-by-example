@@ -141,6 +141,7 @@ public import TopologyByExample.Theorems.CountablyMetacompactProducts
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CuratedPruningPass1
+public import TopologyByExample.Theorems.CuratedPruningPass2
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DendriteRetractions
@@ -1766,6 +1767,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] (h2 : ¬(Countable X)) :
     TopologyByExample.StronglyChoquetSpace X :=
     @TopologyByExample.StronglyChoquetSpace.cofinite X _ ⟨h2⟩ inferInstance
+-- has-dispersion-point-implies-well-filtered: Every space with a dispersion point is well-filtered
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] :
+    TopologyByExample.WellFilteredSpace X :=
+    TopologyByExample.hasDispersionPoint_wellFilteredSpace
 -- has-focal-point-implies-ultraconnected: Every space with a focal point is ultraconnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] :
     TopologyByExample.UltraconnectedSpace X :=
@@ -3461,6 +3466,10 @@ example (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.Countab
 example (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.HasClosedPoint X :=
     TopologyByExample.SampleTrivialResolutions.hasClosedPoint_of_t0_hasDispersionPoint
+-- t0-has-dispersion-point-implies-sober: Every T₀ space with a dispersion point is sober
+example (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.HasDispersionPoint X] :
+    TopologyByExample.SoberSpace X :=
+    TopologyByExample.t0_hasDispersionPoint_soberSpace
 -- t1-implies-d-space: T₁ spaces are $d$-spaces
 example (X : Type u) [TopologicalSpace X] [T1Space X] :
     TopologyByExample.DSpace X :=

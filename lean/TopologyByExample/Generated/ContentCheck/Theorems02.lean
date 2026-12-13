@@ -156,6 +156,7 @@ public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CuratedPruningPass1
+public import TopologyByExample.Theorems.CuratedPruningPass2
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPointProduct
 public import TopologyByExample.Theorems.CutPoints
@@ -1078,6 +1079,10 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TotallyDisconne
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
     ¬(TopologyByExample.PSpace X) :=
     TopologyByExample.containsBetaNat_not_pSpace
+-- contains-beta-nat-implies-not-radial: No radial space contains a copy of βℕ
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
+    ¬(TopologyByExample.RadialSpace X) :=
+    TopologyByExample.containsBetaNat_not_radialSpace
 -- contains-beta-nat-implies-not-submetrizable: Spaces containing $\beta\mathbb{N}$ are not submetrizable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
     ¬(TopologyByExample.SubmetrizableSpace X) :=

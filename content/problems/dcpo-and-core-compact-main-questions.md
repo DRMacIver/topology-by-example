@@ -54,7 +54,6 @@ cells:
   - {space: t1-core-compact-non-locally-compact, property: extremally-disconnected}
   - {space: t1-core-compact-non-locally-compact, property: frechet-urysohn}
   - {space: t1-core-compact-non-locally-compact, property: has-countable-dispersion-set}
-  - {space: t1-core-compact-non-locally-compact, property: has-dispersion-point}
   - {space: t1-core-compact-non-locally-compact, property: hyperconnected}
   - {space: t1-core-compact-non-locally-compact, property: limit-point-compact}
   - {space: t1-core-compact-non-locally-compact, property: lindelof}

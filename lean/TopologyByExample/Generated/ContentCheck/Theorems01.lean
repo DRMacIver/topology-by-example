@@ -168,6 +168,7 @@ public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CuratedPruningPass1
+public import TopologyByExample.Theorems.CuratedPruningPass2
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact
@@ -12533,14 +12534,15 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     exact v_well_filtered
   have s2 : TopologyByExample.WellFilteredSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → Finite Unit := by
+    have c_nonempty : Nonempty Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → (Nonempty Unit) → TopologyByExample.HasDispersionPoint Unit := by
+      intro h1 c1
+      exact (inferInstance : TopologyByExample.HasDispersionPoint Unit)
+    have v_has_dispersion_point : TopologyByExample.HasDispersionPoint Unit := (i_1 v_subsingleton c_nonempty)
+    have i_2 : (TopologyByExample.HasDispersionPoint Unit) → TopologyByExample.WellFilteredSpace Unit := by
       intro h1
-      exact (inferInstance : Finite Unit)
-    have v_finite : Finite Unit := (i_1 v_subsingleton)
-    have i_2 : (Finite Unit) → TopologyByExample.WellFilteredSpace Unit := by
-      intro h1
-      exact (TopologyByExample.finite_wellFilteredSpace : TopologyByExample.WellFilteredSpace Unit)
-    have v_well_filtered : TopologyByExample.WellFilteredSpace Unit := (i_2 v_finite)
+      exact (TopologyByExample.hasDispersionPoint_wellFilteredSpace : TopologyByExample.WellFilteredSpace Unit)
+    have v_well_filtered : TopologyByExample.WellFilteredSpace Unit := (i_2 v_has_dispersion_point)
     exact v_well_filtered
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.wellFilteredSpace_iff h.some).2 s1

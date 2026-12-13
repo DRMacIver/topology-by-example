@@ -44,6 +44,7 @@ public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.CountableScottLattice
 public import TopologyByExample.Spaces.CubeCovering
+public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
@@ -2563,6 +2564,26 @@ example : Nonempty TopologyByExample.RigidDendrite :=
 -- Condition nontrivial of rigid-dendrite
 example : Nontrivial TopologyByExample.RigidDendrite :=
     TopologyByExample.RigidDendrite.nontrivial
+-- rigid-non-countably-tight
+noncomputable example : TopologicalSpace TopologyByExample.RigidNonCountablyTight := inferInstance
+-- rigid-non-countably-tight: alexandrov = false
+example : ¬(AlexandrovDiscrete TopologyByExample.RigidNonCountablyTight) :=
+    TopologyByExample.RigidNonCountablyTight.not_alexandrovDiscrete
+-- rigid-non-countably-tight: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.RigidNonCountablyTight) :=
+    TopologyByExample.RigidNonCountablyTight.not_countablyTightSpace
+-- rigid-non-countably-tight: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidNonCountablyTight :=
+    inferInstance
+-- rigid-non-countably-tight: t0 = true
+example : T0Space TopologyByExample.RigidNonCountablyTight :=
+    inferInstance
+-- Condition nonempty of rigid-non-countably-tight
+example : Nonempty TopologyByExample.RigidNonCountablyTight :=
+    TopologyByExample.RigidNonCountablyTight.instNonempty
+-- Condition nontrivial of rigid-non-countably-tight
+example : Nontrivial TopologyByExample.RigidNonCountablyTight :=
+    TopologyByExample.RigidNonCountablyTight.instNontrivial
 -- rudin-bernstein-space
 noncomputable example : TopologicalSpace TopologyByExample.RudinBernsteinSpace := inferInstance
 -- Case 1 of rudin-bernstein-space/cardinality-at-most-2-to-c: power-continuum-at-least-aleph-omega → cardinality-at-most-2-to-c = true
