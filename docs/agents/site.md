@@ -209,11 +209,12 @@ each study's `combine` and the operator's record (`Site.combine_words`, `Site.co
 groups its columns by study (`Site.property_groups`, a list of (`ColumnGroup`, properties)): a study whose properties all belong to another study
 has no group, and each property joins the first remaining study (in `study_order`) that lists it; the main
 properties no study lists follow in the named groups of `content/property-groups.yaml` ("Further compactness
-properties"), then under "Other properties". The properties index uses the same groups. The implications page (`implications/index.html`) draws the same
-kind of diagram for the Lean-verified implications between single main properties, one diagram per study's
-group of columns (a named group joins the diagram its `diagram` field names: the five groups of the property
-phase join the separation, countability-and-compactness and connectedness diagrams), and lists the
-implications between properties of different diagrams after them (`hierarchy.property_overview`).
+properties"), then under "Other properties". The properties index uses the same groups. The implications page
+(`implications/index.html`) groups all Lean-verified unconditional single-property implications in ZFC by
+weakly connected component, including supporting properties. Mutually implying properties share a node.
+`hierarchy.property_overview` reduces the order on those nodes and keeps all direct proofs below each diagram.
+The legacy `diagram` field does not control this page. Large components have a property selector and zoom
+controls. Hovering or focusing a property traces paths in both directions.
 
 Generator: `src/topology_by_example/site/` (`build.py` views and pages, `publish.py` the Lean-only rule,
 `render.py` Markdown with TeX emitted as `\(...\)`/`\[...\]` in `.math` elements for MathJax, linted at build

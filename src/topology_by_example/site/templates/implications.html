@@ -1,30 +1,47 @@
 {% extends "base.html" %}
 {% block title %}Implications{% endblock %}
+{% block body_class %} wide-page{% endblock %}
 {% block main %}
-<h1 id="by-strength">Implications</h1>
+<h1>Implications</h1>
 {% set ov = site.implications %}
-{% if ov.theorems %}
-<section class="hierarchy" aria-labelledby="by-strength">
-<nav class="diagram-links" aria-label="Diagrams">
-{% for d in ov.diagrams if d.theorems %}<a href="#by-strength-{{ d.key }}">{{ site.group_plain(d.groups[0]) }}</a>{% endfor %}
-{% if ov.between %}<a href="#by-strength-between">Between groups</a>{% endif %}
+{% if ov.diagrams %}
+<p>Follow the arrows down from stronger properties to weaker ones. Each arrow links to a proof in ZFC. Where a chain of arrows proves an implication, the diagram omits the shortcut.</p>
+{% if ov.diagrams|length > 1 %}
+<nav class="diagram-links" aria-label="Connected components">
+{% for d in ov.diagrams %}<a href="#component-{{ d.key }}">{{ d.label }}</a>{% endfor %}
 </nav>
-<p>The implications between single properties of the grid, one diagram for each kind of property: an arrow from one property to another means that every space with the first has the second. The implications from a property of one diagram to a property of another are listed after the diagrams.</p>
-{% for d in ov.diagrams %}{% if d.theorems %}
-<h2 id="by-strength-{{ d.key }}">{{ site.group_label(d.groups[0], root) }}</h2>
-{% if d.groups|length > 1 %}<p class="dag-note">With the {% for g in d.groups[1:] %}{{ site.group_plain(g)|lower }}{% if not loop.last %}{{ " and the " if loop.revindex == 2 else ", the " }}{% endif %}{% endfor %}.</p>{% endif %}
-<figure class="dag"><div class="dag-scroll">{{ d.svg }}</div></figure>
-{% endif %}{% endfor %}
-{% if ov.between %}<h2 id="by-strength-between">Between these kinds</h2>
-<ul class="theorems">{% for t in ov.between %}<li>{{ site.theorem_ref(t, root) }}</li>{% endfor %}</ul>{% endif %}
-{% if ov.isolated %}<p class="dag-note">{% for p in ov.isolated %}{{ site.link("property", p, root) }}{% if not loop.last %}{{ " and " if loop.revindex == 2 else ", " }}{% endif %}{% endfor %} {{ "neither implies nor follows" if ov.isolated|length == 1 else "neither imply nor follow" }} from any single one of the others.</p>{% endif %}
-{% if ov.redundant %}<p class="dag-note">Also proved directly, though {{ "it follows" if ov.redundant|length == 1 else "they follow" }} from the implications shown: {% for t in ov.redundant %}{{ site.theorem_ref(t, root) }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>{% endif %}
+{% endif %}
+{% for d in ov.diagrams %}
+<section class="hasse" aria-labelledby="component-{{ d.key }}">
+<h2 id="component-{{ d.key }}">{{ d.label }} <span class="group-count">{{ d.properties|length }}</span></h2>
+{% if d.properties|length > 20 %}
+<div class="diagram-tools js-only">
+<label>Go to property
+<select>{% for p in d.properties %}<option value="{{ d.representative[p] }}"{% if p == d.key %} selected{% endif %}>{{ site.plain("property", p) }}</option>{% endfor %}</select>
+</label>
+<button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+<button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+<button type="button" data-zoom="fit">Fit diagram</button>
+<button type="button" data-zoom="reset">Actual size</button>
+</div>
+{% endif %}
+<figure class="dag"><div class="dag-scroll" tabindex="0" aria-label="{{ d.label }}">{{ d.svg }}</div></figure>
+{% for p in d.properties if d.representative[p] != p %}
+<p>{{ site.link("property", p, root) }} and {{ site.link("property", d.representative[p], root) }} are equivalent and share a box.</p>
+{% endfor %}
 <details class="dag-list">
-  <summary>Show the arrows of the diagrams as a list</summary>
-  <ul class="theorems">{% for d in ov.diagrams %}{% for t in d.theorems %}<li>{{ site.theorem_ref(t, root) }}</li>{% endfor %}{% endfor %}</ul>
+  <summary>Implications and proofs</summary>
+  <ul class="theorems">{% for t in d.theorems %}<li>{{ site.theorem_ref(t, root) }}</li>{% endfor %}</ul>
+  {% if d.other %}<h3>Other direct proofs</h3>
+  <ul class="theorems">{% for t in d.other %}<li>{{ site.theorem_ref(t, root) }}</li>{% endfor %}</ul>{% endif %}
 </details>
 </section>
+{% endfor %}
+{% if ov.isolated %}
+<details class="dag-list"><summary>Properties with no recorded arrows</summary>
+<ul>{% for p in ov.isolated %}<li>{{ site.link("property", p, root) }}</li>{% endfor %}</ul></details>
+{% endif %}
 {% else %}
-<p>No implications between single main properties are listed.</p>
+<p>No implications between single properties are listed.</p>
 {% endif %}
 {% endblock %}

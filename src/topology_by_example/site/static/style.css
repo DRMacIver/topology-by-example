@@ -919,3 +919,22 @@ table.op-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--rule
   #finder { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
   #find-options { max-height: 30vh; }
 }
+
+/* Connected implication diagrams */
+.hasse .dag-scroll { max-height: 68vh; }
+.diagram-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; font-size: 0.9rem; }
+.diagram-tools label { max-width: 100%; }
+.diagram-tools select, .diagram-tools button { max-width: 100%; padding: 0.35rem 0.6rem; min-height: 2.2rem; }
+.diagram-tools button { background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 3px;
+  color: var(--accent); cursor: pointer; min-width: 2.2rem; }
+.diagram-tools button:hover { background: var(--surface-2); }
+.diagram-tools + figure .dag-scroll { border: 1px solid var(--rule); height: 68vh; }
+.js .diagram-tools + figure svg { max-width: none; min-width: 0; cursor: grab; }
+.js .diagram-tools + figure svg:active { cursor: grabbing; }
+.js .diagram-tools + figure svg a { cursor: pointer; }
+.hasse .dag-edge .dag-line { opacity: 0.42; }
+.hasse .dag-edge:is(.traced, :hover, :focus-visible) .dag-line { opacity: 1; stroke: var(--accent); stroke-width: 2.5; }
+.hasse .dag-edge.traced .dag-head { fill: var(--accent); }
+.hasse rect.related { stroke: var(--accent); }
+.hasse rect.chosen { fill: var(--accent); stroke-width: 2; }
+.hasse .dag-node rect.chosen + text { fill: var(--bg); }

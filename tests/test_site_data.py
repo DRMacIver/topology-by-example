@@ -151,42 +151,51 @@ def test_study_diagrams(built, content):
 
 @pytest.mark.integration
 def test_implications_page(built, content):
-    """The implications page draws the implications between single main properties, one diagram per
-    study's group of columns, the named groups joining the diagram their ``diagram`` field names, and
-    lists the implications between properties of different diagrams."""
+    """All verified single-property arrows, reduced across the entire catalogue."""
     index = (built.out / "properties/index.html").read_text(encoding="utf-8")
     assert 'href="../implications/index.html"' in index and "dag-properties-" not in index
     page = (built.out / "implications/index.html").read_text(encoding="utf-8")
     svgs = re.findall(r'<svg class="dag-svg" id="dag-properties-([a-z0-9-]+)".*?</svg>', page, re.S)
-    assert svgs == [SPARSE_STUDY, COMPACT_HAUSDORFF_STUDY, DOMAIN_THEORY_STUDY, WIP_STUDY,
-                    WEAK_STUDY, "further-separation", "cardinality"]
-    ov = built.site.property_overview("../")
-    main = [p for _, ps in built.site.property_groups for p in ps]
-    assert sorted(p for d in ov.diagrams for p in d.properties) == sorted(main)
+    ov = built.site.implications
+    assert svgs == [d.key for d in ov.diagrams]
+    assert sorted(ov.isolated + [p for d in ov.diagrams for p in d.properties]) == sorted(content.properties)
+    expected = {tid: implication_of(t.forbidden()) for tid, t in content.theorems.items()
+                if t.kind == "implication" and t.status == "lean" and not t.conditions and not t.axioms}
+    expected = {tid: e for tid, e in expected.items() if e}
+    assert sorted(t for d in ov.diagrams for t in d.theorems + d.other) == sorted(expected)
     for d in ov.diagrams:
-        rendered = re.search(rf'<svg class="dag-svg" id="dag-properties-{d.key}".*?</svg>', page, re.S)
-        if not d.theorems:
-            assert rendered is None
-            assert d.isolated == d.properties
-            continue
-        assert rendered is not None
-        svg = rendered.group(0)
+        svg = re.search(rf'<svg class="dag-svg" id="dag-properties-{d.key}".*?</svg>', page, re.S).group(0)
         nodes = re.findall(r'<a class="dag-node[^"]*" href="\.\./properties/([a-z0-9-]+)\.html"', svg)
-        assert sorted(nodes) == sorted(d.properties)
-        for pid in nodes:
+        assert sorted(nodes) == sorted(set(d.representative.values()))
+        for pid, rep in d.representative.items():
             text = (built.out / "properties" / f"{pid}.html").read_text(encoding="utf-8")
-            assert f'href="../implications/index.html#dag-properties-{d.key}-node-{pid}"' in text
+            assert f'href="../implications/index.html#dag-properties-{d.key}-node-{rep}"' in text
         edges = re.findall(r'<a class="dag-edge[^"]*" href="\.\./theorems/([a-z0-9-]+)\.html"', svg)
         assert edges == d.theorems
-    assert len(ov.theorems) >= 10 and ov.between
-    theme = {p: d.key for d in ov.diagrams for p in d.properties}
-    for t in ov.theorems:
-        th = content.theorems[t]
-        assert th.status == "lean" and len(th.hypotheses) == 1 and th.conclusion[1]
-    for t in ov.between:
-        th = content.theorems[t]
-        assert theme[th.hypotheses[0][0]] != theme[th.conclusion[0]]
-        assert f'href="../theorems/{t}.html"' in page
+        graph = {p: set() for p in nodes}
+        for tid in edges:
+            a, b = expected[tid]
+            graph[d.representative[a]].add(d.representative[b])
+        connected = {d.key}
+        while True:
+            before = len(connected)
+            for a, targets in graph.items():
+                if a in connected or targets & connected:
+                    connected.update(targets | {a})
+            if len(connected) == before:
+                break
+        assert connected == set(nodes)
+        for p in nodes:
+            for a in nodes:
+                if p in graph[a]:
+                    graph[a].update(graph[p])
+        assert all(p not in graph[p] for p in nodes)
+        for tid in d.theorems + d.other:
+            a, b = (d.representative[p] for p in expected[tid])
+            assert a == b or b in graph[a]
+            assert f'href="../theorems/{tid}.html"' in page
+            if tid in d.theorems:
+                assert not any(b in graph[mid] for mid in graph[a])
 
 
 @pytest.mark.integration

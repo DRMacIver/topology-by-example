@@ -1734,16 +1734,16 @@ def test_property_groups_are_validated(tmp_path):
                for p in load_content(content).problems)
 
 
-def test_property_group_joins_a_study_diagram(tmp_path):
-    """A named group with ``diagram: <study>`` is drawn in that study's diagram on the properties
-    index; without it, the group's properties have a diagram of their own."""
+def test_implication_components_ignore_column_groups(tmp_path):
+    """An isolated property stays outside the diagram even with a legacy group hint."""
     content = leanify(_copy_fixture(tmp_path))
     _further_property(content, "- {id: further, name: Further toy properties, properties: [delta], diagram: toy}\n")
     c = load_content(content)
     assert not c.problems and c.property_groups[0].diagram == "toy"
     res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
-    ov = res.site.property_overview("../")
-    assert [d.key for d in ov.diagrams] == ["toy"] and "delta" in ov.diagrams[0].properties
+    ov = res.site.implications
+    assert "delta" in ov.isolated
+    assert any({"alpha", "beta"} <= set(d.properties) for d in ov.diagrams)
 
 
 def test_grid_page_controls(built):

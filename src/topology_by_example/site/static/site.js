@@ -2337,7 +2337,117 @@
     update();
   }
 
+  function initHasse(section) {
+    var frame = section.querySelector(".dag-scroll");
+    var svg = frame.querySelector("svg");
+    var picker = section.querySelector("select");
+    var prefix = svg.id + "-node-";
+    var nodes = new Map();
+    svg.querySelectorAll(".dag-node rect").forEach(function (rect) {
+      nodes.set(rect.id.slice(prefix.length), rect);
+    });
+    var edges = Array.from(svg.querySelectorAll(".dag-hit"));
+    var incoming = new Map(), outgoing = new Map();
+    nodes.forEach(function (_, id) {
+      incoming.set(id, []);
+      outgoing.set(id, []);
+    });
+    edges.forEach(function (edge) {
+      incoming.get(edge.dataset.to).push(edge);
+      outgoing.get(edge.dataset.from).push(edge);
+    });
+    // Follow each direction separately. A common consequence doesn't make
+    // two stronger properties comparable.
+    function trace(id) {
+      var active = new Set();
+      var related = new Set([id]);
+      for (var adj of [outgoing, incoming]) {
+        var next = new Set([id]);
+        for (var p of next) {
+          for (var edge of adj.get(p) || []) {
+            var q = adj === outgoing ? edge.dataset.to : edge.dataset.from;
+            next.add(q);
+            related.add(q);
+            active.add(edge);
+          }
+        }
+      }
+      edges.forEach(function (edge) {
+        edge.parentNode.classList.toggle("traced", active.has(edge));
+      });
+      nodes.forEach(function (rect, key) {
+        rect.classList.toggle("related", related.has(key));
+        rect.classList.toggle("chosen", key === id);
+      });
+    }
+    function preview(event) {
+      var node = event.target.closest(".dag-node");
+      if (node) trace(node.querySelector("rect").id.slice(prefix.length));
+    }
+    svg.addEventListener("mouseover", preview);
+    svg.addEventListener("focusin", preview);
+    function restore() { trace(picker ? picker.value : null); }
+    svg.addEventListener("mouseleave", restore);
+    svg.addEventListener("focusout", restore);
+    if (!picker) return;
+
+    // Native touch scrolling handles phones. Allow mouse dragging on the
+    // background without intercepting property or theorem links.
+    frame.addEventListener("pointerdown", function (event) {
+      if (event.pointerType !== "mouse" || event.button !== 0 || event.target.closest("a") ||
+          event.target === frame) return;
+      event.preventDefault();
+      svg.setPointerCapture(event.pointerId);
+      var left = frame.scrollLeft + event.clientX;
+      var top = frame.scrollTop + event.clientY;
+      svg.onpointermove = function (e) {
+        frame.scrollLeft = left - e.clientX;
+        frame.scrollTop = top - e.clientY;
+      };
+      svg.onlostpointercapture = function () { svg.onpointermove = null; };
+    });
+    var size = svg.viewBox.baseVal;
+    var scale = 1;
+    function centre() {
+      var box = nodes.get(picker.value).getBBox();
+      frame.scrollLeft = (box.x + box.width / 2) * scale - frame.clientWidth / 2;
+      frame.scrollTop = (box.y + box.height / 2) * scale - frame.clientHeight / 2;
+      restore();
+    }
+    function zoom(value) {
+      scale = value;
+      svg.style.width = size.width * scale + "px";
+    }
+    function jump() {
+      var hash = location.hash.slice(1);
+      if (hash.startsWith(prefix) && nodes.has(hash.slice(prefix.length))) {
+        picker.value = hash.slice(prefix.length);
+      }
+      zoom(1);
+      centre();
+    }
+    jump();
+    window.addEventListener("hashchange", jump);
+    picker.onchange = function () {
+      if (scale < 0.75) zoom(1);
+      centre();
+    };
+    section.querySelectorAll("[data-zoom]").forEach(function (button) {
+      button.onclick = function () {
+        var x = (frame.scrollLeft + Math.min(svg.clientWidth, frame.clientWidth) / 2) / scale;
+        var y = (frame.scrollTop + Math.min(svg.clientHeight, frame.clientHeight) / 2) / scale;
+        var action = button.dataset.zoom;
+        if (action === "reset") { zoom(1); centre(); return; }
+        var fit = Math.min(frame.clientWidth / size.width, frame.clientHeight / size.height, 1);
+        zoom(action === "fit" ? fit : Math.max(fit, Math.min(2, scale * (action === "in" ? 1.4 : 1 / 1.4))));
+        frame.scrollLeft = x * scale - frame.clientWidth / 2;
+        frame.scrollTop = y * scale - frame.clientHeight / 2;
+      };
+    });
+  }
+
   function init() {
+    document.querySelectorAll(".hasse").forEach(initHasse);
     initContents();
     var finder = document.getElementById("finder");
     if (finder) {
