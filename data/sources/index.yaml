@@ -1470,6 +1470,33 @@
     cardinality ℵ₁ that is not a D-space, giving consistent negative answers to
     TBE-OP-0012, TBE-OP-0152, TBE-OP-0269, and TBE-OP-0297.
 
+- id: yokoyama-2026-degroot-dual
+  kind: reference
+  authors: [Tomoo Yokoyama]
+  title: A counterexample to a problem on de Groot dual iterations
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2612.08431
+  notes: >-
+    Preprint arXiv:2612.08431 (December 2026). Constructs a topology τ on
+    {z} ⊔ ℕ ⊔ (ℕ* × ℕ) satisfying τ^{ddd} ⊊ (τ ∧ τ^{dd})^d, answering
+    Problem 1.8 of M. M. Kovár (2005) negatively.
+
+- id: hart-2025-infinite-library
+  kind: reference
+  authors: [Klaas Pieter Hart]
+  title: An Infinite Library
+  edition: arXiv preprint 2508.13325
+  year: 2025
+  publisher: null
+  isbn: null
+  url: https://arxiv.org/abs/2508.13325
+  notes: >-
+    Preprint dated August 2025. Constructs a regular (T3) non-completely-regular
+    space by sewing an infinite grid of copies of the Niemytzki plane along
+    rational and irrational x-axis points and adjoining a point at infinity;
+    every closed set is a G-delta set and every singleton is a zero-set.
+
 # --- Catalogue & core project references ---
 
 - id: arhangelskii-tkachenko-2008-topological-groups
