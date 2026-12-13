@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
 import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
 import Mathlib.Topology.Order.UpperLowerSetTopology
 

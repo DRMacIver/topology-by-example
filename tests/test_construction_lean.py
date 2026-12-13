@@ -277,3 +277,15 @@ def test_order_topology_uses_the_quantified_order_on_concrete_carriers(toy):
     assert '@OrderTopology Toy.s001 inferInstance o.toLinearOrder.toPartialOrder.toPreorder' in source
     assert 'first | exact Toy.s001_alpha | exact ⟨inferInstance, inferInstance⟩' in source
     assert toy.properties[pid].lean == original
+
+
+def test_conditional_tactic_has_a_type_before_axiom_application(toy):
+    axioms(toy)
+    space = toy.spaces['s001']
+    case = Case(('a',), True, 'lean', 'Toy.under_a', 'by exact Toy.under_a')
+    space.values['alpha'] = replace(space.values['alpha'], value='independent', cases=(case,))
+    prover = SharedProof(toy, ('a',))
+    prover.prove('s001', 'alpha')
+    declaration, = prover.declarations
+    assert '(show (True) → (' in declaration
+    assert 'from by exact Toy.under_a) branchAxiom1' in declaration

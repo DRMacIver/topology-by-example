@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4499
+resolution: disproved
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AlexManifolds.not_4499
+notes: >-
+  For every open cover, each closed partition admits an omega-map onto a
+  compact Euclidean subspace, which has property C and so is weakly
+  infinite-dimensional. Thus a compact Hausdorff Alexandroff WID-manifold
+  has at most one point and satisfies the Mazurkiewicz condition.

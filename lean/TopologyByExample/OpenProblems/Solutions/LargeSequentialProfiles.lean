@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Slices.CompactHausdorff.StudyClassification
 public import TopologyByExample.Theorems.CompactHausdorffBatch14PFA
 import TopologyByExample.Theorems.UniformConeCompact
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
 import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Axioms.SetTheoryFoundation

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 
-from .harvesting import Certificate
+from .harvesting import CATALOGUE_IMPORTS, Certificate
 from .open_problems import DEFAULT_CATALOGUE_PATH
 from .reconstruction import (
     _lit, canonical_rules, conjunction, existence_proof, opposite, propagate, reconstruct,
@@ -17,10 +17,10 @@ def implication(content, seed, wanted, extra, label):
 
 def witness(content, problem_id, wanted, extra, label, target=None, *, catalogue=None):
     imports, body, term = existence_proof(content, problem_id, wanted, extra=extra, catalogue=catalogue)
-    statement = target or ('∃ (X : Type) (_ : TopologicalSpace X), ' + conjunction(content, wanted))
+    statement = target['lean_name'] if target else ('∃ (X : Type) (_ : TopologicalSpace X), ' + conjunction(content, wanted))
     body += f'\ntheorem result : {statement} := {term}\n'
     if target:
-        imports.append(target.rsplit('.', 1)[0])
+        imports.append(target['lean_module'])
     return Certificate(label, tuple(imports), body, 'result')
 
 
@@ -36,18 +36,18 @@ def minimize(rules, seed, wanted):
     return seed
 
 
-def reduction(content, seed, rows, questions, names, extra, label):
+def reduction(content, seed, rows, questions, problems, extra, label):
     """Use one X throughout, proving the conjunction of the actual catalogue statements."""
     wanted = sorted({l for q in questions for l in rows[q]})
     imports, text, deps = reconstruct(content, seed, wanted, extra=extra, universe=' u')
     args = ' '.join(f"(a{i} : {_lit(content, *l, 'X')})" for i, l in enumerate(seed))
     text += f'theorem shared (X : Type) [TopologicalSpace X] {args} :\n    '
-    text += ' ∧\n    '.join(names[q] for q in questions) + ' := by\n'
+    text += ' ∧\n    '.join(problems[q]['lean_name'] for q in questions) + ' := by\n'
     text += '  obtain ⟨' + ', '.join(f'b{i}' for i in range(len(wanted))) + '⟩ := deriveProfile X '
     text += ' '.join(f'a{i}' for i in range(len(seed))) + '\n  exact ⟨'
     text += ',\n    '.join('⟨X, inferInstance, ' + ', '.join(f'b{wanted.index(l)}' for l in rows[q]) + '⟩'
                           for q in questions) + '⟩\n'
-    imports.extend(names[q].rsplit('.', 1)[0] for q in questions)
+    imports.extend(problems[q]['lean_module'] for q in questions)
     return Certificate(label, tuple(imports), text, 'shared'), deps
 
 
@@ -82,7 +82,7 @@ def exclusions(content, goals, excluded, extra):
 
 def plan(content, rows, goals, sources, report, extra, *, limit, catalogue=None):
     """Plan proofs for complete matches, exclusion cores and cross-question bottlenecks."""
-    names = {r['id']: r['lean_name']
+    problems = {r['id']: r
              for r in json.loads(DEFAULT_CATALOGUE_PATH.read_text())['problems']}
     rules = [*canonical_rules(content), *extra]
     items, unresolved = exclusions(content, goals, report['excluded'], extra)
@@ -93,7 +93,7 @@ def plan(content, rows, goals, sources, report, extra, *, limit, catalogue=None)
             if key not in rows or not set(wanted) <= propagate(rules, sources[key]).keys():
                 continue
             label = f'witness-{len(items)}'
-            cert = witness(content, key, wanted, extra, label, names.get(q), catalogue=catalogue)
+            cert = witness(content, key, wanted, extra, label, problems.get(q), catalogue=catalogue)
             items.append((cert, dict(kind='witness', source=key, goal=q, conclusions=wanted)))
             break
         else:
@@ -110,7 +110,7 @@ def plan(content, rows, goals, sources, report, extra, *, limit, catalogue=None)
             unsupported['reductions'].append(gap)
             continue
         seen.add(questions)
-        cert, deps = reduction(content, seed, rows, questions, names, extra, f'reduction-{len(seen)}')
+        cert, deps = reduction(content, seed, rows, questions, problems, extra, f'reduction-{len(seen)}')
         items.append((cert, dict(kind='sufficient condition', premises=seed, goals=questions,
                                  dependencies=deps)))
     return items, unsupported
@@ -140,5 +140,5 @@ def conditional_exclusion(content, row, goal_name, forbidden, extra, label, *, c
     else:
         text += f"¬ {goal_name} := by\n  rintro ⟨X, t, {', '.join(args)}⟩\n"
     text += f"  exact obstruction ⟨X, t, deriveProfile X {' '.join(a for _, a in base)}⟩\n"
-    imports.append('TopologyByExample')
+    imports.extend(CATALOGUE_IMPORTS)
     return Certificate(label, tuple(imports), text, 'result'), deps

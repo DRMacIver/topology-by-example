@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedGHI
 public import TopologyByExample.OpenProblems.Solutions.Sweep29CHelly
 
 /-!

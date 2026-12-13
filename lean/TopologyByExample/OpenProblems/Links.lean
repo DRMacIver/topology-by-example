@@ -15,7 +15,14 @@ public import TopologyByExample.OpenProblems.CompactaAndHomogeneity
 public import TopologyByExample.OpenProblems.ContinuaAndDimension
 public import TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.CWComplexes
+public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
+public import TopologyByExample.OpenProblems.FrontierMined.Domains
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
+public import TopologyByExample.OpenProblems.FrontierMined.NamedNOPQ
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
+public import TopologyByExample.OpenProblems.FrontierMined.Questions
 public import TopologyByExample.OpenProblems.GeneralAndOrdered
 public import TopologyByExample.OpenProblems.HoustonAndNadlerContinua
 public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp

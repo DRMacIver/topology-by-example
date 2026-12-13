@@ -1,0 +1,203 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Spaces.KannanClosure
+public import TopologyByExample.Theorems.CountableEndomorphisms
+public import Mathlib.Topology.Separation.Basic
+
+/-!
+# Propagation of constant values and moved points
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public noncomputable section
+
+open Set Filter Topology
+
+namespace TopologyByExample.Kannan
+
+open Space
+
+variable {f : Space → Space} {i j : ℤ} {t : Space}
+
+/-- A layer contains a nonempty tree-open set on which a map is constant. -/
+def Patch (f : Space → Space) (i : ℤ) (t : Space) :=
+  ∃ A : Set Node, TreeOpen i A ∧ A.Nonempty ∧ ∀ x ∈ A, f (pt i x) = t
+
+private theorem one_layer (hf : Continuous f) {V : Set Space} (hv : IsOpen V)
+    (hsub : ∀ z ∈ V, f z ≠ z) (him : ∀ z, pt i z ∈ V → f (pt i z) ∈ layer j)
+    {z : Node} (hz : pt i z ∈ V) : Patch f i (f (pt i z)) := by
+  obtain ⟨y, hy⟩ := him z hz
+  rw [← hy]
+  refine ⟨{w | pt i w ∈ V ∧ f (pt i w) = pt j y}, ?_, ⟨z, hz, hy.symm⟩,
+    fun _ hw ↦ hw.2⟩
+  rintro w ⟨hw, he⟩
+  have hl := (open_iff.mp hv).tree i w hw
+  exact hl.and (constant_children hf he (fun e ↦ hsub _ hw (he.trans e.symm))
+    (hl.mono fun _ h' ↦ him _ h'))
+
+private theorem even_image {z : Space} (h : ∀ k : ℤ, k % 2 = 1 → z ∉ layer k)
+    (hj : j % 2 = 0) (hb : z ∈ block (fun k ↦ j - 1 ≤ k ∧ k ≤ j + 1) False False) :
+    z ∈ layer j := by
+  cases z with
+  | top | bot => exact False.elim hb
+  | pt k y =>
+    change j - 1 ≤ k ∧ k ≤ j + 1 at hb
+    apply in_layer.mpr
+    by_contra hl
+    exact h k (by omega) (mem_range_self y)
+
+/-- Any open set of moved points in a layer contains a patch of constancy. -/
+theorem moved_patch (hf : Continuous f) {V : Set Space} (hv : IsOpen V)
+    (hsub : ∀ z ∈ V, f z ≠ z) (h : ∃ x, pt i x ∈ V) :
+    ∃ x, pt i x ∈ V ∧ Patch f i (f (pt i x)) := by
+  classical
+  by_cases hodd : ∃ (z : Node) (k : ℤ), pt i z ∈ V ∧ k % 2 = 1 ∧ f (pt i z) ∈ layer k
+  · obtain ⟨z, k, hz, hk, hm⟩ := hodd
+    exact ⟨z, hz, one_layer hf (hv.inter ((odd_open hk).preimage hf))
+      (fun _ h' ↦ hsub _ h'.1) (j := k) (fun _ h' ↦ h'.2) ⟨hz, hm⟩⟩
+  by_cases hfin : ∃ (z : Node) (k : ℤ) (y : Node), pt i z ∈ V ∧ f (pt i z) = pt k y
+  · obtain ⟨z, k, y, hz, he⟩ := hfin
+    have hk : k % 2 = 0 := by
+      by_contra hn
+      exact hodd ⟨z, k, hz, by omega, y, he.symm⟩
+    refine ⟨z, hz, one_layer hf (hv.inter ((band_open hk).preimage hf))
+      (fun _ h' ↦ hsub _ h'.1) (j := k) ?_ ⟨hz, ?_⟩⟩
+    · exact fun a ha ↦ even_image (fun l hl hm ↦ hodd ⟨a, l, ha.1, hl, hm⟩) hk ha.2
+    rw [mem_preimage, he]
+    exact ⟨by omega, by omega⟩
+  push Not at hfin
+  obtain ⟨x, hx⟩ := h
+  have ends (w : Node) (hw : pt i w ∈ V) : f (pt i w) = top ∨ f (pt i w) = bot := by
+    cases he : f (pt i w) with
+    | pt k y => exact (hfin w k y hw he).elim
+    | top => exact .inl rfl
+    | bot => exact .inr rfl
+  obtain ⟨b, hn, hb⟩ : ∃ b : Space, f (pt i x) ≠ b ∧
+      ∀ w, pt i w ∈ V → f (pt i w) ≠ b → f (pt i w) = f (pt i x) := by
+    rcases ends x hx with h | h
+    · exact ⟨bot, by rw [h]; simp, fun w hw hn ↦ ((ends w hw).resolve_right hn).trans h.symm⟩
+    exact ⟨top, by rw [h]; simp, fun w hw hn ↦ ((ends w hw).resolve_left hn).trans h.symm⟩
+  let W := V ∩ f ⁻¹' {b}ᶜ
+  have hw : IsOpen W := hv.inter (isClosed_singleton.isOpen_compl.preimage hf)
+  exact ⟨x, hx, pt i ⁻¹' W, fun _ h' ↦ (open_iff.mp hw).tree _ _ h',
+    ⟨x, hx, hn⟩, fun w h' ↦ hb w h'.1 h'.2⟩
+
+/-- The image of a patch closure has the same constant value. -/
+theorem Patch.neighbour (hf : Continuous f) (hi : i % 2 = 1)
+    (hj : j = i + 1 ∨ j = i - 1) (h : Patch f i t) :
+    ∃ x, pt j x ≠ t ∧ f (pt j x) = t := by
+  obtain ⟨A, ha, hn, hh⟩ := h
+  obtain ⟨x, hx, hc⟩ := hit_even hi hj ha hn t
+  refine ⟨_, hx, (closure_minimal ?_ (isClosed_singleton.preimage hf)) hc⟩
+  rintro _ ⟨y, hy, rfl⟩
+  exact hh y hy
+
+/-- All layers intersect any open set that can propagate from one odd layer
+to either even neighbour, provided it intersects at least one layer. -/
+theorem all_layers {U : Set Space} (ho : IsOpen U) (h : ∃ x, pt i x ∈ U)
+    (step : ∀ k : ℤ, k % 2 = 1 → (∃ x, pt k x ∈ U) → ∀ l : ℤ, l = k + 1 ∨ l = k - 1 →
+      ∃ y, pt l y ∈ U) (j : ℤ) : ∃ y, pt j y ∈ U := by
+  have aux (k : ℤ) (hk : ∃ x, pt k x ∈ U) (l : ℤ) (hl : l = k + 1 ∨ l = k - 1) :
+      ∃ y, pt l y ∈ U := by
+    by_cases he : k % 2 = 1
+    · exact step k he hk l hl
+    obtain ⟨x, hx⟩ := hk
+    obtain ⟨_, hy, y, rfl⟩ := mem_closure_iff.mp (hit_odd (by omega) hl x) _ ho hx
+    exact ⟨y, hy⟩
+  refine Int.inductionOn' j i h ?_ ?_
+  · intro k _ ih; exact aux _ ih _ (.inl rfl)
+  · intro k _ ih; exact aux _ ih _ (.inr rfl)
+
+theorem ends {U : Set Space} (h : ∀ i : ℤ, ∃ x, pt i x ∈ U) :
+    top ∈ closure U ∧ bot ∈ closure U := by
+  constructor
+  · apply mem_closure_iff.mpr
+    intro V hv ht
+    obtain ⟨i, hi⟩ := ((open_iff.mp hv).upper ht).exists
+    obtain ⟨x, hx⟩ := h i
+    exact ⟨_, hi x, hx⟩
+  apply mem_closure_iff.mpr
+  intro V hv ht
+  obtain ⟨i, hi⟩ := ((open_iff.mp hv).lower ht).exists
+  obtain ⟨x, hx⟩ := h i
+  exact ⟨_, hi x, hx⟩
+
+
+private theorem ends_moved (hf : Continuous f) {x : Node} (hx : f (pt i x) ≠ pt i x) :
+    f top = f (pt i x) ∧ f bot = f (pt i x) := by
+  have aux (a : Space) (ha : a = top ∨ a = bot) : f a = f (pt i x) := by
+    by_contra hn
+    obtain ⟨S, T, hs, ht, hfa, hft, hd⟩ := t2_separation hn
+    let V := f ⁻¹' T ∩ {z | f z ≠ z}
+    have hv : IsOpen V := (ht.preimage hf).inter (isOpen_ne_fun hf continuous_id)
+    have h : ∀ k : ℤ, ∃ y, pt k y ∈ V := by
+      refine all_layers hv ⟨x, hft, hx⟩ ?_
+      intro k hk hm j hj
+      obtain ⟨z, hz, hp⟩ := moved_patch hf hv (fun _ h ↦ h.2) hm
+      obtain ⟨w, hw, he⟩ := hp.neighbour hf hk hj
+      refine ⟨w, ?_, fun e ↦ hw (e.symm.trans he)⟩
+      change f (pt j w) ∈ T
+      rw [he]
+      exact hz.1
+    have hc : a ∈ closure V := ha.elim (fun e ↦ e.symm ▸ (ends h).1)
+      (fun e ↦ e.symm ▸ (ends h).2)
+    obtain ⟨z, hz, hz'⟩ := mem_closure_iff.mp hc _ (hs.preimage hf) hfa
+    exact disjoint_left.mp hd hz hz'.1
+  exact ⟨aux _ (.inl rfl), aux _ (.inr rfl)⟩
+
+/-- Every continuous self-map is constant or the identity. -/
+theorem rigid (f : Space → Space) (hf : Continuous f) :
+    f = id ∨ ∃ t, ∀ z, f z = t := by
+  by_cases he : f = id
+  · exact .inl he
+  have hm : {z | f z ≠ z}.Nonempty := by
+    by_contra hn
+    exact he (funext fun z ↦ by_contra fun hz ↦ hn ⟨z, hz⟩)
+  obtain ⟨i, _, x, hx⟩ := odd_meets (isOpen_ne_fun hf continuous_id) hm
+  obtain ⟨ht, hb⟩ := ends_moved hf hx
+  let t := f (pt i x)
+  refine .inr ⟨t, fun z ↦ ?_⟩
+  by_contra hn
+  let U := f ⁻¹' {t}ᶜ
+  have hu : IsOpen U := isClosed_singleton.isOpen_compl.preimage hf
+  have fixed : closure U ⊆ {a | f a = a} := by
+    refine closure_minimal ?_ (isClosed_eq hf continuous_id)
+    rintro (a | a | ⟨k, y⟩) ha
+    · exact (ha hb).elim
+    · exact (ha ht).elim
+    change f (pt k y) = pt k y
+    by_contra h
+    exact ha ((ends_moved hf h).1.symm.trans ht)
+  obtain ⟨k, _, hk⟩ := odd_meets hu ⟨z, hn⟩
+  have hall : ∀ j : ℤ, ∃ y, pt j y ∈ U := by
+    refine all_layers hu hk ?_
+    intro l hl hm j hj
+    have ha : TreeOpen l (pt l ⁻¹' U) := fun _ h ↦ (open_iff.mp hu).tree _ _ h
+    obtain ⟨w, hw, hc⟩ := hit_even hl hj ha hm t
+    have he : f (pt j w) = pt j w := fixed (closure_mono (image_preimage_subset _ _) hc)
+    exact ⟨w, fun e ↦ hw (he.symm.trans e)⟩
+  have he : f top = top := fixed (ends hall).1
+  have he' : f bot = bot := fixed (ends hall).2
+  exact Space.noConfusion (he.symm.trans (ht.trans (hb.symm.trans he')))
+
+instance : CountableEndomorphisms Space := by
+  let g : Option Space → C(Space, Space)
+    | none => ContinuousMap.id _
+    | some t => ContinuousMap.const _ t
+  have hs : Function.Surjective g := by
+    intro f
+    rcases rigid f f.continuous with h | ⟨t, h⟩
+    · exact ⟨none, ContinuousMap.ext fun x ↦ (congrFun h x).symm⟩
+    exact ⟨some t, ContinuousMap.ext fun x ↦ (h x).symm⟩
+  exact ⟨hs.countable⟩
+
+theorem infinite_space : ¬Finite Space := fun h ↦ Infinite.not_finite h
+
+end TopologyByExample.Kannan

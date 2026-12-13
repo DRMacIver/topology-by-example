@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0843
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0843.countability
+notes: >-
+  Following the finite-coordinate method of Okunev and Krupski, stratify the first function space by
+  the least size of a finite witness at a fixed tolerance. Each stratum has character bounded by the
+  larger of ℵ₀ and the size of the other domain. Baire category on bounded functions forces one
+  stratum to use every coordinate. See Krupski, On the t-equivalence relation, arXiv:1207.6699, §2,
+  for the decomposition method. Claude Opus 5.5 reviewed the Lean proof.

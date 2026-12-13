@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Spaces.HeDcpo
 public import TopologyByExample.Theorems.ScottBoolBridge
 public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Domains
 
 /-!
 # A locally compact non-sober Scott dcpo for TBE-OP-1414 and TBE-OP-5124

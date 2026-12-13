@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
-public import TopologyByExample.OpenProblems.Solutions.TbeOp0626.Closed
+public import TopologyByExample.Spaces.CountableScottLattice.Closed
 
 /-!
 # A countable complete lattice whose Scott topology is not sober

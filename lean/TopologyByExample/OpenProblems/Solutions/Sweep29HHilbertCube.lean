@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.PolishSpacesKeller
-public import TopologyByExample.OpenProblems.Solutions.Sweep29HTwoHomogeneous
+public import TopologyByExample.Theorems.StrongTwoHomogeneity
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Order.ProjIcc

@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.AnalyticBaire
-public import TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.Effros
+public import TopologyByExample.Theorems.Effros
 public import TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.QuasiInterior
 public import TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.CompactSection
 public import TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.PathFamily

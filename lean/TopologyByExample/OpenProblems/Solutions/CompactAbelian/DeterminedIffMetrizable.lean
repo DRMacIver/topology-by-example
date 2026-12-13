@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.PeterWeyl
+public import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
 public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.SeparableQuotient
 public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.NotDetermined
 public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.MetrizableDetermined

@@ -237,6 +237,31 @@ end RowCoding
 
 open RowCoding
 
+/-- The degree levels are unbounded. On arbitrarily high blocks with sufficiently
+large row degrees, the test number can be prescribed on each row of a rectangle.
+It depends only on the row and the oscillation count. -/
+public theorem exists_rowTests {o : Ω → Ω → ℕ} (ho : BlockOsc o) :
+    ∃ (d : Ω → ℕ) (ψ : Ω → ℕ → ℕ),
+      (∀ n : ℕ, ∀ γ : Ω, ∃ α, γ < α ∧ n ≤ d α) ∧
+      ∀ (k l : ℕ) (A : Set (Fin k → Ω)) (B : Set (Fin l → Ω)),
+        (∀ γ, ∃ a ∈ A, ∀ i, γ < a i) → (∀ γ, ∃ b ∈ B, ∀ j, γ < b j) →
+        (∀ a ∈ A, Function.Injective a) → (∀ a ∈ A, ∀ i, l ≤ d (a i)) →
+        ∀ t : Fin k → ℕ, ∃ a ∈ A, ∃ b ∈ B, (∀ i j, a i < b j) ∧
+          ∀ i j, ψ (a i) (o (a i) (b j)) = t i := by
+  obtain ⟨d, z, hd, hz⟩ := exists_data
+  choose ε hε havoid using exists_radius
+  refine ⟨d, firstTest d ε z, hd, ?_⟩
+  intro k l A B hA hB hAinj hdeg t
+  let P : ℕ → (Fin k → Ω) → Prop := fun N a ↦
+    ∀ s : Fin k → Fin l → ℕ, ∃ m ≤ N, ∀ i j, firstTest d ε z (a i) (s i j + m) = t i
+  obtain ⟨N, hA'⟩ := thin hA P fun a ha ↦
+    exists_bound hz hε havoid a (hAinj a ha) (hdeg a ha) t
+  obtain ⟨a, ⟨ha, hN⟩, b, hb, hlt, hosc⟩ := ho k l _ _ hA' hB N
+  obtain ⟨m, hm, htest⟩ := hN (fun i j ↦ o (a i) (b 0 j))
+  let r : Fin (N + 1) := ⟨m, Nat.lt_succ_of_le hm⟩
+  refine ⟨a, ha, b r, hb r, fun i j ↦ hlt i j r, fun i j ↦ ?_⟩
+  rw [hosc, show r.val = m from rfl, htest]
+
 /-- Moore's finite block oscillation property gives colorings with a prescribed
 finite pattern on any rectangle respecting the degree of each row. -/
 public theorem exists_rowPattern (D : Type) [Finite D] [Nonempty D] (h : ∃ c, BlockOsc c) :

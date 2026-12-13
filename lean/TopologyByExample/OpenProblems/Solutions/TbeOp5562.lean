@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Analysis.Convex.PathConnected
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 

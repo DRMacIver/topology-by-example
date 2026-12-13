@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4188
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0473.not_product_countably_tight_groups
+notes: >-
+  Take the two-element indexed product of the Fréchet–Urysohn group of TBE-OP-0473. Its product
+  topology is homeomorphic to the ordinary square, where countable o-tightness fails. Claude Opus
+  5.5 reviewed the Lean proof.

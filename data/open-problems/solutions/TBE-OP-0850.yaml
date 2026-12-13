@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0850
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0850.op0850
+notes: >-
+  The discrete natural numbers admit no pseudocompact Tychonoff t-equivalent. Their pointwise
+  function space is Baire and nowhere locally compact. For a Tychonoff space with Baire pointwise
+  function space, each functionally bounded subset is finite. The proof generalizes the category
+  argument in DiscreteCpStability. The obstruction for a compact target also follows from
+  t-invariance of discreteness, attributed to Tkachuk by Gul’ko and Khmyleva (1986), p. 896. Claude
+  Opus 5.5 reviewed the Lean proof.
