@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 
 /-!
 # Helly space modulo the double arrow is locally path connected

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ChenDcpo
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Domains
 
 /-!
 # The Scott-space separations TBE-OP-4889 and TBE-OP-5123

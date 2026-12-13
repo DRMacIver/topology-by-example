@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
 public import TopologyByExample.OpenProblems.Solutions.Sweep30F2Toolkit
 public import TopologyByExample.Spaces.CompleteErdosInfinity
 public import TopologyByExample.Spaces.RSWPol

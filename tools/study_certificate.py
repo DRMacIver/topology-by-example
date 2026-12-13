@@ -634,7 +634,10 @@ def render_shared_theory(content, module):
     """Emit the common topology-to-Boolean facts once, without a study certificate."""
     data = canonical_theory(content)
     body = render_topology(content, data, expose_interface=True, facts_only=True)
-    modules = [*_TOPOLOGY_IMPORTS, _FRAMEWORK, *needed_hand_written_modules(body)]
+    # Proof terms cite their providers explicitly. Pulling in every global
+    # instance here makes unrelated new instances invalidate every study.
+    modules = [*_TOPOLOGY_IMPORTS, _FRAMEWORK,
+               *needed_hand_written_modules(body, include_core_instances=False)]
     # Only property definitions occur in the exported interface. Proof providers
     # remain private so every study need not load their full public environments.
     interface = "\n".join(line for line in body.splitlines() if line.startswith("def proposition "))

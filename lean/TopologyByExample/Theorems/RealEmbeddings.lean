@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.ClosureComplementComplement
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.OpenProblems.Solutions.TbeOp5708
+public import TopologyByExample.Spaces.RealDirectSumCountability
 
 /-!
 # Subspaces of the real line and a failure of first countability

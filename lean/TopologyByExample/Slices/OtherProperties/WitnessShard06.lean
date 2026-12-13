@@ -63,6 +63,7 @@ public import TopologyByExample.Spaces.DeletedIntegerContinuum
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedRadius
+import TopologyByExample.Spaces.DeletedRatNiemytzkiHomeomorphisms
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
 public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
@@ -107,11 +108,9 @@ import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
-public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SuslinCantorCone
-public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
@@ -141,7 +140,6 @@ import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
 import TopologyByExample.Theorems.DiscreteCompactExtension
 import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
-import TopologyByExample.Theorems.DiscreteNaturalsPower
 import TopologyByExample.Theorems.DispersionPoint
 import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 import TopologyByExample.Theorems.DomainTheoryProperties
@@ -149,6 +147,7 @@ import TopologyByExample.Theorems.DoubleJones
 import TopologyByExample.Theorems.Dowker
 import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
@@ -204,7 +203,6 @@ import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallClasses
-import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
 import TopologyByExample.Theorems.StationaryOrdinal
@@ -219,7 +217,6 @@ public import TopologyByExample.Theorems.UniformCone
 import TopologyByExample.Theorems.WithTopology
 import TopologyByExample.Theorems.ZeroSetCompactness
 import TopologyByExample.Theorems.ZeroSets
-import TopologyByExample.OpenProblems.Solutions.TbeOp5970
 /-!
 Generated witness proof shard 06 for explicit study spaces.
 
@@ -13025,7 +13022,7 @@ private theorem fact4928 : ¬(TopologicalSpace.MetrizableSpace (sp30)) :=
   have _h12139 : Nonempty TopologyByExample.DoubledDiscreteReals.Space := condition4886
   propLogic38 _ _ _ fact4927 («conditional_rule.product-metrizable» (X := (TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew)) (Y := (TopologyByExample.DoubledDiscreteReals.Space)))
 private theorem fact4929 : T2Space TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew := inferInstance
-private theorem fact4930 : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew) := TopologyByExample.OpenProblems.Solutions.TbeOp5970.disproved
+private theorem fact4930 : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew) := TopologyByExample.OpenProblems.Solutions.TbeOp5970.not_compactOpenHomeoGroup
 private theorem fact4931 : ¬(CompactSpace TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew) :=
   propLogic2 _ _ _ fact4929 fact4930 (fun _ _ ↦ «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X := (TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew)))
 private theorem fact4932 : ¬(CompactSpace (sp30)) :=

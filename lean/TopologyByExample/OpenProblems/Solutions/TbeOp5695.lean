@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.LinearHomeomorphisms
+public import TopologyByExample.OpenProblems.FrontierMined.NamedNOPQ
+public import TopologyByExample.Theorems.LinearHomeomorphisms
 
 /-!
 # TBE-OP-5695: the Euclidean plane is strongly 2-homogeneous

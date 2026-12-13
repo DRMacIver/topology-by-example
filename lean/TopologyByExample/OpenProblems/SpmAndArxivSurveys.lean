@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.ScottDefinitions
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import Mathlib.Topology.Instances.ENat
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
@@ -291,14 +292,6 @@ abbrev AreMEquivalent (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] : P
     (∀ (H : Type) [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [T2Space H]
       (g : Y → H), Continuous g → ∃! ψ : G →* H, Continuous ψ ∧ ∀ y, ψ (iY y) = g y)
 
-/-- Specialization preorder `x ≤_τ y` in a topological space (`x ∈ closure {y}`). -/
-abbrev SpecLe {X : Type u} [TopologicalSpace X] (x y : X) : Prop :=
-  x ∈ closure ({y} : Set X)
-
-/-- A poset `P` is a *dcpo* if every nonempty directed subset has a least upper bound. -/
-abbrev IsDCPO (P : Type u) [PartialOrder P] : Prop :=
-  ∀ D : Set P, D.Nonempty → DirectedOn (· ≤ ·) D → ∃ s : P, IsLUB D s
-
 /-- A dcpo `P` is *meet-continuous* if it has binary infima and binary inf distributes over
 directed suprema. -/
 abbrev IsMeetContinuousDCPO (P : Type u) [SemilatticeInf P] : Prop :=
@@ -309,15 +302,6 @@ abbrev IsMeetContinuousDCPO (P : Type u) [SemilatticeInf P] : Prop :=
 abbrev IsCompleteBooleanLattice (B : Type u) [CompleteLattice B] : Prop :=
   (∀ a b c : B, a ⊓ (b ⊔ c) = (a ⊓ b) ⊔ (a ⊓ c)) ∧
   ∀ a : B, ∃ b : B, a ⊓ b = ⊥ ∧ a ⊔ b = ⊤
-
-/-- A subset `U` of a poset `P` is *Scott open*. -/
-abbrev IsScottOpen {P : Type u} [PartialOrder P] (U : Set P) : Prop :=
-  (∀ x ∈ U, ∀ y : P, x ≤ y → y ∈ U) ∧
-  ∀ D : Set P, D.Nonempty → DirectedOn (· ≤ ·) D → ∀ s : P, IsLUB D s → s ∈ U → (D ∩ U).Nonempty
-
-/-- A topology `t` on a poset `P` is its *Scott topology* `ΣP`. -/
-abbrev IsScottTopology {P : Type u} [PartialOrder P] (t : TopologicalSpace P) : Prop :=
-  ∀ U : Set P, @IsOpen P t U ↔ IsScottOpen U
 
 /-- A nonempty closed subset `F` of a `T₀` space `X` is a *Rudin set* if there is a filtered
 family of compact saturated sets meeting every open neighborhood of `F` minimally. -/
@@ -388,14 +372,6 @@ abbrev IsKBoundedSober (X : Type u) [TopologicalSpace X] : Prop :=
   T0Space X ∧ ∀ F : Set X, F.Nonempty → IsClosed F → IsPreirreducible F →
     (∃ s : X, (∀ x ∈ F, SpecLe x s) ∧ ∀ y : X, (∀ x ∈ F, SpecLe x y) → SpecLe s y) →
     ∃! x : X, F = closure ({x} : Set X)
-
-/-- A `T₀` space `X` is *co-sober* if every `k`-irreducible nonempty compact saturated set is
-the upper set `↑x` of a unique point `x ∈ X`. -/
-abbrev IsCoSoberSpace (X : Type u) [TopologicalSpace X] : Prop :=
-  T0Space X ∧ ∀ K : Set X, K.Nonempty → IsCompact K → IsSaturatedSet K →
-    (∀ K₁ K₂ : Set X, K₁.Nonempty → IsCompact K₁ → IsSaturatedSet K₁ →
-      K₂.Nonempty → IsCompact K₂ → IsSaturatedSet K₂ → K = K₁ ∪ K₂ → K = K₁ ∨ K = K₂) →
-    ∃! x : X, K = {y : X | SpecLe x y}
 
 /-- A reflection `μ : X → R` of a `T₀` space `X` into a class `ℋ` of `T₀` spaces. -/
 abbrev IsReflectionIn (ℋ : ∀ (Y : Type), TopologicalSpace Y → Prop)

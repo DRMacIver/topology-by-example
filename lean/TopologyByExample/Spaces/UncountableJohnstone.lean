@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
+public import TopologyByExample.Theorems.ScottDefinitions
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.DomainTheoryProperties
 
@@ -750,11 +750,5 @@ theorem baireSpace : @BaireSpace UncountableJohnstone scottTopology := by
   exact hβ n _ (le_trans (hδ ⟨n, rfl⟩) (le_max_left _ _))
 
 end UncountableJohnstone
-
-/-- **TBE-OP-0427** holds: there exists a dcpo whose Scott space is well-filtered yet not sober. -/
-theorem proved : SpmAndArxivSurveys.XuZhaoWellFilteredDcpoNotSober :=
-  ⟨UncountableJohnstone, UncountableJohnstone.instPartialOrder, UncountableJohnstone.scottTopology,
-    UncountableJohnstone.isDCPO, UncountableJohnstone.isScottTopology_scottTopology,
-    UncountableJohnstone.isWellFilteredSpace, UncountableJohnstone.not_isSoberSpace⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0427

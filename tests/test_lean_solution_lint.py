@@ -60,3 +60,11 @@ def test_linter_failure_is_fatal_and_cleans_up(project, monkeypatch):
     with pytest.raises(subprocess.CalledProcessError):
         lint.main()
     assert not list((lint.LIB / "TopologyByExample").iterdir())
+
+
+def test_changed_modules_only(project, monkeypatch):
+    selected = ["TopologyByExample.Spaces.Example", project[0]]
+    checked = []
+    monkeypatch.setattr(lint, "lint_batch", checked.extend)
+    lint.main(selected)
+    assert checked == selected

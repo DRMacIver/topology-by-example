@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
 public import TopologyByExample.Spaces.CompleteQBranchingTree.Basic
 public import TopologyByExample.Spaces.CompleteQBranchingTree.Noncompact
 public import TopologyByExample.Theorems.PolishSpacesProperties

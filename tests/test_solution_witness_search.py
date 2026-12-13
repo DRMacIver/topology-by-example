@@ -34,7 +34,7 @@ end {module}
 """)
     expected = [("alpha", False), ("beta", True)]
     assert miner.catalogue_targets(c, [entry], tmp_path) == ({"p": expected}, {}, [])
-    index = ExistingOpenProblemsIndex(c, tmp_path / "catalogue.json", tmp_path / "FrontierMined.lean")
+    index = ExistingOpenProblemsIndex(c, tmp_path / "catalogue.json", tmp_path / "FrontierMined" / "Admissions.lean")
     assert index.query_already_covered(expected) == f"{prefix}01"
 
 
@@ -51,7 +51,7 @@ def test_compact_open_cell_index(tmp_path):
 end TopologyByExample.OpenProblems.CompactOpenQuestions
 """)
     assert miner.catalogue_targets(c, [entry], tmp_path) == ({}, {"p": ("s001", "alpha")}, [])
-    index = ExistingOpenProblemsIndex(c, tmp_path / "catalogue.json", tmp_path / "FrontierMined.lean")
+    index = ExistingOpenProblemsIndex(c, tmp_path / "catalogue.json", tmp_path / "FrontierMined" / "Admissions.lean")
     assert ("s001", "alpha") in index.existing_space_props
 
 

@@ -5,9 +5,9 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 public import TopologyByExample.Operators.Product
-public import TopologyByExample.OpenProblems.Solutions.CompactOpenPermutations
+public import TopologyByExample.Theorems.CompactOpenPermutations
 
 /-!
 # Homeomorphisms of a discrete sum of Sierpiński spaces
