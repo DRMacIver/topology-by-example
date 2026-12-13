@@ -73,6 +73,7 @@ public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.RationalIntervalsUpperSetSpace
 public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RudinPart01
 public import TopologyByExample.Spaces.RudinPart02
 public import TopologyByExample.Spaces.RudinPart03
@@ -199,6 +200,7 @@ public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities

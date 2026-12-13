@@ -52,6 +52,7 @@ public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Theorems.AbelianSummands
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
+public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AntiSequential
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -410,6 +411,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGr
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
     TopologyByExample.AdmitsHSpaceStructure X :=
     TopologyByExample.CWComplexes.admitsTopologicalGroupStructure_admitsHSpaceStructure
+-- adp2-equals-ap: The asymmetric almost disjointness principle cardinal $\mathfrak{adp}_2$ equals $\mathfrak{ap}$
+noncomputable example := @TopologyByExample.AlmostDisjointnessPrinciples.adp2_eq_ap
+assert_standard_axioms TopologyByExample.AlmostDisjointnessPrinciples.adp2_eq_ap
 -- aleph-zero-space-implies-countable-k-network: $\aleph_0$-spaces have a countable $k$-network
 example (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) :
     TopologyByExample.CountableKNetwork X :=

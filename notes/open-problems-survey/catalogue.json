@@ -3514,8 +3514,8 @@
       ],
       "source_id": "todorcevic-1989-partition",
       "locator": "Ch. 3, Conjecture (M); also moore-l-space-problem, Conjecture 4",
-      "axioms_or_forcing_note": "Moore's (2006) ZFC L-space L has an uncountable discrete subspace in L × L (Theorem 7.12), leaving Conjecture (M) and Moore's Conjecture 4 (under PFA, every regular space whose square has countable spread is hereditarily separable and hereditarily Lindelöf) wide open.",
-      "status_notes": "Flagship surviving open problem of the S/L-space theory after Moore's 2006 L-space solution.",
+      "axioms_or_forcing_note": "Moore's (2006) ZFC L-space L has an uncountable discrete subspace in L × L (Theorem 7.12), leaving Conjecture (M) and Moore's Conjecture 4 (under PFA, every regular space whose square has countable spread is hereditarily separable and hereditarily Lindelöf) open; both were later refuted in ZFC (Shani 2016, crediting an earlier announcement of Peng and Wu).",
+      "status_notes": "Refuted in ZFC (Shani 2016, crediting an earlier announcement of Peng and Wu); formerly the flagship surviving open problem of the S/L-space theory after Moore's 2006 L-space solution.",
       "rank": 18,
       "id": "TBE-OP-0018"
     },
@@ -7517,8 +7517,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 3.6.3, Sec. 3.6, p. 193",
-      "axioms_or_forcing_note": "ZFC (a central problem on whether Raikov completeness is a purely topological invariant in the class of topological groups).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Disproved for the statement as catalogued. Let P be the positive hyperreals, a linear order with no largest element in which every countable set is bounded. With the tail topology, the group of finitely supported functions from P to the hyperreals is Raĭkov-complete, the even-parity subgroup of the finitely supported functions from P to ℤ/2 is not (it is not closed in the Hausdorff group of all such functions), and the two groups are homeomorphic. The printed wording of Open Problem 3.6.3 was not consulted, and no published resolution was located in a brief search.",
       "rank": 160,
       "id": "TBE-OP-0160"
     },
@@ -8052,8 +8052,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 6 (Gruenhage), Question 3.1(b), p. 91; also todorcevic-1989-partition, Ch. 3, Conjecture (M)",
-      "axioms_or_forcing_note": "Refuted under CH (Michael's bow-tie space) and under MA(ω_1) (Ciesielski), and requires b = ω_2; consistency with PFA remains open.",
-      "status_notes": "Open whether consistent.",
+      "axioms_or_forcing_note": "ZFC refutation; no forcing hypothesis is used.",
+      "status_notes": "Negative in ZFC. A cosmic space is hereditarily separable and hereditarily Lindelöf, so the cosmic form of Conjecture (M) implies the original form, which TBE-OP-0018 refutes with a regular nonseparable T₁ space, built from Shani's two-column coloring, whose square has countable spread. The refutation uses no hypothesis beyond ZFC, so the consistency question has a negative answer.",
       "rank": 179,
       "id": "TBE-OP-0179"
     },
@@ -11458,7 +11458,7 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 89,
       "tier": "A",
-      "statement_prose": "Is every monotonically normal space a K_0-space (meaning every closed subspace admits an open-set extension operator sending the empty set to the empty set and preserving disjointness)?",
+      "statement_prose": "Is every monotonically normal space a K_0-space (meaning every closed subspace admits an open-set extension operator sending the empty set to the empty set and preserving finite intersections of open sets)?",
       "standing_assumptions": [
         "Monotonically normal T_1 space"
       ],
@@ -11467,8 +11467,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 14, Section 3, p. 249",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Every acyclically monotonically normal space (including GO-spaces, stratifiable spaces, and elastic spaces) is K_0; a counterexample here would also refute Roscoe's acyclic monotone normality conjecture. Formalization corrected on 2026-12-11 (issue #46). The K₀ extension operator preserves intersections of open sets.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Negative in ZFC. The negative answer is the title result of M. E. Rudin, A cyclic monotonically normal space which is not K₀, Proc. Amer. Math. Soc. 119 (1993), 303–307. The Lean proof shows that the presentation of her ternary-tree space used for TBE-OP-0218 (a variant in which each node is replaced by a discrete set of copies and the mirror-image sibling is used) admits no K₀ operator for its closed set of branches. The argument formalized is a reconstruction and was not compared with the proof in the paper. The K₀ operator of the Lean statement preserves finite intersections of open sets.",
       "rank": 300,
       "id": "TBE-OP-0300"
     },
@@ -64193,8 +64193,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 16 (Gruenhage-Moore), Question 17(a), p. 155; OPIT I Ch. 6, Question 3.1(b), p. 91",
-      "axioms_or_forcing_note": "False under CH (Michael's bow-tie space) and MA(aleph_1) (Ciesielski); consistency under PFA is open.",
-      "status_notes": "Open consistency problem; closely linked to Todorcevic's theorem on compacta whose squares have countable spread.",
+      "axioms_or_forcing_note": "ZFC refutation; no forcing hypothesis is used.",
+      "status_notes": "Negative in ZFC. A square of countable spread has no uncountable discrete subspace, so the statement implies the cosmic form of Todorčević's Conjecture (M) (TBE-OP-0179), which is refuted through the original form (TBE-OP-0018) by a regular nonseparable T₁ space, built from Shani's two-column coloring, whose square has countable spread.",
       "rank": 2185,
       "id": "TBE-OP-2185"
     },

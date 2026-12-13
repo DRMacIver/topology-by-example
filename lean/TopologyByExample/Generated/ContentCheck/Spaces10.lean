@@ -86,6 +86,7 @@ public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.Rationals
 public import TopologyByExample.Spaces.RefinedErdosInfinity
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StrongUltrafilter
 public import TopologyByExample.Spaces.Telophase
@@ -236,6 +237,7 @@ public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.RealSubspaceEmbeddings
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded

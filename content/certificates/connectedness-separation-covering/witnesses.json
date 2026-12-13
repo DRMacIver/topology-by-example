@@ -1,0 +1,5799 @@
+{
+  "format": "topology-by-example.sparse-witnesses.v1",
+  "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
+  "shared_theory_module": "TopologyByExample.Generated.StudyTheory",
+  "witnesses": [
+    {
+      "pattern": "000000000000000000000000000000",
+      "recipe": "sum(mysior-space, nested-interval)"
+    },
+    {
+      "pattern": "100000000000000000000000000000",
+      "recipe": "sum(integer-broom, radial-plane)"
+    },
+    {
+      "pattern": "110000000000000000000000000000",
+      "recipe": "sum(radial-plane, two-limit-sequence)"
+    },
+    {
+      "pattern": "111000000000000000000000000000",
+      "recipe": "product(misra-e0, radial-plane)"
+    },
+    {
+      "pattern": "111100000000000000000000000000",
+      "recipe": "sum(radial-plane, roy-lattice-space)"
+    },
+    {
+      "pattern": "111110000000000000000000000000",
+      "recipe": "sum(omega-one, radial-plane)"
+    },
+    {
+      "pattern": "000001000000000000000000000000",
+      "recipe": "sum(mysior-space, indiscrete-loop-blowup(rudin-dowker-space))"
+    },
+    {
+      "pattern": "111101000000000000000000000000",
+      "recipe": "sum(omega-one, hewitt-condensed-rudin-arc)"
+    },
+    {
+      "pattern": "111111000000000000000000000000",
+      "recipe": "sum(mysior-space, reals-continuum-power)"
+    },
+    {
+      "pattern": "000001100000000000000000000000",
+      "recipe": "indiscrete-loop-blowup(naturals-continuum-power)"
+    },
+    {
+      "pattern": "111111100000000000000000000000",
+      "recipe": "sum(naturals-continuum-power, uniform-cone(naturals-continuum-power))"
+    },
+    {
+      "pattern": "000000010000000000000000000000",
+      "recipe": "sum(integer-broom, nested-interval)"
+    },
+    {
+      "pattern": "100000010000000000000000000000",
+      "recipe": "sum(gao-space, rationals)"
+    },
+    {
+      "pattern": "000001110000000000000000000000",
+      "recipe": "indiscrete-loop-blowup(rudin-dowker-space)"
+    },
+    {
+      "pattern": "111111110000000000000000000000",
+      "recipe": "sum(unit-interval, rudin-dowker-space)"
+    },
+    {
+      "pattern": "000000011000000000000000000000",
+      "recipe": "sum(nested-interval, omega-one)"
+    },
+    {
+      "pattern": "100000011000000000000000000000",
+      "recipe": "sum(omega-one, right-order-reals)"
+    },
+    {
+      "pattern": "000001111000000000000000000000",
+      "recipe": "sum(double-pointed-reals, balogh-dowker)"
+    },
+    {
+      "pattern": "111111111000000000000000000000",
+      "recipe": "sum(balogh-dowker, real-line)"
+    },
+    {
+      "pattern": "000000000010000000000000000000",
+      "recipe": "indiscrete-loop-blowup(ultrafilter-attachment-punctured-fan-naturals-power)"
+    },
+    {
+      "pattern": "100000000010000000000000000000",
+      "recipe": "wedge(khalimsky-line, knaster-rudin-bouquet)"
+    },
+    {
+      "pattern": "110000000010000000000000000000",
+      "recipe": "product(opc-rationals, radial-plane)"
+    },
+    {
+      "pattern": "111000000010000000000000000000",
+      "recipe": "wedge(kirch-space, uniform-cone(rudin-dowker-space))"
+    },
+    {
+      "pattern": "111100000010000000000000000000",
+      "recipe": "wedge(radial-plane, roy-lattice-space)"
+    },
+    {
+      "pattern": "111110000010000000000000000000",
+      "recipe": "wedge(knaster-kuratowski-fan, radial-plane)"
+    },
+    {
+      "pattern": "000001000010000000000000000000",
+      "recipe": "indiscrete-loop-blowup(corkscrew-dispersion-tree-rudin)"
+    },
+    {
+      "pattern": "111101000010000000000000000000",
+      "recipe": "wedge(warsaw-circle, hewitt-tpd-rudin-bernstein)"
+    },
+    {
+      "pattern": "111111000010000000000000000000",
+      "recipe": "wedge(knaster-deleted-corkscrew-bouquet, rudin-arc-space)"
+    },
+    {
+      "pattern": "000001100010000000000000000000",
+      "recipe": "indiscrete-loop-blowup(pathless-cone(naturals-continuum-power))"
+    },
+    {
+      "pattern": "111111100010000000000000000000",
+      "recipe": "wedge(unit-interval, pathless-cone(naturals-continuum-power))"
+    },
+    {
+      "pattern": "000000010010000000000000000000",
+      "recipe": "product(indiscrete-pair, scattered-omega-one-nat-tail)"
+    },
+    {
+      "pattern": "100000010010000000000000000000",
+      "recipe": "wedge(integer-broom, knaster-rudin-bouquet)"
+    },
+    {
+      "pattern": "000001110010000000000000000000",
+      "recipe": "indiscrete-loop-blowup(knaster-rudin-bouquet)"
+    },
+    {
+      "pattern": "111111110010000000000000000000",
+      "recipe": "wedge(unit-interval, knaster-rudin-bouquet)"
+    },
+    {
+      "pattern": "000000011010000000000000000000",
+      "recipe": "indiscrete-tail-blowup(wedge(mixed-ray, wedge(knaster-kuratowski-fan, pseudo-arc)))"
+    },
+    {
+      "pattern": "100000011010000000000000000000",
+      "recipe": "wedge(mixed-ray, wedge(knaster-kuratowski-fan, warsaw-circle))"
+    },
+    {
+      "pattern": "000001111010000000000000000000",
+      "recipe": "wedge(balogh-arc-space, wedge(indiscrete-loop-blowup(closed-long-ray), pseudo-arc))"
+    },
+    {
+      "pattern": "111111111010000000000000000000",
+      "recipe": "wedge(balogh-arc-space, wedge(closed-long-ray, pseudo-arc))"
+    },
+    {
+      "pattern": "000000000011000000000000000000",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(ultrafilter-attachment-punctured-fan-naturals-power))"
+    },
+    {
+      "pattern": "100000000011000000000000000000",
+      "recipe": "wedge(integer-broom, radial-plane)"
+    },
+    {
+      "pattern": "110000000011000000000000000000",
+      "recipe": "wedge(warsaw-circle, everywhere-doubled-line)"
+    },
+    {
+      "pattern": "000001000011000000000000000000",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(corkscrew-dispersion-tree-rudin))"
+    },
+    {
+      "pattern": "000001100011000000000000000000",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(naturals-continuum-power))"
+    },
+    {
+      "pattern": "000000010011000000000000000000",
+      "recipe": "wedge(integer-broom, indiscrete-loop-blowup(rudin-arc-space))"
+    },
+    {
+      "pattern": "100000010011000000000000000000",
+      "recipe": "wedge(integer-broom, rudin-arc-space)"
+    },
+    {
+      "pattern": "000001110011000000000000000000",
+      "recipe": "wedge(warsaw-circle, indiscrete-tail-blowup(rudin-arc-space))"
+    },
+    {
+      "pattern": "000000011011000000000000000000",
+      "recipe": "wedge(mixed-ray, indiscrete-loop-blowup(open-extension(rationals)))"
+    },
+    {
+      "pattern": "100000011011000000000000000000",
+      "recipe": "wedge(mixed-ray, wedge(open-extension(open-extension(rationals)), long-circle))"
+    },
+    {
+      "pattern": "000001111011000000000000000000",
+      "recipe": "wedge(balogh-arc-space, wedge(indiscrete-tail-blowup(long-circle), indiscrete-tail-blowup(warsaw-circle)))"
+    },
+    {
+      "pattern": "000000000011100000000000000000",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(ultrafilter-attachment-punctured-fan-naturals-power))"
+    },
+    {
+      "pattern": "100000000011100000000000000000",
+      "recipe": "uniform-cone(dispersion-tail-solomon-scattered)"
+    },
+    {
+      "pattern": "110000000011100000000000000000",
+      "recipe": "uniform-cone(ultrafilter-attachment-punctured-fan-naturals-power)"
+    },
+    {
+      "pattern": "111000000011100000000000000000",
+      "recipe": "uniform-cone(corkscrew-dispersion-tree-non-urysohn-rudin)"
+    },
+    {
+      "pattern": "111100000011100000000000000000",
+      "recipe": "uniform-cone(corkscrew-dispersion-tree-irregular-lattice-rudin)"
+    },
+    {
+      "pattern": "111110000011100000000000000000",
+      "recipe": "wedge(radial-plane, warsaw-circle)"
+    },
+    {
+      "pattern": "000001000011100000000000000000",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(corkscrew-dispersion-tree-rudin))"
+    },
+    {
+      "pattern": "111101000011100000000000000000",
+      "recipe": "uniform-cone(corkscrew-dispersion-tree-rudin)"
+    },
+    {
+      "pattern": "111111000011100000000000000000",
+      "recipe": "uniform-cone(product(mysior-space, naturals-continuum-power))"
+    },
+    {
+      "pattern": "000001100011100000000000000000",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(naturals-continuum-power))"
+    },
+    {
+      "pattern": "111111100011100000000000000000",
+      "recipe": "uniform-cone(naturals-continuum-power)"
+    },
+    {
+      "pattern": "000000010011100000000000000000",
+      "recipe": "wedge(rudin-arc-space, indiscrete-loop-blowup(product(integer-broom, right-order-unit-interval)))"
+    },
+    {
+      "pattern": "100000010011100000000000000000",
+      "recipe": "wedge(rudin-arc-space, wedge(right-order-unit-interval, alexandroff-square))"
+    },
+    {
+      "pattern": "000001110011100000000000000000",
+      "recipe": "wedge(warsaw-circle, indiscrete-loop-blowup(rudin-arc-space))"
+    },
+    {
+      "pattern": "111111110011100000000000000000",
+      "recipe": "wedge(warsaw-circle, rudin-arc-space)"
+    },
+    {
+      "pattern": "000000011011100000000000000000",
+      "recipe": "wedge(mixed-ray, indiscrete-loop-blowup(open-extension(product(warsaw-circle, indiscrete-reals))))"
+    },
+    {
+      "pattern": "100000011011100000000000000000",
+      "recipe": "wedge(mixed-ray, wedge(open-extension(warsaw-circle), long-circle))"
+    },
+    {
+      "pattern": "000001111011100000000000000000",
+      "recipe": "wedge(balogh-arc-space, wedge(indiscrete-loop-blowup(long-circle), uniform-cone(sum(double-arrow, pseudo-arc))))"
+    },
+    {
+      "pattern": "111111111011100000000000000000",
+      "recipe": "wedge(balogh-arc-space, wedge(long-circle, uniform-cone(sum(double-arrow, pseudo-arc))))"
+    },
+    {
+      "pattern": "000000000000010000000000000000",
+      "recipe": "sum(kirch-space, nested-interval)"
+    },
+    {
+      "pattern": "100000000000010000000000000000",
+      "recipe": "sum(kirch-space, right-order-reals)"
+    },
+    {
+      "pattern": "110000000000010000000000000000",
+      "recipe": "sum(cofinite-naturals, radial-plane)"
+    },
+    {
+      "pattern": "111000000000010000000000000000",
+      "recipe": "sum(kirch-space, radial-plane)"
+    },
+    {
+      "pattern": "111100000000010000000000000000",
+      "recipe": "sum(radial-plane, hewitt-bernstein-tpd)"
+    },
+    {
+      "pattern": "111110000000010000000000000000",
+      "recipe": "sum(long-circle, radial-plane)"
+    },
+    {
+      "pattern": "000001000000010000000000000000",
+      "recipe": "sum(indiscrete-pair, hewitt-tpd-rudin-bernstein)"
+    },
+    {
+      "pattern": "111101000000010000000000000000",
+      "recipe": "sum(unit-interval, hewitt-tpd-rudin-bernstein)"
+    },
+    {
+      "pattern": "111111000000010000000000000000",
+      "recipe": "sum(deleted-bernstein-niemytzki-corkscrew, sum(closed-long-ray, reals-continuum-power))"
+    },
+    {
+      "pattern": "000001100000010000000000000000",
+      "recipe": "sum(long-circle, indiscrete-loop-blowup(reals-continuum-power))"
+    },
+    {
+      "pattern": "111111100000010000000000000000",
+      "recipe": "sum(long-circle, reals-continuum-power)"
+    },
+    {
+      "pattern": "000000010000010000000000000000",
+      "recipe": "sum(gao-space, indiscrete-reals)"
+    },
+    {
+      "pattern": "100000010000010000000000000000",
+      "recipe": "sum(right-order-reals, omega-one-tail-kirch)"
+    },
+    {
+      "pattern": "000001110000010000000000000000",
+      "recipe": "sum(indiscrete-pair, rudin-bernstein-space)"
+    },
+    {
+      "pattern": "111111110000010000000000000000",
+      "recipe": "sum(long-circle, rudin-arc-space)"
+    },
+    {
+      "pattern": "000000011000010000000000000000",
+      "recipe": "sum(long-circle, nested-interval)"
+    },
+    {
+      "pattern": "100000011000010000000000000000",
+      "recipe": "sum(long-circle, right-order-reals)"
+    },
+    {
+      "pattern": "000001111000010000000000000000",
+      "recipe": "sum(balogh-arc-space, sum(closed-long-ray, indiscrete-pair))"
+    },
+    {
+      "pattern": "111111111000010000000000000000",
+      "recipe": "sum(balogh-arc-space, product(closed-long-ray, discrete-naturals))"
+    },
+    {
+      "pattern": "000000000010010000000000000000",
+      "recipe": "indiscrete-loop-blowup(ultrafilter-rudin-dowker)"
+    },
+    {
+      "pattern": "100000000010010000000000000000",
+      "recipe": "wedge(bernstein-connected-set, closed-extension(bernstein-connected-set))"
+    },
+    {
+      "pattern": "110000000010010000000000000000",
+      "recipe": "wedge(cofinite-naturals, radial-plane)"
+    },
+    {
+      "pattern": "111000000010010000000000000000",
+      "recipe": "wedge(kirch-space, radial-plane)"
+    },
+    {
+      "pattern": "111100000010010000000000000000",
+      "recipe": "wedge(radial-plane, hewitt-bernstein-tpd)"
+    },
+    {
+      "pattern": "111110000010010000000000000000",
+      "recipe": "wedge(closed-long-ray, radial-plane)"
+    },
+    {
+      "pattern": "000001000010010000000000000000",
+      "recipe": "indiscrete-loop-blowup(hewitt-tpd-rudin-bernstein)"
+    },
+    {
+      "pattern": "111101000010010000000000000000",
+      "recipe": "wedge(unit-interval, hewitt-tpd-rudin-bernstein)"
+    },
+    {
+      "pattern": "111111000010010000000000000000",
+      "recipe": "wedge(deleted-bernstein-niemytzki-corkscrew, product(closed-long-ray, reals-continuum-power))"
+    },
+    {
+      "pattern": "000001100010010000000000000000",
+      "recipe": "indiscrete-loop-blowup(pathless-cone(rudin-bernstein-space))"
+    },
+    {
+      "pattern": "111111100010010000000000000000",
+      "recipe": "wedge(closed-long-ray, reals-continuum-power)"
+    },
+    {
+      "pattern": "000000010010010000000000000000",
+      "recipe": "wedge(poset-two-zeros, indiscrete-loop-blowup(rudin-bernstein-space))"
+    },
+    {
+      "pattern": "100000010010010000000000000000",
+      "recipe": "wedge(poset-two-zeros, rudin-bernstein-space)"
+    },
+    {
+      "pattern": "000001110010010000000000000000",
+      "recipe": "indiscrete-loop-blowup(rudin-bernstein-space)"
+    },
+    {
+      "pattern": "111111110010010000000000000000",
+      "recipe": "wedge(unit-interval, rudin-bernstein-space)"
+    },
+    {
+      "pattern": "000000011010010000000000000000",
+      "recipe": "wedge(mixed-ray, wedge(indiscrete-pair-open-extension, bernstein-connected-set))"
+    },
+    {
+      "pattern": "100000011010010000000000000000",
+      "recipe": "wedge(mixed-ray, wedge(right-order-naturals, bernstein-connected-set))"
+    },
+    {
+      "pattern": "000001111010010000000000000000",
+      "recipe": "indiscrete-tail-blowup(wedge(balogh-arc-space, closed-long-ray))"
+    },
+    {
+      "pattern": "111111111010010000000000000000",
+      "recipe": "wedge(balogh-arc-space, closed-long-ray)"
+    },
+    {
+      "pattern": "000000000011010000000000000000",
+      "recipe": "wedge(radial-plane, indiscrete-tail-blowup(long-circle))"
+    },
+    {
+      "pattern": "100000000011010000000000000000",
+      "recipe": "wedge(long-circle, closed-extension(real-line))"
+    },
+    {
+      "pattern": "110000000011010000000000000000",
+      "recipe": "wedge(long-circle, everywhere-doubled-line)"
+    },
+    {
+      "pattern": "000001000011010000000000000000",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(hewitt-tpd-rudin-bernstein))"
+    },
+    {
+      "pattern": "000001100011010000000000000000",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(pathless-cone(rudin-bernstein-space)))"
+    },
+    {
+      "pattern": "000000010011010000000000000000",
+      "recipe": "wedge(rudin-arc-space, indiscrete-loop-blowup(open-extension(sum(open-extension(kirch-space), odd-even))))"
+    },
+    {
+      "pattern": "100000010011010000000000000000",
+      "recipe": "wedge(rudin-arc-space, wedge(open-extension(cofinite-naturals), cone-lexicographic-square))"
+    },
+    {
+      "pattern": "000001110011010000000000000000",
+      "recipe": "wedge(long-circle, indiscrete-tail-blowup(rudin-arc-space))"
+    },
+    {
+      "pattern": "000000011011010000000000000000",
+      "recipe": "wedge(mixed-ray, indiscrete-tail-blowup(open-extension(product(long-circle, indiscrete-pair))))"
+    },
+    {
+      "pattern": "100000011011010000000000000000",
+      "recipe": "wedge(mixed-ray, wedge(closed-extension(right-order-naturals), long-circle))"
+    },
+    {
+      "pattern": "000001111011010000000000000000",
+      "recipe": "wedge(balogh-arc-space, indiscrete-tail-blowup(long-circle))"
+    },
+    {
+      "pattern": "000000000011110000000000000000",
+      "recipe": "product(nested-interval, uniform-cone(kirch-space))"
+    },
+    {
+      "pattern": "100000000011110000000000000000",
+      "recipe": "product(gao-space, radial-plane)"
+    },
+    {
+      "pattern": "110000000011110000000000000000",
+      "recipe": "uniform-cone(ultrafilter-rudin-dowker)"
+    },
+    {
+      "pattern": "111000000011110000000000000000",
+      "recipe": "uniform-cone(sum(kirch-space, radial-plane))"
+    },
+    {
+      "pattern": "111100000011110000000000000000",
+      "recipe": "wedge(radial-plane, hewitt-condensed-bernstein-cone)"
+    },
+    {
+      "pattern": "111110000011110000000000000000",
+      "recipe": "wedge(long-circle, radial-plane)"
+    },
+    {
+      "pattern": "000001000011110000000000000000",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(hewitt-tpd-rudin-bernstein))"
+    },
+    {
+      "pattern": "111101000011110000000000000000",
+      "recipe": "uniform-cone(hewitt-tpd-rudin-bernstein)"
+    },
+    {
+      "pattern": "111111000011110000000000000000",
+      "recipe": "wedge(deleted-bernstein-niemytzki-corkscrew, product(cone-lexicographic-square, reals-continuum-power))"
+    },
+    {
+      "pattern": "000001100011110000000000000000",
+      "recipe": "uniform-cone(indiscrete-loop-blowup(pathless-cone(rudin-bernstein-space)))"
+    },
+    {
+      "pattern": "111111100011110000000000000000",
+      "recipe": "uniform-cone(pathless-cone(rudin-bernstein-space))"
+    },
+    {
+      "pattern": "000000010011110000000000000000",
+      "recipe": "wedge(rudin-arc-space, indiscrete-loop-blowup(open-extension(product(gao-space, indiscrete-reals))))"
+    },
+    {
+      "pattern": "100000010011110000000000000000",
+      "recipe": "wedge(rudin-arc-space, wedge(open-extension(cone-lexicographic-square), cone-lexicographic-square))"
+    },
+    {
+      "pattern": "000001110011110000000000000000",
+      "recipe": "wedge(long-circle, indiscrete-loop-blowup(rudin-arc-space))"
+    },
+    {
+      "pattern": "111111110011110000000000000000",
+      "recipe": "wedge(long-circle, rudin-arc-space)"
+    },
+    {
+      "pattern": "000000011011110000000000000000",
+      "recipe": "wedge(mixed-ray, indiscrete-loop-blowup(open-extension(product(long-circle, indiscrete-pair))))"
+    },
+    {
+      "pattern": "100000011011110000000000000000",
+      "recipe": "wedge(mixed-ray, wedge(open-extension(long-circle), long-circle))"
+    },
+    {
+      "pattern": "000001111011110000000000000000",
+      "recipe": "wedge(balogh-arc-space, uniform-cone(product(bernstein-connected-set, indiscrete-pair)))"
+    },
+    {
+      "pattern": "111111111011110000000000000000",
+      "recipe": "wedge(balogh-arc-space, long-circle)"
+    },
+    {
+      "pattern": "000000000000011000000000000000",
+      "recipe": "sum(radial-plane, indiscrete-loop-blowup(radial-plane))"
+    },
+    {
+      "pattern": "100000000000011000000000000000",
+      "recipe": "sum(khalimsky-line, radial-plane)"
+    },
+    {
+      "pattern": "110000000000011000000000000000",
+      "recipe": "sum(radial-plane, hewitt-star-doubled-circle)"
+    },
+    {
+      "pattern": "000001000000011000000000000000",
+      "recipe": "sum(indiscrete-pair, hewitt-condensed-rudin-arc)"
+    },
+    {
+      "pattern": "000001100000011000000000000000",
+      "recipe": "sum(indiscrete-pair, reals-continuum-power)"
+    },
+    {
+      "pattern": "000000010000011000000000000000",
+      "recipe": "sum(continuum-cube, nested-interval)"
+    },
+    {
+      "pattern": "100000010000011000000000000000",
+      "recipe": "sum(poset-two-zeros, right-order-reals)"
+    },
+    {
+      "pattern": "000001110000011000000000000000",
+      "recipe": "sum(indiscrete-pair, rudin-arc-space)"
+    },
+    {
+      "pattern": "000000011000011000000000000000",
+      "recipe": "sum(nested-interval, nested-interval)"
+    },
+    {
+      "pattern": "100000011000011000000000000000",
+      "recipe": "sum(right-order-reals, sierpinski-space)"
+    },
+    {
+      "pattern": "000001111000011000000000000000",
+      "recipe": "sum(balogh-arc-space, sum(indiscrete-pair, long-line))"
+    },
+    {
+      "pattern": "000000000011011000000000000000",
+      "recipe": "indiscrete-tail-blowup(radial-plane)"
+    },
+    {
+      "pattern": "100000000011011000000000000000",
+      "recipe": "wedge(real-line, closed-extension(real-line))"
+    },
+    {
+      "pattern": "110000000011011000000000000000",
+      "recipe": "wedge(hewitt-star-doubled-circle, everywhere-doubled-line)"
+    },
+    {
+      "pattern": "000001000011011000000000000000",
+      "recipe": "indiscrete-tail-blowup(hewitt-condensed-rudin-arc)"
+    },
+    {
+      "pattern": "000001100011011000000000000000",
+      "recipe": "indiscrete-tail-blowup(reals-continuum-power)"
+    },
+    {
+      "pattern": "000000010011011000000000000000",
+      "recipe": "wedge(poset-two-zeros, indiscrete-loop-blowup(rudin-arc-space))"
+    },
+    {
+      "pattern": "100000010011011000000000000000",
+      "recipe": "wedge(poset-two-zeros, rudin-arc-space)"
+    },
+    {
+      "pattern": "000001110011011000000000000000",
+      "recipe": "indiscrete-tail-blowup(rudin-arc-space)"
+    },
+    {
+      "pattern": "000000011011011000000000000000",
+      "recipe": "wedge(mixed-ray, indiscrete-loop-blowup(right-order-naturals))"
+    },
+    {
+      "pattern": "100000011011011000000000000000",
+      "recipe": "wedge(mixed-ray, wedge(closed-extension(right-order-naturals), long-line))"
+    },
+    {
+      "pattern": "000001111011011000000000000000",
+      "recipe": "indiscrete-tail-blowup(balogh-arc-space)"
+    },
+    {
+      "pattern": "000000000011111000000000000000",
+      "recipe": "indiscrete-loop-blowup(radial-plane)"
+    },
+    {
+      "pattern": "100000000011111000000000000000",
+      "recipe": "wedge(radial-plane, open-extension(hewitt-star-doubled-circle))"
+    },
+    {
+      "pattern": "110000000011111000000000000000",
+      "recipe": "wedge(radial-plane, hewitt-star-doubled-circle)"
+    },
+    {
+      "pattern": "000001000011111000000000000000",
+      "recipe": "indiscrete-loop-blowup(hewitt-condensed-rudin-arc)"
+    },
+    {
+      "pattern": "000001100011111000000000000000",
+      "recipe": "indiscrete-loop-blowup(reals-continuum-power)"
+    },
+    {
+      "pattern": "000000010011111000000000000000",
+      "recipe": "wedge(rudin-arc-space, indiscrete-loop-blowup(open-extension(interlocking-interval)))"
+    },
+    {
+      "pattern": "100000010011111000000000000000",
+      "recipe": "wedge(open-extension(hewitt-star-doubled-circle), wedge(rudin-arc-space, wedge(open-extension(circle-two-origins), continuum-cube)))"
+    },
+    {
+      "pattern": "000001110011111000000000000000",
+      "recipe": "indiscrete-loop-blowup(rudin-arc-space)"
+    },
+    {
+      "pattern": "000000011011111000000000000000",
+      "recipe": "wedge(mixed-ray, indiscrete-loop-blowup(right-order-unit-interval))"
+    },
+    {
+      "pattern": "100000011011111000000000000000",
+      "recipe": "wedge(sierpinski-circle, mixed-ray)"
+    },
+    {
+      "pattern": "000001111011111000000000000000",
+      "recipe": "indiscrete-loop-blowup(balogh-arc-space)"
+    },
+    {
+      "pattern": "000000000000011100000000000000",
+      "recipe": "sum(double-pointed-reals, radial-plane)"
+    },
+    {
+      "pattern": "100000000000011100000000000000",
+      "recipe": "sum(half-disc, right-order-reals)"
+    },
+    {
+      "pattern": "110000000000011100000000000000",
+      "recipe": "sum(cofinite-with-discrete-tail, cofinite-with-discrete-tail)"
+    },
+    {
+      "pattern": "111000000000011100000000000000",
+      "recipe": "sum(radial-plane, split-origin-hewitt-corkscrew)"
+    },
+    {
+      "pattern": "111100000000011100000000000000",
+      "recipe": "sum(half-disc, hewitt-condensed-rudin-arc)"
+    },
+    {
+      "pattern": "111110000000011100000000000000",
+      "recipe": "sum(radial-plane, radial-plane)"
+    },
+    {
+      "pattern": "000001000000011100000000000000",
+      "recipe": "sum(double-pointed-reals, hewitt-condensed-rudin-arc)"
+    },
+    {
+      "pattern": "111101000000011100000000000000",
+      "recipe": "sum(hewitt-condensed-rudin-arc, hewitt-condensed-rudin-arc)"
+    },
+    {
+      "pattern": "111111000000011100000000000000",
+      "recipe": "sum(deleted-bernstein-niemytzki-corkscrew, sum(butterfly-space, reals-continuum-power))"
+    },
+    {
+      "pattern": "000001100000011100000000000000",
+      "recipe": "sum(double-pointed-reals, reals-continuum-power)"
+    },
+    {
+      "pattern": "111111100000011100000000000000",
+      "recipe": "sum(unit-interval, reals-continuum-power)"
+    },
+    {
+      "pattern": "000000010000011100000000000000",
+      "recipe": "sum(double-pointed-reals, ray-extension-rudin-arc)"
+    },
+    {
+      "pattern": "100000010000011100000000000000",
+      "recipe": "sum(continuum-cube, right-order-reals)"
+    },
+    {
+      "pattern": "000001110000011100000000000000",
+      "recipe": "sum(double-pointed-reals, rudin-arc-space)"
+    },
+    {
+      "pattern": "111111110000011100000000000000",
+      "recipe": "sum(unit-interval, rudin-arc-space)"
+    },
+    {
+      "pattern": "000000011000011100000000000000",
+      "recipe": "sum(double-pointed-reals, right-order-reals)"
+    },
+    {
+      "pattern": "100000011000011100000000000000",
+      "recipe": "sum(right-order-reals, right-order-reals)"
+    },
+    {
+      "pattern": "000001111000011100000000000000",
+      "recipe": "sum(balogh-arc-space, sum(indiscrete-reals, long-line))"
+    },
+    {
+      "pattern": "111111111000011100000000000000",
+      "recipe": "product(balogh-arc-space, discrete-naturals)"
+    },
+    {
+      "pattern": "000000000011011100000000000000",
+      "recipe": "wedge(open-extension(countable-power(interlocking-interval)), everywhere-doubled-line)"
+    },
+    {
+      "pattern": "100000000011011100000000000000",
+      "recipe": "wedge(overlapping-interval, everywhere-doubled-line)"
+    },
+    {
+      "pattern": "110000000011011100000000000000",
+      "recipe": "everywhere-doubled-line"
+    },
+    {
+      "pattern": "000000000011111100000000000000",
+      "recipe": "product(radial-plane, indiscrete-reals)"
+    },
+    {
+      "pattern": "100000000011111100000000000000",
+      "recipe": "product(half-disc, right-order-reals)"
+    },
+    {
+      "pattern": "110000000011111100000000000000",
+      "recipe": "uniform-cone(cofinite-with-discrete-tail)"
+    },
+    {
+      "pattern": "111000000011111100000000000000",
+      "recipe": "wedge(radial-plane, split-origin-hewitt-corkscrew)"
+    },
+    {
+      "pattern": "111100000011111100000000000000",
+      "recipe": "wedge(half-disc, hewitt-condensed-rudin-arc)"
+    },
+    {
+      "pattern": "111110000011111100000000000000",
+      "recipe": "radial-plane"
+    },
+    {
+      "pattern": "000001000011111100000000000000",
+      "recipe": "product(double-pointed-reals, hewitt-condensed-rudin-arc)"
+    },
+    {
+      "pattern": "111101000011111100000000000000",
+      "recipe": "uniform-cone(hewitt-condensed-rudin-arc)"
+    },
+    {
+      "pattern": "111111000011111100000000000000",
+      "recipe": "wedge(deleted-bernstein-niemytzki-corkscrew, reals-continuum-power)"
+    },
+    {
+      "pattern": "000001100011111100000000000000",
+      "recipe": "product(indiscrete-pair, reals-continuum-power)"
+    },
+    {
+      "pattern": "111111100011111100000000000000",
+      "recipe": "reals-continuum-power"
+    },
+    {
+      "pattern": "000000010011111100000000000000",
+      "recipe": "wedge(rudin-arc-space, wedge(open-extension(countable-power(interlocking-interval)), continuum-cube))"
+    },
+    {
+      "pattern": "100000010011111100000000000000",
+      "recipe": "wedge(right-order-unit-interval, rudin-arc-space)"
+    },
+    {
+      "pattern": "000001110011111100000000000000",
+      "recipe": "product(indiscrete-pair, rudin-arc-space)"
+    },
+    {
+      "pattern": "111111110011111100000000000000",
+      "recipe": "rudin-arc-space"
+    },
+    {
+      "pattern": "000000011011111100000000000000",
+      "recipe": "wedge(mixed-ray, wedge(open-extension(countable-power(double-pointed-reals)), long-line))"
+    },
+    {
+      "pattern": "100000011011111100000000000000",
+      "recipe": "mixed-ray"
+    },
+    {
+      "pattern": "000001111011111100000000000000",
+      "recipe": "product(balogh-arc-space, indiscrete-pair)"
+    },
+    {
+      "pattern": "111111111011111100000000000000",
+      "recipe": "balogh-arc-space"
+    },
+    {
+      "pattern": "100000000010000011000000000000",
+      "recipe": "wedge(wedge(knaster-non-urysohn-bouquet, knaster-rudin-bouquet), open-extension(rationals))"
+    },
+    {
+      "pattern": "100000010010000011000000000000",
+      "recipe": "wedge(sierpinski-space, knaster-rudin-bouquet)"
+    },
+    {
+      "pattern": "100000011010000011000000000000",
+      "recipe": "wedge(knaster-balogh-bouquet, open-extension(rationals))"
+    },
+    {
+      "pattern": "000000000010000000100000000000",
+      "recipe": "product(nested-interval, opc-rationals)"
+    },
+    {
+      "pattern": "100000000010000000100000000000",
+      "recipe": "product(opc-rationals, right-order-reals)"
+    },
+    {
+      "pattern": "110000000010000000100000000000",
+      "recipe": "wedge(dispersion-cantor-chain, hewitt-condensed-rudin-arc)"
+    },
+    {
+      "pattern": "111000000010000000100000000000",
+      "recipe": "wedge(hewitt-condensed-rudin-arc, corkscrew-dispersion-tree-non-urysohn)"
+    },
+    {
+      "pattern": "111100000010000000100000000000",
+      "recipe": "wedge(hewitt-condensed-rudin-arc, roy-lattice-space)"
+    },
+    {
+      "pattern": "000001000010000000100000000000",
+      "recipe": "product(corkscrew-dispersion-tree-rudin, indiscrete-pair)"
+    },
+    {
+      "pattern": "111101000010000000100000000000",
+      "recipe": "wedge(hewitt-condensed-comb, hewitt-tpd-rudin-bernstein)"
+    },
+    {
+      "pattern": "000000000011000000100000000000",
+      "recipe": "product(integer-broom, product(khalimsky-line, nested-interval))"
+    },
+    {
+      "pattern": "100000000011000000100000000000",
+      "recipe": "wedge(integer-broom, closed-extension(real-line))"
+    },
+    {
+      "pattern": "110000000011000000100000000000",
+      "recipe": "wedge(hewitt-telophase, wedge(hewitt-condensed-comb, cofinite-with-discrete-tail))"
+    },
+    {
+      "pattern": "000001000011000000100000000000",
+      "recipe": "wedge(hewitt-star-indiscrete-tail, wedge(hewitt-condensed-rudin-arc, hewitt-condensed-comb))"
+    },
+    {
+      "pattern": "000000010011000000100000000000",
+      "recipe": "product(integer-broom, nested-interval)"
+    },
+    {
+      "pattern": "100000010011000000100000000000",
+      "recipe": "product(integer-broom, right-order-reverse-naturals)"
+    },
+    {
+      "pattern": "000000011011000000100000000000",
+      "recipe": "open-nat-cantor-indiscrete"
+    },
+    {
+      "pattern": "100000011011000000100000000000",
+      "recipe": "reverse-nat-extension-cantor"
+    },
+    {
+      "pattern": "000000000011100000100000000000",
+      "recipe": "product(hewitt-condensed-comb, nested-interval)"
+    },
+    {
+      "pattern": "100000000011100000100000000000",
+      "recipe": "product(hewitt-condensed-comb, right-order-reals)"
+    },
+    {
+      "pattern": "110000000011100000100000000000",
+      "recipe": "wedge(cofinite-with-discrete-tail, hewitt-condensed-comb)"
+    },
+    {
+      "pattern": "111000000011100000100000000000",
+      "recipe": "wedge(wedge(hewitt-condensed-comb, split-origin-hewitt-corkscrew), hewitt-condensed-rudin-arc)"
+    },
+    {
+      "pattern": "111100000011100000100000000000",
+      "recipe": "wedge(wedge(hewitt-condensed-rudin-arc, hewitt-condensed-comb), k-modified-hewitt-corkscrew)"
+    },
+    {
+      "pattern": "000001000011100000100000000000",
+      "recipe": "product(wedge(hewitt-condensed-rudin-arc, hewitt-condensed-comb), indiscrete-pair)"
+    },
+    {
+      "pattern": "111101000011100000100000000000",
+      "recipe": "wedge(hewitt-condensed-comb, hewitt-condensed-rudin-arc)"
+    },
+    {
+      "pattern": "000000010011100000100000000000",
+      "recipe": "product(omega-one-tail-novak-indiscrete, right-order-reals)"
+    },
+    {
+      "pattern": "100000010011100000100000000000",
+      "recipe": "product(integer-broom, right-order-reals)"
+    },
+    {
+      "pattern": "000000011011100000100000000000",
+      "recipe": "product(indiscrete-pair, ray-extension-comb)"
+    },
+    {
+      "pattern": "100000011011100000100000000000",
+      "recipe": "ray-extension-comb"
+    },
+    {
+      "pattern": "000000000010010000100000000000",
+      "recipe": "product(kirch-space, nested-interval)"
+    },
+    {
+      "pattern": "100000000010010000100000000000",
+      "recipe": "product(kirch-space, right-order-reals)"
+    },
+    {
+      "pattern": "110000000010010000100000000000",
+      "recipe": "wedge(kirch-space, cofinite-with-discrete-tail)"
+    },
+    {
+      "pattern": "111000000010010000100000000000",
+      "recipe": "wedge(kirch-space, hewitt-condensed-rudin-arc)"
+    },
+    {
+      "pattern": "111100000010010000100000000000",
+      "recipe": "wedge(hewitt-tpd-rudin-bernstein, k-modified-hewitt-corkscrew)"
+    },
+    {
+      "pattern": "000001000010010000100000000000",
+      "recipe": "product(hewitt-tpd-rudin-bernstein, indiscrete-pair)"
+    },
+    {
+      "pattern": "111101000010010000100000000000",
+      "recipe": "wedge(hewitt-bernstein-tpd, hewitt-condensed-rudin-arc)"
+    },
+    {
+      "pattern": "000000000011010000100000000000",
+      "recipe": "product(product(gao-space, khalimsky-line), indiscrete-pair)"
+    },
+    {
+      "pattern": "100000000011010000100000000000",
+      "recipe": "product(gao-space, khalimsky-line)"
+    },
+    {
+      "pattern": "110000000011010000100000000000",
+      "recipe": "wedge(hewitt-telophase, wedge(hewitt-condensed-bernstein-cone, cofinite-with-discrete-tail))"
+    },
+    {
+      "pattern": "000001000011010000100000000000",
+      "recipe": "wedge(hewitt-star-indiscrete-tail, wedge(hewitt-condensed-bernstein-cone, hewitt-condensed-rudin-arc))"
+    },
+    {
+      "pattern": "000000010011010000100000000000",
+      "recipe": "product(gao-space, indiscrete-pair)"
+    },
+    {
+      "pattern": "100000010011010000100000000000",
+      "recipe": "gao-space"
+    },
+    {
+      "pattern": "000000011011010000100000000000",
+      "recipe": "open-nat-bernstein-indiscrete"
+    },
+    {
+      "pattern": "100000011011010000100000000000",
+      "recipe": "reverse-nat-extension-bernstein"
+    },
+    {
+      "pattern": "000000000011110000100000000000",
+      "recipe": "product(gao-space, interlocking-interval)"
+    },
+    {
+      "pattern": "100000000011110000100000000000",
+      "recipe": "product(cofinite-reals, gao-space)"
+    },
+    {
+      "pattern": "110000000011110000100000000000",
+      "recipe": "wedge(cofinite-with-discrete-tail, hewitt-condensed-bernstein-cone)"
+    },
+    {
+      "pattern": "111000000011110000100000000000",
+      "recipe": "wedge(wedge(hewitt-condensed-rudin-arc, k-modified-hewitt-corkscrew), wedge(hewitt-condensed-bernstein-cone, split-origin-hewitt-corkscrew))"
+    },
+    {
+      "pattern": "111100000011110000100000000000",
+      "recipe": "wedge(wedge(hewitt-condensed-rudin-arc, k-modified-hewitt-corkscrew), hewitt-condensed-bernstein-cone)"
+    },
+    {
+      "pattern": "000001000011110000100000000000",
+      "recipe": "product(wedge(hewitt-condensed-bernstein-cone, hewitt-condensed-rudin-arc), indiscrete-pair)"
+    },
+    {
+      "pattern": "111101000011110000100000000000",
+      "recipe": "wedge(hewitt-condensed-bernstein-cone, hewitt-condensed-rudin-arc)"
+    },
+    {
+      "pattern": "000000010011110000100000000000",
+      "recipe": "product(gao-space, indiscrete-reals)"
+    },
+    {
+      "pattern": "100000010011110000100000000000",
+      "recipe": "product(gao-space, right-order-reals)"
+    },
+    {
+      "pattern": "000000011011110000100000000000",
+      "recipe": "product(indiscrete-pair, ray-extension-bernstein-cone)"
+    },
+    {
+      "pattern": "100000011011110000100000000000",
+      "recipe": "ray-extension-bernstein-cone"
+    },
+    {
+      "pattern": "000000000011011000100000000000",
+      "recipe": "closed-extension(odd-even)"
+    },
+    {
+      "pattern": "100000000011011000100000000000",
+      "recipe": "closed-extension(half-disc)"
+    },
+    {
+      "pattern": "110000000011011000100000000000",
+      "recipe": "wedge(wedge(hewitt-star-doubled-circle, cofinite-with-discrete-tail), hewitt-telophase)"
+    },
+    {
+      "pattern": "000001000011011000100000000000",
+      "recipe": "wedge(hewitt-condensed-rudin-arc, hewitt-star-indiscrete-tail)"
+    },
+    {
+      "pattern": "000000010011011000100000000000",
+      "recipe": "closed-extension(open-nat-cantor-indiscrete)"
+    },
+    {
+      "pattern": "100000010011011000100000000000",
+      "recipe": "closed-extension(gao-space)"
+    },
+    {
+      "pattern": "000000011011011000100000000000",
+      "recipe": "nested-interval"
+    },
+    {
+      "pattern": "100000011011011000100000000000",
+      "recipe": "closed-extension(right-order-reals)"
+    },
+    {
+      "pattern": "000000000011111000100000000000",
+      "recipe": "wedge(cofinite-with-discrete-tail, hewitt-star-indiscrete-loop)"
+    },
+    {
+      "pattern": "100000000011111000100000000000",
+      "recipe": "wedge(wedge(hewitt-star-doubled-circle, cofinite-with-discrete-tail), overlapping-interval)"
+    },
+    {
+      "pattern": "110000000011111000100000000000",
+      "recipe": "wedge(hewitt-condensed-rudin-arc, hewitt-star-doubled-circle)"
+    },
+    {
+      "pattern": "000001000011111000100000000000",
+      "recipe": "wedge(hewitt-condensed-rudin-arc, hewitt-star-indiscrete-loop)"
+    },
+    {
+      "pattern": "000000010011111000100000000000",
+      "recipe": "open-nat-indiscrete-loop-cube"
+    },
+    {
+      "pattern": "100000010011111000100000000000",
+      "recipe": "open-nat-hewitt-star"
+    },
+    {
+      "pattern": "000000011011111000100000000000",
+      "recipe": "open-nat-indiscrete-loop-circle"
+    },
+    {
+      "pattern": "100000011011111000100000000000",
+      "recipe": "open-nat-sierpinski-circle"
+    },
+    {
+      "pattern": "000000000011011100100000000000",
+      "recipe": "wedge(wedge(hewitt-telophase, cofinite-with-discrete-tail), open-extension(interlocking-interval))"
+    },
+    {
+      "pattern": "100000000011011100100000000000",
+      "recipe": "wedge(wedge(hewitt-telophase, cofinite-with-discrete-tail), overlapping-interval)"
+    },
+    {
+      "pattern": "110000000011011100100000000000",
+      "recipe": "wedge(hewitt-condensed-rudin-arc, hewitt-telophase)"
+    },
+    {
+      "pattern": "000000000011111100100000000000",
+      "recipe": "product(cofinite-with-discrete-tail, indiscrete-pair)"
+    },
+    {
+      "pattern": "100000000011111100100000000000",
+      "recipe": "product(cofinite-reals, right-order-reals)"
+    },
+    {
+      "pattern": "110000000011111100100000000000",
+      "recipe": "cofinite-with-discrete-tail"
+    },
+    {
+      "pattern": "111000000011111100100000000000",
+      "recipe": "wedge(hewitt-condensed-rudin-arc, split-origin-hewitt-corkscrew)"
+    },
+    {
+      "pattern": "111100000011111100100000000000",
+      "recipe": "wedge(hewitt-condensed-rudin-arc, k-modified-hewitt-corkscrew)"
+    },
+    {
+      "pattern": "000001000011111100100000000000",
+      "recipe": "product(hewitt-condensed-rudin-arc, indiscrete-pair)"
+    },
+    {
+      "pattern": "111101000011111100100000000000",
+      "recipe": "hewitt-condensed-rudin-arc"
+    },
+    {
+      "pattern": "000000010011111100100000000000",
+      "recipe": "product(indiscrete-pair, ray-extension-rudin-arc)"
+    },
+    {
+      "pattern": "100000010011111100100000000000",
+      "recipe": "ray-extension-rudin-arc"
+    },
+    {
+      "pattern": "000000011011111100100000000000",
+      "recipe": "product(indiscrete-reals, nested-interval)"
+    },
+    {
+      "pattern": "100000011011111100100000000000",
+      "recipe": "right-order-reals"
+    },
+    {
+      "pattern": "100000000010000011100000000000",
+      "recipe": "wedge(sierpinski-space, corkscrew-dispersion-tree-rudin)"
+    },
+    {
+      "pattern": "100000000011011011100000000000",
+      "recipe": "closed-extension(rationals)"
+    },
+    {
+      "pattern": "110000000000000000010000000000",
+      "recipe": "sum(ultrafilter-attachment-punctured-fan-naturals-power, ultrafilter-attachment-punctured-fan-naturals-power)"
+    },
+    {
+      "pattern": "111000000000000000010000000000",
+      "recipe": "sum(kirch-space, rudin-dowker-space)"
+    },
+    {
+      "pattern": "111100000000000000010000000000",
+      "recipe": "product(roy-lattice-space, rudin-dowker-space)"
+    },
+    {
+      "pattern": "111110000000000000010000000000",
+      "recipe": "wedge(rudin-dowker-space, pathless-cone(irregular-lattice))"
+    },
+    {
+      "pattern": "111101000000000000010000000000",
+      "recipe": "sum(omega-one, hewitt-tpd-rudin-bernstein)"
+    },
+    {
+      "pattern": "111111000000000000010000000000",
+      "recipe": "wedge(rudin-dowker-space, pathless-cone(mysior-space))"
+    },
+    {
+      "pattern": "111111100000000000010000000000",
+      "recipe": "wedge(naturals-continuum-power, pathless-cone(naturals-continuum-power))"
+    },
+    {
+      "pattern": "111111110000000000010000000000",
+      "recipe": "sum(knaster-rudin-bouquet, knaster-rudin-bouquet)"
+    },
+    {
+      "pattern": "111111111000000000010000000000",
+      "recipe": "sum(balogh-dowker, pseudo-arc)"
+    },
+    {
+      "pattern": "110000000010000000010000000000",
+      "recipe": "wedge(ultrafilter-attachment-punctured-fan-naturals-power, ultrafilter-attachment-punctured-fan-naturals-power)"
+    },
+    {
+      "pattern": "111000000010000000010000000000",
+      "recipe": "pathless-cone(sum(misra-e0, solomon-scattered))"
+    },
+    {
+      "pattern": "111100000010000000010000000000",
+      "recipe": "wedge(bernstein-connected-set, corkscrew-dispersion-tree-irregular-lattice-rudin)"
+    },
+    {
+      "pattern": "111110000010000000010000000000",
+      "recipe": "pathless-cone(product(irregular-lattice, naturals-continuum-power))"
+    },
+    {
+      "pattern": "111101000010000000010000000000",
+      "recipe": "product(hewitt-tpd-rudin-bernstein, knaster-kuratowski-fan)"
+    },
+    {
+      "pattern": "111111000010000000010000000000",
+      "recipe": "pathless-cone(product(mysior-space, naturals-continuum-power))"
+    },
+    {
+      "pattern": "111111100010000000010000000000",
+      "recipe": "pathless-cone(rudin-dowker-space)"
+    },
+    {
+      "pattern": "111111110010000000010000000000",
+      "recipe": "wedge(bernstein-connected-set, knaster-rudin-bouquet)"
+    },
+    {
+      "pattern": "111111111010000000010000000000",
+      "recipe": "wedge(balogh-bernstein-space, wedge(lexicographic-hilbert-cube, pseudo-arc))"
+    },
+    {
+      "pattern": "110000000000010000010000000000",
+      "recipe": "sum(cofinite-naturals, hewitt-tpd-rudin-bernstein)"
+    },
+    {
+      "pattern": "111000000000010000010000000000",
+      "recipe": "sum(kirch-space, hewitt-tpd-rudin-bernstein)"
+    },
+    {
+      "pattern": "111100000000010000010000000000",
+      "recipe": "sum(k-modified-hewitt-bernstein-tpd, rudin-bernstein-space)"
+    },
+    {
+      "pattern": "111110000000010000010000000000",
+      "recipe": "sum(irregular-lattice-bernstein-space, rudin-bernstein-space)"
+    },
+    {
+      "pattern": "111101000000010000010000000000",
+      "recipe": "sum(hewitt-tpd-rudin-bernstein, hewitt-tpd-rudin-bernstein)"
+    },
+    {
+      "pattern": "111111000000010000010000000000",
+      "recipe": "sum(deleted-corkscrew-bernstein-space, rudin-bernstein-space)"
+    },
+    {
+      "pattern": "111111100000010000010000000000",
+      "recipe": "wedge(finite-discrete, pathless-cone(rudin-bernstein-space))"
+    },
+    {
+      "pattern": "111111110000010000010000000000",
+      "recipe": "sum(finite-discrete, rudin-bernstein-space)"
+    },
+    {
+      "pattern": "111111111000010000010000000000",
+      "recipe": "product(balogh-bernstein-space, discrete-naturals)"
+    },
+    {
+      "pattern": "110000000010010000010000000000",
+      "recipe": "wedge(cofinite-naturals, rudin-bernstein-space)"
+    },
+    {
+      "pattern": "111000000010010000010000000000",
+      "recipe": "wedge(kirch-space, rudin-bernstein-space)"
+    },
+    {
+      "pattern": "111100000010010000010000000000",
+      "recipe": "wedge(k-modified-hewitt-bernstein-tpd, rudin-bernstein-space)"
+    },
+    {
+      "pattern": "111110000010010000010000000000",
+      "recipe": "wedge(irregular-lattice-bernstein-space, rudin-bernstein-space)"
+    },
+    {
+      "pattern": "111101000010010000010000000000",
+      "recipe": "wedge(hewitt-bernstein-tpd, rudin-bernstein-space)"
+    },
+    {
+      "pattern": "111111000010010000010000000000",
+      "recipe": "wedge(deleted-corkscrew-bernstein-space, rudin-bernstein-space)"
+    },
+    {
+      "pattern": "111111100010010000010000000000",
+      "recipe": "pathless-cone(rudin-bernstein-space)"
+    },
+    {
+      "pattern": "111111110010010000010000000000",
+      "recipe": "rudin-bernstein-space"
+    },
+    {
+      "pattern": "111111111010010000010000000000",
+      "recipe": "balogh-bernstein-space"
+    },
+    {
+      "pattern": "110000000010000010010000000000",
+      "recipe": "ultrafilter-attachment-punctured-fan-naturals-power"
+    },
+    {
+      "pattern": "111000000010000010010000000000",
+      "recipe": "swingle-arens-local"
+    },
+    {
+      "pattern": "111100000010000010010000000000",
+      "recipe": "swingle-scott-local"
+    },
+    {
+      "pattern": "111110000010000010010000000000",
+      "recipe": "swingle-power-local"
+    },
+    {
+      "pattern": "111101000010000010010000000000",
+      "recipe": "bridge-tree-corkscrew-balogh"
+    },
+    {
+      "pattern": "111111000010000010010000000000",
+      "recipe": "bridge-tree-deleted-corkscrew-balogh"
+    },
+    {
+      "pattern": "111111100010000010010000000000",
+      "recipe": "bridge-tree-deleted-plank-balogh"
+    },
+    {
+      "pattern": "111111110010000010010000000000",
+      "recipe": "bridge-tree-plank-balogh"
+    },
+    {
+      "pattern": "111111111010000010010000000000",
+      "recipe": "bridge-tree-balogh"
+    },
+    {
+      "pattern": "110000000010000011010000000000",
+      "recipe": "wedge(dispersion-cantor-chain, knaster-rudin-bouquet)"
+    },
+    {
+      "pattern": "111000000010000011010000000000",
+      "recipe": "wedge(knaster-non-urysohn-bouquet, knaster-rudin-bouquet)"
+    },
+    {
+      "pattern": "111100000010000011010000000000",
+      "recipe": "wedge(knaster-kuratowski-fan, corkscrew-dispersion-tree-irregular-lattice-rudin)"
+    },
+    {
+      "pattern": "111110000010000011010000000000",
+      "recipe": "wedge(knaster-rudin-bouquet, refined-erdos-infinity)"
+    },
+    {
+      "pattern": "111101000010000011010000000000",
+      "recipe": "wedge(knaster-kuratowski-fan, corkscrew-dispersion-tree-rudin)"
+    },
+    {
+      "pattern": "111111000010000011010000000000",
+      "recipe": "wedge(knaster-deleted-corkscrew-bouquet, knaster-rudin-bouquet)"
+    },
+    {
+      "pattern": "111111100010000011010000000000",
+      "recipe": "wedge(knaster-deleted-plank-bouquet, knaster-rudin-bouquet)"
+    },
+    {
+      "pattern": "111111110010000011010000000000",
+      "recipe": "knaster-rudin-bouquet"
+    },
+    {
+      "pattern": "111111111010000011010000000000",
+      "recipe": "knaster-balogh-bouquet"
+    },
+    {
+      "pattern": "110000000010000000110000000000",
+      "recipe": "wedge(dispersion-cantor-chain, hewitt-tpd-rudin-bernstein)"
+    },
+    {
+      "pattern": "111000000010000000110000000000",
+      "recipe": "wedge(kirch-space, corkscrew-dispersion-tree-rudin)"
+    },
+    {
+      "pattern": "111100000010000000110000000000",
+      "recipe": "wedge(hewitt-tpd-rudin-bernstein, roy-lattice-space)"
+    },
+    {
+      "pattern": "111101000010000000110000000000",
+      "recipe": "wedge(hewitt-bernstein-tpd, corkscrew-dispersion-tree-rudin)"
+    },
+    {
+      "pattern": "110000000010010000110000000000",
+      "recipe": "wedge(cofinite-naturals, hewitt-tpd-rudin-bernstein)"
+    },
+    {
+      "pattern": "111000000010010000110000000000",
+      "recipe": "wedge(hewitt-tpd-rudin-bernstein, kirch-space)"
+    },
+    {
+      "pattern": "111100000010010000110000000000",
+      "recipe": "wedge(hewitt-tpd-rudin-bernstein, k-modified-hewitt-bernstein-tpd)"
+    },
+    {
+      "pattern": "111101000010010000110000000000",
+      "recipe": "hewitt-tpd-rudin-bernstein"
+    },
+    {
+      "pattern": "110000000010000010110000000000",
+      "recipe": "ultrafilter-doubled-rudin-rationals"
+    },
+    {
+      "pattern": "111000000010000010110000000000",
+      "recipe": "ultrafilter-corkscrew-tree-non-urysohn-rudin"
+    },
+    {
+      "pattern": "111100000010000010110000000000",
+      "recipe": "ultrafilter-corkscrew-tree-irregular-lattice-rudin"
+    },
+    {
+      "pattern": "111101000010000010110000000000",
+      "recipe": "ultrafilter-corkscrew-tree-rudin"
+    },
+    {
+      "pattern": "110000000010010010110000000000",
+      "recipe": "ultrafilter-rudin-dowker"
+    },
+    {
+      "pattern": "110000000010000011110000000000",
+      "recipe": "wedge(dispersion-cantor-chain, corkscrew-dispersion-tree-rudin)"
+    },
+    {
+      "pattern": "111000000010000011110000000000",
+      "recipe": "corkscrew-dispersion-tree-non-urysohn-rudin"
+    },
+    {
+      "pattern": "111100000010000011110000000000",
+      "recipe": "corkscrew-dispersion-tree-irregular-lattice-rudin"
+    },
+    {
+      "pattern": "111101000010000011110000000000",
+      "recipe": "corkscrew-dispersion-tree-rudin"
+    },
+    {
+      "pattern": "110000000000000000011000000000",
+      "recipe": "sum(rudin-dowker-space, two-limit-sequence)"
+    },
+    {
+      "pattern": "111000000000000000011000000000",
+      "recipe": "sum(misra-e0, rudin-dowker-space)"
+    },
+    {
+      "pattern": "111100000000000000011000000000",
+      "recipe": "sum(rudin-dowker-space, scott-arens-square)"
+    },
+    {
+      "pattern": "111110000000000000011000000000",
+      "recipe": "sum(rational-extension-plane, rudin-dowker-space)"
+    },
+    {
+      "pattern": "111101000000000000011000000000",
+      "recipe": "sum(rudin-dowker-space, thomas-corkscrew)"
+    },
+    {
+      "pattern": "111111000000000000011000000000",
+      "recipe": "product(mysior-space, sum(naturals-continuum-power, punctured-knaster-kuratowski-fan))"
+    },
+    {
+      "pattern": "111111100000000000011000000000",
+      "recipe": "sum(erdos-norm-extension, naturals-continuum-power)"
+    },
+    {
+      "pattern": "111111110000000000011000000000",
+      "recipe": "sum(erdos-norm-extension, rudin-dowker-space)"
+    },
+    {
+      "pattern": "111111111000000000011000000000",
+      "recipe": "sum(erdos-norm-extension, balogh-dowker)"
+    },
+    {
+      "pattern": "111110000000000000011100000000",
+      "recipe": "sum(irregular-lattice, rudin-dowker-space)"
+    },
+    {
+      "pattern": "111111000000000000011100000000",
+      "recipe": "sum(mysior-space, rudin-dowker-space)"
+    },
+    {
+      "pattern": "111111100000000000011100000000",
+      "recipe": "sum(complete-erdos-space, naturals-continuum-power)"
+    },
+    {
+      "pattern": "111111110000000000011100000000",
+      "recipe": "sum(complete-erdos-space, rudin-dowker-space)"
+    },
+    {
+      "pattern": "111111111000000000011100000000",
+      "recipe": "sum(complete-erdos-space, balogh-dowker)"
+    },
+    {
+      "pattern": "000001100000000000000010000000",
+      "recipe": "sum(indiscrete-pair, naturals-continuum-power)"
+    },
+    {
+      "pattern": "000001110000000000000010000000",
+      "recipe": "sum(indiscrete-pair, rudin-dowker-space)"
+    },
+    {
+      "pattern": "000001111000000000000010000000",
+      "recipe": "sum(balogh-dowker, odd-even)"
+    },
+    {
+      "pattern": "111111100000000000011110000000",
+      "recipe": "naturals-continuum-power"
+    },
+    {
+      "pattern": "111111110000000000011110000000",
+      "recipe": "rudin-dowker-space"
+    },
+    {
+      "pattern": "111111111000000000011110000000",
+      "recipe": "sum(balogh-dowker, rationals)"
+    },
+    {
+      "pattern": "100000000000000000000001000000",
+      "recipe": "sum(appert-space, closed-extension(appert-space))"
+    },
+    {
+      "pattern": "100000010000000000000001000000",
+      "recipe": "sum(scattered-omega-one-nat-tail, scattered-omega-one-nat-tail)"
+    },
+    {
+      "pattern": "100000011000000000000001000000",
+      "recipe": "sum(omega-one, right-order-reverse-naturals)"
+    },
+    {
+      "pattern": "100000000010000000000001000000",
+      "recipe": "product(khalimsky-line, scattered-omega-one-nat-tail)"
+    },
+    {
+      "pattern": "100000010010000000000001000000",
+      "recipe": "scattered-omega-one-nat-tail"
+    },
+    {
+      "pattern": "100000000000010000000001000000",
+      "recipe": "sum(khalimsky-omega-one, right-order-reverse-naturals)"
+    },
+    {
+      "pattern": "100000010000010000000001000000",
+      "recipe": "sum(omega-one-tail-khalimsky-omega-one, right-order-reverse-naturals)"
+    },
+    {
+      "pattern": "100000000000011000000001000000",
+      "recipe": "sum(discrete-naturals, closed-extension(discrete-naturals))"
+    },
+    {
+      "pattern": "100000010000011000000001000000",
+      "recipe": "sum(poset-two-zeros, right-order-reverse-naturals)"
+    },
+    {
+      "pattern": "100000011000011000000001000000",
+      "recipe": "sum(right-order-reverse-naturals, right-order-reverse-naturals)"
+    },
+    {
+      "pattern": "100000000010000000100001000000",
+      "recipe": "wedge(khalimsky-line, dispersion-tail-solomon-scattered)"
+    },
+    {
+      "pattern": "100000000011000000100001000000",
+      "recipe": "product(khalimsky-line, reverse-nat-extension-omega-one)"
+    },
+    {
+      "pattern": "100000010011000000100001000000",
+      "recipe": "product(poset-two-zeros, reverse-nat-extension-omega-one)"
+    },
+    {
+      "pattern": "100000011011000000100001000000",
+      "recipe": "reverse-nat-extension-omega-one"
+    },
+    {
+      "pattern": "100000000010010000100001000000",
+      "recipe": "wedge(khalimsky-omega-one, closed-extension(khalimsky-line))"
+    },
+    {
+      "pattern": "100000000011010000100001000000",
+      "recipe": "wedge(open-extension(khalimsky-omega-one), closed-extension(khalimsky-line))"
+    },
+    {
+      "pattern": "100000010011010000100001000000",
+      "recipe": "product(omega-one-tail-khalimsky-omega-one, right-order-reverse-naturals)"
+    },
+    {
+      "pattern": "100000000011011000100001000000",
+      "recipe": "closed-extension(khalimsky-line)"
+    },
+    {
+      "pattern": "100000010011011000100001000000",
+      "recipe": "closed-extension(reverse-nat-extension-omega-one)"
+    },
+    {
+      "pattern": "100000011011011000100001000000",
+      "recipe": "right-order-reverse-naturals"
+    },
+    {
+      "pattern": "100000000010000011100001000000",
+      "recipe": "dispersion-tail-solomon-scattered"
+    },
+    {
+      "pattern": "100000000011011011100001000000",
+      "recipe": "closed-extension(appert-space)"
+    },
+    {
+      "pattern": "110000000000000000011001000000",
+      "recipe": "sum(two-limit-sequence, solomon-scattered)"
+    },
+    {
+      "pattern": "111000000000000000011001000000",
+      "recipe": "sum(misra-e0, solomon-scattered)"
+    },
+    {
+      "pattern": "111100000000000000011001000000",
+      "recipe": "sum(sum(irregular-lattice, thomas-corkscrew), solomon-scattered)"
+    },
+    {
+      "pattern": "111110000000000000011001000000",
+      "recipe": "sum(rational-extension-plane, solomon-scattered)"
+    },
+    {
+      "pattern": "111101000000000000011001000000",
+      "recipe": "sum(sum(thomas-corkscrew, omega-one), solomon-scattered)"
+    },
+    {
+      "pattern": "111111000000000000011001000000",
+      "recipe": "sum(mysior-space, double-solomon)"
+    },
+    {
+      "pattern": "111111100000000000011001000000",
+      "recipe": "double-solomon"
+    },
+    {
+      "pattern": "111111110000000000011001000000",
+      "recipe": "sum(stationary-graph-double-quotient, sum(one-point-compactification(mad-psi-space), balogh-dowker))"
+    },
+    {
+      "pattern": "111110000000000000011101000000",
+      "recipe": "sum(irregular-lattice, solomon-scattered)"
+    },
+    {
+      "pattern": "111111000000000000011101000000",
+      "recipe": "sum(mysior-space, solomon-scattered)"
+    },
+    {
+      "pattern": "111111100000000000011101000000",
+      "recipe": "solomon-scattered"
+    },
+    {
+      "pattern": "111111110000000000011101000000",
+      "recipe": "sum(stationary-graph-single-quotient, sum(one-point-compactification(mad-psi-space), balogh-dowker))"
+    },
+    {
+      "pattern": "111111100000000000011111000000",
+      "recipe": "sum(mad-psi-space, balogh-dowker)"
+    },
+    {
+      "pattern": "111111110000000000011111000000",
+      "recipe": "sum(one-point-compactification(mad-psi-space), balogh-dowker)"
+    },
+    {
+      "pattern": "111111111000000000011111000000",
+      "recipe": "balogh-dowker"
+    },
+    {
+      "pattern": "000000000000000000000000000100",
+      "recipe": "indiscrete-loop-blowup(irregular-lattice)"
+    },
+    {
+      "pattern": "100000000000000000000000000100",
+      "recipe": "sum(half-disc, integer-broom)"
+    },
+    {
+      "pattern": "110000000000000000000000000100",
+      "recipe": "sum(half-disc, two-limit-sequence)"
+    },
+    {
+      "pattern": "111000000000000000000000000100",
+      "recipe": "sum(kirch-space, warsaw-circle)"
+    },
+    {
+      "pattern": "111100000000000000000000000100",
+      "recipe": "sum(long-line, roy-lattice-space)"
+    },
+    {
+      "pattern": "111110000000000000000000000100",
+      "recipe": "sum(irregular-lattice, uniform-cone(irregular-lattice))"
+    },
+    {
+      "pattern": "000001000000000000000000000100",
+      "recipe": "indiscrete-loop-blowup(mysior-space)"
+    },
+    {
+      "pattern": "111101000000000000000000000100",
+      "recipe": "sum(hewitt-condensed-comb, hewitt-condensed-comb)"
+    },
+    {
+      "pattern": "111111000000000000000000000100",
+      "recipe": "sum(mysior-space, uniform-cone(mysior-space))"
+    },
+    {
+      "pattern": "000001100000000000000000000100",
+      "recipe": "indiscrete-loop-blowup(mad-psi-space)"
+    },
+    {
+      "pattern": "111111100000000000000000000100",
+      "recipe": "sum(unit-interval, mad-psi-space)"
+    },
+    {
+      "pattern": "000000010000000000000000000100",
+      "recipe": "sum(omega-one-tail-novak-indiscrete, omega-one-tail-novak-indiscrete)"
+    },
+    {
+      "pattern": "100000010000000000000000000100",
+      "recipe": "sum(omega-one-tail-novak, omega-one-tail-novak)"
+    },
+    {
+      "pattern": "000001110000000000000000000100",
+      "recipe": "indiscrete-loop-blowup(product(cantor-set, long-line))"
+    },
+    {
+      "pattern": "111111110000000000000000000100",
+      "recipe": "sum(omega-one, continuum-cube)"
+    },
+    {
+      "pattern": "000000011000000000000000000100",
+      "recipe": "sum(omega-one-tail-rationals-indiscrete, omega-one-tail-rationals-indiscrete)"
+    },
+    {
+      "pattern": "100000011000000000000000000100",
+      "recipe": "sum(omega-one-tail-comb, omega-one-tail-comb)"
+    },
+    {
+      "pattern": "000001111000000000000000000100",
+      "recipe": "indiscrete-loop-blowup(omega-one)"
+    },
+    {
+      "pattern": "111111111000000000000000000100",
+      "recipe": "sum(long-line, baire-space)"
+    },
+    {
+      "pattern": "000001111100000000000000000100",
+      "recipe": "indiscrete-loop-blowup(bing-example-h)"
+    },
+    {
+      "pattern": "111111111100000000000000000100",
+      "recipe": "sum(rationals, bing-h-arc-space)"
+    },
+    {
+      "pattern": "000000000010000000000000000100",
+      "recipe": "indiscrete-loop-blowup(pathless-cone(irregular-lattice))"
+    },
+    {
+      "pattern": "100000000010000000000000000100",
+      "recipe": "product(kirch-space, uniform-cone(integer-broom))"
+    },
+    {
+      "pattern": "110000000010000000000000000100",
+      "recipe": "wedge(half-disc, pathless-cone(two-limit-sequence))"
+    },
+    {
+      "pattern": "111000000010000000000000000100",
+      "recipe": "wedge(kirch-space, warsaw-circle)"
+    },
+    {
+      "pattern": "111100000010000000000000000100",
+      "recipe": "wedge(unit-interval, roy-lattice-space)"
+    },
+    {
+      "pattern": "111110000010000000000000000100",
+      "recipe": "wedge(half-disc, knaster-kuratowski-fan)"
+    },
+    {
+      "pattern": "000001000010000000000000000100",
+      "recipe": "indiscrete-loop-blowup(pathless-cone(mysior-space))"
+    },
+    {
+      "pattern": "111101000010000000000000000100",
+      "recipe": "wedge(warsaw-circle, hewitt-bernstein-tpd)"
+    },
+    {
+      "pattern": "111111000010000000000000000100",
+      "recipe": "wedge(unit-interval, pathless-cone(mysior-space))"
+    },
+    {
+      "pattern": "000001100010000000000000000100",
+      "recipe": "indiscrete-loop-blowup(knaster-deleted-plank-bouquet)"
+    },
+    {
+      "pattern": "111111100010000000000000000100",
+      "recipe": "wedge(knaster-kuratowski-fan, niemytzki-plane)"
+    },
+    {
+      "pattern": "000000010010000000000000000100",
+      "recipe": "product(indiscrete-pair, scattered-omega-one-interval)"
+    },
+    {
+      "pattern": "100000010010000000000000000100",
+      "recipe": "wedge(integer-broom, bing-h-bernstein-space)"
+    },
+    {
+      "pattern": "000001110010000000000000000100",
+      "recipe": "indiscrete-loop-blowup(knaster-omega-one-tychonoff-bouquet)"
+    },
+    {
+      "pattern": "111111110010000000000000000100",
+      "recipe": "wedge(long-line, pathless-cone(rational-sequence-compactification))"
+    },
+    {
+      "pattern": "000000011010000000000000000100",
+      "recipe": "wedge(sierpinski-space, indiscrete-loop-blowup(knaster-bing-h-bouquet))"
+    },
+    {
+      "pattern": "100000011010000000000000000100",
+      "recipe": "wedge(right-order-naturals, knaster-bing-h-bouquet)"
+    },
+    {
+      "pattern": "000001111010000000000000000100",
+      "recipe": "wedge(knaster-kuratowski-fan, indiscrete-loop-blowup(long-line))"
+    },
+    {
+      "pattern": "111111111010000000000000000100",
+      "recipe": "wedge(knaster-kuratowski-fan, long-line)"
+    },
+    {
+      "pattern": "000001111110000000000000000100",
+      "recipe": "indiscrete-loop-blowup(knaster-bing-h-bouquet)"
+    },
+    {
+      "pattern": "111111111110000000000000000100",
+      "recipe": "wedge(unit-interval, knaster-bing-h-bouquet)"
+    },
+    {
+      "pattern": "000000000011000000000000000100",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(irregular-lattice))"
+    },
+    {
+      "pattern": "100000000011000000000000000100",
+      "recipe": "wedge(half-disc, integer-broom)"
+    },
+    {
+      "pattern": "110000000011000000000000000100",
+      "recipe": "wedge(warsaw-circle, hewitt-telophase)"
+    },
+    {
+      "pattern": "000001000011000000000000000100",
+      "recipe": "indiscrete-tail-blowup(hewitt-condensed-comb)"
+    },
+    {
+      "pattern": "000001100011000000000000000100",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(mad-psi-space))"
+    },
+    {
+      "pattern": "000000010011000000000000000100",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(scattered-omega-one-interval))"
+    },
+    {
+      "pattern": "100000010011000000000000000100",
+      "recipe": "wedge(integer-broom, long-line)"
+    },
+    {
+      "pattern": "000001110011000000000000000100",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(knaster-omega-one-tychonoff-bouquet))"
+    },
+    {
+      "pattern": "000000011011000000000000000100",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(closed-extension(right-order-naturals), long-line)), warsaw-circle)"
+    },
+    {
+      "pattern": "100000011011000000000000000100",
+      "recipe": "wedge(long-line, open-extension(appert-space))"
+    },
+    {
+      "pattern": "000001111011000000000000000100",
+      "recipe": "indiscrete-tail-blowup(wedge(long-line, warsaw-circle))"
+    },
+    {
+      "pattern": "000001111111000000000000000100",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(bing-example-h))"
+    },
+    {
+      "pattern": "000000000011100000000000000100",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(irregular-lattice))"
+    },
+    {
+      "pattern": "100000000011100000000000000100",
+      "recipe": "uniform-cone(dispersion-tail-nat)"
+    },
+    {
+      "pattern": "110000000011100000000000000100",
+      "recipe": "uniform-cone(ultrafilter-attachment-punctured-fan-point)"
+    },
+    {
+      "pattern": "111000000011100000000000000100",
+      "recipe": "uniform-cone(knaster-non-urysohn-bouquet)"
+    },
+    {
+      "pattern": "111100000011100000000000000100",
+      "recipe": "uniform-cone(roy-lattice-space)"
+    },
+    {
+      "pattern": "111110000011100000000000000100",
+      "recipe": "uniform-cone(irregular-lattice)"
+    },
+    {
+      "pattern": "000001000011100000000000000100",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(mysior-space))"
+    },
+    {
+      "pattern": "111101000011100000000000000100",
+      "recipe": "uniform-cone(hewitt-condensed-comb)"
+    },
+    {
+      "pattern": "111111000011100000000000000100",
+      "recipe": "uniform-cone(mysior-space)"
+    },
+    {
+      "pattern": "000001100011100000000000000100",
+      "recipe": "uniform-cone(indiscrete-loop-blowup(knaster-deleted-plank-bouquet))"
+    },
+    {
+      "pattern": "111111100011100000000000000100",
+      "recipe": "uniform-cone(mad-psi-space)"
+    },
+    {
+      "pattern": "000000010011100000000000000100",
+      "recipe": "uniform-cone(omega-one-tail-novak-indiscrete)"
+    },
+    {
+      "pattern": "100000010011100000000000000100",
+      "recipe": "uniform-cone(omega-one-tail-novak)"
+    },
+    {
+      "pattern": "000001110011100000000000000100",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(knaster-omega-one-tychonoff-bouquet))"
+    },
+    {
+      "pattern": "111111110011100000000000000100",
+      "recipe": "uniform-cone(knaster-omega-one-tychonoff-bouquet)"
+    },
+    {
+      "pattern": "000000011011100000000000000100",
+      "recipe": "wedge(wedge(open-extension(countable-power(double-pointed-reals)), long-line), warsaw-circle)"
+    },
+    {
+      "pattern": "100000011011100000000000000100",
+      "recipe": "wedge(long-line, open-extension(warsaw-circle))"
+    },
+    {
+      "pattern": "000001111011100000000000000100",
+      "recipe": "indiscrete-loop-blowup(wedge(long-line, warsaw-circle))"
+    },
+    {
+      "pattern": "111111111011100000000000000100",
+      "recipe": "wedge(long-line, warsaw-circle)"
+    },
+    {
+      "pattern": "000001111111100000000000000100",
+      "recipe": "uniform-cone(indiscrete-loop-blowup(bing-example-h))"
+    },
+    {
+      "pattern": "111111111111100000000000000100",
+      "recipe": "uniform-cone(bing-example-h)"
+    },
+    {
+      "pattern": "000000000000010000000000000100",
+      "recipe": "sum(kirch-space, indiscrete-loop-blowup(kirch-space))"
+    },
+    {
+      "pattern": "100000000000010000000000000100",
+      "recipe": "sum(khalimsky-line, kirch-space)"
+    },
+    {
+      "pattern": "110000000000010000000000000100",
+      "recipe": "sum(cofinite-naturals, half-disc)"
+    },
+    {
+      "pattern": "111000000000010000000000000100",
+      "recipe": "sum(kirch-space, uniform-cone(kirch-space))"
+    },
+    {
+      "pattern": "111100000000010000000000000100",
+      "recipe": "sum(half-disc, hewitt-bernstein-tpd)"
+    },
+    {
+      "pattern": "111110000000010000000000000100",
+      "recipe": "sum(half-disc, long-circle)"
+    },
+    {
+      "pattern": "000001000000010000000000000100",
+      "recipe": "sum(indiscrete-pair, hewitt-bernstein-tpd)"
+    },
+    {
+      "pattern": "111101000000010000000000000100",
+      "recipe": "sum(hewitt-condensed-bernstein-cone, hewitt-condensed-bernstein-cone)"
+    },
+    {
+      "pattern": "111111000000010000000000000100",
+      "recipe": "sum(unit-interval, deleted-corkscrew-bernstein-space)"
+    },
+    {
+      "pattern": "000001100000010000000000000100",
+      "recipe": "sum(long-circle, indiscrete-loop-blowup(niemytzki-plane))"
+    },
+    {
+      "pattern": "111111100000010000000000000100",
+      "recipe": "sum(long-circle, niemytzki-plane)"
+    },
+    {
+      "pattern": "000000010000010000000000000100",
+      "recipe": "sum(omega-one-tail-kirch-indiscrete, omega-one-tail-kirch-indiscrete)"
+    },
+    {
+      "pattern": "100000010000010000000000000100",
+      "recipe": "sum(omega-one-tail-kirch, omega-one-tail-kirch)"
+    },
+    {
+      "pattern": "000001110000010000000000000100",
+      "recipe": "sum(continuum-cube, indiscrete-loop-blowup(bing-h-bernstein-space))"
+    },
+    {
+      "pattern": "111111110000010000000000000100",
+      "recipe": "sum(long-line, cone-lexicographic-square)"
+    },
+    {
+      "pattern": "000000011000010000000000000100",
+      "recipe": "sum(omega-one-tail-bernstein-indiscrete, omega-one-tail-bernstein-indiscrete)"
+    },
+    {
+      "pattern": "100000011000010000000000000100",
+      "recipe": "sum(omega-one-tail-bernstein, omega-one-tail-bernstein)"
+    },
+    {
+      "pattern": "000001111000010000000000000100",
+      "recipe": "sum(long-circle, indiscrete-loop-blowup(long-line))"
+    },
+    {
+      "pattern": "111111111000010000000000000100",
+      "recipe": "sum(long-circle, long-line)"
+    },
+    {
+      "pattern": "000001111100010000000000000100",
+      "recipe": "sum(indiscrete-pair, bing-h-bernstein-space)"
+    },
+    {
+      "pattern": "111111111100010000000000000100",
+      "recipe": "sum(unit-interval, bing-h-bernstein-space)"
+    },
+    {
+      "pattern": "000000000010010000000000000100",
+      "recipe": "indiscrete-loop-blowup(kirch-space)"
+    },
+    {
+      "pattern": "100000000010010000000000000100",
+      "recipe": "wedge(kirch-space, uniform-cone(khalimsky-line))"
+    },
+    {
+      "pattern": "110000000010010000000000000100",
+      "recipe": "wedge(cofinite-naturals, half-disc)"
+    },
+    {
+      "pattern": "111000000010010000000000000100",
+      "recipe": "wedge(kirch-space, uniform-cone(kirch-space))"
+    },
+    {
+      "pattern": "111100000010010000000000000100",
+      "recipe": "wedge(half-disc, hewitt-bernstein-tpd)"
+    },
+    {
+      "pattern": "111110000010010000000000000100",
+      "recipe": "wedge(closed-long-ray, half-disc)"
+    },
+    {
+      "pattern": "000001000010010000000000000100",
+      "recipe": "indiscrete-loop-blowup(hewitt-bernstein-tpd)"
+    },
+    {
+      "pattern": "111101000010010000000000000100",
+      "recipe": "wedge(unit-interval, hewitt-bernstein-tpd)"
+    },
+    {
+      "pattern": "111111000010010000000000000100",
+      "recipe": "wedge(unit-interval, deleted-corkscrew-bernstein-space)"
+    },
+    {
+      "pattern": "000001100010010000000000000100",
+      "recipe": "indiscrete-loop-blowup(long-lexicographic-product)"
+    },
+    {
+      "pattern": "111111100010010000000000000100",
+      "recipe": "wedge(closed-long-ray, niemytzki-plane)"
+    },
+    {
+      "pattern": "000000010010010000000000000100",
+      "recipe": "wedge(closed-long-ray, uniform-cone(omega-one-tail-kirch-indiscrete))"
+    },
+    {
+      "pattern": "100000010010010000000000000100",
+      "recipe": "wedge(poset-two-zeros, bing-h-bernstein-space)"
+    },
+    {
+      "pattern": "000001110010010000000000000100",
+      "recipe": "wedge(continuum-cube, indiscrete-loop-blowup(bing-h-bernstein-space))"
+    },
+    {
+      "pattern": "111111110010010000000000000100",
+      "recipe": "wedge(continuum-cube, bing-h-bernstein-space)"
+    },
+    {
+      "pattern": "000000011010010000000000000100",
+      "recipe": "wedge(sierpinski-space, indiscrete-loop-blowup(bing-h-bernstein-space))"
+    },
+    {
+      "pattern": "100000011010010000000000000100",
+      "recipe": "wedge(sierpinski-space, bing-h-bernstein-space)"
+    },
+    {
+      "pattern": "000001111010010000000000000100",
+      "recipe": "indiscrete-loop-blowup(long-lexicographic-ray)"
+    },
+    {
+      "pattern": "111111111010010000000000000100",
+      "recipe": "wedge(closed-long-ray, long-line)"
+    },
+    {
+      "pattern": "000001111110010000000000000100",
+      "recipe": "indiscrete-loop-blowup(bing-h-bernstein-space)"
+    },
+    {
+      "pattern": "111111111110010000000000000100",
+      "recipe": "wedge(unit-interval, bing-h-bernstein-space)"
+    },
+    {
+      "pattern": "000000000011010000000000000100",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(kirch-space))"
+    },
+    {
+      "pattern": "100000000011010000000000000100",
+      "recipe": "wedge(half-disc, open-extension(kirch-space))"
+    },
+    {
+      "pattern": "110000000011010000000000000100",
+      "recipe": "wedge(long-circle, hewitt-telophase)"
+    },
+    {
+      "pattern": "000001000011010000000000000100",
+      "recipe": "indiscrete-tail-blowup(hewitt-condensed-bernstein-cone)"
+    },
+    {
+      "pattern": "000001100011010000000000000100",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(long-lexicographic-product))"
+    },
+    {
+      "pattern": "000000010011010000000000000100",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(omega-one-tail-kirch-indiscrete))"
+    },
+    {
+      "pattern": "100000010011010000000000000100",
+      "recipe": "wedge(long-line, open-extension(kirch-space))"
+    },
+    {
+      "pattern": "000001110011010000000000000100",
+      "recipe": "wedge(long-line, indiscrete-tail-blowup(cone-lexicographic-square))"
+    },
+    {
+      "pattern": "000000011011010000000000000100",
+      "recipe": "wedge(sierpinski-circle, indiscrete-tail-blowup(wedge(long-circle, long-line)))"
+    },
+    {
+      "pattern": "100000011011010000000000000100",
+      "recipe": "wedge(long-line, open-extension(bernstein-connected-set))"
+    },
+    {
+      "pattern": "000001111011010000000000000100",
+      "recipe": "indiscrete-tail-blowup(wedge(long-circle, long-line))"
+    },
+    {
+      "pattern": "000001111111010000000000000100",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(bing-h-bernstein-space))"
+    },
+    {
+      "pattern": "000000000011110000000000000100",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(kirch-space))"
+    },
+    {
+      "pattern": "100000000011110000000000000100",
+      "recipe": "wedge(half-disc, open-extension(long-circle))"
+    },
+    {
+      "pattern": "110000000011110000000000000100",
+      "recipe": "uniform-cone(uniform-cone(free-ultrafilter-topology))"
+    },
+    {
+      "pattern": "111000000011110000000000000100",
+      "recipe": "uniform-cone(kirch-space)"
+    },
+    {
+      "pattern": "111100000011110000000000000100",
+      "recipe": "uniform-cone(k-modified-hewitt-bernstein-tpd)"
+    },
+    {
+      "pattern": "111110000011110000000000000100",
+      "recipe": "uniform-cone(irregular-lattice-bernstein-space)"
+    },
+    {
+      "pattern": "000001000011110000000000000100",
+      "recipe": "indiscrete-loop-blowup(hewitt-condensed-bernstein-cone)"
+    },
+    {
+      "pattern": "111101000011110000000000000100",
+      "recipe": "uniform-cone(hewitt-bernstein-tpd)"
+    },
+    {
+      "pattern": "111111000011110000000000000100",
+      "recipe": "uniform-cone(deleted-corkscrew-bernstein-space)"
+    },
+    {
+      "pattern": "000001100011110000000000000100",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(long-lexicographic-product))"
+    },
+    {
+      "pattern": "111111100011110000000000000100",
+      "recipe": "uniform-cone(long-lexicographic-product)"
+    },
+    {
+      "pattern": "000000010011110000000000000100",
+      "recipe": "uniform-cone(omega-one-tail-kirch-indiscrete)"
+    },
+    {
+      "pattern": "100000010011110000000000000100",
+      "recipe": "uniform-cone(omega-one-tail-kirch)"
+    },
+    {
+      "pattern": "000001110011110000000000000100",
+      "recipe": "wedge(long-line, indiscrete-loop-blowup(cone-lexicographic-square))"
+    },
+    {
+      "pattern": "111111110011110000000000000100",
+      "recipe": "wedge(continuum-cube, uniform-cone(bing-h-bernstein-space))"
+    },
+    {
+      "pattern": "000000011011110000000000000100",
+      "recipe": "wedge(sierpinski-circle, indiscrete-loop-blowup(wedge(long-circle, long-line)))"
+    },
+    {
+      "pattern": "100000011011110000000000000100",
+      "recipe": "wedge(long-line, open-extension(long-circle))"
+    },
+    {
+      "pattern": "000001111011110000000000000100",
+      "recipe": "indiscrete-loop-blowup(wedge(long-circle, long-line))"
+    },
+    {
+      "pattern": "111111111011110000000000000100",
+      "recipe": "wedge(long-circle, long-line)"
+    },
+    {
+      "pattern": "000001111111110000000000000100",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(bing-h-bernstein-space))"
+    },
+    {
+      "pattern": "111111111111110000000000000100",
+      "recipe": "uniform-cone(bing-h-bernstein-space)"
+    },
+    {
+      "pattern": "000000000000011000000000000100",
+      "recipe": "sum(half-disc, indiscrete-loop-blowup(half-disc))"
+    },
+    {
+      "pattern": "100000000000011000000000000100",
+      "recipe": "sum(half-disc, khalimsky-line)"
+    },
+    {
+      "pattern": "110000000000011000000000000100",
+      "recipe": "sum(hewitt-star-doubled-circle, hewitt-star-doubled-circle)"
+    },
+    {
+      "pattern": "000001000000011000000000000100",
+      "recipe": "sum(hewitt-star-indiscrete-loop, hewitt-star-indiscrete-loop)"
+    },
+    {
+      "pattern": "000001100000011000000000000100",
+      "recipe": "sum(niemytzki-plane, indiscrete-loop-blowup(niemytzki-plane))"
+    },
+    {
+      "pattern": "000000010000011000000000000100",
+      "recipe": "sum(omega-one-tail-hewitt-star-indiscrete-loop, omega-one-tail-hewitt-star-indiscrete-loop)"
+    },
+    {
+      "pattern": "100000010000011000000000000100",
+      "recipe": "sum(omega-one-tail-open-nat-hewitt-star, omega-one-tail-open-nat-hewitt-star)"
+    },
+    {
+      "pattern": "000001110000011000000000000100",
+      "recipe": "indiscrete-loop-blowup(sum(continuum-cube, long-line))"
+    },
+    {
+      "pattern": "000000011000011000000000000100",
+      "recipe": "sum(omega-one-tail-indiscrete-pair, omega-one-tail-indiscrete-pair)"
+    },
+    {
+      "pattern": "100000011000011000000000000100",
+      "recipe": "sum(omega-one-tail-circle-plus-point, omega-one-tail-circle-plus-point)"
+    },
+    {
+      "pattern": "000001111000011000000000000100",
+      "recipe": "sum(long-line, indiscrete-loop-blowup(long-line))"
+    },
+    {
+      "pattern": "000001111100011000000000000100",
+      "recipe": "sum(indiscrete-pair, bing-h-arc-space)"
+    },
+    {
+      "pattern": "000000000011011000000000000100",
+      "recipe": "indiscrete-tail-blowup(half-disc)"
+    },
+    {
+      "pattern": "100000000011011000000000000100",
+      "recipe": "wedge(long-line, closed-extension(long-line))"
+    },
+    {
+      "pattern": "110000000011011000000000000100",
+      "recipe": "wedge(hewitt-star-doubled-circle, telophase)"
+    },
+    {
+      "pattern": "000001000011011000000000000100",
+      "recipe": "indiscrete-loop-blowup(hewitt-star-indiscrete-tail)"
+    },
+    {
+      "pattern": "000001100011011000000000000100",
+      "recipe": "indiscrete-tail-blowup(niemytzki-plane)"
+    },
+    {
+      "pattern": "000000010011011000000000000100",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(omega-one-tail-half-disc))"
+    },
+    {
+      "pattern": "100000010011011000000000000100",
+      "recipe": "wedge(long-line, poset-two-zeros)"
+    },
+    {
+      "pattern": "000001110011011000000000000100",
+      "recipe": "indiscrete-tail-blowup(product(unit-interval, long-line))"
+    },
+    {
+      "pattern": "000000011011011000000000000100",
+      "recipe": "wedge(long-line, open-extension(indiscrete-pair))"
+    },
+    {
+      "pattern": "100000011011011000000000000100",
+      "recipe": "wedge(long-line, sierpinski-space)"
+    },
+    {
+      "pattern": "000001111011011000000000000100",
+      "recipe": "indiscrete-tail-blowup(long-line)"
+    },
+    {
+      "pattern": "000001111111011000000000000100",
+      "recipe": "indiscrete-tail-blowup(bing-h-arc-space)"
+    },
+    {
+      "pattern": "000000000011111000000000000100",
+      "recipe": "indiscrete-loop-blowup(half-disc)"
+    },
+    {
+      "pattern": "100000000011111000000000000100",
+      "recipe": "wedge(half-disc, open-extension(hewitt-star-doubled-circle))"
+    },
+    {
+      "pattern": "110000000011111000000000000100",
+      "recipe": "wedge(unit-interval, hewitt-star-doubled-circle)"
+    },
+    {
+      "pattern": "000001000011111000000000000100",
+      "recipe": "indiscrete-loop-blowup(hewitt-star-indiscrete-loop)"
+    },
+    {
+      "pattern": "000001100011111000000000000100",
+      "recipe": "indiscrete-loop-blowup(niemytzki-plane)"
+    },
+    {
+      "pattern": "000000010011111000000000000100",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(omega-one-tail-half-disc))"
+    },
+    {
+      "pattern": "100000010011111000000000000100",
+      "recipe": "wedge(long-line, open-extension(hewitt-star-doubled-circle))"
+    },
+    {
+      "pattern": "000001110011111000000000000100",
+      "recipe": "indiscrete-loop-blowup(product(unit-interval, long-line))"
+    },
+    {
+      "pattern": "000000011011111000000000000100",
+      "recipe": "indiscrete-loop-blowup(wedge(sierpinski-circle, long-line))"
+    },
+    {
+      "pattern": "100000011011111000000000000100",
+      "recipe": "wedge(sierpinski-circle, long-line)"
+    },
+    {
+      "pattern": "000001111011111000000000000100",
+      "recipe": "indiscrete-loop-blowup(long-line)"
+    },
+    {
+      "pattern": "000001111111111000000000000100",
+      "recipe": "indiscrete-loop-blowup(bing-h-arc-space)"
+    },
+    {
+      "pattern": "000000000000011100000000000100",
+      "recipe": "sum(double-pointed-reals, half-disc)"
+    },
+    {
+      "pattern": "100000000000011100000000000100",
+      "recipe": "sum(half-disc, overlapping-interval)"
+    },
+    {
+      "pattern": "110000000000011100000000000100",
+      "recipe": "sum(hewitt-telophase, hewitt-telophase)"
+    },
+    {
+      "pattern": "111000000000011100000000000100",
+      "recipe": "sum(unit-interval, split-origin-hewitt-corkscrew)"
+    },
+    {
+      "pattern": "111100000000011100000000000100",
+      "recipe": "sum(k-modified-hewitt-corkscrew, continuum-cube)"
+    },
+    {
+      "pattern": "111110000000011100000000000100",
+      "recipe": "sum(half-disc, half-disc)"
+    },
+    {
+      "pattern": "000001000000011100000000000100",
+      "recipe": "sum(double-pointed-reals, hewitt-condensed-bernstein-niemytzki)"
+    },
+    {
+      "pattern": "111101000000011100000000000100",
+      "recipe": "sum(hewitt-condensed-bernstein-niemytzki, hewitt-condensed-bernstein-niemytzki)"
+    },
+    {
+      "pattern": "111111000000011100000000000100",
+      "recipe": "sum(unit-interval, deleted-bernstein-niemytzki-corkscrew)"
+    },
+    {
+      "pattern": "000001100000011100000000000100",
+      "recipe": "sum(double-pointed-reals, niemytzki-plane)"
+    },
+    {
+      "pattern": "111111100000011100000000000100",
+      "recipe": "sum(niemytzki-plane, niemytzki-plane)"
+    },
+    {
+      "pattern": "000000010000011100000000000100",
+      "recipe": "sum(double-pointed-reals, omega-one-tail-half-disc)"
+    },
+    {
+      "pattern": "100000010000011100000000000100",
+      "recipe": "sum(omega-one-tail-half-disc, omega-one-tail-half-disc)"
+    },
+    {
+      "pattern": "000001110000011100000000000100",
+      "recipe": "product(unit-interval, sum(double-pointed-reals, long-line))"
+    },
+    {
+      "pattern": "111111110000011100000000000100",
+      "recipe": "sum(continuum-cube, long-line)"
+    },
+    {
+      "pattern": "000000011000011100000000000100",
+      "recipe": "sum(double-pointed-reals, omega-one-tail-circle)"
+    },
+    {
+      "pattern": "100000011000011100000000000100",
+      "recipe": "sum(omega-one-tail-circle, omega-one-tail-circle)"
+    },
+    {
+      "pattern": "000001111000011100000000000100",
+      "recipe": "sum(indiscrete-reals, long-line)"
+    },
+    {
+      "pattern": "111111111000011100000000000100",
+      "recipe": "sum(long-line, long-line)"
+    },
+    {
+      "pattern": "000001111100011100000000000100",
+      "recipe": "sum(double-pointed-reals, bing-h-arc-space)"
+    },
+    {
+      "pattern": "111111111100011100000000000100",
+      "recipe": "sum(bing-h-arc-space, bing-h-arc-space)"
+    },
+    {
+      "pattern": "000000000011011100000000000100",
+      "recipe": "wedge(open-extension(countable-power(interlocking-interval)), line-countably-many-origins)"
+    },
+    {
+      "pattern": "100000000011011100000000000100",
+      "recipe": "wedge(overlapping-interval, line-countably-many-origins)"
+    },
+    {
+      "pattern": "110000000011011100000000000100",
+      "recipe": "line-countably-many-origins"
+    },
+    {
+      "pattern": "000000000011111100000000000100",
+      "recipe": "uniform-cone(interlocking-interval)"
+    },
+    {
+      "pattern": "100000000011111100000000000100",
+      "recipe": "wedge(half-disc, overlapping-interval)"
+    },
+    {
+      "pattern": "110000000011111100000000000100",
+      "recipe": "uniform-cone(hewitt-telophase)"
+    },
+    {
+      "pattern": "111000000011111100000000000100",
+      "recipe": "uniform-cone(split-origin-hewitt-corkscrew)"
+    },
+    {
+      "pattern": "111100000011111100000000000100",
+      "recipe": "uniform-cone(k-modified-hewitt-corkscrew)"
+    },
+    {
+      "pattern": "111110000011111100000000000100",
+      "recipe": "half-disc"
+    },
+    {
+      "pattern": "000001000011111100000000000100",
+      "recipe": "product(deleted-bernstein-niemytzki-corkscrew, indiscrete-pair)"
+    },
+    {
+      "pattern": "111101000011111100000000000100",
+      "recipe": "uniform-cone(hewitt-condensed-bernstein-niemytzki)"
+    },
+    {
+      "pattern": "111111000011111100000000000100",
+      "recipe": "deleted-bernstein-niemytzki-corkscrew"
+    },
+    {
+      "pattern": "000001100011111100000000000100",
+      "recipe": "product(indiscrete-reals, niemytzki-plane)"
+    },
+    {
+      "pattern": "111111100011111100000000000100",
+      "recipe": "niemytzki-plane"
+    },
+    {
+      "pattern": "000000010011111100000000000100",
+      "recipe": "wedge(long-line, open-extension(interlocking-interval))"
+    },
+    {
+      "pattern": "100000010011111100000000000100",
+      "recipe": "uniform-cone(omega-one-tail-half-disc)"
+    },
+    {
+      "pattern": "000001110011111100000000000100",
+      "recipe": "product(unit-interval, product(indiscrete-pair, long-line))"
+    },
+    {
+      "pattern": "111111110011111100000000000100",
+      "recipe": "product(unit-interval, long-line)"
+    },
+    {
+      "pattern": "000000011011111100000000000100",
+      "recipe": "wedge(long-line, open-extension(double-pointed-reals))"
+    },
+    {
+      "pattern": "100000011011111100000000000100",
+      "recipe": "wedge(long-line, open-extension(butterfly-space))"
+    },
+    {
+      "pattern": "000001111011111100000000000100",
+      "recipe": "product(indiscrete-pair, long-line)"
+    },
+    {
+      "pattern": "111111111011111100000000000100",
+      "recipe": "long-line"
+    },
+    {
+      "pattern": "000001111111111100000000000100",
+      "recipe": "product(bing-h-arc-space, indiscrete-pair)"
+    },
+    {
+      "pattern": "111111111111111100000000000100",
+      "recipe": "bing-h-arc-space"
+    },
+    {
+      "pattern": "100000000010000011000000000100",
+      "recipe": "wedge(sierpinski-space, knaster-non-urysohn-bouquet)"
+    },
+    {
+      "pattern": "100000010010000011000000000100",
+      "recipe": "wedge(sierpinski-space, knaster-omega-one-tychonoff-bouquet)"
+    },
+    {
+      "pattern": "100000011010000011000000000100",
+      "recipe": "wedge(sierpinski-space, knaster-bing-h-bouquet)"
+    },
+    {
+      "pattern": "000000000010000000100000000100",
+      "recipe": "product(cofinite-naturals, omega-one-tail-novak-indiscrete)"
+    },
+    {
+      "pattern": "100000000010000000100000000100",
+      "recipe": "product(integer-broom, kirch-space)"
+    },
+    {
+      "pattern": "110000000010000000100000000100",
+      "recipe": "wedge(kirch-space, opc-hewitt-condensed-comb)"
+    },
+    {
+      "pattern": "111000000010000000100000000100",
+      "recipe": "wedge(kirch-space, hewitt-condensed-comb)"
+    },
+    {
+      "pattern": "111100000010000000100000000100",
+      "recipe": "wedge(hewitt-condensed-comb, roy-lattice-space)"
+    },
+    {
+      "pattern": "000001000010000000100000000100",
+      "recipe": "product(corkscrew-dispersion-tree, indiscrete-pair)"
+    },
+    {
+      "pattern": "111101000010000000100000000100",
+      "recipe": "wedge(hewitt-bernstein-tpd, hewitt-condensed-comb)"
+    },
+    {
+      "pattern": "000000000011000000100000000100",
+      "recipe": "wedge(integer-broom, hewitt-star-indiscrete-loop)"
+    },
+    {
+      "pattern": "100000000011000000100000000100",
+      "recipe": "wedge(integer-broom, closed-extension(long-line))"
+    },
+    {
+      "pattern": "110000000011000000100000000100",
+      "recipe": "wedge(hewitt-condensed-comb, hewitt-telophase)"
+    },
+    {
+      "pattern": "000001000011000000100000000100",
+      "recipe": "wedge(hewitt-condensed-comb, hewitt-star-indiscrete-tail)"
+    },
+    {
+      "pattern": "000000010011000000100000000100",
+      "recipe": "omega-one-tail-novak-indiscrete"
+    },
+    {
+      "pattern": "100000010011000000100000000100",
+      "recipe": "omega-one-tail-novak"
+    },
+    {
+      "pattern": "000000011011000000100000000100",
+      "recipe": "omega-one-tail-rationals-indiscrete"
+    },
+    {
+      "pattern": "100000011011000000100000000100",
+      "recipe": "omega-one-tail-rationals"
+    },
+    {
+      "pattern": "000000000011100000100000000100",
+      "recipe": "product(integer-broom, interlocking-interval)"
+    },
+    {
+      "pattern": "100000000011100000100000000100",
+      "recipe": "product(hewitt-condensed-comb, integer-broom)"
+    },
+    {
+      "pattern": "110000000011100000100000000100",
+      "recipe": "wedge(cofinite-reals, hewitt-condensed-comb)"
+    },
+    {
+      "pattern": "111000000011100000100000000100",
+      "recipe": "wedge(hewitt-condensed-comb, split-origin-hewitt-corkscrew)"
+    },
+    {
+      "pattern": "111100000011100000100000000100",
+      "recipe": "wedge(hewitt-condensed-comb, k-modified-hewitt-corkscrew)"
+    },
+    {
+      "pattern": "000001000011100000100000000100",
+      "recipe": "product(hewitt-condensed-comb, indiscrete-pair)"
+    },
+    {
+      "pattern": "111101000011100000100000000100",
+      "recipe": "hewitt-condensed-comb"
+    },
+    {
+      "pattern": "000000010011100000100000000100",
+      "recipe": "product(omega-one-tail-novak, indiscrete-reals)"
+    },
+    {
+      "pattern": "100000010011100000100000000100",
+      "recipe": "product(integer-broom, omega-one-tail-comb)"
+    },
+    {
+      "pattern": "000000011011100000100000000100",
+      "recipe": "product(indiscrete-pair, omega-one-tail-comb)"
+    },
+    {
+      "pattern": "100000011011100000100000000100",
+      "recipe": "omega-one-tail-comb"
+    },
+    {
+      "pattern": "000000000010010000100000000100",
+      "recipe": "product(indiscrete-pair, kirch-space)"
+    },
+    {
+      "pattern": "100000000010010000100000000100",
+      "recipe": "wedge(kirch-space, open-extension(kirch-space))"
+    },
+    {
+      "pattern": "110000000010010000100000000100",
+      "recipe": "wedge(kirch-space, cofinite-reals)"
+    },
+    {
+      "pattern": "111000000010010000100000000100",
+      "recipe": "wedge(kirch-space, hewitt-condensed-bernstein-cone)"
+    },
+    {
+      "pattern": "111100000010010000100000000100",
+      "recipe": "wedge(hewitt-bernstein-tpd, k-modified-hewitt-corkscrew)"
+    },
+    {
+      "pattern": "000001000010010000100000000100",
+      "recipe": "product(hewitt-bernstein-tpd, indiscrete-pair)"
+    },
+    {
+      "pattern": "111101000010010000100000000100",
+      "recipe": "wedge(hewitt-bernstein-tpd, hewitt-condensed-bernstein-cone)"
+    },
+    {
+      "pattern": "000000000011010000100000000100",
+      "recipe": "wedge(hewitt-star-indiscrete-tail, opc-hewitt-condensed-bernstein-cone)"
+    },
+    {
+      "pattern": "100000000011010000100000000100",
+      "recipe": "wedge(khalimsky-line, hewitt-condensed-bernstein-cone)"
+    },
+    {
+      "pattern": "110000000011010000100000000100",
+      "recipe": "wedge(hewitt-condensed-bernstein-cone, hewitt-telophase)"
+    },
+    {
+      "pattern": "000001000011010000100000000100",
+      "recipe": "wedge(hewitt-condensed-bernstein-cone, hewitt-star-indiscrete-tail)"
+    },
+    {
+      "pattern": "000000010011010000100000000100",
+      "recipe": "omega-one-tail-kirch-indiscrete"
+    },
+    {
+      "pattern": "100000010011010000100000000100",
+      "recipe": "omega-one-tail-kirch"
+    },
+    {
+      "pattern": "000000011011010000100000000100",
+      "recipe": "omega-one-tail-bernstein-indiscrete"
+    },
+    {
+      "pattern": "100000011011010000100000000100",
+      "recipe": "omega-one-tail-bernstein"
+    },
+    {
+      "pattern": "000000000011110000100000000100",
+      "recipe": "product(omega-one-tail-kirch-indiscrete, overlapping-interval)"
+    },
+    {
+      "pattern": "100000000011110000100000000100",
+      "recipe": "product(omega-one-tail-kirch, overlapping-interval)"
+    },
+    {
+      "pattern": "110000000011110000100000000100",
+      "recipe": "wedge(cofinite-reals, hewitt-condensed-bernstein-cone)"
+    },
+    {
+      "pattern": "111000000011110000100000000100",
+      "recipe": "wedge(hewitt-condensed-bernstein-cone, split-origin-hewitt-corkscrew)"
+    },
+    {
+      "pattern": "111100000011110000100000000100",
+      "recipe": "wedge(hewitt-condensed-bernstein-cone, k-modified-hewitt-corkscrew)"
+    },
+    {
+      "pattern": "000001000011110000100000000100",
+      "recipe": "product(hewitt-condensed-bernstein-cone, indiscrete-pair)"
+    },
+    {
+      "pattern": "111101000011110000100000000100",
+      "recipe": "hewitt-condensed-bernstein-cone"
+    },
+    {
+      "pattern": "000000010011110000100000000100",
+      "recipe": "product(omega-one-tail-kirch, indiscrete-reals)"
+    },
+    {
+      "pattern": "100000010011110000100000000100",
+      "recipe": "product(omega-one-tail-long-circle, poset-two-zeros)"
+    },
+    {
+      "pattern": "000000011011110000100000000100",
+      "recipe": "product(omega-one-tail-bernstein, indiscrete-reals)"
+    },
+    {
+      "pattern": "100000011011110000100000000100",
+      "recipe": "omega-one-tail-long-circle"
+    },
+    {
+      "pattern": "000000000011011000100000000100",
+      "recipe": "closed-extension(sum(indiscrete-pair, long-line))"
+    },
+    {
+      "pattern": "100000000011011000100000000100",
+      "recipe": "closed-extension(long-line)"
+    },
+    {
+      "pattern": "110000000011011000100000000100",
+      "recipe": "wedge(hewitt-star-doubled-circle, hewitt-telophase)"
+    },
+    {
+      "pattern": "000001000011011000100000000100",
+      "recipe": "hewitt-star-indiscrete-tail"
+    },
+    {
+      "pattern": "000000010011011000100000000100",
+      "recipe": "closed-extension(omega-one-tail-kirch-indiscrete)"
+    },
+    {
+      "pattern": "100000010011011000100000000100",
+      "recipe": "closed-extension(omega-one-tail-comb)"
+    },
+    {
+      "pattern": "000000011011011000100000000100",
+      "recipe": "omega-one-tail-indiscrete-pair"
+    },
+    {
+      "pattern": "100000011011011000100000000100",
+      "recipe": "omega-one-tail-circle-plus-point"
+    },
+    {
+      "pattern": "000000000011111000100000000100",
+      "recipe": "wedge(hewitt-star-indiscrete-loop, cofinite-reals)"
+    },
+    {
+      "pattern": "100000000011111000100000000100",
+      "recipe": "wedge(hewitt-star-doubled-circle, overlapping-interval)"
+    },
+    {
+      "pattern": "110000000011111000100000000100",
+      "recipe": "hewitt-star-doubled-circle"
+    },
+    {
+      "pattern": "000001000011111000100000000100",
+      "recipe": "hewitt-star-indiscrete-loop"
+    },
+    {
+      "pattern": "000000010011111000100000000100",
+      "recipe": "omega-one-tail-hewitt-star-indiscrete-loop"
+    },
+    {
+      "pattern": "100000010011111000100000000100",
+      "recipe": "omega-one-tail-open-nat-hewitt-star"
+    },
+    {
+      "pattern": "000000011011111000100000000100",
+      "recipe": "omega-one-tail-indiscrete-loop-circle"
+    },
+    {
+      "pattern": "100000011011111000100000000100",
+      "recipe": "omega-one-tail-sierpinski-circle"
+    },
+    {
+      "pattern": "000000000011011100100000000100",
+      "recipe": "wedge(hewitt-telophase, open-extension(interlocking-interval))"
+    },
+    {
+      "pattern": "100000000011011100100000000100",
+      "recipe": "wedge(hewitt-telophase, overlapping-interval)"
+    },
+    {
+      "pattern": "110000000011011100100000000100",
+      "recipe": "hewitt-telophase"
+    },
+    {
+      "pattern": "000000000011111100100000000100",
+      "recipe": "interlocking-interval"
+    },
+    {
+      "pattern": "100000000011111100100000000100",
+      "recipe": "product(omega-one-tail-circle, overlapping-interval)"
+    },
+    {
+      "pattern": "110000000011111100100000000100",
+      "recipe": "wedge(cofinite-reals, hewitt-condensed-bernstein-niemytzki)"
+    },
+    {
+      "pattern": "111000000011111100100000000100",
+      "recipe": "split-origin-hewitt-corkscrew"
+    },
+    {
+      "pattern": "111100000011111100100000000100",
+      "recipe": "k-modified-hewitt-corkscrew"
+    },
+    {
+      "pattern": "000001000011111100100000000100",
+      "recipe": "product(hewitt-condensed-bernstein-niemytzki, indiscrete-pair)"
+    },
+    {
+      "pattern": "111101000011111100100000000100",
+      "recipe": "hewitt-condensed-bernstein-niemytzki"
+    },
+    {
+      "pattern": "000000010011111100100000000100",
+      "recipe": "product(indiscrete-pair, omega-one-tail-half-disc)"
+    },
+    {
+      "pattern": "100000010011111100100000000100",
+      "recipe": "omega-one-tail-half-disc"
+    },
+    {
+      "pattern": "000000011011111100100000000100",
+      "recipe": "product(left-ray-omega-one, indiscrete-reals)"
+    },
+    {
+      "pattern": "100000011011111100100000000100",
+      "recipe": "omega-one-tail-circle"
+    },
+    {
+      "pattern": "100000000010000011100000000100",
+      "recipe": "wedge(sierpinski-space, roy-lattice-space)"
+    },
+    {
+      "pattern": "100000000011011011100000000100",
+      "recipe": "closed-extension(countable-power(omega-one))"
+    },
+    {
+      "pattern": "110000000000000000010000000100",
+      "recipe": "sum(ultrafilter-attachment-punctured-fan-point, ultrafilter-attachment-punctured-fan-point)"
+    },
+    {
+      "pattern": "111000000000000000010000000100",
+      "recipe": "sum(knaster-non-urysohn-bouquet, knaster-non-urysohn-bouquet)"
+    },
+    {
+      "pattern": "111100000000000000010000000100",
+      "recipe": "sum(roy-lattice-space, baire-space)"
+    },
+    {
+      "pattern": "111110000000000000010000000100",
+      "recipe": "wedge(irregular-lattice, pathless-cone(irregular-lattice))"
+    },
+    {
+      "pattern": "111101000000000000010000000100",
+      "recipe": "sum(omega-one, hewitt-bernstein-tpd)"
+    },
+    {
+      "pattern": "111111000000000000010000000100",
+      "recipe": "wedge(mysior-space, pathless-cone(mysior-space))"
+    },
+    {
+      "pattern": "111111100000000000010000000100",
+      "recipe": "sum(knaster-deleted-plank-bouquet, knaster-deleted-plank-bouquet)"
+    },
+    {
+      "pattern": "111111110000000000010000000100",
+      "recipe": "sum(knaster-omega-one-tychonoff-bouquet, knaster-omega-one-tychonoff-bouquet)"
+    },
+    {
+      "pattern": "111111111000000000010000000100",
+      "recipe": "sum(knaster-kuratowski-fan, omega-one)"
+    },
+    {
+      "pattern": "111111111100000000010000000100",
+      "recipe": "sum(knaster-bing-h-bouquet, knaster-bing-h-bouquet)"
+    },
+    {
+      "pattern": "110000000010000000010000000100",
+      "recipe": "wedge(ultrafilter-attachment-punctured-fan-point, ultrafilter-attachment-punctured-fan-point)"
+    },
+    {
+      "pattern": "111000000010000000010000000100",
+      "recipe": "pathless-cone(misra-e0)"
+    },
+    {
+      "pattern": "111100000010000000010000000100",
+      "recipe": "pathless-cone(scott-arens-square)"
+    },
+    {
+      "pattern": "111110000010000000010000000100",
+      "recipe": "pathless-cone(irregular-lattice)"
+    },
+    {
+      "pattern": "111101000010000000010000000100",
+      "recipe": "pathless-cone(thomas-corkscrew)"
+    },
+    {
+      "pattern": "111111000010000000010000000100",
+      "recipe": "pathless-cone(mysior-space)"
+    },
+    {
+      "pattern": "111111100010000000010000000100",
+      "recipe": "pathless-cone(mad-psi-space)"
+    },
+    {
+      "pattern": "111111110010000000010000000100",
+      "recipe": "wedge(bernstein-connected-set, knaster-omega-one-tychonoff-bouquet)"
+    },
+    {
+      "pattern": "111111111010000000010000000100",
+      "recipe": "wedge(bing-h-bernstein-space, knaster-omega-one-plus-one-bouquet)"
+    },
+    {
+      "pattern": "111111111110000000010000000100",
+      "recipe": "wedge(bing-h-bernstein-space, pseudo-arc)"
+    },
+    {
+      "pattern": "110000000000010000010000000100",
+      "recipe": "sum(cofinite-naturals, kirch-space)"
+    },
+    {
+      "pattern": "111000000000010000010000000100",
+      "recipe": "sum(kirch-space, kirch-space)"
+    },
+    {
+      "pattern": "111100000000010000010000000100",
+      "recipe": "sum(finite-discrete, k-modified-hewitt-bernstein-tpd)"
+    },
+    {
+      "pattern": "111110000000010000010000000100",
+      "recipe": "sum(finite-discrete, irregular-lattice-bernstein-space)"
+    },
+    {
+      "pattern": "111101000000010000010000000100",
+      "recipe": "sum(hewitt-bernstein-tpd, hewitt-bernstein-tpd)"
+    },
+    {
+      "pattern": "111111000000010000010000000100",
+      "recipe": "sum(finite-discrete, deleted-corkscrew-bernstein-space)"
+    },
+    {
+      "pattern": "111111100000010000010000000100",
+      "recipe": "sum(finite-discrete, long-lexicographic-product)"
+    },
+    {
+      "pattern": "111111110000010000010000000100",
+      "recipe": "sum(long-lexicographic-ray, product(lexicographic-hilbert-cube, lexicographic-hilbert-cube))"
+    },
+    {
+      "pattern": "111111111000010000010000000100",
+      "recipe": "sum(long-lexicographic-ray, long-lexicographic-ray)"
+    },
+    {
+      "pattern": "111111111100010000010000000100",
+      "recipe": "sum(bing-h-bernstein-space, bing-h-bernstein-space)"
+    },
+    {
+      "pattern": "110000000010010000010000000100",
+      "recipe": "wedge(cofinite-naturals, bing-h-bernstein-space)"
+    },
+    {
+      "pattern": "111000000010010000010000000100",
+      "recipe": "wedge(bernstein-connected-set, kirch-space)"
+    },
+    {
+      "pattern": "111100000010010000010000000100",
+      "recipe": "wedge(bernstein-connected-set, k-modified-hewitt-bernstein-tpd)"
+    },
+    {
+      "pattern": "111110000010010000010000000100",
+      "recipe": "irregular-lattice-bernstein-space"
+    },
+    {
+      "pattern": "111101000010010000010000000100",
+      "recipe": "wedge(bernstein-connected-set, hewitt-bernstein-tpd)"
+    },
+    {
+      "pattern": "111111000010010000010000000100",
+      "recipe": "deleted-corkscrew-bernstein-space"
+    },
+    {
+      "pattern": "111111100010010000010000000100",
+      "recipe": "long-lexicographic-product"
+    },
+    {
+      "pattern": "111111110010010000010000000100",
+      "recipe": "wedge(long-lexicographic-ray, product(lexicographic-hilbert-cube, lexicographic-hilbert-cube))"
+    },
+    {
+      "pattern": "111111111010010000010000000100",
+      "recipe": "long-lexicographic-ray"
+    },
+    {
+      "pattern": "111111111110010000010000000100",
+      "recipe": "bing-h-bernstein-space"
+    },
+    {
+      "pattern": "110000000010000010010000000100",
+      "recipe": "ultrafilter-attachment-punctured-fan-point"
+    },
+    {
+      "pattern": "111000000010000010010000000100",
+      "recipe": "swingle-arens-global"
+    },
+    {
+      "pattern": "111100000010000010010000000100",
+      "recipe": "swingle-scott-global"
+    },
+    {
+      "pattern": "111110000010000010010000000100",
+      "recipe": "swingle-power-global"
+    },
+    {
+      "pattern": "111101000010000010010000000100",
+      "recipe": "bridge-tree-corkscrew"
+    },
+    {
+      "pattern": "111111000010000010010000000100",
+      "recipe": "bridge-tree-deleted-corkscrew"
+    },
+    {
+      "pattern": "111111100010000010010000000100",
+      "recipe": "bridge-tree-deleted-plank"
+    },
+    {
+      "pattern": "111111110010000010010000000100",
+      "recipe": "bridge-tree-plank-ordinal"
+    },
+    {
+      "pattern": "111111111010000010010000000100",
+      "recipe": "bridge-tree-ordinal"
+    },
+    {
+      "pattern": "111111111110000010010000000100",
+      "recipe": "bridge-tree-bing-h"
+    },
+    {
+      "pattern": "110000000010000011010000000100",
+      "recipe": "wedge(opc-rationals, refined-erdos-infinity)"
+    },
+    {
+      "pattern": "111000000010000011010000000100",
+      "recipe": "knaster-non-urysohn-bouquet"
+    },
+    {
+      "pattern": "111100000010000011010000000100",
+      "recipe": "wedge(knaster-kuratowski-fan, roy-lattice-space)"
+    },
+    {
+      "pattern": "111110000010000011010000000100",
+      "recipe": "refined-erdos-infinity"
+    },
+    {
+      "pattern": "111101000010000011010000000100",
+      "recipe": "wedge(knaster-kuratowski-fan, corkscrew-dispersion-tree)"
+    },
+    {
+      "pattern": "111111000010000011010000000100",
+      "recipe": "knaster-deleted-corkscrew-bouquet"
+    },
+    {
+      "pattern": "111111100010000011010000000100",
+      "recipe": "knaster-deleted-plank-bouquet"
+    },
+    {
+      "pattern": "111111110010000011010000000100",
+      "recipe": "knaster-omega-one-tychonoff-bouquet"
+    },
+    {
+      "pattern": "111111111010000011010000000100",
+      "recipe": "wedge(knaster-bing-h-bouquet, knaster-omega-one-plus-one-bouquet)"
+    },
+    {
+      "pattern": "111111111110000011010000000100",
+      "recipe": "knaster-bing-h-bouquet"
+    },
+    {
+      "pattern": "110000000010000000110000000100",
+      "recipe": "wedge(kirch-space, dispersion-cantor-chain)"
+    },
+    {
+      "pattern": "111000000010000000110000000100",
+      "recipe": "wedge(kirch-space, roy-lattice-space)"
+    },
+    {
+      "pattern": "111100000010000000110000000100",
+      "recipe": "product(roy-lattice-space, roy-lattice-space)"
+    },
+    {
+      "pattern": "111101000010000000110000000100",
+      "recipe": "wedge(hewitt-bernstein-tpd, corkscrew-dispersion-tree)"
+    },
+    {
+      "pattern": "110000000010010000110000000100",
+      "recipe": "product(cofinite-naturals, kirch-space)"
+    },
+    {
+      "pattern": "111000000010010000110000000100",
+      "recipe": "kirch-space"
+    },
+    {
+      "pattern": "111100000010010000110000000100",
+      "recipe": "k-modified-hewitt-bernstein-tpd"
+    },
+    {
+      "pattern": "111101000010010000110000000100",
+      "recipe": "hewitt-bernstein-tpd"
+    },
+    {
+      "pattern": "110000000010000010110000000100",
+      "recipe": "ultrafilter-doubled-rationals"
+    },
+    {
+      "pattern": "111000000010000010110000000100",
+      "recipe": "ultrafilter-corkscrew-tree-non-urysohn"
+    },
+    {
+      "pattern": "111100000010000010110000000100",
+      "recipe": "ultrafilter-corkscrew-tree-irregular-lattice"
+    },
+    {
+      "pattern": "111101000010000010110000000100",
+      "recipe": "ultrafilter-corkscrew-tree-unit"
+    },
+    {
+      "pattern": "110000000010010010110000000100",
+      "recipe": "free-ultrafilter-topology"
+    },
+    {
+      "pattern": "110000000010000011110000000100",
+      "recipe": "wedge(opc-rationals, corkscrew-dispersion-tree)"
+    },
+    {
+      "pattern": "111000000010000011110000000100",
+      "recipe": "corkscrew-dispersion-tree-non-urysohn"
+    },
+    {
+      "pattern": "111100000010000011110000000100",
+      "recipe": "roy-lattice-space"
+    },
+    {
+      "pattern": "111101000010000011110000000100",
+      "recipe": "corkscrew-dispersion-tree"
+    },
+    {
+      "pattern": "110000000000000000011000000100",
+      "recipe": "sum(omega-one, countable-power(two-limit-sequence))"
+    },
+    {
+      "pattern": "111000000000000000011000000100",
+      "recipe": "sum(rationals, misra-e0)"
+    },
+    {
+      "pattern": "111100000000000000011000000100",
+      "recipe": "scott-arens-square"
+    },
+    {
+      "pattern": "111110000000000000011000000100",
+      "recipe": "sum(rationals, rational-extension-plane)"
+    },
+    {
+      "pattern": "111101000000000000011000000100",
+      "recipe": "sum(rationals, thomas-corkscrew)"
+    },
+    {
+      "pattern": "111111000000000000011000000100",
+      "recipe": "sum(erdos-norm-extension, mysior-space)"
+    },
+    {
+      "pattern": "111111100000000000011000000100",
+      "recipe": "sum(erdos-norm-extension, mad-psi-space)"
+    },
+    {
+      "pattern": "111111110000000000011000000100",
+      "recipe": "sum(product(sum(erdos-norm-extension, omega-one), cantor-set), baire-space)"
+    },
+    {
+      "pattern": "111111111000000000011000000100",
+      "recipe": "sum(erdos-norm-extension, omega-one)"
+    },
+    {
+      "pattern": "111111111100000000011000000100",
+      "recipe": "sum(sum(erdos-norm-extension, baire-space), bing-example-h)"
+    },
+    {
+      "pattern": "111110000000000000011100000100",
+      "recipe": "sum(irregular-lattice, rationals)"
+    },
+    {
+      "pattern": "111111000000000000011100000100",
+      "recipe": "sum(mysior-space, rationals)"
+    },
+    {
+      "pattern": "111111100000000000011100000100",
+      "recipe": "sum(complete-erdos-space, mad-psi-space)"
+    },
+    {
+      "pattern": "111111110000000000011100000100",
+      "recipe": "sum(complete-erdos-space, product(cantor-set, omega-one))"
+    },
+    {
+      "pattern": "111111111000000000011100000100",
+      "recipe": "sum(complete-erdos-space, omega-one)"
+    },
+    {
+      "pattern": "111111111100000000011100000100",
+      "recipe": "sum(bing-example-h, complete-erdos-space)"
+    },
+    {
+      "pattern": "000001100000000000000010000100",
+      "recipe": "sum(indiscrete-pair, mad-psi-space)"
+    },
+    {
+      "pattern": "000001110000000000000010000100",
+      "recipe": "product(cantor-set, sum(indiscrete-pair, omega-one))"
+    },
+    {
+      "pattern": "000001111000000000000010000100",
+      "recipe": "sum(indiscrete-pair, omega-one)"
+    },
+    {
+      "pattern": "000001111100000000000010000100",
+      "recipe": "sum(indiscrete-pair, bing-example-h)"
+    },
+    {
+      "pattern": "111111100000000000011110000100",
+      "recipe": "sum(mad-psi-space, rationals)"
+    },
+    {
+      "pattern": "111111110000000000011110000100",
+      "recipe": "product(cantor-set, omega-one)"
+    },
+    {
+      "pattern": "111111111000000000011110000100",
+      "recipe": "sum(omega-one, rationals)"
+    },
+    {
+      "pattern": "111111111100000000011110000100",
+      "recipe": "sum(rationals, bing-example-h)"
+    },
+    {
+      "pattern": "100000000000000000000001000100",
+      "recipe": "sum(khalimsky-line, omega-one)"
+    },
+    {
+      "pattern": "100000010000000000000001000100",
+      "recipe": "sum(scattered-omega-one-interval, scattered-omega-one-interval)"
+    },
+    {
+      "pattern": "100000011000000000000001000100",
+      "recipe": "sum(omega-one-tail-omega-one, omega-one-tail-omega-one)"
+    },
+    {
+      "pattern": "100000000010000000000001000100",
+      "recipe": "product(khalimsky-omega-one, scattered-omega-one-interval)"
+    },
+    {
+      "pattern": "100000010010000000000001000100",
+      "recipe": "scattered-omega-one-interval"
+    },
+    {
+      "pattern": "100000000000010000000001000100",
+      "recipe": "sum(khalimsky-omega-one, left-ray-omega-one)"
+    },
+    {
+      "pattern": "100000010000010000000001000100",
+      "recipe": "sum(omega-one-tail-khalimsky-omega-one, omega-one-tail-khalimsky-omega-one)"
+    },
+    {
+      "pattern": "100000000000011000000001000100",
+      "recipe": "sum(khalimsky-line, left-ray-omega-one)"
+    },
+    {
+      "pattern": "100000010000011000000001000100",
+      "recipe": "sum(finite-discrete, closed-extension(omega-one-tail-khalimsky-omega-one))"
+    },
+    {
+      "pattern": "100000011000011000000001000100",
+      "recipe": "sum(finite-discrete, left-ray-omega-one)"
+    },
+    {
+      "pattern": "100000000010000000100001000100",
+      "recipe": "wedge(dispersion-tail-nat, khalimsky-line)"
+    },
+    {
+      "pattern": "100000000011000000100001000100",
+      "recipe": "product(omega-one-tail-omega-one, pseudocircle)"
+    },
+    {
+      "pattern": "100000010011000000100001000100",
+      "recipe": "product(omega-one-tail-omega-one, poset-two-zeros)"
+    },
+    {
+      "pattern": "100000011011000000100001000100",
+      "recipe": "omega-one-tail-omega-one"
+    },
+    {
+      "pattern": "100000000010010000100001000100",
+      "recipe": "product(khalimsky-omega-one, omega-one-tail-khalimsky-omega-one)"
+    },
+    {
+      "pattern": "100000000011010000100001000100",
+      "recipe": "product(omega-one-tail-khalimsky-omega-one, pseudocircle)"
+    },
+    {
+      "pattern": "100000010011010000100001000100",
+      "recipe": "omega-one-tail-khalimsky-omega-one"
+    },
+    {
+      "pattern": "100000000011011000100001000100",
+      "recipe": "closed-extension(scattered-omega-one-interval)"
+    },
+    {
+      "pattern": "100000010011011000100001000100",
+      "recipe": "closed-extension(omega-one-tail-omega-one)"
+    },
+    {
+      "pattern": "100000011011011000100001000100",
+      "recipe": "left-ray-omega-one"
+    },
+    {
+      "pattern": "100000000010000011100001000100",
+      "recipe": "dispersion-tail-nat"
+    },
+    {
+      "pattern": "100000000011011011100001000100",
+      "recipe": "closed-extension(omega-one)"
+    },
+    {
+      "pattern": "110000000000000000011001000100",
+      "recipe": "sum(omega-one, two-limit-sequence)"
+    },
+    {
+      "pattern": "111000000000000000011001000100",
+      "recipe": "misra-e0"
+    },
+    {
+      "pattern": "111100000000000000011001000100",
+      "recipe": "sum(irregular-lattice, thomas-corkscrew)"
+    },
+    {
+      "pattern": "111110000000000000011001000100",
+      "recipe": "rational-extension-plane"
+    },
+    {
+      "pattern": "111101000000000000011001000100",
+      "recipe": "thomas-corkscrew"
+    },
+    {
+      "pattern": "111111000000000000011001000100",
+      "recipe": "sum(mysior-space, double-solomon-repeated-isolated-levels)"
+    },
+    {
+      "pattern": "111111100000000000011001000100",
+      "recipe": "sum(mad-psi-space, double-solomon-repeated-isolated-levels)"
+    },
+    {
+      "pattern": "111111110000000000011001000100",
+      "recipe": "sum(stationary-graph-double-quotient, one-point-compactification(mad-psi-space))"
+    },
+    {
+      "pattern": "111110000000000000011101000100",
+      "recipe": "irregular-lattice"
+    },
+    {
+      "pattern": "111111000000000000011101000100",
+      "recipe": "mysior-space"
+    },
+    {
+      "pattern": "111111100000000000011101000100",
+      "recipe": "sum(mad-psi-space, solomon-repeated-isolated-levels)"
+    },
+    {
+      "pattern": "111111110000000000011101000100",
+      "recipe": "sum(stationary-graph-single-quotient, one-point-compactification(mad-psi-space))"
+    },
+    {
+      "pattern": "111111100000000000011111000100",
+      "recipe": "mad-psi-space"
+    },
+    {
+      "pattern": "111111110000000000011111000100",
+      "recipe": "sum(omega-one, rational-sequence-compactification)"
+    },
+    {
+      "pattern": "111111111000000000011111000100",
+      "recipe": "omega-one"
+    },
+    {
+      "pattern": "111111111100000000011111000100",
+      "recipe": "bing-example-h"
+    },
+    {
+      "pattern": "000000000000000000000000000101",
+      "recipe": "product(odd-even, opc-rationals)"
+    },
+    {
+      "pattern": "100000000000000000000000000101",
+      "recipe": "sum(khalimsky-line, rationals)"
+    },
+    {
+      "pattern": "110000000000000000000000000101",
+      "recipe": "sum(baire-space, cofinite-reals)"
+    },
+    {
+      "pattern": "000000010000000000000000000101",
+      "recipe": "sum(double-pointed-reals, integer-broom)"
+    },
+    {
+      "pattern": "100000010000000000000000000101",
+      "recipe": "sum(integer-broom, rationals)"
+    },
+    {
+      "pattern": "000001110000000000000000000101",
+      "recipe": "sum(alexandroff-square, double-pointed-reals)"
+    },
+    {
+      "pattern": "111111110000000000000000000101",
+      "recipe": "sum(continuum-cube, rationals)"
+    },
+    {
+      "pattern": "000000011000000000000000000101",
+      "recipe": "sum(rationals, open-extension(indiscrete-pair))"
+    },
+    {
+      "pattern": "100000011000000000000000000101",
+      "recipe": "sum(rationals, sierpinski-space)"
+    },
+    {
+      "pattern": "000001111000000000000000000101",
+      "recipe": "sum(double-pointed-reals, fort-uncountable)"
+    },
+    {
+      "pattern": "111111111000000000000000000101",
+      "recipe": "sum(long-circle, rationals)"
+    },
+    {
+      "pattern": "000001111100000000000000000101",
+      "recipe": "indiscrete-loop-blowup(rationals)"
+    },
+    {
+      "pattern": "111111111100000000000000000101",
+      "recipe": "sum(butterfly-space, rationals)"
+    },
+    {
+      "pattern": "000000000010000000000000000101",
+      "recipe": "indiscrete-loop-blowup(dispersion-cantor-chain)"
+    },
+    {
+      "pattern": "100000000010000000000000000101",
+      "recipe": "product(knaster-kuratowski-fan, overlapping-interval)"
+    },
+    {
+      "pattern": "110000000010000000000000000101",
+      "recipe": "product(opc-rationals, butterfly-space)"
+    },
+    {
+      "pattern": "000000010010000000000000000101",
+      "recipe": "wedge(integer-broom, indiscrete-loop-blowup(knaster-kuratowski-fan))"
+    },
+    {
+      "pattern": "100000010010000000000000000101",
+      "recipe": "wedge(integer-broom, knaster-tychonoff-plank-bouquet)"
+    },
+    {
+      "pattern": "000001110010000000000000000101",
+      "recipe": "indiscrete-loop-blowup(knaster-tychonoff-plank-bouquet)"
+    },
+    {
+      "pattern": "111111110010000000000000000101",
+      "recipe": "product(knaster-kuratowski-fan, long-circle)"
+    },
+    {
+      "pattern": "000000011010000000000000000101",
+      "recipe": "wedge(knaster-kuratowski-fan, open-extension(indiscrete-pair))"
+    },
+    {
+      "pattern": "100000011010000000000000000101",
+      "recipe": "wedge(right-order-naturals, knaster-omega-one-plus-one-bouquet)"
+    },
+    {
+      "pattern": "000001111010000000000000000101",
+      "recipe": "indiscrete-loop-blowup(knaster-omega-one-plus-one-bouquet)"
+    },
+    {
+      "pattern": "111111111010000000000000000101",
+      "recipe": "wedge(knaster-kuratowski-fan, long-circle)"
+    },
+    {
+      "pattern": "000001111110000000000000000101",
+      "recipe": "indiscrete-loop-blowup(knaster-kuratowski-fan)"
+    },
+    {
+      "pattern": "111111111110000000000000000101",
+      "recipe": "wedge(butterfly-space, knaster-kuratowski-fan)"
+    },
+    {
+      "pattern": "000000000011000000000000000101",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(dispersion-cantor-chain))"
+    },
+    {
+      "pattern": "100000000011000000000000000101",
+      "recipe": "wedge(khalimsky-line, warsaw-circle)"
+    },
+    {
+      "pattern": "110000000011000000000000000101",
+      "recipe": "wedge(warsaw-circle, line-two-origins)"
+    },
+    {
+      "pattern": "000000010011000000000000000101",
+      "recipe": "wedge(real-line, indiscrete-loop-blowup(integer-broom))"
+    },
+    {
+      "pattern": "100000010011000000000000000101",
+      "recipe": "wedge(integer-broom, real-line)"
+    },
+    {
+      "pattern": "000001110011000000000000000101",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(knaster-tychonoff-plank-bouquet))"
+    },
+    {
+      "pattern": "000000011011000000000000000101",
+      "recipe": "wedge(open-extension(sum(appert-space, nested-interval)), butterfly-space)"
+    },
+    {
+      "pattern": "100000011011000000000000000101",
+      "recipe": "wedge(real-line, open-extension(appert-space))"
+    },
+    {
+      "pattern": "000001111011000000000000000101",
+      "recipe": "wedge(wedge(indiscrete-tail-blowup(long-circle), indiscrete-tail-blowup(warsaw-circle)), butterfly-space)"
+    },
+    {
+      "pattern": "000001111111000000000000000101",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(baire-space))"
+    },
+    {
+      "pattern": "000000000011100000000000000101",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(dispersion-cantor-chain))"
+    },
+    {
+      "pattern": "100000000011100000000000000101",
+      "recipe": "uniform-cone(khalimsky-sequence-interval)"
+    },
+    {
+      "pattern": "110000000011100000000000000101",
+      "recipe": "uniform-cone(dispersion-cantor-chain)"
+    },
+    {
+      "pattern": "000000010011100000000000000101",
+      "recipe": "uniform-cone(sum(double-pointed-reals, integer-broom))"
+    },
+    {
+      "pattern": "100000010011100000000000000101",
+      "recipe": "wedge(real-line, uniform-cone(integer-broom))"
+    },
+    {
+      "pattern": "000001110011100000000000000101",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(knaster-tychonoff-plank-bouquet))"
+    },
+    {
+      "pattern": "111111110011100000000000000101",
+      "recipe": "uniform-cone(knaster-tychonoff-plank-bouquet)"
+    },
+    {
+      "pattern": "000000011011100000000000000101",
+      "recipe": "wedge(open-extension(product(warsaw-circle, indiscrete-reals)), butterfly-space)"
+    },
+    {
+      "pattern": "100000011011100000000000000101",
+      "recipe": "wedge(real-line, open-extension(warsaw-circle))"
+    },
+    {
+      "pattern": "000001111011100000000000000101",
+      "recipe": "wedge(wedge(indiscrete-loop-blowup(long-circle), uniform-cone(sum(double-arrow, pseudo-arc))), butterfly-space)"
+    },
+    {
+      "pattern": "111111111011100000000000000101",
+      "recipe": "wedge(long-circle, uniform-cone(baire-space))"
+    },
+    {
+      "pattern": "000001111111100000000000000101",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(baire-space))"
+    },
+    {
+      "pattern": "111111111111100000000000000101",
+      "recipe": "uniform-cone(appert-space)"
+    },
+    {
+      "pattern": "000000000000010000000000000101",
+      "recipe": "sum(odd-even, cofinite-naturals)"
+    },
+    {
+      "pattern": "100000000000010000000000000101",
+      "recipe": "sum(khalimsky-line, long-circle)"
+    },
+    {
+      "pattern": "110000000000010000000000000101",
+      "recipe": "sum(cofinite-naturals, real-line)"
+    },
+    {
+      "pattern": "000000010000010000000000000101",
+      "recipe": "sum(open-extension(kirch-space), odd-even)"
+    },
+    {
+      "pattern": "100000010000010000000000000101",
+      "recipe": "sum(bernstein-connected-set, poset-two-zeros)"
+    },
+    {
+      "pattern": "000001110000010000000000000101",
+      "recipe": "indiscrete-loop-blowup(sum(bernstein-connected-set, continuum-cube))"
+    },
+    {
+      "pattern": "111111110000010000000000000101",
+      "recipe": "sum(bernstein-connected-set, continuum-cube)"
+    },
+    {
+      "pattern": "000000011000010000000000000101",
+      "recipe": "sum(sierpinski-space, indiscrete-loop-blowup(bernstein-connected-set))"
+    },
+    {
+      "pattern": "100000011000010000000000000101",
+      "recipe": "sum(bernstein-connected-set, sierpinski-space)"
+    },
+    {
+      "pattern": "000001111000010000000000000101",
+      "recipe": "sum(double-pointed-reals, long-circle)"
+    },
+    {
+      "pattern": "111111111000010000000000000101",
+      "recipe": "sum(long-circle, real-line)"
+    },
+    {
+      "pattern": "000001111100010000000000000101",
+      "recipe": "sum(bernstein-connected-set, indiscrete-loop-blowup(bernstein-connected-set))"
+    },
+    {
+      "pattern": "111111111100010000000000000101",
+      "recipe": "sum(bernstein-connected-set, butterfly-space)"
+    },
+    {
+      "pattern": "000000000010010000000000000101",
+      "recipe": "indiscrete-loop-blowup(cofinite-nat-chain)"
+    },
+    {
+      "pattern": "100000000010010000000000000101",
+      "recipe": "wedge(closed-long-ray, khalimsky-line)"
+    },
+    {
+      "pattern": "110000000010010000000000000101",
+      "recipe": "wedge(cofinite-naturals, real-line)"
+    },
+    {
+      "pattern": "000000010010010000000000000101",
+      "recipe": "indiscrete-loop-blowup(wedge(bernstein-connected-set, poset-two-zeros))"
+    },
+    {
+      "pattern": "100000010010010000000000000101",
+      "recipe": "wedge(bernstein-connected-set, poset-two-zeros)"
+    },
+    {
+      "pattern": "000001110010010000000000000101",
+      "recipe": "indiscrete-loop-blowup(product(closed-long-ray, real-line))"
+    },
+    {
+      "pattern": "111111110010010000000000000101",
+      "recipe": "product(closed-long-ray, real-line)"
+    },
+    {
+      "pattern": "000000011010010000000000000101",
+      "recipe": "wedge(indiscrete-pair-open-extension, bernstein-connected-set)"
+    },
+    {
+      "pattern": "100000011010010000000000000101",
+      "recipe": "wedge(bernstein-connected-set, open-extension(bernstein-connected-set))"
+    },
+    {
+      "pattern": "000001111010010000000000000101",
+      "recipe": "wedge(real-line, indiscrete-loop-blowup(closed-long-ray))"
+    },
+    {
+      "pattern": "111111111010010000000000000101",
+      "recipe": "wedge(closed-long-ray, real-line)"
+    },
+    {
+      "pattern": "000001111110010000000000000101",
+      "recipe": "indiscrete-loop-blowup(bernstein-connected-set)"
+    },
+    {
+      "pattern": "111111111110010000000000000101",
+      "recipe": "wedge(bernstein-connected-set, butterfly-space)"
+    },
+    {
+      "pattern": "000000000011010000000000000101",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(cofinite-nat-chain))"
+    },
+    {
+      "pattern": "100000000011010000000000000101",
+      "recipe": "wedge(khalimsky-line, long-circle)"
+    },
+    {
+      "pattern": "110000000011010000000000000101",
+      "recipe": "wedge(long-circle, line-two-origins)"
+    },
+    {
+      "pattern": "000000010011010000000000000101",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(sum(open-extension(kirch-space), odd-even)))"
+    },
+    {
+      "pattern": "100000010011010000000000000101",
+      "recipe": "wedge(real-line, open-extension(kirch-space))"
+    },
+    {
+      "pattern": "000001110011010000000000000101",
+      "recipe": "indiscrete-tail-blowup(product(long-circle, real-line))"
+    },
+    {
+      "pattern": "000000011011010000000000000101",
+      "recipe": "wedge(indiscrete-tail-blowup(open-extension(product(long-circle, indiscrete-reals))), butterfly-space)"
+    },
+    {
+      "pattern": "100000011011010000000000000101",
+      "recipe": "wedge(real-line, open-extension(bernstein-connected-set))"
+    },
+    {
+      "pattern": "000001111011010000000000000101",
+      "recipe": "wedge(real-line, indiscrete-tail-blowup(long-circle))"
+    },
+    {
+      "pattern": "000001111111010000000000000101",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(bernstein-connected-set))"
+    },
+    {
+      "pattern": "000000000011110000000000000101",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(cofinite-nat-chain))"
+    },
+    {
+      "pattern": "100000000011110000000000000101",
+      "recipe": "uniform-cone(wedge(khalimsky-line, long-circle))"
+    },
+    {
+      "pattern": "110000000011110000000000000101",
+      "recipe": "uniform-cone(cofinite-nat-chain)"
+    },
+    {
+      "pattern": "000000010011110000000000000101",
+      "recipe": "uniform-cone(sum(open-extension(kirch-space), odd-even))"
+    },
+    {
+      "pattern": "100000010011110000000000000101",
+      "recipe": "uniform-cone(sum(bernstein-connected-set, poset-two-zeros))"
+    },
+    {
+      "pattern": "000001110011110000000000000101",
+      "recipe": "indiscrete-loop-blowup(product(long-circle, real-line))"
+    },
+    {
+      "pattern": "111111110011110000000000000101",
+      "recipe": "product(long-circle, real-line)"
+    },
+    {
+      "pattern": "000000011011110000000000000101",
+      "recipe": "wedge(open-extension(product(long-circle, indiscrete-reals)), butterfly-space)"
+    },
+    {
+      "pattern": "100000011011110000000000000101",
+      "recipe": "wedge(real-line, open-extension(long-circle))"
+    },
+    {
+      "pattern": "000001111011110000000000000101",
+      "recipe": "wedge(real-line, indiscrete-loop-blowup(long-circle))"
+    },
+    {
+      "pattern": "111111111011110000000000000101",
+      "recipe": "wedge(long-circle, real-line)"
+    },
+    {
+      "pattern": "000001111111110000000000000101",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(bernstein-connected-set))"
+    },
+    {
+      "pattern": "111111111111110000000000000101",
+      "recipe": "uniform-cone(sum(bernstein-connected-set, butterfly-space))"
+    },
+    {
+      "pattern": "000000000000011000000000000101",
+      "recipe": "sum(khalimsky-line, indiscrete-loop-blowup(khalimsky-line))"
+    },
+    {
+      "pattern": "100000000000011000000000000101",
+      "recipe": "sum(khalimsky-line, uniform-cone(khalimsky-line))"
+    },
+    {
+      "pattern": "110000000000011000000000000101",
+      "recipe": "sum(real-line, opc-hewitt-star-doubled-circle)"
+    },
+    {
+      "pattern": "000000010000011000000000000101",
+      "recipe": "sum(double-pointed-reals, poset-two-zeros)"
+    },
+    {
+      "pattern": "100000010000011000000000000101",
+      "recipe": "sum(poset-two-zeros, real-line)"
+    },
+    {
+      "pattern": "000001110000011000000000000101",
+      "recipe": "sum(odd-even, continuum-cube)"
+    },
+    {
+      "pattern": "000000011000011000000000000101",
+      "recipe": "sum(double-pointed-reals, sierpinski-space)"
+    },
+    {
+      "pattern": "100000011000011000000000000101",
+      "recipe": "sum(real-line, sierpinski-space)"
+    },
+    {
+      "pattern": "000001111000011000000000000101",
+      "recipe": "sum(real-line, indiscrete-loop-blowup(compact-uncountable-star))"
+    },
+    {
+      "pattern": "000001111100011000000000000101",
+      "recipe": "indiscrete-loop-blowup(discrete-naturals)"
+    },
+    {
+      "pattern": "000000000011011000000000000101",
+      "recipe": "indiscrete-loop-blowup(khalimsky-line)"
+    },
+    {
+      "pattern": "100000000011011000000000000101",
+      "recipe": "wedge(khalimsky-line, uniform-cone(khalimsky-line))"
+    },
+    {
+      "pattern": "110000000011011000000000000101",
+      "recipe": "wedge(opc-hewitt-star-doubled-circle, line-two-origins)"
+    },
+    {
+      "pattern": "000000010011011000000000000101",
+      "recipe": "wedge(real-line, indiscrete-loop-blowup(poset-two-zeros))"
+    },
+    {
+      "pattern": "100000010011011000000000000101",
+      "recipe": "wedge(poset-two-zeros, real-line)"
+    },
+    {
+      "pattern": "000001110011011000000000000101",
+      "recipe": "wedge(real-line, indiscrete-tail-blowup(continuum-cube))"
+    },
+    {
+      "pattern": "000000011011011000000000000101",
+      "recipe": "wedge(real-line, open-extension(indiscrete-pair))"
+    },
+    {
+      "pattern": "100000011011011000000000000101",
+      "recipe": "wedge(real-line, sierpinski-space)"
+    },
+    {
+      "pattern": "000001111011011000000000000101",
+      "recipe": "indiscrete-tail-blowup(wedge(compact-uncountable-star, real-line))"
+    },
+    {
+      "pattern": "000001111111011000000000000101",
+      "recipe": "indiscrete-tail-blowup(real-line)"
+    },
+    {
+      "pattern": "000000000011111000000000000101",
+      "recipe": "indiscrete-loop-blowup(cofinite-real-chain)"
+    },
+    {
+      "pattern": "100000000011111000000000000101",
+      "recipe": "wedge(cofinite-real-chain, sierpinski-circle)"
+    },
+    {
+      "pattern": "110000000011111000000000000101",
+      "recipe": "wedge(real-line, opc-hewitt-star-doubled-circle)"
+    },
+    {
+      "pattern": "000000010011111000000000000101",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(product(discrete-naturals, poset-two-zeros)))"
+    },
+    {
+      "pattern": "100000010011111000000000000101",
+      "recipe": "wedge(real-line, open-extension(hewitt-star-doubled-circle))"
+    },
+    {
+      "pattern": "000001110011111000000000000101",
+      "recipe": "wedge(real-line, indiscrete-loop-blowup(continuum-cube))"
+    },
+    {
+      "pattern": "000000011011111000000000000101",
+      "recipe": "wedge(real-line, indiscrete-loop-blowup(right-order-unit-interval))"
+    },
+    {
+      "pattern": "100000011011111000000000000101",
+      "recipe": "wedge(sierpinski-circle, butterfly-space)"
+    },
+    {
+      "pattern": "000001111011111000000000000101",
+      "recipe": "indiscrete-loop-blowup(wedge(compact-uncountable-star, real-line))"
+    },
+    {
+      "pattern": "000001111111111000000000000101",
+      "recipe": "indiscrete-loop-blowup(real-line)"
+    },
+    {
+      "pattern": "000000000000011100000000000101",
+      "recipe": "sum(double-pointed-reals, overlapping-interval)"
+    },
+    {
+      "pattern": "100000000000011100000000000101",
+      "recipe": "sum(overlapping-interval, real-line)"
+    },
+    {
+      "pattern": "110000000000011100000000000101",
+      "recipe": "sum(cofinite-real-chain, cofinite-real-chain)"
+    },
+    {
+      "pattern": "000000010000011100000000000101",
+      "recipe": "sum(discrete-naturals, open-extension(interlocking-interval))"
+    },
+    {
+      "pattern": "100000010000011100000000000101",
+      "recipe": "wedge(discrete-naturals, open-extension(continuum-cube))"
+    },
+    {
+      "pattern": "000001110000011100000000000101",
+      "recipe": "sum(continuum-cube, double-pointed-reals)"
+    },
+    {
+      "pattern": "111111110000011100000000000101",
+      "recipe": "sum(continuum-cube, real-line)"
+    },
+    {
+      "pattern": "000000011000011100000000000101",
+      "recipe": "wedge(discrete-naturals, open-extension(double-pointed-reals))"
+    },
+    {
+      "pattern": "100000011000011100000000000101",
+      "recipe": "sum(right-order-unit-interval, butterfly-space)"
+    },
+    {
+      "pattern": "000001111000011100000000000101",
+      "recipe": "sum(double-pointed-reals, compact-uncountable-star)"
+    },
+    {
+      "pattern": "111111111000011100000000000101",
+      "recipe": "sum(compact-uncountable-star, real-line)"
+    },
+    {
+      "pattern": "000001111100011100000000000101",
+      "recipe": "sum(double-pointed-reals, double-pointed-reals)"
+    },
+    {
+      "pattern": "111111111100011100000000000101",
+      "recipe": "sum(butterfly-space, butterfly-space)"
+    },
+    {
+      "pattern": "000000000011011100000000000101",
+      "recipe": "wedge(line-two-origins, open-extension(double-pointed-reals))"
+    },
+    {
+      "pattern": "100000000011011100000000000101",
+      "recipe": "wedge(overlapping-interval, line-two-origins)"
+    },
+    {
+      "pattern": "110000000011011100000000000101",
+      "recipe": "line-two-origins"
+    },
+    {
+      "pattern": "000000000011111100000000000101",
+      "recipe": "product(cofinite-reals, double-pointed-reals)"
+    },
+    {
+      "pattern": "100000000011111100000000000101",
+      "recipe": "wedge(overlapping-interval, real-line)"
+    },
+    {
+      "pattern": "110000000011111100000000000101",
+      "recipe": "uniform-cone(cofinite-real-chain)"
+    },
+    {
+      "pattern": "000000010011111100000000000101",
+      "recipe": "wedge(real-line, open-extension(interlocking-interval))"
+    },
+    {
+      "pattern": "100000010011111100000000000101",
+      "recipe": "wedge(real-line, open-extension(continuum-cube))"
+    },
+    {
+      "pattern": "000001110011111100000000000101",
+      "recipe": "product(continuum-cube, double-pointed-reals)"
+    },
+    {
+      "pattern": "111111110011111100000000000101",
+      "recipe": "wedge(continuum-cube, real-line)"
+    },
+    {
+      "pattern": "000000011011111100000000000101",
+      "recipe": "wedge(real-line, open-extension(double-pointed-reals))"
+    },
+    {
+      "pattern": "100000011011111100000000000101",
+      "recipe": "wedge(butterfly-space, open-extension(butterfly-space))"
+    },
+    {
+      "pattern": "000001111011111100000000000101",
+      "recipe": "product(wedge(compact-uncountable-star, real-line), indiscrete-reals)"
+    },
+    {
+      "pattern": "111111111011111100000000000101",
+      "recipe": "wedge(compact-uncountable-star, real-line)"
+    },
+    {
+      "pattern": "000001111111111100000000000101",
+      "recipe": "double-pointed-reals"
+    },
+    {
+      "pattern": "111111111111111100000000000101",
+      "recipe": "butterfly-space"
+    },
+    {
+      "pattern": "100000000010000011000000000101",
+      "recipe": "wedge(sierpinski-space, wedge(opc-rationals, collapsed-erdos-dispersion-space))"
+    },
+    {
+      "pattern": "100000010010000011000000000101",
+      "recipe": "wedge(sierpinski-space, knaster-tychonoff-plank-bouquet)"
+    },
+    {
+      "pattern": "100000011010000011000000000101",
+      "recipe": "wedge(knaster-kuratowski-fan, sierpinski-space)"
+    },
+    {
+      "pattern": "000000000010000000100000000101",
+      "recipe": "product(dispersion-cantor-chain, indiscrete-pair)"
+    },
+    {
+      "pattern": "100000000010000000100000000101",
+      "recipe": "wedge(integer-broom, cofinite-nat-chain)"
+    },
+    {
+      "pattern": "110000000010000000100000000101",
+      "recipe": "wedge(cofinite-reals, dispersion-cantor-chain)"
+    },
+    {
+      "pattern": "000000000011000000100000000101",
+      "recipe": "wedge(khalimsky-line, open-extension(omega-one-tail-novak-indiscrete))"
+    },
+    {
+      "pattern": "100000000011000000100000000101",
+      "recipe": "wedge(integer-broom, khalimsky-line)"
+    },
+    {
+      "pattern": "110000000011000000100000000101",
+      "recipe": "wedge(opc-hewitt-telophase, wedge(opc-hewitt-condensed-comb, cofinite-real-chain))"
+    },
+    {
+      "pattern": "000000000011100000100000000101",
+      "recipe": "wedge(wedge(cofinite-real-chain, opc-hewitt-condensed-comb), open-extension(double-pointed-reals))"
+    },
+    {
+      "pattern": "100000000011100000100000000101",
+      "recipe": "product(cofinite-real-chain, integer-broom)"
+    },
+    {
+      "pattern": "110000000011100000100000000101",
+      "recipe": "wedge(cofinite-real-chain, opc-hewitt-condensed-comb)"
+    },
+    {
+      "pattern": "000000000010010000100000000101",
+      "recipe": "product(cofinite-nat-chain, indiscrete-pair)"
+    },
+    {
+      "pattern": "100000000010010000100000000101",
+      "recipe": "wedge(cofinite-naturals, khalimsky-line)"
+    },
+    {
+      "pattern": "110000000010010000100000000101",
+      "recipe": "wedge(cofinite-naturals, cofinite-real-chain)"
+    },
+    {
+      "pattern": "000000000011010000100000000101",
+      "recipe": "wedge(khalimsky-line, open-extension(omega-one-tail-kirch-indiscrete))"
+    },
+    {
+      "pattern": "100000000011010000100000000101",
+      "recipe": "wedge(khalimsky-line, open-extension(kirch-space))"
+    },
+    {
+      "pattern": "110000000011010000100000000101",
+      "recipe": "wedge(opc-hewitt-telophase, wedge(opc-hewitt-condensed-bernstein-cone, cofinite-real-chain))"
+    },
+    {
+      "pattern": "000000000011110000100000000101",
+      "recipe": "wedge(wedge(cofinite-real-chain, opc-hewitt-condensed-bernstein-cone), open-extension(double-pointed-reals))"
+    },
+    {
+      "pattern": "100000000011110000100000000101",
+      "recipe": "wedge(wedge(cofinite-real-chain, opc-hewitt-condensed-bernstein-cone), overlapping-interval)"
+    },
+    {
+      "pattern": "110000000011110000100000000101",
+      "recipe": "wedge(cofinite-real-chain, opc-hewitt-condensed-bernstein-cone)"
+    },
+    {
+      "pattern": "000000000011011000100000000101",
+      "recipe": "product(indiscrete-pair, khalimsky-line)"
+    },
+    {
+      "pattern": "100000000011011000100000000101",
+      "recipe": "wedge(khalimsky-line, overlapping-interval)"
+    },
+    {
+      "pattern": "110000000011011000100000000101",
+      "recipe": "wedge(opc-hewitt-telophase, wedge(opc-hewitt-star-doubled-circle, cofinite-real-chain))"
+    },
+    {
+      "pattern": "000000000011111000100000000101",
+      "recipe": "wedge(wedge(cofinite-real-chain, opc-hewitt-star-doubled-circle), open-extension(double-pointed-reals))"
+    },
+    {
+      "pattern": "100000000011111000100000000101",
+      "recipe": "wedge(wedge(cofinite-real-chain, opc-hewitt-star-doubled-circle), overlapping-interval)"
+    },
+    {
+      "pattern": "110000000011111000100000000101",
+      "recipe": "wedge(cofinite-real-chain, opc-hewitt-star-doubled-circle)"
+    },
+    {
+      "pattern": "000000000011011100100000000101",
+      "recipe": "wedge(wedge(cofinite-real-chain, opc-hewitt-telophase), open-extension(double-pointed-reals))"
+    },
+    {
+      "pattern": "100000000011011100100000000101",
+      "recipe": "wedge(wedge(cofinite-real-chain, opc-hewitt-telophase), overlapping-interval)"
+    },
+    {
+      "pattern": "110000000011011100100000000101",
+      "recipe": "wedge(cofinite-real-chain, opc-hewitt-telophase)"
+    },
+    {
+      "pattern": "000000000011111100100000000101",
+      "recipe": "product(khalimsky-line, indiscrete-reals)"
+    },
+    {
+      "pattern": "100000000011111100100000000101",
+      "recipe": "wedge(cofinite-real-chain, overlapping-interval)"
+    },
+    {
+      "pattern": "110000000011111100100000000101",
+      "recipe": "cofinite-real-chain"
+    },
+    {
+      "pattern": "100000000010000011100000000101",
+      "recipe": "wedge(sierpinski-space, dispersion-cantor-chain)"
+    },
+    {
+      "pattern": "110000000000000000010000000101",
+      "recipe": "sum(dispersion-cantor-chain, dispersion-cantor-chain)"
+    },
+    {
+      "pattern": "111111110000000000010000000101",
+      "recipe": "sum(knaster-tychonoff-plank-bouquet, knaster-tychonoff-plank-bouquet)"
+    },
+    {
+      "pattern": "111111111000000000010000000101",
+      "recipe": "sum(knaster-omega-one-plus-one-bouquet, knaster-omega-one-plus-one-bouquet)"
+    },
+    {
+      "pattern": "111111111100000000010000000101",
+      "recipe": "product(collapsed-erdos-dispersion-space, discrete-naturals)"
+    },
+    {
+      "pattern": "110000000010000000010000000101",
+      "recipe": "product(opc-rationals, bernstein-connected-set)"
+    },
+    {
+      "pattern": "111111110010000000010000000101",
+      "recipe": "pathless-cone(knaster-tychonoff-plank-bouquet)"
+    },
+    {
+      "pattern": "111111111010000000010000000101",
+      "recipe": "wedge(bernstein-connected-set, knaster-omega-one-plus-one-bouquet)"
+    },
+    {
+      "pattern": "111111111110000000010000000101",
+      "recipe": "wedge(collapsed-erdos-dispersion-space, pseudo-arc)"
+    },
+    {
+      "pattern": "110000000000010000010000000101",
+      "recipe": "sum(cofinite-nat-chain, cofinite-nat-chain)"
+    },
+    {
+      "pattern": "111111110000010000010000000101",
+      "recipe": "sum(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), discrete-naturals)"
+    },
+    {
+      "pattern": "111111111000010000010000000101",
+      "recipe": "sum(discrete-naturals, lexicographic-hilbert-cube)"
+    },
+    {
+      "pattern": "111111111100010000010000000101",
+      "recipe": "sum(collapsed-bernstein-set, collapsed-bernstein-set)"
+    },
+    {
+      "pattern": "110000000010010000010000000101",
+      "recipe": "wedge(bernstein-connected-set, cofinite-naturals)"
+    },
+    {
+      "pattern": "111111110010010000010000000101",
+      "recipe": "product(lexicographic-hilbert-cube, bernstein-connected-set)"
+    },
+    {
+      "pattern": "111111111010010000010000000101",
+      "recipe": "wedge(bernstein-connected-set, lexicographic-hilbert-cube)"
+    },
+    {
+      "pattern": "111111111110010000010000000101",
+      "recipe": "collapsed-bernstein-set"
+    },
+    {
+      "pattern": "110000000010000010010000000101",
+      "recipe": "doubled-bridge-point"
+    },
+    {
+      "pattern": "111111110010000010010000000101",
+      "recipe": "bridge-tree-plank"
+    },
+    {
+      "pattern": "111111111010000010010000000101",
+      "recipe": "bridge-tree-omega-one-plus-one"
+    },
+    {
+      "pattern": "111111111110000010010000000101",
+      "recipe": "bridge-tree-point"
+    },
+    {
+      "pattern": "110000000010000011010000000101",
+      "recipe": "wedge(knaster-kuratowski-fan, dispersion-cantor-chain)"
+    },
+    {
+      "pattern": "111111110010000011010000000101",
+      "recipe": "knaster-tychonoff-plank-bouquet"
+    },
+    {
+      "pattern": "111111111010000011010000000101",
+      "recipe": "knaster-omega-one-plus-one-bouquet"
+    },
+    {
+      "pattern": "111111111110000011010000000101",
+      "recipe": "collapsed-erdos-dispersion-space"
+    },
+    {
+      "pattern": "110000000010000000110000000101",
+      "recipe": "wedge(ultrafilter-cantor-chain, ultrafilter-cantor-chain)"
+    },
+    {
+      "pattern": "110000000010010000110000000101",
+      "recipe": "cofinite-nat-chain"
+    },
+    {
+      "pattern": "110000000010000010110000000101",
+      "recipe": "ultrafilter-cantor-chain"
+    },
+    {
+      "pattern": "110000000010000011110000000101",
+      "recipe": "dispersion-cantor-chain"
+    },
+    {
+      "pattern": "110000000000000000011000000101",
+      "recipe": "sum(rationals, two-limit-sequence)"
+    },
+    {
+      "pattern": "111111110000000000011000000101",
+      "recipe": "product(erdos-norm-extension, fort-uncountable)"
+    },
+    {
+      "pattern": "111111111000000000011000000101",
+      "recipe": "sum(fort-uncountable, erdos-norm-extension)"
+    },
+    {
+      "pattern": "111111111100000000011000000101",
+      "recipe": "sum(appert-space, erdos-norm-extension)"
+    },
+    {
+      "pattern": "111111110000000000011100000101",
+      "recipe": "product(complete-erdos-space, fort-uncountable)"
+    },
+    {
+      "pattern": "111111111000000000011100000101",
+      "recipe": "sum(complete-erdos-space, fort-uncountable)"
+    },
+    {
+      "pattern": "111111111100000000011100000101",
+      "recipe": "sum(appert-space, complete-erdos-space)"
+    },
+    {
+      "pattern": "000001110000000000000010000101",
+      "recipe": "sum(rational-sequence-compactification, odd-even)"
+    },
+    {
+      "pattern": "000001111000000000000010000101",
+      "recipe": "sum(fort-uncountable, odd-even)"
+    },
+    {
+      "pattern": "000001111100000000000010000101",
+      "recipe": "countable-power(odd-even)"
+    },
+    {
+      "pattern": "000001111100011000000010000101",
+      "recipe": "odd-even"
+    },
+    {
+      "pattern": "000001111100011100000010000101",
+      "recipe": "sum(discrete-naturals, indiscrete-reals)"
+    },
+    {
+      "pattern": "111111110000000000011110000101",
+      "recipe": "product(fort-uncountable, rationals)"
+    },
+    {
+      "pattern": "111111111000000000011110000101",
+      "recipe": "sum(fort-uncountable, rationals)"
+    },
+    {
+      "pattern": "111111111100000000011110000101",
+      "recipe": "sum(appert-space, rationals)"
+    },
+    {
+      "pattern": "100000000000000000000001000101",
+      "recipe": "sum(khalimsky-sequence-interval, khalimsky-sequence-interval)"
+    },
+    {
+      "pattern": "100000010000000000000001000101",
+      "recipe": "sum(appert-space, poset-two-zeros)"
+    },
+    {
+      "pattern": "100000011000000000000001000101",
+      "recipe": "sum(appert-space, open-extension(appert-space))"
+    },
+    {
+      "pattern": "100000000010000000000001000101",
+      "recipe": "khalimsky-sequence-interval"
+    },
+    {
+      "pattern": "100000000000010000000001000101",
+      "recipe": "sum(khalimsky-line, khalimsky-omega-one)"
+    },
+    {
+      "pattern": "100000010000010000000001000101",
+      "recipe": "sum(discrete-naturals, open-extension(khalimsky-omega-one))"
+    },
+    {
+      "pattern": "100000000000011000000001000101",
+      "recipe": "sum(khalimsky-line, khalimsky-line)"
+    },
+    {
+      "pattern": "100000010000011000000001000101",
+      "recipe": "sum(discrete-naturals, poset-two-zeros)"
+    },
+    {
+      "pattern": "100000011000011000000001000101",
+      "recipe": "sum(discrete-naturals, open-extension(discrete-naturals))"
+    },
+    {
+      "pattern": "100000000010000000100001000101",
+      "recipe": "wedge(khalimsky-line, dispersion-tail-one-point-nat)"
+    },
+    {
+      "pattern": "100000000011000000100001000101",
+      "recipe": "wedge(khalimsky-line, open-extension(appert-space))"
+    },
+    {
+      "pattern": "100000000010010000100001000101",
+      "recipe": "wedge(khalimsky-line, khalimsky-omega-one)"
+    },
+    {
+      "pattern": "100000000011010000100001000101",
+      "recipe": "wedge(khalimsky-line, open-extension(khalimsky-omega-one))"
+    },
+    {
+      "pattern": "100000000011011000100001000101",
+      "recipe": "khalimsky-line"
+    },
+    {
+      "pattern": "110000000000000000011001000101",
+      "recipe": "sum(appert-space, one-point-compactification(appert-space))"
+    },
+    {
+      "pattern": "111111110000000000011111000101",
+      "recipe": "sum(appert-space, rational-sequence-compactification)"
+    },
+    {
+      "pattern": "111111111000000000011111000101",
+      "recipe": "sum(appert-space, fort-uncountable)"
+    },
+    {
+      "pattern": "111111111100000000011111000101",
+      "recipe": "appert-space"
+    },
+    {
+      "pattern": "111111111100000000000000010101",
+      "recipe": "sum(unit-interval, rationals)"
+    },
+    {
+      "pattern": "111111111110000000000000010101",
+      "recipe": "wedge(unit-interval, knaster-kuratowski-fan)"
+    },
+    {
+      "pattern": "111111111111100000000000010101",
+      "recipe": "uniform-cone(rationals)"
+    },
+    {
+      "pattern": "111111111100010000000000010101",
+      "recipe": "sum(bernstein-connected-set, uniform-cone(bernstein-connected-set))"
+    },
+    {
+      "pattern": "111111111110010000000000010101",
+      "recipe": "wedge(bernstein-connected-set, uniform-cone(bernstein-connected-set))"
+    },
+    {
+      "pattern": "111111111111110000000000010101",
+      "recipe": "uniform-cone(bernstein-connected-set)"
+    },
+    {
+      "pattern": "111111111100011100000000010101",
+      "recipe": "sum(unit-interval, finite-support-sequences)"
+    },
+    {
+      "pattern": "111111111111111100000000010101",
+      "recipe": "finite-support-sequences"
+    },
+    {
+      "pattern": "111111111100000000010000010101",
+      "recipe": "sum(knaster-kuratowski-fan, knaster-kuratowski-fan)"
+    },
+    {
+      "pattern": "111111111110000000010000010101",
+      "recipe": "product(knaster-kuratowski-fan, knaster-kuratowski-fan)"
+    },
+    {
+      "pattern": "111111111100010000010000010101",
+      "recipe": "sum(bernstein-connected-set, bernstein-connected-set)"
+    },
+    {
+      "pattern": "111111111110010000010000010101",
+      "recipe": "bernstein-connected-set"
+    },
+    {
+      "pattern": "111111111110000011010000010101",
+      "recipe": "knaster-kuratowski-fan"
+    },
+    {
+      "pattern": "111111111100000000011000010101",
+      "recipe": "punctured-knaster-kuratowski-fan"
+    },
+    {
+      "pattern": "111111111100000000011100010101",
+      "recipe": "sum(complete-erdos-space, rationals)"
+    },
+    {
+      "pattern": "111111111100000000011110010101",
+      "recipe": "rationals"
+    },
+    {
+      "pattern": "111111111100000000000000011101",
+      "recipe": "sum(baire-space, unit-interval)"
+    },
+    {
+      "pattern": "111111111110000000000000011101",
+      "recipe": "wedge(real-line, pseudo-arc)"
+    },
+    {
+      "pattern": "111111111111100000000000011101",
+      "recipe": "wedge(real-line, warsaw-circle)"
+    },
+    {
+      "pattern": "111111111100011100000000011101",
+      "recipe": "sum(real-line, real-line)"
+    },
+    {
+      "pattern": "111111111111111100000000011101",
+      "recipe": "real-line"
+    },
+    {
+      "pattern": "111111111100000000010000011101",
+      "recipe": "sum(baire-space, pseudo-arc)"
+    },
+    {
+      "pattern": "111111111110000000010000011101",
+      "recipe": "product(complete-erdos-dispersion-space, pseudo-arc)"
+    },
+    {
+      "pattern": "111111111110000011010000011101",
+      "recipe": "complete-erdos-dispersion-space"
+    },
+    {
+      "pattern": "111111111100000000011000011101",
+      "recipe": "erdos-norm-extension"
+    },
+    {
+      "pattern": "111111111100000000011100011101",
+      "recipe": "complete-erdos-space"
+    },
+    {
+      "pattern": "111111111100000000011110011101",
+      "recipe": "baire-space"
+    },
+    {
+      "pattern": "111111111100000000011111011101",
+      "recipe": "sum(discrete-naturals, one-point-compactification(discrete-naturals))"
+    },
+    {
+      "pattern": "111111111100011100011111111101",
+      "recipe": "discrete-naturals"
+    },
+    {
+      "pattern": "000000000000000000000000000111",
+      "recipe": "indiscrete-loop-blowup(two-limit-sequence)"
+    },
+    {
+      "pattern": "100000000000000000000000000111",
+      "recipe": "wedge(cantor-set, closed-extension(cantor-set))"
+    },
+    {
+      "pattern": "110000000000000000000000000111",
+      "recipe": "sum(two-limit-sequence, uniform-cone(two-limit-sequence))"
+    },
+    {
+      "pattern": "000000010000000000000000000111",
+      "recipe": "sum(integer-broom, indiscrete-loop-blowup(integer-broom))"
+    },
+    {
+      "pattern": "100000010000000000000000000111",
+      "recipe": "sum(integer-broom, integer-broom)"
+    },
+    {
+      "pattern": "000001110000000000000000000111",
+      "recipe": "sum(alexandroff-square, indiscrete-loop-blowup(alexandroff-square))"
+    },
+    {
+      "pattern": "111111110000000000000000000111",
+      "recipe": "sum(alexandroff-square, alexandroff-square)"
+    },
+    {
+      "pattern": "000000011000000000000000000111",
+      "recipe": "wedge(cantor-set, open-extension(indiscrete-pair))"
+    },
+    {
+      "pattern": "100000011000000000000000000111",
+      "recipe": "sum(cantor-set, sierpinski-space)"
+    },
+    {
+      "pattern": "000001111000000000000000000111",
+      "recipe": "indiscrete-loop-blowup(fort-uncountable)"
+    },
+    {
+      "pattern": "111111111000000000000000000111",
+      "recipe": "sum(cantor-set, long-circle)"
+    },
+    {
+      "pattern": "000001111100000000000000000111",
+      "recipe": "indiscrete-loop-blowup(cantor-set)"
+    },
+    {
+      "pattern": "111111111100000000000000000111",
+      "recipe": "sum(unit-interval, sum(unit-interval, double-arrow))"
+    },
+    {
+      "pattern": "000000000010000000000000000111",
+      "recipe": "indiscrete-loop-blowup(pathless-cone(two-limit-sequence))"
+    },
+    {
+      "pattern": "100000000010000000000000000111",
+      "recipe": "product(cofinite-naturals, uniform-cone(integer-broom))"
+    },
+    {
+      "pattern": "110000000010000000000000000111",
+      "recipe": "wedge(cofinite-naturals, warsaw-circle)"
+    },
+    {
+      "pattern": "000000010010000000000000000111",
+      "recipe": "wedge(closed-long-ray, indiscrete-loop-blowup(integer-broom))"
+    },
+    {
+      "pattern": "100000010010000000000000000111",
+      "recipe": "wedge(closed-long-ray, integer-broom)"
+    },
+    {
+      "pattern": "000001110010000000000000000111",
+      "recipe": "indiscrete-loop-blowup(pathless-cone(rational-sequence-compactification))"
+    },
+    {
+      "pattern": "111111110010000000000000000111",
+      "recipe": "product(closed-long-ray, warsaw-circle)"
+    },
+    {
+      "pattern": "000000011010000000000000000111",
+      "recipe": "wedge(closed-long-ray, open-extension(omega-one-tail-rationals-indiscrete))"
+    },
+    {
+      "pattern": "100000011010000000000000000111",
+      "recipe": "wedge(closed-long-ray, open-extension(appert-space))"
+    },
+    {
+      "pattern": "000001111010000000000000000111",
+      "recipe": "wedge(closed-long-ray, indiscrete-loop-blowup(warsaw-circle))"
+    },
+    {
+      "pattern": "111111111010000000000000000111",
+      "recipe": "wedge(closed-long-ray, warsaw-circle)"
+    },
+    {
+      "pattern": "000001111110000000000000000111",
+      "recipe": "indiscrete-loop-blowup(pseudo-arc)"
+    },
+    {
+      "pattern": "111111111110000000000000000111",
+      "recipe": "product(uniform-cone(sum(double-arrow, pseudo-arc)), pseudo-arc)"
+    },
+    {
+      "pattern": "000000000011000000000000000111",
+      "recipe": "indiscrete-tail-blowup(opc-hewitt-condensed-comb)"
+    },
+    {
+      "pattern": "100000000011000000000000000111",
+      "recipe": "wedge(alexandroff-square, closed-extension(alexandroff-square))"
+    },
+    {
+      "pattern": "110000000011000000000000000111",
+      "recipe": "wedge(telophase, alexandroff-square)"
+    },
+    {
+      "pattern": "000000010011000000000000000111",
+      "recipe": "indiscrete-loop-blowup(integer-broom)"
+    },
+    {
+      "pattern": "100000010011000000000000000111",
+      "recipe": "wedge(integer-broom, uniform-cone(integer-broom))"
+    },
+    {
+      "pattern": "000001110011000000000000000111",
+      "recipe": "indiscrete-tail-blowup(alexandroff-square)"
+    },
+    {
+      "pattern": "000000011011000000000000000111",
+      "recipe": "indiscrete-loop-blowup(open-extension(appert-space))"
+    },
+    {
+      "pattern": "100000011011000000000000000111",
+      "recipe": "wedge(sierpinski-space, warsaw-circle)"
+    },
+    {
+      "pattern": "000001111011000000000000000111",
+      "recipe": "indiscrete-tail-blowup(wedge(long-circle, warsaw-circle))"
+    },
+    {
+      "pattern": "000001111111000000000000000111",
+      "recipe": "indiscrete-tail-blowup(warsaw-circle)"
+    },
+    {
+      "pattern": "000000000011100000000000000111",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(two-limit-sequence))"
+    },
+    {
+      "pattern": "100000000011100000000000000111",
+      "recipe": "uniform-cone(dispersion-tail-one-point-nat)"
+    },
+    {
+      "pattern": "110000000011100000000000000111",
+      "recipe": "uniform-cone(two-limit-sequence)"
+    },
+    {
+      "pattern": "000000010011100000000000000111",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(integer-broom))"
+    },
+    {
+      "pattern": "100000010011100000000000000111",
+      "recipe": "uniform-cone(integer-broom)"
+    },
+    {
+      "pattern": "000001110011100000000000000111",
+      "recipe": "indiscrete-loop-blowup(alexandroff-square)"
+    },
+    {
+      "pattern": "111111110011100000000000000111",
+      "recipe": "alexandroff-square"
+    },
+    {
+      "pattern": "000000011011100000000000000111",
+      "recipe": "indiscrete-loop-blowup(open-extension(warsaw-circle))"
+    },
+    {
+      "pattern": "100000011011100000000000000111",
+      "recipe": "wedge(warsaw-circle, open-extension(warsaw-circle))"
+    },
+    {
+      "pattern": "000001111011100000000000000111",
+      "recipe": "indiscrete-loop-blowup(wedge(long-circle, warsaw-circle))"
+    },
+    {
+      "pattern": "111111111011100000000000000111",
+      "recipe": "wedge(long-circle, warsaw-circle)"
+    },
+    {
+      "pattern": "000001111111100000000000000111",
+      "recipe": "indiscrete-loop-blowup(warsaw-circle)"
+    },
+    {
+      "pattern": "111111111111100000000000000111",
+      "recipe": "uniform-cone(sum(unit-interval, double-arrow))"
+    },
+    {
+      "pattern": "000000000000010000000000000111",
+      "recipe": "sum(cofinite-naturals, indiscrete-loop-blowup(cofinite-naturals))"
+    },
+    {
+      "pattern": "100000000000010000000000000111",
+      "recipe": "sum(long-circle, overlapping-interval)"
+    },
+    {
+      "pattern": "110000000000010000000000000111",
+      "recipe": "sum(cofinite-naturals, uniform-cone(cofinite-naturals))"
+    },
+    {
+      "pattern": "000000010000010000000000000111",
+      "recipe": "sum(long-circle, indiscrete-loop-blowup(poset-two-zeros))"
+    },
+    {
+      "pattern": "100000010000010000000000000111",
+      "recipe": "sum(long-circle, poset-two-zeros)"
+    },
+    {
+      "pattern": "000001110000010000000000000111",
+      "recipe": "sum(continuum-cube, indiscrete-loop-blowup(long-circle))"
+    },
+    {
+      "pattern": "111111110000010000000000000111",
+      "recipe": "sum(continuum-cube, long-circle)"
+    },
+    {
+      "pattern": "000000011000010000000000000111",
+      "recipe": "sum(sierpinski-space, indiscrete-loop-blowup(long-circle))"
+    },
+    {
+      "pattern": "100000011000010000000000000111",
+      "recipe": "sum(long-circle, sierpinski-space)"
+    },
+    {
+      "pattern": "000001111000010000000000000111",
+      "recipe": "sum(long-circle, indiscrete-loop-blowup(long-circle))"
+    },
+    {
+      "pattern": "111111111000010000000000000111",
+      "recipe": "sum(long-circle, long-circle)"
+    },
+    {
+      "pattern": "000000000010010000000000000111",
+      "recipe": "indiscrete-loop-blowup(cofinite-naturals)"
+    },
+    {
+      "pattern": "100000000010010000000000000111",
+      "recipe": "wedge(closed-long-ray, overlapping-interval)"
+    },
+    {
+      "pattern": "110000000010010000000000000111",
+      "recipe": "wedge(cofinite-naturals, uniform-cone(cofinite-naturals))"
+    },
+    {
+      "pattern": "000000010010010000000000000111",
+      "recipe": "indiscrete-loop-blowup(wedge(closed-long-ray, poset-two-zeros))"
+    },
+    {
+      "pattern": "100000010010010000000000000111",
+      "recipe": "wedge(closed-long-ray, poset-two-zeros)"
+    },
+    {
+      "pattern": "000001110010010000000000000111",
+      "recipe": "indiscrete-loop-blowup(product(unit-interval, closed-long-ray))"
+    },
+    {
+      "pattern": "111111110010010000000000000111",
+      "recipe": "product(unit-interval, closed-long-ray)"
+    },
+    {
+      "pattern": "000000011010010000000000000111",
+      "recipe": "wedge(indiscrete-pair-open-extension, closed-long-ray)"
+    },
+    {
+      "pattern": "100000011010010000000000000111",
+      "recipe": "wedge(closed-long-ray, open-extension(closed-long-ray))"
+    },
+    {
+      "pattern": "000001111010010000000000000111",
+      "recipe": "indiscrete-loop-blowup(closed-long-ray)"
+    },
+    {
+      "pattern": "111111111010010000000000000111",
+      "recipe": "closed-long-ray"
+    },
+    {
+      "pattern": "000000000011010000000000000111",
+      "recipe": "indiscrete-tail-blowup(uniform-cone(cofinite-naturals))"
+    },
+    {
+      "pattern": "100000000011010000000000000111",
+      "recipe": "wedge(long-circle, closed-extension(cantor-set))"
+    },
+    {
+      "pattern": "110000000011010000000000000111",
+      "recipe": "wedge(long-circle, opc-hewitt-telophase)"
+    },
+    {
+      "pattern": "000000010011010000000000000111",
+      "recipe": "indiscrete-loop-blowup(open-extension(kirch-space))"
+    },
+    {
+      "pattern": "100000010011010000000000000111",
+      "recipe": "wedge(long-circle, poset-two-zeros)"
+    },
+    {
+      "pattern": "000001110011010000000000000111",
+      "recipe": "indiscrete-tail-blowup(cone-lexicographic-square)"
+    },
+    {
+      "pattern": "000000011011010000000000000111",
+      "recipe": "indiscrete-tail-blowup(open-extension(long-circle))"
+    },
+    {
+      "pattern": "100000011011010000000000000111",
+      "recipe": "wedge(long-circle, sierpinski-space)"
+    },
+    {
+      "pattern": "000001111011010000000000000111",
+      "recipe": "indiscrete-tail-blowup(long-circle)"
+    },
+    {
+      "pattern": "000000000011110000000000000111",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(cofinite-naturals))"
+    },
+    {
+      "pattern": "100000000011110000000000000111",
+      "recipe": "uniform-cone(khalimsky-omega-one)"
+    },
+    {
+      "pattern": "110000000011110000000000000111",
+      "recipe": "uniform-cone(cofinite-naturals)"
+    },
+    {
+      "pattern": "000000010011110000000000000111",
+      "recipe": "indiscrete-loop-blowup(open-extension(cone-lexicographic-square))"
+    },
+    {
+      "pattern": "100000010011110000000000000111",
+      "recipe": "uniform-cone(wedge(long-circle, poset-two-zeros))"
+    },
+    {
+      "pattern": "000001110011110000000000000111",
+      "recipe": "indiscrete-loop-blowup(cone-lexicographic-square)"
+    },
+    {
+      "pattern": "111111110011110000000000000111",
+      "recipe": "cone-lexicographic-square"
+    },
+    {
+      "pattern": "000000011011110000000000000111",
+      "recipe": "indiscrete-loop-blowup(open-extension(long-circle))"
+    },
+    {
+      "pattern": "100000011011110000000000000111",
+      "recipe": "wedge(long-circle, open-extension(long-circle))"
+    },
+    {
+      "pattern": "000001111011110000000000000111",
+      "recipe": "indiscrete-loop-blowup(long-circle)"
+    },
+    {
+      "pattern": "111111111011110000000000000111",
+      "recipe": "long-circle"
+    },
+    {
+      "pattern": "000000000000011000000000000111",
+      "recipe": "sum(overlapping-interval, indiscrete-loop-blowup(overlapping-interval))"
+    },
+    {
+      "pattern": "100000000000011000000000000111",
+      "recipe": "sum(overlapping-interval, poset-two-zeros)"
+    },
+    {
+      "pattern": "110000000000011000000000000111",
+      "recipe": "sum(opc-hewitt-star-doubled-circle, opc-hewitt-star-doubled-circle)"
+    },
+    {
+      "pattern": "000000010000011000000000000111",
+      "recipe": "sum(poset-two-zeros, indiscrete-loop-blowup(poset-two-zeros))"
+    },
+    {
+      "pattern": "100000010000011000000000000111",
+      "recipe": "sum(poset-two-zeros, uniform-cone(poset-two-zeros))"
+    },
+    {
+      "pattern": "000001110000011000000000000111",
+      "recipe": "sum(continuum-cube, indiscrete-loop-blowup(continuum-cube))"
+    },
+    {
+      "pattern": "000000011000011000000000000111",
+      "recipe": "sum(indiscrete-pair, sierpinski-space)"
+    },
+    {
+      "pattern": "100000011000011000000000000111",
+      "recipe": "sum(right-order-naturals, right-order-naturals)"
+    },
+    {
+      "pattern": "000001111000011000000000000111",
+      "recipe": "sum(indiscrete-pair, compact-uncountable-star)"
+    },
+    {
+      "pattern": "000001111100011000000000000111",
+      "recipe": "indiscrete-loop-blowup(finite-discrete)"
+    },
+    {
+      "pattern": "000000000011011000000000000111",
+      "recipe": "indiscrete-loop-blowup(opc-hewitt-telophase)"
+    },
+    {
+      "pattern": "100000000011011000000000000111",
+      "recipe": "wedge(unit-interval, closed-extension(cantor-set))"
+    },
+    {
+      "pattern": "110000000011011000000000000111",
+      "recipe": "wedge(opc-hewitt-star-doubled-circle, telophase)"
+    },
+    {
+      "pattern": "000000010011011000000000000111",
+      "recipe": "indiscrete-loop-blowup(poset-two-zeros)"
+    },
+    {
+      "pattern": "100000010011011000000000000111",
+      "recipe": "wedge(poset-two-zeros, uniform-cone(poset-two-zeros))"
+    },
+    {
+      "pattern": "000001110011011000000000000111",
+      "recipe": "indiscrete-tail-blowup(continuum-cube)"
+    },
+    {
+      "pattern": "000000011011011000000000000111",
+      "recipe": "indiscrete-loop-blowup(sierpinski-space)"
+    },
+    {
+      "pattern": "100000011011011000000000000111",
+      "recipe": "wedge(unit-interval, sierpinski-space)"
+    },
+    {
+      "pattern": "000001111011011000000000000111",
+      "recipe": "indiscrete-tail-blowup(compact-uncountable-star)"
+    },
+    {
+      "pattern": "000001111111011000000000000111",
+      "recipe": "indiscrete-tail-blowup(unit-interval)"
+    },
+    {
+      "pattern": "000000000011111000000000000111",
+      "recipe": "indiscrete-loop-blowup(circle-two-origins)"
+    },
+    {
+      "pattern": "100000000011111000000000000111",
+      "recipe": "wedge(sierpinski-circle, circle-two-origins)"
+    },
+    {
+      "pattern": "110000000011111000000000000111",
+      "recipe": "wedge(unit-interval, opc-hewitt-star-doubled-circle)"
+    },
+    {
+      "pattern": "000000010011111000000000000111",
+      "recipe": "indiscrete-loop-blowup(uniform-cone(poset-two-zeros))"
+    },
+    {
+      "pattern": "100000010011111000000000000111",
+      "recipe": "wedge(unit-interval, open-extension(hewitt-star-doubled-circle))"
+    },
+    {
+      "pattern": "000001110011111000000000000111",
+      "recipe": "indiscrete-loop-blowup(continuum-cube)"
+    },
+    {
+      "pattern": "000000011011111000000000000111",
+      "recipe": "indiscrete-loop-blowup(right-order-unit-interval)"
+    },
+    {
+      "pattern": "100000011011111000000000000111",
+      "recipe": "sierpinski-circle"
+    },
+    {
+      "pattern": "000001111011111000000000000111",
+      "recipe": "indiscrete-loop-blowup(compact-uncountable-star)"
+    },
+    {
+      "pattern": "000001111111111000000000000111",
+      "recipe": "indiscrete-loop-blowup(unit-interval)"
+    },
+    {
+      "pattern": "000000000000011100000000000111",
+      "recipe": "sum(cofinite-reals, indiscrete-reals)"
+    },
+    {
+      "pattern": "100000000000011100000000000111",
+      "recipe": "sum(overlapping-interval, overlapping-interval)"
+    },
+    {
+      "pattern": "110000000000011100000000000111",
+      "recipe": "sum(cofinite-reals, cofinite-reals)"
+    },
+    {
+      "pattern": "000000010000011100000000000111",
+      "recipe": "sum(finite-discrete, open-extension(interlocking-interval))"
+    },
+    {
+      "pattern": "100000010000011100000000000111",
+      "recipe": "wedge(finite-discrete, open-extension(continuum-cube))"
+    },
+    {
+      "pattern": "000001110000011100000000000111",
+      "recipe": "sum(continuum-cube, product(continuum-cube, indiscrete-pair))"
+    },
+    {
+      "pattern": "111111110000011100000000000111",
+      "recipe": "sum(continuum-cube, continuum-cube)"
+    },
+    {
+      "pattern": "000000011000011100000000000111",
+      "recipe": "sum(indiscrete-reals, right-order-unit-interval)"
+    },
+    {
+      "pattern": "100000011000011100000000000111",
+      "recipe": "sum(right-order-unit-interval, right-order-unit-interval)"
+    },
+    {
+      "pattern": "000001111000011100000000000111",
+      "recipe": "sum(compact-uncountable-star, indiscrete-reals)"
+    },
+    {
+      "pattern": "111111111000011100000000000111",
+      "recipe": "sum(compact-uncountable-star, compact-uncountable-star)"
+    },
+    {
+      "pattern": "000001111100011100000000000111",
+      "recipe": "sum(unit-interval, product(unit-interval, indiscrete-reals))"
+    },
+    {
+      "pattern": "000000000011011100000000000111",
+      "recipe": "wedge(telophase, open-extension(double-pointed-reals))"
+    },
+    {
+      "pattern": "100000000011011100000000000111",
+      "recipe": "wedge(overlapping-interval, telophase)"
+    },
+    {
+      "pattern": "110000000011011100000000000111",
+      "recipe": "telophase"
+    },
+    {
+      "pattern": "000000000011111100000000000111",
+      "recipe": "product(circle-two-origins, indiscrete-reals)"
+    },
+    {
+      "pattern": "100000000011111100000000000111",
+      "recipe": "uniform-cone(overlapping-interval)"
+    },
+    {
+      "pattern": "110000000011111100000000000111",
+      "recipe": "circle-two-origins"
+    },
+    {
+      "pattern": "000000010011111100000000000111",
+      "recipe": "wedge(continuum-cube, open-extension(double-pointed-reals))"
+    },
+    {
+      "pattern": "100000010011111100000000000111",
+      "recipe": "wedge(continuum-cube, open-extension(continuum-cube))"
+    },
+    {
+      "pattern": "000001110011111100000000000111",
+      "recipe": "product(continuum-cube, indiscrete-pair)"
+    },
+    {
+      "pattern": "111111110011111100000000000111",
+      "recipe": "continuum-cube"
+    },
+    {
+      "pattern": "000000011011111100000000000111",
+      "recipe": "wedge(unit-interval, open-extension(double-pointed-reals))"
+    },
+    {
+      "pattern": "100000011011111100000000000111",
+      "recipe": "wedge(unit-interval, open-extension(butterfly-space))"
+    },
+    {
+      "pattern": "000001111011111100000000000111",
+      "recipe": "product(compact-uncountable-star, indiscrete-pair)"
+    },
+    {
+      "pattern": "111111111011111100000000000111",
+      "recipe": "compact-uncountable-star"
+    },
+    {
+      "pattern": "000001111111111100000000000111",
+      "recipe": "uniform-cone(indiscrete-reals)"
+    },
+    {
+      "pattern": "100000000010000011000000000111",
+      "recipe": "wedge(sierpinski-space, compact-dispersion-cantor)"
+    },
+    {
+      "pattern": "000000000010000000100000000111",
+      "recipe": "product(indiscrete-reals, opc-rationals)"
+    },
+    {
+      "pattern": "100000000010000000100000000111",
+      "recipe": "product(cofinite-naturals, integer-broom)"
+    },
+    {
+      "pattern": "110000000010000000100000000111",
+      "recipe": "product(cofinite-reals, opc-rationals)"
+    },
+    {
+      "pattern": "000000000011000000100000000111",
+      "recipe": "wedge(opc-hewitt-condensed-comb, indiscrete-pair-open-extension)"
+    },
+    {
+      "pattern": "100000000011000000100000000111",
+      "recipe": "wedge(integer-broom, overlapping-interval)"
+    },
+    {
+      "pattern": "110000000011000000100000000111",
+      "recipe": "wedge(opc-hewitt-condensed-comb, opc-hewitt-telophase)"
+    },
+    {
+      "pattern": "000000010011000000100000000111",
+      "recipe": "product(indiscrete-pair, integer-broom)"
+    },
+    {
+      "pattern": "100000010011000000100000000111",
+      "recipe": "integer-broom"
+    },
+    {
+      "pattern": "000000011011000000100000000111",
+      "recipe": "open-extension(sum(appert-space, nested-interval))"
+    },
+    {
+      "pattern": "100000011011000000100000000111",
+      "recipe": "open-extension(knaster-kuratowski-fan)"
+    },
+    {
+      "pattern": "000000000011100000100000000111",
+      "recipe": "product(indiscrete-pair, opc-hewitt-condensed-comb)"
+    },
+    {
+      "pattern": "100000000011100000100000000111",
+      "recipe": "product(cofinite-reals, integer-broom)"
+    },
+    {
+      "pattern": "110000000011100000100000000111",
+      "recipe": "opc-hewitt-condensed-comb"
+    },
+    {
+      "pattern": "000000010011100000100000000111",
+      "recipe": "open-extension(indiscrete-loop-blowup(alexandroff-square))"
+    },
+    {
+      "pattern": "100000010011100000100000000111",
+      "recipe": "open-extension(alexandroff-square)"
+    },
+    {
+      "pattern": "000000011011100000100000000111",
+      "recipe": "open-extension(indiscrete-loop-blowup(warsaw-circle))"
+    },
+    {
+      "pattern": "100000011011100000100000000111",
+      "recipe": "open-extension(warsaw-circle)"
+    },
+    {
+      "pattern": "000000000010010000100000000111",
+      "recipe": "product(cofinite-naturals, indiscrete-pair)"
+    },
+    {
+      "pattern": "100000000010010000100000000111",
+      "recipe": "countable-power(khalimsky-omega-one)"
+    },
+    {
+      "pattern": "110000000010010000100000000111",
+      "recipe": "wedge(cofinite-naturals, cofinite-reals)"
+    },
+    {
+      "pattern": "000000000011010000100000000111",
+      "recipe": "wedge(opc-hewitt-condensed-bernstein-cone, indiscrete-pair-open-extension)"
+    },
+    {
+      "pattern": "100000000011010000100000000111",
+      "recipe": "wedge(overlapping-interval, open-extension(kirch-space))"
+    },
+    {
+      "pattern": "110000000011010000100000000111",
+      "recipe": "wedge(opc-hewitt-condensed-bernstein-cone, opc-hewitt-telophase)"
+    },
+    {
+      "pattern": "000000010011010000100000000111",
+      "recipe": "open-extension(product(indiscrete-pair, kirch-space))"
+    },
+    {
+      "pattern": "100000010011010000100000000111",
+      "recipe": "open-extension(kirch-space)"
+    },
+    {
+      "pattern": "000000011011010000100000000111",
+      "recipe": "wedge(sierpinski-space, open-extension(omega-one-tail-bernstein-indiscrete))"
+    },
+    {
+      "pattern": "100000011011010000100000000111",
+      "recipe": "open-extension(bernstein-connected-set)"
+    },
+    {
+      "pattern": "000000000011110000100000000111",
+      "recipe": "product(indiscrete-pair, opc-hewitt-condensed-bernstein-cone)"
+    },
+    {
+      "pattern": "100000000011110000100000000111",
+      "recipe": "wedge(overlapping-interval, open-extension(long-circle))"
+    },
+    {
+      "pattern": "110000000011110000100000000111",
+      "recipe": "opc-hewitt-condensed-bernstein-cone"
+    },
+    {
+      "pattern": "000000010011110000100000000111",
+      "recipe": "open-extension(uniform-cone(omega-one-tail-kirch-indiscrete))"
+    },
+    {
+      "pattern": "100000010011110000100000000111",
+      "recipe": "open-extension(cone-lexicographic-square)"
+    },
+    {
+      "pattern": "000000011011110000100000000111",
+      "recipe": "open-extension(indiscrete-loop-blowup(long-circle))"
+    },
+    {
+      "pattern": "100000011011110000100000000111",
+      "recipe": "open-extension(long-circle)"
+    },
+    {
+      "pattern": "000000000011011000100000000111",
+      "recipe": "closed-extension(uniform-cone(indiscrete-pair))"
+    },
+    {
+      "pattern": "100000000011011000100000000111",
+      "recipe": "closed-extension(unit-interval)"
+    },
+    {
+      "pattern": "110000000011011000100000000111",
+      "recipe": "wedge(opc-hewitt-star-doubled-circle, opc-hewitt-telophase)"
+    },
+    {
+      "pattern": "000000010011011000100000000111",
+      "recipe": "closed-extension(open-extension(odd-even))"
+    },
+    {
+      "pattern": "100000010011011000100000000111",
+      "recipe": "closed-extension(integer-broom)"
+    },
+    {
+      "pattern": "000000011011011000100000000111",
+      "recipe": "open-extension(nested-interval)"
+    },
+    {
+      "pattern": "100000011011011000100000000111",
+      "recipe": "right-order-naturals"
+    },
+    {
+      "pattern": "000000000011111000100000000111",
+      "recipe": "wedge(open-extension(indiscrete-loop-blowup(continuum-cube)), overlapping-interval)"
+    },
+    {
+      "pattern": "100000000011111000100000000111",
+      "recipe": "wedge(open-extension(sierpinski-circle), cofinite-reals)"
+    },
+    {
+      "pattern": "110000000011111000100000000111",
+      "recipe": "opc-hewitt-star-doubled-circle"
+    },
+    {
+      "pattern": "000000010011111000100000000111",
+      "recipe": "open-extension(hewitt-star-indiscrete-loop)"
+    },
+    {
+      "pattern": "100000010011111000100000000111",
+      "recipe": "open-extension(hewitt-star-doubled-circle)"
+    },
+    {
+      "pattern": "000000011011111000100000000111",
+      "recipe": "open-extension(indiscrete-loop-blowup(unit-interval))"
+    },
+    {
+      "pattern": "100000011011111000100000000111",
+      "recipe": "open-extension(sierpinski-circle)"
+    },
+    {
+      "pattern": "000000000011011100100000000111",
+      "recipe": "wedge(opc-hewitt-telophase, open-extension(double-pointed-reals))"
+    },
+    {
+      "pattern": "100000000011011100100000000111",
+      "recipe": "wedge(opc-hewitt-telophase, overlapping-interval)"
+    },
+    {
+      "pattern": "110000000011011100100000000111",
+      "recipe": "opc-hewitt-telophase"
+    },
+    {
+      "pattern": "000000000011111100100000000111",
+      "recipe": "product(cofinite-reals, indiscrete-reals)"
+    },
+    {
+      "pattern": "100000000011111100100000000111",
+      "recipe": "overlapping-interval"
+    },
+    {
+      "pattern": "110000000011111100100000000111",
+      "recipe": "cofinite-reals"
+    },
+    {
+      "pattern": "000000010011111100100000000111",
+      "recipe": "open-extension(interlocking-interval)"
+    },
+    {
+      "pattern": "100000010011111100100000000111",
+      "recipe": "open-extension(half-disc)"
+    },
+    {
+      "pattern": "000000011011111100100000000111",
+      "recipe": "open-extension(indiscrete-reals)"
+    },
+    {
+      "pattern": "100000011011111100100000000111",
+      "recipe": "open-extension(unit-interval)"
+    },
+    {
+      "pattern": "000000011011011010100000000111",
+      "recipe": "indiscrete-pair-open-extension"
+    },
+    {
+      "pattern": "100000000010000011100000000111",
+      "recipe": "wedge(sierpinski-space, opc-rationals)"
+    },
+    {
+      "pattern": "100000010011000011100000000111",
+      "recipe": "open-extension(rudin-dowker-space)"
+    },
+    {
+      "pattern": "100000011011000011100000000111",
+      "recipe": "open-extension(rationals)"
+    },
+    {
+      "pattern": "100000000011011011100000000111",
+      "recipe": "closed-extension(cantor-set)"
+    },
+    {
+      "pattern": "110000000000000000010000000111",
+      "recipe": "wedge(two-limit-sequence, pathless-cone(two-limit-sequence))"
+    },
+    {
+      "pattern": "111111110000000000010000000111",
+      "recipe": "wedge(cantor-set, pathless-cone(rational-sequence-compactification))"
+    },
+    {
+      "pattern": "111111111000000000010000000111",
+      "recipe": "sum(fort-uncountable, pseudo-arc)"
+    },
+    {
+      "pattern": "111111111100000000010000000111",
+      "recipe": "sum(sum(double-arrow, pseudo-arc), pseudo-arc)"
+    },
+    {
+      "pattern": "110000000010000000010000000111",
+      "recipe": "product(compact-dispersion-cantor, compact-dispersion-cantor)"
+    },
+    {
+      "pattern": "111111110010000000010000000111",
+      "recipe": "pathless-cone(rational-sequence-compactification)"
+    },
+    {
+      "pattern": "111111111010000000010000000111",
+      "recipe": "wedge(lexicographic-hilbert-cube, pseudo-arc)"
+    },
+    {
+      "pattern": "111111111110000000010000000111",
+      "recipe": "split-interval-pseudo-arc"
+    },
+    {
+      "pattern": "110000000000010000010000000111",
+      "recipe": "sum(cofinite-naturals, cofinite-naturals)"
+    },
+    {
+      "pattern": "111111110000010000010000000111",
+      "recipe": "sum(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), product(lexicographic-hilbert-cube, lexicographic-hilbert-cube))"
+    },
+    {
+      "pattern": "111111111000010000010000000111",
+      "recipe": "sum(lexicographic-hilbert-cube, lexicographic-hilbert-cube)"
+    },
+    {
+      "pattern": "110000000010010000010000000111",
+      "recipe": "product(lexicographic-hilbert-cube, cofinite-naturals)"
+    },
+    {
+      "pattern": "111111110010010000010000000111",
+      "recipe": "product(lexicographic-hilbert-cube, lexicographic-hilbert-cube)"
+    },
+    {
+      "pattern": "111111111010010000010000000111",
+      "recipe": "lexicographic-hilbert-cube"
+    },
+    {
+      "pattern": "110000000010000010010000000111",
+      "recipe": "compact-ultrafilter-cantor"
+    },
+    {
+      "pattern": "110000000010000011010000000111",
+      "recipe": "compact-dispersion-cantor"
+    },
+    {
+      "pattern": "110000000010000000110000000111",
+      "recipe": "wedge(compact-ultrafilter-doubled-cantor, compact-ultrafilter-doubled-cantor)"
+    },
+    {
+      "pattern": "110000000010010000110000000111",
+      "recipe": "cofinite-naturals"
+    },
+    {
+      "pattern": "110000000010000010110000000111",
+      "recipe": "compact-ultrafilter-doubled-cantor"
+    },
+    {
+      "pattern": "110000000010010010110000000111",
+      "recipe": "compact-ultrafilter-topology"
+    },
+    {
+      "pattern": "110000000010000011110000000111",
+      "recipe": "opc-rationals"
+    },
+    {
+      "pattern": "110000000000000000011000000111",
+      "recipe": "countable-power(two-limit-sequence)"
+    },
+    {
+      "pattern": "000001110000000000000010000111",
+      "recipe": "sum(indiscrete-pair, rational-sequence-compactification)"
+    },
+    {
+      "pattern": "000001111000000000000010000111",
+      "recipe": "sum(fort-uncountable, indiscrete-pair)"
+    },
+    {
+      "pattern": "000001111100000000000010000111",
+      "recipe": "sum(cantor-set, indiscrete-pair)"
+    },
+    {
+      "pattern": "000001111100011000000010000111",
+      "recipe": "sum(indiscrete-pair, indiscrete-pair)"
+    },
+    {
+      "pattern": "000001111100011100000010000111",
+      "recipe": "sum(finite-discrete, indiscrete-reals)"
+    },
+    {
+      "pattern": "000001111111011000100010000111",
+      "recipe": "product(indiscrete-pair, indiscrete-pair)"
+    },
+    {
+      "pattern": "000001111111111100100010000111",
+      "recipe": "indiscrete-reals"
+    },
+    {
+      "pattern": "000001111111011010100010000111",
+      "recipe": "indiscrete-three"
+    },
+    {
+      "pattern": "000001111111011011100010000111",
+      "recipe": "indiscrete-pair"
+    },
+    {
+      "pattern": "111111110000000000011110000111",
+      "recipe": "countable-power(rational-sequence-compactification)"
+    },
+    {
+      "pattern": "111111111000000000011110000111",
+      "recipe": "sum(cantor-set, fort-uncountable)"
+    },
+    {
+      "pattern": "111111111100000000011110000111",
+      "recipe": "double-arrow"
+    },
+    {
+      "pattern": "100000000000000000000001000111",
+      "recipe": "sum(fort-uncountable, closed-extension(fort-uncountable))"
+    },
+    {
+      "pattern": "100000010000000000000001000111",
+      "recipe": "sum(fort-uncountable, poset-two-zeros)"
+    },
+    {
+      "pattern": "100000011000000000000001000111",
+      "recipe": "sum(fort-uncountable, sierpinski-space)"
+    },
+    {
+      "pattern": "100000000000010000000001000111",
+      "recipe": "sum(khalimsky-omega-one, khalimsky-omega-one)"
+    },
+    {
+      "pattern": "100000010000010000000001000111",
+      "recipe": "sum(finite-discrete, open-extension(khalimsky-omega-one))"
+    },
+    {
+      "pattern": "100000000000011000000001000111",
+      "recipe": "sum(finite-discrete, closed-extension(finite-discrete))"
+    },
+    {
+      "pattern": "100000010000011000000001000111",
+      "recipe": "sum(poset-two-zeros, poset-two-zeros)"
+    },
+    {
+      "pattern": "100000011000011000000001000111",
+      "recipe": "sum(sierpinski-space, sierpinski-space)"
+    },
+    {
+      "pattern": "100000000010000000100001000111",
+      "recipe": "wedge(khalimsky-omega-one, open-extension(open-extension(irregular-lattice)))"
+    },
+    {
+      "pattern": "100000000011000000100001000111",
+      "recipe": "wedge(wedge(open-extension(khalimsky-omega-one), pseudocircle), open-extension(open-extension(irregular-lattice)))"
+    },
+    {
+      "pattern": "100000010011000000100001000111",
+      "recipe": "open-extension(open-extension(mad-psi-space))"
+    },
+    {
+      "pattern": "100000011011000000100001000111",
+      "recipe": "open-extension(open-extension(appert-space))"
+    },
+    {
+      "pattern": "100000000010010000100001000111",
+      "recipe": "khalimsky-omega-one"
+    },
+    {
+      "pattern": "100000000011010000100001000111",
+      "recipe": "wedge(open-extension(khalimsky-omega-one), pseudocircle)"
+    },
+    {
+      "pattern": "100000010011010000100001000111",
+      "recipe": "open-extension(khalimsky-omega-one)"
+    },
+    {
+      "pattern": "100000000011011000100001000111",
+      "recipe": "pseudocircle"
+    },
+    {
+      "pattern": "100000010011011000100001000111",
+      "recipe": "poset-two-zeros"
+    },
+    {
+      "pattern": "100000011011011000100001000111",
+      "recipe": "open-extension(right-order-reverse-naturals)"
+    },
+    {
+      "pattern": "100000011011011010100001000111",
+      "recipe": "right-order-reverse-well-ordered"
+    },
+    {
+      "pattern": "100000000010000011100001000111",
+      "recipe": "dispersion-tail-one-point-nat"
+    },
+    {
+      "pattern": "100000010011000011100001000111",
+      "recipe": "open-extension(mysior-space)"
+    },
+    {
+      "pattern": "100000011011000011100001000111",
+      "recipe": "open-extension(omega-one)"
+    },
+    {
+      "pattern": "100000000011011011100001000111",
+      "recipe": "closed-extension(finite-discrete)"
+    },
+    {
+      "pattern": "100000011011011011100001000111",
+      "recipe": "sierpinski-space"
+    },
+    {
+      "pattern": "110000000000000000011001000111",
+      "recipe": "two-limit-sequence"
+    },
+    {
+      "pattern": "111111110000000000011111000111",
+      "recipe": "rational-sequence-compactification"
+    },
+    {
+      "pattern": "111111111000000000011111000111",
+      "recipe": "fort-uncountable"
+    },
+    {
+      "pattern": "111111111100000000000000011111",
+      "recipe": "sum(warsaw-circle, warsaw-circle)"
+    },
+    {
+      "pattern": "111111111110000000000000011111",
+      "recipe": "wedge(unit-interval, pseudo-arc)"
+    },
+    {
+      "pattern": "111111111111100000000000011111",
+      "recipe": "warsaw-circle"
+    },
+    {
+      "pattern": "111111111100011100000000011111",
+      "recipe": "sum(unit-interval, unit-interval)"
+    },
+    {
+      "pattern": "111111111111111100000000011111",
+      "recipe": "unit-interval"
+    },
+    {
+      "pattern": "111111111100000000010000011111",
+      "recipe": "sum(cantor-set, pseudo-arc)"
+    },
+    {
+      "pattern": "111111111110000000010000011111",
+      "recipe": "pseudo-arc"
+    },
+    {
+      "pattern": "111111111100000000011110011111",
+      "recipe": "cantor-set"
+    },
+    {
+      "pattern": "111111111100000000011111011111",
+      "recipe": "one-point-compactification(discrete-naturals)"
+    },
+    {
+      "pattern": "111111111100011100011111111111",
+      "recipe": "finite-discrete"
+    },
+    {
+      "pattern": "111111111111111110111111111111",
+      "recipe": "empty-space"
+    },
+    {
+      "pattern": "111111111111111111111111111111",
+      "recipe": "one-point-space"
+    }
+  ]
+}

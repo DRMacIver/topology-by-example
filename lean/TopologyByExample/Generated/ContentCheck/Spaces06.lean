@@ -92,6 +92,7 @@ public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RigidAttachments
+public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SwingleProfiles
@@ -228,6 +229,7 @@ public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.SeparableCompression

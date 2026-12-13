@@ -81,6 +81,7 @@ public import TopologyByExample.Spaces.RayExtensionRudinArc
 public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.RealsContinuumPower
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.ScottArensSquare
 public import TopologyByExample.Spaces.SierpinskiCircle
@@ -205,6 +206,7 @@ public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealLineBiconnectedObstruction
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.SeparableCompression

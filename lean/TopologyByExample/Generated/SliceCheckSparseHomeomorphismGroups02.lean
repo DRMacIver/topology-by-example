@@ -33,6 +33,7 @@ import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 import TopologyByExample.Spaces.PeriodicComponents
 import TopologyByExample.Spaces.PostOfficeMetric
 import TopologyByExample.Spaces.RealProjectivePlane
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
 import TopologyByExample.Theorems.AlexandrovSpaces
@@ -100,6 +101,7 @@ import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants

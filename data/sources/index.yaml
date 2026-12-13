@@ -1381,6 +1381,139 @@
     The proof here uses a countable cover of the graph and also treats
     countable deletions in the domain.
 
+- id: poliakov-saveliev-2025-rk
+  kind: reference
+  authors: [Nikolai L. Poliakov, Denis I. Saveliev]
+  title: "On embedding of partially ordered sets in (βω, ≤_RK)"
+  year: 2025
+  publisher: arXiv
+  url: https://arxiv.org/abs/2511.19354
+  notes: >-
+    Preprint arXiv:2511.19354. Resolves Problem 61 of Hart and van Mill
+    (Problems on βN) in ZFC by embedding all finite (and countable) partial
+    orders into the Rudin–Keisler order on βω. Used in TBE-OP-0276.
+
+- id: xu-ji-2026-cosober-products
+  kind: reference
+  authors: [Xiaoquan Xu, Wei Ji]
+  title: Products of co-sober spaces need not be co-sober
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2610.14434
+  notes: >-
+    Preprint arXiv:2610.14434. Constructs countable compact Fréchet–Urysohn
+    T₁ anti-Hausdorff co-sober spaces of van Douwen type whose square is not
+    co-sober. Used in TBE-OP-3497.
+
+- id: miao-xi-jia-li-zhao-2026-sober-products
+  kind: reference
+  authors: [Hualin Miao, Xiaoyong Xi, Xiaodong Jia, Qingguo Li, Dongsheng Zhao]
+  title: Products of two sober directed complete posets need not be sober
+  year: 2026
+  journal: Journal of the London Mathematical Society
+  volume: 113
+  number: 6
+  doi: 10.1112/jlms.70606
+  url: https://arxiv.org/abs/2408.08587
+  notes: >-
+    Preprint arXiv:2408.08587 (titled "Products of two sober dcpo's need not
+    be sober"); published as J. London Math. Soc. 113(6) (2026), e70606.
+    Used in TBE-OP-0221 and TBE-OP-1415.
+
+- id: aviles-krupski-2026-metrizably-fibered
+  kind: reference
+  authors: [Antonio Avilés, Mikołaj Krupski]
+  title: "Some examples concerning LΣ(≤ω) and metrizably fibered compacta"
+  year: 2026
+  journal: Israel Journal of Mathematics
+  volume: 271
+  number: 1
+  pages: 155–186
+  url: https://arxiv.org/abs/2307.05271
+  notes: >-
+    Preprint arXiv:2307.05271. Example A inspired the fibred compactum
+    construction used in TBE-OP-2230.
+
+- id: xu-ji-2026-countable-meet-continuous
+  kind: reference
+  authors: [Xiaoquan Xu, Wei Ji]
+  title: Every countable meet-continuous lattice is Scott sober
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2609.19612
+  notes: >-
+    Preprint arXiv:2609.19612. Proves that every countable meet-continuous
+    lattice has a sober Scott space. Used in TBE-OP-2255.
+
+- id: chen-he-2026-csigma-unique
+  kind: reference
+  authors: [Yuxu Chen, Xulong He]
+  title: "C_σ-unique dcpos: intrinsic characterizations and counterexamples"
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2609.40191
+  notes: >-
+    Preprint arXiv:2609.40191. Gives a countable meet-continuous complete
+    lattice with sober Scott space that is not C_σ-determined. Used in
+    TBE-OP-2255.
+
+- id: tsaban-2026-d-space
+  kind: reference
+  authors: [Boaz Tsaban]
+  title: A consistent solution of the D-space Problem
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2609.08039
+  notes: >-
+    Preprint arXiv:2609.08039 (September 2026). Theorem 1.1 constructs under CH
+    a zero-dimensional, regular, hereditarily Lindelöf subspace of 2^{ω₁} of
+    cardinality ℵ₁ that is not a D-space, giving consistent negative answers to
+    TBE-OP-0012, TBE-OP-0152, TBE-OP-0269, and TBE-OP-0297.
+
+- id: yokoyama-2026-degroot-dual
+  kind: reference
+  authors: [Tomoo Yokoyama]
+  title: A counterexample to a problem on de Groot dual iterations
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2612.08431
+  notes: >-
+    Preprint arXiv:2612.08431 (December 2026). Constructs a topology τ on
+    {z} ⊔ ℕ ⊔ (ℕ* × ℕ) satisfying τ^{ddd} ⊊ (τ ∧ τ^{dd})^d, answering
+    Problem 1.8 of M. M. Kovár (2005) negatively.
+
+- id: hart-2025-infinite-library
+  kind: reference
+  authors: [Klaas Pieter Hart]
+  title: An Infinite Library
+  edition: arXiv preprint 2508.13325
+  year: 2025
+  publisher: null
+  isbn: null
+  url: https://arxiv.org/abs/2508.13325
+  notes: >-
+    Preprint dated August 2025. Constructs a regular (T3) non-completely-regular
+    space by sewing an infinite grid of copies of the Niemytzki plane along
+    rational and irrational x-axis points and adjoining a point at infinity;
+    every closed set is a G-delta set and every singleton is a zero-set.
+
+- id: agostini-medini-zdomskyy-2025-cdh-groups
+  kind: reference
+  authors: [Claudio Agostini, Andrea Medini, Lyubomyr Zdomskyy]
+  title: Countable dense homogeneity and topological groups
+  edition: arXiv preprint 2501.09455
+  year: 2025
+  publisher: null
+  isbn: null
+  url: https://arxiv.org/abs/2501.09455
+  notes: >-
+    Preprint dated January 2025. Theorem 3.3 constructs in ZFC a dense subgroup
+    of Z^ω of size b that is a λ-set (hence meager, non-Polish, and not locally
+    precompact), yielding via Medvedev's theorems the first ZFC non-Polish
+    countable dense homogeneous topological group (Corollary 3.4). Lemma 4.2
+    shows every crowded Baire CDH group admits a homeomorphism h with
+    (h - id)[X] uncountable.
+
 # --- Catalogue & core project references ---
 
 - id: arhangelskii-tkachenko-2008-topological-groups
@@ -2511,6 +2644,70 @@
   year: 2020
   url: https://arxiv.org/abs/2005.00539
   notes: Open problems on well-filtered spaces and sober spaces
+- id: carvalho-rodrigues-2026-dowker-aleph2
+  kind: reference
+  authors:
+  - Rodrigo Rey Carvalho
+  - Vinicius de Oliveira Rodrigues
+  title: 'A Dowker P-space of cardinality ℵ₂ in ZFC'
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2612.09821
+  notes: >-
+    Preprint (arXiv:2612.09821). Constructs in ZFC a locally Lindelöf,
+    collectionwise ultranormal Dowker P-space of cardinality ℵ₂ and character ℵ₁
+    as a closed subspace of a walk-topology space on ω₂ × ℤ.
+- id: fraga-rodrigues-2026-wallace-problem
+  kind: reference
+  authors:
+  - Juliane Trianon Fraga
+  - Vinicius de Oliveira Rodrigues
+  title: The Wallace problem and countably compact torsion-free Abelian groups in ZFC
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2608.17317
+  notes: >-
+    Preprint (arXiv:2608.17317). Constructs in ZFC a Hausdorff countably compact
+    group topology without nontrivial convergent sequences on every torsion-free
+    Abelian group of cardinality 𝔠 (in particular the free Abelian group of rank 𝔠),
+    whose nonnegative cone is a commutative Tychonoff Wallace semigroup.
+- id: rodrigues-2026-rearrangement-number
+  kind: reference
+  authors:
+  - Vinicius de Oliveira Rodrigues
+  title: Determining the Rearrangement Number
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2607.18726
+  notes: >-
+    Preprint (arXiv:2607.18726). Proves in ZFC that the rearrangement number rr
+    equals the uniformity of the meagre ideal non(M).
+- id: rodrigues-szeptycki-tomita-2026-cascade
+  kind: reference
+  authors:
+  - Vinicius de Oliveira Rodrigues
+  - Paul Jan Szeptycki
+  - Artur Hideyuki Tomita
+  title: Countable compactness in powers of topological groups and Ramsey theoretic variations of compactness
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2608.08943
+  notes: >-
+    Preprint (arXiv:2608.08943). Introduces cascade countable compactness for
+    barriers and proves in ZFC that k-cascade (respectively Schreier-cascade)
+    countable compactness of a Hausdorff topological group G implies countable
+    compactness of G^k (respectively G^ω).
+- id: rodrigues-2026-almost-disjointness-q-spaces
+  kind: reference
+  authors:
+  - Vinicius de Oliveira Rodrigues
+  title: Almost Disjointness Principles and Q-Space Cardinals
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2605.11326
+  notes: >-
+    Preprint (arXiv:2605.11326). Proves in ZFC that adp = dp, adp₂ = ap,
+    and q_{1Δ} = at = q₂, settling questions of Banakh and Bazylevych.
 - id: mathlib
   kind: reference
   authors:

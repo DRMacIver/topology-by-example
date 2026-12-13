@@ -46,6 +46,7 @@ public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Theorems.AbelianCog
 public import TopologyByExample.Theorems.AbelianOpenOrbits
 public import TopologyByExample.Theorems.AbelianSummands
+public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AnticompactCoherent
 public import TopologyByExample.Theorems.ArcConnectedExamples
@@ -254,6 +255,7 @@ public import TopologyByExample.Theorems.PunctiformActions
 public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RealEmbeddings
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RearrangementNumber.Main
 public import TopologyByExample.Theorems.RefinementSequences
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RegularSigmaBasis
@@ -2569,6 +2571,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X]
 -- realcompact-products: Arbitrary products of realcompact spaces are realcompact
 noncomputable example := @TopologyByExample.RealcompactSpace.pi
 assert_standard_axioms TopologyByExample.RealcompactSpace.pi
+-- rearrangement-number-ge-non-meager: The rearrangement number is at least the uniformity of the meagre ideal
+noncomputable example := @TopologyByExample.RearrangementNumber.nonM_le_rr
+assert_standard_axioms TopologyByExample.RearrangementNumber.nonM_le_rr
 -- regular-hausdorff-countable-k-network-implies-aleph-zero-space: Every regular Hausdorff space with a countable $k$-network is an $\aleph_0$-space
 example (X : Type u) [TopologicalSpace X] (h1 : RegularSpace X ∧ T2Space X) [TopologyByExample.CountableKNetwork X] :
     (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X :=
@@ -2646,6 +2651,9 @@ assert_standard_axioms TopologyByExample.cardinal_mk_le_continuum_of_secondCount
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T2Space X] [SigmaCompactSpace X] :
     TopologyByExample.Develop.Developable X :=
     TopologyByExample.Develop.sigma
+-- second-countable-urysohn-gdelta-diagonal: Second-countable Urysohn spaces have a $G_\delta$-diagonal
+noncomputable example := @TopologyByExample.AlmostDisjointnessPrinciples.isGδ_diagonal_of_secondCountable_urysohn
+assert_standard_axioms TopologyByExample.AlmostDisjointnessPrinciples.isGδ_diagonal_of_secondCountable_urysohn
 -- selection-critical-cardinals: Eight critical cardinals for open-cover selections
 noncomputable example := @TopologyByExample.SelectionPrinciples.bounding_dominating_critical_cardinals
 assert_standard_axioms TopologyByExample.SelectionPrinciples.bounding_dominating_critical_cardinals

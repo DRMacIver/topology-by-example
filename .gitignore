@@ -32,3 +32,8 @@ _site_*/
 
 # Agent worktrees
 .claude/worktrees/
+
+# Generated sparse-study certificate manifests (rebuilt on demand from witnesses.json)
+content/certificates/*/manifest.json
+content/certificates/.manifest.lock
+lean/TopologyByExample/Slices/*/manifest.json

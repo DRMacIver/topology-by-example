@@ -43,6 +43,7 @@ import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 import TopologyByExample.Spaces.PeriodicSpectrum
 import TopologyByExample.Spaces.PseudoArc
 import TopologyByExample.Spaces.RealLayeredSpace
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Spaces.SorgenfreyLine
 import TopologyByExample.Spaces.SorgenfreyPlane
@@ -112,6 +113,7 @@ import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants

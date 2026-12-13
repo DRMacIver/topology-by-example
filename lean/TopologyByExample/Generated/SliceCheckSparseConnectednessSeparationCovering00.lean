@@ -95,6 +95,7 @@ import TopologyByExample.Spaces.RayExtensionBernsteinCone
 import TopologyByExample.Spaces.RayExtensionComb
 import TopologyByExample.Spaces.RefinedErdosInfinity
 import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RoyLattice
 import TopologyByExample.Spaces.RudinPart01
 import TopologyByExample.Spaces.RudinPart02
@@ -179,6 +180,7 @@ import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants

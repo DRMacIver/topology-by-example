@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Solutions.TbeOp0051.Refinement
 public import TopologyByExample.OpenProblems.Solutions.TbeOp0051.Thinning
-public import TopologyByExample.OpenProblems.Solutions.Wallace.FullTopologyMain
+public import TopologyByExample.Spaces.Wallace.FullTopologyMain
 
 /-!
 # A countably compact group whose square is not countably compact (ZFC)

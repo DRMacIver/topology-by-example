@@ -54,6 +54,7 @@ public import TopologyByExample.Theorems.AbelianMinimal
 public import TopologyByExample.Theorems.AbelianOrbitFinite
 public import TopologyByExample.Theorems.AbelianSummands
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AntiSequential
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -82,6 +83,7 @@ public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityAlephOne
 public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalityTransfers
+public import TopologyByExample.Theorems.CascadeCountablyCompact
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CdhOrbits
 public import TopologyByExample.Theorems.CechPospisil
@@ -406,6 +408,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGr
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
     TopologyByExample.BihomogeneousSpace X :=
     TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_bihomogeneous
+-- adp-equals-dp: The almost disjointness principle cardinal $\mathfrak{adp}$ equals $\mathfrak{dp}$
+noncomputable example := @TopologyByExample.AlmostDisjointnessPrinciples.adp_eq_dp
+assert_standard_axioms TopologyByExample.AlmostDisjointnessPrinciples.adp_eq_dp
 -- aleph-zero-space-implies-regular-hausdorff: $\aleph_0$-spaces are regular Hausdorff
 example (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) :
     RegularSpace X ∧ T2Space X :=
@@ -1795,6 +1800,9 @@ assert_standard_axioms TopologyByExample.two_pow_mk_le_two_pow_mk_dense_of_compl
 -- jones-lemma-countably-paracompact: A separable space with a closed discrete subspace of size continuum is not countably paracompact
 noncomputable example := @IsClosed.not_countablyParacompactSpace_of_continuum_le_mk
 assert_standard_axioms IsClosed.not_countablyParacompactSpace_of_continuum_le_mk
+-- k-cascade-group-finite-powers-countably-compact: Finite powers of $k$-cascade countably compact Hausdorff topological groups are countably compact
+noncomputable example := @TopologyByExample.CascadeCountablyCompact.countablyCompactSpace_fin_pow_of_kCascade
+assert_standard_axioms TopologyByExample.CascadeCountablyCompact.countablyCompactSpace_fin_pow_of_kCascade
 -- k1-space-anticompact-t1-implies-discrete: Anticompact $T_1$ $k_1$-spaces are discrete
 example (X : Type u) [TopologicalSpace X] [CompactlyCoherentSpace X] [TopologyByExample.AnticompactSpace X] [T1Space X] :
     DiscreteTopology X :=
@@ -2859,6 +2867,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] [TopologyByExample.RigidSpace X] :
     Subsingleton X :=
     TopologyByExample.PolishSpaces.scattered_t1_rigid_subsingleton
+-- schreier-cascade-group-countable-power-countably-compact: Countable powers of Schreier-cascade countably compact Hausdorff topological groups are countably compact
+noncomputable example := @TopologyByExample.CascadeCountablyCompact.countablyCompactSpace_nat_pow_of_schreierCascade
+assert_standard_axioms TopologyByExample.CascadeCountablyCompact.countablyCompactSpace_nat_pow_of_schreierCascade
 -- second-countable-implies-countable-pi-weight: Second countable spaces have countable $\pi$-weight
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     TopologyByExample.CountablePiWeight X :=

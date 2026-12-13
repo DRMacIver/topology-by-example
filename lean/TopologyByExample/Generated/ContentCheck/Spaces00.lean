@@ -55,6 +55,7 @@ public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
 public import TopologyByExample.Spaces.EllentuckBaire
 public import TopologyByExample.Spaces.EllentuckCompactness
 public import TopologyByExample.Spaces.EllentuckNormality
+public import TopologyByExample.Spaces.FragaRodriguesWallace
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.HilbertCube
@@ -103,6 +104,7 @@ public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealDirectSum
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RigidAttachments
+public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
@@ -116,6 +118,7 @@ public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SpecialLuzinSpace
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StarMetrization
+public import TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.UnitInterval
@@ -275,6 +278,7 @@ public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealEmbeddings
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.ScottCompleteLattice
@@ -1067,6 +1071,32 @@ example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Cl
 -- Condition nonempty of fourteen-set-complement
 example : Nonempty TopologyByExample.ClosureComplementSubsets.ComplementSpace :=
     TopologyByExample.ClosureComplementSubsets.nonempty_complement
+-- fraga-rodrigues-wallace-semigroup
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup := inferInstance
+-- fraga-rodrigues-wallace-semigroup: cardinality-c = true
+example : Cardinal.mk TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup = Cardinal.continuum :=
+    TopologyByExample.Spaces.FragaRodriguesWallace.wallace_card_eq_continuum
+-- fraga-rodrigues-wallace-semigroup: completely-regular = true
+example : CompletelyRegularSpace TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup :=
+    TopologyByExample.Spaces.FragaRodriguesWallace.wallace_completelyRegularSpace
+-- fraga-rodrigues-wallace-semigroup: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup :=
+    TopologyByExample.Spaces.FragaRodriguesWallace.wallace_countablyCompactSpace
+-- fraga-rodrigues-wallace-semigroup: has-nontrivial-convergent-sequence = false
+example : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup) :=
+    TopologyByExample.Spaces.FragaRodriguesWallace.wallace_not_hasNontrivialConvergentSequence
+-- fraga-rodrigues-wallace-semigroup: t2 = true
+example : T2Space TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup :=
+    TopologyByExample.Spaces.FragaRodriguesWallace.wallace_t2Space
+-- Result fraga-rodrigues-wallace-semigroup/wallace-semigroup: Commutative Tychonoff Wallace semigroup
+noncomputable example := @TopologyByExample.Spaces.FragaRodriguesWallace.wallace_isWallaceSemigroup
+assert_standard_axioms TopologyByExample.Spaces.FragaRodriguesWallace.wallace_isWallaceSemigroup
+-- Condition nonempty of fraga-rodrigues-wallace-semigroup
+example : Nonempty TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup :=
+    inferInstance
+-- Condition nontrivial of fraga-rodrigues-wallace-semigroup
+example : Nontrivial TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesWallaceSemigroup :=
+    inferInstance
 -- hilbert-cube
 noncomputable example : TopologicalSpace (ℕ → unitInterval) := inferInstance
 -- hilbert-cube: bihomogeneous = true
@@ -2552,6 +2582,32 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of special-luzin-set
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.SpecialLuzinSpace :=
     TopologyByExample.SpecialLuzinSpace.nontrivial required_pos_ch
+-- t2-cyclic-torsion-non-compact-open-space
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point := inferInstance
+-- t2-cyclic-torsion-non-compact-open-space: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.abelianHomeomorphismGroup
+-- t2-cyclic-torsion-non-compact-open-space: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.not_compactOpenHomeoGroup
+-- t2-cyclic-torsion-non-compact-open-space: countable-homeomorphism-group = true
+example : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.countableHomeomorphismGroup
+-- t2-cyclic-torsion-non-compact-open-space: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point) :=
+    TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.not_finitelyManyOrbitsSpace
+-- t2-cyclic-torsion-non-compact-open-space: t2 = true
+example : T2Space TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.t2Space
+-- t2-cyclic-torsion-non-compact-open-space: torsion-homeomorphism-group = true
+example : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point :=
+    TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.torsionHomeomorphismGroup
+-- Condition nonempty of t2-cyclic-torsion-non-compact-open-space
+example : Nonempty TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point :=
+    inferInstance
+-- Condition nontrivial of t2-cyclic-torsion-non-compact-open-space
+example : Nontrivial TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point :=
+    inferInstance
 -- tadpole
 noncomputable example : TopologicalSpace TopologyByExample.Tadpole := inferInstance
 -- tadpole: aspherical = true
