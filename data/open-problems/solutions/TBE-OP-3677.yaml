@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3677
+resolution: literature_resolution
+date: "2026-12-13"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp3677.proved"
+notes: >-
+  Formalizes Theorem 2.4 of P. Simon and G. Tironi, "First countable extensions of regular spaces",
+  Proc. Amer. Math. Soc. 132 (2004), no. 9, 2783–2792 (DOI 10.1090/S0002-9939-04-07408-8),
+  answering Reed's Problem 5.2 (OPIT I, 1990) affirmatively in ZFC. Builds an ω-tree of maximal
+  pairwise essentially disjoint admissible discrete open families via Zorn's lemma and adjoins its
+  branches to obtain an open dense embedding into a feebly compact (hence pseudocompact) Moore space.
