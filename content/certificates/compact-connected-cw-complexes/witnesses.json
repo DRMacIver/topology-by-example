@@ -1,0 +1,72 @@
+{
+  "format": "topology-by-example.sparse-witnesses.v1",
+  "module_prefix": "TopologyByExample.Slices.CompactConnectedCWComplexes",
+  "shared_theory_module": "TopologyByExample.Generated.StudyTheory",
+  "small_copies": true,
+  "witnesses": [
+    {
+      "pattern": "0000110000100010011",
+      "recipe": "figure-eight"
+    },
+    {
+      "pattern": "0010001000010001110",
+      "recipe": "circle-cross-rp3"
+    },
+    {
+      "pattern": "0010101000110001110",
+      "recipe": "circle-cross-three-sphere"
+    },
+    {
+      "pattern": "0010111000110000010",
+      "recipe": "closed-annulus"
+    },
+    {
+      "pattern": "0010111000110000011",
+      "recipe": "torus-stick"
+    },
+    {
+      "pattern": "0010111000110001110",
+      "recipe": "torus"
+    },
+    {
+      "pattern": "0010111000110010011",
+      "recipe": "tadpole"
+    },
+    {
+      "pattern": "0010111000110011110",
+      "recipe": "circle"
+    },
+    {
+      "pattern": "0011001000010000011",
+      "recipe": "rp3-stick"
+    },
+    {
+      "pattern": "0011001000010001110",
+      "recipe": "real-projective-three-space"
+    },
+    {
+      "pattern": "0011110001110111010",
+      "recipe": "empty-space"
+    },
+    {
+      "pattern": "0111101001110000011",
+      "recipe": "three-sphere-stick"
+    },
+    {
+      "pattern": "0111101001110001110",
+      "recipe": "three-sphere"
+    },
+    {
+      "pattern": "1111111111101000011",
+      "recipe": "closed-square"
+    },
+    {
+      "pattern": "1111111111101010011",
+      "recipe": "unit-interval"
+    },
+    {
+      "pattern": "1111111111101111111",
+      "recipe": "one-point-space"
+    }
+  ]
+}
