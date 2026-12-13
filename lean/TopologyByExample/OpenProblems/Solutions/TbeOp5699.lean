@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.StronglyLocallyHomogeneousCdh
+public import TopologyByExample.OpenProblems.FrontierMined.NamedNOPQ
+public import TopologyByExample.Theorems.StronglyLocallyHomogeneousCdh
 public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
 
 /-!

@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
 public import TopologyByExample.OpenProblems.Solutions.Sweep29E2Sums
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ButterflySpace

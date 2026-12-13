@@ -5,6 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.BetaNatRemainder
+public import TopologyByExample.Theorems.SoberAndWellFiltered
+public import TopologyByExample.Theorems.SeparationAndHomogeneity
+public import TopologyByExample.Theorems.CardinalInvariantDefinitions
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.ArcConnectedness
 public import Mathlib.Analysis.SpecialFunctions.Bernstein
@@ -61,11 +65,6 @@ def LinearlyLindelofSpace (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
     (∀ U ∈ 𝒰, ∀ V ∈ 𝒰, U ⊆ V ∨ V ⊆ U) →
     ∃ 𝒱 ⊆ 𝒰, 𝒱.Countable ∧ ⋃₀ 𝒱 = univ
-
-/-- A topological space `X` is a *Dowker space* if it is normal and `T₁`, yet fails to be
-countably paracompact (equivalently, `X × I` is not normal). -/
-def IsDowkerSpace (X : Type u) [TopologicalSpace X] : Prop :=
-  NormalSpace X ∧ T1Space X ∧ ¬ CountablyParacompactSpace X
 
 /-- A family `ℱ` of subsets of `X` is *discrete* if every point has a neighborhood meeting at
 most one member of `ℱ`. -/
@@ -224,24 +223,6 @@ subsets. -/
 def IsKappaResolvable (X : Type u) [TopologicalSpace X] (κ : Type v) : Prop :=
   ∃ D : κ → Set X, (∀ i, Dense (D i)) ∧ Pairwise (fun i j => Disjoint (D i) (D j))
 
-/-- A topological space `X` is *sober* if every nonempty irreducible closed subset is the closure
-of a unique point. -/
-def IsSoberSpace (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ F : Set X, IsClosed F → IsIrreducible F → ∃! x : X, closure ({x} : Set X) = F
-
-/-- A subset `K` of `X` is *saturated* if it equals the intersection of all open sets containing
-it. -/
-def IsSaturatedSet {X : Type u} [TopologicalSpace X] (K : Set X) : Prop :=
-  K = ⋂₀ {U : Set X | IsOpen U ∧ K ⊆ U}
-
-/-- A topological space `X` is *well-filtered* if whenever a downward-directed family of compact
-saturated sets has intersection inside an open set `U`, some member already lies inside `U`. -/
-def IsWellFilteredSpace (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ (ℱ : Set (Set X)) (U : Set X), ℱ.Nonempty → IsOpen U →
-    (∀ K ∈ ℱ, IsCompact K ∧ IsSaturatedSet K) →
-    (∀ K₁ ∈ ℱ, ∀ K₂ ∈ ℱ, ∃ K₃ ∈ ℱ, K₃ ⊆ K₁ ∩ K₂) →
-    ⋂₀ ℱ ⊆ U → ∃ K ∈ ℱ, K ⊆ U
-
 /-- A topological space `X` is *cleavable* (splittable, Arhangel'skii) over a space `Y` if for
 every subset `A ⊆ X` there is a continuous map `f : X → Y` with `f ⁻¹' (f '' A) = A`. -/
 def IsCleavableOver (X : Type u) [TopologicalSpace X] (Y : Type v) [TopologicalSpace Y] : Prop :=
@@ -278,11 +259,6 @@ def IsCStarEmbedded {X : Type u} [TopologicalSpace X] (A : Set X) : Prop :=
   ∀ f : C(A, ℝ), (∃ M : ℝ, ∀ a : A, |f a| ≤ M) → ∃ g : C(X, ℝ), ∀ a : A, g a = f a
 
 /-! ### 2. Convergence, Compacta, and Homogeneity -/
-
-/-- A topological space `X` is *homogeneous* if for all `x, y : X` there exists a
-self-homeomorphism sending `x` to `y`. -/
-def IsHomogeneousSpace (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ x y : X, ∃ h : X ≃ₜ X, h x = y
 
 /-- A topological space `X` is *countably dense homogeneous (CDH)* if it is separable and for
 any two countable dense subsets `D₁, D₂` there is a self-homeomorphism mapping `D₁` onto `D₂`. -/
@@ -372,18 +348,6 @@ noncomputable def topCharacterAt (X : Type u) [TopologicalSpace X] (x : X) : Car
 noncomputable def topCharacter (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
   ⨆ x : X, topCharacterAt X x
 
-/-- The *pseudocharacter* `ψ(X)` (for `T₁` spaces): minimum `κ` such that every singleton is
-an intersection of at most `κ` open sets. -/
-noncomputable def topPseudocharacter (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
-  ⨆ x : X, sInf {κ : Cardinal.{u} | ∃ 𝒰 : Set (Set X),
-    (∀ U ∈ 𝒰, IsOpen U) ∧ ⋂₀ 𝒰 = {x} ∧ #𝒰 = κ}
-
-/-- The *tightness* `t(X)`: minimum `κ` such that `x ∈ closure A` implies `x ∈ closure B` for
-some `B ⊆ A` with `#B ≤ κ`. -/
-noncomputable def topTightness (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
-  sInf {κ : Cardinal.{u} | ∀ (A : Set X) (x : X), x ∈ closure A →
-    ∃ B ⊆ A, #B ≤ κ ∧ x ∈ closure B}
-
 /-- The *spread* `s(X)`: supremum of cardinalities of discrete subspaces of `X`. -/
 noncomputable def topSpread (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
   sSup {κ : Cardinal.{u} | ∃ D : Set X, IsDiscrete D ∧ #D = κ}
@@ -391,12 +355,6 @@ noncomputable def topSpread (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
 /-- The *extent* `e(X)`: supremum of cardinalities of closed discrete subspaces of `X`. -/
 noncomputable def topExtent (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
   sSup {κ : Cardinal.{u} | ∃ D : Set X, IsClosed D ∧ IsDiscrete D ∧ #D = κ}
-
-/-- The *Lindelöf degree* `L(X)`: minimum `κ` such that every open cover has a subcover of
-cardinality at most `κ`. -/
-noncomputable def topLindelofDegree (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
-  sInf {κ : Cardinal.{u} | ∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
-    ∃ 𝒱 ⊆ 𝒰, #𝒱 ≤ κ ∧ ⋃₀ 𝒱 = univ}
 
 /-- The *netweight* `nw(X)`: minimum cardinality of a network for `X`. -/
 noncomputable def topNetWeight (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
@@ -408,16 +366,6 @@ noncomputable def topPiWeight (X : Type u) [TopologicalSpace X] : Cardinal.{u} :
   sInf {κ : Cardinal.{u} | ∃ P : Set (Set X),
     (∀ U ∈ P, IsOpen U ∧ U.Nonempty) ∧
     (∀ V, IsOpen V → V.Nonempty → ∃ U ∈ P, U ⊆ V) ∧ #P = κ}
-
-/-- The *`π`-character* `πχ(x, X)` at `x : X`: minimum cardinality of a local `π`-base at `x`. -/
-noncomputable def topPiCharacterAt (X : Type u) [TopologicalSpace X] (x : X) : Cardinal.{u} :=
-  sInf {κ : Cardinal.{u} | ∃ P : Set (Set X),
-    (∀ U ∈ P, IsOpen U ∧ U.Nonempty) ∧
-    (∀ V, IsOpen V → x ∈ V → ∃ U ∈ P, U ⊆ V) ∧ #P = κ}
-
-/-- The *`π`-character* `πχ(X) = sup_{x ∈ X} πχ(x, X)`. -/
-noncomputable def topPiCharacter (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
-  ⨆ x : X, topPiCharacterAt X x
 
 /-- The *hereditary density* `hd(X) = sup_{Y ⊆ X} d(Y)`. -/
 noncomputable def topHereditaryDensity (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
@@ -527,11 +475,6 @@ def IsCompletelySeparableMAD (𝒜 : Set (Set ℕ)) : Prop :=
     ∃ a ∈ 𝒜, a ⊆ X
 
 /-! ### 5. `βℕ`, Ultrafilters, and Stone–Čech Remainders -/
-
-/-- The Stone–Čech remainder `ℕ* = βℕ \ ℕ`, realized as the subspace of free ultrafilters on
-`ℕ` inside `Ultrafilter ℕ`. -/
-abbrev BetaNatRemainder : Type :=
-  {U : Ultrafilter ℕ // IsFreeUltrafilter U}
 
 /-- The Stone–Čech remainder `κ*` of a discrete space `κ`: all non-principal ultrafilters on
 `κ`. -/

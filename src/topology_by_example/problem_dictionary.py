@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .content import Property
 from .content_lean import _lit
-from .harvesting import certificate
+from .harvesting import CATALOGUE_IMPORTS, certificate
 from .reconstruction import Rule
 
 
@@ -36,7 +36,7 @@ class Definition:
         equiv = f"by\n  have eqv : {self.name} X ↔ {rhs} := " + self.proof.replace('\n', '\n  ')
         def rule(premises, conclusion, direction, term):
             return Rule('dictionary/' + self.name + '/' + direction, premises, conclusion,
-                        equiv + '\n  exact ' + term, ('TopologyByExample',), 'dictionary', True)
+                        equiv + '\n  exact ' + term, CATALOGUE_IMPORTS, 'dictionary', True)
         for i, lit in enumerate(self.facts):
             path = '.2' * i + ('.1' if i < len(self.facts) - 1 else '')
             yield rule((whole,), lit, str(i), '(eqv.mp h0)' + path)

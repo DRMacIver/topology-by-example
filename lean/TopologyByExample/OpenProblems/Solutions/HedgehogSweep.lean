@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 public import TopologyByExample.OpenProblems.Solutions.TbeOp5579
 public import TopologyByExample.OpenProblems.Solutions.TbeOp5580
 public import TopologyByExample.OpenProblems.Solutions.TbeOp5581

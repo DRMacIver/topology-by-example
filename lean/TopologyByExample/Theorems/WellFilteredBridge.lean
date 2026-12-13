@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Theorems.SoberAndWellFiltered
 public import TopologyByExample.Theorems.DomainTheoryProperties
 
 /-!

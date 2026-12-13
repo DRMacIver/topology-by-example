@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Theorems.DomainTheoryProperties
 
 /-!
 # Spaces with prescribed order and compactness properties

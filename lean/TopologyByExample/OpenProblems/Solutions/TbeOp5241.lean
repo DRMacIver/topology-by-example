@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BernsteinPlane
 public import TopologyByExample.Spaces.ButterflySpace

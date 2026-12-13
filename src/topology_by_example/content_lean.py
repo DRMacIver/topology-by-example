@@ -254,8 +254,11 @@ def _hand_written_index(lean_dir: Path = LEAN_DIR):
                 continue
             minst = _INST_LINE_RE.match(s)
             if minst:
+                # Local instances never escape the module that declares them.
+                if "local" in s.split("instance", 1)[0].split():
+                    continue
                 has_instance.add(mod)
-                rest = minst.group(1).strip()
+                rest = re.sub(r"^\(priority\s*:=\s*[^)]+\)\s*", "", minst.group(1).strip())
                 nm_m = re.match(r"^([A-Za-z_][A-Za-z0-9_.']*)\b", rest)
                 if nm_m and nm_m.group(1) not in ("where", "by"):
                     iname = nm_m.group(1)
@@ -319,20 +322,8 @@ def needed_hand_written_modules(
     modules so typeclass synthesis always succeeds without coupling the file to unrelated spaces.
     """
     modules = hand_written_modules(lean_dir)
-    # Solution files are outside the general declaration index. A theorem can
-    # cite one by its full module-qualified name without pulling the entire
-    # solution library (and its unrelated instances) into a generated shard.
-    solutions = set()
-    for ref in _TBE_REF_RE.findall(text):
-        if not ref.startswith("TopologyByExample.OpenProblems.Solutions."):
-            continue
-        parts = ref.split(".")
-        for end in range(len(parts) - 1, 3, -1):
-            if lean_dir.joinpath(*parts[:end]).with_suffix(".lean").is_file():
-                solutions.add(".".join(parts[:end]))
-                break
     if not modules:
-        return sorted(solutions)
+        return []
     decl_to_mods, core_instance_mods, _, space_ext_instances = _hand_written_index(lean_dir)
     selected: set[str] = (set(core_instance_mods) if include_core_instances else set()) | set(extra_modules)
     for ref in _TBE_REF_RE.findall(text):
@@ -349,7 +340,7 @@ def needed_hand_written_modules(
     for mod in list(selected):
         if mod in space_ext_instances:
             selected.update(space_ext_instances[mod])
-    return [m for m in modules if m in selected] + sorted(solutions)
+    return [m for m in modules if m in selected]
 
 
 def _expr(c: Content, prop: str, term: str) -> str:
@@ -759,12 +750,15 @@ def _render_shard_file(
     extra_modules: set[str] | tuple[str, ...] = (),
     extra_mathlib: list[str] | tuple[str, ...] = (),
     needs_assert_decl: bool = False,
+    include_core_instances: bool = True,
 ) -> str:
     body_text = "\n".join(body_lines)
     imports = ["public import TopologyByExample.Prelude"]
     for m in sorted(set(extra_mathlib)):
         imports.append(f"public import {m}")
-    for m in needed_hand_written_modules(body_text, lean_dir, extra_modules=extra_modules):
+    for m in needed_hand_written_modules(
+        body_text, lean_dir, extra_modules=extra_modules, include_core_instances=include_core_instances,
+    ):
         imports.append(f"public import {m}")
     if needs_assert_decl or "assert_decl " in body_text or "assert_standard_axioms " in body_text:
         imports.append("public meta import TopologyByExample.Crosswalk.AssertDecl")
@@ -918,6 +912,7 @@ def render_content_files(
             ["", "/-! ## Theorems and induced clauses with status `lean` -/", ""] + thm_buckets[b],
             lean_dir=lean_dir,
             extra_modules=thm_extra_mods[b],
+            include_core_instances=False,
         )
 
     # 3. Space & family shards
