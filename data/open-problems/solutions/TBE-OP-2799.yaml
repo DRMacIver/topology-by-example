@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2799
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0473.not_countably_tight_group_square
+notes: >-
+  The group of TBE-OP-0473 has countable tightness because it is Fréchet–Urysohn. In the square, a
+  column above all indices of any countable selection excludes every selected open rectangle from a
+  neighborhood of the identity. Claude Opus 5.5 reviewed the Lean proof.

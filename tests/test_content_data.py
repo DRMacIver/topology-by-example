@@ -53,6 +53,24 @@ def refs():
     return load_references()
 
 
+def test_explicit_pibase_coverage(content, refs):
+    """Every assertion must have a proof or a documented opposite result."""
+    from topology_by_example.pibase_coverage import coverage
+
+    report = coverage(content, refs.pibase)
+    assert not report["missing_spaces"]
+    assert not report["missing_properties"]
+    exceptions = {
+        (row["space"], row["property"]): row["status"]
+        for row in report["claims"]
+        if row["status"] not in {"matches", "conditional"}
+    }
+    assert exceptions == {
+        ("S000118", "P000014"): "disagrees",
+        ("S000137", "P000015"): "disagrees",
+    }
+
+
 @pytest.fixture(scope="module")
 def cells(content, refs):
     return grid(content, refs, book_claims())

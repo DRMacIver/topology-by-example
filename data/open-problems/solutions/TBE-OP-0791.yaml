@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0791
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0791.disproved
+notes: >-
+  For a continuous surjection from a homogeneous compact H onto a compact Y, the formal proof gives
+  |Y| ≤ w(H) raised to the π-weight of Y. Apply this to βℕ with its countable π-base. This is the
+  weight obstruction of Arhangel'skii and van Mill, Topological homogeneity, Theorem 5.1 and
+  Corollary 5.2. The equality of weights is required in Arhangel'skii, Question 6.5 (2017), p. 98.
+  Claude Opus 5.5 reviewed the Lean proof.

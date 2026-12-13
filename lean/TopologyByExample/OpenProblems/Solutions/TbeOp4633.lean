@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 public import TopologyByExample.OpenProblems.Solutions.TbeOp4634.CardinalFunctions
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0502
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0502.not_rogers
+notes: >-
+  Formalizes the period-one case of Piotr Minc, Trans. Amer. Math. Soc. 352 (2000), Theorem 1.1.
+  This variant uses a lifted ray in Lucas Wiman’s PeriodicPointFree construction. A Baire argument
+  gives crooked iterates of an odd perturbation of doubling. The itinerary shift excludes fixed
+  points, and nesting of intersecting subcontinua in the natural extension gives hereditary
+  indecomposability. Claude Opus 5.5 reviewed the Lean proof.

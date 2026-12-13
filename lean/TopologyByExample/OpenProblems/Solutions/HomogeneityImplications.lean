@@ -10,7 +10,7 @@ public import TopologyByExample.OpenProblems.Opit1MobiOrderedCpMauldin
 public import TopologyByExample.OpenProblems.Opit1GeneralContinuaAlgCp
 public import TopologyByExample.OpenProblems.CompactaAndHomogeneity
 import TopologyByExample.OpenProblems.Solutions.TbeOp3216.Linear
-import TopologyByExample.OpenProblems.Solutions.Sweep29HTwoHomogeneous
+import TopologyByExample.Theorems.StrongTwoHomogeneity
 import TopologyByExample.Theorems.OpenProblemTheorems
 import TopologyByExample.Theorems.HomeomorphismGroupCore
 

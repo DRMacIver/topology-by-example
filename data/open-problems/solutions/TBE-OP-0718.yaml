@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0718
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0718.knaster
+notes: >-
+  Direct consequence of TBE-OP-0058. Each point and its retract lie in a common fibre. The two
+  finite-tree definitions agree. The prescribed-tree method is due to R. Cauty, Sur l'approximation
+  interne des dendroïdes par des arbres (2007), Theorem 1. Claude Opus 5.5 reviewed the Lean proof.

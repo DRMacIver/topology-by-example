@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp5131
-import all TopologyByExample.OpenProblems.Solutions.TbeOp5131
+public import TopologyByExample.Spaces.ManyChainsTop.Basic
+import all TopologyByExample.Spaces.ManyChainsTop.Basic
 public import TopologyByExample.Theorems.Category
 
 /-!

@@ -5,7 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Spaces.CountableMetricHedgehog
+public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 
 /-!

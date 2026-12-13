@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6177
+resolution: proved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2656.nonmetrizableProfile
+notes: >-
+  The pattern subgroup from TBE-OP-3806 is separable at this index size. Cofinite convergence of
+  single-coordinate deviations rules out a countable local base. Two countable dense subsets
+  distinguished by their labels cannot be matched by translation. Three evaluations determine each
+  fractional linear coordinate continuously and yield continuous compact-open group operations.
+  Claude Opus 5.5 reviewed the Lean proof.

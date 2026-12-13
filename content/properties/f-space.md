@@ -2,6 +2,8 @@
 name: F-space
 aliases: []
 role: secondary
+cross_ids:
+  pi-base: P000249
 lean: TopologyByExample.FSpace X
 lean_invariant: TopologyByExample.Homeomorph.fSpace_iff
 forms:

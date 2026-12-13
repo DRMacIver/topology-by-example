@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Polish
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ClopenTransversalSeed
 public import TopologyByExample.Theorems.PolishSpacesClassic2

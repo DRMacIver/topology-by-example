@@ -134,7 +134,7 @@ def test_named_frontier_implications_include_import_and_respect_exclusions(tmp_p
     catalogue.parent.mkdir(parents=True)
     catalogue.write_text(json.dumps({"problems": [
         {"id": pid, "logical_type": "Type A", "provenance": "frontier",
-         "lean_module": "Example.FrontierMined", "lean_name": "Example.op" + pid[-4:]}
+         "lean_module": "Example.FrontierMined.Questions", "lean_name": "Example.op" + pid[-4:]}
         for pid in (source, target, excluded)
     ]}))
     omit = tmp_path / "exclusions.txt"

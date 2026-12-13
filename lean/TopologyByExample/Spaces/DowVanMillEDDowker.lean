@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
+public import TopologyByExample.Theorems.SeparationAndHomogeneity
 public import TopologyByExample.Spaces.RudinPart02
 public import TopologyByExample.Spaces.DowVanMillEDDowker.Main
 
@@ -39,7 +39,6 @@ and the failure of countable paracompactness are checked directly rather than th
 
 * `exists_extremallyDisconnected_dowker`: if some normal Hausdorff P-space is not countably
   paracompact, then there is an extremally disconnected Dowker space.
-* `proved`: there is an extremally disconnected Dowker space.
 
 The paper of Dow and van Mill and the statement of the problem in Pearl's *Problems from
 Topology Proceedings* (p. 106) were read directly in writing these files.
@@ -52,7 +51,6 @@ Lucas Wiman (lucaswiman).
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp0265
 
-open TopologyByExample.OpenProblems.PearlTopologyProceedings2
 
 universe u
 
@@ -63,9 +61,5 @@ theorem exists_extremallyDisconnected_dowker {R : Type u} [TopologicalSpace R] [
     ∃ (X : Type u) (_ : TopologicalSpace X), IsDowkerSpace X ∧ ExtremallyDisconnected X :=
   ⟨EDSpace R, inferInstance, ⟨inferInstance, inferInstance, not_countablyParacompactSpace R hR⟩,
     inferInstance⟩
-
-/-- **Dow–van Mill.** There is an extremally disconnected Dowker space. -/
-theorem proved : RudinB2ExtremallyDisconnectedDowkerSpace :=
-  exists_extremallyDisconnected_dowker RudinDowker.not_countablyParacompactSpace
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0265

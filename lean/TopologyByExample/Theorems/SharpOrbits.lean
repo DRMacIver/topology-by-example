@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.ClopenTranslationSwap
+public import TopologyByExample.Theorems.ClopenTranslationSwap
 public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!

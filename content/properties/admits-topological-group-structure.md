@@ -2,6 +2,8 @@
 name: Admits a topological group structure
 aliases: [groupable, Polish groupable]
 role: secondary
+cross_ids:
+  pi-base: P000087
 lean: TopologyByExample.AdmitsTopologicalGroupStructure X
 lean_invariant: TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff
 forms:

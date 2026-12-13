@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Implications
 public import TopologyByExample.OpenProblems.Solutions.Kulesza.Metrizable
 public import TopologyByExample.OpenProblems.Solutions.Kulesza.NotClopenSeparated
 public import TopologyByExample.OpenProblems.Solutions.Kulesza.Orderable
