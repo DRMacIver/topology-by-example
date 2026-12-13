@@ -4,7 +4,7 @@ status: series
 volume: 3
 title: Finite T0 Spaces
 subtitle: Order, Homotopy, and a Complete Classification of Thirty-Two Properties of Finite Spaces
-version: "0.1.0"
+version: "0.1.1"
 date: "2026-12-13"
 summary: >-
   Volume 3 of the Topology by Example series, giving a complete, unconditional,
@@ -21,5 +21,5 @@ summary: >-
   witness having at most 987 points (1,976 below 200 points) and zero unproven
   literature hypotheses, including asphericity proofs for the 161-point Higman
   block model, the 70-point torus bundle, and the 80-point Seifert homology
-  sphere. Accompanied by Hasse diagrams of the principal base spaces and an
+  sphere. Accompanied by cover diagrams of the principal base spaces and an
   account of the 93-point open-problem space X_93.

@@ -3,7 +3,7 @@ bibliography of Topology by Example 3: Finite T0 Spaces.
 
 Reads canonical metadata from monograph.yaml, computes exact witness size
 statistics from the 2,260-row catalogue, and generates pure-ASCII
-LaTeX tables and bundled Hasse diagrams under generated/.
+LaTeX tables and cover diagrams under generated/.
 """
 from __future__ import annotations
 
@@ -347,18 +347,18 @@ def build_base_spaces_table() -> str:
         (r"Torus $C_4\times C_4$", 16, 32, "4--8--4", r"$T^2$", r"$\Z^2$", r"$0$", r"Fig.~\ref{fig:rigid-surfaces}"),
         (r"Rigid bicycle", 17, 18, "9--8", r"$S^1\vee S^1$", r"$F_2$", r"$-1$", r"Fig.~\ref{fig:rigid-surfaces}"),
         (r"$M(\Z/3,1)$", 17, 34, "6--8--3", r"$M(\Z/3,1)$", r"$\Z/3$", r"$1$", r"Sec.~\ref{sec:atlas-surfaces}"),
-        (r"FPP Klein bottle", 23, 46, "5--11--7", r"$K^2$ (FPP)", r"$\Z\rtimes\Z$", r"$0$", r"Fig.~\ref{fig:klein23-acyclic84}"),
+        (r"FPP Klein bottle", 23, 46, "5--11--7", r"$K^2$ (FPP)", r"$\Z\rtimes\Z$", r"$0$", r"Fig.~\ref{fig:klein23}"),
         (r"Klein bottle (pres.)", 24, 48, "8--11--5", r"$K^2$", r"$\Z\rtimes\Z$", r"$0$", r"Fig.~\ref{fig:rigid-surfaces}"),
         (r"$\R P^2$ face poset", 31, 60, "6--15--10", r"$\R P^2$", r"$\Z/2$", r"$1$", r"Fig.~\ref{fig:rp2-moore}"),
         (r"Moore $M(\Z/2,2)$", 33, 72, "2--6--15--10", r"$\Sigma\R P^2$", r"$1$", r"$1$", r"Fig.~\ref{fig:rp2-moore}"),
-        (r"Balanced $S_3$ ($S_{3b}$)", 37, 80, "14--17--6", r"$\Q$-acyclic", r"$S_3$", r"$1$", r"Fig.~\ref{fig:s3b-genus2}"),
+        (r"Balanced $S_3$ ($S_{3b}$)", 37, 78, "14--17--6", r"$\Q$-acyclic", r"$S_3$", r"$1$", r"Fig.~\ref{fig:s3b-genus2}"),
         (r"Genus-2 surface", 46, 96, "16--21--9", r"$\Sigma_2$", r"$\pi_1(\Sigma_2)$", r"$-2$", r"Fig.~\ref{fig:s3b-genus2}"),
-        (r"Torus bundle", 70, 213, "9--27--26--8", r"Asph.\ bdl", r"Nonab.\ tf", r"$0$", r"Fig.~\ref{fig:seifert-bundle}"),
+        (r"Torus bundle", 70, 213, "9--27--26--8", r"Asph.\ bdl", r"Nonab.\ tf", r"$0$", r"Fig.~\ref{fig:bundle}"),
         (r"$P(2I)$", 77, 178, "34--37--6", r"Acyclic", r"$2I$ ($120$)", r"$1$", r"Fig.~\ref{fig:acyclic-complexes}"),
         (r"Seifert sphere", 80, 255, "10--30--30--10", r"Asph.\ 3-mfd", r"Seifert", r"$0$", r"Fig.~\ref{fig:seifert-bundle}"),
         (r"Acyclic non-asph.", 84, 231, "25--37--11--8--3", r"Acyclic, $\pi_2\neq 0$", r"$G$ (Higman)", r"$1$", r"Fig.~\ref{fig:klein23-acyclic84}"),
-        (r"$X_{93}$ (open)", 93, 213, "42--45--6", r"Acyclic", r"Open", r"$1$", r"Fig.~\ref{fig:open-22851dff}"),
-        (r"Higman $K$", 97, 216, "40--45--12", r"Acyclic", r"$G$ (Higman)", r"$1$", r"Fig.~\ref{fig:acyclic-complexes}"),
+        (r"$X_{93}$ (open)", 93, 218, "42--45--6", r"Acyclic", r"Open", r"$1$", r"Fig.~\ref{fig:open-22851dff}"),
+        (r"Higman $K$", 97, 216, "40--45--12", r"Acyclic", r"$G$ (Higman)", r"$1$", r"Fig.~\ref{fig:higman}"),
     ]
     lines = [
         r"\begin{longtable}{lrrllllc}",

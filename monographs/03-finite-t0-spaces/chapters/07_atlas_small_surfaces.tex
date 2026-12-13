@@ -1,7 +1,18 @@
 \chapter{Atlas of Small Models, Rigid Posets, and Classical Surfaces}
 \label{ch:atlas-small-surfaces}
 
-Part~\ref{part:atlas} presents the atomic finite $T_0$ base spaces that, combined via the operator calculus of \cref{ch:operators}, realise all $2{,}260$ profiles across the thirty-two study properties. Throughout this chapter and the next, every base space is illustrated by its upward-oriented Hasse diagram (filled dark nodes for minimal closed points at $h = 0$, tinted nodes for interior points, open rings for maximal open points, and dashed arcs for covers skipping a layer), with numerical invariants collected in \cref{tab:base-spaces} (\cref{app:spaces}).
+Part~\ref{part:atlas} presents the atomic finite $T_0$ base spaces that, combined via the operator calculus of \cref{ch:operators}, realise all $2{,}260$ profiles across the thirty-two study properties. Numerical invariants appear in \cref{tab:base-spaces}.
+
+\paragraph{How to read the atlas.}
+A segment joins two points when one covers the other. In the three-level
+drawings, follow a solid dot to a square, then a square to an open circle.
+In a two-level drawing go directly from a solid dot to an open circle.
+The direction on the page is immaterial. Following one or more covers gives
+the strict order. For example, the smallest open neighbourhood of a dot
+consists of the dot itself and every point reachable in this way.
+Within a single model, repeated labels name one point. Unlabelled marks
+at different positions are distinct unless a boundary identification is
+specified. Labels start afresh with each model.
 
 \begin{summarybox}[Roadmap of \cref{ch:atlas-small-surfaces}]
 This chapter constructs and verifies four families of compact base spaces ($4$ to $88$ points):
@@ -89,7 +100,13 @@ The disconnected 14-point poset of \cref{fig:small-models} ($14$ covering relati
 \begin{figure}[htbp]
   \centering
   \input{generated/fig_small_models_grid}
-  \caption{Four small base spaces ($11$ to $14$ points): the 11-point fixed-point circle $C_{11}$, the minimal 13-point model of $\R P^2$, the 14-point double mapping cylinder circle, and the 14-point asymmetric two-circle model $S^1 \sqcup S^1$.}
+  \caption[Four small models]{\textbf{Four small models.} In each top panel,
+match each square to every occurrence of its letter in the fans below it.
+For instance, the square $A$ of $C_{11}$ has three upper covers.
+In $P_{13}$ identify opposite points around the hexagon, including the
+squares halfway along opposite sides. The lower right panel uses ordinary
+upward order. Here the long diagonal on the right of the seven-point component is a
+cover even though it skips a height.}
   \label{fig:small-models}
 \end{figure}
 
@@ -102,7 +119,7 @@ Moving from $14$ to $46$ points brings in rigid contractible and graph-like buil
 
 \begin{example}[14-point rigid rooted poset]
 \label{ex:rigid-tree-14}
-The height-$2$ poset of \cref{fig:rigid-surfaces} has $14$ points and $18$ covering relations arranged in layers $1$--$6$--$7$, with a unique minimal element $r$ at $h = 0$. Because $r$ is a minimum, every nonempty open set contains $r$ and every closed set is contained in $\dn{x}$ for some maximal $x$; thus the space is ultraconnected, normal, and contractible by \cref{thm:order-separation,cor:normal-ed-contractible} ($\chi = 1$, the fixed-point property, and $H$-space). There are $6$ covers from $r$ to the height-$1$ layer and $12$ covers from height $1$ to height $2$, so maximal elements share distinct subsets of height-$1$ predecessors. Any order automorphism $\sigma$ must fix the unique minimum $r$, preserve the height-$1$ and height-$2$ layers, and preserve upper-cover degrees and lower-cover incidence sets; this distinguishes all $6$ height-$1$ points and all $7$ maximal points uniquely, forcing $\Aut = \{1\}$ (rigid).
+The height-$2$ poset of \cref{fig:rigid-surfaces} has $14$ points and $18$ covering relations arranged in layers $1$--$6$--$7$, with a unique minimal element $r$ at $h = 0$. Because $r$ is a minimum, every nonempty closed set contains $r$; thus the space is ultraconnected, normal, and contractible by \cref{thm:order-separation,cor:normal-ed-contractible} ($\chi = 1$, the fixed-point property, and $H$-space). There are $6$ covers from $r$ to the height-$1$ layer and $12$ covers from height $1$ to height $2$, so maximal elements share distinct subsets of height-$1$ predecessors. Any order automorphism $\sigma$ must fix the unique minimum $r$, preserve the height-$1$ and height-$2$ layers, and preserve upper-cover degrees and lower-cover incidence sets; the unique maximal point of lower-cover degree three is fixed, and deleting it and $r$ leaves three paths of different lengths with distinguished ends. Each path is therefore fixed pointwise, forcing $\Aut = \{1\}$ (rigid).
 \end{example}
 
 \begin{proposition}[16-point product torus $T^2 = C_4 \times C_4$]
@@ -116,7 +133,7 @@ Each factor $C_4$ has $2$ minimal and $2$ maximal points and $4$ covers. In the 
 
 \begin{example}[17-point rigid bicycle $S^1 \vee S^1$]
 \label{ex:rigid-bicycle-17}
-The height-$1$ poset of \cref{fig:rigid-surfaces} has $17$ points and $18$ covering relations (layers $9$--$8$). Because its height is $1$, its covering dimension satisfies $\dim \le 1$ (\cref{thm:finite-covering-dim}) and its order complex $\Ord$ is a connected $1$-dimensional simplicial complex (graph) with $V = 17$ vertices and $E = 18$ edges. Every connected finite graph is homotopy equivalent to a wedge of $E - V + 1 = 2$ circles, so this space is weakly homotopy equivalent to $S^1 \vee S^1$: aspherical, free nonabelian torsion-free $\pi_1 \cong F_2$, torsion-free homology ($H_1 \cong \Z^2$, $H_k = 0$ for $k \ge 2$), and $\chi = -1$. The two cycles have distinct lengths and meet asymmetrically along the connecting path, killing all nontrivial graph automorphisms and making the poset rigid.
+The height-$1$ poset of \cref{fig:rigid-surfaces} has $17$ points and $18$ covering relations (layers $9$--$8$). Because its height is $1$, its covering dimension satisfies $\dim \le 1$ (\cref{thm:finite-covering-dim}) and its order complex $\Ord$ is a connected $1$-dimensional simplicial complex (graph) with $V = 17$ vertices and $E = 18$ edges. Every connected finite graph is homotopy equivalent to a wedge of $E - V + 1 = 2$ circles, so this space is weakly homotopy equivalent to $S^1 \vee S^1$: aspherical, free nonabelian torsion-free $\pi_1 \cong F_2$, torsion-free homology ($H_1 \cong \Z^2$, $H_k = 0$ for $k \ge 2$), and $\chi = -1$. The two cycles have lengths eight and six and share one point. An automorphism fixes this point and the attachment point of each tail. On neither cycle are these two points opposite, so both cycles and then both tails are fixed pointwise.
 \end{example}
 
 \begin{example}[17-point Moore space $M(\Z/3, 1)$]
@@ -138,7 +155,12 @@ For finite models, \cref{const:pres-complex} applied to $\langle a, b \mid aba^{
 \begin{figure}[htbp]
   \centering
   \input{generated/fig_rigid_and_surfaces}
-  \caption{Rigid building blocks and classical surface models ($14$ to $24$ points): the rigid rooted poset, the product torus $C_4 \times C_4$, the rigid bicycle $S^1 \vee S^1$, and the 24-point Klein bottle presentation complex.}
+  \caption[Two rigid spaces and two surfaces]{\textbf{Two rigid spaces and two surfaces.} Identify the three copies of the minimum $r$ and the three copies of the maximal point $t$ in the rooted space.
+In the bicycle the two cycles meet at the single open circle between them. Glue opposite sides
+of the torus square by translation, matching the letters and the intervening
+squares. In the Klein bottle each labelled point outside the wheel is a
+copy of a point in the two diamonds below. Both diamonds share $O$.
+The centre is a separate maximal point.}
   \label{fig:rigid-surfaces}
 \end{figure}
 
@@ -163,7 +185,12 @@ Crucially, $M_{33}$ has only $2$ minimal elements ($s_0$ and $s_1$), so every el
 \begin{figure}[htbp]
   \centering
   \input{generated/fig_rp2_and_moore}
-  \caption{Hasse diagrams of the 31-point face poset of $\R P^2$ and the 33-point Moore space $\Sigma\R P^2 \simeq M(\Z/2,2)$ (which satisfies $\dim \le 1$ despite height $3$).}
+  \caption[From the projective plane to its suspension]{\textbf{From the projective plane to its suspension.} In the left panel
+pair boundary points half a turn apart in the cyclic order, including
+the intervening squares. The six solid dots $A$ through $F$ then represent
+vertices, the squares edges and the circles triangles. Keep all these
+points and covers. The right panel adds two new minima $s_0,s_1$, each
+covered by all six vertices. Here read the two fans upwards.}
   \label{fig:rp2-moore}
 \end{figure}
 
@@ -171,7 +198,7 @@ We close this section with the smallest rationally acyclic finite space with fin
 
 \begin{proposition}[37-point balanced $S_3$ complex $S_{3b}$]
 \label{prop:s3b}
-The finite presentation complex (\cref{const:pres-complex}) of the balanced presentation $\langle a, b \mid a^2,\, abab^{-2} \rangle$ collapses to a 37-point height-$2$ poset $S_{3b}$ ($80$ covers, layers $14$--$17$--$6$, \cref{fig:s3b-genus2}) with fundamental group $\pi_1(S_{3b}) \cong S_3$. It is rationally acyclic ($\chi = 1$, $H_1 \cong \Z/2$, $H_2 = 0$), satisfies the fixed-point property, has finite nonabelian fundamental group with torsion, and fails asphericity and integral acyclicity.
+The finite presentation complex (\cref{const:pres-complex}) of the balanced presentation $\langle a, b \mid a^2,\, abab^{-2} \rangle$ collapses to a 37-point height-$2$ poset $S_{3b}$ ($78$ covers, layers $14$--$17$--$6$, \cref{fig:s3b-genus2}) with fundamental group $\pi_1(S_{3b}) \cong S_3$. It is rationally acyclic ($\chi = 1$, $H_1 \cong \Z/2$, $H_2 = 0$), satisfies the fixed-point property, has finite nonabelian fundamental group with torsion, and fails asphericity and integral acyclicity.
 \end{proposition}
 
 \begin{proof}
@@ -192,7 +219,12 @@ The finite presentation complex (\cref{const:pres-complex}) of the standard surf
 \begin{figure}[htbp]
   \centering
   \input{generated/fig_s3b_and_genus2}
-  \caption{Hasse diagrams of the 37-point balanced $S_3$ complex $S_{3b}$ (rationally acyclic with finite nonabelian $\pi_1 \cong S_3$) and the 46-point genus-2 surface presentation complex $\Sigma_2$.}
+  \caption[Relators and generators]{\textbf{Relators and generators.} Each wheel gives one relator and each diamond one generator.
+Match outer labels to the diamonds of the same model. Read the outer
+labels clockwise from the top. The sequence $O,A_1,A,A_2,O$ traces
+the generator $a$, and reversing the sequence gives $a^{-1}$.
+The small wheel of $S_{3b}$ traces $a$ twice. The genus-two wheel
+traces two successive commutators.}
   \label{fig:s3b-genus2}
 \end{figure}
 
@@ -205,7 +237,7 @@ To realise the fixed-point property alongside asphericity, nonabelian fundamenta
 
 \begin{theorem}[23-point fixed-point Klein bottle and its Quillen fibre zigzag]
 \label{thm:klein-23}
-There exists a 23-point height-$2$ finite $T_0$ space $K_{23}$ ($46$ covering relations, layers $5$--$11$--$7$, illustrated in \cref{fig:klein23-acyclic84} of \cref{ch:flagship-acyclic-3manifolds}) that satisfies the fixed-point property and is weakly homotopy equivalent to the 16-point Klein bottle $K_{16}$. In particular, $K_{23}$ is aspherical, has infinite torsion-free nonabelian fundamental group $\pi_1(K_{23}) \cong \Z \rtimes \Z$, integral homology $H_1 \cong \Z \oplus \Z/2$ and $H_2 = 0$, and $\chi(K_{23}) = 0$.
+There exists a 23-point height-$2$ finite $T_0$ space $K_{23}$ ($46$ covering relations, layers $5$--$11$--$7$, illustrated in \cref{fig:klein23}) that satisfies the fixed-point property and is weakly homotopy equivalent to the 16-point Klein bottle $K_{16}$. In particular, $K_{23}$ is aspherical, has infinite torsion-free nonabelian fundamental group $\pi_1(K_{23}) \cong \Z \rtimes \Z$, integral homology $H_1 \cong \Z \oplus \Z/2$ and $H_2 = 0$, and $\chi(K_{23}) = 0$.
 \end{theorem}
 
 \begin{proof}
@@ -219,6 +251,16 @@ For each of the four maps $f_i \colon A_i \to B_i$ ($i = 1, 2, 3, 4$) and every 
 
 Because weak homotopy equivalence does not preserve the fixed-point property ($K_{16}$ fails the fixed-point property), the fixed-point property for $K_{23}$ is established directly by an exhaustive decision tree over all order-preserving maps $g \colon K_{23} \to K_{23}$: assigning images layer by layer under the monotonicity constraints ($g(x) \le g(y)$ whenever $x \le y$) shows that every branch with $g(x) \neq x$ for all $x \in K_{23}$ reaches a contradiction. Hence $K_{23}$ satisfies the fixed-point property.
 \end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_klein23}
+  \caption[The fixed-point Klein bottle]{\textbf{The fixed-point Klein bottle.} Each fan shows one square
+with all its lower and upper covers. For instance, the square $15$ covers
+$0,3,4$ and is covered by $16,19,20$. Identify equal numbers across fans.
+This leaves five dots, eleven squares and seven circles.}
+  \label{fig:klein23}
+\end{figure}
 
 From $K_{23}$, beat-point completions and maximal-point wedges immediately populate twelve compact profiles of $\chi = 0$ and $\chi = -1$:
 

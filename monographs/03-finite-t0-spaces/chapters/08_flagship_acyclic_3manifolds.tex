@@ -40,6 +40,19 @@ From $2\bar{r} = 5\bar{r} - 5\bar{s}$ we obtain $3\bar{r} = 5\bar{s}$, whence $6
 (2) Because the presentation $\langle r, s \mid r^2 s^{-3},\, r^2 (s^{-1}r)^{-5} \rangle$ has $2$ generators and $2$ relators, its $2$-dimensional presentation complex $P(2I)$ has $\chi(P(2I)) = 1 - 2 + 2 = 1$ and $H_1(P(2I); \Z) \cong 2I^{\mathrm{ab}} = 0$. Since $P(2I)$ is $2$-dimensional, $H_2(P(2I); \Z)$ is free abelian of rank $\chi(P(2I)) - 1 + \operatorname{rank}(H_1(P(2I); \Z)) = 0$, so $H_2(P(2I); \Z) = 0$ and $H_k(P(2I); \Z) = 0$ for all $k \ge 3$. Thus $P(2I)$ is integrally acyclic, hence rationally acyclic and satisfies the fixed-point property by \cref{thm:lefschetz-finite}. Because $|\pi_1(P(2I))| = 120$ is finite and nontrivial, $\pi_1$ has torsion and $P(2I)$ fails asphericity by \cref{thm:hatcher-245}.
 \end{proof}
 
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_acyclic_complexes}
+  \caption[Binary icosahedral complex]{\textbf{The binary icosahedral complex.}
+The two wheels have 20 and 48 points on their rims.
+Each rim square lies below the central circle and the labelled circle just
+outside it. Each rim dot lies below its neighbouring squares and the
+labelled square outside it. Match the labels to the diamonds at the foot
+of the figure. The diamonds give the remaining eight covers and share
+one point $O$.}
+  \label{fig:acyclic-complexes}
+\end{figure}
+
 To obtain an integrally acyclic finite space that is also \emph{aspherical}, \cref{thm:hatcher-245} forces $\pi_1$ to be an infinite, torsion-free, perfect group. Higman's celebrated 4-generator, 4-relator group \cite{higman1951} supplies both a 97-point acyclic presentation complex and a 161-point aspherical block model. Throughout this section we write $x^y = yxy^{-1}$ for left conjugation, so Higman's four relations read $b^a = b^2$, $c^b = c^2$, $d^c = d^2$, and $a^d = a^2$.
 
 \begin{theorem}[Higman's group, the 97-point complex $K$, and the 161-point aspherical Higman block model]
@@ -51,7 +64,7 @@ Let $G$ be Higman's group \cite{higman1951}:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
   \item $G$ has no nontrivial finite quotients; in particular, $G$ is perfect ($G = [G, G]$).
   \item $G$ is infinite, torsion-free, and nonabelian.
-  \item The 97-point presentation complex $K$ of $G$ ($216$ covers, layers $40$--$45$--$12$, \cref{fig:acyclic-complexes}) is integrally acyclic ($\widetilde{H}_*(K; \Z) = 0$, $\chi(K) = 1$, and the fixed-point property).
+  \item The 97-point presentation complex $K$ of $G$ ($216$ covers, layers $40$--$45$--$12$, \cref{fig:higman}) is integrally acyclic ($\widetilde{H}_*(K; \Z) = 0$, $\chi(K) = 1$, and the fixed-point property).
   \item There exists a 161-point finite $T_0$ space $H_{161}$ (the Higman block model) that is integrally acyclic, \emph{aspherical}, and satisfies $\pi_1(H_{161}) \cong G$.
 \end{enumerate}
 \end{theorem}
@@ -82,11 +95,31 @@ By Bass--Serre theory, $G$ is torsion-free and contains $B$ as a subgroup, so $G
 (4) The presentation complex of $BS(1, 2)$ has universal cover homeomorphic to the product of the Bass--Serre tree of $BS(1, 2)$ with $\R$, which is contractible, so its finite $T_0$ model $M_B$ is aspherical. By \cref{const:graph-of-spaces}, gluing two copies of $M_B$ along a $\pi_1$-injective circle $C_4$ (identifying the $y$-circle of the first copy with the $x$-circle of the second) produces an aspherical finite $T_0$ model $M_{K_2}$ of $K_2$ by Whitehead's open-cover gluing theorem \cite{bdh1980,hatcher2002}. Gluing two copies of $M_{K_2}$ along the $\pi_1$-injective wedge of two circles $C_4 \vee C_4$ carrying the free subgroup $\langle a, c \rangle$ yields, after beat-point reduction, the 161-point finite $T_0$ space $H_{161}$. By Whitehead's union theorem, $H_{161}$ is aspherical with $\pi_1(H_{161}) \cong K_2^{(1)} *_{F_2} K_2^{(2)} \cong G$, and Mayer--Vietoris on the two amalgamations confirms $\widetilde{H}_*(H_{161}; \Z) = 0$.
 \end{proof}
 
+\paragraph{Reading the four relators.}
+In \cref{fig:higman} each diamond represents a generator. Start at $O$
+and walk round the first diamond through $A_1,A,A_2$ and back to $O$.
+Call this circuit $a$ and its reverse $a^{-1}$. Use the same convention
+for $b,c,d$. Now follow the labels outside the upper left wheel clockwise
+from twelve o'clock. Each return to $O$ ends one letter. The first two
+circuits give $a$ and $b$, the third visits $A_2$ before $A_1$ and so
+gives $a^{-1}$, and the last two both give $b^{-1}$. The other three
+wheels make the cyclic substitutions in the presentation.
+
 \begin{figure}[htbp]
   \centering
-  \input{generated/fig_acyclic_complexes}
-  \caption{Full-width Hasse diagrams of the 77-point binary icosahedral complex $P(2I)$ (acyclic, $|\pi_1| = 120$, not aspherical) and the 97-point Higman presentation complex $K$ (acyclic, infinite torsion-free nonabelian $\pi_1 = G$).}
-  \label{fig:acyclic-complexes}
+  \input{generated/fig_higman}
+  \caption[Reconstructing the 97 points of the Higman complex]{\textbf{Reconstructing the 97 points of the Higman complex.} Begin with the
+four diamonds at the foot of the drawing. Their common square $O$, four other squares
+and eight circles give 13 points. Each wheel contributes 20 more
+points on its rim and one circle at its centre. The outer labels
+refer back to the diamonds. Read each segment from dot to square
+or from square to circle, even when it points down the page. \emph{Trace a cover.} At twelve o'clock on the upper left wheel
+the solid dot has three upper covers, namely its two neighbours on
+the rim and $O$. The next rim square clockwise has two upper covers,
+the central circle and $A_1$. Thus the first dot lies below $A_1$
+both through that rim square and through $O$. Going clockwise, the
+outer labels trace $aba^{-1}b^{-2}$.}
+  \label{fig:higman}
 \end{figure}
 
 The aspherical acyclic block $H_{161}$ serves as a universal building block for Kan--Thurston style graphs of spaces (\cref{const:graph-of-spaces}). Two compact double-mapping-cylinder constructions built directly from $H_{161}$ populate twenty-two profiles in the classification:
@@ -112,7 +145,7 @@ More generally, \cref{fig:graph-of-spaces} illustrates six conceptual graph-of-s
 \begin{figure}[htbp]
   \centering
   \input{generated/fig_graph_of_spaces}
-  \caption{Graph-of-spaces architectures for six principal Kan--Thurston blocks ($X_7, X_A, X_8, X_B, X_C, WTW$) built from Higman's complex $K$, $P = K \times C_4$, and $W = T^2 \cup_{u=a} K$.}
+  \caption{Each arrow maps the central edge space into a vertex space. Its label gives the image of the generator or ordered pair of generators. The six principal Kan--Thurston blocks ($X_7, X_A, X_8, X_B, X_C, WTW$) are built from Higman's complex $K$, $P = K \times C_4$, and $W = T^2 \cup_{u=a} K$.}
   \label{fig:graph-of-spaces}
 \end{figure}
 
@@ -121,11 +154,11 @@ More generally, \cref{fig:graph-of-spaces} illustrates six conceptual graph-of-s
 \label{sec:flagship-bundle-70}
 % ============================================================================
 
-To realise aspherical profiles with homology torsion at minimal cardinality, we construct a 70-point height-$3$ finite poset $B_{70}$ fibering over the 4-point circle $C_4$ with $2$-torus fibre $C_4 \times C_4$ (\cref{fig:seifert-bundle}). Rather than identifying $B_{70}$ with a triangulated $3$-manifold via sequences of bistellar moves, we prove its asphericity directly from the poset structure using periodic unwrapping and Quillen's fibre theorem.
+To realise aspherical profiles with homology torsion at minimal cardinality, we construct a 70-point height-$3$ finite poset $B_{70}$ fibering over the 4-point circle $C_4$ with $2$-torus fibre $C_4 \times C_4$ (\cref{fig:bundle}). Rather than identifying $B_{70}$ with a triangulated $3$-manifold via sequences of bistellar moves, we prove its asphericity directly from the poset structure using periodic unwrapping and Quillen's fibre theorem.
 
 \begin{theorem}[70-point aspherical torus bundle]
 \label{thm:bundle-70}
-There exists a 70-point height-$3$ finite $T_0$ space $B_{70}$ ($213$ covering relations, layers $9$--$27$--$26$--$8$, \cref{fig:seifert-bundle}) that is aspherical, has nonabelian infinite torsion-free fundamental group, $\chi(B_{70}) = 0$, and nontrivial torsion in integral homology.
+There exists a 70-point height-$3$ finite $T_0$ space $B_{70}$ ($213$ covering relations, layers $9$--$27$--$26$--$8$, \cref{fig:bundle}) that is aspherical, has nonabelian infinite torsion-free fundamental group, $\chi(B_{70}) = 0$, and nontrivial torsion in integral homology.
 \end{theorem}
 
 \begin{proof}
@@ -154,6 +187,20 @@ The symmetric situation holds when extending to the left from $a$ to $a - 1$. In
 \end{proof}
 
 % ============================================================================
+\begin{figure}[htbp]
+  \centering
+  \input{generated/fig_bundle}
+  \caption[The torus bundle by fibres]{\textbf{The torus bundle by fibres.} Each dot means that the
+column point covers the row point. Read the small numbers as point
+names and the headings $p=0,1,2,3$ as values of the projection to
+the circle. Teal blocks contain covers within a fibre, blue blocks
+those between fibres. For instance, $0$ has upper covers $14,16,27,34$
+in its own fibre, $9$ in fibre 1 and $10$ in fibre 3.
+Points with no upper covers have no row, and points with no lower
+covers have no column.}
+  \label{fig:bundle}
+\end{figure}
+
 \section{The 80-Point Aspherical Seifert Homology Sphere}
 \label{sec:flagship-seifert-80}
 % ============================================================================
@@ -241,10 +288,29 @@ Similarly, any finite integral $3$-cycle $z \in Z_3(\widetilde{M}; \Z)$ satisfie
 Adjoining upper leaves to $M_{80}$ generates six further explicit orders that all dismantle onto the same 80-point core: a single leaf breaks the cyclic symmetry (yielding a rigid non-semiregular space), two leaves at the same point admit a single transposition ($\Aut \cong \Z/2$), paired leaves around an orbit retain a free action, and adding upper leaves above points $40$ through $69$ (with varying multiplicities or a marked point) supplies the semiregular counterparts. Because every such decorated order retracts onto $M_{80}$, composing the retraction with the free symmetry of $M_{80}$ yields a fixed-point-free self-map even when the decorated order itself is rigid.
 \end{remark}
 
+\paragraph{Following a chain through the three bands.}
+The two panels of \cref{fig:seifert-bundle} give the same 255 covers.
+The left panel displays them individually. To continue a chain, take
+the column reached in one band as the row in the next.
+For example, start at $A_0$ and choose $G_0$ in the first band.
+The second band lets us go from $G_0$ to $J_1$, and the third from
+$J_1$ to $P_3$. Thus $A_0<G_0<J_1<P_3$ gives one tetrahedron
+of the order complex. In the right panel the same choices amount to
+successively adding $0,1,2$ modulo five. Starting instead at $A_4$
+gives $A_4<G_4<J_0<P_2$.
+
 \begin{figure}[htbp]
   \centering
   \input{generated/fig_seifert_and_bundle}
-  \caption{Hasse diagrams of the two aspherical 3-manifold base orders: the 70-point torus bundle and the palindromic 80-point Seifert homology sphere (layers $10$--$30$--$30$--$10$).}
+  \caption[The Seifert homology sphere]{\textbf{The Seifert homology sphere.} Each letter names five points,
+numbered 0 to 4 from top to bottom or left to right. Read the three
+bands in turn, from $A,B$ to $C,\ldots,H$, then to $I,\ldots,N$,
+then to $O,P$. A dot means that the column point covers the row point. \emph{Read one block.} In the outlined block in row $A$, column $G$ the first line
+has dots in positions 0 and 3. Thus $G_0$ and $G_3$ cover $A_0$.
+Each subsequent line shifts both dots one place to the right, wrapping
+around, so $G_4$ and $G_2$ cover $A_4$. The right panel records just
+the shifts $0,3$. Add each shift to the row index modulo five. A blank
+means no covers, whereas a zero gives five covers with equal indices.}
   \label{fig:seifert-bundle}
 \end{figure}
 
@@ -375,7 +441,13 @@ proving that $A_{84}$ is not aspherical.
 \begin{figure}[htbp]
   \centering
   \input{generated/fig_klein23_and_acyclic84}
-  \caption{Hasse diagrams of the 23-point fixed-point Klein bottle and the 84-point acyclic non-aspherical Higman space ($5$ layers).}
+  \caption[The five heights of the acyclic space]{\textbf{The five heights of the acyclic space.} Start with a point in the central column.
+Read left for its lower covers of height zero and right for
+\emph{all} its upper covers. For example, on row 25 the dot under
+0 on the left and the dots under 75 and 82 on the right give
+$0<25<75$ and $0<25<82$. The latter chain skips heights two and
+three. To find the other lower covers of 82, scan down column 82.
+The breaks between rows separate heights one, two and three.}
   \label{fig:klein23-acyclic84}
 \end{figure}
 
