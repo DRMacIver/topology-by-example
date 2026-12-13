@@ -47,6 +47,7 @@ public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Theorems.AbelianCog
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 public import TopologyByExample.Theorems.AnticompactCoherent
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -262,6 +263,8 @@ public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealEmbeddings
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RearrangementNumber.Main
+public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.RefinementSequences
 public import TopologyByExample.Theorems.RegularSigmaBasis
 public import TopologyByExample.Theorems.RetractMetacompactness
@@ -2094,6 +2097,9 @@ assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_intervals
 -- realcompact-products: Arbitrary products of realcompact spaces are realcompact
 noncomputable example := @TopologyByExample.RealcompactSpace.pi
 assert_standard_axioms TopologyByExample.RealcompactSpace.pi
+-- rearrangement-number-ge-non-meager: The rearrangement number is at least the uniformity of the meagre ideal
+noncomputable example := @TopologyByExample.RearrangementNumber.nonM_le_rr
+assert_standard_axioms TopologyByExample.RearrangementNumber.nonM_le_rr
 -- regular-lindelof-implies-paracompact: Regular Lindelöf spaces are paracompact
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
     ParacompactSpace X :=
@@ -2163,6 +2169,9 @@ example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
 -- second-countable-t0-cardinal-upper-bound: A cardinal upper bound from a countable base
 noncomputable example := @TopologyByExample.cardinal_mk_le_continuum_of_secondCountable_t0
 assert_standard_axioms TopologyByExample.cardinal_mk_le_continuum_of_secondCountable_t0
+-- second-countable-urysohn-gdelta-diagonal: Second-countable Urysohn spaces have a $G_\delta$-diagonal
+noncomputable example := @TopologyByExample.AlmostDisjointnessPrinciples.isGδ_diagonal_of_secondCountable_urysohn
+assert_standard_axioms TopologyByExample.AlmostDisjointnessPrinciples.isGδ_diagonal_of_secondCountable_urysohn
 -- selection-critical-cardinals: Eight critical cardinals for open-cover selections
 noncomputable example := @TopologyByExample.SelectionPrinciples.bounding_dominating_critical_cardinals
 assert_standard_axioms TopologyByExample.SelectionPrinciples.bounding_dominating_critical_cardinals

@@ -116,6 +116,7 @@ public import TopologyByExample.Theorems.ProductTransfersExtra
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.RegularSigmaBasis
 public import TopologyByExample.Theorems.ScatteredObstructions
 public import TopologyByExample.Theorems.Separation

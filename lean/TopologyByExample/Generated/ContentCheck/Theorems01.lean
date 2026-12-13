@@ -52,6 +52,7 @@ public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
+public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 public import TopologyByExample.Theorems.AntiSequential
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
@@ -289,6 +290,7 @@ public import TopologyByExample.Theorems.PseudocompactProduct
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealEmbeddings
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.RefinementSequence
 public import TopologyByExample.Theorems.RefinementSequences
 public import TopologyByExample.Theorems.RetractMetacompactness
@@ -413,6 +415,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGr
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
     TopologyByExample.AdmitsHSpaceStructure X :=
     TopologyByExample.CWComplexes.admitsTopologicalGroupStructure_admitsHSpaceStructure
+-- adp2-equals-ap: The asymmetric almost disjointness principle cardinal $\mathfrak{adp}_2$ equals $\mathfrak{ap}$
+noncomputable example := @TopologyByExample.AlmostDisjointnessPrinciples.adp2_eq_ap
+assert_standard_axioms TopologyByExample.AlmostDisjointnessPrinciples.adp2_eq_ap
 -- alexandroff-duplicate-anticompact: Anticompactness and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.AnticompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.AnticompactSpace X) :=

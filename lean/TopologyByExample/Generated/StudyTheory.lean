@@ -237,6 +237,7 @@ import TopologyByExample.Theorems.PseudocompactCovers
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.RealEmbeddings
 public import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.RegularSigmaBasis
 import TopologyByExample.Theorems.ScatteredActions
 import TopologyByExample.Theorems.ScatteredAnticompact

@@ -112,6 +112,20 @@ their text is not reproduced.
   of `transfiniteIterate` to `supTransfiniteIterate` followed in one statement. The upstream files
   carry no per-file headers. The port was made by Claude (Anthropic's AI model) working under the
   direction of Lucas Wiman; the upstream authors have not reviewed it.
+- **The Lean 4 companion of V. de O. Rodrigues, *Determining the Rearrangement Number***
+  (arXiv:2607.18726, a preprint; Copyright 2026 Vinicius de Oliveira Rodrigues, Apache-2.0;
+  <https://github.com/vo-rodrigues/rr-equals-nonmeager-paper>, directory `lean/NonMRR/`, commit
+  `a8e74a91fe0b9f3534194910172349c9926e3b3b`; the paper itself, under `paper/` there, is not
+  copied). Adapted: all 27 files of `lean/NonMRR/` as
+  `lean/TopologyByExample/Theorems/RearrangementNumber/*.lean`. Their headers keep the original
+  copyright holder and author and add the repository owner; each module docstring carries a
+  Provenance section. Changes: ported from Lean 4.30.0 to this repository's pinned Lean and Mathlib
+  and to the module system; namespace `NonMRR` renamed `TopologyByExample.RearrangementNumber`;
+  deprecated Mathlib names updated (`continuous_subtypeVal`, `Set.mem_ofPred_eq`, `Set.ofPred_exists`,
+  `ite_eq_left`, `ite_eq_right`, `dite_eq_left`, `dite_eq_right`, `ite_true`, `ite_false`); minor
+  proof adjustments for Lean 4.37 elaboration and module visibility; no theorem statement changed.
+  The port was made by Gemini (Google's AI model) working under the direction of David R. MacIver;
+  the upstream author has not reviewed it.
 - **The Lean formalization of Lucas Alves de Almeida, *The Double Midset Conjecture for Metric
   Continua*** (unrefereed preprint, Zenodo doi:10.5281/zenodo.24447758, concept DOI
   10.5281/zenodo.24447757, Palomar `PALOMAR-2026-11-22-000025` v1; Copyright Lucas Alves de Almeida,
