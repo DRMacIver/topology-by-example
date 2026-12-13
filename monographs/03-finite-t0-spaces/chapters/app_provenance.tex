@@ -1,0 +1,38 @@
+% Appendix C: Provenance, Literature Map, and Formal Cross-References
+% This appendix is the dedicated home for Lean 4 module cross-references and provenance.
+
+Every theorem, obstruction clause, operator transfer law, and witness classification stated in Volume~3 is backed by machine-checked proofs in Lean~4 against the pinned Mathlib snapshot of the \emph{Topology by Example} repository, using only Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) and no unproven literature hypotheses.
+
+\section{Lean 4 Formalisation Map}
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Mathematical Component & Lean 4 Module(s) \\
+\midrule
+32-property profile definition & \texttt{Slices/FiniteT0/Profile.lean} \\
+Alexandroff order \& separation & \texttt{Theorems/FiniteT0.lean} \\
+Covering \& Krull dimension & \texttt{Theorems/FinitePosetDimension.lean}, \texttt{FiniteKrullDimension.lean} \\
+Beat points, dismantling, Stong's theorem & \texttt{Slices/FiniteT0/BeatDefs.lean}, \texttt{Beat.lean}, \texttt{Stong.lean} \\
+McCord's theorem \& homology bridge & \texttt{Slices/FiniteT0/McCord*.lean}, \texttt{Homology*.lean} \\
+Combinatorial Euler characteristic & \texttt{Slices/FiniteT0/Euler.lean}, \texttt{EulerCode.lean} \\
+Finite-poset Lefschetz theorem & \texttt{Slices/FiniteT0/Lefschetz*.lean} \\
+Symmetry exclusion rule & \texttt{Slices/FiniteT0/Symmetry.lean} \\
+Hatcher Prop.~2.45 \& torus corollaries & \texttt{Wip/FiniteT0FullAsphericalTorsion*.lean} \\
+Hurewicz--Whitehead acyclicity rule & \texttt{Wip/HurewiczAcyclicProof.lean} \\
+$\dim \le 1$ and fixed-point property $\Rightarrow$ simply connected & \texttt{Wip/FiniteT0FullFixedPointSimplyConnected.lean} \\
+32-property upper bound ($\le 2{,}260$) & \texttt{Wip/FiniteT0FullUpperBoundFinal.lean} (\texttt{ncard\_realisedRows\_le}) \\
+161-point Higman block asphericity & \texttt{Wip/FiniteT0FullHigmanAsphericalTop.lean} \\
+70-pt torus bundle \& 80-pt Seifert sphere & \texttt{Wip/FiniteT0SmallOrders/\{Bundle70,Free80\}.lean} \\
+82-pt split sphere \& 23-pt FPP Klein & \texttt{Wip/FiniteT0SplitRows.lean}, \texttt{FiniteT0SmallKlein.lean} \\
+84-pt acyclic non-aspherical Higman & \texttt{Wip/FiniteT0Acyclic84.lean}, \texttt{FiniteT0Bubble*.lean} \\
+Complete 2,260-row catalogue ($\le 987$ pts) & \texttt{Wip/FiniteT0Catalogue.lean}, \texttt{FiniteT0Compact.lean} (\texttt{ncard\_realisedRows}) \\
+93-point open-problem space $X_{93}$ & \texttt{Spaces/FinitePresentation22851dff.lean} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Literature Provenance}
+
+The foundational theory of finite topological spaces builds on Alexandroff \cite{alexandroff1937}, Stong \cite{stong1966}, McCord \cite{mccord1966}, Quillen \cite{quillen1978}, and Barmak and Minian \cite{barmak-minian2007,barmak2011}. Classical point-set separation and dimension conventions follow Engelking \cite{engelking1989} and Steen--Seebach \cite{steen-seebach-ref}; algebraic-topological foundations follow Hatcher \cite{hatcher2002}, Davis--Kirk \cite{davis-kirk2001}, Lyndon--Schupp \cite{lyndon-schupp1977}, and Serre \cite{serre1980}. Acyclic and Kan--Thurston group constructions draw on Higman \cite{higman1951}, Dyer--Vasquez \cite{dyer-vasquez1973}, Kan--Thurston \cite{kan-thurston1976}, and Baumslag--Dyer--Heller \cite{bdh1980}, while the open presentation of $X_{93}$ was checked against the balanced perfect-group census of Havas and Ramsay \cite{havas-ramsay2003}.
