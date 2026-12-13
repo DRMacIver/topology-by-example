@@ -1,0 +1,12 @@
+problem_id: TBE-OP-8870
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6691.Split.op8870
+notes: >-
+  Adjoin a point to the rigid tree from TBE-OP-6651 with smallest neighborhood the complement of
+  the root. The root and the added point are closed points, and the resulting connected space
+  has no path between them.

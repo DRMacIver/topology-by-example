@@ -1,0 +1,12 @@
+problem_id: TBE-OP-7840
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6691.Excluded.op7840
+notes: >-
+  Adjoin an excluded point to the rigid tree of TBE-OP-6651. Its only open neighborhood is the
+  whole space. Every homeomorphism fixes that point, so rigidity passes to the extension.
+  Removing it leaves the totally separated tree.
