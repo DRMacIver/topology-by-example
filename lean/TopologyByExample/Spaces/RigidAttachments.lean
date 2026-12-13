@@ -4409,6 +4409,81 @@ theorem rigidSpace (n : ℕ) : RigidSpace (RigidSubtree n) := by
     obtain ⟨_, hEq⟩ := homeomorph_branchPt h hk
     exact hEq) x
 
+/-- Normalized coordinate along the stem edge of `RigidSubtree n`, taking values in `[0, 1]`
+with value `0` at `root n` and `1` at `stemTip n`. -/
+noncomputable def stemRatio (n : ℕ) (x : RigidSubtree n) : ℝ :=
+  (x.val (stemEdge n) : ℝ) / edgeLen (stemEdge n)
+
+/-- `stemRatio n` is continuous. -/
+theorem continuous_stemRatio (n : ℕ) : Continuous (stemRatio n) :=
+  (continuous_subtypeVal.comp
+    ((continuous_apply (stemEdge n)).comp continuous_subtypeVal)).div_const
+      (edgeLen (stemEdge n))
+
+/-- `stemRatio n` vanishes at `root n`. -/
+theorem stemRatio_root (n : ℕ) : stemRatio n (root n) = 0 := by
+  simp [stemRatio, root]
+
+/-- `stemRatio n` is positive on `RigidSubtree n` precisely away from `root n`. -/
+theorem stemRatio_pos_iff (n : ℕ) (x : RigidSubtree n) :
+    0 < stemRatio n x ↔ x ≠ root n := by
+  rw [stemRatio, div_pos_iff_of_pos_right (edgeLen_pos (stemEdge n))]
+  constructor
+  · intro hpos heq
+    rw [heq] at hpos
+    simp [root] at hpos
+  · intro hne
+    exact (isSubtreePoint_ne_zero_iff x.property).1 (fun h ↦ hne (Subtype.ext h))
+
+/-- Every normalized height `t ∈ [0, 1]` is attained by `stemRatio n` on `RigidSubtree n`. -/
+theorem exists_stemPt (n : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    ∃ x : RigidSubtree n, stemRatio n x = t := by
+  by_cases h0 : t = 0
+  · subst h0; exact ⟨root n, stemRatio_root n⟩
+  · refine ⟨⟨subEdgePt n (stemEdge n) (t * edgeLen (stemEdge n))
+      (mul_nonneg ht0 (edgeLen_pos _).le) (mul_le_of_le_one_left (edgeLen_pos _).le ht1),
+      isSubtreePoint_subEdgePt (mem_ancestors_self _)
+        (mul_pos (lt_of_le_of_ne ht0 (Ne.symm h0)) (edgeLen_pos _))
+        (mul_le_of_le_one_left (edgeLen_pos _).le ht1)⟩, ?_⟩
+    simp only [stemRatio]
+    rw [subEdgePt_self n _ (stemEdge_ne_zero n)]
+    exact mul_div_cancel_right₀ t (edgeLen_pos (stemEdge n)).ne'
+
+/-- A point at normalized height `t ∈ [0, 1]` along the stem edge of `RigidSubtree n`. -/
+noncomputable def stemPt (n : ℕ) (t : ℝ) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : RigidSubtree n :=
+  (exists_stemPt n ht0 ht1).choose
+
+/-- `stemRatio n` evaluates to `t` at `stemPt n t`. -/
+theorem stemRatio_stemPt (n : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    stemRatio n (stemPt n t ht0 ht1) = t :=
+  (exists_stemPt n ht0 ht1).choose_spec
+
+/-- Removing the root from `RigidSubtree n` leaves a preconnected set. -/
+theorem isPreconnected_compl_root (n : ℕ) :
+    IsPreconnected ({root n}ᶜ : Set (RigidSubtree n)) := by
+  have heq : ({root n}ᶜ : Set (RigidSubtree n)) =
+      {x : RigidSubtree n | (0 : ℝ) < (x.val (stemEdge n) : ℝ)} := by
+    ext x
+    simp only [mem_compl_iff, mem_singleton_iff, mem_ofPred_eq]
+    exact ⟨fun hne ↦ (isSubtreePoint_ne_zero_iff x.property).1 (fun h ↦ hne (Subtype.ext h)),
+      fun hpos heq ↦ by rw [heq] at hpos; simp [root] at hpos⟩
+  rw [heq]
+  exact isPreconnected_upper (mem_ancestors_self _) le_rfl (edgeLen_pos _)
+
+/-- Open neighbourhoods of `root n` in `RigidSubtree n` contain a sublevel set `{stemRatio < δ}`. -/
+theorem exists_stemRatio_lt_subset (n : ℕ) {U : Set (RigidSubtree n)} (hUo : IsOpen U)
+    (h0 : root n ∈ U) : ∃ δ > 0, ∀ x : RigidSubtree n, stemRatio n x < δ → x ∈ U := by
+  by_cases hne : Uᶜ.Nonempty
+  · obtain ⟨x₀, hx₀, hmin⟩ := hUo.isClosed_compl.isCompact.exists_isMinOn hne
+      (continuous_stemRatio n).continuousOn
+    have hpos : 0 < stemRatio n x₀ := (stemRatio_pos_iff n x₀).2 (fun h ↦ hx₀ (h ▸ h0))
+    refine ⟨stemRatio n x₀, hpos, fun x hx ↦ ?_⟩
+    by_contra hxU
+    exact not_lt_of_ge (hmin hxU) hx
+  · refine ⟨1, zero_lt_one, fun x _ ↦ ?_⟩
+    by_contra hxU
+    exact hne ⟨x, hxU⟩
+
 end RigidSubtree
 
 /-! ### Base-space dense sequences and punctured connectedness -/
