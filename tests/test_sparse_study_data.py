@@ -93,3 +93,20 @@ def test_canonical_sparse_selected_inventory_and_property_order(sparse_content):
     # The Lean row table is sorted by word value; the proof-index order remains
     # the selected generator order, so the two orders must not be conflated.
     assert [word(w['pattern']) for w in manifest['witnesses']] == sorted(word(w['pattern']) for w in witnesses)
+
+
+def test_shared_proofs_have_bounded_imports(regenerated):
+    from topology_by_example.lean_dependencies import imports
+
+    sources, manifest = regenerated
+    coverage = sources['CandidateCoverage.lean']
+    assert manifest['shared_theory']['module'] + '.topology_satisfies X' in coverage
+    assert 'topology_satisfies_chunk' not in coverage
+    shards = [source for name, source in sources.items() if name.startswith('WitnessShard')]
+    shared = [manifest['module_prefix'] + '.' + Path(name).stem
+              for name in sources if name.startswith('WitnessShared')]
+    assert shards and shared
+    dependencies = [set(imports(source)) & set(shared) for source in shards]
+    assert all(len(deps) <= 1 for deps in dependencies)
+    for module in shared:
+        assert 0 < sum(module in deps for deps in dependencies) <= len(shards) // 2
