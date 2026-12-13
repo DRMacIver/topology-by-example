@@ -3,17 +3,27 @@
 
 \section{Verified ZFC and conditional witnesses}
 
-Version~\MonographVersion\ certifies ten complete 19-bit ZFC Lipham witnesses and two complete
+Version~\MonographVersion\ certifies sixteen complete 19-bit ZFC Lipham witnesses and two complete
 19-bit conditional witnesses under $\mathsf{CH}$ in Lean~4, realising both truth values of every
 one of the nineteen studied properties:
 \begin{itemize}
-  \item \textbf{Four non-Hausdorff ultrafilter spaces (ZFC):} the free ultrafilter topology on
-    $\mathbb{N}$ (homogeneous, locally connected, non-compact, non-paracompact), the compactified
-    free ultrafilter topology on $\mathbb{N}$ (non-homogeneous, locally connected, compact,
-    paracompact), the ultrafilter-attached doubled rationals (non-homogeneous, not locally
-    connected, non-compact, non-paracompact), and the countably incomplete uniform ultrafilter
+  \item \textbf{Nine non-Hausdorff ultrafilter and doubled constructions (ZFC):} the free
+    ultrafilter topology on $\mathbb{N}$ (homogeneous, locally connected, non-compact,
+    non-paracompact), the compactified free ultrafilter topology on $\mathbb{N}$ (non-homogeneous,
+    locally connected, compact, paracompact), the compact ultrafilter doubled Cantor space
+    (compact, paracompact, separable, not locally connected), the ultrafilter Cantor chain
+    (paracompact, $\sigma$-compact, separable, non-compact, not locally connected), the
+    doubled-point ultrafilter bridge tree (paracompact, non-separable, non-Lindel\"of, not locally
+    connected), the ultrafilter-attached doubled rationals (separable, $\sigma$-compact,
+    non-paracompact, not locally connected), the ultrafilter-attached doubled product of Rudin's
+    Dowker space and $\mathbb{Q}$ (non-separable, non-Lindel\"of, non-paracompact, not locally
+    connected), the ultrafilter closed extension of Rudin's Dowker space (locally connected,
+    separable, non-Lindel\"of, non-homogeneous), and the countably incomplete uniform ultrafilter
     topology on $\omega_1 \times \mathbb{N}$ (homogeneous, locally connected, non-separable,
     non-Lindel\"of, non-Baire, and with \emph{no countable dispersion set}).
+  \item \textbf{One Hausdorff, non-regular construction (ZFC):} the ultrafilter corkscrew tree
+    over the non-Urysohn space (Hausdorff, non-regular, non-first-countable, non-separable,
+    non-Lindel\"of, non-Baire, non-homogeneous, with a countable dispersion set).
   \item \textbf{Six ultrafilter bridge trees (ZFC):} generic profile theorems for
     $\mathrm{BiconnectedBridgeTree}(B)$ show that every bridge tree over a totally disconnected
     seed with an isolated point is non-first-countable, non-separable (hence vacuously
@@ -36,20 +46,24 @@ one of the nineteen studied properties:
 
 \section{Remaining seed inventory and Miller's biconnected set}
 
-Beyond these ten completed 19-bit profiles, the repository holds fifty-seven additional
-Lean-verified Lipham spaces whose remaining coordinates can be harvested or refined:
+Beyond these eighteen completed 19-bit profiles (sixteen ZFC and two $\mathsf{CH}$), the repository
+holds fifty-two additional Lean-verified Lipham spaces whose 19-bit profiles remain partial.
+Fifty-one of those fifty-two partial profiles are already compatible with at least one of the
+eighteen completed 19-bit patterns above (most differ only on properties outside the 19-property
+core, such as countable metacompactness, strong connectedness, or Urysohn separation). Only one
+remaining partial space is guaranteed to realise a new 19-bit profile:
 \begin{itemize}
-  \item \emph{ZFC Hausdorff, non-regular spaces:} doubled bridge points, ultrafilter attachments,
-    and the six Swingle constructions~\cite{swingle-1931}.
   \item \emph{Miller's biconnected set ($\mathsf{CH}$):} Miller's planar widely connected
-    biconnected set~\cite{miller-1932-ajm} is now Lean-verified to have a countable dispersion set
+    biconnected set~\cite{miller-1932-ajm} is Lean-verified to have a countable dispersion set
     (its countable dense seed), leaving only $\mathrm{Baire}$, $\mathrm{Hom}$, and $\mathrm{CDH}$
     unresolved. Because the generic transfinite stage selection in the formalised $\mathsf{CH}$
     recursion leaves the choice inside each separator unconstrained with respect to meagre sets,
     both Baire and non-Baire realisations satisfy the same stage specification; building explicit
     Baire and non-Baire variants will populate two distinct separable metrizable $\mathsf{CH}$
     rows.
-  \item \emph{Miller/Nyikos attachment and blow-up variants ($\mathsf{CH}$ / $\diamondsuit$):}
-    twenty-nine further conditional constructions spanning non-metrizable and non-separable
-    behaviours.
 \end{itemize}
+A handful of the fifty-one compatible partial spaces---notably the punctured-fan ultrafilter
+attachments, the six Swingle dense-filter expansions~\cite{swingle-1931}, and several
+$\mathsf{CH}/\diamondsuit$ Miller/Nyikos attachment and blow-up variants---may still separate from
+the current eighteen patterns on $\sigma$-compactness, separability, or Baire category if refined
+further, though none is required to close a missing separation/compactness stratum.

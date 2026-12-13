@@ -160,6 +160,7 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LiphamZfcHarvest
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
@@ -2160,6 +2161,9 @@ example : Nonempty TopologyByExample.ClosedRealRaySums.Space :=
     TopologyByExample.ClosedRealRaySums.nonempty_space
 -- ultrafilter-cantor-chain
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCantorChain := inferInstance
+-- ultrafilter-cantor-chain: baire = false
+example : ¬(BaireSpace TopologyByExample.UltrafilterCantorChain) :=
+    TopologyByExample.UltrafilterCantorChain.not_baireSpace
 -- ultrafilter-cantor-chain: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCantorChain :=
     TopologyByExample.UltrafilterCantorChain.biconnectedSpace
@@ -2169,12 +2173,30 @@ example : Cardinal.mk TopologyByExample.UltrafilterCantorChain = Cardinal.contin
 -- ultrafilter-cantor-chain: compact = false
 example : ¬(CompactSpace TopologyByExample.UltrafilterCantorChain) :=
     TopologyByExample.UltrafilterCantorChain.not_compactSpace
+-- ultrafilter-cantor-chain: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterCantorChain) :=
+    TopologyByExample.UltrafilterCantorChain.not_countableDenseHomogeneousSpace
+-- ultrafilter-cantor-chain: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.UltrafilterCantorChain) :=
+    TopologyByExample.UltrafilterCantorChain.not_firstCountableTopology
+-- ultrafilter-cantor-chain: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterCantorChain :=
+    TopologyByExample.UltrafilterCantorChain.hasCountableDispersionSet
 -- ultrafilter-cantor-chain: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCantorChain) :=
     TopologyByExample.UltrafilterCantorChain.not_hasDispersionPoint
+-- ultrafilter-cantor-chain: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterCantorChain) :=
+    TopologyByExample.UltrafilterCantorChain.not_homogeneousSpace
 -- ultrafilter-cantor-chain: paracompact = true
 example : ParacompactSpace TopologyByExample.UltrafilterCantorChain :=
     TopologyByExample.UltrafilterCantorChain.paracompactSpace
+-- ultrafilter-cantor-chain: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterCantorChain :=
+    TopologyByExample.UltrafilterCantorChain.separableSpace
+-- ultrafilter-cantor-chain: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.UltrafilterCantorChain :=
+    TopologyByExample.UltrafilterCantorChain.sigmaCompactSpace
 -- ultrafilter-cantor-chain: strongly-connected = true
 example : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCantorChain :=
     TopologyByExample.UltrafilterCantorChain.stronglyConnectedSpace

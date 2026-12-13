@@ -154,6 +154,7 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LiphamCompactAndT2Harvest
 public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
@@ -1642,6 +1643,9 @@ example : Nonempty TopologyByExample.ThreeSphere :=
     inferInstance
 -- ultrafilter-corkscrew-tree-non-urysohn
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := inferInstance
+-- ultrafilter-corkscrew-tree-non-urysohn: baire = false
+example : ¬(BaireSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
+    TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_baireSpace
 -- ultrafilter-corkscrew-tree-non-urysohn: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
     TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.biconnectedSpace
@@ -1666,12 +1670,27 @@ example : ¬(Countable TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
 -- ultrafilter-corkscrew-tree-non-urysohn: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
     TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.countablyMetacompactSpace
+-- ultrafilter-corkscrew-tree-non-urysohn: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
+    TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_firstCountableTopology
+-- ultrafilter-corkscrew-tree-non-urysohn: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
+    TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.hasCountableDispersionSet
 -- ultrafilter-corkscrew-tree-non-urysohn: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
     TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_hasDispersionPoint
 -- ultrafilter-corkscrew-tree-non-urysohn: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
     TopologyByExample.UltrafilterCorkscrewTree.homeomorphismFixedPointProperty
+-- ultrafilter-corkscrew-tree-non-urysohn: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
+    TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_homogeneousSpace
+-- ultrafilter-corkscrew-tree-non-urysohn: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
+    TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_lindelofSpace
+-- ultrafilter-corkscrew-tree-non-urysohn: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
+    TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_separableSpace
 -- ultrafilter-corkscrew-tree-non-urysohn: strongly-connected = true
 example : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
     TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.stronglyConnectedSpace

@@ -79,41 +79,55 @@ candidate combinations.
 
 ## Examples in ZFC
 
-In ZFC, 10 of the 1075 candidate combinations are currently realised: four non-Hausdorff
-ultrafilter constructions — the [free ultrafilter topology](../spaces/free-ultrafilter-topology/index.md)
-(homogeneous, locally connected, non-compact, non-paracompact), the
-[compactified free ultrafilter topology on $\mathbb{N}$](../spaces/compact-ultrafilter-topology/index.md)
-(non-homogeneous, locally connected, compact, paracompact), the
-[ultrafilter-attached doubled rationals](../spaces/ultrafilter-doubled-rationals/index.md)
-(non-homogeneous, not locally connected, non-compact, non-paracompact), and the
-[countably incomplete uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$](../spaces/uniform-ultrafilter-omega1/index.md)
-(homogeneous, locally connected, non-separable, with no countable dispersion set) — together with
-six non-separable, non-first-countable, non-Baire, non-homogeneous ultrafilter bridge trees
-spanning the separation and paracompactness hierarchy from regular to perfectly normal and
-paracompact: the
-[bridge tree over the Tychonoff corkscrew](../spaces/bridge-tree-corkscrew/index.md)
-($T_3 \land \neg T_{3\frac{1}{2}}$), the
-[bridge tree over the deleted Tychonoff plank](../spaces/bridge-tree-deleted-plank/index.md)
-($T_{3\frac{1}{2}} \land \neg T_4$), the
-[bridge tree over $\omega_1$](../spaces/bridge-tree-ordinal/index.md)
-($T_4 \land \neg T_6 \land \neg\mathrm{Para}$), the
-[bridge tree over the compact Tychonoff plank](../spaces/bridge-tree-plank/index.md)
-($T_4 \land \neg T_6 \land \mathrm{Para}$), the
-[bridge tree over Bing's Example H](../spaces/bridge-tree-bing-h/index.md)
-($T_6 \land \neg\mathrm{Para}$), and the
-[bridge tree over a point](../spaces/bridge-tree-point/index.md)
-($T_6 \land \mathrm{Para}$). Under the [continuum hypothesis](../axioms/ch.md), 2 additional
-candidate combinations are realised: the
-[complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md)
+In ZFC, 16 of the 1075 candidate combinations are currently realised:
+
+- nine non-Hausdorff ultrafilter and doubled constructions spanning compactness, paracompactness,
+  local connectedness, separability, Lindelöfness, homogeneity, and countable dispersion sets: the
+  [free ultrafilter topology](../spaces/free-ultrafilter-topology/index.md), the
+  [compactified free ultrafilter topology on $\mathbb{N}$](../spaces/compact-ultrafilter-topology/index.md),
+  the [compact ultrafilter doubled Cantor space](../spaces/compact-ultrafilter-doubled-cantor/index.md)
+  (compact, not locally connected), the
+  [ultrafilter Cantor chain](../spaces/ultrafilter-cantor-chain/index.md)
+  (paracompact, $\sigma$-compact, separable, non-compact), the
+  [doubled-point ultrafilter bridge tree](../spaces/doubled-bridge-point/index.md)
+  (paracompact, non-separable, non-Lindelöf), the
+  [ultrafilter-attached doubled rationals](../spaces/ultrafilter-doubled-rationals/index.md)
+  (separable, $\sigma$-compact, non-paracompact, not locally connected), the
+  [ultrafilter-attached doubled product of Rudin's Dowker space and the rationals](../spaces/ultrafilter-doubled-rudin-rationals/index.md)
+  (non-separable, non-Lindelöf, non-paracompact, not locally connected), the
+  [ultrafilter closed extension of Rudin's Dowker space](../spaces/ultrafilter-rudin-dowker/index.md)
+  (locally connected, separable, non-Lindelöf, non-homogeneous), and the
+  [countably incomplete uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$](../spaces/uniform-ultrafilter-omega1/index.md)
+  (homogeneous, locally connected, non-separable, with no countable dispersion set);
+- one Hausdorff, non-regular construction: the
+  [ultrafilter corkscrew tree over the non-Urysohn space](../spaces/ultrafilter-corkscrew-tree-non-urysohn/index.md);
+- six non-separable, non-first-countable, non-Baire, non-homogeneous ultrafilter bridge trees
+  spanning the separation and paracompactness hierarchy from regular to perfectly normal and
+  paracompact: the
+  [bridge tree over the Tychonoff corkscrew](../spaces/bridge-tree-corkscrew/index.md)
+  ($T_3 \land \neg T_{3\frac{1}{2}}$), the
+  [bridge tree over the deleted Tychonoff plank](../spaces/bridge-tree-deleted-plank/index.md)
+  ($T_{3\frac{1}{2}} \land \neg T_4$), the
+  [bridge tree over $\omega_1$](../spaces/bridge-tree-ordinal/index.md)
+  ($T_4 \land \neg T_6 \land \neg\mathrm{Para}$), the
+  [bridge tree over the compact Tychonoff plank](../spaces/bridge-tree-plank/index.md)
+  ($T_4 \land \neg T_6 \land \mathrm{Para}$), the
+  [bridge tree over Bing's Example H](../spaces/bridge-tree-bing-h/index.md)
+  ($T_6 \land \neg\mathrm{Para}$), and the
+  [bridge tree over a point](../spaces/bridge-tree-point/index.md)
+  ($T_6 \land \mathrm{Para}$).
+
+Under the [continuum hypothesis](../axioms/ch.md), 2 additional candidate combinations are realised:
+the [complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md)
 (completely metrizable, non-separable, Baire, non-homogeneous, with a countable dispersion set)
 and the [doubled-point Baire Miller biconnected set](../spaces/doubled-baire-miller-set/index.md)
 (non-Hausdorff, second countable, paracompact, Baire, non-homogeneous, non-CDH, with a countable
-dispersion set). Together, these twelve witnesses realise both truth values of all nineteen studied
-properties.
+dispersion set). Together, these eighteen witnesses realise both truth values of all nineteen
+studied properties.
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 10 of the 1075 candidate combinations are
-realised in ZFC, 2 additional candidate combinations are realised under $\mathsf{CH}$, and 1063
+This is a work-in-progress partial classification: 16 of the 1075 candidate combinations are
+realised in ZFC, 2 additional candidate combinations are realised under $\mathsf{CH}$, and 1057
 candidate combinations remain without a checked resolution. An unresolved candidate records only
 the absence of an example or refutation here, not an open problem in the literature.

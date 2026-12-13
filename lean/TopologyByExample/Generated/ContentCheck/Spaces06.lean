@@ -160,6 +160,7 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LiphamZfcHarvest
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
@@ -1030,18 +1031,36 @@ example : Nontrivial TopologyByExample.DispersionTailOnePointNat :=
     inferInstance
 -- doubled-bridge-point
 noncomputable example : TopologicalSpace TopologyByExample.DoubledBridgePoint := inferInstance
+-- doubled-bridge-point: baire = false
+example : ¬(BaireSpace TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_baireSpace
 -- doubled-bridge-point: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint :=
     inferInstance
 -- doubled-bridge-point: compact = false
 example : ¬(CompactSpace TopologyByExample.DoubledBridgePoint) :=
     TopologyByExample.DoubledBridgePoint.not_compactSpace
+-- doubled-bridge-point: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_firstCountableTopology
+-- doubled-bridge-point: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.DoubledBridgePoint :=
+    TopologyByExample.DoubledBridgePoint.hasCountableDispersionSet
 -- doubled-bridge-point: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) :=
     TopologyByExample.DoubledBridgePoint.not_hasDispersionPoint
+-- doubled-bridge-point: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_homogeneousSpace
+-- doubled-bridge-point: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_lindelofSpace
 -- doubled-bridge-point: paracompact = true
 example : ParacompactSpace TopologyByExample.DoubledBridgePoint :=
     inferInstance
+-- doubled-bridge-point: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_separableSpace
 -- doubled-bridge-point: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.DoubledBridgePoint) :=
     TopologyByExample.DoubledBridgePoint.not_stronglyConnectedSpace
@@ -1776,18 +1795,39 @@ example : T2Space TopologyByExample.TightNovak.Space :=
     TopologyByExample.TightNovak.t2Space
 -- ultrafilter-rudin-dowker
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterRudinDowker := inferInstance
+-- ultrafilter-rudin-dowker: baire = false
+example : ¬(BaireSpace TopologyByExample.UltrafilterRudinDowker) :=
+    TopologyByExample.UltrafilterRudinDowker.not_baireSpace
 -- ultrafilter-rudin-dowker: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterRudinDowker :=
     TopologyByExample.UltrafilterRudinDowker.biconnectedSpace
+-- ultrafilter-rudin-dowker: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterRudinDowker) :=
+    TopologyByExample.UltrafilterRudinDowker.not_countableDenseHomogeneousSpace
 -- ultrafilter-rudin-dowker: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterRudinDowker) :=
     TopologyByExample.UltrafilterRudinDowker.not_countablyMetacompactSpace
+-- ultrafilter-rudin-dowker: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.UltrafilterRudinDowker) :=
+    TopologyByExample.UltrafilterRudinDowker.not_firstCountableTopology
+-- ultrafilter-rudin-dowker: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterRudinDowker :=
+    TopologyByExample.UltrafilterRudinDowker.hasCountableDispersionSet
 -- ultrafilter-rudin-dowker: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker) :=
     TopologyByExample.UltrafilterRudinDowker.not_hasDispersionPoint
+-- ultrafilter-rudin-dowker: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterRudinDowker) :=
+    TopologyByExample.UltrafilterRudinDowker.not_homogeneousSpace
 -- ultrafilter-rudin-dowker: hyperconnected = true
 example : PreirreducibleSpace TopologyByExample.UltrafilterRudinDowker :=
     TopologyByExample.UltrafilterRudinDowker.preirreducibleSpace
+-- ultrafilter-rudin-dowker: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.UltrafilterRudinDowker) :=
+    TopologyByExample.UltrafilterRudinDowker.not_lindelofSpace
+-- ultrafilter-rudin-dowker: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterRudinDowker :=
+    TopologyByExample.UltrafilterRudinDowker.separableSpace
 -- ultrafilter-rudin-dowker: t1 = true
 example : T1Space TopologyByExample.UltrafilterRudinDowker :=
     TopologyByExample.UltrafilterRudinDowker.t1Space
