@@ -120,6 +120,7 @@ public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.CompleteErdosInfinity
 public import TopologyByExample.Spaces.CompleteErdosSpace
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
+public import TopologyByExample.Spaces.CompleteMetricBiconnectedSeparable
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
@@ -185,8 +186,10 @@ public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
+public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
@@ -195,6 +198,7 @@ public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.CompactInterior
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
@@ -231,6 +235,7 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
@@ -246,6 +251,8 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesClassic3
+public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
@@ -271,6 +278,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.TriageBatch5Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
@@ -331,7 +339,7 @@ open TopologyByExample.Slices
 namespace TopologyByExample.Generated.SliceCheck
 
 
-/-! Sparse study compact-hausdorff: conditional witness re-exports. -/
+/-! Sparse study compact-hausdorff: conditional witness checks. -/
 namespace «sparse.compact-hausdorff»
 open Set Filter Topology Cardinal
 
@@ -1374,7 +1382,7 @@ assert_standard_axioms conditionalWitness258
 end «sparse.compact-hausdorff»
 
 
-/-! Sparse study connectedness-separation-covering: conditional witness re-exports. -/
+/-! Sparse study connectedness-separation-covering: conditional witness checks. -/
 namespace «sparse.connectedness-separation-covering»
 open Set Filter Topology Cardinal
 
@@ -1813,7 +1821,533 @@ assert_standard_axioms conditionalWitness107
 end «sparse.connectedness-separation-covering»
 
 
-/-! Sparse study other-properties: conditional witness re-exports. -/
+/-! Sparse study lipham-spaces: conditional witness checks. -/
+namespace «sparse.lipham-spaces»
+open Set Filter Topology Cardinal
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] [LocallyConnectedSpace X] ↦ (TopologyByExample.BiconnectedSpace.subsingleton_of_locallyConnectedSpace : Subsingleton X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.compact-implies-weakly-locally-compact» :=
+  fun (X : Type _) [TopologicalSpace X] [CompactSpace X] ↦ (inferInstance : WeaklyLocallyCompactSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.completely-metrizable-implies-baire» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] ↦ (TopologyByExample.baireSpace_of_isCompletelyMetrizableSpace : BaireSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.completely-metrizable-implies-metrizable» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] ↦ (TopologyByExample.metrizableSpace_of_isCompletelyMetrizableSpace : TopologicalSpace.MetrizableSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.lindelof-metrizable-implies-separable» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [LindelofSpace X] ↦ (inferInstance : TopologicalSpace.SeparableSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.metrizable-implies-first-countable» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] ↦ (inferInstance : FirstCountableTopology X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.metrizable-implies-paracompact» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] ↦ (TopologyByExample.paracompactSpace_of_pseudoMetrizableSpace : ParacompactSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.metrizable-implies-perfectly-normal» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] ↦ (inferInstance : PerfectlyNormalSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.metrizable-implies-regular» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] ↦ (inferInstance : RegularSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.metrizable-implies-t2» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] ↦ (inferInstance : T2Space X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.nonempty-subsingleton-implies-dispersion-point» :=
+  fun (X : Type _) [TopologicalSpace X] [Subsingleton X] [Nonempty X] ↦ (inferInstance : TopologyByExample.HasDispersionPoint X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.nonempty-weakly-locally-compact-implies-not-nowhere-locally-compact» :=
+  fun (X : Type _) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [Nonempty X] ↦ (TopologyByExample.not_nowhere_of_weaklyLocallyCompact : ¬(TopologyByExample.NowhereLocallyCompactSpace X))
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.normal-r0-implies-completely-regular» :=
+  fun (X : Type _) [TopologicalSpace X] [NormalSpace X] [R0Space X] ↦ (inferInstance : CompletelyRegularSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.not-has-dispersion-point-implies-dispersion-free» :=
+  fun (X : Type _) [TopologicalSpace X] (h1 : ¬(TopologyByExample.HasDispersionPoint X)) ↦ (‹¬ TopologyByExample.HasDispersionPoint X› : ¬ TopologyByExample.HasDispersionPoint X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.not-separable-implies-countable-dense-homogeneous» :=
+  fun (X : Type _) [TopologicalSpace X] (h1 : ¬(TopologicalSpace.SeparableSpace X)) ↦ (TopologyByExample.not_separable_countableDenseHomogeneous h1 : TopologyByExample.CountableDenseHomogeneousSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.not-subsingleton-implies-nondegenerate» :=
+  fun (X : Type _) [TopologicalSpace X] (h1 : ¬(Subsingleton X)) ↦ (not_subsingleton_iff_nontrivial.1 ‹¬ Subsingleton X› : Nontrivial X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.paracompact-t2-implies-normal» :=
+  fun (X : Type _) [TopologicalSpace X] [ParacompactSpace X] [T2Space X] ↦ (TopologyByExample.normalSpace_of_paracompactSpace_of_t2Space : NormalSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.regular-implies-r0» :=
+  fun (X : Type _) [TopologicalSpace X] [RegularSpace X] ↦ (TopologyByExample.r0Space_of_regularSpace : R0Space X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.second-countable-implies-separable» :=
+  fun (X : Type _) [TopologicalSpace X] [SecondCountableTopology X] ↦ (inferInstance : TopologicalSpace.SeparableSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.sigma-compact-implies-lindelof» :=
+  fun (X : Type _) [TopologicalSpace X] [SigmaCompactSpace X] ↦ (inferInstance : LindelofSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.t2-implies-t1» :=
+  fun (X : Type _) [TopologicalSpace X] [T2Space X] ↦ (inferInstance : T1Space X)
+
+private theorem propLogic0 (P1 P2 : Prop) : (¬(P1)) → ((P2) → (P1)) → (¬(P2)) := by
+  classical
+  tauto
+private theorem propLogic1 (P1 P2 : Prop) : (¬(P2)) → ((¬(P2)) → (P1)) → (P1) := by
+  classical
+  tauto
+private theorem propLogic2 (P1 P2 : Prop) : (P1) → ((P1) → (P2)) → (P2) := by
+  classical
+  tauto
+private theorem propLogic3 (P1 P2 : Prop) : (P2) → ((P2) → (P1)) → (P1) := by
+  classical
+  tauto
+private theorem propLogic4 (P1 P2 P3 : Prop) : (P2) → (P3) → ((P2) → (P3) → (P1)) → (P1) := by
+  classical
+  tauto
+private theorem propLogic5 (P1 P2 : Prop) : (¬(P2)) → ((P1) → (P2)) → (¬(P1)) := by
+  classical
+  tauto
+private theorem propLogic6 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((P2) → (P1) → (P3)) → (¬(P1)) := by
+  classical
+  tauto
+private theorem propLogic7 (P1 P2 : Prop) : (P1) → ((P2) → (¬(P1))) → (¬(P2)) := by
+  classical
+  tauto
+private theorem propLogic8 (P1 P2 P3 P4 : Prop) : (P1) → (P4) → (¬(P3)) → ((P1) → (P4) → (P2) → (P3)) → (¬(P2)) := by
+  classical
+  tauto
+
+namespace conditionalProof0
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact0 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := TopologyByExample.CompleteMetricBiconnected.not_hasDispersionPoint branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem condition1 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := by
+  have h3 : Nonempty (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := TopologyByExample.CompleteMetricBiconnected.nonempty branchAxiom1
+  exact h3
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact2 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Subsingleton (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+  have h4 : Nonempty (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := (condition1 branchAxiom1)
+  have h5 : (Subsingleton (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (TopologyByExample.HasDispersionPoint (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * - h4
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    let : Nonempty (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h4
+    intro h1
+    let : Subsingleton (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h2 : ¬(Subsingleton (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := propLogic0 (TopologyByExample.HasDispersionPoint (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (Subsingleton (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact0 branchAxiom1) h5
+  exact h2
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact3 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := by
+  have h6 : (¬(Subsingleton (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))) → (Nontrivial (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1
+    exact («conditional_rule.not-subsingleton-implies-nondegenerate» (X := X) (h1 := h1) : Nontrivial (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h1 : Nontrivial (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := propLogic1 (Nontrivial (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (Subsingleton (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact2 branchAxiom1) h6
+  exact h1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact4 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := TopologyByExample.CompleteMetricBiconnected.isCompletelyMetrizableSpace branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact5 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := by
+  have h10 : (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1
+    let : TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h9 : TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := propLogic2 (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact4 branchAxiom1) h10
+  exact h9
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact6 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := by
+  have h11 : (TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (T2Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1
+    let : TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h8 : T2Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := propLogic2 (TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (T2Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact5 branchAxiom1) h11
+  exact h8
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact7 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : T1Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := by
+  have h12 : (T2Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (T1Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1
+    let : T2Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    exact («conditional_rule.t2-implies-t1» (X := X) : T1Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h7 : T1Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := propLogic3 (T1Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (T2Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact6 branchAxiom1) h12
+  exact h7
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact8 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := TopologyByExample.CompleteMetricBiconnected.biconnectedSpace branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact9 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬ TopologyByExample.HasDispersionPoint (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := by
+  have h14 : (¬(TopologyByExample.HasDispersionPoint (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))) → (¬ TopologyByExample.HasDispersionPoint (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1
+    exact («conditional_rule.not-has-dispersion-point-implies-dispersion-free» (X := X) (h1 := h1) : ¬ TopologyByExample.HasDispersionPoint (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h13 : ¬ TopologyByExample.HasDispersionPoint (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := propLogic1 (¬ TopologyByExample.HasDispersionPoint (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (TopologyByExample.HasDispersionPoint (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact0 branchAxiom1) h14
+  exact h13
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact10 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : RegularSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := by
+  have h16 : (TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (RegularSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1
+    let : TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    exact («conditional_rule.metrizable-implies-regular» (X := X) : RegularSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h15 : RegularSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := propLogic2 (TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (RegularSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact5 branchAxiom1) h16
+  exact h15
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact11 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ParacompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := by
+  have h20 : (TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (ParacompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1
+    let : TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    exact («conditional_rule.metrizable-implies-paracompact» (X := X) : ParacompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h19 : ParacompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := propLogic2 (TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (ParacompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact5 branchAxiom1) h20
+  exact h19
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact12 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : NormalSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := by
+  have h21 : (ParacompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (T2Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (NormalSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1 h2
+    let : ParacompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    let : T2Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h2
+    exact («conditional_rule.paracompact-t2-implies-normal» (X := X) : NormalSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h18 : NormalSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := propLogic4 (NormalSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (ParacompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (T2Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact11 branchAxiom1) (fact6 branchAxiom1) h21
+  exact h18
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact13 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : R0Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := by
+  have h23 : (RegularSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (R0Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1
+    let : RegularSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    exact («conditional_rule.regular-implies-r0» (X := X) : R0Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h22 : R0Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := propLogic3 (R0Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (RegularSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact10 branchAxiom1) h23
+  exact h22
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact14 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : CompletelyRegularSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := by
+  have h24 : (NormalSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (R0Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (CompletelyRegularSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1 h2
+    let : NormalSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    let : R0Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h2
+    exact («conditional_rule.normal-r0-implies-completely-regular» (X := X) : CompletelyRegularSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h17 : CompletelyRegularSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := propLogic4 (CompletelyRegularSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (NormalSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (R0Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact12 branchAxiom1) (fact13 branchAxiom1) h24
+  exact h17
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact15 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : PerfectlyNormalSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := by
+  have h26 : (TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (PerfectlyNormalSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1
+    let : TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    exact («conditional_rule.metrizable-implies-perfectly-normal» (X := X) : PerfectlyNormalSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h25 : PerfectlyNormalSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := propLogic2 (TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (PerfectlyNormalSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact5 branchAxiom1) h26
+  exact h25
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact16 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : FirstCountableTopology (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := by
+  have h28 : (TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (FirstCountableTopology (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1
+    let : TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    exact («conditional_rule.metrizable-implies-first-countable» (X := X) : FirstCountableTopology (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h27 : FirstCountableTopology (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := propLogic3 (FirstCountableTopology (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact5 branchAxiom1) h28
+  exact h27
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact17 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := TopologyByExample.CompleteMetricBiconnected.not_separableSpace branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact18 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(SecondCountableTopology (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+  have h30 : (SecondCountableTopology (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (TopologicalSpace.SeparableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1
+    let : SecondCountableTopology (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    exact («conditional_rule.second-countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h29 : ¬(SecondCountableTopology (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := propLogic5 (SecondCountableTopology (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact17 branchAxiom1) h30
+  exact h29
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact19 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LindelofSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+  have h32 : (TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (LindelofSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (TopologicalSpace.SeparableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1 h2
+    let : TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    let : LindelofSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h2
+    exact («conditional_rule.lindelof-metrizable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h31 : ¬(LindelofSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := propLogic6 (LindelofSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact5 branchAxiom1) (fact17 branchAxiom1) h32
+  exact h31
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact20 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : BaireSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := by
+  have h34 : (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (BaireSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1
+    let : TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    exact («conditional_rule.completely-metrizable-implies-baire» (X := X) : BaireSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h33 : BaireSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := propLogic3 (BaireSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact4 branchAxiom1) h34
+  exact h33
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact21 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HasCountableDispersionSet (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := TopologyByExample.Conj5Complete.hasCountableDispersionSet branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact22 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.NowhereLocallyCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := TopologyByExample.PolishSpaces.completeMetricBiconnected_nowhereLocallyCompact branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact23 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(WeaklyLocallyCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+  have h37 : Nonempty (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := (condition1 branchAxiom1)
+  have h38 : (WeaklyLocallyCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (¬(TopologyByExample.NowhereLocallyCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))) := by
+    clear * - h37
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    let : Nonempty (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h37
+    intro h1
+    let : WeaklyLocallyCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    exact («conditional_rule.nonempty-weakly-locally-compact-implies-not-nowhere-locally-compact» (X := X) : ¬(TopologyByExample.NowhereLocallyCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)))
+  have h36 : ¬(WeaklyLocallyCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := propLogic7 (TopologyByExample.NowhereLocallyCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact22 branchAxiom1) h38
+  exact h36
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact24 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+  have h39 : (CompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (WeaklyLocallyCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1
+    let : CompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    exact («conditional_rule.compact-implies-weakly-locally-compact» (X := X) : WeaklyLocallyCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h35 : ¬(CompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := propLogic5 (CompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (WeaklyLocallyCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact23 branchAxiom1) h39
+  exact h35
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact25 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(SigmaCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+  have h41 : (SigmaCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (LindelofSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1
+    let : SigmaCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h40 : ¬(SigmaCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := propLogic0 (LindelofSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (SigmaCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact19 branchAxiom1) h41
+  exact h40
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact26 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LocallyConnectedSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+  have h43 : (TopologyByExample.BiconnectedSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (T2Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (LocallyConnectedSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) → (Subsingleton (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1 h2 h3
+    let : TopologyByExample.BiconnectedSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h1
+    let : T2Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h2
+    let : LocallyConnectedSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := h3
+    exact («conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» (X := X) : Subsingleton (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h42 : ¬(LocallyConnectedSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := propLogic8 (TopologyByExample.BiconnectedSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (LocallyConnectedSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (Subsingleton (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (T2Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact8 branchAxiom1) (fact6 branchAxiom1) (fact2 branchAxiom1) h43
+  exact h42
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact27 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HomogeneousSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := TopologyByExample.LiphamSpaces.completeMetricBiconnected_not_homogeneous branchAxiom1
+set_option maxHeartbeats 800000 in
+-- Shared conditional proof reconstruction may exceed the default budget.
+set_option linter.unusedTactic false in
+set_option linter.unusedVariables false in
+-- Shared facts retain a uniform explicit axiom context, even when unused.
+@[nolint unusedArguments]
+theorem fact28 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := by
+  have h45 : (¬(TopologicalSpace.SeparableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))) → (TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1
+    intro h1
+    exact («conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := X) (h1 := h1) : TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))
+  have h44 : TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1) := propLogic1 (TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (TopologicalSpace.SeparableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) (fact17 branchAxiom1) h45
+  exact h44
+end conditionalProof0
+open conditionalProof0 in
+theorem conditionalWitness0 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : (Nontrivial (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) ∧ (T1Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) ∧ (TopologyByExample.BiconnectedSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) ∧ (¬ TopologyByExample.HasDispersionPoint (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) ∧ (T2Space (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) ∧ (RegularSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) ∧ (CompletelyRegularSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) ∧ (NormalSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) ∧ (PerfectlyNormalSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) ∧ (FirstCountableTopology (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))) ∧ (¬(SecondCountableTopology (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))) ∧ (TopologicalSpace.MetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) ∧ (¬(LindelofSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))) ∧ (ParacompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) ∧ (BaireSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) ∧ (TopologyByExample.HasCountableDispersionSet (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) ∧ (¬(CompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))) ∧ (¬(SigmaCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))) ∧ (¬(LocallyConnectedSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))) ∧ (¬(TopologyByExample.HomogeneousSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1))) ∧ (TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.CompleteMetricBiconnected.Space branchAxiom1)) :=
+  ⟨(fact3 branchAxiom1), (fact7 branchAxiom1), (fact8 branchAxiom1), (fact9 branchAxiom1), (fact6 branchAxiom1), (fact10 branchAxiom1), (fact14 branchAxiom1), (fact12 branchAxiom1), (fact15 branchAxiom1), (fact16 branchAxiom1), (fact17 branchAxiom1), (fact18 branchAxiom1), (fact5 branchAxiom1), (fact4 branchAxiom1), (fact19 branchAxiom1), (fact11 branchAxiom1), (fact20 branchAxiom1), (fact21 branchAxiom1), (fact24 branchAxiom1), (fact25 branchAxiom1), (fact26 branchAxiom1), (fact27 branchAxiom1), (fact28 branchAxiom1)⟩
+assert_standard_axioms conditionalWitness0
+
+end «sparse.lipham-spaces»
+
+
+/-! Sparse study other-properties: conditional witness checks. -/
 namespace «sparse.other-properties»
 open Set Filter Topology Cardinal
 
@@ -2024,7 +2558,7 @@ assert_standard_axioms conditionalWitness50
 end «sparse.other-properties»
 
 
-/-! Sparse study weak-separation: conditional witness re-exports. -/
+/-! Sparse study weak-separation: conditional witness checks. -/
 namespace «sparse.weak-separation»
 open Set Filter Topology Cardinal
 

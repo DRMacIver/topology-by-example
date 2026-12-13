@@ -1713,7 +1713,7 @@ def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict
                 if s.id in conditional_maps:
                     body_lines += render_conditional_check(c, s, conditional_maps[s.id])
                 elif s.sparse.conditional_recipes:
-                    body_lines += render_check(c, s)
+                    body_lines += render_conditional_check(c, s)
             else:
                 body_lines += render_check(c, s, conditional_shard_map=conditional_maps.get(s.id))
         elif s.id not in sharded_dense:

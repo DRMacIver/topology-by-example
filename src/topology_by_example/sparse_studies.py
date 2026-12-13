@@ -856,11 +856,53 @@ def _batched_examples(items: list[tuple[str, str]], *, batch_size: int = _CHECK_
     return out
 
 
-def render_conditional_check(c, s, conditional_shard_map: dict[int, tuple[str, str]]) -> list[str]:
-    """Thin re-exports of sharded sparse conditional witnesses inside ``SliceCheck.lean``."""
+def _render_inline_conditional_witnesses(c, s) -> list[str]:
     from .content_lean import _lit, axiom_statement
-    lines = ['', f'/-! Sparse study {s.id}: conditional witness re-exports. -/',
+    from .conditional_lean import render_logic_pool, render_rules
+    from .construction_lean import SharedProof, _required_context
+
+    conditional, rules, logic_pool = [], set(), {}
+    for i, entry in enumerate(s.sparse.conditional_recipes):
+        scratch = c.scratch_copy()
+        row, expr = recipe_pattern(c, s.properties, entry.recipe, entry.axioms, s.ambient)
+        sid = register_recipe(scratch, expr)
+        conditional += _required_context(scratch, [sid], entry.axioms,
+                                         name_prefix=f'conditional{i}_')
+        typ = scratch.spaces[sid].lean['type']
+        pr = SharedProof(scratch, entry.axioms, logic_pool=logic_pool)
+        amb_names = [pr.prove(sid, pid) for pid in s.ambient]
+        names = [pr.prove(sid, pid) for pid in s.properties]
+        rules.update(pr.rules)
+        hyps = ' '.join(f'(branchAxiom{j} : {axiom_statement(c, a)})' for j, a in enumerate(entry.axioms, 1))
+        terms = ([_lit(c, pid, True, typ) for pid in s.ambient]
+                 + [_lit(c, pid, bool(row & (1 << j)), typ) for j, pid in enumerate(s.properties)])
+        all_names = amb_names + names
+        conjunction = ' ∧ '.join('(' + t + ')' for t in terms)
+        result = all_names[0] if len(all_names) == 1 else '⟨' + ', '.join(all_names) + '⟩'
+        conditional += [f'namespace conditionalProof{i}']
+        for declaration in pr.declarations:
+            conditional += ['set_option maxHeartbeats 800000 in',
+                            '-- Shared conditional proof reconstruction may exceed the default budget.',
+                            'set_option linter.unusedTactic false in',
+                            'set_option linter.unusedVariables false in',
+                            '-- Shared facts retain a uniform explicit axiom context, even when unused.',
+                            '@[nolint unusedArguments]']
+            conditional += [line.rstrip() for line in declaration.splitlines()]
+        conditional += [f'end conditionalProof{i}', f'open conditionalProof{i} in',
+                        f'theorem conditionalWitness{i} {hyps} : {conjunction} :=',
+                        f'  {result}',
+                        f'assert_standard_axioms conditionalWitness{i}', '']
+    return render_rules(c, rules) + render_logic_pool(logic_pool) + conditional
+
+
+def render_conditional_check(c, s, conditional_shard_map: dict[int, tuple[str, str]] | None = None) -> list[str]:
+    """Conditional witness checks (sharded re-exports or inline) inside ``SliceCheck.lean``."""
+    from .content_lean import _lit, axiom_statement
+    lines = ['', f'/-! Sparse study {s.id}: conditional witness checks. -/',
              f'namespace «sparse.{s.id}»', 'open Set Filter Topology Cardinal', '']
+    if conditional_shard_map is None:
+        lines += _render_inline_conditional_witnesses(c, s)
+        return lines + [f'end «sparse.{s.id}»', '']
     for i, entry in enumerate(s.sparse.conditional_recipes):
         row, _ = recipe_pattern(c, s.properties, entry.recipe, entry.axioms, s.ambient)
         shard_mod, typ = conditional_shard_map[i]

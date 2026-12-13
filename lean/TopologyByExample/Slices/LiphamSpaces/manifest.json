@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.LiphamSpaces",
-  "input_sha256": "0d162169f8cb50189b27f1b3a7d824c21c59d111c95d739d2d511b11c7c62e69",
+  "input_sha256": "a3eeb500da83f6d9af5d48bafa42ab7b3af88a4b60bf1f090a53f18fe8194cae",
   "properties": [
     "t2",
     "regular",
@@ -1103,6 +1103,11 @@
   ],
   "witnesses": [
     {
+      "pattern": "0000001000100101000",
+      "recipe": "ultrafilter-doubled-rationals",
+      "proof_index": 2
+    },
+    {
       "pattern": "0000001000110111100",
       "recipe": "compact-ultrafilter-topology",
       "proof_index": 1
@@ -1114,8 +1119,8 @@
     }
   ],
   "candidate_count": 1075,
-  "witness_count": 2,
-  "unresolved_candidate_count": 1073,
+  "witness_count": 3,
+  "unresolved_candidate_count": 1072,
   "lean": {
     "module": "TopologyByExample.Slices.LiphamSpaces.StudyClassification",
     "correctness": "TopologyByExample.Slices.LiphamSpaces.Classification.classify_correct",
@@ -1132,8 +1137,8 @@
   "source_sha256": {
     "CandidateTable.lean": "b72d9fc6b055b23319255bca5e6e150b4567bdf1466323f1e79abe012454476e",
     "CandidateCoverage.lean": "592cf925d9dd62934b8f06615162d5c7e8b9d9c5d9769b372a75c1b8323f368d",
-    "AllWitnessRows.lean": "53c558f727070214b6ef16c182693cc7010cb3201b8aa17d79923e913667dff4",
-    "StudyClassification.lean": "e097c6bb308f2c782cb2fb2936025856cd6293e560b054f62425f2d58e5ee9b4"
+    "AllWitnessRows.lean": "8c84fddc36227bb27d3833a523cfcabb399b1363055db1b20ae0ce2d682b0951",
+    "StudyClassification.lean": "c46d53acd316beb2280b561224c38b28018e9c1667cf7e013c4cd0e46ec2ba97"
   },
   "ambient": [
     "nondegenerate",

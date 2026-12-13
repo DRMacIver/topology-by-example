@@ -29,6 +29,10 @@ order: 16
 sparse:
   certificate: certificates/lipham-spaces/manifest.json
   allow_unresolved: true
+  conditional_recipes:
+  - recipe: complete-metric-biconnected-space
+    axioms:
+    - ch
 lean:
   module: TopologyByExample.Slices.LiphamSpaces.StudyClassification
   correctness: TopologyByExample.Slices.LiphamSpaces.Classification.classify_correct
@@ -72,19 +76,24 @@ candidate combinations.
 
 ## Examples in ZFC
 
-In ZFC, 2 of the 1075 candidate combinations are currently realised by the
+In ZFC, 3 of the 1075 candidate combinations are currently realised by the
 [free ultrafilter topology](../spaces/free-ultrafilter-topology/index.md) (homogeneous,
-non-compact, non-paracompact) and the
+locally connected, non-compact, non-paracompact), the
 [compactified free ultrafilter topology on $\mathbb{N}$](../spaces/compact-ultrafilter-topology/index.md)
-(non-homogeneous, compact, paracompact). More than sixty further Lipham spaces — including ZFC
-Hausdorff and normal constructions (such as Swingle and bridge-tree spaces) as well as conditional
-metrizable and completely metrizable constructions under $\mathsf{CH}$ and $\diamondsuit$
-([Miller's biconnected set](../spaces/miller-biconnected-set/index.md) and the
-[complete metric biconnected space](../spaces/complete-metric-biconnected-space/index.md)) —
-populate partial profiles across the separation and metrizability hierarchies.
+(non-homogeneous, locally connected, compact, paracompact), and the
+[ultrafilter-attached doubled rationals](../spaces/ultrafilter-doubled-rationals/index.md)
+(non-homogeneous, not locally connected, non-compact, non-paracompact). Under the
+[continuum hypothesis](../axioms/ch.md), 1 additional candidate combination is realised by the
+[complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md)
+(completely metrizable, non-separable, Baire, non-homogeneous, with a countable dispersion set).
+More than sixty further Lipham spaces — including ZFC Hausdorff and normal constructions (such as
+Swingle and bridge-tree spaces) as well as [Miller's biconnected set](../spaces/miller-biconnected-set/index.md)
+under $\mathsf{CH}$ — populate partial profiles across the separation and metrizability
+hierarchies.
 
 ## Status of the classification
 
-This is a work-in-progress partial classification: 2 of the 1075 candidate combinations are
-realised in ZFC and 1073 candidate combinations remain unresolved. An unresolved candidate records
-only the absence of an example or refutation here, not an open problem in the literature.
+This is a work-in-progress partial classification: 3 of the 1075 candidate combinations are
+realised in ZFC, 1 additional candidate combination is realised under $\mathsf{CH}$, and 1071
+candidate combinations remain without a checked resolution. An unresolved candidate records only
+the absence of an example or refutation here, not an open problem in the literature.

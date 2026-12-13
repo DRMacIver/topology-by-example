@@ -1,16 +1,24 @@
 \chapter{Constructions, Operators, and Seed Atlas}
 \label{chap:atlas}
 
-\section{Initial verified ZFC witnesses}
+\section{Initial verified ZFC and conditional witnesses}
 
-Version~\MonographVersion\ certifies two complete 19-bit ZFC Lipham witnesses in Lean~4:
+Version~\MonographVersion\ certifies three complete 19-bit ZFC Lipham witnesses and one complete
+19-bit conditional witness under $\mathsf{CH}$ in Lean~4:
 \begin{itemize}
-  \item \textbf{Free ultrafilter topology on $\mathbb{N}$:} a non-Hausdorff, separable, Lindel\"of,
-    $\sigma$-compact, locally connected, non-compact, non-paracompact, \emph{homogeneous} Lipham
-    space with a countable dispersion set.
-  \item \textbf{Compactified free ultrafilter topology on $\mathbb{N}$:} a non-Hausdorff,
+  \item \textbf{Free ultrafilter topology on $\mathbb{N}$ (ZFC):} a non-Hausdorff, separable,
+    Lindel\"of, $\sigma$-compact, locally connected, non-compact, non-paracompact,
+    \emph{homogeneous} Lipham space with a countable dispersion set.
+  \item \textbf{Compactified free ultrafilter topology on $\mathbb{N}$ (ZFC):} a non-Hausdorff,
     \emph{compact}, paracompact, separable, Lindel\"of, $\sigma$-compact, locally connected,
     \emph{non-homogeneous}, non-first-countable Lipham space with a countable dispersion set.
+  \item \textbf{Ultrafilter-attached doubled rationals (ZFC):} a non-Hausdorff, separable,
+    Lindel\"of, $\sigma$-compact, \emph{not locally connected}, non-compact, non-paracompact,
+    non-homogeneous, non-first-countable Lipham space with a countable dispersion set.
+  \item \textbf{Complete metric dispersion-free biconnected space ($\mathsf{CH}$):} a
+    \emph{completely metrizable}, non-separable, paracompact, Baire, non-homogeneous Lipham space
+    with a countable dispersion set, reaching every Polish-forced property in the 19-property core
+    except separability (and its metrizable equivalents $2\mathrm{C}$ and $\mathrm{Lind}$).
 \end{itemize}
 
 \section{Existing 67-space repository inventory}
