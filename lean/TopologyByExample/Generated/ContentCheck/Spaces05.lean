@@ -178,6 +178,7 @@ public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderTopologies
+public import TopologyByExample.Theorems.SampleTrivialResolutions
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -292,6 +293,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CocountableTopology X)) :=
     TopologyByExample.CocountableTopology.not_separableSpace
+-- Family value cocountable-topology/p-space: p-space = true
+example (X : Type u) :
+    TopologyByExample.PSpace (TopologyByExample.CocountableTopology X) :=
+    TopologyByExample.SampleTrivialResolutions.cocountableTopology_pSpace
 -- Family value cocountable-topology/second-category: second-category = true when uncountable
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬ IsMeagre (Set.univ : Set (TopologyByExample.CocountableTopology X)) :=
@@ -436,6 +441,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CocountableTopology X)) := by
   exact TopologyByExample.CocountableTopology.not_separableSpace
+-- cocountable-reals: p-space = true, from cocountable-topology/p-space, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    TopologyByExample.PSpace (TopologyByExample.CocountableTopology X) := by
+  exact TopologyByExample.SampleTrivialResolutions.cocountableTopology_pSpace
 -- cocountable-reals: second-category = true, from cocountable-topology/second-category, for every parameter of the hypothesis
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬ IsMeagre (Set.univ : Set (TopologyByExample.CocountableTopology X)) := by

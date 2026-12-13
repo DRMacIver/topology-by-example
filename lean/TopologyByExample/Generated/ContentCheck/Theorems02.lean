@@ -19,6 +19,7 @@ public import TopologyByExample.Operators.DomainPowers
 public import TopologyByExample.Operators.DuplicateKC
 public import TopologyByExample.Operators.DuplicateSeparation
 public import TopologyByExample.Operators.DuplicateTransfers
+public import TopologyByExample.Operators.GapTransfers
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -81,7 +82,6 @@ public import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBounds
-public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CdhOrbits
@@ -289,6 +289,7 @@ public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RefinementSequences
 public import TopologyByExample.Theorems.RetractMetacompactness
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
+public import TopologyByExample.Theorems.SampleTrivialResolutions
 public import TopologyByExample.Theorems.ScaleRealExamples
 public import TopologyByExample.Theorems.ScatteredActions
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
@@ -309,6 +310,8 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineResolutionAtomic
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+public import TopologyByExample.Theorems.SizeThreeGapResolutions
+public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
@@ -525,6 +528,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] :
     ¬(TopologyByExample.HasNontrivialConvergentSequence X) :=
     TopologyByExample.not_hasNontrivialConvergentSequence_of_anticompactSpace
+-- anticompact-locally-arc-connected-implies-discrete: Every anticompact locally arc connected space is discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_locallyArcConnected
 -- anticompact-t1-weakly-locally-compact-implies-discrete: Weakly locally compact T₁ anticompact spaces are discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [T1Space X] [WeaklyLocallyCompactSpace X] :
     DiscreteTopology X :=
@@ -593,6 +600,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ Cardinal.conti
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
     ¬(Cardinal.mk X < Cardinal.continuum) :=
     TopologyByExample.cardinalityContinuum_not_less h1
+-- cardinality-less-than-c-implies-not-closed-discrete-continuum: Spaces of cardinality less than $\mathfrak{c}$ have no closed discrete subset of cardinality $\mathfrak{c}$
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
+    ¬(∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :=
+    TopologyByExample.SizeTwoGapResolutions.not_closedDiscreteContinuum_of_cardinalityLessThanContinuum h1
 -- ccc-dense-subspace: Dense subspaces inherit the countable chain condition
 noncomputable example := @TopologyByExample.ccc_of_isDenseInducing
 assert_standard_axioms TopologyByExample.ccc_of_isDenseInducing
@@ -656,10 +667,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) → (∀ s : Set (TopologyByExample.ClosedExtension X), ¬ s.Countable → ∃ x, AccPt x (𝓟 s))) :=
     TopologyByExample.closedExtension_countableExtent
--- closed-extension-countable-tightness: A closed extension preserves countable tightness
+-- closed-extension-countable-tightness: Closed extensions and countable tightness
 example (X : Type u) [TopologicalSpace X] :
-    ((TopologyByExample.CountablyTightSpace X) → (TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedExtension X))) :=
-    TopologyByExample.closedExtension_countablyTightSpace
+    (TopologyByExample.CountablyTightSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.CountablyTightSpace X) :=
+    TopologyByExample.GapTransfers.countablyTightSpace_closedExtension_iff
 -- closed-extension-has-closed-point: Closed extensions preserve having a closed point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasClosedPoint X] :
     TopologyByExample.HasClosedPoint (TopologyByExample.ClosedExtension X) :=
@@ -676,6 +687,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologicalSpace.NoetherianSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologicalSpace.NoetherianSpace X) :=
     TopologyByExample.ClosedExtension.noetherianSpace_iff
+-- closed-extension-not-almost-discrete: Closed extensions of nontrivial spaces are not almost discrete
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] :
+    ((TopologyByExample.AlmostDiscreteSpace (TopologyByExample.ClosedExtension X)) → False) :=
+    TopologyByExample.GapTransfers.not_almostDiscreteSpace_closedExtension
 -- closed-extension-not-open-orbits: Closed extensions of nonempty spaces do not have open orbits
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TopologyByExample.OpenOrbitsSpace (TopologyByExample.ClosedExtension X)) → False) ∧ ((TopologyByExample.HomogeneousSpace (TopologyByExample.ClosedExtension X)) → False) :=
@@ -684,6 +699,10 @@ example (X : Type u) [TopologicalSpace X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TotallySeparatedSpace (TopologyByExample.ClosedExtension X)) → False) :=
     TopologyByExample.ClosedExtension.not_totallySeparatedSpace
+-- closed-extension-p-space: The closed extension is a P-space iff the base space is
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.PSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.PSpace X) :=
+    TopologyByExample.SampleTrivialResolutions.closedExtension_pSpace_iff
 -- closed-extension-rigid: A closed extension is rigid iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.RigidSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.RigidSpace X) :=
@@ -704,6 +723,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.TDSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.TDSpace X) :=
     TopologyByExample.ClosedExtension.tdSpace_iff
+-- closed-extension-weight-at-most-c: Closed extensions and weight at most $\mathfrak{c}$
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.WeightAtMostContinuum (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.WeightAtMostContinuum X) :=
+    TopologyByExample.GapTransfers.weightAtMostContinuum_closedExtension_iff
 -- closed-extension-well-filtered: A closed extension is well-filtered iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.WellFilteredSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.WellFilteredSpace X) :=
@@ -906,6 +929,10 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExamp
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TotallyDisconnectedSpace X] :
     DiscreteTopology X :=
     TopologyByExample.discreteTopology_of_preconnectedSpace
+-- contains-beta-nat-implies-not-submetrizable: Spaces containing $\beta\mathbb{N}$ are not submetrizable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
+    ¬(TopologyByExample.SubmetrizableSpace X) :=
+    TopologyByExample.SizeTwoGapResolutions.not_submetrizableSpace_of_containsBetaNat
 -- contains-beta-nat-t2-implies-not-sequentially-compact: Hausdorff spaces containing a copy of $\beta\mathbb{N}$ are not sequentially compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] [T2Space X] :
     ¬(SeqCompactSpace X) :=
@@ -1008,10 +1035,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.AsphericalSpace (ℕ → X)) ↔ (TopologyByExample.AsphericalSpace X) :=
     TopologyByExample.CWComplexes.piNat_aspherical_iff
--- countable-power-cardinality-at-most-2-to-c: A countable power of a space of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$
-example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
-    Cardinal.mk (ℕ → X) ≤ 2 ^ Cardinal.continuum :=
-    TopologyByExample.cardinalityAtMostTwoToContinuum_power h1
+-- countable-power-cardinality-at-most-2-to-c: Countable powers and cardinality at most $2^{\mathfrak{c}}$
+example (X : Type u) [TopologicalSpace X] :
+    (Cardinal.mk (ℕ → X) ≤ 2 ^ Cardinal.continuum) ↔ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.GapTransfers.cardinalityAtMostTwoToContinuum_power_iff
 -- countable-power-cardinality-at-most-c: Countable powers preserve cardinality at most continuum
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ Cardinal.continuum) :
     Cardinal.mk (ℕ → X) ≤ Cardinal.continuum :=
@@ -1319,6 +1346,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteHomeomorphism
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     TopologyByExample.AnticompactSpace X :=
     TopologyByExample.AnticompactSpace.of_finite
+-- finite-implies-baire: Every finite space is a Baire space
+example (X : Type u) [TopologicalSpace X] [Finite X] :
+    BaireSpace X :=
+    TopologyByExample.SizeTwoGapResolutions.baireSpace_of_finite
 -- finite-implies-compact: Finite spaces are compact
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     CompactSpace X :=
@@ -1605,6 +1636,10 @@ example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensi
 -- locally-injective-final-locally-arc-connected: Local arc connectedness for final topologies given by locally injective maps
 noncomputable example := @TopologyByExample.locallyArcConnectedSpace_of_final
 assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_final
+-- locally-relatively-compact-ultraconnected-implies-compact: Every locally relatively compact ultraconnected space is compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyRelativelyCompactSpace X] [TopologyByExample.UltraconnectedSpace X] :
+    CompactSpace X :=
+    TopologyByExample.SizeThreeGapResolutions.compactSpace_of_locallyRelativelyCompact_ultraconnected
 -- lower-set-completely-normal: A lower set topology on a linear order is completely normal
 noncomputable example := @Topology.IsLowerSet.completelyNormalSpace
 assert_standard_axioms Topology.IsLowerSet.completelyNormalSpace
@@ -1655,6 +1690,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
     TopologyByExample.HereditarilyParacompactSpace X :=
     TopologyByExample.hereditarilyParacompactSpace_of_noetherianSpace
+-- noetherian-unique-sequential-limits-implies-finite: Every Noetherian space with unique sequential limits is finite
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+    Finite X :=
+    TopologyByExample.SampleTrivialResolutions.finite_of_noetherian_uniqueSequentialLimits
 -- nonempty-subsingleton-implies-fixed-point-property: Every one-point space has the fixed-point property
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
     TopologyByExample.FixedPointProperty X :=
@@ -1750,6 +1789,10 @@ assert_standard_axioms TopologyByExample.exists_onePoint_homeomorph_withTop_of_w
 -- open-countably-metacompact-countably-compact-complement: An open countably metacompact part with countably compact complement
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_open_of_countablyCompact_compl
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_open_of_countablyCompact_compl
+-- open-extension-almost-discrete: Open extensions of nonempty spaces and almost discreteness
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((DiscreteTopology X) → (TopologyByExample.AlmostDiscreteSpace (TopologyByExample.OpenExtension X))) ∧ ((TopologyByExample.AlmostDiscreteSpace (TopologyByExample.OpenExtension X)) → (DiscreteTopology X)) :=
+    ⟨fun h ↦ (let _ := h; TopologyByExample.GapTransfers.almostDiscreteSpace_openExtension_iff.2 h), fun h ↦ TopologyByExample.GapTransfers.almostDiscreteSpace_openExtension_iff.1 h⟩
 -- open-extension-arc-connected: The open extension of a nontrivial arc connected space is arc connected
 example (X : Type u) [TopologicalSpace X] [Nontrivial X] :
     ((TopologyByExample.ArcConnectedSpace X) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension X))) :=
@@ -2101,6 +2144,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     ((TopologyByExample.HasNontrivialConvergentSequence X) → (TopologyByExample.HasNontrivialConvergentSequence (X × Y))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence Y) → (TopologyByExample.HasNontrivialConvergentSequence (X × Y))) ∧ ((TopologyByExample.HasNontrivialConvergentSequence (X × Y)) → (TopologyByExample.HasNontrivialConvergentSequence X) ∨ (TopologyByExample.HasNontrivialConvergentSequence Y)) :=
     ⟨fun h ↦ TopologyByExample.CompactHausdorff.hasNontrivialConvergentSequence_prod_iff.2 (Or.inl h), fun h ↦ TopologyByExample.CompactHausdorff.hasNontrivialConvergentSequence_prod_iff.2 (Or.inr h), fun h ↦ TopologyByExample.CompactHausdorff.hasNontrivialConvergentSequence_prod_iff.1 h⟩
+-- product-hereditarily-connected-reflects: Nonempty products reflect hereditary connectedness
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    ((TopologyByExample.HereditarilyConnectedSpace (X × Y)) → (TopologyByExample.HereditarilyConnectedSpace X)) ∧ ((TopologyByExample.HereditarilyConnectedSpace (X × Y)) → (TopologyByExample.HereditarilyConnectedSpace Y)) :=
+    ⟨fun h ↦ (let _ := h; (TopologyByExample.GapTransfers.hereditarilyConnectedSpace_of_prod (X := X) (Y := Y)).1), fun h ↦ (let _ := h; (TopologyByExample.GapTransfers.hereditarilyConnectedSpace_of_prod (X := X) (Y := Y)).2)⟩
 -- product-indiscrete-left-normal: A product with a nonempty indiscrete first factor is normal iff the second factor is
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((IndiscreteTopology X) → (NormalSpace Y) → (NormalSpace (X × Y))) ∧ ((IndiscreteTopology X) → (NormalSpace (X × Y)) → (NormalSpace Y)) :=
@@ -2814,6 +2861,14 @@ assert_standard_axioms TopologyByExample.not_scatteredSpace_ultrafilter
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.ArcConnectedSpace (TopologyByExample.UniformCone X))) :=
     TopologyByExample.UniformCone.arcConnectedSpace_any
+-- uniform-cone-cardinality-at-most-2-to-c: Uniform cones and cardinality at most $2^{\mathfrak{c}}$
+example (X : Type u) [TopologicalSpace X] :
+    (Cardinal.mk (TopologyByExample.UniformCone X) ≤ 2 ^ Cardinal.continuum) ↔ (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.GapTransfers.cardinalityAtMostTwoToContinuum_uniformCone_iff
+-- uniform-cone-closed-discrete-continuum: Uniform cones preserve closed discrete subsets of cardinality $\mathfrak{c}$
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :
+    ∃ s : Set (TopologyByExample.UniformCone X), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.GapTransfers.closedDiscreteContinuum_uniformCone h1
 -- uniform-cone-completely-metrizable-reflection: Complete metrizability of a uniform-height cone passes to its original space
 example (X : Type u) [TopologicalSpace X] :
     ((TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UniformCone X)) → (TopologicalSpace.IsCompletelyMetrizableSpace X)) :=
@@ -2830,6 +2885,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.ContainsBetaNat (TopologyByExample.UniformCone X)) ↔ (TopologyByExample.ContainsBetaNat X) :=
     TopologyByExample.CompactHausdorff.uniformCone_containsBetaNat_iff
+-- uniform-cone-contractible: Every uniform cone is contractible
+example (X : Type u) [TopologicalSpace X] :
+    ((ContractibleSpace (TopologyByExample.UniformCone X))) :=
+    TopologyByExample.GapTransfers.contractibleSpace_uniformCone
 -- uniform-cone-countable-chain-condition: Uniform-height cones and the countable chain condition
 example (X : Type u) [TopologicalSpace X] :
     (∀ S : Set (Set (TopologyByExample.UniformCone X)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ↔ (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
@@ -2878,6 +2937,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
     Subsingleton X :=
     TopologyByExample.HomeoGroups.uniquelyHomogeneous_hfpp_subsingleton
+-- uniquely-homogeneous-homeomorphism-fpp-implies-finite: Every uniquely homogeneous space with the homeomorphism fixed-point property is finite
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
+    Finite X :=
+    TopologyByExample.SampleTrivialResolutions.finite_of_uniquelyHomogeneous_homeomorphismFixedPointProperty
 -- uniquely-homogeneous-not-connected-implies-discrete: Disconnected uniquely homogeneous spaces are discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] (h2 : ¬(PreconnectedSpace X)) :
     DiscreteTopology X :=
@@ -2885,6 +2948,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneous
 -- van-mill-translation-subgroup: Van Mill’s translation subgroup theorem
 noncomputable example := @TopologyByExample.VanMill.exists_translation_subgroup_of_manyJoins
 assert_standard_axioms TopologyByExample.VanMill.exists_translation_subgroup_of_manyJoins
+-- weakly-locally-compact-kc-implies-locally-relatively-compact: Every weakly locally compact KC space is locally relatively compact
+example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [TopologyByExample.KCSpace X] :
+    TopologyByExample.LocallyRelativelyCompactSpace X :=
+    TopologyByExample.SizeThreeGapResolutions.locallyRelativelyCompactSpace_of_weaklyLocallyCompact_kc
 -- weakly-locally-compact-perfectly-normal-implies-first-countable: Weakly locally compact perfectly normal spaces are first countable
 example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [PerfectlyNormalSpace X] :
     FirstCountableTopology X :=
@@ -2897,6 +2964,14 @@ example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [T2Space
 example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [T2Space X] (h3 : Cardinal.mk X ≤ Cardinal.continuum) :
     TopologyByExample.WeightAtMostContinuum X :=
     TopologyByExample.weaklyLocallyCompact_t2_cardAtMostContinuum_weightAtMostContinuum h3
+-- wedge-cardinality-less-than-c: Closed-point wedges preserve cardinality less than $\mathfrak{c}$
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X < Cardinal.continuum) (h2 : Cardinal.mk Y < Cardinal.continuum) :
+    Cardinal.mk (TopologyByExample.ClosedPointWedge X Y) < Cardinal.continuum :=
+    TopologyByExample.GapTransfers.cardinalityLessThanContinuum_wedge h1 h2
+-- wedge-closed-discrete-continuum: Closed-point wedges preserve closed discrete subsets of cardinality $\mathfrak{c}$
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (∃ s : Set (TopologyByExample.ClosedPointWedge X Y), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (∃ s : Set Y, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (∃ s : Set (TopologyByExample.ClosedPointWedge X Y), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s)) :=
+    ⟨fun h1 h2 h ↦ (let _ := h1; let _ := h2; TopologyByExample.GapTransfers.closedDiscreteContinuum_wedge_left h), fun h1 h2 h ↦ (let _ := h1; let _ := h2; TopologyByExample.GapTransfers.closedDiscreteContinuum_wedge_right h)⟩
 -- wedge-coherent: The closed-point wedge of coherent spaces is coherent
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.CoherentSpace X) → (TopologyByExample.CoherentSpace Y) → (TopologyByExample.CoherentSpace (TopologyByExample.ClosedPointWedge X Y))) :=

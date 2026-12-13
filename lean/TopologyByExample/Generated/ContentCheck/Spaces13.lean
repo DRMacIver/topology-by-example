@@ -188,6 +188,7 @@ public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
+public import TopologyByExample.Theorems.SampleTrivialResolutions
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -197,6 +198,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineOrbits
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+public import TopologyByExample.Theorems.SizeThreeGapResolutions
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
@@ -1017,6 +1019,35 @@ example : Nonempty TopologyByExample.KnasterTychonoffCorkscrewBouquet :=
 -- Condition nontrivial of knaster-tychonoff-corkscrew-bouquet
 example : Nontrivial TopologyByExample.KnasterTychonoffCorkscrewBouquet :=
     inferInstance
+-- l1-supercontinuum
+noncomputable example : TopologicalSpace TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum := inferInstance
+-- l1-supercontinuum: abelian-homeomorphism-group = false
+example : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum) :=
+    TopologyByExample.SampleTrivialResolutions.l1SuperContinuum_not_abelianHomeo
+-- l1-supercontinuum: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
+    TopologyByExample.SampleTrivialResolutions.l1SuperContinuum_admitsTopologicalGroupStructure
+-- l1-supercontinuum: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
+    TopologyByExample.SizeThreeGapResolutions.l1SuperContinuum_arcConnected
+-- l1-supercontinuum: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.SizeThreeGapResolutions.l1SuperContinuum_not_cardinalityAtMostTwoToC
+-- l1-supercontinuum: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
+    TopologyByExample.SizeThreeGapResolutions.l1SuperContinuum_completelyMetrizable
+-- l1-supercontinuum: contractible = true
+example : ContractibleSpace TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
+    TopologyByExample.SampleTrivialResolutions.l1SuperContinuum_contractible
+-- l1-supercontinuum: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
+    TopologyByExample.SizeThreeGapResolutions.l1SuperContinuum_locallyArcConnected
+-- l1-supercontinuum: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum) :=
+    TopologyByExample.SampleTrivialResolutions.l1SuperContinuum_not_torsionHomeo
+-- Condition nonempty of l1-supercontinuum
+example : Nonempty TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
+    ⟨0⟩
 -- measure-fedorchuk-zd-prod
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.MeasureFedorchukZdProd.Space required_pos_diamond) := inferInstance
 -- measure-fedorchuk-zd-prod: cardinality-at-most-c = false

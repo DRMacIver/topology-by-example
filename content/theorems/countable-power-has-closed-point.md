@@ -1,16 +1,16 @@
 ---
-name: Countable power preserves having a closed point
+name: Countable powers and having a closed point
 kind: transfer
 operator: countable-power
-clauses:
-  - [~arg1.has-closed-point, result.has-closed-point]
+rule: iff-all
+property: has-closed-point
 status: lean
-lean: TopologyByExample.countablePower_hasClosedPoint
+lean: TopologyByExample.GapTransfers.hasClosedPoint_power_iff
 ---
 ## Statement
 
-If $X$ [has a closed point](../properties/has-closed-point.md), then so does the countable power $X^{\mathbb{N}}$.
+The [countable power](../operators/countable-power.md) $X^{\mathbb{N}}$ [has a closed point](../properties/has-closed-point.md) if and only if $X$ does.
 
 ## Proof
 
-If $\{x\}$ is closed in $X$, then the constant sequence $(x, x, \dots)$ is the intersection $\bigcap_{n \in \mathbb{N}} \pi_n^{-1}(\{x\})$ of closed preimages under the coordinate projections, hence forms a closed singleton in $X^{\mathbb{N}}$. $\blacksquare$
+If $\{x\}$ is closed in $X$, then the constant sequence at $x$ is closed as a countable intersection of preimages of $\{x\}$. Conversely, if $\{f\}$ is closed in $X^{\mathbb{N}}$, then $\{f(0)\}$ is closed as its preimage under updating coordinate $0$. $\blacksquare$

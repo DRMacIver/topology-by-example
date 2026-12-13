@@ -1,21 +1,15 @@
 ---
-name: Almost discrete spaces are scattered
+name: Every almost discrete space is scattered
 kind: implication
 hypotheses: [almost-discrete]
 conclusion: scattered
 status: lean
-lean: TopologyByExample.AlmostDiscreteSpace.scatteredSpace
-cross_ids:
-  pi-base: [T000573]
+lean: TopologyByExample.SampleTrivialResolutions.scattered_of_almostDiscrete
 ---
 ## Statement
 
-Every [almost discrete](../properties/almost-discrete.md) space is
-[scattered](../properties/scattered.md).
+Every [almost discrete](../properties/almost-discrete.md) space is [scattered](../properties/scattered.md).
 
 ## Proof
 
-In an almost discrete space every point but one is isolated, so the space is
-scattered by the theorem that
-[a space in which every point but one is isolated is scattered](one-non-isolated-point-scattered.md).
-$\blacksquare$
+Let $p$ be the unique non-isolated point of $X$, and let $S \subseteq X$ be nonempty. If $S$ contains any point $x \neq p$, then $\{x\}$ is open in $X$ and hence $x$ is isolated in $S$. Otherwise $S = \{p\}$, and $p$ is isolated in $S$. $\blacksquare$

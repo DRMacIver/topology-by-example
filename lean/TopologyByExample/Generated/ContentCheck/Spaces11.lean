@@ -200,6 +200,7 @@ public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+public import TopologyByExample.Theorems.SizeThreeGapResolutions
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
@@ -655,6 +656,9 @@ example : TopologyByExample.CountableDimensionalSpace TopologyByExample.CircleTw
 -- circle-two-origins: finite-dimensional = true
 example : TopologyByExample.FiniteDimensionalSpace TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.CircleTwoOrigins.finiteDimensional
+-- circle-two-origins: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.CircleTwoOrigins :=
+    TopologyByExample.SizeThreeGapResolutions.circleTwoOrigins_hasCountableDispersionSet
 -- circle-two-origins: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.WithOrigins.locallyArcConnectedSpace
@@ -777,6 +781,9 @@ example : FrechetUrysohnSpace TopologyByExample.CountableStar :=
 -- countable-star: h-space = true
 example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.CountableStar :=
     TopologyByExample.CWStar.admitsHSpaceStructure
+-- countable-star: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.CountableStar :=
+    TopologyByExample.SizeThreeGapResolutions.countableStar_hasCountableDispersionSet
 -- countable-star: locally-compact = false
 example : ¬(LocallyCompactSpace TopologyByExample.CountableStar) :=
     TopologyByExample.CWStar.not_locallyCompactSpace

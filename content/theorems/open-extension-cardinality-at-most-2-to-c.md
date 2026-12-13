@@ -1,18 +1,16 @@
 ---
-name: An open extension of a space of cardinality at most $2^{\mathfrak{c}}$ also
-  has cardinality at most $2^{\mathfrak{c}}$
+name: Open extensions and cardinality at most $2^{\mathfrak{c}}$
 kind: transfer
 operator: open-extension
-rule: all-implies
+rule: iff-all
 property: cardinality-at-most-2-to-c
 status: lean
-lean: TopologyByExample.cardinalityAtMostTwoToContinuum_openExtension
-lean_proof: TopologyByExample.cardinalityAtMostTwoToContinuum_openExtension h1
+lean: TopologyByExample.GapTransfers.cardinalityAtMostTwoToContinuum_openExtension_iff
 ---
 ## Statement
 
-The [open extension](../operators/open-extension.md) of a space of [cardinality at most $2^{\mathfrak{c}}$](../properties/cardinality-at-most-2-to-c.md) also has cardinality at most $2^{\mathfrak{c}}$.
+The [open extension](../operators/open-extension.md) of $X$ has [cardinality at most $2^{\mathfrak{c}}$](../properties/cardinality-at-most-2-to-c.md) if and only if $X$ does.
 
 ## Proof
 
-The open extension adds a single point, so $|X^*| = |X| + 1 \le 2^{\mathfrak{c}} + 1 = 2^{\mathfrak{c}}$ because $2^{\mathfrak{c}}$ is infinite. $\blacksquare$
+Adjoining a single point changes the cardinality by $1$, which does not affect whether it is at most $2^{\mathfrak{c}}$. $\blacksquare$

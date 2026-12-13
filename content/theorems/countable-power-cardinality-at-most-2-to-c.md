@@ -1,18 +1,16 @@
 ---
-name: A countable power of a space of cardinality at most $2^{\mathfrak{c}}$ also
-  has cardinality at most $2^{\mathfrak{c}}$
+name: Countable powers and cardinality at most $2^{\mathfrak{c}}$
 kind: transfer
 operator: countable-power
-rule: all-implies
+rule: iff-all
 property: cardinality-at-most-2-to-c
 status: lean
-lean: TopologyByExample.cardinalityAtMostTwoToContinuum_power
-lean_proof: TopologyByExample.cardinalityAtMostTwoToContinuum_power h1
+lean: TopologyByExample.GapTransfers.cardinalityAtMostTwoToContinuum_power_iff
 ---
 ## Statement
 
-The countable power $X^{\mathbb{N}}$ of a space $X$ of [cardinality at most $2^{\mathfrak{c}}$](../properties/cardinality-at-most-2-to-c.md) also has cardinality at most $2^{\mathfrak{c}}$.
+The [countable power](../operators/countable-power.md) $X^{\mathbb{N}}$ has [cardinality at most $2^{\mathfrak{c}}$](../properties/cardinality-at-most-2-to-c.md) if and only if $X$ does.
 
 ## Proof
 
-If $|X| \le 2^{\mathfrak{c}}$, then $|X^{\mathbb{N}}| = |X|^{\aleph_0} \le (2^{\mathfrak{c}})^{\aleph_0} = 2^{\mathfrak{c} \cdot \aleph_0} = 2^{\mathfrak{c}}$. $\blacksquare$
+Constant sequences inject $X$ into $X^{\mathbb{N}}$, giving the forward direction. Conversely, $(2^{\mathfrak{c}})^{\aleph_0} = 2^{\mathfrak{c} \cdot \aleph_0} = 2^{\mathfrak{c}}$. $\blacksquare$
