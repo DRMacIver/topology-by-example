@@ -6,7 +6,7 @@ Authors: Lucas Wiman, Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Solutions.TbeOp0316.Arc.Character
-import TopologyByExample.OpenProblems.Solutions.CompactAbelian.L2ConvolutionCompact
+import TopologyByExample.Theorems.CompactAbelian.L2ConvolutionCompact
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 
 /-!

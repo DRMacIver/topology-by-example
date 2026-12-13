@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.CommonEigen
+public import TopologyByExample.Theorems.CompactAbelian.CommonEigen
 public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Analysis.Real.Cardinality
