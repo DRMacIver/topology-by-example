@@ -380,7 +380,7 @@ table.grid td.stub a { padding: 0.35rem 0.1rem; }
 
 .grid-pins-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
 .pins-label { font-weight: 600; color: var(--muted); font-size: 0.84rem; }
-.grid-pin-pill { display: inline-flex; align-items: center; gap: 0.25rem; border-radius: 999px;
+.grid-pin-pill { display: inline-flex; align-items: center; gap: 0.25rem; border-radius: 4px;
   padding: 0.14rem 0.45rem 0.14rem 0.6rem; font-size: 0.82rem; border: 1px solid var(--rule-strong); }
 .grid-pin-pill.pin-t { border-color: #2f7d4b; background: color-mix(in srgb, #2f7d4b 13%, var(--bg)); }
 .grid-pin-pill.pin-f { border-color: #b4532a; background: color-mix(in srgb, #b4532a 12%, var(--bg)); }
@@ -393,7 +393,7 @@ table.grid td.stub a { padding: 0.35rem 0.1rem; }
 .grid-suggest-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-bottom: 0.65rem; }
 .suggest-label { font-weight: 600; color: var(--muted); font-size: 0.82rem; margin-right: 0.1rem; }
 .grid-suggest-pill { display: inline-flex; align-items: center; gap: 0.22rem; background: var(--bg); color: var(--fg);
-  border: 1px dashed var(--rule-strong); border-radius: 999px; padding: 0.14rem 0.55rem 0.14rem 0.45rem;
+  border: 1px dashed var(--rule-strong); border-radius: 4px; padding: 0.14rem 0.55rem 0.14rem 0.45rem;
   font: inherit; font-size: 0.82rem; cursor: pointer; transition: border-color 0.12s, background-color 0.12s; }
 .grid-suggest-pill:hover, .grid-suggest-pill:focus-visible { border-style: solid; border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 8%, var(--bg)); }
@@ -434,7 +434,7 @@ table.dynamic-grid td.col-determined a:hover,
 table.dynamic-grid td.col-determined a:focus-visible { opacity: 0.85; background: var(--surface-2); }
 .grid-req { font-size: 0.78rem; color: var(--muted); font-weight: 400; white-space: nowrap; }
 .grid-more-btn { margin-left: 0.35rem; border: 1px solid var(--rule-strong); background: var(--surface);
-  color: var(--muted); border-radius: 999px; padding: 0.04rem 0.45rem; font-size: 0.76rem;
+  color: var(--muted); border-radius: 4px; padding: 0.04rem 0.45rem; font-size: 0.76rem;
   font-weight: 500; cursor: pointer; white-space: nowrap; vertical-align: middle; }
 .grid-more-btn:hover { background: var(--surface-2); color: var(--fg); border-color: var(--accent); }
 .grid-more-btn[aria-expanded="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -490,7 +490,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .decide h3 { margin-top: 0.6rem; }
 .decide p { margin: 0.3rem 0; }
 .toggles { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; font-family: var(--sans); font-size: 0.92rem; }
-.toggle { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--rule-strong); border-radius: 999px;
+.toggle { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--rule-strong); border-radius: 4px;
   padding: 0.25rem 0.7rem; background: var(--bg); cursor: pointer; }
 .toggle:has(input:checked) { border-color: var(--accent); }
 .toggle-state { font-size: 0.85em; color: var(--muted); min-width: 2.6em; }
@@ -563,7 +563,7 @@ details.dag-list ul.imp-list { margin-top: 0.4rem; }
 ul.stats { list-style: none; padding: 0; margin: 1.2rem 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: var(--wide);
   font-family: var(--sans); font-size: 0.92rem; }
 ul.stats li { margin: 0; }
-ul.stats a { display: block; padding: 0.35rem 0.8rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface);
+ul.stats a { display: block; padding: 0.35rem 0.8rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface);
   text-decoration: none; color: var(--fg); }
 ul.stats a:hover { border-color: var(--accent); }
 ul.stats strong { font-size: 1.05em; }
@@ -821,7 +821,7 @@ table.op-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--rule
 
 .op-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0.6rem; font-family: var(--sans); }
 .op-pill { display: inline-block; font-family: var(--sans); font-size: 0.76rem; font-weight: 600; line-height: 1.3;
-  padding: 0.16rem 0.5rem; border-radius: 999px; border: 1px solid var(--rule-strong); background: var(--surface);
+  padding: 0.16rem 0.5rem; border-radius: 4px; border: 1px solid var(--rule-strong); background: var(--surface);
   color: var(--fg); white-space: nowrap; }
 .op-pill-id { font-family: var(--mono); background: var(--surface-2); }
 .op-status-open { border-color: var(--accent); color: var(--accent); background: transparent; }
