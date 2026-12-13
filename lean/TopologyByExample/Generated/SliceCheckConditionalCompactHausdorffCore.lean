@@ -48,6 +48,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactGroupCcc
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
 public import TopologyByExample.Theorems.CompactHausdorffClasses
@@ -697,25 +698,22 @@ theorem propLogic155 (P1 P2 P3 P4 P5 : Prop) : (P2) → (¬(P5)) → ((((P2) →
 theorem propLogic156 (P1 P2 P3 P4 P5 : Prop) : (P5) → (P4) → (P3) → (¬(P2)) → ((P1) → (P5) → (P4) → (P3) → (P2)) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic157 (P1 P2 P3 : Prop) : (¬(P2)) → (¬(P1)) → ((P3) → (¬(P2)) → (P1)) → (¬(P3)) := by
+theorem propLogic157 (P1 P2 P3 P4 P5 : Prop) : (P5) → (P4) → (¬(P3)) → ((((P5) → (P4) → (P1) → (P3)) ∧ ((P5) → (P4) → (P1) → (P2)))) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic158 (P1 P2 P3 P4 P5 : Prop) : (P5) → (P4) → (¬(P3)) → ((((P5) → (P4) → (P1) → (P3)) ∧ ((P5) → (P4) → (P1) → (P2)))) → (¬(P1)) := by
+theorem propLogic158 (P1 P2 : Prop) : (P2) → ((((P2) → (P1)))) → (P1) := by
   classical
   tauto
-theorem propLogic159 (P1 P2 : Prop) : (P2) → ((((P2) → (P1)))) → (P1) := by
+theorem propLogic159 (P1 P2 P3 : Prop) : (¬(P1)) → (P3) → ((((P3) → (P1) ∨ (P2)))) → (P2) := by
   classical
   tauto
-theorem propLogic160 (P1 P2 P3 : Prop) : (¬(P1)) → (P3) → ((((P3) → (P1) ∨ (P2)))) → (P2) := by
+theorem propLogic160 (P1 P2 P3 P4 P5 P6 P7 P8 P9 : Prop) : (P2) → (P9) → (¬(P5)) → (¬(P6)) → ((((P2) → (P9) → (P3) → (P5) ∨ (P6)) ∧ ((P1) → (P8) → (P3) → (P4) ∨ (P7)))) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic161 (P1 P2 P3 P4 P5 P6 P7 P8 P9 : Prop) : (P2) → (P9) → (¬(P5)) → (¬(P6)) → ((((P2) → (P9) → (P3) → (P5) ∨ (P6)) ∧ ((P1) → (P8) → (P3) → (P4) ∨ (P7)))) → (¬(P3)) := by
+theorem propLogic161 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P2) → (¬(P4)) → (¬(P5)) → ((((P1) → (P2) → (P4) → (P3)) ∧ ((P1) → (P2) → (P5) → (P3)) ∧ ((P1) → (P2) → (P3) → (P4) ∨ (P5)))) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic162 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P2) → (¬(P4)) → (¬(P5)) → ((((P1) → (P2) → (P4) → (P3)) ∧ ((P1) → (P2) → (P5) → (P3)) ∧ ((P1) → (P2) → (P3) → (P4) ∨ (P5)))) → (¬(P3)) := by
-  classical
-  tauto
-theorem propLogic163 (P1 P2 P3 P4 P5 P6 P7 P8 P9 : Prop) : (P1) → (P8) → (¬(P4)) → (¬(P7)) → ((((P1) → (P8) → (P3) → (P4) ∨ (P7)) ∧ ((P2) → (P9) → (P3) → (P5) ∨ (P6)))) → (¬(P3)) := by
+theorem propLogic162 (P1 P2 P3 P4 P5 P6 P7 P8 P9 : Prop) : (P1) → (P8) → (¬(P4)) → (¬(P7)) → ((((P1) → (P8) → (P3) → (P4) ∨ (P7)) ∧ ((P2) → (P9) → (P3) → (P5) ∨ (P6)))) → (¬(P3)) := by
   classical
   tauto
 
@@ -892,6 +890,12 @@ theorem «conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (
 theorem «conditional_rule.cardinality-less-than-c-implies-cardinality-at-most-c» (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
     Cardinal.mk X ≤ Cardinal.continuum :=
   TopologyByExample.CompactHausdorff.cardinalityLessThanContinuum_le h1
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.compact-admits-group-implies-ccc» (X : Type _) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+  TopologyByExample.compact_admitsGroup_implies_ccc
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1426,6 +1430,12 @@ theorem «conditional_rule.discrete-implies-scattered» (X : Type _) [Topologica
 theorem «conditional_rule.discrete-implies-zero-dimensional» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
     ZeroDimensionalSpace X :=
   inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.discrete-nonempty-implies-admits-topological-group-structure» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] [Nonempty X] :
+    TopologyByExample.AdmitsTopologicalGroupStructure X :=
+  TopologyByExample.discrete_nonempty_admitsTopologicalGroupStructure
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]

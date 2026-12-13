@@ -114,6 +114,7 @@ public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactCountablyCompact
+public import TopologyByExample.Theorems.CompactGroupCcc
 public import TopologyByExample.Theorems.CompactHausdorffBatch13NSVOCA
 public import TopologyByExample.Theorems.CompactHausdorffBatch13WatsonFleissner
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
@@ -5733,19 +5734,17 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_countable_chain_condition : ∀ S : Set (Set Empty), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := (i_3 v_separable)
     exact v_countable_chain_condition
   have s2 : ∀ S : Set (Set Unit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
-      intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Unit) → TopologicalSpace.SeparableSpace Unit := by
-      intro h1
-      exact (inferInstance : TopologicalSpace.SeparableSpace Unit)
-    have v_separable : TopologicalSpace.SeparableSpace Unit := (i_2 v_second_countable)
-    have i_3 : (TopologicalSpace.SeparableSpace Unit) → ∀ S : Set (Set Unit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
-      intro h1
-      exact (TopologyByExample.countableChainCondition_of_separableSpace : ∀ S : Set (Set Unit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
-    have v_countable_chain_condition : ∀ S : Set (Set Unit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := (i_3 v_separable)
+    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
+    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Unit := TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique
+    have i_2 : (CompactSpace Unit) → (TopologyByExample.AdmitsTopologicalGroupStructure Unit) → ∀ S : Set (Set Unit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+      intro h1 h2
+      exact (TopologyByExample.compact_admitsGroup_implies_ccc : ∀ S : Set (Set Unit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    have v_countable_chain_condition : ∀ S : Set (Set Unit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := (i_2 v_compact v_admits_topological_group_structure)
     exact v_countable_chain_condition
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.countableChainCondition_iff h.some).2 s1

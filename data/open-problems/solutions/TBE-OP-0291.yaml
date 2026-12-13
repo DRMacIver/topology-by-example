@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0291
+resolution: disproved
+date: "2026-12-13"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HomogeneousCellularity.not_vanMillHomogeneousCompactCellularityBound
+notes: >-
+  Disproved in ZFC. For any proposed cardinal bound μ, taking κ = max(ℵ₀, μ⁺) in
+  the RowSpace κ construction yields a zero-dimensional, compact Hausdorff,
+  homogeneous space of cellularity κ > μ, showing that there is no cardinal upper
+  bound on the cellularity of homogeneous compacta. Original mathematical proof
+  (van-douwen.tex) by GPT-6.3 Astra; verification and Lean 4 formalization by
+  Gemini 4 Neon.

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-5614
+resolution: disproved
+date: '2026-12-13'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ArithmeticBihomogeneity.golomb
+notes: >-
+  No. A homeomorphism interchanging any prescribed pair of points would give
+  homogeneity. This contradicts the existing GolombSpace.not_homogeneous theorem.

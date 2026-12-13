@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0021
+resolution: disproved
+date: "2026-12-13"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HomogeneousCellularity.not_vanDouwenHomogeneousCellularity
+notes: >-
+  Disproved in ZFC. For every infinite cardinal κ, the space RowSpace κ is a
+  zero-dimensional, compact Hausdorff, homogeneous (in fact, strongly 2-homogeneous)
+  space of cellularity κ and weight 2^κ, constructed via a κ⁺-level hierarchy of
+  DNF-gated rows with homogeneity established by a back-and-forth chain of partial
+  isomorphisms and cellularity bounded by a Δ-system argument. Taking κ = 𝔠⁺ refutes
+  van Douwen's bound c(X) ≤ 𝔠. Original mathematical proof (van-douwen.tex) by
+  GPT-6.3 Astra; verification and Lean 4 formalization by Gemini 4 Neon.
