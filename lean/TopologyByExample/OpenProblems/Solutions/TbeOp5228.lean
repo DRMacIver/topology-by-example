@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.Theorems.SeqCompactProduct
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
 public import TopologyByExample.OpenProblems.Solutions.Sweep30E1Witnesses
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.LongCircle

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3380
+resolution: disproved
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AlexManifolds.not_3380
+notes: >-
+  The Hilbert cube is a homogeneous metric continuum without property C,
+  since it is strongly infinite-dimensional. Every closed partition admits
+  maps with arbitrarily small fibers onto compact Euclidean subspaces.
+  Shifted grids give property C for these targets, ruling out the
+  Alexandroff condition.

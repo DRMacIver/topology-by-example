@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1128
+resolution: disproved
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0659.not_at536RegularClosedImageOfGroup
+notes: >-
+  The Fort space on the discrete reals refutes all three cases of Open Problem 5.3.6 (TBE-OP-0659,
+  TBE-OP-1128 and TBE-OP-1933). Choose one lift of each isolated point. Closedness gives finite
+  colourings of the lifts at every identity neighbourhood, with same-coloured lifts close on both
+  sides. A monochromatic triangle then places one group element in two different fibres. The
+  triangle uses Lucas Wiman’s formalization of Ramsey’s theorem in TbeOp3455. Claude Opus 5.5
+  reviewed the Lean proof.

@@ -1,15 +1,17 @@
 ---
-name: Every Noetherian scattered space is finite
+name: Scattered Noetherian spaces are finite
 kind: implication
 hypotheses: [noetherian, scattered]
 conclusion: finite
 status: lean
-lean: TopologyByExample.SampleTrivialResolutions.finite_of_noetherian_scattered
+lean: TopologyByExample.NoetherianValues.finite_of_scattered
 ---
 ## Statement
 
-Every [Noetherian](../properties/noetherian.md) [scattered](../properties/scattered.md) space is [finite](../properties/finite.md).
+Every [scattered](../properties/scattered.md) [Noetherian](../properties/noetherian.md) space is [finite](../properties/finite.md).
 
 ## Proof
 
-Suppose toward a contradiction that $X$ is infinite. By Noetherianity, choose a minimal infinite closed subset $K \subseteq X$. Since $X$ is scattered, $K$ has an isolated point $x \in K$, witnessed by an open set $V$ with $V \cap K = \{x\}$. Then $K \setminus V = K \setminus \{x\}$ is a proper closed subset of $K$ that is still infinite, contradicting the minimality of $K$. $\blacksquare$
+Suppose $X$ is infinite. By the descending chain condition on closed sets, there is a minimal infinite closed subset $C$. Every open set meeting $C$ contains all but finitely many points of $C$, since its complement in $C$ is a proper closed subset of $C$.
+
+Thus $C$ has no isolated point, contrary to scatteredness. $\blacksquare$

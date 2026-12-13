@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.ExtremallyDisconnected
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedRS
 public import TopologyByExample.Theorems.Disconnectedness
 
 /-!

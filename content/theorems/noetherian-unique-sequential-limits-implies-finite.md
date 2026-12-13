@@ -1,10 +1,10 @@
 ---
-name: Every Noetherian space with unique sequential limits is finite
+name: Noetherian spaces with unique sequential limits are finite
 kind: implication
 hypotheses: [noetherian, unique-sequential-limits]
 conclusion: finite
 status: lean
-lean: TopologyByExample.SampleTrivialResolutions.finite_of_noetherian_uniqueSequentialLimits
+lean: TopologyByExample.NoetherianValues.finite
 ---
 ## Statement
 
@@ -12,4 +12,6 @@ Every [Noetherian](../properties/noetherian.md) space with [unique sequential li
 
 ## Proof
 
-Suppose toward a contradiction that $X$ is infinite. By the descending chain condition on closed sets in a Noetherian space, choose a minimal infinite closed subset $K \subseteq X$. Every proper closed subset of $K$ is finite. Pick an injective sequence $(x_n)$ in $K$. For any $y \in K$ and any open neighbourhood $U$ of $y$, $K \setminus U$ is a proper closed subset of $K$, hence finite, so $x_n \in U$ for all sufficiently large $n$. Thus $(x_n)$ converges to every point of $K$, contradicting unique sequential limits since $K$ contains at least two distinct points. $\blacksquare$
+Suppose $X$ is infinite. By the descending chain condition on closed sets, there is a minimal infinite closed subset $C$. Every open set meeting $C$ contains all but finitely many points of $C$, since its complement in $C$ is a proper closed subset of $C$.
+
+Choose a sequence of distinct points in $C$. Each neighbourhood of each point of $C$ contains all but finitely many terms, so every point of $C$ is a limit of this sequence. This contradicts uniqueness. $\blacksquare$

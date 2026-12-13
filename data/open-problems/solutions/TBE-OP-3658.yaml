@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3658
+resolution: disproved
+date: "2026-12-12"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AlexManifolds.not_3658
+notes: >-
+  The strongly infinite-dimensional Hilbert cube contains no nondegenerate
+  compact Alexandroff WID-manifold. On any closed partition of any compact
+  subspace, finitely many continuous real coordinates give an omega-map for
+  the prescribed cover. The compact image has property C, hence is weakly
+  infinite-dimensional.

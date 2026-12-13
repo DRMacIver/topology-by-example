@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0857
+resolution: disproved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0857.not_at471FirstCountableTychonoffEmbedsInFrechetGroup
+notes: >-
+  TbeOp0857.not_isEmbedding shows that the Mrówka–Isbell space of any infinite maximal almost
+  disjoint family on ℕ has no embedding into a Hausdorff Fréchet–Urysohn topological group. Given an
+  embedding, translate the images of distinct members of the family towards the identity along a
+  nontrivial convergent sequence. The Fréchet–Urysohn property gives a diagonal sequence converging
+  to the identity, in the manner of Nyikos's argument that Fréchet–Urysohn groups are α₄. Maximality
+  gives a cluster point of the selected isolated points, contradicting closed discreteness of the
+  points attached to the family. The compact case of the question is not addressed. Claude Fable 5.2
+  wrote the proof and Claude Opus 5.5 reviewed the mathematics and the Lean independently.

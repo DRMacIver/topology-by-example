@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.Theorems.PolishSpacesCore
+public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
 public import TopologyByExample.OpenProblems.Solutions.TbeOp5666
 
 /-!

@@ -1,19 +1,21 @@
 ---
-name: Open extensions of nonempty spaces and almost discreteness
+name: Almost discrete open extensions
 kind: transfer
 operator: open-extension
 conditions: [arg1.nonempty]
 clauses:
-  - [~arg1.discrete, result.almost-discrete]
   - [~result.almost-discrete, arg1.discrete]
+  - [~arg1.discrete, result.almost-discrete]
 status: lean
-lean: TopologyByExample.GapTransfers.almostDiscreteSpace_openExtension_iff
-lean_proof: "⟨fun h ↦ (let _ := h; TopologyByExample.GapTransfers.almostDiscreteSpace_openExtension_iff.2 h), fun h ↦ TopologyByExample.GapTransfers.almostDiscreteSpace_openExtension_iff.1 h⟩"
+lean: TopologyByExample.OpenExtension.almost_iff
+lean_proof: >-
+  ⟨TopologyByExample.OpenExtension.almost_iff.mp,
+  TopologyByExample.OpenExtension.almost_iff.mpr⟩
 ---
 ## Statement
 
-For nonempty $X$, the [open extension](../operators/open-extension.md) of $X$ is [almost discrete](../properties/almost-discrete.md) if and only if $X$ is [discrete](../properties/discrete.md).
+For nonempty $X$, the [open extension](../operators/open-extension.md) $X^{\triangledown}$ is [almost discrete](../properties/almost-discrete.md) if and only if $X$ is [discrete](../properties/discrete.md).
 
 ## Proof
 
-When $X$ is nonempty, the adjoined point is not isolated, and a point of $X$ is isolated in the open extension if and only if it is isolated in $X$. $\blacksquare$
+The new point is nonisolated since its only neighbourhood is the whole space. An old point is isolated exactly when it is isolated in $X$, because $X$ is open in the extension. Hence only the new point is nonisolated exactly when all old points are isolated. $\blacksquare$

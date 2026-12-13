@@ -644,6 +644,20 @@ ul.refs { font-size: 0.95rem; padding-left: 1.2rem; }
 .proof-refs .refs-label { margin: 0.6rem 0 0; font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .proof-refs ul.refs { margin-top: 0.2rem; }
 
+/* ----- bibliography page */
+
+ul.bib-entries { list-style: none; padding-left: 0; margin-top: 1.2rem; }
+.bib-entry { border-top: 1px solid var(--rule); padding: 0.85rem 0; scroll-margin-top: 1rem; }
+.bib-entry:target { background: linear-gradient(to right, var(--target), transparent 70%); padding-left: 0.5rem; margin-left: -0.5rem; }
+.bib-citation { margin: 0; }
+.bib-uses { margin: 0.35rem 0 0; font-family: var(--sans); font-size: 0.86rem; color: var(--muted); }
+.bib-uses-label { font-weight: 600; color: var(--ink); }
+details.bib-uses summary { cursor: pointer; color: var(--accent); padding: 0.15rem 0; }
+.bib-uses-group { margin: 0.45rem 0 0.2rem 0.75rem; }
+.bib-uses-heading { margin: 0.25rem 0 0.15rem; font-weight: 600; font-size: 0.82rem; color: var(--ink); }
+ul.bib-uses-list { margin: 0.1rem 0 0.3rem; padding-left: 1.2rem; line-height: 1.45; }
+.bib-loc { color: var(--muted); font-size: 0.92em; }
+
 /* ----- the Lean library pages */
 
 pre.lean { font-family: var(--mono); font-size: 0.84rem; line-height: 1.45; background: var(--surface);

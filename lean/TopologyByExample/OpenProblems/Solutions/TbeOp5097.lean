@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
 public import TopologyByExample.OpenProblems.Solutions.TbeOp5609
 public import TopologyByExample.Theorems.TriageBatch9Theorems
 

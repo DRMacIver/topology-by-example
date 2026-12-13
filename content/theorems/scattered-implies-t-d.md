@@ -1,10 +1,10 @@
 ---
-name: Every scattered space is T_D
+name: 'Scattered spaces are $T_D$'
 kind: implication
 hypotheses: [scattered]
 conclusion: t-d
 status: lean
-lean: TopologyByExample.SampleTrivialResolutions.tdSpace_of_scattered
+lean: TopologyByExample.ScatteredGaps.td
 ---
 ## Statement
 
@@ -12,4 +12,4 @@ Every [scattered](../properties/scattered.md) space is [$T_D$](../properties/t-d
 
 ## Proof
 
-Let $x \in X$ and $F = \overline{\{x\}}$. Because $X$ is scattered, $F$ has an isolated point $y \in F$, witnessed by an open set $V$ with $V \cap F = \{y\}$. Since $y \in \overline{\{x\}}$ and $V$ is an open neighbourhood of $y$, we must have $x \in V$, hence $x \in V \cap F = \{y\}$ and $x = y$. Thus $\{x\} = V \cap \overline{\{x\}}$ is locally closed. $\blacksquare$
+For any point $x$, the nonempty set $\overline{\{x\}}$ has an isolated point $y$. An open set isolating $y$ in this closure must contain $x$, so $y=x$. Thus $\{x\}=U\cap\overline{\{x\}}$ for an open set $U$, so $\{x\}$ is locally closed. $\blacksquare$

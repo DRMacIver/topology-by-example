@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.DeletedFortCube
-public import TopologyByExample.Theorems.IndiscreteCardinality
-public import TopologyByExample.Theorems.ExcludedPointTopologies
+public import Mathlib.Topology.WithTopology
+public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Theorems.FortSpaces

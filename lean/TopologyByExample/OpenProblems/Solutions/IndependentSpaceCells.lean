@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
+public import TopologyByExample.OpenProblems.FrontierMined.NamedDEF
+public import TopologyByExample.OpenProblems.FrontierMined.NamedRS
+public import TopologyByExample.OpenProblems.FrontierMined.NamedTUVWXYZ
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 import TopologyByExample.Spaces.FranklinRajagopalanPower
 

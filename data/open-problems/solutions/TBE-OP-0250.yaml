@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0250
+resolution: literature_resolution
+date: '2026-12-12'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0250.proved
+notes: >-
+  R. Mańka, Results and Problems in Fixed Point Theory for Tree-Like Continua, Topology Proceedings
+  39 (2012), p. 114, Theorem 1.4, explicitly confirms Bellamy’s Conjecture 1. The paper gives a
+  proof indication and refers to work in preparation. The formal proof supplies the details
+  independently via hereditary unicoherence and rooted subcontinua. Claude Opus 5.5 reviewed the
+  Lean proof.

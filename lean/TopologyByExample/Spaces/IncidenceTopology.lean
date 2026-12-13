@@ -15,7 +15,9 @@ public import TopologyByExample.Theorems.PolishSpacesProperties
 The blocks are left translates of a set in a group. A nonempty open set contains
 everything outside finitely many blocks and finitely many points. On each block
 the open set is either empty or cofinite. Every subset is compact. When distinct
-blocks meet finitely and each is infinite, a homeomorphism permutes the blocks.
+blocks meet finitely and each is infinite, a homeomorphism carries each block
+onto a block. Thus the number of blocks through a pair of distinct points,
+and the spectrum of all such numbers, are topological invariants.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -226,9 +228,11 @@ private theorem whole {A : Set (Point S)} (ha : IsClosed A) {i : G}
   have ht := (isOpen_iff.mp ha.isOpen_compl).2 i x he hx
   rwa [sdiff_compl, inter_comm] at ht
 
-/-- Homeomorphisms permute the blocks. -/
-theorem map_block (h : Labels S) (hc : FC G) (f : Point S ≃ₜ Point S) (i : G) :
-    ∃ j : G, f '' block S i = block S j := by
+variable {T : Set G}
+
+/-- A homeomorphism between incidence spaces carries each block onto a block. -/
+theorem map_block_between (h : Labels S) (ht : Labels T) (hc : FC G)
+    (f : Point S ≃ₜ Point T) (i : G) : ∃ j : G, f '' block S i = block T j := by
   let A := f '' block S i
   have ha : IsClosed A := f.isClosedMap _ (block_closed h hc i)
   have hi : A.Infinite := (block_inf h i).image f.injective.injOn
@@ -242,19 +246,24 @@ theorem map_block (h : Labels S) (hc : FC G) (f : Point S ≃ₜ Point S) (i : G
       exact f.injective hy' ▸ hy
     exact not_small h hc (hs ▸ block_small i)
   have hs : Small A := by simpa using (isOpen_iff.mp ha.isOpen_compl).1 hn
-  have hex : ∃ j, (A ∩ block S j).Infinite := by
+  have hex : ∃ j, (A ∩ block T j).Infinite := by
     by_contra! hh
     exact hi (by simpa using hs.finite_of_inter (B := A) hh)
   obtain ⟨j, hj⟩ := hex
   have hsub := whole ha hj
   refine ⟨j, Subset.antisymm ?_ hsub⟩
   apply image_subset_iff.mpr
-  apply whole ((block_closed h hc j).preimage f.continuous)
+  apply whole ((block_closed ht hc j).preimage f.continuous)
   intro hfin
   apply hj
   refine (hfin.image f).subset ?_
   rintro y ⟨⟨z, hz, rfl⟩, hy⟩
   exact ⟨z, ⟨hy, hz⟩, rfl⟩
+
+/-- Homeomorphisms permute the blocks. -/
+theorem map_block (h : Labels S) (hc : FC G) (f : Point S ≃ₜ Point S) (i : G) :
+    ∃ j : G, f '' block S i = block S j :=
+  map_block_between h h hc f i
 
 omit [Infinite G] in
 /-- Different blocks are indexed by different elements. -/
@@ -313,6 +322,47 @@ private theorem shared_count (x y : Point S) :
     · simpa [block, mul_assoc] using hu.2
     · simp [mul_assoc]
 
+/-- The multiplicity of a difference counts the blocks through the corresponding pair
+of points. It is preserved even when the two label sets differ. -/
+theorem pair_count_eq (h : Labels S) (ht : Labels T) (hc : FC G)
+    (f : Point S ≃ₜ Point T) (x y : Point S) :
+    (pairs S (x.val⁻¹ * y.val)).ncard = (pairs T ((f x).val⁻¹ * (f y).val)).ncard := by
+  rw [← shared_count, ← shared_count]
+  choose p hp using map_block_between h ht hc f
+  have mem (i) (x) : f x ∈ block T (p i) ↔ x ∈ block S i := by
+    rw [← hp]; simp
+  refine ncard_congr (fun i _ ↦ p i) (fun i hi ↦
+    ⟨(mem i x).mpr hi.1, (mem i y).mpr hi.2⟩) ?_ ?_
+  · intro i j _ _ he
+    apply block_injective h hc
+    exact f.injective.image_injective (by rw [hp, hp, he])
+  · intro j hj
+    obtain ⟨i, hi⟩ := map_block_between ht h hc f.symm j
+    have he : p i = j := by
+      apply block_injective ht hc
+      rw [← hp, ← hi, image_image]
+      simp
+    subst j
+    exact ⟨i, ⟨(mem i x).mp hj.1, (mem i y).mp hj.2⟩, rfl⟩
+
+private theorem spectrum_subset (hs : Labels S) (ht : Labels T) (hc : FC G)
+    (e : Point S ≃ₜ Point T) :
+    {k : ℕ | ∃ d : G, d ≠ 1 ∧ (pairs S d).ncard = k} ⊆
+      {k : ℕ | ∃ d : G, d ≠ 1 ∧ (pairs T d).ncard = k} := by
+  rintro k ⟨d, hd, rfl⟩
+  refine ⟨(e ⟨1⟩).val⁻¹ * (e ⟨d⟩).val, ?_, ?_⟩
+  · intro he
+    exact hd (congrArg Point.val (e.injective (Point.ext (inv_mul_eq_one.mp he))).symm)
+  · simpa using (pair_count_eq hs ht hc e ⟨1⟩ ⟨d⟩).symm
+
+/-- The spectrum of label multiplicities of nonidentity differences is a topological
+invariant of the incidence space. -/
+theorem spectrum_eq (hs : Labels S) (ht : Labels T) (hc : FC G)
+    (e : Point S ≃ₜ Point T) :
+    {k : ℕ | ∃ d : G, d ≠ 1 ∧ (pairs S d).ncard = k} =
+      {k : ℕ | ∃ d : G, d ≠ 1 ∧ (pairs T d).ncard = k} :=
+  Subset.antisymm (spectrum_subset hs ht hc e) (spectrum_subset ht hs hc e.symm)
+
 /-- A homeomorphism preserves right differences up to inversion. -/
 theorem preserves (h : Labels S) (hc : FC G) (f : Point S ≃ₜ Point S) (x y : Point S) :
     (f x).val⁻¹ * (f y).val = x.val⁻¹ * y.val ∨
@@ -322,22 +372,6 @@ theorem preserves (h : Labels S) (hc : FC G) (f : Point S ≃ₜ Point S) (x y :
   have hn : (f x).val ≠ (f y).val := fun h ↦ he (f.injective (Point.ext h))
   have hn' : x.val ≠ y.val := fun h ↦ he (Point.ext h)
   apply h.distinguish _ (by simp [inv_mul_eq_one, hn]) _ (by simp [inv_mul_eq_one, hn'])
-  rw [← shared_count, ← shared_count, eq_comm]
-  choose p hp using map_block h hc f
-  have mem (i) (x) : f x ∈ block S (p i) ↔ x ∈ block S i := by
-    rw [← hp]; simp
-  refine ncard_congr (fun i _ ↦ p i) (fun i hi ↦
-    ⟨(mem i x).mpr hi.1, (mem i y).mpr hi.2⟩) ?_ ?_
-  · intro i j _ _ he
-    apply block_injective h hc
-    exact f.injective.image_injective (by rw [hp, hp, he])
-  · intro j hj
-    obtain ⟨i, hi⟩ := map_block h hc f.symm j
-    have he : p i = j := by
-      apply block_injective h hc
-      rw [← hp, ← hi, image_image]
-      simp
-    subst j
-    exact ⟨i, ⟨(mem i x).mp hj.1, (mem i y).mp hj.2⟩, rfl⟩
+  exact (pair_count_eq h h hc f x y).symm
 
 end TopologyByExample.Spaces.Incidence

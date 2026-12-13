@@ -1,16 +1,18 @@
 ---
-name: Open extensions and countable tightness
+name: Countable tightness and open extensions
 kind: transfer
 operator: open-extension
 rule: iff-all
 property: countable-tightness
 status: lean
-lean: TopologyByExample.GapTransfers.countablyTightSpace_openExtension_iff
+lean: TopologyByExample.OpenExtension.tightness_iff
 ---
 ## Statement
 
-The [open extension](../operators/open-extension.md) of $X$ has [countable tightness](../properties/countable-tightness.md) if and only if $X$ does.
+The [open extension](../operators/open-extension.md) $X^{\triangledown}$ has [countable tightness](../properties/countable-tightness.md) if and only if $X$ has countable tightness.
 
 ## Proof
 
-$X$ embeds into its open extension, reflecting countable tightness. Conversely, the adjoined point lies in the closure of any nonempty set (hence of a singleton), while points of $X$ have $X$ as an open neighbourhood so their closures depend only on traces in $X$. $\blacksquare$
+Countable tightness passes to every subspace, since the subspace closure of a set is the trace of its ambient closure.
+
+For an old point $x$ in the closure of $A$, openness of $X$ gives $x\in\overline{A\cap X}$ in $X$. A countable witness in $A\cap X$ still works in the extension. For the added point, any singleton from the nonempty set $A$ suffices because the whole space is its only neighbourhood. $\blacksquare$

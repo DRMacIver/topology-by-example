@@ -253,12 +253,17 @@ theorem pt_notMem_connectedComponent_p (a : OmegaOne) : pt a ∉ connectedCompon
 
 /-- The space is not locally connected: the connected component of `p` is not open, since it
 contains no point `pt a`. -/
-theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace FortissimoSierpinski := fun _ ↦ by
-  have hc := ((isOpen_connectedComponent (x := p)) mem_connectedComponent).2
+theorem not_open_components : ¬∀ x : FortissimoSierpinski, IsOpen (connectedComponent x) := by
+  intro h
+  have hc := ((h p) mem_connectedComponent).2
   have : {a : OmegaOne | pt a ∉ connectedComponent p} = univ :=
     eq_univ_of_forall pt_notMem_connectedComponent_p
   rw [this] at hc
   exact not_countable_univ hc
+
+/-- Local connectedness would make all components open. -/
+theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace FortissimoSierpinski :=
+  fun _ ↦ not_open_components fun _ ↦ isOpen_connectedComponent
 
 /-- The closure of `{q}` is `{p, q}`, whose interior is `{q}`: so `{q}` is regular open. -/
 theorem isRegularOpen_singleton_q : IsRegularOpen ({q} : Set FortissimoSierpinski) := by
