@@ -403,6 +403,7 @@ public import TopologyByExample.Spaces.GoodManifoldPart05
 public import TopologyByExample.Spaces.Gustin
 public import TopologyByExample.Spaces.HalfDisc
 public import TopologyByExample.Spaces.HalfOpenInterval
+public import TopologyByExample.Spaces.HartInfiniteLibrary
 public import TopologyByExample.Spaces.HartModifiedCocountable
 public import TopologyByExample.Spaces.HartModifiedProperties
 public import TopologyByExample.Spaces.HartModifiedSubspaces

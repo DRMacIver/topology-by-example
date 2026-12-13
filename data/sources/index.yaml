@@ -1340,3 +1340,18 @@
     translations and constants as continuous self-maps without assuming CH.
     The proof here uses a countable cover of the graph and also treats
     countable deletions in the domain.
+
+- id: hart-2025-infinite-library
+  kind: reference
+  authors: [Klaas Pieter Hart]
+  title: An Infinite Library
+  edition: arXiv preprint 2508.13325
+  year: 2025
+  publisher: null
+  isbn: null
+  url: https://arxiv.org/abs/2508.13325
+  notes: >-
+    Preprint dated August 2025. Constructs a regular (T3) non-completely-regular
+    space by sewing an infinite grid of copies of the Niemytzki plane along
+    rational and irrational x-axis points and adjoining a point at infinity;
+    every closed set is a G-delta set and every singleton is a zero-set.
