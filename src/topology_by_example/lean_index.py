@@ -139,6 +139,7 @@ _GENERATED_BASENAMES = frozenset({
     "ContentCheck",
     "SliceCheck",
     "MathlibCheck",
+    "CandidateTable",
     "CandidateCoverage",
     "AllWitnessRows",
     "WitnessCore",

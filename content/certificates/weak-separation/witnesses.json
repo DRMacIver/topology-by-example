@@ -1,0 +1,880 @@
+{
+  "format": "topology-by-example.sparse-witnesses.v1",
+  "module_prefix": "TopologyByExample.Slices.WeakSeparation",
+  "shared_theory_module": "TopologyByExample.Generated.StudyTheory",
+  "small_copies": true,
+  "witnesses": [
+    {
+      "pattern": "000000000000000",
+      "recipe": "sum(johnstone-dcpo, double-ultrafilter)"
+    },
+    {
+      "pattern": "000000000000001",
+      "recipe": "sum(odd-even, rank-extension)"
+    },
+    {
+      "pattern": "000000000010001",
+      "recipe": "sum(arens-space, poset-two-zeros)"
+    },
+    {
+      "pattern": "000000000011001",
+      "recipe": "sum(cross-fan, poset-two-zeros)"
+    },
+    {
+      "pattern": "000000000011101",
+      "recipe": "sum(odd-even, multi-fan)"
+    },
+    {
+      "pattern": "000000000100000",
+      "recipe": "sum(real-scott, novak-space)"
+    },
+    {
+      "pattern": "000000000100001",
+      "recipe": "sum(either-or, appert-space)"
+    },
+    {
+      "pattern": "000000000110001",
+      "recipe": "sum(odd-even, arens-space)"
+    },
+    {
+      "pattern": "000000000111001",
+      "recipe": "sum(odd-even, cross-fan)"
+    },
+    {
+      "pattern": "000000000111101",
+      "recipe": "hofmann-lawson-space"
+    },
+    {
+      "pattern": "000000001000000",
+      "recipe": "sum(odd-even, double-ultrafilter)"
+    },
+    {
+      "pattern": "000000001000001",
+      "recipe": "sum(telophase, sum(odd-even, noetherian-mad))"
+    },
+    {
+      "pattern": "000000001010001",
+      "recipe": "sum(telophase, sum(odd-even, franklin-compact))"
+    },
+    {
+      "pattern": "000000001011001",
+      "recipe": "sum(thomas-plank, poset-two-zeros)"
+    },
+    {
+      "pattern": "000000001011101",
+      "recipe": "sum(odd-even, telophase)"
+    },
+    {
+      "pattern": "000000001100000",
+      "recipe": "sum(odd-even, long-circle)"
+    },
+    {
+      "pattern": "000000001100001",
+      "recipe": "sum(odd-even, noetherian-mad)"
+    },
+    {
+      "pattern": "000000001110001",
+      "recipe": "sum(odd-even, franklin-compact)"
+    },
+    {
+      "pattern": "000000001111001",
+      "recipe": "sum(odd-even, thomas-plank)"
+    },
+    {
+      "pattern": "000000001111101",
+      "recipe": "real-scott"
+    },
+    {
+      "pattern": "000000010100000",
+      "recipe": "sum(novak-space, divisor-topology)"
+    },
+    {
+      "pattern": "000000010100001",
+      "recipe": "sum(appert-space, pseudocircle)"
+    },
+    {
+      "pattern": "000000011111101",
+      "recipe": "divisor-topology"
+    },
+    {
+      "pattern": "000000100000000",
+      "recipe": "sum(novak-space, poset-two-zeros)"
+    },
+    {
+      "pattern": "000000100000001",
+      "recipe": "sum(tight-novak, poset-two-zeros)"
+    },
+    {
+      "pattern": "000000100010001",
+      "recipe": "sum(poset-two-zeros, sum(ordinal-fan, franklin-compact))"
+    },
+    {
+      "pattern": "000000100011001",
+      "recipe": "sum(ordinal-fan, poset-two-zeros)"
+    },
+    {
+      "pattern": "000000100011101",
+      "recipe": "sum(multi-fan, left-ray-omega-one)"
+    },
+    {
+      "pattern": "000000100100000",
+      "recipe": "sum(either-or, novak-space)"
+    },
+    {
+      "pattern": "000000100100001",
+      "recipe": "sum(either-or, tight-novak)"
+    },
+    {
+      "pattern": "000000100110001",
+      "recipe": "sum(franklin-compact, omega-one-power-closed-extension)"
+    },
+    {
+      "pattern": "000000100111001",
+      "recipe": "sum(either-or, ordinal-fan)"
+    },
+    {
+      "pattern": "000000100111101",
+      "recipe": "omega-one-power-closed-extension"
+    },
+    {
+      "pattern": "000000101000000",
+      "recipe": "sum(poset-two-zeros, omega-one-times-successor)"
+    },
+    {
+      "pattern": "000000101000001",
+      "recipe": "sum(noetherian-mad, sum(long-ray, poset-two-zeros))"
+    },
+    {
+      "pattern": "000000101010001",
+      "recipe": "sum(poset-two-zeros, sum(long-ray, franklin-compact))"
+    },
+    {
+      "pattern": "000000101011001",
+      "recipe": "sum(fort-two-to-c, sum(long-ray, poset-two-zeros))"
+    },
+    {
+      "pattern": "000000101011101",
+      "recipe": "sum(long-ray, poset-two-zeros)"
+    },
+    {
+      "pattern": "000000101100000",
+      "recipe": "sum(either-or, omega-one-times-successor)"
+    },
+    {
+      "pattern": "000000101100001",
+      "recipe": "sum(noetherian-mad, omega-one-closed-extension)"
+    },
+    {
+      "pattern": "000000101110001",
+      "recipe": "sum(franklin-compact, omega-one-closed-extension)"
+    },
+    {
+      "pattern": "000000101111001",
+      "recipe": "sum(fort-two-to-c, omega-one-closed-extension)"
+    },
+    {
+      "pattern": "000000101111101",
+      "recipe": "omega-one-closed-extension"
+    },
+    {
+      "pattern": "000000110100000",
+      "recipe": "sum(novak-space, pseudocircle)"
+    },
+    {
+      "pattern": "000000110100001",
+      "recipe": "sum(tight-novak, pseudocircle)"
+    },
+    {
+      "pattern": "000001100000000",
+      "recipe": "sum(collapsed-spine, poset-two-zeros)"
+    },
+    {
+      "pattern": "000001100000001",
+      "recipe": "sum(either-or, rank-extension)"
+    },
+    {
+      "pattern": "000001100010001",
+      "recipe": "sum(multi-fan, sum(either-or, franklin-compact))"
+    },
+    {
+      "pattern": "000001100011001",
+      "recipe": "sum(poset-two-zeros, van-douwen-space)"
+    },
+    {
+      "pattern": "000001100011101",
+      "recipe": "sum(either-or, multi-fan)"
+    },
+    {
+      "pattern": "000001100100000",
+      "recipe": "sum(either-or, collapsed-spine)"
+    },
+    {
+      "pattern": "000001100100001",
+      "recipe": "sum(either-or, opc-arens-fort)"
+    },
+    {
+      "pattern": "000001100110001",
+      "recipe": "sum(franklin-compact, rationals-open-extension)"
+    },
+    {
+      "pattern": "000001100111001",
+      "recipe": "sum(either-or, van-douwen-space)"
+    },
+    {
+      "pattern": "000001100111101",
+      "recipe": "rationals-open-extension"
+    },
+    {
+      "pattern": "000001101000000",
+      "recipe": "sum(long-circle, poset-two-zeros)"
+    },
+    {
+      "pattern": "000001101000001",
+      "recipe": "sum(noetherian-mad, poset-two-zeros)"
+    },
+    {
+      "pattern": "000001101010001",
+      "recipe": "sum(poset-two-zeros, franklin-compact)"
+    },
+    {
+      "pattern": "000001101011001",
+      "recipe": "sum(fort-two-to-c, poset-two-zeros)"
+    },
+    {
+      "pattern": "000001101011101",
+      "recipe": "poset-two-zeros"
+    },
+    {
+      "pattern": "000001101100000",
+      "recipe": "sum(either-or, long-circle)"
+    },
+    {
+      "pattern": "000001101100001",
+      "recipe": "sum(either-or, noetherian-mad)"
+    },
+    {
+      "pattern": "000001101110001",
+      "recipe": "sum(either-or, franklin-compact)"
+    },
+    {
+      "pattern": "000001101111001",
+      "recipe": "sum(either-or, fort-two-to-c)"
+    },
+    {
+      "pattern": "000001101111101",
+      "recipe": "either-or"
+    },
+    {
+      "pattern": "000001111111101",
+      "recipe": "pseudocircle"
+    },
+    {
+      "pattern": "100000000000000",
+      "recipe": "sum(novak-space, line-two-origins)"
+    },
+    {
+      "pattern": "100000000000001",
+      "recipe": "sum(multi-fan, appert-space)"
+    },
+    {
+      "pattern": "100000000010001",
+      "recipe": "sum(multi-fan, arens-space)"
+    },
+    {
+      "pattern": "100000000011001",
+      "recipe": "sum(cross-fan, multi-fan)"
+    },
+    {
+      "pattern": "100000000011101",
+      "recipe": "sum(plane, multi-fan)"
+    },
+    {
+      "pattern": "100000000100000",
+      "recipe": "sum(coherent-fan, deleted-tychonoff-plank)"
+    },
+    {
+      "pattern": "100000000100001",
+      "recipe": "sum(appert-space, coherent-fan)"
+    },
+    {
+      "pattern": "100000000110001",
+      "recipe": "sum(arens-space, coherent-fan)"
+    },
+    {
+      "pattern": "100000000111001",
+      "recipe": "sum(cross-fan, coherent-fan)"
+    },
+    {
+      "pattern": "100000000111101",
+      "recipe": "sum(plane, coherent-fan)"
+    },
+    {
+      "pattern": "100000001000000",
+      "recipe": "sum(long-circle, line-two-origins)"
+    },
+    {
+      "pattern": "100000001000001",
+      "recipe": "sum(noetherian-mad, line-two-origins)"
+    },
+    {
+      "pattern": "100000001010001",
+      "recipe": "sum(franklin-compact, line-two-origins)"
+    },
+    {
+      "pattern": "100000001011001",
+      "recipe": "sum(telophase, thomas-plank)"
+    },
+    {
+      "pattern": "100000001011101",
+      "recipe": "line-two-origins"
+    },
+    {
+      "pattern": "100000001100000",
+      "recipe": "sum(cofinite-naturals, deleted-tychonoff-plank)"
+    },
+    {
+      "pattern": "100000001100001",
+      "recipe": "sum(noetherian-mad, sum(plane, cofinite-naturals))"
+    },
+    {
+      "pattern": "100000001110001",
+      "recipe": "sum(franklin-compact, sum(plane, cofinite-naturals))"
+    },
+    {
+      "pattern": "100000001111001",
+      "recipe": "sum(thomas-plank, cofinite-naturals)"
+    },
+    {
+      "pattern": "100000001111101",
+      "recipe": "sum(plane, cofinite-naturals)"
+    },
+    {
+      "pattern": "100000100000000",
+      "recipe": "sum(multi-fan, novak-space)"
+    },
+    {
+      "pattern": "100000100000001",
+      "recipe": "sum(multi-fan, tight-novak)"
+    },
+    {
+      "pattern": "100000100010001",
+      "recipe": "sum(multi-fan, sum(long-ray, franklin-compact))"
+    },
+    {
+      "pattern": "100000100011001",
+      "recipe": "sum(multi-fan, ordinal-fan)"
+    },
+    {
+      "pattern": "100000100011101",
+      "recipe": "sum(long-ray, multi-fan)"
+    },
+    {
+      "pattern": "100000100100000",
+      "recipe": "sum(novak-space, coherent-fan)"
+    },
+    {
+      "pattern": "100000100100001",
+      "recipe": "sum(tight-novak, coherent-fan)"
+    },
+    {
+      "pattern": "100000100110001",
+      "recipe": "sum(coherent-fan, sum(long-ray, franklin-compact))"
+    },
+    {
+      "pattern": "100000100111001",
+      "recipe": "sum(ordinal-fan, coherent-fan)"
+    },
+    {
+      "pattern": "100000100111101",
+      "recipe": "sum(long-ray, coherent-fan)"
+    },
+    {
+      "pattern": "100000101000000",
+      "recipe": "sum(telophase, omega-one-times-successor)"
+    },
+    {
+      "pattern": "100000101000001",
+      "recipe": "sum(telophase, sum(long-ray, noetherian-mad))"
+    },
+    {
+      "pattern": "100000101010001",
+      "recipe": "sum(telophase, sum(long-ray, franklin-compact))"
+    },
+    {
+      "pattern": "100000101011001",
+      "recipe": "sum(telophase, sum(long-ray, fort-two-to-c))"
+    },
+    {
+      "pattern": "100000101011101",
+      "recipe": "sum(long-ray, telophase)"
+    },
+    {
+      "pattern": "100000101100000",
+      "recipe": "sum(cofinite-naturals, omega-one-times-successor)"
+    },
+    {
+      "pattern": "100000101100001",
+      "recipe": "sum(noetherian-mad, sum(long-ray, cofinite-naturals))"
+    },
+    {
+      "pattern": "100000101110001",
+      "recipe": "sum(franklin-compact, sum(long-ray, cofinite-naturals))"
+    },
+    {
+      "pattern": "100000101111001",
+      "recipe": "sum(fort-two-to-c, sum(long-ray, cofinite-naturals))"
+    },
+    {
+      "pattern": "100000101111101",
+      "recipe": "sum(long-ray, cofinite-naturals)"
+    },
+    {
+      "pattern": "100001100000000",
+      "recipe": "sum(multi-fan, long-circle)"
+    },
+    {
+      "pattern": "100001100000001",
+      "recipe": "sum(multi-fan, noetherian-mad)"
+    },
+    {
+      "pattern": "100001100010001",
+      "recipe": "sum(multi-fan, franklin-compact)"
+    },
+    {
+      "pattern": "100001100011001",
+      "recipe": "sum(multi-fan, fort-two-to-c)"
+    },
+    {
+      "pattern": "100001100011101",
+      "recipe": "multi-fan"
+    },
+    {
+      "pattern": "100001100100000",
+      "recipe": "sum(long-circle, coherent-fan)"
+    },
+    {
+      "pattern": "100001100100001",
+      "recipe": "sum(coherent-fan, noetherian-mad)"
+    },
+    {
+      "pattern": "100001100110001",
+      "recipe": "sum(coherent-fan, franklin-compact)"
+    },
+    {
+      "pattern": "100001100111001",
+      "recipe": "sum(coherent-fan, fort-two-to-c)"
+    },
+    {
+      "pattern": "100001100111101",
+      "recipe": "coherent-fan"
+    },
+    {
+      "pattern": "100001101000000",
+      "recipe": "sum(telophase, long-circle)"
+    },
+    {
+      "pattern": "100001101000001",
+      "recipe": "sum(telophase, noetherian-mad)"
+    },
+    {
+      "pattern": "100001101010001",
+      "recipe": "sum(telophase, franklin-compact)"
+    },
+    {
+      "pattern": "100001101011001",
+      "recipe": "sum(telophase, fort-two-to-c)"
+    },
+    {
+      "pattern": "100001101011101",
+      "recipe": "telophase"
+    },
+    {
+      "pattern": "100001101100000",
+      "recipe": "sum(long-circle, cofinite-naturals)"
+    },
+    {
+      "pattern": "100001101100001",
+      "recipe": "sum(noetherian-mad, cofinite-naturals)"
+    },
+    {
+      "pattern": "100001101110001",
+      "recipe": "sum(franklin-compact, cofinite-naturals)"
+    },
+    {
+      "pattern": "100001101111001",
+      "recipe": "sum(fort-two-to-c, cofinite-naturals)"
+    },
+    {
+      "pattern": "100001101111101",
+      "recipe": "cofinite-naturals"
+    },
+    {
+      "pattern": "110000000000000",
+      "recipe": "sum(cross-fan, double-ultrafilter)"
+    },
+    {
+      "pattern": "110000000000001",
+      "recipe": "sum(plane, rank-extension)"
+    },
+    {
+      "pattern": "110000000000010",
+      "recipe": "sum(misra-e0, double-ultrafilter)"
+    },
+    {
+      "pattern": "110000000100000",
+      "recipe": "sum(cross-fan, co-weak-p-point-deletion)"
+    },
+    {
+      "pattern": "110000000100001",
+      "recipe": "sum(plane, opc-arens-fort)"
+    },
+    {
+      "pattern": "110000000100010",
+      "recipe": "sum(misra-e0, co-weak-p-point-deletion)"
+    },
+    {
+      "pattern": "110000001000000",
+      "recipe": "sum(plane, double-ultrafilter)"
+    },
+    {
+      "pattern": "110000001000010",
+      "recipe": "sum(discrete-reals, double-ultrafilter)"
+    },
+    {
+      "pattern": "110000001100000",
+      "recipe": "sum(plane, co-weak-p-point-deletion)"
+    },
+    {
+      "pattern": "110000001100010",
+      "recipe": "sum(discrete-reals, co-weak-p-point-deletion)"
+    },
+    {
+      "pattern": "110000100000000",
+      "recipe": "sum(ordinal-fan, double-ultrafilter)"
+    },
+    {
+      "pattern": "110000100000001",
+      "recipe": "sum(long-ray, rank-extension)"
+    },
+    {
+      "pattern": "110000100000010",
+      "recipe": "sum(novak-space, double-ultrafilter)"
+    },
+    {
+      "pattern": "110000100100000",
+      "recipe": "sum(novak-space, opc-arens-fort)"
+    },
+    {
+      "pattern": "110000100100001",
+      "recipe": "sum(long-ray, opc-arens-fort)"
+    },
+    {
+      "pattern": "110000100100010",
+      "recipe": "sum(novak-space, co-weak-p-point-deletion)"
+    },
+    {
+      "pattern": "110000101000000",
+      "recipe": "sum(long-ray, double-ultrafilter)"
+    },
+    {
+      "pattern": "110000101000010",
+      "recipe": "sum(double-ultrafilter, weak-p-point-deletion)"
+    },
+    {
+      "pattern": "110000101100000",
+      "recipe": "sum(long-ray, co-weak-p-point-deletion)"
+    },
+    {
+      "pattern": "110000101100010",
+      "recipe": "sum(weak-p-point-deletion, co-weak-p-point-deletion)"
+    },
+    {
+      "pattern": "110001100000000",
+      "recipe": "sum(long-circle, rank-extension)"
+    },
+    {
+      "pattern": "110001100000001",
+      "recipe": "sum(torus, rank-extension)"
+    },
+    {
+      "pattern": "110001100000010",
+      "recipe": "sum(collapsed-spine, double-ultrafilter)"
+    },
+    {
+      "pattern": "110001100100000",
+      "recipe": "sum(long-circle, opc-arens-fort)"
+    },
+    {
+      "pattern": "110001100100001",
+      "recipe": "opc-arens-fort"
+    },
+    {
+      "pattern": "110001100100010",
+      "recipe": "sum(collapsed-spine, co-weak-p-point-deletion)"
+    },
+    {
+      "pattern": "110001101000000",
+      "recipe": "omega-one-plus-one-doubled-endpoint"
+    },
+    {
+      "pattern": "110001101000010",
+      "recipe": "double-ultrafilter"
+    },
+    {
+      "pattern": "110001101100000",
+      "recipe": "sum(torus, co-weak-p-point-deletion)"
+    },
+    {
+      "pattern": "110001101100010",
+      "recipe": "co-weak-p-point-deletion"
+    },
+    {
+      "pattern": "111000000100000",
+      "recipe": "sum(plane, collapsed-spine)"
+    },
+    {
+      "pattern": "111000000100001",
+      "recipe": "sum(appert-space, opc-rationals)"
+    },
+    {
+      "pattern": "111000000100010",
+      "recipe": "sum(misra-e0, collapsed-spine)"
+    },
+    {
+      "pattern": "111000000110001",
+      "recipe": "sum(arens-space, van-douwen-space)"
+    },
+    {
+      "pattern": "111000000111001",
+      "recipe": "sum(plane, van-douwen-space)"
+    },
+    {
+      "pattern": "111000100100000",
+      "recipe": "sum(long-ray, collapsed-spine)"
+    },
+    {
+      "pattern": "111000100100001",
+      "recipe": "sum(tight-novak, opc-rationals)"
+    },
+    {
+      "pattern": "111000100100010",
+      "recipe": "sum(novak-space, collapsed-spine)"
+    },
+    {
+      "pattern": "111000100110001",
+      "recipe": "sum(franklin-compact, sum(long-ray, van-douwen-space))"
+    },
+    {
+      "pattern": "111000100111001",
+      "recipe": "sum(long-ray, van-douwen-space)"
+    },
+    {
+      "pattern": "111001100100000",
+      "recipe": "sum(torus, collapsed-spine)"
+    },
+    {
+      "pattern": "111001100100001",
+      "recipe": "compact-injective-mad"
+    },
+    {
+      "pattern": "111001100100010",
+      "recipe": "collapsed-spine"
+    },
+    {
+      "pattern": "111001100110001",
+      "recipe": "sum(franklin-compact, van-douwen-space)"
+    },
+    {
+      "pattern": "111001100111001",
+      "recipe": "van-douwen-space"
+    },
+    {
+      "pattern": "111100000100000",
+      "recipe": "sum(plane, double-novak)"
+    },
+    {
+      "pattern": "111100000100001",
+      "recipe": "sum(cross-fan, tight-novak)"
+    },
+    {
+      "pattern": "111100000100010",
+      "recipe": "sum(cocountable-reals, stone-cech-naturals)"
+    },
+    {
+      "pattern": "111100000110001",
+      "recipe": "sum(cross-fan, arens-space)"
+    },
+    {
+      "pattern": "111100000111001",
+      "recipe": "cross-fan"
+    },
+    {
+      "pattern": "111100010100010",
+      "recipe": "sum(misra-e0, double-novak)"
+    },
+    {
+      "pattern": "111100010100011",
+      "recipe": "free-ultrafilter-topology"
+    },
+    {
+      "pattern": "111100100100000",
+      "recipe": "sum(torus, double-novak)"
+    },
+    {
+      "pattern": "111100100100001",
+      "recipe": "sum(ordinal-fan, tight-novak)"
+    },
+    {
+      "pattern": "111100100100010",
+      "recipe": "sum(double-novak, stone-cech-naturals)"
+    },
+    {
+      "pattern": "111100100110001",
+      "recipe": "sum(ordinal-fan, franklin-compact)"
+    },
+    {
+      "pattern": "111100100111001",
+      "recipe": "ordinal-fan"
+    },
+    {
+      "pattern": "111100110100010",
+      "recipe": "double-novak"
+    },
+    {
+      "pattern": "111100110100011",
+      "recipe": "double-tight-novak"
+    },
+    {
+      "pattern": "111110000100000",
+      "recipe": "sum(plane, novak-space)"
+    },
+    {
+      "pattern": "111110000100001",
+      "recipe": "sum(plane, tight-novak)"
+    },
+    {
+      "pattern": "111110000100010",
+      "recipe": "sum(misra-e0, stone-cech-naturals)"
+    },
+    {
+      "pattern": "111110000110001",
+      "recipe": "arens-space"
+    },
+    {
+      "pattern": "111110000111001",
+      "recipe": "sequential-fan"
+    },
+    {
+      "pattern": "111110000111101",
+      "recipe": "rationals"
+    },
+    {
+      "pattern": "111110001100000",
+      "recipe": "deleted-tychonoff-plank"
+    },
+    {
+      "pattern": "111110001100010",
+      "recipe": "sum(discrete-reals, stone-cech-naturals)"
+    },
+    {
+      "pattern": "111110001110001",
+      "recipe": "sum(plane, franklin-compact)"
+    },
+    {
+      "pattern": "111110001111001",
+      "recipe": "thomas-plank"
+    },
+    {
+      "pattern": "111110001111101",
+      "recipe": "plane"
+    },
+    {
+      "pattern": "111110010100010",
+      "recipe": "lexicographic-integer-omega-one"
+    },
+    {
+      "pattern": "111110010100011",
+      "recipe": "appert-space"
+    },
+    {
+      "pattern": "111110011111111",
+      "recipe": "discrete-reals"
+    },
+    {
+      "pattern": "111110100100000",
+      "recipe": "sum(torus, novak-space)"
+    },
+    {
+      "pattern": "111110100100001",
+      "recipe": "sum(torus, tight-novak)"
+    },
+    {
+      "pattern": "111110100100010",
+      "recipe": "sum(novak-space, stone-cech-naturals)"
+    },
+    {
+      "pattern": "111110100110001",
+      "recipe": "sum(omega-one-power, franklin-compact)"
+    },
+    {
+      "pattern": "111110100111001",
+      "recipe": "sum(fort-two-to-c, omega-one-power)"
+    },
+    {
+      "pattern": "111110100111101",
+      "recipe": "omega-one-power"
+    },
+    {
+      "pattern": "111110101100000",
+      "recipe": "omega-one-times-successor"
+    },
+    {
+      "pattern": "111110101100010",
+      "recipe": "sum(stone-cech-naturals, weak-p-point-deletion)"
+    },
+    {
+      "pattern": "111110101110001",
+      "recipe": "sum(long-ray, franklin-compact)"
+    },
+    {
+      "pattern": "111110101111001",
+      "recipe": "sum(long-ray, fort-two-to-c)"
+    },
+    {
+      "pattern": "111110101111101",
+      "recipe": "long-ray"
+    },
+    {
+      "pattern": "111110110100010",
+      "recipe": "novak-space"
+    },
+    {
+      "pattern": "111110110100011",
+      "recipe": "tight-novak"
+    },
+    {
+      "pattern": "111111101100000",
+      "recipe": "long-circle"
+    },
+    {
+      "pattern": "111111101100010",
+      "recipe": "stone-cech-naturals"
+    },
+    {
+      "pattern": "111111101110001",
+      "recipe": "franklin-compact"
+    },
+    {
+      "pattern": "111111101111001",
+      "recipe": "fort-two-to-c"
+    },
+    {
+      "pattern": "111111101111101",
+      "recipe": "torus"
+    },
+    {
+      "pattern": "111111111111111",
+      "recipe": "finite-discrete"
+    }
+  ]
+}

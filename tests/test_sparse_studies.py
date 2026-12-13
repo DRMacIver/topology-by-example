@@ -627,3 +627,33 @@ def test_solution_witness_roundtrip_and_site(tmp_path, monkeypatch):
 def test_malformed_solution_recipe(recipe):
     with pytest.raises(ValueError, match='invalid solution recipe'):
         sparse.solution_id(recipe)
+
+
+def test_on_demand_manifest_generation_from_witnesses_json(tmp_path, monkeypatch):
+    root, _, _, old_manifest = fixture(tmp_path, monkeypatch)
+    manifest_dir = root / 'certificates' / 'toy'
+    manifest_dir.mkdir(parents=True)
+    (root / 'certificates/toy.json').unlink()
+    wits = sorted(old_manifest['witnesses'], key=lambda w: w['proof_index'])
+    sparse.write_witnesses_config(manifest_dir / 'witnesses.json', {
+        'format': sparse.WITNESSES_FORMAT,
+        'module_prefix': old_manifest['module_prefix'],
+        'small_copies': True,
+        'stable_imports': False,
+        'witnesses': [{'pattern': w['pattern'], 'recipe': w['recipe']} for w in wits],
+    })
+    slice_path = root / 'slices/toy.md'
+    slice_path.write_text(slice_path.read_text().replace('certificates/toy.json', 'certificates/toy/manifest.json'))
+    manifest_path = manifest_dir / 'manifest.json'
+    assert not manifest_path.exists()
+
+    c = load_content(root)
+    assert manifest_path.is_file()
+    assert c.slices['toy'].sparse.manifest == old_manifest
+    assert sparse.proof_problems(c, c.slices['toy']) == []
+
+    # Stale manifest on disk is automatically refreshed on the next load_content().
+    stale = dict(old_manifest, input_sha256='0' * 64)
+    manifest_path.write_text(json.dumps(stale))
+    c2 = load_content(root)
+    assert c2.slices['toy'].sparse.manifest['input_sha256'] == old_manifest['input_sha256']
