@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedNOPQ
 
 /-!
 # TBE-OP-5688: the one-point compactification of `ℚ` has a non-abelian homeomorphism group

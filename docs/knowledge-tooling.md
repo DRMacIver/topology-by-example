@@ -105,7 +105,7 @@ Generates four compact Markdown cheat-sheets (`operator-matrix.md`, `space-taxon
 ## 7. Open-problem candidate batch mining & triaged admission (`tools/expand_open_problems.py`)
 
 Combines all mining sources into a pre-filtered candidate batch for LLM/mathematician
-triage, then validates and admits hard survivors into `FrontierMined.lean` and
+triage, then validates and admits hard survivors into `FrontierMined/Admissions.lean` and
 `notes/open-problems-survey/catalogue.json`:
 
 ```sh
@@ -118,7 +118,8 @@ uv run tools/expand_open_problems.py admit work/decisions.json
 - `mine`: pulls from unformalized `content/problems/` cells, mature sparse-study
   minimal frontiers, `tools/sharpness.py` candidate sharpenings, ambient-aware
   `tools/mine_conjectures.py implications`, and operator `transfers`; deduplicates
-  against `catalogue.json` / `FrontierMined.lean` (including SAT equivalence), runs
+  against `catalogue.json` and the modules in `FrontierMined/`
+  (including SAT equivalence), runs
   bounded `ConstructionSearch` + fast depth-1 unary/`sum` refutations + π-Base checks,
   flags partial-profile near-miss spaces already in `content/spaces/`, and synthesizes
   draft Lean 4 `Prop` declarations.
@@ -127,5 +128,9 @@ uv run tools/expand_open_problems.py admit work/decisions.json
   separate rejection ledger).
 - `admit`: validates triaged `"admit"` entries (tier/score band, domain, logical type,
   no duplicate Lean names), inserts missing `public import`s, appends wrapped Lean 4
-  `Prop` definitions to `FrontierMined.lean`, allocates sequential `TBE-OP-XXXX` IDs,
+  `Prop` definitions to `FrontierMined/Admissions.lean`, allocates sequential `TBE-OP-XXXX` IDs,
   and updates `catalogue.json` + summary counters.
+
+The catalogue records each statement's defining module, file and line. Moving a group of statements
+into a new file under `FrontierMined/` preserves their namespace. Publicly import
+the file from `OpenProblems.lean` and update the locations in the catalogue.

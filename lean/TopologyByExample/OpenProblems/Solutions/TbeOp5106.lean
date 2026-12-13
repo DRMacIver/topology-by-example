@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import Mathlib.Data.ZMod.Defs
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
 public import TopologyByExample.OpenProblems.Solutions.Sweep30DHomeo
 public import TopologyByExample.Spaces.RealDirectSum
 

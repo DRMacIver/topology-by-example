@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.DowkerAlephTwo.Combinatorics
 public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
-public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Theorems.SeparationAndHomogeneity
 
 /-!
 # A Dowker space of cardinality `ℵ₂` in ZFC

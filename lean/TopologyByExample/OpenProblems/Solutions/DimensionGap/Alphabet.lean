@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Topology.MetricSpace.PiNat
-import TopologyByExample.OpenProblems.Solutions.ClopenTranslationSwap
+import TopologyByExample.Theorems.ClopenTranslationSwap
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 /-!

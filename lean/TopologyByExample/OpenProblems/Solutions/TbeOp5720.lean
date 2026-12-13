@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.ClopenTranslationSwap
+public import TopologyByExample.OpenProblems.FrontierMined.NamedRS
+public import TopologyByExample.Theorems.ClopenTranslationSwap
 
 /-!
 # TBE-OP-5720: the homeomorphism group of the continuum power of the real line is not abelian

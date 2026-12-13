@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedTUVWXYZ
 
 /-!
 # TBE-OP-5766: the telophase space has finitely many homeomorphism orbits

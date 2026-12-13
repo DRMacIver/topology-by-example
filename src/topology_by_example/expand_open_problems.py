@@ -7,7 +7,7 @@ and conjecture-mining tools:
    five sources — unformalized ``content/problems/`` cells, mature sparse-study
    minimal unresolved frontiers, ``tools/sharpness.py`` candidate sharpenings,
    ``tools/mine_conjectures.py`` ambient-aware implications, and operator transfer
-   rules — deduplicating against ``catalogue.json`` and ``FrontierMined.lean`` (both
+   rules — deduplicating against ``catalogue.json`` and ``FrontierMined/`` (both
    syntactically and by SAT equivalence), filtering against ``ConstructionSearch`` and
    π-Base, flagging partial-profile near-miss spaces already in ``content/spaces/``,
    and synthesizing draft Lean 4 ``Prop`` statements from ``content/properties/*.md``.
@@ -16,7 +16,7 @@ and conjecture-mining tools:
    (so the main body of theory absorbs them and they never resurface) and assigning
    tier/score/domain/logical-type estimates to genuinely hard survivors.
 3. ``admit`` (:func:`admit_triaged_batch`): validates triaged ``"admit"`` decisions,
-   appends Lean 4 ``Prop`` declarations to ``FrontierMined.lean``, allocates sequential
+   appends Lean 4 ``Prop`` declarations to ``FrontierMined/Admissions.lean``, allocates sequential
    ``TBE-OP-XXXX`` IDs, and updates ``catalogue.json`` and its summary counters.
 """
 
@@ -32,7 +32,7 @@ import json
 from pathlib import Path
 import re
 import textwrap
-from typing import Any, Mapping, Sequence
+from typing import Any, Iterator, Mapping, Sequence
 
 from . import REPO_ROOT
 from .construct import Refutations
@@ -56,21 +56,23 @@ from .neighborhood import _row_bool_map, all_space_profiles, cross_join_target
 from .open_problems import (
     DEFAULT_CATALOGUE_PATH,
     DEFAULT_SOLUTIONS_PATH,
+    FRONTIER_NAMESPACE,
     PROVENANCE_LABELS,
     DIFFICULTY_DESCRIPTIONS,
     TIER_DESCRIPTIONS,
     TIER_ORDER,
     TYPE_SLUGS,
+    is_frontier_module,
     load_open_problems_catalogue,
     validate_difficulty,
 )
 from .sharpness import _load_pibase_space_rows, analyze_sharpness
 
-DEFAULT_FRONTIER_LEAN = LEAN_DIR / "TopologyByExample" / "OpenProblems" / "FrontierMined.lean"
+ADMISSIONS_MODULE = f"{FRONTIER_NAMESPACE}.Admissions"
+DEFAULT_FRONTIER_LEAN = LEAN_DIR.joinpath(*ADMISSIONS_MODULE.split(".")).with_suffix(".lean")
 DEFAULT_DEFINITIONS_LEAN = LEAN_DIR / "TopologyByExample" / "OpenProblems" / "Definitions.lean"
-FRONTIER_MODULE = "TopologyByExample.OpenProblems.FrontierMined"
 MINED_SUPPLEMENTS = ("CompactProfiles", "CompactOpenQuestions", "HomeomorphismProfiles", "DomainProfiles", "PolishProfiles")
-FRONTIER_REL_PATH = "lean/TopologyByExample/OpenProblems/FrontierMined.lean"
+FRONTIER_REL_PATH = DEFAULT_FRONTIER_LEAN.relative_to(REPO_ROOT).as_posix()
 
 VALID_SOURCES = ("problems", "frontier", "sharpness", "implications", "transfers")
 
@@ -114,7 +116,7 @@ TIER_SCORE_BANDS: dict[str, tuple[int, int]] = {
     "C": (55, 75),
 }
 
-# Aliases used inside OpenProblems/FrontierMined.lean (from OpenProblems/Definitions.lean)
+# Aliases used inside OpenProblems/FrontierMined/Admissions.lean (from OpenProblems/Definitions.lean)
 # mapped back to canonical property IDs for accurate SAT deduplication.
 _OPEN_PROBLEMS_LEAN_ALIASES: dict[str, str] = {
     "T25Space": "urysohn",
@@ -332,6 +334,12 @@ def _compute_needed_imports(
     return [m for m in mods if m not in existing_imports]
 
 
+def _frontier_definitions(admissions: Path) -> Iterator[tuple[str, str]]:
+    """Scan all statement modules, including questions from earlier batches."""
+    for path in sorted(admissions.parent.glob("*.lean")):
+        yield from _parse_frontier_lean_defs(path)
+
+
 def _read_existing_imports(lean_file: Path, definitions_file: Path | None = None) -> set[str]:
     imp_re = re.compile(r"^(?:public\s+)?import\s+([A-Za-z0-9_.]+)", re.M)
     found: set[str] = set()
@@ -342,7 +350,7 @@ def _read_existing_imports(lean_file: Path, definitions_file: Path | None = None
 
 
 # ---------------------------------------------------------------------------
-# Deduplication against existing FrontierMined.lean + catalogue.json
+# Deduplication against existing FrontierMined modules + catalogue.json
 # ---------------------------------------------------------------------------
 
 def _parse_frontier_lean_defs(lean_file: Path) -> list[tuple[str, str]]:
@@ -411,7 +419,7 @@ def _extract_query_from_lean_body(
         # Prefer the complete expression, including parameters and cardinal bounds.
         if s in expressions:
             return (expressions[s], not neg)
-        # Special-case expanded expressions in FrontierMined.lean
+        # Special-case expanded expressions in frontier statements.
         if "PairwiseDisjoint" in s and "IsOpen" in s and "Countable" in s:
             return ("countable-chain-condition", not neg)
         if "OrderTopology" in s and "LinearOrder" in s:
@@ -532,16 +540,16 @@ class ExistingOpenProblemsIndex:
                 ln = str(p.get("lean_name") or "")
                 if ln:
                     self.existing_full_names.add(ln)
-                    if p.get("lean_module") == FRONTIER_MODULE:
+                    if is_frontier_module(p.get("lean_module") or ""):
                         self.existing_short_names.add(ln.rsplit(".", 1)[-1])
                 notes = str(p.get("status_notes") or "")
                 m_sh = re.search(r"Mined sharpness candidate from ([a-z0-9-]+)", notes)
                 if m_sh:
                     self.existing_sharpness_keys.add(m_sh.group(1))
 
-        definitions = _parse_frontier_lean_defs(frontier_lean_path)
+        definitions = list(_frontier_definitions(frontier_lean_path))
         for module in MINED_SUPPLEMENTS:
-            definitions.extend(_parse_frontier_lean_defs(frontier_lean_path.with_name(f"{module}.lean")))
+            definitions.extend(_parse_frontier_lean_defs(frontier_lean_path.parent.parent / f"{module}.lean"))
         for short_name, body in definitions:
             self.existing_short_names.add(short_name)
             q = _extract_query_from_lean_body(expressions, body, prop_head_to_id)
@@ -1570,7 +1578,7 @@ def format_triage_prompt(batch: Mapping[str, Any]) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Admission into FrontierMined.lean + catalogue.json
+# Admission into FrontierMined/Admissions.lean + catalogue.json
 # ---------------------------------------------------------------------------
 
 def _recompute_catalogue_summary(problems: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
@@ -1645,7 +1653,7 @@ def _validate_admit_item(
     ln = str(item.get("lean_name") or "")
     if not _LEAN_IDENT_RE.match(ln):
         errors.append(f"{cid}: invalid lean_name {ln!r} (expected UpperCamelCase identifier)")
-    if ln in existing_short_names or f"{FRONTIER_MODULE}.{ln}" in existing_full_names:
+    if ln in existing_short_names or f"{FRONTIER_NAMESPACE}.{ln}" in existing_full_names:
         errors.append(f"{cid}: lean_name '{ln}' already exists in FrontierMined / catalogue")
     return errors
 
@@ -1701,7 +1709,7 @@ def admit_triaged_batch(
     lean_dir: Path = LEAN_DIR,
     dry_run: bool = False,
 ) -> dict[str, Any]:
-    """Validate and admit ``decision == 'admit'`` items into ``FrontierMined.lean`` and ``catalogue.json``."""
+    """Validate and admit ``decision == 'admit'`` items into ``FrontierMined/Admissions.lean`` and ``catalogue.json``."""
     if isinstance(decisions_payload, dict):
         raw_items = decisions_payload.get("decisions") or decisions_payload.get("candidates") or []
     elif isinstance(decisions_payload, list):
@@ -1723,7 +1731,7 @@ def admit_triaged_batch(
     problems: list[dict[str, Any]] = list(cat_data.get("problems") or ())
     existing_ids = {str(p.get("id") or "") for p in problems}
     existing_full_names = {str(p.get("lean_name") or "") for p in problems}
-    existing_short_names = {name for name, _ in _parse_frontier_lean_defs(frontier_lean_path)}
+    existing_short_names = {name for name, _ in _frontier_definitions(frontier_lean_path)}
     existing_imports = _read_existing_imports(frontier_lean_path, definitions_lean_path)
 
     all_errors: list[str] = []
@@ -1750,7 +1758,7 @@ def admit_triaged_batch(
     next_rank = max((int(p.get("rank") or 0) for p in problems), default=len(problems))
 
     lean_text = frontier_lean_path.read_text(encoding="utf-8")
-    end_marker = f"end {FRONTIER_MODULE}"
+    end_marker = f"end {FRONTIER_NAMESPACE}"
     if end_marker not in lean_text:
         raise ValueError(f"Could not locate '{end_marker}' in {frontier_lean_path}")
 
@@ -1797,8 +1805,8 @@ def admit_triaged_batch(
 
         dom = str(item["domain"])
         entry: dict[str, Any] = {
-            "lean_name": f"{FRONTIER_MODULE}.{item['lean_name']}",
-            "lean_module": FRONTIER_MODULE,
+            "lean_name": f"{FRONTIER_NAMESPACE}.{item['lean_name']}",
+            "lean_module": ADMISSIONS_MODULE,
             "lean_file": FRONTIER_REL_PATH,
             "lean_line": lean_line,
             "wave": "Core",
@@ -1839,7 +1847,7 @@ def admit_triaged_batch(
 
     final_lean = prefix + suffix
     all_problems = problems + new_cat_entries
-    # Refresh lean_line for all FrontierMined entries whenever imports shifted earlier lines.
+    # Only declarations in the admission file move when its imports change.
     if new_imports:
         line_of_def: dict[str, int] = {}
         for idx, ln in enumerate(final_lean.splitlines(), 1):
@@ -1847,12 +1855,13 @@ def admit_triaged_batch(
             if m:
                 line_of_def[m.group(1)] = idx
         for p in all_problems:
-            if p.get("lean_module") == FRONTIER_MODULE:
+            if p.get("lean_module") == ADMISSIONS_MODULE:
                 sn = str(p.get("lean_name") or "").rsplit(".", 1)[-1]
                 if sn in line_of_def:
                     p["lean_line"] = line_of_def[sn]
     cat_data["problems"] = all_problems
     cat_data["total_problems"] = len(all_problems)
+    cat_data["total_modules"] = len({p["lean_module"] for p in all_problems})
     cat_data["generated"] = date.today().isoformat()
     cat_data["summary"] = _recompute_catalogue_summary(all_problems)
 
@@ -2023,7 +2032,7 @@ def mine_monograph_rows(
 
     For each target monograph slice:
     1. Identifies every ZFC-open row (including partial rows with one-direction non-ZFC
-       resolutions) not yet represented by an unsolved problem in ``FrontierMined.lean``.
+       resolutions) not yet represented by an unsolved problem in ``FrontierMined/``.
     2. Computes minimal-size unrealised assignments (MUAs) for each uncovered row.
     3. Greedily covers every uncovered row with up to ``cover_k`` (default 2) minimally
        overlapping minimal-size MUAs (always including the study's ambient properties).
@@ -2034,7 +2043,7 @@ def mine_monograph_rows(
     """
     existing = ExistingOpenProblemsIndex(content, catalogue_path, frontier_lean_path)
     existing_imports = _read_existing_imports(frontier_lean_path, definitions_lean_path)
-    cycle_modules = _modules_transitively_importing(lean_dir, FRONTIER_MODULE)
+    cycle_modules = _modules_transitively_importing(lean_dir, ADMISSIONS_MODULE)
     profiles = all_space_profiles(content, min_status="lean")
     refutations = Refutations(content, assume=())
 
@@ -2047,7 +2056,7 @@ def mine_monograph_rows(
                 catalogue_path=catalogue_path, solutions_path=solutions_path
             )
             for p in cat.problems:
-                if p.lean_module == FRONTIER_MODULE and p.is_solved:
+                if is_frontier_module(p.lean_module) and p.is_solved:
                     solved_short_names.add(p.lean_name.rsplit(".", 1)[-1])
         except Exception:
             pass
@@ -2468,7 +2477,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_mine.add_argument("--format", choices=("text", "json", "prompt"), default="text")
     p_mine.add_argument("-o", "--output", type=Path)
 
-    p_admit = sub.add_parser("admit", help="Admit triaged 'admit' decisions into FrontierMined.lean and catalogue.json")
+    p_admit = sub.add_parser("admit", help="Admit triaged 'admit' decisions into FrontierMined/Admissions.lean and catalogue.json")
     p_admit.add_argument("decisions_file", type=Path, help="Path to JSON file containing triage decisions")
     p_admit.add_argument("--dry-run", action="store_true", help="Validate and preview without writing files")
     p_admit.add_argument("--format", choices=("text", "json"), default="text")
@@ -2482,7 +2491,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_mono.add_argument("--no-partial-matches", action="store_true", help="Omit partial-match (space, property) questions")
     p_mono.add_argument("--partial-max-missing", type=int, default=1, help="Max missing properties for partial-match spaces (default: 1)")
     p_mono.add_argument("--partial-per-mua", type=int, default=2, help="Max partial-match spaces per MUA (default: 2)")
-    p_mono.add_argument("--admit", action="store_true", help="Immediately admit the generated batch into FrontierMined.lean and catalogue.json")
+    p_mono.add_argument("--admit", action="store_true", help="Immediately admit the generated batch into FrontierMined/Admissions.lean and catalogue.json")
     p_mono.add_argument("--dry-run", action="store_true", help="When used with --admit, validate without writing files")
     p_mono.add_argument("--format", choices=("text", "json"), default="text")
     p_mono.add_argument("-o", "--output", type=Path, help="Write JSON decisions batch to FILE")

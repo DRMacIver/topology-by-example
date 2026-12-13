@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import replace
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -30,7 +29,7 @@ from topology_by_example.content import (
 from topology_by_example.content_lean import (
     _lit, _expr, generated_linter_options, hand_written_modules, needed_hand_written_modules,
 )
-from topology_by_example.conditional_lean import render_logic_pool, render_rules
+from topology_by_example.conditional_lean import render_logic_pool, render_rules, stable_suffix
 from topology_by_example.construction_lean import (
     TRANSFER_INSTANCE_IMPORT, SharedProof, small_copy_existence, small_copy_fact, term_mode_declaration,
 )
@@ -39,7 +38,7 @@ from topology_by_example.recipe_validation import validate_unconditional_recipe
 
 
 from topology_by_example.sparse_studies import (
-    partition_witness_shards,
+    partition_witness_shards, witness_group_size,
     check_solution, solution_id, solution_literals,
     register_recipe,
 )
@@ -490,13 +489,6 @@ _GENERATED_LINTERS = generated_linter_options(
     "Per-command style linters for hand-written source are a large share of these modules' cost.")
 
 
-def _shard_for_pattern(pattern: str, shard_count: int) -> int:
-    return int(hashlib.sha256(pattern.encode("utf-8")).hexdigest(), 16) % shard_count
-
-
-SHARED_SHARD_COUNT = 4
-
-
 def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(), small_copies=False):
     """Reconstruct witnesses across parallel, recipe-clustered shard modules.
 
@@ -516,9 +508,11 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
         _, pattern, _, _, _ = item
         buckets.setdefault(pattern_to_shard[pattern], []).append(item)
 
-    # Share intermediate facts as well as base-space facts. A compound used by
-    # several witnesses should not have its property derivations rebuilt in each shard.
-    fact_shard_count: dict[tuple[str, str], int] = {}
+    # Keep each half of the study independent. Reproving a fact used by
+    # both halves bounds the reach of edits to either shared module.
+    from collections import Counter
+    group_size = witness_group_size(shard_count)
+    counts = {}
     for shard_idx, items in buckets.items():
         seen_in_shard: set[tuple[str, str]] = set()
         stack = [
@@ -536,95 +530,80 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
             if not d.asserted:
                 for subj, p, _ in d.premises:
                     stack.append((subj, p))
-        for key in seen_in_shard:
-            fact_shard_count[key] = fact_shard_count.get(key, 0) + 1
-
-    shared_facts_by_sid: dict[str, list[str]] = {}
-    for (sid, pid), cnt in sorted(fact_shard_count.items()):
-        if cnt >= 2:
-            shared_facts_by_sid.setdefault(sid, []).append(pid)
+        counts.setdefault(shard_idx // group_size, Counter()).update(seen_in_shard)
 
     shared_logic_pool: dict[tuple[int, str], str] = {}
     shared_rules: set[str] = set()
     shared_parts: dict[str, SourceParts] = {}
-    shared_fact_refs: dict[tuple[str, str], tuple[str, str]] = {}  # (sid, pid) -> (mod_stem, qual_name)
-
-    if shared_facts_by_sid:
-        n_shared = min(SHARED_SHARD_COUNT, len(shared_facts_by_sid))
-        shared_buckets: list[list[str]] = [[] for _ in range(n_shared)]
-        shared_loads = [0] * n_shared
-        for sid, pids in sorted(shared_facts_by_sid.items(), key=lambda kv: (-len(kv[1]), kv[0])):
-            b = min(range(n_shared), key=lambda i: (shared_loads[i], i))
-            shared_buckets[b].append(sid)
-            shared_loads[b] += len(pids)
-        for s_idx, sids in enumerate(shared_buckets):
-            if not sids:
-                continue
-            prover = SharedProof(scratch, logic_pool=shared_logic_pool, term_mode=True)
-            extra_space_mods: set[str] = set()
-            for sid in sorted(sids):
-                sp = scratch.spaces[sid]
-                if sp.lean and sp.lean.get("module"):
-                    extra_space_mods.add(sp.lean["module"])
-                for pid in shared_facts_by_sid[sid]:
-                    prover.prove(sid, pid)
-            shared_rules.update(prover.rules)
-            mod_stem = f"WitnessShared{s_idx:02d}"
-            ns_short = f"Shared{s_idx:02d}"
-            for key, fact_name in prover.done.items():
-                shared_fact_refs[key] = (mod_stem, f"{ns_short}.{fact_name}")
-            sig_lines = [
-                line for d in prover.declarations
-                for line in d.splitlines()[:1]
-                if line.startswith("theorem ")
-            ]
-            shared_body = (
-                f"/-!\nGenerated shared intermediate witness facts (shard {s_idx:02d}).\n\n"
-                "The generator was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and\n"
-                "Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it\n"
-                "and is responsible for it.\n"
-                "-/\n"
-                + GENERATED_STYLE
-                + "open Set Filter Topology Cardinal\n"
-                + "set_option maxRecDepth 20000\n"
-                + "-- The shared proof engine clears local hypotheses also in cases where none remain.\n"
-                + "set_option linter.unusedTactic false\n"
-                + "set_option linter.unreachableTactic false\n"
-                + _GENERATED_LINTERS
-                + f"namespace StudyWitnessCertificate.{ns_short}\n"
-                + "open StudyWitnessCertificate.Core\n"
-                + "\n".join(prover.declarations)
-                + f"\nend StudyWitnessCertificate.{ns_short}\n"
-            )
-            s_mods = [
-                "TopologyByExample.Prelude",
-                "WitnessCore",
-                *needed_hand_written_modules(shared_body, extra_modules=extra_space_mods),
-            ]
-            s_public_mods = {
-                "TopologyByExample.Prelude",
-                "WitnessCore",
-                *needed_hand_written_modules(
-                    "\n".join(sig_lines), extra_modules=extra_space_mods, include_core_instances=False,
-                ),
-            }
-            shared_parts[f"{mod_stem}.lean"] = SourceParts(
-                _PREAMBLE,
-                tuple(
-                    ImportSpec("public import" if m in s_public_mods else "import", m)
-                    for m in dict.fromkeys(s_mods)
-                ),
-                scoped_heartbeats("\n".join(line.rstrip() for line in shared_body.splitlines()) + "\n",
-                                  skip_term_theorems=True),
-            )
+    shared_fact_refs = {}
+    for s_idx, uses in sorted(counts.items()):
+        refs = shared_fact_refs[s_idx] = {}
+        keys = sorted(key for key, count in uses.items() if count >= 2)
+        if not keys:
+            continue
+        prover = SharedProof(scratch, logic_pool=shared_logic_pool, term_mode=True, stable_names=True)
+        extra_space_mods: set[str] = set()
+        for sid, pid in keys:
+            sp = scratch.spaces[sid]
+            if sp.lean and sp.lean.get("module"):
+                extra_space_mods.add(sp.lean["module"])
+            prover.prove(sid, pid)
+        shared_rules.update(prover.rules)
+        mod_stem = f"WitnessShared{s_idx:02d}"
+        ns_short = f"Shared{s_idx:02d}"
+        for key, fact_name in prover.done.items():
+            refs[key] = f"{ns_short}.{fact_name}"
+        sig_lines = [
+            line for d in prover.declarations
+            for line in d.splitlines()[:1]
+            if line.startswith("theorem ")
+        ]
+        shared_body = (
+            f"/-!\nGenerated shared intermediate witness facts (shard {s_idx:02d}).\n\n"
+            "The generator was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and\n"
+            "Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it\n"
+            "and is responsible for it.\n"
+            "-/\n"
+            + GENERATED_STYLE
+            + "open Set Filter Topology Cardinal\n"
+            + "set_option maxRecDepth 20000\n"
+            + "-- The shared proof engine clears local hypotheses also in cases where none remain.\n"
+            + "set_option linter.unusedTactic false\n"
+            + "set_option linter.unreachableTactic false\n"
+            + _GENERATED_LINTERS
+            + f"namespace StudyWitnessCertificate.{ns_short}\n"
+            + "open StudyWitnessCertificate.Core\n"
+            + "\n".join(prover.declarations)
+            + f"\nend StudyWitnessCertificate.{ns_short}\n"
+        )
+        s_mods = [
+            "TopologyByExample.Prelude",
+            "WitnessCore",
+            *needed_hand_written_modules(shared_body, extra_modules=extra_space_mods),
+        ]
+        s_public_mods = {
+            "TopologyByExample.Prelude",
+            "WitnessCore",
+            *needed_hand_written_modules(
+                "\n".join(sig_lines), extra_modules=extra_space_mods, include_core_instances=False,
+            ),
+        }
+        shared_parts[f"{mod_stem}.lean"] = SourceParts(
+            _PREAMBLE,
+            tuple(
+                ImportSpec("public import" if m in s_public_mods else "import", m)
+                for m in dict.fromkeys(s_mods)
+            ),
+            scoped_heartbeats("\n".join(line.rstrip() for line in shared_body.splitlines()) + "\n",
+                              skip_term_theorems=True),
+        )
 
     shard_parts: dict[str, SourceParts] = {}
     witness_shard: dict[int, int] = {}
 
     for shard_idx in sorted(buckets):
-        prover = SharedProof(scratch, logic_pool=shared_logic_pool, term_mode=True)
-        for key, (_, qual_name) in shared_fact_refs.items():
-            prover.done[key] = qual_name
+        prover = SharedProof(scratch, logic_pool=shared_logic_pool, term_mode=True, stable_names=True)
+        prover.done.update(shared_fact_refs[shard_idx // group_size])
         shard_bodies = []
         uses_small_copy = False
         extra_space_mods: set[str] = set()
@@ -691,7 +670,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
                 counts[s_match] = counts.get(s_match, 0) + 1
             chosen = [t for t in frequent if counts.get(t, 0) >= 3]
             if chosen:
-                repl = {t: f"sp{i}" for i, t in enumerate(chosen)}
+                repl = {t: f"sp{stable_suffix(t)}" for t in chosen}
                 abbrev_decls = [f"private noncomputable abbrev {repl[t]} := {t}" for t in chosen]
                 sub_re = _re.compile(
                     r"(?<![A-Za-z0-9_.])(?:" + "|".join(_re.escape(t) for t in chosen) + r")(?![A-Za-z0-9_.])"
@@ -749,7 +728,7 @@ def render_sharded_parts(content, inventory, *, shard_count: int = 16, ambient=(
 
     core_defs = _study_row_defs(scratch, properties, ambient=ambient)
     core_helpers = _mk_realises_helpers(scratch, properties, private=False)
-    core_logic = render_logic_pool(shared_logic_pool, private=False)
+    core_logic = render_logic_pool(dict(sorted(shared_logic_pool.items())), private=False)
     core_rules = render_rules(scratch, shared_rules, private=False)
     core_body = (
         "/-!\nGenerated shared definitions, propositional schemas and deduction templates for study witnesses.\n\n"

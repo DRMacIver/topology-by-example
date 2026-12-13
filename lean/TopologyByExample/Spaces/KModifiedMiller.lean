@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.MillerBiconnectedSet
-public import TopologyByExample.Theorems.CompactBiconnectedObstructions
+public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
 public import TopologyByExample.Theorems.OpenPartMetacompact
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.T1BiconnectedTPD

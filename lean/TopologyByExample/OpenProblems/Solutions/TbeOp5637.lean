@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedGHI
 import TopologyByExample.OpenProblems.Solutions.RationalInterpolation
 import TopologyByExample.Spaces.IrrationalCoordinatePlane
 import Mathlib.Tactic.Linarith
