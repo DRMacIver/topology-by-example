@@ -30,7 +30,7 @@ def rows():
 
 def generate():
     header = finite.graphs.header(
-        ["SmallOrders.Free80", "FastPerm", "FastPairs", "FastPieces"],
+        ["SeifertProfile", "FastPerm", "FastPairs", "FastPieces"],
         "Profiles of the Seifert order and its extensions",
         "Deleting maximal beat points reduces each order to the same 80-point core.")
     header = header.replace("gen_finite_t0_graphs.py", "gen_finite_t0_seifert_rows.py")

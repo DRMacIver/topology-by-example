@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0SmallAspherical
+public import TopologyByExample.Wip.FiniteT0SmallOrders
 public import TopologyByExample.Wip.FiniteT0FullHomologyCertValues
 import TopologyByExample.Crosswalk.AssertDecl
 
@@ -4553,13 +4553,6 @@ theorem agrees : (⟨false, false, true, true⟩ : HomologyValues).Agrees code.S
 theorem same_order : code = SmallOrders.sphere := rfl
 
 assert_standard_axioms agrees
-
-theorem homotopy :
-    (⟨false, true, false, false, true, false, false, true, true⟩ :
-      HomotopyValues).Agrees SmallOrders.sphere.Space :=
-  SmallOrders.Seifert.homotopy (same_order ▸ agrees)
-
-assert_standard_axioms homotopy
 
 end Free80
 

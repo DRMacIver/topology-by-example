@@ -5,6 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Wip.FiniteT0SplitJoinedRows
+public import TopologyByExample.Wip.FiniteT0SeamRows3
+public import TopologyByExample.Wip.FiniteT0SmallGroups
 public import TopologyByExample.Wip.FiniteT0FastHigman
 public import TopologyByExample.Wip.FiniteT0FullUpperBoundFinal
 public import TopologyByExample.Wip.FiniteT0CompactPart0
@@ -47,7 +50,6 @@ public import TopologyByExample.Wip.FiniteT0FastMarkedPair
 public import TopologyByExample.Wip.FiniteT0SeamRows0
 public import TopologyByExample.Wip.FiniteT0SeamRows1
 public import TopologyByExample.Wip.FiniteT0SeamRows2
-public import TopologyByExample.Wip.FiniteT0SeamRows3
 public import TopologyByExample.Wip.FiniteT0BubbleRows
 public import TopologyByExample.Wip.FiniteT0PairedOrders0
 public import TopologyByExample.Wip.FiniteT0PairedOrders1
@@ -57,13 +59,11 @@ public import TopologyByExample.Wip.FiniteT0PairedOrders4
 public import TopologyByExample.Wip.FiniteT0PairedOrders5
 public import TopologyByExample.Wip.FiniteT0PairedOrders6
 public import TopologyByExample.Wip.FiniteT0SmallKlein
-public import TopologyByExample.Wip.FiniteT0SmallGroups
 public import TopologyByExample.Wip.FiniteT0SmallGroupsEight
 public import TopologyByExample.Wip.FiniteT0KleinCircles
 public import TopologyByExample.Wip.FiniteT0SeifertRows
 public import TopologyByExample.Wip.FiniteT0JoinedRow
 public import TopologyByExample.Wip.FiniteT0SplitRows
-public import TopologyByExample.Wip.FiniteT0SplitJoinedRows
 public import TopologyByExample.Wip.FiniteT0SplitWedges
 public import TopologyByExample.Wip.FiniteT0FastFence
 public import TopologyByExample.Wip.FiniteT0FastFan

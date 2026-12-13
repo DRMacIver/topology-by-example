@@ -199,17 +199,7 @@ set_option linter.longDeclaration false
         if f"end {name}" in cert:
             raise ValueError("Unexpected certificate footer")
         cert += f"{link}\n\nassert_standard_axioms agrees\n\n"
-        if model == "sphere":
-            header = header.replace("FiniteT0SmallOrders", "FiniteT0SmallAspherical")
-            cert += """theorem homotopy :
-    (⟨false, true, false, false, true, false, false, true, true⟩ :
-      HomotopyValues).Agrees SmallOrders.sphere.Space :=
-  SmallOrders.Seifert.homotopy (same_order ▸ agrees)
-
-assert_standard_axioms homotopy
-
-"""
-        else:
+        if model == "bundle":
             header = header.replace("FiniteT0SmallOrders", "FiniteT0SmallBundle")
             cert += """theorem homotopy :
     (⟨false, true, false, false, true, false, false, false, false⟩ :

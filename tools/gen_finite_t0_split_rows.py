@@ -80,7 +80,7 @@ def generate(with_bundle=False):
         proof, torsion_free = "SmallOrders.joined_homotopy", "false"
         fpp, orders = joined_fpp(collapse), split.joined_rows()
     else:
-        imports = ["SmallOrders.Free80", "SmallOrders.Split82", "SmallFibres", "CompactPart1"] + imports
+        imports = ["SeifertProfile", "SmallOrders.Split82", "SmallFibres", "CompactPart1"] + imports
         title = "Fixed points on the split Seifert order"
         description = """Collapsing the two new cells preserves the weak homotopy coordinates.
 The top cycle uses every point, so a fixed-point-free map would have to be

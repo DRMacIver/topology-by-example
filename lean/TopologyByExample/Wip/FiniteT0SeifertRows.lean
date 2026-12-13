@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Slices.FiniteT0.MapSearchCode
 
-public import TopologyByExample.Wip.FiniteT0SmallOrders.Free80
+public import TopologyByExample.Wip.FiniteT0SeifertProfile
 public import TopologyByExample.Wip.FiniteT0FastPerm
 public import TopologyByExample.Wip.FiniteT0FastPairs
 public import TopologyByExample.Wip.FiniteT0FastPieces

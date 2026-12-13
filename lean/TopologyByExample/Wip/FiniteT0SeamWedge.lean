@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0SeamAssembly
-public import TopologyByExample.Wip.FiniteT0SmallOrders.Free80
+public import TopologyByExample.Wip.FiniteT0SeifertProfile
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
