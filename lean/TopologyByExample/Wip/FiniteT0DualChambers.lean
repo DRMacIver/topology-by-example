@@ -19,7 +19,7 @@ David R. MacIver, who reviews it and is responsible for it.
 
 namespace TopologyByExample.FinitePoset.Dual.PairCheck
 
-open Lefschetz (Chain)
+open TopologyByExample.FiniteT0.Lefschetz (Chain)
 open HomologyCert LinkCheck
 
 variable {c : Code}

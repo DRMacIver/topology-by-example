@@ -39,7 +39,7 @@ universe u
 
 namespace TopologyByExample.OrderHomologyR
 
-open Lefschetz (Chain)
+open TopologyByExample.FiniteT0.Lefschetz (Chain)
 open OrderHomology (pointChain eq_pointChain)
 
 variable (R : Type) [CommRing R] {P : Type u} [PartialOrder P]

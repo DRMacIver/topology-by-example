@@ -32,7 +32,7 @@ acyclic finite partial order has a fixed point. If `f` had none, it would map no
 onto itself (the least point of such a chain is fixed), so its trace on `ChainSpace α k`, the
 number of chains `f` maps onto themselves, is `0` for `k ≥ 1` and `1` for `k = 0`; the
 alternating sum of the traces would be `1`, while the Hopf trace formula for exact complexes
-(`TopologyByExample.Lefschetz.sum_alternating_trace_eq_zero`) makes it `0`.
+(`FiniteT0.Lefschetz.sum_alternating_trace_eq_zero`) makes it `0`.
 
 The result is due to Baclawski and Björner (*Fixed points in partially ordered sets*, Adv. Math.
 31 (1979), not checked against the source); it is also presented in Barmak's *Algebraic Topology
@@ -41,15 +41,15 @@ the source).
 
 ## Main definitions and results
 
-* `TopologyByExample.Lefschetz.ChainSpace`, `boundary`, `chainMap`: the augmented rational chain
+* `FiniteT0.Lefschetz.ChainSpace`, `boundary`, `chainMap`: the augmented rational chain
   complex of the order complex and the chain map of a monotone map.
-* `TopologyByExample.Lefschetz.boundary_comp_boundary`: `∂ ∘ ∂ = 0`.
-* `TopologyByExample.Lefschetz.boundary_comp_chainMap`: monotone maps give chain maps.
-* `TopologyByExample.Lefschetz.trace_chainMap`: the trace of `chainMap f k` is the number of
+* `FiniteT0.Lefschetz.boundary_comp_boundary`: `∂ ∘ ∂ = 0`.
+* `FiniteT0.Lefschetz.boundary_comp_chainMap`: monotone maps give chain maps.
+* `FiniteT0.Lefschetz.trace_chainMap`: the trace of `chainMap f k` is the number of
   `k`-chains mapped onto themselves.
-* `TopologyByExample.Lefschetz.OrderComplexAcyclic`: vanishing reduced rational homology of the
+* `FiniteT0.Lefschetz.OrderComplexAcyclic`: vanishing reduced rational homology of the
   order complex; `OrderComplexAcyclic.of_homotopy` certifies it by a contracting homotopy.
-* `TopologyByExample.Lefschetz.exists_fixedPoint_of_orderComplexAcyclic`: the fixed-point
+* `FiniteT0.Lefschetz.exists_fixedPoint_of_orderComplexAcyclic`: the fixed-point
   theorem.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
@@ -60,7 +60,7 @@ David R. MacIver, who reviews it and is responsible for it.
 
 open Module
 
-namespace TopologyByExample.Lefschetz
+namespace TopologyByExample.FiniteT0.Lefschetz
 
 /-- The chains of a partial order with `k` elements. -/
 @[ext]
@@ -503,4 +503,4 @@ theorem exists_fixedPoint_of_orderComplexAcyclic [Finite α] (h : OrderComplexAc
     trace_chainMap_zero, pow_zero, mul_one] at hsum
   exact one_ne_zero hsum
 
-end TopologyByExample.Lefschetz
+end TopologyByExample.FiniteT0.Lefschetz

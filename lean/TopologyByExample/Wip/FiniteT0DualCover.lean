@@ -26,7 +26,7 @@ open Set Topology
 
 namespace TopologyByExample.FinitePoset.Dual
 
-open Lefschetz (Chain)
+open TopologyByExample.FiniteT0.Lefschetz (Chain)
 
 variable {P Q G : Type*} [PartialOrder P] [PartialOrder Q] {π : P → Q}
 

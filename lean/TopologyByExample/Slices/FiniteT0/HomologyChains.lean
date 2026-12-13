@@ -47,7 +47,7 @@ open CategoryTheory Convexity Set Topology
 
 namespace TopologyByExample.OrderHomology
 
-open Lefschetz
+open TopologyByExample.FiniteT0.Lefschetz
 
 universe u
 
@@ -78,7 +78,7 @@ end TopologyByExample.OrderHomology
 
 /-! ### Ranks and the vertices of a chain -/
 
-namespace TopologyByExample.Lefschetz
+namespace TopologyByExample.FiniteT0.Lefschetz
 
 universe u
 
@@ -220,11 +220,11 @@ theorem map_refl (s : Chain P k) : s.map (RelEmbedding.refl (α := P) (· ≤ ·
 
 end Chain
 
-end TopologyByExample.Lefschetz
+end TopologyByExample.FiniteT0.Lefschetz
 
 namespace TopologyByExample.OrderHomology
 
-open Lefschetz
+open TopologyByExample.FiniteT0.Lefschetz
 
 universe u
 

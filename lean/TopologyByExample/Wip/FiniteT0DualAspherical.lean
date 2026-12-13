@@ -26,7 +26,7 @@ David R. MacIver, who reviews it and is responsible for it.
 public section
 
 open Set Topology
-open TopologyByExample.Lefschetz (Chain)
+open TopologyByExample.FiniteT0.Lefschetz (Chain)
 
 namespace TopologyByExample.FinitePoset.Dual
 

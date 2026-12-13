@@ -24,7 +24,7 @@ David R. MacIver, who reviews it and is responsible for it.
 
 namespace TopologyByExample.FinitePoset.Dual
 
-open Lefschetz (Chain)
+open TopologyByExample.FiniteT0.Lefschetz (Chain)
 open OrderHomologyR
 
 variable {P : Type*} [PartialOrder P] {k : ℕ}

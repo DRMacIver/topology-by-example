@@ -23,7 +23,7 @@ David R. MacIver, who reviews it and is responsible for it.
 
 open Module LinearMap
 
-namespace TopologyByExample.Lefschetz
+namespace TopologyByExample.FiniteT0.Lefschetz
 
 variable {K : Type*} [Field K]
 variable {V : ℕ → Type*} [∀ n, AddCommGroup (V n)] [∀ n, Module K (V n)]
@@ -113,4 +113,4 @@ theorem exists_fixedPoint_of_boundaries {α : Type*} [PartialOrder α] [Finite �
     trace_chainMap_zero, pow_zero, mul_one] at hsum
   exact one_ne_zero hsum
 
-end TopologyByExample.Lefschetz
+end TopologyByExample.FiniteT0.Lefschetz

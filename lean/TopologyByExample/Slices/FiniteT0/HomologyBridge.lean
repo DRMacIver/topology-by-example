@@ -41,7 +41,7 @@ universe u
 
 namespace TopologyByExample.OrderHomology
 
-open Lefschetz
+open TopologyByExample.FiniteT0.Lefschetz
 
 variable {P : Type u} [PartialOrder P]
 
@@ -194,7 +194,7 @@ end TopologyByExample.OrderHomology
 
 namespace TopologyByExample.FiniteT0
 
-open Lefschetz OrderHomology
+open TopologyByExample.FiniteT0.Lefschetz OrderHomology
 
 variable (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X]
 

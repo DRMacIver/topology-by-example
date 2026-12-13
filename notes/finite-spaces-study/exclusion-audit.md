@@ -32,7 +32,7 @@ rules (`provedRules`) and 52 projected clauses (`projectedClauseRules`).
 - The seventeenth rule says that a rationally acyclic finite T₀ space has
   the fixed-point property (`lefschetzRules`). It combines two results. The
   first is the Lefschetz fixed-point theorem for finite posets
-  (`Lefschetz.exists_fixedPoint_of_orderComplexAcyclic`). The second is the
+  (`FiniteT0.Lefschetz.exists_fixedPoint_of_orderComplexAcyclic`). The second is the
   identification of rational singular homology with the homology of the
   order complex
   (`FiniteT0.rationallyAcyclicSpace_iff_specializationOrderComplexAcyclic`).

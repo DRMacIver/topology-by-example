@@ -49,7 +49,7 @@ universe u
 
 namespace TopologyByExample.OrderHomologyR
 
-open Lefschetz (Chain rankIn)
+open TopologyByExample.FiniteT0.Lefschetz (Chain rankIn)
 
 variable (R : Type) [CommRing R]
 
@@ -461,7 +461,7 @@ theorem orderChainComplex_rat : orderChainComplex ℚ P = OrderHomology.orderCha
 /-- With rational coefficients, acyclicity is the rational acyclicity of
 `TopologyByExample.Slices.FiniteT0.Lefschetz`. -/
 theorem orderComplexAcyclic_rat_iff :
-    OrderComplexAcyclic ℚ P ↔ Lefschetz.OrderComplexAcyclic P :=
+    OrderComplexAcyclic ℚ P ↔ FiniteT0.Lefschetz.OrderComplexAcyclic P :=
   ⟨fun ⟨h₁, h₂⟩ ↦ ⟨h₁, h₂⟩, fun ⟨h₁, h₂⟩ ↦ ⟨h₁, h₂⟩⟩
 
 variable [TopologicalSpace P] [Topology.IsUpperSet P]

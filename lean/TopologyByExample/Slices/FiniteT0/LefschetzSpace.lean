@@ -14,7 +14,7 @@ public import TopologyByExample.Slices.FiniteT0.Lefschetz
 
 A continuous self-map of a T₀ space is monotone for the specialization order, so the Lefschetz
 fixed-point theorem for finite partial orders
-(`TopologyByExample.Lefschetz.exists_fixedPoint_of_orderComplexAcyclic`) gives the fixed-point
+(`FiniteT0.Lefschetz.exists_fixedPoint_of_orderComplexAcyclic`) gives the fixed-point
 property to every finite T₀ space whose specialization order has a rationally acyclic order
 complex (`fixedPointProperty_of_specializationOrderComplexAcyclic`).
 
@@ -38,7 +38,7 @@ David R. MacIver, who reviews it and is responsible for it.
 
 namespace TopologyByExample.FiniteT0
 
-open Lefschetz
+open TopologyByExample.FiniteT0.Lefschetz
 
 universe u
 

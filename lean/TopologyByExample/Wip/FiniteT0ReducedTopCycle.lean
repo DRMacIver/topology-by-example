@@ -33,19 +33,19 @@ def coordinate (m t : ℕ) : ℤ := if m = t then 1 else 0
 theorem coordinate_missing {f : c.Space → c.Space} {v : c.Space}
     (hv : ∀ y, f y ≠ v) {m : ℕ} (hm : m.testBit v.val = true)
     (x : ChainSpace ℚ c.Space k) :
-    cochain ℚ (coordinate m) k (Lefschetz.chainMap f k x) = 0 := by
-  have h : cochain (c := c) ℚ (coordinate m) k ∘ₗ Lefschetz.chainMap f k = 0 := by
+    cochain ℚ (coordinate m) k (FiniteT0.Lefschetz.chainMap f k x) = 0 := by
+  have h : cochain (c := c) ℚ (coordinate m) k ∘ₗ FiniteT0.Lefschetz.chainMap f k = 0 := by
     classical
     ext s
     simp only [LinearMap.comp_apply, Finsupp.lsingle_apply, LinearMap.zero_apply,
-      Lefschetz.chainMap_single]
+      FiniteT0.Lefschetz.chainMap_single]
     have hne (inst : DecidableEq c.Space) : m ≠ cm (s.carrier.image f) := by
       intro he
       rw [he, testBit_cm, decide_eq_true_eq] at hm
       obtain ⟨z, hz, heq⟩ := hm
       obtain ⟨y, _, rfl⟩ := Finset.mem_image.mp hz
       exact hv y (val_injective heq)
-    unfold Lefschetz.vec
+    unfold FiniteT0.Lefschetz.vec
     split
     · simp only [cochain, Finsupp.linearCombination_single, one_smul, coordinate]
       rw [ite_eq_right (hne _), Int.cast_zero]
@@ -93,10 +93,10 @@ theorem fixed_of_missing_vertex (h : C.Sound c (k + 2))
       IsUnit (v : ℚ) :=
     isUnit_iff_ne_zero.mpr (by exact_mod_cast (Block.sound_pair (h.blocks _ hb)).1)
   have h₀ := surjective_zero h (fun b hb ↦ Nat.succ_ne_zero k (hfree _ b hb).1.symm) (hunit 0)
-  refine Lefschetz.exists_fixedPoint_of_boundaries h₀ hf fun n x hx ↦ ?_
-  have hy : boundary ℚ c.Space n (Lefschetz.chainMap f (n + 1) x) = 0 := by
-    change Lefschetz.boundary c.Space n _ = 0
-    have hh := congr($(Lefschetz.boundary_comp_chainMap hf n) x)
+  refine FiniteT0.Lefschetz.exists_fixedPoint_of_boundaries h₀ hf fun n x hx ↦ ?_
+  have hy : boundary ℚ c.Space n (FiniteT0.Lefschetz.chainMap f (n + 1) x) = 0 := by
+    change FiniteT0.Lefschetz.boundary c.Space n _ = 0
+    have hh := congr($(FiniteT0.Lefschetz.boundary_comp_chainMap hf n) x)
     simp only [LinearMap.comp_apply, hx, map_zero] at hh
     exact hh
   refine mem_range_succ h _ hy (fun b hb ↦ ?_) (hunit _)

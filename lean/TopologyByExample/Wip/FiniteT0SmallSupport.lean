@@ -31,7 +31,8 @@ variable {c d : Code} {C : Cert} {k : ℕ} {a : Cell}
 private theorem cycle_congr {f g : c.Space → c.Space} {z : List (List ℕ × ℤ)}
     (hz : validSum c k z)
     (eq : ∀ p ∈ z, ∀ y : c.Space, y.val ∈ p.1 → f y = g y) :
-    Lefschetz.chainMap f k (cycle ℚ k z) = Lefschetz.chainMap g k (cycle ℚ k z) := by
+    FiniteT0.Lefschetz.chainMap f k (cycle ℚ k z) =
+      FiniteT0.Lefschetz.chainMap g k (cycle ℚ k z) := by
   classical
   let : DecidableEq c.Space := fun a b ↦ Classical.propDecidable (a = b)
   rw [cycle, den, map_fsum_linear, map_fsum_linear]
@@ -40,11 +41,11 @@ private theorem cycle_congr {f g : c.Space → c.Space} {z : List (List ℕ × �
   intro p hp
   obtain ⟨u, hu, rfl⟩ := List.mem_map.mp hp
   have t := Tup.of_validSum hz u hu
-  let s : Lefschetz.Chain c.Space k :=
+  let s : FiniteT0.Lefschetz.Chain c.Space k :=
     ⟨_, t.good.isChain, (card_maskSet t.good.nodup t.lt).trans t.length⟩
-  change Lefschetz.chainMap f k (vecM ℚ c k (tmask u.1)) =
-    Lefschetz.chainMap g k (vecM ℚ c k (tmask u.1))
-  rw [vecM_tuple s t rfl, Lefschetz.chainMap_single, Lefschetz.chainMap_single]
+  change FiniteT0.Lefschetz.chainMap f k (vecM ℚ c k (tmask u.1)) =
+    FiniteT0.Lefschetz.chainMap g k (vecM ℚ c k (tmask u.1))
+  rw [vecM_tuple s t rfl, FiniteT0.Lefschetz.chainMap_single, FiniteT0.Lefschetz.chainMap_single]
   congr 1
   exact Finset.image_congr (fun y hy ↦ eq u hu y (mem_maskSet_tmask.mp hy))
 
@@ -64,10 +65,10 @@ private theorem fixed_of_missing_on_retract (h : C.Sound c (k + 2))
       IsUnit (v : ℚ) :=
     isUnit_iff_ne_zero.mpr (by exact_mod_cast (Block.sound_pair (h.blocks _ hb)).1)
   have h₀ := surjective_zero h (fun b hb ↦ Nat.succ_ne_zero k (hfree _ b hb).1.symm) (hunit 0)
-  refine Lefschetz.exists_fixedPoint_of_boundaries h₀ hf fun n x hx ↦ ?_
-  have hy : boundary ℚ c.Space n (Lefschetz.chainMap f (n + 1) x) = 0 := by
-    change Lefschetz.boundary c.Space n _ = 0
-    have hh := congr($(Lefschetz.boundary_comp_chainMap hf n) x)
+  refine FiniteT0.Lefschetz.exists_fixedPoint_of_boundaries h₀ hf fun n x hx ↦ ?_
+  have hy : boundary ℚ c.Space n (FiniteT0.Lefschetz.chainMap f (n + 1) x) = 0 := by
+    change FiniteT0.Lefschetz.boundary c.Space n _ = 0
+    have hh := congr($(FiniteT0.Lefschetz.boundary_comp_chainMap hf n) x)
     simp only [LinearMap.comp_apply, hx, map_zero] at hh
     exact hh
   refine mem_range_succ h _ hy (fun b hb ↦ ?_) (hunit _)
@@ -75,7 +76,8 @@ private theorem fixed_of_missing_on_retract (h : C.Sound c (k + 2))
   obtain rfl := Nat.succ.inj hdeg
   have valid := validSum_of_chainSound (Block.sound_free (h.blocks _ hb)).1
   let g := fun y ↦ f (i (r y))
-  have same : Lefschetz.chainMap g (n + 1) x = Lefschetz.chainMap f (n + 1) x := by
+  have same :
+      FiniteT0.Lefschetz.chainMap g (n + 1) x = FiniteT0.Lefschetz.chainMap f (n + 1) x := by
     rw [top_cycle_multiple h ha _ hx, map_smul, map_smul]
     exact congrArg (_ • ·) (cycle_congr valid fun p hp y hy ↦ congrArg f (onCycle p hp y hy))
   have hz := coordinate_missing (f := g) (fun y ↦ hv (r y)) hm x

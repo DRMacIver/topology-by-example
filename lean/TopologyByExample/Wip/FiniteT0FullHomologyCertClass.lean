@@ -38,7 +38,7 @@ David R. MacIver, who reviews it and is responsible for it.
 namespace TopologyByExample.FinitePoset.HomologyCert
 
 open Code OrderHomologyR
-open Lefschetz (Chain)
+open TopologyByExample.FiniteT0.Lefschetz (Chain)
 
 variable {c : Code} {R : Type} [CommRing R]
 

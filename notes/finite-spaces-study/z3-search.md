@@ -430,7 +430,7 @@ are realised (`TopologyByExample.FinitePoset.UpperBound.ncard_realisedProjection
 
 The Lefschetz fixed-point theorem for finite posets, used as cited for the
 54-point decorated suspension above, is now proved in Lean
-(`TopologyByExample.Lefschetz.exists_fixedPoint_of_orderComplexAcyclic`).
+(`TopologyByExample.FiniteT0.Lefschetz.exists_fixedPoint_of_orderComplexAcyclic`).
 
 ---
 

@@ -17,7 +17,7 @@ David R. MacIver, who reviews it and is responsible for it.
 
 @[expose] public section
 
-open TopologyByExample.Lefschetz (Chain)
+open TopologyByExample.FiniteT0.Lefschetz (Chain)
 
 namespace TopologyByExample.OrderHomologyR
 

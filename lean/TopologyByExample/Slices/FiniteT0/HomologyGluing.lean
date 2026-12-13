@@ -51,7 +51,7 @@ universe u
 
 /-! ### Chains inside a subset -/
 
-namespace TopologyByExample.Lefschetz.Chain
+namespace TopologyByExample.FiniteT0.Lefschetz.Chain
 
 variable {P : Type u} [PartialOrder P] {k : ℕ}
 
@@ -72,11 +72,11 @@ theorem map_restrict (s : Chain P k) (U : Set P) (h : ∀ x ∈ s.carrier, x ∈
   classical
   exact Chain.ext (Finset.subtype_map_of_mem h)
 
-end TopologyByExample.Lefschetz.Chain
+end TopologyByExample.FiniteT0.Lefschetz.Chain
 
 namespace TopologyByExample.OrderHomology
 
-open Lefschetz
+open TopologyByExample.FiniteT0.Lefschetz
 
 variable {P : Type u} [PartialOrder P]
 

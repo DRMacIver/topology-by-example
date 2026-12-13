@@ -24,8 +24,8 @@ a trace on `V N = 0`.
 
 ## Main results
 
-* `TopologyByExample.Lefschetz.exists_comp_comp_eq`: generalized inverses of linear maps.
-* `TopologyByExample.Lefschetz.sum_alternating_trace_eq_zero`: the trace formula for exact
+* `FiniteT0.Lefschetz.exists_comp_comp_eq`: generalized inverses of linear maps.
+* `FiniteT0.Lefschetz.sum_alternating_trace_eq_zero`: the trace formula for exact
   complexes.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
@@ -36,7 +36,7 @@ David R. MacIver, who reviews it and is responsible for it.
 
 open Module LinearMap
 
-namespace TopologyByExample.Lefschetz
+namespace TopologyByExample.FiniteT0.Lefschetz
 
 variable {K : Type*} [Field K]
 
@@ -131,4 +131,4 @@ theorem sum_alternating_trace_eq_zero (d : ∀ n, V (n + 1) →ₗ[K] V n)
       simp only [a, h0, map_zero]
     simp [this]
 
-end TopologyByExample.Lefschetz
+end TopologyByExample.FiniteT0.Lefschetz

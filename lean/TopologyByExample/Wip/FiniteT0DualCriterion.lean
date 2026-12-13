@@ -28,7 +28,7 @@ open Set Topology
 
 namespace TopologyByExample.FinitePoset.Dual
 
-open Lefschetz (Chain)
+open TopologyByExample.FiniteT0.Lefschetz (Chain)
 
 universe u
 

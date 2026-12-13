@@ -26,7 +26,7 @@ open Set Relation
 
 namespace TopologyByExample.FinitePoset.Dual
 
-open Lefschetz (Chain)
+open TopologyByExample.FiniteT0.Lefschetz (Chain)
 open OrderHomologyR
 
 variable {P Q : Type*} [PartialOrder P] [PartialOrder Q] {π : P → Q}
@@ -75,7 +75,7 @@ theorem incidence_push (r : Chain P k) (t : Chain P (k + 1)) (sub : r.carrier �
   rw [incidence_erase _ _ _ (h.mem_push ht) ep.symm, incidence_erase _ _ _ ht eq.symm,
     sign_eq_rankIn, sign_eq_rankIn]
   congr 1
-  unfold Lefschetz.rankIn
+  unfold FiniteT0.Lefschetz.rankIn
   change ((t.carrier.image π).filter (· < π x)).card = _
   rw [Finset.filter_image, Finset.card_image_iff.mpr
     ((h.inj_simplex t).mono (Finset.filter_subset _ _))]

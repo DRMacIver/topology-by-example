@@ -14,8 +14,8 @@ public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 
 If a partial order `P` has a least element `a`, its order complex is a cone with apex `a`: adding
 `a` to chains not containing it is a contracting homotopy of the augmented chain complex
-(`Lefschetz.orderComplexAcyclic_of_bot`). With the upper-set topology `P` is contractible. Both
-complexes therefore have the homology of a point, and the comparison chain map of
+(`FiniteT0.Lefschetz.orderComplexAcyclic_of_bot`). With the upper-set topology `P` is contractible.
+Both complexes therefore have the homology of a point, and the comparison chain map of
 `TopologyByExample.Slices.FiniteT0.HomologyChains` is a quasi-isomorphism
 (`OrderHomology.quasiIso_comparison_of_bot`). In degree `0` this rests on a general criterion,
 `OrderHomology.quasiIsoAt_zero_of_bijective`, and on the augmentation, the sum of the coefficients
@@ -38,7 +38,7 @@ universe u
 
 /-! ### The cone contraction -/
 
-namespace TopologyByExample.Lefschetz
+namespace TopologyByExample.FiniteT0.Lefschetz
 
 variable {P : Type u} [PartialOrder P]
 
@@ -145,11 +145,11 @@ rationally acyclic. -/
 theorem orderComplexAcyclic_of_bot {a : P} (ha : ∀ x, a ≤ x) : OrderComplexAcyclic P :=
   .of_homotopy (coneHom a) (coneHom_homotopy_zero ha) (coneHom_homotopy_succ ha)
 
-end TopologyByExample.Lefschetz
+end TopologyByExample.FiniteT0.Lefschetz
 
 namespace TopologyByExample.OrderHomology
 
-open Lefschetz
+open TopologyByExample.FiniteT0.Lefschetz
 
 variable {P : Type u} [PartialOrder P]
 

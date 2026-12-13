@@ -50,7 +50,7 @@ universe u
 
 namespace TopologyByExample.OrderHomologyR
 
-open Lefschetz (Chain)
+open TopologyByExample.FiniteT0.Lefschetz (Chain)
 open OrderHomology (inclSub inclInterLeft inclInterRight inclInterLeft_trans inclInterRight_trans
   continuous_orderEmbedding isSmallSimplex_simplex subtypeWithin simplex comp_simplex)
 
