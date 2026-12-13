@@ -640,6 +640,7 @@ public import TopologyByExample.Spaces.ReverseNatExtensionCantor
 public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
+public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
 public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.RudinPart01

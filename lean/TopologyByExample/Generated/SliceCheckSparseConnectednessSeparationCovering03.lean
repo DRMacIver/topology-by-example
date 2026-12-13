@@ -93,6 +93,7 @@ import TopologyByExample.Spaces.ReverseNatExtensionBernstein
 import TopologyByExample.Spaces.ReverseNatExtensionCantor
 import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
 import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RoyLattice
 import TopologyByExample.Spaces.RudinPart01
 import TopologyByExample.Spaces.RudinPart02

@@ -104,6 +104,7 @@ public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.ReverseNatExtensionCantor
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
@@ -1509,6 +1510,26 @@ example : Nonempty TopologyByExample.ReverseNatExtensionCantor :=
 -- Condition nontrivial of reverse-nat-extension-cantor
 example : Nontrivial TopologyByExample.ReverseNatExtensionCantor :=
     TopologyByExample.ReverseNatExtensionCantor.nontrivial
+-- rigid-continuum-cube
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.RigidContinuumCube.Space := inferInstance
+-- rigid-continuum-cube: compact = true
+example : CompactSpace TopologyByExample.Spaces.RigidContinuumCube.Space :=
+    TopologyByExample.Spaces.RigidContinuumCube.compactSpace
+-- rigid-continuum-cube: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.Spaces.RigidContinuumCube.Space :=
+    TopologyByExample.Spaces.RigidContinuumCube.rigidSpace
+-- rigid-continuum-cube: sequentially-compact = false
+example : ¬(SeqCompactSpace TopologyByExample.Spaces.RigidContinuumCube.Space) :=
+    TopologyByExample.Spaces.RigidContinuumCube.not_seqCompactSpace
+-- rigid-continuum-cube: t2 = true
+example : T2Space TopologyByExample.Spaces.RigidContinuumCube.Space :=
+    TopologyByExample.Spaces.RigidContinuumCube.t2Space
+-- Condition nonempty of rigid-continuum-cube
+example : Nonempty TopologyByExample.Spaces.RigidContinuumCube.Space :=
+    inferInstance
+-- Condition nontrivial of rigid-continuum-cube
+example : Nontrivial TopologyByExample.Spaces.RigidContinuumCube.Space :=
+    inferInstance
 -- rudin-arc-space
 noncomputable example : TopologicalSpace TopologyByExample.RudinArcSpace := inferInstance
 -- rudin-arc-space: completely-normal = false

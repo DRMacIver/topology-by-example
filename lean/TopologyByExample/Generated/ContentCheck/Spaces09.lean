@@ -95,6 +95,7 @@ public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RealPower
 public import TopologyByExample.Spaces.RealRaySums
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected

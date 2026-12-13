@@ -29,6 +29,7 @@ import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 import TopologyByExample.Spaces.IncidenceActions
 import TopologyByExample.Spaces.IncidenceExamples
 import TopologyByExample.Spaces.PostOfficeMetric
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness

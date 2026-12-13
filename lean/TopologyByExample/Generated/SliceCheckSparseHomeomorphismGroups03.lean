@@ -23,6 +23,7 @@ import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
 import TopologyByExample.Spaces.HomeomorphismGroupSpaces
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Spaces.SharpLayeredSpace
 import TopologyByExample.Spaces.SparseGapGrid

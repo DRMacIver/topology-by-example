@@ -26,6 +26,7 @@ import TopologyByExample.Operators.Sum
 import TopologyByExample.Spaces.AppertSpace
 import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 import TopologyByExample.Spaces.GapGrid
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness

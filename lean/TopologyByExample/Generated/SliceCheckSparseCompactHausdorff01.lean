@@ -42,6 +42,7 @@ import TopologyByExample.Spaces.LexicographicSquare
 import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 import TopologyByExample.Spaces.RationalSequence
 import TopologyByExample.Spaces.RationalSequenceCompactification
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.SplitIntervalPseudoArc
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness

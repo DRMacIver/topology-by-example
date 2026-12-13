@@ -51,6 +51,7 @@ import TopologyByExample.Spaces.MisraPart05
 import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.OmegaOnePower
 import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.SplitIntervalPseudoArc
 import TopologyByExample.Spaces.StoneCechRemainder
 import TopologyByExample.Theorems.AlexandrovSpaces

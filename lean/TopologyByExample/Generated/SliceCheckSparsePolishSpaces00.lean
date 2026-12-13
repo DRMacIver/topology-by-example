@@ -38,6 +38,7 @@ import TopologyByExample.Spaces.RSWPol
 import TopologyByExample.Spaces.RationalTangentDisc
 import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 import TopologyByExample.Spaces.RigidAttachments
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.SineCurves
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness

@@ -36,6 +36,7 @@ import TopologyByExample.Spaces.RealExtensions
 import TopologyByExample.Spaces.RealProjectivePlane
 import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 import TopologyByExample.Spaces.RigidAttachments
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Spaces.SineCurves
 import TopologyByExample.Spaces.SplitIntervalPseudoArc

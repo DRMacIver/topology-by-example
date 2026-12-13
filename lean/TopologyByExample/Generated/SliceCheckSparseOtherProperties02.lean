@@ -127,6 +127,7 @@ import TopologyByExample.Spaces.RationalSequenceCompactification
 import TopologyByExample.Spaces.RayExtensionBernsteinCone
 import TopologyByExample.Spaces.RealExtensions
 import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.SequentialFan
 import TopologyByExample.Spaces.SplitIntervalPseudoArc
 import TopologyByExample.Spaces.StoneCechRemainder

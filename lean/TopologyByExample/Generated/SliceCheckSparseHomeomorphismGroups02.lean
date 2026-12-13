@@ -27,6 +27,7 @@ import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 import TopologyByExample.Spaces.RealLayeredSpace
 import TopologyByExample.Spaces.RealProjectivePlane
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Spaces.SequentialFan
 import TopologyByExample.Theorems.AlexandrovSpaces

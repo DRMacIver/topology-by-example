@@ -116,6 +116,7 @@ import TopologyByExample.Spaces.RealExtensions
 import TopologyByExample.Spaces.RealsCocountablePoint
 import TopologyByExample.Spaces.RealsContinuumPower
 import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RudinPart01
 import TopologyByExample.Spaces.RudinPart02
 import TopologyByExample.Spaces.RudinPart03

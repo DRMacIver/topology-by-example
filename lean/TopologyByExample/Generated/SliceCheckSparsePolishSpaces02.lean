@@ -37,6 +37,7 @@ import TopologyByExample.Spaces.PseudoArc
 import TopologyByExample.Spaces.RSWPol
 import TopologyByExample.Spaces.RationalTangentDisc
 import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Spaces.SplitIntervalPseudoArc
 import TopologyByExample.Theorems.AlexandrovSpaces

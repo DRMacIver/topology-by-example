@@ -101,6 +101,7 @@ import TopologyByExample.Spaces.RationalSequence
 import TopologyByExample.Spaces.RationalSequenceCompactification
 import TopologyByExample.Spaces.RayExtensionBernsteinCone
 import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.StoneCechRemainder
 import TopologyByExample.Spaces.SwingleProfiles
 import TopologyByExample.Spaces.WheelAdditionalProperties
