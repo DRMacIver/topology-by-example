@@ -5,7 +5,6 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Closed
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -29,7 +28,6 @@ small, so it is transported to `Type`.
 
 * `TopologyByExample.KappaDowker.exists_kappaDowker`: for every infinite `κ : Cardinal.{0}`
   there is a normal `T₁` space in `Type` with a κ-Dowker family.
-* `TopologyByExample.OpenProblems.Solutions.TbeOp0019.proved`: the problem's statement.
 
 ## References and sources
 
@@ -63,18 +61,13 @@ theorem exists_kappaDowker (κ : Cardinal.{0}) (hκ : ℵ₀ ≤ κ) :
   obtain ⟨P⟩ := Params.nonempty κ hκ
   exact exists_small_of_small.{0} (isKappaDowkerFamily_D P)
 
-end TopologyByExample.KappaDowker
-
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0019
-
-open TopologyByExample.KappaDowker
-
-/-- **Atsuji–Rudin.** A normal `T₁` space whose product with every normal `T₁` space is normal is
+/-- **Atsuji–Rudin.** A `T₁` space whose product with every normal `T₁` space is normal is
 discrete. -/
-theorem proved : SetTheoreticFlagship.MoritaConjectureA := by
-  intro X _ _ _ hprod
+theorem discrete_of_normal_products (X : Type) [TopologicalSpace X] [T1Space X]
+    (hprod : ∀ (Y : Type) [TopologicalSpace Y], NormalSpace Y → T1Space Y → NormalSpace (X × Y)) :
+    DiscreteTopology X := by
   refine discreteTopology_of_forall_normal_prod.{0, 0} fun κ hκ ↦ ?_
   obtain ⟨Y, _, D, hN, hT, hD⟩ := exists_kappaDowker κ hκ
   exact ⟨Y, inferInstance, D, hD, hprod Y hN hT⟩
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp0019
+end TopologyByExample.KappaDowker

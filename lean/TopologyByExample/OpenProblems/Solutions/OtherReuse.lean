@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.Domains
+public import TopologyByExample.OpenProblems.FrontierMined.NamedRS
+public import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
 import TopologyByExample.OpenProblems.Solutions.ScatteredIntervalProperties
 import TopologyByExample.OpenProblems.Solutions.Sweep29CHelly
 import TopologyByExample.OpenProblems.Solutions.Sweep29E1Witnesses

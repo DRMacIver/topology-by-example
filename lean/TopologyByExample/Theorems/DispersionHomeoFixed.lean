@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactBiconnectedObstructions
+public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 
 /-!

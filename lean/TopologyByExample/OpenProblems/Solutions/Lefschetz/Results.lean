@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Solutions.Lefschetz.FixedPoint
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.CWComplexes
 
 /-!
 # Fixed points on acyclic compact CW complexes

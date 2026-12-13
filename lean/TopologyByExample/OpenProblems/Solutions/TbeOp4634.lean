@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Axioms.Independence.Diamond
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
 public import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
 public import TopologyByExample.Theorems.Separation

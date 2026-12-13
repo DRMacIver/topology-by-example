@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 
 /-!
 # TBE-OP-5552: the circle with a doubled convergent sequence is separable

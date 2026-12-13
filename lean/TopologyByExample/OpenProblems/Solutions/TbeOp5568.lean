@@ -5,6 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
+public import TopologyByExample.OpenProblems.FrontierMined.NamedABC
 public import TopologyByExample.OpenProblems.Solutions.Sweep29ACompactT1
 
 /-!

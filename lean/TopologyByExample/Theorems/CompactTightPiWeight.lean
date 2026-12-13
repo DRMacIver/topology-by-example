@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
+public import TopologyByExample.Theorems.CardinalInvariantDefinitions
 
 /-!
 # The Arhangel'skiĭ–Šapirovskiĭ bound `|X| ≤ 2^{L(X) t(X) ψ(X)}`
@@ -443,9 +443,5 @@ theorem card_le_two_pow (X : Type u) [TopologicalSpace X] [T2Space X] :
       exact ⟨B, hBA, hBt.trans htκ, hxB⟩
     · obtain ⟨𝒰, h𝒰o, h𝒰x, h𝒰ψ⟩ := exists_pseudobase_le_topPseudocharacter x
       exact ⟨𝒰, h𝒰o, h𝒰x, h𝒰ψ.trans hψκ⟩
-
-/-- `TBE-OP-0521` holds: the Arhangel'skiĭ–Šapirovskiĭ bound for Hausdorff spaces. -/
-theorem proved : EncyclopediaAndHandbook.ArhangelskiiLindelofTightnessPseudocharBound :=
-  fun X _ _ ↦ card_le_two_pow X
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0521

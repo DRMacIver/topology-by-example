@@ -5,8 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.FrontierMined
-public import TopologyByExample.OpenProblems.Solutions.CompactOpenPermutations
+public import TopologyByExample.OpenProblems.FrontierMined.NamedDEF
+public import TopologyByExample.Theorems.CompactOpenPermutations
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.OpenExtension
 
