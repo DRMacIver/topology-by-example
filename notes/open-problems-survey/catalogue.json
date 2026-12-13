@@ -22610,7 +22610,7 @@
         "Edwin W. Miller",
         "Mary Ellen Rudin"
       ],
-      "source_id": "miller-1932",
+      "source_id": "miller-1937-biconnected",
       "locator": "Monograph Vol. 1 Open Question 3; Miller 1932; Rudin 1995",
       "axioms_or_forcing_note": "ZFC open; witnessed under CH by Miller's biconnected set (1932) and our complete metric CH space",
       "status_notes": "Open in ZFC; witnessed under CH. Lean statement corrected 2026-12-09 (reported in issue #46): the empty space is biconnected in the Lean sense and has no dispersion point, so it witnessed the existence statement; the space is now required to have at least two points.",
@@ -138142,7 +138142,7 @@
         "S. Ulam",
         "T. Shirota"
       ],
-      "source_id": "engelking-1989",
+      "source_id": "engelking",
       "locator": "Section 3.11; tools/sharpness.py candidate sharpening of discrete-cardinality-c-implies-realcompact (drop cardinality-c)",
       "axioms_or_forcing_note": "Equivalent to the nonexistence of a measurable cardinal (holds in V = L; fails if a measurable cardinal exists, which is independent of ZFC by large-cardinal consistency).",
       "status_notes": "Surfaced by tools/sharpness.py dropping cardinality-c from discrete-cardinality-c-implies-realcompact.",
@@ -138790,7 +138790,7 @@
       "origin_authors": [
         "Topology by Example Frontier"
       ],
-      "source_id": "engelking-1989",
+      "source_id": "engelking",
       "locator": "Sharpness of zero-dimensional-lindelof-implies-dim-at-most-one (drop lindelof)",
       "axioms_or_forcing_note": "",
       "status_notes": "",
@@ -138817,7 +138817,7 @@
       "origin_authors": [
         "Topology by Example Frontier"
       ],
-      "source_id": "hart-van-mill-2024",
+      "source_id": "hart-van-mill-2025",
       "locator": "Compact Hausdorff spaces minimal ZFC-unresolved size-3 combination (ccc, completely-normal, ~perfectly-normal)",
       "axioms_or_forcing_note": "",
       "status_notes": "",
@@ -138844,7 +138844,7 @@
       "origin_authors": [
         "Topology by Example Frontier"
       ],
-      "source_id": "hart-van-mill-2024",
+      "source_id": "hart-van-mill-2025",
       "locator": "Compact Hausdorff spaces minimal ZFC-unresolved size-3 combination (ccc, completely-normal, ~hereditarily-paracompact)",
       "axioms_or_forcing_note": "",
       "status_notes": "",
@@ -138871,7 +138871,7 @@
       "origin_authors": [
         "Topology by Example Frontier"
       ],
-      "source_id": "hart-van-mill-2024",
+      "source_id": "hart-van-mill-2025",
       "locator": "Compact Hausdorff spaces minimal ZFC-unresolved size-3 combination (countable-tightness, completely-normal, ~hereditarily-paracompact)",
       "axioms_or_forcing_note": "",
       "status_notes": "",
