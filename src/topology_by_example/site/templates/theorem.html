@@ -29,10 +29,9 @@
 
 {% set uses = site.theorem_uses(rid) %}
 {% set cited = site.citations("theorem", rid, skip=uses.derived_hrefs) %}
-{% if t.kind != "general" or cited %}
+{% if uses.impossible or uses.derived or uses.witnessed or cited %}
 <section aria-labelledby="uses-h">
   <h2 id="uses-h">Where it is used</h2>
-  {% if not (uses.impossible or uses.derived or uses.witnessed or cited) %}<p>Not used yet.</p>{% endif %}
   {% for sid, xs in uses.impossible %}
   <h3>Combinations it rules out</h3>
   <p>In {{ site.link("slice", sid, root) }}, no space is:</p>
