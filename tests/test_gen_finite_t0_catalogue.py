@@ -13,8 +13,11 @@ def test_concrete_catalogue():
     initial = gen.plan()
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
-    assert len(costs) >= 2246
-    assert sum(n < 200 for n, _ in costs.values()) >= 1970
+    assert len(costs) >= 2252
+    assert sum(n < 200 for n, _ in costs.values()) >= 1976
+    for word, size in [(2081956032, 84), (2081955968, 86), (2081955840, 87),
+                       (2081957056, 130), (2081956992, 132), (2081956864, 133)]:
+        assert costs[word][0] == size
     assert all(0 <= m <= n <= 1000 for n, m in costs.values())
     for w, down in catalogue.seifert.rows().items():
         assert plan.direct[w].namespace == "SeifertRows"
@@ -225,8 +228,8 @@ def test_concrete_catalogue():
             assert term == f".{op} row{x} {gen.CHECK}"
             kinds[op] += 1
         seen.add(w)
-    assert kinds == dict(code=213, pair=704, double=260, twins=94, cap=139, rigid=11,
-                         fan=660, fence=7, product=116, wedge=31, structural=25)
+    assert kinds == dict(code=215, pair=705, double=260, twins=92, cap=136, rigid=11,
+                         fan=663, fence=7, product=116, wedge=31, structural=24)
     for edges in (plan.caps, plan.unary(), gen.MARKED_EXTENSIONS):
         assert all(target in seen for target, source in edges.items() if source in seen)
 

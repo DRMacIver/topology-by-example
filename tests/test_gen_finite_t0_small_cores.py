@@ -263,3 +263,14 @@ def test_bubble_cocycle():
     for t in product((20, 24), (55, 60), (62, 80)):
         assert all(not labels[e] for e in combinations(t, 2))
         assert weights.get(t, 0) == int(t == (24, 60, 80))
+
+
+def test_bubble_rows():
+    import gen_finite_t0_bubble_rows as rows
+    from finite_t0_reduce import is_semiregular
+
+    assert rows.OUTPUT.read_text() == rows.generate()
+    for word, order in rows.rows().items():
+        assert is_semiregular(order) == bool(word & 1024)
+        _, kept = rows.finite.projected.dismantle(order)
+        assert kept == (1 << 84) - 1

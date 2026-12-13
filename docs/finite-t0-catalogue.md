@@ -50,10 +50,10 @@ After building the catalogue, run this from the repository root.
 uv run tools/gen_finite_t0_catalogue.py --check-sizes
 ```
 
-The latest enumeration checked 2,246 witnesses against the 1,000-point
-limit. Of these, 1,970 have fewer than 200 points. The 14 profiles
-outside the calculation consist of eight aspherical
-examples with torsion in homology and six punctured constructions.
+The latest enumeration checked 2,252 witnesses against the 1,000-point
+limit. Of these, 1,976 have fewer than 200 points. The eight profiles
+outside the calculation require aspherical spaces with torsion in homology
+and a fixed-point-free homeomorphism.
 The coverage theorem includes all 2,260 profiles.
 
 The planner reads the seed orders and tracks both the number of points and
@@ -536,3 +536,34 @@ run on each marked order itself.
 To reproduce the five constituent orders and the seven families, run
 `uv run tools/gen_finite_t0_paired_seeds.py --check` and
 `uv run tools/gen_finite_t0_paired_orders.py --check`.
+
+### Detecting a sphere in the 84-point acyclic order
+
+The edge presentation rooted at vertex 56 reduces to Higman's group.
+Ordinary integral homology vanishes in positive degrees, but the universal
+cover has a nonzero integral two-cycle. The proof uses the six vertices
+in the three pairs $(20,24)$, $(55,60)$ and $(62,80)$. Choosing one vertex
+from each pair gives eight triangles. Their alternating sum lifts to a
+cycle in the cover.
+
+To detect the cycle, give each lifted triangle a coefficient in
+$\mathbb Z/3$. The coefficient is the product of a weight on the base
+triangle and a sign depending on its first vertex upstairs. Integrating
+the edge labels on the simply connected cover assigns a group element
+to each lifted vertex. Start at the lift of vertex 55 with the identity.
+The sign on the powers of the inverse of the third Higman generator
+alternates with the exponent, and it is zero off this cyclic subgroup.
+The generator has infinite order, so the sign is well defined.
+
+The only face that changes a nonzero weight by nontrivial transport
+comes from deleting vertex 24 of the chain $(24,50,70,74)$. Lean checks
+the alternating face equations over all tetrahedra. The pairing vanishes
+on boundaries but takes value one on the lifted cycle, contributed by
+$(24,60,80)$. Any singular filling would have finite image and hence
+would give an order filling by comparison on a finite subspace.
+Thus the simply connected cover is not acyclic, ruling out asphericity.
+
+Reproduce the order, weights and profile certificates with
+`uv run tools/gen_finite_t0_acyclic84.py --check`,
+`uv run tools/gen_finite_t0_bubble.py --check` and
+`uv run tools/gen_finite_t0_bubble_rows.py --check`.

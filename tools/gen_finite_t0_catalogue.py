@@ -19,10 +19,12 @@ import gen_finite_t0_split_sphere as split
 import gen_finite_t0_small_klein as small_klein
 import gen_finite_t0_small_groups as small_groups
 import gen_finite_t0_paired_orders as paired
+import gen_finite_t0_bubble_rows as bubble
 import gen_finite_t0_klein_circles as klein_circles
 
 LIMIT = 1000
 SMALL_ORDERS = {
+    "BubbleRows": bubble.rows,
     **{f"PairedOrders{i}": partial(paired.rows, i) for i in range(len(paired.FAMILIES))},
     "SmallKlein": small_klein.rows,
     "SmallGroups": small_groups.rows,
