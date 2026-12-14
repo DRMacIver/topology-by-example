@@ -930,6 +930,7 @@ public import TopologyByExample.Theorems.ClopenComposition
 public import TopologyByExample.Theorems.ClopenCorrespondence
 public import TopologyByExample.Theorems.ClopenDispersionTreeCore
 public import TopologyByExample.Theorems.ClopenDispersionTreeCuts
+public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
 public import TopologyByExample.Theorems.ClopenDispersionTreePorts
 public import TopologyByExample.Theorems.ClopenDispersionTreeTopology
 public import TopologyByExample.Theorems.ClopenExamples
@@ -1641,6 +1642,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteNormal
 public import TopologyByExample.Theorems.SigmaProductNormality
+public import TopologyByExample.Theorems.SimonTironiMooreExtension
 public import TopologyByExample.Theorems.SimpleClosedCurves
 public import TopologyByExample.Theorems.SimplifiedArensArcs
 public import TopologyByExample.Theorems.SimultaneousSineResolution

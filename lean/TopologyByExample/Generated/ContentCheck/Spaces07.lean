@@ -145,6 +145,7 @@ public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CantorDoubleLimits
 public import TopologyByExample.Theorems.CardinalityOnlyMainClosures
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
@@ -482,6 +483,9 @@ noncomputable example : TopologicalSpace TopologyByExample.ClopenDispersionTree.
 -- clopen-dispersion-tree: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ClopenDispersionTree.Space :=
     inferInstance
+-- clopen-dispersion-tree: finite-dimensional = true
+example : TopologyByExample.FiniteDimensionalSpace TopologyByExample.ClopenDispersionTree.Space :=
+    TopologyByExample.ClopenDispersionTree.instFiniteDimensionalSpace
 -- clopen-dispersion-tree: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.ClopenDispersionTree.Space :=
     inferInstance
