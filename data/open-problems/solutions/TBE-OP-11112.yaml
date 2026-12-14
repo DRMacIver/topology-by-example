@@ -1,0 +1,11 @@
+problem_id: TBE-OP-11112
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidLevels.op11112
+notes: >-
+  Use Deklan Webster’s rigid CW construction for 6698. Each level
+  lies in the closure of the next one, so the skeleta are nowhere dense.
