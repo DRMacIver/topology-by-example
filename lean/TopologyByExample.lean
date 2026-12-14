@@ -1434,6 +1434,7 @@ public import TopologyByExample.Theorems.NoetherianParacompact
 public import TopologyByExample.Theorems.NoetherianScott
 public import TopologyByExample.Theorems.NoetherianSemiregular
 public import TopologyByExample.Theorems.NoetherianValues
+public import TopologyByExample.Theorems.NoetherianWellFiltered
 public import TopologyByExample.Theorems.NonPPointClopenSequence
 public import TopologyByExample.Theorems.NormalArcObstruction
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
@@ -1570,6 +1571,7 @@ public import TopologyByExample.Theorems.PuncturedLoops
 public import TopologyByExample.Theorems.RadialCountablyMetacompact
 public import TopologyByExample.Theorems.RadialGraph
 public import TopologyByExample.Theorems.RadialMetricArcs
+public import TopologyByExample.Theorems.RadialSequentiallyDiscrete
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealEmbeddings

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11144
+resolved: true
+answer: "false"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11144.not_curated100Frontier11144"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11144.lean"
+notes: >
+  Proves in `TopologyByExample/Theorems/RadialSequentiallyDiscrete.lean` that in any radial,
+  sequentially discrete space, every countable dense subset equals `Set.univ` (since a countable
+  well-ordered set has cofinality 1 or omega, yielding a convergent sequence to any closure point),
+  so the space is vacuously countable dense homogeneous.
