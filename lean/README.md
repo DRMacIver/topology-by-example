@@ -1719,6 +1719,9 @@ needed under CH). `FirstCountableNormalCwh.lean` carries out Tall's induction on
 cardinality of closed discrete sets in first-countable normal `T₁` spaces: countable,
 regular (Fleissner's diamond for stationary systems) and countable-cofinality steps, with the
 singular step of uncountable cofinality as a hypothesis; point-separated sets are `G_δ`.
+`FirstCountableNormalCwhSingular.lean` supplies that step under GCH (Tall's thin assignments,
+with a greedy choice of distinct representatives), so under the diamond for stationary systems
+and GCH such spaces are collectionwise Hausdorff.
 
 `Theorems/CollectionwiseNormal.lean`, `DiscreteOpenRefinements.lean` and
 `Developments.lean` provide arbitrary-index expansions and discrete closed

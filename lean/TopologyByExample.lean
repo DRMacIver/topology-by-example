@@ -1724,6 +1724,7 @@ public import TopologyByExample.Theorems.SpaceProperties.PseudoArcPowerDim
 public import TopologyByExample.Theorems.SpaceProperties.SorgenfreyPowerBaire
 public import TopologyByExample.Theorems.FirstCountableLinearlyLindelofCh
 public import TopologyByExample.Theorems.FirstCountableNormalCwh
+public import TopologyByExample.Theorems.FirstCountableNormalCwhSingular
 public import TopologyByExample.Theorems.FleissnerAronszajnNormal
 public import TopologyByExample.Theorems.SpecialAronszajnCountablyParacompact
 public import TopologyByExample.Theorems.SpecialPoints
