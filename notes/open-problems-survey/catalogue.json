@@ -51434,11 +51434,9 @@
       "source_id": "bardyla-nyikos-zdomskyy-2025",
       "locator": "Question 3.9",
       "axioms_or_forcing_note": "Conditional on b = s = c; related to countable compactifications of first-countable spaces.",
-      "status_notes": "Open in Bardyla–Nyikos–Zdomskyy (2025). Originally posed conditionally on 𝔟 = 𝔰 = 𝔠; restated 2026-12-14 as the plain statement, for which a proof from 𝔟 = 𝔰 = 𝔠 earns half credit as a consistency result. Re-rated 2026-12-14 for the side that remains: The statement is consistent (under CH weight < 𝔠 means second countable, so such a space is dense in a metrizable compactum); the remaining side is the consistency of the negation, plausibly from 𝔟 < 𝔠 or 𝔰 < 𝔠 via the regular-space equivalence (Thm 3.3) of the source. The source's question, whether 𝔟 = 𝔰 = 𝔠 suffices (Question 3.9), is not captured by the plain statement.",
+      "status_notes": "Open in Bardyla–Nyikos–Zdomskyy (2025). Originally posed conditionally on 𝔟 = 𝔰 = 𝔠; restated 2026-12-14 as the plain statement, for which a proof from 𝔟 = 𝔰 = 𝔠 earns half credit as a consistency result. Settled 2026-12-14 as independent of ZFC: CH gives the statement (under CH weight < 𝔠 means second countable, so such a space is dense in a metrizable compactum), and 𝔟 < 𝔠 its negation (Bardyla–Nyikos–Zdomskyy, Prop. 5.1: an almost disjoint family of size 𝔟 whose Mrówka space embeds in no first-countable Hausdorff countably compact space). The source's question, whether 𝔟 = 𝔰 = 𝔠 suffices (Question 3.9), is not captured by the plain statement.",
       "rank": 1726,
-      "id": "TBE-OP-1726",
-      "difficulty": "D2",
-      "difficulty_reason": "The remaining side is the consistency of the negation. Bardyla, Nyikos and Zdomskyy show (Thm 3.3) that for regular spaces the statement is equivalent to 𝔟 = 𝔰 = 𝔠, so under 𝔟 < 𝔠 or 𝔰 < 𝔠 some regular first-countable space of small weight has no such embedding; whether their test spaces are Tychonoff, as this statement needs, remains to be checked."
+      "id": "TBE-OP-1726"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.SpmAndArxivSurveys.MooreTukeyClassAboveAleph0Omega1DownwardsDirected",

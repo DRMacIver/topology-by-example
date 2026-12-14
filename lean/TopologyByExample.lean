@@ -1448,6 +1448,7 @@ public import TopologyByExample.Theorems.Morita.Paracompact
 public import TopologyByExample.Theorems.Morita.PerfectlyNormal
 public import TopologyByExample.Theorems.Morita.PerfectlyNormalProd
 public import TopologyByExample.Theorems.Morita.Reduction
+public import TopologyByExample.Theorems.MrowkaBoundingNonEmbedding
 public import TopologyByExample.Theorems.MultipleLimits
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.MysiorMetacompact
