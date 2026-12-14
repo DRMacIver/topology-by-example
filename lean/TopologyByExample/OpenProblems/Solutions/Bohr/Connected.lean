@@ -60,7 +60,7 @@ section Walk
 variable [Fintype X] [DecidableEq X] [DecidableRel R]
 
 private def walks (R : X → X → Prop) [DecidableRel R] : ℕ → X → Finset (Finset X)
-  | 0, x => {{x}}
+  | 0, x => {({x} : Finset X)}
   | m + 1, x => (univ.filter fun y ↦ x = y ∨ R x y).biUnion
     fun y ↦ (walks R m y).image (insert x)
 
