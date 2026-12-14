@@ -1,21 +1,42 @@
 problem_id: TBE-OP-3688
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.NiemytzkiQSet.not_op3688"
-forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the Type B literature closure, following the leaderboard-exploit audit. The classical
-  Niemytzki plane over a Q-set: under MA(sigma-centred) + not CH every set of reals of size
-  aleph_1 is a Q-set (Silver), and the Niemytzki plane over such a set is perfectly normal, hence
-  normal and countably paracompact, separable and first countable, with its x-axis a closed
-  discrete set of size aleph_1 that no disjoint open family separates. This gives a normal first-countable space with a closed discrete set of size aleph_1 that cannot be separated by disjoint open sets, so the
-  negation of the statement is consistent (half award, certified by Model 7a); the other
-  direction is still open. Main-library construction:
-  TopologyByExample.NiemytzkiOver (TopologyByExample/Spaces/NiemytzkiOver.lean).
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.NiemytzkiQSet.not_op3688"
+    forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure, following the leaderboard-exploit audit. The classical
+      Niemytzki plane over a Q-set: under MA(sigma-centred) + not CH every set of reals of size
+      aleph_1 is a Q-set (Silver), and the Niemytzki plane over such a set is perfectly normal, hence
+      normal and countably paracompact, separable and first countable, with its x-axis a closed
+      discrete set of size aleph_1 that no disjoint open family separates. This gives a normal first-countable space with a closed discrete set of size
+      aleph_1 that cannot be separated by disjoint open sets, so the
+      negation of the statement is consistent (half award, certified by Model 7a); the other
+      direction is the second award below. Main-library construction:
+      TopologyByExample.NiemytzkiOver (TopologyByExample/Spaces/NiemytzkiOver.lean).
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.FleissnerAlephOneCwh.op3688"
+    forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure. Fleissner's theorem (in the form of Tall's Lemmas 2.7
+      and 2.10, Handbook of Set-Theoretic Topology, ch. 15): under diamond for stationary systems,
+      normal first-countable spaces are aleph_1-collectionwise Hausdorff. Formalised in the main
+      library as
+      TopologyByExample.CompactHausdorff.diamondStat_normal_t1_firstCountable_aleph_one_separated,
+      reusing the Fleissner-Watson regular-cardinal lemmas for discrete families of compact sets
+      (applied to singletons). With the first award the statement is independent.
