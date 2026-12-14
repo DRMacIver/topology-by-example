@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1575
+resolved: true
+answer: "false"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.RaikovCompletionRFactorizable.not_tkachenkoRaikovCompletionRFactorizableGroupRFactorizable"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/RaikovCompletionRFactorizable.lean"
+references:
+  - "E. Reznichenko, O. Sipacheva, The free topological group on the Sorgenfrey line is not R-factorizable, Topology Appl. 160 (2013), 1184-1187."
+  - "E. Reznichenko, The product of Lindelof groups and R-factorizability, arXiv:2303.06369 (2023), Theorem 5."
+  - "M. G. Tkachenko, R-factorizable groups, in Recent Progress in General Topology III, Atlantis Press, 2014, p. 539."
+notes: >
+  Refutes Tkachenko's question using the same countable dense subgroup G of
+  R = CompLin CantorLeft x CompLin CantorRight: as a countable (hence Lindelof) Hausdorff topological
+  group, G is R-factorizable by Tkachenko's theorem, while its Raikov completion R is not R-factorizable.
