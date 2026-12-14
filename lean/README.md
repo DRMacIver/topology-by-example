@@ -1733,6 +1733,12 @@ singular step of uncountable cofinality as a hypothesis; point-separated sets ar
 `FirstCountableNormalCwhSingular.lean` supplies that step under GCH (Tall's thin assignments,
 with a greedy choice of distinct representatives), so under the diamond for stationary systems
 and GCH such spaces are collectionwise Hausdorff.
+`CountablyParacompactCwh.lean` runs the same diamond argument with countable paracompactness in
+place of normality (Watson 1985): a locally finite expansion of countable discrete families of
+closed sets (Watson's Lemma 3) replaces the normal separation. Under the diamond for stationary
+systems, closed discrete sets of size `ℵ₁` in first-countable Hausdorff countably paracompact spaces
+are separated, and a closed discrete set of regular size `κ` yields `κ` disjoint nonempty open sets
+(so extent is at most cellularity).
 
 `Theorems/MartinAxiomCentredSubfamily.lean` shows that under `MA(ℵ₁)` every `ω₁`-indexed family in a
 ccc poset has an uncountable centred subfamily, and `SzentmiklossyFirstCountableLSpace.lean` uses it

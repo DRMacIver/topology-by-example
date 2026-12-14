@@ -1131,6 +1131,7 @@ public import TopologyByExample.Theorems.CountablyCompactFullNormality
 public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
 public import TopologyByExample.Theorems.CountablyMetacompactProducts
+public import TopologyByExample.Theorems.CountablyParacompactCwh
 public import TopologyByExample.Theorems.CountablyParacompactSeparation
 public import TopologyByExample.Theorems.CoveringDegree
 public import TopologyByExample.Theorems.CrookedPlaneRefinement
