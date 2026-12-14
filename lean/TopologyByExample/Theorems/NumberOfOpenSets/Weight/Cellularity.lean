@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.ShelahWeight.Joins
+public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Joins
 public import Mathlib.SetTheory.Cardinal.Regular
 
 /-! # The Erdős–Tarski theorem on singular cellularity
@@ -21,7 +21,7 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 
 open Set Cardinal Function
 
-namespace TopologyByExample.OpenProblems.Solutions.ShelahWeight
+namespace TopologyByExample.ShelahWeight
 
 private theorem singular_scales (s : Cardinal.{0}) (hω : ℵ₀ ≤ s) (hs : s.ord.cof < s) :
     ∃ r : s.ord.cof.ord.ToType → Cardinal.{0}, (∀ i, r i < s) ∧
@@ -196,4 +196,4 @@ theorem singular_cellularity_bound {B : Type} [CompleteBooleanAlgebra B]
   apply cover_bound (fun i : D => i.val) _ d hdu _ ⟨hU,fun x hx => ⟨hn x hx,le_top⟩⟩
   simpa using hcov.trans dense
 
-end TopologyByExample.OpenProblems.Solutions.ShelahWeight
+end TopologyByExample.ShelahWeight

@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.ShelahWeight.Stationary
+public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Stationary
 
 /-! # The regular-cardinal case of Shelah's weight and spread argument
 
@@ -16,9 +16,8 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 
 open Set Cardinal Order
 open TopologyByExample.Cardinals
-open TopologyByExample.OpenProblems.Solutions.ScottBool
 
-namespace TopologyByExample.OpenProblems.Solutions.ShelahWeight
+namespace TopologyByExample.ShelahWeight
 
 variable {X : Type} [TopologicalSpace X] [LocallyCompactSpace X] [RegularSpace X]
 
@@ -86,4 +85,4 @@ theorem exists_discrete_of_regular (μ κ : Cardinal) (hμ : μ.IsRegular) (hκ 
   exact ⟨range f, hd, hco ▸ (Order.cof_le hS.isCofinal).trans (by
     simpa using (Cardinal.mk_range_eq_of_injective hf).ge)⟩
 
-end TopologyByExample.OpenProblems.Solutions.ShelahWeight
+end TopologyByExample.ShelahWeight

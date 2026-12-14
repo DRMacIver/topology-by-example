@@ -23,7 +23,7 @@ public section
 
 open Set Cardinal
 
-namespace TopologyByExample.OpenProblems.Solutions.ShelahWeight
+namespace TopologyByExample.ShelahWeight
 
 variable {B : Type} [CompleteBooleanAlgebra B]
 
@@ -79,4 +79,4 @@ theorem small_subfamily_sup (κ : Cardinal) (hc : ∀ D : Set B, D.Pairwise Disj
   rw [← he]
   exact sSup_le fun d hm ↦ (hdf ⟨d, hm⟩).trans (le_sSup (mem_range_self _))
 
-end TopologyByExample.OpenProblems.Solutions.ShelahWeight
+end TopologyByExample.ShelahWeight

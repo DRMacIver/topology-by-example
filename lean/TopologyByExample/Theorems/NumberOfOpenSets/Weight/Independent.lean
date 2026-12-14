@@ -5,8 +5,9 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.ScottBool.RegularOpen
-public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Theorems.RegularOpenAlgebra
+public import Mathlib.Topology.DiscreteSubset
+public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Data.Finset.Max
 
 /-!
@@ -21,8 +22,7 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 
 @[expose] public section
 open Set
-open TopologyByExample.OpenProblems.Solutions.ScottBool
-namespace TopologyByExample.OpenProblems.Solutions.ShelahWeight
+namespace TopologyByExample.ShelahWeight
 
 variable {I B : Type*} [LinearOrder I] [BooleanAlgebra B]
 
@@ -137,4 +137,4 @@ theorem discrete_of_projected {C : I → Set (RegOpen X)} {u v : I → RegOpen X
   have hzj : z ≤ (v j)ᶜ := by simpa [hji] using hloc j (Finset.mem_insert_of_mem hj)
   exact interior_subset (hzj hx)
 
-end TopologyByExample.OpenProblems.Solutions.ShelahWeight
+end TopologyByExample.ShelahWeight

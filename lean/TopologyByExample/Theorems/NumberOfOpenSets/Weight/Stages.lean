@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.ShelahWeight.Projection
+public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Projection
 public import Mathlib.SetTheory.Cardinal.Cofinality.Club
 
 /-!
@@ -18,9 +18,8 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 
 open Set Cardinal Order
 open TopologyByExample.Cardinals
-open TopologyByExample.OpenProblems.Solutions.ScottBool
 
-namespace TopologyByExample.OpenProblems.Solutions.ShelahWeight
+namespace TopologyByExample.ShelahWeight
 
 variable {B I : Type} [CompleteBooleanAlgebra B] [LinearOrder I]
 
@@ -109,4 +108,4 @@ theorem exists_pairs [WellFoundedLT I] (κ : Cardinal) (hκ : ℵ₀ ≤ κ)
   conv_rhs => rw [eqn]
   exact (step i fun j ↦ p j).choose_spec
 
-end TopologyByExample.OpenProblems.Solutions.ShelahWeight
+end TopologyByExample.ShelahWeight

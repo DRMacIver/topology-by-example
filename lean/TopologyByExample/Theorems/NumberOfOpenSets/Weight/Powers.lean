@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.ShelahWeight.Hull
+public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Hull
 public import Mathlib.SetTheory.Cardinal.Regular
 
 /-! # Binary strings of length below a regular cardinal
@@ -17,7 +17,7 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 
 open Set Cardinal Order
 
-namespace TopologyByExample.OpenProblems.Solutions.ShelahWeight
+namespace TopologyByExample.ShelahWeight
 
 /-- Cantor's theorem implies κ ≤ 2^{<κ} for every cardinal κ. -/
 theorem le_two_powerlt (κ : Cardinal) : κ ≤ 2 ^< κ := by
@@ -87,4 +87,4 @@ theorem powerlt_closed_of_regular {κ : Cardinal.{0}} (hκ : κ.IsRegular) (hω 
     _ ≤ #I * H := (sum_le_mk_mul_iSup _).trans (mul_le_mul' le_rfl (ciSup_le' hQ))
     _ ≤ H := Cardinal.mul_le_of_le hωH (by simpa [I] using le_two_powerlt κ) le_rfl
 
-end TopologyByExample.OpenProblems.Solutions.ShelahWeight
+end TopologyByExample.ShelahWeight

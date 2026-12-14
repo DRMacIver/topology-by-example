@@ -1048,6 +1048,7 @@ public import TopologyByExample.Theorems.MediumCluster9MainClosures
 public import TopologyByExample.Theorems.NewHelperBaseMainClosures
 public import TopologyByExample.Theorems.NumberOfOpenSets.CountablePower
 public import TopologyByExample.Theorems.NumberOfOpenSets.Singular
+public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Bound
 public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
 public import TopologyByExample.Theorems.PolishBiconnectedSeparators
 public import TopologyByExample.Theorems.CompactBihomogeneity
@@ -1636,6 +1637,7 @@ public import TopologyByExample.Theorems.RectangleChains
 public import TopologyByExample.Theorems.RectangleIVT
 public import TopologyByExample.Theorems.RefinementSequence
 public import TopologyByExample.Theorems.RefinementSequences
+public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RegularSigmaBasis
 public import TopologyByExample.Theorems.RelativeOpenEmbedding
 public import TopologyByExample.Theorems.RemainderParovicenko

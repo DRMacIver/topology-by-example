@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.ShelahWeight.Joins
+public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Joins
 public import Mathlib.Data.W.Cardinal
 
 /-!
@@ -23,7 +23,7 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 
 open Set Cardinal Ordinal
 
-namespace TopologyByExample.OpenProblems.Solutions.ShelahWeight
+namespace TopologyByExample.ShelahWeight
 
 /-- The operation symbols for generators, complementation and joins of arity below κ. -/
 abbrev Symbol (G : Type) (κ : Cardinal) := Option (G ⊕ κ.ord.ToType)
@@ -127,4 +127,4 @@ theorem sInf_mem_hull {κ : Cardinal} {g : G → B}
     exact sSup_mem_hull hc _ (by rintro _ ⟨b, hb, rfl⟩; exact compl_mem_hull (hS hb))
   simpa using compl_mem_hull h
 
-end TopologyByExample.OpenProblems.Solutions.ShelahWeight
+end TopologyByExample.ShelahWeight

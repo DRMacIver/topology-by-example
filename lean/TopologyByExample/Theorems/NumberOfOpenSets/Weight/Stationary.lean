@@ -5,7 +5,7 @@ Authors: David R. MacIver, Lucas Wiman, Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.ShelahWeight.Stages
+public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Stages
 public import Mathlib.SetTheory.Cardinal.Regular
 
 /-!
@@ -22,9 +22,8 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 
 open Set Cardinal Order
 open TopologyByExample.Cardinals
-open TopologyByExample.OpenProblems.Solutions.ScottBool
 
-namespace TopologyByExample.OpenProblems.Solutions.ShelahWeight
+namespace TopologyByExample.ShelahWeight
 
 open Ordinal in
 /-- Below a regular μ, points of any prescribed infinite regular cofinality κ < μ
@@ -78,4 +77,4 @@ theorem stationary_constant_of_earlier {I B : Type} [LinearOrder I] [WellFounded
   obtain ⟨b, hb⟩ := (isStationary_iUnion_iff hco (by simpa using hc j)).mp hU
   exact ⟨b.val, hb⟩
 
-end TopologyByExample.OpenProblems.Solutions.ShelahWeight
+end TopologyByExample.ShelahWeight

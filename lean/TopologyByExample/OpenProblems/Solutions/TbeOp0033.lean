@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions
 public import TopologyByExample.Theorems.NumberOfOpenSets.CountablePower
 public import TopologyByExample.Theorems.NumberOfOpenSets.Singular
-public import TopologyByExample.OpenProblems.Solutions.ShelahWeight.Bound
+public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Bound
 
 /-!
 # The number of open subsets of an infinite compact Hausdorff space

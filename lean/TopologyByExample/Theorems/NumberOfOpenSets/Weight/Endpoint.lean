@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.ShelahWeight.Regular
+public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Regular
 
 /-! # Consequences of regular extraction for the weight of a locally compact space
 
@@ -16,9 +16,8 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 
 open Set Cardinal Order
 open TopologyByExample.Cardinals
-open TopologyByExample.OpenProblems.Solutions.ScottBool
 
-namespace TopologyByExample.OpenProblems.Solutions.ShelahWeight
+namespace TopologyByExample.ShelahWeight
 
 variable {X : Type} [TopologicalSpace X]
 
@@ -87,4 +86,4 @@ theorem weight_pow_le_of_attained (E : Set X) (hω : ℵ₀ ≤ #E)
   rw [←power_mul]
   exact power_le_power_left two_ne_zero (mul_le_of_le hω le_rfl (hs D hd))
 
-end TopologyByExample.OpenProblems.Solutions.ShelahWeight
+end TopologyByExample.ShelahWeight

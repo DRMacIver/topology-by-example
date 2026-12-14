@@ -5,8 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.ShelahWeight.Hull
-public import TopologyByExample.OpenProblems.Solutions.ShelahWeight.Independent
+public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Hull
+public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Independent
 public import TopologyByExample.Cardinals.Basic
 
 /-!
@@ -22,10 +22,9 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 @[expose] public section
 
 open Set Cardinal TopologicalSpace
-open TopologyByExample.OpenProblems.Solutions.ScottBool
 open TopologyByExample.Cardinals
 
-namespace TopologyByExample.OpenProblems.Solutions.ShelahWeight
+namespace TopologyByExample.ShelahWeight
 
 variable {B : Type*} [CompleteLattice B]
 
@@ -81,4 +80,4 @@ theorem exists_projection_gap (A : Set (RegOpen X)) (hsmall : max ℵ₀ #A < we
       · exact (hn u v hK huv) (le_upper A u hxu)
       · exact fun _ hx ↦ hvO (subset_closure ((lower_le A v) hx))
 
-end TopologyByExample.OpenProblems.Solutions.ShelahWeight
+end TopologyByExample.ShelahWeight

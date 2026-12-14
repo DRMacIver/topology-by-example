@@ -18,8 +18,8 @@ intersections (binary meets are intersections); the complement of `U` is the int
 set-theoretic complement.
 
 The order of `RegOpen X` is the order of the subtype `{U : Set X // interior (closure U) = U}`
-(`RegOpen.subtypeOrderIso` is the identity), which is how the regular open algebra is presented
-in the catalogue of open problems.
+(`RegOpen.subtypeOrderIso` is the identity), so the algebra may equally be presented as that
+subtype of sets.
 
 This is a standard fact, recalled in Xi–Shen–Zhao (arXiv:2608.00408, preprint, §2.3). Mathlib
 provides a `BooleanAlgebra` instance on Heyting-regular elements of a Heyting
@@ -35,7 +35,7 @@ noncomputable section
 
 open Set
 
-namespace TopologyByExample.OpenProblems.Solutions.ScottBool
+namespace TopologyByExample
 
 variable (X : Type*) [TopologicalSpace X]
 
@@ -195,4 +195,4 @@ def subtypeOrderIso : {U : Set X // interior (closure U) = U} ≃o RegOpen X whe
 
 end RegOpen
 
-end TopologyByExample.OpenProblems.Solutions.ScottBool
+end TopologyByExample

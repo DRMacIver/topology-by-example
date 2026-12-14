@@ -5,9 +5,9 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.ShelahWeight.Endpoint
-public import TopologyByExample.OpenProblems.Solutions.ShelahWeight.Cellularity
-public import TopologyByExample.OpenProblems.Solutions.ShelahWeight.Powers
+public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Endpoint
+public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Cellularity
+public import TopologyByExample.Theorems.NumberOfOpenSets.Weight.Powers
 public import Mathlib.Topology.NatEmbedding
 
 /-! # Reduction of the weight-power inequality to singular strong-limit spread attainment
@@ -19,9 +19,8 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 
 open Set Cardinal Order
 open TopologyByExample.Cardinals
-open TopologyByExample.OpenProblems.Solutions.ScottBool
 
-namespace TopologyByExample.OpenProblems.Solutions.ShelahWeight
+namespace TopologyByExample.ShelahWeight
 
 variable {X : Type} [TopologicalSpace X]
 
@@ -107,4 +106,4 @@ theorem weight_power_bound [LocallyCompactSpace X]
     rw [←power_mul]
     exact (power_le_power_left two_ne_zero (mul_le_of_le hωE le_rfl hDE)).trans (leP he)
 
-end TopologyByExample.OpenProblems.Solutions.ShelahWeight
+end TopologyByExample.ShelahWeight
