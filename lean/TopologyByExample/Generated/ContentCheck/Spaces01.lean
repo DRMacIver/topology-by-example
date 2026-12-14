@@ -151,6 +151,7 @@ public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
+public import TopologyByExample.Theorems.DispersionDoubleFixed
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
@@ -660,6 +661,9 @@ example : TopologyByExample.DimAtMostOneSpace TopologyByExample.DispersionDouble
 -- dispersion-point-double: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.DispersionDouble.Space) :=
     TopologyByExample.PolishSpaces.dispersionDouble_not_embeddableInRealLine
+-- dispersion-point-double: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.DispersionDouble.Space :=
+    TopologyByExample.DispersionDouble.fixedPointProperty
 -- dispersion-point-double: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.DispersionDouble.Space :=
     inferInstance

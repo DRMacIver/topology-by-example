@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2258
+resolved: true
+answer: "false"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp2258.not_martinDevelopableScottDomainIffCechComplete"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp2258.lean"
+references:
+  - "H. Bennett, D. Lutzer, Scott-representability of some spaces of Tall and Miskin, Applied General Topology 9(2) (2008), 281-292, Lemma 2.3, Corollary 2.4, Section 3(d)."
+  - "H. Bennett, D. Lutzer, G. M. Reed, Domain representability and the Choquet game in Moore and BCO-spaces, Topology Appl. 155 (2008), 445-458."
+notes: >
+  Formalizes Bennett and Lutzer's zero-dimensional Moore space Z = 2^omega u {(k, d, S)} in
+  TopologyByExample.Spaces.BennettLutzerMooreSpace, proves that Z is a Cech-complete Moore space,
+  and proves that Z is not Scott-domain representable because every bounded-complete continuous
+  dcpo satisfies a finite-intersection-property compactness principle on upper closures of way-below
+  elements (via directed suprema and Zorn's lemma), which Z violates by pigeonhole on 2^omega.
