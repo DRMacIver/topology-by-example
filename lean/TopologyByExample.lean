@@ -70,7 +70,10 @@ public import TopologyByExample.Forcing.Examples.PFAModel
 public import TopologyByExample.Forcing.Examples.RandomAndLargeMA
 public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
 public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Bound
+public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Chain
+public import TopologyByExample.Forcing.Examples.SquareOmegaOne.ChainStep
 public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Closure
+public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Omega1Chain
 public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Poset
 public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Sentence
 public import TopologyByExample.Forcing.Examples.SuslinNSVModel
