@@ -1,6 +1,7 @@
 ---
 name: Multiplying by a contractible space preserves and reflects finitely generated homology
 kind: transfer
+lean_universe: shared
 operator: product
 clauses:
   - [~arg2.contractible, ~arg1.finitely-generated-homology, result.finitely-generated-homology]

@@ -23,6 +23,10 @@ import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CodedCylinderSpace
 public import TopologyByExample.Spaces.CofiniteLeftRayRat

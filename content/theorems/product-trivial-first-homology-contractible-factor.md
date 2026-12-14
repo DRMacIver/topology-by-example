@@ -1,6 +1,7 @@
 ---
 name: Multiplying by a contractible space preserves and reflects trivial first homology
 kind: transfer
+lean_universe: shared
 operator: product
 clauses:
   - [~arg2.contractible, ~arg1.trivial-first-homology, result.trivial-first-homology]

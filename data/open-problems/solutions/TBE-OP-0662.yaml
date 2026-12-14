@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0662
+resolution: literature_resolution
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Equalizer.countablyCompact_of_mEquivalent
+notes: >-
+  Formalize the M-equivalence conclusion of ZhouXiang Huang, Countable
+  compactness is A-invariant, arXiv:2610.12131v1, Theorem 1.2. Use
+  continuous real functions to obtain inverse operators with finite
+  integer rows. Banach–Steinhaus bounds the row lengths. Huang’s finite
+  equalizer argument supplies a cluster point using countable compactness
+  in just one coordinate.

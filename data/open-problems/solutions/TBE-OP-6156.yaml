@@ -1,0 +1,16 @@
+problem_id: TBE-OP-6156
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HeightProfiles.op6156
+notes: >-
+  Assign rational heights to the natural numbers, repeating each height
+  infinitely often. A basic neighbourhood of an index consists of that index
+  and the later indices below a rational cut strictly above its height.
+  Nonempty compact sets attain a maximum height, while nonempty open sets
+  never do. Inclusive height cuts give compact neighbourhoods. Repetition of
+  heights makes intersections of compact saturated sets compact. Adjoin a
+  bottom point for compactness.

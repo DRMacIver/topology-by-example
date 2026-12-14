@@ -1,11 +1,10 @@
 \chapter{Verified Exclusion Theorems}
 \label{chap:exclusions}
 
-Under the ambient hypothesis of a compact connected CW-complex ($\mathrm{CW} \land \mathrm{C}
-\land \mathrm{Cmp}$), the canonical Lean~4 implication library eliminates $523{,}060$ of the
-$2^{19} = 524{,}288$ raw Boolean assignments (over $99.7\%$), leaving a certified cover of
-\CwCandCount\ candidate profiles. This chapter groups the verified exclusion theorems into four
-mathematical families; the complete indexed inventory of direct implications appears in
+For compact connected CW-complexes ($\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$), the
+verified implications between the nineteen properties rule out \CwExcludedCount{} of the
+$524{,}288$ Boolean assignments and leave \CwCandCount\ combinations. This chapter groups the
+exclusion theorems into four families; the complete indexed inventory of direct implications appears in
 \Cref{app:theorems}.
 
 \section{Homotopy, H-Spaces, and Fundamental-Group Collapses}
@@ -70,8 +69,7 @@ $\dim_{\Q} H_0(X; \Q) = 1$ and $\dim_{\Q} H_n(X; \Q) = 0$ for all $n \ge 1$, giv
 
 \section{Classification of Compact Connected $1$-Dimensional CW-Complexes}
 
-The sharpest set of exclusions in Version~\MonographVersion\ governs the $1$-dimensional stratum
-$\dim X \le 1$. By Brouwer's lower bound on the covering dimension of Euclidean cubes, a compact
+The sharpest exclusions concern the case $\dim X \le 1$. By Brouwer's lower bound on the covering dimension of Euclidean cubes, a compact
 CW-complex has $\dim X \le 1$ if and only if it has no cells of dimension $\ge 2$, and compactness
 forces finitely many $0$-cells and $1$-cells: thus every compact connected $1$-dimensional
 CW-complex is homeomorphic to the geometric realisation of a finite connected multigraph.
@@ -118,8 +116,8 @@ For every compact connected $1$-dimensional CW-complex $X$:
 \end{enumerate}
 \end{theorem}
 
-Together, \Cref{thm:compact-1d-algebra} and \Cref{thm:compact-1d-symmetry} cut the $1$-dimensional
-sector of our nineteen-property study in half, eliminating over $1{,}200$ candidate profiles.
+For covering dimension at most one, the implications allow exactly eight combinations of
+properties, and examples realise all eight.
 
 \section{Fixed-Point, Symmetry, and Subsingleton Collapses}
 
@@ -139,6 +137,5 @@ For every compact connected CW-complex $X$:
 \end{enumerate}
 \end{theorem}
 
-The subsingleton stratum is thus \emph{completely classified} in Version~\MonographVersion: exactly
-two candidate profiles satisfy $|X| \le 1$, and both are realised by Lean~4-verified witnesses
-($\emptyset$ and $*$).
+The subsingleton case is thus completely classified: exactly two combinations of properties are
+compatible with $|X| \le 1$, and both are realised (by $\emptyset$ and $*$).

@@ -17,6 +17,7 @@ The contact relation can be read from the topology. Thus every homeomorphism
 preserves the graph, hence acts by a simultaneous translation of its three layers.
 The marker at the identity isolates each translation in the compact-open topology.
 
+The action and discreteness were separated by Codex (OpenAI GPT-6).
 This file was written by Codex (OpenAI GPT-6.3 Astra) under the direction of Evgenii Pavlov.
 -/
 
@@ -31,22 +32,25 @@ open Incidence (Model)
 
 variable {M : Model} {A : Type}
 
-/-- A topology realizing the translation action with discrete compact-open group. -/
+/-- A topology realizing the translation action on the contact graph. -/
 structure Realized (M : Model) (A : Type) [TopologicalSpace (V M A)] : Prop where
   haus : T2Space (V M A)
   conn : PreconnectedSpace (V M A)
   move : ∀ g : M.G, ∃ e : V M A ≃ₜ V M A, ∀ x, e x = shift g x
   only : ∀ e : V M A ≃ₜ V M A, ∃ g : M.G, ∀ x, e x = shift g x
-  disc : @DiscreteTopology (V M A ≃ₜ V M A) (compactOpenHomeoTopology (V M A))
 
-private theorem Paint.connected (P : Paint M A) :
-    @PreconnectedSpace (V M A) P.topology := by
-  let := P.topology
+/-- Contact is detected by intersection of neighbourhood closures. -/
+@[expose] def Detects (M : Model) (A : Type) [TopologicalSpace (V M A)] : Prop :=
+  ∀ x y : V M A, Touch x y ↔ ∀ U W : Set (V M A), IsOpen U → IsOpen W → x ∈ U → y ∈ W →
+    (closure U ∩ closure W).Nonempty
+
+theorem Detects.connected [TopologicalSpace (V M A)] (h : Detects M A) :
+    PreconnectedSpace (V M A) := by
   apply preconnectedSpace_iff_clopen.mpr
   intro U hu
   have imp (x y : V M A) (hxy : Touch x y) (hx : x ∈ U) : y ∈ U := by
     by_contra hy
-    have hi := (P.touch_iff x y).mp hxy U Uᶜ hu.isOpen hu.isClosed.isOpen_compl hx hy
+    have hi := (h x y).mp hxy U Uᶜ hu.isOpen hu.isClosed.isOpen_compl hx hy
     rw [hu.isClosed.closure_eq, hu.isOpen.isClosed_compl.closure_eq, inter_compl_self] at hi
     exact not_nonempty_empty hi
   rcases U.eq_empty_or_nonempty with h | ⟨x, hx⟩
@@ -55,14 +59,12 @@ private theorem Paint.connected (P : Paint M A) :
   exact (constant_of_touch (P := (· ∈ U))
     (fun a b h ↦ ⟨imp a b h, imp b a (symm h)⟩) x y).mp hx
 
-private theorem Paint.translations (P : Paint M A) [Subsingleton A] :
-    letI := P.topology
+theorem Detects.translations [TopologicalSpace (V M A)] [Subsingleton A] (hd : Detects M A) :
     ∀ e : V M A ≃ₜ V M A, ∃ g : M.G, ∀ x, e x = shift g x := by
-  let := P.topology
   have fwd (e : V M A ≃ₜ V M A) (x y) (h : Touch x y) : Touch (e x) (e y) := by
-    apply (P.touch_iff _ _).mpr
+    apply (hd _ _).mpr
     intro U W hu hw hx hy
-    obtain ⟨z, hz, hz'⟩ := (P.touch_iff _ _).mp h _ _
+    obtain ⟨z, hz, hz'⟩ := (hd _ _).mp h _ _
       (hu.preimage e.continuous) (hw.preimage e.continuous) hx hy
     rw [← e.preimage_closure] at hz hz'
     exact ⟨e z, hz, hz'⟩
@@ -73,10 +75,17 @@ private theorem Paint.translations (P : Paint M A) [Subsingleton A] :
   change Touch (e x) (e y) at h
   simpa using fwd e.symm _ _ h
 
-/-- The open marker test on a single point isolates each translation. -/
+/-- The finite tests realize the translation action. -/
 theorem realize (P : Paint M A) [Subsingleton A] : @Realized M A P.topology := by
   let := P.topology
-  refine ⟨P.t2, P.connected, fun g ↦ ⟨P.shiftHomeomorph g, fun _ ↦ rfl⟩, P.translations, ?_⟩
+  have h : Detects M A := P.touch_iff
+  exact ⟨P.t2, h.connected, fun g ↦ ⟨P.shiftHomeomorph g, fun _ ↦ rfl⟩, h.translations⟩
+
+/-- The open marker test on a single point isolates each translation. -/
+theorem Paint.discrete (P : Paint M A) [Subsingleton A] (hP : P.Marked) :
+    letI := P.topology
+    @DiscreteTopology (V M A ≃ₜ V M A) (compactOpenHomeoTopology (V M A)) := by
+  let := P.topology
   let : TopologicalSpace (V M A ≃ₜ V M A) := compactOpenHomeoTopology (V M A)
   apply discreteTopology_iff_isOpen_singleton.mpr
   intro f
@@ -87,14 +96,14 @@ theorem realize (P : Paint M A) [Subsingleton A] : @Realized M A P.topology := b
     constructor
     · rintro rfl y rfl
       change P.c (e.symm (e x)) ⊆ {3}
-      rw [Homeomorph.symm_apply_apply, show P.c x = {3} from P.valid.root]
+      rw [Homeomorph.symm_apply_apply, show P.c x = {3} from hP.2]
     intro h
-    obtain ⟨g, hg⟩ := P.translations (e.trans f.symm)
+    obtain ⟨g, hg⟩ := (realize P).only (e.trans f.symm)
     have hs : P.c ((e.trans f.symm) x) ⊆ {3} := h (mem_singleton x)
     rw [hg, show shift g x = pt g from congrArg pt (mul_one g)] at hs
     obtain ⟨i, hi⟩ := (P.valid.legal (pt g)).1
     obtain rfl := mem_singleton_iff.mp (hs hi)
-    have hg1 := (P.valid.marker g).mp hi
+    have hg1 := (hP.1 g).mp hi
     subst g
     apply Homeomorph.ext
     intro z
@@ -151,9 +160,11 @@ theorem not_open : ¬OpenOrbitsSpace (V M A) := by
   rw [hg, shift] at he
   cases he
 
-theorem cog : CompactOpenHomeoGroup (V M A) := by
+omit r in
+theorem cog (disc : @DiscreteTopology (V M A ≃ₜ V M A) (compactOpenHomeoTopology (V M A))) :
+    CompactOpenHomeoGroup (V M A) := by
   let : TopologicalSpace (V M A ≃ₜ V M A) := compactOpenHomeoTopology (V M A)
-  have : DiscreteTopology (V M A ≃ₜ V M A) := r.disc
+  have : DiscreteTopology (V M A ≃ₜ V M A) := disc
   exact ⟨continuous_of_discreteTopology, continuous_of_discreteTopology⟩
 
 theorem abelian (hc : ∀ a b : M.G, a * b = b * a) :
