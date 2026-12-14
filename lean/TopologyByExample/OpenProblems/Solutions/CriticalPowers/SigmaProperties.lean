@@ -6,13 +6,13 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.QagtPartQ3
-import TopologyByExample.OpenProblems.Solutions.TbeOp0327
+import TopologyByExample.Spaces.SigmaProduct.Basic
 
 /-!
 # Subgroups containing the sigma product
 
 Finite supports suffice to meet basic open sets. The countable-support subgroup
-is countably compact by the argument for 0327. Elements with just one nontrivial
+is countably compact by the library instance. Elements with just one nontrivial
 coordinate give a discrete subspace witnessing the lower bound for weight.
 
 This proof was developed with Codex (OpenAI GPT-6) under the direction of Evgenii Pavlov.
@@ -21,7 +21,6 @@ This proof was developed with Codex (OpenAI GPT-6) under the direction of Evgeni
 public section
 namespace TopologyByExample.OpenProblems.Solutions.CriticalPowers
 open Set Function Topology TopologicalSpace Cardinal
-open TbeOp0327
 
 /-- Density, strong pseudocompactness and weight from the sigma product. -/
 theorem sigma_properties {ι B : Type} [CommGroup B] [TopologicalSpace B]
@@ -56,7 +55,7 @@ theorem sigma_properties {ι B : Type} [CommGroup B] [TopologicalSpace B]
   have hc : CountablyCompactSpace (A : Set H) := by
     rw [← isCountablyCompact_iff_countablyCompactSpace,
       Subtype.isCountablyCompact_iff, he, isCountablyCompact_iff_countablyCompactSpace]
-    exact countablyCompact_sigmaProduct ι B
+    exact inferInstanceAs (CountablyCompactSpace (sigmaProduct ι B))
   refine ⟨hd.mono hS, ⟨inferInstance, inferInstance, A, ha, hc⟩, ⟨?_⟩, ?_⟩
   · intro f
     let g : C((A : Set H), ℝ) := ⟨fun a ↦ f a.val, f.continuous.comp continuous_subtypeVal⟩
