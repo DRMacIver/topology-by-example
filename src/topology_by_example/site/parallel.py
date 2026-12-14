@@ -3,8 +3,9 @@
 Pages are independent once the :class:`~.build.Site` is computed, so :func:`render_pages` hands
 them out, in chunks, to a pool of processes. Each worker renders a page exactly as the serial
 build would and parses its HTML for the site check (:func:`.check.scan_text`); the parent puts
-the pages back in the serial order, replays in that order what rendering records in the
-exclusions, and resolves links across pages (:func:`.check.check_pages`). So the output files,
+the scans back in the serial order, replays in that order what rendering records in the
+exclusions, and resolves links across pages (:func:`.check.check_pages`). Each worker writes the
+pages it renders, so no page's HTML crosses a process boundary or is held after it is written. So the output files,
 the check's results and the exclusions are the same whatever the number of workers.
 
 Workers start with ``fork`` when that is safe (the start method exists and no other thread is
@@ -26,7 +27,7 @@ from concurrent.futures.process import BrokenProcessPool
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from .check import PageScan, scan_text
+from .check import PageScan
 from .render import SiteError
 
 if TYPE_CHECKING:
@@ -71,27 +72,25 @@ def start_method() -> str:
 
 @dataclass
 class RenderedPage:
-    """A page rendered by a worker: its HTML, its scan for the site check, what rendering appended
-    to the exclusions (field -> items), and the body it rendered last (``Site._current_body``)."""
+    """A page rendered, and written to the output, by a worker: its scan for the site check, and
+    what rendering appended to the exclusions (field -> items)."""
 
     path: str
-    html: str
     scan: PageScan
     exclusions: dict[str, list]
-    current_body: str | None
 
 
 #: the worker's state (one site per worker process)
 _WORKER: dict[str, Any] = {}
 
 
-def _init_worker(site: Site | bytes, resources: bool) -> None:
+def _init_worker(site: Site | bytes) -> None:
     if isinstance(site, bytes):
         site = pickle.loads(site)
     # The site is read, never freed: keep the collector from walking it again and again.
     gc.freeze()
     ex = site.exclusions
-    _WORKER.update(site=site, specs=site.page_specs(), resources=resources,
+    _WORKER.update(site=site, specs=site.page_specs(),
                    base={f.name: list(getattr(ex, f.name)) for f in dataclasses.fields(ex)})
 
 
@@ -105,10 +104,7 @@ def _render_chunk(indices: list[int]) -> list[RenderedPage]:
         # records does not depend on which pages this worker rendered before it
         for name, items in base.items():
             setattr(ex, name, list(items))
-        site.__dict__.pop("_current_body", None)
-        site.pages.clear()
-        site.render(path, template, **args())
-        html = site.pages.pop(path)
+        scan = site.write_page(path, site.render_html(path, template, **args()))
         added = {}
         for name, items in base.items():
             now = getattr(ex, name)
@@ -116,8 +112,7 @@ def _render_chunk(indices: list[int]) -> list[RenderedPage]:
                 raise RuntimeError(f"{path}: rendering changed exclusions.{name} other than by appending")
             if len(now) > len(items):
                 added[name] = now[len(items):]
-        out.append(RenderedPage(path, html, scan_text(html, _WORKER["resources"]), added,
-                                site.__dict__.get("_current_body")))
+        out.append(RenderedPage(path, scan, added))
     return out
 
 
@@ -127,9 +122,9 @@ def _chunks(indices: list[int], jobs: int) -> list[list[int]]:
     return [indices[i:i + size] for i in range(0, len(indices), size)]
 
 
-def render_pages(site: Site, jobs: int, resources: bool = False, method: str | None = None) -> dict[str, PageScan]:
-    """Render every page of ``site`` into ``site.pages`` (as :meth:`.Site.build_pages` does) with
-    ``jobs`` worker processes, and return each page's scan for the site check, by path. Raises
+def render_pages(site: Site, jobs: int, method: str | None = None) -> None:
+    """Render and write every page of ``site`` (as :meth:`.Site.build_pages` does) with ``jobs``
+    worker processes, recording each page's scan for the site check in ``site.scans``. Raises
     what the serial build would raise first. ``method`` overrides :func:`start_method`."""
     specs = site.page_specs()
     seen: set[str] = set()
@@ -180,14 +175,13 @@ def render_pages(site: Site, jobs: int, resources: bool = False, method: str | N
                     content_obj.__dict__["_rows"] = old
                 else:
                     content_obj.__dict__.pop("_rows", None)
-    scans: dict[str, PageScan] = {}
+    scans = site.scans
     ex = site.exclusions
     pool = ProcessPoolExecutor(max_workers=jobs, mp_context=context, initializer=_init_worker,
-                               initargs=(state, resources))
+                               initargs=(state,))
     try:
         for chunk in pool.map(_render_chunk, _chunks(list(range(stop)), jobs)):
             for page in chunk:
-                site.pages[page.path] = page.html
                 scans[page.path] = page.scan
                 for name, items in page.exclusions.items():
                     current = getattr(ex, name)
@@ -197,12 +191,9 @@ def render_pages(site: Site, jobs: int, resources: bool = False, method: str | N
                                 current.append(x)
                     else:
                         current.extend(items)
-                if page.current_body is not None:
-                    site._current_body = page.current_body
     except BrokenProcessPool as exc:
         raise SiteError(f"a process rendering pages stopped unexpectedly ({exc})") from exc
     finally:
         pool.shutdown(wait=True, cancel_futures=True)
     if stop < len(specs):
         raise SiteError(f"two pages at {specs[stop][0]}")
-    return scans
