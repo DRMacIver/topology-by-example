@@ -1,0 +1,16 @@
+problem_id: TBE-OP-9852
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidDispersion.op9852
+notes: >-
+  Give the vertices of a tree distinct minimum sizes of accumulating sets. Add a
+  point whose neighbourhoods trace out the dense open sets. This point is
+  inseparable from every old point. Its removal leaves the totally separated
+  tree. A continuous self-map moving the added point has only one possible old
+  point in its image, and that point must be fixed. Countable sets remain
+  closed, hence compact sets are finite. The disjoint open subtrees at the first
+  level outnumber the reals.

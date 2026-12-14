@@ -1,0 +1,14 @@
+problem_id: TBE-OP-7346
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OrderedRigidity.op7346
+notes: >-
+  Order the finite words lexicographically, placing the children on both sides
+  of each vertex in ranks indexed by a distinct regular uncountable cardinal.
+  This cardinal is the least size of a set missing but accumulating at the
+  vertex. Thus every homeomorphism fixes every vertex. The number of disjoint
+  open first-level subtrees exceeds the continuum.
