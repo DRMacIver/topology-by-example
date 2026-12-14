@@ -903,6 +903,7 @@ public import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.CWOrderedRegions
 public import TopologyByExample.Theorems.CWPunctures
 public import TopologyByExample.Theorems.CWRadial
+public import TopologyByExample.Theorems.CWSubmetrizable
 public import TopologyByExample.Theorems.CWSums
 public import TopologyByExample.Theorems.CWWhiteheadContractible
 public import TopologyByExample.Theorems.CantorBendixsonRank

@@ -1318,6 +1318,9 @@ arc connectedness of indiscrete locally arc-connected spaces.
 
 - `TopologyByExample/Theorems/LocallyConnectedZeroDimensional.lean`: open sets
   are closed in locally connected zero-dimensional spaces, giving perfect normality.
+- `TopologyByExample/Theorems/CWSubmetrizable.lean`: every CW-complex is
+  submetrizable, by a continuous injection into a normed space built by recursion
+  on the dimension of the cells.
 
 - `TopologyByExample/Theorems/DispersionT0.lean`: a space with a dispersion
   point that is not T₀ is indiscrete.
