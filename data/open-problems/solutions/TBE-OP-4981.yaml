@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4981
+resolved: true
+answer: "false"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.tbe_op_4981"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp4981.lean"
+references:
+  - "J. H. C. Whitehead, Combinatorial homotopy. I, Bull. Amer. Math. Soc. 55 (1949), 213-245."
+  - "A. Hatcher, Algebraic Topology, Cambridge University Press (2002), Theorem 4.5."
+notes: >
+  Proves Whitehead's theorem for compact (finite) simply connected aspherical CW-complexes by
+  skeleton-by-skeleton radial-cone homotopy extension
+  (TopologyByExample.CWComplexes.cw_compact_simplyConnected_aspherical_contractible), showing
+  every such space is contractible.
