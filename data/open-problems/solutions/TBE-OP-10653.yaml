@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10653
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.IntegerGroupExamples.op10653
+notes: >-
+  Take the lexicographically ordered direct sum of copies of the integers indexed by the
+  countable ordinals. Agreement on countable initial segments gives a Lindelöf P-space. Bounds
+  on the coefficients give a countable cover by nowhere dense sets.

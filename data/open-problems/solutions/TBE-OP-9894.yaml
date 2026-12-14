@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9894
+resolution: disproved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6680.op9894
+notes: >-
+  Without an injective convergent sequence, every path has finite image by sequential
+  compactness of the interval. Every continuous real function is constant on that image and
+  hence on the whole path-connected space.
