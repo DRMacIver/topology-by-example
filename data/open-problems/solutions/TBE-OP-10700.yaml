@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10700
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Rectangles.op10700
+notes: >-
+  Order real-labelled southwest rectangles in the integer lattice by extension
+  and take the upper-set topology. Conflicting labels make the principal opens
+  regular open. Changing a label at a fixed corner gives uncountably many
+  disjoint open sets. Any two points have a common restriction.
