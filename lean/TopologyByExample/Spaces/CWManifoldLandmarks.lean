@@ -223,20 +223,15 @@ section FiveExclusionTheorems
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- **Theorem 1:** A rationally acyclic space with torsion-free integral singular homology is
-integrally acyclic. -/
-theorem rationallyAcyclic_torsionFreeHomology_acyclic
-    [hQ : RationallyAcyclicSpace X] [hTF : TorsionFreeHomologySpace X] : AcyclicSpace X := by
-  refine ⟨hQ.pathConnected, fun n hn ↦ ?_⟩
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+/-- Every positive-degree integral homology class of a rationally acyclic space has
+finite order. Clear the denominators in a rational chain bounding an integral cycle. -/
+theorem rationallyAcyclic_homology_torsion [hQ : RationallyAcyclicSpace X] (m : ℕ)
+    (a : SingularHomology ℤ X (m + 1)) : IsOfFinAddOrder a := by
   let eZ := singularHomologySuccEquivConcrete ℤ X m
   let eQ := singularHomologySuccEquivConcrete ℚ X m
   have hQsub : Subsingleton (ConcreteHSucc ℚ X m) := by
     have : Subsingleton (SingularHomology ℚ X (m + 1)) := hQ.vanish (m + 1) (by omega)
     exact eQ.symm.toEquiv.subsingleton
-  refine ⟨fun x y ↦ ?_⟩
-  suffices h0 : ∀ a : SingularHomology ℤ X (m + 1), a = 0 by rw [h0 x, h0 y]
-  intro a
   rcases Submodule.Quotient.mk_surjective (concreteBSucc ℤ X m) (eZ a) with ⟨⟨z, hz⟩, hza⟩
   have hzQ : concreteBoundary ℚ X m (castChainIntToRat (m + 1) z) = 0 := by
     rw [concreteBoundary_castChainIntToRat, LinearMap.mem_ker.mp hz, map_zero]
@@ -253,7 +248,20 @@ theorem rationallyAcyclic_torsionFreeHomology_acyclic
     change k • (concreteBSucc ℤ X m).mkQ ⟨z, hz⟩ = (concreteBSucc ℤ X m).mkQ 0
     rw [← map_nsmul, Submodule.mkQ_apply, Submodule.mkQ_apply, concreteHSucc_mk_eq_iff]
     simpa using ⟨cZ, hcZ⟩
-  exact hTF.out (m + 1) a k hk hka
+  exact isOfFinAddOrder_iff_nsmul_eq_zero.mpr ⟨k, Nat.pos_of_ne_zero hk, hka⟩
+
+/-- **Theorem 1:** A rationally acyclic space with torsion-free integral singular homology is
+integrally acyclic. -/
+theorem rationallyAcyclic_torsionFreeHomology_acyclic
+    [hQ : RationallyAcyclicSpace X] [hTF : TorsionFreeHomologySpace X] : AcyclicSpace X := by
+  refine ⟨hQ.pathConnected, fun n hn ↦ ?_⟩
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+  refine ⟨fun x y ↦ ?_⟩
+  suffices h0 : ∀ a : SingularHomology ℤ X (m + 1), a = 0 by rw [h0 x, h0 y]
+  intro a
+  obtain ⟨k, hk, hka⟩ := isOfFinAddOrder_iff_nsmul_eq_zero.mp
+    (rationallyAcyclic_homology_torsion m a)
+  exact hTF.out (m + 1) a k hk.ne' hka
 
 /-- **Theorem 2:** A connected non-subsingleton CW-complex with abelian fundamental group and
 trivial first integral homology is simply connected. -/

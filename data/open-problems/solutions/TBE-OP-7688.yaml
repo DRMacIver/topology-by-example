@@ -4,6 +4,7 @@ date: "2026-12-14"
 contributor: David R. MacIver
 github: DRMacIver
 agent: Claude Code
+model: "Claude"
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp7688.op7688
 notes: >-
   Every CW-complex is submetrizable. A continuous injection into a space of bounded

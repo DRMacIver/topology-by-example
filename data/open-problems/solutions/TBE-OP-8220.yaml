@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8220
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidDouble.op8220
+notes: >-
+  Split a free ultrafilter in βℕ and take the rigid envelope. An irreducible
+  closed set meeting the open Hausdorff tree is a singleton. The remaining
+  ones lie in the base, where the same argument applies on either open sheet.
+  Thus the envelope is sober and hence well-filtered. The two compact sheets
+  have noncompact intersection, so coherence fails.

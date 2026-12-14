@@ -1,0 +1,12 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.CircleRP2Stick.noHSpace
+---
+Write $M$ for the product, $Y$ for the whole space, $i:M\to Y$ for the inclusion and $r:Y\to M$ for the retraction that collapses the interval to the attachment point. Suppose $Y$ has a multiplication $\mu$ with homotopy unit $e$, and put $q=r(e)$.
+
+*A pointed homotopy section.* The fibre $r^{-1}(q)$ is the single point $q$, or the whole interval when $q$ is the attachment point. In either case there is a path $\gamma$ in $r^{-1}(q)$ from $i(q)$ to $e$. The product $M$ is homogeneous, so some homeomorphism $\varphi$ of $M$ takes a vertex $v$ of a finite CW structure on $M$ to $q$. Put $\rho=\varphi^{-1}\circ r$, so that $\rho(e)=v$ and $\rho\circ i\circ\varphi=\mathrm{id}_M$. As $\{v\}$ is a subcomplex, the homotopy extension property extends $\gamma$ to a homotopy $J_t:M\to Y$ with $J_0=i\circ\varphi$ and $J_t(v)=\gamma(t)$. Put $j=J_1$, so that $j(v)=e$. Since $\rho(\gamma(t))=v$ for every $t$, the maps $\rho\circ J_t$ form a homotopy from $\mathrm{id}_M$ to $\rho\circ j$ relative to $\{v\}$.
+
+*A multiplication on $M$.* Define $\nu(x,y)=\rho(\mu(j(x),j(y)))$. Then $\nu(v,v)=\rho(\mu(e,e))=v$. The left unit homotopy of $\mu$ is relative to $\{e\}$; applying $\rho$ to it at the points $j(y)$ gives a homotopy from $y\mapsto\nu(v,y)$ to $\rho\circ j$ relative to $\{v\}$, which the homotopy above continues to $\mathrm{id}_M$. The right unit is treated in the same way, so $\nu$ is a multiplication on $M$ with homotopy unit $v$.
+
+*Restriction to the second factor.* Write $M=S^1\times F$, where $F$ is the real projective plane, and $v=(c,b)$. Then $(x,y)\mapsto\pi_F\,\nu((c,x),(c,y))$ is a multiplication on $F$ with homotopy unit $b$: its unit homotopies are those of $\nu$, restricted to $\{c\}\times F$ and followed by the projection $\pi_F$. This contradicts the [absence of such a multiplication on the real projective plane](../real-projective-plane/h-space.md). $\blacksquare$

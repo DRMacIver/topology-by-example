@@ -37,6 +37,10 @@ public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Operators.WedgeDomain
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.ColumnLimitProfile
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
@@ -87,7 +91,10 @@ public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexOperators
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CWLefschetz
 public import TopologyByExample.Theorems.CWNormal
+public import TopologyByExample.Theorems.CWTorsion
+public import TopologyByExample.Theorems.CWTorus
 public import TopologyByExample.Theorems.CWWhiteheadContractible
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
@@ -1269,6 +1276,13 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] 
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] [T2Space X] [SecondCountableTopology X] [TopologyByExample.TorsionHomeomorphismGroup X] (h5 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     TopologyByExample.NowhereLocallyCompactSpace X :=
     TopologyByExample.HomeoGroups.punctiform_torsion_nowhere h5
+-- cw-abelian-aspherical-torus: The torus homotopy type of a compact aspherical CW-complex with abelian fundamental group
+noncomputable example := @TopologyByExample.CWComplexes.cw_abelian_aspherical_torus
+assert_standard_axioms TopologyByExample.CWComplexes.cw_abelian_aspherical_torus
+-- cw-compact-connected-aspherical-implies-torsion-free-pi1: Compact connected aspherical CW-complexes have torsion-free fundamental group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [PreconnectedSpace X] [TopologyByExample.AsphericalSpace X] :
+    TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_connected_aspherical_torsionFree
 -- cw-compact-connected-dim1-homogeneous-implies-euler-zero: Non-subsingleton homogeneous compact connected one-dimensional CW-complexes have vanishing Euler characteristic
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] [TopologyByExample.HomogeneousSpace X] (h6 : ¬(Subsingleton X)) :
     TopologyByExample.EulerCharacteristicZeroSpace X :=
@@ -1277,6 +1291,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] :
     TopologyByExample.TorsionFreeHomologySpace X :=
     TopologyByExample.CWComplexes.cw_compact_dimAtMostOne_torsionFreeHomology
+-- cw-compact-rationally-acyclic-implies-fixed-point-property: Rationally acyclic compact CW-complexes have the fixed-point property
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [TopologyByExample.RationallyAcyclicSpace X] :
+    TopologyByExample.FixedPointProperty X :=
+    TopologyByExample.CWComplexes.cw_compact_rationallyAcyclic_fixedPointProperty
 -- cw-compact-simply-connected-aspherical-implies-contractible: Compact simply connected aspherical CW-complexes are contractible
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [SimplyConnectedSpace X] [TopologyByExample.AsphericalSpace X] :
     ContractibleSpace X :=

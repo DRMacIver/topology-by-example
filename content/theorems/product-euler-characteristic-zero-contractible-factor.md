@@ -1,6 +1,7 @@
 ---
 name: Multiplying by a contractible space preserves and reflects Euler characteristic zero
 kind: transfer
+lean_universe: shared
 operator: product
 clauses:
   - [~arg2.contractible, ~arg1.euler-characteristic-zero, result.euler-characteristic-zero]

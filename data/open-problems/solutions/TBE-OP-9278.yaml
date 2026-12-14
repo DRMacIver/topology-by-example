@@ -1,0 +1,15 @@
+problem_id: TBE-OP-9278
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.LocalBaseProfiles.op9278
+notes: >-
+  Take a fan of infinite fences. Neighbourhoods of each edge point contain
+  both endpoints, so continuous real functions are constant on each arm and
+  agree at the apex. In each subspace retain a cover member at the apex if
+  present and refine elsewhere by finite stars and singletons. The refinement
+  is locally finite. Every apex neighbourhood contains an infinite row of edge
+  points with no accumulation point, ruling out a compact neighbourhood.

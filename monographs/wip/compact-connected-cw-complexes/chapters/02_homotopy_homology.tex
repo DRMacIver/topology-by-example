@@ -1,11 +1,11 @@
 \chapter{Homotopy, Fundamental Groups, and Homology}
 \label{chap:homotopy-homology}
 
-This chapter presents the thirteen algebraic-topology properties in our nineteen-property
-classification slice, divided into seven homotopy and fundamental-group invariants and six
+This chapter presents the thirteen algebraic-topology properties in the nineteen-property
+classification, divided into seven homotopy and fundamental-group invariants and six
 singular-homology, Euler-characteristic, and fixed-point invariants. Every property is a
-topological invariant (preserved by homeomorphisms); twelve of the thirteen are homotopy-equivalence
-invariants, while the fixed-point property is a topological and retract invariant that distinguishes
+topological invariant (preserved by homeomorphisms); twelve of the thirteen are invariant under
+homotopy equivalence between CW-complexes, while the fixed-point property is a topological and retract invariant that distinguishes
 spaces within the same homotopy type.
 
 \section{Homotopy and Fundamental-Group Invariants}
@@ -55,8 +55,8 @@ A nonempty connected aspherical CW-complex is an Eilenberg--MacLane space $K(\pi
 contractible space and every finite connected $1$-dimensional CW-complex (such as $S^1$,
 $S^1 \vee [0, 1]$, and $S^1 \vee S^1$, whose universal covers are contractible trees) is aspherical,
 as is $T^2 = S^1 \times S^1$. By contrast, $S^2$, $S^3$, $\R P^2$, $\R P^3$, $S^1 \times S^3$, and
-$S^1 \times \R P^3$ fail asphericity because the identity map $S^k \to S^k$ ($k \ge 2$) or covering
-map $S^k \to \R P^k$ is not nullhomotopic.
+$S^1 \times \R P^3$ fail asphericity because the identity map $S^k \to S^k$ ($k \ge 2$), the covering
+map $S^k \to \R P^k$, or its composite with the inclusion of a product factor is not nullhomotopic.
 
 \begin{definition}[H-space]
 A topological space $X$ \emph{admits an H-space structure} ($\mathrm{HSp}$) if there exist a
@@ -115,7 +115,7 @@ On any compact CW-complex, the finiteness and vanishing conditions hold automati
 (\Cref{thm:ambient-cw-resolved}), so $\chi(X)$ is always a well-defined integer. Rational
 acyclicity forces $\chi(X) = 1 \ne 0$, whereas the empty space has $\chi(\emptyset) = 0$, every
 product with $S^1$ has $\chi(S^1 \times Y) = 0$ by the split Mayer--Vietoris sequence, and among
-our compact landmarks $\chi(S^1) = \chi(T^2) = \chi(S^3) = \chi(\R P^3) = \chi(S^1 \times S^3) =
+the examples above $\chi(S^1) = \chi(T^2) = \chi(S^3) = \chi(\R P^3) = \chi(S^1 \times S^3) =
 \chi(S^1 \times \R P^3) = 0$ while $\chi(S^2) = 2$, $\chi(\R P^2) = 1$, and $\chi(S^1 \vee S^1) =
 -1$.
 

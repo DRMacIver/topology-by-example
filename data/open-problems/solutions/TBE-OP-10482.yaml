@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10482
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FixedPointProducts.op10482
+notes: >-
+  Multiply the real projective plane by the refined rigid dendrite. Paths in
+  the second factor are constant, so a self-map induces a self-map there. A
+  fixed point leaves a projective plane slice invariant, giving a fixed point
+  in the product. The projective plane is a retract, so its fundamental group
+  torsion persists.
