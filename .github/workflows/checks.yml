@@ -334,7 +334,11 @@ jobs:
           for f in files:
               if not (f.startswith("lean/") and f.endswith(".lean") and os.path.exists(f)):
                   continue
-              for n, line in enumerate(open(f, encoding="utf-8"), 1):
+              text = open(f, encoding="utf-8").read()
+              # Files that switch the linter off, and the separately built textbooks, are exempt.
+              if f.startswith("lean/Textbooks/") or "linter.style.longLine false" in text:
+                  continue
+              for n, line in enumerate(text.split("\n"), 1):
                   line = line.rstrip("\n")
                   if len(line) > 100 and "http" not in line:
                       bad += 1
