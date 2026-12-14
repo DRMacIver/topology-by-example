@@ -1461,6 +1461,12 @@ and proves its chart properties.
 `Theorems/Luzin{Sets,CH,Special,IntegerPower}.lean` proves the CH paired
 avoidance construction in integer sequence space; `Spaces/SpecialLuzinSpace.lean`
 uses its actual carrier and proves the conditional chart properties.
+`Spaces/SpecialWalkTree/{Walk,Classes,Ladder,Special}.lean` (Lucas Wiman's
+construction, moved from the TBE-OP-1713 solution) build a C-sequence on `ω₁`
+whose walk tree is special; `Tree.lean` makes the walk tree a special Aronszajn
+tree with the tree topology. `Theorems/FleissnerAronszajnNormal.lean` proves
+Fleissner's theorem that under `MA(ℵ₁)` special Aronszajn trees are normal,
+hence perfectly normal and countably paracompact.
 `Theorems/SeparatedRealSubsets.lean`, `ReciprocalSubsets.lean`,
 `AlternatingReciprocals.lean` and `TwoOmegaSum.lean` identify the real subspaces
 and ordinal presentation in book Example 32. `Spaces/PuncturedInterval.lean`
