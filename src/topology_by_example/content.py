@@ -918,6 +918,8 @@ class Content:
     _induced: list | None = field(default=None, init=False, repr=False, compare=False)
     #: cache of grounded clause graphs & occurrence tables for :func:`_combine`
     _combine_cache: dict = field(default_factory=dict, init=False, repr=False, compare=False)
+    #: the tuples the entries of ``_combine_cache`` share
+    _combine_pool: dict = field(default_factory=dict, init=False, repr=False, compare=False)
     #: cache of characterisation theorem ids grouped by space id
     _char_by_space: dict | None = field(default=None, init=False, repr=False, compare=False)
 
@@ -952,8 +954,18 @@ class Content:
         ]
 
     @cached_property
-    def _rows(self) -> dict:
-        return {}
+    def _rows(self) -> RowCache:
+        return RowCache()
+
+    def share_derived_caches(self, other: Content) -> None:
+        """Use ``other``'s caches of derived rows as this content's own.
+
+        Only for a content from which the same rows follow as from ``other``: the same theorems,
+        operators and axioms, and the same recorded values, conditions and arguments for each
+        space the two have in common (a view that drops slices, or spaces nothing else is built
+        from, qualifies)."""
+        for name in ("_rows", "_combine_cache", "_combine_pool"):
+            self.__dict__[name] = getattr(other, name)
 
     def scratch_copy(self) -> Content:
         """An independent deep copy of the recorded content, with empty memo caches.
@@ -2224,6 +2236,54 @@ class Derivation:
         return self.theorem is None
 
 
+class RowCache(dict):
+    """The derived rows of a content: of its spaces, keyed ``(space, axioms, induced)``, and of
+    expressions, keyed ``(expression, axioms, "expression")``.
+
+    A row of an expression can always be derived again, and there may be thousands of them (one
+    for every example of every study), so :meth:`trim_expressions` drops all but the most recently
+    stored; with ``max_expressions`` set, storing a row trims the cache when it holds twice that
+    many. Rows of spaces are kept."""
+
+    max_expressions: int | None = None
+    _expressions = 0  # how many rows of expressions it holds
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._expressions = sum(1 for k in self if _expression_key(k))
+
+    def __setitem__(self, key, row) -> None:
+        if _expression_key(key) and key not in self:
+            limit = self.max_expressions
+            if limit is not None and self._expressions >= 2 * limit:
+                self.trim_expressions(limit)
+            self._expressions += 1
+        super().__setitem__(key, row)
+
+    def __delitem__(self, key) -> None:
+        super().__delitem__(key)
+        if _expression_key(key):
+            self._expressions -= 1
+
+    def update(self, *args, **kwargs) -> None:
+        super().update(*args, **kwargs)
+        self._expressions = sum(1 for k in self if _expression_key(k))
+
+    def clear(self) -> None:
+        super().clear()
+        self._expressions = 0
+
+    def trim_expressions(self, keep: int = 0) -> None:
+        """Drop the rows of expressions, except the ``keep`` most recently stored."""
+        keys = [k for k in self if _expression_key(k)]
+        for k in keys[:max(0, len(keys) - keep)]:
+            del self[k]
+
+
+def _expression_key(key) -> bool:
+    return isinstance(key, tuple) and len(key) == 3 and key[2] == "expression"
+
+
 @dataclass
 class Row:
     """Derived values of one subject (a space id or an expression), with derivations."""
@@ -2900,9 +2960,16 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
         clauses = _implication_ground_with_est(theorems, "_r", est_r)
         if operator is not None:
             clauses += _transfer_ground_with_est(c.transfers(operator, axioms), "_r", arg_roles, est_by_role)
-        occurs = _occurrences(clauses)
+        # Entries differ in a few clauses only (those with conditions), so the clauses, their
+        # literals and the occurrence pairs are shared between entries through one pool.
+        intern = c._combine_pool.setdefault
+        clauses = [intern(cl, cl) for cl in clauses]
+        occurs = {intern(k, k): [intern(at, at) for at in ats] for k, ats in _occurrences(clauses).items()}
         clause_lens = [len(cl[2]) for cl in clauses]
-        packed_lits = [tuple(((s, p), v) for s, p, v in cl[2]) for cl in clauses]
+        packed_lits = []
+        for cl in clauses:
+            packed = tuple(((s, p), v) for s, p, v in cl[2])
+            packed_lits.append(intern(packed, packed))
         secondary = frozenset(c.secondary_properties)
         deferred = frozenset(t.id for t in c.theorems.values() if t.kind == "characterisation")
         position = {p: i for i, p in enumerate(c.property_order)}

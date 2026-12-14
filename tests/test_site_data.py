@@ -324,7 +324,7 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
                              sections[mod.page][decl.anchor], re.S).group(1)
             assert html_lib.unescape(re.sub(r'<[^>]+>', '', code)).strip() == decl.statement.strip()
         raw = (built.out / mod.raw_page).read_bytes()
-        assert raw == mod.raw_source
+        assert raw == mod.raw_bytes()
         assert hashlib.sha256(raw).hexdigest() == manifest['source_sha256'][Path(mod.raw_page).name]
         assert raw == site.lean_dir.joinpath(*name.split('.')).with_suffix('.lean').read_bytes()
         links = re.findall(r'<a href="([^"]+)" download>', page)
