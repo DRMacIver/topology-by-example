@@ -1,0 +1,17 @@
+problem_id: TBE-OP-9369
+resolved: true
+answer: "false"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_curated100Frontier9369"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOpLocallyCompactGroup.lean"
+notes: >
+  Every sigma-compact weakly locally compact topological group satisfies the countable chain
+  condition: quotienting by the closed normal subgroup `closure {1}` produces a Hausdorff
+  sigma-compact locally compact topological group whose left Haar measure assigns positive measure
+  to every nonempty open set and finite measure to each compact piece of a countable compact cover.
+  Reusable theorem in `TopologyByExample.Theorems.LocallyCompactGroup`.
