@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2344
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.UniversalPGroup.op2344
+notes: >-
+  For the formal statement the weight bound applies to the targets.
+  Represent their underlying spaces using membership in basic opens.
+  Take the restricted direct sum of representative groups with the
+  countable box topology. The coordinate subgroups together form a
+  Lindelöf generating set, and the projections give the required
+  continuous surjections. No bound on the source weight is asserted.
