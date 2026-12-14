@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 _SCRIPT = Path(__file__).parents[1] / "tools" / "gen_open_problem_solution_check.py"
 _spec = importlib.util.spec_from_file_location("gen_open_problem_solution_check", _SCRIPT)
@@ -112,10 +113,27 @@ end S
     assert found["TBE-OP-0004"]["exact"] == ["S.d"]
 
 
-@pytest.mark.integration
-def test_generated_link_check_up_to_date(capsys):
-    """The committed LinkCheck shards are what the generator writes from the records."""
-    assert gen.main(["--check"]) == 0, capsys.readouterr().out
+def test_generator_checks_every_award_of_the_real_records():
+    """The link check (generated in CI, never committed) has one check per award on record.
+
+    Module resolution is skipped (it scans every Lean source); `lake build` of the generated
+    shards is what checks the declarations themselves.
+    """
+    records = gen.load_records()
+    expected = 0
+    for path in sorted(gen.SOLUTIONS.glob("*.yaml")):
+        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        expected += len(raw["awards"]) if "awards" in raw else 1
+    assert len(records) == expected > 0
+    shards = gen.render_shards(records, audit=False, module_prefix="LinkCheck", modules={})
+    assert 0 < len(shards) <= gen.SHARD_COUNT
+    text = "\n".join(shards.values())
+    labels = [line for line in text.splitlines() if line.startswith("-- TBE-OP-")]
+    assert len(labels) == expected
+    assert sorted(labels) == sorted(f"-- {r.label}" for r in records)
+    for r in records:
+        assert f"assert_standard_axioms {gen._ident(r.declaration)}" in text
+    assert "#guard false" not in text
 
 
 def test_identifiers_are_quoted_when_needed():

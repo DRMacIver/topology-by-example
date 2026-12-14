@@ -31,6 +31,8 @@ an existing declaration; it is required for ``independent`` resolutions.
 
 The default output is ``lean/TopologyByExample/OpenProblems/Solutions/LinkCheck/``, built with the
 library through the ``TopologyByExample.OpenProblems.+`` glob (the main library never imports it).
+It is gitignored and never committed (hash-bucketed shards would make concurrent solution pull
+requests conflict): run this before ``lake build`` locally; CI's Lean job runs it before building.
 ``--orphans`` reports, without failing, catalogue problems with no award for which some
 declaration under ``OpenProblems/Solutions/`` looks (by its signature text) like a proof of ``P``
 or ``¬ P``. ``--audit`` writes non-library files that classify each declaration's type instead of

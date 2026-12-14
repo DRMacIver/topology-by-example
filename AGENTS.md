@@ -32,9 +32,10 @@ derived from them (`docs/agents/design.md`).
   `transcription/adjudications.csv` and run `tools/assemble_charts.py`), the π-Base snapshot
   (`tools/import_pibase.py`), the pinned book–π-Base disagreements (`compare_pibase --write-disagreements`),
   `lean/TopologyByExample/Crosswalk/MathlibCheck.lean`, `Generated/ContentCheck.lean` and `Generated/SliceCheck.lean`
-  (regenerate them with `tools/gen_mathlib_crosswalk_check.py` and `tools/gen_content_check.py`), and the
-  open-problem award link check `lean/TopologyByExample/OpenProblems/Solutions/LinkCheck/Shard*.lean`
-  (`tools/gen_open_problem_solution_check.py`, rerun after any change to a solution record).
+  (regenerate them with `tools/gen_mathlib_crosswalk_check.py` and `tools/gen_content_check.py`). The
+  open-problem award link check `lean/TopologyByExample/OpenProblems/Solutions/LinkCheck/` is generated, never
+  committed (gitignored) and never hand-edited: run `uv run tools/gen_open_problem_solution_check.py` before
+  `lake build` after any change to a solution record; CI's Lean job generates it the same way.
 - **Lean.** Mathlib is pinned (`lean/lake-manifest.json`, `docs/agents/lean.md`). Never build Mathlib from source:
   always `lake exe cache get`. Never run `lake update` or change the pin unless the owner asks. `lake build` must
   pass with no errors and no warnings (`lake build --wfail`; an incremental build replays stored warnings, so it is
@@ -140,7 +141,7 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   proof under `lean/TopologyByExample/OpenProblems/Solutions/` — do **not** edit `lean/TopologyByExample.lean`
   or `lean/TopologyByExample/OpenProblems/Solutions.lean`, as `lean/lakefile.toml` builds all modules under
   `OpenProblems/Solutions/` automatically via `globs`, keeping concurrent PRs conflict-free. The main library and its generated checks must never import
-  `OpenProblems` (the award link check lives inside it, under `OpenProblems/Solutions/LinkCheck/`). Move reusable mathematics into its subject module and let the solution apply it to the
+  `OpenProblems` (the generated award link check lives inside it, under `OpenProblems/Solutions/LinkCheck/`). Move reusable mathematics into its subject module and let the solution apply it to the
   catalogue statement. Credit the human
   operator (`David R. MacIver` / `github: DRMacIver` for owner-directed sessions, or the external contributor's
   own name/handle), disclose `agent` and `model` — where `model` lists only the AI model name(s) with version
@@ -222,7 +223,7 @@ uv run tools/sharpness.py [--property P] [--search] [--sources]   # theorem shar
 uv run tools/mine_conjectures.py transfers | implications [--try-refute]   # operator-transfer & implication conjecture miner
 uv run tools/expand_open_problems.py mine | admit      # mine & admit triaged open-problem batches into FrontierMined/Admissions.lean + catalogue.json
 uv run tools/pick_problem.py [--bias uniform|flagship|accessible|frontier|zfc|short] [--format text|json|prompt]   # pick random open problem(s)
-uv run tools/gen_open_problem_solution_check.py [--check | --orphans]   # regenerate (verify) the award link check; report unawarded proofs
+uv run tools/gen_open_problem_solution_check.py [--orphans]   # generate the award link check (gitignored; then lake build); report unawarded proofs
 uv run tools/check_solution_points.py --base <ref>     # awards and bonuses pinned correctly against a base (CI on PRs)
 uv run tools/gen_field_guides.py --out work/field-guides          # compact conceptual cheat-sheets (operator matrix, taxonomy, atlas, gaps)
 uv run tools/new_space.py <id> --name "…" --pibase S…          # scaffold staging/spaces/<id>/ (+ Lean stub in Wip/)

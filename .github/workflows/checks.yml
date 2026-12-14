@@ -103,7 +103,11 @@ jobs:
       #   build   — the Lean build or lint can change: lean/ (except the separate Textbooks
       #             package and Markdown), the scripts the build and lint steps run, this file.
       #             Generated Lean is committed and the Python job checks it is up to date, so a
-      #             content/ or crosswalk change that alters it shows up under lean/.
+      #             content/ or crosswalk change that alters it shows up under lean/. The one
+      #             exception is the open-problem award link check, generated in this job (below)
+      #             and never committed: its inputs (the solution records, the bonus ledger, the
+      #             open-problem catalogue, the record parser and the generator) count as build
+      #             inputs.
       #   library — the steps that need a compiled library (discovery) or Mathlib's sources (the
       #             Counterexamples test) also read content/, data/, the open-problem catalogue and
       #             the Python package. If only these changed, they run on main's cached build of
@@ -136,7 +140,7 @@ jobs:
           changed=$(git diff --name-only "$base" HEAD)
           # The finite T₀ benchmark step below reads this list.
           printf '%s\n' "$changed" > "$RUNNER_TEMP/changed-inputs"
-          build_paths='^(lean/|tools/(prune_lean_cache|lean_solution_lint|lean_build_profile|gen_finite_t0_compact|gen_finite_t0_catalogue)\.py$|\.github/workflows/checks\.yml$)'
+          build_paths='^(lean/|data/open-problems/(solutions|bonuses)/|notes/open-problems-survey/catalogue\.json$|src/topology_by_example/(open_problems|yaml_load)\.py$|tools/(prune_lean_cache|lean_solution_lint|lean_build_profile|gen_finite_t0_compact|gen_finite_t0_catalogue|gen_open_problem_solution_check)\.py$|\.github/workflows/checks\.yml$)'
           not_build='^lean/(Textbooks/|.*\.md$)'
           library_paths='^(content/|data/|notes/open-problems-survey/|src/topology_by_example/|tools/(theory_pipeline\.py|lean_env_export\.lean)$|tests/test_mathlib_crosswalk_data\.py$|pyproject\.toml$|uv\.lock$)'
           not_library='^src/topology_by_example/site/'
@@ -152,6 +156,15 @@ jobs:
             echo "library=false" >> "$GITHUB_OUTPUT"
             echo "No Lean or discovery inputs changed in this pull request; skipping the Lean job's steps."
           fi
+
+      # The open-problem award link check (lean/TopologyByExample/OpenProblems/Solutions/LinkCheck/,
+      # gitignored) is generated from the solution records before anything prunes or builds, so
+      # that `lake build` elaborates it with the rest of the library and the cache keeps its outputs.
+      - if: steps.scope.outputs.build == 'true'
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: Generate the open-problem award link check
+        if: steps.scope.outputs.build == 'true'
+        run: uv run tools/gen_open_problem_solution_check.py
 
       # The toolchain and the dependencies with their prebuilt oleans (Mathlib's from its cache),
       # keyed on the toolchain and the manifest. Saved, on a miss, as soon as they are verified.
