@@ -1,0 +1,1043 @@
+\section{End spaces, integer offers and the length of plays}\label{r3p:sec-end}
+
+In this section a \emph{position} is a locally compact zero-dimensional Hausdorff space $X$ in which
+$\omega$ is a dense set of isolated points. By Proposition~\ref{prop:dual}(1) the positions $X_\alpha$ of
+the topological game of Section~\ref{sec:game} are of this kind, and for plays we use the notation of that
+section: $F_\gamma$ is the side discarded at stage $\gamma$, $K_\gamma=F_\gamma\cup\{\gamma\}$, and we put
+$f_\gamma=F_\gamma\cap\omega=\omega\sm a_\gamma$. We write $\mathrm{KO}(X)$ for the ideal of compact open
+subsets of $X$; every compact subset of $X$ lies in one. As in Subsection~\ref{ss:partitions},
+$\mathcal D_X$ is the family of sets $A\subseteq\omega$ that are closed discrete in $X$, equivalently with
+$A\cap C$ finite for every $C\in\mathrm{KO}(X)$; along a play, $A\in\mathcal D_{X_\alpha}$ if and only if
+$A\cap f_\gamma$ is finite for every $\gamma<\alpha$ (Proposition~\ref{prop:positions}(3)). A member of
+$\mathcal D_X$ consists of isolated points and is closed, so it and all its subsets are clopen. A
+\emph{target} is a countably infinite closed discrete subset of $X$. Since $\omega$ is dense, two clopen
+subsets of $X$ with the same trace on $\omega$ are equal.
+
+\subsection{The end space of a position}
+
+Let $\zeta X=\St(\Clop(X))$, with $[V]$ the basic clopen set of $V\in\Clop(X)$, and $E(X)=\zeta X\sm X$,
+where $X$ is embedded as in (1) below. For a family $(D_n)$ of targets consider the condition
+\begin{itemize}
+\item[(Conv)] for every $V\in\Clop(X)$, either $D_n\cap V$ is infinite for only finitely many $n$, or
+$D_n\sm V$ is infinite for only finitely many $n$.
+\end{itemize}
+Let $O(X)=\bigcup\{[A]\cap E(X):A\in\mathcal D_X\}$ and $\Theta(X)=E(X)\sm O(X)$. A closed subset $\Theta$
+of a compact space $E$ is a \emph{P-set} if every countable intersection of open sets containing $\Theta$
+contains an open set containing $\Theta$ (so $\emptyset$ is a P-set).
+
+\begin{theorem}\label{r3p:end}
+Let $X$ be a position.
+\begin{enumerate}
+\item The map $x\mapsto\{V:x\in V\}$ embeds $X$ in $\zeta X$ as a dense open subspace, with $[V]\cap X=V$;
+$E(X)$ is compact and homeomorphic to $\St(\Clop(X)/\mathrm{KO}(X))$.
+\item Let $D$ be a target and $D^*=\cl_{\zeta X}(D)\sm D$. Then $\emptyset\neq D^*\subseteq E(X)$, and for
+$V\in\Clop(X)$, $V\cap D$ is infinite if and only if $D^*\cap[V]\neq\emptyset$. So $V$ splits $D$ if and
+only if $D^*$ meets both $[V]$ and $[X\sm V]$, and $D$ is unsplittable if and only if $|D^*|=1$, if and
+only if $D$ converges in $\zeta X$.
+\item A sequence $(D_n)$ of targets satisfies \textup{(Conv)} if and only if there is $e\in E(X)$ such
+that every neighbourhood of $e$ contains $D_n^*$ for all but finitely many $n$.
+\item Let $F\subseteq X$ be clopen with $F$ and $X\sm F$ non-compact, and let $X'=X\cup\{x\}$, with $X$
+open in $X'$ and the neighbourhoods of $x$ the sets $\{x\}\cup(F\sm C)$, $C\subseteq X$ compact (by
+Propositions~\ref{prop:dual}(4) and~\ref{prop:positions}(2) this is the passage from $X_\alpha$ to
+$X_{\alpha+1}$, with $F=F_\alpha$ and $x=\alpha$). Put $Y=X\sm F$ and $K=F\cup\{x\}$. Then $Y$ and $K$ are
+clopen in $X'$, $K$ is compact, restriction $W'\mapsto W'\cap X$ is an isomorphism of $\Clop(X')$ onto
+$\{W\in\Clop(X):W\cap F\text{ or }F\sm W\text{ is compact}\}$, and $E(X')$ is homeomorphic to
+$[Y]\cap E(X)$; the dual map $\zeta X\to\zeta X'$ sends $[F]\cap E(X)$ to the point $x$.
+\item $O(X)=E(X)\sm\cl_{\zeta X}(X\sm\omega)$ is open, and $[A]\cap E(X)$ is homeomorphic to
+$\beta A\sm A$ for infinite $A\in\mathcal D_X$. The following are equivalent: (a) $\mathcal D_X$ is a
+P-ideal; (b) every $\sigma$-compact subset of $O(X)$ lies in a compact subset of $O(X)$; (c) $\Theta(X)$ is
+a P-set of $E(X)$.
+\item If $X$ is $\sigma$-compact, then $E(X)$ has no non-trivial convergent sequence and no sequence of
+targets satisfies \textup{(Conv)}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Distinct points are separated by compact open sets, so the map is injective. If an ultrafilter $p$ of
+$\Clop(X)$ contains some $C\in\mathrm{KO}(X)$, then $\{W\cap C:W\in p\}$ is an ultrafilter of $\Clop(C)$
+($C$ is clopen), which is fixed because $C$ is compact and zero-dimensional; so $p$ is the image of a point
+of $C$, and $[C]$ is the image of $C$. Hence the image of $X$ is $\bigcup\{[C]:C\in\mathrm{KO}(X)\}$, which is
+open; $[V]\cap X=V$, so the map is a homeomorphism onto its image; and the image is dense because every
+non-empty clopen set has a point. Thus $E(X)=\{p:p\cap\mathrm{KO}(X)=\emptyset\}$, a closed set, whose points
+are the ultrafilters of the quotient by the ideal $\mathrm{KO}(X)$.
+
+(2) Every point of $X$ has a neighbourhood in the open set $X$ meeting $D$ finitely, so it is not an
+accumulation point of $D$ and $D^*\subseteq E(X)$; the infinite set $D$ has an accumulation point in the
+compact space $\zeta X$, which lies in $D^*$. If $V\cap D$ is infinite, an accumulation point of it lies in
+the closed set $[V]$ and in $D^*$; if $p\in D^*\cap[V]$, the neighbourhood $[V]$ of $p\notin D$ contains
+infinitely many points of $D$, and $[V]\cap D=V\cap D$. Apply this to $V$ and $X\sm V$, noting $[X\sm
+V]=\zeta X\sm[V]$. Two points of $\zeta X$ are separated by some $[V]$, so $|D^*|\ge2$ if and only if some
+$V$ splits $D$. If $D^*=\{e\}$ and $U$ is an open neighbourhood of $e$, then $D\sm U$ has no accumulation
+point, so it is finite; conversely, if $D$ converges to $e$, then $D^*=\{e\}$.
+
+(3) By (2), $D_n\cap V$ is infinite iff $D_n^*\cap[V]\neq\emptyset$, and $D_n\sm V$ is infinite iff
+$D_n^*\not\subseteq[V]$. Put $G_V=\{n:D_n^*\not\subseteq[V]\}$; then $\{n:D_n^*\cap[V]\neq\emptyset\}
+=G_{X\sm V}$. Assume (Conv) and let $p=\{V:G_V\text{ finite}\}$. It is closed under supersets and finite
+intersections ($G_{V\cap V'}\subseteq G_V\cup G_{V'}$), $\emptyset\notin p$ because $D_n^*\neq\emptyset$, and
+by (Conv) $V\in p$ or $X\sm V\in p$; so $p$ is an ultrafilter. For $C\in\mathrm{KO}(X)$, $D_n\sm C$ is
+infinite for all $n$, so $C\notin p$ and $p\in E(X)$. Every basic neighbourhood $[V]$ of $p$ contains
+$D_n^*$ for $n\notin G_V$. Conversely, given such $e$ and $V$: if $e\in[V]$ then $G_V$ is finite, and
+otherwise $G_{X\sm V}$ is finite.
+
+(4) $K$ is compact (a neighbourhood of $x$ omits only a compact part of $F$), it is open ($F$ is open in the
+open set $X$, and the neighbourhoods of $x$ lie in $K$), and $Y$ is open in $X$, hence in $X'$. The clopen
+subsets of $K$ are the compact open subsets of $F$ and their complements in $K$; a clopen $W'\subseteq X'$
+is determined by $W'\cap X$, because $x\in W'$ iff $F\sm W'$ is compact, and this excludes $W'\cap F$
+compact as $F$ is not compact. This gives the description of $\Clop(X')$. Hence $\Clop(X')=\Clop(Y)\times
+\Clop(K)$, so $\zeta X'=\zeta Y\oplus K$ (by (1), $\zeta K=K$) and $E(X')=E(Y)$; and $\zeta Y=[Y]\subseteq
+\zeta X$, because $Y$ is clopen in $X$ and $\Clop(Y)=\{W\cap Y:W\in\Clop(X)\}$, so that $E(Y)=[Y]\cap E(X)$.
+If $p\in[F]\cap E(X)$ and $W'\in\Clop(X')$ has $W'\cap X\in p$, then $W'\cap F\in p$ is not compact, so
+$F\sm W'$ is compact and $x\in W'$: the dual map sends $p$ to $x$.
+
+(5) For infinite $A\in\mathcal D_X$ every subset of $A$ is clopen, so $\Clop(X)$ restricted to $A$ is
+$\mathcal P(A)$, $[A]$ is homeomorphic to $\beta A$, and $[A]\cap X=A$. If $p\in E(X)$ has a neighbourhood
+$[V]$ missing $N=X\sm\omega$, then $V\subseteq\omega$ is closed and consists of isolated points, so
+$V\in\mathcal D_X$ and $p\in O(X)$; conversely $[A]\cap N=A\cap N=\emptyset$ for $A\in\mathcal D_X$, so $[A]$
+misses $\cl N$. This proves the first sentence.
+
+(a)$\Rightarrow$(b). A compact subset of $O(X)$ lies in finitely many, hence in one, set $[A]\cap E(X)$
+with $A\in\mathcal D_X$ ($\mathcal D_X$ is an ideal). So a $\sigma$-compact $S\subseteq O(X)$ lies in
+$\bigcup_n[A_n]\cap E(X)$ with $A_n\in\mathcal D_X$. If $A\in\mathcal D_X$ and $A_n\As A$ for all $n$, then
+$[A_n]\cap E(X)\subseteq[A]\cap E(X)$, because $[A_n\sm A]=A_n\sm A\subseteq X$; and $[A]\cap E(X)$ is a
+compact subset of $O(X)$.
+(b)$\Rightarrow$(a). Given $A_n\in\mathcal D_X$, the $\sigma$-compact set $\bigcup_n[A_n]\cap E(X)$ lies in a
+compact $T\subseteq O(X)$, and $T$ lies in $[A]\cap E(X)$ for one $A\in\mathcal D_X$. Then
+$[A_n\sm A]\subseteq X$, so the clopen set $[A_n\sm A]=A_n\sm A$ of $\zeta X$ is compact; a compact closed
+discrete set is finite, so $A_n\As A$.
+(b)$\Rightarrow$(c). If $W_n\supseteq\Theta(X)$ are open in $E(X)$, then $\bigcup_n(E(X)\sm W_n)$ is a
+$\sigma$-compact subset of $O(X)$; it lies in a compact $T\subseteq O(X)$, and $E(X)\sm T$ is an open set
+containing $\Theta(X)$ inside $\bigcap_nW_n$.
+(c)$\Rightarrow$(b). If $S=\bigcup_nS_n\subseteq O(X)$ with $S_n$ compact, the open sets $E(X)\sm S_n$
+contain $\Theta(X)$, so some open $U\supseteq\Theta(X)$ misses $S$, and $E(X)\sm U$ is a compact subset of
+$O(X)$ containing $S$.
+
+(6) Let $M_0\subseteq M_1\subseteq\cdots$ be compact open sets with union $X$. A family of subsets of $X$
+each $M_k$ meets only finitely many members of which is locally finite, and the union of a locally finite
+family of clopen sets is clopen. Suppose $e_n\to e$ in $E(X)$ with the $e_n$ distinct and different from
+$e$. Passing to a subsequence, there are pairwise disjoint $c_n\in\Clop(X)$ with $e_n\in[c_n]$. Put
+$c'_n=c_n\sm M_n$; since $[c_n\cap M_n]=c_n\cap M_n\subseteq X$, still $e_n\in[c'_n]$, and $M_k$ meets
+$c'_n$ only for $n<k$. So $W=\bigcup_{n\text{ even}}c'_n$ is clopen, $e_n\in[W]$ for even $n$, and
+$e_n\notin[W]$ for odd $n$ (as $c'_n\cap W=\emptyset$); this contradicts $e_n\to e$.
+Now let $(D_n)$ be targets. Each $D_n\cap M_k$ is finite. Along an enumeration of $\omega\times\omega$
+choose distinct points $d_{n,j}\in D_n\sm M_{n+j}$. The set $T=\{d_{n,j}\}$ meets $M_k$ only in points with
+$n+j<k$, so it is closed discrete. Choose compact open $O_{n,j}\ni d_{n,j}$ with $O_{n,j}\cap
+T=\{d_{n,j}\}$ and $O_{n,j}\cap M_{n+j}=\emptyset$, and make them pairwise disjoint by subtracting the
+earlier ones, none of which contains $d_{n,j}$. The family is locally finite, so
+$W=\bigcup\{O_{n,j}:j\text{ even}\}$ is clopen, and $D_n\cap W\supseteq\{d_{n,j}:j\text{ even}\}$ and
+$D_n\sm W\supseteq\{d_{n,j}:j\text{ odd}\}$ are infinite for every $n$. So (Conv) fails for $V=W$.
+\end{proof}
+
+By Corollary~\ref{cor:F24}, (6) applies to every position $X_\alpha$ with $\alpha<\omega_1$.
+
+For a position $X$ let $\mathfrak B(X)=\{V\cap\omega:V\in\Clop(X)\}$, a subalgebra of $\mathcal P(\omega)$
+isomorphic to $\Clop(X)$. Along a play write $\mathfrak B_\alpha=\mathfrak B(X_\alpha)$ and
+$J_\alpha=\{C\cap\omega:C\in\mathrm{KO}(X_\alpha)\}$.
+
+\begin{proposition}\label{r3p:chain}
+Along a play, $\mathfrak B_\omega=\mathcal P(\omega)$; $\mathfrak B_{\alpha+1}=\{a\in\mathfrak B_\alpha:
+a\cap f_\alpha\in J_\alpha\text{ or }f_\alpha\sm a\in J_\alpha\}$; and $\mathfrak
+B_\lambda=\bigcap_{\beta<\lambda}\mathfrak B_\beta$ for limit $\lambda$. The partitions of $X_\alpha$ into two
+non-compact clopen sets are the pairs of clopen sets with traces $a$ and $\omega\sm a$, for $a\in\mathfrak
+B_\alpha$ with $a,\omega\sm a\notin J_\alpha$; such a partition is legal against a target $D$ if and only if
+both of its members meet $D$ in infinite sets.
+\end{proposition}
+
+\begin{proof}
+$X_\omega=\omega$ is discrete. At a successor, use Theorem~\ref{r3p:end}(4): for $W\in\Clop(X_\alpha)$ with
+trace $a$, the clopen set $W\cap F_\alpha$ has trace $a\cap f_\alpha$, and it is compact iff its trace lies
+in $J_\alpha$, since clopen sets are determined by their traces; likewise for $F_\alpha\sm W$. At a limit,
+$X_\lambda=\bigcup_\beta X_\beta$ with each $X_\beta$ open, so $W\subseteq X_\lambda$ is clopen iff each
+$W\cap X_\beta$ is clopen in $X_\beta$. If $a\in\mathfrak B_\beta$ for all $\beta<\lambda$, let $W_\beta$ be the
+clopen subset of $X_\beta$ with trace $a$; for $\beta<\beta'$, $W_{\beta'}\cap X_\beta$ is clopen in $X_\beta$
+with trace $a$, so it equals $W_\beta$, and $\bigcup_\beta W_\beta$ is clopen in $X_\lambda$ with trace $a$.
+The last sentence restates the definition of legality in Section~\ref{sec:game}.
+\end{proof}
+
+\paragraph{The strip position.} Let $X$ be the position at stage $\bb$ of the strip play described in item~4
+of the further results at the end of Subsection~\ref{ss:partitions}, with $\omega$ identified with
+$\omega\times\omega$ and rows $R_n$. We use two facts stated there without proof: $\mathcal D_X$ consists of
+the sets of integers contained in finitely many rows, and for every clopen $V$ exactly one of $V$ and
+$X\sm V$ is the union of a compact open set and a set of integers lying in finitely many rows.
+
+\begin{proposition}\label{r3p:strip}
+For this $X$, $E(X)$ is homeomorphic to the one-point compactification of the disjoint sum
+$\bigsqcup_n(\beta R_n\sm R_n)$, the sets $\{\infty\}\cup\bigcup_{n\ge k}(\beta R_n\sm R_n)$, $k<\omega$, form
+a neighbourhood base at the added point $\infty$, $O(X)=\bigsqcup_n(\beta R_n\sm R_n)$ and
+$\Theta(X)=\{\infty\}$. In particular $\Theta(X)$ is a point of countable character and is not a P-set, in
+accordance with Theorem~\ref{r3p:end}(5) and the fact that $\mathcal D_X$ is not a P-ideal.
+\end{proposition}
+
+\begin{proof}
+Every subset of finitely many rows is in $\mathcal D_X$, hence clopen. By the second fact every class of
+$\Clop(X)/\mathrm{KO}(X)$ contains a set $S$ of integers lying in finitely many rows or the complement of
+one, and two such sets $S,S'$ are equivalent iff $S\triangle S'$ is compact, that is finite. So the quotient
+is the algebra of sets lying in finitely many rows, and their complements, modulo finite sets. An ultrafilter
+of it containing a set lying in the rows $R_n$, $n<k$, is given by a non-principal ultrafilter on one of
+these rows, that is a point of some $\beta R_n\sm R_n$, $n<k$; the only other ultrafilter, $\infty$, contains
+all the complements, and its basic neighbourhoods are as stated. Theorem~\ref{r3p:end}(1),(5) give the rest.
+\end{proof}
+
+\subsection{Integer offers and base trees}\label{r3p:ss-offers}
+
+The move at stage $\alpha$ is an \emph{integer offer} if one of its two sides is an infinite set
+$o_\alpha\in\mathcal D_{X_\alpha}$; it is \emph{kept} if $F_\alpha=X_\alpha\sm o_\alpha$ (then
+$f_\alpha=\omega\sm o_\alpha$) and \emph{discarded} if $F_\alpha=o_\alpha$ (then $f_\alpha=o_\alpha$). For a
+stage $\lambda$ let $\mathcal O^+_\lambda$ and $\mathcal O^-_\lambda$ be the sets of kept and of discarded
+integer offers made below $\lambda$, and for families $\mathcal O^+,\mathcal O^-$ put
+\[I(\mathcal O^+,\mathcal O^-)=\{B\subseteq\omega:B\As k\text{ for all }k\in\mathcal O^+,\ B\cap
+d\text{ finite for all }d\in\mathcal O^-\}.\]
+
+\begin{proposition}\label{r3p:offers}
+\begin{enumerate}
+\item $\mathcal D_{X_\lambda}\subseteq I(\mathcal O^+_\lambda,\mathcal O^-_\lambda)$, with equality if every
+move at the stages in $[\omega,\lambda)$ is an integer offer.
+\item If $o_\xi,o_\eta$ are integer offers with $\xi<\eta$, then $o_\eta\As o_\xi$ if $o_\xi$ was kept and
+$o_\eta\cap o_\xi$ is finite if $o_\xi$ was discarded.
+\item If the offer $o$ at stage $\alpha$ is kept, then $X_{\alpha+1}$ is the topological sum of $o$ and the
+compact set $K_\alpha$; every closed discrete subset of $X_{\alpha+1}$ is almost contained in $o$, and
+$\mathcal D_{X_{\alpha+1}}=\{A\subseteq\omega:A\As o\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $A\in\mathcal D_{X_\lambda}$ iff $A\cap f_\gamma$ is finite for all $\gamma<\lambda$, and for integer
+offers $f_\gamma$ is $\omega\sm o_\gamma$ or $o_\gamma$. (2) $o_\eta\in\mathcal D_{X_\eta}$, and (1). (3) The
+point set of $X_{\alpha+1}$ is $o\cup F_\alpha\cup\{\alpha\}=o\cup K_\alpha$, with $o$ open and $K_\alpha$
+compact and open (Proposition~\ref{prop:positions}(2)). A closed discrete set meets $K_\alpha$ finitely;
+conversely, if $A\As o$ then $A$ is a finite set together with a subset of the closed discrete set $o$.
+\end{proof}
+
+A \emph{base tree} is a family $T$ of infinite subsets of $\omega$ arranged in levels $\mathcal A_\alpha$
+($\alpha<\delta$, $\delta$ a limit ordinal) such that
+\begin{itemize}
+\item[(T1)] distinct members of one level are almost disjoint;
+\item[(T2)] for $\alpha<\beta$, every member of $\mathcal A_\beta$ is almost contained in a member of
+$\mathcal A_\alpha$;
+\item[(T3)] every member of $\mathcal A_\alpha$ almost contains two distinct members of $\mathcal A_{\alpha+1}$;
+\item[(T4)] every infinite subset of $\omega$ almost contains a member of some level;
+\item[(T5)] every level is a maximal almost disjoint family.
+\end{itemize}
+We use the cardinal $\mathfrak h$: a family $\mathcal D\subseteq[\omega]^\omega$ is \emph{open} if it contains
+every infinite almost-subset of each of its members, and \emph{dense} if every infinite set has an infinite
+subset in $\mathcal D$; $\mathfrak h$ is the least number of open dense families whose intersection is not
+dense. We also use $\mathfrak u$, the least size of a base of a non-principal ultrafilter on $\omega$, and
+$\mathfrak r$, the reaping number. We quote the standard facts that $\mathfrak h$ is regular, that
+$\omega_1\le\mathfrak h\le\bb\le\mathfrak r\le\mathfrak u$ and $\mathfrak h\le\sss$, and the \emph{base
+matrix theorem} of Balcar, Pelant and Simon: there is a base tree of height $\delta=\mathfrak h$.%
+\footnote{B.~Balcar, J.~Pelant and P.~Simon, The space of ultrafilters on $\mathbb N$ covered by nowhere
+dense sets, \emph{Fund.\ Math.} 110 (1980) 11--24; for the inequalities, A.~Blass, Combinatorial cardinal
+characteristics of the continuum, in: \emph{Handbook of Set Theory}, Springer, 2010 (references not
+checked). The base matrix theorem is quoted, not proved here, in the form (T1)--(T5).}
+
+\begin{lemma}\label{r3p:tree}
+Let $T$ satisfy \textup{(T1)--(T4)}. No infinite $B\subseteq\omega$ is almost contained in members of $T$
+of unboundedly many levels.
+\end{lemma}
+
+\begin{proof}
+By (T4), $B$ almost contains some $A\in\mathcal A_\ell$. Suppose $B\As C\in\mathcal A_m$ with $m>\ell$. By
+(T2), or trivially if $m=\ell+1$, $C\As C'$ for some $C'\in\mathcal A_{\ell+1}$, and by (T3) some
+$A''\in\mathcal A_{\ell+1}$ with $A''\neq C'$ satisfies $A''\As A$. Then $A''\As A\As B\As C\As C'$, while
+$A''\cap C'$ is finite by (T1); this is impossible as $A''$ is infinite.
+\end{proof}
+
+\begin{theorem}\label{r3p:basetree}
+Let $T$ satisfy \textup{(T1)--(T4)}.
+\begin{enumerate}
+\item If along a play the kept integer offers $o_\xi$ ($\xi\in S$) satisfy $o_\xi\As A_\xi$ for members
+$A_\xi\in\mathcal A_{\ell(\xi)}$ whose levels $\ell(\xi)$ are unbounded in $\delta$, then $\mathcal
+D_{X_\lambda}$ consists of finite sets for every stage $\lambda$ with $S\subseteq\lambda$.
+\item Suppose $T$ also satisfies \textup{(T5)} and $\delta=\mathfrak h$. If $D$ is a target at stage $\xi$ with
+$D\cap\omega$ infinite, then for every $\ell<\mathfrak h$ there is a legal integer offer $o\subseteq
+D\cap\omega$ with $o\As A$ for some member $A$ of $T$ of level at least $\ell$. If along a play there is a set
+$S$ of stages of order type $\mathfrak h$ at each of which the move is a kept integer offer $o_\xi\As
+A_\xi\in\mathcal A_{\ell(\xi)}$, with $\ell$ strictly increasing on $S$, then stage $\lambda=\sup S$ is maximal.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By Proposition~\ref{r3p:offers}(1) every $B\in\mathcal D_{X_\lambda}$ satisfies $B\As o_\xi\As A_\xi$
+for all $\xi\in S$; apply Lemma~\ref{r3p:tree}.
+(2) By (T4), $D\cap\omega$ almost contains some $A_0\in\mathcal A_{\ell_0}$. For $m>\ell_0$, by (T5) $A_0$
+meets infinitely some $A\in\mathcal A_m$; by (T2) $A$ is almost contained in some member of $\mathcal
+A_{\ell_0}$, which meets $A_0$ infinitely and so is $A_0$ by (T1). So $A\As D\cap\omega$. Let $o\subseteq
+A\cap D$ be infinite with $(D\cap\omega)\sm o$ infinite; $o\in\mathcal D_{X_\xi}$ is clopen and splits $D$,
+so it is a legal move. For the last sentence, the levels $\ell(\xi)$, $\mathfrak h$ many distinct ordinals
+below $\mathfrak h$, are unbounded in $\mathfrak h$, so $\mathcal D_{X_\lambda}$ consists of finite sets by
+(1); and $\operatorname{cf}\lambda=\mathfrak h>\omega$ as $\mathfrak h$ is regular. Let $D\subseteq X_\lambda$ be
+a target. Its points are ordinals below $\lambda$, so $D\subseteq X_\gamma$ for some $\gamma<\lambda$, and $D$
+is closed discrete in every $X_\beta$ with $\gamma\le\beta\le\lambda$. Take $\xi\in S$ with $\xi\ge\gamma$.
+By Proposition~\ref{r3p:offers}(3) applied at $\xi$, $D\As o_\xi$, so $D\cap\omega$ is infinite; but
+$D\cap\omega\in\mathcal D_{X_\lambda}$, a contradiction. So $X_\lambda$ has no target.
+\end{proof}
+
+\begin{corollary}\label{r3p:Z2prime}
+Suppose every move at the stages in $[\omega,\lambda)$ is an integer offer.
+\begin{enumerate}
+\item If the kept offers are cofinal in $\lambda$, then $\mathcal D_{X_\lambda}=\{B:B\As k\text{ for all }
+k\in\mathcal O^+_\lambda\}$, the ideal of pseudo-intersections of the $\As$-decreasing sequence of kept
+offers.
+\item Otherwise let $\mathcal I_0=\{B:B\As k\text{ for all }k\in\mathcal O^+_\lambda\}$ (so $\mathcal
+I_0=\mathcal P(\omega)$ if no offer was kept), and let $\mathcal O'$ be the set of offers discarded at stages
+above all kept ones. Then $\mathcal O'\subseteq\mathcal I_0$ is an almost disjoint family and $\mathcal
+D_{X_\lambda}=\{B\in\mathcal I_0:B\cap d\text{ finite for all }d\in\mathcal O'\}$.
+\end{enumerate}
+In both cases, by Theorem~\ref{r3p:end}(5), $\mathcal D_{X_\lambda}$ is a P-ideal if and only if
+$\Theta(X_\lambda)$ is a P-set of $E(X_\lambda)$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{r3p:offers}(1), $\mathcal D_{X_\lambda}=I(\mathcal O^+_\lambda,\mathcal O^-_\lambda)$. By
+(2) of that proposition an offer discarded before some kept offer $k$ is almost disjoint from $k$, so it
+imposes no condition on sets almost contained in $k$; this gives (1), and in (2) leaves only the offers in
+$\mathcal O'$. A member of $\mathcal O'$ made at stage $\eta$ lies in $\mathcal D_{X_\eta}$, hence in
+$\mathcal I_0$ by (1) of the proposition, and two of them are almost disjoint by (2).
+\end{proof}
+
+By item~2 of the further results in Subsection~\ref{ss:partitions}, the P-ideal property of $\mathcal
+D_{X_{\omega_1}}$ is one of the two hypotheses under which Player I can answer arbitrary targets for another
+$\omega_1$ moves; the other is (Coh), and nothing here shows that plays made of integer offers have (Coh). On
+plays of integer offers all of which are discarded, $\mathcal D_{X_{\omega_1}}$ is the ideal of sets almost
+disjoint from all offers, and the integer part of a target at stage $i$ lies in $\mathcal D_{X_i}$. This
+leads to the following question, which we have not answered.
+
+\begin{itemize}
+\item[$(\mathrm B_{\mathrm{int}})$] Is there a rule which, for each $i<\omega_1$, given an infinite
+$D_i\subseteq\omega$ almost disjoint from all $d_j$ ($j<i$), chooses an infinite $d_i\subseteq D_i$ with
+$D_i\sm d_i$ infinite, such that for every sequence $(D_i)$ so presented the ideal $\{B\subseteq\omega:
+B\cap d_i\text{ finite for all }i<\omega_1\}$ is a P-ideal?
+\end{itemize}
+
+\subsection{How long plays must be}
+
+\begin{theorem}\label{r3p:follow}
+Let $\kappa$ be an infinite cardinal and $\mathcal W$ a non-principal ultrafilter on $\omega$ such that every
+subfamily of $\mathcal W$ of size at most $\kappa$ has a pseudo-intersection in $\mathcal W$. Let $\sigma$ be
+any strategy, in either game, $t$ a $\sigma$-node of height $\beta$ and $D=\{d_n:n<\omega\}\subseteq X_\beta$
+infinite and closed discrete with the $d_n$ distinct. From $t$ on, let Player II discard at each stage the
+side $F$ of $\sigma$'s move with $\{n:d_n\in F\}\notin\mathcal W$. Then at every stage $\lambda\ge\beta$ of
+this play with $|\lambda|\le\kappa$ reached with legal moves there is $A\in\mathcal W$ such that
+$\{d_n:n\in A\}$ is closed discrete in $X_\lambda$; in particular no such stage is maximal. For $\beta=\omega$
+and $D=\omega$: if Player II always keeps the side whose trace on $\omega$ lies in $\mathcal W$, no stage of
+cardinality at most $\kappa$ is maximal.
+\end{theorem}
+
+\begin{proof}
+The proof of Theorem~\ref{thm:H4} applies, with ``fewer than $\cc$ sets $N_\gamma$'' replaced by ``at most
+$|\lambda|\le\kappa$ sets $N_\gamma$''.
+\end{proof}
+
+A $P_\cc$-point satisfies the hypothesis for every $\kappa<\cc$, and Theorem~\ref{thm:H4} is that case.
+
+\begin{corollary}\label{r3p:follow-cor}
+Let $\kappa$ and $\mathcal W$ be as in Theorem~\ref{r3p:follow}.
+\begin{enumerate}
+\item If $\kappa=\mathfrak h$, then no strategy of Player I, in either game, wins every play at a stage
+$\le\mathfrak h$; in particular, if $\mathfrak h=\omega_1$, none wins every play by stage $\omega_1$.
+\item $\kappa<\sss$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Stages $\le\mathfrak h$ have cardinality at most $\mathfrak h$; apply Theorem~\ref{r3p:follow} with
+$\beta=\omega$, $D=\omega$. (2) If $\mathcal S$ is a family of at most $\kappa$ subsets of $\omega$, the members
+of $\mathcal W$ of the form $s$ or $\omega\sm s$ ($s\in\mathcal S$) have a pseudo-intersection $Z\in\mathcal
+W$, which no $s\in\mathcal S$ splits; so $\mathcal S$ is not splitting.
+\end{proof}
+
+A \emph{simple $P_\mu$-point} ($\mu$ regular uncountable) is a non-principal ultrafilter generated by a
+$\As$-decreasing sequence of length $\mu$.
+
+\begin{proposition}\label{r3p:ppoint}
+Suppose there are a simple $P_{\aleph_1}$-point and a simple $P_{\aleph_2}$-point $\mathcal W$. Then
+$\mathfrak h=\bb=\mathfrak u=\aleph_1<\aleph_2\le\sss$, $\mathcal W$ satisfies the hypothesis of
+Theorem~\ref{r3p:follow} with $\kappa=\aleph_1$, and against Player II keeping the sides in $\mathcal W$ no
+stage below $\omega_2$ is maximal, whatever Player I's strategy. If moreover $\cc=\aleph_2$, then every play of
+a winning S-strategy against this Player II has length exactly $\cc$.
+\end{proposition}
+
+\begin{proof}
+The simple $P_{\aleph_1}$-point has a base of size $\aleph_1$, so $\mathfrak u=\aleph_1$, and $\mathfrak
+h=\bb=\aleph_1$ by the quoted inequalities. Let $\mathcal W$ be generated by the $\As$-decreasing
+$(A_\zeta)_{\zeta<\omega_2}$. Given members $Y_i$ ($i<\omega_1$) of $\mathcal W$, choose $\zeta_i$ with
+$A_{\zeta_i}\As Y_i$; then $\zeta=\sup_i\zeta_i+1<\omega_2$, as $\omega_2$ is regular, and $A_\zeta\in\mathcal
+W$ is almost contained in every $Y_i$. Corollary~\ref{r3p:follow-cor}(2) gives $\sss\ge\aleph_2$, and
+Theorem~\ref{r3p:follow} gives the statement about stages, which have cardinality at most $\aleph_1$ below
+$\omega_2$. If $\cc=\aleph_2$, $\mathcal W$ is a $P_\cc$-point and the last sentence is
+Corollary~\ref{cor:H5}(1) (it also follows from Theorem~\ref{thm:termination}).
+\end{proof}
+
+Such a model exists: the consistency of a simple $P_{\aleph_1}$-point together with a simple
+$P_{\aleph_2}$-point is due to Bräuninger and Mildenberger, an earlier proof by Blass and Shelah having a
+gap.\footnote{R.~Bräuninger and H.~Mildenberger, A simple $P_{\aleph_1}$-point and a simple
+$P_{\aleph_2}$-point, \emph{J.\ Eur.\ Math.\ Soc.} 25 (2023); A.~Blass and S.~Shelah, There may be simple
+$P_{\aleph_1}$- and $P_{\aleph_2}$-points and the Rudin--Keisler ordering may be downward directed,
+\emph{Ann.\ Pure Appl.\ Logic} 33 (1987) (references not checked; the gap is reported in the first). This is a
+quoted fact; we have not checked the value of $\cc$ in that model, which is why $\cc=\aleph_2$ is a hypothesis
+above.} In such a model, then, every winning strategy of Player I must survive plays that pass all stages
+below $\omega_2$, among them the stages of cofinality $\omega_1$, where positions have size $\aleph_1=\bb$.
+
+\begin{lemma}\label{r3p:tree-W}
+Let $\mathcal W$ be as in Theorem~\ref{r3p:follow} with $\kappa=\mathfrak h$, and let $T$ satisfy
+\textup{(T1)--(T4)} with $\delta=\mathfrak h$. Then some level of $T$ has no member in $\mathcal W$, and if
+$\mathcal A_\alpha$ is such a level, Player II keeping the sides in $\mathcal W$ discards every integer offer
+that is almost contained in a member of $T$ of level at least $\alpha$.
+\end{lemma}
+
+\begin{proof}
+Suppose $C_\alpha\in\mathcal A_\alpha\cap\mathcal W$ for every $\alpha<\mathfrak h$. For $\alpha<\beta$,
+$C_\beta$ is almost contained in some member of $\mathcal A_\alpha$, which meets $C_\alpha$ infinitely (as
+$C_\beta\cap C_\alpha\in\mathcal W$) and so is $C_\alpha$ by (T1). A pseudo-intersection in $\mathcal W$ of the
+$C_\alpha$ contradicts Lemma~\ref{r3p:tree}. If $\mathcal A_\alpha\cap\mathcal W=\emptyset$, then by (T2) no
+member of a level $\beta\ge\alpha$ is in $\mathcal W$, nor is any set almost contained in one; so for an
+integer offer $o$ of this kind $\omega\sm o\in\mathcal W$, and Player II keeps the other side.
+\end{proof}
+
+So against this Player II, on plays made of such offers, the second case of Corollary~\ref{r3p:Z2prime}
+eventually applies.
+
+\subsection{A minimally generated algebra in which one set cannot split all lifts}
+
+We use the notions of Section~\ref{sec:doomed}: a step $A\le A[x]$ is minimal if $x\notin A$ and $N_A(x)$ is a
+single point, and $B'$ is minimally generated over $B$ if it is the top of a continuous chain from $B$ whose
+steps are trivial or minimal.
+
+\begin{lemma}\label{r3p:minimal}
+Let $A\le C$ be Boolean algebras, $x\in C\sm A$ and $I_x=\{a\in A:a\wedge x\in A\}$.
+\begin{enumerate}
+\item $I_x=\{a\in A:[a]\cap N_A(x)=\emptyset\}$, an ideal of $A$ not containing $1$. The step $A\le A[x]$
+is minimal if and only if $I_x$ is a prime ideal, and then every element of $A[x]$ lies in $A$, or differs
+from $x$ by an element of $A$, or differs from $-x$ by an element of $A$ (differences taken symmetrically).
+\item If $A\le A[x]$ is minimal and $C'\le A[x]$ is a subalgebra, then $C'\cap A=C'$ or $C'\cap A\le C'$ is a
+minimal step.
+\item If $B'$ is minimally generated over $B$ and $B\le C\le B'$, then $C$ is minimally generated over $B$;
+in particular $N_B(b)$ is scattered for every $b\in B'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For $a\in A$, $N_A(a\wedge x)=[a]\cap N_A(x)$: if $a\notin u$ then $-a\in u$ meets $a\wedge x$ in $0$;
+if $a\in u$, then for $b\in u$ the elements $b\wedge a\wedge x$ and $b\wedge-(a\wedge x)\ge b\wedge a\wedge-x$
+are non-zero for all $b\in u$ exactly when $u\in N_A(x)$. By Lemma~\ref{lem:split-basic}(3), $a\in I_x$ iff
+$[a]\cap N_A(x)=\emptyset$. This is an ideal, and $1\notin I_x$ as $x\notin A$. If $N_A(x)=\{u\}$ then
+$I_x=A\sm u$ is prime. If $I_x$ is prime, $N_A(x)\neq\emptyset$; and if $u\neq v$ were in $N_A(x)$, some
+$a\in u\sm v$ would have $a,-a\notin I_x$.
+Now let $I_x=A\sm u$ be prime; for $c\in I_x$ both $c\wedge x$ and $c\wedge-x=c-(c\wedge x)$ lie in $A$.
+Let $b=(a\wedge x)\vee(a'\wedge-x)$ with $a,a'\in A$. If $a,a'\in I_x$, then $b\in A$. If $a\in u$, $a'\in
+I_x$, then $b\triangle x=(x\wedge-a)\vee(a'\wedge-x)\in A$, as $-a\in I_x$. If $a\in I_x$, $a'\in u$, then
+$b\triangle-x=(a\wedge x)\vee(-a'\wedge-x)\in A$. If $a,a'\in u$, then
+$b=(a\wedge a')\vee((a\wedge-a')\wedge x)\vee((a'\wedge-a)\wedge-x)\in A$, since $a\wedge-a'$ and
+$a'\wedge-a$ lie in $I_x$.
+
+(2) Let $c\in C'\sm A$. By (1), $c\triangle x\in A$ or $c\triangle-x\in A$; as $A[-x]=A[x]$ and
+$N_A(-x)=N_A(x)$, we may assume $c=x\triangle e$ with $e\in A$. Then $A[c]=A[x]$, and $N_A(c)=N_A(x)$ by
+Lemma~\ref{lem:split-basic}(4), since two distinct extensions of a point of $\St(A)$ to $A[x]$ differ on $x$,
+hence on $c$. So (1) applies to $c$: every $c'\in C'\sm A$ satisfies $c'\triangle c\in A$ or
+$c'\triangle-c\in A$, and these elements lie in $C'\cap A$; hence $C'=(C'\cap A)[c]$. Moreover $\{d\in
+C'\cap A:d\wedge c\in C'\cap A\}=I_c\cap C'$, as $d\wedge c\in C'$ automatically, and the trace of the prime
+ideal $I_c$ of $A$ is a prime ideal of $C'\cap A$. By (1) the step $C'\cap A\le C'$ is minimal.
+
+(3) If $(A_\alpha)_{\alpha\le\theta}$ is a continuous chain from $B$ to $B'$ with trivial or minimal steps,
+then $(C\cap A_\alpha)_{\alpha\le\theta}$ is a continuous chain from $B$ to $C$ whose steps are trivial or
+minimal by (2), applied to $A_\alpha\le A_{\alpha+1}$ and $C\cap A_{\alpha+1}$. For the last clause take
+$C=B[b]$ and use Proposition~\ref{prop:scat-min}.
+\end{proof}
+
+In the next theorem, $b$ \emph{splits the fibres} of a sequence $(z_n)$ of points of $\St(B)$ in the sense of
+Section~\ref{sec:prelim}, with $C=B[b]$; by Lemma~\ref{lem:split-basic}(2) this means that for infinitely
+many $n$ some member of $z_n$ is contained in $b$, and for infinitely many $n$ some member of $z_n$ is disjoint
+from $b$. Such a $b$ splits every lift of $(z_n)$ to $\St(B[b])$.
+
+\begin{theorem}\label{r3p:Z6}
+There are a subalgebra $B$ of $\mathcal P(\omega\times\omega)$ of size $\bb$, containing the finite sets and
+minimally generated over the finite--cofinite algebra, and a non-trivial sequence $(z_n)$ in $\St(B)$
+converging to a point $z$ different from all $z_n$, such that for every $b\subseteq\omega\times\omega$ that
+splits the fibres of $(z_n)$ the split set $N_B(b)$ contains a copy of the Cantor set. Consequently, for such
+$b$, no Boolean algebra containing $B[b]$ is minimally generated over $B$. The same algebra $B$ and sequence
+$(z_n)$ have these properties in every extension of the universe in which the family $(f_\xi)$ of the proof
+remains unbounded.
+\end{theorem}
+
+\begin{proof}
+Let $R_n=\{n\}\times\omega$. Fix an unbounded family $(h_\xi)_{\xi<\bb}$ in $(\omega^\omega,\le^*)$ and choose
+by recursion strictly increasing $f_\xi\in\omega^\omega$ with $f_\eta\le^*f_\xi$ for $\eta<\xi$, $f_\xi\ge
+h_\xi$, and $f_{\xi+1}(n)\ge f_\xi(n)+2^n$ for all $n$; this is possible because fewer than $\bb$ functions are
+bounded. The family $(f_\xi)$ is unbounded. Let $E^\xi_n=\{n\}\times(f_\xi(n),f_\xi(n)+2^n]$, fix bijections
+$\sigma^\xi_n$ from $E^\xi_n$ onto the set $2^n$ of binary strings of length $n$, and for $s\in2^{<\omega}$ put
+$a^\xi_s=\{y\in E^\xi_n:n\ge|s|,\ \sigma^\xi_n(y)\supseteq s\}$, so that $D_\xi=a^\xi_\emptyset=\bigcup_n
+E^\xi_n$. Let $B$ be generated by the finite sets, the rows $R_n$ and the sets $a^\xi_s$.
+
+(i) $D_\xi\cap R_n=E^\xi_n$ is finite, and for $\xi<\eta$, $D_\xi\cap D_\eta$ is finite: $D_\xi$ lies on or
+below the graph of $f_{\xi+1}$, and $D_\eta$ lies above that of $f_\eta\ge^*f_{\xi+1}$.
+
+(ii) \emph{Points.} Let $J$ be the ideal of $\mathcal P(\omega\times\omega)$ generated by the finite sets, the
+rows and the $D_\xi$; it is proper, since a row not among finitely many given ones meets finitely many given
+$D_\xi$ in a finite set. Every generator of $B$ lies in $J$, so for every $b\in B$ either $b\in J$ or $-b\in
+J$, and $z=\{b\in B:-b\in J\}$ is an ultrafilter of $B$. Every generator meets $R_n$ finitely or contains it,
+so $z_n=\{b\in B:R_n\As b\}$ is an ultrafilter; the $z_n$ are distinct and differ from $z$, as $R_n\in
+z_n\sm z$. If $b\in z$ then $-b\subseteq R_0\cup\dots\cup R_k\cup D_{\xi_1}\cup\dots\cup D_{\xi_m}\cup F$
+with $F$ finite, so $R_n\As b$ for $n>k$: $z_n\to z$. For $\xi<\bb$ and $c\in2^\omega$ the sets
+$a^\xi_{c\restriction k}$ are infinite and decreasing, and every generator $g$ satisfies, for some $k$,
+$a^\xi_{c\restriction k}\As g$ or $a^\xi_{c\restriction k}\cap g=^*\emptyset$: finite sets, rows and
+$a^\eta_s$ with $\eta\neq\xi$ meet $D_\xi$ finitely, and for $k\ge|s|$, $a^\xi_{c\restriction k}\subseteq
+a^\xi_s$ if $s\subseteq c$ and $a^\xi_{c\restriction k}\cap a^\xi_s=\emptyset$ otherwise. So
+$u^\xi_c=\{b\in B:a^\xi_{c\restriction k}\As b\text{ for some }k\}$ is an ultrafilter of $B$. The map
+$c\mapsto u^\xi_c$ is injective and continuous on the compact space $2^\omega$, so
+$C_\xi=\{u^\xi_c:c\in2^\omega\}$ is a copy of the Cantor set. Every member of $u^\xi_c$ contains
+$a^\xi_{c\restriction k}\sm F$ for some $k$ and finite $F$, hence meets $E^\xi_n$ for all large $n$.
+
+(iii) \emph{Minimal generation.} Add the generators to the finite--cofinite algebra in the order $R_0,R_1,
+\dots$, then for $\xi=0,1,\dots<\bb$ in turn the $a^\xi_s$ in order of length; the chain is continuous. By
+Lemma~\ref{r3p:minimal}(1), a step $A\le A[x]$ with $x\notin A$ is minimal if every generator $g$ of $A$ has
+$g\cap x$ finite or $x\sm g$ finite: the elements $a$ of $A$ with this property form a subalgebra, hence all of
+$A$, and for each of them $a\in I_x$ or $-a\in I_x$, as $A$ contains the finite sets. For $x=R_n$ the earlier
+rows miss $x$. For $x=a^\xi_s$, finite sets, rows and the $a^\eta_r$ with $\eta<\xi$ meet $x$ finitely by (i);
+and an earlier $a^\xi_r$ has $|r|\le|s|$, so either $r\subseteq s$ and $x\subseteq a^\xi_r$, or $r$ and $s$
+are incompatible and $x\cap a^\xi_r=\emptyset$. So every step is trivial or minimal.
+
+(iv) \emph{The split set.} Let $b$ split the fibres of $(z_n)$. Then there are infinite $I',I''\subseteq\omega$
+and $g:I'\cup I''\to\omega$ with $\{n\}\times[g(n),\infty)\subseteq b$ for $n\in I'$ and
+$(\{n\}\times[g(n),\infty))\cap b=\emptyset$ for $n\in I''$. If $g(n)>f_\xi(n)$ for almost all $n\in I'$, for
+every $\xi$, then $k\mapsto g(\min(I'\sm k))$ would eventually dominate every $f_\xi$, the $f_\xi$ being
+increasing; so some $\xi'$ has $g(n)\le f_{\xi'}(n)$ for infinitely many $n\in I'$, and likewise some $\xi''$
+for $I''$. As the $f_\xi$ are $\le^*$-increasing, for every $\xi\ge\max(\xi',\xi'')$ the sets $\{n\in I':
+g(n)\le f_\xi(n)\}$ and $\{n\in I'':g(n)\le f_\xi(n)\}$ are infinite; $E^\xi_n\subseteq b$ for $n$ in the first
+and $E^\xi_n\cap b=\emptyset$ for $n$ in the second. By (ii) every member of every $u^\xi_c$ meets $b$ and
+$-b$, so $C_\xi\subseteq N_B(b)$.
+
+A scattered space contains no Cantor set, so the second sentence follows from Lemma~\ref{r3p:minimal}(3). In
+an extension of the universe the algebra $B$, the chain of (iii), the points of (ii) and the computation (iv)
+are the same, and (iv) used only that $(f_\xi)$ is unbounded.
+\end{proof}
+
+\begin{remark}\label{r3p:Z6-remarks}
+(a) The single algebra $B[b]$ can nevertheless be minimally generated over the finite--cofinite algebra. Let
+$b=\bigcup_{n\in I'}R_n$ with $I'$ infinite and co-infinite; it splits the fibres of $(z_n)$. Add the rows,
+then $b$, then for each $\xi$ in turn $D_\xi\cap b$, $D_\xi\sm b$, and the sets $a^\xi_s\cap b$ and
+$a^\xi_s\sm b$ in order of the length of $s$; these generate $B[b]$. For the step $b$ over $A$, generated by
+the finite sets and the rows: every element of $A$ is, up to a finite set, a union of finitely many rows or the
+complement of one; the former meet $b$ in an element of $A$, and the latter meet it in a union of infinitely
+many rows missing infinitely many rows, which is not in $A$. So $I_b$ is the prime ideal of sets contained in
+finitely many rows up to finite sets, $b\notin A$, and the step is minimal by Lemma~\ref{r3p:minimal}(1). The
+later steps satisfy the generator criterion in (iii) of the proof (each new set is contained in or disjoint
+from $b$, from $D_\xi\cap b$ and from $D_\xi\sm b$, meets finitely the rows and every earlier set coming
+from some $\eta\neq\xi$, which lies in $D_\eta$, and is contained in or misses each earlier trace $a^\xi_r\cap b$,
+$a^\xi_r\sm b$, as $|r|\le|s|$, exactly as in (iii)). What
+fails is minimal generation \emph{over $B$}: the generating order must be changed below the stage $B$.
+
+(b) Let $B_\theta\le\mathcal P(\omega\times\omega)$ contain $B$ and be minimally generated over $B$, and let $\pi:\St(B_\theta)\to\St(B)$ be the
+restriction. Then no $b\in B_\theta$ splits the fibres of $(z_n)$: otherwise $B[b]\le B_\theta$ would be
+minimally generated over $B$ by Lemma~\ref{r3p:minimal}(3), contradicting Theorem~\ref{r3p:Z6}. Hence if
+$w_n\in\pi^{-1}(z_n)$ and $b\in B_\theta$ splits $(w_n)$ (infinitely many $w_n$ in $[b]$ and infinitely many
+outside), then $z_n\in N_B(b)$ for infinitely many $n$: otherwise for almost all $n$ the fibre over $z_n$ lies
+in $[b]$ or in $[-b]$, by the first assertion eventually always in the same one, and $(w_n)$ is not split. So
+for this $B$ and this convergent sequence, no single set with scattered split set over $B$ splits all lifts
+of the sequence at once by splitting its fibres, in ZFC and in every extension in which $(f_\xi)$ stays
+unbounded; the lifts must be split by sets that cut infinitely many fibres.
+\end{remark}
+
+\section{T-algebras: level spaces and moves}\label{r3p:sec-T}
+
+\subsection{Definitions}
+
+The following notion follows Dow's construction in~\cite{Dow20}.\footnote{We know the definition from a
+paraphrase of~\cite{Dow20} and could not match the two readings E and F below against the paper; each result
+below states the reading in which it is proved.} Let $\lambda$ be an ordinal and $\Gamma\subseteq2^{<\lambda}$
+a non-empty set of sequences that is downward closed, \emph{twinned} (if $\sigma\in\Gamma$ has successor length,
+then $\sigma^\dagger\in\Gamma$, where $\dagger$ flips the last digit) and has no maximal elements. Let
+$\sigma\mapsto a_\sigma\subseteq\omega$ be a map on $\Gamma$ with $a_\sigma=\emptyset$ for $\sigma$ of limit
+length (including $\sigma=\emptyset$) and $a_{\sigma^\dagger}=\omega\sm a_\sigma$. A \emph{maximal branch} is
+an $x\in2^{\le\lambda}\sm\Gamma$ all of whose proper initial segments lie in $\Gamma$; $X(\Gamma)$ is the set of
+maximal branches. Since $\Gamma$ is twinned without maximal elements, every maximal branch has limit length
+$\lambda_x$, and every $\sigma\in\Gamma$ lies on some maximal branch (extend $\sigma$ until the union of the
+extensions leaves $\Gamma$, which happens by length $\lambda$). A \emph{branch} is a sequence $x$ of limit
+length $\lambda_x$ all of whose proper initial segments are in $\Gamma$ (a maximal branch, or a node of limit
+length). For a branch $x$ put $a^x_\alpha=a_{x\restriction(\alpha+1)}$ ($\alpha<\lambda_x$) and
+$a^x_G=\bigcup_{\gamma\in G}a^x_\gamma$ for finite $G\subseteq\lambda_x$.
+
+\emph{Reading E.} The map is \emph{coherent} if for every branch $x$ and $\alpha\le\beta<\lambda_x$ there is a
+finite $G\subseteq\alpha$ with $a^x_\alpha\cap a^x_\beta\subseteq a^x_G$ or $a^x_\alpha\subseteq a^x_\beta\cup
+a^x_G$, and \emph{proper} if $a^x_\beta\not\subseteq a^x_G$ for every branch $x$, $\beta<\lambda_x$ and finite
+$G\subseteq\beta$. A \emph{T-algebra} is such a pair $(\Gamma,a)$ with $a$ coherent and proper; $B=B_\Gamma$ is
+the subalgebra of $\mathcal P(\omega)$ generated by the $a_\sigma$, and $K=\St(B)$. For $n\in\omega$, $p_n\in K$
+is the trace on $B$ of the principal ultrafilter at $n$; $\{p_n\}$ is dense in $K$, since every non-zero element
+of $B$ is a non-empty set. The \emph{fibre} of $y\in K$ is $\Phi_y=\{n:p_n=y\}$; fibres are pairwise disjoint.
+The T-algebra is \emph{sequence-free} if $K$ has no non-trivial convergent sequence.
+
+\emph{Reading F.} The inclusions in coherence and properness are taken modulo finite sets, and the Stone space
+is $K'=\St(B/\Fin)$. The points $p_n$ are then not points of $K'$.
+
+By coherence along every branch through a node, coherence along nodes is included. Note that $B$ need not
+contain the finite sets.
+
+\begin{lemma}[decision]\label{r3p:decide}
+Let $\Gamma$ and $a$ be as above with $a$ coherent in reading E, but not necessarily proper. Let $x$ be a
+maximal branch and $Z\subseteq\omega$ infinite with $Z\As\omega\sm a^x_\delta$ for all $\delta<\lambda_x$. Then
+for every $b$ in the algebra generated by the $a_\sigma$, $Z\As b$ or $Z\cap b$ is finite. With exact
+inclusions: every $a_\sigma$ contains or is disjoint from a set $\omega\sm a^x_G$, $G$ finite.
+\end{lemma}
+
+\begin{proof}
+The decided sets form a subalgebra, so it suffices to treat $a_\sigma$, $\sigma\in\Gamma$. If $\sigma\subseteq x$,
+then $\sigma$ is a proper initial segment and $a_\sigma=\emptyset$ or $a_\sigma=a^x_\delta$. Since $x\notin\Gamma$,
+$x\subsetneq\sigma$ is impossible. Otherwise $\sigma$ and $x$ first differ at some $\delta$, and
+$\sigma\restriction(\delta+1)=(x\restriction(\delta+1))^\dagger$, so $g:=a_{\sigma\restriction(\delta+1)}=
+\omega\sm a^x_\delta\supseteq^*Z$. If $\sigma$ has limit length, $a_\sigma=\emptyset$. Otherwise let $y$ be a
+maximal branch through $\sigma$; then $\sigma=y\restriction(\varepsilon+1)$ with $\delta\le\varepsilon$, and
+coherence along $y$ at $(\delta,\varepsilon)$ gives a finite $G\subseteq\delta$ with $g\cap a_\sigma\subseteq
+a^y_G=a^x_G$ or $g\subseteq a_\sigma\cup a^x_G$. As $Z\As g\sm a^x_G$, in the first case $Z\cap a_\sigma$ is
+finite and in the second $Z\As a_\sigma$. The exact version is the same argument with $g\sm a^x_G=\omega\sm
+a^x_{G\cup\{\delta\}}$ in place of $Z$. If coherence holds only modulo finite sets, the same argument
+gives the first statement.
+\end{proof}
+
+\begin{proposition}[points and level spaces]\label{r3p:points}
+Let $(\Gamma,a)$ be a T-algebra (reading E).
+\begin{enumerate}
+\item For $x\in X(\Gamma)$ the filter $U_x$ of $B$ generated by the sets $\omega\sm a^x_\delta$ is an
+ultrafilter; $x\mapsto U_x$ is a bijection of $X(\Gamma)$ onto $K$. If $Z$ is infinite and
+$Z\As\omega\sm a^x_\delta$ for all $\delta$, then $(p_n)_{n\in Z}$ converges in $K$ to $\{b\in B:Z\As b\}$.
+\item For a branch $x$ let $B_x$ be the algebra generated by the $a^x_\alpha$ ($\alpha<\lambda_x$), $t_x$ the
+filter of $B_x$ generated by the $\omega\sm a^x_\delta$, and $U^x_\alpha$ the filter of $B_x$ generated by
+$a^x_\alpha$ and the $\omega\sm a^x_\xi$ ($\xi<\alpha$). These are ultrafilters, $\St(B_x)=\{t_x\}\cup
+\{U^x_\alpha:\alpha<\lambda_x\}$ with the $U^x_\alpha$ distinct, and the sets $[a^x_\alpha\sm a^x_G]$, $G\subseteq
+\alpha$ finite, form a neighbourhood base at $U^x_\alpha$, consisting of points $U^x_\beta$ with $\beta\le\alpha$.
+The \emph{level space} is $L_x=\St(B_x)\sm\{t_x\}$, an open, locally compact subspace, which we identify with
+$\lambda_x$; whether a level $\beta\le\alpha$ lies in a given basic neighbourhood of $\alpha$ depends only on
+$(a^x_\delta)_{\delta\le\alpha}$.
+\item For $x\in X(\Gamma)$ let $\varphi_x:K\to\St(B_x)$ be the restriction. It is continuous and onto,
+$\varphi_x(U_x)=t_x$, and if $y\in X(\Gamma)$, $y\neq x$, leaves $x$ at level $\alpha$, then
+$\varphi_x(U_y)=U^x_\alpha$.
+\end{enumerate}
+The same holds in reading F, with $B/\Fin$, $B_x/\Fin$ and $K'$ in place of $B$, $B_x$ and $K$, except the
+statement about the $p_n$.
+\end{proposition}
+
+\begin{proof}
+(1) By properness, $\omega\sm a^x_G\neq\emptyset$ (take $\beta>\max G$; $a^x_\beta\not\subseteq a^x_G$), so
+$U_x$ is a proper filter, and by Lemma~\ref{r3p:decide} (exact version) it is an ultrafilter. Given $u\in K$,
+follow from the root the child $\tau$ with $a_\tau\notin u$ (one of two complementary sets), taking unions at
+limits, until the union leaves $\Gamma$; the maximal branch $x$ obtained has $U_x\subseteq u$, so $U_x=u$.
+Distinct maximal branches leaving each other at $\delta$ give ultrafilters containing $a^x_\delta$ and
+$\omega\sm a^x_\delta$ respectively. The last sentence is Lemma~\ref{r3p:decide}: a basic neighbourhood $[b]$
+of the limit has $Z\As b$.
+(2) $t_x$ is proper by properness and decides every $a^x_\beta$, so it is an ultrafilter. For
+$U^x_\alpha$: it decides $a^x_\beta$ for $\beta\le\alpha$; for $\beta>\alpha$ coherence gives $G\subseteq\alpha$
+with $a^x_\alpha\sm a^x_G$ disjoint from or contained in $a^x_\beta$; and $a^x_\alpha\sm a^x_G\neq\emptyset$ by
+properness. If $v\in\St(B_x)$ differs from $t_x$, it contains some $a^x_\alpha$; with $\alpha$ least, $v\supseteq
+U^x_\alpha$, so $v=U^x_\alpha$. If $\beta>\alpha$ then $\omega\sm a^x_\alpha\in U^x_\beta$, which gives
+distinctness and the description of the neighbourhoods; the last clause holds because $U^x_\beta$ restricted to
+the algebra generated by the $a^x_\delta$, $\delta\le\alpha$, is generated by $a^x_\beta$ and the
+$\omega\sm a^x_\delta$, $\delta<\beta$.
+(3) If $y$ leaves $x$ at $\alpha$ then $a^x_\alpha=\omega\sm a^y_\alpha\in U_y$ and $\omega\sm a^x_\xi\in U_y$
+for $\xi<\alpha$. The rest is clear. Reading F is the same argument modulo finite sets.
+\end{proof}
+
+\begin{theorem}\label{r3p:C3}
+Let $x\in X(\Gamma)$. Some non-trivial sequence in $K$ converges to $U_x$ if and only if $L_x$ is not countably
+compact. So the T-algebra is sequence-free if and only if every $L_x$, $x\in X(\Gamma)$, is countably compact.
+This holds in reading E and, with $K'$, in reading F.
+\end{theorem}
+
+\begin{proof}
+$U_x$ is generated by elements of $B_x$, so the sets $\varphi_x^{-1}(V)$, $V$ a neighbourhood of $t_x$, form a
+neighbourhood base at $U_x$; hence $y_n\to U_x$ iff $\varphi_x(y_n)\to t_x$.
+If $E=\{e_n\}\subseteq L_x$ is infinite and closed discrete, then every compact subset of $L_x$ meets $E$
+finitely, and the neighbourhoods of $t_x$ have compact complements inside $L_x$, so $e_n\to t_x$; points
+$y_n\in\varphi_x^{-1}(e_n)$ are distinct, differ from $U_x$, and converge to $U_x$.
+Conversely let $y_n\to U_x$ be distinct and different from $U_x$. By
+Proposition~\ref{r3p:points}(3), $\varphi_x(y_n)\in L_x$. If a value $e$ were taken infinitely often, those
+$y_n$ would lie in the closed set $\varphi_x^{-1}(e)\not\ni U_x$; so passing to a subsequence the
+$\varphi_x(y_n)$ are distinct and converge to $t_x$, and they form an infinite closed discrete subset of $L_x$.
+\end{proof}
+
+\begin{proposition}\label{r3p:C42}
+If $x$ is a branch with $\operatorname{cf}\lambda_x=\omega$ and $\gamma_n\uparrow\lambda_x$, then
+$\{\gamma_n\}$ is an infinite closed discrete subset of $L_x$; if $x\in X(\Gamma)$, $U_x$ is the limit of a
+non-trivial sequence.
+So in a sequence-free T-algebra every maximal branch has length of uncountable cofinality. (Readings E and F.)
+\end{proposition}
+
+\begin{proof}
+A level $\beta$ has a neighbourhood consisting of levels $\le\beta$, which contains only finitely many
+$\gamma_n$. Apply Theorem~\ref{r3p:C3}.
+\end{proof}
+
+\subsection{Moves}
+
+Let $x\in X(\Gamma)$. A set $b\subseteq\omega$ is a \emph{move at $x$} if, with $a_x=\emptyset$,
+$a_{x^\frown0}=b$ and $a_{x^\frown1}=\omega\sm b$, coherence and properness hold along $x^\frown0$ and
+$x^\frown1$; explicitly, for every $\alpha<\lambda_x$ there is a finite $G\subseteq\alpha$ with
+$a^x_\alpha\cap b\subseteq a^x_G$ or $a^x_\alpha\sm b\subseteq a^x_G$, and neither $b$ nor $\omega\sm b$ is
+contained in any $a^x_G$, $G\subseteq\lambda_x$ finite (in reading F, the same modulo finite sets). For
+$m\notin\Phi_{U_x}$ let $\xi_m=\varphi_x(p_m)\in L_x$, the level at which $p_m$ leaves $x$; write
+$\Phi_x=\Phi_{U_x}$.
+
+\begin{proposition}[moves, reading E]\label{r3p:moves}
+$b$ is a move at $x$ if and only if there are a partition of $L_x$ into clopen sets $I,J$ and a set
+$K'\subseteq\Phi_x$ with $b=\{m\notin\Phi_x:\xi_m\in I\}\cup K'$, such that $I$ is non-compact or
+$K'\neq\emptyset$, and $J$ is non-compact or $\Phi_x\sm K'\neq\emptyset$. In particular, if $|\Phi_x|\ge2$
+there is a move at $x$.
+\end{proposition}
+
+\begin{proof}
+Let $(I,J)$ and $b$ be as stated. Let $\beta\in J$. As $J$ is open in $\St(B_x)$, some basic neighbourhood
+$[a^x_\beta\sm a^x_G]$ of $\beta$ lies in $J$. If $m\in a^x_\beta\sm a^x_G$ then $\varphi_x(p_m)$ lies in this neighbourhood,
+so $m\notin\Phi_x$ and $\xi_m\in J$, hence $m\notin b$: so $a^x_\beta\cap b\subseteq a^x_G$. Symmetrically
+$a^x_\beta\sm b\subseteq a^x_G$ for $\beta\in I$. The points of $\Phi_x$ lie in no $a^x_\delta$. If
+$K'\neq\emptyset$, then $b\not\subseteq a^x_G$. If $I$ is not compact, then $I\not\subseteq[a^x_G]$, a compact
+set, so $I\sm[a^x_G]$ is a non-empty open subset of $\St(B_x)$ and contains some $\varphi_x(p_m)$ (these are
+dense); then $m\in b\sm a^x_G$. If $I$ is compact and $K'=\emptyset$, then $I$ is covered by finitely many
+compact open sets $[a^x_\delta]$, so $I\subseteq[a^x_G]$ and $b\subseteq a^x_G$. The same holds for $\omega\sm
+b=\{m\notin\Phi_x:\xi_m\in J\}\cup(\Phi_x\sm K')$.
+Conversely let $b$ be a move. Let $I$ (resp.\ $J$) be the set of levels $\beta$ with $a^x_\beta\sm b\subseteq
+a^x_G$ (resp.\ $a^x_\beta\cap b\subseteq a^x_G$) for some finite $G\subseteq\beta$. By coherence $I\cup J=L_x$,
+and by properness $I\cap J=\emptyset$. If $\beta\in I$ with witness $G$ and $\gamma$ is a level in
+$[a^x_\beta\sm a^x_G]$, then $\gamma\notin J$, since otherwise $U^x_\gamma$ would contain $a^x_\beta\sm
+a^x_G\subseteq b$ and a set $a^x_\gamma\sm a^x_H$ disjoint from $b$; so $I$ is open, and likewise $J$. For
+$m\notin\Phi_x$ with $\xi_m=\beta$ we have $m\in a^x_\beta\sm a^x_G$ for every finite $G\subseteq\beta$, so
+$m\in b$ if $\beta\in I$ and $m\notin b$ if $\beta\in J$. Put $K'=b\cap\Phi_x$; the conditions on $I,J,K'$
+follow from the first part. For the last sentence take $I=L_x$, $J=\emptyset$ and $K'$ a non-empty proper subset
+of $\Phi_x$.
+\end{proof}
+
+A move has \emph{both sides non-compact} if $I$ and $J$ are both non-compact.
+
+\begin{proposition}\label{r3p:C41}
+If $\operatorname{cf}\lambda_x=\omega$ and $L_x$ is $\sigma$-compact (for instance if $\lambda_x$ is countable),
+then there is a move at $x$ with both sides non-compact. (Readings E and F.)
+\end{proposition}
+
+\begin{proof}
+$L_x$ is not compact by Proposition~\ref{r3p:C42}. Each compact subset of $L_x$ is covered by finitely many of
+the compact open sets $[a^x_\xi]$, so $L_x=\bigcup_n[a^x_{G_n}]$ with $G_n$ finite and, after thinning, the
+union strictly increasing. Let $d_n=a^x_{G_n}\sm a^x_{G_{n-1}}$ ($G_{-1}=\emptyset$): pairwise disjoint and
+non-empty, with the sets $[d_n]$ partitioning $L_x$. Put $b=\bigcup_nd_{2n+1}$. A level $\beta$ lies in exactly
+one $[d_n]$; as $U^x_\beta$ is generated by $a^x_\beta$ and the $\omega\sm a^x_\xi$, $\xi<\beta$, some
+$a^x_\beta\sm a^x_G$ ($G\subseteq\beta$ finite) is contained in $d_n$, and $d_n\subseteq b$ or $d_n\cap
+b=\emptyset$; this is coherence. A set $a^x_G$ satisfies $[a^x_G]\subseteq[a^x_{G_N}]$ for some $N$, so
+$a^x_G\subseteq a^x_{G_N}$, which misses $d_k$ for $k>N$; so neither $b$ nor $\omega\sm b$ lies in any $a^x_G$.
+The two sides $\bigcup_n[d_{2n+1}]$ and $\bigcup_n[d_{2n}]$ are infinite disjoint unions of non-empty open
+sets, so not compact. In reading F the same proof works modulo finite sets.
+\end{proof}
+
+We do not know whether this extends to branches of countable cofinality whose level space is not
+$\sigma$-compact.
+
+\begin{example}[reading E]\label{r3p:counterexample}
+A pseudo-intersection of $U_x$ need not be a move. Let $\Gamma=2^{<\omega}$, and define $a$ by recursion: at a
+node $\rho$ the set $R_\rho=\omega\sm\bigcup_{j<|\rho|}a^\rho_j$ will be infinite; split it into two infinite
+sets $P\sqcup Q$ and put $a_{\rho^\frown0}=P$, $a_{\rho^\frown1}=\omega\sm P$, so that $R_{\rho^\frown0}=Q$ and
+$R_{\rho^\frown1}=P$. Along any path a later set is either some $P\subseteq R$, disjoint from all earlier sets,
+or some $\omega\sm P\supseteq\omega\sm R$, containing them; so coherence holds with $G=\emptyset$, and each set
+meets $R$, which misses the earlier sets, so properness holds. Fix a partition $\omega=\bigsqcup_nA_n$ into
+infinite sets and choose $P=A_n$ at the node $0^n$ (by induction $R_{0^n}=\bigcup_{m\ge n}A_m$). For
+$x=0^\omega$, $a^x_n=A_n$, and $z=\{\min A_n:n<\omega\}$ is an infinite pseudo-intersection of $U_x$. It is not
+a move: for every finite $G\subseteq n$, $a^x_n\cap z=\{\min A_n\}\not\subseteq a^x_G$ and
+$a^x_n\sm z\not\subseteq a^x_G$. More generally, by Proposition~\ref{r3p:moves}, in reading E a move with
+$I=\emptyset$ is contained in the fibre $\Phi_x$ (here $\Phi_x=\emptyset$).
+\end{example}
+
+\begin{proposition}[reading F]\label{r3p:C5F}
+Let $x\in X(\Gamma)$ with $U_x$ not isolated in $K'$, and let $z$ be an infinite set with $z\As\omega\sm
+a^x_\delta$ for all $\delta$. Then $z$ is a move at $x$, and in $\mathcal P(\omega)/\Fin$ the step from
+$B/\Fin$ to the algebra generated by $B/\Fin$ and $z$ is minimal with split point $U_x$. For a branch $y$
+through $x^\frown1$ (resp.\ $x^\frown0$) along which coherence and properness hold modulo finite sets, the
+levels $\le\lambda_x$ of $L_y$ form the one-point compactification of $L_x$, with added point $\lambda_x$
+(resp.\ $\lambda_x$ is isolated in $L_y$).
+\end{proposition}
+
+\begin{proof}
+Coherence holds with $G=\emptyset$, since $z\cap a^x_\alpha$ is finite. As $z\cap a^x_G$ is finite,
+$z\not\subseteq^*a^x_G$. If $\omega\sm z\As a^x_G$, then for $\beta>\max G$, $a^x_\beta\sm a^x_G$ is infinite
+by properness and almost contained in $z$, while $z\cap a^x_\beta$ is finite. So $z$ is a move. By
+Lemma~\ref{r3p:decide} (modulo finite), $z$ decides every element of $B/\Fin$, and $\{c:z\le c\}=U_x$. If an
+ultrafilter $u$ of $B/\Fin$ lies in the split set of $z$, every $c\in u$ meets $z$, so $z\le c$, and $u=U_x$.
+If $U_x$ were not in the split set, some $c\in U_x$ would have $c\wedge z=0$ or $c\le z$; the first is
+impossible as $z\le c$ and $z\neq0$, so $c\le z$, and every non-zero $c'\le c$ in
+$B/\Fin$ would then satisfy $c'\wedge z\neq0$, hence $z\le c'$ and $c'\in U_x$, so $c$ would be an atom and
+$U_x$ isolated. So the split set is $\{U_x\}$.
+For $y$ through $x^\frown1$, $a^y_{\lambda_x}=\omega\sm z$, and every level $\xi<\lambda_x$ has
+$\omega\sm z\in U^y_\xi$ since $a^x_\xi\As\omega\sm z$; so the basic neighbourhoods of $\lambda_x$, intersected
+with the levels $\le\lambda_x$, are $\{\lambda_x\}\cup(L_x\sm[a^x_G])$, while the levels $<\lambda_x$ carry the
+topology of $L_x$ (Proposition~\ref{r3p:points}(2)); and the closed subsets of $L_x$ contained in some
+$[a^x_G]$ are exactly the compact ones. For $y$ through $x^\frown0$, $a^y_{\lambda_x}=z$, and the basic neighbourhood $[z]$ of $\lambda_x$ consists of
+levels $\le\lambda_x$ (Proposition~\ref{r3p:points}(2)) and contains no level $\xi<\lambda_x$, since $\omega\sm
+z\in U^y_\xi$.
+\end{proof}
+
+\begin{remark}[reading F]\label{r3p:C5iii}
+Suppose that along a branch $y$ moves of this kind were refused at levels $\delta_n$, so that
+$a^y_{\delta_n}=z_n$; by Proposition~\ref{r3p:C42} the $\delta_n$ form a closed discrete set at their supremum.
+A later move $b$ with $z_n\As b$ for all $n$ in an infinite $N_0$ is subject to the following necessary
+condition. If $\gamma$ is a level on the $J$ side of $b$, with $a^y_\gamma\cap b\As a^y_G$, $G\subseteq\gamma$
+finite, then $g(n)=\max(n,\max(z_n\sm b))$ satisfies $\max(z_n\cap(a^y_\gamma\sm a^y_G))\le g(n)$ for all
+large $n\in N_0$ (with $\max\emptyset=0$). Indeed $(a^y_\gamma\sm a^y_G)\cap b$ is finite, say below $M$, and
+$z_n\cap(a^y_\gamma\sm a^y_G)\subseteq(z_n\sm b)\cup M$, so the bound holds once $n\ge M$. So a single function
+must bound all these functions on $N_0$, for all levels on the $J$ side of $b$; levels on the $I$ side impose no
+such condition. We do not know a sufficient condition of this kind.
+\end{remark}
+
+\subsection{\texorpdfstring{Height $\omega_1$ needs $\mathfrak h=\omega_1$}{Height omega-1 needs h = omega-1}}
+
+\begin{theorem}\label{r3p:C1}
+Assume $\mathfrak h>\omega_1$. Let $(\Gamma,a)$ be a T-algebra with $\Gamma\subseteq2^{<\omega_1}$, all of whose
+maximal branches have length $\omega_1$. If $K$ (in reading F, $K'$) is infinite, it has a non-trivial
+convergent sequence. (Readings E and F.)
+\end{theorem}
+
+\begin{proof}
+The hypothesis on maximal branches says that every sequence of countable limit length whose proper initial
+segments lie in $\Gamma$ is itself in $\Gamma$. For $\beta<\omega_1$ let $\mathcal D_\beta$ be the set of
+infinite $X\subseteq\omega$ such that $X\As\omega\sm a_{\sigma\restriction(\gamma+1)}$ for all $\gamma<\beta$,
+for some $\sigma\in\Gamma$ of length $\beta$. It is open. By induction on $\beta$ we show: for $\beta'\le\beta$,
+$\sigma'\in\Gamma$ of length $\beta'$ and an infinite $X$ almost contained in the complements along $\sigma'$,
+there are $\tau\supseteq\sigma'$ of length $\beta$ in $\Gamma$ and an infinite $X'\subseteq X$ almost contained
+in the complements along $\tau$. At a successor $\beta=\beta''+1$ extend to $\tau''$ of length $\beta''$; both
+children of $\tau''$ are in $\Gamma$, their sets are complementary, and one of $X''\sm a_{\tau''^\frown0}$,
+$X''\sm a_{\tau''^\frown1}$ is infinite. At a countable limit $\beta$ choose $\beta_n\uparrow\beta$, extend along
+them to get $X_0\supseteq X_1\supseteq\cdots$ and $\sigma_0\subseteq\sigma_1\subseteq\cdots$, let $X'$ be a
+pseudo-intersection of the $X_n$ and $\tau=\bigcup_n\sigma_n$, which is in $\Gamma$ by the hypothesis. So each
+$\mathcal D_\beta$ is open dense, and as $\mathfrak h>\omega_1$ the set $\bigcap_{\beta<\omega_1}\mathcal
+D_\beta$ is dense. Note that only twinning and the hypothesis on $\Gamma$ were used.
+
+Reading E. $K$ is infinite and $\{p_n\}$ is dense, so $\{p_n\}$ is infinite; take an infinite $Y$ on which
+$n\mapsto p_n$ is injective and $X\subseteq Y$ in $\bigcap_\beta\mathcal D_\beta$, with witnesses
+$\sigma_\beta$. If $\sigma_\beta$ and $\sigma_{\beta'}$ first differed at $\gamma$, then $X$ would be almost
+contained in a set and in its complement. So $x=\bigcup_\beta\sigma_\beta$ has length $\omega_1$ and is a maximal
+branch, and by Proposition~\ref{r3p:points}(1) $(p_n)_{n\in X}$ converges; its terms are distinct.
+
+Reading F. As $B/\Fin$ is infinite it has an infinite antichain $(b_k)$, and we may take pairwise disjoint
+infinite $b'_k\As b_k$. Choose $Y_k\subseteq b'_k$ in $\bigcap_\beta\mathcal D_\beta$; as in reading E its witnesses form a maximal
+branch, so by Lemma~\ref{r3p:decide} (modulo finite) $Y_k$ decides $B$ modulo finite and defines a point $x_k\in[b_k]\subseteq K'$; the
+$x_k$ are distinct. The map $\hat s(b)=\{k:Y_k\As b\}$ is a homomorphism from $B$ to $\mathcal P(\omega)$, the
+family $(\hat s(a_\sigma))_\sigma$ is twinned, and it is coherent with exact inclusions, since $a\cap
+a'\As a^x_G$ gives $\hat s(a)\cap\hat s(a')\subseteq\hat s(a^x_G)$. Applying the density argument to this family
+and then Lemma~\ref{r3p:decide}, we get an infinite $Z\subseteq\omega$ such that for every $b\in B$ either
+$Y_k\As b$ for almost all $k\in Z$ or $Y_k\cap b=^*\emptyset$ for almost all $k\in Z$; so $(x_k)_{k\in Z}$
+converges in $K'$.
+\end{proof}
+
+\begin{corollary}\label{r3p:C1-cor}
+If there is a sequence-free T-algebra on some $\Gamma\subseteq2^{<\omega_1}$ with infinite Stone space, then
+$\mathfrak h=\omega_1$. (Readings E and F.)
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{r3p:C42} all its maximal branches have length $\omega_1$; apply Theorem~\ref{r3p:C1}.
+\end{proof}
+
+\subsection{Countable-support iterations}
+
+We quote the following standard facts about a countable-support iteration $\langle P_\alpha,\dot Q_\alpha:
+\alpha<\omega_2\rangle$ over a model $V$ of CH in which each $\dot Q_\alpha$ is forced to be proper of size at
+most $\aleph_1$:\footnote{See for instance U.~Abraham, Proper forcing, in: \emph{Handbook of Set Theory},
+Springer, 2010 (reference not checked).} (i) $P_{\omega_2}$ has the $\aleph_2$-chain condition, and every
+$P_{\omega_2}$-name for a subset of $\omega_1$ is equivalent to a $P_\gamma$-name for some $\gamma<\omega_2$;
+(ii) $P_\beta$ forces CH for $\beta<\omega_2$; (iii) if $\operatorname{cf}\alpha=\omega_1$, every countable
+sequence of ordinals in $V[G_\alpha]$ lies in some $V[G_\beta]$ with $\beta<\alpha$; and (iv) a
+$\sigma$-closed forcing adds no new countable sequences of elements of the ground model.
+
+\paragraph{Hypotheses.} $S\subseteq\omega_2\cap\operatorname{cof}(\omega_1)$ is stationary in $V$, and for
+$\alpha\in S$, $\dot Q_\alpha=\dot{\mathbb G}_\alpha*\dot{\mathbb R}_\alpha$, where in $V[G_\alpha]$:
+$\mathbb G_\alpha$ is $\sigma$-closed and adds a free ultrafilter $\mathcal U_\alpha$ on $\mathcal
+P(\omega)\cap V[G_\alpha]$; $\mathbb R_\alpha$ adds an infinite $r_\alpha$ with $r_\alpha\As U$ for all
+$U\in\mathcal U_\alpha$; and
+\begin{itemize}
+\item[$(\ast\ast)_{\mathbb G}$] for every countable $\mathcal C\subseteq\mathcal P(\omega)\cap V[G_\alpha]$
+which together with the cofinite sets generates a free filter, some condition of $\mathbb G_\alpha$ forces
+$\mathcal C\subseteq\mathcal U_\alpha$.
+\end{itemize}
+For instance, $\mathbb G_\alpha$ may be the forcing $\mathbb F_\sigma$ of free $F_\sigma$ filters on $\omega$
+ordered by reverse inclusion, and $\mathbb R_\alpha$ the Mathias--Prikry forcing $\mathbb M(\mathcal U_\alpha)$
+of Subsection~\ref{ss:germs}. Indeed, a countable increasing union of $F_\sigma$ filters is an $F_\sigma$
+filter, so $\mathbb F_\sigma$ is $\sigma$-closed; for a free $F_\sigma$ filter $\mathcal F=\bigcup_nC_n$
+($C_n$ closed) and $X\subseteq\omega$, one of $\mathcal F\cup\{X\}$, $\mathcal F\cup\{\omega\sm X\}$ generates a
+free filter, which is $F_\sigma$ because each $\{A:\exists f\in C_n\ A\supseteq f\cap X\}$ is the projection of
+a closed subset of a compact space; so the generic filter is an ultrafilter; and a countably generated free
+filter is $F_\sigma$, being the union over finite $s\subseteq\mathcal C$ and $n<\omega$ of the closed sets
+$\{A:A\supseteq\bigcap s\sm n\}$, which gives $(\ast\ast)_{\mathbb G}$. In $V[G_\alpha]$, which satisfies CH,
+both iterands have size $\aleph_1$, and $\mathbb M(\mathcal U_\alpha)$ is ccc. The forcing $([\omega]^\omega,
+\As)$ also satisfies $(\ast\ast)_{\mathbb G}$, by taking a pseudo-intersection of $\mathcal C$.
+
+\begin{theorem}[reading E]\label{r3p:C2}
+Under these hypotheses, in $V[G]=V[G_{\omega_2}]$:
+\begin{enumerate}
+\item no T-algebra on any $\Gamma\subseteq2^{<\omega_1}$ with infinite Stone space is sequence-free;
+\item if a T-algebra on $\Gamma\subseteq2^{<\lambda}$ with infinite Stone space is sequence-free, then
+$\Gamma$ has nodes of length $\omega_1\cdot i$ for every countable $i\ge1$; in particular $\lambda>\omega_1\cdot
+i$ for all $i<\omega_1$.
+\end{enumerate}
+\end{theorem}
+
+We use three lemmas about a T-algebra $(\Gamma,a)$ in $V[G]$ with infinite $K$, given by names
+$\dot\Gamma,\dot a$, with $\dot a$ extended by $\emptyset$ outside $\dot\Gamma$.
+
+\begin{lemma}[fibres]\label{r3p:fibres}
+Let $(\Phi^i)_{i\in N}$, $N\subseteq\omega$, enumerate the infinite fibres. No finite union of them is
+cofinite, so $\{\omega\sm\Phi^i:i\in N\}$ and the cofinite sets generate a free filter. If $x$ is a maximal
+branch and $Z$ is infinite with $Z\As\omega\sm a^x_\delta$ for all $\delta$ and $Z\As\omega\sm\Phi^i$ for all
+$i$, then a subsequence of $(p_n)_{n\in Z}$ is a non-trivial convergent sequence.
+\end{lemma}
+
+\begin{proof}
+The fibres are disjoint subsets of $\omega$, so there are countably many infinite ones; if finitely many
+covered almost all of $\omega$, $\{p_n\}$ would be finite and so would $K$. By
+Proposition~\ref{r3p:points}(1), $(p_n)_{n\in Z}$ converges to some $u$. If $n\mapsto p_n$ took only finitely
+many values on $Z$, then $p_n=u$ for almost all $n\in Z$, and $Z\As\Phi_u$, an infinite fibre: impossible. So
+infinitely many values occur, and an injective subsequence avoiding $u$ converges to $u$.
+\end{proof}
+
+\begin{lemma}[reflection]\label{r3p:reflect}
+Let $\dot\rho$ be a $P_\gamma$-name, $\gamma<\omega_2$, for a node of $\Gamma$. There is a club
+$C_{\dot\rho}\subseteq\omega_2$ in $V$ such that for $\alpha\in C_{\dot\rho}$ of cofinality $\omega_1$ the map
+$A^\rho_\alpha=\{(\tau,a_{\rho^\frown\tau}):\tau\in2^{<\omega_1}\cap V[G_\alpha],\ \rho^\frown\tau\in\Gamma\}$
+lies in $V[G_\alpha]$.
+\end{lemma}
+
+\begin{proof}
+For $\beta<\omega_2$ fix, by (ii), a $P_\beta$-name for an enumeration $\langle\dot\tau^\beta_\xi:\xi<
+\omega_1\rangle$ of $2^{<\omega_1}\cap V[G_\beta]$, and by (i) $P_{\gamma(\beta,\xi)}$-names, with
+$\gamma(\beta,\xi)<\omega_2$, for $a_{\dot\rho^\frown\dot\tau^\beta_\xi}$ and for the truth value of
+$\dot\rho^\frown\dot\tau^\beta_\xi\in\dot\Gamma$. Let $f(\beta)=\sup_\xi\gamma(\beta,\xi)<\omega_2$ and
+$C_{\dot\rho}=\{\alpha>\gamma:f[\alpha]\subseteq\alpha\}$. If $\alpha\in C_{\dot\rho}$ has cofinality
+$\omega_1$, every $\tau\in2^{<\omega_1}\cap V[G_\alpha]$ lies in some $V[G_\beta]$, $\beta<\alpha$, by (iii), so
+$\tau=\dot\tau^\beta_\xi[G]$ for some $\xi$, and the names for $a_{\rho^\frown\tau}$ and for the truth value
+are $P_\alpha$-names. So $A^\rho_\alpha$ is computed in $V[G_\alpha]$ from $G_\alpha$ and these names.
+\end{proof}
+
+Write $C=C_{\emptyset}$; for $\alpha\in C\cap S$ the set $\Gamma\cap2^{<\omega_1}\cap V[G_\alpha]$ and the
+restriction of $a$ to it lie in $V[G_\alpha]$.
+
+\begin{lemma}[the traced path]\label{r3p:trace}
+Let $\rho\in\Gamma$ have a $P_\gamma$-name $\dot\rho$, and let $\alpha\in C_{\dot\rho}\cap S$. In
+$V[G_\alpha][\mathcal U_\alpha]$ define $\tau$ by recursion: from $\tau\restriction\eta$ with
+$\rho^\frown(\tau\restriction\eta)\in\Gamma$ go to the child whose set is not in $\mathcal U_\alpha$; at a
+countable limit $\eta$ stop if $\rho^\frown(\tau\restriction\eta)\notin\Gamma$; stop at length $\omega_1$.
+Then every proper initial segment of $q=\rho^\frown\tau$ is in $\Gamma$, and either $q$ is a
+maximal branch with $\operatorname{cf}\lambda_q=\omega$, or $\tau$ has length $\omega_1$; and $\omega\sm
+a^q_\delta\in\mathcal U_\alpha$ for every level $\delta\ge\operatorname{len}\rho$ of $q$.
+\end{lemma}
+
+\begin{proof}
+The children of a node of $\Gamma$ are in $\Gamma$, and their sets are complementary and, by
+Lemma~\ref{r3p:reflect}, in $V[G_\alpha]$; so exactly one has its set outside the ultrafilter $\mathcal
+U_\alpha$. At a countable limit $\eta$, $\tau\restriction\eta$ is a countable sequence built in
+$V[G_\alpha][\mathcal U_\alpha]$, hence in $V[G_\alpha]$ by (iv), and whether
+$\rho^\frown(\tau\restriction\eta)\in\Gamma$ is read off $A^\rho_\alpha$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{r3p:C2}]
+Fix a condition $p$ forcing that $(\dot\Gamma,\dot a)$ is a sequence-free T-algebra on $\dot\Gamma\subseteq
+2^{<\lambda}$ with infinite Stone space, and names $\dot\Phi^i$ for its infinite fibres; by (i) these are
+$P_{\beta^*}$-names for some $\beta^*<\omega_2$. Fix a countable $i\ge1$. We build, by recursion on $j<i$,
+conditions $p_{j+1}\le p_j\le p_0=p$, each obtained from the previous ones by adding one coordinate (unions at
+limits, which are conditions because $i$ is countable), stages $\beta_j\in S$ and names $\dot q_j$, such that
+$p_{j+1}$ forces: $q_j\in\Gamma$ is a node of length $\omega_1\cdot(j+1)$ extending $\rho_j=\bigcup_{k<j}q_k$,
+$r_{\beta_j}\As\omega\sm a^{q_j}_\delta$ for every $\delta<\omega_1\cdot(j+1)$, $r_{\beta_j}\As r_{\beta_k}$ for
+$k<j$, and $r_{\beta_j}\As\omega\sm\Phi^{i'}$ for every $i'$.
+
+Suppose $p_j$ is built. First, $p_j$ forces $\rho_j\in\Gamma$: this is trivial if $j=0$ or $j$ is a successor;
+for limit $j$, $\rho_j$ has countable cofinality and all its proper initial segments are in $\Gamma$, so if it
+were not a node it would be a maximal branch of countable cofinality, contradicting sequence-freeness by
+Proposition~\ref{r3p:C42}. By (i), $\rho_j$ has a $P_{\gamma'}$-name $\dot\rho_j$. Choose $\beta_j\in S\cap
+C_{\dot\rho_j}$ above $\gamma'$, $\beta^*$, all $\beta_k$ ($k<j$) and the supports of $p_j$, and let $p_{j+1}$
+be $p_j$ with, at coordinate $\beta_j$, the condition $(\dot g,1)$, where $\dot g$ is given by
+$(\ast\ast)_{\mathbb G}$ for $\mathcal C=\{r_{\beta_k}:k<j\}\cup\{\omega\sm\Phi^{i'}\}$. This family lies in
+$V[G_{\beta_j}]$ and generates a free filter, because the $r_{\beta_k}$ form a $\As$-chain of sets almost
+contained in every $\omega\sm\Phi^{i'}$, and finite unions of fibres are co-infinite (Lemma~\ref{r3p:fibres}).
+So $p_{j+1}$ forces $\mathcal C\subseteq\mathcal U_{\beta_j}$, hence $r_{\beta_j}\As r_{\beta_k}$ and
+$r_{\beta_j}\As\omega\sm\Phi^{i'}$.
+
+In $V[G]$ with $p_{j+1}\in G$, let $q_j=\rho_j{}^\frown\tau$ be the path traced at $\beta_j$ from $\rho_j$ by
+Lemma~\ref{r3p:trace}. If it stopped at a maximal branch of countable cofinality, Proposition~\ref{r3p:C42}
+would give a convergent sequence; so $\tau$ has length $\omega_1$ and $q_j$ has length $\omega_1\cdot(j+1)$. For
+levels $\delta\ge\omega_1\cdot j$, $r_{\beta_j}\As\omega\sm a^{q_j}_\delta$, as these sets are in $\mathcal
+U_{\beta_j}$; for $\delta<\omega_1\cdot j$, $\delta$ is a level of some $q_k$, $k<j$, and $r_{\beta_j}\As
+r_{\beta_k}\As\omega\sm a^{q_k}_\delta$. If $q_j\notin\Gamma$, then $q_j$ is a maximal branch, and
+Lemma~\ref{r3p:fibres} with $Z=r_{\beta_j}$ gives a non-trivial convergent sequence; so $q_j\in\Gamma$, and
+$p_{j+1}$ forces all of the above.
+
+At the end, $p_i\le p$ forces that $\Gamma$ has a node of length $\omega_1\cdot i$: $q_{i-1}$ if $i$ is a
+successor, and $\rho_i$ (which is in $\Gamma$ by the argument above) if $i$ is a limit. As $p$ was arbitrary,
+this proves (2). For (1), $\Gamma\subseteq2^{<\omega_1}$ has no node of length $\omega_1$, so already the case
+$i=1$ is a contradiction.
+\end{proof}
+
+\begin{theorem}\label{r3p:C6}
+Under the hypotheses above, let $\alpha\in C\cap S$ with $\mathbb G_\alpha=\mathbb F_\sigma$, and let
+$\Gamma_\alpha=\Gamma\cap2^{<\omega_1}\cap V[G_\alpha]$, a T-algebra in $V[G_\alpha]$. Suppose that every
+maximal branch of $\Gamma_\alpha$ lying in $V[G_\alpha]$ has a countably compact level space in $V[G_\alpha]$.
+Then in $V[G_\alpha][\mathcal U_\alpha]$ the path $q$ traced from the root (Lemma~\ref{r3p:trace}) has length
+$\omega_1$ and $L_q$ is countably compact. (Readings E and F.)
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{r3p:C42}, applied in $V[G_\alpha]$, the hypothesis excludes maximal branches of
+$\Gamma_\alpha$ of countable length in $V[G_\alpha]$; the countable initial segments of $q$ lie in
+$V[G_\alpha]$ by (iv), so $q$ has length $\omega_1$. An infinite closed discrete subset of $L_q$ contains a
+countably infinite one, $E\subseteq\omega_1$, which lies in $V[G_\alpha]$ by (iv). So it suffices to show,
+for $E\in V[G_\alpha]$ countably infinite and a condition $\mathcal F$ of $\mathbb F_\sigma$, that some
+$\mathcal F'\le\mathcal F$ forces that $E$ has an accumulation point in $L_q$.
+
+In $V[G_\alpha]$ extend $\mathcal F$ to an ultrafilter $\mathcal W$ on $\mathcal P(\omega)\cap V[G_\alpha]$, and
+let $x$ be the path traced by $\mathcal W$ by the recursion of Lemma~\ref{r3p:trace}, carried out in
+$V[G_\alpha]$; it is a maximal branch of $\Gamma_\alpha$ in $V[G_\alpha]$, of length $\omega_1$ by the first
+paragraph. As $L_x$ is countably compact, $E$ has an accumulation point $\xi$ in $L_x$. Let $\mathcal
+F'$ be the filter generated by $\mathcal F$ and the sets $\omega\sm a^x_\gamma$, $\gamma\le\xi$. It is contained
+in $\mathcal W$, so it is a free filter, and it is $F_\sigma$: it is the union, over $n$ and over the countably
+many finite intersections $h$ of these sets, of the closed sets $\{A:\exists f\in C_n\ A\supseteq f\cap h\}$,
+where $\mathcal F=\bigcup_nC_n$. If $\mathcal F'\subseteq\mathcal U_\alpha$, the trace follows $x$ up to
+$\xi+1$, so $a^q_\delta=a^x_\delta$ for $\delta\le\xi$. The neighbourhoods of $\xi$ consist of levels
+$\le\xi$, and by Proposition~\ref{r3p:points}(2) which levels $\le\xi$ they contain depends only on these sets;
+so $\xi$ is an accumulation point of $E$ in $L_q$.
+\end{proof}
+
+So in such an iteration, at a stage $\alpha$ as in Theorem~\ref{r3p:C6} the traced branch is not destroyed by
+$\mathbb F_\sigma$ itself; by Theorem~\ref{r3p:C3} and Lemma~\ref{r3p:fibres} it is the real $r_\alpha$ added
+by the Mathias--Prikry step that produces the convergent sequence in the proof of Theorem~\ref{r3p:C2}.
+
+\section{Where the problem stands}\label{r3p:sec-status}
+
+Efimov's problem remains open: Sections~\ref{r3p:sec-end} and~\ref{r3p:sec-T} give neither an Efimov space nor a
+model without one. They concern two natural test models for the region $\bb<\sss$. In a model with a simple
+$P_{\aleph_1}$-point and a simple $P_{\aleph_2}$-point, where $\mathfrak h=\bb=\aleph_1<\sss$, Player II has a
+way of playing against which no stage below $\omega_2$ of the Dow--Shelah game is won, whatever Player I's
+strategy; if $\cc=\aleph_2$ there, plays of a winning S-strategy last exactly $\cc$ steps
+(Proposition~\ref{r3p:ppoint}). In models obtained by countable-support iterations of length $\omega_2$ over CH
+in which $\mathbb F_\sigma$ followed by Mathias--Prikry forcing (or any iterand satisfying the hypotheses of
+Theorem~\ref{r3p:C2}) occurs at stationarily many stages of cofinality $\omega_1$, no T-algebra of height
+$\omega_1$ is sequence-free, and a sequence-free T-algebra has nodes of every length $\omega_1\cdot i$,
+$i<\omega_1$ (Theorem~\ref{r3p:C2}); in ZFC, height $\omega_1$ already needs $\mathfrak h=\omega_1$
+(Corollary~\ref{r3p:C1-cor}). So in the first model a winning strategy has plays passing all stages below
+$\omega_2$, among them stages of cofinality $\omega_1$ whose positions have size $\aleph_1=\bb$; in the second, a
+sequence-free T-algebra has nodes of length $\omega_1\cdot(j+1)$, of cofinality $\omega_1$. At such stages the available tools are the end space of
+the position (Theorem~\ref{r3p:end}), the analysis of integer offers (Corollary~\ref{r3p:Z2prime}), the
+description of moves in a T-algebra (Propositions~\ref{r3p:moves}--\ref{r3p:C5F}), and the ZFC obstruction of
+Theorem~\ref{r3p:Z6} to splitting all lifts of a convergent sequence by one set over a minimally generated
+algebra of size $\bb$.
+
+The precise questions left open by these sections are the following.
+\begin{enumerate}
+\item Question $(\mathrm B_{\mathrm{int}})$ of Subsection~\ref{r3p:ss-offers}: can Player I choose, one at a
+time inside presented sets, an almost disjoint family $\{d_i:i<\omega_1\}$ whose orthogonal ideal is a
+P-ideal?
+\item At a branch of countable cofinality of a T-algebra whose level space is not $\sigma$-compact, is there
+always a move with both sides non-compact (Proposition~\ref{r3p:C41})?
+\item As we read a paraphrase of~\cite{Dow20} (we have not verified the structure of the proof), Dow's Efimov
+space is the Stone space of a T-algebra built along a finite-support iteration of $\sigma$-centred Laver-type
+posets, which add dominating reals. Can the construction be carried out with a non-dominating iterand
+instead, giving an Efimov space together with $\bb=\aleph_1<\sss$? This is a question only.
+\item Is there an Efimov space in the model obtained by a countable-support iteration of length $\omega_2$ of
+$\mathbb F_\sigma*\mathbb M(\mathcal U_{\mathrm{gen}})$ over a model of CH, where $\mathcal U_{\mathrm{gen}}$ is
+the generic ultrafilter added by $\mathbb F_\sigma$? By Theorem~\ref{r3p:C2} it could not come from a T-algebra
+of height $\omega_1$.
+\item An end-extension question. Call $b\subseteq\omega$ \emph{thin} over an algebra $A\le\mathcal P(\omega)$
+if the elements $a\in A$ with $a\As b$ or $a\cap b=^*\emptyset$ are dense in $A/\Fin$. Is there a recipe
+assigning to each algebra $A\le\mathcal P(\omega)$ a proper forcing $Q(A)$ such that, whenever $\St(A)$ is an
+Efimov space, after forcing with $Q(A)$ followed by a countable-support iteration of such forcings there is no
+$B\le\mathcal P(\omega)$ with $\St(B)$ an Efimov space, $B\cap V=A$, and every element of $B$ thin over $A$? We
+mention it because a positive answer, used at inaccessible stages of an iteration below a measurable cardinal,
+might lead to a model without Efimov spaces; we have not written such an argument up here and make no claim
+about it.
+\end{enumerate}

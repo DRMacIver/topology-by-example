@@ -1,0 +1,847 @@
+\section{Compactifications of \texorpdfstring{$\omega$}{omega} in general}\label{r3c:sec:general}
+
+The algebras $\Fin\subseteq B\subseteq\mathcal P(\omega)$ of Section~\ref{sec:trace} describe the
+zero-dimensional compactifications of $\omega$. Arbitrary compactifications of $\omega$ are described in the
+same way by algebras of bounded functions on $\omega$, and the tools used for Boolean algebras carry over with
+three changes: split sets become $F_\sigma$ sets, independence has to be measured with a gap, and the fibres of a
+one-generator extension are arbitrary compact subsets of $\mathbb R$. The last subsection records what we
+know about reducing Efimov's problem to zero-dimensional spaces.
+
+\subsection{The dictionary}
+
+$\ell_\infty$ is the algebra of bounded real sequences on $\omega$ with the supremum norm, and
+$c_0\subseteq\ell_\infty$ the ideal of sequences tending to $0$. Every $f\in\ell_\infty$ has a unique
+continuous extension $\bar f:\beta\omega\to\mathbb R$. Throughout, $A$ and $B$ denote norm-closed subalgebras
+of $\ell_\infty$ that contain $c_0$ and the constants. Put $e_A:\beta\omega\to\mathbb R^A$,
+$e_A(u)=(\bar f(u))_{f\in A}$, $K_A=e_A[\beta\omega]$ (compact), and for $f\in A$ let $\hat f:K_A\to\mathbb R$ be
+the $f$-th coordinate, so that $\hat f\circ e_A=\bar f$.
+
+\begin{lemma}\label{r3c:lem:dict}
+\begin{enumerate}
+\item[(a)] $f\mapsto\hat f$ is an isometric isomorphism of $A$ onto $C(K_A)$.
+\item[(b)] $e_A$ is injective on $\omega$, the points $e_A(n)$ are isolated in $K_A$, and they are dense.
+Identifying $n$ with $e_A(n)$, $K_A$ is a compactification of $\omega$; its remainder $X_A=K_A\sm\omega$
+is closed, and $C(X_A)=\{\hat f|X_A:f\in A\}$, with $\hat f|X_A=0$ if and only if $f\in c_0$.
+\item[(c)] If $A\subseteq B$, the coordinate projection $\mathbb R^B\to\mathbb R^A$ restricts to a continuous
+surjection $\pi_{B,A}:K_B\to K_A$ with $\pi_{B,A}\circ e_B=e_A$; it is the identity on $\omega$ and
+$\pi_{B,A}^{-1}(n)=\{n\}$.
+\item[(d)] Every compactification $L$ of $\omega$ is $K_{A_L}$ (up to a homeomorphism fixing $\omega$), where
+$A_L=\{g|\omega:g\in C(L)\}$.
+\item[(e)] Put $B_A=\{b\subseteq\omega:\chi_b\in A\}$, so that $\Fin\subseteq B_A\le\mathcal P(\omega)$. Then
+$C\mapsto C\cap\omega$ is an isomorphism of $\Clop(K_A)$ onto $B_A$, and $K_A$ is zero-dimensional if and only
+if $A$ is the closed linear span of $\{\chi_b:b\in B_A\}$; in that case $K_A\cong\St(B_A)$, with $n$
+corresponding to the principal ultrafilter at $n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $f\mapsto\hat f$ is linear and multiplicative, and $\|\hat f\|=\sup|\bar f|=\|f\|$. Its image is a
+closed subalgebra of $C(K_A)$ containing the constants and separating points (the coordinates do), so it is
+$C(K_A)$ by the Stone--Weierstrass theorem. (b) As $\delta_n=\chi_{\{n\}}\in A$, $\hat\delta_n(e_A(u))=1$ if
+$u$ is principal at $n$ and $0$ otherwise; so $\{e_A(n)\}=\hat\delta_n^{-1}(1)$ is open and the $e_A(n)$ are
+distinct. They are dense because $\omega$ is dense in $\beta\omega$. Restriction $C(K_A)\to C(X_A)$ is onto by
+Tietze's theorem. If $f\notin c_0$, some infinite set $\{n:|f(n)|\ge\varepsilon\}$ has a cluster point in
+$X_A$, where $|\hat f|\ge\varepsilon$; if $f\in c_0$, every $x\in X_A$ is a limit of integers $n\to\infty$, so
+$\hat f(x)=0$. (c) is clear. (d) Let $\iota:\beta\omega\to L$ extend the identity of $\omega$ and
+$E:L\to\mathbb R^{A_L}$, $E(z)=(g(z))_{g|\omega\in A_L}$; $E$ is an embedding since $C(L)$ separates points, and
+$e_{A_L}=E\circ\iota$, so $K_{A_L}=E[L]$. ($A_L$ is admissible: it is isometric to $C(L)$, hence closed, and
+contains $c_0$, since $\omega$ is open in $L$ and an element of $c_0$ extends continuously by $0$ on $L\sm\omega$.) (e) The clopen sets of $K_A$ correspond to the idempotents of
+$C(K_A)$, that is (by (a)) to the $\chi_b\in A$, with $b=C\cap\omega$; $C$ is determined by $b$, being the
+closure of the open set $C\cap\omega$. If $K_A$ is zero-dimensional, the clopen sets separate points and the
+span of their indicators is dense by Stone--Weierstrass; then $K_A\cong\St(\Clop(K_A))\cong\St(B_A)$.
+Conversely, if that span is dense, any $\hat f$ separating two points can be approximated so closely by a
+combination of indicators that some indicator separates them; a compact space whose clopen sets separate
+points is zero-dimensional.
+\end{proof}
+
+\begin{definition}
+A family $(f_i)_{i\in I}$ in $A$ with values in $[0,1]$ is \emph{independent} if for every finite $F\subseteq I$,
+every $\sigma:F\to2$ and every $\varepsilon>0$ there is $n\in\omega$ with $|f_i(n)-\sigma(i)|<\varepsilon$ for
+$i\in F$; it is \emph{independent modulo $c_0$} if there are always infinitely many such $n$. For a compact
+space $K$, functions $f_i\in C(K)$ and reals $s_i<t_i$ ($i\in I$), the family $(f_i;s_i,t_i)_{i\in I}$ is
+\emph{level-independent on $K$} if for all finite $F\subseteq I$ and $\sigma:F\to2$ some $x\in K$ has
+$f_i(x)<s_i$ when $\sigma(i)=0$ and $f_i(x)>t_i$ when $\sigma(i)=1$ ($i\in F$).
+\end{definition}
+
+For $f=\chi_b$ these notions are independence of the sets $b$ in $B_A$, respectively in $B_A/\Fin$.
+
+\begin{lemma}\label{r3c:lem:levels}
+Let $K$ be compact and $I$ infinite. If some family $(f_i;s_i,t_i)_{i\in I}$ is level-independent on $K$, then
+$K$ maps continuously onto $[0,1]^I$. Conversely, if $g:K\to[0,1]^I$ is onto, $(g_i;\frac13,\frac23)_{i\in I}$
+is level-independent on $K$.
+\end{lemma}
+
+\begin{proof}
+Let $h_i(x)$ be $(f_i(x)-s_i)/(t_i-s_i)$ truncated to $[0,1]$ and $\Phi=(h_i)_{i\in I}:K\to[0,1]^I$. For finite
+$\sigma$ the face $P_\sigma=\{t:t_i=\sigma(i),\ i\in\dom\sigma\}$ meets the compact set $\Phi[K]$. For
+$\tau\in2^I$ the closed sets $\Phi[K]\cap P_{\tau|F}$ ($F$ finite) have the finite intersection property, so
+$2^I\subseteq\Phi[K]$. Since $I$ is infinite, $2^I\cong(2^\omega)^I$ maps onto $[0,1]^I$ (binary expansion in
+each factor); composing, the closed set $\Phi^{-1}[2^I]$ maps onto $[0,1]^I$, and extending the coordinates of
+this map to $K$ by Tietze's theorem gives a map of $K$ onto $[0,1]^I$. The converse is immediate.
+\end{proof}
+
+\begin{proposition}\label{r3c:prop:indep}
+Let $\kappa$ be an infinite cardinal. $K_A$ maps continuously onto $[0,1]^\kappa$ if and only if $A$ has an
+independent family of size $\kappa$, and $X_A$ maps continuously onto $[0,1]^\kappa$ if and only if $A$ has a
+family of size $\kappa$ independent modulo $c_0$.
+\end{proposition}
+
+\begin{proof}
+If $(f_i)$ is independent, $(\hat f_i;\frac14,\frac34)$ is level-independent on $K_A$ (use integers); if it
+is independent modulo $c_0$, choose for a given pattern distinct integers $n_k$ with
+$|f_i(n_k)-\sigma(i)|<\frac14$; a cluster point lies in $X_A$ and has $\hat f_i\le\frac14$ or $\ge\frac34$
+accordingly, so $(\hat f_i|X_A;\frac13,\frac23)$ is level-independent on $X_A$. Lemma~\ref{r3c:lem:levels}
+gives the maps. Conversely let $g:K_A\to[0,1]^\kappa$ be onto and $f_i=g_i|\omega\in A$: the preimage of
+$\{t:|t_i-\sigma(i)|<\varepsilon,\ i\in F\}$ is non-empty and open, so contains an integer. If
+$g:X_A\to[0,1]^\kappa$ is onto, extend each $g_i$ to $K_A$ with values in $[0,1]$; the preimage of the same
+set is open in $K_A$ and meets $X_A$, so it contains infinitely many integers (removing finitely many isolated
+points leaves an open set meeting $X_A$).
+\end{proof}
+
+The gap cannot be removed.
+
+\begin{example}\label{r3c:ex:gap}
+Let $A=c$ be the algebra of convergent sequences, so $K_A=\omega+1$, and let $\{I_i:i<\cc\}$ be an independent
+family of subsets of $\omega$ (Lemma~\ref{lem:indepPomega}). Put $f_i(n)=\frac12+(2\chi_{I_i}(n)-1)/(n+2)$. Every
+finite pattern is realised by some $n$ with $f_i(n)<\frac12$ where $\sigma(i)=0$ and $f_i(n)>\frac12$ where
+$\sigma(i)=1$; yet $K_A$ is countable.
+\end{example}
+
+\begin{lemma}\label{r3c:lem:betaN}
+Let $K$ and $F$ be compact.
+\begin{enumerate}
+\item[(a)] If $F$ maps continuously onto a space containing a copy of $\beta\omega$, then $F$ contains a copy of
+$\beta\omega$.
+\item[(b)] $K$ contains a copy of $\beta\omega$ if and only if $K$ maps onto $[0,1]^\cc$, if and only if some
+closed subspace of $K$ maps onto $2^\cc$ (or onto $[0,1]^\cc$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $g:F\to T$ be onto and $\psi:\beta\omega\to T$ an embedding. Pick $k_n\in F$ with $g(k_n)=\psi(n)$ and
+let $h:\beta\omega\to F$ extend $n\mapsto k_n$. Then $g\circ h$ and $\psi$ agree on $\omega$, hence everywhere,
+so $h$ is injective and is an embedding. (b) $\beta\omega$ embeds in $2^\cc\subseteq[0,1]^\cc$ (it is
+zero-dimensional of weight $\cc$), so each condition implies the existence of a copy by (a). Conversely, $2^\cc$
+and $[0,1]^\cc$ are separable (Hewitt--Marczewski--Pondiczery), so a copy $E$ of $\beta\omega$ maps onto each of
+them (extend $n\mapsto d_n$ for a dense sequence $(d_n)$), and extending the coordinates of $E\to[0,1]^\cc$ by
+Tietze's theorem gives a map of $K$ onto $[0,1]^\cc$.
+\end{proof}
+
+\begin{corollary}\label{r3c:cor:betaN}
+The following are equivalent: $K_A$ contains a copy of $\beta\omega$; $X_A$ contains a copy of $\beta\omega$;
+$A$ has an independent family of size $\cc$; $A$ has a family of size $\cc$ independent modulo $c_0$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{r3c:lem:betaN}(b) and Proposition~\ref{r3c:prop:indep} it suffices to see that if
+$\Phi:K_A\to[0,1]^\cc$ is onto, so is $\Phi|X_A$: the complement of the closed set $\Phi[X_A]$ is open and
+contained in the countable set $\Phi[\omega]$, and $[0,1]^\cc$ has no non-empty countable open set.
+\end{proof}
+
+\begin{proposition}\label{r3c:prop:conv}
+\begin{enumerate}
+\item[(a)] A sequence $(x_k)$ in $K_A$ converges if and only if $(\hat f(x_k))_k$ converges for every $f\in A$.
+\item[(b)] $K_A$ has no non-trivial convergent sequence if and only if for every sequence $(u_k)$ in
+$\beta\omega$ with the $e_A(u_k)$ pairwise distinct some $f\in A$ has $(\bar f(u_k))_k$ divergent.
+\item[(c)] No injective sequence of integers converges in $K_A$ if and only if $A$ is \emph{splitting}: for every
+infinite $N\subseteq\omega$ some $f\in A$ does not converge along $N$; equivalently, every infinite
+$N\subseteq\omega$ contains infinite $P,Q$ with $\cl P\cap\cl Q=\emptyset$ in $K_A$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $K_A$ carries the product topology of $\mathbb R^A$, so convergence is coordinatewise, and a coordinatewise
+limit lies in the closed set $K_A$. (b) follows, since every point is some $e_A(u)$ and from an injective
+convergent sequence one obtains a non-trivial one by deleting at most one term. (c) Convergence of an injective
+sequence does not depend on the order of its terms, so the first equivalence is (a). If $f$ diverges along $N$,
+take rationals $s<t$ strictly between its lower and upper limits along $N$ and $P=\{n\in N:f(n)\le s\}$,
+$Q=\{n\in N:f(n)\ge t\}$; their closures lie in $\{\hat f\le s\}$ and $\{\hat f\ge t\}$. Conversely, an Urysohn
+function equal to $0$ on $\cl P$ and $1$ on $\cl Q$ is some $\hat f$, and $f$ diverges along $N$.
+\end{proof}
+
+\begin{definition}
+$A$ is an \emph{Efimov algebra} if it has no independent family of size $\cc$ and $K_A$ has no non-trivial
+convergent sequence; equivalently (Corollary~\ref{r3c:cor:betaN}), $K_A$ is an Efimov space.
+\end{definition}
+
+\begin{proposition}\label{r3c:prop:efimov-alg}
+There is an Efimov space if and only if there is an Efimov algebra, and there is a zero-dimensional Efimov
+space if and only if there is an Efimov algebra $A$ with $K_A$ zero-dimensional, that is
+(Lemma~\ref{r3c:lem:dict}(e)), an algebra $\Fin\subseteq B\le\mathcal P(\omega)$ with $\St(B)$ an Efimov space.
+Every Efimov algebra is splitting.
+\end{proposition}
+
+\begin{proof}
+An Efimov space $X$, being infinite and Hausdorff, has a countably infinite discrete subspace $D$. Each $d\in D$ is
+isolated in $L=\cl D$: if $U$ is open with $U\cap D=\{d\}$, then $U\cap L\subseteq\cl(U\cap D)=\{d\}$. So $L$
+is a compactification of $D\cong\omega$; as an infinite closed subspace of $X$ it is an Efimov space, and so is
+$K_{A_L}\cong L$ (Lemma~\ref{r3c:lem:dict}(d)); $L$ is zero-dimensional if $X$ is. The converse is clear, and the
+last sentence is Proposition~\ref{r3c:prop:conv}(c).
+\end{proof}
+
+\subsection{Split sets of functions}
+
+For $f\in\ell_\infty$ and $x\in K_A$ let $C_f(x)=\bigcap_U\cl_{\mathbb R}f[U\cap\omega]$, the intersection over
+the open $U\ni x$ (a non-empty compact set), $\operatorname{osc}_Af(x)=\operatorname{diam}C_f(x)$, and for
+$\varepsilon>0$ and reals $s<t$
+\begin{gather*}\partial^\varepsilon_Af=\{x:\operatorname{osc}_Af(x)\ge\varepsilon\},\qquad
+\partial_Af=\{x:\operatorname{osc}_Af(x)>0\},\\
+V_A(f;s,t)=\{x:C_f(x)\cap(-\infty,s]\neq\emptyset\neq C_f(x)\cap[t,\infty)\}.\end{gather*}
+
+\begin{proposition}\label{r3c:prop:cluster}
+\begin{enumerate}
+\item[(a)] If $A\subseteq B$, $f\in B$ and $\pi=\pi_{B,A}$, then $\hat f[\pi^{-1}(x)]=C_f(x)$ for every $x\in K_A$.
+Hence $V_A(f;s,t)=\pi[\{\hat f\le s\}]\cap\pi[\{\hat f\ge t\}]$, $\partial_Af$ is the set of points over which
+$\hat f$ is not constant, and $\pi^{-1}(x)$ is a singleton if and only if $x\notin\partial_Af$ for all $f\in B$.
+\item[(b)] $\operatorname{osc}_Af(x)=\inf_U\operatorname{diam}f[U\cap\omega]$ and $\operatorname{osc}_Af$ is upper
+semicontinuous; the sets $\partial^\varepsilon_Af$ and $V_A(f;s,t)$ are closed, $\partial_Af$ is $F_\sigma$, and
+all of them lie in $X_A$.
+\item[(c)] $V_A(f;s,t)\subseteq\partial^{t-s}_Af$, and $\partial^\varepsilon_Af$ is contained in a finite union of
+sets $V_A(f;q,r)$ with $q<r$ rational. So every $\partial^\varepsilon_Af$ is nowhere dense if and
+only if every $V_A(f;s,t)$ with $s<t$ rational is, and then $\partial_Af$ is meagre.
+\item[(d)] Let $A[f]$ be the closed algebra generated by $A\cup\{f\}$. Then $(\pi,\hat f)$ embeds $K_{A[f]}$ onto
+$\cl\{(n,f(n)):n\in\omega\}\subseteq K_A\times\mathbb R$, and the fibre over $x$ is $\{x\}\times C_f(x)$.
+\item[(e)] If $K_A$ is zero-dimensional and $y\subseteq\omega$, then under $K_A\cong\St(B_A)$ we have
+$\partial_A\chi_y=\partial^1_A\chi_y=V_A(\chi_y;s,t)=N_{B_A}(y)$ for $0\le s<t\le1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) If $y\in\pi^{-1}(x)$, a net of integers $n_\gamma\to y$ in $K_B$ also converges to $x$ in $K_A$, and
+$f(n_\gamma)\to\hat f(y)$; so $\hat f(y)\in C_f(x)$. If $t\in C_f(x)$, choose for each open $U\ni x$ and
+$\delta>0$ an integer $n_{U,\delta}\in U$ with $|f(n_{U,\delta})-t|<\delta$; a cluster point $y$ in $K_B$ of this
+net has $\pi(y)=x$ and $\hat f(y)=t$. The rest follows, as $B$ separates the points of $K_B$.
+(b) The sets $\cl f[U\cap\omega]$ form a downward directed family of compact sets, so the diameter of their
+intersection is the infimum of their diameters. If $\operatorname{osc}_Af(x)<\varepsilon$, some $U\ni x$ has
+$\operatorname{diam}f[U\cap\omega]<\varepsilon$, and then $\operatorname{osc}_Af<\varepsilon$ on $U$. If
+$C_f(x)$ misses $(-\infty,s]$, by compactness so does $\cl f[U\cap\omega]$ for some $U\ni x$, and then $C_f$ misses
+it on $U$; so $V_A(f;s,t)$ is closed. Integers are isolated, so $C_f(n)=\{f(n)\}$.
+(c) The first inclusion is clear. Fix a rational $\delta\in(0,\varepsilon/3]$ and a grid $q_k=q_0+k\delta$
+($k\le m$) with $q_0$ rational, $q_0\le-\|f\|$ and $q_m\ge\|f\|$. If $C_f(x)$ has minimum $a$ and maximum
+$b\ge a+\varepsilon$, some $q_k\in[a,a+\delta)$, and then $a\le q_k$ and $q_k+\delta<b$, so
+$x\in V_A(f;q_k,q_k+\delta)$. A finite union of closed
+nowhere dense sets is nowhere dense, and $\partial_Af=\bigcup_k\partial^{1/k}_Af$.
+(d) $A\cup\{f\}$ separates the points of $K_{A[f]}$, so $(\pi,\hat f)$ is an embedding; its image is the closure of
+the image of $\omega$, and the fibre is given by (a).
+(e) $A[\chi_y]$ is the closed span of the indicators of the algebra $B_A[y]$, so $K_{A[\chi_y]}\cong\St(B_A[y])$
+compatibly with $\pi$ and the restriction map (both identifications fix $\omega$). By (a), $C_{\chi_y}(x)\subseteq\{0,1\}$,
+and it is $\{0,1\}$ exactly when the fibre over $x$ meets $[y]$ and $[-y]$, that is, when $x\in N_{B_A}(y)$
+(Lemma~\ref{lem:split-basic}).
+\end{proof}
+
+\begin{example}\label{r3c:ex:notclosed}
+$\partial_Af$ need not be closed. Let $(q_n)$ enumerate $\mathbb Q\cap[0,1]$ injectively and let
+$L=\{(q_n,\frac1{n+1}):n\in\omega\}\cup([0,1]\times\{0\})\subseteq\mathbb R^2$, a compactification of $\omega$
+with remainder $[0,1]\times\{0\}$; let $A=A_L$. Choose $\epsilon_n\in\{0,1\}$ such that both $\{q_n:\epsilon_n=0\}$
+and $\{q_n:\epsilon_n=1\}$ are dense, and put $f(n)=\epsilon_nq_n$. Then $C_f((x,0))=\{0,x\}$, so
+$\partial_Af=(0,1]\times\{0\}$, while $\partial^\varepsilon_Af=[\varepsilon,1]\times\{0\}$.
+\end{example}
+
+\subsection{Thin filtrations}
+
+\begin{definition}\label{r3c:def:filtration}
+Let $K$ be compact and $\lambda$ a regular uncountable cardinal. A \emph{$\lambda$-filtration} of $C(K)$ is an
+increasing sequence $(B_\alpha)_{\alpha<\lambda}$ of closed subalgebras of $C(K)$ containing the constants,
+each of density character $<\lambda$, continuous ($B_\gamma=\cl\bigcup_{\beta<\gamma}B_\beta$ for limit
+$\gamma$), with $\bigcup_\alpha B_\alpha=C(K)$. Put $K_\alpha=e_\alpha[K]$, where
+$e_\alpha(y)=(f(y))_{f\in B_\alpha}$, and $\pi_\alpha=e_\alpha:K\to K_\alpha$. Every $f\in B_\alpha$ is
+$\hat f\circ\pi_\alpha$ with $\hat f\in C(K_\alpha)$, and by Stone--Weierstrass every element of $C(K_\alpha)$
+arises so. For $f\in C(K)$, $\varepsilon>0$ and $s<t$ put
+\begin{gather*}V_\alpha(f;s,t)=\pi_\alpha[\{f\le s\}]\cap\pi_\alpha[\{f\ge t\}],\\
+\partial^\varepsilon_\alpha f=\{x\in K_\alpha:\operatorname{diam}f[\pi_\alpha^{-1}(x)]\ge\varepsilon\}.\end{gather*}
+\end{definition}
+
+These sets are closed: $\pi_\alpha$ is a closed map, and if $f[\pi_\alpha^{-1}(x)]$ lies in an open interval $J$
+of length $<\varepsilon$, then so does $f[\pi_\alpha^{-1}(x')]$ for $x'$ in the open set
+$K_\alpha\sm\pi_\alpha[K\sm f^{-1}J]\ni x$. The grid argument of Proposition~\ref{r3c:prop:cluster}(c) applies
+verbatim. By Proposition~\ref{r3c:prop:cluster}(a), when $K=K_B$ and $c_0\subseteq B_\alpha$ these sets are
+$V_{B_\alpha}(f;s,t)$ and $\partial^\varepsilon_{B_\alpha}f$. If $C(K)$ has density character at most $\lambda$, a
+$\lambda$-filtration exists: given a dense set $\{d_\xi:\xi<\lambda\}$ and a closed subalgebra $S$ of density
+$<\lambda$, let $B_\alpha$ be the closed algebra generated by $S$, the constants and $\{d_\xi:\xi<\alpha\}$; the union is closed because a convergent sequence
+lies in one $B_\alpha$, as $\operatorname{cf}\lambda>\omega$.
+
+\begin{theorem}\label{r3c:thm:thin}
+Let $(B_\alpha)_{\alpha<\lambda}$ be a $\lambda$-filtration of $C(K)$, and suppose $K$ does not map continuously
+onto $[0,1]^\lambda$. There is a club $C\subseteq\lambda$ such that for all $\alpha\in C$, all $f\in C(K)$ and all
+reals $s<t$, $V_\alpha(f;s,t)$ is nowhere dense in $K_\alpha$; equivalently, every $\partial^\varepsilon_\alpha f$
+is nowhere dense. If $\lambda=\cc$ is regular, the hypothesis says that $K$ contains no copy of $\beta\omega$
+(Lemma~\ref{r3c:lem:betaN}).
+\end{theorem}
+
+\begin{proof}
+Let $S$ be the set of limit ordinals $\alpha<\lambda$ for which the conclusion fails, and suppose $S$ is
+stationary; otherwise take for $C$ a club of limit ordinals disjoint from $S$. Fix dense sets $D_\beta\subseteq
+B_\beta$ with $|D_\beta|<\lambda$. For $\alpha\in S$ choose $f_\alpha\in C(K)$, rationals $s_\alpha<t_\alpha$ (shrinking
+$[s,t]$ only enlarges $V_\alpha$) and a non-empty open $U_\alpha\subseteq V_\alpha(f_\alpha;s_\alpha,t_\alpha)$.
+Pick $x_0\in U_\alpha$ and $h\in C(K_\alpha)$ with $0\le h\le1$, $h(x_0)=1$ and $h=0$ off $U_\alpha$. By continuity
+$\bigcup_{\beta<\alpha}D_\beta$ is dense in $B_\alpha$, so there are $\beta(\alpha)<\alpha$ and
+$g_\alpha\in D_{\beta(\alpha)}$ with $\|g_\alpha-h\circ\pi_\alpha\|<\frac14$. Then
+$W_\alpha=\{\hat g_\alpha>\frac12\}\subseteq K_\alpha$ contains $x_0$ and lies in $\{h>\frac14\}\subseteq U_\alpha$.
+
+By Fodor's lemma $\beta(\alpha)=\beta$ on a stationary $S_1\subseteq S$, and since $|D_\beta\times\mathbb Q^2|<\lambda$
+and the non-stationary ideal is $\lambda$-complete, $(g_\alpha,s_\alpha,t_\alpha)=(g,s,t)$ on a stationary
+$S_2\subseteq S_1$. Let $e(\alpha)$ be least with $f_\alpha\in B_{e(\alpha)}$. The set $E$ of $\gamma<\lambda$ with
+$e(\alpha)<\gamma$ for all $\alpha\in S_2\cap\gamma$ is club (by regularity), so $S_3=S_2\cap E$ is stationary and
+has size $\lambda$. For $\alpha<\alpha'$ in $S_3$ we have $f_\alpha\in B_{\alpha'}$, and $g\in B_\beta\subseteq
+B_\alpha$, so $\pi_\alpha^{-1}[W_\alpha]=\{g>\frac12\}$, for all $\alpha\in S_3$.
+
+Fix $s<s'<t'<t$. We claim that for $\alpha_1<\dots<\alpha_n$ in $S_3$ and $\sigma\in2^n$ the open set
+\[O_\sigma=\{y\in K:g(y)>\tfrac12;\ f_{\alpha_i}(y)<s'\text{ if }\sigma_i=0,\ f_{\alpha_i}(y)>t'\text{ if
+}\sigma_i=1\}\]
+is non-empty. By induction on $n$: $O_\emptyset=\pi_{\alpha_1}^{-1}[W_{\alpha_1}]\neq\emptyset$. For $n\ge1$ the
+functions defining $O_{\sigma|n-1}$ lie in $B_{\alpha_n}$, so $O_{\sigma|n-1}=\pi_{\alpha_n}^{-1}[V]$ for an open
+$V\subseteq K_{\alpha_n}$, non-empty since $O_{\sigma|n-1}$ is (induction hypothesis), with $V\subseteq W_{\alpha_n}\subseteq
+U_{\alpha_n}\subseteq V_{\alpha_n}(f_{\alpha_n};s,t)$. For $x\in V$ the fibre $\pi_{\alpha_n}^{-1}(x)\subseteq
+O_{\sigma|n-1}$ contains points where $f_{\alpha_n}\le s<s'$ and points where $f_{\alpha_n}\ge t>t'$, so both
+extensions of $\sigma|n-1$ give non-empty sets. Hence $(f_\alpha;s',t')_{\alpha\in S_3}$ is level-independent on $K$,
+and $K$ maps onto $[0,1]^{S_3}\cong[0,1]^\lambda$ by Lemma~\ref{r3c:lem:levels}, a contradiction. The set $S$ consists of
+the limit stages at which \emph{some} $f$ and \emph{some} $s<t$ fail, so one club serves all $f,s,t$.
+\end{proof}
+
+When $K=K_B$ is a compactification of $\omega$ and $c_0\subseteq B_\alpha$, the sets $V_\alpha(f;s,t)$ lie in the
+nowhere dense set $X_\alpha=X_{B_\alpha}$, so the content of Theorem~\ref{r3c:thm:thin} is the following relative form.
+
+\begin{corollary}\label{r3c:cor:thin}
+Let $(B_\alpha)_{\alpha<\lambda}$ be a $\lambda$-filtration of $C(K_B)\cong B$ with $c_0\subseteq B_0$, and suppose
+$K_B$ does not map onto $[0,1]^\lambda$. There is a club $C\subseteq\lambda$ such that for all $\alpha\in C$, $f\in B$
+and $\varepsilon>0$, the set $\partial^\varepsilon_\alpha f:=\partial^\varepsilon_\alpha\hat f$, which lies in $X_\alpha$, is
+nowhere dense in $X_\alpha$.
+In terms of $\omega$: for every $h\in B_\alpha$ with $\limsup_nh(n)>0$ there are $h'\in B_\alpha$ with
+$0\le h'\le1$ and $\limsup_nh'(n)=1$, and an interval $J$ of length at most $\varepsilon$, such that $h'(n)>0$ implies
+$h(n)>0$ and $f(n)\in J$; and this property, for all $h$ and all $\varepsilon$, is equivalent to the nowhere
+density of all $\partial^\varepsilon_\alpha f$ in $X_\alpha$.
+\end{corollary}
+
+\begin{proof}
+Let $\rho:C(K_B)\to C(X_B)$ be the restriction map, onto with kernel $c_0$ (Lemma~\ref{r3c:lem:dict}(b)), hence open.
+The algebras $\rho[B_\alpha]$ form a $\lambda$-filtration of $C(X_B)$: the image of a closed subspace containing
+$c_0$ is closed; for $S=\bigcup_{\beta<\gamma}B_\beta$ the closed set $\rho[\cl S]$ contains $\rho[S]$ and lies in
+$\cl\rho[S]$; densities do not increase. Two points of $X_B$ are identified by $\rho[B_\alpha]$ exactly when
+$\pi_\alpha$ identifies them, and $\pi_\alpha^{-1}[X_\alpha]=X_B$ (fibres over integers are singletons); so the space of
+$\rho[B_\alpha]$ is $X_\alpha$ with the same fibres, and its sets $\partial^\varepsilon$ are those of $K_\alpha$. A map
+of $X_B$ onto $[0,1]^\lambda$ would extend by Tietze's theorem to one of $K_B$. Theorem~\ref{r3c:thm:thin} gives the
+first statement.
+
+Form in terms of $\omega$, necessity: $W=\{\hat h>0\}\cap X_\alpha$ is non-empty and open in $X_\alpha$, so it contains a
+point $x_0\notin\partial^{\varepsilon/2}_\alpha f$. Take an open interval $J_0$ of length $<\varepsilon$ containing
+$\hat f[\pi_\alpha^{-1}(x_0)]$; then $O=K_\alpha\sm\pi_\alpha[K_B\sm\hat f^{-1}J_0]$ is an open neighbourhood of $x_0$.
+Let $\hat h'$ be an Urysohn function with $\hat h'(x_0)=1$ and support in $O\cap\{\hat h>0\}$, and $J=\cl J_0$. As $x_0$ is
+a limit of integers, $\limsup h'(n)=1$; if $h'(n)>0$ then $n\in O$, so $h(n)>0$ and $f(n)\in J_0$.
+Sufficiency: let $W\neq\emptyset$ be open in $X_\alpha$, $\tilde W\subseteq K_\alpha$ open with $\tilde W\cap X_\alpha=W$, and
+$\hat h$ an Urysohn function, positive at a point of $W$, with support in $\tilde W$. Take $h',J$. Infinitely many $n$
+have $h'(n)>\frac34$, and a cluster point lies in $W'=\{\hat h'>\frac12\}\cap X_\alpha$, which is open in $X_\alpha$. Each
+$x\in W'$ is a limit of integers $n$ with $h'(n)>\frac12$, hence with $h(n)>0$, so $x\in\cl\{\hat h>0\}\cap X_\alpha\subseteq W$.
+Every point of the fibre over $x$ is a limit of such integers, at which $f\in J$; so $\operatorname{diam}\hat f[\pi_\alpha^{-1}(x)]\le\varepsilon$
+and $W'\subseteq W$ misses $\partial^{2\varepsilon}_\alpha f$.
+\end{proof}
+
+\subsection{Lifting, and club stages}
+
+\begin{theorem}\label{r3c:thm:lift}
+Let $p:Y\to X$ be a continuous surjection of compact spaces, $(x_n)$ a non-trivial sequence converging to $x$, and
+$F=p^{-1}(x)$.
+\begin{enumerate}
+\item[(a)] If $F=\{y\}$, then every choice of $y_n\in p^{-1}(x_n)$ converges non-trivially to $y$.
+\item[(b)] If $Y$ has no non-trivial convergent sequence, then $S\cap F$ is infinite for every closed
+$S\subseteq Y$ with $x_n\in p[S]$ for infinitely many $n$. In particular $F$ is infinite, $F$ is an Efimov space
+of weight $\ge\sss$ if $Y$ is an Efimov space, and if $Y=K_B$, $X=K_A$ with $A\subseteq B$, $f\in B$ and $s<t$ are such
+that $x_n\in\pi_{B,A}[\{\hat f\le s\}]$ and $x_n\in\pi_{B,A}[\{\hat f\ge t\}]$ each for infinitely many $n$, then
+$x\in V_A(f;s,t)$ and $F\cap\{\hat f\le s\}$, $F\cap\{\hat f\ge t\}$ are infinite.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Cluster points of any choice $(y_n)$ map to cluster points of $(x_n)$, so lie in $F$. (a) follows; the $y_n$
+are distinct and differ from $y$ because the $x_n$ are distinct and differ from $x$. (b) Let $N$ be the infinite set
+and $y_n\in S\cap p^{-1}(x_n)$ ($n\in N$); its cluster points lie in $S\cap F$, which is therefore non-empty. If
+$S\cap F=\{z_1,\dots,z_k\}$, take open $U_j\ni z_j$ with pairwise disjoint closures. Only finitely many $y_n$ lie
+outside $\bigcup_jU_j$, so some $U_j$ contains $y_n$ for infinitely many $n\in N$; their only cluster point is $z_j$,
+so they converge to it, non-trivially, a contradiction. For the rest take $S=Y$, use Theorem~\ref{thm:booth} for
+the weight, and take $S=\{\hat f\le s\}$, $S=\{\hat f\ge t\}$ for the last clause.
+\end{proof}
+
+\begin{corollary}\label{r3c:cor:club}
+Let $A$ be an Efimov algebra.
+\begin{enumerate}
+\item[(i)] Let $c_0\subseteq A'\subseteq A$ be a closed subalgebra, $\pi=\pi_{A,A'}$, and $\mathrm{Lim}$ the set of limits in
+$X_{A'}$ of non-trivial convergent sequences of points of $X_{A'}$. For $x\in\mathrm{Lim}$ the fibre $\pi^{-1}(x)$ is an
+infinite Efimov space of weight $\ge\sss$, to which Theorem~\ref{r3c:thm:lift}(b) applies; and if $\pi^{-1}(\pi(y))=\{y\}$,
+then $\pi(y)\notin\mathrm{Lim}$.
+\item[(ii)] Suppose that $\cc$ is regular, let $(A_\alpha)_{\alpha<\cc}$ be a $\cc$-filtration of $A$ with $c_0\subseteq A_0$,
+and let $C$ be the club of Corollary~\ref{r3c:cor:thin}. Write $K_\alpha=K_{A_\alpha}$, $X_\alpha=X_{A_\alpha}$, and
+$\mathrm{Lim}_\alpha$ for the set $\mathrm{Lim}$ of $A'=A_\alpha$. For $\alpha\in C$:
+\begin{enumerate}
+\item[(a)] every $\partial^\varepsilon_\alpha f$ ($f\in A$) is closed and nowhere dense in $X_\alpha$, and every
+$\partial_\alpha f$ is meagre in $X_\alpha$;
+\item[(b)] $X_\alpha$ has no isolated points;
+\item[(c)] if moreover $\sss=\cc$, then $K_\alpha$ is sequentially compact and $\mathrm{Lim}_\alpha$ is dense in $X_\alpha$.
+\end{enumerate}
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) is Theorem~\ref{r3c:thm:lift} for $\pi$, as $K_A$ is an Efimov space. (ii) A $\cc$-filtration exists, since $A$ is a
+subspace of the metric space $\ell_\infty$, which has a dense set of size $\cc$ (the rational-valued sequences); and
+$K_A$ does not map onto $[0,1]^\cc$ (Corollary~\ref{r3c:cor:betaN}), so Corollary~\ref{r3c:cor:thin} applies and gives
+(a). (b) Let $x$ be isolated in $X_\alpha$ and choose an open $O\ni x$ in $K_\alpha$ with $\cl O\cap X_\alpha=\{x\}$. Then
+$N=O\cap\omega$ is infinite and every injective enumeration of $N$ converges to $x$ in $K_\alpha$. These integers do not
+converge in $K_A$, so by Theorem~\ref{r3c:thm:lift}(a) the fibre over $x$ is not a singleton; some $\hat f$ ($f\in A$) is not
+constant on it, and $x\in\partial^\varepsilon_\alpha f$ for some $\varepsilon>0$. As $\{x\}$ is open in $X_\alpha$, this
+contradicts (a). (c) A dense subset of $C(K_\alpha)$ of infinite size $\mu$ gives a base of size $\mu$ (the sets
+$\{\hat g>\frac12\}$ with $\hat g$ within $\frac13$ of Urysohn functions), so $w(K_\alpha)<\cc=\sss$ and $K_\alpha$ is
+sequentially compact by Theorem~\ref{thm:booth}. Given a non-empty open $W\subseteq X_\alpha$, choose an open
+$W'\subseteq K_\alpha$ meeting $X_\alpha$ with $\cl W'\cap X_\alpha\subseteq W$. By (b), $W'\cap X_\alpha$ is infinite, so it
+contains an injective sequence, which has a convergent subsequence with limit in $\cl W'\cap X_\alpha\subseteq W$.
+\end{proof}
+
+\subsection{Reduction to the zero-dimensional case}
+
+We do not know whether the existence of an Efimov space implies the existence of a zero-dimensional one. The
+following is what we can say.
+
+\begin{proposition}\label{r3c:prop:dichotomy}
+An Efimov space $K$ is either zero-dimensional or contains a non-degenerate continuum, and every non-degenerate
+continuum in $K$ is an Efimov space. Either $K$ has an infinite zero-dimensional closed subspace (which is then a
+zero-dimensional Efimov space), or every infinite closed subspace of $K$ has a non-degenerate component.
+\end{proposition}
+
+\begin{proof}
+A compact space is zero-dimensional if and only if its components are points; a non-degenerate continuum is
+infinite and closed, and an infinite closed subspace of an Efimov space is an Efimov space.
+\end{proof}
+
+A \emph{local $\pi$-base} at a point $u$ of a space $F$ is a family of non-empty open sets such that every
+neighbourhood of $u$ contains one of them; $\pi\chi(u,F)$ is the least size of one.
+
+\begin{lemma}\label{r3c:lem:pichar}
+\begin{enumerate}
+\item[(a)] If $q:F\to G$ is an irreducible continuous surjection of compact spaces, then $\pi\chi(u,F)\ge\pi\chi(q(u),G)$
+for every $u\in F$.
+\item[(b)] $\pi\chi(t,2^\kappa)\ge\kappa$ for every $t\in2^\kappa$ and infinite $\kappa$.
+\item[(c)] If $p:X\to Y$ is a continuous surjection of compact spaces and $p^{-1}(y)=\{u_1,\dots,u_k\}$ is finite,
+then $\pi\chi(u_i,X)\le\pi\chi(y,Y)$ for some $i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\mathcal V$ be a local $\pi$-base at $u$. For $V\in\mathcal V$ the set $q^\#(V)$ is non-empty and open
+(Lemma~\ref{lem:irred}) and contained in $q[V]$. If $W$ is a neighbourhood of $q(u)$, then $q^{-1}[W]$ contains some
+$V\in\mathcal V$, and $q^\#(V)\subseteq W$. (b) Fewer than $\kappa$ non-empty open sets contain basic open sets
+depending on fewer than $\kappa$ coordinates in all; for a coordinate $i$ outside them, $\{s:s_i=t_i\}$ contains none
+of them. (c) Fix disjoint open $U_j\ni u_j$ and a local $\pi$-base $\mathcal W$ at $y$ of size $\pi\chi(y,Y)$, and put
+$\mathcal G_j=\{p^{-1}[W]\cap U_j:W\in\mathcal W\}\sm\{\emptyset\}$. If no $\mathcal G_j$ is a local $\pi$-base at
+$u_j$, take open $O_j$ with $u_j\in O_j\subseteq U_j$ containing no member of $\mathcal G_j$. The set
+$p^\#(\bigcup_jO_j)=Y\sm p[X\sm\bigcup_jO_j]$ is an open neighbourhood of $y$, so contains some $W\in\mathcal W$; then
+$\emptyset\neq p^{-1}[W]\subseteq\bigcup_jO_j$, so $p^{-1}[W]$ meets some $O_j$, and $p^{-1}[W]\cap U_j=p^{-1}[W]\cap O_j$
+is a member of $\mathcal G_j$ inside $O_j$, a contradiction.
+\end{proof}
+
+We shall use the following statement for $\kappa=\cc$ as a \emph{hypothesis}:
+\begin{itemize}
+\item[$(\check S_\kappa)$] if $Y$ is compact and $\pi\chi(y,Y)\ge\kappa$ for every $y\in Y$, then $Y$ maps
+continuously onto $[0,1]^\kappa$.
+\end{itemize}
+It is attributed to Šapirovskiĭ\footnote{B.~\v Sapirovski\u\i, Maps onto Tikhonov cubes, \emph{Russian Math.\
+Surveys} 35:3 (1980) 145--156 (reference not checked).}, at least for regular $\kappa$; we did not confirm its exact
+statement or the cardinals it covers, and in particular we do not know whether it is available when $\cc$ is
+singular.
+
+\begin{theorem}\label{r3c:thm:finite}
+Let $p:Z\to K$ be a continuous surjection of compact spaces all of whose fibres are finite (with no uniform bound).
+\begin{enumerate}
+\item[(1)] If $K$ has no non-trivial convergent sequence, neither has $Z$.
+\item[(2)] If $Z$ contains a copy of $\beta\omega$, then $K$ has a closed subspace $Y$ with $\pi\chi(y,Y)\ge\cc$ for
+every $y\in Y$.
+\item[(3)] Assume $(\check S_\cc)$. If $Z$ contains a copy of $\beta\omega$, so does $K$. Hence a finite-to-one
+preimage of an Efimov space is an Efimov space.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The image of a non-trivial convergent sequence of $Z$ converges in $K$; since $K$ has no non-trivial
+convergent sequence, the image is eventually constant, so the sequence eventually lies in a finite fibre, which is absurd. (2) Let
+$E\subseteq Z$ be a copy of $\beta\omega$; $E$ maps onto $2^\cc$ (Lemma~\ref{r3c:lem:betaN}), and by
+Lemma~\ref{lem:irred} there is a closed $F\subseteq E$ with an irreducible map $q:F\to2^\cc$. By
+Lemma~\ref{r3c:lem:pichar}(a),(b), $\pi\chi(u,F)\ge\cc$ for all $u\in F$. $Y=p[F]$ is closed and $p|F$ has finite
+fibres, so $\pi\chi(y,Y)\ge\cc$ for all $y\in Y$ by Lemma~\ref{r3c:lem:pichar}(c). (3) By $(\check S_\cc)$, $Y$ maps
+onto $[0,1]^\cc$, so $K$ contains a copy of $\beta\omega$ by Lemma~\ref{r3c:lem:betaN}(b).
+\end{proof}
+
+Finiteness of the fibres is needed in (3): $\beta\omega$ maps onto $[0,1]$.
+
+\begin{theorem}\label{r3c:thm:reduction}
+Assume $(\check S_\cc)$. The following are equivalent.
+\begin{enumerate}
+\item[(a)] There is a zero-dimensional Efimov space.
+\item[(b)] Some Efimov space is a continuous image of a zero-dimensional compact space under a map with finite fibres.
+\item[(c)] Some Efimov space $K$ admits a continuous surjection $p:Z\to K$ from a zero-dimensional compact space $Z$
+none of whose fibres contains a copy of $\beta\omega$ or a non-trivial convergent sequence.
+\end{enumerate}
+Consequently, if there is no zero-dimensional Efimov space, then for every Efimov space $K$ and continuous surjection
+$p:Z\to K$ with $Z$ compact and zero-dimensional, either $Z$ has a non-trivial convergent sequence, which may be taken
+inside one fibre, or some fibre of $p$ contains a copy of $\beta\omega$.
+\end{theorem}
+
+\begin{proof}
+(a) implies (b) and (c) through the identity map, and (b) implies (a) by Theorem~\ref{r3c:thm:finite}(3). Assume (c).
+If all fibres are finite, $Z$ is an Efimov space by Theorem~\ref{r3c:thm:finite}(3); otherwise an infinite fibre is a
+zero-dimensional Efimov space. For the last statement, if $Z$ has no non-trivial convergent sequence and no fibre
+contains $\beta\omega$, then (c) holds, hence (a). A non-trivial convergent sequence of $Z$ has an image that converges
+in $K$, so is eventually constant, and a tail of the sequence lies in one fibre.
+\end{proof}
+
+The implication from (c) to (a) when some fibre is infinite, and the first two parts of Theorem~\ref{r3c:thm:finite},
+do not use $(\check S_\cc)$. Finite-dimensional Efimov spaces would be covered by the following statement, which we
+also use only as a hypothesis ($\dim$ is the covering dimension):
+\begin{itemize}
+\item[$(H_n)$] every compact space $K$ with $\dim K\le n$ is a continuous image of a compact zero-dimensional space
+under a map whose fibres have at most $n+1$ points.
+\end{itemize}
+For compact metrizable $K$ this is a theorem of Hurewicz\footnote{See, for instance, R.~Engelking, \emph{Theory of
+Dimensions, Finite and Infinite} (reference not checked).}; for non-metrizable compact spaces we did not find it in
+the literature. Only the finiteness of the fibres is used below.
+
+\begin{corollary}\label{r3c:cor:findim}
+Assume $(\check S_\cc)$ and $(H_n)$ for all $n$. If some Efimov space has an infinite closed subspace of finite covering
+dimension, there is a zero-dimensional Efimov space.
+\end{corollary}
+
+\begin{proof}
+The subspace $F$ is an Efimov space; by $(H_n)$ it is a finite-to-one image of an infinite compact zero-dimensional
+$Z$, which is an Efimov space by Theorem~\ref{r3c:thm:finite}(3).
+\end{proof}
+
+The following reduces $(H_n)$ for a given $K$ to a combinatorial condition, which we could not verify for
+non-metrizable $K$ (along a chain of covers, limit stages require a finite cover refining infinitely many
+earlier ones).
+
+\begin{lemma}\label{r3c:lem:covers}
+Let $K$ be compact and $(\mathcal C_d)_{d\in\mathbb D}$, over a directed set $\mathbb D$, finite closed covers of $K$ in
+which each point lies in at most $n+1$ members, with maps $\varphi_{de}:\mathcal C_e\to\mathcal C_d$ ($d\le e$) such
+that $C\subseteq\varphi_{de}(C)$, $\varphi_{dd}=\mathrm{id}$ and $\varphi_{de}\circ\varphi_{ef}=\varphi_{df}$, and such
+that every finite open cover of $K$ is refined by some $\mathcal C_d$. Then $K$ is the image of a compact
+zero-dimensional space under a continuous map with fibres of at most $n+1$ points.
+\end{lemma}
+
+\begin{proof}
+Let $Z$ be the set of $(x,(C_d)_d)\in K\times\prod_d\mathcal C_d$ (finite discrete factors) with $x\in C_d$ for all $d$
+and $\varphi_{de}(C_e)=C_d$ for $d\le e$; it is closed, hence compact. It maps onto $K$: for fixed $x$ the sets
+$\{C\in\mathcal C_d:x\in C\}$ are finite, non-empty and mapped into one another by the $\varphi_{de}$, so their inverse
+limit over the directed set is non-empty. The projection of $Z$ to $\prod_d\mathcal C_d$, which is zero-dimensional, is
+injective: if $x\neq x'$, some $\mathcal C_d$ refines $\{K\sm\{x\},K\sm\{x'\}\}$, so no $C_d$ contains both. Hence $Z$
+is zero-dimensional. If $n+2$ distinct threads passed through $x$, each pair would differ at some index, and, since
+$C_d=\varphi_{de}(C_e)$, at every larger index; at a common upper bound $e$ they would give $n+2$ members of
+$\mathcal C_e$ containing $x$.
+\end{proof}
+
+For closed $F\subseteq K$ let $Q(F)$ be the space of components of $F$ (a compact zero-dimensional space, since
+components of compact spaces are quasi-components) and $\kappa_F:F\to Q(F)$ the quotient map.
+
+\begin{proposition}\label{r3c:prop:components}
+Let $K$ be an Efimov space and $F\subseteq K$ closed. If $C_n\to C$ in $Q(F)$ with the $C_n$ distinct, then for every
+choice $z_n\in C_n$ and every infinite $N\subseteq\omega$ with $D=\{z_n:n\in N\}$ discrete, $\cl D\sm D$ is an infinite
+closed subset of $C$; so $C$ is a non-degenerate continuum containing an infinite Efimov space. If there is no
+zero-dimensional Efimov space, then each $Q(F)$ is finite or has a non-trivial convergent sequence.
+\end{proposition}
+
+\begin{proof}
+Let $w\notin C$. As $C$ is a quasi-component, some clopen $U\subseteq F$ contains $C$ and not $w$; $U$ is a union of
+components, so $\kappa_F[U]$ is an open neighbourhood of $C$, hence $C_n\subseteq U$ and $z_n\in U$ for almost all $n$, and $w$ is not a
+cluster point of $(z_n)$. So all cluster points lie in $C$. Points of $D$ are isolated in $\cl D$, so $\cl D\sm D$ is
+closed, and its points are cluster points of $(z_n)_{n\in N}$, so lie in $C$. If $\cl D\sm D=\{w_1,\dots,w_k\}$ (it is
+non-empty), take open $V_j\ni w_j$ with disjoint closures: almost all $z_n$, $n\in N$, lie in $\bigcup_jV_j$ (infinitely many
+others would accumulate at a point of $\cl D\sm D$ outside $\bigcup_jV_j$), so some $V_j$ contains infinitely many,
+which converge to $w_j$ non-trivially, a contradiction. For the last sentence, $Q(F)$ is a continuous image of $F$, so
+contains no copy of $\beta\omega$ (Lemma~\ref{r3c:lem:betaN}(a)); infinite and without non-trivial convergent sequences
+it would be a zero-dimensional Efimov space.
+\end{proof}
+
+\begin{remark}[open question]\label{r3c:rem:open-reduction}
+Does the existence of an Efimov space imply that of a zero-dimensional one? Under $(\check S_\cc)$ this is equivalent
+to asking whether some Efimov space is a finite-to-one image of a zero-dimensional compact space
+(Theorem~\ref{r3c:thm:reduction}). In a model with Efimov spaces but none that is zero-dimensional, every Efimov space
+would have the properties of Propositions~\ref{r3c:prop:dichotomy} and~\ref{r3c:prop:components} hereditarily, and,
+under $(\check S_\cc)$ and $(H_n)$ for all $n$, every infinite closed subspace of it would be infinite-dimensional.
+\end{remark}
+
+\section{Separated branches of tree systems}\label{r3c:sec:KS}
+
+The proof of Theorem~\ref{thm:KS} uses a single countable configuration of elements and one clean split for each
+of its branches. We isolate what it needs and what it cannot give.
+
+Throughout, $B$ is a Boolean algebra. An \emph{antichain} is a sequence $(e_n)_{n<\omega}$ of non-zero pairwise
+disjoint elements; for $b\in B$ put $C^+(b)=\{n:e_n\le b\}$ and $C^-(b)=\{n:e_n\wedge b=0\}$, so that $b$ cleanly
+splits $(e_n)$ if and only if both are infinite. A \emph{tree system} in $B$ is a family $(a_s)_{s\in2^{<\omega}}$ with
+\begin{itemize}
+\item[(i)] $a_s\wedge a_t=0$ for $s\subsetneq t$, and
+\item[(ii)] $a_{u_1}\wedge\dots\wedge a_{u_k}\neq0$ whenever $u_1,\dots,u_k$ ($k\ge1$) are pairwise incomparable,
+\end{itemize}
+that is, (a) and (b) of Lemma~\ref{lem:tree}; one exists whenever $\St(B)$ is not scattered
+(Lemma~\ref{lem:tree-embed}), in particular whenever $B$ is infinite and $\St(B)$ has no non-trivial convergent
+sequence (Lemma~\ref{lem:scattered-seq}). For a branch $x\in2^\omega$ the \emph{branch antichain}
+$(a_{x|n})_{n<\omega}$ is an antichain by (i) and (ii); $X_{\mathrm{sep}}(a)$ is the set of branches whose branch
+antichain is cleanly split by some element of $B$.
+
+\subsection{The local form}
+
+\begin{theorem}\label{r3c:thm:local}
+Let $K$ be compact, $(F_u)_{u\in S}$ non-empty closed subsets of $K$, and $\mathcal X$ a family of subsets of $S$
+with the \emph{eventual meeting property}: for distinct $X_1,\dots,X_k\in\mathcal X$ there are finite $E_i\subseteq X_i$
+such that $F_{u_1}\cap\dots\cap F_{u_k}\neq\emptyset$ whenever $u_i\in X_i\sm E_i$. Suppose that for each $X\in\mathcal X$
+there is a clopen $b_X\subseteq K$ with $F_u\subseteq b_X$ for infinitely many $u\in X$ and $F_u\cap b_X=\emptyset$ for
+infinitely many $u\in X$. Then $X\mapsto b_X$ is injective, $\{b_X:X\in\mathcal X\}$ is independent in $\Clop(K)$, and
+$K$ maps continuously onto $2^{\mathcal X}$.
+\end{theorem}
+
+\begin{proof}
+Given distinct $X_1,\dots,X_k$ and signs, take the $E_i$ and choose $u_i\in X_i\sm E_i$ with $F_{u_i}\subseteq b_{X_i}$
+or $F_{u_i}\cap b_{X_i}=\emptyset$ as the sign requires; then $\emptyset\neq\bigcap_iF_{u_i}$ lies in the required
+Boolean combination. With $k=2$ and opposite signs this gives injectivity. The map $k\mapsto(\chi_{b_X}(k))_X$ has
+compact image meeting every basic cylinder, so it is onto $2^{\mathcal X}$.
+\end{proof}
+
+\begin{corollary}\label{r3c:cor:branches}
+For every tree system $(a_s)$ in $B$, $B$ has an independent family of size $|X_{\mathrm{sep}}(a)|$. So if
+$|X_{\mathrm{sep}}(a)|=\cc$, $\St(B)$ contains a copy of $\beta\omega$, and if $X_{\mathrm{sep}}(a)$ is uncountable,
+$\St(B)$ maps onto $2^{\omega_1}$. If $B$ has no independent family of size $\kappa$, then $|X_{\mathrm{sep}}(a)|<\kappa$
+for every tree system.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{r3c:thm:local} to $K=\St(B)$, $F_u=[a_u]$ and $\mathcal X=\{\{x|n:n<\omega\}:x\in X_{\mathrm{sep}}(a)\}$:
+for distinct branches $x_1,\dots,x_k$ take $m$ with the $x_i|m$ distinct and $E_i=\{x_i|n:n<m\}$; nodes $x_i|n_i$ with
+$n_i\ge m$ are pairwise incomparable, so (ii) applies. A map of $\St(B)$ onto $2^\cc$ gives a copy of $\beta\omega$ by
+Lemma~\ref{r3c:lem:betaN}(b).
+\end{proof}
+
+Theorem~\ref{thm:KS} is the case in which every branch antichain is cleanly split. Applying
+Theorem~\ref{r3c:thm:local} to a closed $Z\subseteq\St(B)$ with $F_u=[a_u]\cap Z$ gives a version modulo an ideal: for
+$\Fin\subseteq B\le\mathcal P(\omega)$ and $Z=\St(B)\sm\omega$, separation modulo finite ($a_{x|n}\As b$ for infinitely
+many $n$ and $a_{x|n}\cap b$ finite for infinitely many $n$) yields an independent family in $B/\Fin$, provided that
+meets of finitely many pairwise incomparable nodes are infinite.
+
+\begin{proposition}\label{r3c:prop:one-branch}
+Let $(a_s)$ satisfy (ii) for $k\le2$, $b\in B$, $U^+=\{u:a_u\le b\}$ and $U^-=\{v:a_v\wedge b=0\}$.
+\begin{enumerate}
+\item[(a)] Every $u\in U^+$ is comparable with every $v\in U^-$.
+\item[(b)] If $U^+$ and $U^-$ both contain infinitely many initial segments of a branch $x$, then $U^+\cup U^-\subseteq
+\{x|n:n<\omega\}$. In particular $b$ cleanly splits at most one branch antichain.
+\item[(c)] If for every $m$ there are $u\in U^+$ and $v\in U^-$ extending $x|m$, then $b$ cleanly splits the branch
+antichain of $x$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $U^+\cap U^-=\emptyset$, as $a_u\neq0$; incomparable $u,v$ would give $0\neq a_u\wedge a_v\le b\wedge-b$.
+(b) For $w\in U^+$ pick $x|n\in U^-$ with $n>|w|$; by (a) $w\subseteq x|n$. Symmetrically for $w\in U^-$. Two distinct
+branches would each contain almost all of the infinite set $U^+\cup U^-$. (c) Pick $u_m\in U^+$, $v_m\in U^-$ extending
+$x|m$. For $m'>|u_m|$, $v_{m'}\supseteq x|m'$ is comparable with $u_m$ and longer, so $u_m\subseteq x|m'$; thus every $u_m$,
+and likewise every $v_m$, is an initial segment of $x$, of length $\ge m$.
+\end{proof}
+
+\begin{proposition}\label{r3c:prop:free}
+Let $A$ be a Boolean algebra, $D$ a non-trivial Boolean algebra, and $A\otimes D$ their free product. An antichain of
+$A$ is cleanly split in $A\otimes D$ if and only if it is cleanly split in $A$. Consequently, in the free algebra
+$\mathrm{Fr}(\cc)$ on $\cc$ generators, whose Stone space $2^\cc$ contains a copy of $\beta\omega$, every tree system has
+only countably many separated branches.
+\end{proposition}
+
+\begin{proof}
+Write $b\in A\otimes D$ as $\bigvee_{j\le r}(c_j\wedge d_j)$ with $c_j\in A$ and $\{d_j\}$ a partition of unity in $D$
+into non-zero elements. In a free product $a\wedge d=0$ with $a\in A$, $0\neq d\in D$ forces $a=0$; so for $a\in A$,
+$a\le b$ if and only if $a\wedge-c_j\wedge d_j=0$ for all $j$, if and only if $a\le b^+:=\bigwedge_jc_j$, and likewise
+$a\wedge b=0$ if and only if $a\le b^-:=\bigwedge_j-c_j\le-b^+$. Hence $C^+(b)=C^+(b^+)$ and $C^-(b)\subseteq C^-(b^+)$,
+and $b^+\in A$ cleanly splits whatever $b$ does. A tree system of $\mathrm{Fr}(\cc)$ lies in $\mathrm{Fr}(I)$ for a
+countable $I$, $\mathrm{Fr}(\cc)=\mathrm{Fr}(I)\otimes\mathrm{Fr}(\cc\sm I)$, and each of the countably many elements of
+$\mathrm{Fr}(I)$ cleanly splits at most one branch antichain (Proposition~\ref{r3c:prop:one-branch}(b)).
+\end{proof}
+
+So ``some tree system has $\cc$ separated branches'' is sufficient for an independent family of size $\cc$ but not
+necessary, and a proof of the non-existence of zero-dimensional Efimov spaces along the lines of Theorem~\ref{thm:KS}
+would have to establish:
+\begin{itemize}
+\item[(KS-sep)] every infinite Boolean algebra whose Stone space has no non-trivial convergent sequence has a tree
+system with $\cc$ separated branches.
+\end{itemize}
+By Corollary~\ref{r3c:cor:branches}, (KS-sep) implies that there is no zero-dimensional Efimov space, so it fails under
+$\bb=\cc$, where zero-dimensional Efimov spaces exist~\cite{DS}. More is true: under CH, $\cc=\omega_1$, so in the algebra of a
+zero-dimensional Efimov space every tree system has only countably many separated branches
+(Corollary~\ref{r3c:cor:branches}). Hence even ``no non-trivial convergent sequence implies that some tree system has
+uncountably many separated branches'' is not a theorem of ZFC.
+
+\subsection{Limit sets of antichains}
+
+For an antichain $(e_n)$ of $B$, regarded as clopen sets of $K=\St(B)$, put
+$L_{\mathcal U}=\bigcap_{M\in\mathcal U}\cl\bigcup_{n\in M}e_n$ for a non-principal ultrafilter $\mathcal U$ on $\omega$,
+and $L_M=\bigcap_k\cl\bigcup_{n\in M,n>k}e_n$ for infinite $M\subseteq\omega$. These are non-empty and compact, and
+$L_M\cap e_k=\emptyset$ for every $k$, since $e_k$ is clopen and disjoint from $\bigcup_{n>k}e_n$.
+
+\begin{proposition}\label{r3c:prop:limitsets}
+$L_M=\bigcup_{\mathcal U\ni M}L_{\mathcal U}$, and the following are equivalent: $(e_n)$ is not cleanly split;
+$L_{\mathcal U}\cap L_{\mathcal V}\neq\emptyset$ for all non-principal $\mathcal U,\mathcal V$; $L_M\cap L_N\neq\emptyset$ for
+all infinite disjoint $M,N$. In particular, if some point has every neighbourhood meeting $e_n$ for almost all $n$, then
+$(e_n)$ is not cleanly split.
+\end{proposition}
+
+\begin{proof}
+If $M\in\mathcal U$, every $M\sm k$ lies in $\mathcal U$, so $L_{\mathcal U}\subseteq L_M$. Conversely let $p\in L_M$. Then
+$\mathcal I=\{N:p\notin\cl\bigcup_{n\in N}e_n\}$ is an ideal containing the finite sets (as $p$ lies in no $e_k$) and not
+$M$, so some ultrafilter $\mathcal U\ni M$ is disjoint from $\mathcal I$; it is non-principal and $p\in L_{\mathcal U}$.
+
+If $b$ cleanly splits, take $\mathcal U\ni C^+(b)$ and $\mathcal V\ni C^-(b)$; then $L_{\mathcal U}\subseteq[b]$ and
+$L_{\mathcal V}\cap[b]=\emptyset$, and also $L_{C^+(b)}\cap L_{C^-(b)}=\emptyset$. Conversely, if
+$L_{\mathcal U}\cap L_{\mathcal V}=\emptyset$, take a clopen $W=[b]$ containing $L_{\mathcal U}$ and missing
+$L_{\mathcal V}$. The closed sets $\cl\bigcup_{n\in M}e_n\sm W$ ($M\in\mathcal U$) are directed downwards with empty
+intersection, so one is empty: $e_n\le b$ for $n$ in some $M\in\mathcal U$. Likewise $e_n\wedge b=0$ for $n$ in some
+$N\in\mathcal V$, and $b$ cleanly splits $(e_n)$. If $L_M\cap L_N=\emptyset$, any $\mathcal U\ni M$, $\mathcal V\ni N$ have
+$L_{\mathcal U}\cap L_{\mathcal V}=\emptyset$. The last sentence holds because such a point lies in every $L_{\mathcal U}$.
+\end{proof}
+
+\begin{proposition}\label{r3c:prop:exact-gap}
+The following are equivalent:
+\begin{enumerate}
+\item[(a)] $\St(B)$ has no non-trivial convergent sequence;
+\item[(b)] for every antichain $(e_n)$ and every choice of $y_n\in[e_n]$ some $b\in B$ has $y_n\in[b]$ for infinitely many
+$n$ and $y_n\notin[b]$ for infinitely many $n$;
+\item[(c)] for every antichain $(e_n)$ and every choice of $y_n\in[e_n]$ there are disjoint infinite $M^+,M^-$ and $b\in B$
+such that $b$ cleanly splits the antichain $(e'_n)_{n\in M^+\cup M^-}$, where $e'_n=e_n\wedge b$ for $n\in M^+$ and
+$e'_n=e_n\wedge-b$ for $n\in M^-$, and $y_n\in[e'_n]$ for all $n\in M^+\cup M^-$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a)$\Rightarrow$(b): if no $b$ splits the injective sequence $(y_n)$, then $\{b:y_n\in[b]\text{ for almost all }n\}$ is
+an ultrafilter to which $(y_n)$ converges; deleting at most one term gives a non-trivial convergent sequence. (b)$\Rightarrow$(c): let $M^+=\{n:y_n\in[b]\}$ and $M^-$ its complement.
+(c)$\Rightarrow$(a): let $y_n\to y$ non-trivially. Since a clopen set missing $y$ contains only finitely many $y_n$, we can
+choose $n_0<n_1<\cdots$ and pairwise disjoint clopen $e_k\ni y_{n_k}$ with $y\notin e_k$ (take $e_k$ disjoint from the
+union of the earlier ones). A $b$ as in (c) has $y_{n_k}\in[b]$ for infinitely many $k$ and $y_{n_k}\notin[b]$ for
+infinitely many $k$, contradicting convergence.
+\end{proof}
+
+Thus the absence of convergent sequences gives clean splitting only of refinements chosen through given points, while
+Theorem~\ref{r3c:thm:local} needs clean splitting of the given elements, that is (Proposition~\ref{r3c:prop:limitsets}),
+two disjoint limit sets.
+
+\begin{proposition}\label{r3c:prop:nolimit}
+Suppose $\St(B)$ has no non-trivial convergent sequence, and let $(e_n)$ be an antichain.
+\begin{enumerate}
+\item[(a)] For every infinite $M$ and every choice $y_n\in[e_n]$, the sequence $(y_n)_{n\in M}$ has infinitely many cluster
+points, all in $L_M$; in particular $L_M$ is infinite.
+\item[(b)] If $(e_n)$ is not cleanly split, all limit sets $L_{\mathcal U}$ that are singletons are equal, and the set of
+$\mathcal U$ with $|L_{\mathcal U}|=1$ contains no set $\{\mathcal U:M\in\mathcal U\}$ ($M$ infinite), that is, it has empty
+interior in $\omega^*$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Cluster points lie in $L_M$. If there were only finitely many, say $p_1$, \dots, $p_k$, take disjoint clopen $W_i\ni p_i$;
+almost all $y_n$ ($n\in M$) lie in $\bigcup_iW_i$, so some $W_i$ contains infinitely many, which converge to $p_i$,
+non-trivially as the $y_n$ are distinct. (b) Two singleton limit sets meet
+(Proposition~\ref{r3c:prop:limitsets}), so they coincide, say with $\{p\}$. If $L_{\mathcal U}=\{p\}$ for all $\mathcal U\ni M$, then for any choice $y_n\in[e_n]$ every
+$\mathcal U$-limit of $(y_n)_{n\in M}$ is $p$, since it lies in $L_{\mathcal U}$; hence $(y_n)_{n\in M}$ converges to
+$p$, which is absurd.
+\end{proof}
+
+The second half of the proof of (b) does not use that $(e_n)$ is not cleanly split: if $\St(B)$ has no non-trivial
+convergent sequence, no antichain of $B$ has all its limit sets $L_{\mathcal U}$, $\mathcal U\ni M$, equal to one and
+the same single point.
+
+\begin{lemma}\label{r3c:lem:small}
+If $|A|<\sss$, every antichain $(e_n)$ of $A$ has an infinite $M$ such that every $a\in A$ satisfies exactly one of: $e_n\le a$
+for almost all $n\in M$; $e_n\wedge a=0$ for almost all $n\in M$; $e_n\wedge a\neq0\neq e_n\wedge-a$ for almost all $n\in M$.
+In particular $(e_n)_{n\in M}$ is not cleanly split in $A$, and the sets $L_{\mathcal U}$, $\mathcal U\ni M$, all coincide.
+\end{lemma}
+
+\begin{proof}
+The fewer than $\sss$ sets $C^+(a)$, $C^-(a)$ and $\omega\sm(C^+(a)\cup C^-(a))$ ($a\in A$) do not split some infinite $M$;
+as the three sets partition $\omega$, $M$ is almost contained in exactly one of them. A clean split would put infinitely
+many $n\in M$ in each of the first two. A point $p$ lies in $L_{\mathcal U}$ if and only if $\{n:e_n\wedge a\neq0\}\in\mathcal U$
+for every $a\in p$, and for $\mathcal U\ni M$ this depends only on whether $\{n\in M:e_n\wedge a\neq0\}$ is cofinite in $M$.
+\end{proof}
+
+So the weak subsequential separation property of~\cite{KS} needs $|A|\ge\sss$ (and Theorem~\ref{thm:KS} improves this to
+$|A|\ge\cc$).
+
+\begin{lemma}\label{r3c:lem:ext-split}
+Let $A\le B$, let $(e_n)$ be an antichain of $A$, and let $b\in B$ cleanly split it with $C^+(b)\supseteq M^+$ and
+$C^-(b)\supseteq M^-$. With limit sets computed in $\St(A)$, $L_{M^+}\cap L_{M^-}\subseteq N_A(b)$; and every $L_M$ is
+nowhere dense in $\St(A)$.
+\end{lemma}
+
+\begin{proof}
+Let $\pi=\pi_{B,A}$. By Lemma~\ref{lem:split-basic}(1), $N_A(b)=\pi[[b]]\cap\pi[[-b]]$. The closed set $\pi[[b]]$
+contains $\pi[[e_n]]=[e_n]$ for $n\in M^+$, hence $L_{M^+}$; likewise $\pi[[-b]]\supseteq L_{M^-}$. A non-empty open
+subset of $L_M\subseteq\cl\bigcup_{n\in M}e_n$ would meet some $e_k$, but $L_M\cap e_k=\emptyset$.
+\end{proof}
+
+\subsection{The tree algebra and chains of minimal extensions}
+
+\begin{proposition}\label{r3c:prop:treealg}
+Let $Q$ be the algebra of Lemma~\ref{lem:tree}. $\St(Q)$ is homeomorphic to the closed subspace $\mathcal A$ of
+$2^{2^{<\omega}}$ consisting of the antichains of the tree $2^{<\omega}$ (sets of pairwise incomparable nodes), with
+$[q_s]$ corresponding to $\{S:s\in S\}$. For every branch $x$ and every non-principal $\mathcal U$, the limit set
+$L_{\mathcal U}$ of the branch antichain $(q_{x|n})$ is the set
+$A_x=\{S\in\mathcal A:S\text{ contains no initial segment of }x\}$, a perfect set. In particular the branch antichain is not cleanly split in $Q$.
+\end{proposition}
+
+\begin{proof}
+An ultrafilter $y$ of $Q$ is determined by $S_y=\{s:q_s\in y\}$, which is an antichain of the tree by
+Lemma~\ref{lem:tree}(a). Conversely an antichain $S$ defines a homomorphism of the free algebra to $2$ vanishing on the
+generators $D_s\wedge D_t$ ($s\subsetneq t$) of the ideal, hence a homomorphism $Q\to2$. The bijection $y\mapsto S_y$ is
+continuous from a compact space, so it is a homeomorphism onto the closed set $\mathcal A$.
+
+A basic neighbourhood of $S$ is given by finite $P\subseteq S$ and finite $R$ disjoint from $S$. If $x|k\in S$, the
+neighbourhood $\{T:x|k\in T\}$ contains no antichain containing $x|n$ with $n>k$, so $S\notin L_{\mathcal U}$. If $S\in A_x$
+and $n$ exceeds all lengths in $P\cup R$, then $P\cup\{x|n\}$ is an antichain (no $p\in P$ is an initial segment of $x$, and
+$x|n\not\subseteq p$ by length) in the neighbourhood and in $[q_{x|n}]$; so $S\in\cl\bigcup_{n\in N}[q_{x|n}]$ for every
+infinite $N$, and $S\in L_{\mathcal U}$. $A_x$ is closed and non-empty ($\emptyset\in A_x$). It has no isolated point: for $n$
+beyond all lengths in $P\cup R$, $t_n=(x|n)^\frown(1-x(n))$ is incomparable with every $p\in P$ ($p\subseteq t_n$ would make
+$p$ an initial segment of $x$, and $t_n\not\subseteq p$ by length), is not in $R$, and is not an initial segment of $x$; so the
+distinct points $P\cup\{t_n\}$ lie in $A_x$ and in the neighbourhood. The last sentence follows from
+Proposition~\ref{r3c:prop:limitsets}.
+\end{proof}
+
+\begin{proposition}\label{r3c:prop:minimal}
+Let $(B_\alpha)_{\alpha\le\theta}$ be a continuous chain in which each $B_{\alpha+1}$ is $B_\alpha$ or a minimal extension
+$B_\alpha[b_\alpha]$ with split point $p_\alpha$. Limit sets computed in $\St(B_\gamma)$ carry a superscript $\gamma$.
+\begin{enumerate}
+\item[(a)] Let $(e_n)$ be an antichain of $B_{\alpha_0}$ cleanly split in $B_\theta$ but not in $B_{\alpha_0}$. Then there
+are $\delta\ge\alpha_0$ with $B_{\delta+1}\neq B_\delta$ and non-principal $\mathcal U,\mathcal V$ with
+$L^\delta_{\mathcal U}\cap L^\delta_{\mathcal V}=\{p_\delta\}$ and $L^{\delta+1}_{\mathcal U}\cap L^{\delta+1}_{\mathcal
+V}=\emptyset$.
+\item[(b)] If $B_0$ has no uncountable independent family (for instance, if $B_0$ is countable), then every tree system in
+$B_\theta$ has only countably many separated branches.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By Proposition~\ref{r3c:prop:limitsets} there are $\mathcal U,\mathcal V$ with $L^\theta_{\mathcal U}\cap
+L^\theta_{\mathcal V}=\emptyset$; put $O_\gamma=L^\gamma_{\mathcal U}\cap L^\gamma_{\mathcal V}$ for $\alpha_0\le\gamma\le\theta$.
+For $\beta\le\gamma$ the projection $\pi^\gamma_\beta$ maps $\cl\bigcup_{n\in M}[e_n]$ onto its counterpart (it is closed and
+$\pi^\gamma_\beta[[e_n]]=[e_n]$) and commutes with intersections of downward directed families of compact sets, so
+$\pi^\gamma_\beta[L^\gamma_{\mathcal U}]=L^\beta_{\mathcal U}$ and $\pi^\gamma_\beta[O_\gamma]\subseteq O_\beta$. At a limit
+$\gamma$ of any cofinality, $L^\gamma_{\mathcal U}=\bigcap_{\alpha_0\le\beta<\gamma}(\pi^\gamma_\beta)^{-1}[L^\beta_{\mathcal U}]$:
+if $p\notin L^\gamma_{\mathcal U}$, some $c\in p$ and $M\in\mathcal U$ have $c\wedge e_n=0$ for $n\in M$, and $c\in B_\beta$ for
+some $\beta$ with $\alpha_0\le\beta<\gamma$; then $\pi^\gamma_\beta(p)\in[c]$, which misses
+$\bigcup_{n\in M}[e_n]$, so $\pi^\gamma_\beta(p)\notin L^\beta_{\mathcal U}$. Hence $O_\gamma=\bigcap_\beta(\pi^\gamma_\beta)^{-1}[O_\beta]$, a decreasing intersection of compact sets,
+non-empty if all $O_\beta$ ($\beta<\gamma$) are. The least $\gamma$ with $O_\gamma=\emptyset$ is therefore $>\alpha_0$
+(Proposition~\ref{r3c:prop:limitsets} in $B_{\alpha_0}$) and not a limit, so $\gamma=\delta+1$, and $B_{\delta+1}\neq B_\delta$ since $O_{\delta+1}\neq O_\delta$.
+The projection $\St(B_{\delta+1})\to\St(B_\delta)$ is injective off $p_\delta$ (Lemma~\ref{lem:split-basic}(4)), and the unique
+preimage of a point $q\in O_\delta\sm\{p_\delta\}$ would lie in $L^{\delta+1}_{\mathcal U}$ and $L^{\delta+1}_{\mathcal V}$, which
+map onto $L^\delta_{\mathcal U}$, $L^\delta_{\mathcal V}$. So $\emptyset\neq O_\delta\subseteq\{p_\delta\}$.
+(b) A minimal step has a one-point, hence scattered, split set, so $B_\theta$ has no uncountable independent family by
+Theorem~\ref{thm:G1}; apply Corollary~\ref{r3c:cor:branches}.
+\end{proof}
+
+The hypothesis on $B_0$ in (b) cannot be dropped: in $B_0=\mathcal P(\omega)/\Fin$ (with $\theta=0$) every antichain
+$([e_n])$ is cleanly split (put $e'_n=e_n\sm\bigcup_{m<n}e_m$ and $b=\bigcup_{n\text{ even}}e'_n$), so for a tree system,
+which exists since $\omega^*$ is not scattered, all $\cc$ branches are separated. By (a), in a chain of minimal extensions an
+antichain becomes cleanly split only at a step whose split point is the whole common part of two of its limit sets;
+by Proposition~\ref{r3c:prop:treealg}, in the tree algebra $Q$ itself the limit sets of every branch antichain are
+perfect sets.
+
+\begin{remark}[open questions]\label{r3c:rem:open-KS}
+Is (KS-sep) consistent? (A model of it has no zero-dimensional Efimov space.) In a model of $\bb<\sss=\cc$, does every
+infinite Boolean algebra whose Stone space has no non-trivial convergent sequence have a tree system with uncountably
+many separated branches?
+\end{remark}

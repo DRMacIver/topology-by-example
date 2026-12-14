@@ -1,0 +1,1161 @@
+\section{Reductions, thin filtrations, and scattered moves in the game}\label{r3g:sec}
+
+This section collects further results. Subsection~\ref{r3g:ss-red} reduces the zero-dimensional case of
+Efimov's problem to subalgebras of $\mathcal P(\omega)$. Subsection~\ref{r3g:ss-thin} shows that in an
+algebra without large independent families, club many stages of a filtration see every element through a
+nowhere dense split set. Subsection~\ref{r3g:ss-lift} treats lifts of convergent sequences, and
+Subsection~\ref{r3g:ss-base} ultrafilters with a $\subseteq^*$-decreasing base.
+Subsections~\ref{r3g:ss-steps}--\ref{r3g:ss-commit} return to the game of Section~\ref{sec:game}: every
+target in every position is destroyed by a one-generator step with scattered split set, but such a step
+is a move of the game only when its split set is a single point. Allowing scattered moves turns the
+difficulty into a problem of commitments in the tree of plays, which we analyse at the strip position.
+Subsection~\ref{r3g:ss-open} lists the questions left open.
+
+Throughout, compact spaces are Hausdorff, and for $B\le C$ we write $\pi=\pi_{C,B}$ as in
+Section~\ref{sec:prelim}. If $\Fin\subseteq B\le\mathcal P(\omega)$, we identify $n\in\omega$ with the
+principal ultrafilter at $n$. The non-principal ultrafilters form the closed set $\St(B)\sm\omega$, which
+is identified with $\St(B/\Fin)$ via $v\mapsto\{c/\Fin:c\in v\}$. A \emph{lift} of a sequence $(p_n)$ in
+$\St(B)$ to $\St(C)$ is a sequence $(q_n)$ with $\pi(q_n)=p_n$. An element $x$ \emph{decides} a point
+$v\in\St(B)$ if $v\notin N_B(x)$, that is, if some $c\in v$ has $c\le x$ or $c\le-x$.
+
+\subsection{\texorpdfstring{Reduction to subalgebras of $\mathcal P(\omega)$}{Reduction to subalgebras of P(omega)}}\label{r3g:ss-red}
+
+\begin{proposition}\label{r3g:prop-betaN}
+For a compact space $K$ the following are equivalent:
+\begin{enumerate}
+\item[(a)] $K$ contains a copy of $\beta\omega$;
+\item[(b)] some closed subspace of $K$ maps continuously onto $2^\cc$;
+\item[(c)] $K$ maps continuously onto $[0,1]^\cc$.
+\end{enumerate}
+If $K$ is zero-dimensional, they are also equivalent to (d) $K$ maps continuously onto $2^\cc$, and to
+(e) $\Clop(K)$ has an independent family of size $\cc$.
+\end{proposition}
+
+\begin{proof}
+Two facts. (F1) $\beta\omega$ embeds in $2^\cc$: the map $u\mapsto(\chi_{[A]}(u))_{A\subseteq\omega}$ is
+continuous and injective. (F2) $\beta\omega$ maps onto $2^\cc$ and onto $[0,1]^\cc$. Take an independent
+family $\{A_\xi:\xi<\cc\}\subseteq\mathcal P(\omega)$ (Lemma~\ref{lem:indepPomega}). The map
+$u\mapsto(\chi_{[A_\xi]}(u))_\xi$ has compact image, and the image is dense because every cylinder $[s]$
+contains the image of an integer in $\bigcap_{\xi\in\dom s}A_\xi^{s(\xi)}$. So it maps onto $2^\cc$. Since $[0,1]$ is a continuous image of
+$2^\omega$, the space $[0,1]^\cc$ is a continuous image of $(2^\omega)^\cc\cong2^\cc$.
+
+$(*)$ \emph{If $F\subseteq K$ is closed, $G:F\to T$ is a continuous surjection and $T$ contains a copy of
+$\beta\omega$, then so does $K$.} Let $h_0:\beta\omega\to T$ be an embedding, choose $k_n\in F$ with
+$G(k_n)=h_0(n)$, and let $h:\beta\omega\to F$ extend $n\mapsto k_n$. Then $G\circ h$ and $h_0$ agree on the
+dense set $\omega$, hence everywhere. So $h$ is injective, hence an embedding.
+
+(a)$\Rightarrow$(c): let $E\subseteq K$ be a copy of $\beta\omega$ and $g:E\to[0,1]^\cc$ onto (F2). Extend
+each coordinate of $g$ to $K$ by Tietze's theorem; the product map extends $g$, so it is onto.
+(c)$\Rightarrow$(a): $[0,1]^\cc\supseteq\{0,1\}^\cc$, which contains a copy of $\beta\omega$ by (F1); apply
+$(*)$ with $F=K$. (a)$\Rightarrow$(b) is (F2), and (b)$\Rightarrow$(a) is $(*)$ with $T=2^\cc$ and (F1).
+
+Let $K$ be zero-dimensional. (d)$\Rightarrow$(b) is trivial. (e)$\Rightarrow$(d): for an independent
+family $\{a_\xi:\xi<\cc\}\subseteq\Clop(K)$ let $\Phi(x)(\xi)=1$ iff $x\in a_\xi$. Then $\Phi$ is continuous,
+and its image is compact and dense, since $\Phi$ maps the non-empty set $\bigcap_{\xi\in\dom s}a_\xi^{s(\xi)}$
+into the cylinder $[s]$; so $\Phi$ is onto. (a)$\Rightarrow$(e): let $E\subseteq K$ be a copy of $\beta\omega$.
+The restriction $\Clop(K)\to\Clop(E)$ is an onto homomorphism, since disjoint closed subsets of a compact
+zero-dimensional space are separated by a clopen set. $\Clop(E)\cong\mathcal P(\omega)$ has an independent
+family of size $\cc$. Lift its members to $\Clop(K)$: a Boolean combination of the lifts restricts to the
+corresponding combination of the originals, which is non-empty, so the lifts are independent.
+\end{proof}
+
+\begin{remark}\label{r3g:rem-modfin}
+If $\Fin\subseteq B\le\mathcal P(\omega)$, then $B$ has an independent family of size $\cc$ iff $B/\Fin$
+has. If $\{b_\xi/\Fin\}$ is independent in $B/\Fin$, every Boolean combination of the $b_\xi$ is infinite,
+so $\{b_\xi\}$ is independent. Conversely, suppose $\St(B)$ contains a copy $E$ of $\beta\omega$
+(Proposition~\ref{r3g:prop-betaN}). The integers are isolated in $\St(B)$, hence in $E$, so the remainder
+$E^*$ of $E$ (a copy of $\omega^*$) lies in $\St(B)\sm\omega=\St(B/\Fin)$. Now $\omega^*$ contains a copy of
+$\beta\omega$. To see this, partition $\omega$ into infinite sets $I_n$, pick non-principal $u_n\ni I_n$,
+and extend $n\mapsto u_n$ to $f:\beta\omega\to\omega^*$. For $A\subseteq\omega$ the clopen set
+$[\bigcup_{n\in A}I_n]$ contains $f[\cl A]$ and misses $f[\cl(\omega\sm A)]$, so $f$ is injective. By
+Proposition~\ref{r3g:prop-betaN}, $\Clop(\St(B/\Fin))=B/\Fin$ has an independent family of size $\cc$.
+\end{remark}
+
+\begin{lemma}\label{r3g:lem-compactification}
+Let $D=\{d_n:n<\omega\}$ (the $d_n$ distinct) be a discrete subspace of a compact space $K$, and $L=\cl D$.
+\begin{enumerate}
+\item Each $d_n$ is isolated in $L$, so $L$ is a compactification of $\omega$ via $n\mapsto d_n$.
+\item If $K$ is zero-dimensional, $L\cong\St(B)$ for $B=\{\{n:d_n\in W\}:W\in\Clop(L)\}$, and
+$\Fin\subseteq B\le\mathcal P(\omega)$, $B\cong\Clop(L)$.
+\item If $K$ is an Efimov space, so is $L$; then $\sss\le w(L)\le\cc$, and $w(L)=\cc$ if $\sss=\cc$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $U$ is open in $K$ with $U\cap D=\{d_n\}$, then $U\cap L\subseteq\cl(U\cap D)=\{d_n\}$, since $D$
+is dense in $L$. (2) The trace map $W\mapsto\{n:d_n\in W\}$ is a homomorphism, injective because $D$ is
+dense, and $B$ contains the singletons by (1); and $L\cong\St(\Clop L)$. (3) Copies of $\beta\omega$ and
+convergent sequences in $L$ are such in $K$, and $L$ is infinite. $w(L)\le\cc$ by
+Corollary~\ref{cor:booth}(2) and its proof. If $w(L)<\sss$, Theorem~\ref{thm:booth} gives a convergent
+subsequence of $(d_n)$, hence a non-trivial convergent sequence; so $w(L)\ge\sss$.
+\end{proof}
+
+\begin{theorem}\label{r3g:thm-zerodim}
+\begin{enumerate}
+\item There is a zero-dimensional Efimov space iff there is an algebra $B$ with $\Fin\subseteq
+B\le\mathcal P(\omega)$, without an independent family of size $\cc$ (equivalently, $B/\Fin$ has none),
+such that $\St(B)$ has no non-trivial convergent sequence. If $\sss=\cc$, any such $B$ has $|B|=\cc$.
+\item There is an Efimov space iff there is an Efimov compactification of $\omega$; it has weight at most
+$\cc$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+An infinite Hausdorff space contains a countably infinite discrete subspace, so
+Lemma~\ref{r3g:lem-compactification} gives (2) and, with Proposition~\ref{r3g:prop-betaN}(e) and
+Remark~\ref{r3g:rem-modfin}, the forward direction of (1). For the converse in (1), $\St(B)$ is infinite and
+zero-dimensional, and contains no copy of $\beta\omega$ by Proposition~\ref{r3g:prop-betaN}. If $\sss=\cc$,
+then $|B|=w(\St B)=\cc$ by Lemma~\ref{r3g:lem-compactification}(3).
+\end{proof}
+
+For $\Fin\subseteq B$, an injective sequence of integers with range $N$ converges in $\St(B)$ iff no $b\in
+B$ splits $N$ (that is, no $b$ has $N\cap b$ and $N\sm b$ both infinite). If no $b$ splits $N$, the
+sequence converges to $p_N$, as noted after Corollary~\ref{cor:booth}. If $b$ splits $N$, infinitely many
+terms lie in each of the disjoint clopen sets $[b]$ and $[-b]$. So the integers contribute to ``no
+non-trivial convergent sequence'' exactly the condition that $B$ is a splitting family. The rest concerns
+sequences of non-principal ultrafilters.
+
+Whether the existence of an Efimov space implies the existence of a zero-dimensional one is open
+(Question~\ref{r3g:q-zero}). Two partial observations follow.
+
+\begin{proposition}\label{r3g:prop-images}
+Let $K$ be an Efimov space.
+\begin{enumerate}
+\item No continuous image of $K$ contains a copy of $\beta\omega$. So an infinite zero-dimensional
+continuous image of $K$ without non-trivial convergent sequences is a zero-dimensional Efimov space.
+\item Either some infinite closed subset of $K$ is zero-dimensional, and then it is a zero-dimensional
+Efimov space; or every infinite closed subset of $K$ contains a non-degenerate continuum, which maps onto
+$[0,1]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) If $g:K\to M$ is onto and $M$ contains a copy of $\beta\omega$, then $M$ maps onto $[0,1]^\cc$
+(Proposition~\ref{r3g:prop-betaN}), hence so does $K$, and $K$ contains a copy of $\beta\omega$. (2) A
+compact totally disconnected space is zero-dimensional. If an infinite closed $F$ is not totally
+disconnected, it has a component $Q$ with two points $p\ne q$. An Urysohn function $f:Q\to[0,1]$ with
+$f(p)=0$, $f(q)=1$ has a connected image, which is therefore $[0,1]$.
+\end{proof}
+
+\subsection{Thin filtrations}\label{r3g:ss-thin}
+
+In this subsection $B$ is a Boolean algebra with $|B|=\lambda$ regular and uncountable, and
+$\langle B_\alpha:\alpha<\lambda\rangle$ is a \emph{filtration} of $B$: an increasing continuous chain of
+subalgebras with $|B_\alpha|<\lambda$ and union $B$. We write $N_\alpha=N_{B_\alpha}$.
+
+\begin{lemma}\label{r3g:lem-nwd}
+For $b\in B$, $N_\alpha(b)$ is nowhere dense in $\St(B_\alpha)$ iff every non-zero $c\in B_\alpha$ has a
+non-zero $c'\le c$ in $B_\alpha$ with $c'\le b$ or $c'\le-b$.
+\end{lemma}
+
+\begin{proof}
+$N_\alpha(b)$ is closed, so it fails to be nowhere dense iff it contains some $[c]$ with $0\ne c\in
+B_\alpha$. If some non-zero $c'\le c$ in $B_\alpha$ is not split by $b$, an ultrafilter containing $c'$
+lies in $[c]\sm N_\alpha(b)$. If every non-zero $c'\le c$ in $B_\alpha$ is split by $b$, then for $v\in[c]$
+and $d\in v$ the element $c\wedge d\in v$ is split, so $d$ meets $b$ and $-b$, and $v\in N_\alpha(b)$.
+\end{proof}
+
+\begin{theorem}[thin filtrations]\label{r3g:thm-thin}
+If $B$ has no independent family of size $\lambda$, there is a club $C\subseteq\lambda$ such that for every
+$\alpha\in C$ and every $b\in B$, $N_\alpha(b)$ is nowhere dense in $\St(B_\alpha)$.
+\end{theorem}
+
+\begin{proof}
+Let $S$ be the set of limit ordinals $\alpha<\lambda$ for which there are $b_\alpha\in B$ and $c_\alpha\in
+B_\alpha\sm\{0\}$ such that $b_\alpha$ splits every non-zero element of $B_\alpha$ below $c_\alpha$. By
+Lemma~\ref{r3g:lem-nwd} it suffices to show that $S$ is non-stationary. Suppose it is stationary. By
+continuity, $c_\alpha\in B_{f(\alpha)}$ for some $f(\alpha)<\alpha$. By Fodor's lemma $f$ is constant, say
+$\beta_0$, on a stationary $S_1\subseteq S$. As $|B_{\beta_0}|<\lambda$ and the non-stationary ideal is
+$\lambda$-complete, $c_\alpha=c$ for all $\alpha$ in a stationary $S_2\subseteq S_1$. Let $g(\alpha)$ be
+least with $b_\alpha\in B_{g(\alpha)}$. The set $E=\{\gamma<\lambda:g(\alpha)<\gamma$ for all $\alpha\in
+S_2\cap\gamma\}$ is club (unbounded by regularity of $\lambda$), so $S_3=S_2\cap E$ is stationary, and
+$b_\alpha\in B_{\alpha'}$ for $\alpha<\alpha'$ in $S_3$.
+
+We show that for $\alpha_1<\dots<\alpha_n$ in $S_3$ and signs $\varepsilon_i$, the element
+$e_n=c\wedge b_{\alpha_1}^{\varepsilon_1}\wedge\dots\wedge b_{\alpha_n}^{\varepsilon_n}$ is non-zero, by
+induction on $n$. Here $e_{n-1}$ lies in $B_{\alpha_n}$ (as $c\in B_{\beta_0}$ with $\beta_0<\alpha_n$, and
+$b_{\alpha_i}\in B_{\alpha_n}$ for $i<n$), is non-zero and lies below $c$. So $b_{\alpha_n}$ splits it, and
+$e_n\ne0$. Hence $\{b_\alpha:\alpha\in S_3\}$ is an independent family (in particular its members are
+distinct) of size $\lambda$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{r3g:cor-thin}
+Let $\Fin\subseteq B\le\mathcal P(\omega)$, with $|B|=\lambda$ regular and uncountable, and with no
+independent family of size $\lambda$. Let $\langle B_\alpha\rangle$ be a filtration with $\Fin\subseteq
+B_\alpha$. There is a club $C\subseteq\lambda$ such that for $\alpha\in C$, $b\in B$ and infinite $c\in
+B_\alpha$, some infinite $c'\subseteq c$ in $B_\alpha$ has $c'\subseteq b$ or $c'\cap b=\emptyset$. So
+$N_\alpha(b)$ is nowhere dense in $\St(B_\alpha)\sm\omega$.
+\end{corollary}
+
+\begin{proof}
+$|B/\Fin|=\lambda$, the algebras $B_\alpha/\Fin$ form a filtration of it, and $B/\Fin$ has no independent
+family of size $\lambda$, since such a family lifts to one in $B$. Theorem~\ref{r3g:thm-thin} and
+Lemma~\ref{r3g:lem-nwd} give an infinite $c'\subseteq c$ in $B_\alpha$ with $c'\subseteq^*b$ or $c'\cap
+b=^*\emptyset$. Remove the finite difference, using $\Fin\subseteq B_\alpha$. For the last sentence, the
+non-empty open subsets of $\St(B_\alpha)\sm\omega$ contain sets $[c']\sm\omega$ with $c'$ infinite, and
+$N_\alpha(b)\subseteq\St(B_\alpha)\sm\omega$ by Lemma~\ref{lem:Dsplit}(1).
+\end{proof}
+
+\begin{proposition}\label{r3g:prop-elem}
+\begin{enumerate}
+\item In Theorem~\ref{r3g:thm-thin}, let $M\prec H(\theta)$ ($\theta$ large) contain $B$ and the filtration, with
+$M\cap\lambda=\alpha\in\lambda$. Then $B\cap M=B_\alpha$, and every $b\in B$ has nowhere dense split set
+over $B\cap M$.
+\item Let $\kappa$ be regular uncountable and $B$ any Boolean algebra with no independent family of size
+$\kappa$. Then the set of subalgebras $M\in[B]^{<\kappa}$ for which some $b\in B$ splits every non-zero
+element of $M$ below some non-zero $c\in M$ is non-stationary in $[B]^{<\kappa}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Some club $C$ as in Theorem~\ref{r3g:thm-thin} lies in $M$. By elementarity $C\cap\alpha$ is unbounded
+in $\alpha$, and $\alpha$ is a limit; so $\alpha\in C$. For $\beta<\alpha$, the cardinal $|B_\beta|$ lies in
+$M\cap\lambda=\alpha$ and so is a subset of $M$, and an enumeration of $B_\beta$ lies in $M$; so
+$B_\beta\subseteq M$, and $B_\alpha\subseteq M$. Conversely, the least $\beta$ with $b\in B_\beta$ is in $M$
+when $b$ is, so $B\cap M\subseteq B_\alpha$.
+
+(2) Suppose the set $S$ is stationary, with witnesses $b_M$, $c_M$. The function $M\mapsto c_M\in M$ is
+regressive, so by Fodor's lemma for $[B]^{<\kappa}$\footnote{T.~Jech, \emph{Set Theory}, third millennium
+edition, Springer, 2003, Theorem 8.24 (reference not checked).} it is constant, say $c$, on a stationary
+$S'\subseteq S$. For each set $Z\in[B]^{<\kappa}$ the sets $M\supseteq Z$ form a club, so we can choose
+$M_i\in S'$ ($i<\kappa$) with $M_i\supseteq\bigcup_{j<i}M_j\cup\{b_{M_j}:j<i\}\cup\{c\}$, using the
+regularity of $\kappa$. The induction in the proof of Theorem~\ref{r3g:thm-thin} applies verbatim, since
+the earlier $b_{M_j}$ and $c$ lie in the later $M_i$. It makes $\{b_{M_i}:i<\kappa\}$ independent.
+\end{proof}
+
+The theorem cannot be strengthened in the following directions.
+
+\begin{example}[countable unions]\label{r3g:ex-unions}
+A countable union $\bigcup_kN_\alpha(b_k)$ can be dense at every $\alpha$. Let $E\subseteq\mathbb R$ have
+size $\aleph_1$ and meet every open interval in $\aleph_1$ points. Let $B$ be the algebra of subsets of $E$
+generated by the sets $E\cap[x,\infty)$ ($x\in E$). Fix an increasing continuous chain $(E_\alpha)_{\alpha<\omega_1}$ of
+countable dense subsets of $E$ with union $E$, and let $B_\alpha$ be generated by the sets $E\cap[x,\infty)$ with
+$x\in E_\alpha$. This is a filtration of $B$, and $|B|=\aleph_1$.
+
+\emph{$B$ has no uncountable independent family.} Elements $c_1\supseteq\dots\supseteq c_N$ of a chain
+generate an algebra with at most $N+1$ atoms. If $b_1,\dots,b_m\in B$ are independent and each lies in the
+algebra generated by at most $n$ generators, all lie in an algebra with at most $nm+1$ atoms. The $2^m$
+pairwise disjoint non-zero elements $\bigwedge_ib_i^{s(i)}$ each contain an atom, so $2^m\le nm+1$. Hence an
+independent family has only finitely many members of each complexity $n$, and is countable.
+
+\emph{Split sets.} Fix $\alpha$ and $x\in E\sm E_\alpha$, and let $b_x=E\cap[x,\infty)$. Every element of
+$B_\alpha$ is a finite union of sets $E\cap[p,q)$ with $p,q\in E_\alpha\cup\{\pm\infty\}$, so it either
+contains or misses some $E\cap[p,q)$ with $p<x<q$. The elements containing such a set form an ultrafilter
+$v_x$ of $B_\alpha$, and $b_x$ splits each $E\cap[p,q)$ with $p<x<q$, since $E$ is dense. Every other
+ultrafilter contains some $E\cap(-\infty,p)$ or $E\cap[q,\infty)$ with $p<x<q$, which $b_x$ does not split.
+So $N_\alpha(b_x)=\{v_x\}$, which is nowhere dense, as $B_\alpha$ is atomless ($E_\alpha$ is dense). Now
+choose $x_k\in E\sm E_\alpha$ dense in $\mathbb R$. Every non-empty clopen subset of $\St(B_\alpha)$
+contains some $[E\cap[p,q)]$ with $p<q$, and then contains $v_{x_k}$ for $x_k\in(p,q)$. So
+$\bigcup_kN_\alpha(b_{x_k})$ is dense.
+\end{example}
+
+\begin{example}[singular length]\label{r3g:ex-singular}
+The theorem fails for $\lambda=\aleph_\omega$. Let $A_n$ be the free algebra on generators $g^n_\xi$
+($\xi<\aleph_n$), and $B=\{x\in\prod_nA_n:x_n=0$ for almost all $n$ or $x_n=1$ for almost all $n\}$. For
+$t\in A_n$ write $e_n(t)$ for the element with $t$ at coordinate $n$ and $0$ elsewhere. Then
+$\St(B)=\{\infty\}\cup\bigcup_nW_n$, where $W_n=[e_n(1)]\cong\St(A_n)$ is clopen of weight $\aleph_n$, and
+$\infty=\{x:x_n=1$ for almost all $n\}$. (An ultrafilter containing no $e_n(1)$ contains no $x$ that is
+almost everywhere $0$, since such an $x$ lies below finitely many $e_n(1)$.)
+
+\emph{No independent family of size $\aleph_\omega$.} Such a family would give a continuous map $\Phi$ of
+$\St(B)$ onto $2^{\aleph_\omega}$ (as in the proof of Proposition~\ref{r3g:prop-betaN}). Then
+$2^{\aleph_\omega}=\Phi(\{\infty\})\cup\bigcup_n\Phi[W_n]$. By the Baire category theorem some
+$\Phi[W_n]$ has non-empty interior, since the point does not. So $\Phi[W_n]$ contains a cylinder, which
+has weight $\aleph_\omega$ (Lemma~\ref{lem:cyl}), while $\Phi[W_n]$ has weight at most $w(W_n)=\aleph_n$.
+This is absurd.
+
+\emph{Every stage is bad.} For $\alpha<\aleph_\omega$ let $A^\alpha_n$ be generated by the $g^n_\xi$ with
+$\xi<\alpha$, and $B_\alpha=\{x\in B:x_n\in A^\alpha_n$ for all $n\}$. An element of $B$ has finitely many
+coordinates outside $\{0,1\}$, each depending on finitely many generators. So the chain is a continuous
+filtration with $|B_\alpha|\le|\alpha|+\aleph_0$. Given $\alpha$, choose $n$ with $\alpha<\aleph_n$. Then
+$b=e_n(g^n_\alpha)$ splits every non-zero element of $B_\alpha$ below $e_n(1)\in B_0$: these elements are
+the $e_n(t)$ with $0\ne t\in A^\alpha_n$, and $g^n_\alpha$ is free over $A^\alpha_n$.
+\end{example}
+
+\begin{example}[no converse]\label{r3g:ex-converse}
+Assume $\cc$ is regular. Partition $\omega$ into infinite sets $I_n$ and let $C_n$ be a countable algebra
+on $I_n$ containing the finite subsets of $I_n$, with $C_n/\Fin$ atomless. Let $\{X_\xi:\xi<\cc\}$ be
+independent in $\mathcal P(\omega)$, $\tilde X_\xi=\bigcup_{k\in X_\xi}I_k$, and $B$ the algebra on $\omega$
+generated by $\Fin$, $\bigcup_nC_n$ and the $\tilde X_\xi$. Then $\{\tilde X_\xi\}$ is independent modulo
+$\Fin$. Yet for every filtration of $B$ with $\Fin\cup\bigcup_nC_n\subseteq B_0$, every $\alpha$, $b\in B$
+and infinite $c\in B_\alpha$, some infinite $c'\subseteq c$ in $B_\alpha$ has $c'\subseteq b$ or $c'\cap
+b=\emptyset$.
+
+Indeed, $e\cap I_n\in C_n$ for every $e\in B$: this holds for the generators, and the sets $e$ with this
+property form a subalgebra. Each generator, and hence each $e\in B$, meets all but finitely many blocks in
+$\emptyset$ or in the whole block. So an infinite $c\in B$ has $c\cap I_n$ infinite for some $n$. Then
+$c'_0=c\cap I_n$ and $c'_0\cap b=c\cap(b\cap I_n)$ lie in $B_\alpha$, and one of $c'_0\cap b$, $c'_0\sm b$
+is infinite. (This also shows that $B/\Fin$ is atomless, since $C_n/\Fin$ is.)
+\end{example}
+
+\subsection{Lifting convergent sequences}\label{r3g:ss-lift}
+
+\begin{theorem}\label{r3g:thm-lift}
+Let $p:Y\to X$ be a continuous map of compact spaces, $(x_n)$ a non-trivial sequence converging to $x$ in
+$X$, and suppose $p^{-1}(x)=\{y\}$. Then every choice of $y_n\in p^{-1}(x_n)$ is a non-trivial sequence
+converging to $y$. For $A\le B$ and $p=\pi_{B,A}$, $p^{-1}(x)$ is a single point iff $x\notin N_A(b)$ for
+every $b\in B$.
+\end{theorem}
+
+\begin{proof}
+A cluster point $z$ of $(y_n)$ has $p(z)$ a cluster point of $(x_n)$, so $p(z)=x$ and $z=y$; a sequence in
+a compact space with a unique cluster point converges to it. The $y_n$ are distinct, and different from $y$,
+because their images are. The last sentence is Lemma~\ref{lem:split-basic}(1),(4).
+\end{proof}
+
+\begin{lemma}\label{r3g:lem-gen}
+For $A\le B$ and $y\in\St(B)$, $\pi^{-1}(\pi(y))=\{y\}$ iff $y\cap A$ generates $y$. If $\langle
+B_\alpha\rangle$ is a filtration of $B$ with $|B|=\lambda$ regular and $\chi(y,\St B)<\lambda$, then $y\cap
+B_\alpha$ generates $y$ for all large $\alpha$.
+\end{lemma}
+
+\begin{proof}
+The fibre is $\bigcap_{c\in y\cap A}[c]$. If it is $\{y\}$ and $b\in y$, compactness gives $c\in y\cap A$
+with $[c]\subseteq[b]$. Conversely, if $y\cap A$ generates $y$, an ultrafilter containing $y\cap A$
+contains $y$. For the last part, a local base of clopen sets $[b_i]$ ($i<\chi(y)$) lies in some $B_\beta$,
+and then in every $B_\alpha$ with $\alpha\ge\beta$.
+\end{proof}
+
+\begin{theorem}\label{r3g:thm-fibre}
+Suppose $\St(B)$ has no non-trivial convergent sequence. Let $A\le B$, let $x_n\to x$ be a non-trivial
+convergent sequence in $\St(A)$, and $F=\pi^{-1}(x)$. Then:
+\begin{enumerate}
+\item $x\in N_A(b)$ for some $b\in B$;
+\item if $b\in B$ and $x_n\in\pi[[b]]$ for infinitely many $n$, then $[b]\cap F$ is infinite.
+\end{enumerate}
+In particular $F$ is an infinite compact space without non-trivial convergent sequences (an Efimov space
+if $\St(B)$ contains no copy of $\beta\omega$), $w(F)\ge\sss$, and there are at least $\sss$ elements of
+$B$ with pairwise distinct non-trivial traces on $F$; each such $b$ has $x\in N_A(b)$.
+\end{theorem}
+
+\begin{proof}
+(1) is Theorem~\ref{r3g:thm-lift}. (2) Let $M$ be the infinite set of such $n$ and choose
+$y_n\in[b]\cap\pi^{-1}(x_n)$ for $n\in M$; their cluster points lie in $[b]\cap F$. Suppose $[b]\cap
+F=\{y^1,\dots,y^k\}$, and separate these points by disjoint $b_i\le b$ with $y^i\in[b_i]$. Almost all
+$y_n$ ($n\in M$) lie in $\bigcup_i[b_i]$, since otherwise there would be a cluster point outside it. So
+some $[b_i]$ contains $y_n$ for infinitely many $n\in M$. These $y_n$ have the unique cluster point $y^i$
+and converge to it, non-trivially, which is a contradiction. With $b=1$, $F$ is infinite. So it is not
+sequentially compact, and $w(F)\ge\sss$ by Theorem~\ref{thm:booth}. Every clopen subset of $F$ is
+$[b]\cap F$ for some $b\in B$ (Lemma~\ref{lem:trace}), and $|\Clop F|=w(F)$. If the trace is non-trivial,
+$F$ meets $[b]$ and $[-b]$, so $x\in\pi[[b]]\cap\pi[[-b]]=N_A(b)$.
+\end{proof}
+
+\begin{corollary}\label{r3g:cor-club}
+Let $\Fin\subseteq B\le\mathcal P(\omega)$, with $|B|=\cc$ regular, and suppose $B$ has no independent
+family of size $\cc$ and $\St(B)$ has no non-trivial convergent sequence. Let $\langle B_\alpha\rangle$ be
+a filtration with $\Fin\subseteq B_\alpha$, $C$ the club of Corollary~\ref{r3g:cor-thin}, and
+$X_\alpha=\St(B_\alpha)\sm\omega$. For $\alpha\in C$:
+\begin{enumerate}
+\item every $N_\alpha(b)$, $b\in B$, is closed and nowhere dense in $X_\alpha$;
+\item $B_\alpha/\Fin$ is atomless, so $X_\alpha$ has no isolated points;
+\item if $\sss=\cc$, then $\St(B_\alpha)$ and $X_\alpha$ are sequentially compact, and the set $\mathrm{Lim}_\alpha$ of
+limits of non-trivial convergent sequences of points of $X_\alpha$ is dense in $X_\alpha$;
+\item $\mathrm{Lim}_\alpha\subseteq\bigcup_{b\in B}N_\alpha(b)$. For $x\in\mathrm{Lim}_\alpha$ the fibre $F_x$ is an infinite
+Efimov space, and if $\sss=\cc$ it has weight $\cc$ and there are $\cc$ elements $b\in B$ with pairwise
+distinct non-trivial traces on $F_x$, each with $x\in N_\alpha(b)$. (Distinct such $b$ may have the same
+split set: $N_\alpha(b\mathbin\triangle e)=N_\alpha(b)$ for $e\in B_\alpha$.)
+\end{enumerate}
+Moreover, for any $\alpha$ (not only $\alpha\in C$): if $y\in\St(B)$ is non-principal and $y\cap B_\alpha$
+generates $y$ (for instance if $\chi(y)<\cc$ and $\alpha$ is large), then $y\cap B_\alpha$ is a
+non-isolated point of $\St(B_\alpha)$ that is the limit of no non-trivial sequence.
+\end{corollary}
+
+\begin{proof}
+(1) is Corollary~\ref{r3g:cor-thin}. (2) By the remark after Theorem~\ref{r3g:thm-zerodim}, $B$ is a
+splitting family. Let $a\in B_\alpha$ be infinite and an atom modulo $\Fin$. The non-principal
+ultrafilter $v_a=\{c\in B_\alpha:a\sm c$ finite$\}$ is then isolated in $X_\alpha$. Some $b\in B$ splits $a$,
+and then $b$ splits every $c\in v_a$, because $c\cap a=^*a$. So $v_a\in N_\alpha(b)$, contrary to (1).
+(3) $w(\St B_\alpha)=|B_\alpha|<\cc=\sss$, so Theorem~\ref{thm:booth} applies, and $X_\alpha$ is closed. A
+non-empty open subset of $X_\alpha$ is infinite by (2). An injective sequence in a clopen $[c]\cap X_\alpha$
+has a convergent subsequence, whose limit lies in $[c]\cap X_\alpha$; deleting at most one term makes it
+non-trivial. (4) is Theorem~\ref{r3g:thm-fibre}; $F_x$ contains no copy of $\beta\omega$ because
+$\St(B)$ contains none (Proposition~\ref{r3g:prop-betaN}). For the last statement, the fibre over
+$y\cap B_\alpha$ is $\{y\}$ (Lemma~\ref{r3g:lem-gen}), so a non-trivial sequence converging to $y\cap
+B_\alpha$ would have a convergent lift (Theorem~\ref{r3g:thm-lift}). The point $y\cap B_\alpha$ is
+non-principal, hence not isolated, since the isolated points of $\St(B_\alpha)$ are the integers.
+\end{proof}
+
+Items (1) and (2) need only that $|B|=\cc$ is regular, that $B$ has no independent family of size $\cc$,
+and (for (2)) that $B$ is splitting. Nothing contradictory follows from these properties alone, even with
+$\sss=\cc$. For instance under CH, $\sss=\cc=\aleph_1$ and $\bb=\cc$, so~\cite{DS} gives an Efimov space,
+which is zero-dimensional. By Theorem~\ref{r3g:thm-zerodim} it yields an algebra $B$ with all the
+properties of Corollary~\ref{r3g:cor-club}. A non-existence argument must therefore use a hypothesis that
+fails when $\bb=\cc$.
+
+\subsection{Ultrafilters with a decreasing base}\label{r3g:ss-base}
+
+Let $\mathcal U$ be a non-principal ultrafilter on $\omega$, $K$ compact, $(y_n)$ an injective sequence in
+$K$, $Y_a=\{y_n:n\in a\}$ for $a\subseteq\omega$, $Y=Y_\omega$, and $y=\mathcal U\text{-}\lim y_n$, the unique
+point with $\{n:y_n\in V\}\in\mathcal U$ for every neighbourhood $V$ of $y$.
+
+\begin{proposition}\label{r3g:prop-base}
+If $\mathcal A\subseteq\mathcal U$ and every member of $\mathcal U$ contains a member of $\mathcal A$, then
+$\bigcap_{a\in\mathcal A}\cl Y_a=\{y\}$. If only every member of $\mathcal U$ almost contains a member of
+$\mathcal A$, then $\bigcap_{a\in\mathcal A}\cl Y_a\subseteq\{y\}\cup Y$, and points of $Y$ may lie in the
+intersection (for instance $y_0$, if $0\in a$ for all $a\in\mathcal A$).
+\end{proposition}
+
+\begin{proof}
+$y$ lies in each $\cl Y_a$. Let $z\ne y$, take an open $V\ni y$ with $z\notin\cl V$, and let
+$A=\{n:y_n\in V\}\in\mathcal U$. In the first case take $a\in\mathcal A$ with $a\subseteq A$: then
+$Y_a\subseteq V$ and $z\notin\cl Y_a$. In the second case take $a\subseteq^*A$: then $\cl
+Y_a\subseteq\cl V\cup Y_{a\sm A}$, a set that contains $z$ only if $z\in Y$.
+\end{proof}
+
+\begin{theorem}\label{r3g:thm-Pk}
+Suppose $\mathcal U$ has a base $\langle a_\xi:\xi<\kappa\rangle$ that is $\subseteq^*$-decreasing ($a_\eta\subseteq^*a_\xi$ for
+$\xi<\eta$, and every member of $\mathcal U$ almost contains some $a_\xi$), with $\kappa$ regular
+uncountable. Then either
+\begin{enumerate}
+\item[(A)] for some $\xi$, the sequence $(y_n)_{n\in a_\xi}$ converges to $y$; or
+\item[(B)] there is an injective sequence $\langle z_\eta:\eta<\kappa\rangle$ converging to $y$, with
+$z_\eta\ne y$ an accumulation point of $Y_{a_\eta}$ for each $\eta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose (A) fails. For each $\xi$ there are an open $V\ni y$ and an infinite set of $n\in a_\xi$ with
+$y_n\notin V$; an accumulation point $z_\xi$ of these $y_n$ lies outside $V$, so $z_\xi\ne y$. Given an
+open $V\ni y$, choose an open $V'\ni y$ with $\cl V'\subseteq V$, and $\xi_0$ with $a_{\xi_0}\subseteq^*\{n:y_n\in V'\}$.
+For $\xi\ge\xi_0$, $Y_{a_\xi}$ lies in $V'$ up to finitely many points, so its accumulation points lie in
+$\cl V'\subseteq V$. Hence $z_\xi\to y$. In particular each value $z\ne y$ is taken only at indices below
+some bound, so by regularity of $\kappa$ the set $I$ of indices $\xi$ with $z_\xi\ne z_\zeta$ for all
+$\zeta<\xi$ has size $\kappa$. Let $\iota$ enumerate $I$ increasingly, so $\iota(\eta)\ge\eta$, and put
+$z'_\eta=z_{\iota(\eta)}$. This sequence is injective and converges to $y$. Moreover $z'_\eta$ is an
+accumulation point of $Y_{a_{\iota(\eta)}}$, which is contained in $Y_{a_\eta}$ up to finitely many points.
+\end{proof}
+
+So if some non-principal ultrafilter on $\omega$ has a $\subseteq^*$-decreasing base of regular uncountable
+length $\kappa$, then every infinite compact space contains a non-trivial convergent $\omega$-sequence or
+an injective $\kappa$-sequence converging to a point outside it. The dichotomy does not separate Efimov
+spaces from spaces containing $\beta\omega$: in $\beta\omega$, with $y_n=n$, alternative (A) never holds.
+
+\begin{corollary}\label{r3g:cor-Pk}
+In Theorem~\ref{r3g:thm-Pk} suppose $K$ is an Efimov space. Then (B) holds, and each $K_\xi=\cl
+Y_{a_\xi}$ is an Efimov space, with $K_\eta\subseteq K_\xi\cup Y$ for $\xi<\eta$ (indeed up to finitely many points of
+$Y$). If the base is first replaced by $a'_{\omega\cdot\eta+n}=a_{\omega\cdot\eta+n}\sm\{0,\dots,n\}$,
+which is again a $\subseteq^*$-decreasing base of $\mathcal U$, then $\bigcap_\xi K_\xi=\{y\}$.
+Suppose moreover that $Y$ is discrete, let $S=\cl Y$, and let $p:\beta\omega\to S$ extend $n\mapsto y_n$,
+so that $y=p(\mathcal U)$. If $p^{-1}(y)=\{\mathcal U\}$, then the sets $S\sm\cl Y_{\omega\sm(a_\xi\sm F)}$ ($\xi<\kappa$, $F$ finite)
+form a local base at $y$ in $S$. So $\chi(y,S)\le\kappa$, and $\chi(y,S)=\omega_1$ if $\kappa=\omega_1$.
+\end{corollary}
+
+\begin{proof}
+(A) would give a non-trivial convergent sequence (the limit is not a term, after deleting at most one).
+The $K_\xi$ are infinite closed subspaces, and $\cl Y_{a_\eta}\subseteq\cl Y_{a_\xi}\cup Y_{a_\eta\sm a_\xi}$.
+For the intersection let $y_m\ne y$. Take an open $V\ni y$ with $y_m\notin\cl V$, $A=\{n:y_n\in V\}$, and
+$\xi_0=\omega\cdot\eta_0+n_0$ with $a'_{\xi_0}\subseteq^*A$. For $\xi=\omega\cdot\eta_0+\max(n_0,m)$ we have
+$a'_\xi\subseteq^*a'_{\xi_0}\subseteq^*A$ and $m\notin a'_\xi$. So $K_\xi\subseteq\cl V\cup Y_{a'_\xi\sm A}$, which
+does not contain $y_m$. With Proposition~\ref{r3g:prop-base}, $\bigcap_\xi K_\xi=\{y\}$.
+
+For the local base, $p$ is closed, so $\cl Y_c=p[\cl_{\beta\omega}c]$ for $c\subseteq\omega$. The point $y$
+is not in $\cl Y_{\omega\sm(a_\xi\sm F)}$, since $p^{-1}(y)=\{\mathcal U\}$ and $a_\xi\sm F\in\mathcal U$.
+The closed sets $\cl_{\beta\omega}(a_\xi\sm F)$ form a downward directed family. Its intersection is
+$\{\mathcal U\}$, since an ultrafilter containing all $a_\xi\sm F$ contains every member of $\mathcal U$.
+For an open $W\ni y$, the compact set $p^{-1}[S\sm W]$ misses $\mathcal U$, so it misses some
+$\cl(a_\xi\sm F)$. Then $S\sm W\subseteq p[\cl(\omega\sm(a_\xi\sm F))]$, that is, $S\sm\cl
+Y_{\omega\sm(a_\xi\sm F)}\subseteq W$. Finally, each point of $Y$ is isolated in $S$ (Lemma~\ref{r3g:lem-compactification}(1)), so $y\notin Y$ as
+$\mathcal U$ is non-principal. As $Y$ is dense in $S$, a countable local base at $y$ would give a non-trivial
+sequence in $Y$ converging to $y$; so $\chi(y,S)$ is uncountable.
+\end{proof}
+
+\subsection{One-generator steps and positions}\label{r3g:ss-steps}
+
+\begin{lemma}[a step is a cut]\label{r3g:lem-cut}
+Let $B$ be an algebra on $\omega$ containing $\Fin$, $b\subseteq\omega$, $P^1=\cl b$ and $P^0=\cl(\omega\sm
+b)$ in $\St(B)$. The map $w\mapsto(\pi(w),\chi_{[b]}(w))$ is a homeomorphism of $\St(B[b])$ onto
+$(P^0\times\{0\})\cup(P^1\times\{1\})\subseteq\St(B)\times2$. The sets $P^0,P^1$ are regular closed, cover
+$\St(B)$, and $P^0\cap P^1=N_B(b)$.
+\end{lemma}
+
+\begin{proof}
+The map is continuous, and injective because every element of $B[b]$ is $(c\cap b)\cup(d\sm b)$ with
+$c,d\in B$. Its image is compact and contains the image $\{(n,\chi_b(n))\}$ of the dense set $\omega$, so it
+is the closure of that set, which is $(\cl b\times\{1\})\cup(\cl(\omega\sm b)\times\{0\})$. Each $P^i$ is the
+closure of a set of isolated points, hence regular closed, and $P^0\cap P^1=N_B(b)$ by
+Lemma~\ref{lem:Dsplit}(1).
+\end{proof}
+
+So a minimal step cuts $\St(B)$ at one point, and a scattered step along a scattered set. The next lemma is
+the form of~\cite[Proposition 2.2]{DS} that is used in the proof of~\cite[Theorem 3.3]{DS}. In the preprint
+version of~\cite{DS} that we read, that proposition places the elements concerned in $B_\beta$; what its
+proof gives is $B_{\beta+1}$.
+
+\begin{lemma}[localisation along a chain of minimal steps]\label{r3g:lem-local}
+Let $(B_\alpha)_{\alpha\le\theta}$ be an increasing continuous chain with $B_{\alpha+1}=B_\alpha[c_\alpha]$
+and $N_{B_\alpha}(c_\alpha)\subseteq\{q_\alpha\}$ for $\alpha<\theta$. Let $\beta<\theta$ and $e\in
+B_{\beta+1}$ with $e\notin q_\alpha$ for every $\alpha\in[\beta+1,\theta)$. Then every element of
+$B_\theta$ below $e$ lies in $B_{\beta+1}$. In particular, along a play of the game of
+Section~\ref{sec:game}, extended by a legal move at its last stage, every element below $\omega\sm a_\beta$
+lies in $B_{\beta+1}$.
+\end{lemma}
+
+\begin{proof}
+By induction on $\gamma\in[\beta+1,\theta]$. At a successor $\gamma=\alpha+1$, $[e]\cap
+N_{B_\alpha}(c_\alpha)=\emptyset$, so $c_\alpha\wedge e\in B_\alpha$ (Lemma~\ref{lem:Dsplit}(3) in the
+general form noted in the proof of Theorem~\ref{thm:G1}). An element $y\le e$ of $B_{\alpha+1}$ is
+$(b_1\wedge c_\alpha)\vee(b_2\wedge-c_\alpha)$ with $b_i\in B_\alpha$, so $y=y\wedge
+e=(b_1\wedge(c_\alpha\wedge e))\vee(b_2\wedge e\wedge-(c_\alpha\wedge e))\in B_\alpha$, and the induction
+hypothesis applies. Limits are clear. In a play, the split point of the move at stage $\alpha\ge\beta+1$ is
+$u_\alpha$, which contains $a_\beta$.
+\end{proof}
+
+\begin{proposition}[coherent chains split over one point]\label{r3g:prop-coherent}
+Let $B=C_0\le C_1\le\dots\le C_\theta=C$ be an increasing continuous chain with
+$C_{\xi+1}=C_\xi[c_\xi]$ and $N_{C_\xi}(c_\xi)=\{q_\xi\}$, and suppose it is \emph{coherent}: $q_\xi\cap
+C_\eta=q_\eta$ for $\eta<\xi<\theta$. Then $|N_B(a)|\le1$ for every $a\in C$. So a scattered step
+$B\le B[a]$ with $|N_B(a)|\ge2$, although it is minimally generated (Proposition~\ref{prop:scat-min}),
+lies in no coherent chain of minimal steps from $B$.
+\end{proposition}
+
+\begin{proof}
+All $q_\xi$ lie over $q_0$. For $p\in\St(B)\sm\{q_0\}$ the fibre of $\St(C_\xi)$ over $p$ is a single
+point, by induction on $\xi$. At a successor only the fibre containing $q_\xi$ grows, and $q_\xi$ lies over
+$q_0\ne p$. At a limit, two ultrafilters over $p$ would differ on an element of an earlier stage. A point
+of $N_B(a)$ has two extensions to $B[a]\le C$, hence to $C$; so it is $q_0$.
+\end{proof}
+
+The moves of the game of Section~\ref{sec:game} form coherent chains of minimal steps. So the difference
+between its moves and scattered steps is coherence, which confines all splitting to the followed point,
+and not minimality.
+
+\begin{lemma}[killing is splitting fibres]\label{r3g:lem-kill}
+Let $B\le C$, $b\in C$, and let $(p_n)$ be distinct points of $\St(B)$ converging to $p$, with $p_n\ne p$.
+No lift of $(p_n)$ to $\St(B[b])$ converges iff $b$ splits the fibres of $(p_n)$. In this case we say that
+$b$ \emph{kills} $(p_n)$, and then $p\in N_B(b)$.
+\end{lemma}
+
+\begin{proof}
+If $b$ splits the fibres, every lift has infinitely many terms in each of the disjoint clopen sets $[b]$ and
+$[-b]$, so it does not converge. Suppose, say, only finitely many fibres lie in $[-b]$. The other fibres meet
+$[b]$; choose the lift in $[b]$ there, and arbitrarily elsewhere. Its cluster points lie over $p$ and, for the
+lifts in $[b]$, in $[b]$. The fibre over $p$ meets $[b]$ in at most one point (Lemma~\ref{lem:split-basic}(4)),
+so the lift has a unique cluster point and converges. The last assertion is Lemma~\ref{lem:where}.
+\end{proof}
+
+Let $X_\alpha$ be a position of the game of Section~\ref{sec:game}, with followed point $u_\alpha$, and let
+$S\subseteq X_\alpha$ be a countably infinite closed discrete set, enumerated injectively. For
+$b\subseteq\omega$ with $N_{B_\alpha}(b)=\{u_\alpha\}$, the fibre over a point of $S$ is a single point,
+lying in $[b]$ exactly when the point lies in $U_b$ (Proposition~\ref{prop:dual}(3)). So the legal moves
+of that game are exactly the sets $b$ with $N_{B_\alpha}(b)=\{u_\alpha\}$ that kill the presented sequence.
+
+\begin{lemma}[positions are scattered]\label{r3g:lem-scat}
+In every play of the topological game in which each move is a clopen set with two non-compact sides,
+$\St(B_\alpha)\sm\omega=\{x_\gamma:\omega\le\gamma<\alpha\}\cup\{u_\alpha\}$ is scattered at every stage
+$\alpha$. Consequently $N_{B_\alpha}(b)$ is scattered for every $b\subseteq\omega$, and every
+one-generator extension of $B_\alpha$ inside $\mathcal P(\omega)$ is a scattered step.
+\end{lemma}
+
+\begin{proof}
+Let $P$ be a non-empty subset of the remainder. If $P=\{u_\alpha\}$ it has an isolated point. Otherwise let
+$\gamma$ be least with $x_\gamma\in P$. The compact open set $K_\gamma=F_\gamma\cup\{x_\gamma\}$
+(Proposition~\ref{prop:positions}(2)) is open in $\St(B_\alpha)$, misses $u_\alpha$, and its points other
+than $x_\gamma$ are integers or points $x_\eta$ with $\eta<\gamma$. So $K_\gamma\cap P=\{x_\gamma\}$. The
+last assertion holds because $N_{B_\alpha}(b)$ is a closed subset of the remainder
+(Lemma~\ref{lem:Dsplit}(1)).
+\end{proof}
+
+\begin{lemma}[every target is killed]\label{r3g:lem-target}
+Let $X$ be a locally compact zero-dimensional space with a dense set $\omega$ of isolated points, whose
+compact open sets form a base, and let $B$ be the algebra of traces on $\omega$ of the compact open subsets
+of $X$ and their complements, so that $\St(B)=X\cup\{u\}$ is the one-point compactification. Every
+countably infinite closed discrete $T=\{d_n:n<\omega\}\subseteq X$ is killed by some $b\subseteq\omega$.
+\end{lemma}
+
+\begin{proof}
+Choose compact open $V_n\ni d_n$ with $V_n\cap T=\{d_n\}$ and $V_n\cap V_m=\emptyset$ for $m<n$. To do
+this, take a compact open neighbourhood of $d_n$, which meets $T$ in a finite set, shrink it to miss the
+other points of that finite set, and subtract $V_0,\dots,V_{n-1}$, which do not contain $d_n$. Let
+$b=\bigcup_{n\text{ even}}(V_n\cap\omega)$. For even $n$, $V_n\cap\omega\subseteq b$, so $d_n\notin\cl(\omega\sm b)$
+and its fibre lies in $[b]$. For odd $n$, $V_n\cap b=\emptyset$, so $d_n\notin\cl b$ and its fibre lies in
+$[\omega\sm b]$. Apply Lemma~\ref{r3g:lem-kill}.
+\end{proof}
+
+By Proposition~\ref{prop:dual}(1) the lemma applies to every position of the game.
+
+\begin{corollary}\label{r3g:cor-unsplittable}
+In every position $X_\alpha$ of the game, every countably infinite closed discrete $T\subseteq X_\alpha$
+is killed by some $b\subseteq\omega$ with $N_{B_\alpha}(b)$ scattered. The set $T$ is split by a clopen set
+iff some $b$ killing $T$ has $N_{B_\alpha}(b)=\{u_\alpha\}$. So $T$ is unsplittable iff every $b$ that kills
+it has at least two points in its split set; such a step is minimally generated
+(Proposition~\ref{prop:scat-min}) but lies in no coherent chain of minimal steps
+(Proposition~\ref{r3g:prop-coherent}).
+\end{corollary}
+
+\begin{proof}
+The first sentence is Lemmas~\ref{r3g:lem-target} and~\ref{r3g:lem-scat}. A killing $b$ has $u_\alpha\in
+N_{B_\alpha}(b)$ (Lemma~\ref{r3g:lem-kill}). If $N_{B_\alpha}(b)=\{u_\alpha\}$, then $U_b$ is clopen
+(Proposition~\ref{prop:dual}(3)) and splits $T$. Conversely, a clopen $V$ splitting $T$ has two non-compact
+sides, so $b=V\cap\omega$ has $N_{B_\alpha}(b)=\{u_\alpha\}$ and $U_b=V$, and $b$ kills $T$.
+\end{proof}
+
+In particular, every position in which the game of Section~\ref{sec:game} is lost because of an
+unsplittable set (Theorem~\ref{thm:stuck}, and the strip position of Subsection~\ref{ss:partitions}) is lost
+only for the moves of that game.
+
+\subsection{The strip position}\label{r3g:ss-strip}
+
+We use the setting of item 4 at the end of Subsection~\ref{ss:partitions}, which comes
+from~\cite{CP}. Let $\kappa=\bb$ and let $(f_\xi)_{\xi<\kappa}$ be an unbounded family of non-decreasing
+functions in $\omega^\omega$ with $f_\eta<^*f_\xi$ for $\eta<\xi$. Identify $\omega$ with
+$D=\omega\times\omega$, with rows $R_n=\{n\}\times\omega$, and let $S_\xi=\{(n,j):j\le f_\xi(n)\}$. The
+\emph{strip play} starts at $X_\omega=D$. Its $\xi$-th move ($\xi<\kappa$, at stage $\omega+\xi$) has
+discarded side $F_\xi=S_\xi\cup\{p_\eta:\eta<\xi\}$, where $p_\eta$ is the point added at the $\eta$-th move,
+and $K_\xi=F_\xi\cup\{p_\xi\}$. Let $Y_\xi$ be the position before the $\xi$-th move, $X$ the position at
+stage $\kappa$, $L=\{p_\xi:\xi<\kappa\}$, and $X^+=X\cup\{u\}=\St(B_\kappa)$. Split sets are taken over
+$B_\kappa$; by Lemma~\ref{lem:Dsplit}(1), $N(b)=\cl b\cap\cl(D\sm b)$ in $X^+$. By induction on $\xi$,
+$K_\xi\cap D=S_\xi$ and $K_\eta\sm F_\xi=S_\eta\sm S_\xi$ is finite for $\eta<\xi$.
+
+\begin{lemma}[the strip]\label{r3g:lem-strip}
+\begin{enumerate}
+\item Each $F_\xi$ is clopen in $Y_\xi$, and $F_\xi$, $Y_\xi\sm F_\xi$ are non-compact.
+\item The sets $K_\xi\sm(K_\eta\cup E)$ ($\eta<\xi$, $E\subseteq D$ finite), and for $\xi=0$ the sets $K_0\sm
+E$, form a base at $p_\xi$ in $X$. Their traces on $D$ are $S_\xi\sm(S_\eta\cup E)$, respectively $S_0\sm
+E$.
+\item $L$ is closed in $X$ and homeomorphic, in the order of the indices, to $\kappa$. The rows are closed
+discrete in $X$. Every closed discrete subset of $X$ meets only finitely many rows and contains only
+finitely many points of $L$.
+\item For $b\subseteq D$: $p_\xi\in N(b)$ iff $(S_\xi\sm S_\eta)\cap b$ and $(S_\xi\sm S_\eta)\sm b$ are infinite for every
+$\eta<\xi$ (for $\xi=0$: $S_0\cap b$ and $S_0\sm b$ are infinite); $u\in N(b)$ iff neither $b$ nor $D\sm b$
+lies in $S_\xi\cup E$ for any $\xi$ and finite $E$; and $N(b)\subseteq L\cup\{u\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:positions}(3), every compact subset of $Y_\xi$ lies in a finite union
+$K_{\eta_1}\cup\dots\cup K_{\eta_r}\cup E$ with $\eta_i<\xi$ and $E$ finite. Since $K_{\eta'}\subseteq
+K_\eta\cup(S_{\eta'}\sm S_\eta)$ with $S_{\eta'}\sm S_\eta$ finite for $\eta'<\eta$, it lies in $K_\eta\cup
+E'$ with $\eta=\max\eta_i$ and $E'$ finite.
+
+(1) $Y_\xi\sm F_\xi=D\sm S_\xi$ consists of isolated points, and $F_\xi$ is open: for $\eta<\xi$, $K_\eta$
+is an open neighbourhood of $p_\eta$, and $K_\eta\cap F_\xi$ is $K_\eta$ minus finitely many isolated
+points. So $F_\xi$ is clopen. $D\sm S_\xi$ is infinite, closed and discrete, so it is not compact. $F_\xi$
+is not compact, since $S_\xi\sm(S_\eta\cup E')$ is infinite for every $\eta<\xi$ and finite $E'$ (as
+$f_\eta<^*f_\xi$); for $\xi=0$ the compact subsets of $Y_0=D$ are finite.
+
+(2) By Proposition~\ref{prop:positions}(2) the sets $\{p_\xi\}\cup(F_\xi\sm Q)$, with $Q\subseteq Y_\xi$
+compact, form a base at $p_\xi$ in $Y_{\xi+1}$, which is open in $X$. By the first paragraph we may take
+$Q=K_\eta\cup E$.
+
+(3) $L$ is closed because $D$ is open. By (2), the traces on $L$ of the basic neighbourhoods of $p_\xi$ are
+the intervals $\{p_\zeta:\eta<\zeta\le\xi\}$ (and $\{p_0\}$), which gives the order topology. Each $K_\xi$
+meets each row in a finite set, so the rows are closed discrete (Proposition~\ref{prop:positions}(3)). A
+closed discrete set meets $L$ in a closed discrete subset of $\kappa$, which is finite: an infinite subset
+of $\kappa$ has a countably infinite subset, which is bounded since $\operatorname{cf}\kappa>\omega$, and
+so lies in a compact $K_\xi$. Suppose a closed discrete set contains points $(n,j_n)$ for $n$ in an infinite
+set $A$. For each $\xi$ it meets $K_\xi$ finitely, so $j_n>f_\xi(n)$ for almost all $n\in A$. With
+$a(k)=\min(A\sm k)$ and $g(k)=j_{a(k)}$, monotonicity gives $f_\xi(k)\le f_\xi(a(k))<g(k)$ for almost all
+$k$, for every $\xi$, contradicting unboundedness.
+
+(4) $p_\xi\in\cl b$ iff every basic set of (2) meets $b$, iff $(S_\xi\sm S_\eta)\cap b$ is infinite for every
+$\eta<\xi$; likewise for $D\sm b$. A neighbourhood base at $u$ in $X^+$ is formed by the sets $X^+\sm Q$ with
+$Q\subseteq X$ compact, and the traces on $D$ of compact subsets of $X$ are, up to finite sets, contained in
+sets $S_\xi$, by the first paragraph. Points of $D$ lie in no split set.
+\end{proof}
+
+\begin{lemma}[clopen traces]\label{r3g:lem-trich}
+For every clopen $V\subseteq X$, exactly one of $V$ and $X\sm V$, its \emph{small} side, has bounded
+intersection with $L$. A small side is the union of a compact open set and a set of integers lying in
+finitely many rows. So $J(V)=\{n:V\cap R_n$ is infinite$\}$ is finite if $V$ is small, and $J(X\sm V)$ is
+finite if $X\sm V$ is small.
+\end{lemma}
+
+\begin{proof}
+$V\cap L$ and $L\sm V$ are complementary clopen subsets of $L\cong\kappa$. If both were unbounded, an
+alternating increasing $\omega$-sequence from them would have its supremum, which is below $\kappa$, in the
+closure of both. Not both are bounded, as $\kappa$ is not. If $V$ is small, let $V\cap L\subseteq K_\xi$. Then
+$V\cap K_\xi$ is compact open, and $V\sm K_\xi$ is a closed set of integers, hence closed discrete, and it
+meets only finitely many rows (Lemma~\ref{r3g:lem-strip}(3)). Each $K_\xi$ meets each row finitely.
+\end{proof}
+
+\begin{proposition}\label{r3g:prop-rows}
+For every $b\subseteq D$, $N(b)$ is scattered. If $A\subseteq\omega$ is infinite and co-infinite and
+$b=\bigcup_{n\in A}R_n$, then $N(b)=L\cup\{u\}$, which is homeomorphic to $\bb+1$.
+\end{proposition}
+
+\begin{proof}
+The first assertion is Lemma~\ref{r3g:lem-scat}. For $\eta<\xi$, $(n,f_\xi(n))\in S_\xi\sm S_\eta$ for almost
+all $n$, and $(n,0)\in S_0$ for all $n$; so $(S_\xi\sm S_\eta)\cap b$ and $(S_\xi\sm S_\eta)\sm b$ are
+infinite, and $L\subseteq N(b)$ by Lemma~\ref{r3g:lem-strip}(4). Neither $b$ nor $D\sm b$ lies in some
+$S_\xi\cup E$, because each contains infinitely many whole rows. So $u\in N(b)$. The set $L\cup\{u\}$ is the
+closure of the closed non-compact set $L$ in $X^+$, so it is the one-point compactification of $L\cong\bb$,
+which is $\bb+1$.
+\end{proof}
+
+\paragraph{The capture continuation.} We continue from $Z_0=X$ for $\omega$ moves. At move $k$, Player I
+plays any clopen subset of $Z_k$ with two non-compact sides. Player II discards the side $F_k$ whose
+trace $F_k\cap X$ on $X$ is small (Lemma~\ref{r3g:lem-trich}); $z_k$ is the new point,
+$K'_k=F_k\cup\{z_k\}$, and $Z_{k+1}=Z_k\cup\{z_k\}$. Let $Z=\bigcup_kZ_k$, the position at stage $\bb+\omega$,
+and $Z^+=Z\cup\{u\}=\St(B_{\bb+\omega})$. A row $R_n$ is \emph{captured} at $k$ if $F_k\cap R_n$ is infinite
+while $R_n\cap K'_j$ is finite for $j<k$. Each move captures only finitely many rows, as $F_k\cap X$ is small. Suppose
+infinitely many rows are captured. This happens, for instance, if at each move the target is a row not yet
+captured; such a row is closed discrete in $Z_k$ (Proposition~\ref{prop:positions}(3)), and both sides of a
+move splitting it meet it infinitely. Choose $k_0<k_1<\dots$ such that the $k_i$-th move captures a row
+$R_{n_i}$; the $n_i$ are distinct. Let $T=\{y_i:i<\omega\}$ with $y_i=z_{k_i}$, the \emph{capture target}.
+Every compact subset of $Z$ lies in finitely many sets $K_\xi$, finitely many $K'_j$ and a finite set
+(Proposition~\ref{prop:positions}(3)). $T$ misses the $K_\xi$, and $K'_j$ contains only the $z_i$ with
+$i\le j$. So $T$ is closed discrete in $Z$. Split sets are now taken over $B_Z=B_{\bb+\omega}$, in $Z^+$.
+
+\begin{lemma}[neighbourhoods of the new points]\label{r3g:lem-Gk}
+For each $k$ there is an infinite $G_k\subseteq D$, contained in finitely many rows, such that the sets
+$\{z_k\}\cup(G_k\sm E)$, $E\subseteq D$ finite, form a base at $z_k$ in $Z$. The $G_k$ are pairwise
+disjoint, and $G_{k_i}\cap R_{n_i}$ is infinite for every $i$.
+\end{lemma}
+
+\begin{proof}
+As $F_k\cap X$ is small, $F_k\cap L\subseteq K_\xi$ for some $\xi$. Then $(F_k\cap X)\sm K_\xi$ is closed in
+$X$ and consists of integers, so it is closed discrete and lies in finitely many rows
+(Lemma~\ref{r3g:lem-strip}(3)). Let $C_k=(F_k\cap
+K_\xi)\cup\bigcup_{j<k}(F_k\cap K'_j)$, a compact subset of $Z_k$, and $G_k=F_k\sm C_k$. The points of $Z_k$
+are those of $D$, of $L$, and the $z_j\in K'_j$ ($j<k$); so $G_k\subseteq(F_k\cap X\cap D)\sm K_\xi$, which
+lies in finitely many rows. $G_k$ is infinite, since otherwise $F_k$ would be compact. By
+Proposition~\ref{prop:positions}(2) the sets $\{z_k\}\cup(F_k\sm Q)$, with $Q\supseteq C_k$ compact in $Z_k$,
+form a base at $z_k$ in $Z_{k+1}$, which is open in $Z$. For such $Q$, $F_k\sm Q=G_k\sm Q$. Here $Q$ lies in
+finitely many $K_\zeta$, finitely many $K'_j$ ($j<k$) and a finite set. $G_k$ misses each $K'_j$ ($j<k$)
+and meets each $K_\zeta$ finitely, as it lies in finitely many rows. So $G_k\sm Q$ is cofinite in $G_k$; and
+every set $\{z_k\}\cup(G_k\sm E)$ arises, with $Q=C_k\cup E$. The $G_k$ are pairwise disjoint because
+$G_j\subseteq K'_j$ and $G_k\cap K'_j=\emptyset$ for $j<k$. If $R_n$ is captured at $k$, then $F_k\cap R_n$
+is infinite and $C_k\cap R_n$ is finite, so $G_k\cap R_n$ is infinite.
+\end{proof}
+
+\begin{theorem}[killing the capture target]\label{r3g:thm-capture}
+For $b\subseteq D$:
+\begin{enumerate}
+\item $N_{B_Z}(b)$ is the union of $N(b)\cap L$ (as computed in Lemma~\ref{r3g:lem-strip}(4)), the set
+$\{z_k:G_k\cap b$ and $G_k\sm b$ are infinite$\}$, and $\{u\}$ if neither $b$ nor $D\sm b$ lies in the
+trace of a compact subset of $Z$. It is scattered.
+\item $b$ kills $T$ iff $I_1=\{i:G_{k_i}\subseteq^*b\}$ and $I_0=\{i:G_{k_i}\cap b$ is finite$\}$ are both
+infinite.
+\item If $b$ kills $T$, then $u\in N_{B_Z}(b)$, and $C=N_{B_Z}(b)\cap L$ is closed and unbounded in
+$L\cong\bb$. So $N_{B_Z}(b)\supseteq C\cup\{u\}\cong\bb+1$; in particular no step with countable split
+set kills $T$.
+\item $b^*=\bigcup_{i\text{ even}}G_{k_i}$ kills $T$, and $N_{B_Z}(b^*)=C\cup\{u\}\cong\bb+1$ with $C$ a club
+of $L$.
+\item $B_Z[b^*]$ is the top of a continuous chain of minimal steps over $B_Z$, of length $\bb+1$, whose
+first $\bb$ steps split the points of $C$ in increasing order and whose last step splits the point over
+$u$. But no coherent chain of minimal steps from $B_Z$, in particular no continuation of the game from
+$Z$, contains a set that kills $T$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $X$ is open in $Z$, so near points of $X$ the closures in $Z^+$ and in $X^+$ agree. The point $z_k$ lies
+in $\cl b$ iff every $\{z_k\}\cup(G_k\sm E)$ meets $b$, iff $G_k\cap b$ is infinite
+(Lemma~\ref{r3g:lem-Gk}); likewise for $D\sm b$. The neighbourhoods of $u$ in $Z^+$ are the complements of
+compact subsets of $Z$. Scatteredness is Lemma~\ref{r3g:lem-scat}, since all moves up to $Z$ have two
+non-compact sides.
+
+(2) By Lemma~\ref{r3g:lem-Gk}, $y_i\notin\cl(D\sm b)$ iff $G_{k_i}\subseteq^*b$, and $y_i\notin\cl b$ iff
+$G_{k_i}\cap b$ is finite. Apply Lemma~\ref{r3g:lem-kill}.
+
+(3) The points $y_i$, $i\in I_1$, lie in $\cl b$ and accumulate only at $u$, since $T$ is closed discrete in
+$Z$; so $u\in\cl b$, and likewise $u\in\cl(D\sm b)$. $C$ is closed, as split sets are. Let
+$Q_i=G_{k_i}\cap R_{n_i}$, which is infinite. Then $Q_i\subseteq^*b$ for $i\in I_1$, and $Q_i\cap b$ is finite
+for $i\in I_0$. Suppose $C\subseteq K_\eta$ for some $\eta<\bb$. Let $U=X\sm K_\eta$, a clopen subset of $X$.
+Each $x\in U$ is an integer or a point $p_\zeta\notin N_{B_Z}(b)$. So $x$ has a neighbourhood $W\subseteq U$
+with $W\cap D\subseteq b$ or $W\cap D\subseteq D\sm b$, and not both. Hence
+$V=\{x\in U:$ some neighbourhood $W\subseteq U$ of $x$ has $W\cap D\subseteq b\}$ and $U\sm V$ are open, and $V$ is
+clopen in $X$ with $V\cap D=b\sm S_\eta$. If $V$ is small, $J(V)$ is finite. But for $i\in I_1$ the set
+$Q_i\sm K_\eta$ is cofinite in $Q_i$ (as $K_\eta$ meets rows finitely) and almost contained in $V$, so
+$n_i\in J(V)$ for infinitely many distinct $n_i$. If $X\sm V$ is small, $J(X\sm V)$ is finite. But for $i\in
+I_0$, $Q_i\sm b$ is cofinite in $Q_i$ and lies in $D\sm b\subseteq D\sm V$, so again infinitely many $n_i$
+lie in $J(X\sm V)$. Both cases contradict Lemma~\ref{r3g:lem-trich}, so $C$ is unbounded in $L$. A closed
+unbounded subset of the regular cardinal $\bb$ carries the order topology of its order type $\bb$. Since
+$L\cup\{u\}$ is closed in $Z^+$ ($L$ is closed in $Z$, as each $z_k$ has a neighbourhood inside
+$D\cup\{z_k\}$), $C\cup\{u\}$ is compact, and it is the one-point compactification of $C$, so it is
+homeomorphic to $\bb+1$.
+
+(4) The $G_k$ are pairwise disjoint, so $G_{k_i}\subseteq b^*$ for even $i$ and $G_{k_i}\cap b^*=\emptyset$
+for odd $i$, and (2) applies. Every $G_k$ is contained in $b^*$ or disjoint from it, so no $z_k$ lies in
+$N_{B_Z}(b^*)$; now use (1) and (3).
+
+(5) Apply the proof of Proposition~\ref{prop:scat-min} to $b^*$, enumerating $C\cup\{u\}\cong\bb+1$ in
+increasing order: initial segments are open, and each point is isolated in the final segment it begins.
+The second sentence follows from (3) and Proposition~\ref{r3g:prop-coherent}.
+\end{proof}
+
+So the strip position obstructs only the moves of the game: the capture target is killed by a scattered
+step, which splits a club of strip points before the followed point. For a construction by scattered steps
+along a single chain, this step also preserves the absence of uncountable independent families
+(Theorem~\ref{thm:G1}), so this particular target is no obstruction there. Single chains have other
+obstructions (Theorem~\ref{thm:doomed}).
+
+\subsection{A game with scattered moves}\label{r3g:ss-gsc}
+
+\begin{definition}\label{r3g:def-gsc}
+A play of the game $G^{\mathrm{sc}}$ builds sets $a_\alpha\subseteq\omega$ with $a_n=\omega\sm n$ for
+$n<\omega$, algebras $B_\alpha$ generated by $\Fin$ and $\{a_\beta:\beta<\alpha\}$, and points $u_\alpha\in
+X^+_\alpha=\St(B_\alpha)$, with $u_\omega$ the non-principal ultrafilter of the finite--cofinite algebra
+$B_\omega$. The \emph{position} at stage $\alpha$ is $X_\alpha=X^+_\alpha\sm\{u_\alpha\}$.
+\begin{itemize}
+\item A \emph{target} at stage $\alpha$ is a countably infinite closed discrete $T\subseteq X_\alpha$ (an
+injective sequence converging to $u_\alpha$, by Proposition~\ref{prop:dual}(2)).
+\item A \emph{move} of Player I is a set $b\subseteq\omega$ with $N_{B_\alpha}(b)$ scattered that kills $T$
+(Lemma~\ref{r3g:lem-kill}); then $u_\alpha\in N_{B_\alpha}(b)$. By Lemma~\ref{r3g:lem-cut}, a move is
+the same as a cover of $X^+_\alpha$ by two regular closed sets whose intersection is a scattered subset of
+$X^+_\alpha\sm\omega$ containing $u_\alpha$, each set containing in its interior infinitely many points of
+$T$.
+\item Player II chooses $a_\alpha\in\{b,\omega\sm b\}$. Then $u_{\alpha+1}$ is the extension of $u_\alpha$ to
+$B_{\alpha+1}$ containing $a_\alpha$, and $x_\alpha$ the other one.
+\item At limits $\lambda$, $B_\lambda=\bigcup_{\alpha<\lambda}B_\alpha$ and $u_\lambda=\bigcup_{\alpha<\lambda}u_\alpha$.
+\item Stage $\lambda$ is \emph{won} by Player I if no non-trivial sequence of $X^+_\lambda$ converges to
+$u_\lambda$.
+\end{itemize}
+\end{definition}
+
+By Lemma~\ref{r3g:lem-cut}, $X^+_{\alpha+1}$ is $X^+_\alpha$ cut along $N_{B_\alpha}(b)$: each point of the
+split set is doubled. In the game of Section~\ref{sec:game} the cut is the single point $u_\alpha$.
+
+\begin{lemma}\label{r3g:lem-gsc-facts}
+In every play of $G^{\mathrm{sc}}$:
+\begin{enumerate}
+\item $\bigcap_{\beta<\alpha}[a_\beta]=\{u_\alpha\}$ in $X^+_\alpha$, so $u_\alpha$ is an ultrafilter
+generated by the cofinite sets and the $a_\beta$ ($\beta<\alpha$), and $u_\alpha\cap B_\beta=u_\beta$ for
+$\beta<\alpha$;
+\item every play of the game of Section~\ref{sec:game} is a play of $G^{\mathrm{sc}}$;
+\item if $X^+_\alpha\sm\omega$ is scattered, so is $X^+_{\alpha+1}\sm\omega$;
+\item if $v\in X^+_\alpha\sm(\omega\cup\{u_\alpha\})$, there is a unique $\beta<\alpha$ with
+$\pi_\beta(v)=u_\beta$ and $\pi_{\beta+1}(v)=x_\beta$; we say that $v$ \emph{leaves} the followed thread at
+$\beta$. Consequently a move that is not minimal splits a point lying over an earlier discarded point.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) At $\alpha=\omega$ this is clear. At a successor, the fibre over $u_\alpha$ is $\{u_{\alpha+1},x_\alpha\}$,
+of which only $u_{\alpha+1}$ lies in $[a_\alpha]$. At a limit, a point in every $[a_\beta]$ restricts to
+$u_\alpha$ at every earlier stage, so it is $u_\lambda$. The rest follows by compactness. (2) is the
+remark before Lemma~\ref{r3g:lem-scat}. (3) The restriction $X^+_{\alpha+1}\sm\omega\to
+X^+_\alpha\sm\omega$ is a closed map with fibres of at most two points. If $P$ is non-empty and closed, its
+image has an isolated point $y$; then $P\cap\pi^{-1}(y)$ is finite, non-empty and open in $P$, so it
+contains an isolated point of $P$. (4) Let $\beta'\le\alpha$ be least with $\pi_{\beta'}(v)\ne
+u_{\beta'}$. It is not $\omega$, as $X^+_\omega\sm\omega=\{u_\omega\}$, and not a limit, since $u_\lambda=\bigcup_{\gamma<\lambda}u_\gamma$
+at limits. So
+$\beta'=\beta+1$, and $\pi_{\beta+1}(v)$ lies in the fibre $\{u_{\beta+1},x_\beta\}$ over $u_\beta$. If a move
+$b$ is not minimal, $N_{B_\alpha}(b)$ contains a point other than $u_\alpha$, and it is not an integer.
+\end{proof}
+
+\begin{lemma}[scatteredness at limits]\label{r3g:lem-F}
+Let $(X^+_\alpha)_{\alpha\le\lambda}$ come from a play of $G^{\mathrm{sc}}$ with moves $b_\alpha$. Suppose
+$(F)$: every $v\in X^+_\lambda\sm(\omega\cup\{u_\lambda\})$, leaving the followed thread at $\beta(v)$, has
+$\pi_\alpha(v)\in N_{B_\alpha}(b_\alpha)$ for only finitely many $\alpha\in[\beta(v),\lambda)$. Then
+$X^+_\lambda\sm\omega$ is scattered.
+\end{lemma}
+
+\begin{proof}
+Suppose not. As in the proof of Lemma~\ref{lem:Iomega}, there is a non-empty closed
+$P\subseteq X^+_\lambda\sm\omega$ without isolated points. If a closed $Q\subseteq X^+_\lambda\sm\omega$ has at
+least two points, let $\gamma$ be least such that $\pi_\gamma[Q]$ has at least two points. Then $\gamma\ne\omega$, as
+$X^+_\omega\sm\omega$ is a single point, and $\gamma$ is not a limit, since two ultrafilters of
+$B_\gamma=\bigcup_{\delta<\gamma}B_\delta$ differ on some earlier $B_\delta$. So $\gamma=\alpha+1$,
+$\pi_\alpha[Q]=\{q\}$, and $\pi_{\alpha+1}[Q]$ is the two-point fibre over $q$; so $q\in N_{B_\alpha}(b_\alpha)$, and $Q$
+splits into the two non-empty closed pieces lying over the two points over $q$. These pieces are open in $Q$, so they have no isolated points if
+$Q$ has none. Starting from $P$, this gives non-empty closed $P_s$ ($s\in2^{<\omega}$), splitting stages
+$\alpha_s$ and split points $q_s$, with $\alpha_{s\frown i}>\alpha_s$. Call a branch $f\in2^\omega$
+\emph{followed} at level $n$ if $q_{f|n}=u_{\alpha_{f|n}}$ and $P_{f|n+1}$ lies over $u_{\alpha_{f|n}+1}$.
+At each level only one of the two pieces lies over $u_{\alpha+1}$, so at most one branch is followed at
+every level. Take another branch $f$, let $n$ be the least level at which it is not followed, and let
+$v\in\bigcap_mP_{f|m}$. Then $v\ne u_\lambda$, since otherwise $f$ would be followed at level $n$. If $q_{f|n}\ne u_{\alpha_{f|n}}$, then
+$\beta(v)<\alpha_{f|n}$; otherwise $v$ lies over $x_{\alpha_{f|n}}$ and $\beta(v)=\alpha_{f|n}$. For every $m>n$ we have
+$\alpha_{f|m}>\beta(v)$ and $\pi_{\alpha_{f|m}}(v)=q_{f|m}\in N_{B_{\alpha_{f|m}}}(b_{\alpha_{f|m}})$. This
+contradicts $(F)$.
+\end{proof}
+
+\begin{proposition}\label{r3g:prop-nostuck}
+In $G^{\mathrm{sc}}$, Player I has a move against every target at every stage $\alpha$ at which
+$X^+_\alpha\sm\omega$ is scattered. This holds at every stage reached by minimal moves
+(Lemma~\ref{r3g:lem-scat}), and is preserved by successor stages (Lemma~\ref{r3g:lem-gsc-facts}(3)) and,
+under $(F)$, by limits (Lemma~\ref{r3g:lem-F}). In particular, at the stage $\bb+\omega$ of the capture
+continuation, $b^*$ is a move against the capture target $T$ (Theorem~\ref{r3g:thm-capture}).
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:dual}(1), $B_\alpha$ is the algebra of traces of the compact open subsets of
+$X_\alpha$ and their complements, so Lemma~\ref{r3g:lem-target} gives $b$ killing the target, and
+$N_{B_\alpha}(b)\subseteq X^+_\alpha\sm\omega$ is scattered.
+\end{proof}
+
+Plays in which Player I makes only minimal moves are plays of the game of Section~\ref{sec:game}. So the
+coherent-partition rule of Theorem~\ref{thm:rule}, and the further results stated at the end of
+Subsection~\ref{ss:partitions}, apply verbatim to such plays of $G^{\mathrm{sc}}$. Having a move is a
+property of a single play; it says nothing about the tree of plays, to which we now turn.
+
+\subsection{Strategy trees}\label{r3g:ss-trees}
+
+Fix a function assigning a target to each partial play (as in the S-game of Section~\ref{sec:game}), and a
+strategy $\sigma$ for Player I, assigning a set $\sigma(t)\subseteq\omega$ to each partial play $t$. A
+\emph{$\sigma$-node} is a partial play $t=(a^t_\alpha)_{\alpha<o(t)}$ in which every $a^t_\alpha$
+($\alpha\ge\omega$) is $\sigma(t|\alpha)$ or its complement and no stage before $o(t)$ is won. We write
+$B_t$, $u_t$, $X_t$ and $X^+_t$ for the objects of the play $t$ at stage $o(t)$, and $x^t_\gamma$ for the point
+$x_\gamma$ of the play $t$; when all moves along $t$ are minimal, it has a unique preimage in $X^+_t$
+(Proposition~\ref{prop:positions}(1)), also denoted $x^t_\gamma$.
+
+\paragraph{Standing hypothesis.} In this subsection and the next, $\sigma(t)$ is a move against the
+target at every $\sigma$-node $t$ that is not won.
+
+A move $b$ is not in $B_t$, since $N_{B_t}(b)\ne\emptyset$. So a chain of $\sigma$-nodes has fewer than
+$\cc^+$ members, and its union is a $\sigma$-node. Hence the maximal $\sigma$-nodes are exactly the won ones,
+and every $\sigma$-node lies below a maximal one. By Theorem~\ref{thm:termination}, a winning S-strategy for
+the game of Section~\ref{sec:game} satisfies the standing hypothesis.
+
+Let $B_\sigma$ be the algebra generated by $\Fin$ and all moves $\sigma(t)$, $t$ a non-maximal $\sigma$-node,
+and $\varphi_t:\St(B_\sigma)\to X^+_t$ the restriction map ($B_t\le B_\sigma$). For $w\in\St(B_\sigma)\sm\omega$
+define $t(w)$ recursively. Its restriction to $\omega$ is the initial play; at a non-maximal $t(w)|\alpha$,
+the set $a_\alpha$ is whichever of $\sigma(t(w)|\alpha)$ and its complement lies in $w$; at limits take
+unions. This stops at a maximal $\sigma$-node $t(w)$, and $w\cap B_{t(w)}=u_{t(w)}$ by
+Lemma~\ref{r3g:lem-gsc-facts}(1), since $w$ contains the cofinite sets and every $a_\alpha$.
+
+\begin{definition}\label{r3g:def-coherent}
+$\sigma$ is \emph{tree-coherent} if $u_t$ generates an ultrafilter of $B_\sigma$ for every maximal $t$;
+equivalently, for every non-maximal $\sigma$-node $s$ and maximal $t$, some $c\in u_t$ has
+$c\subseteq\sigma(s)$ or $c\cap\sigma(s)=\emptyset$. (The elements decided by $u_t$ in this sense form a
+subalgebra.) Then $\varphi_t^{-1}(u_t)$ is a single point for every maximal $t$
+(Lemma~\ref{r3g:lem-gen}).
+\end{definition}
+
+\begin{theorem}[no convergent sequences]\label{r3g:thm-noconv}
+Suppose that for every maximal $\sigma$-node $t$ the closed set $\varphi_t^{-1}(u_t)$ contains no non-trivial
+convergent sequence (for instance, it is finite). Then $\St(B_\sigma)$ has no non-trivial convergent
+sequence. In particular this holds if $\sigma$ is tree-coherent.
+\end{theorem}
+
+\begin{proof}
+Let $w_n\to w$ be non-trivial. Then $w\notin\omega$; let $t=t(w)$, so $\varphi_t(w)=u_t$ and
+$\varphi_t(w_n)\to u_t$. If $\varphi_t(w_n)\ne u_t$ for infinitely many $n$, then either these values form
+an infinite set, which contains a non-trivial sequence converging to $u_t$, contradicting that $t$ is won,
+or one value $v\ne u_t$ occurs infinitely often, and then $v=u_t$. So almost all $w_n$ lie in the closed set
+$\varphi_t^{-1}(u_t)$, which then contains a non-trivial convergent sequence.
+\end{proof}
+
+So full tree-coherence is more than this theorem needs: finitely many undecided moves along each branch
+would be harmless for convergent sequences (but not obviously for $\beta\omega$).
+
+\begin{proposition}\label{r3g:prop-orderedmoves}
+If the moves of $\sigma$ can be well-ordered so that each has scattered split set over the algebra generated
+by $\Fin$ and the earlier moves, then $B_\sigma$ has no uncountable independent family, and $\St(B_\sigma)$
+contains no copy of $\beta\omega$. With Theorem~\ref{r3g:thm-noconv}, a tree-coherent such $\sigma$ yields
+an Efimov space $\St(B_\sigma)$.
+\end{proposition}
+
+\begin{proof}
+The chain consisting of the algebra generated by $\Fin$ (which is countable) followed by the algebras
+generated by $\Fin$ and initial segments of the moves is continuous, and each step is trivial or scattered.
+Apply Theorem~\ref{thm:G1}.
+\end{proof}
+
+For strategies of the game of Section~\ref{sec:game} all of this holds, and the space has a simple
+description.
+
+\begin{proposition}[the Dow--Shelah space]\label{r3g:prop-DS}
+Let $\sigma$ satisfy the standing hypothesis with all its moves minimal; for instance, let $\sigma$ be a winning S-strategy for the game of
+Section~\ref{sec:game}. Then:
+\begin{enumerate}
+\item $\sigma$ is tree-coherent; write $w_t$ for the ultrafilter generated by $u_t$, so that
+$\St(B_\sigma)=\omega\cup\{w_t:t$ maximal$\}$.
+\item If the moves are ordered by the height of their nodes (ties broken arbitrarily), each move has split
+set of at most one point over the algebra generated by $\Fin$ and the earlier moves. So $B_\sigma$ is
+minimally generated over the finite--cofinite algebra.
+\item For maximal $s\ne t$ diverging at stage $\gamma$, $\varphi_t(w_s)=x^t_\gamma$. So $X^+_t$ is the
+quotient of $\St(B_\sigma)$ that collapses, for each $\gamma<o(t)$, the closed set
+$A^t_\gamma=\{w_s:s$ diverges from $t$ at $\gamma\}$ (the maximal plays through the node
+$(t|\gamma)\frown(\omega\sm a^t_\gamma)$, abandoned at $\gamma$) to the point $x^t_\gamma$.
+\item $\St(B_\sigma)$ is an Efimov space.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $t$ be maximal and $s$ a non-maximal $\sigma$-node. If $s\subseteq t$, then $\sigma(s)$ or its complement
+is $a^t_{o(s)}\in u_t$. Otherwise $s$ and $t$ diverge at some $\gamma$: $s|\gamma=t|\gamma$ and
+$a^s_\gamma=\omega\sm a^t_\gamma$. Apply Lemma~\ref{r3g:lem-local} to the play $s$ extended by the minimal step
+$\sigma(s)$, with $e=\omega\sm a^s_\gamma=a^t_\gamma$. Then $e'=\sigma(s)\cap a^t_\gamma$ lies in
+$B_{s|\gamma+1}=B_{t|\gamma+1}\subseteq B_t$. If $e'\in u_t$, then $c=e'$ is contained in $\sigma(s)$;
+otherwise $c=a^t_\gamma\sm e'\in u_t$ is disjoint from it. So $u_t$ decides every move, and every
+$w\in\St(B_\sigma)\sm\omega$ equals $w_{t(w)}$.
+
+(2) Let $m=\sigma(r)$ and let $A$ be generated by $\Fin$ and the earlier moves; then $B_r\subseteq A$. An
+earlier move $g=\sigma(r'')$ with $r''\not\subseteq r$ diverges from $r$ at some $\gamma<o(r)$. By
+Lemma~\ref{r3g:lem-local}, $g\cap a^r_\gamma\in B_{r|\gamma+1}\subseteq B_r$, and $a^r_\gamma\in u_r$. As in
+(1), $u_r$ decides every generator of $A$, so it generates an ultrafilter of $A$. Hence
+$N_A(m)\subseteq\pi_{A,B_r}^{-1}(N_{B_r}(m))=\pi_{A,B_r}^{-1}(u_r)$, by Lemma~\ref{lem:Dsplit}(2), and this set
+has one point.
+
+(3) $w_s\cap B_t$ contains $a^t_\delta$ for $\delta<\gamma$ and $\omega\sm a^t_\gamma$. In
+$X^+_{t|\gamma+1}$ the only such point is $x_\gamma$, and the fibre of $X^+_t$ over it is the single point
+$x^t_\gamma$ (Proposition~\ref{prop:positions}(1)). So the fibres of $\varphi_t$ are $\{w_t\}$, the sets
+$A^t_\gamma$, and the integers. A continuous surjection of compact spaces is a quotient map.
+
+(4) $\St(B_\sigma)$ is infinite. Apply (1), (2), Theorem~\ref{r3g:thm-noconv} and
+Proposition~\ref{r3g:prop-orderedmoves}.
+\end{proof}
+
+Item (4) recovers~\cite[Theorem 3.3]{DS} in our setting. For strategies of $G^{\mathrm{sc}}$ with
+non-minimal moves, item (2) has no evident analogue. A move at $s$ that splits $x^s_\beta$ has, over
+the algebra generated by $\Fin$ and the moves of lower height, a split set lying in the preimage of
+$N_{B_s}(\sigma(s))$. The fibres of that preimage over the points $x^s_\beta$ are pieces of the Stone spaces
+of the abandoned subtrees, and need not be scattered (Question~\ref{r3g:q-nobeta}).
+
+\subsection{Commitments at the strip node}\label{r3g:ss-commit}
+
+
+Let $\sigma$ satisfy the standing hypothesis, and let $s$ be a $\sigma$-node whose play is the strip play
+followed by a capture continuation (Subsection~\ref{r3g:ss-strip}), so that all moves along $s$ are
+minimal, $X_s=Z$, and the target at $s$ is a capture target $T$. Let $b$ be any set killing $T$ (for
+instance $b=\sigma(s)$), and let $C=N_{B_s}(b)\cap L$, a club of $L\cong\bb$
+(Theorem~\ref{r3g:thm-capture}). For $\xi<\bb$ put $\beta_\xi=\omega+\xi$, so that $p_\xi=x^s_{\beta_\xi}$.
+Let $r_\xi=(s|\beta_\xi)\frown(\omega\sm a^s_{\beta_\xi})$ be the node abandoned at $\beta_\xi$, and
+$\mathcal A_\xi$ the set of $\sigma$-nodes extending $r_\xi$. A $\sigma$-node $t$ \emph{decides} $b$ if
+$u_t\notin N_{B_t}(b)$, that is, if some $c\in u_t$ has $c\subseteq b$ or $c\cap b=\emptyset$. If $\sigma$
+is tree-coherent and $b=\sigma(s)$, every maximal $\sigma$-node decides $b$.
+
+\begin{lemma}[where decisions are needed]\label{r3g:lem-reduction}
+\begin{enumerate}
+\item If a maximal $t$ diverges from $s$ at a stage $\gamma$ with $x^s_\gamma\notin N_{B_s}(b)$, then $t$
+decides $b$.
+\item For $\xi\in C$, $r_\xi$ does not decide $b$.
+\item If a $\sigma$-node $t$ of limit height decides $b$, then so does $t|\gamma$ for some $\gamma<o(t)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Take $e\in x^s_\gamma$ with $e\subseteq b$ or $e\cap b=\emptyset$, and let $e'=e\cap(\omega\sm
+a^s_\gamma)$, which lies in $x^s_\gamma$. By Lemma~\ref{r3g:lem-local} along $s$, $e'\in B_{s|\gamma+1}$.
+Now $x^s_\gamma\cap B_{s|\gamma+1}$ is the point $x_\gamma$ of the play $s$, which is $u_{t|\gamma+1}$. So $e'\in
+u_t$ decides $b$. (2) $p_\xi\in N_{B_s}(b)$ maps to $u_{r_\xi}$, which therefore lies in $N_{B_{r_\xi}}(b)$
+(Lemma~\ref{lem:Dsplit}(2)). (3) A deciding $c\in u_t$ lies in some $B_{t|\gamma}$, and $u_t\cap
+B_{t|\gamma}=u_{t|\gamma}$.
+\end{proof}
+
+So a maximal $t$ that does not extend $s$ can fail to decide $b$ only if it diverges from $s$ at a point of
+$N_{B_s}(b)$; for $\xi\in C$ this means that $t\in\mathcal A_\xi$, and the decision must be made strictly inside
+$\mathcal A_\xi$.
+
+\begin{lemma}[germ lemma]\label{r3g:lem-germ}
+Let $\xi\in C$, and suppose every maximal $t\in\mathcal A_\xi$ decides $b$. Then there are $e\in B_s$ with
+$p_\xi\in[e]$ and finitely many moves $m_1,\dots,m_k$ of $\sigma$ at nodes of $\mathcal A_\xi$ such that
+$b\cap e$ lies in the algebra generated by $B_s\cup\{m_1,\dots,m_k\}$. Hence $N_{B_s}(b)\cap[e]\subseteq
+N_{B_s}(m_1)\cup\dots\cup N_{B_s}(m_k)$.
+\end{lemma}
+
+\begin{proof}
+Let $B'''$ be generated by $B_s$ and all moves at non-maximal nodes of $\mathcal A_\xi$, and $\rho:\St(B''')\to
+X^+_s$ the restriction. Let $w\in\St(B''')$ with $\rho(w)=p_\xi$. Then $w\cap B_{r_\xi}=u_{r_\xi}$, since
+$B_{r_\xi}=B_{s|\beta_\xi+1}$. As in the definition of $t(w)$, $w$ follows a branch of $\mathcal A_\xi$ to a
+maximal $t$ with $w\cap B_t=u_t$; here $B_t\subseteq B'''$, because $B_t$ is generated by $B_{r_\xi}$ and
+moves at nodes of $\mathcal A_\xi$. Choose $c_t\in u_t$ with $c_t\subseteq b$ or $c_t\cap b=\emptyset$. The
+sets $[c_t]$ cover the compact fibre $\rho^{-1}(p_\xi)$, so finitely many $c_{t_1},\dots,c_{t_n}$ do. Let
+$c=\bigcup_ic_{t_i}$. As $\rho$ is closed, some $e\in p_\xi$ has $\rho^{-1}[[e]]\subseteq[c]$, that is,
+$e\subseteq c$. Then $b\cap e=e\cap\bigcup\{c_{t_i}:c_{t_i}\subseteq b\}$. Each $c_{t_i}$ lies in the algebra
+generated by $B_s$ and finitely many moves at nodes of $\mathcal A_\xi$. For the last sentence use
+Lemma~\ref{lem:combos} and $N_{B_s}(b)\cap[e]=N_{B_s}(b\cap e)\cap[e]$.
+\end{proof}
+
+\begin{lemma}\label{r3g:lem-M}
+Let $\xi<\bb$. If all moves at non-maximal nodes of $\mathcal A_\xi$ are minimal, then $N_{B_s}(m)\subseteq\{p_\xi\}$
+for every such move $m$.
+\end{lemma}
+
+\begin{proof}
+Let $m=\sigma(r')$ with $r'\in\mathcal A_\xi$, and $\beta=\beta_\xi$. All moves along $r'$ and the move $m$
+are minimal, so Lemma~\ref{r3g:lem-local} applies to the play $r'$ extended by $m$. The points of
+$X^+_s$ are the integers, $u_s$ and the $x^s_\gamma$ (Proposition~\ref{prop:positions}(1)). Integers lie in
+no split set. For $\gamma<\beta$, $a^{r'}_\gamma=a^s_\gamma$, so $m\cap(\omega\sm a^s_\gamma)\in
+B_{s|\gamma+1}\subseteq B_s$. So on the neighbourhood $[\omega\sm a^s_\gamma]$ of $x^s_\gamma$ the set $m$ agrees
+with an element of $B_s$, and $x^s_\gamma\notin N_{B_s}(m)$. Further, $a^{r'}_\beta=\omega\sm a^s_\beta$, so $m\cap a^s_\beta\in
+B_{r'|\beta+1}=B_{s|\beta+1}\subseteq B_s$. Now $[a^s_\beta]$ contains $u_s$ and every $x^s_\gamma$ with
+$\gamma>\beta$, so none of these is in $N_{B_s}(m)$.
+\end{proof}
+
+\begin{theorem}\label{r3g:thm-C}
+Let $\xi\in C$. If all moves at non-maximal nodes of $\mathcal A_\xi$ are minimal and every maximal $t\in\mathcal A_\xi$
+decides $b$, then $p_\xi$ is an isolated point of $N_{B_s}(b)$.
+\end{theorem}
+
+\begin{proof}
+Lemmas~\ref{r3g:lem-germ} and~\ref{r3g:lem-M} give $e$ with $p_\xi\in[e]$ and $N_{B_s}(b)\cap[e]\subseteq\{p_\xi\}$.
+\end{proof}
+
+\begin{corollary}\label{r3g:cor-C}
+Let $\sigma$ be tree-coherent, with minimal moves at all non-maximal $\sigma$-nodes of height $<\bb+\omega$,
+and let $b=\sigma(s)$. Let $C'$ be the club of points of $C$ that are limits of points of $C$. For every
+$\xi\in C'$, $\mathcal A_\xi$ contains a non-minimal move, at a node of height $\ge\bb+\omega$. Moreover, one of
+the moves $m_j$ given by Lemma~\ref{r3g:lem-germ} splits over $B_s$ the points $p_\zeta$ for a set of
+$\zeta<\xi$ that is unbounded in $\xi$.
+\end{corollary}
+
+\begin{proof}
+By tree-coherence every maximal $t\in\mathcal A_\xi$ decides $b$. The point $p_\xi$ is a limit of points of
+$C\subseteq N_{B_s}(b)$ (the topology of $L$ is the order topology), so Theorem~\ref{r3g:thm-C} gives the
+first assertion. For the second, $[e]\ni p_\xi$ contains $\{p_\zeta:\eta<\zeta\le\xi\}$ for some $\eta<\xi$
+(Lemma~\ref{r3g:lem-strip}(2)). So the finitely many closed sets $N_{B_s}(m_j)$ cover $C\cap(\eta,\xi)$, which
+is unbounded in $\xi$; one of them contains an unbounded part of it.
+\end{proof}
+
+So the subtrees $\mathcal A_\xi$, as played by minimal moves up to height $\bb+\omega$, cannot decide any
+killing set; Player I must add non-minimal moves inside club many of them. One of the moves given by
+Lemma~\ref{r3g:lem-germ} splits strip points $p_\zeta$ cofinal below $\xi$ (Corollary~\ref{r3g:cor-C}), which
+are discarded points of its own node, and so it creates
+commitments of the same kind on the subtrees $\mathcal A_\zeta$. The regress descends in $\xi$ and in the
+Cantor--Bendixson rank of the split sets, so it is not by itself contradictory. The next lemma says where the
+decisions can be made.
+
+\begin{lemma}[honour criterion]\label{r3g:lem-H}
+Let $r'$ be a non-maximal $\sigma$-node that does not decide $b$, with target $T'$ and move $m=\sigma(r')$.
+\begin{enumerate}
+\item Both children of $r'$ decide $b$ iff some $c\in u_{r'}$ has $c\cap m=c\cap b$ or $c\cap m=c\sm b$. In
+that case $b$ kills $T'$ (over $B_{r'}$).
+\item If one child decides $b$, then infinitely many points of $T'$ have their fibre (over $B_{r'}$, with
+respect to $b$) in $[b]$, or infinitely many in $[\omega\sm b]$.
+\item Let $\xi\in C$. If no non-maximal $\sigma$-node in $\mathcal A_\xi$ that fails to decide $b$ has a
+target killed by $b$, then some maximal $t\in\mathcal A_\xi$ does not decide $b$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{r3g:lem-gsc-facts}(1), the child through the side $a\in\{m,\omega\sm m\}$ has followed point
+generated by $u_{r'}\cup\{a\}$, so it decides $b$ iff some $c\in u_{r'}$ has $c\cap a\subseteq b$ or $c\cap
+a\cap b=\emptyset$.
+
+(1) Suppose both children decide, with $c$ for $m$ and $c'$ for $\omega\sm m$, and let $c''=c\cap c'$. If
+$c\cap m\subseteq b$ and $c'\sm m\subseteq b$, then $c''\subseteq b$, so $r'$ decides $b$, contrary to the
+hypothesis; similarly if both are disjoint from $b$. So either $c''\cap m\subseteq b$ and $(c''\sm m)\cap
+b=\emptyset$, giving $c''\cap m=c''\cap b$, or the symmetric case $c''\cap m=c''\sm b$. The converse is
+clear. Now suppose $c\cap m=c\cap b$ (the other case is symmetric). Almost all points of $T'$ lie in $[c]$.
+For $d\in[c]$, $d\notin\cl(\omega\sm m)$ iff some $c_1\in d$ with $c_1\subseteq c$ has $c_1\subseteq m$, iff
+$d\notin\cl(\omega\sm b)$; and likewise with $\cl m$ and $\cl b$. So on $[c]$ the fibres for $m$ and for $b$
+lie on corresponding sides. Since $m$ kills $T'$, so does $b$ (Lemma~\ref{r3g:lem-kill}).
+
+(2) Say the child through $m$ decides $b$ with $c\cap m\subseteq b$ (the other cases are symmetric).
+Infinitely many points $d$ of $T'$ have fibre in $[m]$, that is, $d\notin\cl(\omega\sm m)$, and almost all of
+them lie in $[c]$. Such a $d$ contains some $c_1\subseteq c\cap m\subseteq b$, so $d\notin\cl(\omega\sm b)$.
+
+(3) By Lemma~\ref{r3g:lem-reduction}(2), $r_\xi$ does not decide $b$. At a non-maximal $r'\in\mathcal A_\xi$
+that does not decide $b$, the move kills the target, which $b$ does not; so by (1) some child does not
+decide $b$. Choose one. At limits, Lemma~\ref{r3g:lem-reduction}(3) applies: if the union decided $b$, so
+would one of its initial segments, and hence, as $u_{t|\gamma}\subseteq u_{t|\gamma'}$ for $\gamma\le\gamma'$,
+either a node already chosen on the branch or $r_\xi$. The resulting branch ends at a maximal $t$ that does
+not decide $b$.
+\end{proof}
+
+So if every maximal $t\in\mathcal A_\xi$ decides $b$ (as tree-coherence requires for $b=\sigma(s)$), every
+maximal branch of the part of $\mathcal A_\xi$ that does not decide $b$ ends at a node both of whose
+children decide $b$; by (1), $b$ kills its target, and there Player I must play a move that agrees with $b$
+or with $\omega\sm b$ on a member of the followed point. A positive solution must use the fact that the targets are fixed in advance. If the targets at the
+nodes of $\mathcal A_\xi$ could be chosen after $b$, each could be replaced by an infinite subset of itself
+all of whose points have fibre in $[b]$, or all in $[\omega\sm b]$, or all in $N_{B_{r'}}(b)$. Then $b$
+would kill none of them, and by (3) tree-coherence would fail.
+
+\subsection{Open questions}\label{r3g:ss-open}
+
+\begin{enumerate}
+\item\label{r3g:q-zero} Does the existence of an Efimov space imply the existence of a zero-dimensional
+Efimov space? By Proposition~\ref{r3g:prop-images}, a counterexample would have to contain no infinite
+closed zero-dimensional subspace.
+\item\label{r3g:q-commit} (Commitments.) At the strip node $s$, with a killing set $b$, can $\sigma$ be
+extended so that every branch of each $\mathcal A_\xi$ ($\xi\in C$) reaches a node whose target $b$ kills,
+with the resulting non-minimal moves satisfying the same requirement recursively? Alternatively, in view of
+Theorem~\ref{r3g:thm-noconv}, can one leave only finitely many undecided moves along each branch and still
+exclude copies of $\beta\omega$?
+\item\label{r3g:q-nobeta} If $\sigma$ is a tree-coherent strategy for $G^{\mathrm{sc}}$ with non-minimal moves,
+does $B_\sigma$ have no uncountable independent family?
+\item\label{r3g:q-limits} Can Player I always keep $X^+_t\sm\omega$ scattered at limit stages of
+$G^{\mathrm{sc}}$? Condition $(F)$ of Lemma~\ref{r3g:lem-F} suffices.
+\end{enumerate}

@@ -1,0 +1,1227 @@
+\section{Independent families along chains; minimally generated algebras}\label{r3i:sec:mg}
+
+In this section Boolean algebras are arbitrary unless stated otherwise. An algebra is \emph{superatomic} if
+its Stone space is scattered. We call $B$ \emph{minimally generated} if it is minimally generated over
+$\{0,1\}$ in the sense of Section~\ref{sec:doomed}: it is the top of a continuous chain
+$(B_\alpha)_{\alpha\le\theta}$ with $B_0=\{0,1\}$ and $B_{\alpha+1}=B_\alpha[x_\alpha]$, where
+$N_{B_\alpha}(x_\alpha)$ has at most one point. Trivial steps ($N_{B_\alpha}(x_\alpha)=\emptyset$, that is
+$x_\alpha\in B_\alpha$) can be deleted: the distinct algebras of such a chain, listed in order, again form a
+continuous chain (the union of a subchain is the value of the original chain at its supremum), whose
+successor steps are minimal. $\operatorname{Fr}(\kappa)$ is the free algebra on $\kappa$ generators and
+$A\otimes C$ the free product, with $\St(A\otimes C)\cong\St(A)\times\St(C)$. For an independent family
+$\mathcal J$ and a finite partial function $h:\mathcal J\to2$ we write
+$c_h=\bigwedge_{e\in\dom h}e^{h(e)}$, and $q_{\mathcal J}:\St(B)\to2^{\mathcal J}$ is the coordinate map,
+$q_{\mathcal J}(u)(e)=1$ iff $e\in u$.
+
+\begin{lemma}\label{r3i:lem:basic}
+Let $B\le C$ and $y\in C$.
+\begin{enumerate}
+\item[(a)] For $e\in B$: $[e]\cap N_B(y)=\emptyset$ if and only if $y\wedge e\in B$.
+\item[(b)] If $B\le B'\le C$, the restriction map $\St(B')\to\St(B)$ sends $N_{B'}(y)$ into $N_B(y)$.
+\item[(c)] $B$ is superatomic if and only if it has no infinite independent family. Subalgebras and
+quotients of superatomic algebras are superatomic.
+\item[(d)] If $\lambda$ is infinite and $B$ has no independent family of size $\lambda$, neither has any
+finitely generated extension of $B$. In particular finitely generated extensions of superatomic algebras
+are superatomic.
+\item[(e)] If $f:B\to B'$ is a surjective homomorphism and $B$ has no independent family of size
+$\lambda$, neither has $B'$.
+\item[(f)] If $\mathcal J\subseteq B$ is independent and $K\subseteq\St(B)$ is closed, then
+$q_{\mathcal J}[K]=2^{\mathcal J}$ if and only if $[c_h]\cap K\neq\emptyset$ for every finite $h$. For
+$K=N_B(y)$ this says: $y\wedge c_h\notin B$ for every finite $h$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The forward implication is the proof of Lemma~\ref{lem:Dsplit}(3), which works in any Boolean algebra
+(as observed in the proof of Theorem~\ref{thm:G1}). Conversely, if $y\wedge e\in B$, every $u\ni e$
+contains $y\wedge e$ or $e\wedge-(y\wedge e)=e\wedge-y$, which lie in $B$ below $y$ and below $-y$.
+(b) Every member of the restriction of $u$ is a member of $u$. (c) By Lemmas~\ref{lem:Iomega}
+and~\ref{lem:boolean} and Remark~\ref{rem:ideal-indep}, $\St(B)$ is scattered iff $B$ has no independent
+family of size $\omega$. A subalgebra inherits this; $\St(B/I)$ is homeomorphic to a closed subspace of
+$\St(B)$. (d) The case $\delta=\xi+1$ of the proof of Theorem~\ref{thm:preservation} uses only that every
+element of $B[a]$ is $(b\wedge a)\vee(b'\wedge-a)$ with $b,b'\in B$, that two closed sets with empty
+interior cannot cover $2^{\mathcal J}$, and that $|\mathcal J\sm\dom h|=|\mathcal J|$; so it applies to
+any Boolean algebra and any infinite family. Induct on the number of generators; the second sentence
+follows by (c). (e) Choose preimages of the members of an independent family of $B'$; their cells map to
+the cells of the family, so they are non-zero. (f) The preimage of the cylinder $[h]$ is $[c_h]$; the
+image of $K$ is compact, so it is $2^{\mathcal J}$ iff it is dense iff it meets every cylinder. The second
+sentence follows from (a), since $c_h\in B$.
+\end{proof}
+
+\subsection{Closure properties of minimally generated algebras}
+
+\begin{proposition}\label{r3i:prop:mg-closure}
+\begin{enumerate}
+\item If $B$ is minimally generated and $I\neq B$ is an ideal, $B/I$ is minimally generated.
+\item If $A$ and $C$ are minimally generated, so is $A\times C$.
+\item If $B\le C$ and $b\in C$, then $B[b]\cong B/I_0\times B/I_1$, where $I_0=\{a\in B:a\wedge b=0\}$ and
+$I_1=\{a\in B:a\le b\}$. Hence every finitely generated extension of a minimally generated algebra is
+minimally generated.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $h:B\to B/I$ be the quotient map, $(B_\alpha)_{\alpha\le\theta}$ a chain as in the definition,
+and $D_\alpha=h[B_\alpha]$. Then $D_0=\{0,1\}$ ($I$ is proper), $D_\theta=B/I$,
+$D_{\alpha+1}=D_\alpha[h(x_\alpha)]$, and $D_\lambda=\bigcup_{\alpha<\lambda}D_\alpha$ at limits. For
+$w\in\St(D_\alpha)$ the set $h^{-1}[w]\cap B_\alpha$ is an ultrafilter of $B_\alpha$, and
+$w\mapsto h^{-1}[w]\cap B_\alpha$ is injective. If $w\in N_{D_\alpha}(h(x_\alpha))$ and $a\in
+h^{-1}[w]\cap B_\alpha$, then $h(a\wedge x_\alpha)=h(a)\wedge h(x_\alpha)\neq0$, so $a\wedge
+x_\alpha\neq0$, and likewise $a\wedge-x_\alpha\neq0$. So this map sends $N_{D_\alpha}(h(x_\alpha))$
+injectively into $N_{B_\alpha}(x_\alpha)$, which has at most one point.
+
+(2) Let $(A_\alpha)_{\alpha\le\theta}$ and $(C_\beta)_{\beta\le\eta}$ be chains for $A$ and $C$, with
+generators $x_\alpha$ and $z_\beta$. In $A\times C$ take $E_0=\{(0,0),(1,1)\}$, $E_1=E_0[(1,0)]=2\times2$,
+$E_{1+\alpha}=A_\alpha\times2$ ($\alpha\le\theta$) and $E_{1+\theta+\beta}=A\times C_\beta$
+($\beta\le\eta$). This chain is continuous (unions are coordinatewise). $\St(E_0)$ is a single point.
+$E_{1+\alpha+1}=E_{1+\alpha}[(x_\alpha,0)]$, since $((a_1,0)\wedge(x_\alpha,0))\vee((a_0,\varepsilon)\wedge
+(-x_\alpha,1))=((a_1\wedge x_\alpha)\vee(a_0\wedge-x_\alpha),\varepsilon)$. The ultrafilters of
+$A_\alpha\times2$ are $\tilde u=\{(a,\varepsilon):a\in u\}$ for $u\in\St(A_\alpha)$, and the one containing
+$(0,1)$, which is disjoint from $(x_\alpha,0)$ and so not split. If $\tilde u$ is split, then for $a\in u$
+both $(a,0)\wedge(x_\alpha,0)$ and $(a,0)\wedge(-x_\alpha,1)$ are non-zero, so $u\in
+N_{A_\alpha}(x_\alpha)$. So the split set has at most one point. The second block is symmetric, with
+generators $(0,z_\beta)$.
+
+(3) The map $e\mapsto(e\wedge b,e\wedge-b)$ is an isomorphism of $E=B[b]$ onto the product of the relative
+algebras $E{\restriction}b$ and $E{\restriction}(-b)$. As every element of $E$ is $(a_1\wedge b)\vee(a_0\wedge
+-b)$, $E{\restriction}b=\{a\wedge b:a\in B\}$, and $a\mapsto a\wedge b$ is a homomorphism of $B$ onto
+$E{\restriction}b$ (relative complement: $b\wedge-(a\wedge b)=-a\wedge b$) with kernel $I_0$. Likewise
+$E{\restriction}(-b)\cong B/I_1$. If $b\in\{0,1\}$ then $E=B$; otherwise $I_0,I_1$ are proper, and (1), (2)
+apply. Induct on the number of generators.
+\end{proof}
+
+\begin{proposition}\label{r3i:prop:mg-unions}
+\begin{enumerate}
+\item Every superatomic algebra is minimally generated.
+\item If $B_0$ is minimally generated and each $B_{n+1}$ is a scattered extension of $B_n$ (in the sense of
+Section~\ref{sec:doomed}), then $\bigcup_nB_n$ is minimally generated. In particular $A\otimes C$ is
+minimally generated whenever $A$ is superatomic and $C$ is countable.
+\item If the union of every countable chain of minimally generated algebras is minimally generated, then
+$A\otimes\operatorname{Fr}(\omega)$ is minimally generated for every minimally generated $A$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $S$ be superatomic and enumerate $S=\{a_\nu:\nu<\lambda\}$ and let $C_\nu$ be the subalgebra generated by $\{a_\mu:\mu<\nu\}$.
+This chain is continuous, $C_0=\{0,1\}$ and $C_{\nu+1}=C_\nu[a_\nu]$. Each $C_\nu$ is superatomic
+(Lemma~\ref{r3i:lem:basic}(c)), so $N_{C_\nu}(a_\nu)$, a closed subset of a scattered space, is scattered.
+By Proposition~\ref{prop:scat-min} each step is minimally generated over $C_\nu$; concatenating the chains
+(as in the last paragraph of that proof) gives a continuous chain of minimal or trivial steps from
+$\{0,1\}$ to $S$.
+
+(2) By Proposition~\ref{prop:scat-min} each $B_{n+1}$ is the top of a continuous chain of minimal or
+trivial steps from $B_n$. Concatenate a chain for $B_0$ and these blocks and put $\bigcup_nB_n$ at the
+end. The result is continuous inside each block, at the start of each block (which is the top of the
+previous one) and at the final limit. For the second sentence write $C=\bigcup_nC_n$ with $C_n$ finite,
+$C_0=\{0,1\}$, and let $B_n$ be the subalgebra of $A\otimes C$ generated by $A$ and $C_n$; it is isomorphic
+to $A^{k_n}$, $k_n$ the number of atoms of $C_n$, hence superatomic. $B_{n+1}$ is finitely generated over
+$B_n$, and each intermediate algebra is a subalgebra of $B_{n+1}$, so superatomic; hence each of these
+steps has a split set that is closed in a scattered space, so is scattered, and $B_{n+1}$ is a scattered
+extension of $B_n$. $B_0=A$ is minimally generated by (1).
+
+(3) $\operatorname{Fr}(\omega)=\bigcup_nC_n$ with $C_n$ free on $n$ generators; the subalgebra of
+$A\otimes\operatorname{Fr}(\omega)$ generated by $A$ and $C_n$ is isomorphic to $A^{2^n}$, which is
+minimally generated by Proposition~\ref{r3i:prop:mg-closure}(2).
+\end{proof}
+
+\begin{remark}[open]\label{r3i:q:unions}
+We do not know whether the union of a countable chain of minimally generated algebras is minimally
+generated (by Proposition~\ref{r3i:prop:mg-unions}(3), a positive answer would make
+$A\otimes\operatorname{Fr}(\omega)$ minimally generated for every minimally generated $A$).
+\end{remark}
+
+\subsection{Separability of measures}
+
+\begin{definition}
+$B$ has property $I_\mu$ if every finitely additive probability measure $\mu$ on $B$ is \emph{separable},
+that is, the pseudometric $d_\mu(a,b)=\mu(a\mathbin\triangle b)$ on $B$ is separable.
+\end{definition}
+
+\begin{theorem}\label{r3i:thm:Imu}
+\begin{enumerate}
+\item If $B$ has $I_\mu$, then $B$ has no uncountable independent family.
+\item If $B$ has $I_\mu$, so has every extension of $B$ generated over $B$ by countably many elements.
+\item The union of a countable chain of algebras with $I_\mu$ has $I_\mu$.
+\item If $B_0$ has $I_\mu$ and $B$ is the top of a continuous chain from $B_0$ whose steps are trivial or
+minimal (of any length), then $B$ has $I_\mu$.
+\end{enumerate}
+In particular every minimally generated algebra has $I_\mu$,\footnote{This may already be in the literature:
+P.~Borodulin-Nadzieja, \emph{Measures on minimally generated Boolean algebras}, Topology Appl.\ (2007)
+(reference not checked).} and so has every scattered extension of an algebra with $I_\mu$.
+\end{theorem}
+
+\begin{proof}
+(1) Let $\{e_\xi:\xi<\omega_1\}$ be independent. It freely generates a subalgebra $F$, on which
+$\nu(c_h)=2^{-|\dom h|}$ defines a finitely additive probability (every element of $F$ is a disjoint union
+of cells of a fixed finite subfamily, and these cells are non-zero). By the standard extension theorem for
+finitely additive probabilities (for instance via the Hahn--Banach theorem), $\nu$ extends to $\mu$ on $B$;
+then $d_\mu(e_\xi,e_\zeta)=\tfrac12$ for $\xi\neq\zeta$, so $\mu$ is not separable.
+
+(2) Let $\mu$ be a finitely additive probability on $B'=B[b_1,b_2,\dots]$ and $D\subseteq B$ countable and
+$d_\mu$-dense in $B$. Every element of $B'$ is $\bigvee_\sigma(a_\sigma\wedge t_\sigma)$, with $t_\sigma$
+the atoms of the algebra generated by finitely many $b_k$ and $a_\sigma\in B$, and its distance from
+$\bigvee_\sigma(d_\sigma\wedge t_\sigma)$ is at most $\sum_\sigma d_\mu(a_\sigma,d_\sigma)$. So the
+countable algebra generated by $D\cup\{b_k\}$ is dense. (3) A countable union of countable dense subsets of
+the $B_n$ is dense in $\bigcup_nB_n$.
+
+(4) Let $(B_\alpha)_{\alpha\le\theta}$ be the chain, $B_{\alpha+1}=B_\alpha[x_\alpha]$ with
+$N_{B_\alpha}(x_\alpha)\subseteq\{p_\alpha\}$, and $\mu$ a finitely additive probability on $B=B_\theta$.
+For an ultrafilter $q$ of some $B_\beta$ put $m(q)=\inf\{\mu(a):a\in q\}$. If the step at $\alpha$ is
+minimal, let $q_\alpha^+,q_\alpha^-$ be the two ultrafilters of $B_{\alpha+1}$ extending $p_\alpha$,
+containing $x_\alpha$ and $-x_\alpha$ respectively.
+
+\emph{Claim 1.} Let $d_\alpha=\inf_{a\in B_\alpha}d_\mu(x_\alpha,a)$. Then $d_\alpha=0$ for a trivial step, and
+$d_\alpha\le\min(m(q_\alpha^+),m(q_\alpha^-))$ for a minimal one. For $a\in p_\alpha$, $[-a]$ misses
+$N_{B_\alpha}(x_\alpha)$, so $x_\alpha\wedge-a\in B_\alpha$ (Lemma~\ref{r3i:lem:basic}(a)); and
+$x_\alpha\mathbin\triangle(x_\alpha\wedge-a)=x_\alpha\wedge a$,
+$x_\alpha\mathbin\triangle(x_\alpha\vee a)=a\wedge-x_\alpha$. Every element $(a_1\wedge x_\alpha)\vee(a_0\wedge
+-x_\alpha)$ of $q_\alpha^+$ has $a_1\in q_\alpha^+\cap B_\alpha=p_\alpha$, so $\{a\wedge x_\alpha:a\in
+p_\alpha\}$ is a base of $q_\alpha^+$, and $\inf_{a\in p_\alpha}\mu(a\wedge x_\alpha)=m(q_\alpha^+)$;
+similarly for $q_\alpha^-$.
+
+\emph{Claim 2.} If $\beta_1\le\dots\le\beta_k$ and $q_i\in\St(B_{\beta_i})$ are pairwise
+\emph{incompatible} ($q_j\cap B_{\beta_i}\neq q_i$ for $i<j$), then $\sum_im(q_i)\le1$. For $i<j$ choose
+$a_{ij}\in q_i$ with $-a_{ij}\in q_j$, and put $a_i=\bigwedge_{j>i}a_{ij}\wedge\bigwedge_{j<i}-a_{ji}$. Then
+$a_i\in q_i$ (note $a_{ji}\in B_{\beta_j}\subseteq B_{\beta_i}$ for $j<i$), and $a_i\le a_{ij}$, $a_j\le-a_{ij}$
+for $i<j$, so the $a_i$ are pairwise disjoint and $\sum_im(q_i)\le\sum_i\mu(a_i)\le1$.
+
+\emph{Claim 3.} For $\varepsilon>0$ the set $\Gamma_\varepsilon$ of minimal steps $\alpha$ with
+$\min(m(q_\alpha^+),m(q_\alpha^-))\ge\varepsilon$ has at most $1/\varepsilon$ elements. For minimal steps
+$\alpha<\beta$ write $\alpha\lhd\beta$ if $p_\beta\cap B_\alpha=p_\alpha$; then $p_\beta\cap B_{\alpha+1}$ is
+$q_\alpha^+$ or $q_\alpha^-$, and we say that $\beta$ lies on side $+$ or $-$ of $\alpha$. The relation
+$\lhd$ is transitive, and the $\lhd$-predecessors of $\beta$ are linearly ordered by it: if
+$\alpha<\alpha'$ and $\alpha,\alpha'\lhd\beta$, then $p_{\alpha'}\cap B_\alpha=p_\beta\cap B_\alpha=p_\alpha$.
+So a finite non-empty $F\subseteq\Gamma_\varepsilon$ is a forest under $\lhd$, and each non-root has an
+immediate predecessor in $F$. Call a pair $(\alpha,s)$ with $\alpha\in F$, $s\in\{+,-\}$ \emph{occupied} if
+some $\beta\in F$ lies on side $s$ of $\alpha$, and \emph{free} otherwise. If $\beta\in F$ lies on side
+$s$ of $\alpha$, let $\beta'$ be the $\lhd$-least element of $\{\gamma\in F:\alpha\lhd\gamma$ and
+($\gamma=\beta$ or $\gamma\lhd\beta$)$\}$. Then $\alpha$ is the immediate predecessor of $\beta'$, and
+$p_{\beta'}\cap B_{\alpha+1}=p_\beta\cap B_{\alpha+1}$ (as $B_{\alpha+1}\subseteq B_{\beta'}$), so
+$\beta'$ lies on side $s$ of $\alpha$. Thus every occupied pair is occupied by a node whose immediate
+predecessor is $\alpha$, and each non-root lies on exactly one side of its immediate predecessor; so at most
+$|F|-1$ pairs are occupied, and at least $|F|$ are free. The ultrafilters $q_\alpha^s$ with $(\alpha,s)$
+free are pairwise incompatible: for the same $\alpha$ they differ on $x_\alpha$; for $\alpha<\beta$ with
+$\alpha\not\lhd\beta$, $q_\beta^{s'}\cap B_\alpha=p_\beta\cap B_\alpha\neq p_\alpha$; and if $\alpha\lhd\beta$,
+$\beta$ lies on a side $t$ of $\alpha$ with $t\neq s$ (as $(\alpha,s)$ is free), and $q_\beta^{s'}\cap
+B_{\alpha+1}=q_\alpha^t\neq q_\alpha^s$. By Claim 2, $|F|\varepsilon\le1$.
+
+By Claims 1 and 3 the set $\Gamma$ of $\alpha$ with $d_\alpha>0$ is contained
+in $\bigcup_k\Gamma_{1/k}$, so it is countable. Write $\overline Y=\{b\in B:\inf_{a\in Y}d_\mu(b,a)=0\}$; for a
+subalgebra $Y$ this is a subalgebra (the operations are $d_\mu$-uniformly continuous), and
+$\overline{\overline Y}=\overline Y$. Let $G_\alpha$ be the subalgebra generated by $B_0\cup\{x_\beta:\beta\in\Gamma\cap
+\alpha\}$. By induction $B_\alpha\subseteq\overline{G_\alpha}$: limits are clear; at $\alpha\notin\Gamma$,
+$x_\alpha\in\overline{B_\alpha}\subseteq\overline{G_\alpha}$, which is a subalgebra containing $B_\alpha$; at $\alpha\in\Gamma$,
+$x_\alpha\in G_{\alpha+1}$. So $B\subseteq\overline{G_\theta}$. As $\mu{\restriction}B_0$ is separable, $G_\theta$ is
+separable by (2), and hence so is $B$.
+
+The last sentence follows from (4) (with $B_0=\{0,1\}$) and Proposition~\ref{prop:scat-min}.
+\end{proof}
+
+\subsection{\texorpdfstring{Reflection at $\omega_1$ and an almost disjoint example}{Reflection at omega-1 and an almost disjoint example}}
+
+\begin{theorem}\label{r3i:thm:refl1}
+Let $B=\bigcup_{i<\omega_1}A_i$ be the union of a continuous chain of countable algebras, and $\mathcal
+J\subseteq B$ an uncountable independent family. For club many $i<\omega_1$, the set $\mathcal J\cap A_i$
+is infinite and every $e\in\mathcal J\sm A_i$ satisfies $e\wedge c_h\notin A_i$ for every finite partial
+$h:\mathcal J\cap A_i\to2$; hence $q_{\mathcal J\cap A_i}$ maps $N_{A_i}(e)$ onto $2^{\mathcal J\cap
+A_i}\cong2^\omega$.
+\end{theorem}
+
+\begin{proof}
+Let $N\prec H(\theta)$ be countable with $(A_i)_i,\mathcal J\in N$, and $i=N\cap\omega_1$, a limit
+ordinal. For $j\in N\cap\omega_1$, $A_j\in N$ is countable, so $A_j\subseteq N$; by continuity
+$A_i\subseteq B\cap N$. Conversely, for $b\in B\cap N$ the least $j$ with $b\in A_j$ lies in $N$, so $b\in
+A_i$. Hence $B\cap N=A_i$, and $\mathcal J\cap A_i=\mathcal J\cap N$ is infinite. Let $e\in\mathcal J\sm
+A_i$ and $h$ finite on $\mathcal J\cap N$, so $h\in N$, and suppose $d=e\wedge c_h\in A_i\subseteq N$. Then
+$W=\{f\in\mathcal J\sm\dom h:f\wedge c_h=d\}\in N$. If $f\neq f'$ lie in $W$ then $c_h\wedge f\wedge-f'=
+d\wedge-f'=0$, against independence; so $W$ has at most one element, it contains $e$ (as $e\notin N$,
+$e\notin\dom h$), and therefore $e\in N\cap B=A_i$, a contradiction. The last assertion is
+Lemma~\ref{r3i:lem:basic}(f). The ordinals $N\cap\omega_1$ for such $N$ contain a club (the values at a
+continuous increasing chain $(N_\xi)_{\xi<\omega_1}$ of such models with $\xi\in N_{\xi+1}$).
+\end{proof}
+
+\begin{corollary}\label{r3i:cor:refl1}
+If, in the situation of Theorem~\ref{r3i:thm:refl1}, there are stationarily many $i$ such that every
+element of $B$ has scattered split set over $A_i$, then $B$ has no uncountable independent family.
+\end{corollary}
+
+\begin{proof}
+A stationary set meets the club of Theorem~\ref{r3i:thm:refl1}; for such $i$ and $e\in\mathcal J\sm A_i$,
+the scattered set $N_{A_i}(e)$ would map onto $2^\omega$, which Lemma~\ref{lem:Iomega} excludes.
+\end{proof}
+
+\begin{lemma}\label{r3i:lem:nonscat}
+Let $A$ be any algebra and $N\subseteq\St(A)$ closed. There is an infinite independent $J\subseteq A$
+with $q_J[N]=2^J$ if and only if $N$ is not scattered.
+\end{lemma}
+
+\begin{proof}
+If $q_J[N]=2^J$ with $J$ infinite, $N$ maps onto $2^\omega$ and is not scattered (Lemma~\ref{lem:Iomega}).
+Conversely, by Lemmas~\ref{lem:Iomega} and~\ref{lem:extend} there is a continuous surjection
+$f:N\to2^\omega$. By Lemma~\ref{lem:trace} choose $y_k\in A$ with $[y_k]\cap N=f^{-1}\{t:t(k)=1\}$. The
+cells of the $y_k$ meet $N$ (in the preimages of cylinders), so $J=\{y_k\}$ is independent (and the $y_k$
+are distinct), and $q_J{\restriction}N$ is $f$ up to the identification $k\mapsto y_k$.
+\end{proof}
+
+\begin{proposition}[an almost disjoint example]\label{r3i:prop:AD}
+Identify $\omega$ with $\{(s,j):s\in2^{<\omega},\ j<2^{|s|}\}$. For $x\in2^\omega$ let
+$e_x=\{(x{\restriction}n,j):n<\omega,\ j<2^n\}$; fix distinct $x_\xi\in2^\omega$ ($\xi<\omega_1$) and put
+$e_\xi=e_{x_\xi}$; let $b_k=\{(s,j):$ the $k$-th binary digit of $j$ is $1\}$. Let $B$ be the algebra
+generated by $\Fin$, the $e_\xi$ and the $b_k$, $A_0$ the one generated by $\Fin$ and the $b_k$, and $A_i$
+the one generated by $A_0$ and $\{e_\xi:\xi<i\}$. Then $B$ is minimally generated, has no uncountable
+independent family, and for all $i\le\eta<\omega_1$ the split set $N_{A_i}(e_\eta)$ is the set $C_\infty$ of
+non-principal ultrafilters of $A_i$ containing every $\omega\sm e_\xi$ ($\xi<i$), on which
+$q_{\{b_k:k<\omega\}}$ is a homeomorphism onto $2^\omega$.
+\end{proposition}
+
+\begin{proof}
+Distinct $x,x'$ give almost disjoint $e_x,e_{x'}$. For $\sigma\in2^{m+1}$ the cell
+$b_\sigma=\bigcap_{k\le m}b_k^{\sigma(k)}$ meets every block $\{(x{\restriction}n,j):j<2^n\}$ with $n>m$, so it
+meets every $e_x$ in an infinite set.
+
+\emph{No uncountable independent family.} Let $B'_0$ be generated by $\Fin$ and the $e_\xi$, and $B'_n$ by
+$B'_0$ and $b_0,\dots,b_{n-1}$; then $B=\bigcup_nB'_n$. The non-principal ultrafilters of $B'_0$ are, for each
+$\xi$, the unique one $p_\xi$ containing $e_\xi$, and the one containing every $\omega\sm e_\xi$; so
+$\St(B'_0)$ is scattered (the integers, then the $p_\xi$, then the last point). By
+Lemma~\ref{r3i:lem:basic}(c),(d) each $B'_n$ has no infinite independent family; an uncountable independent
+family of $B$ would have infinitely many members in some $B'_n$.
+
+\emph{Minimal generation.} $B'_0$ is superatomic, hence minimally generated
+(Proposition~\ref{r3i:prop:mg-unions}(1)); each $B'_{n+1}=B'_n[b_n]$ has a closed, hence scattered, split set in
+the scattered space $\St(B'_n)$; apply Proposition~\ref{r3i:prop:mg-unions}(2).
+
+\emph{Split sets.} A non-principal ultrafilter of $A_i$ contains at most one $e_\xi$ ($\xi<i$), and is
+determined by that choice together with its trace on the algebra generated by the $b_k$: the filter
+generated by these sets and the cofinite sets decides every generator, hence every element. If it contains
+no $e_\xi$, it lies in $C_\infty$, and a base of it consists of the sets
+$b_\sigma\sm(e_{\xi_1}\cup\dots\cup e_{\xi_m}\cup F)$ with $\xi_l<i$ and $F$ finite. Every pattern
+$\sigma$ occurs in $C_\infty$, since these sets are infinite (they contain almost all of $b_\sigma\cap e_x$
+for any $x\notin\{x_{\xi_1},\dots,x_{\xi_m}\}$). So $q_{\{b_k\}}$ is a continuous bijection of the compact
+set $C_\infty$ onto $2^\omega$, hence a homeomorphism. Let $\eta\ge i$. The integers are not split by
+$e_\eta$; a point containing $e_\xi$ ($\xi<i$) contains $e_\xi\sm e_\eta$, which is in $A_i$ (the
+intersection is finite) and misses $e_\eta$; and a basic set of a point of $C_\infty$, as above, meets
+$e_\eta$ in an infinite set and also meets $e_x\sm e_\eta$ for any $x\notin\{x_\eta,x_{\xi_1},\dots,
+x_{\xi_m}\}$. So $N_{A_i}(e_\eta)=C_\infty$.
+\end{proof}
+
+So in Theorem~\ref{r3i:thm:refl1} the coordinate family must be taken inside $\mathcal J$: in
+Proposition~\ref{r3i:prop:AD} every split set $N_{A_i}(e_\eta)$ is mapped onto $2^\omega$ by the coordinate map
+of the infinite independent family $\{b_k\}\subseteq A_0$, and by Lemma~\ref{r3i:lem:nonscat} a condition of
+the form ``some infinite independent subfamily of $A_i$ maps the split set onto its Cantor cube'' only says
+that the split set is not scattered.
+
+\subsection{Trace-superatomic chains}
+
+Let $(B_\gamma)_{\gamma\le\theta}$ be a continuous chain with $B_{\gamma+1}=B_\gamma[x_\gamma]$, and
+$N_\gamma=N_{B_\gamma}(x_\gamma)$. By Lemma~\ref{lem:trace}, $a\mapsto[a]\cap N_\gamma$ is a homomorphism of
+$B_\gamma$ onto $\Clop(N_\gamma)$. Let $T_\gamma\le\Clop(N_\gamma)$ be the subalgebra generated by the
+traces $[x_\beta]\cap N_\gamma$ of the earlier \emph{generators}, $\beta<\gamma$.
+
+\begin{theorem}\label{r3i:thm:TS}
+Let $\kappa$ be infinite and $|B_0|\le\kappa$. If no $T_\gamma$ ($\gamma<\theta$) has an independent family of
+size $\kappa$ (for $\kappa=\omega$: every $T_\gamma$ is superatomic), then $B_\theta$ has no independent
+family of size $\kappa^+$.
+\end{theorem}
+
+\begin{proof}
+Suppose not, and let $\delta\le\theta$ be least such that $B_\delta$ has an independent family $\mathcal J$
+of size $\kappa^+$. Then $\delta\neq0$, $\delta$ is not a successor (Lemma~\ref{r3i:lem:basic}(d)), and
+$\operatorname{cf}\delta>\kappa$ (otherwise, $\kappa^+$ being regular, some earlier stage contains $\kappa^+$
+members of $\mathcal J$). Every element of $B_\delta$ is a Boolean term in finitely many elements of $B_0$
+and finitely many $x_\beta$, $\beta<\delta$. There are at most $\kappa$ pairs (term, tuple from $B_0$), so we
+can choose $y_i\in\mathcal J$ ($i<\kappa$), distinct, of the form $y_i=\tau(\bar d,\bar x_{\sigma_i})$ with one
+term $\tau$ and one tuple $\bar d$ from $B_0$, $\sigma_i$ a finite tuple of indices. As
+$\operatorname{cf}\delta>\kappa$ there is $\eta<\delta$ above all indices in all $\sigma_i$; so $y_i\in B_\eta$.
+Write $c_p=\bigwedge_{i\in\dom p}y_i^{p(i)}$ for finite partial $p:\kappa\to2$.
+
+\emph{Claim.} For every $b\in B_\delta$ and finite $p$ there is a finite $t\supseteq p$ with $b\wedge c_t\in
+B_\eta$. By induction on $\xi\in[\eta,\delta]$ for $b\in B_\xi$; the case $\xi=\eta$ ($t=p$) and limits are
+clear. Let $b\in B_{\xi+1}$. The trace of $y_i$ on $N_\xi$ is $\tau(\bar d|N_\xi,\bar x_{\sigma_i}|N_\xi)$, and all
+indices in $\sigma_i$ are $<\eta\le\xi$, so these traces lie in the algebra $E$ generated by $T_\xi$ and the
+finitely many traces $\bar d|N_\xi$; by Lemma~\ref{r3i:lem:basic}(d), $E$ has no independent family of size
+$\kappa$. If $[c_{p'}]\cap N_\xi\neq\emptyset$ for all finite $p'\supseteq p$, the traces of $y_i\wedge c_p$
+($i\in\kappa\sm\dom p$) would be an independent family of size $\kappa$ in $E$, since
+$\bigwedge_i((y_i\wedge c_p)|N_\xi)^{\varepsilon_i}\ge(c_p\wedge\bigwedge_iy_i^{\varepsilon_i})|N_\xi$. So some
+$p'\supseteq p$ has $[c_{p'}]\cap N_\xi=\emptyset$, and $x_\xi\wedge c_{p'}\in B_\xi$ by
+Lemma~\ref{r3i:lem:basic}(a). Writing $b=(b_1\wedge x_\xi)\vee(b_0\wedge-x_\xi)$ we get $b\wedge c_{p'}\in B_\xi$,
+and the induction hypothesis for $b\wedge c_{p'}$ and $p'$ gives $t\supseteq p'$ with $b\wedge c_t\in B_\eta$.
+
+For each of the $\kappa^+$ members $a\in\mathcal J\sm\{y_i:i<\kappa\}$ the Claim gives $t_a$ with $a\wedge
+c_{t_a}\in B_\eta$; there are $\kappa$ finite partial functions on $\kappa$, so one $t$ serves $\kappa^+$ of
+them. These $a\wedge c_t$ are independent (and distinct), since $\bigwedge_j(a_j\wedge c_t)^{\varepsilon_j}\ge
+c_t\wedge\bigwedge_ja_j^{\varepsilon_j}\neq0$. This is an independent family of size $\kappa^+$ in $B_\eta$,
+$\eta<\delta$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{r3i:prop:TS-props}
+\begin{enumerate}
+\item If $N_\gamma$ is scattered, $T_\gamma$ is superatomic; if the step is minimal or trivial, $T_\gamma$ has
+at most two elements. So for $\kappa=\omega$ and countable $B_0$ Theorem~\ref{r3i:thm:TS} contains the case
+$|B_0|\le\omega$ of Theorem~\ref{thm:G1}.
+\item In Proposition~\ref{r3i:prop:AD}, the chain $B_\xi=A_\xi$ ($\xi\le\omega_1$) with generators $x_\xi=e_\xi$
+has every $N_\xi$ a Cantor set and every $T_\xi$ trivial; so the hypothesis of Theorem~\ref{r3i:thm:TS} holds
+for $\kappa=\omega$ although no split set is scattered.
+\item If the hypothesis of Theorem~\ref{r3i:thm:TS} holds for $(B_\gamma)$ and $b_1,b_2,\dots$ are at most
+$\kappa$ elements of a common superalgebra, it holds for the chain $B'_\gamma$ generated by $B_\gamma$ and the
+$b_k$, with the same generators $x_\gamma$.
+\item The hypothesis depends on the chain: the algebra $B$ of Proposition~\ref{r3i:prop:AD}, presented from
+$B_0$ generated by $\Fin$, with generators first the $b_k$ ($k<\omega$) and then the $e_\xi$, fails it at
+every $e_\xi$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\Clop$ of a scattered space is superatomic and subalgebras inherit this
+(Lemma~\ref{r3i:lem:basic}(c)); $\Clop$ of a point or of $\emptyset$ has at most two elements. (2) By
+Proposition~\ref{r3i:prop:AD} with $\eta=i=\xi$, $N_\xi=C_\infty$, and each $e_\beta$, $\beta<\xi$, has empty
+trace on $C_\infty$. (3) $|B'_0|\le\kappa$, and $B'_{\gamma+1}=B'_\gamma[x_\gamma]$. Let
+$N'_\gamma=N_{B'_\gamma}(x_\gamma)$ and $\rho:\St(B'_\gamma)\to\St(B_\gamma)$ the restriction, so
+$\rho[N'_\gamma]\subseteq N_\gamma$ (Lemma~\ref{r3i:lem:basic}(b)) and $[a]_{B'_\gamma}=\rho^{-1}[[a]_{B_\gamma}]$ for
+$a\in B_\gamma$. Hence $K\mapsto\rho^{-1}[K]\cap N'_\gamma$ is a homomorphism $\Clop(N_\gamma)\to\Clop(N'_\gamma)$
+sending $[x_\beta]\cap N_\gamma$ to $[x_\beta]\cap N'_\gamma$, so it maps $T_\gamma$ onto $T'_\gamma$; apply
+Lemma~\ref{r3i:lem:basic}(e). (4) At the step of $e_\xi$ the stage is $A_\xi$, the split set is $C_\infty$, and
+the traces of the $b_k$ on it are independent (Proposition~\ref{r3i:prop:AD}), so $T$ is not superatomic.
+\end{proof}
+
+\begin{remark}[open]\label{r3i:q:TS}
+We do not know whether every algebra of size $\aleph_1$ without uncountable independent families is the top of
+a chain satisfying the hypothesis of Theorem~\ref{r3i:thm:TS} with $\kappa=\omega$ and $B_0$ countable, nor
+whether the top of such a chain must have property $I_\mu$.
+\end{remark}
+
+\subsection{\texorpdfstring{Chains of length $\omega_2$}{Chains of length omega-2}}
+
+\begin{theorem}\label{r3i:thm:refl2}
+Let $B=\bigcup_{\alpha<\omega_2}B_\alpha$ be the union of a continuous chain with $|B_\alpha|\le\aleph_1$.
+\begin{enumerate}
+\item If $\mathcal J\subseteq B$ is independent of size $\aleph_2$, then for club many $\alpha$,
+$|\mathcal J\cap B_\alpha|=\aleph_1$ and every $e\in\mathcal J\sm B_\alpha$ has $q_{\mathcal J\cap
+B_\alpha}[N_{B_\alpha}(e)]=2^{\mathcal J\cap B_\alpha}$.
+\item If there is a stationary set of $\alpha$ for which no element of $B$ has a split set over $B_\alpha$
+mapping continuously onto $2^{\omega_1}$ (for instance, if $B_\alpha$ has no uncountable independent family),
+then $B$ has no independent family of size $\aleph_2$.
+\item Let $B$ be the algebra of functions $f:\omega_2\to\operatorname{Fr}(\omega_1)$ that are constant off a
+finite set (pointwise operations), and $B_\alpha$ the subalgebra of those constant on $\omega_2\sm\alpha$.
+Then for every $\alpha$ the element $\chi_\alpha$ (value $1$ at $\alpha$, $0$ elsewhere) is not in $B_\alpha$
+and its split set over $B_\alpha$ is mapped onto $2^{\omega_1}$ by the coordinate map of an independent family
+of size $\aleph_1$ of $B_\alpha$; yet $B$ has no independent family of size $\aleph_2$.
+\end{enumerate}
+No cardinal arithmetic is assumed.
+\end{theorem}
+
+\begin{proof}
+(1) Let $M\prec H(\theta)$ with $|M|=\aleph_1$, $\omega_1\subseteq M$, and the chain and $\mathcal J$ in
+$M$, and let $\alpha=M\cap\omega_2$. For $\beta\in M\cap\omega_2$ a surjection $\omega_1\to\beta$ lies in
+$M$, so $\beta\subseteq M$; hence $\alpha$ is an ordinal, and a limit. Each $B_\beta$ ($\beta\in M$) has a
+surjection from $\omega_1$ in $M$, so $B_\beta\subseteq M$, and $B_\alpha\subseteq B\cap M$ by continuity;
+conversely the least $\beta$ with $b\in B_\beta$ lies in $M$ for $b\in B\cap M$. So $B\cap M=B_\alpha$, and
+$\mathcal J\cap B_\alpha=\mathcal J\cap M$ has size $\aleph_1$ (an injection $\omega_1\to\mathcal J$ lies in
+$M$). The rest of the argument is that of Theorem~\ref{r3i:thm:refl1}, with Lemma~\ref{r3i:lem:basic}(f).
+The values $M_\xi\cap\omega_2$ along a continuous increasing chain $(M_\xi)_{\xi<\omega_2}$ of such models with
+$\xi\in M_{\xi+1}$ form a club.
+
+(2) If $\mathcal J$ were such a family, pick $\alpha$ in the stationary set and in the club of (1), and
+$e\in\mathcal J\sm B_\alpha$; its split set maps onto $2^{\omega_1}$. For the parenthesis: a map of a closed
+subset of $\St(B_\alpha)$ onto $2^{\omega_1}$ extends to $\St(B_\alpha)$ (Lemma~\ref{lem:extend}), and the
+preimages of the coordinate clopen sets form an independent family of size $\aleph_1$ in $B_\alpha$
+(Lemma~\ref{lem:trace}).
+
+(3) $B_\alpha$ is a subalgebra of size $\le\aleph_1$; if $\alpha$ is a limit and $f\in B_\alpha$, its
+exceptional points lie below some $\beta<\alpha$, so $f\in B_\beta$; and $\bigcup_\alpha B_\alpha=B$. Let
+$\{g_\xi:\xi<\omega_1\}$ be the free generators of $\operatorname{Fr}(\omega_1)$, viewed as constant functions;
+they are independent in $B_\alpha$. For every finite $h$, $\chi_\alpha\wedge c_h$ has value $c_h\neq0$ at
+$\alpha$ and $0$ at $\alpha+1$, so it is not in $B_\alpha$; by Lemma~\ref{r3i:lem:basic}(f) the coordinate map
+of the $g_\xi$ sends $N_{B_\alpha}(\chi_\alpha)$ onto $2^{\omega_1}$. Suppose $\{f_\nu:\nu<\omega_2\}\subseteq B$
+were independent; let $a_\nu$ be the value of $f_\nu$ off a finite set $F_\nu$. Since
+$|\operatorname{Fr}(\omega_1)|=\aleph_1$ and by the $\Delta$-system lemma, there are four distinct members
+$f_1,\dots,f_4$ with the same $a$, with $F_1,\dots,F_4$ forming a $\Delta$-system with root $R$, and with the
+same values on $R$. Then $f_1\wedge-f_2$ vanishes outside $(F_1\cup F_2)\sm R$ and $f_3\wedge-f_4$ outside
+$(F_3\cup F_4)\sm R$, which are disjoint; so $f_1\wedge-f_2\wedge f_3\wedge-f_4=0$, a contradiction.
+\end{proof}
+
+\subsection{Filter-limit steps}\label{r3i:ss:filter}
+
+\paragraph{Setting.} $B$ is an algebra on $\omega$ (so $\Fin\subseteq B$); $(y_n)$ is a non-trivial sequence
+converging to $y$ in $\St(B)$; $c_n\in y_n$ are non-empty, pairwise disjoint elements of $B$; $\mathcal U$
+is a non-principal ultrafilter on $\omega$. For $a\in B$ put $A_a=\{n:a\cap c_n\neq\emptyset\}$ and
+$A'_a=\{n:c_n\subseteq a\}=\omega\sm A_{\omega\sm a}$, and $\mathcal F=\{A_a,A'_a:a\in B\}$. Let
+$Z_{\mathcal U}=\{u\in\St(B):A_a\in\mathcal U$ for all $a\in u\}$. In parts of what follows, $r\subseteq\omega$
+is infinite with $r\As A$ for all $A\in\mathcal U\cap\mathcal F$, $r_0\subseteq r$ is infinite and co-infinite
+in $r$, and $b=\bigcup_{n\in r_0}c_n$. For every $a$, either $A_a\in\mathcal U$, and then $r\As A_a$, or
+$\omega\sm A_a=A'_{\omega\sm a}\in\mathcal U$, and then $r\cap A_a$ is finite. Everything applies to algebras
+on any countable set.
+
+\begin{theorem}\label{r3i:thm:filter}
+In this setting $y\in Z_{\mathcal U}$, $Z_{\mathcal U}=\bigcap_{A\in\mathcal U}\cl\bigcup_{n\in A}[c_n]$,
+$Z_{\mathcal U}\cap\bigcup_n[c_n]=\emptyset$, and $[a]\cap Z_{\mathcal U}\neq\emptyset$ iff $A_a\in\mathcal U$
+($a\in B$). If $r,r_0$ are as above, $N_B(b)=Z_{\mathcal U}$.
+\end{theorem}
+
+\begin{proof}
+If $a\in y$ then $a\in y_n$ for almost all $n$, so $a\cap c_n\in y_n$ is non-empty and $A_a$ is cofinite;
+thus $y\in Z_{\mathcal U}$. $A_{c_m}=\{m\}\notin\mathcal U$, so $Z_{\mathcal U}$ misses $[c_m]$. A point $u$
+lies in $\cl\bigcup_{n\in A}[c_n]$ iff $A_a\cap A\neq\emptyset$ for all $a\in u$; for all $A\in\mathcal U$
+this says $A_a\in\mathcal U$. If $A_a\in\mathcal U$, the closed sets $[a]\cap\cl\bigcup_{n\in A}[c_n]$
+($A\in\mathcal U$) are non-empty and directed downwards, so by compactness their intersection
+$[a]\cap Z_{\mathcal U}$ is non-empty; the converse is the definition.
+
+$N_B(b)\subseteq Z_{\mathcal U}$: let $u\in N_B(b)$. If $c_m\in u$, then $u$ is not split, since $c_m\subseteq b$ or
+$c_m\cap b=\emptyset$; so $\omega\sm c_m\in u$ for all $m$. If $a\in u$ and $A_a\notin\mathcal U$, then
+$F=r\cap A_a$ is finite, $a\cap b\subseteq\bigcup_{n\in F}c_n$, and $a\sm\bigcup_{n\in F}c_n\in u$ misses
+$b$, a contradiction. $Z_{\mathcal U}\subseteq N_B(b)$: if $u\in Z_{\mathcal U}$ and $a\in u$, then $r\As A_a$,
+so $a$ meets $c_n$ for some $n\in r_0$ and some $n\in r\sm r_0$; the first gives $a\cap b\neq\emptyset$, the
+second $a\sm b\neq\emptyset$ (the $c_n$ are disjoint).
+\end{proof}
+
+\begin{proposition}\label{r3i:prop:minimal-filter}
+In the setting, let $c'_n\in y_n$ be non-empty pairwise disjoint elements of $B$, let $r$ be infinite with
+$r\As\{n:c'_n\subseteq a\}$ for every $a\in y$, and $r_0\subseteq r$ infinite and co-infinite in $r$. Then
+$N_B(\bigcup_{n\in r_0}c'_n)=\{y\}$.
+\end{proposition}
+
+\begin{proof}
+Let $b'=\bigcup_{n\in r_0}c'_n$. For $a\in y$, $c'_n\subseteq a$ for almost all $n\in r$, so for some $n\in
+r_0$ and some $n\in r\sm r_0$; hence $a$ meets $b'$ and $\omega\sm b'$, and $y\in N_B(b')$. Let $u\neq y$ and
+$a\in y$ with $\omega\sm a\in u$. If some $c'_m\in u$, $u$ is not split (disjointness). Otherwise
+$(\omega\sm a)\cap b'\subseteq\bigcup\{c'_n:n\in r_0,\ c'_n\not\subseteq a\}$, a finite union, which can be
+removed inside $u$; so $u\notin N_B(b')$.
+\end{proof}
+
+\paragraph{Towers.} Let $B_0$ be a countable algebra on $\omega$, $B_{\gamma+1}=B_\gamma[b_\gamma]$ with
+$b_\gamma=\bigcup_{n\in r_0^\gamma}c_n^\gamma$ for data $(y_n^\gamma,y^\gamma,c_n^\gamma,\mathcal U_\gamma,r^\gamma,
+r_0^\gamma)$ over $B_\gamma$ as in the setting, and unions at limits ($\gamma<\delta$). Write
+$Z_\gamma=Z_{\mathcal U_\gamma}=N_{B_\gamma}(b_\gamma)$ and $A^\gamma_a$ for $A_a$ computed with the
+$c^\gamma_n$. For $\beta<\gamma$, $\beta$ is \emph{decided at $\gamma$} if $\{n:c^\gamma_n\subseteq
+b_\beta\}\in\mathcal U_\gamma$ or $\{n:c^\gamma_n\cap b_\beta=\emptyset\}\in\mathcal U_\gamma$; $E_\gamma$ is the
+set of $\beta<\gamma$ not decided at $\gamma$. For $\Gamma\subseteq\delta$ and finite $h:\Gamma\to2$ put
+$c_h=\bigcap_{\beta\in\dom h}b_\beta^{h(\beta)}$.
+
+\begin{lemma}\label{r3i:lem:decided}
+If $\{n:c_n^\gamma\subseteq b_\beta\}\in\mathcal U_\gamma$ then $Z_\gamma\subseteq[b_\beta]$; if
+$\{n:c_n^\gamma\cap b_\beta=\emptyset\}\in\mathcal U_\gamma$ then $Z_\gamma\cap[b_\beta]=\emptyset$. Hence $T_\gamma$
+(with generators $x_\beta=b_\beta$) is generated by the traces on $Z_\gamma$ of the $b_\beta$, $\beta\in E_\gamma$.
+\end{lemma}
+
+\begin{proof}
+In the first case $A^\gamma_{\omega\sm b_\beta}=\{n:c^\gamma_n\not\subseteq b_\beta\}\notin\mathcal U_\gamma$, so no
+point of $Z_\gamma$ contains $\omega\sm b_\beta$. In the second, $A^\gamma_{b_\beta}\notin\mathcal U_\gamma$, and
+Theorem~\ref{r3i:thm:filter} applies. Traces $\emptyset$ and $Z_\gamma$ are $0$ and $1$ of $\Clop(Z_\gamma)$.
+\end{proof}
+
+\begin{proposition}\label{r3i:prop:gen-indep}
+$\{b_\gamma:\gamma\in\Gamma\}$ is independent if and only if for every $\gamma\in\Gamma$ and every finite
+$h:\Gamma\cap\gamma\to2$ one of the following holds:
+\begin{itemize}
+\item[(I)] $A^\gamma_{c_h}\in\mathcal U_\gamma$, that is, $[c_h]\cap Z_\gamma\neq\emptyset$;
+\item[(II)] $A^\gamma_{c_h}\notin\mathcal U_\gamma$ (so $F=r^\gamma\cap A^\gamma_{c_h}$ is finite), $c_h\cap
+c^\gamma_n\neq\emptyset$ for some $n\in F\cap r_0^\gamma$, and $c_h\not\subseteq b_\gamma$.
+\end{itemize}
+In case (II), $c_h\cap b_\gamma=c_h\cap\bigcup_{n\in F\cap r^\gamma_0}c_n^\gamma\in B_\gamma$. Consequently: (a) if
+(I) holds for all $\gamma\in\Gamma$ and all $h$, that is, if for each $\gamma\in\Gamma$ all cells of the
+traces on $Z_\gamma$ of $\{b_\beta:\beta\in\Gamma\cap\gamma\}$ are non-empty, the family is independent; (b)
+if (I) holds for all $h$ on $\Gamma\cap\gamma$, then $\Gamma\cap\gamma\subseteq E_\gamma$.
+\end{proposition}
+
+\begin{proof}
+By induction on the largest index, the family is independent iff $c_h\cap b_\gamma$ and $c_h\sm b_\gamma$ are
+non-empty for all $\gamma\in\Gamma$ and finite $h$ on $\Gamma\cap\gamma$. Fix $\gamma,h$; $c_h\in B_\gamma$. If
+$[c_h]\cap Z_\gamma\neq\emptyset$, a point of $[c_h]\cap N_{B_\gamma}(b_\gamma)$ shows both conditions. If
+$A^\gamma_{c_h}\notin\mathcal U_\gamma$, then $F$ is finite and $c_h\cap c^\gamma_n=\emptyset$ for $n\in
+r^\gamma\sm F$, so $c_h\cap b_\gamma=\bigcup_{n\in F\cap r_0^\gamma}(c_h\cap c^\gamma_n)$ and the two conditions
+are those of (II). (a) is immediate; for (b), if $\beta\in\Gamma\cap\gamma$ were decided, Lemma~\ref{r3i:lem:decided}
+would make $[c_h]\cap Z_\gamma$ empty for $h=\{(\beta,0)\}$ or $h=\{(\beta,1)\}$.
+\end{proof}
+
+\begin{theorem}\label{r3i:thm:towers}
+If for every $\gamma<\delta$ the subalgebra of $\Clop(Z_\gamma)$ generated by the traces of
+$\{b_\beta:\beta\in E_\gamma\}$ is superatomic, then no $B_\gamma$ ($\gamma\le\delta$) has an uncountable
+independent family. The hypothesis holds if for every $\gamma$ one of the following holds: $E_\gamma$ is
+finite; $E_\gamma$ is a finite union of sets $E^j$ each of which can be enumerated as $(\beta_\nu)_{\nu<\lambda_j}$
+with $b_{\beta_\nu}\As b_{\beta_\mu}$ for all $\nu<\mu$, or with $b_{\beta_\nu}\supseteq^*b_{\beta_\mu}$ for all
+$\nu<\mu$; $Z_\gamma$ is scattered.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{r3i:lem:decided} the algebra in question is $T_\gamma$; apply Theorem~\ref{r3i:thm:TS} with
+$\kappa=\omega$ to each initial segment of the chain. Finite $E_\gamma$ gives finite $T_\gamma$; scattered
+$Z_\gamma$ gives superatomic $\Clop(Z_\gamma)$. $Z_\gamma$ contains no principal ultrafilter ($A_{\{k\}}$ has at most
+one element), so $b\As b'$ implies $[b]\cap Z_\gamma\subseteq[b']\cap Z_\gamma$. Hence in the second case the traces
+of the $b_\beta$, $\beta\in E^j$, form a chain of sets well-ordered by $\subseteq$ (or by $\supseteq$; pass to
+complements). The Stone space of the algebra $T$ generated by a chain $(a_\nu)_{\nu<\lambda}$ strictly increasing
+under $\subseteq$ is scattered: $u\mapsto\{\nu:a_\nu\in u\}$ is a continuous injection into the space of final
+segments of $\lambda$ (a closed subspace of $2^\lambda$), hence an embedding, and every non-empty set $K$ of
+final segments has an isolated point, namely its largest member $[\nu_0,\lambda)$, as $\{S\in K:\nu_0\in
+S\}=\{[\nu_0,\lambda)\}$ (or $K=\{\emptyset\}$). Finally, if $T^1,\dots,T^k$ are superatomic subalgebras generating
+$T$, then $u\mapsto(u\cap T^j)_j$ embeds $\St(T)$ into $\prod_j\St(T^j)$, and a finite product of scattered
+compact spaces is scattered: for non-empty $A\subseteq X\times Y$ take $x$ isolated in the projection of $A$ to
+$X$, witnessed by an open $U$, and $y$ isolated in the projection of $A\cap(U\times Y)$ to $Y$, witnessed by $V$;
+then $A\cap(U\times V)=\{(x,y)\}$.
+\end{proof}
+
+\begin{proposition}[a strip example]\label{r3i:prop:strips}
+On $D=\omega\times\omega$ let $R_n=\{n\}\times\omega$ and $S_\xi=\{(n,m):m\le f_\xi(n)\}$ ($\xi<\omega_1$), where
+$(f_\xi)$ is unbounded in $(\omega^\omega,\le^*)$ and $f_\eta(n)<f_\xi(n)$ for all but finitely many $n$ whenever
+$\eta<\xi$ (such a sequence exists if and only if $\bb=\omega_1$). Let $B$ be the algebra on $D$ generated by $\Fin$, the $R_n$ and the $S_\xi$. Then:
+\begin{enumerate}
+\item The non-principal ultrafilters of $B$ are: $y_n$, the one containing $R_n$; for each $\xi$, $x_\xi$, the
+one containing $S_\xi$, every $D\sm S_\eta$ ($\eta<\xi$) and every $D\sm R_n$; and $y$, the one containing
+every $D\sm S_\xi$ and every $D\sm R_n$. The subspace $\{x_\xi:\xi<\omega_1\}\cup\{y\}$ is homeomorphic to
+$\omega_1+1$ by $x_\xi\mapsto\xi$, $y\mapsto\omega_1$, and $y_n\to y$.
+\item Let $g\in\omega^\omega$, $c_n=\{n\}\times[g(n),\infty)$ (so $c_n\in y_n$), $\mathcal U$ a non-principal
+ultrafilter on $\omega$ and $G_\xi=\{n:g(n)\le f_\xi(n)\}$. Then $Z_{\mathcal U}=\{x_\xi:\xi\ge\xi_0\}\cup\{y\}\cong
+\omega_1+1$ for some $\xi_0<\omega_1$, or $Z_{\mathcal U}=\{y\}$; the latter holds iff $\omega\sm G_\xi\in\mathcal U$
+for every $\xi$.
+\item If the $f_\xi$ are non-decreasing and there is an infinite $r$ with $r\As A$ for all $A\in\mathcal
+U\cap\mathcal F$, then $Z_{\mathcal U}\neq\{y\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $\eta<\xi$: $S_\eta\As S_\xi$, $S_\xi\sm S_\eta$ is infinite, and $R_n\cap S_\xi$ is finite.
+
+(1) A non-principal $u$ containing $R_n$ contains $R_n\sm S_\xi$ and $R_n\sm R_m$ ($m\neq n$), so it is determined.
+If $u$ contains no row, $\{\xi:S_\xi\in u\}$ is a final segment (as $S_\xi\As S_\zeta$ for $\xi<\zeta$); its least
+element, if any, determines $u$, and otherwise $u$ is determined as $y$. The listed families have the finite
+intersection property: a finite intersection for $x_\xi$ contains, up to a finite set, $S_\xi\sm S_\eta$ minus
+finitely many rows for the largest $\eta<\xi$ involved (or $S_0$ minus finitely many rows if $\xi=0$), which is
+infinite; similarly for $y$ and $y_n$. Basic neighbourhoods of $x_\xi$ are $[S_\xi\sm S_\eta\sm(R_{n_1}\cup\dots\cup
+R_{n_l})\sm F]$ ($\eta<\xi$, $F$ finite; without $S_\eta$ if $\xi=0$), and among non-principal points they
+contain exactly the $x_\zeta$ with $\eta<\zeta\le\xi$; basic neighbourhoods of $y$ are $[D\sm(S_\eta\cup
+R_{n_1}\cup\dots\cup R_{n_l}\cup F)]$, containing the $x_\zeta$ with $\zeta>\eta$ and all but finitely many
+$y_n$. This gives the homeomorphism with the order topology of $\omega_1+1$, and $y_n\to y$.
+
+(2) $c_n\in y_n$, and the $c_n$ are non-empty and pairwise disjoint; so Theorem~\ref{r3i:thm:filter} gives
+$y\in Z_{\mathcal U}$. Principal points and the $y_n$ are not in $Z_{\mathcal U}$ ($A_{\{p\}}$ and $A_{R_n}$ have at
+most one element). As $a\mapsto A_a$ is monotone, $x_\xi\in Z_{\mathcal U}$ iff $A_a\in\mathcal U$ for basic $a$.
+For $a=S_\xi\sm S_\eta\sm(R_{n_1}\cup\dots)\sm F$, outside finitely many $n$ we have $f_\eta(n)<f_\xi(n)$ and $a\cap
+c_n=\{(n,m):\max(g(n),f_\eta(n)+1)\le m\le f_\xi(n)\}$, which is non-empty iff $g(n)\le f_\xi(n)$; so $A_a=^*G_\xi$
+(and $A_{S_\xi}=G_\xi$). Thus $x_\xi\in Z_{\mathcal U}$ iff $G_\xi\in\mathcal U$. As $G_\eta\As G_\xi$ for
+$\eta<\xi$, $\{\xi:G_\xi\in\mathcal U\}$ is a final segment $[\xi_0,\omega_1)$ or empty, and $[\xi_0,\omega_1]$ is
+homeomorphic to $\omega_1+1$.
+
+(3) Suppose $Z_{\mathcal U}=\{y\}$. Then $\omega\sm G_\xi=A'_{D\sm S_\xi}\in\mathcal U\cap\mathcal F$, so $r\As
+\omega\sm G_\xi$, that is, $g(n)>f_\xi(n)$ for almost all $n\in r$. Let $\tilde g(k)=g(\min(r\sm k))$. For large $k$,
+$n=\min(r\sm k)\ge k$ satisfies $\tilde g(k)=g(n)>f_\xi(n)\ge f_\xi(k)$. So $\tilde g$ dominates every $f_\xi$,
+contradicting unboundedness.
+\end{proof}
+
+The strips $S_\xi$ form a $\As$-chain of type $\omega_1$, so a tower whose undecided generators at each step are
+strips falls under the second case of Theorem~\ref{r3i:thm:towers}.
+
+\section{A reduction using a measurable cardinal; a normal form for Efimov spaces}\label{r3i:sec:meas}
+
+\paragraph{Conventions.} An \emph{algebra on $\omega$} is a subalgebra of $\mathcal P(\omega)$ containing $\Fin$
+(as in Section~\ref{sec:adm}). For such $A$, $\St(A)^*=\St(A)\sm\omega$ is the set of non-principal
+ultrafilters and $[a]^*=[a]\sm\omega$. For $b\subseteq\omega$ and $x\in\St(A)$, \emph{$b$ splits $x$} if
+$x\in N_A(b)$, that is, every $a\in x$ meets $b$ and $\omega\sm b$; for sets, $b$ \emph{splits} $a$ if
+$a\cap b$ and $a\sm b$ are infinite. $x$ has two extensions to an algebra $B\supseteq A$ iff some $b\in B$ splits
+$x$ (if two extensions differ on $b$, every $a\in x$ meets $b$ and $\omega\sm b$; conversely use
+Lemma~\ref{lem:split-basic}(4) for $A[b]$). A set $b\subseteq\omega$ is \emph{$A$-thin} if every infinite
+$a\in A$ contains an infinite $a'\in A$ with $a'\As b$ or $a'\cap b$ finite. An \emph{Efimov algebra} is an
+algebra $B$ on $\omega$ such that $\St(B)$ has no non-trivial convergent sequence and $B$ has no independent
+family of size $\cc$. A space is \emph{crowded} if it has no isolated point.
+
+\begin{lemma}\label{r3i:lem:efimov-alg}
+(1) For an algebra $B$ on $\omega$, $\St(B)$ contains a copy of $\beta\omega$ iff $B$ has an independent family of
+size $\cc$; so $B$ is an Efimov algebra iff $\St(B)$ is an Efimov space. (2) There is a zero-dimensional Efimov
+space iff there is an Efimov algebra. (3) Every infinite compact scattered space has a non-trivial convergent
+sequence.
+\end{lemma}
+
+\begin{proof}
+(1) One direction is Lemma~\ref{lem:betaN-indep} with Remark~\ref{rem:ideal-indep}. Conversely $q_{\mathcal J}$
+maps $\St(B)$ onto $2^\cc$, which contains a copy $K$ of $\beta\omega$ ($\beta\omega$ is zero-dimensional with
+$\cc$ clopen sets). Let $k:\beta\omega\to K$ be a homeomorphism, and choose $z_n\in\St(B)$ with $q_{\mathcal
+J}(z_n)=k(n)$. Extend $n\mapsto z_n$ to a continuous $g:\beta\omega\to\St(B)$. Then $q_{\mathcal J}\circ g$ and
+$k$ agree on $\omega$, hence everywhere; so $g$ is injective and $\St(B)$ contains $g[\beta\omega]$. (2) If
+$X$ is a zero-dimensional Efimov space, it contains a countably infinite discrete subspace $D$; each point of
+$D$ is isolated in $\cl D$ (for $U$ open, $U\cap\cl D\subseteq\cl(U\cap D)$), so $\cl D$ is a zero-dimensional
+compactification of $D$, hence (Section~\ref{sec:adm}) the Stone space of an algebra on $D\cong\omega$, and it is
+Efimov, being an infinite closed subspace of $X$. The converse is (1). (3) The proof of
+Lemma~\ref{lem:scattered-seq} works without zero-dimensionality: with $p$ isolated in the set $X'$ of
+non-isolated points, choose by regularity an open $U\ni p$ with $\cl U\cap X'=\{p\}$; then $U\sm\{p\}$ is infinite,
+and for every open $W\ni p$ the compact discrete set $\cl U\sm W$ is finite.
+\end{proof}
+
+We use that in a compact space a sequence with exactly one cluster point converges to it (if an open $W$ around
+the point missed infinitely many terms, these would cluster outside $W$).
+
+\subsection{A normal form}
+
+\begin{theorem}\label{r3i:thm:T1}
+Let $X$ be an Efimov space. There are a closed $F\subseteq X$ and an irreducible continuous surjection
+$\pi:F\to2^\omega$ such that $F$ is an Efimov space, $\{\pi^{-1}[s]:s\in2^{<\omega}\}$ is a countable
+$\pi$-base of clopen subsets of $F$ (so $F$ is separable), and every fibre $F_x=\pi^{-1}(x)$ is nowhere dense in
+$F$ and crowded, hence an Efimov space. If $X$ is zero-dimensional, then $b\mapsto U(b)=2^\omega\sm\pi[F\sm b]$ is
+an isomorphism of $\Clop(F)$ onto a subalgebra $C$ of the regular open algebra $\operatorname{RO}(2^\omega)$
+containing $\Clop(2^\omega)$, and $x$ lies on the boundary of $U(b)$ iff $F_x$ meets both $b$ and $F\sm b$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{r3i:lem:efimov-alg}(3), $X$ is not scattered, so by Lemma~\ref{lem:Iomega} some closed subspace
+maps continuously onto $2^\omega$, and by Lemma~\ref{lem:irred} there are a closed $F$ and an irreducible
+continuous surjection $\pi:F\to2^\omega$. $F$ is infinite and closed in $X$, hence Efimov. For non-empty open
+$O\subseteq F$ write $\pi^\#(O)=2^\omega\sm\pi[F\sm O]$, which is open and non-empty (Lemma~\ref{lem:irred}); it
+contains a cylinder $[s]$, and $\emptyset\neq\pi^{-1}[s]\subseteq O$. So the clopen sets $\pi^{-1}[s]$ form a
+$\pi$-base. Each $\pi^{-1}[s]$ contains points outside $F_x$, so $F_x$ has empty interior.
+
+$F_x$ is crowded: suppose $p$ is isolated in $F_x$, and take by regularity an open $U\ni p$ with $\cl U\cap
+F_x=\{p\}$. For each $n$, $V_n=\pi^\#(U\cap\pi^{-1}[x{\restriction}n])$ is a non-empty open subset of $[x{\restriction}n]$;
+choose distinct $x_n\in V_n\sm\{x\}$ and $y_n\in F_{x_n}$; then $y_n\in U$. Any cluster point $q$ of $(y_n)$ has
+$\pi(q)=x$ (since $x_n\to x$) and $q\in\cl U$, so $q=p$; hence $y_n\to p$, and the $y_n$ are distinct and differ
+from $p$, a non-trivial convergent sequence. So $F_x$ is non-empty, closed and crowded, hence infinite and
+Efimov.
+
+Let $X$ be zero-dimensional and $b\in\Clop(F)$; $U(b)=\pi^\#(b)$ is open. (i) $\pi^{-1}[U(b)]$ is dense in $b$:
+for non-empty open $O\subseteq b$, $\emptyset\neq\pi^{-1}[\pi^\#(O)]\subseteq O$. (ii) $U(b)$ is regular open: let
+$O=\inter\cl U(b)$. If $\pi^{-1}[O]\not\subseteq b$, then $V=\pi^\#(\pi^{-1}[O]\sm b)$ is non-empty, open, contained
+in $O$ and disjoint from $U(b)$ (fibres are non-empty), contradicting $O\subseteq\cl U(b)$; so $\pi^{-1}[O]\subseteq
+b$ and $O\subseteq U(b)$. (iii) By (i), $b=\cl\pi^{-1}[U(b)]$, so $b\mapsto U(b)$ is injective. (iv)
+$U(b\cap b')=U(b)\cap U(b')$. (v) $U(F\sm b)=2^\omega\sm\cl U(b)$: the left side is open and disjoint from
+$U(b)$; and if $O=2^\omega\sm\cl U(b)$ had $\pi^{-1}[O]\cap b\neq\emptyset$, then $\pi^\#(\pi^{-1}[O]\cap b)$ would be a
+non-empty subset of $O\cap U(b)=\emptyset$; so $\pi^{-1}[O]\subseteq F\sm b$ and $O\subseteq U(F\sm b)$. By (iii)--(v),
+$U$ is an embedding of Boolean algebras into $\operatorname{RO}(2^\omega)$, and $U(\pi^{-1}[s])=[s]$. Finally, by (v)
+the boundary $\cl U(b)\sm U(b)$ is $2^\omega\sm(U(b)\cup U(F\sm b))$, and $x\notin U(b)\cup U(F\sm b)$ iff $F_x$ meets
+both $b$ and $F\sm b$.
+\end{proof}
+
+\subsection{Lifting, thin filtration, and three obstructions}
+
+\begin{lemma}[lifting]\label{r3i:lem:L3}
+Let $A\le B$ be Boolean algebras, $(x_n)$ a non-trivial sequence converging to $x$ in $\St(A)$, and suppose no
+$b\in B$ splits $x$. Then $x$ has a unique extension $y\in\St(B)$, the sets $[a]_B$ ($a\in x$) form a
+neighbourhood base at $y$, and for any $y_n\in\St(B)$ extending $x_n$, $(y_n)$ is a non-trivial sequence
+converging to $y$.
+\end{lemma}
+
+\begin{proof}
+The fibre over $x$ is $\bigcap_{a\in x}[a]_B$, and it is a single point $y$, since two of its points differing on
+some $b\in B$ would make $b$ split $x$; by compactness each open $W\ni y$
+contains some $[a]_B$, $a\in x$, and $y_n\in[a]_B$ iff $x_n\in[a]_A$, which holds for almost all $n$. The $y_n$ are
+distinct and differ from $y$ because their restrictions do.
+\end{proof}
+
+\begin{lemma}[thin filtration]\label{r3i:lem:L2}
+Let $\lambda$ be regular uncountable and $C=\bigcup_{\alpha<\lambda}C_\alpha$ a Boolean algebra with no independent
+family of size $\lambda$, the union of a continuous chain of subalgebras of size $<\lambda$. There is a club
+$E\subseteq\lambda$ such that for no limit $\alpha\in E$ are there $c\in C_\alpha\sm\{0\}$ and $b\in C$ with $b$
+splitting every non-zero $c'\le c$ in $C_\alpha$ (that is, $c'\wedge b\neq0\neq c'\wedge-b$). Consequently, if $A$ is
+an algebra on $\omega$ with no independent family of size $\lambda$ and $A=\bigcup_{\alpha<\lambda}A_\alpha$ for a
+continuous chain of subalgebras containing $\Fin$, of size $<\lambda$, there is a club $E$ such that every $b\in A$ is
+$A_\alpha$-thin for every limit $\alpha\in E$.
+\end{lemma}
+
+\begin{proof}
+Otherwise the set $S$ of limits $\alpha$ for which such $c_\alpha,b_\alpha$ exist is stationary. As $c_\alpha\in
+C_\alpha=\bigcup_{\beta<\alpha}C_\beta$, the map $\alpha\mapsto\min\{\beta:c_\alpha\in C_\beta\}$ is regressive on $S$;
+by Fodor's lemma it is constant, $\beta_0$, on a stationary $S'$, and as $|C_{\beta_0}|<\lambda$, $c_\alpha=c$ on a
+stationary $S''$. Choose $\alpha_\nu\in S''$ ($\nu<\lambda$) increasing with $b_{\alpha_\mu}\in C_{\alpha_\nu}$ for
+$\mu<\nu$ (possible by regularity). For $\nu_1<\dots<\nu_k$ and signs, by induction on $k$, $d=c\wedge\bigwedge_{i<k}
+b_{\alpha_{\nu_i}}^{\pm}$ is a non-zero element of $C_{\alpha_{\nu_k}}$ below $c$, so $b_{\alpha_{\nu_k}}$ splits it.
+So all cells of $\{b_{\alpha_\nu}\}$ meet $c$, and this is an independent family of size $\lambda$. For the
+consequence apply this to $C=A/\Fin$ and the images of the $A_\alpha$ (an independent family of $A/\Fin$ lifts to
+one of $A$): for an infinite $a\in A_\alpha$, some non-zero $[a'']\le[a]$ with $a''\in A_\alpha$ is not split by
+$[b]$, and $a'=a''\cap a$ is as required.
+\end{proof}
+
+\begin{theorem}\label{r3i:thm:T2}
+Let $B=\bigcup_{\alpha<\omega_2}B_\alpha$ be an algebra on $\omega$, the union of a continuous chain of subalgebras
+containing $\Fin$ with $|B_\alpha|\le\aleph_1$, and suppose $B$ has no independent family of size $\aleph_2$.
+Suppose that for stationarily many $\alpha$ there is $x_\alpha\in\St(B_\alpha)^*$ which is the limit of a
+non-trivial convergent sequence of $\St(B_\alpha)$ and such that every $b\in B$ splitting $x_\alpha$ splits every
+infinite $a'\in B_\alpha$ with $a'\subseteq a$, for some $a\in x_\alpha$. Then $\St(B)$ has a non-trivial convergent
+sequence.
+\end{theorem}
+
+\begin{proof}
+Take $\alpha$ in the stationary set and in the club of Lemma~\ref{r3i:lem:L2} (for $C=B/\Fin$), a limit. If $b\in B$
+split $x_\alpha$, the corresponding $a\in x_\alpha$ is infinite and $[b]$ would split every non-zero element of
+$B_\alpha/\Fin$ below $[a]$, which the lemma excludes. So no $b\in B$ splits $x_\alpha$, and Lemma~\ref{r3i:lem:L3}
+lifts the sequence.
+\end{proof}
+
+\begin{proposition}[obstructions]\label{r3i:prop:obstr}
+Let $A$ be an algebra on $\omega$.
+\begin{enumerate}
+\item[(a)] If $M\subseteq\omega$ is infinite with $M\As a$ for every $a\in x$ (that is, $M$ converges to
+$x\in\St(A)$), and $b\subseteq M$ with $b$ and $M\sm b$ infinite, then $N_A(b)=\{x\}$.
+\item[(b)] Let $z_n\in\St(A)^*$ converge to $x$, let $e_n\in z_n$ be pairwise disjoint, $E\subseteq\omega$ infinite
+and co-infinite, and $b=\bigcup_{n\in E}e_n$. Then $b$ splits $x$; and $b$ is $A$-thin provided the set of
+$a\in A$ with $a\As e_n$ for some $n$ or $a\cap\bigcup_ne_n$ finite is dense in $A/\Fin$. Without this proviso $b$
+need not be $A$-thin.
+\item[(c)] If the filter on $\omega$ generated by $x\in\St(A)$ is a P-point ultrafilter, then $x$ is not the limit
+of a non-trivial sequence of $\St(A)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Every $a\in x$ contains almost all of $M$, so meets $b$ and $M\sm b$. Principal points are never split. If
+$u\in\St(A)^*$, $u\neq x$, take $a\in x$ with $\omega\sm a\in u$; then $(\omega\sm a)\cap b\subseteq M\sm a$ is
+finite, and removing it inside $u$ gives an element of $u$ disjoint from $b$.
+
+(b) For $a\in x$, $a\in z_n$ for almost all $n$, and then $a\cap e_n\in z_n$ is infinite; as $E$ and $\omega\sm E$
+are infinite, $a$ meets $b$ and $\omega\sm b$. If $a\As e_n$ then $a\As b$ ($n\in E$) or $a\cap b$ is finite
+($n\notin E$); if $a\cap\bigcup_ne_n$ is finite, so is $a\cap b$. For the last sentence let $\omega=\bigcup_ne_n$
+(disjoint infinite sets), $t$ a set with $t\cap e_n=\{t_n\}$ for all $n$, and $A$ generated by $\Fin$, the $e_n$
+and $t$. The non-principal ultrafilters of $A$ are $z_n\ni e_n$, $y\ni t$ (containing every $\omega\sm e_n$) and
+$x$ (containing $\omega\sm t$ and every $\omega\sm e_n$), and $z_n\to x$ (a basic neighbourhood
+$[(\omega\sm t)\sm(e_0\cup\dots\cup e_k)\sm F]$ of $x$ contains $z_n$ for $n>k$). The traces on $t$ of the generators
+are finite or equal to $t$, so for $b=\bigcup_{n\in E}e_n$, every
+infinite $a'\in A$ with $a'\subseteq t$ is cofinite in $t$, and $b\cap t=\{t_n:n\in E\}$ and $t\sm b$ are infinite;
+so the infinite element $t$ witnesses that $b$ is not $A$-thin.
+
+(c) Let $\mathcal V$ be the ultrafilter generated by $x$, and suppose $z_n\to x$ with the $z_n$ distinct and
+different from $x$. If infinitely many $z_n$ are principal, at distinct points $m_n$, every $a\in x$ contains almost
+all of $M=\{m_n\}$, so $M\in\mathcal V$ (as $\omega\sm M$ contains no element of $x$); split $M$ into two
+infinite sets; one of them is in $\mathcal V$, so contains some $a\in x$,
+which is impossible. Otherwise pass to non-principal $z_n$, choose $a_n\in x\sm z_n$, $a\in\mathcal V$ with
+$a\As a_n$ for all $n$, and $a'\in x$ with $a'\subseteq a$. Then $a'\in z_n$ for some (indeed almost every) $n$, and
+since $a'\sm a_n$ is finite and $z_n$ is non-principal, $a_n\in z_n$: a contradiction.
+\end{proof}
+
+\begin{theorem}\label{r3i:thm:T3}
+Let $A\le B$ be Boolean algebras, with $B$ the top of a continuous chain $(B^\xi)_{\xi\le\lambda}$, $B^0=A$, in which
+each $B^{\xi+1}=B^\xi[b_\xi]$ is a minimal extension of $B^\xi$. Then at most $|\lambda|$ points of $\St(A)$ are split
+by elements of $B$. Hence if $\St(B)$ has no non-trivial convergent sequence, at most $|\lambda|$ points of $\St(A)$
+are limits of non-trivial convergent sequences of $\St(A)$.
+\end{theorem}
+
+\begin{proof}
+Let $u_\xi$ be the split point of $b_\xi$ over $B^\xi$. Let $x\in\St(A)$ have two extensions to $B$, and $\xi$ least
+such that it has two extensions to $B^\xi$. $\xi$ is not a limit: if $x$ has a unique extension to each earlier
+stage, these cohere and their union is the only extension to the union. So $\xi=\eta+1$, $x$ has a unique extension
+$v$ to $B^\eta$, and $v$ has two extensions to $B^{\eta+1}$, so $v=u_\eta$ and $x=u_\eta\cap A$. Thus
+$x\mapsto\eta$ is injective. The second sentence follows from Lemma~\ref{r3i:lem:L3}.
+\end{proof}
+
+\subsection{Unbounded families of strips}
+
+Let $A$ be an algebra on $\omega$ and $(e_n)$ pairwise disjoint infinite elements of $A$, with increasing
+enumerations $e_n=\{e_n(i):i<\omega\}$. For $h\in\omega^\omega$ put $L_h=\{e_n(i):n<\omega,\ i\le h(n)\}$.
+
+\begin{lemma}\label{r3i:lem:S0}
+Let $\mathcal H\subseteq\omega^\omega$ be an unbounded family of non-decreasing functions. For every infinite
+$M'\subseteq\omega$ and $g:M'\to\omega$ there is $h\in\mathcal H$ with $h(m)>g(m)$ for infinitely many $m\in M'$.
+\end{lemma}
+
+\begin{proof}
+Let $\tilde g(k)=g(\min(M'\sm k))$. Some $h\in\mathcal H$ has $h(k)>\tilde g(k)$ for infinitely many $k$; for such
+$k$ and $m=\min(M'\sm k)\ge k$, $h(m)\ge h(k)>g(m)$, and $m$ takes infinitely many values.
+\end{proof}
+
+\begin{lemma}\label{r3i:lem:S}
+Let $\mathcal H=\{h_\xi:\xi<\omega_1\}$ be $\le^*$-increasing, unbounded, and consist of non-decreasing functions,
+with $L_{h_\xi}\in A$ for all $\xi$. Let $M'\subseteq\omega$ be infinite, $z_n\in\St(A)^*$ with $e_n\in z_n$ ($n\in
+M'$), and $(z_n)_{n\in M'}\to u$ in $\St(A)$.
+\begin{enumerate}
+\item For any $a_n\in z_n$ ($n\in M'$) there is $c\in A\sm u$ meeting $a_n$ for infinitely many $n\in M'$.
+\item Let $b\subseteq\omega$ and $E\subseteq M'$ with $E$ and $M'\sm E$ infinite, and let $a_n\in z_n\cap A$,
+$a_n\subseteq e_n$, with $a_n\subseteq b$ for $n\in E$ and $a_n\cap b=\emptyset$ for $n\in M'\sm E$. Then for every
+$\xi_0$ there is $\xi>\xi_0$ such that $c=L_{h_\xi}\sm L_{h_{\xi_0}}$ meets $a_n$ for infinitely many $n\in E$ and
+for infinitely many $n\in M'\sm E$. For each such $c$, either $b\cap c\notin A$, and then $N_A(b)$ meets $[c]^*$;
+or $b\cap c\in A$, and then $d=b\cap c$ is a \emph{biased strip}: $d\in A$, $d\cap e_n$ is finite for all $n$,
+$d\cap a_n\neq\emptyset$ for infinitely many $n\in E$, and $d\cap a_n=\emptyset$ for all $n\in M'\sm E$.
+\item Consequently, in the situation of (2), either $N_A(b)$ has at least $\aleph_1$ points, or $A$ contains
+$\aleph_1$ biased strips lying in pairwise almost disjoint sets of the form $L_{h_\xi}\sm L_{h_{\xi'}}$. If
+$N_A(b)=\{u\}$, then $b\cap L_{h_\xi}\in A$ for every $\xi$, and it is a biased strip for all large enough $\xi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$L_{h_\xi}\cap e_n$ is finite and $z_n$ is non-principal, so $L_{h_\xi}\notin z_n$; as $[L_{h_\xi}]$ would
+otherwise contain almost all $z_n$, $L_{h_\xi}\notin u$. (1) Let $g(n)$ be the index in $e_n$ of $\min(a_n\cap e_n)$.
+By Lemma~\ref{r3i:lem:S0} some $\xi$ has $h_\xi(n)\ge g(n)$ for infinitely many $n\in M'$; then $c=L_{h_\xi}$
+works. (2) Let $g(n)$ be the least $i>h_{\xi_0}(n)$ with $e_n(i)\in a_n$ ($a_n$ is infinite). Lemma~\ref{r3i:lem:S0}
+on $E$ and on $M'\sm E$ gives $\xi_1,\xi_2$; any $\xi>\xi_0,\xi_1,\xi_2$ satisfies $h_\xi(n)\ge g(n)$ for infinitely
+many $n\in E$ and infinitely many $n\in M'\sm E$, as the family is $\le^*$-increasing, and for these $n$,
+$e_n(g(n))\in a_n\cap c$. By Lemma~\ref{r3i:lem:basic}(a) and Lemma~\ref{lem:Dsplit}(1), and since principal
+points are never split, $N_A(b)\cap[c]^*=\emptyset$ iff $b\cap c\in A$. In that case $d=b\cap c$ has $d\cap
+e_n\subseteq L_{h_\xi}\cap e_n$ finite, $d\cap a_n=\emptyset$ for $n\in M'\sm E$, and $d\cap a_n\ni e_n(g(n))$ for
+infinitely many $n\in E$. (3) Choose $\xi_0=\xi'_0<\xi'_1<\dots$ ($i<\omega_1$), taking suprema at limits and
+$\xi'_{i+1}$ as in (2) for $\xi'_i$, and let $c_i=L_{h_{\xi'_{i+1}}}\sm L_{h_{\xi'_i}}$. For $i<k$, $c_i\cap
+c_k\subseteq L_{h_{\xi'_{i+1}}}\sm L_{h_{\xi'_k}}$, which is finite since $h_{\xi'_{i+1}}\le^*h_{\xi'_k}$; so the
+sets $[c_i]^*$ are pairwise disjoint, and either uncountably many contain points of $N_A(b)$ or uncountably many
+$b\cap c_i$ are biased strips. If $N_A(b)=\{u\}$, then $[L_{h_\xi}]$ misses $N_A(b)$, so $b\cap L_{h_\xi}\in A$
+(Lemma~\ref{r3i:lem:basic}(a)); with $g(n)$ the index of $\min a_n$ and $\xi_1$ given by Lemma~\ref{r3i:lem:S0} on
+$E$, $b\cap L_{h_\xi}$ is a biased strip for all $\xi\ge\xi_1$.
+\end{proof}
+
+\subsection{A reduction to a one-step end-extension statement}
+
+\paragraph{Quoted facts.} We use the following standard facts without proof.
+\begin{itemize}
+\item[(S1)] If $\kappa$ is measurable, $U$ a normal measure on $\kappa$ and $j:V\to N$ the ultrapower, then
+$\operatorname{crit}(j)=\kappa$, $j{\restriction}V_\kappa$ is the identity, $N^\kappa\subseteq N$ (so $V_{\kappa+1}\subseteq N$),
+and $\kappa$ is inaccessible in $N$.
+\item[(S2)] Countable-support iterations of proper forcings are proper.
+\item[(S3)] If $\kappa$ is inaccessible and $\langle P_\alpha,\dot Q_\alpha:\alpha<\kappa\rangle$ is a countable-support
+iteration with $\dot Q_\alpha\in V_\kappa$, then $P_\alpha\in V_\kappa$ for $\alpha<\kappa$, $P_\kappa=\bigcup_{\alpha<\kappa}
+P_\alpha\subseteq V_\kappa$ (direct limit), $|P_\kappa|=\kappa$, and $P_\kappa$ is $\kappa$-c.c. Hence in $V[G]$, $\kappa$ is
+regular, every real lies in some $V[G_\alpha]$, $\alpha<\kappa$, each $V[G_\alpha]$ has fewer than $\kappa$ reals, and if
+reals are added at cofinally many stages then $\cc=\kappa$.
+\item[(S4)] In the situation of (S3) with $\kappa$ measurable: in $N$, $j(\vec P){\restriction}\kappa=\vec P$ and the
+$\kappa$-th stage of $j(\vec P)$ is $P_\kappa$; $j(P_\kappa)\cong P_\kappa*\dot P_{\kappa,j(\kappa)}$, where in $N[G]$ the
+tail $P_{\kappa,j(\kappa)}$ is equivalent to $Q'_\kappa*\dot R$ with $Q'_\kappa=(j(\vec{\dot Q})(\kappa))^G$ and $\dot R$
+a $Q'_\kappa$-name for a countable-support iteration of proper forcings.
+\item[(S5)] A $\kappa$-c.c.\ forcing preserves $\kappa$-closure: $V[G]\models N[G]^\kappa\subseteq N[G]$.
+\item[(S6)] (Lifting.) If $G^*$ is $j(P_\kappa)$-generic over $N$ and $j''G\subseteq G^*$, then
+$j^+:V[G]\to N[G^*]$, $\tau^G\mapsto j(\tau)^{G^*}$, is well defined, elementary, and extends $j$.
+\item[(S7)] For $\alpha<\kappa$ the reals of $V[G_\alpha]$ are the values of nice $P_\alpha$-names in $V_\kappa$, and the
+relation ``$p\Vdash_{P_\alpha}$ $\dot A$ is an Efimov algebra'' between $\alpha<\kappa$, $p\in P_\alpha$ and nice
+$P_\alpha$-names $\dot A$ is definable over $(V_\kappa,\in)$ by a formula which, over $(V^N_{j(\kappa)},\in)$, defines the
+corresponding relation of $N$ for $j(\vec P)$.
+\end{itemize}
+
+\paragraph{Setting.} $\kappa$ is measurable, $j:V\to N$ as in (S1), $\lhd$ a well-order of $V_\kappa$, and
+$\Theta(x,y)$ a formula. $\langle P_\alpha,\dot Q_\alpha:\alpha<\kappa\rangle$ is a countable-support iteration with
+$\dot Q_\alpha\in V_\kappa$ a $P_\alpha$-name for a proper forcing adding a real, such that for every inaccessible
+$\alpha<\kappa$: $\dot A_\alpha$ is the $\lhd$-least nice $P_\alpha$-name with $\Vdash_\alpha$ ``if there is an Efimov
+algebra, $\dot A_\alpha$ is one'', and $\Vdash_\alpha\Theta(\dot A_\alpha,\dot Q_\alpha)$. $G$ is $P_\kappa$-generic over $V$;
+by (S3), $V[G]\models\cc=\kappa$. Put $A^*=(j(\langle\dot A_\alpha\rangle_\alpha)(\kappa))^G$ (defined since $\kappa$ is
+inaccessible in $N$), let $H$ be generic over $V[G]$ for the tail $P_{\kappa,j(\kappa)}$ of (S4), and $j^+$ as in (S6)
+with $G^*=G*H$.
+
+\begin{theorem}\label{r3i:thm:T4}
+In this setting suppose that $V[G]$ has an Efimov algebra.
+\begin{enumerate}
+\item $N[G]$ and $V[G]$ have the same subsets of $\mathcal P(\omega)$, and $A^*$ is an Efimov algebra in both.
+\item $B=j^+(A^*)$ satisfies: $N[G][H]\models$ ``$B$ is an Efimov algebra'', $B\cap\mathcal P(\omega)^{V[G]}=A^*$ (so
+every element of $B\sm A^*$ is a real not in $V[G]$), and every $b\in B$ is $A^*$-thin.
+\item The set $X$ of inaccessible $\alpha<\kappa$ such that $A^*\cap\mathcal P(\omega)^{V[G_\alpha]}=\dot A_\alpha^{G_\alpha}$
+and this is an Efimov algebra in $V[G_\alpha]$ is stationary in $V[G]$. So $A^*$ is the union of the
+$\subseteq$-increasing family $\langle A^*\cap\mathcal P(\omega)^{V[G_\alpha]}:\alpha\in X\rangle$ of Efimov algebras of the
+intermediate models, each equal to the algebra $\dot A_\alpha^{G_\alpha}$ against which its stage acted, and each an
+end-extension of the earlier ones.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Every real of $V[G]$ has a nice name in $V_\kappa$ (by (S3) its antichains have size $<\kappa$), and every subset of
+$\mathcal P(\omega)$ in $V[G]$ has a nice name which is a subset of $V_\kappa$, hence in $N$ by (S1); and $G$ is generic
+over $N$. So the two models have the same reals and the same subsets of $\mathcal P(\omega)$; by (S5) they have the
+same countable sequences of such sets, and $\cc=\kappa$ in both. Hence ``$B$ is an Efimov algebra'' (a statement
+about subsets of $B$, countable sequences of ultrafilters of $B$, and $\cc$) is absolute between them. So $N[G]$ has
+an Efimov algebra, and by elementarity of $j$, $\dot A_\kappa=j(\langle\dot A_\alpha\rangle)(\kappa)$ is the
+$j(\lhd)$-least nice $P_\kappa$-name of $N$ forced to be an Efimov algebra if there is one; so $A^*$ is Efimov in
+$N[G]$, hence in $V[G]$.
+
+(2) Conditions of $P_\kappa$ lie in $V_\kappa$, so $j''G=G\subseteq G*H$ and $j^+$ exists. By elementarity
+$N[G][H]\models$ ``$B$ is an Efimov algebra''. A real $b\in V[G]$ is $\tau^G$ with $\tau\in V_\kappa$, so
+$j^+(b)=j(\tau)^{G*H}=\tau^G=b$; hence $b\in A^*$ iff $b\in B$. Thinness: if $|A^*|<\kappa$, applying $j^+$ to an
+enumeration of $A^*$ of length $<\kappa$ gives $B=A^*$, and every element of $A^*$ is $A^*$-thin. Otherwise
+$|A^*|=\kappa=\cc$, $A^*$ has no independent family of size $\kappa$, and $\kappa$ is regular in $V[G]$. Let
+$D_\gamma=A^*\cap\mathcal P(\omega)^{V[G_\gamma]}$, a subalgebra containing $\Fin$ of size $<\kappa$, and put
+$A_\beta=D_\beta$ for $\beta$ zero or a successor and $A_\beta=\bigcup_{\gamma<\beta}D_\gamma$ for limit $\beta$. This is
+a continuous chain with union $A^*$ (S3). Lemma~\ref{r3i:lem:L2} gives a club $E\subseteq\kappa$ such that every
+$b\in A^*$ is $A_\beta$-thin for limit $\beta\in E$. Now $j^+(E)\cap\kappa=E$ is unbounded in $\kappa$ and $j^+(E)$ is
+closed, so $\kappa\in j^+(E)$; $j^+(A_\beta)=A_\beta$ for $\beta<\kappa$ (size $<\kappa$), and by continuity the $\kappa$-th
+term of $j^+(\langle A_\beta\rangle)$ is $\bigcup_{\beta<\kappa}A_\beta=A^*$. By elementarity every $b\in B$ is
+$A^*$-thin.
+
+(3) By (S7), $X$ is definable in $V[G]$ from $G$, $A^*$, $\langle\dot A_\alpha\rangle_\alpha$ and $V_\kappa$, using that
+$\dot A_\alpha^{G_\alpha}$ is Efimov in $V[G_\alpha]$ iff some $p\in G_\alpha$ forces it. Applying $j^+$, $\kappa\in j^+(X)$
+says: $\kappa$ is inaccessible in $N$; $B\cap\mathcal P(\omega)^{N[G]}=\dot A_\kappa^G$; and some $p\in G$ forces over $N$
+that $\dot A_\kappa$ is Efimov. The first is (S1), the second is (2) together with $\mathcal P(\omega)^{N[G]}=
+\mathcal P(\omega)^{V[G]}$ and $A^*=\dot A_\kappa^G$, the third follows from (1). If a club $C\subseteq\kappa$ of
+$V[G]$ missed $X$, then $\kappa\in j^+(C)\cap j^+(X)=j^+(C\cap X)=\emptyset$. The union of the family is $A^*$ since $X$
+is unbounded and every real lies in some $V[G_\alpha]$ (S3).
+\end{proof}
+
+\begin{corollary}[the reduction]\label{r3i:cor:reduction}
+For a formula $\Theta$ consider the statement
+\begin{quote}
+$(E^-)_\Theta$: if $A$ is an Efimov algebra, $\Theta(A,Q)$ holds, and $\dot R$ is a $Q$-name for a countable-support
+iteration of proper forcings, then $Q*\dot R$ forces that there is no Efimov algebra $B$ with $B\cap\mathcal
+P(\omega)^V=A$ all of whose elements are $A$-thin.
+\end{quote}
+If $(E^-)_\Theta$ holds in every model of ZFC (for instance if ZFC proves it), then in the setting above $V[G]$ has no
+Efimov algebra, that is (Lemma~\ref{r3i:lem:efimov-alg}), no zero-dimensional Efimov space.
+\end{corollary}
+
+\begin{proof}
+Otherwise Theorem~\ref{r3i:thm:T4} applies. In the model $N[G]$ of ZFC, $A^*$ is an Efimov algebra, $\Theta(A^*,Q'_\kappa)$
+holds (by elementarity, $\Vdash^N_{P_\kappa}\Theta(\dot A_\kappa,j(\vec{\dot Q})(\kappa))$), and $P_{\kappa,j(\kappa)}$ is
+equivalent to $Q'_\kappa*\dot R$ as in (S4); $H$ is generic over $N[G]$, and in $N[G][H]$ the algebra $B$ is Efimov,
+$B\cap\mathcal P(\omega)^{N[G]}=A^*$, and all elements of $B$ are $A^*$-thin. This contradicts $(E^-)_\Theta$ in
+$N[G]$.
+\end{proof}
+
+\begin{remark}[open]\label{r3i:q:Eminus}
+We do not know whether there is a formula $\Theta$ for which an iteration as in the setting exists and
+$(E^-)_\Theta$ holds. By Remark~\ref{r3i:rem:dominating}, no $\Theta$ whose iterations add dominating reals cofinally
+can work, granting that $\bb=\cc$ yields a zero-dimensional Efimov space.
+\end{remark}
+
+\begin{proposition}[addenda]\label{r3i:prop:addenda}
+\begin{enumerate}
+\item In the setting of Theorem~\ref{r3i:thm:T4}, every $\mathcal J\subseteq A^*$ in $V[G]$ that is maximal among
+subfamilies of $A^*$ independent modulo $\Fin$ is also maximal among such subfamilies of $B$: every $b\in B$ almost
+contains or is almost disjoint from some cell of $\mathcal J$. Hence the Corollary also holds with $(E^-)_\Theta$
+replaced by
+\begin{quote}
+$(E^{--})_\Theta$: if $A$ is an Efimov algebra, $\Theta(A,Q)$ holds, and $\dot R$ is a $Q$-name for a
+countable-support iteration of proper forcings, then $Q*\dot R$ forces: for every algebra $B$ on $\omega$ with
+$B\cap\mathcal P(\omega)^V=A$, all of whose elements are $A$-thin and such that $\St(B)$ has no non-trivial
+convergent sequence, there are $\mathcal J\in V$, maximal among subfamilies of $A$ independent modulo $\Fin$ and of
+size $<\cc^V$, and $b\in B$ splitting every cell of $\mathcal J$.
+\end{quote}
+\item Let $C$ be a subalgebra of $\operatorname{RO}(2^\omega)$ containing $\Clop(2^\omega)$. The coordinate clopen sets
+$K_k=\{x:x(k)=1\}$ form a maximal independent subfamily of $C$; so no element of $C$ splits every cell of
+$\{K_k\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $|\mathcal J|<\kappa$, since $\mathcal J$ is independent in $A^*$ and $A^*$ has no independent family of size
+$\cc=\kappa$; so $j^+(\mathcal J)=\mathcal J$, and by elementarity $\mathcal J$ is maximal in $B$. If
+$(E^{--})_\Theta$ held in $N[G]$, it would give in $N[G][H]$, for $B$, some $\mathcal J\in N[G]$ maximal in $A^*$
+of size $<\kappa$, and $b\in B$ splitting every cell of $\mathcal J$, so that $\mathcal J\cup\{b\}$ is independent
+modulo $\Fin$. But $\mathcal J\in V[G]$, maximality in $A^*$ is absolute between $N[G]$ and $V[G]$ (they have the
+same subsets of $\mathcal P(\omega)$), and the first sentence gives a contradiction. (2) Every non-empty regular open
+set contains a cylinder $[s]$, which is a cell of $\{K_k\}$; so for $c\in C$ some cell lies below $c$ or below its
+complement in $\operatorname{RO}(2^\omega)$, and $\{K_k\}\cup\{c\}$ is not independent unless $c$ is some $K_k$.
+\end{proof}
+
+The proof of Theorem~\ref{r3i:thm:T4} uses about $A^*$ only that its elements are reals and that Efimovness is a
+property of a set of reals quantifying over its subsets and countable sequences of its ultrafilters; it therefore
+applies without change to algebras $C$ as in (2), coded by reals (a regular open set $U$ by $\{s:[s]\subseteq U\}$),
+with ``Efimov'' meaning that $\St(C)$ is an Efimov space and with thinness in the Boolean form ($b$ is thin over $A$
+if the non-zero $a\in A$ with $a\le b$ or $a\wedge b=0$ are dense in $A$), Lemma~\ref{r3i:lem:L2} being applied
+to $C$ itself. By Theorem~\ref{r3i:thm:T1} such algebras are the clopen algebras of the normal forms of
+zero-dimensional Efimov spaces, and by (2) the family $\mathcal J$ of $(E^{--})_\Theta$ can never be the
+coordinate family for them.
+
+\begin{remark}[dominating reals]\label{r3i:rem:dominating}
+Suppose that for every $\alpha<\kappa$ some later iterand adds a real dominating $\omega^\omega\cap V[G_\alpha]$. Then
+$V[G]\models\bb=\cc$: a family of fewer than $\kappa$ functions lies in some $V[G_\alpha]$ ((S3), regularity of $\kappa$),
+and is dominated by a later real. Granting that $\bb=\cc$ implies the existence of a zero-dimensional Efimov space
+(as in the construction of~\cite{DS}), $V[G]$ has an Efimov algebra, and the proof of the Corollary shows that
+$(E^-)_\Theta$ fails in $N[G]$ at $(A^*,Q'_\kappa,\dot R)$.
+\end{remark}
+
+\begin{remark}[unsplit reals]\label{r3i:rem:unsplit}
+Suppose that for cofinally many $\alpha<\kappa$ some iterand $\dot Q_\beta$, $\beta\ge\alpha$, adds a real unsplit by
+$\mathcal P(\omega)\cap V[G_\beta]$. Then, in the situation of Theorem~\ref{r3i:thm:T4}, $B\neq A^*$. Indeed, by
+elementarity some iterand of $j(\vec P)$ at a stage $\beta\ge\kappa$ adds an infinite $r$ that is unsplit by the reals
+of the $\beta$-th intermediate model, which contains $A^*\subseteq N[G]$. Then $\{a\in A^*:r\As a\}$ is a
+non-principal ultrafilter of $A^*$ to which the principal ultrafilters at the points of $r$ converge, so $A^*$ is not
+Efimov in $N[G][H]$, while $B$ is.
+\end{remark}
+
+\begin{proposition}\label{r3i:prop:hypo-B}
+Let $A$ be an algebra on $\omega$ in $V$, let $V[H]$ be a generic extension, and in $V[H]$ let $B\supseteq A$ be an
+algebra on $\omega$ with $B\cap\mathcal P(\omega)^V=A$ such that $\St(B)$ has no non-trivial convergent sequence.
+\begin{enumerate}
+\item For $b\in B$, $\St(A)\sm N_A(b)=\bigcup\{[a]:a\in A,\ a\cap b\in V\}$.
+\item Let $(y_n)\in V$ be a sequence of distinct ultrafilters of $A$, $\mathcal U\in V$ a non-principal ultrafilter on
+$\omega$, $u=\{a\in A:\{n:a\in y_n\}\in\mathcal U\}$, and suppose $V[H]$ has an infinite $M$ with $M\As X$ for all
+$X\in\mathcal U$. Then in $V[H]$, $(y_n)_{n\in M}$ converges to $u$, and some $b\in B\sm A$ splits $u$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By Lemma~\ref{r3i:lem:basic}(a), $[a]\cap N_A(b)=\emptyset$ iff $a\cap b\in A$, and $a\cap b\in B$, so $a\cap
+b\in A$ iff $a\cap b\in V$. (2) Ultrafilters of $A$ in $V$ remain ultrafilters of $A$. For $a\in u$, $M\As\{n:a\in
+y_n\}$, so $(y_n)_{n\in M}\to u$; omitting at most one term, it is non-trivial. By Lemma~\ref{r3i:lem:L3} some $b\in B$
+splits $u$, and $b\notin A$ since elements of $A$ split nothing.
+\end{proof}
+
+\subsection{Tree presentations}
+
+\paragraph{Quoted facts.} Let $V\models$ CH, $P=P_{\omega_2}$ a countable-support iteration of proper forcings with
+$\Vdash_\beta|\dot Q_\beta|\le\aleph_1$, and $G$ $P$-generic. Call $N$ \emph{suitable} if $N\prec H(\theta)$ ($\theta$
+large regular), $|N|=\aleph_1$, $\omega_1\subseteq N$, $N^\omega\subseteq N$ and $P\in N$. We use without proof:
+\begin{itemize}
+\item[(R1)] $P$ is proper and $\aleph_2$-c.c.; $\cc\le\aleph_2$ in $V[G]$, with equality if reals are added at
+cofinally many stages.
+\item[(R2)] For every $x$, the set of $N\cap\omega_2$ for suitable $N\ni x$ contains the intersection of a club of
+$\omega_2$ with the ordinals of cofinality $\omega_1$.
+\item[(R3)] For every $\alpha<\omega_2$, every countable set of ordinals of $V[G]$ is covered by a countable set in
+$V[G_\alpha]$. For suitable $N$ and $\alpha=N\cap\omega_2$: $N[G]\prec H(\theta)^{V[G]}$, $N[G]\cap\mathrm{Ord}=N\cap
+\mathrm{Ord}$, and conditions in $P\cap N$ have support contained in $\alpha$.
+\item[(R4)] For suitable $N$ and $\alpha=N\cap\omega_2$: $\mathcal P(\omega)\cap N[G]=\mathcal P(\omega)\cap V[G_\alpha]$,
+hence $2^{<\omega_1}\cap N[G]=(2^{<\omega_1})^{V[G_\alpha]}$; and for $\pi\in P\cap N$ and a $P$-name $\dot p\in N$ of a real
+there are $\pi_1\le\pi$ in $N$, $\beta\in N\cap\omega_2$ and a $P_\beta$-name $\tau\in N$ with $\pi_1\Vdash\dot p=\tau$.
+\item[(R5)] For suitable $N$ and $\alpha=N\cap\omega_2$: every $0$--$1$ sequence of length $<\omega_2$ in $N[G]$ lies in
+$V[G_\alpha]$; and if $Y\in N[G]$ is a set of such sequences, or a function on such sequences with values in
+$\mathcal P(\omega)$, then $Y\cap N[G]$, respectively the restriction of $Y$ to the sequences in $N[G]$, lies in
+$V[G_\alpha]$.
+\end{itemize}
+
+\paragraph{Definitions.} In this subsection $B$ is any subalgebra of $\mathcal P(\omega)$ (not necessarily containing
+$\Fin$). $n\mathrel{E_B}m$ means that no $b\in B$ contains exactly one of $n,m$, and $u_n=\{b\in B:n\in b\}$. A
+\emph{labelled tree} is a pair $(\Gamma,c)$: $\Gamma$ is a non-empty set of $0$--$1$ sequences of ordinal length,
+closed under initial segments, with $\tau^\frown0\in\Gamma$ iff $\tau^\frown1\in\Gamma$, and $c$ assigns to each
+$\sigma\in\Gamma$ of successor length a set $c_\sigma\subseteq\omega$ with $c_{\tau^\frown1}=\omega\sm c_{\tau^\frown0}$.
+The \emph{labels along} $t\in\Gamma$ are the $c_{t\restriction(\xi+1)}$, $\xi<\operatorname{lh}t$; a
+\emph{pseudo-intersection} of $t$ is an infinite $r\subseteq\omega$ with $r\As$ every label along $t$. Consider:
+\begin{itemize}
+\item[(P1)] if $t\in\Gamma$ is maximal, the filter $U_t$ of $B$ generated by the labels along $t$ is an ultrafilter of $B$;
+\item[(P2)] if a chain of nodes has union $t$ and $t$ has a pseudo-intersection, then $t\in\Gamma$.
+\end{itemize}
+A \emph{tree presentation} of $B$ is a labelled tree with all labels in $B$ satisfying (P1) and (P2).
+
+\begin{lemma}\label{r3i:lem:8.0}
+If $\St(B)$ has no non-trivial convergent sequence and $(\Gamma,c)$ is a tree presentation of $B$, then no maximal node
+has a pseudo-intersection consisting of pairwise $E_B$-inequivalent integers.
+\end{lemma}
+
+\begin{proof}
+For such $r$ and maximal $t$, the $u_n$ ($n\in r$) are distinct, and each $b\in U_t$ contains a finite intersection of
+labels, hence almost all of $r$; so $u_n\to U_t$, and omitting at most one term gives a non-trivial convergent sequence.
+\end{proof}
+
+\begin{theorem}[path lemma]\label{r3i:thm:T5}
+Let $W\subseteq W'$ be transitive models of ZFC with the same $\omega_1$, such that every countable set of ordinals of $W'$ is
+covered by a countable set of $W$. Let $r\in W'$ be an infinite subset of $\omega$ such that
+\begin{itemize}
+\item[(a)] for every $A\in\mathcal P(\omega)\cap W$, $r\As A$ or $r\cap A$ is finite, and
+\item[(b)] for every countable $C\in W$ with $C\subseteq\mathcal P(\omega)$, $\{A\in C:r\As A\}\in W$.
+\end{itemize}
+Let $c\in W$ be a function on the members of $(2^{<\omega_1})^W$ of successor length, with values in $\mathcal P(\omega)$ and
+complementary values at siblings. Then there is $q\in(2^{\omega_1})^{W'}$ with $q{\restriction}\xi\in W$ and $r\As
+c(q{\restriction}(\xi+1))$ for all $\xi<\omega_1$.
+\end{theorem}
+
+\begin{proof}
+In $W'$ define $q(\xi)$ as the $i$ with $r\As c((q{\restriction}\xi)^\frown i)$; by (a) this is defined (uniquely) whenever
+$q{\restriction}\xi\in W$, and then $q{\restriction}(\xi+1)\in W$. Let $\xi<\omega_1$ be a limit with $q{\restriction}\eta\in W$ for
+$\eta<\xi$. Using a well-order of $(2^{<\omega_1})^W$ in $W$ and covering, there is a countable $D\in W$ containing every
+$q{\restriction}\eta$, $\eta<\xi$. Let $C=\{c(\sigma^\frown i):\sigma\in D,\ i<2\}\in W$ and $E=\{A\in C:r\As A\}\in W$ by
+(b). In $W$ define $p_0=\emptyset$, $p_{\eta+1}=p_\eta{}^\frown i$ where $p_\eta\in D$ and $c(p_\eta{}^\frown i)\in E$, and
+$p_\lambda=\bigcup_{\eta<\lambda}p_\eta$, for $\eta\le\xi$. By induction $p_\eta=q{\restriction}\eta$ for $\eta<\xi$, so
+$q{\restriction}\xi=p_\xi\in W$.
+\end{proof}
+
+\begin{corollary}\label{r3i:cor:T5a}
+In the setting of the quoted facts, suppose that for stationarily many $\alpha<\omega_2$ of cofinality $\omega_1$ the model
+$V[G_{\alpha+1}]$ contains a real $r_\alpha$ satisfying (a) and (b) of Theorem~\ref{r3i:thm:T5} with $W=V[G_\alpha]$. Then $V[G]$
+satisfies
+\begin{quote}
+$(\Psi)$: for every function $c$ on the members of $2^{<\omega_1}$ of successor length, with values in $\mathcal P(\omega)$
+and complementary values at siblings, there are $x\in2^{\omega_1}$ and an infinite $r\subseteq\omega$ with $r\As
+c(x{\restriction}(\xi+1))$ for all $\xi<\omega_1$.
+\end{quote}
+$(\Psi)$ holds if $\mathfrak h>\omega_1$ and fails if $\sss=\omega_1$.
+\end{corollary}
+
+\begin{proof}
+Take a suitable $N$ containing a name for $c$ with $\alpha=N\cap\omega_2$ in the stationary set (R2). By (R4) and (R5),
+$c{\restriction}(2^{<\omega_1})^{V[G_\alpha]}\in V[G_\alpha]$, with values in $V[G_\alpha]$. Apply Theorem~\ref{r3i:thm:T5} with
+$W=V[G_\alpha]$, $W'=V[G]$ (same $\omega_1$ and covering by (R1), (R3)) and $r=r_\alpha$.
+
+If $\mathfrak h>\omega_1$ (the distributivity number: fewer than $\mathfrak h$ open dense subfamilies of $([\omega]^\omega,\As)$
+have dense intersection), let $D_\beta$ ($\beta<\omega_1$) be the set of $Y\in[\omega]^\omega$ with $Y\As$ every label along
+some $\sigma\in2^\beta$. $D_\beta$ is open, and dense: given $Y$, build $\sigma$ by recursion, shrinking $Y$ into
+$c(\sigma^\frown0)$ or $c(\sigma^\frown1)$ at successors and taking a pseudo-intersection of the countably many sets so
+far at limits. Let $Y\in\bigcap_\beta D_\beta$ with witnesses $\sigma_\beta$; at the first disagreement two such nodes
+have complementary labels, so they are comparable, and $x=\bigcup_\beta\sigma_\beta$, $r=Y$ work. If $\{S_\xi:\xi<\omega_1\}$ is a
+splitting family, the labels $c(\sigma^\frown0)=S_{\operatorname{lh}\sigma}$ violate $(\Psi)$.
+\end{proof}
+
+\begin{corollary}\label{r3i:cor:T5b}
+Under the hypotheses of Corollary~\ref{r3i:cor:T5a}, in $V[G]$ no $B\le\mathcal P(\omega)$ such that $\St(B)$ is infinite
+and has no non-trivial convergent sequence has a tree presentation all of whose nodes have length $\le\omega_1$.
+\end{corollary}
+
+\begin{proof}
+Let $(\Gamma,c)$ be one. $\St(B)$ is infinite and the points $u_n$ are dense in it, so $E_B$ has infinitely many classes.
+Take a suitable $N$ containing names for $B,\Gamma,c$ with $\alpha=N\cap\omega_2$ in the stationary set. By (R4), (R5), $E_B$,
+$\Gamma\cap N[G]$ and $c{\restriction}N[G]$ lie in $V[G_\alpha]$. In $V[G_\alpha]$ choose an infinite set $Y$ of pairwise inequivalent
+integers and a bijection $h:\omega\to Y$; put $c'(\sigma)=h^{-1}[c_\sigma]$ for $\sigma\in\Gamma\cap(2^{<\omega_1})^{V[G_\alpha]}$ of
+successor length, and $c'(\tau^\frown0)=\omega$, $c'(\tau^\frown1)=\emptyset$ when $\tau^\frown0\notin\Gamma$. Theorem~\ref{r3i:thm:T5}
+gives $q$ with $q{\restriction}\xi\in V[G_\alpha]$ and $r_\alpha\As c'(q{\restriction}(\xi+1))$ for $\xi<\omega_1$. By induction
+$q{\restriction}\xi\in\Gamma$ for $\xi\le\omega_1$: if $q{\restriction}\xi\in\Gamma$, then $h[r_\alpha]\subseteq Y$ is a pseudo-intersection
+of $q{\restriction}\xi$ (as $r_\alpha\As h^{-1}[c_\sigma]$ gives $h[r_\alpha]\As c_\sigma$), so $q{\restriction}\xi$ is not maximal
+(Lemma~\ref{r3i:lem:8.0}), its children lie in $\Gamma$, and $q{\restriction}(\xi+1)\in\Gamma$; at limits use (P2). So
+$q\in\Gamma$ has length $\omega_1$ and the pseudo-intersection $h[r_\alpha]$, so it is not maximal, and $\Gamma$ has a node of
+length $\omega_1+1$.
+\end{proof}
+
+\paragraph{Hypothesis (H).} $V\models$ CH; $P$ is as in the quoted facts; $S$ is a stationary set of ordinals $<\omega_2$ of
+cofinality $\omega_1$; $\mathbb G$ is a definition of a forcing whose conditions are reals, with a map
+$\operatorname{int}:\mathbb G\to[\omega]^\omega$, such that ``$p\in\mathbb G$'', ``$p\le p'$'' and $\operatorname{int}$ are absolute
+between the models $V[G_\alpha]\subseteq V[G]$, and $\mathbb G$ is $\sigma$-closed in each; for $\alpha\in S$ the iterand at $\alpha$ is
+$\mathbb G^{V[G_\alpha]}*\dot R_\alpha$, with generic $H_\alpha$ for the first factor, and
+\begin{itemize}
+\item[(h1)] $p\le p'$ implies $\operatorname{int}(p)\As\operatorname{int}(p')$; for every $p\in\mathbb G$ and $A\subseteq\omega$ there is
+$p'\le p$ with $\operatorname{int}(p')\As A$ or $\operatorname{int}(p')\cap A$ finite;
+\item[(h2)] $\dot R_\alpha$ adds an infinite $r_\alpha$ with $r_\alpha\As\operatorname{int}(p)$ for all $p\in H_\alpha$;
+\item[(h5)] for every $p\in H_\alpha$ there is $p''\in\mathbb G^{V[G_{\alpha+1}]}$, $p''\le p$, with
+$\operatorname{int}(p'')\As r_\alpha$.
+\end{itemize}
+(H) holds for the countable-support iteration of Mathias forcing of length $\omega_2$ over a model of CH, with $S$ all
+ordinals of cofinality $\omega_1$, $\mathbb G=([\omega]^\omega,\As)$, $\operatorname{int}$ the identity and $p''=p\cap r_\alpha$, using
+the standard equivalence of Mathias forcing with $\mathcal P(\omega)/\Fin$ followed by Mathias forcing with the generic
+ultrafilter.
+
+\begin{theorem}\label{r3i:thm:T7}
+Assume (H). In $V[G]$ let $(\Gamma,c)$ be a labelled tree satisfying (P2) in which every node with a pseudo-intersection has
+both children in $\Gamma$. Then for every $\gamma<\omega_2$ and $p\in\mathbb G$ there are $p'\le p$ and $t\in\Gamma$ of length
+$\gamma$ such that $\operatorname{int}(p')$ is a pseudo-intersection of $t$.
+\end{theorem}
+
+\begin{proof}
+Call the statement $\Lambda(\gamma)$, fix $\pi_0\in P$ forcing the hypotheses on names $\dot\Gamma,\dot c$, and prove
+$\pi_0\Vdash\Lambda(\gamma)$ by induction on $\gamma$. $\gamma=0$: $t=\emptyset$. Successor: given $p',t$ for $\gamma$, $t$ has
+the pseudo-intersection $\operatorname{int}(p')$, so its children are in $\Gamma$, with labels $A,\omega\sm A$; by (h1) some
+$p''\le p'$ has $\operatorname{int}(p'')$ almost contained in one of them. Limit $\gamma^*$: let $\pi\le\pi_0$ and $\dot p$ a name
+for an element of $\mathbb G$. Take a suitable $N$ containing $\pi,\dot p,\gamma^*,\dot\Gamma,\dot c$ with $\alpha=N\cap\omega_2\in S$;
+then $\gamma^*\subseteq N$. By (R4) we may assume, strengthening $\pi$ inside $N$, that $\pi\Vdash\dot p=\tau$ for a
+$P_\beta$-name $\tau\in N$, $\beta<\alpha$; by (R3) $\pi$ has support in $\alpha$, and by absoluteness $\tau$ names an
+element of $\mathbb G^{V[G_\alpha]}$. Let $\pi'$ be $\pi$ with the condition $(\tau,1)$ added at coordinate $\alpha$; then
+$\pi'\le\pi$ and $\pi'\Vdash\dot p\in H_\alpha$. Work in $V[G]$ with $\pi'\in G$. For $\gamma<\gamma^*$ let $D_\gamma$ be the
+set of $p_1\in\mathbb G^{V[G_\alpha]}$ such that some $t\in\Gamma\cap N[G]$ of length $\gamma$ has $\operatorname{int}(p_1)$ as a
+pseudo-intersection. By (R5), applied to $\Gamma\cap2^{<\gamma^*}\in N[G]$ and to the restriction of $c$ to it,
+$D_\gamma\in V[G_\alpha]$. $D_\gamma$ is dense: given $p_1\in\mathbb G^{V[G_\alpha]}$, which lies in
+$N[G]$ by (R4), $\Lambda(\gamma)$ holds in $V[G]$, and $N[G]\prec H(\theta)^{V[G]}$ gives witnesses $p',t\in N[G]$;
+$p'$ is a real, so in $V[G_\alpha]$, and $p'\in D_\gamma$. So $H_\alpha$ meets every $D_\gamma$, giving $p_\gamma\in H_\alpha$ and
+$t_\gamma\in\Gamma$ of length $\gamma$ whose labels belong to $\mathcal U_\alpha=\{A\in\mathcal P(\omega)\cap V[G_\alpha]:\exists p\in
+H_\alpha\ \operatorname{int}(p)\As A\}$, an ultrafilter on $\mathcal P(\omega)\cap V[G_\alpha]$ by (h1) and genericity. Two nodes all of
+whose labels lie in one ultrafilter are comparable, so $t^*=\bigcup_{\gamma<\gamma^*}t_\gamma$ has length $\gamma^*$, and by (h2)
+$r_\alpha$ is a pseudo-intersection of $t^*$; by (P2), $t^*\in\Gamma$. By (h5) there is $p''\le p$ with
+$\operatorname{int}(p'')\As r_\alpha$, which is a pseudo-intersection of $t^*$. So $\pi'$ forces the instance of
+$\Lambda(\gamma^*)$ for $\dot p$; as $\pi$ and $\dot p$ were arbitrary, $\pi_0\Vdash\Lambda(\gamma^*)$.
+\end{proof}
+
+\begin{corollary}\label{r3i:cor:T7a}
+Assume (H). In $V[G]$ let $B\le\mathcal P(\omega)$ be such that $\St(B)$ is infinite and has no non-trivial convergent sequence,
+and let $(\Gamma,c)$ be a tree presentation of $B$. Then for every $\gamma<\omega_2$ there is a non-maximal node $t$ of length
+$\gamma$ such that, with $B_t$ the subalgebra generated by the labels along $t$, the filter of $B_t$ generated by these
+labels is an ultrafilter of $B_t$ to
+which the points $\{b\in B_t:n\in b\}$, $n$ ranging over an infinite set of pairwise $E_B$-inequivalent integers, converge. In
+particular $\Gamma$ has nodes of every length below $\omega_2$.
+\end{corollary}
+
+\begin{proof}
+Let $Y$ be an infinite set of pairwise $E_B$-inequivalent integers, $h:\omega\to Y$ a bijection and
+$c'_\sigma=h^{-1}[c_\sigma]$. If $r$ is a pseudo-intersection of $t$ for $c'$, then $h[r]\subseteq Y$ is one for $c$; so
+$(\Gamma,c')$ satisfies (P2), and by Lemma~\ref{r3i:lem:8.0} every node with a $c'$-pseudo-intersection is non-maximal and
+so has both children. Theorem~\ref{r3i:thm:T7} gives $p'$ and $t$ of length $\gamma$; $h[\operatorname{int}(p')]$ is a
+$c$-pseudo-intersection of $t$, so $t$ is non-maximal (Lemma~\ref{r3i:lem:8.0}). The filter generated by the labels along $t$
+contains each generator of $B_t$, hence decides every element of $B_t$, and it is proper; the points at
+$n\in h[\operatorname{int}(p')]$ converge to it. If reals are added at cofinally many stages (as in the Mathias
+iteration), $\omega_2=\cc$ by (R1).
+\end{proof}
+
+\begin{proposition}[generic points]\label{r3i:prop:generic}
+Let $W\subseteq W'$ be transitive models of ZFC, $r\in W'$ an infinite subset of $\omega$ satisfying (a) of
+Theorem~\ref{r3i:thm:T5}, $B\in W'$ an algebra on $\omega$, $B_W=B\cap W$ and $u=\{a\in B_W:r\As a\}$.
+\begin{enumerate}
+\item $u$ is a non-principal ultrafilter of $B_W$, and the principal points at the elements of $r$ converge to $u$ in $\St(B_W)$.
+If (b) of Theorem~\ref{r3i:thm:T5} holds, $u\cap C\in W$ for every countable $C\in W$ with $C\subseteq B_W$.
+\item If $\St(B)$ has no non-trivial convergent sequence, the fibre of $\St(B)\to\St(B_W)$ over $u$ is infinite (so some $b\in B$
+splits $u$) and has no non-trivial convergent sequence.
+\item If $b\subseteq r$ and $b$, $r\sm b$ are infinite, then $N_{B_W}(b)=\{u\}$. If moreover $W\subseteq W''$, $b\in W''$, and
+$b'\subseteq r''$ for a real $r''$ satisfying (a) over $W''$, then $b'\As b$ or $b'\cap b$ is finite.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By (a) and since $\Fin\subseteq B_W$; for $C$ as stated, $u\cap C=\{A\in C:r\As A\}$. (2) Every cluster point in $\St(B)$
+of the principal points at $r$ restricts to a cluster point in $\St(B_W)$, which is $u$; so it lies in the fibre $\Phi$. If
+$\Phi=\{v_1,\dots,v_k\}$, take disjoint $b_i\in B$ with $v_i\in[b_i]$. Then $r\As b_1\cup\dots\cup b_k$ (an infinite remainder
+would have a cluster point outside $\Phi$), so some $r\cap b_i$ is infinite, and its points, whose only cluster point is the
+non-principal $v_i$, converge to $v_i$: a non-trivial convergent sequence. $\Phi$ is closed in $\St(B)$. (3) The first
+sentence is Proposition~\ref{r3i:prop:obstr}(a). For the second, $r''\As b$ or $r''\cap b$ is finite.
+\end{proof}
