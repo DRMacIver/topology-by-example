@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10116
+resolution: disproved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SequentiallyDiscreteAnticompact.disproved10116
+notes: >-
+  The inclusion of a compact subspace into the space with a coarser metrizable topology is a
+  continuous injection of a compact space into a Hausdorff space, hence an embedding, so the compact
+  subspace is metrizable and therefore hereditarily Lindelöf. A compact hereditarily Lindelöf
+  sequentially discrete space is finite, so a submetrizable sequentially discrete space is
+  anticompact. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics and the
+  Lean independently.

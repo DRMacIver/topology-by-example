@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8168
+resolution: disproved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SequentiallyDiscretePSpace.disproved8168
+notes: >-
+  Given intervals `(lₙ, x]` inside countably many neighbourhoods of `x`, the running maxima of the
+  `lₙ` form a monotone sequence below `x`, which would converge to `x` without reaching it if no
+  single `a < x` bounded every `lₙ`. So the neighbourhoods contain a common left interval,
+  symmetrically a common right interval, and a sequentially discrete linearly ordered space is a
+  P-space. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics and the
+  Lean independently.
