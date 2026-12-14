@@ -431,7 +431,7 @@ def test_general_theorem(copy):
     c = load_content(copy)
     assert validate_content(c) == []
     t = c.theorems["big-theorem"]
-    assert t.properties() == {"alpha"} and not c.implications() == []
+    assert t.properties() == {"alpha"} and t.id not in {i.id for i in c.implications()}
     assert "assert_standard_axioms Foo.bar" in render(c)
     write(copy / "theorems" / "bad.md", "---\nname: Bad\nkind: general\nhypotheses: [alpha]\nstatus: proved\n---\nx\n")
     assert any("not a field of a general theorem" in p for p in load_content(copy).problems)
