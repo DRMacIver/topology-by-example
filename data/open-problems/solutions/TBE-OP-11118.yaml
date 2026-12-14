@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11118
+resolved: true
+answer: "true"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11118And11119.curated100Frontier11118"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11118And11119.lean"
+notes: >
+  Equips `X = (Set (Set R) -> Z)` with the upper-set Alexandrov topology of the pointwise partial
+  order. Pointwise translation makes `X` homogeneous, pointwise `max` makes `X` hyperconnected,
+  and `T_0`-separation forces `2^{2^c} <= #X <= 2^{w(X)}`, so `w(X) > c`.

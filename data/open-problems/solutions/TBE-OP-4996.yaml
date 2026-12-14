@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4996
+resolved: true
+answer: "true"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4996.compactConnectedCwComplexesRowMUA3x035"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp4996.lean"
+notes: >
+  The Klein bottle is a compact, connected, homogeneous CW-complex (transitivity proved via
+  horizontal translations and the antiperiodic vertical shear `(x, y) |-> (x, y + b cos(pi x))`)
+  whose fundamental group `Z rtimes Z` is infinite and non-abelian, hence cannot admit a
+  topological group structure by Eckmann-Hilton.

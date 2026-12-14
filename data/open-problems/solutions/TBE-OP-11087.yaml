@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11087
+resolved: true
+answer: "true"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11087.curated100Frontier11087"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11087.lean"
+notes: >
+  The lexicographic plane `R x_lex R` with the order topology coincides with `Discrete R x R`,
+  so it is a linearly orderable topological group under coordinatewise addition. Deleting any
+  countable subset leaves uncountably many connected vertical lines `{x} x R`, so it has no
+  countable dispersion set.

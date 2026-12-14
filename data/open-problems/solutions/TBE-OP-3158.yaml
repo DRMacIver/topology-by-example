@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3158
+resolved: true
+answer: "false"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp3158.disproved"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp3158.lean"
+references:
+  - "I. Juhász, J. van Mill, Countably compact spaces all countable subsets of which are scattered, Comment. Math. Univ. Carolin. 22 (1981), 851-855."
+  - "M. Krupski, K. Kucharski, W. Marciszewski, Characterizing function spaces which have the property (B) of Banakh, RACSAM 119 (2025), Art. 75 (arXiv:2407.18618), Theorem 1.1."
+  - "A. V. Osipov, The κ-Fréchet-Urysohn property for C_p(X) is equivalent to Baireness of B_1(X), arXiv:2501.06898v2, Corollary 3.2 and Proposition 3.6."
+notes: >
+  Refutes Tkachuk's Problem 86 (QAGT 41, 2023) using the crowded countably compact Tychonoff
+  space TbeOp3157.Space (whose countable subsets admit point-finite clopen expansions) and
+  adapting the finite-coordinate clipping argument of Krupski, Kucharski, and Marciszewski to
+  C_p(X, [0, 1]).
