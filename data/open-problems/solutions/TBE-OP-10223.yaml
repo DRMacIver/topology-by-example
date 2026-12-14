@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10223
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SineColumn.op10223
+notes: >-
+  Apply the column refinement to the noncompact chain of closed topologist’s
+  sine curves. Complete metrizability suffices for the Cantor copies. The
+  refinement preserves the fixed-point property, and the identity onto the
+  original space rules out pseudocompactness. Take the product with the real
+  projective plane for the homotopy obstruction.
