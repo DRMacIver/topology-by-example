@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8749
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.LocalBaseProfiles.op8749
+notes: >-
+  Take a fan of infinite fences. Neighbourhoods of each edge point contain
+  both endpoints, so continuous real functions are constant on each arm and
+  agree at the apex. Grouping singletons, edge stars and tails by height gives
+  a σ-locally finite basis. At height zero there are more than continuum many
+  disjoint open singletons, each required in every basis.

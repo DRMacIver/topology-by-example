@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8376
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TightPProfiles.op8376
+notes: >-
+  A countably tight P-space is Alexandrov. If an intersection of opens fails
+  to be open, a countable subset of its complement accumulates inside it.
+  Intersecting one open set per witness point rules this out. The least open
+  neighbourhood of each point is compact.

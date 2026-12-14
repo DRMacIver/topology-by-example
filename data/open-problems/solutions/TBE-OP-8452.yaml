@@ -1,0 +1,12 @@
+problem_id: TBE-OP-8452
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TightPProfiles.op8452
+notes: >-
+  The separation hypothesis gives T₁. In a T₁ P-space every countable subset
+  is closed. Any two countable dense subsets therefore both equal the whole
+  space, and the identity carries one to the other.
