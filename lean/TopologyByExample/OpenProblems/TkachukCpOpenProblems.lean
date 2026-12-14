@@ -8,6 +8,7 @@ module
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.Orthocompactness
 
 /-!
 # Open Problems from Tkachuk's *A `C_p`-Theory Problem Book*
@@ -141,9 +142,7 @@ abbrev HasUniformBase (X : Type u) [TopologicalSpace X] : Prop :=
 /-- A space `Z` is *orthocompact* if every open cover has an open interior-preserving
 refinement. -/
 abbrev IsOrthocompact (Z : Type u) [TopologicalSpace Z] : Prop :=
-  ∀ 𝒰 : Set (Set Z), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
-    ∃ 𝒱 : Set (Set Z), (∀ V ∈ 𝒱, IsOpen V ∧ ∃ U ∈ 𝒰, V ⊆ U) ∧ ⋃₀ 𝒱 = univ ∧
-      ∀ 𝒲 ⊆ 𝒱, IsOpen (⋂₀ 𝒲)
+  Orthocompact Z
 
 /-- A space `Z` is *`σ`-metacompact* if every open cover has an open `σ`-point-finite
 refinement. -/
