@@ -2176,6 +2176,9 @@ example : ¬(LindelofSpace TopologyByExample.NonseparableRigidCW.Space) :=
 -- nonseparable-rigid-cw-complex: rigid = true
 example : TopologyByExample.RigidSpace TopologyByExample.NonseparableRigidCW.Space :=
     inferInstance
+-- nonseparable-rigid-cw-complex: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.NonseparableRigidCW.Space) :=
+    TopologyByExample.NonseparableRigidCW.cellData.not_separable
 -- Condition nonempty of nonseparable-rigid-cw-complex
 example : Nonempty TopologyByExample.NonseparableRigidCW.Space :=
     inferInstance

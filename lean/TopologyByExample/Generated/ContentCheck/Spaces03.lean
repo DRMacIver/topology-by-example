@@ -1970,6 +1970,9 @@ example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Nonsepara
 -- nonseparable-rigid-cw-complex-component: rigid = true
 example : TopologyByExample.RigidSpace TopologyByExample.NonseparableRigidCW.RootComponent :=
     TopologyByExample.NonseparableRigidCW.cellData.component_rigid TopologyByExample.NonseparableRigidCW.root
+-- nonseparable-rigid-cw-complex-component: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.NonseparableRigidCW.RootComponent) :=
+    TopologyByExample.NonseparableRigidCW.cellData.component_not_separable TopologyByExample.NonseparableRigidCW.root
 -- Condition nonempty of nonseparable-rigid-cw-complex-component
 example : Nonempty TopologyByExample.NonseparableRigidCW.RootComponent :=
     TopologyByExample.RigidCW.Data.component_nontrivial TopologyByExample.NonseparableRigidCW.cellData TopologyByExample.NonseparableRigidCW.root |>.to_nonempty

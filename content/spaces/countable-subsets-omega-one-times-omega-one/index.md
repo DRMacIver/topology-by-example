@@ -17,6 +17,6 @@ and the [first uncountable ordinal](../omega-one/index.md) $\omega_1$, with the 
 
 ## Description
 
-Both factors are countably metacompact ([the first](../countable-subsets-omega-one/countably-metacompact.md),
-[the second](../omega-one/countably-metacompact.md)), but the product is
+Both factors are countably metacompact ([the first](../countable-subsets-omega-one/countably-metacompact.md);
+the second is [ω-bounded](../omega-one/omega-bounded.md), hence countably compact), but the product is
 [not countably metacompact](countably-metacompact.md).
