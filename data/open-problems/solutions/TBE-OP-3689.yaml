@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3689
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.NiemytzkiQSet.not_op3689"
+forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B literature closure, following the leaderboard-exploit audit. The classical
+  Niemytzki plane over a Q-set: under MA(sigma-centred) + not CH every set of reals of size
+  aleph_1 is a Q-set (Silver), and the Niemytzki plane over such a set is perfectly normal, hence
+  normal and countably paracompact, separable and first countable, with its x-axis a closed
+  discrete set of size aleph_1 that no disjoint open family separates. This gives a countably paracompact first-countable Hausdorff space with a closed discrete set of size aleph_1 that cannot be separated by disjoint open sets, so the
+  negation of the statement is consistent (half award, certified by Model 7a); the other
+  direction is still open. Main-library construction:
+  TopologyByExample.NiemytzkiOver (TopologyByExample/Spaces/NiemytzkiOver.lean).

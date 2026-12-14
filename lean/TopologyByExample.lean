@@ -615,6 +615,7 @@ public import TopologyByExample.Spaces.NestedAngles
 public import TopologyByExample.Spaces.NestedInterval
 public import TopologyByExample.Spaces.NestedIntervalContinuum
 public import TopologyByExample.Spaces.NestedRectangles
+public import TopologyByExample.Spaces.NiemytzkiOver
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.NoetherianMAD
 public import TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
