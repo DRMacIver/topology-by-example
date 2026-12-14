@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6197
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.UncountableIncidence.op6197
+notes: >-
+  Take the product with an uncountable compact Boolean incidence space. Its
+  proper closed sets are countable, forcing all homeomorphisms to split. The
+  cofinite block topology on the periodic model gives a noncompact second factor
+  with discrete compact-open homeomorphism group. Closed cosets along the chain
+  of countable subgroups prevent any countable set from being dense. Countable
+  dense homogeneity holds vacuously.

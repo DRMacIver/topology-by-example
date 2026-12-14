@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6393
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.IncidenceSquares.op6393
+notes: >-
+  Square the cofinite incidence space for the integers. Minimal infinite
+  irreducible closed sets recover the rows and columns. Each homeomorphism acts
+  by translations on the two coordinates, possibly followed by a swap. This
+  gives a nonabelian group with nontrivial point stabilizers.

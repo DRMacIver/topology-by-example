@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6615
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.IncidenceSums.op6615
+notes: >-
+  Take the topological sum of the witness for TBE-OP-6192 with one isolated
+  point. The unique noncompact connected component is invariant. The remaining
+  components give one further open orbit and force a fixed point. Countable
+  dense homogeneity would pass to the first component, where it fails.

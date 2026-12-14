@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6207
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.UncountableIncidence.op6207
+notes: >-
+  Take the product with an uncountable compact Boolean incidence space. Its
+  proper closed sets are countable, forcing all homeomorphisms to split. The
+  cyclic incidence model is Noetherian, so its compact-open homeomorphism group
+  is discrete. The separable product is uniquely homogeneous and nondiscrete, so
+  countable dense homogeneity fails.
