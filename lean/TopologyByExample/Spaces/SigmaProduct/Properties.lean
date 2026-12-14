@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.CountableSupport.FiniteDiscrete
+public import TopologyByExample.Spaces.SigmaProduct.FiniteDiscrete
 public import TopologyByExample.Theorems.KatetovSequence
 public import TopologyByExample.Theorems.WeightCardinality
 public import Mathlib.Topology.Separation.GDelta
@@ -17,7 +17,7 @@ public import Mathlib.Topology.Connected.TotallyDisconnected
 
 For a group `M` and an index type `I`, `sigmaProduct I M` is the subgroup of `I → M` of the
 elements with countable support. This file builds on Lucas Wiman’s
-`CountableSupport.Basic` and `CountableSupport.FiniteDiscrete`.
+`SigmaProduct.Basic` and `SigmaProduct.FiniteDiscrete`.
 
 * `single i m` is the element with value `m` at `i` and `1` elsewhere.
 * `not_isGδ_singleton_one`: if `M` is nontrivial and `I` is uncountable, the identity is
@@ -53,7 +53,7 @@ Deklan Webster.
 
 open Set Filter Topology Function TopologicalSpace
 
-namespace TopologyByExample.OpenProblems.Solutions.CountableSupport
+namespace TopologyByExample.SigmaProduct
 
 universe u
 
@@ -310,4 +310,4 @@ theorem not_completelyNormalSpace_sum [DiscreteTopology M] [Finite M] [Nontrivia
   have : Finite (ℕ → M) := finite_of_compact_of_discrete
   exact not_finite (ℕ → M)
 
-end TopologyByExample.OpenProblems.Solutions.CountableSupport
+end TopologyByExample.SigmaProduct

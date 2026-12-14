@@ -22,7 +22,8 @@ David R. MacIver, who reviews it and is responsible for it.
 
 open Set Function Topology TopologicalSpace
 open scoped Cardinal
-open TopologyByExample.OpenProblems.Solutions.CountableSupport
+open TopologyByExample.SigmaProduct
+open TopologyByExample.OpenProblems.Solutions.TbeOp1141 (isRFactorizableGroup topExtent_le)
 
 namespace TopologyByExample.OpenProblems.Solutions.CountableSupportExtension
 
@@ -36,14 +37,6 @@ private theorem dense_inclusion {G D : Subgroup (I → M)} (h : D ≤ G)
   apply closure_subtype.mpr
   apply (closure_mono _ (hd x.val))
   exact fun d hd' => ⟨⟨d, h hd'⟩, ⟨⟨d, hd'⟩, rfl⟩, rfl⟩
-
-omit [Finite M] [IsTopologicalGroup M] in
-private theorem dense_sigma : Dense (sigmaProduct I M : Set (I → M)) := by
-  intro x
-  apply mem_closure_iff_cylinder.mpr
-  intro F
-  let p := pad (F : Set I) F.countable_toSet fun i => x i
-  exact ⟨p.val, p.property, fun i hi => padFun_of_mem (fun j : (F : Set I) => x j) hi⟩
 
 /-- Every intermediate subgroup between the Σ-product and its cube is ℝ-factorizable. -/
 theorem factorizes_of_contains_sigma {G : Subgroup (I → M)} (h : sigmaProduct I M ≤ G) :
@@ -79,7 +72,7 @@ theorem factorizes_of_contains_sigma {G : Subgroup (I → M)} (h : sigmaProduct 
     inferInstance, hρ, fun y => ⟨s y, restrictHom_pad hJ y⟩, hf.comp hs, ?_⟩
   have hcl : IsClosed {x : G | f x = f (s (ρ x))} := isClosed_eq hf (hf.comp (hs.comp hρ))
   intro x
-  apply closure_minimal _ hcl (dense_inclusion h dense_sigma x)
+  apply closure_minimal _ hcl (dense_inclusion h dense_sigmaProduct x)
   rintro _ ⟨a, rfl⟩
   let b := pad J hJ (ρ (inc a))
   have hab : π (a / b) = 1 := by
@@ -98,6 +91,7 @@ theorem factorizes_of_contains_sigma {G : Subgroup (I → M)} (h : sigmaProduct 
 
 open Cardinal
 
+omit [DiscreteTopology M] in
 /-- A countable family of translates of the Σ-product still has countable extent. -/
 theorem extent_sup_countable (D : Subgroup (I → M)) [Countable D] :
     topExtent (sigmaProduct I M ⊔ D : Subgroup (I → M)) ≤ ℵ₀ := by
@@ -126,24 +120,6 @@ theorem extent_sup_countable (D : Subgroup (I → M)) [Countable D] :
   obtain ⟨a, b, hab⟩ := Subgroup.mem_sup'.mp x.property
   have he : t b a = x := Subtype.ext hab
   exact mem_iUnion.mpr ⟨b, a, (show t b a ∈ A by rwa [he]), he⟩
-
-omit [Finite M] [IsTopologicalGroup M] in
-/-- A proper subgroup containing the Σ-product cannot be Lindelöf. -/
-theorem not_lindelof_of_contains_sigma {G : Subgroup (I → M)} (h : sigmaProduct I M ≤ G)
-    {p : I → M} (hp : p ∉ G) : ¬ LindelofSpace G := by
-  intro _
-  let U (i : I) := {x : G | x.val i ≠ p i}
-  have hU (i : I) : IsOpen (U i) :=
-    isOpen_ne_fun ((continuous_apply i).comp continuous_subtypeVal) continuous_const
-  have cover : (univ : Set G) ⊆ ⋃ i, U i := by
-    intro x _
-    obtain ⟨i, hi⟩ := Function.ne_iff.mp (show x.val ≠ p from fun e => hp (e ▸ x.property))
-    exact mem_iUnion.mpr ⟨i, hi⟩
-  obtain ⟨J, hJ, hcov⟩ := isLindelof_univ.elim_countable_subcover U hU cover
-  let x := pad J hJ (fun j => p j)
-  obtain ⟨i, hi⟩ := mem_iUnion.mp (hcov (mem_univ (⟨x.val, h x.property⟩ : G)))
-  obtain ⟨hiJ, hx⟩ := mem_iUnion.mp hi
-  exact hx (padFun_of_mem (fun j : J => p j) hiJ)
 
 private abbrev Index := ℕ × ℝ
 
@@ -186,6 +162,6 @@ theorem op4956 :
   obtain ⟨p, hp⟩ := proper_sup D
   exact ⟨G, inferInstance, inferInstance, inferInstance, inferInstance, hsep,
     factorizes_of_contains_sigma le_sup_left, extent_sup_countable D,
-    not_lindelof_of_contains_sigma le_sup_left hp⟩
+    not_lindelofSpace_of_le le_sup_left hp⟩
 
 end TopologyByExample.OpenProblems.Solutions.CountableSupportExtension

@@ -446,6 +446,11 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
+public import TopologyByExample.Spaces.SigmaProduct.Basic
+public import TopologyByExample.Spaces.SigmaProduct.FiniteDiscrete
+public import TopologyByExample.Spaces.SigmaProduct.LargeIndex
+public import TopologyByExample.Spaces.SigmaProduct.PerfectGroup
+public import TopologyByExample.Spaces.SigmaProduct.Properties
 public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 public import TopologyByExample.Spaces.Gao

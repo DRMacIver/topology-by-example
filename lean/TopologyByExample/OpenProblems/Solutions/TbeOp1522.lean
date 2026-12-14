@@ -18,7 +18,7 @@ The formalized statement follows the printed wording, which was checked against 
 For the question as printed the answer is yes, and it is elementary. The witness of TBE-OP-1141,
 the countably supported elements of `{0, 1}^ℝ`, is also normal: two disjoint closed subsets have
 disjoint closures in the compact group `{0, 1}^ℝ`
-(`CountableSupport.disjoint_closure_of_isClosed`). The Remark printed after the problem cites a
+(`SigmaProduct.disjoint_closure_of_isClosed`). The Remark printed after the problem cites a
 normal, countably compact, hereditarily separable, non-compact group constructed by Hajnal and
 Juhász under CH; the printed question does not ask for hereditary separability.
 
@@ -32,8 +32,9 @@ Lucas Wiman (lucaswiman).
 @[expose] public section
 
 open TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
-open TopologyByExample.OpenProblems.Solutions.CountableSupport
-open TopologyByExample.OpenProblems.Solutions.TbeOp1141 (Two not_countable_real)
+open TopologyByExample.SigmaProduct
+open TopologyByExample.OpenProblems.Solutions.TbeOp1141
+  (Two not_countable_real isRFactorizableGroup topExtent_le)
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp1522
 

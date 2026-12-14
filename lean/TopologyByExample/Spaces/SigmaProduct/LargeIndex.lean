@@ -5,8 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.SigmaGroup.SigmaProduct
-public import TopologyByExample.OpenProblems.Solutions.CountableSupport.FiniteDiscreteProps
+public import TopologyByExample.Spaces.SigmaProduct.Properties
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.Paracompactness
@@ -31,9 +30,8 @@ countably compact paracompact or metacompact space, so `Space` is not realcompac
 metacompact. It is not separable, weakly locally compact, first countable, perfectly normal or
 completely normal, and has no basis of cardinality at most `𝔠`.
 
-The general statements are in `CountableSupport.Basic`, `CountableSupport.FiniteDiscrete`,
-`CountableSupport.FiniteDiscreteProps` and `SigmaGroup.SigmaProduct`. These are standard facts about
-Σ-products.
+The general statements are in `SigmaProduct.Basic`, `SigmaProduct.FiniteDiscrete` and
+`SigmaProduct.Properties`. These are standard facts about Σ-products.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -42,15 +40,17 @@ Deklan Webster.
 @[expose] public section
 
 open Set Function TopologicalSpace
-open TopologyByExample.OpenProblems.Solutions.CountableSupport
+open TopologyByExample.SigmaProduct
 open scoped Cardinal
 
-namespace TopologyByExample.OpenProblems.Solutions.SigmaGroup.SigmaFacts
+namespace TopologyByExample.SigmaProduct.LargeIndex
 
 /-- The two-element discrete group. -/
 abbrev Two := Multiplicative (ZMod 2)
 
 instance : Nontrivial Two := inferInstanceAs (Nontrivial (ZMod 2))
+
+instance : Finite Two := inferInstanceAs (Finite (ZMod 2))
 
 /-- The index type: more than `2 ^ 𝔠` coordinates, with a countably infinite block split off. -/
 abbrev Index : Type := Set (Set ℝ) ⊕ ℕ
@@ -150,4 +150,4 @@ theorem no_metacompact : ¬(MetacompactSpace Space) := fun _ =>
 theorem no_paracompact : ¬(ParacompactSpace Space) := fun _ =>
   no_compact compactSpace_of_paracompactSpace_of_countablyCompactSpace
 
-end TopologyByExample.OpenProblems.Solutions.SigmaGroup.SigmaFacts
+end TopologyByExample.SigmaProduct.LargeIndex
