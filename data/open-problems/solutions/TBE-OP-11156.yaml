@@ -1,0 +1,20 @@
+problem_id: TBE-OP-11156
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TypeBEasyHalves.not_op11156"
+forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+points: 0
+points_waived: true
+notes: >-
+  Recorded with the follow-up itself (2026-12-14), from the Type B restatement follow-up to the
+  leaderboard-exploit audit; points waived. In a separable collectionwise normal T1 space the
+  singletons of a closed discrete set are separated by disjoint open sets, so the set is
+  countable; the Niemytzki plane over a Q-set of size aleph_1 (under MA(sigma-centred) + not CH,
+  as for TBE-OP-1257) is regular, separable and countably paracompact with an uncountable closed
+  discrete set, so it is not collectionwise normal. So the negation is consistent (half award,
+  certified by Model 7a); the positive side (Steprans-Watson, from cardinal arithmetic) remains.

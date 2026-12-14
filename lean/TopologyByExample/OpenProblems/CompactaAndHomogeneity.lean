@@ -534,14 +534,14 @@ def FitzpatrickZhouZfcCdhMetricCardAleph1 : Prop :=
 /-! ### 6. Compact Spaces with Hereditarily Normal Squares (OPIT II Ch. 22) -/
 
 /-- If `X` is a compact Hausdorff space whose square `X × X` is hereditarily normal, must `X` be
-separable? [pearl-2007-open-problems-ii, Ch. 22 (Gruenhage–Larson), Question 1, p. 198;
+separable? [pearl-2007-open-problems-ii, Ch. 22 (Moore), Question 1, p. 198;
 Type A (ZFC)]. -/
 def KatetovHereditarilyNormalSquareSeparable : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     CompactSpace X → T2Space X → CompletelyNormalSpace (X × X) → SeparableSpace X
 
 /-- If `X` is a compact Hausdorff space whose square `X × X` is hereditarily normal, must `X` be
-premetric of degree at most 2? [pearl-2007-open-problems-ii, Ch. 22 (Gruenhage–Larson),
+premetric of degree at most 2? [pearl-2007-open-problems-ii, Ch. 22 (Moore),
 Question 2, p. 198; Type A (ZFC)]. -/
 def KatetovHereditarilyNormalSquarePremetricTwo : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
@@ -549,7 +549,7 @@ def KatetovHereditarilyNormalSquarePremetricTwo : Prop :=
 
 /-- If there exists a nonmetrizable compact Hausdorff space `X` that is premetric of degree at
 most 2 with hereditarily normal square `X × X`, must a Q-set or a Luzin set exist?
-[pearl-2007-open-problems-ii, Ch. 22 (Gruenhage–Larson), Question 3, p. 198; Type A (ZFC)]. -/
+[pearl-2007-open-problems-ii, Ch. 22 (Moore), Question 3, p. 198; Type A (ZFC)]. -/
 def KatetovPremetricNonmetrizableImpliesQsetOrLuzin : Prop :=
   (∃ (X : Type) (_ : TopologicalSpace X),
     CompactSpace X ∧ T2Space X ∧ ¬ MetrizableSpace X ∧
@@ -558,7 +558,7 @@ def KatetovPremetricNonmetrizableImpliesQsetOrLuzin : Prop :=
 
 /-- Does the existence of a Luzin set imply the existence of a nonmetrizable compact Hausdorff
 space whose square is hereditarily normal? [pearl-2007-open-problems-ii, Ch. 22
-(Gruenhage–Larson), p. 199; Axiom implication]. The source asks this under the existence of a Luzin
+(Moore), p. 199; Axiom implication]. The source asks this under the existence of a Luzin
 set; the statement here drops that hypothesis, so a proof from it shows the statement consistent. -/
 def GruenhageLuzinImpliesHereditarilyNormalSquareNonmetrizable : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),

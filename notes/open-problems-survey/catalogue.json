@@ -3,29 +3,29 @@
   "generated": "2026-12-14",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11105,
+  "total_problems": 11106,
   "total_modules": 60,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 934,
-      "B": 5420,
+      "B": 5421,
       "C": 4655
     },
     "by_logical_type": {
-      "Type C (Consistency)": 889,
+      "Type C (Consistency)": 890,
       "Type A (ZFC)": 10136,
       "Type B (Conditional)": 80
     },
     "by_provenance": {
-      "literature": 4772,
+      "literature": 4773,
       "literature-and-frontier": 81,
       "frontier-mined": 6252
     },
     "by_wave": {
       "Core": 6964,
-      "Wave 4 (Recent Progress/EGT/HSTT)": 626,
+      "Wave 4 (Recent Progress/EGT/HSTT)": 627,
       "Wave 1 (OPIT I & II)": 1148,
       "Wave 3 (Monographs)": 1012,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1355
@@ -33,7 +33,7 @@
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 1074
+        "count": 1075
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
@@ -111,7 +111,7 @@
       "EncyclopediaAndHandbook": {
         "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
         "lean_module": "TopologyByExample.OpenProblems.EncyclopediaAndHandbook",
-        "count": 147
+        "count": 148
       },
       "GeneralAndOrdered": {
         "wave": "Core",
@@ -19308,7 +19308,7 @@
         "Peter Nyikos"
       ],
       "source_id": "pearl-2007-open-problems-ii",
-      "locator": "Ch. 22 (Gruenhage-Larson, Compact spaces with hereditarily normal squares), Question 1, p. 198",
+      "locator": "Ch. 22 (Moore, Compact spaces with hereditarily normal squares), Question 1, p. 198",
       "axioms_or_forcing_note": "True for compacta whose square has no uncountable discrete subspace (Todorcevic) and for compact Suslin lines (Rudin); open in general in ZFC.",
       "status_notes": "Open in ZFC; key structural question remaining after Larson-Todorcevic's independence result for Katetov's problem.",
       "rank": 578,
@@ -29805,7 +29805,7 @@
         "W. G. Fleissner"
       ],
       "source_id": "handbook-set-theoretic-topology",
-      "locator": "Ch. 15, Problem 2(b)(ii), p. 703",
+      "locator": "Ch. 15, Problem 2(b)(ii), p. 722",
       "axioms_or_forcing_note": "Consistency question; Fleissner proved full NMSC requires an inner model with a measurable cardinal, while the consistency strength of NMSC for size <= c remains open.",
       "status_notes": "Open as of 2026.",
       "rank": 953,
@@ -38183,7 +38183,7 @@
         "R. W. Heath"
       ],
       "source_id": "handbook-set-theoretic-topology",
-      "locator": "Ch. 15, Problem 2(d), p. 703",
+      "locator": "Ch. 15, Problem 2(d), p. 722",
       "axioms_or_forcing_note": "Open in ZFC; Heath proved the equivalence for separable normal Moore spaces, while the ccc generalization remains open.",
       "status_notes": "Open in ZFC as of 2026.",
       "rank": 1254,
@@ -38267,9 +38267,9 @@
         "W. G. Fleissner"
       ],
       "source_id": "handbook-set-theoretic-topology",
-      "locator": "Ch. 15, Problem 5(b), p. 704",
+      "locator": "Ch. 15, Problem 5(b), p. 723",
       "axioms_or_forcing_note": "Conditional on 2^{aleph_0} < 2^{aleph_1}; Jones's lemma establishes this for normal separable spaces, while countable paracompactness in place of normality remains open.",
-      "status_notes": "Open as of 2026. Originally posed conditionally on 2^ℵ₀ < 2^ℵ₁; restated 2026-12-14 as the plain statement, for which a proof from 2^ℵ₀ < 2^ℵ₁ earns half credit as a consistency result.",
+      "status_notes": "Open as of 2026. Originally posed conditionally on 2^ℵ₀ < 2^ℵ₁; restated 2026-12-14 as the plain statement, for which a proof from 2^ℵ₀ < 2^ℵ₁ earns half credit as a consistency result. This statement is a variation of the source's question: Tall asks whether 2^ℵ₀ < 2^ℵ₁ makes countably paracompact separable (perhaps first-countable) spaces collectionwise normal, and countability of closed discrete sets is only a consequence of that in separable spaces. The printed question is the follow-up TBE-OP-11156.",
       "rank": 1257,
       "id": "TBE-OP-1257"
     },
@@ -40405,11 +40405,10 @@
         "Compact Hausdorff space X such that X x X is hereditarily normal."
       ],
       "origin_authors": [
-        "Gary Gruenhage",
-        "Paul B. Larson"
+        "J. T. Moore"
       ],
       "source_id": "pearl-2007-open-problems-ii",
-      "locator": "Ch. 22 (Gruenhage-Larson), Question 2, p. 198",
+      "locator": "Ch. 22 (Moore), Question 2, p. 198",
       "axioms_or_forcing_note": "All known consistent nonmetrizable examples (Gruenhage-Nyikos from Q-sets, Gruenhage from CH) are premetric of degree <= 2; open in ZFC.",
       "status_notes": "Open in ZFC.",
       "rank": 1333,
@@ -50342,7 +50341,7 @@
         "M. E. Rudin"
       ],
       "source_id": "handbook-set-theoretic-topology",
-      "locator": "Ch. 15, Problem 4(c), p. 703",
+      "locator": "Ch. 15, Problem 4(c), p. 722",
       "axioms_or_forcing_note": "Consistency question; Balogh's ZFC screenable Dowker space is not locally compact, leaving the locally compact case open.",
       "status_notes": "Open as of 2026.",
       "rank": 1688,
@@ -51435,9 +51434,11 @@
       "source_id": "bardyla-nyikos-zdomskyy-2025",
       "locator": "Question 3.9",
       "axioms_or_forcing_note": "Conditional on b = s = c; related to countable compactifications of first-countable spaces.",
-      "status_notes": "Open in Bardyla–Nyikos–Zdomskyy (2025). Originally posed conditionally on 𝔟 = 𝔰 = 𝔠; restated 2026-12-14 as the plain statement, for which a proof from 𝔟 = 𝔰 = 𝔠 earns half credit as a consistency result.",
+      "status_notes": "Open in Bardyla–Nyikos–Zdomskyy (2025). Originally posed conditionally on 𝔟 = 𝔰 = 𝔠; restated 2026-12-14 as the plain statement, for which a proof from 𝔟 = 𝔰 = 𝔠 earns half credit as a consistency result. Re-rated 2026-12-14 for the side that remains: The statement is consistent (under CH weight < 𝔠 means second countable, so such a space is dense in a metrizable compactum); the remaining side is the consistency of the negation, plausibly from 𝔟 < 𝔠 or 𝔰 < 𝔠 via the regular-space equivalence (Thm 3.3) of the source. The source's question, whether 𝔟 = 𝔰 = 𝔠 suffices (Question 3.9), is not captured by the plain statement.",
       "rank": 1726,
-      "id": "TBE-OP-1726"
+      "id": "TBE-OP-1726",
+      "difficulty": "D2",
+      "difficulty_reason": "The remaining side is the consistency of the negation. Bardyla, Nyikos and Zdomskyy show (Thm 3.3) that for regular spaces the statement is equivalent to 𝔟 = 𝔰 = 𝔠, so under 𝔟 < 𝔠 or 𝔰 < 𝔠 some regular first-countable space of small weight has no such embedding; whether their test spaces are Tychonoff, as this statement needs, remains to be checked."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.SpmAndArxivSurveys.MooreTukeyClassAboveAleph0Omega1DownwardsDirected",
@@ -64262,11 +64263,10 @@
         "Existence of a nonmetrizable compact Hausdorff space X that is premetric of degree <= 2 with X x X hereditarily normal."
       ],
       "origin_authors": [
-        "Gary Gruenhage",
-        "Paul B. Larson"
+        "J. T. Moore"
       ],
       "source_id": "pearl-2007-open-problems-ii",
-      "locator": "Ch. 22 (Gruenhage-Larson), Question 3, p. 198",
+      "locator": "Ch. 22 (Moore), Question 3, p. 198",
       "axioms_or_forcing_note": "Both Q-sets and CH (which yields Luzin sets) produce examples; whether one of these two set-theoretic objects is necessary is open.",
       "status_notes": "Open ZFC implication; Theorem 10 of Ch. 22 gives a Luzin set when the double-point quotient is a Kunen line.",
       "rank": 2186,
@@ -74453,7 +74453,7 @@
         "W. G. Fleissner"
       ],
       "source_id": "handbook-set-theoretic-topology",
-      "locator": "Ch. 15, Problem 3(b), p. 703",
+      "locator": "Ch. 15, Problem 3(b), p. 722",
       "axioms_or_forcing_note": "Open in ZFC; Fleissner proved reflection under V = L and Shelah studied singular-cardinal cases, while general ZFC reflection remains open.",
       "status_notes": "Open in ZFC as of 2026.",
       "rank": 2551,
@@ -75197,9 +75197,11 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 27, p. 46",
       "axioms_or_forcing_note": "Devlin and Shelah (1979) proved non-normality from 2^{aleph_0} < 2^{aleph_1}; Watson (1985) proved non-countable-paracompactness from diamond_S for all stationary S. Open under 2^{aleph_0} < 2^{aleph_1}.",
-      "status_notes": "Open conditional problem on tree topologies. Originally posed conditionally on 2^ℵ₀ < 2^ℵ₁; restated 2026-12-14 as the plain statement, for which a proof from 2^ℵ₀ < 2^ℵ₁ earns half credit as a consistency result.",
+      "status_notes": "Open conditional problem on tree topologies. Originally posed conditionally on 2^ℵ₀ < 2^ℵ₁; restated 2026-12-14 as the plain statement, for which a proof from 2^ℵ₀ < 2^ℵ₁ earns half credit as a consistency result. Re-rated 2026-12-14 for the side that remains: The statement is consistent (◇ for stationary systems, Watson); the remaining side is the consistency of its negation, known from Fleissner (MA + ¬CH). The source's question, whether 2^ℵ₀ < 2^ℵ₁ alone makes special Aronszajn trees non-countably-paracompact (Watson, Problem 27), is not captured by the plain statement.",
       "rank": 2576,
-      "id": "TBE-OP-2576"
+      "id": "TBE-OP-2576",
+      "difficulty": "D1",
+      "difficulty_reason": "The remaining side, the consistency of the negation, is a published theorem: Fleissner showed that MA + ¬CH makes special Aronszajn trees countably paracompact (Handbook of Set-Theoretic Topology, ch. 6, Thm 5.13: under MA(ℵ₁) Aronszajn trees are normal; with Jones's theorem that special Aronszajn trees are Moore spaces they are perfectly normal, hence countably paracompact). What remains is formalisation, chiefly the ccc proof of Fleissner's poset."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.Opit1SetTheoretic.WatsonTychonoffConnectedSubsetsExactlyCofinite",
@@ -98292,7 +98294,7 @@
         "F. D. Tall"
       ],
       "source_id": "handbook-set-theoretic-topology",
-      "locator": "Ch. 15, Problem 6(a), p. 704",
+      "locator": "Ch. 15, Problem 6(a), p. 723",
       "axioms_or_forcing_note": "Conditional on CH; related to Tall's reflection questions for collectionwise normality.",
       "status_notes": "Open as of 2026.",
       "rank": 3405,
@@ -98492,9 +98494,11 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, From §3.2, p. 126",
       "axioms_or_forcing_note": "Conditional on MA + not-CH (generalizes Shapirovskii's theorem for compacta)",
-      "status_notes": "Open as of 2026. Asks whether Shapirovskii's separability theorem under MA + not-CH extends from compacta to Lindelof p-spaces. Originally posed conditionally on MA + ¬CH; restated 2026-12-14 as the plain statement, for which a proof from MA + ¬CH earns half credit as a consistency result.",
+      "status_notes": "Open as of 2026. Asks whether Shapirovskii's separability theorem under MA + not-CH extends from compacta to Lindelof p-spaces. Originally posed conditionally on MA + ¬CH; restated 2026-12-14 as the plain statement, for which a proof from MA + ¬CH earns half credit as a consistency result. Re-rated 2026-12-14 for the side that remains: The negation is consistent (a compact Souslin interval, from a Souslin tree); the remaining side is the consistency of the statement, the source's question (Arhangel'skii asks whether Shapirovskii's MA + ¬CH theorem for compacta extends to Lindelöf p-spaces).",
       "rank": 3412,
-      "id": "TBE-OP-3412"
+      "id": "TBE-OP-3412",
+      "difficulty": "D3",
+      "difficulty_reason": "The remaining side is the consistency of the statement, which is essentially the source's question (Arhangel'skii: does MA + ¬CH make Lindelöf ccc p-spaces of countable tightness separable?). For compacta this is Shapirovskii's theorem under MA + ¬CH, and extending it to Lindelöf p-spaces is the natural route, but how the perfect preimage structure interacts with the ccc and tightness argument is not settled."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.PearlTopologyProceedings2.RudinE1SigmaDiscreteCwhMooreMetrizable",
@@ -99379,15 +99383,16 @@
         "Existence of a Luzin set."
       ],
       "origin_authors": [
-        "Gary Gruenhage",
-        "Paul B. Larson"
+        "J. T. Moore"
       ],
       "source_id": "pearl-2007-open-problems-ii",
-      "locator": "Ch. 22 (Gruenhage-Larson), p. 199",
+      "locator": "Ch. 22 (Moore), p. 199",
       "axioms_or_forcing_note": "Gruenhage's construction works under CH; Ch. 22 conjectures that a Luzin set alone suffices.",
-      "status_notes": "Conjectured affirmative in OPIT II Ch. 22, p. 199. Originally posed conditionally on the existence of a Luzin set; restated 2026-12-14 as the plain statement, for which a proof from the existence of a Luzin set earns half credit as a consistency result.",
+      "status_notes": "Moore conjectures in OPIT II Ch. 22, p. 199, that a Luzin set suffices. Originally posed conditionally on the existence of a Luzin set; restated 2026-12-14 as the plain statement, for which a proof from the existence of a Luzin set earns half credit as a consistency result. Re-rated 2026-12-14 for the side that remains: The statement is consistent (the Gruenhage–Nyikos space D(Q) under MA(σ-centred) + ¬CH; also Gruenhage under CH); the remaining side is the consistency of the negation, known from Larson–Todorčević. The source's question, whether a Luzin set suffices for Gruenhage's construction (Moore's conjecture in Open Problems in Topology II, ch. 22), is not captured by the plain statement.",
       "rank": 3444,
-      "id": "TBE-OP-3444"
+      "id": "TBE-OP-3444",
+      "difficulty": "D1",
+      "difficulty_reason": "The remaining side, the consistency of the negation, is a published theorem: Larson and Todorčević showed it consistent that every compact space with hereditarily normal square is metrizable (Katětov's problem). What remains is formalising that forcing construction, which is very large."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.CompactaAndHomogeneity.HartEfimovUncountableKappaDichotomy",
@@ -105675,7 +105680,7 @@
         "F. D. Tall"
       ],
       "source_id": "handbook-set-theoretic-topology",
-      "locator": "Ch. 15, Problem 6(b), p. 704",
+      "locator": "Ch. 15, Problem 6(b), p. 723",
       "axioms_or_forcing_note": "Conditional on CH; probes the minimum character of normal non-cwH P-spaces under CH.",
       "status_notes": "Open as of 2026.",
       "rank": 3671,
@@ -106200,9 +106205,11 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 29, p. 47",
       "axioms_or_forcing_note": "Shelah (1979) proved this for normal first-countable spaces; open for countably paracompact spaces.",
-      "status_notes": "Open conditional problem. Formalisation defect reported in issue #46, noted 2026-12-09: only T1 is assumed, and the cofinite topology on N is a counterexample, so the statement amounts to the negation of diamond-star; the separation axiom of the source is missing; not yet corrected. Formalization corrected on 2026-12-11 (issue #46). The space is Hausdorff. Originally posed conditionally on ◇*; restated 2026-12-14 as the plain statement, for which a proof from ◇* earns half credit as a consistency result.",
+      "status_notes": "Open conditional problem. Formalisation defect reported in issue #46, noted 2026-12-09: only T1 is assumed, and the cofinite topology on N is a counterexample, so the statement amounts to the negation of diamond-star; the separation axiom of the source is missing; not yet corrected. Formalization corrected on 2026-12-11 (issue #46). The space is Hausdorff. Originally posed conditionally on ◇*; restated 2026-12-14 as the plain statement, for which a proof from ◇* earns half credit as a consistency result. Re-rated 2026-12-14 for the side that remains: The negation is consistent (Niemytzki plane over a Q-set, Model 7a); the remaining side is the consistency of the statement, the source's question (Watson asks whether ◇* suffices; Shelah proved ◇* gives the normal version, and no positive consistency result for the countably paracompact version is known).",
       "rank": 3689,
-      "id": "TBE-OP-3689"
+      "id": "TBE-OP-3689",
+      "difficulty": "D4",
+      "difficulty_reason": "The remaining side is the consistency of the statement, which is the source's question (Watson, Problem 29: does ◇* make countably paracompact first-countable spaces ℵ₁-collectionwise Hausdorff?). Watson reports no headway, and no model of a positive answer is known, not even L; Tall's Lemma 2.7 argument, which gives the normal version from ◇ for stationary systems, uses a function normalizing a partition, for which countable paracompactness supplies no substitute."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.Opit1SetTheoretic.WatsonLcNormalNonCwhImpliesFcNormalNonCwh",
@@ -113801,17 +113808,17 @@
       "lean_file": "lean/TopologyByExample/OpenProblems/RecentProgress2.lean",
       "lean_line": 2199,
       "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
-      "title": "Precompact abelian groups as continuous isomorphic images of closed subgroups of products of countably compact groups under MA",
+      "title": "Precompact groups as continuous isomorphic images of closed subgroups of products of countably compact groups under MA",
       "domain": "topological-groups",
       "domain_label": "Topological Groups & Topological Algebra",
       "provenance": "literature",
       "logical_type": "Type C (Consistency)",
       "importance_score": 78,
       "tier": "B",
-      "statement_prose": "Under Martin's Axiom, is every precompact Hausdorff abelian group a continuous isomorphic image of a closed subgroup of a product of countably compact Hausdorff abelian groups?",
+      "statement_prose": "Under Martin's Axiom, is every precompact Hausdorff group of Ulam non-measurable cardinality a continuous isomorphic image of a closed subgroup of a product of countably compact Hausdorff groups?",
       "standing_assumptions": [
         "Martin's Axiom",
-        "Precompact Hausdorff abelian group"
+        "Precompact Hausdorff group of Ulam non-measurable cardinality"
       ],
       "origin_authors": [
         "M. G. Tkachenko",
@@ -113820,7 +113827,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 19 (Tkachenko), Unknown after Theorem 2.6, p. 522",
       "axioms_or_forcing_note": "MA",
-      "status_notes": "Open under MA; Dikranjan-Tkachenko established this for wide classes of precompact abelian groups, while removing residual algebraic restrictions remains open. Originally posed conditionally on MA; restated 2026-12-14 as the plain statement, for which a proof from MA earns half credit as a consistency result.",
+      "status_notes": "Open. Dikranjan and Tkachenko proved the abelian case under MA (Theorem 2.6 of the source: every precompact abelian group of Ulam non-measurable cardinality is a continuous isomorphic image of a closed subgroup of a product of countably compact abelian groups); the source asks whether this remains valid for non-abelian groups. Formalisation corrected 2026-12-14: the statement had asked the abelian case, which is the theorem rather than the question, and had dropped the cardinality hypothesis; it now asks the printed non-abelian question. Originally posed conditionally on MA; restated 2026-12-14 as the plain statement, for which a proof from MA earns half credit as a consistency result.",
       "rank": 3962,
       "id": "TBE-OP-3968"
     },
@@ -121866,9 +121873,11 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 28, p. 46",
       "axioms_or_forcing_note": "Tall (1976) proved this for normal first-countable spaces; open for countably paracompact first-countable spaces.",
-      "status_notes": "Open conditional cardinal-invariant problem. Formalization corrected on 2026-12-11 (issue #46). The space is Hausdorff and the two invariants are measured with the infinite-cardinal convention. Originally posed conditionally on the injectivity of κ ↦ 2^κ on infinite cardinals; restated 2026-12-14 as the plain statement, for which a proof from the injectivity of κ ↦ 2^κ on infinite cardinals earns half credit as a consistency result.",
+      "status_notes": "Open conditional cardinal-invariant problem. Formalization corrected on 2026-12-11 (issue #46). The space is Hausdorff and the two invariants are measured with the infinite-cardinal convention. Originally posed conditionally on the injectivity of κ ↦ 2^κ on infinite cardinals; restated 2026-12-14 as the plain statement, for which a proof from the injectivity of κ ↦ 2^κ on infinite cardinals earns half credit as a consistency result. Re-rated 2026-12-14 for the side that remains: The negation is consistent (Niemytzki plane over a Q-set, Model 7a); the remaining side is the consistency of the statement, the source's question (Watson asks whether injectivity of κ ↦ 2^κ suffices; Tall proved the normal version, the countably paracompact version is open).",
       "rank": 4250,
-      "id": "TBE-OP-4256"
+      "id": "TBE-OP-4256",
+      "difficulty": "D3",
+      "difficulty_reason": "The remaining side is the consistency of the statement, which is the source's question (Watson, Problem 28: does injectivity of κ ↦ 2^κ bound the extent of countably paracompact first-countable spaces by the cellularity?). Tall proved the normal version by a Jones-type counting argument; Watson believes the countably paracompact version holds, but the counting argument uses normality and no proof is known."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.Opit1SetTheoretic.WatsonMaximalTripleMutuallyComplementaryTopologies",
@@ -317440,6 +317449,36 @@
       "difficulty_reason": "Size-3 frontier triple co-realizable in a single SAT-consistent profile with 45 remaining triples; recalibrated after #660 showed bulk single-space resolution of such clusters.",
       "rank": 11108,
       "id": "TBE-OP-11155"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.EncyclopediaAndHandbook.TallCountablyParacompactSeparableCollectionwiseNormal",
+      "lean_module": "TopologyByExample.OpenProblems.EncyclopediaAndHandbook",
+      "lean_file": "lean/TopologyByExample/OpenProblems/EncyclopediaAndHandbook.lean",
+      "lean_line": 2195,
+      "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+      "title": "Countably paracompact separable spaces are collectionwise normal",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Is every countably paracompact separable T3 space collectionwise normal? (The source asks whether 2^{aleph_0} < 2^{aleph_1} implies this, perhaps only for first-countable spaces.)",
+      "standing_assumptions": [
+        "Countably paracompact separable T3 space"
+      ],
+      "origin_authors": [
+        "F. D. Tall"
+      ],
+      "source_id": "handbook-set-theoretic-topology",
+      "locator": "Ch. 15, Problem 5(b), p. 723 (follow-up to TBE-OP-1257 with the printed conclusion)",
+      "axioms_or_forcing_note": "The source asks this under 2^{aleph_0} < 2^{aleph_1}; stated here without that hypothesis.",
+      "status_notes": "Follow-up to TBE-OP-1257, whose statement asks only that closed discrete subsets be countable; this entry has the printed conclusion, collectionwise normality. Under MA + ¬CH the negation holds (Tall notes that the Q-set examples are countably paracompact; here the Niemytzki plane over a Q-set of size ℵ₁ has an uncountable closed discrete set, which a separable collectionwise normal space cannot have). The source records that 2^ℵ₀ < 2^ℵ₁ together with a bound on 2^ℵ₁ below ℵ_ω₁ gives a positive answer (Steprāns and Watson), so the statement is consistent too; the source's question is whether 2^ℵ₀ < 2^ℵ₁ alone suffices, which the plain statement does not capture.",
+      "rank": 11109,
+      "id": "TBE-OP-11156",
+      "follow_up_to": "TBE-OP-1257",
+      "difficulty": "D1",
+      "difficulty_reason": "The remaining side, the consistency of the statement, is recorded in the source as a theorem of Steprāns and Watson (2^ℵ₀ < 2^ℵ₁ with 2^ℵ₁ bounded below ℵ_ω₁ makes countably paracompact separable spaces collectionwise normal); what remains is formalising it, together with a certificate for that cardinal arithmetic."
     }
   ],
   "legacy_points": {

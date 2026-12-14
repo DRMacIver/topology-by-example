@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3000
+resolution: equivalent
+equivalent_to: TBE-OP-2557
+negated: true
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.RestatementDuplicates.twoNonAutohomeoPcPoints_iff_not_pcPointsAutohomeo"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B restatement follow-up to the leaderboard-exploit audit. Exploit class:
+  duplicates created by restating conditional problems as plain statements (2026-12-14). As
+  plain statements the two problems are negations of each other: TBE-OP-3000 asks for two P_c-
+  points of omega* that no autohomeomorphism maps one to the other, TBE-OP-2557 asks whether any
+  P_c-point can be mapped to any other (both were posed under MA + not CH, van Mill's Handbook
+  question 18 and Hart–van Mill's Question 11). The iff is TBE-OP-3000 ↔ ¬ TBE-OP-2557, by
+  pushing the negation through. Merged, on a tie, into the earlier TBE-OP-2557, whose eventual
+  answer it takes, flipped.

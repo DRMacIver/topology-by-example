@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3412
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TypeBEasyHalves.not_op3412"
+forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B restatement follow-up to the leaderboard-exploit audit. Exploit class: the easy
+  side of a conditional problem stated plainly (2026-12-14); taken with points waived, and the
+  problem re-rated for the side that remains. A compact interval of a Souslin line (main library
+  TopologyByExample.SuslinProductCone.Interval) is compact Hausdorff and perfectly normal, hence
+  hereditarily Lindelöf, ccc and first countable, so countably tight; the map to a point is perfect,
+  so it is a Lindelöf paracompact p-space; and it is not separable. So the negation is consistent
+  (half award, certified by the existence of a Souslin tree). The source (Arhangel'skii's survey)
+  asks whether MA + not CH implies the statement; that consistency side remains.

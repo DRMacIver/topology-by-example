@@ -1743,7 +1743,7 @@ abbrev IsKappaCwn (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
     ∃ U : I → Set X, (∀ i, IsOpen (U i) ∧ F i ⊆ U i) ∧ Pairwise (Disjoint on U)
 
 /-- Normal Moore spaces of size `≤ 𝔠` metrizable (consistency without large cardinals)
-[handbook-set-theoretic-topology, Ch. 15, Problem 2(b)(ii), p. 703; Type C (Consistency)]: is
+[handbook-set-theoretic-topology, Ch. 15, Problem 2(b)(ii), p. 722; Type C (Consistency)]: is
 it consistent with ZFC (without large cardinals) that every normal Moore space of cardinality
 at most `𝔠` is metrizable? -/
 def NormalMooreSizeCMetrizable : Prop :=
@@ -1752,7 +1752,7 @@ def NormalMooreSizeCMetrizable : Prop :=
       MetrizableSpace X
 
 /-- Ccc normal non-metrizable Moore space implies a Q-set [handbook-set-theoretic-topology,
-Ch. 15, Problem 2(d), p. 703; Type A (ZFC)]: does the existence of a ccc normal non-metrizable
+Ch. 15, Problem 2(d), p. 722; Type A (ZFC)]: does the existence of a ccc normal non-metrizable
 Moore space imply the existence of an uncountable Q-set of reals? -/
 def CccNormalNonMetrizableMooreImpliesQSet : Prop :=
   (∃ (X : Type) (_ : TopologicalSpace X),
@@ -1761,7 +1761,7 @@ def CccNormalNonMetrizableMooreImpliesQSet : Prop :=
     ∃ Q : Set ℝ, ¬ Q.Countable ∧ IsQSet Q
 
 /-- Reflection of `< κ`-cwH to `κ`-cwH for spaces of character `< κ`
-[handbook-set-theoretic-topology, Ch. 15, Problem 3(b), p. 703; Type A (ZFC)]: if `κ` is a
+[handbook-set-theoretic-topology, Ch. 15, Problem 3(b), p. 722; Type A (ZFC)]: if `κ` is a
 limit cardinal (or successor of a singular cardinal) and `X` is a normal `T₁` space of
 character `< κ` that is `ν`-cwH for all `ν < κ`, must `X` be `κ`-cwH? -/
 def LessThanKappaCwhImpliesKappaCwhSmallChar : Prop :=
@@ -1773,14 +1773,14 @@ def LessThanKappaCwhImpliesKappaCwhSmallChar : Prop :=
       (∀ ν < κ, IsKappaCwh ν X) → IsKappaCwh κ X
 
 /-- Locally compact normal screenable spaces are paracompact [handbook-set-theoretic-topology,
-Ch. 15, Problem 4(c), p. 703; Type C (Consistency)]: is every locally compact normal screenable
+Ch. 15, Problem 4(c), p. 722; Type C (Consistency)]: is every locally compact normal screenable
 Hausdorff space paracompact? -/
 def LocallyCompactNormalScreenableIsParacompact : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     T2Space X → LocallyCompactSpace X → NormalSpace X → IsScreenable X → ParacompactSpace X
 
 /-- Jones's inequality `2^{ℵ₀} < 2^{ℵ₁}` and countably paracompact separable spaces
-[handbook-set-theoretic-topology, Ch. 15, Problem 5(b), p. 704; Type C (Consistency)]: does
+[handbook-set-theoretic-topology, Ch. 15, Problem 5(b), p. 723; Type C (Consistency)]: does
 `2^{ℵ₀} < 2^{ℵ₁}` imply that every countably paracompact separable `T₃` space has no
 uncountable closed discrete subset? The source asks this under 2^ℵ₀ < 2^ℵ₁; the statement here drops
 that hypothesis, so a proof from it shows the statement consistent. -/
@@ -1790,7 +1790,7 @@ def JonesInequalityCountablyParacompactSeparableNoUncountableClosedDiscrete : Pr
     ∀ D : Set X, IsClosed D → IsDiscrete D → D.Countable
 
 /-- CH, small character, and `ℵ₁`-CWN implying CWN [handbook-set-theoretic-topology, Ch. 15,
-Problem 6(a), p. 704; Type B (Conditional)]: under CH, is every normal `T₁` space of character
+Problem 6(a), p. 723; Type B (Conditional)]: under CH, is every normal `T₁` space of character
 `< 2^𝔠` that is `ℵ₁`-collectionwise normal actually collectionwise normal? -/
 def ChSmallCharAlephOneCwnImpliesCwn : Prop :=
   (Cardinal.continuum : Cardinal.{0}) = Cardinal.aleph 1 →
@@ -1800,7 +1800,7 @@ def ChSmallCharAlephOneCwnImpliesCwn : Prop :=
       IsKappaCwn (Cardinal.aleph 1) X → IsCollectionwiseNormal X
 
 /-- CH and normal non-cwH P-spaces of character `ℵ₂` [handbook-set-theoretic-topology, Ch. 15,
-Problem 6(b), p. 704; Type B (Conditional)]: under CH, does there exist a normal `T₁` P-space
+Problem 6(b), p. 723; Type B (Conditional)]: under CH, does there exist a normal `T₁` P-space
 of character `ℵ₂` that is not collectionwise Hausdorff? -/
 def ChNormalNonCwhPSpaceCharAlephTwo : Prop :=
   (Cardinal.continuum : Cardinal.{0}) = Cardinal.aleph 1 →
@@ -2185,5 +2185,16 @@ def HomeomorphismPolishMetricSpacesBorelReducibleToAnalytic : Prop :=
     ∃ (Y : Type) (_ : TopologicalSpace Y) (E : Y → Y → Prop),
       PolishSpace Y ∧ Equivalence E ∧ IsAnalyticSet {p : Y × Y | E p.fst p.snd} ∧
       IsBorelReducible (fun F₁ F₂ : {F : Set U // IsClosed F} => Nonempty (F₁.val ≃ₜ F₂.val)) E
+
+/-- Countably paracompact separable spaces and collectionwise normality
+[handbook-set-theoretic-topology, Ch. 15, Problem 5(b), p. 723; Type C (Consistency)]: is every
+countably paracompact separable `T₃` space collectionwise normal? The source asks whether
+`2^{ℵ₀} < 2^{ℵ₁}` implies this (perhaps only for first-countable spaces); the statement here drops
+that hypothesis, so a proof from it shows the statement consistent. Follow-up to TBE-OP-1257, whose
+statement asks only that closed discrete sets be countable. -/
+def TallCountablyParacompactSeparableCollectionwiseNormal : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+    RegularSpace X → T1Space X → SeparableSpace X → CountablyParacompactSpace X →
+      IsCollectionwiseNormal X
 
 end TopologyByExample.OpenProblems.EncyclopediaAndHandbook

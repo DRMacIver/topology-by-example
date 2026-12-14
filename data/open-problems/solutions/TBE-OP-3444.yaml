@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3444
+resolution: literature_resolution
+side: consistent
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TypeBEasyHalves.op3444"
+forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B restatement follow-up to the leaderboard-exploit audit. Exploit class: the easy
+  side of a conditional problem stated plainly (2026-12-14); taken with points waived, and the
+  problem re-rated for the side that remains. The Gruenhage–Nyikos space D(Q) (a partial double
+  arrow over a symmetric set Q of size aleph_1): under MA(sigma-centred) + not CH its square is
+  completely normal (main library TopologyByExample.GruenhageNyikos.completelyNormalSpace_sq), and
+  it is a nonmetrizable compactum because it is separable while its square is not hereditarily
+  separable. So the statement is consistent (half award, certified by Model 7a). The source (Moore's
+  chapter in Open Problems in Topology II) asks whether a Luzin set suffices; that question and the
+  consistency of the negation (Larson–Todorcevic) remain.
