@@ -7,11 +7,11 @@ module
 
 public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.Connected.TotallyDisconnected
+public import TopologyByExample.Spaces.CantorSetPerfect
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CountableComplementDense
 public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.InfiniteProductNoIsolatedPoints
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 

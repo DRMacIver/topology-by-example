@@ -13,8 +13,6 @@ public import Mathlib.Topology.Perfect
 
 * `TopologyByExample.perfectSpace_pi_of_infinite`: a product of infinitely many spaces with at
   least two points each has no isolated points.
-* `TopologyByExample.CantorSet.instPerfectSpace`: in particular the Cantor set `ℕ → Bool` has no
-  isolated points.
 
 This file was written by Claude Fable 5.2 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -44,12 +42,5 @@ theorem perfectSpace_pi_of_infinite {ι : Type*} {A : ι → Type*} [∀ i, Topo
     exact (hu a ha).2
   · have h' := congrFun (mem_singleton_iff.1 h) i
     simpa using h'
-
-namespace CantorSet
-
-/-- The Cantor set has no isolated points. -/
-instance instPerfectSpace : PerfectSpace (ℕ → Bool) := perfectSpace_pi_of_infinite
-
-end CantorSet
 
 end TopologyByExample

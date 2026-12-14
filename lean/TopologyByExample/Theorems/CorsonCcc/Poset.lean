@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.CorsonCcc.Complex
+public import TopologyByExample.Spaces.CccComplexSpace
 
 /-!
 # Chain-condition complexes and posets without uncountable centred families
