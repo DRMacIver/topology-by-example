@@ -5,14 +5,19 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp0498.Base
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Order.Compact
 
 /-!
-# Transporting nonvanishing extensions along a continuum
+# Transporting nonvanishing extensions along a connected parameter space
 
-Uniformly close boundary data give equivalent extension problems. To see
-this, rescale an extension away from zero, keeping its boundary values.
-Connectedness of the parameter space then suffices to transfer extension.
+A map `f : X → E` into a real normed space *extends nonvanishingly away from* `S ⊆ X` if some
+continuous nowhere-zero map `X → E` agrees with `f` on `S`. Uniformly close boundary data give
+equivalent extension problems: rescale an extension away from zero, keeping its boundary values.
+For a family of boundary data parametrized continuously by a compact connected space and
+nonvanishing on a closed `S` of a compact `X`, the parameters whose data extend form a clopen set,
+so extension at one parameter gives extension at every parameter.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Deklan Webster.
 -/
@@ -21,21 +26,31 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 open Set Function Topology TopologicalSpace Filter
 
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0498
+namespace TopologyByExample
 
-open TopologyByExample.PseudoArcConstruction
+/-- A positive continuous function on a compact set has a uniform positive lower bound there,
+including when the set is empty. -/
+theorem exists_pos_forall_le_of_isCompact {X : Type*} [TopologicalSpace X] {s : Set X}
+    (hs : IsCompact s) {f : X → ℝ} (hf : Continuous f) (h : ∀ x ∈ s, 0 < f x) :
+    ∃ r : ℝ, 0 < r ∧ ∀ x ∈ s, r ≤ f x := by
+  rcases s.eq_empty_or_nonempty with h0 | h0
+  · exact ⟨1, one_pos, by simp [h0]⟩
+  obtain ⟨x, hx, hmin⟩ := hs.exists_isMinOn h0 hf.continuousOn
+  exact ⟨_, h x hx, fun _ hy => hmin hy⟩
 
-variable {X C E : Type} [TopologicalSpace X] [TopologicalSpace C]
+variable {X C E : Type*} [TopologicalSpace X] [TopologicalSpace C]
     [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Extend to the whole space while avoiding zero. -/
-def ExtendsAway (S : Set X) (f : X → E) : Prop :=
+/-- The map `f` agrees on `S` with a continuous map `X → E` that never vanishes. -/
+def ExtendsNonvanishing (S : Set X) (f : X → E) : Prop :=
   ∃ w : X → E, Continuous w ∧ (∀ x, w x ≠ 0) ∧ EqOn w f S
 
-private theorem perturb {f g : X → E} {S : Set X}
-    (hf : Continuous f) (hg : Continuous g) (hw : ExtendsAway S f)
+/-- Nonvanishing extension passes to uniformly close boundary data: if `‖f‖ ≥ r` on `S` and
+`g` is everywhere within `r` of `f`, then `g` extends nonvanishingly whenever `f` does. -/
+theorem ExtendsNonvanishing.of_dist_lt {f g : X → E} {S : Set X}
+    (hf : Continuous f) (hg : Continuous g) (hw : ExtendsNonvanishing S f)
     {r : ℝ} (hm : ∀ x ∈ S, r ≤ ‖f x‖)
-    (hclose : ∀ x, dist (g x) (f x) < r) : ExtendsAway S g := by
+    (hclose : ∀ x, dist (g x) (f x) < r) : ExtendsNonvanishing S g := by
   obtain ⟨w, hc, hn, he⟩ := hw
   let t := fun x => max 1 (r / ‖w x‖)
   have ht : Continuous t :=
@@ -55,15 +70,18 @@ private theorem perturb {f g : X → E} {S : Set X}
     have ht1 : t x = 1 := max_eq_left ((div_le_one (norm_pos_iff.mpr (hn x))).mpr h)
     simp only [ht1, one_smul, he hx, sub_sub_cancel]
 
-/-- Extension through a family parametrized by a compact connected space. -/
-theorem extension [CompactSpace X] [CompactSpace C] [ConnectedSpace C]
+/-- Nonvanishing extension through a family parametrized by a compact connected space: if the
+boundary data `F (·, c)` never vanish on the closed set `S` and those at `b` extend
+nonvanishingly, so do those at every parameter `a`. -/
+theorem ExtendsNonvanishing.of_connectedSpace [CompactSpace X] [CompactSpace C] [ConnectedSpace C]
     {S : Set X} (hS : IsClosed S) (F : X × C → E) (hF : Continuous F)
     (hn : ∀ x ∈ S, ∀ c, F (x, c) ≠ 0) (a b : C)
-    (hb : ExtendsAway S (fun x => F (x, b))) :
-    ExtendsAway S (fun x => F (x, a)) := by
-  obtain ⟨r, hr, hmin⟩ := compact_gap (hS.prod (isClosed_univ (X := C))).isCompact
+    (hb : ExtendsNonvanishing S (fun x => F (x, b))) :
+    ExtendsNonvanishing S (fun x => F (x, a)) := by
+  obtain ⟨r, hr, hmin⟩ := exists_pos_forall_le_of_isCompact
+    (hS.prod (isClosed_univ (X := C))).isCompact
     hF.norm (fun y hy => norm_pos_iff.mpr (hn y.1 hy.1 y.2))
-  let A := {c : C | ExtendsAway S (fun x => F (x, c))}
+  let A := {c : C | ExtendsNonvanishing S (fun x => F (x, c))}
   have hc (c : C) : Continuous (fun x => F (x, c)) :=
     hF.comp (continuous_id.prodMk continuous_const)
   have localEq (c : C) : ∀ᶠ d in 𝓝 c, d ∈ A ↔ c ∈ A := by
@@ -77,9 +95,9 @@ theorem extension [CompactSpace X] [CompactSpace C] [ConnectedSpace C]
     filter_upwards [ho.mem_nhds hmem] with d hd
     have hclose (x) : dist (F (x, d)) (F (x, c)) < r :=
       lt_of_not_ge fun h => hd ⟨(x, d), h, rfl⟩
-    exact ⟨fun h => perturb (hc d) (hc c) h
+    exact ⟨fun h => h.of_dist_lt (hc d) (hc c)
         (fun x hx => hmin (x, d) ⟨hx, mem_univ _⟩) (fun x => by rw [dist_comm]; exact hclose x),
-      fun h => perturb (hc c) (hc d) h
+      fun h => h.of_dist_lt (hc c) (hc d)
         (fun x hx => hmin (x, c) ⟨hx, mem_univ _⟩) hclose⟩
   have hopen : IsOpen A :=
     isOpen_iff_mem_nhds.mpr fun c hc => (localEq c).mono fun _ hd => hd.mpr hc
@@ -88,22 +106,4 @@ theorem extension [CompactSpace X] [CompactSpace C] [ConnectedSpace C]
       (localEq c).mono fun _ hd => mt hd.mp hc)
   exact show a ∈ A by rw [IsClopen.eq_univ ⟨hclosed, hopen⟩ ⟨b, hb⟩]; exact mem_univ _
 
-/-- A single scale works for every parameter, by compactness. -/
-theorem uniform_scale [CompactSpace C] (H : Space × C → Space) (hH : Continuous H) :
-    ∃ δ : ℝ, 0 < δ ∧ ∀ x y : Space, dist x y < δ →
-      ∀ c, dist (H (x, c)) (H (y, c)) < 1 / 2 := by
-  let bad := {z : (Space × Space) × C |
-    1 / 2 ≤ dist (H (z.1.1, z.2)) (H (z.1.2, z.2))}
-  have hbad : IsClosed bad := isClosed_le continuous_const (by fun_prop)
-  have hc := hbad.isCompact.image continuous_fst
-  have hn : ∀ z ∈ Prod.fst '' bad, 0 < dist z.1 z.2 := by
-    rintro _ ⟨⟨⟨x, y⟩, c⟩, hz, rfl⟩
-    change 0 < dist x y
-    apply dist_pos.mpr
-    rintro rfl
-    norm_num [bad] at hz
-  obtain ⟨δ, hd, hmin⟩ := compact_gap hc (continuous_fst.dist continuous_snd) hn
-  refine ⟨δ, hd, fun x y h c => lt_of_not_ge fun hk => ?_⟩
-  exact h.not_ge (hmin (x, y) ⟨((x, y), c), hk, rfl⟩)
-
-end TopologyByExample.OpenProblems.Solutions.TbeOp0498
+end TopologyByExample
