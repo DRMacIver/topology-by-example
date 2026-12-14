@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1726
+resolution: literature_resolution
+side: consistent
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TypeBEasyHalves.op1726"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B restatement follow-up to the leaderboard-exploit audit. Exploit class: the easy
+  side of a conditional problem stated plainly (2026-12-14); taken with points waived, and the
+  problem re-rated for the side that remains. Under CH a Tychonoff space of weight less than c =
+  aleph_1 is second countable, hence separable metrizable, and embeds in the Hilbert cube; the
+  closure of its image is a metrizable compactum, so first countable, countably compact and
+  Tychonoff, in which it is dense. So the statement is consistent (half award, certified by CH). The
+  source (Bardyla–Nyikos–Zdomskyy, Question 3.9) asks whether b = s = c suffices; the consistency of
+  the negation remains.
