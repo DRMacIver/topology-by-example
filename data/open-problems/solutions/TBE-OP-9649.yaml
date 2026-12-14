@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9649
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.GenericPoints.op9649
+notes: >-
+  Add a generic point to the nonradial P-space built from a grid of size ℵ₁ ×
+  ℵ₂. Every nonempty open set consists of this point together with an old open
+  set. Deleting the new point leaves a totally disconnected closed subspace.
+  The P-space property survives.

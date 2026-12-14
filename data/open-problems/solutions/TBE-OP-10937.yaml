@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10937
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.GenericPoints.op10937
+notes: >-
+  Adjoin continuum many points belonging to every nonempty open set. Each open
+  set in the original space together with all new points is open. Inject the
+  interior of an interval into the new points avoiding both endpoints. The
+  original space is a discrete space of size greater than 2^𝔠 and stays
+  closed.
