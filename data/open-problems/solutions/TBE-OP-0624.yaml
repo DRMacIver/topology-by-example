@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0624
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NeutralPointPicking.op0624
+notes: >-
+  Give the finite binary words a Hausdorff topology in which every nonempty
+  basic open contains arbitrarily high whole levels. Add the complements
+  of selected branches as open sets. A single selected branch can meet
+  all moves of any fixed OPEN strategy. Against POINT, code the possible
+  replies by a tree of dense sets. A tree of finite legal plays has only
+  finitely many exceptional paths for each density test. A recursion of
+  length continuum protects a dense play for each such tree while selecting
+  continuum many branches.
