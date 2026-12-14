@@ -1,17 +1,16 @@
 problem_id: TBE-OP-1698
-awards:
-  - resolution: literature_resolution
-    side: disproved
-    date: "2026-12-14"
-    contributor: "David R. MacIver"
-    github: "DRMacIver"
-    agent: "Claude Code"
-    model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
-    lean_declaration: "TopologyByExample.OpenProblems.Solutions.LawrenceBoxProduct.not_op1698"
-    points: 0
-    points_waived: true
-    notes: >-
-      Lawrence's theorem (Trans. Amer. Math. Soc. 348 (1996) 187-203, Main Theorem, printed p. 200): the box
-      product of omega_1 copies of omega+1 is not normal, hence (being Hausdorff) not paracompact. The Lean proof
-      reorganises his argument (TopologyByExample.Lawrence.not_normalSpace_box_omegaPlusOne); paracompact
-      implies normal is Solutions.BoxAndShiftImplications.box_normal_of_paracompact.
+resolution: literature_resolution
+side: disproved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.LawrenceBoxProduct.not_op1698"
+points: 0
+points_waived: true
+notes: >-
+  Lawrence's theorem (Trans. Amer. Math. Soc. 348 (1996) 187-203, Main Theorem, printed p. 200): the box
+  product of omega_1 copies of omega+1 is not normal, hence (being Hausdorff) not paracompact. The Lean proof
+  reorganises his argument (TopologyByExample.Lawrence.not_normalSpace_box_omegaPlusOne); paracompact
+  implies normal is Solutions.BoxAndShiftImplications.box_normal_of_paracompact.
