@@ -74630,8 +74630,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 11, p. 104",
-      "axioms_or_forcing_note": "Under CH this is Rudin's theorem; under MA + not-CH partial results hold for finite-partition-equivalent P_c-points, while the general case is open.",
-      "status_notes": "Still open in Hart-van Mill (2025), Problem 9. Literature check 2026-12-09: reported independent of ZFC by K. P. Hart, J. van Mill, 'Problems on betaN', Topology Appl. 364 (2025) 109092, DOI 10.1016/j.topol.2024.109092, arXiv:2205.11204, Question 9 with comments (p. 4); full text audited; not yet formalised here. Originally posed conditionally on MA + ¬CH; restated 2026-12-14 as the plain statement, for which a proof from MA + ¬CH earns half credit as a consistency result.",
+      "axioms_or_forcing_note": "Under CH this is Rudin's theorem, so the statement holds in every model of CH. Under PFA (consistent relative to a supercompact cardinal) the Open Coloring Axiom makes every autohomeomorphism of N* trivial, and there are P_c-points that are not equivalent, so the statement fails. Under MA + not-CH partial results hold for finite-partition-equivalent P_c-points.",
+      "status_notes": "Settled 2026-12-14 as independent of ZFC: CH gives the statement (Rudin), and PFA refutes it, relative to a supercompact cardinal (PFA implies OCA, so every autohomeomorphism of N* is trivial, while tower number = continuum gives two P_c-points that no trivial autohomeomorphism relates). Earlier status: still open in Hart-van Mill (2025), Problem 9. Literature check 2026-12-09: reported independent of ZFC by K. P. Hart, J. van Mill, 'Problems on betaN', Topology Appl. 364 (2025) 109092, DOI 10.1016/j.topol.2024.109092, arXiv:2205.11204, Question 9 with comments (p. 4); full text audited. Originally posed conditionally on MA + ¬CH; restated 2026-12-14 as the plain statement, for which a proof from MA + ¬CH earns half credit as a consistency result.",
       "rank": 2557,
       "id": "TBE-OP-2557"
     },
