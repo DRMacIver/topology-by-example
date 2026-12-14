@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.MetrizableDeterminedDual
+public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.DualDiscrete
+public import TopologyByExample.Theorems.CompactAbelian.MetrizableDeterminedDual
 
 /-!
 # Compact metrizable abelian groups are determined

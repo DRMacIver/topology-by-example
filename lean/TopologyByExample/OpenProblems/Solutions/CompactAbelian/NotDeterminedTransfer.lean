@@ -6,6 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.DualDiscrete
+public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientDense
 public import Mathlib.Topology.UniformSpace.CompactConvergence
 
 /-!
@@ -47,32 +48,6 @@ Lucas Wiman (lucaswiman).
 namespace TopologyByExample.OpenProblems.Solutions.CompactAbelian
 
 open Set Topology Filter TopologyByExample.OpenProblems
-
-/-- The preimage of a dense subgroup under a continuous surjective homomorphism from a compact
-group to a Hausdorff group is dense. -/
-theorem dense_comap_of_surjective {G K : Type*} [Group G] [TopologicalSpace G]
-    [IsTopologicalGroup G] [CompactSpace G] [Group K] [TopologicalSpace K] [T2Space K]
-    (f : ContinuousMonoidHom G K) (hf : Function.Surjective f) (D : Subgroup K)
-    (hD : Dense (D : Set K)) : Dense ((D.comap (f : G →* K) : Subgroup G) : Set G) := by
-  set D' : Subgroup G := D.comap (f : G →* K)
-  let H := D'.topologicalClosure
-  have himg : IsClosed (f '' (H : Set G)) :=
-    (D'.isClosed_topologicalClosure.isCompact.image f.continuous).isClosed
-  have hDsub : (D : Set K) ⊆ f '' (H : Set G) := by
-    intro d hd
-    obtain ⟨g, rfl⟩ := hf d
-    exact ⟨g, D'.le_topologicalClosure (Subgroup.mem_comap.2 hd), rfl⟩
-  have huniv : f '' (H : Set G) = univ :=
-    eq_univ_of_univ_subset (hD.closure_eq ▸ closure_minimal hDsub himg)
-  intro g
-  rw [← D'.topologicalClosure_coe]
-  obtain ⟨h, hh, hfh⟩ : f g ∈ f '' (H : Set G) := huniv ▸ mem_univ _
-  have hk : h⁻¹ * g ∈ D' := by
-    refine Subgroup.mem_comap.2 ?_
-    simp only [MonoidHom.coe_ofClass, map_mul, map_inv, hfh, inv_mul_cancel]
-    exact D.one_mem
-  have := H.mul_mem hh (D'.le_topologicalClosure hk)
-  rwa [mul_inv_cancel_left] at this
 
 /-- If `G` is a determined compact abelian group, `f : G → K` a continuous surjective
 homomorphism onto a Hausdorff abelian group and `D` a dense subgroup of `K`, then some compact

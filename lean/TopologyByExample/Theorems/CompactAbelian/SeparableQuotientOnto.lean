@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.CompactAbelian.Defs
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.ProductChars
+public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import Mathlib.Topology.Algebra.Group.Quotient
 
 /-!

@@ -218,6 +218,10 @@ public import TopologyByExample.Spaces.BernsteinPlane
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
+public import TopologyByExample.Spaces.BiconnectedGroups.DenseSubgroup
+public import TopologyByExample.Spaces.BiconnectedGroups.Example
+public import TopologyByExample.Spaces.BiconnectedGroups.Seed
+public import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
 public import TopologyByExample.Spaces.BingExampleHCone
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
@@ -991,6 +995,15 @@ public import TopologyByExample.Theorems.CollapseParovicenko
 public import TopologyByExample.Theorems.CollapseQuotient
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CombBroomArcs
+public import TopologyByExample.Theorems.CompactAbelian.DualDiscrete
+public import TopologyByExample.Theorems.CompactAbelian.Independent
+public import TopologyByExample.Theorems.CompactAbelian.MetrizableDeterminedDual
+public import TopologyByExample.Theorems.CompactAbelian.MetrizableDeterminedExtend
+public import TopologyByExample.Theorems.CompactAbelian.NotDeterminedBasic
+public import TopologyByExample.Theorems.CompactAbelian.ProductChars
+public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotient
+public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientDense
+public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientOnto
 public import TopologyByExample.Theorems.CompactAbelianAction
 public import TopologyByExample.Theorems.CompactAbelianFinite
 public import TopologyByExample.Theorems.CompactAvoidance

@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp6664.Group
+public import TopologyByExample.Spaces.BiconnectedGroups.Example
 public import TopologyByExample.Theorems.Submetrizable
 
 /-!

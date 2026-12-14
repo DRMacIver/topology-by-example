@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.BiconnectedGroups.Recursion
-import TopologyByExample.OpenProblems.Solutions.CompactAbelian.SeparableQuotientDense
+import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientDense
 
 /-!
 # A countable family with monochromatic dense traces

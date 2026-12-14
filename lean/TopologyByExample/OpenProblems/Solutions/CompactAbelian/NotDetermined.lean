@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.NotDeterminedBasic
+public import TopologyByExample.Theorems.CompactAbelian.NotDeterminedBasic
 public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.NotDeterminedTransfer
 public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.WeightBridge
 

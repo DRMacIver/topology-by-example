@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Spaces.BiconnectedGroups.Construction
 public import TopologyByExample.Spaces.BiconnectedGroups.ParabolaSeed
-public import TopologyByExample.OpenProblems.Solutions.TbeOp6664.Seed
+public import TopologyByExample.Spaces.BiconnectedGroups.Seed
 public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 

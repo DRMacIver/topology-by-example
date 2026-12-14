@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.DualDiscrete
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.MetrizableDeterminedExtend
+public import TopologyByExample.Theorems.CompactAbelian.DualDiscrete
+public import TopologyByExample.Theorems.CompactAbelian.MetrizableDeterminedExtend
 public import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!

@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp6664.Consequences
+public import TopologyByExample.Spaces.BiconnectedGroups.DenseSubgroup
 public import TopologyByExample.Spaces.BiconnectedGroups.DiscreteMark
 public import TopologyByExample.Spaces.BiconnectedGroups.Tight
 public import TopologyByExample.Spaces.BiconnectedGroups.Extension

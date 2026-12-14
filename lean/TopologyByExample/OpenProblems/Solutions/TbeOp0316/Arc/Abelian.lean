@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.SeparableQuotientOnto
+public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientOnto
 import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
 import Mathlib.Algebra.Category.Grp.Injective
 

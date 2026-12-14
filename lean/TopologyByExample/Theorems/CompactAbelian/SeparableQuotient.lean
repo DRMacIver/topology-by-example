@@ -5,9 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.Independent
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.SeparableQuotientOnto
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.SeparableQuotientDense
+public import TopologyByExample.Theorems.CompactAbelian.Independent
+public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientOnto
+public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientDense
 public import Mathlib.SetTheory.Cardinal.Continuum
 
 /-!

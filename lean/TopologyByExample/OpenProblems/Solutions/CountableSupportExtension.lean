@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Solutions.TbeOp1141
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.SeparableQuotientDense
+public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientDense
 
 /-!
 # Extending a Σ-product by a countable dense subgroup
