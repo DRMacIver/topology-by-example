@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8223
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Dijkstra.op8223
+notes: >-
+  Refine the metric example adapted from Dijkstra (2006,
+  doi:10.1016/j.topol.2006.01.013) by allowing deletions supported on
+  countably many heights. Every nonempty original open set meets uncountably
+  many heights, so connectedness persists. Countable sets are closed, and
+  height is continuous and unbounded.
