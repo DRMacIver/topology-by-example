@@ -1,0 +1,20 @@
+problem_id: TBE-OP-5797
+resolution: consistent
+side: consistent_not
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5797"
+forcing_declaration: "TopologyByExample.Forcing.sequenceClosureModel"
+points: 0
+points_waived: true
+notes: >-
+  From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
+  already follows from a library theorem under a certified axiom. Under PFA with 𝔱 = 𝔠 and OCA(ℵ₁)
+  (Model 12), the theorem TopologyByExample.CompactHausdorff.seqCompact_of_pfa_tower_coloring gives
+  such a space sequential compactness; with
+  TopologyByExample.CompactHausdorff.finite_of_seqCompact_not_hasNontrivialConvergentSequence (or
+  directly) this contradicts the listed properties, so the nonexistence is consistent (half award);
+  whether such a space can exist is still open.

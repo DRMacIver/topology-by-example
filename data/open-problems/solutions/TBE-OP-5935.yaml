@@ -1,0 +1,22 @@
+problem_id: TBE-OP-5935
+resolution: consistent
+side: consistent_not
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5935"
+forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+points: 0
+points_waived: true
+notes: >-
+  From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
+  already follows from a library theorem under a certified axiom. Under MA(ℵ₁), the theorem
+  TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_hereditarilySeparable_perfectlyNormal
+  gives such a space perfect normality, hence first countability, so sequential compactness and (by
+  Arhangel'skii's theorem TopologyByExample.CompactHausdorff.arhangelskii_firstCountable_compact_t2)
+  cardinality at most the continuum; with
+  TopologyByExample.CompactHausdorff.finite_of_seqCompact_not_hasNontrivialConvergentSequence (or
+  directly) this contradicts the listed properties, so the nonexistence is consistent (half award);
+  whether such a space can exist is still open.
