@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0811
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SoberMultiplier.op0811
+notes: >-
+  Use the countably many ascending chains with one common top from TBE-OP-5131.
+  Only the top can be an unattained supremum. This lets us cut a Scott-closed
+  subset of a product above a threshold on one chain while retaining every
+  full fibre. Two applications of irreducibility show that an irreducible
+  closed set is the product of its projections. Both projections are closed
+  and irreducible, so sobriety of the factors makes the rectangle principal.
+  The first factor fails core-compactness.
