@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0622
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ConnectedFilter.op0622
+notes: >-
+  On the countable plane choose a maximal filter preserving independence
+  of a family of three-valued coordinates. Every set outside the filter
+  misses a finite pattern on some filter member. Use a higher coordinate
+  to cut the set into two open sides separating any prescribed pair.
+  Filter members realize all finite side assignments and can omit one
+  cut while prescribing other sides of at least its rank. In a separation,
+  these two facts force opposite basic neighbourhoods to disagree at
+  arbitrarily high ranks, contradicting their finite supports. The use
+  of cuts follows Gruenhage (1994), Lemma 1.1.
