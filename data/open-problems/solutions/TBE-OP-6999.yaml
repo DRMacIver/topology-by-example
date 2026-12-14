@@ -1,0 +1,9 @@
+problem_id: TBE-OP-6999
+resolution: proved
+date: 2026-12-14
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbe_op_6999
+notes: "Witnessed by CocountableInterval (the unit interval [0, 1] with the join of its Euclidean and cocountable topologies): pseudocompact, submetrizable, T1, and not regular (hence not completely normal)."
