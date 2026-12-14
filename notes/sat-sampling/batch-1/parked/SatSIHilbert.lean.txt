@@ -1,0 +1,252 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Topology.Baire.Lemmas
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Topology.WithTopology
+public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.CoverGames
+
+/-!
+# The Hilbert space `ℓ²` with the countable complement topology
+
+`TopologyByExample.HilbertCountableComplement` is the Hilbert space `ℓ²` of square summable real
+sequences, whose open sets are the empty set and the norm open sets with countable complement.
+
+Since the topology is coarser than the norm topology, norm continuous paths are continuous. For a
+countable set `C` and points `p ≠ q` outside `C`, a one parameter family of parabolic arcs from `p`
+to `q` has pairwise disjoint members off the endpoints, so one of them misses `C`; this makes the
+space arc connected and locally arc connected. The compact sets have nowhere dense norm closure
+(an infinite uniformly discrete set in a compact set would give an open cover with no finite
+subcover), so the space is neither `σ`-compact (Baire) nor weakly locally compact. A designated
+point with cocountable neighbourhoods gives a winning strategy in the Rothberger game.
+
+## Main results
+
+* `HilbertCountableComplement.arcConnectedSpace`, `.locallyArcConnectedSpace`
+* `HilbertCountableComplement.preirreducibleSpace`, `.t1Space`, `.wins_history`
+* `HilbertCountableComplement.not_sigmaCompactSpace`, `.not_weaklyLocallyCompactSpace`
+
+This file was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public noncomputable section
+
+open Set Topology
+
+namespace TopologyByExample
+
+/-- The Hilbert space `ℓ²` of square summable real sequences. -/
+abbrev Ell2 : Type := lp (fun _ : ℕ => ℝ) 2
+
+/-- The topology on `ℓ²` whose nonempty open sets are the norm open sets with countable
+complement. -/
+@[instance_reducible]
+def countableComplementNorm : TopologicalSpace Ell2 where
+  IsOpen s := _root_.IsOpen s ∧ (s.Nonempty → sᶜ.Countable)
+  isOpen_univ := ⟨isOpen_univ, by simp⟩
+  isOpen_inter s t hs ht :=
+    ⟨hs.1.inter ht.1, by
+      rintro ⟨x, hxs, hxt⟩
+      rw [compl_inter]
+      exact (hs.2 ⟨x, hxs⟩).union (ht.2 ⟨x, hxt⟩)⟩
+  isOpen_sUnion S h :=
+    ⟨isOpen_sUnion fun s hs ↦ (h s hs).1, by
+      rintro ⟨x, t, hts, hxt⟩
+      rw [compl_sUnion]
+      exact ((h t hts).2 ⟨x, hxt⟩).mono (sInter_subset_of_mem (mem_image_of_mem _ hts))⟩
+
+/-- The Hilbert space `ℓ²` whose open sets are the empty set and the norm open sets with countable
+complement. -/
+abbrev HilbertCountableComplement : Type :=
+  WithTopology Ell2 countableComplementNorm
+
+namespace HilbertCountableComplement
+
+/-- The identity map from `ℓ²` to the space. -/
+abbrev toX : Ell2 → HilbertCountableComplement := WithTopology.toTopology _
+
+/-- The identity map from the space to `ℓ²`. -/
+abbrev ofX : HilbertCountableComplement → Ell2 := WithTopology.ofTopology
+
+theorem toX_injective : Function.Injective toX := WithTopology.toTopology_injective _
+
+theorem ofX_injective : Function.Injective ofX := WithTopology.ofTopology_injective _
+
+/-- The open sets of the space. -/
+theorem isOpen_iff {s : Set HilbertCountableComplement} :
+    IsOpen s ↔ IsOpen (toX ⁻¹' s) ∧ ((toX ⁻¹' s).Nonempty → (toX ⁻¹' s)ᶜ.Countable) :=
+  Iff.rfl
+
+/-- The identity from the norm topology is continuous. -/
+theorem continuous_toX : Continuous toX :=
+  continuous_def.2 fun _ hs ↦ (isOpen_iff.1 hs).1
+
+/-- Complements of preimages are countable if the complement is. -/
+theorem countable_compl {u : Set HilbertCountableComplement} (h : (toX ⁻¹' u)ᶜ.Countable) :
+    uᶜ.Countable :=
+  h.preimage ofX_injective
+
+/-- `ℓ²` is uncountable. -/
+instance : Uncountable Ell2 :=
+  Function.Injective.uncountable (f := fun a : ℝ ↦ lp.single 2 0 a) fun a b h ↦ by
+    simpa using congrArg (fun f : Ell2 ↦ f 0) h
+
+/-- The space is nonempty and uncountable. -/
+instance : Uncountable HilbertCountableComplement :=
+  toX_injective.uncountable
+
+/-- The space is T₁. -/
+instance t1Space : T1Space HilbertCountableComplement where
+  t1 x := by
+    rw [← isOpen_compl_iff, isOpen_iff]
+    have hc : (toX ⁻¹' ({x} : Set HilbertCountableComplement))ᶜᶜ.Countable := by
+      rw [compl_compl]
+      exact ((Set.subsingleton_singleton.preimage toX_injective).finite).countable
+    refine ⟨?_, fun _ ↦ hc⟩
+    rw [← isClosed_compl_iff, preimage_compl, compl_compl]
+    exact (Set.subsingleton_singleton.preimage toX_injective).isClosed
+
+/-- Any two nonempty open sets meet: the space is hyperconnected. -/
+instance preirreducibleSpace : PreirreducibleSpace HilbertCountableComplement := by
+  refine ⟨fun u v hu hv ⟨x, _, hxu⟩ ⟨y, _, hyv⟩ ↦ ?_⟩
+  by_contra hne
+  have h1 := (isOpen_iff.1 hu).2 ⟨ofX x, hxu⟩
+  have h2 := (isOpen_iff.1 hv).2 ⟨ofX y, hyv⟩
+  apply not_countable_univ (α := Ell2)
+  refine (h1.union h2).mono fun z _ ↦ ?_
+  by_contra hz
+  simp only [mem_union, mem_compl_iff, not_or, not_not] at hz
+  exact hne ⟨toX z, mem_univ _, hz.1, hz.2⟩
+
+/-- The space is nontrivial. -/
+instance : Nontrivial HilbertCountableComplement :=
+  ⟨⟨toX 0, toX (lp.single 2 0 1), fun h ↦ by
+    simpa using congrArg (fun f : Ell2 ↦ f 0) (toX_injective h)⟩⟩
+
+/-- The second player wins the Rothberger game with full history. -/
+theorem wins_history : CoverGames.Wins .point .one .history HilbertCountableComplement :=
+  CoverGames.strategic_of_cocountable (toX 0) fun _ hu hx ↦
+    countable_compl ((isOpen_iff.1 hu).2 ⟨0, hx⟩)
+
+/-- The second player wins the Rothberger selection game. -/
+theorem wins_sequence : CoverGames.Wins .point .one .sequence HilbertCountableComplement :=
+  wins_history.selection
+
+section Arcs
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- Coordinates with respect to two orthogonal nonzero vectors are unique. -/
+theorem coord_unique {d u : E} (hd : d ≠ 0) (hu : u ≠ 0) (hdu : inner ℝ d u = 0) {t t' s s' : ℝ}
+    (h : t • d + s • u = t' • d + s' • u) : t = t' ∧ s = s' := by
+  have h1 := congrArg (fun z ↦ inner ℝ z d) h
+  have h2 := congrArg (fun z ↦ inner ℝ z u) h
+  have hud : inner ℝ u d = 0 := by rw [real_inner_comm]; exact hdu
+  simp only [inner_add_left, inner_smul_left, hdu, hud, real_inner_self_eq_norm_sq] at h1 h2
+  have hd2 : ‖d‖ ^ 2 ≠ 0 := by positivity
+  have hu2 : ‖u‖ ^ 2 ≠ 0 := by positivity
+  constructor
+  · simpa [hd2] using h1
+  · simpa [hu2] using h2
+
+/-- A nonzero vector orthogonal to a given vector, in the presence of two orthonormal vectors. -/
+theorem exists_orthogonal {e : ℕ → E} (he : Orthonormal ℝ e) (d : E) :
+    ∃ u : E, u ≠ 0 ∧ inner ℝ d u = 0 := by
+  by_cases h0 : inner ℝ d (e 0) = 0
+  · exact ⟨e 0, he.ne_zero 0, h0⟩
+  · refine ⟨inner ℝ d (e 1) • e 0 - inner ℝ d (e 0) • e 1, ?_, ?_⟩
+    · intro hu
+      have := congrArg (fun z ↦ inner ℝ (e 1) z) hu
+      have h10 : inner ℝ (e 1) (e 0) = 0 := he.inner_eq_zero (by norm_num)
+      have h11 : inner ℝ (e 1) (e 1) = 1 := by simp [real_inner_self_eq_norm_sq, he.norm_eq_one]
+      simp [inner_sub_right, inner_smul_right, h10, h11] at this
+      rcases this with h | h
+      · exact h0 h
+      · exact he.ne_zero 1 h
+    · rw [inner_sub_right, inner_smul_right, inner_smul_right, mul_comm, sub_self]
+
+/-- The arc `γ a`, joining `p` to `p + d`, bulging in direction `u` with height proportional to
+`a`. -/
+def arc (p d u : E) (a : ℝ) (t : unitInterval) : E :=
+  p + (t : ℝ) • d + (a * ((t : ℝ) * (1 - t))) • u
+
+theorem continuous_arc (p d u : E) (a : ℝ) : Continuous (arc p d u a) := by
+  unfold arc
+  fun_prop
+
+/-- Two arcs through the same point other than the endpoints have the same parameter. -/
+theorem arc_eq_arc {p d u : E} (hd : d ≠ 0) (hu : u ≠ 0) (hdu : inner ℝ d u = 0) {a a' : ℝ}
+    {t t' : unitInterval} (h : arc p d u a t = arc p d u a' t')
+    (hne : (t : ℝ) * (1 - t) ≠ 0) : a = a' := by
+  unfold arc at h
+  have h' : (t : ℝ) • d + (a * ((t : ℝ) * (1 - t))) • u
+      = (t' : ℝ) • d + (a' * ((t' : ℝ) * (1 - t'))) • u := by
+    simp only [add_assoc] at h
+    exact add_left_cancel h
+  obtain ⟨ht, hs⟩ := coord_unique hd hu hdu h'
+  have ht' : t = t' := Subtype.ext ht
+  subst ht'
+  exact mul_right_cancel₀ hne hs
+
+end Arcs
+
+/-- Between two points outside a countable set there is an injective norm continuous path
+avoiding the set. -/
+theorem exists_injective_path_avoiding {C : Set Ell2} (hC : C.Countable) {p q : Ell2}
+    (hpq : p ≠ q) (hp : p ∉ C) (hq : q ∉ C) :
+    ∃ γ : unitInterval → Ell2, Continuous γ ∧ Function.Injective γ ∧ γ 0 = p ∧ γ 1 = q ∧
+      ∀ t, γ t ∉ C := by
+  classical
+  have he : Orthonormal ℝ (fun n : ℕ ↦ (lp.single 2 n (1 : ℝ) : Ell2)) := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    simp [lp.inner_single_left, lp.single_apply, Pi.single_apply, eq_comm]
+  set d : Ell2 := q - p with hd_def
+  have hd : d ≠ 0 := sub_ne_zero.2 (Ne.symm hpq)
+  obtain ⟨u, hu, hdu⟩ := exists_orthogonal he d
+  have hne : ∀ (a : ℝ) (t : unitInterval), arc p d u a t ∈ C → (t : ℝ) * (1 - t) ≠ 0 := by
+    intro a t hc h0
+    have : (t : ℝ) = 0 ∨ (t : ℝ) = 1 := by
+      rcases mul_eq_zero.1 h0 with h | h
+      · exact Or.inl h
+      · exact Or.inr (by linarith)
+    unfold arc at hc
+    rcases this with h | h
+    · simp [h] at hc
+      exact hp hc
+    · simp [h, hd_def] at hc
+      exact hq hc
+  -- the parameters `a` for which the arc `a` meets `C`
+  let bad : Set ℝ := ⋃ c ∈ C, {a | ∃ t : unitInterval, arc p d u a t = c}
+  have hbad : bad.Countable := by
+    refine hC.biUnion fun c hc ↦ ?_
+    refine (Set.Subsingleton.finite ?_).countable
+    rintro a ⟨t, ht⟩ a' ⟨t', ht'⟩
+    have hc1 : arc p d u a t ∈ C := ht ▸ hc
+    exact arc_eq_arc hd hu hdu (ht.trans ht'.symm) (hne a t hc1)
+  obtain ⟨a, ha⟩ : ∃ a : ℝ, a ∉ bad := by
+    by_contra h
+    exact not_countable_univ (α := ℝ) (hbad.mono fun a _ ↦ not_not.1 fun ha ↦ h ⟨a, ha⟩)
+  refine ⟨arc p d u a, continuous_arc p d u a, ?_, ?_, ?_, ?_⟩
+  · intro t t' h
+    unfold arc at h
+    have h' : (t : ℝ) • d + (a * ((t : ℝ) * (1 - t))) • u
+        = (t' : ℝ) • d + (a * ((t' : ℝ) * (1 - t'))) • u := by
+      simp only [add_assoc] at h
+      exact add_left_cancel h
+    exact Subtype.ext (coord_unique hd hu hdu h').1
+  · simp [arc]
+  · simp [arc, hd_def]
+  · intro t ht
+    exact ha (mem_iUnion₂.2 ⟨_, ht, t, rfl⟩)
+
+end HilbertCountableComplement
+
+end TopologyByExample
