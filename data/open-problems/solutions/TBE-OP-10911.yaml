@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10911
+resolved: true
+answer: "true"
+resolution: proved
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOpOmegaOneOmegaTwoPGroup.curated100Frontier10911
+lean_file: lean/TopologyByExample/OpenProblems/Solutions/TbeOpOmegaOneOmegaTwoPGroup.lean
+notes: >-
+  Witnessed in ZFC by TopologyByExample.OmegaOneOmegaTwoPGroup: the (aleph_1, aleph_2)
+  cocountable-co-aleph_1 Boolean topological P-group is a non-radial anticompact topological group.

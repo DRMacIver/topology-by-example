@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9991
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidDouble.op9991
+notes: >-
+  Embed the space obtained by splitting a free ultrafilter in βℕ into a rigid
+  space. Distinct accumulation cardinals fix the tree vertices, and disjoint
+  marker sets determine the original points. The two compact sheets still have
+  noncompact intersection. The first level of the tree alone has cardinality
+  greater than 2 to the power of the continuum.

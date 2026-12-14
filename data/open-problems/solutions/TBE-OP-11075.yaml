@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11075
+resolved: true
+answer: "false"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11075.not_curated100Frontier11075"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11075.lean"
+notes: >
+  Proves that every non-scattered completely metrizable space has cardinality at least `c`:
+  failure of scatteredness gives a nonempty perfect closed subset, which splits recursively into
+  a vanishing-diameter disjoint Cantor scheme embedding `N -> Bool`. Reusable theorem in
+  `TopologyByExample.Theorems.CompletelyMetrizableScatteredCard`.

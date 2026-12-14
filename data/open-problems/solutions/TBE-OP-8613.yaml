@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8613
+resolution: proved
+date: "2026-12-14"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: "Claude"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8613.op8613
+notes: >-
+  The space has a lower and an upper point for each natural number n, forming the n-th
+  column. A set is open if, whenever it contains the lower point of a column, it contains
+  the upper point of that column and all but finitely many whole columns. The upper
+  points and the unions of cofinitely many columns are regular open and form a base. The
+  unions of the columns with index at least n are open, hence saturated, compact and
+  nonempty, and they decrease to the empty set, so the space is not well-filtered.

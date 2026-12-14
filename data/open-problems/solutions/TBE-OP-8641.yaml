@@ -1,0 +1,18 @@
+problem_id: TBE-OP-8641
+resolution: disproved
+date: "2026-12-14"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: "Claude Fable 5.2"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8641.op8641
+notes: >-
+  Every biconnected space is well-filtered. Given a filtered family of compact
+  saturated sets none of which lies in an open set U, Zorn's lemma gives an
+  irreducible closed set A disjoint from U that meets every member. Call a subset of
+  A big when it contains a nonempty relatively open subset of A. Biconnectedness
+  makes the big sets an ultrafilter on A, each containing the trace of a member of
+  the family. A family of big sets of least cardinality with intersection not big
+  yields a well-ordered decreasing chain of traces with empty intersection, and such
+  a chain has a set that splits every trace, so neither it nor its complement is
+  big. Hence the intersection of the family meets A, so it is not contained in U.

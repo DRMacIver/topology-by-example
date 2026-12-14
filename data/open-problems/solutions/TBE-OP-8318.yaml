@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8318
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidDouble.op8318
+notes: >-
+  Embed the space obtained by splitting a free ultrafilter in βℕ into a rigid
+  space. Distinct accumulation cardinals fix the tree vertices, and disjoint
+  marker sets determine the original points. Each sheet embeds βℕ. Unused
+  first-level branches supply uncountably many disjoint nonempty open sets.

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1972
+resolved: true
+answer: "false"
+resolution: disproved
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp1972And2401.not_dikranjanShakhmatovUniversalGroupWeightTauDimN"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp1972And2401.lean"
+notes: >
+  General weight-tau non-abelian counterpart of TBE-OP-0478 (Dikranjan-Shakhmatov Question 7,
+  OPIT II Ch. 41 p. 390), refuted at tau = aleph_0, n = 1. Proves CozeroCoveringDimLe n X for
+  normal X with CoveringDimLe n X (via finite shrinking, Urysohn closure disjointness in
+  StoneCech X, and finite swelling), embeds R and Circle into H to get a closed copy of [0,1]^2
+  in H, and pushes it via the injective map stoneCechUnit into StoneCech H.

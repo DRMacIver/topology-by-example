@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11140
+resolved: true
+answer: "true"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11040And11140.curated100Frontier11140"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11040And11140.lean"
+notes: >
+  McCord's 6-point Alexandrov space `Fin 3 x Bool` is finite and T_0 (hence scattered), simply
+  connected, and not contractible.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-7688
+resolution: disproved
+date: "2026-12-14"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: "Claude"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp7688.op7688
+notes: >-
+  Every CW-complex is submetrizable. A continuous injection into a space of bounded
+  families indexed by the cells is built by recursion on dimension: the map on the
+  (n-1)-skeleton is extended over each open n-cell along radii, scaled by the radius,
+  and the cell contributes a new coordinate recording the depth and position of the
+  point inside it. Each stage is bounded, continuous on closed cells and injective on
+  the skeleton; the stages stabilise on each closed cell, and the limit is continuous
+  because a CW-complex has the weak topology.

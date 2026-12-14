@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11040
+resolved: true
+answer: "true"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11040And11140.curated100Frontier11040"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11040And11140.lean"
+notes: >
+  McCord's 6-point Alexandrov space `Fin 3 x Bool` (non-Hausdorff suspension of the 4-point
+  circle, minimal finite model of S^2) is finite (hence Noetherian), simply connected (covered by
+  two contractible open charts with path-connected intersection), and not contractible (no beat
+  points, so `{t | H(t, .) = id}` is clopen in `[0, 1]`).

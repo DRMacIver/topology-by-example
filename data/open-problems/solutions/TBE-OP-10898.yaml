@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10898
+resolution: independent
+date: "2026-12-14"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: "Claude"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10898.op10898
+forcing_declaration: TopologyByExample.Forcing.smallPowerAboveContinuumIndependentOfZFC
+notes: >-
+  A space with fewer than continuum many points and weight above the continuum exists
+  exactly when some cardinal κ below the continuum has more than continuum many subsets.
+  A space with κ points has at most 2^κ open sets, which gives one direction. For the
+  other, the pairs (F, 𝒢) with F a finite subset of κ and 𝒢 a finite set of subsets of F
+  form a set of size κ carrying an independent family of 2^κ sets; taken as a subbase it
+  gives a topology with no base of at most continuum many sets. The cardinal statement
+  fails under the continuum hypothesis and holds in a model with ℵ₁ < 𝔠 < 2^ℵ₁, so it is
+  independent of ZFC; the certificate is for the set-theoretic sentence.

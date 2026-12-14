@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10188
+resolution: disproved
+date: "2026-12-14"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: "Claude"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10188.op10188
+notes: >-
+  Every linearly ordered space is countably metacompact, and hence countably paracompact
+  since it is normal. An increasing sequence of open sets G_n covering the space shrinks
+  to closed sets C_n inside G_n that still cover it: call two points equivalent if the
+  interval between them lies in some G_n, choose a point p in each class, and let C_n
+  collect, over all classes, the closures of the convex sets {y : [p, y] lies in G_m}
+  for m at most n that lie in G_n. Each such closure adds at most a supremum and an
+  infimum, so it lies in some later G_n, and C_n is closed because the classes are open.
+  Applied to the finite unions of a countable open cover, such a shrinking gives a
+  point-finite open refinement of the cover.
