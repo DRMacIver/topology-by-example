@@ -10616,7 +10616,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 10, Conjecture 16, p. 191",
       "axioms_or_forcing_note": "ZFC (even consistency of non-normality vs normality of uncountable box products of omega+1 is delicate)",
-      "status_notes": "Open in ZFC as of 2026. Unlike box(omega+1)^omega, even CH does not immediately settle box(omega+1)^{omega_1}; Kunen studied uncountable box products of convergent sequences and normality/paracompactness remains open. Literature check 2026-12-09: reported resolved (no, in ZFC) by L. Brian Lawrence, Failure of normality in the box product of uncountably many real lines, Trans. Amer. Math. Soc. 348 (1996), no. 1, 187-203, DOI 10.1090/S0002-9947-96-01375-X (main theorem, stated in the abstract); caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
+      "status_notes": "Open in ZFC as of 2026. Unlike box(omega+1)^omega, even CH does not immediately settle box(omega+1)^{omega_1}; Kunen studied uncountable box products of convergent sequences and normality/paracompactness remains open. Literature check 2026-12-09: reported resolved (no, in ZFC) by L. Brian Lawrence, Failure of normality in the box product of uncountably many real lines, Trans. Amer. Math. Soc. 348 (1996), no. 1, 187-203, DOI 10.1090/S0002-9947-96-01375-X (main theorem, stated in the abstract); confirmed from the paper (Main Theorem, p. 200); formalised in TopologyByExample.Theorems.Lawrence.Main.",
       "rank": 268,
       "id": "TBE-OP-0268"
     },
@@ -38297,7 +38297,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 4, §3, p. 181",
       "axioms_or_forcing_note": "Open in ZFC; linked to whether box(omega+1)^{omega_1} can be normal.",
-      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). The Handbook asks for paracompactness of a box product of non-pathological factors. This entry takes each factor to be non-discrete.",
+      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). The Handbook asks for paracompactness of a box product of non-pathological factors. This entry takes each factor to be non-discrete, and asks for paracompactness (as the Lean statement does), not normality.",
       "rank": 1258,
       "id": "TBE-OP-1258"
     },
@@ -50635,7 +50635,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 10 (Rudin), Conjecture 16 (paracompactness), p. 191",
       "axioms_or_forcing_note": "Companion to normality of box(omega+1)^{omega_1}; very little is known about uncountable box products in ZFC.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by L. Brian Lawrence, Failure of normality in the box product of uncountably many real lines, Trans. Amer. Math. Soc. 348 (1996), no. 1, 187-203, DOI 10.1090/S0002-9947-96-01375-X, Zbl 0864.54017 (main theorem); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by L. Brian Lawrence, Failure of normality in the box product of uncountably many real lines, Trans. Amer. Math. Soc. 348 (1996), no. 1, 187-203, DOI 10.1090/S0002-9947-96-01375-X, Zbl 0864.54017 (main theorem); confirmed from the paper (Main Theorem, p. 200: the box product is not normal, hence not paracompact); formalised in TopologyByExample.Theorems.Lawrence.Main.",
       "rank": 1698,
       "id": "TBE-OP-1698"
     },

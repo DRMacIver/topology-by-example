@@ -928,6 +928,8 @@ public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Theorems.BoundingScale
 public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
+public import TopologyByExample.Theorems.BoxProduct.Basic
+public import TopologyByExample.Theorems.BoxProduct.OmegaPlusOne
 public import TopologyByExample.Theorems.BridgeClassical
 public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
@@ -1352,6 +1354,12 @@ public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.KatetovMetacompact
 public import TopologyByExample.Theorems.KatetovSequence
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
+public import TopologyByExample.Theorems.Lawrence.Closed
+public import TopologyByExample.Theorems.Lawrence.Code
+public import TopologyByExample.Theorems.Lawrence.Coding
+public import TopologyByExample.Theorems.Lawrence.Main
+public import TopologyByExample.Theorems.Lawrence.PressingDown
+public import TopologyByExample.Theorems.Lawrence.Regressive
 public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LindelofCharacterBound
 public import TopologyByExample.Theorems.LinesWithOrigins

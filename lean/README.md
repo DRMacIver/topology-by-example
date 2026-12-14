@@ -2212,3 +2212,32 @@ The [formal proof index](../notes/connectedness-separation-study/working-notes/f
 and [research account](../notes/connectedness-separation-study/working-notes/research-account.md)
 record the exact endpoints, informal arguments, corrected attempts, and
 remaining separable question.
+
+## Box products and Lawrence's theorem
+
+- `Theorems/BoxProduct/Basic.lean`: the box topology `BoxProduct.boxTopology` (the same body as the
+  copies in the problem statements), its basis and neighbourhoods, comparison with the product
+  topology (`T₁`, `T₂`), criteria for continuity and for being inducing in terms of boxes, and
+  closed embeddings of box products from coordinatewise closed embeddings and from extending a
+  family along an injection of the index set by a constant.
+- `Theorems/BoxProduct/OmegaPlusOne.lean`: `ℕ∞ ≃ₜ OnePoint ℕ`, the basic neighbourhoods `nbhd x k` in
+  a box product of copies of `ℕ∞`, and closed embeddings of such box products (and of their
+  countable-support `Σ`-subspaces) into box products of `OnePoint ℕ` along an injection of the index
+  set.
+- `Theorems/Lawrence/Regressive.lean`: pure ordinal combinatorics of gap-preserving regressive
+  functions on the limits below a limit ordinal (finiteness of the finite-fibre data, the sequence
+  `σ` and the set `τ`, the successor extension, and the structure of an "end" with an infinite fibre).
+- `Theorems/Lawrence/PressingDown.lean`: a regressive function on the limits below `ω₁` has a
+  fibre that is infinite below some limit (Fodor's lemma).
+- `Theorems/Lawrence/Coding.lean`: the coding of neighbourhoods by uncountable (resp. countably
+  infinite, under `2 ^ ℵ₁ = 𝔠`) subsets of `ω₁`, by fresh selection.
+- `Theorems/Lawrence/Code.lean`: codes `(γ, r, u)`, their order and equivalence, the point `pt` of a
+  code in the box product, chains of codes, least disagreement of incomparable codes, and the facts
+  about points of successor codes.
+- `Theorems/Lawrence/Closed.lean`: the open-closed sets `U(c)`, the sets `V(c)`, `D(c)`, `W(c)`, and the
+  closedness of the set of points of nodes, together with open neighbourhoods of node points that
+  miss the points of ends.
+- `Theorems/Lawrence/Main.lean`: Lawrence's theorem (Trans. Amer. Math. Soc. 348 (1996) 187–203):
+  `not_normalSpace_box_omegaPlusOne` (the box product of `ω₁` copies of `ω + 1` is not normal) and,
+  under `2 ^ ℵ₁ = 𝔠`, `not_normalSpace_sigma_box_omegaPlusOne` for its `Σ`-subproduct. The proof is
+  a reorganisation of Lawrence's argument.
