@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0989
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.PfaOca.AutConjugacy.not_op0989_of_pfa"
+forcing_declaration: "TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B literature closure. Under PFA the Open Coloring Axiom holds (SetTheory.oca_of_pfa,
+  proved in the library by an internal two-step forcing argument and a transfer from countable
+  transitive models), and under OCA every autohomeomorphism of the remainder of beta N is trivial
+  (De Bondt, Farah and Vignati, arXiv:2307.06731; earlier results of Shelah-Steprans and
+  Velickovic under PFA and OCA + MA), formalised as OcaTrivial.trivial_of_ocat. The permutation with all cycles of length 6 and the one with cycles of lengths 2 and 3 alternating both induce fixed-point-free autohomeomorphisms of exact order 6, and a trivial conjugacy would carry 6-cycles onto 6-cycles off a finite set, impossible for the second permutation. The statement
+  as printed is the unconditional one from the catalogue entry, so under PFA it fails; the
+  consistency is relative to a supercompact cardinal. Whether the statement is consistent (the
+  source asks it under CH) is not settled here, so this is a half award.

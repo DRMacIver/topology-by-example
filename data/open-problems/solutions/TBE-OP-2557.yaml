@@ -1,22 +1,44 @@
 problem_id: TBE-OP-2557
-resolution: literature_resolution
-side: consistent
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.RudinPContinuumPointsCh.op2557"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the Type B literature closure. W. Rudin (1956; proved in van Mill's chapter of the Handbook
-  of Set-Theoretic Topology, Thm 1.6.5): under CH any two P-points of the remainder of beta N are
-  related by an autohomeomorphism. Under CH every P_c-point is a P-point, so the statement holds in
-  any model of CH. Rudin's theorem was already in the library
-  (TopologyByExample.StoneCechRemainder.exists_homeomorph_pPoints); the transfer to P_c-points is
-  TopologyByExample.StoneCechRemainder.exists_homeomorph_of_pContinuumPoint_of_ch
-  (TopologyByExample/Theorems/PContinuumPointHomogeneity.lean). The same theorem refutes the
-  statement of TBE-OP-3000 under CH (not credited here). The other direction (consistently two
-  P_c-points of different types, e.g. under PFA) is not formalised, so this is a half award.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.RudinPContinuumPointsCh.op2557"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure. W. Rudin (1956; proved in van Mill's chapter of the Handbook
+      of Set-Theoretic Topology, Thm 1.6.5): under CH any two P-points of the remainder of beta N are
+      related by an autohomeomorphism. Under CH every P_c-point is a P-point, so the statement holds in
+      any model of CH. Rudin's theorem was already in the library
+      (TopologyByExample.StoneCechRemainder.exists_homeomorph_pPoints); the transfer to P_c-points is
+      TopologyByExample.StoneCechRemainder.exists_homeomorph_of_pContinuumPoint_of_ch
+      (TopologyByExample/Theorems/PContinuumPointHomogeneity.lean). The same theorem refutes the
+      statement of TBE-OP-3000 under CH (not credited here). The other direction (consistently two
+      P_c-points of different types, e.g. under PFA) is not formalised, so this is a half award.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.PfaOca.PcPoints.not_op2557"
+    forcing_declaration: "TopologyByExample.Forcing.pfaTowerAleph2ConsistentRelativeToSupercompact"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure. Under PFA the Open Coloring Axiom holds
+      (SetTheory.oca_of_pfa), hence every autohomeomorphism of the remainder of beta N is trivial
+      (De Bondt, Farah and Vignati, arXiv:2307.06731; earlier results of Shelah-Steprans and
+      Velickovic), and a trivial autohomeomorphism acts on points by a map N -> N. Under
+      tower number = continuum there are two tower-generated ultrafilters p, q, each a P_c-point of the remainder of beta N,
+      with q not the image of p under any map N -> N (TowerUltrafilter.exists_pair_points, a
+      transfinite recursion of length t = c in the library). The consistency is of
+      PFA + t = c + c = aleph_2, relative to a supercompact cardinal
+      (Forcing.pfaTowerAleph2ConsistentRelativeToSupercompact). The question is catalogued from Hart and van Mill, Problems on beta N (arXiv:2205.11204, Topology Appl. 364 (2025) 109092), Question 9 with comments; together with the CH half award this makes the statement independent of ZFC (relative to a supercompact cardinal for the second half). The construction of the two points is a standard tower recursion, written out here without a checked citation.
