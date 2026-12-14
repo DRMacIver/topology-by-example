@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8643
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SphereSigns.op8643
+notes: >-
+  Use the finite poset of signed supports of points on the two-sphere. Tietze
+  extension of the signed coordinate parts followed by normalization lifts
+  maps with prescribed values on closed sets. This gives simple connectivity
+  and preserves a nontrivial higher homotopy class.
