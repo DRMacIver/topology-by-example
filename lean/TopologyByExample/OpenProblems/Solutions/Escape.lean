@@ -12,11 +12,12 @@ import TopologyByExample.Spaces.OmegaOne
 /-!
 # Sequentially compact factors with a prescribed missing ultrafilter limit
 
-TBE-OP-0011, the negative direction under CH. For the CH counterexample see
+A formalisation of the known CH counterexample (the negative direction under CH) related to
+TBE-OP-0011, due to
 J. E. Vaughan, *Products of perfectly normal, sequentially compact spaces*,
 J. London Math. Soc. (2) 14 (1976), 517–520, doi:10.1112/jlms/s2-14.3.517.
-We give a direct construction in a Boolean cube. We do not address the ZFC
-question or consistency of the positive direction.
+We give a direct construction in a Boolean cube. This does not resolve TBE-OP-0011: we do not
+address the ZFC question or consistency of the positive direction.
 
 For each free ultrafilter on the naturals build a space whose distinguished sequence
 cannot converge along it. Under CH, schedule the sequences of countable ordinals so
