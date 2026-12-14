@@ -5,8 +5,9 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.ShelahOpen.Assembly
-public import TopologyByExample.OpenProblems.Solutions.ShelahOpen.Singular
+public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions
+public import TopologyByExample.Theorems.NumberOfOpenSets.CountablePower
+public import TopologyByExample.Theorems.NumberOfOpenSets.Singular
 public import TopologyByExample.OpenProblems.Solutions.ShelahWeight.Bound
 
 /-!
@@ -27,8 +28,8 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp0033
 /-- The number of open sets of an infinite compact Hausdorff space is a fixed
 point of countable cardinal exponentiation. -/
 theorem proved : CardinalInvariantsAndPartitions.DeGrootOpenSetCountPowerOmegaCompactT2 := by
-  apply ShelahAssembly.catalogue_of_weight_spread
   intro X _ _ _ _
-  exact ShelahWeight.weight_power_bound (fun hs hl => ShelahSingular.attained X hs hl)
+  exact ShelahAssembly.countable_power_of_weightSpread X
+    (ShelahWeight.weight_power_bound (fun hs hl => ShelahSingular.attained X hs hl))
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp0033

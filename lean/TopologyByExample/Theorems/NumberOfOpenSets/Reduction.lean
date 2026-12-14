@@ -5,9 +5,9 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.ShelahOpen.Splitting
-public import TopologyByExample.OpenProblems.Solutions.ShelahOpen.Fibers
-public import TopologyByExample.OpenProblems.Solutions.ShelahOpen.Products
+public import TopologyByExample.Theorems.NumberOfOpenSets.Splitting
+public import TopologyByExample.Theorems.NumberOfOpenSets.Fibers
+public import TopologyByExample.Theorems.NumberOfOpenSets.Products
 
 /-!
 # Reducing the count of open sets to powers of the weight
@@ -21,7 +21,7 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 
 open Cardinal Set Function TopologicalSpace
 open TopologyByExample.Cardinals
-namespace TopologyByExample.OpenProblems.ShelahReduction
+namespace TopologyByExample.ShelahReduction
 
 variable {X : Type} [TopologicalSpace X]
 
@@ -70,6 +70,7 @@ theorem family_bound {E K : Type} (sets : E → Set K) (hinj : Injective sets) {
 noncomputable def discretePowers (X : Type) [TopologicalSpace X] :=
   ⨆ D : {s : Set X // IsDiscrete s}, (weight X) ^ #D.val
 
+/-- The weight is at most the supremum of its powers over discrete subspaces. -/
 theorem weight_le_discretePowers [Nonempty X] : weight X ≤ discretePowers X := by
   let x : X := Classical.choice inferInstance
   let D : {s : Set X // IsDiscrete s} := ⟨{x},isDiscrete_iff_discreteTopology.mpr inferInstance⟩
@@ -131,11 +132,12 @@ theorem weight_power_admissible {B : Set (ShelahOpenFibers.O X)}
 /-- The compact open-set count equation follows once countable sequences of the
 weight powers indexed by discrete-subspace sizes stay below the open-set count. -/
 theorem of_discrete_powers (X : Type) [TopologicalSpace X] [T2Space X] [CompactSpace X] [Infinite X]
-    (hyp : (discretePowers X) ^ ℵ₀ ≤ openSetCount X) : (openSetCount X) ^ ℵ₀ = openSetCount X := by
+    (hyp : (discretePowers X) ^ ℵ₀ ≤ #{U : Set X | IsOpen U}) :
+    (#{U : Set X | IsOpen U}) ^ ℵ₀ = #{U : Set X | IsOpen U} := by
   classical
   apply le_antisymm _ (self_le_power _ one_le_aleph0)
   by_contra! hbad
-  let M := openSetCount X
+  let M := #{U : Set X | IsOpen U}
   obtain ⟨A,ha,hm,hb,hs⟩ := ShelahOpenCount.critical_sequence
       (ShelahOpenCount.continuum_bound X) hbad
   have : ∀ n, Nonempty (A n) := ha
@@ -198,4 +200,4 @@ theorem of_discrete_powers (X : Type) [TopologicalSpace X] [T2Space X] [CompactS
          _ = _ := by simp
   exact (mul_lt_of_lt hωL.le hAL (mul_lt_of_lt hωL.le (hP.trans_lt hωL) hUL)).not_ge (hLM.trans hup)
 
-end TopologyByExample.OpenProblems.ShelahReduction
+end TopologyByExample.ShelahReduction

@@ -5,8 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.ShelahOpen.Directed
-public import TopologyByExample.OpenProblems.Solutions.ShelahOpen.Thin
+public import TopologyByExample.Theorems.NumberOfOpenSets.Directed
+public import TopologyByExample.Theorems.NumberOfOpenSets.Thin
 public import Mathlib.Topology.UrysohnsLemma
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.SetTheory.Ordinal.FundamentalSequence
@@ -26,10 +26,12 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 
 open Cardinal Set Function Order
 open TopologyByExample.Cardinals
-namespace TopologyByExample.OpenProblems.ShelahSingular
+namespace TopologyByExample.ShelahSingular
 
 variable {X : Type} [TopologicalSpace X]
 
+/-- For a discrete subset `D` of a normal `T₁` space `X` there is a continuous map
+`X → (D → ℝ)` that is injective on `D`. -/
 theorem projection [T1Space X] [NormalSpace X] (D : Set X) (hd : IsDiscrete D) :
     ∃ p : X → D → ℝ, Continuous p ∧ InjOn p D := by
   classical
@@ -172,6 +174,8 @@ theorem blocks [T2Space X] [CompactSpace X]
     · simpa only [eqn j] using hy
 
 
+/-- In a compact Hausdorff space whose spread is a singular strong limit cardinal, the
+spread is attained by a discrete subspace. -/
 theorem attained (X : Type) [TopologicalSpace X] [T2Space X] [CompactSpace X]
     (hs : (spread X).IsSingular) (hl : (spread X).IsStrongLimit) :
     ∃ E : Set X, IsDiscrete E ∧ spread X ≤ #E := by
@@ -189,4 +193,4 @@ theorem attained (X : Type) [TopologicalSpace X] [T2Space X] [CompactSpace X]
   obtain ⟨i,hi⟩ := cof _ (hn E hd)
   exact hi.not_ge (hE i)
 
-end TopologyByExample.OpenProblems.ShelahSingular
+end TopologyByExample.ShelahSingular

@@ -5,8 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.ShelahOpen.Splitting
-public import TopologyByExample.OpenProblems.Solutions.ShelahOpen.Reduction
+public import TopologyByExample.Theorems.NumberOfOpenSets.Splitting
+public import TopologyByExample.Theorems.NumberOfOpenSets.Reduction
 public import Mathlib.SetTheory.Cardinal.Regular
 
 /-!
@@ -21,7 +21,7 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 @[expose] public section
 
 open Set Cardinal Function
-namespace TopologyByExample.OpenProblems.ShelahDirected
+namespace TopologyByExample.ShelahDirected
 variable {X : Type} [TopologicalSpace X]
 
 /-- A discrete subspace, recorded as a subset together with its discreteness proof. -/
@@ -85,6 +85,9 @@ theorem discrete_subset {s t : Set X} (hs : IsDiscrete s) (ht : t ⊆ s) : IsDis
     obtain rfl : y = x := hy
     exact ⟨(show y ∈ v ∩ s from hh ▸ mem_singleton _).1,hx⟩
 
+/-- Given the countable-cofinality case of the free-set theorem, in an infinite compact
+Hausdorff space every countable family of discrete subspaces is dominated in size by a
+single discrete subspace. -/
 theorem directed_of_free_set_sequence [Infinite X] [T2Space X] [CompactSpace X]
     (hfree : FreeSetSequence) : CountablyDirected X := by
   classical
@@ -208,4 +211,4 @@ theorem directed_of_free_set_sequence [Infinite X] [T2Space X] [CompactSpace X]
     exact hi.not_ge ((mk_le_mk_of_subset (subset_iUnion (fun j => (D j).val) i)).trans
         (hYZ.trans_eq hm.symm))
 
-end TopologyByExample.OpenProblems.ShelahDirected
+end TopologyByExample.ShelahDirected

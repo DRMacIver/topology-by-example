@@ -5,7 +5,6 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions
 public import TopologyByExample.Cardinals.Basic
 public import Mathlib.Order.Zorn
 
@@ -20,7 +19,7 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 @[expose] public section
 
 open Set Function Cardinal
-namespace TopologyByExample.OpenProblems.ShelahOpenFibers
+namespace TopologyByExample.ShelahOpenFibers
 
 /-- The type of open subsets of the space. -/
 abbrev O (X : Type) [TopologicalSpace X] := {s : Set X // IsOpen s}
@@ -159,7 +158,7 @@ theorem partial_fiber_bound {B T : Set (O X)} {P : Set X} (hb : RefinesOff B P) 
   exact (mk_le_of_injective inj).trans_eq (by simp)
 
 theorem piece_product_le_open (B : Set (O X)) (T : admissible B) :
-    prod (fun v : T.val => #(Piece T.val v)) ≤ openSetCount X := by
+    prod (fun v : T.val => #(Piece T.val v)) ≤ #{U : Set X | IsOpen U} := by
   rw [← mk_pi]
   apply mk_le_of_injective (f := reconstruct T.val)
   intro a b h
@@ -168,8 +167,10 @@ theorem piece_product_le_open (B : Set (O X)) (T : admissible B) :
   apply Subtype.ext
   rw [← trace_reconstruct T.val a v,h,trace_reconstruct]
 
+/-- The number of open sets is at most the sum, over admissible families `T`, of
+`2 ^ #P` times the product of the pieces of `T`. -/
 theorem count_le_partial_sum (B : Set (O X)) (P : Set X) (hb : RefinesOff B P) :
-    openSetCount X ≤ sum (fun T : admissible B =>
+    #{U : Set X | IsOpen U} ≤ sum (fun T : admissible B =>
       #(Set P) * prod (fun v : T.val => #(Piece T.val v))) := by
   classical
   choose t ht using exists_max_good B
@@ -182,4 +183,4 @@ theorem count_le_partial_sum (B : Set (O X)) (P : Set X) (hb : RefinesOff B P) :
     _ = _ := mk_sigma _
     _ ≤ _ := sum_le_sum _ _ fun _ => partial_fiber_bound hb
 
-end TopologyByExample.OpenProblems.ShelahOpenFibers
+end TopologyByExample.ShelahOpenFibers

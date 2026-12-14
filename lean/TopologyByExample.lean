@@ -456,6 +456,8 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.MarkedWordSpace
+public import TopologyByExample.Spaces.RigidCubeQuotient.Properties
+public import TopologyByExample.Spaces.RigidCubeQuotient.Puncture
 public import TopologyByExample.Spaces.SigmaProduct.Basic
 public import TopologyByExample.Spaces.SigmaProduct.FiniteDiscrete
 public import TopologyByExample.Spaces.SigmaProduct.LargeIndex
@@ -1017,6 +1019,7 @@ public import TopologyByExample.Theorems.DomainTheoryMainClosures
 public import TopologyByExample.Theorems.EllentuckCountableMetacompactness
 public import TopologyByExample.Theorems.FamilyMainClosures
 public import TopologyByExample.Theorems.GeneralTopologyDefinitions
+public import TopologyByExample.Theorems.HajnalFreeSet
 public import TopologyByExample.Theorems.IncidenceRealisation
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
 public import TopologyByExample.Theorems.MediumCluster1MainClosures
@@ -1029,6 +1032,8 @@ public import TopologyByExample.Theorems.MediumCluster7MainClosures
 public import TopologyByExample.Theorems.MediumCluster8MainClosures
 public import TopologyByExample.Theorems.MediumCluster9MainClosures
 public import TopologyByExample.Theorems.NewHelperBaseMainClosures
+public import TopologyByExample.Theorems.NumberOfOpenSets.CountablePower
+public import TopologyByExample.Theorems.NumberOfOpenSets.Singular
 public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
 public import TopologyByExample.Theorems.PolishBiconnectedSeparators
 public import TopologyByExample.Theorems.CompactBihomogeneity

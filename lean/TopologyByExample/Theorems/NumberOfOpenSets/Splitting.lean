@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions
+public import TopologyByExample.Cardinals.Basic
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.Topology.NatEmbedding
 public import Mathlib.Topology.DerivedSet
@@ -25,7 +25,7 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 
 open Cardinal Set Topology TopologicalSpace Function Filter
 open scoped Cardinal
-namespace TopologyByExample.OpenProblems.ShelahOpenCount
+namespace TopologyByExample.ShelahOpenCount
 
 /-- The type of open subsets of the space. -/
 abbrev O (X : Type) [TopologicalSpace X] := {s : Set X // IsOpen s}
@@ -58,7 +58,7 @@ theorem injective_glue {X ι : Type} [TopologicalSpace X] (u : ι → O X)
 
 theorem prod_open_le {X ι : Type} [TopologicalSpace X] (u : ι → O X)
     (h : Pairwise fun i j => Disjoint (u i).val (u j).val) :
-    prod (fun i => #(inside (u i))) ≤ openSetCount X := by
+    prod (fun i => #(inside (u i))) ≤ #{U : Set X | IsOpen U} := by
   rw [← mk_pi]
   exact mk_le_of_injective (injective_glue u h)
 
@@ -81,6 +81,8 @@ theorem prod_power_nat (A : ℕ → Type) (hm : Monotone fun n => #(A n)) :
 def largePoints {X : Type} [TopologicalSpace X] (κ : Cardinal) : Set X :=
   {x | ∀ u : O X, x ∈ u.val → κ ≤ #(inside u)}
 
+/-- In a compact Hausdorff space, for a decreasing sequence of infinite sets `P n` there are
+pairwise disjoint open sets `U n` with each `U n` meeting `P n`. -/
 theorem disjoint_meeting_nested {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
     (P : ℕ → Set X) (hdec : Antitone P) (hinf : ∀ n, (P n).Infinite) :
     ∃ U : ℕ → O X, (∀ n, ((P n) ∩ (U n).val).Nonempty) ∧
@@ -118,7 +120,7 @@ theorem disjoint_meeting_nested {X : Type} [TopologicalSpace X] [T2Space X] [Com
 
 theorem finite_locus_at_some_stage {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
     (A : ℕ → Type) [hA : ∀ n, Nonempty (A n)] (hm : Monotone fun n => #(A n))
-    (hbad : openSetCount X < (⨆ n, #(A n)) ^ ℵ₀) :
+    (hbad : #{U : Set X | IsOpen U} < (⨆ n, #(A n)) ^ ℵ₀) :
     ∃ n, (largePoints (X := X) #(A n)).Finite := by
   by_contra! hn
   let P := fun n => largePoints (X := X) #(A n)
@@ -141,6 +143,9 @@ theorem finite_locus_at_some_stage {X : Type} [TopologicalSpace X] [T2Space X] [
     _ ≤ _ := prod_le_prod _ _ hc
     _ ≤ _ := prod_open_le U hd
 
+/-- If an infinite cardinal `M ≥ ℵ₀ ^ ℵ₀` satisfies `M < M ^ ℵ₀`, there is an increasing
+sequence of infinite cardinals, each with countable power at most `M`, whose supremum has
+countable power above `M`. -/
 theorem critical_sequence {M : Cardinal.{0}} (hM : ℵ₀ ^ ℵ₀ ≤ M) (hbad : M < M ^ ℵ₀) :
     ∃ A : ℕ → Type, (∀ n, Nonempty (A n)) ∧ Monotone (fun n => #(A n)) ∧
       (∀ n, ℵ₀ ≤ #(A n) ∧ #(A n) ^ ℵ₀ ≤ M) ∧ M < (⨆ n, #(A n)) ^ ℵ₀ := by
@@ -216,8 +221,9 @@ theorem critical_sequence {M : Cardinal.{0}} (hM : ℵ₀ ^ ℵ₀ ≤ M) (hbad 
   · intro n
     exact ⟨ha n,hmin ((hcard n).trans_lt (add_lt_of_lt hm.le hm (hi _)))⟩
 
+/-- An infinite Hausdorff space has at least `ℵ₀ ^ ℵ₀` open subsets. -/
 theorem continuum_bound (X : Type) [TopologicalSpace X] [Infinite X] [T2Space X] :
-    ℵ₀ ^ ℵ₀ ≤ openSetCount X := by
+    ℵ₀ ^ ℵ₀ ≤ #{U : Set X | IsOpen U} := by
   obtain ⟨U,hi,ho,hd⟩ := exists_seq_infinite_isOpen_pairwise_disjoint X
   let u (n : ℕ) : O X := ⟨U n,ho n⟩
   have hb (n : ℕ) : 2 ≤ #(inside (u n)) := by
@@ -236,4 +242,4 @@ theorem inside_mono {X : Type} [TopologicalSpace X] {u v : O X} (hu : u.val ⊆ 
   exact mk_le_of_injective (f := enc) fun _ _ e =>
       Subtype.ext (congrArg (fun s : inside v => s.val) e)
 
-end TopologyByExample.OpenProblems.ShelahOpenCount
+end TopologyByExample.ShelahOpenCount

@@ -5,13 +5,15 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.ShelahOpen.Directed
-public import TopologyByExample.OpenProblems.Solutions.ShelahOpen.FreeSet
+public import TopologyByExample.Theorems.NumberOfOpenSets.Directed
+public import TopologyByExample.Theorems.HajnalFreeSet
 
 /-!
 # Countable powers of the number of open subsets
 
-The compact Hausdorff case of Shelah, Sh:233, Conclusion 2.13(2).
+The compact Hausdorff case of Shelah, Sh:233, Conclusion 2.13(2): if the weight-and-spread
+inequality of Lemma 2.14 holds, then the number of open subsets of an infinite compact Hausdorff
+space is a fixed point of countable exponentiation.
 
 This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 -/
@@ -19,7 +21,7 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 @[expose] public section
 
 open Cardinal Set Function
-namespace TopologyByExample.OpenProblems.ShelahAssembly
+namespace TopologyByExample.ShelahAssembly
 
 open ShelahDirected ShelahReduction
 variable {X : Type} [TopologicalSpace X]
@@ -28,7 +30,8 @@ variable {X : Type} [TopologicalSpace X]
 noncomputable def discreteSubsetPowers (X : Type) [TopologicalSpace X] :=
   ⨆ D : DSet X, (2 : Cardinal) ^ #D.val
 
-theorem discrete_power_le_open (D : DSet X) : 2 ^ #D.val ≤ openSetCount X := by
+/-- Every subset of a discrete subspace is the trace of an open set. -/
+theorem discrete_power_le_open (D : DSet X) : 2 ^ #D.val ≤ #{U : Set X | IsOpen U} := by
   let restrict (u : ShelahOpenCount.O X) := (Subtype.val : D.val → X) ⁻¹' u.val
   have hs : Surjective restrict := by
     intro t
@@ -51,11 +54,15 @@ theorem discrete_power_le_open (D : DSet X) : 2 ^ #D.val ≤ openSetCount X := b
 def WeightSpread (X : Type) [TopologicalSpace X] : Prop :=
   discretePowers X ≤ discreteSubsetPowers X
 
+/-- The weight-and-spread inequality and countable directedness of discrete sizes make the
+number of open sets of an infinite compact Hausdorff space a fixed point of `· ^ ℵ₀`. -/
 theorem of_weight_spread (X : Type) [TopologicalSpace X] [T2Space X] [CompactSpace X] [Infinite X]
-    (hw : WeightSpread X) (hc : CountablyDirected X) : (openSetCount X) ^ ℵ₀ = openSetCount X := by
+    (hw : WeightSpread X) (hc : CountablyDirected X) :
+    (#{U : Set X | IsOpen U}) ^ ℵ₀ = #{U : Set X | IsOpen U} := by
   have : Nonempty (DSet X) := ⟨(countable_discrete (X := X)).choose⟩
   by_contra hh
-  have hbad := lt_of_le_of_ne (self_le_power (openSetCount X) one_le_aleph0) (Ne.symm hh)
+  have hbad :=
+    lt_of_le_of_ne (self_le_power (#{U : Set X | IsOpen U}) one_le_aleph0) (Ne.symm hh)
   obtain ⟨A,_,_,hb,hs⟩ := ShelahOpenCount.critical_sequence (ShelahOpenCount.continuum_bound X) hbad
   let L := ⨆ n, #(A n)
   have hcL : L ≤ discretePowers X := by
@@ -83,13 +90,13 @@ theorem of_weight_spread (X : Type) [TopologicalSpace X] [T2Space X] [CompactSpa
     _ = 2 ^ #E.val := by rw [← power_mul,mul_comm,aleph0_mul_eq hi]
     _ ≤ _ := discrete_power_le_open E
 
-theorem catalogue_of_weight_spread
-    (hw : ∀ (X : Type) [TopologicalSpace X] [Infinite X] [T2Space X] [CompactSpace X],
-        WeightSpread X) :
-    CardinalInvariantsAndPartitions.DeGrootOpenSetCountPowerOmegaCompactT2 := by
-  intro X _ _ _ _
-  apply of_weight_spread X (hw X)
-  exact directed_of_free_set_sequence fun Z F κ hi hF _ r hr reg bounds sup =>
-    TopologyByExample.Hajnal.countable_cofinal_free_set Z F κ hi hF r hr reg bounds sup
+/-- In an infinite compact Hausdorff space satisfying the weight-and-spread inequality, the
+number of open sets is a fixed point of countable exponentiation. -/
+theorem countable_power_of_weightSpread (X : Type) [TopologicalSpace X] [T2Space X]
+    [CompactSpace X] [Infinite X]
+    (hw : WeightSpread X) : (#{U : Set X | IsOpen U}) ^ ℵ₀ = #{U : Set X | IsOpen U} :=
+  of_weight_spread X hw <| directed_of_free_set_sequence
+    fun Z F κ hi hF _ r hr reg bounds sup =>
+      TopologyByExample.Hajnal.countable_cofinal_free_set Z F κ hi hF r hr reg bounds sup
 
-end TopologyByExample.OpenProblems.ShelahAssembly
+end TopologyByExample.ShelahAssembly

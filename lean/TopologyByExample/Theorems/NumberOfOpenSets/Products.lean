@@ -22,7 +22,7 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 @[expose] public section
 
 open Set Cardinal Function
-namespace TopologyByExample.OpenProblems.ShelahProducts
+namespace TopologyByExample.ShelahProducts
 
 variable {I : Type} (A : I → Type)
 
@@ -63,6 +63,8 @@ theorem exists_packing : ∃ s : Set (Block A), Packing A s ∧ (⋃ b ∈ s, ce
   have hmem : b ∈ s := hs.2 hnew (subset_insert _ _) (mem_insert _ _)
   exact Set.disjoint_left.mp (dis b hmem) (mem_range_self 0) (mem_range_self 0)
 
+/-- If every factor's countable power and the product itself are at most an infinite
+cardinal `M`, then so is the countable power of the product. -/
 theorem pack_product_power {M : Cardinal} (hi : ℵ₀ ≤ M) (hA : ∀ i, Nonempty (A i))
     (hf : ∀ i, #(A i) ^ ℵ₀ ≤ M) (hp : #(∀ i, A i) ≤ M) :
     (#(∀ i, A i)) ^ ℵ₀ ≤ M := by
@@ -181,6 +183,7 @@ theorem cofinal_truncation {m d e : Cardinal.{0}} (hm : ℵ₀ ≤ m) (hbad : m 
 /-- The smallest base whose d-th power reaches b. -/
 noncomputable def root (b d : Cardinal.{0}) := sInf {c | b ≤ c ^ d}
 
+/-- Basic properties of the least `d`-th root `root b d` of `b` when `b < b ^ d`. -/
 theorem root_laws {b d : Cardinal.{0}} (hd : ℵ₀ ≤ d) (hb : b < b ^ d) :
     root b d ≤ b ∧ b ≤ (root b d) ^ d ∧ (root b d) ^ d = b ^ d ∧
     ∀ c < root b d, c ^ d < root b d := by
@@ -351,4 +354,4 @@ theorem product_is_power {b : Cardinal.{0}} (hb : ℵ₀ ≤ b) (hA : ∀ i, Non
          _ ≤ _ := cardinal_restrict A hA e
   exact ⟨#J,hJ,mk_set_le _,le_antisymm hbound ((power_le_power_right hbig.le).trans hfix)⟩
 
-end TopologyByExample.OpenProblems.ShelahProducts
+end TopologyByExample.ShelahProducts

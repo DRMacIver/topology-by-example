@@ -5,9 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.RigidCubeQuotient.Interval
+public import TopologyByExample.Spaces.RigidCubeQuotient.Properties
+public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
 import TopologyByExample.Spaces.PuncturedRigidSquareSum
-import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
+import TopologyByExample.Theorems.HajnalFreeSet
 import TopologyByExample.Theorems.TriageBatch10Theorems
 
 /-!
@@ -15,7 +16,11 @@ import TopologyByExample.Theorems.TriageBatch10Theorems
 
 The origin has a singleton fiber. Removing its image leaves a rigid, locally compact,
 arc-connected, locally arc-connected space. The images of the unit vectors in the free
-coordinates form a closed discrete subspace.
+coordinates form a closed discrete subspace. Each row has countably many distinguished unit
+vectors, and a choice of basic neighborhoods of all of them uses only countably many other rows.
+Hajnal's free-set lemma chooses one row per level so that the chosen neighborhoods impose
+compatible requirements; this shows that the puncture is neither normal nor countably
+metacompact.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 Deklan Webster.
@@ -25,9 +30,9 @@ Deklan Webster.
 
 open Topology Set Function Filter TopologicalSpace Cardinal
 
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp6663.Puncture
+namespace TopologyByExample.RigidCubeQuotient.Puncture
 
-open RigidCubeQuotient RigidCellLabels CompactHausdorff
+open RigidCellLabels CompactHausdorff
 
 /-- The point removed from the quotient. -/
 def origin : RigidCubeQuotient.Continuum := endpoints.proj (fun _ ↦ 0)
@@ -36,18 +41,18 @@ def origin : RigidCubeQuotient.Continuum := endpoints.proj (fun _ ↦ 0)
 abbrev X := ↥({origin}ᶜ : Set RigidCubeQuotient.Continuum)
 
 /-- The puncture is an open subspace of a compact Hausdorff space. -/
-theorem locallyCompact : LocallyCompactSpace X :=
+theorem locallyCompactSpace : LocallyCompactSpace X :=
   isClosed_singleton.isOpen_compl.locallyCompactSpace
 
 /-- Every homeomorphism of the puncture extends to the compact quotient. -/
-theorem rigid : RigidSpace X := by
+theorem rigidSpace : RigidSpace X := by
   have : RigidSpace RigidCubeQuotient.Continuum := Continuum.rigid
   exact ⟨fun h ↦ Homeomorph.ext fun x ↦
     Subtype.ext ((RigidSpace.puncture_homeomorph h).2 x)⟩
 
 /-- Raising all coordinates to a common lower bound joins any nonzero vector to the top
 of the cube through nonzero vectors. -/
-theorem arc : ArcConnectedSpace X := by
+theorem arcConnectedSpace : ArcConnectedSpace X := by
   suffices PathConnectedSpace X from arcConnectedSpace_of_t2_pathPreconnected
   apply isPathConnected_iff_pathConnectedSpace.mp
   have ht : endpoints.proj (fun _ ↦ 1) ≠ origin := by
@@ -71,24 +76,21 @@ theorem arc : ArcConnectedSpace X := by
   exact le_antisymm ((le_max_left _ _).trans_eq (congrFun hzero i)) (unitInterval.nonneg _)
 
 /-- Local arc connectedness survives the puncture. -/
-theorem local_arc : LocallyArcConnectedSpace X := by
+theorem locallyArcConnectedSpace : LocallyArcConnectedSpace X := by
   have : LocallyPathConnectedSpace RigidCubeQuotient.Continuum := Continuum.locallyPathConnected
   have : LocallyPathConnectedSpace X := isClosed_singleton.isOpen_compl.locallyPathConnectedSpace
   exact locallyArcConnectedSpace_of_t2_locallyPathConnected
 
-private theorem no_weight : ¬WeightAtMostContinuum RigidCubeQuotient.Continuum :=
-  fun _ ↦ Continuum.large.not_ge weightAtMostContinuum_t0_cardinalityAtMostTwoToContinuum
-
 /-- Removing a point still leaves a copy of the Stone–Čech compactification of the naturals. -/
-theorem beta : ContainsBetaNat X := by
+theorem containsBetaNat : ContainsBetaNat X := by
   have : DyadicSpace RigidCubeQuotient.Continuum := Continuum.dyadic
   let e : OnePoint X ≃ₜ RigidCubeQuotient.Continuum :=
     OnePoint.equivOfIsEmbeddingOfRangeEq origin Subtype.val IsEmbedding.subtypeVal Subtype.range_val
   exact onePoint_containsBetaNat_reflects ((Homeomorph.containsBetaNat_iff e).mpr
-    (dyadic_not_weightAtMostContinuum_containsBetaNat no_weight))
+    (dyadic_not_weightAtMostContinuum_containsBetaNat Continuum.not_weightAtMostContinuum))
 
 /-- A countable dense subset of the puncture would give one in the full space. -/
-theorem no_sep : ¬SeparableSpace X := by
+theorem not_separableSpace : ¬SeparableSpace X := by
   intro h
   obtain ⟨D, hc, hd⟩ := exists_countable_dense X
   have : SeparableSpace RigidCubeQuotient.Continuum := by
@@ -98,7 +100,7 @@ theorem no_sep : ¬SeparableSpace X := by
     have hm := image_closure_subset_closure_image continuous_subtypeVal
       (mem_image_of_mem Subtype.val (hd (⟨x, he⟩ : X)))
     exact closure_mono (subset_insert _ _) hm
-  exact no_weight separable_regular_weightAtMostContinuum
+  exact Continuum.not_weightAtMostContinuum separable_regular_weightAtMostContinuum
 
 open Classical in
 /-- The unit vector on a marked row. -/
@@ -157,7 +159,7 @@ theorem closed_points (S : Set (CellIndex × ℕ)) : IsClosed (point '' S) := by
   exact (endpoints.continuous_proj.isClosedMap _ (closed_spikes S)).preimage continuous_subtypeVal
 
 /-- The closed discrete set of unit vectors witnesses failure of limit point compactness. -/
-theorem no_limit : ¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
+theorem not_limitPointCompact : ¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
   intro h
   have : Nonempty CellIndex := ⟨a₀⟩
   obtain ⟨x, hx⟩ := h (range point) (infinite_range_of_injective point_injective)
@@ -167,4 +169,93 @@ theorem no_limit : ¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) := 
     accPt_iff_nhds.mp hx _ ((closed_points S).isOpen_compl.mem_nhds hne)
   exact hn ⟨s, he, rfl⟩
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp6663.Puncture
+
+/-- Choose a sequence of rows so no selected row occurs among the coordinates used at
+another selected row. -/
+private theorem free_rows (F : CellIndex → ℕ → Finset Coord) :
+    ∃ r : ℕ → CellIndex, ∀ n m, n ≠ m → Sum.inl (r m, m) ∉ F (r n) n := by
+  let labelOf : Coord → CellIndex := Sum.elim Prod.fst Sigma.fst
+  let H (a : CellIndex) := ⋃ n, labelOf '' (F a n : Set Coord)
+  have hc (a : CellIndex) : #(H a) ≤ ℵ₀ := mk_le_aleph0_iff.mpr
+    (countable_iUnion fun n ↦ (F a n).countable_toSet.image labelOf).to_subtype
+  obtain ⟨S, hS, hfree⟩ := Hajnal.regular_free_subset (I := ℝ) H ℵ₀ (Order.succ 𝔠)
+    le_rfl (by rw [mk_real]; exact aleph0_lt_continuum)
+    (by rw [mk_real]; exact Order.lt_succ _)
+    (isRegular_succ aleph0_le_continuum) (Order.succ_le_of_lt continuum_lt_index) hc
+  have : Infinite S := infinite_iff.mpr
+    (aleph0_le_continuum.trans ((Order.lt_succ _).le.trans_eq hS.symm))
+  let f := Infinite.natEmbedding S
+  refine ⟨fun n ↦ (f n).val, fun n m hnm hm ↦ ?_⟩
+  exact hfree (f n).property (f m).property
+    (fun he ↦ hnm (f.injective (Subtype.ext he)))
+    (mem_iUnion.mpr ⟨n, ⟨_, hm, rfl⟩⟩)
+
+/-- If the nth open set contains the nth level, these open sets have a common point. -/
+private theorem common_point (G : ℕ → Set X) (ho : ∀ n, IsOpen (G n))
+    (hg : ∀ a n, point (a, n) ∈ G n) : ∃ x, ∀ n, x ∈ G n := by
+  classical
+  let U (n : ℕ) := endpoints.proj ⁻¹' (Subtype.val '' G n)
+  have hu (n : ℕ) : IsOpen (U n) :=
+    (isClosed_singleton.isOpen_compl.isOpenMap_subtypeVal _ (ho n)).preimage
+      endpoints.continuous_proj
+  have hbas (a : CellIndex) (n : ℕ) :
+      ∃ F : Finset Coord, ∀ x : Coord → unitInterval,
+        (∀ i ∈ F, x i = spike (a, n) i) → x ∈ U n := by
+    obtain ⟨F, V, hv, hsub⟩ := isOpen_pi_iff.mp (hu n) (spike (a, n)) ⟨_, hg a n, rfl⟩
+    exact ⟨F, fun x hx ↦ hsub fun i hi ↦ (hx i hi).symm ▸ (hv i hi).2⟩
+  choose F hF using hbas
+  obtain ⟨r, hr⟩ := free_rows F
+  let x (i : Coord) : unitInterval := if ∃ m, i = .inl (r m, m) then 1 else 0
+  have hx (n : ℕ) : x ∈ U n := by
+    apply hF (r n) n
+    intro i hi
+    by_cases h : i = .inl (r n, n)
+    · simp [x, spike, h]
+    · have he : ¬∃ m, i = .inl (r m, m) := by
+        rintro ⟨m, rfl⟩
+        exact hr n m (fun e ↦ h (e ▸ rfl)) hi
+      simp [x, he, spike, h]
+  obtain ⟨z, _, hz⟩ := hx 0
+  refine ⟨z, fun n ↦ ?_⟩
+  obtain ⟨w, hw, he⟩ := hx n
+  exact (show w = z from Subtype.ext (he.trans hz.symm)) ▸ hw
+
+/-- The zeroth level cannot be separated from the other levels. -/
+theorem not_normalSpace : ¬NormalSpace X := by
+  intro h
+  let S := {s : CellIndex × ℕ | s.2 = 0}
+  have hd : Disjoint (point '' S) (point '' Sᶜ) := by
+    apply disjoint_left.mpr
+    rintro _ ⟨a, ha, rfl⟩ ⟨b, hb, he⟩
+    exact hb (point_injective he ▸ ha)
+  obtain ⟨U, V, hu, hv, hU, hV, huv⟩ :=
+    normal_separation (closed_points S) (closed_points Sᶜ) hd
+  let G (n : ℕ) := if n = 0 then U else V
+  have ho (n : ℕ) : IsOpen (G n) := by unfold G; split <;> assumption
+  have hg (a : CellIndex) (n : ℕ) : point (a, n) ∈ G n := by
+    unfold G
+    split
+    · exact hU (mem_image_of_mem point ‹n = 0›)
+    · exact hV (mem_image_of_mem point ‹n ≠ 0›)
+  obtain ⟨x, hx⟩ := common_point G ho hg
+  exact disjoint_left.mp huv (show x ∈ U from hx 0) (show x ∈ V from hx 1)
+
+/-- The tails of the levels form a decreasing sequence of closed sets with empty intersection
+for which every choice of open supersets has nonempty intersection. -/
+theorem not_countablyMetacompactSpace : ¬CountablyMetacompactSpace X := by
+  intro h
+  let F (n : ℕ) := point '' {s : CellIndex × ℕ | n ≤ s.2}
+  have hm : Antitone F := fun _ _ hnm ↦ image_mono fun _ hs ↦ hnm.trans hs
+  have he : ⋂ n, F n = ∅ := by
+    apply eq_empty_iff_forall_notMem.mpr
+    intro x hx
+    obtain ⟨s, _, rfl⟩ := mem_iInter.mp hx 0
+    obtain ⟨t, ht, hts⟩ := mem_iInter.mp hx (s.2 + 1)
+    obtain rfl := point_injective hts
+    exact Nat.not_succ_le_self _ ht
+  obtain ⟨G, ho, hg, hG⟩ := exists_open_supersets_of_countablyMetacompactSpace
+    F (fun n ↦ closed_points _) hm he
+  obtain ⟨x, hx⟩ := common_point G ho (fun a n ↦ hg n ⟨(a, n), le_refl n, rfl⟩)
+  exact eq_empty_iff_forall_notMem.mp hG x (mem_iInter.mpr hx)
+
+end TopologyByExample.RigidCubeQuotient.Puncture

@@ -6,7 +6,6 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Cardinals.Inequalities
-public import TopologyByExample.OpenProblems.Definitions
 public import Mathlib.Topology.Instances.Real.Lemmas
 
 /-!
@@ -26,7 +25,7 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 open Set Cardinal
 open TopologyByExample.Cardinals
 
-namespace TopologyByExample.OpenProblems.ShelahThin
+namespace TopologyByExample.ShelahThin
 
 /-- Pospíšil's inequality bounds the cardinality of a closure in a Hausdorff space. -/
 theorem closure_bound {Y : Type} [TopologicalSpace Y] [T2Space Y] {S : Set Y} {b : Cardinal}
@@ -91,4 +90,4 @@ theorem thin_blocks {I X : Type} [LinearOrder I] [TopologicalSpace X]
     · exact (hyF (outside h hj.1)).elim
   · exact singleton_subset_iff.mpr ⟨⟨(show x ∈ V ∩ D i from hVD ▸ mem_singleton x).1, hi.2⟩, hx⟩
 
-end TopologyByExample.OpenProblems.ShelahThin
+end TopologyByExample.ShelahThin
