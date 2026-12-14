@@ -76,6 +76,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompletelyNormalCoherent
@@ -152,6 +153,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.SampleTrivialResolutions
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
@@ -1506,18 +1508,20 @@ private theorem factISPGKHMGDMSV : ¬(TopologyByExample.BSpace (spPURTOL7QJJXS))
   propLogicFV2LFWBCLOWO _ _ _ factUMZG64A7I7RO («conditional_rule.sum-b-space» (X := (OnePoint TopologyByExample.ArensFort)) (Y := (spRNLFKX4C22JW)))
 private theorem factGHPACD7YJHQJ : ¬(TopologyByExample.CSpace (spPURTOL7QJJXS)) :=
   propLogicFV2LFWBCLOWO _ _ _ factQ3QLUHSOMN34 («conditional_rule.sum-c-space» (X := (OnePoint TopologyByExample.ArensFort)) (Y := (spRNLFKX4C22JW)))
-private theorem factIW6MV2RDQ7H2 : T0Space (spRNLFKX4C22JW) :=
-  propLogicOVQ5B3QYRHE2 _ _ factSLNXFEIEW5TO (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (spRNLFKX4C22JW)))
+private theorem fact2CNDQHD2RQF5 : TopologyByExample.PSpace (spRNLFKX4C22JW) :=
+  (by
+    let X := ℝ
+    exact (TopologyByExample.SampleTrivialResolutions.cocountableTopology_pSpace))
 private theorem factKMHKCSVCZNM5 : ¬(TopologyByExample.CoreCompactSpace (spRNLFKX4C22JW)) :=
-  propLogicDYFBLI66A5FD _ _ _ _ factIW6MV2RDQ7H2 factMZCSB2DRZJTY factB6KDCTUJID37 (fun _ _ _ ↦ «conditional_rule.well-filtered-core-compact-t0-implies-sober» (X := (spRNLFKX4C22JW)))
+  propLogicDYFBLI66A5FD _ _ _ _ fact2CNDQHD2RQF5 factSLNXFEIEW5TO factJYDSO5MIHKXQ (fun _ _ _ ↦ «conditional_rule.core-compact-t1-p-space-implies-discrete» (X := (spRNLFKX4C22JW)))
 private theorem factG35VRCAFUUYK : ¬(TopologyByExample.CoreCompactSpace (spPURTOL7QJJXS)) :=
   propLogicFV2LFWBCLOWO _ _ _ factKMHKCSVCZNM5 («conditional_rule.sum-core-compact» (X := (OnePoint TopologyByExample.ArensFort)) (Y := (spRNLFKX4C22JW)))
 private theorem factGCGCAKY2SAHU : ¬(TopologyByExample.CoverGames.SigmaRelative (spRNLFKX4C22JW)) :=
-  have h1151 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
-  let : Uncountable ℝ := h1151
+  have h1150 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
+  let : Uncountable ℝ := h1150
   (by
     let X := ℝ
-    let h_uncountable := h1151
+    let h_uncountable := h1150
     exact (TopologyByExample.CoverGames.not_sigma_cocountable))
 private theorem factFY2PW5VHG3HH : ¬(SigmaCompactSpace (spRNLFKX4C22JW)) :=
   propLogicHSOW4744KAQM _ _ factGCGCAKY2SAHU (fun _ ↦ «conditional_rule.sigma-compact-implies-sigma-relatively-compact» (X := (spRNLFKX4C22JW)))
@@ -1534,11 +1538,11 @@ private theorem factD2DGOYGUABQP : ¬(LocallyCompactSpace (spPURTOL7QJJXS)) :=
 private theorem fact52J4VPPLCTZ6 : TopologyByExample.KCSpace (spRNLFKX4C22JW) :=
   propLogicB6XQEAJICZUX _ _ _ factS2ZYD3JQYMCW factSLNXFEIEW5TO (fun _ _ ↦ «conditional_rule.anticompact-t1-implies-kc-space» (X := (spRNLFKX4C22JW)))
 private theorem factXN5V43UDCZ4L : ¬(TopologyByExample.CountableDimensionalSpace (spRNLFKX4C22JW)) :=
-  have h1167 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
-  let : Uncountable ℝ := h1167
+  have h1166 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
+  let : Uncountable ℝ := h1166
   (by
     let X := ℝ
-    let h_uncountable := h1167
+    let h_uncountable := h1166
     exact (TopologyByExample.CocountableTopology.not_countableDimensional))
 private theorem factKK2KANF6RTMC : ¬(ZeroDimensionalSpace (spRNLFKX4C22JW)) :=
   propLogicBTI3WTX5LYSO _ _ factXN5V43UDCZ4L (fun _ ↦ «conditional_rule.zero-dimensional-implies-countable-dimensional» (X := (spRNLFKX4C22JW)))
@@ -1559,20 +1563,16 @@ private theorem factRZ2ZWLBEFVKT : ¬(ZeroDimensionalSpace (spPURTOL7QJJXS)) :=
 private theorem factWNVKEMWSYBAU : ¬(Finite (spPURTOL7QJJXS)) :=
   propLogicFV2LFWBCLOWO _ _ _ factA2EJOJKMBCYB («conditional_rule.sum-finite» (X := (OnePoint TopologyByExample.ArensFort)) (Y := (spRNLFKX4C22JW)))
 private theorem factBQHIZV2HQA2B : ¬(TopologicalSpace.SeparableSpace (spRNLFKX4C22JW)) :=
-  have h1186 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
-  let : Uncountable ℝ := h1186
+  have h1185 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
+  let : Uncountable ℝ := h1185
   (by
     let X := ℝ
-    let h_uncountable := h1186
+    let h_uncountable := h1185
     exact (TopologyByExample.CocountableTopology.not_separableSpace))
 private theorem factZ26URVAG4XPB : ¬(Countable (spRNLFKX4C22JW)) :=
   propLogicHSOW4744KAQM _ _ factBQHIZV2HQA2B (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (spRNLFKX4C22JW)))
 private theorem fact7IUCWIZSLSW7 : ¬(Countable (spPURTOL7QJJXS)) :=
   propLogicFV2LFWBCLOWO _ _ _ factZ26URVAG4XPB («conditional_rule.sum-countable» (X := (OnePoint TopologyByExample.ArensFort)) (Y := (spRNLFKX4C22JW)))
-private theorem fact2CNDQHD2RQF5 : TopologyByExample.PSpace (spRNLFKX4C22JW) :=
-  (by
-    let X := ℝ
-    exact (TopologyByExample.SampleTrivialResolutions.cocountableTopology_pSpace))
 private theorem factJBO5YAE3NGI6 : ¬(FirstCountableTopology (spRNLFKX4C22JW)) :=
   propLogic2I2ZZXXGPT5M _ _ _ _ fact2CNDQHD2RQF5 factSLNXFEIEW5TO factJYDSO5MIHKXQ (fun _ _ _ ↦ «conditional_rule.p-space-first-countable-discrete» (X := (spRNLFKX4C22JW)))
 private theorem factI6KTJLCASIXH : ¬(FirstCountableTopology (spPURTOL7QJJXS)) :=
@@ -1584,6 +1584,8 @@ private theorem factZBLPCDRK6CBY : ¬(SecondCountableTopology (spPURTOL7QJJXS)) 
 private theorem factODVVCW3BNPLU : BaireSpace (spRNLFKX4C22JW) := TopologyByExample.DomainTheorySeedValues.cocountableReal_baireSpace
 private theorem fact7DZBFIDEYGSF : BaireSpace (spPURTOL7QJJXS) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.factN5WB6Y2XEJJC factODVVCW3BNPLU («conditional_rule.sum-baire» (X := (OnePoint TopologyByExample.ArensFort)) (Y := (spRNLFKX4C22JW)))
+private theorem factIW6MV2RDQ7H2 : T0Space (spRNLFKX4C22JW) :=
+  propLogicOVQ5B3QYRHE2 _ _ factSLNXFEIEW5TO (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (spRNLFKX4C22JW)))
 private theorem fact4IBVHM2XIL25 : T0Space (spPURTOL7QJJXS) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.factN7L5IXV7W7WL factIW6MV2RDQ7H2 («conditional_rule.sum-t0» (X := (OnePoint TopologyByExample.ArensFort)) (Y := (spRNLFKX4C22JW)))
 private theorem factRWCZUVSCRV76 : TopologyByExample.TDSpace (spOL6K72LJLNA3) :=

@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Opit2Ch38To55
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.DeterminedIffMetrizable
+public import TopologyByExample.Theorems.CompactAbelian.DeterminedIffMetrizable
 
 /-!
 # Determined compact abelian groups are exactly the metrizable ones

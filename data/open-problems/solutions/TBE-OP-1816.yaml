@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1816
+resolution: literature_resolution
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Opus 5.5 / Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp1816.not_arhangelskiiCountablyMetacompactWeaklyThetaRefinableIsDSpace_of_ch"
+forcing_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp1816.chConsistent"
+notes: >-
+  Consistent negative resolution under CH (not provable in ZFC). Every Lindelöf
+  space is weakly θ-refinable (a countable subcover, one set per level), a regular
+  Lindelöf space is paracompact and so countably metacompact, and Tsaban's CH
+  hereditarily Lindelöf non-D-space (Boaz Tsaban, A consistent solution of the
+  D-space Problem, arXiv:2609.08039, September 2026; unrefereed preprint) is a
+  regular Lindelöf Tychonoff space; paired with Forcing.chIndependentOfZFC. Tsaban's
+  space was formalized by Gemini 4 Neon; the application to this statement was
+  written by Claude Opus 5.5. Not claimed as new.

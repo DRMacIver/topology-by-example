@@ -45,6 +45,7 @@ public import TopologyByExample.Spaces.CWWildPaired
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosureComplementOriginal
+public import TopologyByExample.Spaces.CocountableAttachment
 public import TopologyByExample.Spaces.CocountableFibreProperties
 public import TopologyByExample.Spaces.CocountableFibreSpace
 public import TopologyByExample.Spaces.CofinitePointExamples
@@ -61,6 +62,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch7NyikosBella
 public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CompleteErdos
+public import TopologyByExample.Spaces.CompleteErdosHomeomorphisms
 public import TopologyByExample.Spaces.CompleteErdosInfinity
 public import TopologyByExample.Spaces.CompleteErdosTruncation
 public import TopologyByExample.Spaces.ConcentricCircles
@@ -70,6 +72,7 @@ public import TopologyByExample.Spaces.CountableCoreProfile
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
+public import TopologyByExample.Spaces.DiagonalSequenceLine
 public import TopologyByExample.Spaces.DiamondScatteredInterval
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DispersionDouble
@@ -99,6 +102,7 @@ public import TopologyByExample.Spaces.KModifiedMiller
 public import TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
+public import TopologyByExample.Spaces.ListWedge
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
@@ -126,6 +130,7 @@ public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.Telophase
+public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
@@ -151,6 +156,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
@@ -206,6 +212,7 @@ public import TopologyByExample.Theorems.HomotopyMoreLong
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -258,6 +265,7 @@ public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
+public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.SampleTrivialResolutions
@@ -748,6 +756,9 @@ noncomputable example : TopologicalSpace TopologyByExample.CompleteErdos := infe
 -- complete-erdos-space: cardinality-c = true
 example : Cardinal.mk TopologyByExample.CompleteErdos = Cardinal.continuum :=
     TopologyByExample.CompleteErdos.cardinal_mk
+-- complete-erdos-space: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.CompleteErdos) :=
+    TopologyByExample.CompleteErdos.not_compactOpenHomeoGroup
 -- complete-erdos-space: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompleteErdos :=
     inferInstance
@@ -863,6 +874,32 @@ example : ¬(FrechetUrysohnSpace (ℕ → TopologyByExample.SequentialFan)) :=
 -- Condition nonempty of countable-power-sequential-fan
 example : Nonempty (ℕ → TopologyByExample.SequentialFan) :=
     inferInstance
+-- diagonal-sequence-line
+noncomputable example : TopologicalSpace TopologyByExample.DiagonalSequenceLine := inferInstance
+-- diagonal-sequence-line: cardinality-c = true
+example : Cardinal.mk TopologyByExample.DiagonalSequenceLine = Cardinal.continuum :=
+    TopologyByExample.DiagonalSequenceLine.cardinality
+-- diagonal-sequence-line: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.DiagonalSequenceLine) :=
+    TopologyByExample.DiagonalSequenceLine.not_countablyMetacompactSpace
+-- diagonal-sequence-line: first-countable = true
+example : FirstCountableTopology TopologyByExample.DiagonalSequenceLine :=
+    TopologyByExample.DiagonalSequenceLine.firstCountableTopology
+-- diagonal-sequence-line: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.DiagonalSequenceLine :=
+    TopologyByExample.DiagonalSequenceLine.locallyCompactSpace
+-- diagonal-sequence-line: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.DiagonalSequenceLine :=
+    TopologyByExample.DiagonalSequenceLine.scatteredSpace
+-- diagonal-sequence-line: submetrizable = true
+example : TopologyByExample.SubmetrizableSpace TopologyByExample.DiagonalSequenceLine :=
+    TopologyByExample.DiagonalSequenceLine.submetrizableSpace
+-- diagonal-sequence-line: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.DiagonalSequenceLine :=
+    TopologyByExample.DiagonalSequenceLine.zeroDimensionalSpace
+-- Condition nonempty of diagonal-sequence-line
+example : Nonempty TopologyByExample.DiagonalSequenceLine :=
+    ⟨⟨0⟩⟩
 -- diamond-scattered-interval-double-quotient
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.Conj3ScatteredNormalZD.SpaceNotTS required_pos_diamond) := inferInstance
 -- diamond-scattered-interval-double-quotient: perfectly-normal = true
@@ -1584,6 +1621,49 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of kunen-ch-corson-diag-quot-prod-seq
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.KunenChCorsonDiagQuotProdSeq.Space required_pos_ch) :=
     TopologyByExample.KunenChCorsonDiagQuotProdSeq.nontrivial
+-- large-cocountable-attachment-unit-interval
+noncomputable example : TopologicalSpace TopologyByExample.CocountableAttachment.Large := inferInstance
+-- large-cocountable-attachment-unit-interval: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.CocountableAttachment.Large ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.CocountableAttachment.Large.large
+-- large-cocountable-attachment-unit-interval: hereditarily-lindelof = true
+example : HereditarilyLindelofSpace TopologyByExample.CocountableAttachment.Large :=
+    inferInstance
+-- large-cocountable-attachment-unit-interval: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CocountableAttachment.Large) :=
+    TopologyByExample.CocountableAttachment.Large.not_homogeneous
+-- large-cocountable-attachment-unit-interval: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.CocountableAttachment.Large :=
+    TopologyByExample.CocountableAttachment.Large.preirreducibleSpace
+-- large-cocountable-attachment-unit-interval: kc-square = true
+example : TopologyByExample.KCSquare TopologyByExample.CocountableAttachment.Large :=
+    inferInstance
+-- large-cocountable-attachment-unit-interval: totally-path-disconnected = false
+example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CocountableAttachment.Large) :=
+    TopologyByExample.CocountableAttachment.Large.not_totallyPathDisconnected
+-- Condition nonempty of large-cocountable-attachment-unit-interval
+example : Nonempty TopologyByExample.CocountableAttachment.Large :=
+    inferInstance
+-- list-wedge-large-discrete-bouquet
+noncomputable example : TopologicalSpace TopologyByExample.ListWedge.Large := inferInstance
+-- list-wedge-large-discrete-bouquet: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.ListWedge.Large ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.ListWedge.Large.not_cardinalityAtMostTwoToContinuum
+-- list-wedge-large-discrete-bouquet: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.ListWedge.Large) :=
+    TopologyByExample.ListWedge.Large.not_fixedPointProperty
+-- list-wedge-large-discrete-bouquet: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.ListWedge.Large :=
+    inferInstance
+-- list-wedge-large-discrete-bouquet: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.ListWedge.Large) :=
+    TopologyByExample.ListWedge.Large.not_lindelofSpace
+-- list-wedge-large-discrete-bouquet: t1 = true
+example : T1Space TopologyByExample.ListWedge.Large :=
+    inferInstance
+-- Condition nonempty of list-wedge-large-discrete-bouquet
+example : Nonempty TopologyByExample.ListWedge.Large :=
+    inferInstance
 -- luzin-comb-compact
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.LuzinCombCompact.Space required_pos_ch) := inferInstance
 -- luzin-comb-compact: arc-connected = true
