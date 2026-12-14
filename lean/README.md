@@ -1740,6 +1740,13 @@ systems, closed discrete sets of size `ℵ₁` in first-countable Hausdorff coun
 are separated, and a closed discrete set of regular size `κ` yields `κ` disjoint nonempty open sets
 (so extent is at most cellularity).
 
+`Theorems/MooreProductNotCountableUnionMetrizable.lean` proves that a countable product of developable
+spaces is developable, and (van Douwen–Lutzer–Pelant–Reed, Example 2.1) that the countable power of a
+separable first-countable space with an uncountable discrete subspace is not a countable union of
+metrizable subspaces, by a Baire category argument in the power of the discrete copy; with the
+Niemytzki plane this gives a Moore space that is not a union of fewer than `𝔠` metrizable subspaces
+under the continuum hypothesis.
+
 `Theorems/MartinAxiomCentredSubfamily.lean` shows that under `MA(ℵ₁)` every `ω₁`-indexed family in a
 ccc poset has an uncountable centred subfamily, and `SzentmiklossyFirstCountableLSpace.lean` uses it
 for Szentmiklóssy's theorem: under `MA(ℵ₁)` a regular hereditarily Lindelöf first-countable space
