@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0745
+resolution: literature_resolution
+side: consistent
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.LinearlyLindelofFirstCountableCh.op0745_of_ch"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B literature closure. Arhangel'skii and Buzyakova (reported in Pearl's chapter of
+  Open Problems in Topology II, Thm 3.1 of their paper): first-countable linearly Lindelof spaces
+  have cardinality at most c; the same chapter records that linearly Lindelof spaces of network
+  weight below aleph_omega are Lindelof. Under CH these make every first-countable linearly
+  Lindelof Hausdorff space Lindelof, so the statement holds in any model of CH. The same
+  main-library theorem as for TBE-OP-2979 (whose statement is the negation of this one):
+  TopologyByExample.LinearlyLindelof.lindelofSpace_of_ch
+  (TopologyByExample/Theorems/FirstCountableLinearlyLindelofCh.lean). The ZFC question stays open,
+  so this is a half award.

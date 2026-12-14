@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Opit2Ch18To37
+public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
 public import TopologyByExample.Theorems.FirstCountableLinearlyLindelofCh
 
 /-!
@@ -16,6 +17,8 @@ points; a linearly Lindelöf space of network weight below `ℵ_ω` is Lindelöf
 every first-countable linearly Lindelöf Hausdorff space Lindelöf. The main library proves this
 directly (`TopologyByExample.LinearlyLindelof.lindelofSpace_of_ch`), which refutes the statement
 of TBE-OP-2979 in any model of CH (certified by `TopologyByExample.Forcing.chIndependentOfZFC`).
+The statement of TBE-OP-0745 is the negation of that of TBE-OP-2979, so the same theorem proves
+TBE-OP-0745 under CH.
 
 This is a formalization of a published result and is not claimed as new.
 
@@ -33,5 +36,10 @@ theorem not_op2979 (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) :
     ¬ Opit2Ch18To37.PavlovAlephOmegaLtCImpliesFirstCountableLinearlyLindelof := by
   rintro ⟨X, _, _, _, hLL, hnot⟩
   exact hnot (LinearlyLindelof.lindelofSpace_of_ch hCH hLL)
+
+/-- TBE-OP-0745: under CH, every first-countable linearly Lindelöf Tychonoff space is Lindelöf. -/
+theorem op0745_of_ch (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) :
+    PearlTopologyProceedings2.OxfordArhangelskiiFirstCountableLinearlyLindelofIsLindelof :=
+  fun _ _ _ _ hLL ↦ LinearlyLindelof.lindelofSpace_of_ch hCH hLL
 
 end TopologyByExample.OpenProblems.Solutions.LinearlyLindelofFirstCountableCh
