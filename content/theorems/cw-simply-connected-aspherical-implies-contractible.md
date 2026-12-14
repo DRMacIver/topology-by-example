@@ -17,7 +17,7 @@ is [contractible](../properties/contractible.md).
 
 ## Proof
 
-Fix a point $p$ of the complex $X$. We construct a homotopy from the identity to the
+Simply connected spaces are nonempty, so we may fix a point $p$ of the complex $X$. We construct a homotopy from the identity to the
 constant map at $p$, extending it one skeleton at a time. On the $n$-skeleton it will
 be constant at $p$ from time $t_n = 1 - 2^{-(n+1)}$ onwards. On the vertices choose
 paths to $p$ that arrive by time $t_0$.
