@@ -2190,3 +2190,11 @@ The [formal proof index](../notes/connectedness-separation-study/working-notes/f
 and [research account](../notes/connectedness-separation-study/working-notes/research-account.md)
 record the exact endpoints, informal arguments, corrected attempts, and
 remaining separable question.
+
+## Box products and Lawrence's theorem
+
+- `Theorems/BoxProduct/Basic.lean`: the box topology `BoxProduct.boxTopology` (the same body as the
+  copies in the problem statements), its basis and neighbourhoods, comparison with the product
+  topology (`T₁`, `T₂`), criteria for continuity and for being inducing in terms of boxes, and
+  closed embeddings of box products from coordinatewise closed embeddings and from extending a
+  family along an injection of the index set by a constant.
