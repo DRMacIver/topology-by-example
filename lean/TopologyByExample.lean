@@ -276,6 +276,7 @@ public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CoherentFan
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
+public import TopologyByExample.Spaces.CollapsedErdosInfinityHomeomorphisms
 public import TopologyByExample.Spaces.CollapsedSpine
 public import TopologyByExample.Spaces.ColumnLimitGrid
 public import TopologyByExample.Spaces.ColumnLimitProfile
@@ -324,9 +325,11 @@ public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.ComplementClosureIntervals
 public import TopologyByExample.Spaces.CompleteErdosClopen
 public import TopologyByExample.Spaces.CompleteErdosHomeomorphisms
+public import TopologyByExample.Spaces.CompleteErdosInfinityHomeomorphisms
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
 public import TopologyByExample.Spaces.CompleteErdosProperties
 public import TopologyByExample.Spaces.CompleteErdosSpace
+public import TopologyByExample.Spaces.CompleteErdosSpaceSwaps
 public import TopologyByExample.Spaces.CompleteMetricBiconnected
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedSeparable
@@ -385,6 +388,7 @@ public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DispersionDouble
+public import TopologyByExample.Spaces.DispersionDoubleHomeomorphisms
 public import TopologyByExample.Spaces.DispersionTailOnePointNat
 public import TopologyByExample.Spaces.DispersionTailRudinDowker
 public import TopologyByExample.Spaces.DispersionTailSolomonScattered
@@ -422,6 +426,7 @@ public import TopologyByExample.Spaces.ErdosCardinality
 public import TopologyByExample.Spaces.ErdosClopen
 public import TopologyByExample.Spaces.ErdosHomogeneity
 public import TopologyByExample.Spaces.ErdosNormExtension
+public import TopologyByExample.Spaces.ErdosNormExtensionHomeomorphisms
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosProperties
 public import TopologyByExample.Spaces.ErdosSigmaCompact
@@ -1845,6 +1850,7 @@ public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UltrafilterCorkscrewTree
 public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew
 public import TopologyByExample.Theorems.UncountableIncidenceRealisation
+public import TopologyByExample.Theorems.UniformCompositionHomeoGroups
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCategory
 public import TopologyByExample.Theorems.UniformConeCompact
