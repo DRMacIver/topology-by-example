@@ -75197,11 +75197,9 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 27, p. 46",
       "axioms_or_forcing_note": "Devlin and Shelah (1979) proved non-normality from 2^{aleph_0} < 2^{aleph_1}; Watson (1985) proved non-countable-paracompactness from diamond_S for all stationary S. Open under 2^{aleph_0} < 2^{aleph_1}.",
-      "status_notes": "Open conditional problem on tree topologies. Originally posed conditionally on 2^ℵ₀ < 2^ℵ₁; restated 2026-12-14 as the plain statement, for which a proof from 2^ℵ₀ < 2^ℵ₁ earns half credit as a consistency result. Re-rated 2026-12-14 for the side that remains: The statement is consistent (◇ for stationary systems, Watson); the remaining side is the consistency of its negation, known from Fleissner (MA + ¬CH). The source's question, whether 2^ℵ₀ < 2^ℵ₁ alone makes special Aronszajn trees non-countably-paracompact (Watson, Problem 27), is not captured by the plain statement.",
+      "status_notes": "Open conditional problem on tree topologies. Originally posed conditionally on 2^ℵ₀ < 2^ℵ₁; restated 2026-12-14 as the plain statement, for which a proof from 2^ℵ₀ < 2^ℵ₁ earns half credit as a consistency result. Settled 2026-12-14 as independent of ZFC: ◇ for stationary systems gives the statement (Watson), and MA(ℵ₁) its negation (Fleissner: Aronszajn trees are then normal, and special ones perfectly normal, hence countably paracompact). The source's question, whether 2^ℵ₀ < 2^ℵ₁ alone makes special Aronszajn trees non-countably-paracompact (Watson, Problem 27), is not captured by the plain statement.",
       "rank": 2576,
-      "id": "TBE-OP-2576",
-      "difficulty": "D1",
-      "difficulty_reason": "The remaining side, the consistency of the negation, is a published theorem: Fleissner showed that MA + ¬CH makes special Aronszajn trees countably paracompact (Handbook of Set-Theoretic Topology, ch. 6, Thm 5.13: under MA(ℵ₁) Aronszajn trees are normal; with Jones's theorem that special Aronszajn trees are Moore spaces they are perfectly normal, hence countably paracompact). What remains is formalisation, chiefly the ccc proof of Fleissner's poset."
+      "id": "TBE-OP-2576"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.Opit1SetTheoretic.WatsonTychonoffConnectedSubsetsExactlyCofinite",
