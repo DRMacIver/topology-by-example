@@ -70,6 +70,7 @@ public import TopologyByExample.Forcing.Examples.ModelProfiles
 public import TopologyByExample.Forcing.Examples.NSVGammaNModel
 public import TopologyByExample.Forcing.Examples.OCAFull
 public import TopologyByExample.Forcing.Examples.OCAModel
+public import TopologyByExample.Forcing.Examples.PFAImpliesOCA
 public import TopologyByExample.Forcing.Examples.PFAModel
 public import TopologyByExample.Forcing.Examples.RandomAndLargeMA
 public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
