@@ -637,6 +637,7 @@ public import TopologyByExample.Spaces.NyikosPart02
 public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.OddEven
 public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Spaces.OmegaOneOmegaTwoPGroup
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega
