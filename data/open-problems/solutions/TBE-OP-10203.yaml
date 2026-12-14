@@ -1,0 +1,10 @@
+problem_id: TBE-OP-10203
+resolution: proved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedWitnesses.ClubFan.op10203
+notes: >-
+  Witness: the club fan over N, a P-space of cardinality aleph_1 that is not radial.

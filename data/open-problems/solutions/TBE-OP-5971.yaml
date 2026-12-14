@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5971
+resolution: disproved
+date: '2026-12-14'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5971.disproved
+notes: >-
+  No: composition is discontinuous. A norm-preserving homeomorphism of complete
+  dyadic Erdős space, extended over infinity, preserves the distances to infinity
+  and to the image of the zero vector, hence the displacement defining the double,
+  and acts on both copies at once, moving each point exactly as far as its
+  projection. The two conditional coordinate swaps used for the complete Erdős
+  dispersion space therefore also witness discontinuous composition here.

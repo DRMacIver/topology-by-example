@@ -92,6 +92,12 @@ theorem compact_of_fixedPointProperty [FixedPointProperty X] : CompactSpace X :=
   obtain ⟨z, hz⟩ := exists_common_specialization (X := X)
   exact ⟨(show {x | x ⤳ z} = univ from eq_univ_of_forall hz) ▸ compact_generalizations z⟩
 
+/-- An ultraconnected space with the fixed-point property is contractible: it contracts onto a
+point lying in every singleton closure. -/
+theorem contractibleSpace_of_fixedPointProperty [FixedPointProperty X] : ContractibleSpace X := by
+  obtain ⟨z, hz⟩ := exists_common_specialization (X := X)
+  exact SpecializationContractions.contractible_of_extremum z (.inl hz)
+
 /-- A countable dispersion set in an ultraconnected space implies σ-compactness. -/
 theorem sigmaCompact_of_countableDispersion [HasCountableDispersionSet X] :
     SigmaCompactSpace X := by
