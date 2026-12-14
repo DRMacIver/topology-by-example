@@ -456,8 +456,10 @@ def test_solved_awards_are_pinned_not_recomputed(tmp_path):
 
     path = sol_path / "TBE-OP-0004.yaml"
     path.write_text(path.read_text().replace("points: 180\n", ""))
-    with pytest.raises(ValueError, match="must pin its award"):
-        load_open_problems_catalogue(cat_path, sol_path)
+    # An unpinned full award (merged from a pull request that predates pinning) floats at the
+    # live rating until it is pinned; the points guard reports it.
+    floating = load_open_problems_catalogue(cat_path, sol_path).by_id["TBE-OP-0004"]
+    assert floating.points == floating.rating
     # A frozen legacy award needs no pin, and a pin must agree with it.
     data["legacy_points"] = {"TBE-OP-0004": 70}
     cat_path.write_text(json.dumps(data))

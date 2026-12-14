@@ -417,8 +417,6 @@ Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
-module
-
 {imports}
 
 /-!
@@ -470,7 +468,7 @@ def render_shards(
         else:
             text = HEADER.format(
                 imports="\n".join([f"import {m}" for m in sorted(imports)]
-                                  + [f"meta import {AXIOMS_MODULE}"]),
+                                  + [f"import {AXIOMS_MODULE}"]),
                 title=f"Open-problem solution records against their statements (shard {b:02d})",
                 generator=GENERATOR,
             ) + "\n" + "\n".join(body)

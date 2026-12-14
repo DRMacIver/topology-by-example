@@ -199,10 +199,14 @@ def check(
             value = award_value(a, catalogue, single=single_now)
             if i < len(before):
                 was = award_value(before[i], base_catalogue, single=single_before)
+                base_unpinned = was is None
                 if was is None:
                     # Recorded before awards were pinned: it earned the base catalogue's rating.
                     was = base_rating(stem)
-                if value != was:
+                if value is None and base_unpinned and stem not in base_catalogue.get("legacy_points", {}):
+                    # Merged unpinned (its pull request predates pinning): allowed, never silent.
+                    notes.append(f"{label}: unpinned on the base and still unpinned; pin it at {was} points")
+                elif value != was:
                     key = (stem, *_credit(a))
                     if value is not None and was is not None and value < was and cover.get(key, 0) == was - value:
                         notes.append(f"{label}: award reduced from {was} to {value}, the difference re-issued "

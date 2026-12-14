@@ -310,8 +310,9 @@ class OpenProblemEntry:
             return 0
         if award.points is not None:
             return award.points
-        assert self.legacy_points is not None  # enforced by load_open_problems_catalogue
-        return self.legacy_points
+        if self.legacy_points is not None:
+            return self.legacy_points
+        return self.rating  # an unpinned full award floats at the live rating until it is pinned
 
     @property
     def paid(self) -> int:
@@ -989,7 +990,12 @@ def load_open_problems_catalogue(
                 errors.append(
                     f"{pid}: pinned points {sol.points} differ from the frozen legacy award {frozen}"
                 )
-        if unpinned and (frozen is None or len(awards) > 1):
+        # A single full award with no pin is tolerated (it floats at the live rating until pinned):
+        # a pull request that passed its checks before pinning was introduced can still merge, and
+        # must not break the catalogue. `tools/check_solution_points.py` refuses new unpinned
+        # records and reports the ones already on the base.
+        floating = len(awards) == 1 and not awards[0].is_half and not awards[0].is_equivalence
+        if unpinned and (frozen is None or len(awards) > 1) and not floating:
             errors.append(
                 f"{pid}: solution record must pin its award (`points: N`, the problem's "
                 "rating when solved) or set `points_waived: true`"
