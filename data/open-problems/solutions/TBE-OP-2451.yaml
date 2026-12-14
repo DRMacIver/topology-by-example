@@ -1,0 +1,11 @@
+problem_id: TBE-OP-2451
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CriticalPowers.op2451
+notes: >-
+  The example for 1166 with n = 1 is totally minimal because it meets every
+  closed subgroup of its completion densely. Its square fails even minimality.
