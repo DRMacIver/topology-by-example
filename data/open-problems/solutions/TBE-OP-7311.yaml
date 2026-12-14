@@ -1,0 +1,14 @@
+problem_id: TBE-OP-7311
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Levels.op7311
+notes: >-
+  Stack countably infinite antichains at integer levels and take the power
+  indexed by the opens of βℕ. Translations act transitively. Coordinatewise
+  lower and upper bounds give ultraconnectedness and hyperconnectedness. Two-
+  point chains in the factors give a Sierpiński cube containing βℕ. Every
+  neighbourhood projects onto a noncompact factor.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10077
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Levels.op10077
+notes: >-
+  Stack countably infinite antichains at integer levels. Translations act
+  transitively. Raising each point above its old level and level zero gives a
+  contraction by specialization. A point-finite refinement of the cover by
+  principal opens on the integer axis would cover its negative half with
+  finitely many members.
