@@ -112,7 +112,8 @@ private lemma cof_ord_toType_eq_wf {κ : Cardinal.{u}} (hreg : κ.IsRegular) :
     Order.cof κ.ord.ToType = κ := by
   rw [Ordinal.cof_toType, hreg.cof_ord]
 
-private lemma noMaxOrder_ord_toType_wf {κ : Cardinal.{u}} (hκinf : ℵ₀ ≤ κ) :
+/-- For infinite `κ`, the well-order `κ.ord.ToType` has no maximum. -/
+lemma noMaxOrder_ord_toType_wf {κ : Cardinal.{u}} (hκinf : ℵ₀ ≤ κ) :
     NoMaxOrder κ.ord.ToType := by
   have hlim : Order.IsSuccLimit κ.ord := Cardinal.isSuccLimit_ord hκinf
   refine ⟨fun a ↦ ?_⟩
@@ -170,7 +171,8 @@ private lemma isClub_limitStages_ord_wf {κ : Cardinal.{u}} (hκinf : ℵ₀ < �
       exact hbl.2 (hbn.trans (hmono (Nat.lt_succ_self n)))
         (lt_of_lt_of_le (hmono (Nat.lt_succ_self (n + 1))) (hlub.1 ⟨n + 2, rfl⟩))
 
-private lemma mk_Iio_ord_lt_wf {κ : Cardinal.{u}} (α : κ.ord.ToType) :
+/-- Initial segments `Iio α` of `κ.ord.ToType` have fewer than `κ` elements. -/
+lemma mk_Iio_ord_lt_wf {κ : Cardinal.{u}} (α : κ.ord.ToType) :
     #(Iio α : Set κ.ord.ToType) < κ := by
   have h1 : #(Iio α : Set κ.ord.ToType) = (Ordinal.ToType.mk.symm α : Ordinal.{u}).card := by
     let e : (Iio α : Set κ.ord.ToType) ≃ (Ordinal.ToType.mk.symm α : Ordinal.{u}).ToType :=
@@ -188,7 +190,8 @@ private lemma mk_Iio_ord_lt_wf {κ : Cardinal.{u}} (α : κ.ord.ToType) :
   rw [h1]
   exact Cardinal.lt_ord.1 (Ordinal.ToType.mk.symm α).property
 
-private lemma mk_Iic_ord_lt_wf {κ : Cardinal.{u}} (hκinf : ℵ₀ ≤ κ) (α : κ.ord.ToType) :
+/-- For infinite `κ`, initial segments `Iic α` of `κ.ord.ToType` have fewer than `κ` elements. -/
+lemma mk_Iic_ord_lt_wf {κ : Cardinal.{u}} (hκinf : ℵ₀ ≤ κ) (α : κ.ord.ToType) :
     #(Iic α : Set κ.ord.ToType) < κ := by
   have hEq : (Iic α : Set κ.ord.ToType) = insert α (Iio α) := by ext β; simp [le_iff_eq_or_lt]
   rw [hEq]
@@ -214,7 +217,7 @@ private lemma locallyFinite_finite_inter_compact_wf {X : Type u} [TopologicalSpa
 
 /-- In a normal space, any countable discrete family of closed sets admits pairwise disjoint open
 neighborhoods (ZFC). -/
-private theorem normal_cwnClosed_countable {X : Type u} [TopologicalSpace X] [NormalSpace X]
+theorem normal_cwnClosed_countable {X : Type u} [TopologicalSpace X] [NormalSpace X]
     {α : Type u} (hα : #α ≤ (ℵ₀ : Cardinal.{u})) {K : α → Set X}
     (hKc : ∀ a, IsClosed (K a))
     (hKdisc : ∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧
@@ -452,7 +455,7 @@ private lemma cwnCompact_regular_character_reduction
 /-- Helper (Fleissner's `◇_stat(κ)` contradiction): if the obstruction system `S` is stationary
 for every neighborhood choice `p`, `DiamondForStationarySystemsAt κ` yields a contradiction with
 normality. -/
-private lemma cwnCompact_regular_stationary_contradiction
+lemma cwnCompact_regular_stationary_contradiction
     {κ : Cardinal.{u}} (hκinf : (ℵ₀ : Cardinal.{u}) < κ) (hreg : κ.IsRegular)
     (hdiam : DiamondForStationarySystemsAt κ)
     {X : Type u} [TopologicalSpace X] [NormalSpace X] [T2Space X]
@@ -636,18 +639,13 @@ private lemma cwnCompact_regular_stationary_contradiction
 
 /-- Helper (nonstationary case): if `S p` is nonstationary, separate `C` in `< κ`-blocks along a
 club `E` disjoint from `S p`. -/
-private lemma cwnCompact_regular_nonstationary_sep
+lemma cwnCompact_regular_nonstationary_sep
     {κ : Cardinal.{u}} (hκinf : (ℵ₀ : Cardinal.{u}) < κ)
     {X : Type u} [TopologicalSpace X]
-    (h_lt : ∀ (μ : Type u), #μ < κ →
-      ∀ (K : μ → Set X), (∀ a, IsCompact (K a)) →
-        (∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧ {a : μ | (K a ∩ W).Nonempty}.Subsingleton) →
-        ∃ O : μ → Set X, (∀ a, IsOpen (O a)) ∧ (∀ a, K a ⊆ O a) ∧
-          Pairwise fun a b ↦ Disjoint (O a) (O b))
     {C : κ.ord.ToType → Set X} {N : κ.ord.ToType → κ.ord.ToType → Set X}
-    (hCc : ∀ β, IsCompact (C β))
-    (hCdisc : ∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧
-      {β : κ.ord.ToType | (C β ∩ W).Nonempty}.Subsingleton)
+    (h_lt : ∀ s : Set κ.ord.ToType, #s < κ →
+      ∃ P : s → Set X, (∀ β, IsOpen (P β)) ∧ (∀ β, C β.val ⊆ P β) ∧
+        Pairwise fun β₁ β₂ ↦ Disjoint (P β₁) (P β₂))
     (hNo : ∀ β ξ, IsOpen (N β ξ)) (hCN : ∀ β ξ, C β ⊆ N β ξ)
     {p : κ.ord.ToType → κ.ord.ToType}
     (hpnot : ¬IsStationary {α : κ.ord.ToType |
@@ -673,9 +671,7 @@ private lemma cwnCompact_regular_nonstationary_sep
   have hPex : ∀ δ : I, ∃ P : Block δ → Set X,
       (∀ β, IsOpen (P β)) ∧ (∀ β, C β.val ⊆ P β) ∧
       Pairwise fun β₁ β₂ ↦ Disjoint (P β₁) (P β₂) := fun δ ↦
-    h_lt (Block δ) (hBlock_card δ) (fun β ↦ C β.val) (fun β ↦ hCc β.val) fun x ↦ by
-      obtain ⟨W, hWo, hxW, hsub⟩ := hCdisc x
-      exact ⟨W, hWo, hxW, fun b₁ hb₁ b₂ hb₂ ↦ Subtype.ext (hsub hb₁ hb₂)⟩
+    h_lt (Block δ) (hBlock_card δ)
   choose P hPo hCP hPdisj using hPex
   let M (β : I) : Set X :=
     if h : (E ∩ Iic β).Nonempty then
@@ -801,7 +797,11 @@ theorem normal_locallyCompact_t2_countablyTight_cwnCompact_regular_step
   · push Not at hSstat
     obtain ⟨p, hpnot⟩ := hSstat
     obtain ⟨O, hOo, hCO, hOdisj⟩ :=
-      cwnCompact_regular_nonstationary_sep hκinf h_lt hCc hCdisc hNo hCN hpnot
+      cwnCompact_regular_nonstationary_sep hκinf
+        (fun s hs ↦ h_lt s hs (fun β ↦ C β.val) (fun β ↦ hCc β.val) fun x ↦ by
+          obtain ⟨W, hWo, hxW, hsub⟩ := hCdisc x
+          exact ⟨W, hWo, hxW, fun b₁ hb₁ b₂ hb₂ ↦ Subtype.ext (hsub hb₁ hb₂)⟩)
+        hNo hCN hpnot
     exact ⟨fun a ↦ O (injα a), fun a ↦ hOo (injα a),
       fun a ↦ (hK'eq a) ▸ (hKC (injα a)).trans (hCO (injα a)),
       fun a b hab ↦ hOdisj (injα.injective.ne hab)⟩
@@ -904,7 +904,11 @@ theorem diamondStat_aleph_one_normal_firstCountable_separated
   · push Not at hSstat
     obtain ⟨p, hpnot⟩ := hSstat
     obtain ⟨O, hOo, hCO, hOdisj⟩ :=
-      cwnCompact_regular_nonstationary_sep hκinf h_lt hCc hCdisc hNo hCN hpnot
+      cwnCompact_regular_nonstationary_sep hκinf
+        (fun s hs ↦ h_lt s hs (fun β ↦ C β.val) (fun β ↦ hCc β.val) fun x ↦ by
+          obtain ⟨W, hWo, hxW, hsub⟩ := hCdisc x
+          exact ⟨W, hWo, hxW, fun b₁ hb₁ b₂ hb₂ ↦ Subtype.ext (hsub hb₁ hb₂)⟩)
+        hNo hCN hpnot
     refine ⟨fun d ↦ O (inj d), fun d ↦ ⟨hOo _, ?_⟩, fun a b hab ↦ hOdisj (inj.injective.ne hab)⟩
     exact hCO (inj d) (by rw [hC_inj]; rfl)
 

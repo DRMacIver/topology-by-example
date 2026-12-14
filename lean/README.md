@@ -1715,7 +1715,10 @@ one-point-intersection lemmas for the continuing puncture construction.
 `FirstCountableLinearlyLindelofCh.lean` proves, by a closing-off argument of
 length `ω₁`, that under CH every first-countable Hausdorff linearly Lindelöf
 space is Lindelöf (the Arhangel'skii–Buzyakova cardinality bound in the form
-needed under CH).
+needed under CH). `FirstCountableNormalCwh.lean` carries out Tall's induction on the
+cardinality of closed discrete sets in first-countable normal `T₁` spaces: countable,
+regular (Fleissner's diamond for stationary systems) and countable-cofinality steps, with the
+singular step of uncountable cofinality as a hypothesis; point-separated sets are `G_δ`.
 
 `Theorems/CollectionwiseNormal.lean`, `DiscreteOpenRefinements.lean` and
 `Developments.lean` provide arbitrary-index expansions and discrete closed
