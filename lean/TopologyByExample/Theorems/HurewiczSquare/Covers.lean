@@ -13,9 +13,8 @@ public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import TopologyByExample.Theorems.EventualBounds
-public import TopologyByExample.OpenProblems.Solutions.TbeOp1771.SquareArrays
-public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.OpenProblems.Solutions.TbeOp1771.Recursion
+public import TopologyByExample.Theorems.HurewiczSquare.SquareArrays
+public import TopologyByExample.Theorems.HurewiczSquare.Recursion
 
 /-!
 # Countable tasks and the covering properties of the resulting set
@@ -32,7 +31,7 @@ This file was written by Codex (OpenAI’s GPT-6) under the direction of Evgenii
 open Set Function Cardinal MeasureTheory
 open scoped Cardinal
 
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp1771.Tasks
+namespace TopologyByExample.HurewiczSquare.Tasks
 
 /-- Under CH every nonempty type of size at most continuum is covered by countable ordinals. -/
 theorem enumerate_of_le {A : Type} [Nonempty A] (hCH : continuum.{0} = aleph 1)
@@ -61,13 +60,13 @@ theorem enumerate_null {Y : Type} [m : MeasurableSpace Y] [MeasurableSpace.Count
   obtain ⟨a, ha⟩ := he ⟨s, hs, hn⟩
   exact ⟨a, congrArg Subtype.val ha⟩
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp1771.Tasks
+end TopologyByExample.HurewiczSquare.Tasks
 
 open Set Filter MeasureTheory Topology
 open scoped ENNReal
 open TopologyByExample.CardinalCharacteristics
 
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp1771.Unary
+namespace TopologyByExample.HurewiczSquare.Unary
 
 /-- Meeting each measurable null set countably bounds every continuous Baire-space image. -/
 theorem bounded_images {Y : Type*} [TopologicalSpace Y] [MeasurableSpace Y]
@@ -131,18 +130,18 @@ theorem bounded_images {Y : Type*} [TopologicalSpace Y] [MeasurableSpace Y]
     filter_upwards [hgood] with n h using
       ((agrees x _ _).mp (not_not.mp (fun hh ↦ h ⟨inc x, hh⟩))).trans (le_max_left _ _)
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp1771.Unary
+end TopologyByExample.HurewiczSquare.Unary
 
 open Set Topology TopologicalSpace
 open TopologyByExample.SelectionPrinciples
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp1771
+namespace TopologyByExample.HurewiczSquare
 
 /-- Ambient array selections on the square give Menger selections for relative covers. -/
 theorem square_menger_of_arrays {Y : Type} [TopologicalSpace Y] [SecondCountableTopology Y]
     (X : Set Y) (h : ∀ A : SquareArray Y,
       (∀ a ∈ X, ∀ b ∈ X, ∀ n, ∃ m, (a, b) ∈ A.U n m) →
         ∃ g, ∀ a ∈ X, ∀ b ∈ X, (a, b) ∈ A.selected g) :
-    OpenProblems.IsMengerSpace (X × X) := by
+    Menger (X × X) := by
   classical
   intro C hC
   have hc (n : ℕ) : IsOpenCover (C n) := hC n
@@ -174,7 +173,10 @@ theorem square_menger_of_arrays {Y : Type} [TopologicalSpace Y] [SecondCountable
   have sub (n : ℕ) : F n ⊆ C n := by
     rintro _ ⟨k, _, rfl⟩
     exact (V n k).property
-  refine ⟨F, fun n ↦ ⟨(Finset.finite_toSet _).image _, sub n⟩, ?_⟩
+  let G (n : ℕ) : Finset (Set (X × X)) := (Finset.range (g n + 1)).image fun k ↦ (V n k).val
+  have hG (n : ℕ) : (↑(G n) : Set (Set (X × X))) = F n := Finset.coe_image
+  refine ⟨G, fun n ↦ (hG n).trans_subset (sub n), ?_⟩
+  simp only [hG]
   change IsOpenCover (⋃ n, F n)
   constructor
   · constructor
@@ -190,11 +192,11 @@ theorem square_menger_of_arrays {Y : Type} [TopologicalSpace Y] [SecondCountable
     obtain ⟨n, hn⟩ := mem_iUnion.mp hv
     exact (hc n).isOpen _ (sub n hn)
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp1771
+end TopologyByExample.HurewiczSquare
 
 open Set Filter MeasureTheory Topology Function Cardinal
 open scoped Cardinal
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp1771
+namespace TopologyByExample.HurewiczSquare
 
 open SelectionPrinciples CardinalCharacteristics
 
@@ -233,7 +235,7 @@ theorem construct (hCH : continuum.{0} = aleph 1) (hcard : #T ≤ 𝔠)
     (hfst : ∀ d, Tendsto (fun z ↦ (edge d z).1) (ae ν) (ae μ))
     (hsnd : ∀ d, Tendsto (fun z ↦ (edge d z).2) (ae ν) (ae μ)) :
     ∃ X : Set Y, (∀ f : X → ℕ → ℕ, Continuous f → IsEventuallyBounded (range f)) ∧
-      OpenProblems.IsMengerSpace (X × X) ∧
+      Menger (X × X) ∧
       (∀ d, ∃ z, (edge d z).1 ∈ X ∧ (edge d z).2 ∈ X) ∧
       ∀ p ∈ X, ∀ q ∈ X, (p, q) ∈ base := by
   obtain ⟨A, hA⟩ := enumerate_arrays (Y := Y) hCH
@@ -252,4 +254,4 @@ theorem construct (hCH : continuum.{0} = aleph 1) (hcard : #T ≤ 𝔠)
     obtain ⟨a, rfl⟩ := ht d
     exact hreal a
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp1771
+end TopologyByExample.HurewiczSquare

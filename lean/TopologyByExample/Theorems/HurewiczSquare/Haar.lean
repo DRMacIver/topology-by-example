@@ -5,8 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp1771.Admissibility
-public import TopologyByExample.OpenProblems.Solutions.TbeOp1771.Targets
+public import TopologyByExample.Theorems.HurewiczSquare.Admissibility
+public import TopologyByExample.Theorems.HurewiczSquare.Targets
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import Mathlib.Algebra.Ring.BooleanRing
 
@@ -24,7 +24,7 @@ This file was written by Codex (OpenAI’s GPT-6) under the direction of Evgenii
 
 open Set MeasureTheory Filter Topology Function
 open TopologyByExample.ScaleSets
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp1771
+namespace TopologyByExample.HurewiczSquare
 
 /-- The space of binary sequences with the product topology. -/
 abbrev BinarySeq := ℕ → Bool
@@ -115,4 +115,4 @@ theorem exists_sampling_laws (S : Set BinarySeq) (hS : S ⊆ infiniteSupport) :
     rw [he]
     exact htag₁.comp (hshift d.val)
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp1771
+end TopologyByExample.HurewiczSquare

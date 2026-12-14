@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp1771.SquareArrays
+public import TopologyByExample.Theorems.HurewiczSquare.SquareArrays
 public import TopologyByExample.Spaces.OmegaOne
 
 /-!
@@ -21,7 +21,7 @@ This file was written by Codex (OpenAI’s GPT-6) under the direction of Evgenii
 @[expose] public noncomputable section
 
 open Set Filter MeasureTheory Topology
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp1771
+namespace TopologyByExample.HurewiczSquare
 
 open SelectionPrinciples
 
@@ -94,10 +94,10 @@ theorem exists_correct_stage (A : SquareArray Y) (t : T) (hP : P.Countable)
        fun _ _ ↦ Eventually.of_forall fun _ ↦ ⟨trivial, trivial⟩⟩,
       Or.inl ⟨a, heq.symm ▸ ha, b, heq.symm ▸ hb, n, hn⟩⟩
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp1771
+end TopologyByExample.HurewiczSquare
 
 open Set Filter MeasureTheory Topology
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp1771
+namespace TopologyByExample.HurewiczSquare
 
 open SelectionPrinciples
 
@@ -238,4 +238,4 @@ theorem build_square (A : OmegaOne → SquareArray Y) (t : OmegaOne → T)
       (inc ((le_max_left ..).trans (le_max_right ..)) hb) y
       (inc ((le_max_right ..).trans (le_max_right ..)) hc)).1
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp1771
+end TopologyByExample.HurewiczSquare

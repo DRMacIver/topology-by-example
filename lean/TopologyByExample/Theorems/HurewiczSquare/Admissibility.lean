@@ -20,7 +20,7 @@ This file was written by Codex (OpenAI’s GPT-6) under the direction of Evgenii
 @[expose] public noncomputable section
 
 open Set Filter MeasureTheory Topology
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp1771
+namespace TopologyByExample.HurewiczSquare
 
 variable {Y T F : Type*} [MeasurableSpace Y] [MeasurableSpace F]
 
@@ -145,4 +145,4 @@ theorem ae_admissible_pair {L : Type*} {l : Filter L} {a b : L → Y}
     with z h1 h2 h3
   exact admissible_pair_of h1 h2 h3
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp1771
+end TopologyByExample.HurewiczSquare

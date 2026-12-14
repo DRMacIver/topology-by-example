@@ -6,7 +6,6 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Theorems.MengerNotHurewicz
-public import TopologyByExample.OpenProblems.Definitions
 
 /-!
 # Menger targets for sums in the Cantor group
@@ -24,7 +23,7 @@ open Set Topology
 open TopologyByExample.CardinalCharacteristics TopologyByExample.SelectionPrinciples
 open TopologyByExample.ScaleSets
 
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp1771
+namespace TopologyByExample.HurewiczSquare
 
 /-- The positions of the ones in the binary code prescribed by a sequence of gaps. -/
 private def marks (f : ℕ → ℕ) : ℕ → ℕ
@@ -161,30 +160,22 @@ theorem exists_unbounded_square_image {X : Set (Bool × (ℕ → Bool))} {S : Se
     simpa only [liftCode, code, gate, p, true_and, ite_true] using he
   exact hg _ ⟨p, congrArg gap hp⟩
 
-/-- An unbounded continuous image contradicts the catalogue's Hurewicz property. -/
-theorem not_isHurewiczSpace_of_unbounded_image {Z : Type} [TopologicalSpace Z]
+/-- A space with a continuous unbounded image in Baire space is not Hurewicz. -/
+theorem not_hurewicz_of_unbounded_image {Z : Type} [TopologicalSpace Z]
     (f : Z → ℕ → ℕ) (hf : Continuous f) (hu : IsUnbounded (range f)) :
-    ¬ OpenProblems.IsHurewiczSpace Z := by
-  classical
-  intro hh
-  have h : Hurewicz Z := by
-    intro U hU hn
-    obtain ⟨F, hF, hγ⟩ := hh U fun n ↦ ⟨hU n, hn n⟩
-    refine ⟨fun n ↦ (hF n).1.toFinset, ?_, ?_⟩
-    · simpa using fun n ↦ (hF n).2
-    · simpa using hγ
-  exact hu (h.isEventuallyBounded_range hf)
+    ¬ Hurewicz Z :=
+  fun h ↦ hu (h.isEventuallyBounded_range hf)
 
 /-- Realizing all target sums in one component of the square precludes Hurewicz selection. -/
-theorem not_isHurewiczSpace_square_of_target_sums
+theorem not_hurewicz_square_of_target_sums
     {X : Set (Bool × (ℕ → Bool))} {S : Set (ℕ → Bool)}
     (hu : IsUnbounded (gap '' (Subtype.val ⁻¹' S)))
     (havoid : ∀ a b, (false, a) ∈ X → (true, b) ∈ X →
       (fun n ↦ Bool.xor (a n) (b n)) ∈ infiniteSupport)
     (hrealize : ∀ d ∈ S, ∃ a b, (false, a) ∈ X ∧ (true, b) ∈ X ∧
       (fun n ↦ Bool.xor (a n) (b n)) = d) :
-    ¬ OpenProblems.IsHurewiczSpace (X × X) := by
+    ¬ Hurewicz (X × X) := by
   obtain ⟨f, hf, hfu⟩ := exists_unbounded_square_image hu havoid hrealize
-  exact not_isHurewiczSpace_of_unbounded_image f hf hfu
+  exact not_hurewicz_of_unbounded_image f hf hfu
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp1771
+end TopologyByExample.HurewiczSquare

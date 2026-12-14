@@ -5,8 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp1771.Fibers
-public import TopologyByExample.OpenProblems.Solutions.TbeOp1771.Admissibility
+public import TopologyByExample.Theorems.HurewiczSquare.Fibers
+public import TopologyByExample.Theorems.HurewiczSquare.Admissibility
 
 /-!
 # Choosing from open covers of the square
@@ -21,7 +21,7 @@ This file was written by Codex (OpenAI’s GPT-6) under the direction of Evgenii
 @[expose] public noncomputable section
 
 open Set Filter MeasureTheory Topology
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp1771
+namespace TopologyByExample.HurewiczSquare
 
 open SelectionPrinciples
 
@@ -89,10 +89,10 @@ theorem select_many {ι : Type*} [Countable ι] (req : ι → Set (Y × Y) → P
     exact mem_iUnion.mpr ⟨Nat.pair k n, by simpa [f] using hp⟩
 
 end SquareArray
-end TopologyByExample.OpenProblems.Solutions.TbeOp1771
+end TopologyByExample.HurewiczSquare
 
 open Set Filter MeasureTheory Topology
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp1771
+namespace TopologyByExample.HurewiczSquare
 
 open SelectionPrinciples
 
@@ -213,4 +213,4 @@ theorem choose_valid (A : SquareArray Y) (v : A.Valid μ P W rels)
   exact ⟨g, ⟨hg .independent, hg .diagonal, hg .graph⟩, ⟨hg .pinned, hg .mixed⟩⟩
 
 end SquareArray
-end TopologyByExample.OpenProblems.Solutions.TbeOp1771
+end TopologyByExample.HurewiczSquare

@@ -24,7 +24,7 @@ This file was written by Codex (OpenAI’s GPT-6) under the direction of Evgenii
 
 open Set Filter MeasureTheory Topology
 open scoped ENNReal
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp1771
+namespace TopologyByExample.HurewiczSquare
 
 open SelectionPrinciples
 
@@ -110,4 +110,4 @@ theorem menger_fiber_selection (hB : Menger B) (U : ℕ → ℕ → Set (B × F)
   refine ⟨Nat.pair k (i k), ?_⟩
   simpa [g] using hK k y (not_not.mp hk)
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp1771
+end TopologyByExample.HurewiczSquare
