@@ -1,19 +1,14 @@
 @AGENTS.md
 
-# Claude Code: additional rules
+# Claude Code: additional notes
 
-`AGENTS.md` (imported above) is the project guide for every agent. These rules apply to Claude Code sessions in
-addition.
+`AGENTS.md` (imported above) is the project guide for every agent and holds all the rules. These notes only say
+how its working method maps onto Claude Code's subagents.
 
-## Working structure (always)
-
-- The main Claude session may do work directly when that is the quickest
-  route: answering questions, reading files, small edits, running checks.
-  Delegate to subagents what benefits from it: substantial or parallel
-  parcels, wide searches, long builds, and independent checks of work the
-  main session wrote.
-- Subagents must always run on **opus or a smaller model**. Always set the
-  model explicitly; never let a subagent inherit a larger model. Never use
-  forked agents.
-- Reader-facing prose is written or polished by a Sonnet pass and its mathematical content is checked by Opus;
-  a prose rewrite never touches front matter.
+- Do work in the main session when that is the quickest route. Delegate when it buys something: parallel
+  parcels, wide searches or long builds that would flood the main context, and independent checks.
+- Choose each subagent's model to fit the task: a cheaper model for mechanical work (searches, bookkeeping,
+  regeneration), the strongest available for hard mathematics, Lean proofs and the checking pass.
+- An independent check (of the mathematics of prose, of a proof, of a review finding) goes to a fresh agent
+  that is given the material and not the conclusion. A forked agent inherits this session's reasoning, so it
+  suits continuing work but never counts as the independent pass.
