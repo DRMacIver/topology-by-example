@@ -7,11 +7,12 @@ module
 
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Bridge.Universe
+public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Generic
 public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Sentence
 public import TopologyByExample.Theorems.SquareSequence.Walk
 
 /-!
-# The closure-free square principle on `ω₂`: faithfulness of the sentence
+# The closure-free square principle on `ω₂`: faithfulness and consistency
 
 The forcing library states the closure-free square principle on `ω₂` by a closed first-order
 sentence `squareOmegaOneSentence`, equivalent in every transitive model `M` to the internal
@@ -21,6 +22,9 @@ statement `SquareOmegaOneIn M`. Elsewhere the principle is the Lean proposition
 
 This file proves that the two agree in the ambient universe `ZFSet.{0}`:
 `SquareOmegaOneIn (Set.univ : Set ZFSet.{0}) ↔ SquareOmegaOne` (`squareOmegaOneIn_univ_iff`).
+Together with a countable transitive model of the principle (obtained by forcing with the poset of
+initial segments, see `Forcing/Examples/SquareOmegaOne/`) this gives the certificate
+`squareOmegaOneConsistentWithZFC : ConsistentWithZFC SquareOmegaOne`.
 
 The principle is a closure-free variant of Jensen's `□_{ω₁}`: the sets `C β` need not be closed,
 and are defined at every `β`, successors included.
@@ -140,5 +144,15 @@ theorem squareOmegaOneIn_univ_iff :
         obtain ⟨c0, hc0, rfl⟩ := mem_setEquivSubset.mp hc
         exact ⟨c0, hc0, toZFSetOrderIso_mem_iff.mp hνc, toZFSetOrderIso_mem_iff.mp hcm⟩
       rw [happ, happ, hC'.coherent a m hma hAcc, setEquivSubset_inter_Iio]
+
+/-- The closure-free square principle on `ω₂` is consistent with ZFC: it holds in the extension of
+a countable transitive model by the poset of initial segments of such a sequence. -/
+def squareOmegaOneConsistentWithZFC : ConsistentWithZFC SquareOmegaOne where
+  sentence := squareOmegaOneSentence
+  isSentence := isSentence_squareOmegaOneSentence
+  faithful := satisfies_squareOmegaOneSentence_iff.trans squareOmegaOneIn_univ_iff
+  model :=
+    let ⟨M, h⟩ := exists_ctm_squareOmegaOne
+    ⟨M, satisfies_squareOmegaOneSentence_iff.mpr h⟩
 
 end TopologyByExample.Forcing

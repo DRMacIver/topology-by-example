@@ -74,6 +74,7 @@ public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Chain
 public import TopologyByExample.Forcing.Examples.SquareOmegaOne.ChainStep
 public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Closure
 public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Density
+public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Generic
 public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Omega1Chain
 public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Poset
 public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Preservation

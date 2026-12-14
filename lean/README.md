@@ -1665,6 +1665,17 @@ that is not totally separated and has cardinality continuum.
   fan `fanTopology I` and proves that `SquareOmegaOne` implies that the square of the fan with `ℵ₂`
   spines has tightness above `ℵ₁`.
 
+- `Forcing/Examples/SquareOmegaOne/` and `Axioms/Independence/SquareOmegaOne.lean`: the consistency of
+  `SquareOmegaOne` with ZFC. `Sentence.lean` states the closure-free principle inside a transitive
+  model and as a first-order sentence; `Poset.lean` defines the poset of initial segments of such a
+  sequence on `ω₂`; `Closure.lean`, `Bound.lean` and `Chain.lean` prove its `σ`-closure through a
+  canonical lower bound of a chain; `ChainStep.lean` and `Omega1Chain.lean` build `ω₁`-chains by
+  recursion inside the model; `Preservation.lean` shows that it adds no new functions from `ω₁` and
+  preserves `ω₁` and `ω₂`; `Density.lean` and `Generic.lean` show that the generic union is a
+  closure-free square sequence. `Axioms/Independence/SquareOmegaOne.lean` proves that the sentence
+  is faithful to `SquareOmegaOne` in the ambient universe and assembles the certificate
+  `squareOmegaOneConsistentWithZFC`.
+
 `Theorems/IndependentLinkedMatrix.lean`, `LinkedRowFilter.lean`,
 `IndependentLinkedFilters.lean`, `LinkedOKRefinement.lean`,
 `LinkedSequenceRequirements.lean`, `LinkedFilterRecursion.lean`,
