@@ -989,12 +989,14 @@ public import TopologyByExample.Theorems.CompactAbelianAction
 public import TopologyByExample.Theorems.CompactAbelianFinite
 public import TopologyByExample.Theorems.CompactAvoidance
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
+public import TopologyByExample.Theorems.CompactComponentSumRealisation
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DomainTheoryMainClosures
 public import TopologyByExample.Theorems.EllentuckCountableMetacompactness
 public import TopologyByExample.Theorems.FamilyMainClosures
+public import TopologyByExample.Theorems.IncidenceRealisation
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
 public import TopologyByExample.Theorems.MediumCluster1MainClosures
 public import TopologyByExample.Theorems.MediumCluster2MainClosures
@@ -1752,6 +1754,7 @@ public import TopologyByExample.Theorems.TorsionOrbits
 public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.Towers
+public import TopologyByExample.Theorems.TreeIncidenceRealisation
 public import TopologyByExample.Theorems.TriageBatch10Theorems
 public import TopologyByExample.Theorems.TriageBatch11Theorems
 public import TopologyByExample.Theorems.TriageBatch2Theorems
@@ -1773,6 +1776,7 @@ public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UltrafilterCorkscrewTree
 public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew
+public import TopologyByExample.Theorems.UncountableIncidenceRealisation
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCategory
 public import TopologyByExample.Theorems.UniformConeCompact
