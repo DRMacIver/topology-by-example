@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10820
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.GenericPoints.op10820
+notes: >-
+  Adjoin continuum many points belonging to every nonempty open set. Each open
+  set in the original space together with all new points is open. Inject the
+  interior of an interval into the new points avoiding both endpoints. The
+  original nonradial P-space stays closed and the extension is a P-space.

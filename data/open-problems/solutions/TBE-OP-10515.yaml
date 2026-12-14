@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10515
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FoldedLines.op10515
+notes: >-
+  In ℝ × B collapse each rational level and identify opposite irrational
+  heights with the same label. Two different labels give an injective path
+  through any two prescribed distinct points. Removing the rational levels
+  leaves a totally disconnected space. A discrete label space of size greater
+  than 2^𝔠 occurs as a closed fiber of the absolute height.

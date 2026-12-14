@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10396
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FoldedLines.op10396
+notes: >-
+  In a nontrivial arc-connected space, each nonempty open set contains a
+  nonconstant initial segment of an injective path. A countable dispersion set
+  must therefore be dense.
