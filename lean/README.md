@@ -576,6 +576,9 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   countable, `SorgenfreyLine.countable_of_isCompact`); hereditarily Lindelöf and perfectly
   normal. Adapted from Mathlib's
   `Counterexamples/SorgenfreyLine.lean` (see `../LICENSING.md`).
+- `TopologyByExample/Spaces/SouslinBranchSpace.lean`: the branch space `BinarySouslinTree.Branch` of a
+  binary Souslin tree (maximal chains, with the cones `{b | t ∈ b}` as base): regular, `T₁`,
+  hereditarily Lindelöf, not separable, with a point-countable base.
 - `TopologyByExample/Spaces/SorgenfreyPlane.lean`: the Sorgenfrey plane, the product type
   `SorgenfreyLine × SorgenfreyLine`: its antidiagonals are closed, discrete and of cardinality
   continuum, so it is neither Lindelöf (`SorgenfreyLine.not_lindelofSpace_prod`) nor normal. Also
