@@ -1,0 +1,11 @@
+problem_id: TBE-OP-7361
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PathOrders.op7361
+notes: >-
+  Locally connected orders are locally compact Hausdorff and hence locally
+  relatively compact.

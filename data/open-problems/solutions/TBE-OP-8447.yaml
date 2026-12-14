@@ -1,0 +1,11 @@
+problem_id: TBE-OP-8447
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PathOrders.op8447
+notes: >-
+  Locally connected orders are Baire. Local compactness and the Hausdorff
+  property imply the Baire property.
