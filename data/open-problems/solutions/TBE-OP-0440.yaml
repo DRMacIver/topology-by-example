@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0440
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CodedFans.op0440
+notes: >-
+  Modify the one-point construction used in 0640 after Leiderman (1988). Each
+  member of a fan records its predecessors. Every countable cover has a piece
+  containing a fan supporting an unbounded continuous function. In a compact
+  cube, closed tests for small superlevel sets and finitely many possible
+  predecessor witnesses in each cylinder give a Kσδ presentation of the
+  pointwise function space. Pull this presentation back to its Stone–Čech
+  compactification.
