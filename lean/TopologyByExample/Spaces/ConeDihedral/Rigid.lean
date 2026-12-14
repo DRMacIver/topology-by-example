@@ -5,18 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.Op6246.Space
+public import TopologyByExample.Spaces.ConeDihedral.Space
 public import Mathlib.Topology.Irreducible
 
 /-!
-# Rigidity of the space of TBE-OP-6246
+# Rigidity of the cone-dihedral space
 
-Every autohomeomorphism of the space of TBE-OP-6246 is a left translation.
+Every autohomeomorphism of the cone-dihedral space is a left translation.
 
 The infinite irreducible proper closed sets are exactly the translates `y · A m` of the levels
-of the gadget (`Op6246.isIrred_iff`). One inclusion: `A m` is irreducible because each trace of
-a subbasic set on `A 0` is finite or a level up to a finite set, and the blocks are infinite. The
-other: such a set lies in a gadget (it cannot lie in a piece, whose traces are Hausdorff); off one
+of the gadget (`ConeDihedral.isIrred_iff`). One inclusion: `A m` is irreducible because each
+trace of a subbasic set on `A 0` is finite or a level up to a finite set, and the blocks are
+infinite. The other: such a set lies in a gadget (it cannot lie in a piece, whose traces are Hausdorff); off one
 coset the representation of its points in the gadget is unique, and separating two values of the
 apex coordinate by disjoint open sets of the cone topology splits the gadget; so the set lies in
 a translate `y · A 0`, and then equals some `y · A j`. These sets form disjoint ω-chains under
@@ -33,7 +33,7 @@ David R. MacIver, who reviews it and is responsible for it.
 
 open Set Filter Topology
 
-namespace TopologyByExample.Op6246
+namespace TopologyByExample.ConeDihedral
 
 open TopologyByExample.ConeIntegers
 
@@ -462,4 +462,4 @@ theorem eq_mulLeftHomeo (φ : Pt ≃ₜ Pt) : φ = mulLeftHomeo (φ 1) := by
   rw [one_mul] at this
   exact this
 
-end TopologyByExample.Op6246
+end TopologyByExample.ConeDihedral

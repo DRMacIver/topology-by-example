@@ -109,7 +109,7 @@ end ConeInt
 
 open ConeInt
 
-/-- A set of integers is *small* if it is compact in the cone topology. -/
+/-- A set of integers is *cone-compact* if it is compact in the cone topology. -/
 def IsConeCompact (L : Set ℤ) : Prop := IsCompact (X := ConeInt) L
 
 /-- The smearing sets `Q N = {0} ∪ {2 ^ n : n ≥ N}`. -/
@@ -149,7 +149,7 @@ theorem IsConeCompact.inter {L M : Set ℤ} (hL : IsConeCompact L) (hM : IsConeC
     IsConeCompact (L ∩ M) :=
   IsCompact.inter (X := ConeInt) hL hM
 
-/-- The translate `{l | l - c ∈ L}` of a small set is small. -/
+/-- The translate `{l | l - c ∈ L}` of a cone-compact set is cone-compact. -/
 theorem IsConeCompact.translate {L : Set ℤ} (hL : IsConeCompact L) (c : ℤ) :
     IsConeCompact {l | l - c ∈ L} := by
   have h : {l : ℤ | l - c ∈ L} = (fun x : ℤ ↦ x + c) '' L := by
@@ -178,7 +178,7 @@ theorem IsConeCompact.preimage_add {L : Set ℤ} (hL : IsConeCompact L) (c : ℤ
 theorem IsConeCompact.add_Q {L : Set ℤ} (hL : IsConeCompact L) (N : ℕ) : IsConeCompact (L + Q N) :=
   IsCompact.add (N := ConeInt) hL (isConeCompact_Q N)
 
-/-- IsConeCompact sets are bounded below. -/
+/-- Cone-compact sets are bounded below. -/
 theorem IsConeCompact.exists_le {L : Set ℤ} (hL : IsConeCompact L) : ∃ b : ℤ, ∀ l ∈ L, b ≤ l := by
   obtain ⟨n, hn⟩ := IsCompact.elim_directed_cover (X := ConeInt) hL
     (fun n : ℕ ↦ (Ici (-(n : ℤ)) : Set ℤ)) (fun n ↦ isOpen_Ici _)
@@ -200,7 +200,7 @@ theorem iInter_add_Q_subset {L : Set ℤ} (hL : IsConeCompact L) : (⋂ N, L + Q
     have h5 : l + 2 ^ (n + N) = x := hlq
     omega
 
-/-- IsConeCompact sets have the finite intersection property. -/
+/-- Cone-compact sets have the finite intersection property. -/
 theorem isConeCompact_inter_iInter_nonempty {ι : Type*} {L₀ : Set ℤ}
     (h₀ : IsConeCompact L₀) (L : ι → Set ℤ)
     (hL : ∀ i, IsConeCompact (L i)) (h : ∀ u : Finset ι, (L₀ ∩ ⋂ i ∈ u, L i).Nonempty) :

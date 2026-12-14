@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.Op6246.Space
+public import TopologyByExample.Spaces.ConeDihedral.Space
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 
 /-!
 # Inversion is discontinuous in the compact-open topology
 
 Let `τₙ` be left translation by `t ^ (-2 ^ n) = (-2 ^ n, 1)`. In the compact-open topology on the
-homeomorphism group of the space of TBE-OP-6246, `τₙ` converges to the identity: every closed
+homeomorphism group of the cone-dihedral space, `τₙ` converges to the identity: every closed
 set `C` is contained in a finite intersection of finite unions of subbasic sets, and smearing a
 subbasic set `S` by the translations `t ^ q`, `q ∈ Q N`, gives subbasic sets decreasing to `S`, so
 a compact set disjoint from `C` is eventually disjoint from `t ^ (2 ^ n) C`. The inverses
@@ -27,7 +27,7 @@ David R. MacIver, who reviews it and is responsible for it.
 
 open Set Filter Topology Pointwise
 
-namespace TopologyByExample.Op6246
+namespace TopologyByExample.ConeDihedral
 
 open TopologyByExample.ConeIntegers
 
@@ -174,4 +174,4 @@ theorem not_compactOpenHomeoGroup : ¬CompactOpenHomeoGroup Pt := by
   obtain ⟨n, hn⟩ := (h.eventually_mem (hW.mem_nhds hmem)).exists
   exact hn ⟨n, rfl⟩ (shift_symm_kpt n)
 
-end TopologyByExample.Op6246
+end TopologyByExample.ConeDihedral

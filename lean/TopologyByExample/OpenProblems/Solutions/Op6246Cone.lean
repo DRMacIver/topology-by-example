@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.Op6246.Rigid
-public import TopologyByExample.Wip.Op6246.CompactOpen
+public import TopologyByExample.Spaces.ConeDihedral.Rigid
+public import TopologyByExample.Spaces.ConeDihedral.CompactOpen
 public import TopologyByExample.Theorems.CountableSharpAction
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
@@ -14,11 +14,12 @@ public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 /-!
 # TBE-OP-6246: a compact `T₁` uniquely homogeneous space without a compact-open group
 
-The space `Pt = ℤ × D∞` of this directory is uniquely homogeneous (its autohomeomorphisms are
+The cone-dihedral space `Pt = ℤ × D∞` is uniquely homogeneous (its autohomeomorphisms are
 exactly the left translations), compact, `T₁` and not Hausdorff. Its homeomorphism group is
 isomorphic to `ℤ × D∞`: countable, nonabelian and not torsion. Inversion is not continuous in the
 compact-open topology, and the space, being countable and not discrete, is not countable dense
-homogeneous. This settles the profile `00100010011100001011000` of the homeomorphism-groups study.
+homogeneous. This gives an alternative proof of the profile `00100010011100001011000` of the
+homeomorphism-groups study, which was already resolved by a different witness (credited to #659).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -28,7 +29,7 @@ public section
 
 open Set
 
-namespace TopologyByExample.Op6246
+namespace TopologyByExample.ConeDihedral
 
 instance : UniquelyHomogeneousSpace Pt := by
   refine ⟨fun x y ↦ ⟨mulLeftHomeo (y * x⁻¹), by simp, fun h hh ↦ ?_⟩⟩
@@ -70,4 +71,4 @@ theorem homeomorphismProfile00100010011100001011000 :
     not_abelianHomeomorphismGroup, not_torsionHomeomorphismGroup, not_compactOpenHomeoGroup,
     not_countableDenseHomogeneousSpace⟩
 
-end TopologyByExample.Op6246
+end TopologyByExample.ConeDihedral

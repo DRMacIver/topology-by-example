@@ -13,9 +13,9 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Positivity
 
 /-!
-# The group `ℤ × D∞` and the gadget of TBE-OP-6246
+# The group `ℤ × D∞` and its gadget
 
-The underlying set of the space of TBE-OP-6246 is the group `Pt = ℤ × D∞`, where `D∞` is the
+The underlying set of the cone-dihedral space is the group `Pt = ℤ × D∞`, where `D∞` is the
 infinite dihedral group `DihedralGroup 0`. The central element `t = (1, 1)` generates the first
 factor.
 
@@ -36,7 +36,7 @@ David R. MacIver, who reviews it and is responsible for it.
 
 open Set
 
-namespace TopologyByExample.Op6246
+namespace TopologyByExample.ConeDihedral
 
 /-! ### The infinite dihedral group with integer indices -/
 
@@ -461,4 +461,4 @@ theorem colour_t {u : Pt} : (u ∈ B 3 ∧ u⁻¹ ∈ B 4) ↔ u = ct := by
     exact ⟨mem_B.2 (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩)))),
       ct_inv ▸ mem_B.2 (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩)))))⟩
 
-end TopologyByExample.Op6246
+end TopologyByExample.ConeDihedral

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ConeIntegers
-public import TopologyByExample.Wip.Op6246.Group
+public import TopologyByExample.Spaces.ConeDihedral.Group
 public import Mathlib.Topology.Separation.Basic
 public import Mathlib.Topology.Bases
 public import Mathlib.Order.Filter.Ultrafilter.Basic
@@ -14,11 +14,11 @@ public import Mathlib.Order.Filter.Cofinite
 public import Mathlib.Topology.Homeomorph.Defs
 
 /-!
-# The space of TBE-OP-6246
+# The cone-dihedral space `ℤ × D∞`
 
 The topology on `Pt = ℤ × D∞` has as a subbase of closed sets the *pieces*
 `L × {h}` and the *gadgets* `{(l + a.z, h * a.d) : l ∈ L, a ∈ A k}`, for `L` compact in the cone
-topology (`Op6246.IsConeCompact`), `h ∈ D∞` and `k ∈ ℕ`. Left translations are homeomorphisms.
+topology (`ConeIntegers.IsConeCompact`), `h ∈ D∞` and `k ∈ ℕ`. Left translations are homeomorphisms.
 
 We prove the space is compact (an ultrafilter argument on the subbase), `T₁`, and that the set
 `K = {(-2 ^ n, 1) : n ∈ ℕ}` meets every subbasic closed set in a finite set. Hence `K` is compact
@@ -33,7 +33,7 @@ David R. MacIver, who reviews it and is responsible for it.
 
 open Set Filter Topology
 
-namespace TopologyByExample.Op6246
+namespace TopologyByExample.ConeDihedral
 
 open TopologyByExample.ConeIntegers
 
@@ -46,7 +46,7 @@ def piece (L : Set ℤ) (h : DihedralGroup 0) : Set Pt := {x | x.z ∈ L ∧ x.d
 def gadget (L : Set ℤ) (h : DihedralGroup 0) (k : ℕ) : Set Pt :=
   {x | ∃ a ∈ A k, x.z - a.z ∈ L ∧ x.d = h * a.d}
 
-/-- The subbasic closed sets: pieces and gadgets over small sets. -/
+/-- The subbasic closed sets: pieces and gadgets over cone-compact sets. -/
 def IsSub (S : Set Pt) : Prop :=
   (∃ L h, IsConeCompact L ∧ S = piece L h) ∨ ∃ L h k, IsConeCompact L ∧ S = gadget L h k
 
@@ -149,7 +149,7 @@ theorem trace_gadget (L : Set ℤ) (h h₀ : DihedralGroup 0) (k : ℕ) :
   · rw [hd, inv_mul_cancel_left]
   · rw [hd, mul_inv_cancel_left]
 
-/-- Traces of subbasic sets on cosets are small. -/
+/-- Traces of subbasic sets on cosets are cone-compact. -/
 theorem IsSub.small_trace {S : Set Pt} (hS : IsSub S) (h₀ : DihedralGroup 0) :
     IsConeCompact (trace S h₀) := by
   classical
@@ -362,4 +362,4 @@ theorem not_discreteTopology : ¬DiscreteTopology Pt := by
   rw [nhds_discrete] at h
   exact hs 1 (h (mem_pure.2 rfl))
 
-end TopologyByExample.Op6246
+end TopologyByExample.ConeDihedral
