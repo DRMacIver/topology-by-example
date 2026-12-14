@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3260
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Comfort.op3260
+notes: >-
+  The conditional in Comfort’s Question 1A.6 holds because the counterexample
+  to 1A.4 in 0689 rules out its premise in ZFC. This gives no closed
+  embedding. In fact 2448 disproves the unconditional embedding assertion.
