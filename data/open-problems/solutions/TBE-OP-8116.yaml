@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8116
+resolved: true
+answer: "false"
+resolution: disproved
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOpExtremallyDisconnectedOrder.not_curated100Frontier8116
+lean_file: lean/TopologyByExample/OpenProblems/Solutions/TbeOpExtremallyDisconnectedOrder.lean
+notes: >-
+  Refuted in ZFC via TopologyByExample.discreteTopology_of_extremallyDisconnected_orderTopology:
+  every extremally disconnected linearly ordered topological space is discrete, hence anticompact.
