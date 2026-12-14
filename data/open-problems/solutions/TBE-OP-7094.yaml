@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7094
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.LocalBaseProfiles.op7094
+notes: >-
+  Fix p. Only countably many basic sets contain p. For any layer and any y,
+  choose a basic neighbourhood of a common specialization of p and y meeting
+  only finitely many sets in the layer. It contains both points. Thus each
+  layer has only countably many nonempty sets, giving second countability.
