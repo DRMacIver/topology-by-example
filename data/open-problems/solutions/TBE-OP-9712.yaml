@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9712
+resolution: disproved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.WeightFibres.op9712
+notes: >-
+  The Kolmogorov quotient has no greater weight, and its points
+  are distinguished by membership in basic open sets. A countable
+  dispersion set bounds the sizes of the fibres by countable
+  cardinals. Excluding injective convergent sequences forces
+  the fibres to be finite.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9195
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ManyOrigins.op9195
+notes: >-
+  Replace the extra point of the single-ultrafilter space by more
+  than two to the continuum many origins. The countable isolated
+  part remains dense. Compact sets have finite projection and
+  contain only finitely many origins.
