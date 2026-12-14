@@ -11,7 +11,7 @@ import TopologyByExample.OpenProblems.Solutions.TbeOp1153.Criterion
 import TopologyByExample.OpenProblems.Solutions.Prodanov
 import Mathlib.Algebra.Module.CharacterModule
 
-import TopologyByExample.OpenProblems.Solutions.CompactAbelian.Independent
+import TopologyByExample.Theorems.CompactAbelian.Independent
 import Mathlib.Analysis.Normed.Group.AddCircle
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.GroupTheory.Torsion

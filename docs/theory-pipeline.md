@@ -6,8 +6,7 @@ From the repository root with the pinned Lean library built, run
 uv run tools/theory_pipeline.py update
 ```
 
-Start with `work/theory/summary.md` locally, or download
-the `theory-discovery` artifact from Checks. The summary ranks shared missing
+Start with `work/theory/summary.md`. The summary ranks shared missing
 facts and prints sufficient conditions that Lean has checked. For instance,
 a single compact, separable, perfectly normal, locally connected T₀ space failing
 local path connectedness would answer six catalogue questions. The generated
@@ -16,8 +15,8 @@ hypotheses. The existence of such a space is a separate question.
 
 ## Ask what would change
 
-Run these queries after an update, or point `--output` at an extracted
-`theory-discovery` artifact. Queries read the snapshot without modifying it.
+Run these queries after an update, or point `--output` at another
+discovery output directory. Queries read the snapshot without modifying it.
 
 ```sh
 uv run tools/theory_guide.py --problem TBE-OP-5013
@@ -472,10 +471,5 @@ SQL
    deletion minimization and can depend on the search order. `--limit N`
    bounds how many distinct shared reductions to replay, default eight.
 
-Checks restores only the SAT state, runs discovery after the Lean build,
-and uploads the report and proofs. A pull request that changes discovery inputs but
-no Lean input runs discovery on main's cached build of the base commit instead
-(`docs/agents/lean.md`). Main pushes save the next snapshot. Clean
-runs also perform the cold audit. A cache miss merely makes the scan do more
-work. For the original bounded experiments and their historical inputs see
+Discovery is not run in CI; run it locally (`uv run tools/theory_pipeline.py update`). For the original bounded experiments and their historical inputs see
 [the experiment log](../notes/composition-experiments.md).
