@@ -2708,6 +2708,30 @@
   notes: >-
     Preprint (arXiv:2605.11326). Proves in ZFC that adp = dp, adp₂ = ap,
     and q_{1Δ} = at = q₂, settling questions of Banakh and Bazylevych.
+- id: vidnyanszky-2014
+  kind: reference
+  authors:
+  - Zoltán Vidnyánszky
+  title: Transfinite inductions producing coanalytic sets
+  year: 2014
+  publisher: Fundamenta Mathematicae 224, pp. 155–174 (arXiv:1209.4267)
+  url: https://arxiv.org/abs/1209.4267
+  notes: >-
+    Theorem 1.3 gives a general sufficient condition under V = L for a
+    length-ω₁ transfinite induction on a Polish space to produce a coanalytic
+    set, via a Borel family of countable-to-one stage codes.
+- id: rodrigues-2026-polish-biconnected-vl
+  kind: reference
+  authors:
+  - Vinicius de Oliveira Rodrigues
+  title: A Polish biconnected space without a dispersion point under V = L
+  year: 2026
+  publisher: Unpublished note
+  notes: >-
+    Constructs a Polish biconnected space without a dispersion point under
+    V = L using Vidnyánszky's coanalytic induction theorem on the 2-adic
+    odometer suspension over the Cantor set and a metric identification of a
+    Polish family of Dijkstra–Lipham jump strips along a countable dense core.
 - id: mathlib
   kind: reference
   authors:

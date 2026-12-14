@@ -5710,8 +5710,9 @@ private theorem fact6I5OIWIRKVHW : ¬(CountablyCompactSpace (spJTRQUQEGGX4G)) :=
 private theorem fact5XFN3WFH7XQD : ¬(CountablyCompactSpace (sp5YQGRQAOXIOT)) :=
   have _h5010 : Nonempty Prop := conditionFDZYILKKAJAM
   propLogicFMFBO3QBI4TO _ _ fact6I5OIWIRKVHW («conditional_rule.product-countably-compact-first-factor» (X := (spJTRQUQEGGX4G)) (Y := (Prop)))
+private theorem factCJ2KSDL267NJ : TopologyByExample.AnticompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := TopologyByExample.UltrafilterTopology.anticompactSpace_hyperfilter
 private theorem factOXQSFXHRMVMT : ¬(SeqCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
-  propLogic35ABAMOZBBM3 _ _ _ Shared00.factCJ2KSDL267NJ Shared00.factV3ITTPINIIJF (fun _ _ ↦ «conditional_rule.anticompact-sequentially-compact-implies-finite» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
+  propLogic35ABAMOZBBM3 _ _ _ factCJ2KSDL267NJ Shared00.factV3ITTPINIIJF (fun _ _ ↦ «conditional_rule.anticompact-sequentially-compact-implies-finite» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
 private theorem factN3ZDQZMS4YUM : ¬(SeqCompactSpace (spJTRQUQEGGX4G)) :=
   propLogicNKU4AAMQSKQG _ _ factOXQSFXHRMVMT («conditional_rule.uniform-cone-sequentially-compact» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
 private theorem factUIK7SCYFGVYB : ¬(SeqCompactSpace (sp5YQGRQAOXIOT)) :=

@@ -1,0 +1,103 @@
+{
+  "format": "topology-by-example.sparse-witnesses.v1",
+  "module_prefix": "TopologyByExample.Slices.LiphamSpaces",
+  "shared_theory_module": "TopologyByExample.Generated.StudyTheory",
+  "witnesses": [
+    {
+      "pattern": "0000001000100101000",
+      "recipe": "ultrafilter-doubled-rationals"
+    },
+    {
+      "pattern": "0000001000110101000",
+      "recipe": "ultrafilter-cantor-chain"
+    },
+    {
+      "pattern": "0000001000110111000",
+      "recipe": "compact-ultrafilter-doubled-cantor"
+    },
+    {
+      "pattern": "0000001000000100100",
+      "recipe": "ultrafilter-rudin-dowker"
+    },
+    {
+      "pattern": "0000001000100100100",
+      "recipe": "ultrafilter-baire-extension"
+    },
+    {
+      "pattern": "0000001000100101100",
+      "recipe": "ultrafilter-half-compact-extension"
+    },
+    {
+      "pattern": "0000001000110111100",
+      "recipe": "compact-ultrafilter-topology"
+    },
+    {
+      "pattern": "0000001000100101110",
+      "recipe": "free-ultrafilter-topology"
+    },
+    {
+      "pattern": "0000000000000000001",
+      "recipe": "uniform-ultrafilter-doubled-cantor"
+    },
+    {
+      "pattern": "0000000000000100001",
+      "recipe": "ultrafilter-doubled-rudin-rationals"
+    },
+    {
+      "pattern": "1000000000000100001",
+      "recipe": "ultrafilter-corkscrew-tree-non-urysohn"
+    },
+    {
+      "pattern": "1100000000000100001",
+      "recipe": "bridge-tree-corkscrew"
+    },
+    {
+      "pattern": "1110000000000100001",
+      "recipe": "bridge-tree-deleted-plank"
+    },
+    {
+      "pattern": "1111000000000100001",
+      "recipe": "bridge-tree-ordinal"
+    },
+    {
+      "pattern": "1111100000000100001",
+      "recipe": "bridge-tree-bing-h"
+    },
+    {
+      "pattern": "0000000000010100001",
+      "recipe": "doubled-bridge-point"
+    },
+    {
+      "pattern": "1111000000010100001",
+      "recipe": "bridge-tree-plank"
+    },
+    {
+      "pattern": "1111100000010100001",
+      "recipe": "bridge-tree-point"
+    },
+    {
+      "pattern": "0000000000000000101",
+      "recipe": "non-homogeneous-uniform-ultrafilter-omega1"
+    },
+    {
+      "pattern": "0000000000100000101",
+      "recipe": "lindelof-uniform-ultrafilter-omega1"
+    },
+    {
+      "pattern": "0000000000100001101",
+      "recipe": "sigma-compact-uniform-ultrafilter-omega1"
+    },
+    {
+      "pattern": "0000000000110011101",
+      "recipe": "compact-uniform-ultrafilter-omega1"
+    },
+    {
+      "pattern": "0000000000000000111",
+      "recipe": "uniform-ultrafilter-omega1"
+    },
+    {
+      "pattern": "0000001000000100111",
+      "recipe": "ultrafilter-discrete-extension"
+    }
+  ]
+}

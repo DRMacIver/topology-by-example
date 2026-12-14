@@ -1,0 +1,27 @@
+id: biconnected-polish-spaces
+series: Topology by Example
+status: wip
+title: Biconnected Polish Spaces
+subtitle: A Work-in-Progress Partial Classification of Twelve Structural, Dimensional, and Symmetry Properties of Nondegenerate Biconnected Polish Spaces
+version: "0.1.0"
+date: "2026-12-13"
+slice: biconnected-polish-spaces
+summary: >-
+  An unnumbered work-in-progress monograph investigating twelve structural,
+  dimensional, and symmetry properties under the ambient hypothesis of a
+  nondegenerate biconnected Polish space (separable, completely metrizable,
+  biconnected, and having at least two points). Under this ambient hypothesis,
+  connectedness, punctiformity, total path disconnectedness, nowhere local
+  compactness, Baireness, cardinality continuum, and the existence of a
+  countable dispersion set are already forced, while compactness, local
+  compactness, sigma-compactness, local connectedness, path connectedness,
+  contractibility, scatteredness, linear orderability, and real-line
+  embeddability are all excluded. Lean 4-verified exclusion theorems restrict
+  the twelve-property classification to 125 candidate profiles: 35 with a
+  dispersion point (a tractable 5 x 7 grid crossing covering-dimension strata
+  with homeomorphism-group structure) and 90 without a dispersion point
+  (framing Lipham's dispersion-point question and the countable dense
+  homogeneous finite-dimensionality conjecture). Version 0.1.0 establishes the
+  ambient-resolution core, the 125-candidate Lean 4 cover, the first complete
+  ZFC witness (the complete Erdos dispersion space), and a structured research
+  programme for building the ambient theory and example library.

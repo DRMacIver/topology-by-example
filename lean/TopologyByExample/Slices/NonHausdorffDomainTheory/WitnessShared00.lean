@@ -212,6 +212,9 @@ public import TopologyByExample.Theorems.ParaDirected
 import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PointGames
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesClassic3
@@ -3670,6 +3673,7 @@ theorem factMDSV6PMOG7KW : ¬(Subsingleton (TopologyByExample.UltrafilterTopolog
   propLogicBTI3WTX5LYSO _ _ fact2A5BSOWGYA3D (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
 theorem fact4GMMROXV42TF : ¬(BaireSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
   propLogicCUWE2WCPDQDY _ _ _ _ _ factA5OMXNTZPDZ4 factTLNHXNIIDALH fact2Y726P2DAOQN factMDSV6PMOG7KW (fun _ _ _ _ ↦ «conditional_rule.baire-hyperconnected-countable-dimensional-t1-implies-subsingleton» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
+theorem factDNQCQGA23IWS : TopologyByExample.BiconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := TopologyByExample.UltrafilterTopology.biconnectedSpace
 theorem factSRC25KM2WOTK : ¬(TopologyByExample.ClosedRetracts (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) := TopologyByExample.UltrafilterTopology.not_closedRetracts
 theorem fact6F5VDUTSQTOG : TopologyByExample.CoherentSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
   propLogic2ONNXVYZFURY _ _ factCJ2KSDL267NJ (fun _ ↦ «conditional_rule.anticompact-implies-coherent» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
@@ -3686,16 +3690,16 @@ theorem fact4VAROYV3DAA4 : ¬(DiscreteTopology (TopologyByExample.UltrafilterTop
   propLogicHSOW4744KAQM _ _ factWAKDRGDH3LX6 (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
 theorem factV3ITTPINIIJF : ¬(Finite (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
   propLogicBTI3WTX5LYSO _ _ factJ7HK55YTB5P3 (fun _ ↦ «conditional_rule.finite-implies-countable-endomorphisms» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
-theorem factBAD5PRSVZHWW : TopologyByExample.SequentiallyDiscreteSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
-  propLogicB6XQEAJICZUX _ _ _ factCJ2KSDL267NJ fact2Y726P2DAOQN (fun _ _ ↦ «conditional_rule.anticompact-t1-implies-sequentially-discrete» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
-theorem factCMWXDFZ3N6AG : ¬(FrechetUrysohnSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
-  propLogic7P4VMALEVM6E _ _ _ factBAD5PRSVZHWW fact4VAROYV3DAA4 (fun _ _ ↦ «conditional_rule.sequentially-discrete-frechet-urysohn-implies-discrete» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
+theorem fact2ITMFWQEXL3M : LocallyConnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
+  propLogic2ONNXVYZFURY _ _ factA5OMXNTZPDZ4 (fun _ ↦ «conditional_rule.open-sets-meet-locally-connected» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
 theorem factTWDGKMLI7HJG : ¬(FirstCountableTopology (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
-  propLogicHSOW4744KAQM _ _ factCMWXDFZ3N6AG (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
+  propLogicPRSNDL374LIW _ _ _ _ _ fact2ITMFWQEXL3M fact2Y726P2DAOQN factDNQCQGA23IWS factMDSV6PMOG7KW (fun _ _ _ _ ↦ «conditional_rule.first-countable-locally-connected-t1-biconnected-implies-subsingleton» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
 theorem factSQJKRCMURPL7 : TopologyByExample.KCSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
   propLogicB6XQEAJICZUX _ _ _ factCJ2KSDL267NJ fact2Y726P2DAOQN (fun _ _ ↦ «conditional_rule.anticompact-t1-implies-kc-space» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
 theorem factXSWRLFA4CEGQ : ¬(TopologicalSpace.NoetherianSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
   propLogicBTI3WTX5LYSO _ _ factTFKTKAGTJFRE (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
+theorem factBAD5PRSVZHWW : TopologyByExample.SequentiallyDiscreteSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
+  propLogicB6XQEAJICZUX _ _ _ factCJ2KSDL267NJ fact2Y726P2DAOQN (fun _ _ ↦ «conditional_rule.anticompact-t1-implies-sequentially-discrete» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
 theorem factVNYYN6UG2NXT : ¬(SequentialSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
   propLogic4UB2S7LKD7V7 _ _ _ factBAD5PRSVZHWW fact4VAROYV3DAA4 (fun _ _ ↦ «conditional_rule.sequential-sequentially-discrete-implies-discrete» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
 theorem factBPHCY75UWPSZ : ¬(TopologyByExample.ScottTopologySpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=

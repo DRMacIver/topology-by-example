@@ -107,6 +107,7 @@ public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BridgeClassical
 public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
+public import TopologyByExample.Theorems.BridgeTreeLiphamProfiles
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CantorDoubleLimits
@@ -186,6 +187,7 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LocalMoreCompact
 public import TopologyByExample.Theorems.LocalMoreMetric
 public import TopologyByExample.Theorems.LocalOrder
@@ -222,6 +224,9 @@ public import TopologyByExample.Theorems.ParaOrigins
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
@@ -555,6 +560,9 @@ example : Nonempty TopologyByExample.BernsteinPlane.carrier :=
     inferInstance
 -- bridge-tree-ordinal
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.OrdinalSeed := inferInstance
+-- bridge-tree-ordinal: baire = false
+example : ¬(BaireSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+    TopologyByExample.BridgeProfiles.OrdinalSeed.not_baireSpace
 -- bridge-tree-ordinal: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.OrdinalSeed :=
     TopologyByExample.BridgeProfiles.OrdinalSeed.biconnectedSpace
@@ -576,6 +584,9 @@ example : TopologyByExample.CountablyTightSpace TopologyByExample.BridgeProfiles
 -- bridge-tree-ordinal: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed :=
     TopologyByExample.BridgeProfiles.OrdinalSeed.countablyMetacompactSpace
+-- bridge-tree-ordinal: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+    TopologyByExample.BridgeProfiles.OrdinalSeed.not_firstCountableTopology
 -- bridge-tree-ordinal: fully-t4 = false
 example : ¬(TopologyByExample.FullyT4Space TopologyByExample.BridgeProfiles.OrdinalSeed) :=
     TopologyByExample.BridgeProfiles.OrdinalSeed.not_fullyT4Space
@@ -591,6 +602,9 @@ example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.Br
 -- bridge-tree-ordinal: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.OrdinalSeed :=
     TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
+-- bridge-tree-ordinal: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+    TopologyByExample.BridgeProfiles.OrdinalSeed.not_homogeneousSpace
 -- bridge-tree-ordinal: metacompact = false
 example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
     TopologyByExample.BridgeProfiles.OrdinalSeed.not_metacompactSpace
@@ -603,6 +617,9 @@ example : ¬(PerfectlyNormalSpace TopologyByExample.BridgeProfiles.OrdinalSeed) 
 -- bridge-tree-ordinal: second-category = false
 example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BridgeProfiles.OrdinalSeed)) :=
     fun h => h TopologyByExample.BiconnectedBridgeTree.meagre
+-- bridge-tree-ordinal: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
+    TopologyByExample.BridgeProfiles.OrdinalSeed.not_separableSpace
 -- bridge-tree-ordinal: sequential = false
 example : ¬(SequentialSpace TopologyByExample.BridgeProfiles.OrdinalSeed) :=
     TopologyByExample.BiconnectedBridgeTree.not_sequential
@@ -638,6 +655,9 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Topology
 -- complete-metric-biconnected-space: has-dispersion-point = false
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch)) :=
     TopologyByExample.CompleteMetricBiconnected.not_hasDispersionPoint required_pos_ch
+-- complete-metric-biconnected-space: homogeneous = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HomogeneousSpace (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch)) :=
+    TopologyByExample.LiphamSpaces.completeMetricBiconnected_not_homogeneous required_pos_ch
 -- complete-metric-biconnected-space: nowhere-locally-compact = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.NowhereLocallyCompactSpace (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch) :=
     TopologyByExample.PolishSpaces.completeMetricBiconnected_nowhereLocallyCompact required_pos_ch

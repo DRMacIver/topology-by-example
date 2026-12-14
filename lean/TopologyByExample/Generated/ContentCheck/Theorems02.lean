@@ -211,6 +211,7 @@ public import TopologyByExample.Theorems.IndecomposableContinua
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.Katetov
+public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
 public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LocalHomotopy
@@ -2990,6 +2991,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
     TopologyByExample.Cardinals.density X ≤ Cardinal.continuum :=
     TopologyByExample.SmallDensity.of_separable
+-- separable-locally-connected-lindelof-homogeneous-t1-nondegenerate-biconnected-implies-not-cdh: Separable locally connected Lindelof homogeneous nondegenerate T1 biconnected spaces are not countable dense homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [LindelofSpace X] [TopologyByExample.HomogeneousSpace X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
+    ¬(TopologyByExample.CountableDenseHomogeneousSpace X) :=
+    TopologyByExample.not_cdh_of_separable_locallyConnected_lindelof_homogeneous_t1_biconnected
 -- separable-metacompact-implies-lindelof: Separable and Metacompact implies lindelof
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.MetacompactSpace X] :
     LindelofSpace X :=

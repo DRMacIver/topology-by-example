@@ -61,6 +61,7 @@ public import TopologyByExample.Spaces.KModifiedHewittCorkscrew
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.KnasterDeletedPlankBouquet
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
+public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.MarkerSeparation
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
@@ -107,6 +108,7 @@ public import TopologyByExample.Theorems.BouquetClassicalProfiles
 public import TopologyByExample.Theorems.BridgeClassical
 public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
+public import TopologyByExample.Theorems.BridgeTreeLiphamProfiles
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWPunctures
 public import TopologyByExample.Theorems.CardinalityOnlyMainClosures
@@ -206,6 +208,7 @@ public import TopologyByExample.Theorems.MengerIntervals
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
 public import TopologyByExample.Theorems.MetricOrbitCounts
+public import TopologyByExample.Theorems.MillerLiphamProfile
 public import TopologyByExample.Theorems.MoreCompressions
 public import TopologyByExample.Theorems.Morita.Balogh.Basic
 public import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -230,6 +233,9 @@ public import TopologyByExample.Theorems.ParaClosures
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic2
@@ -714,6 +720,9 @@ example : Nontrivial TopologyByExample.BridgeProfiles.BaloghOnly :=
     inferInstance
 -- bridge-tree-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.Corkscrew := inferInstance
+-- bridge-tree-corkscrew: baire = false
+example : ¬(BaireSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+    TopologyByExample.BridgeProfiles.Corkscrew.not_baireSpace
 -- bridge-tree-corkscrew: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Corkscrew :=
     TopologyByExample.BridgeProfiles.Corkscrew.biconnectedSpace
@@ -735,6 +744,9 @@ example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgePr
 -- bridge-tree-corkscrew: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
     TopologyByExample.BridgeProfiles.Corkscrew.not_countablyParacompactSpace
+-- bridge-tree-corkscrew: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.Corkscrew) :=
+    TopologyByExample.BridgeProfiles.Corkscrew.not_firstCountableTopology
 -- bridge-tree-corkscrew: functionally-hausdorff = false
 example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
     TopologyByExample.BridgeProfiles.Corkscrew.not_functionallyHausdorffSpace
@@ -750,6 +762,9 @@ example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.Br
 -- bridge-tree-corkscrew: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.Corkscrew :=
     TopologyByExample.BridgeProfiles.Corkscrew.homeomorphismFixedPointProperty
+-- bridge-tree-corkscrew: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+    TopologyByExample.BridgeProfiles.Corkscrew.not_homogeneousSpace
 -- bridge-tree-corkscrew: metacompact = false
 example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
     TopologyByExample.BridgeProfiles.Corkscrew.not_metacompactSpace
@@ -765,6 +780,9 @@ example : RegularSpace TopologyByExample.BridgeProfiles.Corkscrew :=
 -- bridge-tree-corkscrew: second-category = false
 example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BridgeProfiles.Corkscrew)) :=
     fun h => h TopologyByExample.BiconnectedBridgeTree.meagre
+-- bridge-tree-corkscrew: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
+    TopologyByExample.BridgeProfiles.Corkscrew.not_separableSpace
 -- bridge-tree-corkscrew: sequentially-discrete = false
 example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.BridgeProfiles.Corkscrew) :=
     TopologyByExample.BridgeProfiles.Corkscrew.not_sequentiallyDiscreteSpace
@@ -2578,6 +2596,9 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Topol
 -- miller-biconnected-set: embeddable-in-euclidean-space = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.EuclideanEmbeddable TopologyByExample.MillerBiconnectedSet :=
     TopologyByExample.EuclideanEmbeddable.planar_subspace
+-- miller-biconnected-set: has-countable-dispersion-set = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HasCountableDispersionSet TopologyByExample.MillerBiconnectedSet :=
+    TopologyByExample.MillerBiconnectedSet.hasCountableDispersionSet required_pos_ch
 -- miller-biconnected-set: has-dispersion-point = false
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.MillerBiconnectedSet) :=
     TopologyByExample.MillerBiconnectedSet.not_hasDispersionPoint required_pos_ch
@@ -3756,6 +3777,38 @@ example : Nonempty TopologyByExample.TychonoffCorkscrew.Space :=
 -- Condition nontrivial of tychonoff-corkscrew
 example : Nontrivial TopologyByExample.TychonoffCorkscrew.Space :=
     inferInstance
+-- ultrafilter-half-compact-extension
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterHalfCompactExtension := inferInstance
+-- ultrafilter-half-compact-extension: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterHalfCompactExtension :=
+    TopologyByExample.UltrafilterHalfCompactExtension.biconnectedSpace
+-- ultrafilter-half-compact-extension: compact = false
+example : ¬(CompactSpace TopologyByExample.UltrafilterHalfCompactExtension) :=
+    TopologyByExample.UltrafilterHalfCompactExtension.not_compactSpace
+-- ultrafilter-half-compact-extension: countable = true
+example : Countable TopologyByExample.UltrafilterHalfCompactExtension :=
+    inferInstance
+-- ultrafilter-half-compact-extension: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterHalfCompactExtension) :=
+    TopologyByExample.UltrafilterHalfCompactExtension.not_hasDispersionPoint
+-- ultrafilter-half-compact-extension: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterHalfCompactExtension) :=
+    TopologyByExample.UltrafilterHalfCompactExtension.not_homogeneousSpace
+-- ultrafilter-half-compact-extension: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.UltrafilterHalfCompactExtension :=
+    TopologyByExample.UltrafilterHalfCompactExtension.locallyConnectedSpace
+-- ultrafilter-half-compact-extension: t1 = true
+example : T1Space TopologyByExample.UltrafilterHalfCompactExtension :=
+    TopologyByExample.UltrafilterHalfCompactExtension.t1Space
+-- ultrafilter-half-compact-extension: t2 = false
+example : ¬(T2Space TopologyByExample.UltrafilterHalfCompactExtension) :=
+    TopologyByExample.UltrafilterHalfCompactExtension.not_t2Space
+-- Condition nonempty of ultrafilter-half-compact-extension
+example : Nonempty TopologyByExample.UltrafilterHalfCompactExtension :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-half-compact-extension
+example : Nontrivial TopologyByExample.UltrafilterHalfCompactExtension :=
+    TopologyByExample.UltrafilterHalfCompactExtension.nontrivial
 -- wazewski-universal-dendrite
 noncomputable example : TopologicalSpace TopologyByExample.UniversalDendriteConstruction.Space := inferInstance
 -- wazewski-universal-dendrite: arc-connected = true

@@ -1,0 +1,11 @@
+{
+  "format": "topology-by-example.sparse-witnesses.v1",
+  "module_prefix": "TopologyByExample.Slices.BiconnectedPolishSpaces",
+  "shared_theory_module": "TopologyByExample.Generated.StudyTheory",
+  "witnesses": [
+    {
+      "pattern": "111110000100",
+      "recipe": "complete-erdos-dispersion-space"
+    }
+  ]
+}

@@ -53,6 +53,7 @@ public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
+public import TopologyByExample.Spaces.DoubledBaireMillerSet
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FilippovDisk
@@ -110,6 +111,7 @@ public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.TranslationHomeoFixed
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.UltrafilterAttachment
+public import TopologyByExample.Spaces.UltrafilterDiscreteExtension
 public import TopologyByExample.Spaces.VanMillPolBaire.Basic
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
@@ -239,6 +241,9 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesClassic2
@@ -966,6 +971,50 @@ example : TopologyByExample.ArcConnectedSpace (ℝ × WithTopology Bool ⊤) :=
 -- double-pointed-reals: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (ℝ × WithTopology Bool ⊤) :=
     TopologyByExample.locallyArcConnectedSpace_real_prod_indiscrete
+-- doubled-baire-miller-set
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.DoubledBaireMillerSet := inferInstance
+-- doubled-baire-miller-set: baire = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : BaireSpace TopologyByExample.DoubledBaireMillerSet :=
+    TopologyByExample.DoubledBaireMillerSet.baireSpace required_pos_ch
+-- doubled-baire-miller-set: biconnected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBaireMillerSet :=
+    TopologyByExample.DoubledBaireMillerSet.biconnectedSpace required_pos_ch
+-- doubled-baire-miller-set: countable-dense-homogeneous = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DoubledBaireMillerSet) :=
+    TopologyByExample.DoubledBaireMillerSet.not_countableDenseHomogeneousSpace required_pos_ch
+-- doubled-baire-miller-set: has-countable-dispersion-set = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HasCountableDispersionSet TopologyByExample.DoubledBaireMillerSet :=
+    TopologyByExample.DoubledBaireMillerSet.hasCountableDispersionSet required_pos_ch
+-- doubled-baire-miller-set: has-dispersion-point = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBaireMillerSet) :=
+    TopologyByExample.DoubledBaireMillerSet.not_hasDispersionPoint required_pos_ch
+-- doubled-baire-miller-set: homogeneous = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.DoubledBaireMillerSet) :=
+    TopologyByExample.DoubledBaireMillerSet.not_homogeneousSpace required_pos_ch
+-- doubled-baire-miller-set: locally-connected = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(LocallyConnectedSpace TopologyByExample.DoubledBaireMillerSet) :=
+    TopologyByExample.DoubledBaireMillerSet.not_locallyConnectedSpace required_pos_ch
+-- doubled-baire-miller-set: paracompact = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ParacompactSpace TopologyByExample.DoubledBaireMillerSet :=
+    TopologyByExample.DoubledBaireMillerSet.paracompactSpace required_pos_ch
+-- doubled-baire-miller-set: second-countable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology TopologyByExample.DoubledBaireMillerSet :=
+    TopologyByExample.DoubledBaireMillerSet.secondCountableTopology required_pos_ch
+-- doubled-baire-miller-set: sigma-compact = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(SigmaCompactSpace TopologyByExample.DoubledBaireMillerSet) :=
+    TopologyByExample.DoubledBaireMillerSet.not_sigmaCompactSpace required_pos_ch
+-- doubled-baire-miller-set: t1 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T1Space TopologyByExample.DoubledBaireMillerSet :=
+    TopologyByExample.DoubledBaireMillerSet.t1Space required_pos_ch
+-- doubled-baire-miller-set: t2 = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(T2Space TopologyByExample.DoubledBaireMillerSet) :=
+    TopologyByExample.DoubledBaireMillerSet.not_t2Space required_pos_ch
+-- Condition nonempty of doubled-baire-miller-set
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty TopologyByExample.DoubledBaireMillerSet :=
+    TopologyByExample.DoubledBaireMillerSet.nonempty required_pos_ch
+-- Condition nontrivial of doubled-baire-miller-set
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.DoubledBaireMillerSet :=
+    TopologyByExample.DoubledBaireMillerSet.nontrivial required_pos_ch
 -- fedorchuk-parovicenko-zd
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond) := inferInstance
 -- fedorchuk-parovicenko-zd: cardinality-at-most-c = false
@@ -2613,6 +2662,44 @@ example : Nonempty TopologyByExample.UltrafilterCap.fanPoint :=
     inferInstance
 -- Condition nontrivial of ultrafilter-attachment-punctured-fan-point
 example : Nontrivial TopologyByExample.UltrafilterCap.fanPoint :=
+    inferInstance
+-- ultrafilter-discrete-extension
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterDiscreteExtension := inferInstance
+-- ultrafilter-discrete-extension: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterDiscreteExtension :=
+    TopologyByExample.UltrafilterDiscreteExtension.biconnectedSpace
+-- ultrafilter-discrete-extension: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterDiscreteExtension :=
+    TopologyByExample.UltrafilterDiscreteExtension.countableDenseHomogeneousSpace
+-- ultrafilter-discrete-extension: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterDiscreteExtension :=
+    TopologyByExample.UltrafilterDiscreteExtension.hasCountableDispersionSet
+-- ultrafilter-discrete-extension: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterDiscreteExtension) :=
+    TopologyByExample.UltrafilterDiscreteExtension.not_hasDispersionPoint
+-- ultrafilter-discrete-extension: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterDiscreteExtension :=
+    TopologyByExample.UltrafilterDiscreteExtension.homogeneousSpace
+-- ultrafilter-discrete-extension: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.UltrafilterDiscreteExtension) :=
+    TopologyByExample.UltrafilterDiscreteExtension.not_lindelofSpace
+-- ultrafilter-discrete-extension: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.UltrafilterDiscreteExtension :=
+    TopologyByExample.UltrafilterDiscreteExtension.locallyConnectedSpace
+-- ultrafilter-discrete-extension: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterDiscreteExtension :=
+    TopologyByExample.UltrafilterDiscreteExtension.separableSpace
+-- ultrafilter-discrete-extension: t1 = true
+example : T1Space TopologyByExample.UltrafilterDiscreteExtension :=
+    TopologyByExample.UltrafilterDiscreteExtension.t1Space
+-- ultrafilter-discrete-extension: t2 = false
+example : ¬(T2Space TopologyByExample.UltrafilterDiscreteExtension) :=
+    TopologyByExample.UltrafilterDiscreteExtension.not_t2Space
+-- Condition nonempty of ultrafilter-discrete-extension
+example : Nonempty TopologyByExample.UltrafilterDiscreteExtension :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-discrete-extension
+example : Nontrivial TopologyByExample.UltrafilterDiscreteExtension :=
     inferInstance
 -- van-mill-pol-costationary-factor
 noncomputable example : TopologicalSpace (TopologyByExample.OpenProblems.Solutions.StationaryBaire.SupSpace TopologyByExample.CoreProductTransfers.vanMillPolStationaryᶜ) := inferInstance

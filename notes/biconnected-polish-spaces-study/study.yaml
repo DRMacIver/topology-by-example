@@ -1,0 +1,19 @@
+name: Biconnected Polish spaces
+ambient:
+  - biconnected
+  - completely-metrizable
+  - separable
+  - nondegenerate
+properties:
+  - has-dispersion-point
+  - dim-at-most-one
+  - finite-dimensional
+  - countable-dimensional
+  - weakly-infinite-dimensional
+  - rigid
+  - finite-homeomorphism-group
+  - countable-homeomorphism-group
+  - abelian-homeomorphism-group
+  - homeomorphism-fixed-point-property
+  - homogeneous
+  - countable-dense-homogeneous

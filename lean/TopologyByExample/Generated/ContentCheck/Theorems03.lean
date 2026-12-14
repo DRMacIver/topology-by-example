@@ -1333,6 +1333,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     ZeroDimensionalSpace X :=
     inferInstance
+-- dispersion-free-implies-not-has-dispersion-point: Dispersion-free spaces have no dispersion point
+example (X : Type u) [TopologicalSpace X] (h1 : ¬ TopologyByExample.HasDispersionPoint X) :
+    ¬(TopologyByExample.HasDispersionPoint X) :=
+    ‹¬ TopologyByExample.HasDispersionPoint X›
 -- dispersion-point-implies-countable-dispersion-set: A dispersion point gives a countable dispersion set
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.HasCountableDispersionSet X :=
