@@ -8,10 +8,7 @@ module
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
-public import TopologyByExample.Theorems.CompactGroupCcc
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
+public import TopologyByExample.Theorems.CorsonCompactGroups
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
 public import TopologyByExample.Theorems.Submetrizable
@@ -56,28 +53,17 @@ theorem disproved7227 : ¬ Curated100Frontier7227 := by
   have := corsonCompact_compact (X := X)
   exact h compact_admitsGroup_implies_ccc
 
-/-- A Corson compact space admitting a topological group structure has weight at most `𝔠`. -/
-private theorem weightAtMostContinuum {X : Type} [TopologicalSpace X]
-    [AdmitsTopologicalGroupStructure X] [CorsonCompactSpace X] : WeightAtMostContinuum X := by
-  have := corsonCompact_compact (X := X)
-  have := corsonCompact_t2 (X := X)
-  have := corsonCompact_frechetUrysohn (X := X)
-  have := sequential_countablyTight (X := X)
-  exact compact_t2_countablyTight_ccc_weightAtMostContinuum compact_admitsGroup_implies_ccc
-
 /-- TBE-OP-7224. A Corson compact space admitting a topological group structure has weight at
 most `𝔠`. -/
 theorem disproved7224 : ¬ Curated100Frontier7224 := by
   rintro ⟨X, _, _, _, h⟩
-  exact h weightAtMostContinuum
+  exact h CorsonCompactGroups.weightAtMostContinuum
 
 /-- TBE-OP-7460. A Corson compact space admitting a topological group structure has at most
 `2 ^ 𝔠` points. -/
 theorem disproved7460 : ¬ Curated100Frontier7460 := by
   rintro ⟨X, _, _, _, h⟩
-  have := weightAtMostContinuum (X := X)
-  exact h (cardinalityAtMostContinuum_le_two_to_c
-    corsonCompact_weightAtMostContinuum_cardAtMostContinuum)
+  exact h (cardinalityAtMostContinuum_le_two_to_c CorsonCompactGroups.mk_le_continuum)
 
 /-! ### Extremally disconnected submetrizable spaces -/
 

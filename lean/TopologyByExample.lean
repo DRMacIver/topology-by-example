@@ -1027,6 +1027,7 @@ public import TopologyByExample.Theorems.CompactAvoidance
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactComponentSumRealisation
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
+public import TopologyByExample.Theorems.CorsonCompactGroups
 public import TopologyByExample.Theorems.CpDefinitions
 public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures

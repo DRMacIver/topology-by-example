@@ -11,8 +11,6 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.Disconnectedness
@@ -125,28 +123,18 @@ theorem disproved10469 : ¬ Curated100Frontier10469 := by
   have := totallySeparatedSpace_of_isMeagre_univ (not_not.1 hm)
   exact h inferInstance
 
-/-- A nonempty preconnected linearly ordered space is of the second category. -/
-private theorem not_isMeagre_univ {X : Type} [TopologicalSpace X] [LinearOrder X]
-    [OrderTopology X] [PreconnectedSpace X] [Nonempty X] : ¬ IsMeagre (Set.univ : Set X) := by
-  intro hm
-  have := totallySeparatedSpace_of_isMeagre_univ hm
-  have := discreteTopology_of_preconnectedSpace (X := X)
-  obtain ⟨x⟩ := ‹Nonempty X›
-  have : HasIsolatedPoint X := ⟨⟨x, isOpen_discrete _⟩⟩
-  exact not_isMeagre_univ_of_hasIsolatedPoint hm
-
 /-- TBE-OP-7611. A contractible linearly ordered space is of the second category. -/
 theorem disproved7611 : ¬ Curated100Frontier7611 := by
   rintro ⟨X, _, _, ⟨o, ho⟩, hm⟩
   have := PolishSpaces.nonempty_of_contractible (X := X)
   have := PolishSpaces.contractible_pathPreconnected (X := X)
-  exact hm not_isMeagre_univ
+  exact hm not_isMeagre_univ_of_preconnectedSpace
 
 /-- TBE-OP-7626. A simply connected linearly ordered space is of the second category. -/
 theorem disproved7626 : ¬ Curated100Frontier7626 := by
   rintro ⟨X, _, ⟨o, ho⟩, _, hm⟩
   have := CWComplexes.simplyConnected_connected (X := X)
-  exact hm not_isMeagre_univ
+  exact hm not_isMeagre_univ_of_preconnectedSpace
 
 /-- TBE-OP-7917. A linearly ordered space with the fixed-point property is of the second
 category. -/
@@ -154,6 +142,6 @@ theorem disproved7917 : ¬ Curated100Frontier7917 := by
   rintro ⟨X, _, _, ⟨o, ho⟩, hm⟩
   have := PolishSpaces.nonempty_of_fixedPointProperty (X := X)
   have := PolishSpaces.fixedPointProperty_preconnected (X := X)
-  exact hm not_isMeagre_univ
+  exact hm not_isMeagre_univ_of_preconnectedSpace
 
 end TopologyByExample.OpenProblems.Solutions.CuratedRefutations.LinearlyOrderable
