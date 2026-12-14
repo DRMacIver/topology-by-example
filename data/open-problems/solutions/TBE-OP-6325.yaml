@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6325
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TotallySeparatedProfiles.op6325
+notes: >-
+  No. Strong 2-homogeneity and disconnectedness imply total separation. A pair
+  of clopen swaps shows that continuity of compact-open inversion forces local
+  compactness in a homogeneous totally separated space. Strong local homogeneity
+  follows, contradicting the requested profile.
