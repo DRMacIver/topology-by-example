@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6185
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TreeProfiles.op6185
+notes: >-
+  Use the periodic incidence model in direction zero of the binary tree and
+  distinct Boolean models elsewhere. Translations converge to the identity along
+  every path. Inverse products for sibling nodes form a compact set witnessing
+  discontinuity of composition. Taking a product with the separable uncountable
+  Boolean factor preserves this obstruction. Sharp transitivity and
+  nondiscreteness preclude countable dense homogeneity.
