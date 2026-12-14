@@ -243,6 +243,7 @@ public import TopologyByExample.Theorems.OrderRefinement
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderTopologyIllustrations
 public import TopologyByExample.Theorems.PSpaces
+public import TopologyByExample.Theorems.PSpacesCompactness
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParovicenkoCH
@@ -301,6 +302,8 @@ public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SequentialInverseLimit
+public import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
+public import TopologyByExample.Theorems.SequentiallyDiscretePSpace
 public import TopologyByExample.Theorems.SigmaBasisProduct
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
@@ -1171,6 +1174,10 @@ example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
 -- coordinate-lines-closed-cover-rectangle: Rectangles in countable closed covers
 noncomputable example := @TopologyByExample.exists_rectangle_subset_closed_cover
 assert_standard_axioms TopologyByExample.exists_rectangle_subset_closed_cover
+-- core-compact-t1-p-space-implies-discrete: Core-compact T₁ P-spaces are discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [T1Space X] [TopologyByExample.CoreCompactSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.PSpace.discreteTopology_of_coreCompactSpace
 -- corson-compact-implies-compact: Corson compact spaces are compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] :
     CompactSpace X :=
@@ -3118,6 +3125,18 @@ assert_standard_axioms TopologyByExample.SequentialInverseLimit.isTopologicalBas
 example (X : Type u) [TopologicalSpace X] [SequentialSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
     TopologyByExample.ClosedRetracts X :=
     TopologyByExample.sequential_us_closedRetracts
+-- sequentially-discrete-gdelta-space-implies-anticompact: Sequentially discrete spaces whose closed sets are G-delta are anticompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [TopologyByExample.GDeltaSpace X] :
+    TopologyByExample.AnticompactSpace X :=
+    TopologyByExample.SequentiallyDiscreteSpace.anticompactSpace_of_gdeltaSpace
+-- sequentially-discrete-linearly-orderable-implies-p-space: Sequentially discrete linearly orderable spaces are P-spaces
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    TopologyByExample.PSpace X :=
+    by obtain ⟨o, h⟩ := h2; have : OrderTopology X := h; exact TopologyByExample.SequentiallyDiscreteSpace.pSpace_of_orderTopology
+-- sequentially-discrete-submetrizable-implies-anticompact: Submetrizable sequentially discrete spaces are anticompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [TopologyByExample.SubmetrizableSpace X] :
+    TopologyByExample.AnticompactSpace X :=
+    TopologyByExample.SequentiallyDiscreteSpace.anticompactSpace_of_submetrizableSpace
 -- shrinking-implies-normal: Shrinking spaces are normal
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ShrinkingSpace X] :
     NormalSpace X :=

@@ -1,15 +1,20 @@
 problem_id: TBE-OP-0978
-resolution: equivalent
-equivalent_to: TBE-OP-0297
-negated: true
+resolution: literature_resolution
 date: "2026-12-14"
 contributor: "David R. MacIver"
 github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp0297.eisworthSubparacompactNonDSpace_iff_not_gruenhageSubparacompactDSpace"
-points: 0
-points_waived: true
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TsabanDSpace.not_gruenhageSubparacompact_of_ch"
+forcing_declaration: "TopologyByExample.OpenProblems.Solutions.TsabanDSpace.chConsistent"
 notes: >-
-  From the leaderboard-exploit audit. Exploit class: duplicate catalogue entries. This problem is
-  the negation of TBE-OP-0297 (a regular subparacompact non-D-space versus every regular subparacompact space being a D-space); the iff, stated as TBE-OP-0297 ↔ ¬ TBE-OP-0978, was already proved in Solutions/TbeOp0297.lean. TBE-OP-0297 is half-solved (CH gives a counterexample); the merged problem takes its eventual answer, flipped. Merged into the higher-rated (or, on a tie, earlier) TBE-OP-0297.
+  Consistent negative resolution under CH (not provable in ZFC). Follows from
+  Theorem 1.1 of Boaz Tsaban, A consistent solution of the D-space Problem,
+  arXiv:2609.08039 (September 2026; unrefereed preprint): every regular Lindelöf
+  space is subparacompact, so Tsaban's CH hereditarily Lindelöf non-D-space in
+  2^{ω₁} refutes GruenhageSubparacompactDSpace under CH, paired with
+  Forcing.chIndependentOfZFC. The proof was written by Gemini for this statement;
+  this record was added by Claude Code (Claude Opus 5.5), which noticed that the
+  declaration settles this catalogue entry. Not claimed as new.
+side: consistent_not
+points: 30

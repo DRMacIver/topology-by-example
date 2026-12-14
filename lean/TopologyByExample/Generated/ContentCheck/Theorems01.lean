@@ -51,6 +51,7 @@ public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PsiPseudocompact
 public import TopologyByExample.Spaces.RealExtensions
+public import TopologyByExample.Spaces.RudinBoxHomeomorphisms
 public import TopologyByExample.Spaces.RudinPart01
 public import TopologyByExample.Spaces.RudinPart02
 public import TopologyByExample.Spaces.RudinPart03
@@ -135,6 +136,7 @@ public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactOpenHomeoProducts
+public import TopologyByExample.Theorems.CompactOpenTranslates
 public import TopologyByExample.Theorems.CompactOrbitCounts
 public import TopologyByExample.Theorems.CompactParacompactTransfers
 public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
@@ -180,6 +182,7 @@ public import TopologyByExample.Theorems.DendriteRetractions
 public import TopologyByExample.Theorems.Dendrites
 public import TopologyByExample.Theorems.DenseCompleteGDelta
 public import TopologyByExample.Theorems.DenseTraceBiconnected
+public import TopologyByExample.Theorems.DenseTranslates
 public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.DiamondEnumerations
 public import TopologyByExample.Theorems.DiamondLadders
@@ -206,6 +209,7 @@ public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.FactorTransfers
+public import TopologyByExample.Theorems.FewerThanContinuum
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
 public import TopologyByExample.Theorems.FinitePowerSelection
 public import TopologyByExample.Theorems.FixedPointProperty
@@ -228,6 +232,7 @@ public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.HurewiczSquare.Main
 public import TopologyByExample.Theorems.HyperconnectedSobriety
 public import TopologyByExample.Theorems.IndecomposableInverseLimits
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
@@ -265,6 +270,7 @@ public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.OnePointDispersion
 public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OpenRefinementMetacompact
+public import TopologyByExample.Theorems.OrderConnectedIntervals
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderHSpace
 public import TopologyByExample.Theorems.OrderIntervals
@@ -349,6 +355,7 @@ public import TopologyByExample.Theorems.StoneCechZeroSetPresentation
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TodorcevicPart02
+public import TopologyByExample.Theorems.TorsionLocalOrbits
 public import TopologyByExample.Theorems.TorsionOrbits
 public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
 public import TopologyByExample.Theorems.Towers
@@ -692,6 +699,9 @@ assert_standard_axioms TopologyByExample.CompactHausdorff.ch_compact_t2_extremal
 -- ch-compact-t2-separable-completely-normal-implies-countably-tight: Under CH, separable completely normal compact Hausdorff spaces are countably tight
 noncomputable example := @TopologyByExample.CompactHausdorff.ch_compact_t2_separable_completelyNormal_countablyTight
 assert_standard_axioms TopologyByExample.CompactHausdorff.ch_compact_t2_separable_completelyNormal_countablyTight
+-- ch-hurewicz-set-menger-square-not-hurewicz: Under CH, a Hurewicz set of reals whose square is Menger but not Hurewicz
+noncomputable example := @TopologyByExample.HurewiczSquare.exists_hurewicz_set_menger_square_not_hurewicz
+assert_standard_axioms TopologyByExample.HurewiczSquare.exists_hurewicz_set_menger_square_not_hurewicz
 -- ch-p-set-collapse: Collapsing a nowhere dense P-set of the remainder
 noncomputable example := @TopologyByExample.ClosedSetCollapse.exists_homeomorph_remainder
 assert_standard_axioms TopologyByExample.ClosedSetCollapse.exists_homeomorph_remainder
@@ -1536,6 +1546,10 @@ example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
 -- frechet-weighted-product-metric: The Fréchet weighted metric induces the countable product topology
 noncomputable example := @TopologyByExample.FrechetProductMetric.metric_spec
 assert_standard_axioms TopologyByExample.FrechetProductMetric.metric_spec
+-- functionally-hausdorff-cardinality-less-than-c-implies-totally-separated: Functionally Hausdorff spaces of cardinality less than the continuum are totally separated
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
+    TotallySeparatedSpace X :=
+    TopologyByExample.totallySeparatedSpace_of_mk_lt_continuum h2
 -- gdelta-diagonal-implies-gdelta-points: A $G_\delta$-diagonal gives $G_\delta$ points
 example (X : Type u) [TopologicalSpace X] (h1 : IsGδ (Set.diagonal X)) :
     ∀ x : X, IsGδ ({x} : Set X) :=
@@ -1817,6 +1831,10 @@ example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [TopologyByExample.C
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     FirstCountableTopology X :=
     TopologyByExample.firstCountableTopology_of_linearlyOrderable_of_ccc h1 h2
+-- linearly-orderable-totally-disconnected-implies-totally-separated: Totally disconnected linearly orderable spaces are totally separated
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [TotallyDisconnectedSpace X] :
+    TotallySeparatedSpace X :=
+    by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact TopologyByExample.totallySeparatedSpace_of_orderTopology
 -- locally-arc-connected-implies-locally-path-connected: Locally arc connected spaces are locally path connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     LocallyPathConnectedSpace X :=
@@ -1841,6 +1859,10 @@ example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] :
 example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] [LocallyConnectedSpace X] [T2Space X] :
     TopologyByExample.CompactOpenHomeoGroup X :=
     TopologyByExample.HomeoGroups.locallyCompact_locallyConnected_t2_compactOpenHomeoGroup
+-- locally-compact-zero-dimensional-group-torsion-implies-compact: Locally compact zero-dimensional topological groups with a torsion homeomorphism group are compact
+example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] [ZeroDimensionalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.TorsionHomeomorphismGroup X] :
+    CompactSpace X :=
+    TopologyByExample.HomeoGroups.compactSpace_of_admitsTopologicalGroupStructure_locallyCompact_zeroDimensional_torsion
 -- locally-connected-embeddable-in-real-line-cdh-no-iso-implies-homogeneous: Crowded locally connected countable dense homogeneous subspaces of the real line are homogeneous
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.CountableDenseHomogeneousSpace X] (h4 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     TopologyByExample.HomogeneousSpace X :=
@@ -1902,6 +1924,9 @@ assert_standard_axioms TopologyByExample.SetTheory.pseudoIntersectionNumber_eq_c
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [Countable X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
     TopologyByExample.CompactHausdorff.mazurkiewicz_sierpinski_countable_compact_t2
+-- meagre-hausdorff-group-is-shift-meagre: A meagre Hausdorff group with continuous right translations is a product of a nowhere dense set and a countable set
+noncomputable example := @TopologyByExample.DenseTranslates.exists_isNowhereDense_countable_mul_eq
+assert_standard_axioms TopologyByExample.DenseTranslates.exists_isNowhereDense_countable_mul_eq
 -- meagre-plane-continuum-intersections: A meagre plane set meeting every continuum
 noncomputable example := @TopologyByExample.BernsteinMeagreReservoir.reservoir_properties
 assert_standard_axioms TopologyByExample.BernsteinMeagreReservoir.reservoir_properties
@@ -3396,6 +3421,14 @@ example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.PSpace 
 example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.ScatteredSpace X] :
     TopologyByExample.SoberSpace X :=
     TopologyByExample.HarvestedImplications.sober_of_t1_scattered
+-- t1-slh-torsion-implies-finitely-many-orbits: Strongly locally homogeneous T₁ spaces with a torsion homeomorphism group have finitely many orbits
+example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [TopologyByExample.TorsionHomeomorphismGroup X] :
+    TopologyByExample.FinitelyManyOrbitsSpace X :=
+    TopologyByExample.HomeoGroups.finitelyManyOrbits_of_slh_torsion
+-- t2-cardinality-less-than-c-implies-totally-path-disconnected: Hausdorff spaces of cardinality less than the continuum are totally path disconnected
+example (X : Type u) [TopologicalSpace X] [T2Space X] (h2 : Cardinal.mk X < Cardinal.continuum) :
+    TopologyByExample.TotallyPathDisconnectedSpace X :=
+    TopologyByExample.totallyPathDisconnectedSpace_of_mk_lt_continuum h2
 -- t2-implies-kc-square: Hausdorff spaces have KC squares
 example (X : Type u) [TopologicalSpace X] [T2Space X] :
     TopologyByExample.KCSquare X :=

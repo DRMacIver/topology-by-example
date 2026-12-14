@@ -50,6 +50,7 @@ public import TopologyByExample.Spaces.CorkscrewDispersionTreeIrregularLatticeRu
 public import TopologyByExample.Spaces.CountableCofinalityTopology
 public import TopologyByExample.Spaces.CountableCoreExampleBranches
 public import TopologyByExample.Spaces.CountableCoreProfile
+public import TopologyByExample.Spaces.CountableSubsetsOmegaOne
 public import TopologyByExample.Spaces.DeletedOrdinalCompactification
 public import TopologyByExample.Spaces.DeletedOrdinalFunctions
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
@@ -91,6 +92,7 @@ public import TopologyByExample.Spaces.Rationals
 public import TopologyByExample.Spaces.RefinedErdosInfinity
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
+public import TopologyByExample.Spaces.RigidTreeProperties
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StrongUltrafilter
 public import TopologyByExample.Spaces.Telophase
@@ -130,6 +132,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
@@ -265,6 +268,7 @@ public import TopologyByExample.Theorems.RealSubspaceEmbeddings
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
@@ -1001,6 +1005,17 @@ example : TopologyByExample.AlmostDiscreteSpace (Set.Iio ((Ordinal.omega0 * 2 : 
 -- Result countable-limit-ordinal/alternating-enumeration: A cluster point that is not a limit of the enumeration
 noncomputable example := @TopologyByExample.BookIllustrations.alternating_sequence
 assert_standard_axioms TopologyByExample.BookIllustrations.alternating_sequence
+-- countable-subsets-omega-one
+noncomputable example : TopologicalSpace TopologyByExample.CountableSubsetsOmegaOne := inferInstance
+-- countable-subsets-omega-one: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.CountableSubsetsOmegaOne :=
+    TopologyByExample.CountableSubsetsOmegaOne.instCountablyMetacompactSpace
+-- countable-subsets-omega-one: t1 = true
+example : T1Space TopologyByExample.CountableSubsetsOmegaOne :=
+    inferInstance
+-- countable-subsets-omega-one: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.CountableSubsetsOmegaOne :=
+    inferInstance
 -- countable-successor-ordinal
 noncomputable example : TopologicalSpace (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := inferInstance
 -- member countable-successor-ordinal of countable-ordinal-spaces: hypothesis countable, above-omega, successor; witness α := (Ordinal.omega0 + 1 : Ordinal.{0})
@@ -2552,6 +2567,100 @@ assert_standard_axioms TopologyByExample.RefinedErdosInfinity.exists_deletedSet
 -- Condition nonempty of refined-erdos-infinity
 example : Nonempty TopologyByExample.RefinedErdosInfinity :=
     inferInstance
+-- rigid-cardinal-tree
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.RigidTree.Tree := inferInstance
+-- rigid-cardinal-tree: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.Spaces.RigidTree.Tree :=
+    inferInstance
+-- rigid-cardinal-tree: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.Spaces.RigidTree.Tree ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.Spaces.RigidTree.not_mk_le_two_pow_continuum
+-- rigid-cardinal-tree: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.Spaces.RigidTree.Tree), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.Spaces.RigidTree.not_countableChainCondition
+-- rigid-cardinal-tree: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.Spaces.RigidTree.Tree) :=
+    TopologyByExample.Spaces.RigidTree.not_countablyTightSpace
+-- rigid-cardinal-tree: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.Spaces.RigidTree.Tree) :=
+    TopologyByExample.Spaces.RigidTree.not_hasIsolatedPoint
+-- rigid-cardinal-tree: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.Spaces.RigidTree.Tree) :=
+    TopologyByExample.Spaces.RigidTree.not_lindelofSpace
+-- rigid-cardinal-tree: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.Spaces.RigidTree.Tree) :=
+    TopologyByExample.Spaces.RigidTree.not_locallyConnectedSpace
+-- rigid-cardinal-tree: p-space = true
+example : TopologyByExample.PSpace TopologyByExample.Spaces.RigidTree.Tree :=
+    TopologyByExample.Spaces.RigidTree.pSpace
+-- rigid-cardinal-tree: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.Spaces.RigidTree.Tree) :=
+    TopologyByExample.Spaces.RigidTree.not_pseudocompactSpace
+-- rigid-cardinal-tree: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.Spaces.RigidTree.Tree :=
+    inferInstance
+-- rigid-cardinal-tree: t1 = true
+example : T1Space TopologyByExample.Spaces.RigidTree.Tree :=
+    inferInstance
+-- rigid-cardinal-tree: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.Spaces.RigidTree.Tree) :=
+    TopologyByExample.Spaces.RigidTree.not_weaklyLocallyCompactSpace
+-- rigid-cardinal-tree: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.Spaces.RigidTree.Tree :=
+    inferInstance
+-- rigid-cardinal-tree-dense-point-extension
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.RigidTree.DenseExtension := inferInstance
+-- rigid-cardinal-tree-dense-point-extension: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.Spaces.RigidTree.DenseExtension :=
+    inferInstance
+-- rigid-cardinal-tree-dense-point-extension: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.Spaces.RigidTree.DenseExtension ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.Spaces.RigidTree.DenseExtension.not_mk_le_two_pow_continuum
+-- rigid-cardinal-tree-dense-point-extension: connected = true
+example : PreconnectedSpace TopologyByExample.Spaces.RigidTree.DenseExtension :=
+    inferInstance
+-- rigid-cardinal-tree-dense-point-extension: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.Spaces.RigidTree.DenseExtension), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.Spaces.RigidTree.DenseExtension.not_countableChainCondition
+-- rigid-cardinal-tree-dense-point-extension: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+    TopologyByExample.Spaces.RigidTree.DenseExtension.not_countablyTightSpace
+-- rigid-cardinal-tree-dense-point-extension: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.Spaces.RigidTree.DenseExtension :=
+    inferInstance
+-- rigid-cardinal-tree-dense-point-extension: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.Spaces.RigidTree.DenseExtension :=
+    inferInstance
+-- rigid-cardinal-tree-dense-point-extension: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+    TopologyByExample.Spaces.RigidTree.DenseExtension.not_lindelofSpace
+-- rigid-cardinal-tree-dense-point-extension: normal = false
+example : ¬(NormalSpace TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+    TopologyByExample.Spaces.RigidTree.DenseExtension.not_normalSpace
+-- rigid-cardinal-tree-dense-point-extension: paracompact = false
+example : ¬(ParacompactSpace TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+    TopologyByExample.Spaces.RigidTree.DenseExtension.not_paracompactSpace
+-- rigid-cardinal-tree-dense-point-extension: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.Spaces.RigidTree.DenseExtension :=
+    inferInstance
+-- rigid-cardinal-tree-dense-point-extension: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.Spaces.RigidTree.DenseExtension)) :=
+    TopologyByExample.Spaces.RigidTree.DenseExtension.not_not_isMeagre_univ
+-- rigid-cardinal-tree-dense-point-extension: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.Spaces.RigidTree.DenseExtension :=
+    inferInstance
+-- rigid-cardinal-tree-dense-point-extension: t1 = true
+example : T1Space TopologyByExample.Spaces.RigidTree.DenseExtension :=
+    inferInstance
+-- rigid-cardinal-tree-dense-point-extension: t2 = false
+example : ¬(T2Space TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+    TopologyByExample.Spaces.RigidTree.DenseExtension.not_t2Space
+-- rigid-cardinal-tree-dense-point-extension: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Spaces.RigidTree.DenseExtension :=
+    inferInstance
+-- rigid-cardinal-tree-dense-point-extension: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+    TopologyByExample.Spaces.RigidTree.DenseExtension.not_weightAtMostContinuum
 -- second-limit-ordinal
 noncomputable example : TopologicalSpace (Set.Iio TopologyByExample.OrdinalSpace.secondLimitSuccessor) := inferInstance
 -- member second-limit-ordinal of countable-ordinal-spaces: hypothesis countable, above-omega, successor; witness α := TopologyByExample.OrdinalSpace.secondLimitSuccessor

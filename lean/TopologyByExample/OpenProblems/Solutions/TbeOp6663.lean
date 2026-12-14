@@ -13,7 +13,7 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-public import TopologyByExample.Spaces.RigidCubeQuotient.Interval
+public import TopologyByExample.Spaces.RigidCubeQuotient.Properties
 import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 import TopologyByExample.Theorems.CuratedPruningPass2
 import TopologyByExample.Theorems.DomainTheoryCore
@@ -40,18 +40,13 @@ open FrontierMined CompactHausdorff RigidCubeQuotient RigidCubeQuotient.Continuu
 
 private abbrev X := RigidCubeQuotient.Continuum
 
-private theorem no_weight : ¬WeightAtMostContinuum X :=
-  fun _ ↦ large.not_ge weightAtMostContinuum_t0_cardinalityAtMostTwoToContinuum
+private theorem no_weight : ¬WeightAtMostContinuum X := not_weightAtMostContinuum
 
-private theorem no_sep : ¬SeparableSpace X :=
-  fun _ ↦ no_weight separable_regular_weightAtMostContinuum
+private theorem no_sep : ¬SeparableSpace X := not_separableSpace
 
-private theorem no_second : ¬SecondCountableTopology X :=
-  fun _ ↦ no_weight secondCountable_weightAtMostContinuum
+private theorem no_second : ¬SecondCountableTopology X := not_secondCountableTopology
 
-private theorem beta : ContainsBetaNat X :=
-  have : DyadicSpace X := dyadic
-  dyadic_not_weightAtMostContinuum_containsBetaNat no_weight
+private theorem beta : ContainsBetaNat X := containsBetaNat
 
 private theorem no_seqCompact : ¬SeqCompactSpace X :=
   have : ContainsBetaNat X := beta
@@ -78,13 +73,9 @@ private theorem no_radial : ¬RadialSpace X :=
   have : ContainsBetaNat X := beta
   containsBetaNat_not_radialSpace
 
-private theorem arc : ArcConnectedSpace X :=
-  have : PathConnectedSpace X := pathConnected
-  arcConnectedSpace_of_t2_pathPreconnected
+private theorem arc : ArcConnectedSpace X := arcConnectedSpace
 
-private theorem local_arc : LocallyArcConnectedSpace X :=
-  have : LocallyPathConnectedSpace X := locallyPathConnected
-  locallyArcConnectedSpace_of_t2_locallyPathConnected
+private theorem local_arc : LocallyArcConnectedSpace X := locallyArcConnectedSpace
 
 /-- TBE-OP-6663 follows from the labelled interval quotient. -/
 theorem op6663 : Curated100Frontier6663 :=

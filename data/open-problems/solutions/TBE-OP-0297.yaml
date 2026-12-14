@@ -5,7 +5,7 @@ contributor: "David R. MacIver"
 github: "DRMacIver"
 agent: "Antigravity"
 model: "Gemini 4 Neon"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp0297.eisworthSubparacompactNonDSpace_of_ch"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp0798.eisworthSubparacompactNonDSpace_of_ch"
 forcing_declaration: "TopologyByExample.OpenProblems.Solutions.TsabanDSpace.chConsistent"
 notes: >-
   Consistent positive answer under CH (not provable in ZFC). Follows from
@@ -14,10 +14,10 @@ notes: >-
   arXiv LaTeX source): every regular Lindelöf space is subparacompact, so
   Tsaban's CH hereditarily Lindelöf non-D-space in 2^{ω₁} refutes
   GruenhageSubparacompactDSpace under CH, paired with Forcing.chIndependentOfZFC.
-  Not claimed as new. Until 2026-12-14 the record named
-  TsabanDSpace.not_gruenhageSubparacompact_of_ch, whose conclusion is the negation of the
-  classically equivalent GruenhageSubparacompactDSpace (TBE-OP-0978); it now names the bridged
-  form TbeOp0297.eisworthSubparacompactNonDSpace_of_ch, which concludes this problem's own
-  statement (a regular T1 subparacompact non-D-space exists under CH).
+  Not claimed as new.
+  (The declaration originally named here refutes the companion statement
+  GruenhageSubparacompactDSpace, TBE-OP-0978; the record now points at the
+  existence statement EisworthSubparacompactNonDSpace itself, proved from the
+  same construction by Claude Opus 5.5.)
 side: consistent
 points: 90
