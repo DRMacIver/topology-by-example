@@ -246,13 +246,13 @@ def test_real_catalogue_and_solutions_load():
     assert len(solved_ids) == len(entries)
     assert solved_ids <= set(cat.by_id)
     # Every record file is one award; the five one-sided awards reopened on 2026-12-14 are halves.
-    def _sides(e):
-        return {a.get("side") for a in e["awards"]} if "awards" in e else {e.get("side")}
+    # A record (one award, or an `awards:` list) is a half when its awards all show the same one
+    # direction consistent; both directions together settle the problem as independent.
+    def award_sides(e):
+        return {a.get("side") for a in e.get("awards", [e])}
 
-    half = {
-        e["problem_id"] for e in entries
-        if len(_sides(e)) == 1 and _sides(e) <= {"consistent", "consistent_not"}
-    }
+    half = {e["problem_id"] for e in entries
+            if len(award_sides(e)) == 1 and award_sides(e) <= {"consistent", "consistent_not"}}
     assert half == {p.id for p in cat.problems if p.is_half_solved} >= {
         "TBE-OP-0012", "TBE-OP-0152", "TBE-OP-0269", "TBE-OP-0297", "TBE-OP-0555"}
     assert cat.solved_count == len(solved_ids - half) >= 20

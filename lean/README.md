@@ -1744,6 +1744,19 @@ singular step of uncountable cofinality as a hypothesis; point-separated sets ar
 `FirstCountableNormalCwhSingular.lean` supplies that step under GCH (Tall's thin assignments,
 with a greedy choice of distinct representatives), so under the diamond for stationary systems
 and GCH such spaces are collectionwise Hausdorff.
+`CountablyParacompactCwh.lean` runs the same diamond argument with countable paracompactness in
+place of normality (Watson 1985): a locally finite expansion of countable discrete families of
+closed sets (Watson's Lemma 3) replaces the normal separation. Under the diamond for stationary
+systems, closed discrete sets of size `ℵ₁` in first-countable Hausdorff countably paracompact spaces
+are separated, and a closed discrete set of regular size `κ` yields `κ` disjoint nonempty open sets
+(so extent is at most cellularity).
+
+`Theorems/MooreProductNotCountableUnionMetrizable.lean` proves that a countable product of developable
+spaces is developable, and (van Douwen–Lutzer–Pelant–Reed, Example 2.1) that the countable power of a
+separable first-countable space with an uncountable discrete subspace is not a countable union of
+metrizable subspaces, by a Baire category argument in the power of the discrete copy; with the
+Niemytzki plane this gives a Moore space that is not a union of fewer than `𝔠` metrizable subspaces
+under the continuum hypothesis.
 
 `Theorems/MartinAxiomCentredSubfamily.lean` shows that under `MA(ℵ₁)` every `ω₁`-indexed family in a
 ccc poset has an uncountable centred subfamily, and `SzentmiklossyFirstCountableLSpace.lean` uses it

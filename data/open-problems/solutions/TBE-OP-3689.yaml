@@ -1,21 +1,51 @@
 problem_id: TBE-OP-3689
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.NiemytzkiQSet.not_op3689"
-forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the Type B literature closure, following the leaderboard-exploit audit. The classical
-  Niemytzki plane over a Q-set: under MA(sigma-centred) + not CH every set of reals of size
-  aleph_1 is a Q-set (Silver), and the Niemytzki plane over such a set is perfectly normal, hence
-  normal and countably paracompact, separable and first countable, with its x-axis a closed
-  discrete set of size aleph_1 that no disjoint open family separates. This gives a countably paracompact first-countable Hausdorff space with a closed discrete set of size aleph_1 that cannot be separated by disjoint open sets, so the
-  negation of the statement is consistent (half award, certified by Model 7a); the other
-  direction is still open. Main-library construction:
-  TopologyByExample.NiemytzkiOver (TopologyByExample/Spaces/NiemytzkiOver.lean).
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.NiemytzkiQSet.not_op3689"
+    forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure, following the leaderboard-exploit audit. The classical
+      Niemytzki plane over a Q-set: under MA(sigma-centred) + not CH every set of reals of size
+      aleph_1 is a Q-set (Silver), and the Niemytzki plane over such a set is perfectly normal, hence
+      normal and countably paracompact, separable and first countable, with its x-axis a closed
+      discrete set of size aleph_1 that no disjoint open family separates. This gives a countably paracompact first-countable Hausdorff space with a closed discrete set of size aleph_1 that cannot be separated by disjoint open sets, so the
+      negation of the statement is consistent (half award, certified by Model 7a); the other
+      direction, the consistency of the statement, is the second award. Main-library construction:
+      TopologyByExample.NiemytzkiOver (TopologyByExample/Spaces/NiemytzkiOver.lean).
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.WatsonCountablyParacompactCwh.op3689"
+    forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure. Watson (Trans. Amer. Math. Soc. 290 (1985), Theorem 1 with
+      Lemmas 2(a) and 3, printed pp. 832-836): under V = L first-countable countably paracompact
+      spaces are collectionwise Hausdorff, countable paracompactness entering only through countable
+      discrete families of closed sets, and Fleissner's diamond for stationary systems drives the
+      induction. The detailed proof is a reconstruction and a specialisation: only closed discrete
+      sets of size aleph_1 are treated, so neither GCH nor Watson's singular-cardinal lemma 2(b) is
+      needed, and regularity is not assumed (the countable case uses Ishikawa's characterisation of
+      countable paracompactness). Watson's Lemma 3 is proved for discrete families of compact sets,
+      the stationary case of Lemma 2(a) uses a colouring of the indices defined from the guessing
+      sequence alone, and the nonstationary case reuses the library's block argument for Fleissner's
+      theorem. Main-library theorems: TopologyByExample.CountablyParacompactCwh.
+      exists_neighbourhood_assignment, stationary_system_contradiction and
+      diamondStat_aleph_one_countablyParacompact_firstCountable_separated
+      (TopologyByExample/Theorems/CountablyParacompactCwh.lean). The diamond principle is certified
+      by diamondForStationarySystemsIndependentOfZFC. With the first award the statement is
+      independent of ZFC. Tall's chapter of the Handbook of Set-Theoretic Topology (printed p. 697)
+      cites the theorem as Watson 1982; the countably paracompact result is in the 1985 paper.
