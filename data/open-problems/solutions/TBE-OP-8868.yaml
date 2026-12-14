@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8868
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NoetherianDispersion.op8868
+notes: >-
+  A biconnected Noetherian space is finite. Otherwise one can split a minimal
+  infinite closed set away from finitely many chosen points so that one
+  infinite part and its complement are both connected. Finite spaces are first
+  countable and therefore sequential.

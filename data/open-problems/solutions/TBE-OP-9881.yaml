@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9881
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NoetherianDispersion.op9881
+notes: >-
+  The complement of the countable dispersion set is Noetherian and totally
+  disconnected. Each of its finitely many irreducible components is a
+  singleton. The whole space is therefore countable. The cardinality is
+  strictly less than the continuum.
