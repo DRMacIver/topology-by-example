@@ -93,6 +93,40 @@ sets the cadence. After a targeted build, endpoint environment lint is
 `lake lint -- --no-build TopologyByExample.Wip.<Endpoint>`; only arguments after `--`
 reach Batteries' configured lint driver. Never clear a shared cache during worker builds.
 
+**Warm builds in a new worktree (`tools/lean_cache.py`).** Each git worktree has its own
+`lean/.lake`, so a new one starts cold. `uv run tools/lean_cache.py seed` fills a worktree that
+has no `lean/.lake` with a copy of the `lean/.lake` of the closest other checkout: one with
+byte-identical `lean-toolchain` and `lake-manifest.json`, ranked by how many of our sources
+under `lean/` differ there or were never built there (it prints the choice and the runners-up;
+`--from PATH` picks one, `--dry-run` only shows it). It then runs `lake exe cache get`, normally
+a no-op. Lake checks content hashes, not paths or times, so the copy is accepted where it lands
+and its stored messages still replay under `--wfail` (verified 2026-12-14: an incremental
+`--no-build --wfail` at a new path found only the modules whose sources differed). On macOS it
+clones with `cp -c` (APFS copy-on-write: a 29 GiB `.lake` takes about three minutes and almost no
+space); on Linux with `cp --reflink=auto`, which makes a full copy on filesystems without
+reflinks. Elsewhere, or if the clone fails, it makes a full copy in Python and says how large it
+is; `--copy-mode plain` forces that. Only macOS has been tested.
+
+`uv run tools/lean_cache.py build [lake build arguments]` adds Lake's local artifact cache,
+shared by all worktrees, in `LAKE_CACHE_DIR`, else `TBE_LAKE_CACHE_DIR`, else
+`$XDG_CACHE_HOME/topology-by-example/lake` (`~/.cache/...`). It runs `lake build --wfail`
+reading the cache (a hit is restored into `.lake/build` as read-only hard links), and only if
+that passes publishes our modules to the cache with `lake build --no-build`. A cache hit
+replays no messages, so a module built with a warning elsewhere would pass `--wfail` silently;
+publishing only after a `--wfail` build of the same targets keeps such modules out. The publish
+step uses a generated copy of `lakefile.toml` (`lean/.lake/tbe-publish-lakefile.toml`) that
+enables the cache for our package only, with `LAKE_ARTIFACT_CACHE=false` for the
+dependencies, so Mathlib's files are never linked into the cache or made read-only. A
+publish failure (for example, a source edited during the build) is reported but does not fail
+the command; `--no-publish` skips it. Use it for builds in worktrees that share most sources
+with others; a plain `lake build` is unaffected, since it never sets the cache directory.
+Caveats: Lake never evicts (`status` shows the size, `prune` deletes artifacts no build
+directory links to, `clean` deletes the cache; build directories keep their own links); info
+messages of a module restored from the cache are not shown; run neither `prune` nor `clean`
+during a build, and not two builds in the same worktree at once. CI and
+`tools/lean_build_profile.py` do not use it (the profiler sets `LAKE_ARTIFACT_CACHE=false`, as
+Lake otherwise reads any existing cache even under `--no-cache`).
+
 **Measuring cold builds and local parallelism.** From the repository root, use
 `python3 tools/lean_build_profile.py --cold --threads 4 --output work/build-baseline`
 for a fixed-concurrency measurement, or `--threads auto` to use the local logical

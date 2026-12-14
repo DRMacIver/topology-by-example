@@ -115,9 +115,8 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   `LICENSING.md`). Notes and briefs under `notes/` end with the same kind of disclosure paragraph. The Lean
   stub from `tools/new_space.py` defaults to the owner's header. Check the human author and
   replace the disclosure placeholder with the appropriate credit before integration.
-- **Upstream contributions** are submitted by the owner, never by an agent. None is planned at
-  present (the owner wants to talk to the Lean community first); the rules below say how one
-  would be made.
+- **Upstream contributions** (owner only, none planned: see "Hard rules"; the owner wants to talk to the Lean
+  community first). If one is ever made:
   - **Mathlib:** the PR description must say which AI tools were used and how. Add the
     `LLM-generated` label (by commenting `LLM-generated`) if the PR contains substantial
     generated code. The submitter must understand every line and be able to justify every
@@ -186,55 +185,23 @@ references/, work/         gitignored: reference copies; scratch work and agents
 
 ## Commands
 
+The everyday ones; the full list is in [`docs/agents/commands.md`](docs/agents/commands.md).
+
 ```sh
 uv sync
 uv run pytest                                          # unit tests + data-integrity tests, in parallel (-n 0: serial, or one test)
-uv run pytest -m 'not integration'                      # broad synthetic development checks
-uv run python -m topology_by_example.check             # validate steen-seebach-2e (the default)
-uv run python -m topology_by_example.check --source pi-base   # validate the pi-Base snapshot + deduction
-uv run python -m topology_by_example.compare_pibase [--format text|csv|json] [-o FILE]
-uv run python -m topology_by_example.compare_pibase --write-disagreements   # re-pin after reviewing changes
-uv run tools/import_pibase.py [--check --import-date D]   # (re)import pi-Base from work/pi-base/data
-uv run python -m topology_by_example.check --source steen-seebach-2e --strict --fill-in
-uv run python -m topology_by_example.export [--source ID] [--format csv|json] [-o FILE]
-uv run python -m topology_by_example.compare A B [--format text|csv|json] [-o FILE]   # any two chart layers
-uv run tools/assemble_charts.py --source ID [--check]  # rebuild (or verify) charts/*.csv
+uv run pytest -m 'not integration'                     # broad synthetic development checks
 uv run python -m topology_by_example.content check     # validate content/, grid, slices, source differences
-uv run python -m topology_by_example.content decide --slice s1 --row 101101   # or by literals, one per property:
-uv run python -m topology_by_example.content decide --slice s1 --row first-countable,~second-countable,separable,lindelof,~metrizable,t2
-uv run python -m topology_by_example.content table --slice s1 [--format json] # every row with its result
-uv run python -m topology_by_example.content status --slice s1                # status roll-up (JSON)
-uv run python -m topology_by_example.content grid [--format json]             # every space x property cell
-uv run python -m topology_by_example.content space sorgenfrey-plane           # a derived row with derivations
+uv run python -m topology_by_example.remaining <space-id>      # what remains for a space (--all: progress report)
 uv run tools/gen_content_check.py [--check]            # regenerate (verify) the Lean checks of content/ and the slices
 uv run tools/gen_mathlib_crosswalk_check.py [--check]  # regenerate (verify) the Lean check of the Mathlib crosswalk
-uv run python -m topology_by_example.enumerate --preset S1 -o work/enumerate/S1.txt   # exploratory
-uv run python -m topology_by_example.frontier --max-size 6 -o work/frontier/frontier-size6.txt   # minimal unresolved combinations
-uv run python -m topology_by_example.remaining --pibase S000063 [--book N] [--assume p,~q] [--format json]   # what remains for a space
-uv run python -m topology_by_example.remaining <space-id>      # the same for a space in content/ or staged
-uv run python -m topology_by_example.remaining --all           # progress report over every space and source space
-uv run python -m topology_by_example.remaining --gaps [--properties p,P000022]   # π-Base theorems that would pay
-uv run tools/lean_index.py build | search | digest | resolve | harvest   # Lean signature index, dialect lookup & theorem harvester
-uv run tools/theory_pipeline.py update --audit         # recheck harvested rules, replay proofs and compare with cold SAT
-uv run tools/theory_pipeline.py prove --from dyadic,radial --want metrizable
-uv run tools/textbook_import.py audit | scaffold | check | list   # Tier-2 raw textbook imports under lean/Textbooks/
-uv run tools/neighborhood.py nearest | what-if | cross-join       # space neighbors, impact oracle & literature/Lean cross-join
-uv run tools/sharpness.py [--property P] [--search] [--sources]   # theorem sharpness & redundant-hypothesis miner
-uv run tools/mine_conjectures.py transfers | implications [--try-refute]   # operator-transfer & implication conjecture miner
-uv run tools/expand_open_problems.py mine | admit      # mine & admit triaged open-problem batches into FrontierMined/Admissions.lean + catalogue.json
-uv run tools/pick_problem.py [--bias uniform|flagship|accessible|frontier|zfc|short] [--format text|json|prompt]   # pick random open problem(s)
+uv run tools/new_space.py <id> --name "…" --pibase S…          # scaffold a staged space; then --check, --promote
+uv run python -m topology_by_example.site build [--out DIR] [--strict]   # the static site; Lean-verified results only
 uv run tools/gen_open_problem_solution_check.py [--orphans]   # generate the award link check (gitignored; then lake build); report unawarded proofs
 uv run tools/check_solution_points.py --base <ref>     # awards and bonuses pinned correctly against a base (CI on PRs)
-uv run tools/gen_field_guides.py --out work/field-guides          # compact conceptual cheat-sheets (operator matrix, taxonomy, atlas, gaps)
-uv run tools/new_space.py <id> --name "…" --pibase S…          # scaffold staging/spaces/<id>/ (+ Lean stub in Wip/)
-uv run tools/new_space.py <id> --check | --promote             # check a staged space; move it into content/
-uv run tools/new_space.py <id> --family F --hypothesis c --witness X=ℕ --example "the natural numbers"   # a member
-uv run tools/new_space.py <id> --new-family --name "…"         # scaffold a new family in staging/families/<id>/
-uv run python tests/big_fixture.py OUT_DIR                     # synthetic 230 x 44 x 600 tree (with families), for timings
-uv run python -m topology_by_example.site build [--out DIR] [--strict] [--jobs N]   # the static site (default _site/); Lean-verified results only
-uv run python -m topology_by_example.site build --drafts --out _site_drafts   # local review build, with unformalised material
-uv run python -m topology_by_example.site serve [--build] [--port N]   # preview at http://127.0.0.1:8000/_site/index.html
-(cd lean && lake exe cache get && lake build)          # build the Lean library (never Mathlib from source)
+(cd lean && lake exe cache get && lake build --wfail)  # build the Lean library (never Mathlib from source)
+uv run tools/lean_cache.py seed                        # new worktree: clone a warm lean/.lake from the closest checkout
+uv run tools/lean_cache.py build [lake args]           # lake build --wfail sharing built modules between worktrees
 (cd lean && lake lint)                                 # environment linters (docBlame, simpNF, ...)
 ```
 
@@ -248,37 +215,40 @@ path-filtered workflow, `.github/workflows/textbooks.yml`, which is not a requir
 
 ## Working method
 
-For the unified programme, the owner requested on 2026-12-01 one coordinating goal session
-with substantial parallel subagent parcels, replacing three independent sessions. Follow
-[`plans/unified-completion.md`](plans/unified-completion.md): one owner per shared result,
-one integration queue, and one full validation pass per integrated batch. On 2026-12-02
-he made study completion the top priority, organized around mechanical automation and
-measured gains per agent effort. The plan's current milestones supersede the historical
-book-first priority and standing literature lanes. Start with the resumable study-update
-workflow; dispatch substantial mathematical parcels from its ranked obligations. Use
-focused briefs and compact machine-generated deltas instead of repeated full-history
-reviews or manual row-by-row bookkeeping. Workers use
-targeted checks; they do not independently run full builds, lint, pytest or inventory searches.
-The plan's validation matrix selects checks by changed inputs. Default full pytest includes
-content validation, generated-file freshness and strict/draft site builds; do not rerun
-equivalent standalone checks on the same inputs. Preserve Lean caches during development
-and reuse recorded clean-build/lint evidence when all Lean inputs are unchanged. Plan-only
-edits need no executable checks. Record relevant input fingerprints and results.
-Keep writing and independent checking separate. Delegation remains optional for unrelated work.
-The method that has worked for batches is a coordinating session that plans and verifies. In order: a **research
-note** and **parcel briefs** (`notes/<phase>/<batch>/`); **parallel workers** that write only under `staging/` and
-`lean/TopologyByExample/Wip/` and never run state-changing git commands; the coordinator **commits each returned
-parcel** with explicit paths; **one serial integration**; a **prose pass**; an **independent check of the
-mathematics of the prose** (each definition against the Lean type, each result against its declaration, every
-sentence of a description backed by a value or a result on the page or a linked page); a **finishing pass** with an
-incremental `lake build --wfail`, `lake lint` and every applicable check; then **land it through a pull request, continue work and monitor CI asynchronously**.
+Study completion is the top priority (owner, 2026-12-02), organised around mechanical automation and measured
+gain per agent effort. One coordinating session plans, integrates and verifies, with substantial parcels running
+in parallel under it. [`plans/unified-completion.md`](plans/unified-completion.md) is the plan: one owner per
+shared result, one integration queue, one full validation pass per integrated batch; its current milestones
+supersede the earlier book-first priority. Start with the resumable study-update workflow
+([`docs/study-update.md`](docs/study-update.md)) and dispatch mathematical parcels from its ranked obligations.
+Delegation is optional for unrelated work.
 
-Lessons: briefs mark each claim as verified or expected, and workers check expected claims before building on
-them; descriptions say only what is proved or linked (no non-homeomorphism or "unlike X" claim without a result);
-each parcel runs the real generator on a scratch copy before handing back; long-running workers keep a notebook
-under `work/` so they can be resumed, and deliver results in stages; when workers run in parallel no worker
-commits. Briefs for hard problems expect success and leave the rigour to the separate check. Details, the
-worker's conditions and the hand-back format: [`docs/agents/working-method.md`](docs/agents/working-method.md).
+- **Mathematics first, informally; then formalise.** Settle a result as a written informal proof, then turn it
+  into Lean. In the owner's experience formalising a clear informal proof is work that even a small model does
+  well, so the effort and the strong model go to finding the proof and to the independent check.
+- **Briefs** are focused and use compact machine-generated deltas, not repeated full-history reviews or manual
+  row-by-row bookkeeping. They mark each claim as verified or expected, and workers check expected claims before
+  building on them. Briefs for hard problems expect success and leave the rigour to the separate check.
+- **Workers** write only under `staging/` and `lean/TopologyByExample/Wip/`, never run state-changing git
+  commands, and use targeted checks: no full builds, lint, pytest or inventory searches of their own. Each parcel
+  runs the real generator on a scratch copy before handing back. Long-running workers keep a notebook under
+  `work/` so they can be resumed, and deliver results in stages. The coordinator commits each returned parcel
+  with explicit paths.
+- **Validation** is chosen by changed inputs (the plan's validation matrix). Full pytest already includes content
+  validation, generated-file freshness and the strict and draft site builds, so do not rerun equivalent
+  standalone checks on the same inputs. Preserve Lean caches, and reuse recorded clean-build and lint evidence
+  when all Lean inputs are unchanged. Plan-only edits need no executable checks. Record the relevant input
+  fingerprints and results.
+- **Writing and checking stay separate.** After the prose pass, an independent pass checks its mathematics: each
+  definition against the Lean type, each result against its declaration, every sentence of a description backed
+  by a value or a result on the page or a linked page. Descriptions say only what is proved or linked (no
+  non-homeomorphism or "unlike X" claim without a result).
+- **A batch** runs in order: research note and parcel briefs (`notes/<phase>/<batch>/`), parallel workers, one
+  serial integration, the prose pass and its independent check, a finishing pass (incremental
+  `lake build --wfail`, `lake lint`, every applicable check), then a pull request, with work continuing while CI
+  runs.
+
+Details, the worker's conditions and the hand-back format: [`docs/agents/working-method.md`](docs/agents/working-method.md).
 
 ## Git
 
@@ -292,8 +262,6 @@ worker's conditions and the hand-back format: [`docs/agents/working-method.md`](
   so that nothing another agent staged is swept in.
 - Open a pull request for `main` at verified checkpoints: `lake build --wfail` and `lake lint`
   (a clean build only in the cases of `docs/agents/lean.md`), `content check`, the full `pytest`, and the site build all pass, with nothing half-integrated.
-  Default full pytest supplies the equivalent local content/generator/site gates; previously
-  successful Lean checks can be reused for identical Lean inputs as described above.
 - **CI never blocks further goal work after local verification.** After opening the pull request with
   auto-merge, release the
   integration freeze and continue the next ready parcel. Check Checks/Pages at natural
@@ -310,11 +278,8 @@ worker's conditions and the hand-back format: [`docs/agents/working-method.md`](
 See `LICENSING.md`. Code (`lean/`, `src/`, `tests/`, `tools/`) is Apache-2.0; prose (including the bodies of `content/`) is
 CC BY 4.0; our own data (including `content/` front matter) is Apache-2.0 or CC BY 4.0 at the user's option.
 
-- New Lean files get Mathlib's Apache-2.0 header: `Copyright (c) 2026 <Contributor Name>. All rights reserved.` /
-  `Released under Apache 2.0 license as described in the file LICENSE.` / `Authors: <Contributor Name>` (human
-  only, crediting the actual contributor — `David R. MacIver` for owner-directed sessions, or the external
-  contributor's own name; the AI disclosure goes in the module docstring, see "AI authorship"). New Python files
-  need no header.
+- New Lean files get Mathlib's Apache-2.0 header naming the human contributor, with the AI disclosure in the
+  module docstring (exact form under "AI authorship"). New Python files need no header.
 - Anything derived from pi-Base content (values, names, proof references) stays CC BY 4.0 with attribution per
   `data/sources/pi-base/NOTICE.md`.
 - Code copied or adapted from other projects must be listed in `LICENSING.md` (source, licence, changes made).
@@ -322,8 +287,7 @@ CC BY 4.0; our own data (including `content/` front matter) is Apache-2.0 or CC 
 
 ## Reference documents
 
-Read the ones your task touches. Most hold, unabridged, sections that used to be in `CLAUDE.md`;
-`working-method.md` and the conventions at the end of `design.md` were added when the guide was split.
+Read the ones your task touches.
 
 | File | Read it when |
 |---|---|
@@ -336,6 +300,7 @@ Read the ones your task touches. Most hold, unabridged, sections that used to be
 | [`docs/agents/references.md`](docs/agents/references.md) | before consulting or citing a reference copy: ids, page offsets, bundling conventions |
 | [`docs/agents/lean.md`](docs/agents/lean.md) | before writing Lean (with `lean/README.md`): build rules, slice framework, `Wip/` |
 | [`docs/agents/site.md`](docs/agents/site.md) | before changing the site generator, templates or assets |
+| [`docs/agents/commands.md`](docs/agents/commands.md) | to find the exact invocation of a tool: the full command list |
 | [`docs/agents/tools.md`](docs/agents/tools.md) | before using or changing `tools/`, `enumerate`, `frontier`, `remaining`, or the tests |
 | [`docs/knowledge-tooling.md`](docs/knowledge-tooling.md) | before searching Lean signatures, resolving dialects, mining sharpness/conjectures, or generating field guides |
 | [`docs/theory-pipeline.md`](docs/theory-pipeline.md) | before running automatic discovery, reviewing its reports or reconstructing proofs |

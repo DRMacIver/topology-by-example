@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11023
+resolved: true
+answer: "false"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11023.not_curated100Frontier11023"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11023.lean"
+notes: >
+  Formalizes the Banach category theorem (Banach 1930, Oxtoby Thm. 16.1: an arbitrary union of
+  open meagre sets is meagre) in `TopologyByExample/Theorems/BanachCategory.lean` and deduces
+  that every homogeneous second-category space is a Baire space, refuting `TBE-OP-11023`.

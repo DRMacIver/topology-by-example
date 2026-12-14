@@ -633,52 +633,54 @@ def score_importance(s: dict) -> tuple[int, str]:
 
 
 def estimate_difficulty(s: dict) -> tuple[str, str, str]:
+    """Estimate logical type and difficulty using the post-#660 calibrated rubric.
+
+    Lessons from PR #660 (1,798 / 4,505 curated-100 resolutions):
+    - Size-2 gaps are genuinely resistant (~3% bulk resolution) -> D3/D4.
+    - High DAG impact on size-3 triples often signals a single missing space family
+      (e.g. rigid trees), not intrinsic hardness -> D2 when co-realizable in a large
+      single-space profile cluster or outside core main properties.
+    - One-sided conditional witnesses/refutations frequently yield to ZFC constructions
+      (80/95 resolved D4s in #660 were ZFC-proved), so only size-2 or non-clustered
+      core triples with one-sided evidence are rated D3/D4.
+    """
     refs = s["one_sided_ref"]
     wits = s["one_sided_wit"]
     k = s["rep_k"]
     is_main = s["rep_main"]
-    max_imp = max(s["down_nodes"], s["up_nodes"])
-    if refs or wits:
-        parts = []
-        if refs:
-            parts.append(f"refuted under {', '.join(refs)}")
-        if wits:
-            parts.append(f"witnessed under {', '.join(wits)}")
-        return (
-            "Type C (Consistency)",
-            "D4",
-            "One-sided set-theoretic result known in Lean "
-            f"({'; '.join(parts)}), so a ZFC resolution needs either a ZFC construction/proof "
-            "or a forcing independence proof from the opposite side.",
-        )
-    if k == 2 and is_main:
-        return (
-            "Type A (ZFC)",
-            "D4" if max_imp < 300 else "D5",
-            f"Main-property size-2 unresolved pair surviving full operator closure (resolves up to {max_imp:,} size <= 3 gaps).",
-        )
+    profile_cluster = int(s.get("profile_cluster_size", 1))
+    has_one_sided = bool(refs or wits)
+    ltype = "Type C (Consistency)" if has_one_sided else "Type A (ZFC)"
+
     if k == 2:
+        if is_main or has_one_sided:
+            return (
+                ltype,
+                "D4",
+                "Unresolved size-2 pair on core properties (or with one-sided set-theoretic evidence) surviving full operator closure.",
+            )
         return (
-            "Type A (ZFC)",
-            "D4" if max_imp >= 150 else "D3",
-            f"Size-2 unresolved pair surviving full operator closure (resolves up to {max_imp:,} size <= 3 gaps).",
+            ltype,
+            "D3",
+            "Unresolved size-2 pair surviving full operator closure.",
         )
-    if is_main:
+
+    if profile_cluster >= 20:
         return (
-            "Type A (ZFC)",
-            "D4" if max_imp >= 150 else "D3",
-            f"Main-property size-3 unresolved triple surviving full operator closure (resolves up to {max_imp:,} size <= 3 gaps).",
-        )
-    if s["size"] == 1 and max_imp <= 5:
-        return (
-            "Type A (ZFC)",
+            ltype,
             "D2",
-            "Low-impact singleton size-3 assignment; may admit an elementary construction or missing transfer rule.",
+            f"Size-3 frontier triple co-realizable in a single SAT-consistent profile with {profile_cluster} triples; likely yields to a single construction.",
+        )
+    if is_main or has_one_sided:
+        return (
+            ltype,
+            "D3",
+            "Size-3 frontier triple on core properties (or with one-sided set-theoretic evidence) outside large single-profile bulk clusters.",
         )
     return (
-        "Type A (ZFC)",
-        "D3",
-        f"Non-trivial size-3 equivalence class (size {s['size']}, resolves up to {max_imp:,} size <= 3 gaps) surviving full operator closure.",
+        ltype,
+        "D2",
+        "Size-3 frontier triple surviving full operator closure; concrete construction or transfer-rule route expected.",
     )
 
 

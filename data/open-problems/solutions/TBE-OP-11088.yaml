@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11088
+resolved: true
+answer: "true"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11088.curated100Frontier11088"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11088.lean"
+notes: >
+  Constructs a homogeneous non-normal Alexandrov-discrete space on `Z x Q` using the upper-set
+  topology of the dyadic affine preorder `(m_1, d_1) <= (m_2, d_2) <-> m_1 <= m_2 /\
+  (d_2 - d_1) * 2^{m_2} in Z`. The affine maps `(m, d) |-> (m + a, 2^{-a}(d - d_0) + d_1)` act
+  transitively by order-automorphisms, while the disjoint closed downsets `down(0, 0)` and
+  `down(0, 1/2)` cannot be separated by disjoint open sets since `(1, 0)` lies above both.

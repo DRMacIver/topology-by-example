@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11017
+resolved: true
+answer: "true"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11017And11018.curated100Frontier11017"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11017And11018.lean"
+notes: >
+  Adjoins an open specializing point `none` to `S^2` at a basepoint `x_0`. The resulting space is
+  homotopy equivalent to `S^2` (hence simply connected, path-connected, and not aspherical) but not
+  arc-connected since `{none}` is open and `{0}` is not open in `[0, 1]`.
