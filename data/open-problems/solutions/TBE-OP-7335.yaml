@@ -12,3 +12,4 @@ notes: >-
   of one of its points missing infinitely many others contradicts), so a countable sequentially
   discrete space is anticompact. Every anticompact space is well-filtered. Claude Fable 5.2 wrote
   the proof and Claude Opus 5.5 reviewed the mathematics and the Lean independently.
+points: 60

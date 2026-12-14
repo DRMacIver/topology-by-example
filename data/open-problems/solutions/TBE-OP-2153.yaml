@@ -10,3 +10,4 @@ notes: >-
   The negative answer follows already from E. K. van Douwen and J. van Mill, Spaces without remote
   points, Pacific J. Math. 105 (1983), examples on p. 70. Here it follows from the ccc example for
   TBE-OP-0382, which is also σ-compact. Claude Opus 5.5 reviewed the Lean proof.
+points: 60

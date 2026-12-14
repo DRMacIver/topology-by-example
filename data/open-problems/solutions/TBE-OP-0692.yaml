@@ -14,3 +14,4 @@ notes: >-
   faces in arbitrarily high dimensions. The argument follows Banakh and Zdomskyy, Key Lemma 1.1 and
   Dimension Lemma 2.1. The attribution to Kulesza is based on his abstract and their discussion
   after Remark 1.6. Claude Opus 5.5 reviewed the Lean proof.
+points: 180
