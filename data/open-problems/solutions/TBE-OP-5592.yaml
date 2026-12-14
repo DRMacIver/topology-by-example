@@ -1,0 +1,16 @@
+problem_id: TBE-OP-5592
+resolved: true
+answer: "true"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.tbe_op_5592"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp5592.lean"
+notes: >
+  Applies the branch fixed-point principle for the complete Erdős dispersion space
+  (CompleteErdosInfinity.fixed_of_branches) to the two closed copies upper and lower
+  covering DispersionDouble.Space and meeting at the common dispersion point.
+  Also integrated into content/spaces/dispersion-point-double/fixed-point-property.md.
