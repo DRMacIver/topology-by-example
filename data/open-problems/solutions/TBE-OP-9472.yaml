@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9472
+resolution: disproved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactRefinements.op9472
+notes: >-
+  Apply two point-star refinements to the cover by interiors of
+  compact sets. The closure of a sufficiently small neighbourhood
+  stays inside a single compact set. No separation axiom is needed.
