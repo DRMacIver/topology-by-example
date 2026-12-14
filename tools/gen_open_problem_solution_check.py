@@ -180,7 +180,9 @@ def _declared_names(text: str) -> list[str]:
     """Full names declared at the top level of a Lean file, tracking namespaces and sections."""
     scopes: list[tuple[str, list[str]]] = []
     names = []
-    for line in _strip_comments(text).splitlines():
+    # A long name may be wrapped onto the line after a bare `namespace`.
+    stripped = re.sub(r"(?m)^namespace[ \t]*\n[ \t]+", "namespace ", _strip_comments(text))
+    for line in stripped.splitlines():
         line = line.rstrip()
         if m := _NAMESPACE_RE.match(line):
             scopes.append(("namespace", m.group(1).split(".")))

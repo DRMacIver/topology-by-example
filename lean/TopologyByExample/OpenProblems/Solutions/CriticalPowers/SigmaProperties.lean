@@ -56,7 +56,7 @@ theorem sigma_properties {ι B : Type} [CommGroup B] [TopologicalSpace B]
   have hc : CountablyCompactSpace (A : Set H) := by
     rw [← isCountablyCompact_iff_countablyCompactSpace,
       Subtype.isCountablyCompact_iff, he, isCountablyCompact_iff_countablyCompactSpace]
-    exact countablyCompact_sigmaProduct ι B
+    exact (inferInstance : CountablyCompactSpace (sigmaProduct ι B))
   refine ⟨hd.mono hS, ⟨inferInstance, inferInstance, A, ha, hc⟩, ⟨?_⟩, ?_⟩
   · intro f
     let g : C((A : Set H), ℝ) := ⟨fun a ↦ f a.val, f.continuous.comp continuous_subtypeVal⟩

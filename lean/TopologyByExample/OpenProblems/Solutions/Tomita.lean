@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
 import TopologyByExample.OpenProblems.Solutions.TbeOp0898.Completion
 import TopologyByExample.OpenProblems.Solutions.TbeOp3236
-import TopologyByExample.OpenProblems.Solutions.CompactAbelian.SeparableQuotientDense
+import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientDense
 import Mathlib.GroupTheory.FreeGroup.Reduce
 
 /-!
