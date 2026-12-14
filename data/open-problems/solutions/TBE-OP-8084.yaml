@@ -1,0 +1,11 @@
+problem_id: TBE-OP-8084
+resolution: disproved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CWCounting.op8084
+notes: >-
+  Every compact subset of a CW complex is second countable.
+  A countable compact cover therefore gives hereditary separability.
