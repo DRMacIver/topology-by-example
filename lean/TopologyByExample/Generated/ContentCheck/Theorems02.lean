@@ -85,7 +85,10 @@ public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexOperators
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CWGraphRank
+public import TopologyByExample.Theorems.CWHopf
 public import TopologyByExample.Theorems.CWNormal
+public import TopologyByExample.Theorems.CWTorus
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityAlephOne
@@ -414,6 +417,10 @@ namespace TopologyByExample.Generated.ContentCheck.Theorems02
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
     TopologyByExample.TorsionFreeHomologySpace X :=
     TopologyByExample.CWComplexes.acyclic_torsionFreeHomology
+-- acyclic-simply-connected-implies-aspherical: Acyclic simply connected spaces are aspherical
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] [SimplyConnectedSpace X] :
+    TopologyByExample.AsphericalSpace X :=
+    TopologyByExample.asphericalSpace_of_acyclic_simplyConnected
 -- admits-topological-group-structure-fixed-point-property-implies-subsingleton: Topological groups with the fixed-point property have at most one point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.FixedPointProperty X] :
     Subsingleton X :=
@@ -1398,6 +1405,14 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyParacompac
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
     TopologyByExample.HasCutPoint X :=
     TopologyByExample.CutPointSpace.hasCutPoint
+-- cw-abelian-aspherical-not-contractible-implies-euler-zero: Vanishing Euler characteristic for noncontractible compact connected aspherical CW-complexes with abelian fundamental group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [PreconnectedSpace X] [TopologyByExample.AsphericalSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] (h6 : ¬(ContractibleSpace X)) :
+    TopologyByExample.EulerCharacteristicZeroSpace X :=
+    TopologyByExample.CWComplexes.cw_abelian_aspherical_eulerZero h6
+-- cw-compact-connected-dim1-abelian-not-contractible-implies-euler-zero: Euler characteristic of a noncontractible finite connected graph with abelian fundamental group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [PreconnectedSpace X] [TopologyByExample.DimAtMostOneSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] (h6 : ¬(ContractibleSpace X)) :
+    TopologyByExample.EulerCharacteristicZeroSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_connected_dimAtMostOne_abelian_eulerZero h6
 -- cw-compact-connected-dim1-euler-zero-implies-abelian-pi1: Compact connected one-dimensional CW-complexes with vanishing Euler characteristic have abelian fundamental group
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] [TopologyByExample.EulerCharacteristicZeroSpace X] :
     TopologyByExample.AbelianFundamentalGroupSpace X :=

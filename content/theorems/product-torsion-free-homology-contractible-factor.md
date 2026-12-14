@@ -1,6 +1,7 @@
 ---
 name: Multiplying by a contractible space preserves and reflects torsion-free homology
 kind: transfer
+lean_universe: shared
 operator: product
 clauses:
   - [~arg2.contractible, ~arg1.torsion-free-homology, result.torsion-free-homology]

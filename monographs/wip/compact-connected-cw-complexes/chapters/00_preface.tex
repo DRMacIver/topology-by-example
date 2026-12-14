@@ -6,10 +6,10 @@ geometric stage of algebraic topology \cite{hatcher-2002}. Every CW-complex is b
 from discrete $0$-cells by attaching $n$-disks along continuous maps of their boundary spheres and
 equipping the union with the weak topology determined by its closed cells. Restricting further to
 \emph{compact connected} CW-complexes---equivalently, \emph{finite connected} CW-complexes---places
-this monograph right alongside the compact Hausdorff and continuum-theoretic studies in the
-\emph{Topology by Example} series while concentrating squarely on algebraic topology.
+this monograph alongside the compact Hausdorff and continuum-theoretic studies in the
+\emph{Topology by Example} series, with a focus on algebraic topology.
 
-Two mathematical phenomena motivate the compact connected ambient hypothesis. First, connectedness
+Two mathematical phenomena motivate the hypothesis of a compact connected CW-complex. First, connectedness
 removes the trivial disjoint-sum factorisation of homotopy and homology invariants (on a
 disconnected space, basepoint-dependent invariants such as $\pi_1(X, x_0)$ depend on the chosen
 component, while homology sums across components). Second, compactness prevents homotopy-invariant
@@ -18,7 +18,7 @@ contractible CW-complexes such as $\R$, $\R^\infty$, or infinite stars, and coll
 layer of point-set and finiteness properties---local compactness, separability, Polishness, finite
 covering dimension, the compact-open homeomorphism group property, finite generation of $\pi_1$ and
 $H_*$, non-rigidity beyond subsingletons, and the equivalence of homogeneity with strong local
-homogeneity---into theorems of the ambient hypothesis itself.
+homogeneity---into consequences of this hypothesis.
 
 Within this setting, the nineteen remaining properties span three tightly coupled axes:
 \begin{enumerate}
@@ -38,42 +38,32 @@ Version~\MonographVersion\ establishes the Lean~4-verified baseline for the nine
 compact connected CW-complexes classification under the ambient hypothesis
 $\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$:
 \begin{itemize}
-  \item \textbf{Ambient resolution theory:} a dedicated section in \Cref{chap:overview} gathers the
-    Lean~4-verified theorems resolving properties outside the nineteen-property slice, cleanly
-    separating properties already inherited from compact Hausdorff spaces (local compactness,
+  \item \textbf{Consequences of the standing hypothesis:} a section of \Cref{chap:overview} gathers the
+    Lean~4-verified theorems that settle properties outside the nineteen, separating properties already inherited from compact Hausdorff spaces (local compactness,
     normality, Arens's compact-open homeomorphism group theorem) from properties genuinely forced
     by the finite CW-complex structure (separability and complete metrizability, finite covering
     dimension, finitely generated $\pi_1$ and $H_*$, $\mathrm{Rig} \Leftrightarrow |X| \le 1$, and
     $\mathrm{SLH} \Leftrightarrow \mathrm{Hom}$).
-  \item \textbf{Exclusion theory ($2^{19} \to \CwCandCount$ candidates):} the canonical Lean~4
-    implication library eliminates over $99.7\%$ of the $524{,}288$ raw truth assignments, yielding
-    a certified cover of \CwCandCount\ $\ZFC$-consistent candidate profiles. Highlights include the
+  \item \textbf{Exclusion theorems:} the verified implications between the nineteen properties leave
+    \CwCandCount\ possible combinations. Highlights include the
     Eckmann--Hilton theorem \cite{eckmann-hilton-1962}, the Hurewicz theorem in degree~$1$
     \cite{hurewicz-1935}, rational flatness and $\chi{=}0$ obstructions, the homotopy-extension
     H-space theorem for compact contractible CW-complexes, and a complete structural classification
     of compact connected $1$-dimensional CW-complexes (finite connected graphs): finite orbits,
     homotopy equivalence to a finite bouquet of circles (yielding asphericity, torsion-free $\pi_1$
-    and $H_*$, $H_1{=}0 \Rightarrow \mathrm{Ctr}$, and $\chi{=}0 \Rightarrow \mathrm{Ab}\pi_1 \land
+    and $H_*$, $H_1{=}0 \Rightarrow \mathrm{Ctr}$ for nonempty graphs, and $\chi{=}0 \Rightarrow \mathrm{Ab}\pi_1 \land
     \neg(\pi_1{=}0)$), the tree-versus-cycle fixed-point dichotomy, and the characterisation of
     non-subsingleton homogeneous finite graphs as $S^1$.
-  \item \textbf{Operator calculus and witness atlas (\CwZfcCount\ verified $\ZFC$ profiles):}
-    Whitehead's CW product theorem \cite{whitehead-1949}, homotopy and contractible-factor homology
-    product transfers, the split Mayer--Vietoris homology theorem for products with $S^1$, and a
-    generic cut-point stick-attachment construction $X \vee [0, 1]$ combine with compact connected
-    CW landmarks---$\emptyset$, $*$, $[0, 1]$, $[0, 1]^2$, $S^1$, $S^1 \vee [0, 1]$, $S^1 \vee S^1$,
-    $T^2$, $S^1 \times [0, 1]$, $T^2 \vee [0, 1]$, $S^3$, $S^3 \vee [0, 1]$, $\R P^3$,
-    $\R P^3 \vee [0, 1]$, $S^1 \times S^3$, and $S^1 \times \R P^3$ (plus $S^2$ and $\R P^2$, each
-    complete on $18/19$ properties awaiting Hopf's H-space obstruction)---to certify \CwZfcCount\
-    distinct $\ZFC$ profiles.
-  \item \textbf{Structured research frontier:} stratum tables across homotopy, dimension, and
-    symmetry axes, together with a disjoint priority triage of all \CwUnresCount\ unresolved
-    candidates, map the road toward future versions adding Whitehead's theorem, Smith theory,
-    Lefschetz fixed-point theory \cite{lefschetz-1926}, and Hopf--Browder H-space obstructions
-    \cite{hopf-1941,adams-1960}.
+  \item \textbf{Euler characteristic and fixed points.} Rationally acyclic compact
+    CW-complexes have the fixed-point property. A compact connected CW H-space
+    is contractible or has Euler characteristic zero. The two-sphere and real
+    projective plane therefore admit no H-space structure.
+  \item \textbf{Examples.} The graph classification is complete. In higher
+    dimensions, an oscillating mapping cylinder supplies a contractible finite
+    CW-complex with infinitely many homeomorphism orbits. Attaching it at a
+    vertex gives further examples without changing the homotopy type.
 \end{itemize}
 \end{summarybox}
 
-Every implication theorem, base-space property evaluation, operator transfer, witness construction,
-and candidate cover bound presented as verified in this monograph is machine-checked in Lean~4
-against a pinned snapshot of Mathlib. Classical algebraic-topology theorems discussed in
-\Cref{chap:frontier} are explicitly distinguished as unformalised research background.
+Every implication, example and count presented as established in this monograph is machine-checked in Lean~4
+against a pinned snapshot of Mathlib. \Cref{chap:frontier} outlines several of these proofs and ends with suggestions for further examples.

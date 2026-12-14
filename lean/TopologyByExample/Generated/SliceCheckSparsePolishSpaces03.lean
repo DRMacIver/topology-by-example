@@ -24,6 +24,10 @@ import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
 import TopologyByExample.Operators.Wedge
 import TopologyByExample.Spaces.ArclessDecomposableContinuum
+import TopologyByExample.Spaces.CWThetaProductsCircle
+import TopologyByExample.Spaces.CWWild
+import TopologyByExample.Spaces.CWWildCylinder
+import TopologyByExample.Spaces.CWWildOrbits
 import TopologyByExample.Spaces.CombSpace
 import TopologyByExample.Spaces.CompleteErdos
 import TopologyByExample.Spaces.CountableBouquetOfCircles

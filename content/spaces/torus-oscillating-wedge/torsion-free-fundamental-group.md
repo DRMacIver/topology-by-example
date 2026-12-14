@@ -1,0 +1,7 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.Wild.WTorus.torsion
+---
+The [deformation retraction](index.md) identifies the fundamental group
+with that of the torus, which is free abelian of rank two. $\blacksquare$
