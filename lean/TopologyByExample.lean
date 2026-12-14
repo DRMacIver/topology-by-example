@@ -19,6 +19,7 @@ public import TopologyByExample.Axioms.Independence.PFA
 public import TopologyByExample.Axioms.Independence.SigmaCentred
 public import TopologyByExample.Axioms.Independence.SmallPowerAboveContinuum
 public import TopologyByExample.Axioms.MartinsAxiomSmallPosets
+public import TopologyByExample.Axioms.PFAConsequences
 public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.PseudoIntersectionAlephOne
 public import TopologyByExample.Axioms.SetTheoryFoundation
@@ -47,6 +48,7 @@ public import TopologyByExample.Forcing.AxiomConsistency
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Bridge.Order
 public import TopologyByExample.Forcing.Bridge.Poset
+public import TopologyByExample.Forcing.Bridge.Transfer
 public import TopologyByExample.Forcing.Bridge.Tree
 public import TopologyByExample.Forcing.Bridge.Universe
 public import TopologyByExample.Forcing.Constructible.Axioms
