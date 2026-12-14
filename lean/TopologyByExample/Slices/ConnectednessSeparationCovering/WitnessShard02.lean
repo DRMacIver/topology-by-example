@@ -30,6 +30,7 @@ public import TopologyByExample.Spaces.CofiniteChains
 import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompleteErdosInfinity
+import TopologyByExample.Spaces.CompleteErdosInfinityHomeomorphisms
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
@@ -70,6 +71,7 @@ public import TopologyByExample.Spaces.RadialPlane
 import TopologyByExample.Spaces.RayExtensionBernsteinCone
 import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RudinBoxHomeomorphisms
 public import TopologyByExample.Spaces.RudinPart01
 public import TopologyByExample.Spaces.RudinPart02
 public import TopologyByExample.Spaces.RudinPart03
@@ -80,6 +82,7 @@ public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.ThomasCorkscrew
+public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 import TopologyByExample.Theorems.AlexandrovSpaces
@@ -96,6 +99,7 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompleteProperties
@@ -167,6 +171,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 import TopologyByExample.Theorems.Separation
@@ -5723,17 +5728,22 @@ private theorem factRPU7NUVKYDGD : ¬(LocallyConnectedSpace (sp3C7YIX3UDL7U)) :=
   have _h5060 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
   have _h5061 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factH56YNGBZW4SX («conditional_rule.product-locally-connected» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
+private theorem factWI5I3JBLH5MB : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.CompleteErdosInfinity) := TopologyByExample.CompleteErdosInfinity.not_compactOpenHomeoGroup
+private theorem fact3ZNBW4AQ7GRZ : ¬(DiscreteTopology TopologyByExample.CompleteErdosInfinity) :=
+  propLogicBTI3WTX5LYSO _ _ factWI5I3JBLH5MB (fun _ ↦ «conditional_rule.discrete-implies-compact-open-homeo-group» (X := (TopologyByExample.CompleteErdosInfinity)))
+private theorem fact5JDRPHTKDRND : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompleteErdosInfinity) :=
+  propLogic35ABAMOZBBM3 _ _ _ factGEPZMTEAUULP fact3ZNBW4AQ7GRZ (fun _ _ ↦ «conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factDOKZHHWET7UP : ¬(LocallyPathConnectedSpace TopologyByExample.CompleteErdosInfinity) :=
-  propLogicBTI3WTX5LYSO _ _ factH56YNGBZW4SX (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.CompleteErdosInfinity)))
+  propLogic7P4VMALEVM6E _ _ _ factKSEZP3XQ5W42 fact5JDRPHTKDRND (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factQ4AJU5ZEMYWV : ¬(LocallyPathConnectedSpace (sp3C7YIX3UDL7U)) :=
-  have _h5066 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5067 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5070 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5071 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factDOKZHHWET7UP («conditional_rule.product-locally-path-connected» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factMKV4XX42EZGG : ¬(TopologyByExample.LocallyArcConnectedSpace (sp3C7YIX3UDL7U)) :=
   propLogicHSOW4744KAQM _ _ factQ4AJU5ZEMYWV (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (sp3C7YIX3UDL7U)))
 private theorem factS4MFAYLCIQAH : ¬(TopologyByExample.BiconnectedSpace (sp3C7YIX3UDL7U)) :=
-  have _h5072 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5073 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5076 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5077 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogicJTINVRQPEKBV _ _ _ Shared00.factKWYQUQQ62YJT («conditional_rule.product-biconnected-factors» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem fact7YNPWE4L4I74 : ¬(TopologyByExample.HasDispersionPoint (sp3C7YIX3UDL7U)) :=
   propLogicJTINVRQPEKBV _ _ _ Shared00.factYS4JPSYQYGMC («conditional_rule.product-has-dispersion-point-factors» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
@@ -5745,42 +5755,40 @@ private theorem fact3HBAHPU4B4IQ : ¬(IndiscreteTopology TopologyByExample.Compl
 private theorem factLLGLQ5EMJFQD : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.CompleteErdosInfinity) :=
   propLogicCEAWPNL42FWE _ _ _ factVUCBMMCNR5GW fact3HBAHPU4B4IQ (fun _ _ ↦ «conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factYV3OAGBF73UC : ¬(TopologyByExample.StronglyConnectedSpace (sp3C7YIX3UDL7U)) :=
-  have _h5084 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5085 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5088 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5089 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factLLGLQ5EMJFQD («conditional_rule.product-strongly-connected» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factJCZ35ZFMFRNB : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompleteErdosInfinity :=
   propLogicVXPYTCAQVOBL _ _ _ factGEPZMTEAUULP factKSEZP3XQ5W42 (fun _ _ ↦ «conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factTAL2QQIBUT7V : TopologyByExample.TotallyPathDisconnectedSpace (sp3C7YIX3UDL7U) :=
   propLogicNA4FZDH3CX7X _ _ _ factJCZ35ZFMFRNB Shared00.factQTAAXH45RBMA (fun _ _ ↦ «conditional_rule.product-totally-path-disconnected.forward» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factOHDXB27XANVC : ¬(TotallyDisconnectedSpace TopologyByExample.CompleteErdosInfinity) :=
-  propLogic35ABAMOZBBM3 _ _ _ factCBK2L5ZTFLMD factRJ5ZWTZ5Q2ID (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.CompleteErdosInfinity)))
+  propLogic35ABAMOZBBM3 _ _ _ factCBK2L5ZTFLMD fact3ZNBW4AQ7GRZ (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factNZX2353A2S62 : ¬(TotallyDisconnectedSpace (sp3C7YIX3UDL7U)) :=
-  have _h5094 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5095 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5098 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5099 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factOHDXB27XANVC («conditional_rule.product-totally-disconnected» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factT6QO53D2KP47 : ¬(TotallySeparatedSpace TopologyByExample.CompleteErdosInfinity) :=
   propLogicBTI3WTX5LYSO _ _ factOHDXB27XANVC (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factYL4U6CBPNSNK : ¬(TotallySeparatedSpace (sp3C7YIX3UDL7U)) :=
-  have _h5100 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5101 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5104 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5105 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factT6QO53D2KP47 («conditional_rule.product-totally-separated» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factU27K4OQZXCLS : ¬(ZeroDimensionalSpace TopologyByExample.CompleteErdosInfinity) :=
   propLogic35ABAMOZBBM3 _ _ _ factCBK2L5ZTFLMD fact3HBAHPU4B4IQ (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factGA474QIDXGUU : ¬(ZeroDimensionalSpace (sp3C7YIX3UDL7U)) :=
-  have _h5106 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5107 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5110 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5111 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factU27K4OQZXCLS («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factNRP4OC3XQU7A : SecondCountableTopology TopologyByExample.CompleteErdosInfinity := inferInstance
 private theorem factTZBHT6SAUFWG : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CompleteErdosInfinity) :=
   propLogicNXLAYIACK4BU _ _ _ factNRP4OC3XQU7A factIDNRMFDNLWA6 (fun _ _ ↦ «conditional_rule.scattered-second-countable-implies-sigma-compact» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factON46Z2JQMSST : ¬(TopologyByExample.ScatteredSpace (sp3C7YIX3UDL7U)) :=
-  have _h5112 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5113 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5116 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5117 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factTZBHT6SAUFWG («conditional_rule.product-scattered» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
-private theorem fact3ZNBW4AQ7GRZ : ¬(DiscreteTopology TopologyByExample.CompleteErdosInfinity) :=
-  propLogicHSOW4744KAQM _ _ factTZBHT6SAUFWG (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factPJTCZUJVFAJD : ¬(DiscreteTopology (sp3C7YIX3UDL7U)) :=
-  have _h5118 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5120 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogicFMFBO3QBI4TO _ _ fact3ZNBW4AQ7GRZ («conditional_rule.product-discrete-first-factor» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factRK4B2OHWSCZP : TopologicalSpace.IsCompletelyMetrizableSpace (sp3C7YIX3UDL7U) :=
   propLogicNA4FZDH3CX7X _ _ _ factYGLOMGWWZNAP Shared00.fact5GTO63DFULGW (fun _ _ ↦ «conditional_rule.product-completely-metrizable.forward» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
@@ -5789,15 +5797,13 @@ private theorem factNS6NHNGCX5GK : TopologyByExample.CountablyMetacompactSpace T
 private theorem factIFW2CH4FUAXN : TopologyByExample.CountablyMetacompactSpace (sp3C7YIX3UDL7U) :=
   propLogicFATC3AMDCWF5 _ _ _ _ _ factNS6NHNGCX5GK Shared00.factPI2Q42V52REO («conditional_rule.product-countably-metacompact-compact-factor» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factSPXN6F5ITFP7 : ¬(CompactSpace (sp3C7YIX3UDL7U)) :=
-  have _h5127 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5128 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5129 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5130 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factYHD3EEAJGTAH («conditional_rule.product-compact» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factVSZSUQQQDIU6 : ParacompactSpace (sp3C7YIX3UDL7U) :=
   propLogicVSDGXN4GWEPC _ _ _ fact4VM4XERWRASZ Shared00.factPI2Q42V52REO («conditional_rule.product-paracompact-compact» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factECKDN3SKB3IS : CompletelyNormalSpace TopologyByExample.CompleteErdosInfinity :=
   propLogicOVQ5B3QYRHE2 _ _ factJWSAZYLKII6N (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.CompleteErdosInfinity)))
-private theorem fact5JDRPHTKDRND : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompleteErdosInfinity) :=
-  propLogic35ABAMOZBBM3 _ _ _ factGEPZMTEAUULP fact3ZNBW4AQ7GRZ (fun _ _ ↦ «conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factZBPARLBKZ5LQ : T0Space (sp2P3GE3DNZ7LK) :=
   propLogicWCOUL6QGTS24 _ _ _ _ _ Shared00.factZK7LVUQ5S7B4 Shared00.factUPBJ2YHK2CHO Shared00.factXKCA2SNCBRKI Shared00.factN7O7A5M7J6DB («conditional_rule.wedge-t0» (X := (ℕ → Bool)) (Y := (TopologyByExample.ClosedExtension (ℕ → Bool))))
 private theorem factTK3GYCOO2QCY : ¬(T1Space (sp2P3GE3DNZ7LK)) :=

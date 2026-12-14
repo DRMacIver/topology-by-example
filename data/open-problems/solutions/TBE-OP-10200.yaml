@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10200
+resolution: proved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedWitnesses.UniformUltrafilterOmegaOne.op10200
+notes: >-
+  Witness: the ultrafilter topology on omega_1 x N of a countably incomplete uniform ultrafilter
+  extending the cocountable filter. It is T1, hyperconnected, locally connected, biconnected and
+  homogeneous, but not separable, not Lindelof, not Baire and without a countable dispersion
+  set. A space that is not separable is vacuously countable dense homogeneous; a sober
+  hyperconnected space is Baire, so it is not sober.

@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.TopologicalGroups
 import TopologyByExample.Theorems.PseudocompactProduct
-import TopologyByExample.OpenProblems.Solutions.CompactAbelian.SeparableQuotientDense
+import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientDense
 import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
 
 /-!

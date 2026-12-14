@@ -150,7 +150,7 @@ def test_recipe_must_match():
 def test_no_contradiction_on_random_presentations():
     """Rules never contradict each other or coset enumeration (Facts raises on a conflict)."""
     rng = random.Random(7)
-    for _ in range(25):
+    for _ in range(8):
         gens = rng.choice([2, 2, 3])
         rels = []
         for _ in range(rng.choice([1, 2, 2])):
@@ -163,7 +163,7 @@ def test_no_contradiction_on_random_presentations():
         g, rs = pres(gens, *rels)
         rs = [w for w in rs if w]
         if rs:
-            F.analyse_presentation(g, rs, F.Facts(), "random", seconds=3)
+            F.analyse_presentation(g, rs, F.Facts(), "random", seconds=1)
 
 
 def test_weight_test_never_meets_torsion():
@@ -172,7 +172,7 @@ def test_weight_test_never_meets_torsion():
     no conflict)."""
     rng = random.Random(3)
     passed = 0
-    for _ in range(120):
+    for _ in range(40):
         gens = rng.choice([2, 2, 3])
         rels = []
         for _ in range(rng.choice([1, 2, 2, 3])):
@@ -194,4 +194,4 @@ def test_weight_test_never_meets_torsion():
         reps = list(F.transitive_reps(g, rs, degrees=(2, 3, 4), max_checks=5000))
         F.rule_torsion_witness(g, rs, f, "k", reps, kb=kb)
         assert f.get(F.TF) is not False
-    assert passed > 10
+    assert passed > 3

@@ -33,10 +33,6 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp6683.IntervalCases
 
 open FrontierMined CocountableAttachment
 
-local instance : Uncountable (Set (Set ℝ)) := by
-  rw [← Cardinal.aleph0_lt_mk_iff, Cardinal.mk_set, Cardinal.mk_set, Cardinal.mk_real]
-  exact (Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)).trans (Cardinal.cantor _)
-
 private theorem has_hereditarilyLindelof : HereditarilyLindelofSpace Large := inferInstance
 
 private theorem has_kcSquare : KCSquare Large := inferInstance
