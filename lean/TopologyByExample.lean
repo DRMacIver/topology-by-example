@@ -1040,6 +1040,7 @@ public import TopologyByExample.Theorems.CorsonCompactGroups
 public import TopologyByExample.Theorems.CpDefinitions
 public import TopologyByExample.Theorems.CpLinear
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.BoolValued
+public import TopologyByExample.Theorems.CpOmegaOnePlusOne.CompleteWellOrder
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.Metacompact
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotLindelof
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotRealcompact
