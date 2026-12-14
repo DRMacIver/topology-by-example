@@ -872,6 +872,7 @@ public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BanachCK.C0Sum
 public import TopologyByExample.Theorems.BanachCK.Complemented
 public import TopologyByExample.Theorems.BanachCK.ContinuousFunctions
+public import TopologyByExample.Theorems.BanachCK.MilutinDigits
 public import TopologyByExample.Theorems.BanachCategory
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion
