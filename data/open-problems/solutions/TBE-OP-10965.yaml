@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10965
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.BingCone.op10965
+notes: >-
+  The uniform cone over Bing's Example H is contractible and perfectly normal. It is not countably
+  tight, because Example H embeds in it and is not countably tight. Claude Opus 5.5 wrote the proof;
+  a separate Claude Opus 5.5 session reviewed the mathematics and the Lean.

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-6914
+resolution: independent
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CorsonPerfectlyNormal.independent6914
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormal.models4829
+notes: >-
+  Independent of ZFC. In ZFC the question is equivalent to the existence of a nonseparable perfectly
+  normal compact Hausdorff space (TBE-OP-4945): a separable Corson compact space is metrizable, and
+  a nonseparable perfectly normal compactum has a closed subspace with a nonseparable perfectly
+  normal Corson image. This equivalence is known (Reznichenko, arXiv:2611.04911, an arXiv preprint,
+  Prop. 7.5); the proof formalized here is self-contained and does not use Shapirovskii's theorem.
+  The independence certificate of TBE-OP-4945 (Lucas Wiman with Codex, models4829) transfers through
+  the equivalence. Claude Opus 5.5 wrote the proof; separate Claude Opus 5.5 sessions reviewed the
+  mathematics and the Lean.
