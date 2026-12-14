@@ -876,6 +876,7 @@ public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BanachCategory
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion
+public import TopologyByExample.Theorems.BetaNatPermutations
 public import TopologyByExample.Theorems.BiconnectedBridge
 public import TopologyByExample.Theorems.BiconnectedBridgeCover
 public import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
@@ -899,6 +900,7 @@ public import TopologyByExample.Theorems.BinaryHomology
 public import TopologyByExample.Theorems.BinaryHomotopy
 public import TopologyByExample.Theorems.BingMetrization
 public import TopologyByExample.Theorems.BingSupport
+public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetricExamples
 public import TopologyByExample.Theorems.BoundedMetrics
