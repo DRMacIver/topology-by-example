@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10297
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RealcompactBetaBouquet.op10297
+notes: >-
+  Take the Knaster–Kuratowski bouquet over the Stone–Čech compactification of the natural
+  numbers. It is Hausdorff and paracompact. Its size is at most two to the continuum, so the
+  paracompact realcompactness criterion of Katětov applies.
