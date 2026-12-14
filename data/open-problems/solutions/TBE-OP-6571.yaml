@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6571
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NonabelianSpectrum.op6571
+notes: >-
+  Take the sum of the witness for TBE-OP-6184 and countably many pairwise
+  nonhomeomorphic compact Boolean incidence spaces. The unique noncompact
+  component is invariant and supplies the nonabelian torsion action and
+  failure of the compact-open group condition. Add one isolated point to force
+  a common fixed point. Countable dense homogeneity would pass to the
+  noncompact component, where it fails.
