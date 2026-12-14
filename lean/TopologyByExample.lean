@@ -765,6 +765,7 @@ public import TopologyByExample.Spaces.T1CoreCompactCopies
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace
 public import TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace
+public import TopologyByExample.Spaces.TailTopologyGroup
 public import TopologyByExample.Spaces.Tangora
 public import TopologyByExample.Spaces.TangoraConnected
 public import TopologyByExample.Spaces.TangoraProperties
