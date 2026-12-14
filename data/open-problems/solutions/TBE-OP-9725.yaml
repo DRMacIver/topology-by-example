@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9725
+resolution: proved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedWitnesses.PuncturedLargeRigidDyadicContinuum.op9725
+notes: >-
+  Witness: the large rigid dyadic continuum with one point removed, which is locally compact
+  Hausdorff, arc connected and locally arc connected but not countably metacompact. A weakly
+  locally compact KC space is locally relatively compact.
+points: 10

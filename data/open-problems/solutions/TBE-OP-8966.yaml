@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8966
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.UltrafilterCoherence.op8966
+notes: >-
+  In a countable space, pass to a subsequence converging to each of its
+  cluster points. For a sequence in an intersection of compact sets, the
+  subsequence has a cluster point in each. Unique sequential limits identify
+  the two points. Thus the intersection is countably compact, hence compact by
+  countability.
+points: 20

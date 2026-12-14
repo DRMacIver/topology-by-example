@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11069
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.BlockFan.op11069
+notes: >-
+  Use pairwise nonisomorphic reversed well-order blocks indexed by ℕ × ω₁.
+  Each open meeting the apex chain contains a final rectangle of blocks. The
+  specialization order distinguishes the blocks and forces rigidity. A single
+  apex preserves scatteredness. The countably many open row tails intersect in
+  the apex alone, which is not open.

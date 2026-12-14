@@ -14,3 +14,4 @@ notes: >
   Reuses the real-line and circle embedding obstruction from TbeOp0478 without commutativity of H:
   `phi(a2^-1 * a1) = psi(b2 * b1^-1)` gives a closed embedding of `[0, 1]^2` into H, contradicting
   `CoveringDimLe 1 H`.
+points: 180

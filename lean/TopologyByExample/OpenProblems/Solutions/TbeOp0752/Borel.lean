@@ -6,13 +6,15 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Solutions.TbeOp0752.Matrix
+public import TopologyByExample.Theorems.BaireBranchFamily
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-!
 # Branches and the Borel matrix test
 
-Following the almost disjoint family argument of Koszmider and Laustsen, we code the
-finite prefixes of branches by natural numbers. Membership of any fixed number is Borel.
+Following the almost disjoint family argument of Koszmider and Laustsen, we use the family of
+branches of `TopologyByExample.BaireBranches`, which codes the finite prefixes of branches by
+natural numbers. Membership of any fixed number is Borel.
 For a fixed matrix, diagonal convergence and uniform off-diagonal tails on a union of
 two branches can each be tested by countably many conditions involving membership.
 
@@ -23,31 +25,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp0752
 
-open Set Filter Topology MeasureTheory
-
-/-- Code of a finite prefix, including its length. -/
-def prefixCode (x : ℕ → ℕ) (n : ℕ) : ℕ :=
-  Encodable.encode (⟨n, fun i ↦ x i⟩ : Σ n : ℕ, Fin n → ℕ)
-
-/-- A member of the almost disjoint family of all branches through the tree of
-finite sequences of natural numbers. -/
-def branch (x : ℕ → ℕ) : Set ℕ := range (prefixCode x)
-
-/-- The prefix codes along one branch have distinct lengths. -/
-theorem branch_infinite (x : ℕ → ℕ) : (branch x).Infinite := by
-  refine infinite_range_of_injective (fun n m h ↦ ?_)
-  exact congrArg Sigma.fst (Encodable.encode_injective h)
-
-/-- The first differing digit bounds the lengths of common prefixes. -/
-theorem branch_ad {x y : ℕ → ℕ} (hne : x ≠ y) : (branch x ∩ branch y).Finite := by
-  obtain ⟨i, hi⟩ := Function.ne_iff.mp hne
-  refine ((finite_Iic i).image (prefixCode x)).subset ?_
-  rintro k ⟨⟨n, rfl⟩, m, hm⟩
-  have he : (⟨m, fun j ↦ y j⟩ : Σ n : ℕ, Fin n → ℕ) = ⟨n, fun j ↦ x j⟩ :=
-    Encodable.encode_injective hm
-  obtain ⟨rfl, hv⟩ := Sigma.mk.inj he
-  refine ⟨m, mem_Iic.mpr (le_of_not_gt fun h ↦ hi ?_), rfl⟩
-  exact (congrFun (eq_of_heq hv) ⟨i, h⟩).symm
+open Set Filter Topology MeasureTheory TopologyByExample.BaireBranches
 
 private theorem continuous_prefixCode (n : ℕ) : Continuous fun x ↦ prefixCode x n := by
   let f : (Fin n → ℕ) → ℕ := fun v ↦ Encodable.encode (⟨n, v⟩ : Σ n : ℕ, Fin n → ℕ)

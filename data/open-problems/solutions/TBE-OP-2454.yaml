@@ -12,3 +12,4 @@ notes: >-
   inverse image cannot contain a neighbourhood of the vertex. Using Banakh and Zdomskyy’s product of
   paths, one obtains a map of the four-dimensional cube separating opposite faces, contradicting the
   dimension bound three. Claude Opus 5.5 reviewed the Lean proof.
+points: 60

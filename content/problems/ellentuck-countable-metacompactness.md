@@ -1,13 +1,18 @@
 ---
 name: Is the Ellentuck space countably metacompact?
 origin: literature
-status: open
+status: solved-here
+settled_by: The Ellentuck space is not countably metacompact, and hence neither is van Douwen's space $\Omega$.
 properties: [countably-metacompact]
 cells:
   - {space: ellentuck-topology, property: countably-metacompact}
 lean:
   - declaration: TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
     statement: 'The Ellentuck space is countably metacompact if and only if van Douwen’s $\Omega$ is countably metacompact.'
+  - declaration: TopologyByExample.Ellentuck.not_countablyMetacompactSpace
+    statement: 'The Ellentuck space is not countably metacompact.'
+  - declaration: TopologyByExample.VanDouwenOmega.not_countablyMetacompactSpace
+    statement: 'Van Douwen’s $\Omega$ is not countably metacompact.'
 references:
   - {source: daniels-1982, locator: 'pp. 208–210, 218', note: 'The powerset description of $\Omega$ and the question raised independently by van Douwen and Scott.'}
   - {source: van-mill-1994-problems, locator: 'Question 87', note: 'Lists the question about $\Omega$ as open in 1994.'}
@@ -35,8 +40,16 @@ as a closed subspace of the other. Since
 [not normal](../spaces/ellentuck-topology/normal.md),
 [not metacompact](../spaces/ellentuck-topology/metacompact.md), and
 [not countably paracompact](../spaces/ellentuck-topology/countably-paracompact.md),
-so none of the stronger covering properties holds. Whether countable
-metacompactness holds remains open under both formulations.
+so none of the stronger covering properties holds.
+
+*Answer.* The Ellentuck space is
+[not countably metacompact](../spaces/ellentuck-topology/countably-metacompact.md):
+coding pairs of natural numbers as natural numbers and splitting Baire space into
+countably many nonmeagre classes $C_0, C_1, \dots$, the partial graphs that contain
+a tail of the graph of a function in $C_m$ for some $m \ge n$ form a decreasing
+sequence of closed sets with empty intersection, but any open sets containing them
+have a common point. By the equivalence above,
+[$\Omega$ is not countably metacompact either](../spaces/ellentuck-topology/results/van-douwen-omega-not-countably-metacompact.md).
 
 ## Why it matters here
 

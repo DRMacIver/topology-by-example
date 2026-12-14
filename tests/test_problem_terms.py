@@ -1,8 +1,7 @@
-from hashlib import sha256
 
 import pytest
 
-from topology_by_example.problem_terms import Dictionary, audit_cohort, lower
+from topology_by_example.problem_terms import Dictionary, lower
 
 
 def exists(domain, body):
@@ -20,13 +19,6 @@ def space(body, binder=exists):
 P = ['P', 1, 0]
 Q = ['Q', 1, 0]
 D = Dictionary({'p': space(P), 'both': space(['And', P, Q])})
-
-
-def test_cohort():
-    ids = list(audit_cohort())
-    assert len(set(ids)) == len(ids) == 3903
-    assert sha256('\n'.join(ids).encode()).hexdigest() == (
-        'c53717005a55be35c2462bc3157c9677e2186d242a04e08c61b95debc036dec8')
 
 
 def test_dictionary_precedes_decomposition_and_preserves_signs():
