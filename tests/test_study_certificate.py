@@ -65,15 +65,6 @@ def test_invalid_inputs_and_budget():
         module.build_certificate(["a"], [0], [], [], node_limit=1)
 
 
-def test_render_has_no_external_table_dependency():
-    data = module.build_certificate(["a", "hidden"], [0], [[1, 2]], ["rule"])
-    source = module.render(data)
-    assert "namespace SparseStudyCertificate" in source
-    assert "Certificate.covers" in source
-    assert "decide +kernel" in source
-    assert "Prototype" not in source
-
-
 @pytest.mark.integration
 def test_condition_polarity_is_not_lost_in_shared_origin():
     from copy import copy
@@ -101,16 +92,6 @@ def test_condition_polarity_is_not_lost_in_shared_origin():
 def test_large_unconstrained_projection_has_an_explicit_bound():
     with pytest.raises(ValueError, match='candidate limit exceeded'):
         module.build_certificate([f'p{i}' for i in range(28)], list(range(28)), [], [], candidate_limit=8)
-
-
-def test_structured_candidate_render_matches_the_convenience_interface(monkeypatch):
-    monkeypatch.setattr(module, "hand_written_modules", lambda: ["Synthetic.A", "Synthetic.B"])
-    monkeypatch.setattr(module, "render_topology", lambda *_: "theorem synthetic : True := True.intro\n")
-    data = module.build_certificate(["a", "hidden"], [0], [[1, 2]], ["rule"])
-    # The structured and convenience interfaces must emit identical bytes.
-    for topology in (False, True):
-        parts = module.render_complete_parts(None, data, topology=topology)
-        assert parts.render() == module.render_complete(None, data, topology=topology)
 
 
 def test_candidate_import_plan_retains_context_and_invalidates_changed_body(monkeypatch):

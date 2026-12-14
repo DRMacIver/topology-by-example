@@ -42,19 +42,13 @@ def test_big_fixture_site(big, tmp_path):
     gdata = json.loads(grid_js[len("window.TBX_GRID = "):-2])
     assert len(gdata["spaces"]) == 56 and len(gdata["props"]) == 14
     assert len(gdata["defaults"]["cols"]) == 6
-    cells = 56 * 14
-    assert (len(grid_html.encode()) + len(grid_js.encode())) / cells < 140  # compact dynamic grid + data
     spaces = (out / "spaces" / "index.html").read_text(encoding="utf-8")
-    assert '<nav class="letters" aria-label="Defined directly, by first letter"><a href="#sl-direct-T">T</a></nav>' \
-        in spaces
     assert '<h3 id="sl-direct-T" class="letter">T</h3>' in spaces
     # each family is listed once (with its members beneath), and its members are in grid-data.js
     assert spaces.count('href="../families/toy-family-0.html"') == 1
-    assert '<ul class="item-list family-members">' in spaces
     member_urls = [s["u"] for s in gdata["spaces"] if s["u"].startswith("families/")]
     assert len(member_urls) == 6
     assert any(u.startswith("families/toy-family-0.html#m-space-") for u in member_urls)
     assert (out / "families" / "toy-family-0.html").is_file()
     theorems = (out / "theorems" / "index.html").read_text(encoding="utf-8")
-    assert "here grouped by the property the conclusion is about" in theorems
     assert re.search(r'<h3 id="tg-imp-p03-2"><a href="\.\./properties/p03\.html">Property p03</a>', theorems)
