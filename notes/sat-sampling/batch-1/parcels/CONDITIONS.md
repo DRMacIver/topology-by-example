@@ -73,6 +73,10 @@ add one); `docs/agents/lean.md`; `../research.md`; your results file and its `.c
     `open`s and universe lines into one small scratch module that imports your Wip modules, and build
     that. Delete the scratch file and the shard directory afterwards.
   - Edit files with your editing tools or python, not `sed -i` (macOS `sed` differs).
+- **If the generator is slow** (the machine is shared; give it ten minutes at most, one run only): kill it and
+  instead build a scratch module with one `example` per record in the generator's declaration shape (copy
+  the shape from a generated example in `lean/TopologyByExample/Generated/` for a similar record), and say
+  so in the hand-back. The integrator runs the real generator.
 - **Budget and staging of results.** Do the short results first and write the hand-back as you go
   (`notes/sat-sampling/batch-1/handbacks/<parcel>.md`): a long classical proof that will not fit a
   parcel-sized effort is left as a clearly marked unfinished Wip file (no `sorry` in a module you report
