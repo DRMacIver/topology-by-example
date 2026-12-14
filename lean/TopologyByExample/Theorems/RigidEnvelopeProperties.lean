@@ -298,4 +298,48 @@ theorem notExtremal (z : Z) : ¬ExtremallyDisconnected (Space Z) := by
   exact disjoint_left.mp (ExtremallyDisconnected.disjoint_closure_of_disjoint_isOpen
     hd (ho false) (ho true)) (hc false) (hc true)
 
+/-- In a T₁ space, an irreducible set meeting an open Hausdorff chart is a singleton.
+Its trace in the chart is both dense in the set and closed in the ambient space. -/
+theorem singleton_of_chart {X A : Type} [TopologicalSpace X] [T1Space X]
+    [TopologicalSpace A] [T2Space A] {f : A → X} (hf : IsOpenEmbedding f)
+    {S : Set X} (hs : IsPreirreducible S) {a : A} (ha : f a ∈ S) :
+    S = {f a} := by
+  have hd := (isPreirreducible_iff_subset_closure_inter_open S).mp hs
+    _ hf.isOpen_range ⟨_, ha, mem_range_self a⟩
+  refine Subset.antisymm (hd.trans (closure_minimal ?_ isClosed_singleton))
+    (singleton_subset_iff.mpr ha)
+  rintro _ ⟨hx, b, rfl⟩
+  exact congrArg f ((hs.preimage hf).subsingleton hx ha)
+
+/-- A sober T₁ base yields a sober envelope. Irreducible sets missing the open tree
+are irreducible in the original space. -/
+theorem sober [T1Space Z] [SoberSpace Z] : SoberSpace (Space Z) where
+  toT0Space := inferInstance
+  sober := by
+    intro S hs hc
+    by_cases ht : ∃ x : Tree, node x ∈ S
+    · obtain ⟨x, hx⟩ := ht
+      exact ⟨node x, closure_singleton.trans (singleton_of_chart treeEmbedding hs.2 hx).symm⟩
+    have hb : S ⊆ range (base : Z → Space Z) := by
+      rintro (z | x) hx
+      · exact mem_range_self z
+      · exact (ht ⟨x, hx⟩).elim
+    have he := baseEmbedding (Z := Z)
+    have hi : IsIrreducible (base ⁻¹' S : Set Z) := by
+      obtain ⟨x, hx⟩ := hs.1
+      obtain ⟨z, rfl⟩ := hb hx
+      refine ⟨⟨z, hx⟩, ?_⟩
+      rintro U V hu hv ⟨u, hsu, hu'⟩ ⟨v, hsv, hv'⟩
+      obtain ⟨A, ha, rfl⟩ := he.isInducing.isOpen_iff.mp hu
+      obtain ⟨B, hB, rfl⟩ := he.isInducing.isOpen_iff.mp hv
+      obtain ⟨y, hy, h⟩ := hs.2 A B ha hB ⟨base u, hsu, hu'⟩ ⟨base v, hsv, hv'⟩
+      obtain ⟨w, rfl⟩ := hb hy
+      exact ⟨w, hy, h⟩
+    obtain ⟨z, hz⟩ := QuasiSober.sober hi (hc.preimage he.continuous)
+    change closure {z} = base ⁻¹' S at hz
+    refine ⟨base z, ?_⟩
+    change closure {base z} = S
+    rw [closure_singleton] at hz ⊢
+    simpa only [image_singleton, image_preimage_eq_of_subset hb] using congrArg (Set.image base) hz
+
 end TopologyByExample.Spaces.RigidEnvelope

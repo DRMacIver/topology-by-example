@@ -141,6 +141,27 @@ public theorem op8080 : Curated100Frontier8080 :=
 public theorem op8100 : Curated100Frontier8100 :=
   ⟨Y, inferInstance, inferInstance, bad, fun _ ↦ notHaus inferInstance⟩
 
+local instance : SoberSpace D where
+  toT0Space := inferInstance
+  sober := by
+    intro S hs _
+    obtain ⟨x, hx⟩ := hs.1
+    obtain ⟨u, i, rfl⟩ := WithOrigins.exists_mk x
+    have he : IsOpenEmbedding (WithOrigins.chart i : Ultrafilter ℕ → D) :=
+      WithOrigins.isOpenEmbedding_chart i
+    exact ⟨WithOrigins.chart i u, closure_singleton.trans
+      (singleton_of_chart he hs.2 (a := u) hx).symm⟩
+
+local instance : SoberSpace Y := sober
+
+/-- TBE-OP-8210. The envelope is rigid and sober but fails coherence. -/
+public theorem op8210 : Curated100Frontier8210 :=
+  ⟨Y, inferInstance, inferInstance, inferInstance, bad⟩
+
+/-- TBE-OP-8220. Sobriety supplies well-filteredness. -/
+public theorem op8220 : Curated100Frontier8220 :=
+  ⟨Y, inferInstance, inferInstance, wellFilteredSpace_of_soberSpace, bad⟩
+
 /-- TBE-OP-8211 — rigid, not coherent, not compact. -/
 public theorem op8211 : Curated100Frontier8211 :=
   ⟨Y, inferInstance, inferInstance, bad, fun _ ↦ notLindelof (Z := D) inferInstance⟩
@@ -153,7 +174,7 @@ public theorem op8212 : Curated100Frontier8212 :=
 public theorem op8278 : Curated100Frontier8278 :=
   ⟨Y, inferInstance, inferInstance, inferInstance, not_not_intro meagre⟩
 
-/-- TBE-OP-8318 — contains a copy of $\beta\mathbb{N}$, rigid, not countable chain condition. -/
+/-- TBE-OP-8318 — contains a copy of $\beta\mathbb{N}$, rigid, failing ccc. -/
 public theorem op8318 : Curated100Frontier8318 :=
   ⟨Y, inferInstance, inferInstance, inferInstance, notCCC⟩
 
@@ -165,7 +186,7 @@ public theorem op8348 : Curated100Frontier8348 :=
 public theorem op8349 : Curated100Frontier8349 :=
   ⟨Y, inferInstance, inferInstance, bad, fun _ ↦ notConnected (Z := D) inferInstance⟩
 
-/-- TBE-OP-8355 — contains a copy of $\beta\mathbb{N}$, rigid, not has a nontrivial convergent
+/-- TBE-OP-8355 — contains a copy of $\beta\mathbb{N}$, rigid, with no nontrivial convergent
 sequence. -/
 public theorem op8355 : Curated100Frontier8355 :=
   ⟨Y, inferInstance, inferInstance, inferInstance,
@@ -175,7 +196,7 @@ public theorem op8355 : Curated100Frontier8355 :=
 public theorem op8429 : Curated100Frontier8429 :=
   ⟨Y, inferInstance, inferInstance, bad, notLimitPointCompact⟩
 
-/-- TBE-OP-8460 — rigid, not anticompact, not has a nontrivial convergent sequence. -/
+/-- TBE-OP-8460 — rigid, not anticompact, with no nontrivial convergent sequence. -/
 public theorem op8460 : Curated100Frontier8460 :=
   ⟨Y, inferInstance, inferInstance, notAnti,
     CompactHausdorff.sequentiallyDiscrete_not_hasNontrivialConvergentSequence⟩
@@ -188,7 +209,7 @@ public theorem op8517 : Curated100Frontier8517 :=
 public theorem op8535 : Curated100Frontier8535 :=
   ⟨Y, inferInstance, inferInstance, bad, fun _ ↦ notConnected (Z := D) inferInstance⟩
 
-/-- TBE-OP-8555 — rigid, not coherent, not has a nontrivial convergent sequence. -/
+/-- TBE-OP-8555 — rigid, not coherent, with no nontrivial convergent sequence. -/
 public theorem op8555 : Curated100Frontier8555 :=
   ⟨Y, inferInstance, inferInstance, bad,
     CompactHausdorff.sequentiallyDiscrete_not_hasNontrivialConvergentSequence⟩
@@ -197,7 +218,7 @@ public theorem op8555 : Curated100Frontier8555 :=
 public theorem op8656 : Curated100Frontier8656 :=
   ⟨Y, inferInstance, inferInstance, bad, notCountablyCompact⟩
 
-/-- TBE-OP-8715 — rigid, not coherent, not fixed-point property. -/
+/-- TBE-OP-8715 — rigid, not coherent, without the fixed-point property. -/
 public theorem op8715 : Curated100Frontier8715 :=
   ⟨Y, inferInstance, inferInstance, bad, fun _ ↦ notConnected (Z := D)
     PolishSpaces.fixedPointProperty_preconnected⟩
@@ -239,15 +260,15 @@ public theorem op9031 : Curated100Frontier9031 :=
 public theorem op9162 : Curated100Frontier9162 :=
   ⟨Y, inferInstance, inferInstance, bad, fun h ↦ notWeak (Z := D) h.2⟩
 
-/-- TBE-OP-9286 — rigid, not cardinality less than $\mathfrak{c}$, not coherent. -/
+/-- TBE-OP-9286 — rigid, of size at least $\mathfrak{c}$, not coherent. -/
 public theorem op9286 : Curated100Frontier9286 :=
   ⟨Y, inferInstance, inferInstance, ((Cardinal.cantor _).trans huge).le.not_gt, bad⟩
 
-/-- TBE-OP-9288 — rigid, not coherent, not countable tightness. -/
+/-- TBE-OP-9288 — rigid, not coherent, not countably tight. -/
 public theorem op9288 : Curated100Frontier9288 :=
   ⟨Y, inferInstance, inferInstance, bad, notCountablyTight⟩
 
-/-- TBE-OP-9289 — rigid, not coherent, not P-space. -/
+/-- TBE-OP-9289 — rigid, not coherent, not a P-space. -/
 public theorem op9289 : Curated100Frontier9289 :=
   ⟨Y, inferInstance, inferInstance, bad, fun _ ↦ notAnti (CountableClosed.anticompact fun _ hc ↦
     PSpace.isClosed_of_countable hc)⟩
@@ -277,11 +298,11 @@ public theorem op9883 : Curated100Frontier9883 :=
 public theorem op9884 : Curated100Frontier9884 :=
   ⟨Y, inferInstance, inferInstance, bad, containsBetaNat_not_radialSpace⟩
 
-/-- TBE-OP-9991 — rigid, not cardinality at most $2^{\mathfrak{c}}$, not coherent. -/
+/-- TBE-OP-9991 — rigid, of size above $2^{\mathfrak{c}}$, not coherent. -/
 public theorem op9991 : Curated100Frontier9991 :=
   ⟨Y, inferInstance, inferInstance, huge.not_ge, bad⟩
 
-/-- TBE-OP-10453 — rigid, not cardinality equal to $\mathfrak{c}$, not coherent. -/
+/-- TBE-OP-10453 — rigid, of size different from $\mathfrak{c}$, not coherent. -/
 public theorem op10453 : Curated100Frontier10453 :=
   ⟨Y, inferInstance, inferInstance, ((Cardinal.cantor _).trans huge).ne', bad⟩
 
