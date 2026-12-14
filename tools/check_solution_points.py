@@ -210,6 +210,11 @@ def check(
                         cover[key] = 0
                     else:
                         errors.append(f"{label}: pinned award changed from {was} to {value}")
+                if _credit(a) != _credit(before[i]):
+                    # Allowed (a maintainer's decision), but never silent.
+                    (old_c, old_m), (new_c, new_m) = _credit(before[i]), _credit(a)
+                    notes.append(f"{label}: credit changed from {old_c} ({old_m}) to {new_c} ({new_m}) "
+                                 f"at {value} points")
                 paid += value or 0
                 continue
             paid_before, paid = paid, paid + (value or 0)

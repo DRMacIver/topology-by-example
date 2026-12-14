@@ -1,17 +1,17 @@
 problem_id: TBE-OP-4966
-resolved: true
-answer: "true"
-resolution: literature_resolution
-contributor: "David R. MacIver"
-github: "DRMacIver"
-date: "2026-12-14"
-agent: "Antigravity"
-model: "Gemini 4 Neon"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.tbe_op_4966"
-lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp4966.lean"
-notes: >
-  Witnessed by the classical Klein bottle K = (ℝ × ℝ) / (ℤ ⋊ ℤ) formalized in
-  TopologyByExample.Spaces.KleinBottle: a compact connected 2-dimensional CW-complex with
-  torsion-free fundamental group π₁(K) ≅ ℤ ⋊ ℤ and first integral homology H₁(K; ℤ) ≅ ℤ ⊕ ℤ/2ℤ
-  containing an element of order 2.
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ProjectiveSuspension.proved4966
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/416"
+notes: >-
+  The suspension of the real projective plane is a simply connected
+  compact CW complex. The suspension isomorphism gives second integral
+  homology cyclic of order two.
+  An alternative proof, through the Klein bottle (`TopologyByExample.OpenProblems.Solutions.tbe_op_4966`,
+  from PR #669), is kept in the library; on 2026-12-14 the owner decided that Lucas Wiman's earlier
+  solution (PR #416) takes the credit for this problem.
 points: 20

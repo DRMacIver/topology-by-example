@@ -141,3 +141,11 @@ def test_new_pins_use_the_rating_formula_as_it_is_at_the_base():
     assert tool.check({}, base_cat, new, base_cat)[0]  # the working tree's weights do not count
     assert tool.check({}, base_cat, new, base_cat, formula=doubled) == ([], [])
     assert tool.base_formula(None)[1].startswith("working tree")
+
+
+def test_a_credit_change_at_the_same_value_is_reported_not_failed():
+    cat = _catalogue()
+    base = {"P1": _rec("P1", points=30, contributor="A", model="M")}
+    now = {"P1": _rec("P1", points=30, contributor="B", model="N")}
+    errors, notes = tool.check(base, cat, now, cat)
+    assert errors == [] and notes == ["P1: credit changed from A (M) to B (N) at 30 points"]

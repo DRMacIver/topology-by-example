@@ -1,17 +1,19 @@
 problem_id: TBE-OP-4996
-resolved: true
-answer: "true"
-resolution: literature_resolution
-contributor: "David R. MacIver"
-github: "DRMacIver"
-date: "2026-12-14"
-agent: "Antigravity"
-model: "Gemini 4 Neon"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4996.compactConnectedCwComplexesRowMUA3x035"
-lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp4996.lean"
-notes: >
-  The Klein bottle is a compact, connected, homogeneous CW-complex (transitivity proved via
-  horizontal translations and the antiperiodic vertical shear `(x, y) |-> (x, y + b cos(pi x))`)
-  whose fundamental group `Z rtimes Z` is infinite and non-abelian, hence cannot admit a
-  topological group structure by Eckmann-Hilton.
+resolution: proved
+date: "2026-12-11"
+contributor: "Lucas Wiman"
+github: lucaswiman
+agent: Codex
+model: "GPT-6 / GPT-6.2 Sol"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HSpaceObstruction.solve4996
+pr_url: "https://github.com/DRMacIver/topology-by-example/pull/415"
+notes: >-
+  The product of the circle and the two-sphere is homogeneous and has
+  infinite cyclic fundamental group. A compatible topological group
+  structure would give an H-space structure on the product and hence
+  on the two-sphere, contradicting the Euler characteristic obstruction.
+  An alternative proof, through the Klein bottle
+  (`TopologyByExample.OpenProblems.Solutions.TbeOp4996.compactConnectedCwComplexesRowMUA3x035`, from PR #674),
+  is kept in the library; on 2026-12-14 the owner decided that Lucas Wiman's earlier solution (PR #415)
+  takes the credit for this problem.
 points: 20

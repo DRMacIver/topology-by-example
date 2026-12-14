@@ -3387,9 +3387,11 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 10, Problem 14, p. 112; Ch. 13, Question 1, p. 130",
       "axioms_or_forcing_note": "ZFC (see status_notes regarding Boaz Tsaban's September 2026 preprint)",
-      "status_notes": "Tsaban (Sep 2026, tsaban-2026-d-space-solution) proved under d = aleph_1 (hence CH) that there is a zero-dimensional ultraparacompact hereditarily Lindelof non-D space; the open question is whether it is consistent with ZFC (forcing d > aleph_1) that every regular Lindelof space is a D-space. Boaz Tsaban released a preprint in September 2026 claiming a resolution of the Lindelof D-space problem; as of late 2026, community verification and peer review are still ongoing, and closely related D-space variants (paracompact, subparacompact, metacompact, hereditary Lindelof) remain of major interest.",
+      "status_notes": "Tsaban (Sep 2026, tsaban-2026-d-space-solution) proved under d = aleph_1 (hence CH) that there is a zero-dimensional ultraparacompact hereditarily Lindelof non-D space; the open question is whether it is consistent with ZFC (forcing d > aleph_1) that every regular Lindelof space is a D-space. Boaz Tsaban released a preprint in September 2026 claiming a resolution of the Lindelof D-space problem; as of late 2026, community verification and peer review are still ongoing, and closely related D-space variants (paracompact, subparacompact, metacompact, hereditary Lindelof) remain of major interest. Re-rated on 2026-12-14 from difficulty unknown to D5 (tier unchanged): the direction still open is van Douwen's D-space problem or a variant of it, while the half already paid was the CH direction.",
       "rank": 12,
-      "id": "TBE-OP-0012"
+      "id": "TBE-OP-0012",
+      "difficulty": "D5",
+      "difficulty_reason": "The open direction (a ZFC counterexample, or the consistency of every regular Lindelof space being a D-space) is van Douwen's D-space problem, long-standing and resistant; the half already paid was the CH direction."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.SetTheoreticFlagship.WalterRudinHomogeneousConvergentSequence",
@@ -7336,9 +7338,11 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 13 (Eisworth), Question 1 (hereditarily Lindelöf case), p. 130",
       "axioms_or_forcing_note": "ZFC problem; flagship test case of van Douwen's Lindelof D-space problem.",
-      "status_notes": "Tsaban (Sep 2026, tsaban-2026-d-space-solution) constructed under d = aleph_1 a regular hereditarily Lindelof non-D space; the open question is whether it is consistent that every regular hereditarily Lindelof space is D. Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 13 (Eisworth), Question 1 (hereditarily Lindelöf case), p. 130).",
+      "status_notes": "Tsaban (Sep 2026, tsaban-2026-d-space-solution) constructed under d = aleph_1 a regular hereditarily Lindelof non-D space; the open question is whether it is consistent that every regular hereditarily Lindelof space is D. Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 13 (Eisworth), Question 1 (hereditarily Lindelöf case), p. 130). Re-rated on 2026-12-14 from difficulty unknown to D5 (tier unchanged): the direction still open is van Douwen's D-space problem or a variant of it, while the half already paid was the CH direction.",
       "rank": 152,
-      "id": "TBE-OP-0152"
+      "id": "TBE-OP-0152",
+      "difficulty": "D5",
+      "difficulty_reason": "The open direction (a ZFC counterexample, or the consistency of every hereditarily Lindelof space being a D-space) is a variant of van Douwen's D-space problem, long-standing and resistant; the half already paid was the CH direction."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.RecentProgress2.MichaelLscConvexClosedIntoGDeltaBanachHasSelection",
@@ -10640,9 +10644,11 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 13, Question 2, p. 130",
       "axioms_or_forcing_note": "ZFC (stronger than the Lindelof D-space problem; see note on Tsaban's September 2026 preprint)",
-      "status_notes": "Tsaban (Sep 2026, tsaban-2026-d-space-solution) constructed under d = aleph_1 a zero-dimensional ultraparacompact (hence paracompact) non-D space; the open question is its consistency with ZFC. Open as of 2026 (even pending verification of Boaz Tsaban's September 2026 preprint on Lindelof D-spaces, the paracompact D-space problem is strictly stronger if Lindelof spaces are D-spaces, or resolved negatively if a regular Lindelof non-D-space is verified).",
+      "status_notes": "Tsaban (Sep 2026, tsaban-2026-d-space-solution) constructed under d = aleph_1 a zero-dimensional ultraparacompact (hence paracompact) non-D space; the open question is its consistency with ZFC. Open as of 2026 (even pending verification of Boaz Tsaban's September 2026 preprint on Lindelof D-spaces, the paracompact D-space problem is strictly stronger if Lindelof spaces are D-spaces, or resolved negatively if a regular Lindelof non-D-space is verified). Re-rated on 2026-12-14 from difficulty unknown to D5 (tier unchanged): the direction still open is van Douwen's D-space problem or a variant of it, while the half already paid was the CH direction.",
       "rank": 269,
-      "id": "TBE-OP-0269"
+      "id": "TBE-OP-0269",
+      "difficulty": "D5",
+      "difficulty_reason": "The open direction (a ZFC counterexample, or the consistency of every paracompact space being a D-space) is a variant of van Douwen's D-space problem, long-standing and resistant; the half already paid was the CH direction."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.SetTheoreticFlagship.RudinNormalNonparacompactParalindelofNotCwn",
