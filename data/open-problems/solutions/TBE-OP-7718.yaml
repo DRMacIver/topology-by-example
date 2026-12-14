@@ -12,6 +12,5 @@ notes: >-
   to each point of D). It is second countable and totally separated, and it is not countably
   metacompact: a decreasing sequence of cofinite subsets of D with empty intersection consists of
   closed sets, while by the Baire category theorem any open sets containing them have a common
-  point. The spikes are not needed for this question: the Cantor set with the sets U ∖ E (U open, E
-  ⊆ D) as open sets already has the three properties. Claude Fable 5.2 wrote the proof and Claude
-  Opus 5.5 reviewed the mathematics and the Lean independently.
+  point. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics and the Lean
+  independently.

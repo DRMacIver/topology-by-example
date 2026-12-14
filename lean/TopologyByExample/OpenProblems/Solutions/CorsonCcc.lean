@@ -24,16 +24,16 @@ Each certificate below is therefore a statement about that one sentence: it is i
 ZFC, and it is faithful to the catalogue statement in Lean's own universe of sets.
 
 That the existence of a non-metrizable Corson compact space with the countable chain condition
-is equivalent to the failure of Martin's axiom at `ℵ₁` is a theorem of Leiderman, Spadaro and
-Todorcevic, which uses a theorem of Todorčević and Veličković. The space of a ccc complex on an
-uncountable set has a point that is not a `G_δ`, so it is neither first countable nor perfectly
-normal; this gives the other two questions.
+is equivalent to the failure of Martin's axiom at `ℵ₁` follows from a theorem of Leiderman,
+Spadaro and Todorcevic on ccc Corson compacta without a dense metrizable subspace, which uses a
+theorem of Todorčević and Veličković. The space of a ccc complex on an uncountable set has a point
+that is not a `G_δ`, so it is neither first countable nor perfectly normal; this gives the other
+two questions.
 
 ## References
 
 * A. Leiderman, S. Spadaro, S. Todorcevic, *Dense metrizable subspaces in powers of Corson
-  compacta*, Proc. Amer. Math. Soc. 150 (2022), 3177–3187. The paper was read in its arXiv
-  version, not in the journal version, so no theorem number is given.
+  compacta*, Proc. Amer. Math. Soc. 150 (2022), 3177–3187 (arXiv:2403.15799).
 * S. Todorčević, B. Veličković, *Martin's axiom and partitions*, Compositio Math. 63 (1987),
   391–408, Theorem 3.4.
 

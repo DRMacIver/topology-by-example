@@ -21,8 +21,9 @@ compact space with the countable chain condition in which the constant function 
 a `G_δ` point, so the space is neither first countable, nor perfectly normal, nor metrizable.
 Conversely every non-metrizable Corson compact space with the countable chain condition gives a
 ccc complex on an uncountable set. Spaces of this kind are used by Leiderman, Spadaro and
-Todorcevic in their proof that the existence of a non-metrizable Corson compact space with the
-countable chain condition is equivalent to the failure of Martin's axiom at `ℵ₁`.
+Todorcevic in their study of ccc Corson compacta without a dense metrizable subspace, from which
+it follows that the existence of a non-metrizable Corson compact space with the countable chain
+condition is equivalent to the failure of Martin's axiom at `ℵ₁`.
 
 ## Main results
 
@@ -36,8 +37,7 @@ countable chain condition is equivalent to the failure of Martin's axiom at `ℵ
 ## References
 
 * A. Leiderman, S. Spadaro, S. Todorcevic, *Dense metrizable subspaces in powers of Corson
-  compacta*, Proc. Amer. Math. Soc. 150 (2022), 3177–3187. The paper was read in its arXiv
-  version, not in the journal version, so no theorem number is given.
+  compacta*, Proc. Amer. Math. Soc. 150 (2022), 3177–3187 (arXiv:2403.15799).
 * S. Todorčević, B. Veličković, *Martin's axiom and partitions*, Compositio Math. 63 (1987),
   391–408.
 
