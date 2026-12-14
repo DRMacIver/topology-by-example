@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp6246.Space
+public import TopologyByExample.Wip.Op6246.Space
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 
 /-!
@@ -28,6 +28,8 @@ David R. MacIver, who reviews it and is responsible for it.
 open Set Filter Topology Pointwise
 
 namespace TopologyByExample.Op6246
+
+open TopologyByExample.ConeIntegers
 
 /-! ### Smearing -/
 

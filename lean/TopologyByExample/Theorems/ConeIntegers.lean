@@ -18,8 +18,9 @@ public import Mathlib.Tactic.Positivity
 
 The *cone topology* on `ℤ` has as a basis the sets `j + 2 ^ m ℕ = {x | j ≤ x ∧ 2 ^ m ∣ x - j}`.
 It is Hausdorff, addition is jointly continuous, `2 ^ n → 0`, and every compact set is bounded
-below. We record the facts about its compact sets (`Op6246.Small`) used in the construction of
-TBE-OP-6246.
+below. We record the facts about its compact sets (`ConeIntegers.IsConeCompact`): they are closed
+under finite unions, intersections and translation, are bounded below, and include the sets
+`{0} ∪ {2 ^ n | n ≥ N}`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -29,7 +30,7 @@ David R. MacIver, who reviews it and is responsible for it.
 
 open Set Filter Topology Pointwise
 
-namespace TopologyByExample.Op6246
+namespace TopologyByExample.ConeIntegers
 
 /-- The integers with the cone topology. -/
 def ConeInt : Type := ℤ
@@ -109,7 +110,7 @@ end ConeInt
 open ConeInt
 
 /-- A set of integers is *small* if it is compact in the cone topology. -/
-def Small (L : Set ℤ) : Prop := IsCompact (X := ConeInt) L
+def IsConeCompact (L : Set ℤ) : Prop := IsCompact (X := ConeInt) L
 
 /-- The smearing sets `Q N = {0} ∪ {2 ^ n : n ≥ N}`. -/
 def Q (N : ℕ) : Set ℤ := insert 0 (range fun n : ℕ ↦ (2 : ℤ) ^ (n + N))
@@ -125,39 +126,42 @@ theorem Q_antitone : Antitone Q := by
   · exact zero_mem_Q M
   · exact two_pow_mem_Q (by omega)
 
-theorem small_empty : Small ∅ := isCompact_empty
+theorem isConeCompact_empty : IsConeCompact ∅ := isCompact_empty
 
-theorem small_singleton (l : ℤ) : Small {l} := isCompact_singleton (X := ConeInt)
+theorem isConeCompact_singleton (l : ℤ) : IsConeCompact {l} := isCompact_singleton (X := ConeInt)
 
-theorem Small.union {L M : Set ℤ} (hL : Small L) (hM : Small M) : Small (L ∪ M) :=
+theorem IsConeCompact.union {L M : Set ℤ} (hL : IsConeCompact L) (hM : IsConeCompact M) :
+    IsConeCompact (L ∪ M) :=
   IsCompact.union (X := ConeInt) hL hM
 
-theorem small_biUnion {ι : Type*} {s : Set ι} (hs : s.Finite) {L : ι → Set ℤ}
-    (hL : ∀ i ∈ s, Small (L i)) : Small (⋃ i ∈ s, L i) :=
+theorem isConeCompact_biUnion {ι : Type*} {s : Set ι} (hs : s.Finite) {L : ι → Set ℤ}
+    (hL : ∀ i ∈ s, IsConeCompact (L i)) : IsConeCompact (⋃ i ∈ s, L i) :=
   hs.isCompact_biUnion (X := ConeInt) hL
 
-theorem Small.isClosed {L : Set ℤ} (hL : Small L) : IsClosed (X := ConeInt) L :=
+theorem IsConeCompact.isClosed {L : Set ℤ} (hL : IsConeCompact L) : IsClosed (X := ConeInt) L :=
   IsCompact.isClosed (X := ConeInt) hL
 
-theorem Small.diff {L U : Set ℤ} (hL : Small L) (hU : IsOpen (X := ConeInt) U) :
-    Small (L \ U) :=
+theorem IsConeCompact.diff {L U : Set ℤ} (hL : IsConeCompact L) (hU : IsOpen (X := ConeInt) U) :
+    IsConeCompact (L \ U) :=
   IsCompact.diff (X := ConeInt) hL hU
 
-theorem Small.inter {L M : Set ℤ} (hL : Small L) (hM : Small M) : Small (L ∩ M) :=
+theorem IsConeCompact.inter {L M : Set ℤ} (hL : IsConeCompact L) (hM : IsConeCompact M) :
+    IsConeCompact (L ∩ M) :=
   IsCompact.inter (X := ConeInt) hL hM
 
 /-- The translate `{l | l - c ∈ L}` of a small set is small. -/
-theorem Small.translate {L : Set ℤ} (hL : Small L) (c : ℤ) : Small {l | l - c ∈ L} := by
+theorem IsConeCompact.translate {L : Set ℤ} (hL : IsConeCompact L) (c : ℤ) :
+    IsConeCompact {l | l - c ∈ L} := by
   have h : {l : ℤ | l - c ∈ L} = (fun x : ℤ ↦ x + c) '' L := by
     ext l
     refine ⟨fun hl ↦ ⟨l - c, hl, by ring⟩, ?_⟩
     rintro ⟨x, hx, rfl⟩
     simpa using hx
-  rw [Small, h]
+  rw [IsConeCompact, h]
   exact IsCompact.image (X := ConeInt) (Y := ConeInt) hL
     (continuous_add_const (show ConeInt from c))
 
-theorem small_Q (N : ℕ) : Small (Q N) := by
+theorem isConeCompact_Q (N : ℕ) : IsConeCompact (Q N) := by
   refine Tendsto.isCompact_insert_range (X := ConeInt) ?_
   refine (nhds_basis (0 : ℤ)).tendsto_right_iff.2 fun m _ ↦ ?_
   filter_upwards [eventually_ge_atTop m] with n hn
@@ -166,18 +170,23 @@ theorem small_Q (N : ℕ) : Small (Q N) := by
   rw [sub_zero]
   exact pow_dvd_pow 2 (by omega)
 
-theorem Small.add_Q {L : Set ℤ} (hL : Small L) (N : ℕ) : Small (L + Q N) :=
-  IsCompact.add (N := ConeInt) hL (small_Q N)
+theorem IsConeCompact.preimage_add {L : Set ℤ} (hL : IsConeCompact L) (c : ℤ) :
+    IsConeCompact {l | c + l ∈ L} := by
+  convert hL.translate (-c) using 2
+  simp [add_comm]
 
-/-- Small sets are bounded below. -/
-theorem Small.exists_le {L : Set ℤ} (hL : Small L) : ∃ b : ℤ, ∀ l ∈ L, b ≤ l := by
+theorem IsConeCompact.add_Q {L : Set ℤ} (hL : IsConeCompact L) (N : ℕ) : IsConeCompact (L + Q N) :=
+  IsCompact.add (N := ConeInt) hL (isConeCompact_Q N)
+
+/-- IsConeCompact sets are bounded below. -/
+theorem IsConeCompact.exists_le {L : Set ℤ} (hL : IsConeCompact L) : ∃ b : ℤ, ∀ l ∈ L, b ≤ l := by
   obtain ⟨n, hn⟩ := IsCompact.elim_directed_cover (X := ConeInt) hL
     (fun n : ℕ ↦ (Ici (-(n : ℤ)) : Set ℤ)) (fun n ↦ isOpen_Ici _)
     (fun (x : ℤ) _ ↦ mem_iUnion.2 ⟨x.natAbs, show -(x.natAbs : ℤ) ≤ x by omega⟩)
     (Monotone.directed_le fun m n h ↦ Ici_subset_Ici.2 (by simpa using h))
   exact ⟨-n, fun l hl ↦ hn hl⟩
 
-theorem iInter_add_Q_subset {L : Set ℤ} (hL : Small L) : (⋂ N, L + Q N) ⊆ L := by
+theorem iInter_add_Q_subset {L : Set ℤ} (hL : IsConeCompact L) : (⋂ N, L + Q N) ⊆ L := by
   intro x hx
   obtain ⟨b, hb⟩ := hL.exists_le
   let N := (x - b).toNat
@@ -191,9 +200,10 @@ theorem iInter_add_Q_subset {L : Set ℤ} (hL : Small L) : (⋂ N, L + Q N) ⊆ 
     have h5 : l + 2 ^ (n + N) = x := hlq
     omega
 
-/-- Small sets have the finite intersection property. -/
-theorem small_inter_iInter_nonempty {ι : Type*} {L₀ : Set ℤ} (h₀ : Small L₀) (L : ι → Set ℤ)
-    (hL : ∀ i, Small (L i)) (h : ∀ u : Finset ι, (L₀ ∩ ⋂ i ∈ u, L i).Nonempty) :
+/-- IsConeCompact sets have the finite intersection property. -/
+theorem isConeCompact_inter_iInter_nonempty {ι : Type*} {L₀ : Set ℤ}
+    (h₀ : IsConeCompact L₀) (L : ι → Set ℤ)
+    (hL : ∀ i, IsConeCompact (L i)) (h : ∀ u : Finset ι, (L₀ ∩ ⋂ i ∈ u, L i).Nonempty) :
     (L₀ ∩ ⋂ i, L i).Nonempty :=
   IsCompact.inter_iInter_nonempty (X := ConeInt) h₀ L (fun i ↦ (hL i).isClosed) h
 
@@ -203,4 +213,4 @@ theorem exists_open_separation {p q : ℤ} (h : p ≠ q) :
       Disjoint U V :=
   t2_separation (X := ConeInt) h
 
-end TopologyByExample.Op6246
+end TopologyByExample.ConeIntegers

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp6246.Space
+public import TopologyByExample.Wip.Op6246.Space
 public import Mathlib.Topology.Irreducible
 
 /-!
@@ -35,6 +35,8 @@ open Set Filter Topology
 
 namespace TopologyByExample.Op6246
 
+open TopologyByExample.ConeIntegers
+
 /-! ### Translates of the levels -/
 
 /-- The translate `y · A m`. -/
@@ -63,7 +65,7 @@ theorem xA_eq_gadget (y : Pt) (m : ℕ) : xA y m = gadget {y.z} y.d m := by
 
 theorem isClosed_xA (y : Pt) (m : ℕ) : IsClosed (xA y m) := by
   rw [xA_eq_gadget]
-  exact (isSub_gadget (small_singleton _) _ _).isClosed
+  exact (isSub_gadget (isConeCompact_singleton _) _ _).isClosed
 
 theorem xA_one (m : ℕ) : xA 1 m = A m := by
   ext x
@@ -207,7 +209,7 @@ theorem xA_inj {x y : Pt} {m n : ℕ} (h : xA x m = xA y n) : x = y ∧ m = n :=
 
 /-- An infinite irreducible set is not contained in a piece. -/
 theorem not_subset_piece {C : Set Pt} (hirr : IsIrreducible C) (hinf : C.Infinite) {L : Set ℤ}
-    (hL : Small L) (h : DihedralGroup 0) : ¬C ⊆ piece L h := by
+    (hL : IsConeCompact L) (h : DihedralGroup 0) : ¬C ⊆ piece L h := by
   intro hC
   obtain ⟨c₁, hc₁, c₂, hc₂, hne⟩ := hinf.nontrivial
   have hz : c₁.z ≠ c₂.z := fun e ↦ hne (Pt.ext e ((hC hc₁).2.trans (hC hc₂).2.symm))
@@ -224,7 +226,7 @@ theorem not_subset_piece {C : Set Pt} (hirr : IsIrreducible C) (hinf : C.Infinit
 
 /-- An infinite irreducible set inside a gadget lies in a translate `y · A 0`. -/
 theorem exists_subset_xA_zero {C : Set Pt} (hirr : IsIrreducible C) (hinf : C.Infinite)
-    {L : Set ℤ} (hL : Small L) (h : DihedralGroup 0) (k : ℕ) (hC : C ⊆ gadget L h k) :
+    {L : Set ℤ} (hL : IsConeCompact L) (h : DihedralGroup 0) (k : ℕ) (hC : C ⊆ gadget L h k) :
     ∃ y, C ⊆ xA y 0 := by
   have hT := (isSub_gadget hL h k).small_trace h
   -- a point off the coset `h`
@@ -264,7 +266,8 @@ theorem exists_subset_xA_zero {C : Set Pt} (hirr : IsIrreducible C) (hinf : C.In
       rw [uniq hcd hb ha hdb hda] at hlb
       exact hlb.2 hlV
   rcases isPreirreducible_iff_isClosed_union_isClosed.1 hirr.2 _ _
-    (isSub_gadget (small_singleton l) h k).isClosed (isSub_piece hT h).isClosed hcov with h1 | h1
+    (isSub_gadget (isConeCompact_singleton l) h k).isClosed
+      (isSub_piece hT h).isClosed hcov with h1 | h1
   · refine ⟨⟨l, h⟩, fun x hx ↦ ?_⟩
     rw [xA_eq_gadget]
     exact gadget_mono subset_rfl h (Nat.zero_le k) (h1 hx)

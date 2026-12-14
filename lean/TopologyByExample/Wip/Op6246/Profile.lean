@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp6246.Rigid
-public import TopologyByExample.OpenProblems.Solutions.TbeOp6246.CompactOpen
+public import TopologyByExample.Wip.Op6246.Rigid
+public import TopologyByExample.Wip.Op6246.CompactOpen
 public import TopologyByExample.Theorems.CountableSharpAction
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles

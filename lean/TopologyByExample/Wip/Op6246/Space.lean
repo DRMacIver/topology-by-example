@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp6246.Cone
-public import TopologyByExample.OpenProblems.Solutions.TbeOp6246.Group
+public import TopologyByExample.Theorems.ConeIntegers
+public import TopologyByExample.Wip.Op6246.Group
 public import Mathlib.Topology.Separation.Basic
 public import Mathlib.Topology.Bases
 public import Mathlib.Order.Filter.Ultrafilter.Basic
@@ -18,7 +18,7 @@ public import Mathlib.Topology.Homeomorph.Defs
 
 The topology on `Pt = ℤ × D∞` has as a subbase of closed sets the *pieces*
 `L × {h}` and the *gadgets* `{(l + a.z, h * a.d) : l ∈ L, a ∈ A k}`, for `L` compact in the cone
-topology (`Op6246.Small`), `h ∈ D∞` and `k ∈ ℕ`. Left translations are homeomorphisms.
+topology (`Op6246.IsConeCompact`), `h ∈ D∞` and `k ∈ ℕ`. Left translations are homeomorphisms.
 
 We prove the space is compact (an ultrafilter argument on the subbase), `T₁`, and that the set
 `K = {(-2 ^ n, 1) : n ∈ ℕ}` meets every subbasic closed set in a finite set. Hence `K` is compact
@@ -35,6 +35,8 @@ open Set Filter Topology
 
 namespace TopologyByExample.Op6246
 
+open TopologyByExample.ConeIntegers
+
 /-! ### The subbase -/
 
 /-- The piece `L × {h}`. -/
@@ -46,17 +48,17 @@ def gadget (L : Set ℤ) (h : DihedralGroup 0) (k : ℕ) : Set Pt :=
 
 /-- The subbasic closed sets: pieces and gadgets over small sets. -/
 def IsSub (S : Set Pt) : Prop :=
-  (∃ L h, Small L ∧ S = piece L h) ∨ ∃ L h k, Small L ∧ S = gadget L h k
+  (∃ L h, IsConeCompact L ∧ S = piece L h) ∨ ∃ L h k, IsConeCompact L ∧ S = gadget L h k
 
 instance : TopologicalSpace Pt := TopologicalSpace.generateFrom {U | IsSub Uᶜ}
 
 theorem IsSub.isClosed {S : Set Pt} (hS : IsSub S) : IsClosed S :=
   ⟨TopologicalSpace.isOpen_generateFrom_of_mem (by simpa using hS)⟩
 
-theorem isSub_piece {L : Set ℤ} (hL : Small L) (h : DihedralGroup 0) : IsSub (piece L h) :=
+theorem isSub_piece {L : Set ℤ} (hL : IsConeCompact L) (h : DihedralGroup 0) : IsSub (piece L h) :=
   Or.inl ⟨L, h, hL, rfl⟩
 
-theorem isSub_gadget {L : Set ℤ} (hL : Small L) (h : DihedralGroup 0) (k : ℕ) :
+theorem isSub_gadget {L : Set ℤ} (hL : IsConeCompact L) (h : DihedralGroup 0) (k : ℕ) :
     IsSub (gadget L h k) :=
   Or.inr ⟨L, h, k, hL, rfl⟩
 
@@ -109,10 +111,6 @@ theorem preimage_mul_gadget (g : Pt) (L : Set ℤ) (h : DihedralGroup 0) (k : �
   refine exists_congr fun a ↦ and_congr_right fun _ ↦ ?_
   rw [eq_inv_mul_iff_mul_eq, add_sub_assoc]
 
-theorem Small.preimage_add {L : Set ℤ} (hL : Small L) (c : ℤ) : Small {l | c + l ∈ L} := by
-  convert hL.translate (-c) using 2
-  simp [add_comm]
-
 theorem IsSub.preimage_mul {S : Set Pt} (hS : IsSub S) (g : Pt) : IsSub ((g * ·) ⁻¹' S) := by
   rcases hS with ⟨L, h, hL, rfl⟩ | ⟨L, h, k, hL, rfl⟩
   · rw [preimage_mul_piece]
@@ -153,7 +151,7 @@ theorem trace_gadget (L : Set ℤ) (h h₀ : DihedralGroup 0) (k : ℕ) :
 
 /-- Traces of subbasic sets on cosets are small. -/
 theorem IsSub.small_trace {S : Set Pt} (hS : IsSub S) (h₀ : DihedralGroup 0) :
-    Small (trace S h₀) := by
+    IsConeCompact (trace S h₀) := by
   classical
   rcases hS with ⟨L, h, hL, rfl⟩ | ⟨L, h, k, hL, rfl⟩
   · by_cases hh : h₀ = h
@@ -161,11 +159,11 @@ theorem IsSub.small_trace {S : Set Pt} (hS : IsSub S) (h₀ : DihedralGroup 0) :
       convert hL using 1
       ext l
       simp [trace, piece]
-    · convert small_empty using 1
+    · convert isConeCompact_empty using 1
       ext l
       simp [trace, piece, hh]
   · rw [trace_gadget]
-    exact small_biUnion ((finite_fibre _).subset inter_subset_left) fun a _ ↦ hL.translate _
+    exact isConeCompact_biUnion ((finite_fibre _).subset inter_subset_left) fun a _ ↦ hL.translate _
 
 theorem inter_coset_subset_piece (S : Set Pt) (h₀ : DihedralGroup 0) :
     S ∩ {x | x.d = h₀} ⊆ piece (trace S h₀) h₀ := by
@@ -176,7 +174,7 @@ theorem inter_coset_subset_piece (S : Set Pt) (h₀ : DihedralGroup 0) :
 
 instance : T1Space Pt := by
   refine ⟨fun x ↦ ?_⟩
-  convert (isSub_piece (small_singleton x.z) x.d).isClosed using 1
+  convert (isSub_piece (isConeCompact_singleton x.z) x.d).isClosed using 1
   ext y
   simp [piece, Pt.ext_iff]
 
@@ -243,7 +241,7 @@ theorem exists_mem_all (𝒰 : Ultrafilter Pt) : ∃ x : Pt, ∀ S, IsSub S → 
   · -- Some coset is in the ultrafilter: use the traces on it.
     obtain ⟨h₀, hc⟩ := hA
     let ι := {S : Set Pt // IsSub S ∧ S ∈ 𝒰}
-    obtain ⟨l, -, hl⟩ := small_inter_iInter_nonempty (hS₀.small_trace h₀)
+    obtain ⟨l, -, hl⟩ := isConeCompact_inter_iInter_nonempty (hS₀.small_trace h₀)
       (fun i : ι ↦ trace i.val h₀) (fun i ↦ i.property.1.small_trace h₀) fun u ↦ by
         have hm : S₀ ∩ (⋂ i ∈ u, i.val) ∩ {x : Pt | x.d = h₀} ∈ 𝒰 :=
           inter_mem (inter_mem hS₀U ((biInter_finset_mem u).2 fun i _ ↦ i.property.2)) hc
@@ -254,7 +252,7 @@ theorem exists_mem_all (𝒰 : Ultrafilter Pt) : ∃ x : Pt, ∀ S, IsSub S → 
     exact ⟨⟨l, h₀⟩, fun S hS hSU ↦ mem_iInter.1 hl ⟨S, hS, hSU⟩⟩
   · -- No coset is in the ultrafilter: all members are gadgets over one coset.
     push Not at hA
-    have hgad : ∀ S, IsSub S → S ∈ 𝒰 → ∃ L h k, Small L ∧ S = gadget L h k := by
+    have hgad : ∀ S, IsSub S → S ∈ 𝒰 → ∃ L h k, IsConeCompact L ∧ S = gadget L h k := by
       intro S hS hSU
       rcases hS with ⟨L, h, -, rfl⟩ | hg
       · exact absurd (mem_of_superset hSU (piece_subset_coset L h)) (hA h)
@@ -267,8 +265,8 @@ theorem exists_mem_all (𝒰 : Ultrafilter Pt) : ∃ x : Pt, ∀ S, IsSub S → 
       obtain ⟨y, -, hy⟩ := (Ultrafilter.finite_biUnion_mem_iff
         (finite_gadget_inter_index hh)).1 hm
       exact hA y hy
-    let ι := {L : Set ℤ // Small L ∧ ∃ k, gadget L h₀ k ∈ 𝒰}
-    obtain ⟨l, -, hl⟩ := small_inter_iInter_nonempty hL₀ (fun i : ι ↦ i.val)
+    let ι := {L : Set ℤ // IsConeCompact L ∧ ∃ k, gadget L h₀ k ∈ 𝒰}
+    obtain ⟨l, -, hl⟩ := isConeCompact_inter_iInter_nonempty hL₀ (fun i : ι ↦ i.val)
       (fun i ↦ i.property.1) fun u ↦ by
         let k : ι → ℕ := fun i ↦ i.property.2.choose
         have hm : gadget L₀ h₀ k₀ ∩ (⋂ i ∈ u, gadget i.val h₀ (k i)) ∈ 𝒰 :=
