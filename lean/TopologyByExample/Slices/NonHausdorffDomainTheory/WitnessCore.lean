@@ -75,6 +75,7 @@ public import TopologyByExample.Theorems.CompactTests
 import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompatibleGroupSeparation
+import TopologyByExample.Theorems.CompletelyNormalCoherent
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CoreCompactPower
@@ -168,6 +169,7 @@ import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenExtensionArcs
 import TopologyByExample.Theorems.OpenNatExtension
 import TopologyByExample.Theorems.OpenProblemTheorems
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.OrderScott
 import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.PSpaces
@@ -219,6 +221,7 @@ import TopologyByExample.Theorems.SizeThreeGapResolutions
 import TopologyByExample.Theorems.SizeTwoGapResolutions
 import TopologyByExample.Theorems.SlitCompletion
 import TopologyByExample.Theorems.SmallCardinalities
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 public import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.SpecializationContractions
 import TopologyByExample.Theorems.StationaryGraphTail

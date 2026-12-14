@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0460
+resolved: true
+answer: "false"
+resolution: disproved
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp0460.not_arhangelskiiUniversalSeparableMetricGroupDimN"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp0460.lean"
+notes: >
+  Non-abelian counterpart of TBE-OP-0478 (Dikranjan-Shakhmatov Question 7, tau = omega, n = 1).
+  Reuses the real-line and circle embedding obstruction from TbeOp0478 without commutativity of H:
+  `phi(a2^-1 * a1) = psi(b2 * b1^-1)` gives a closed embedding of `[0, 1]^2` into H, contradicting
+  `CoveringDimLe 1 H`.

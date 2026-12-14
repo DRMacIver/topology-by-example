@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11145
+resolved: true
+answer: "true"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11145.curated100Frontier11145"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11145.lean"
+notes: >
+  Constructs a topological space on `N + R` from a fixed nonprincipal ultrafilter `p` on `N`:
+  a set `U` is open iff either `U` misses `R` or `R \ U` is countable and `U n N in p`. Points of
+  `N` are isolated and sequences converging to `r in R` are eventually constant by cocountability
+  on `R` and ultrafilter splitting on `N`; `N` and `N u {inr 0}` witness failure of countable dense
+  homogeneity; and the complement of any countable set contains an uncountable hyperconnected
+  subset of `R`, ruling out any countable dispersion set.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11128
+resolved: true
+answer: "true"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11128And11130.curated100Frontier11128"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11128And11130.lean"
+notes: >
+  Attaches a 2-point Sierpinski tail `Fin 2` to the Klein bottle at a basepoint `y_0`. The
+  resulting space is path-connected, not arc-connected (`{inr 0, inr 1}` is a 2-point open
+  neighborhood of `inr 1`), and retracts onto the Klein bottle, so its fundamental group contains
+  the non-abelian fundamental group of the Klein bottle.
