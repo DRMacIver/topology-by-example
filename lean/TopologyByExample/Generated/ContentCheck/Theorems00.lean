@@ -205,6 +205,8 @@ public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.KatetovSequence
 public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LindelofCharacterBound
+public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
+public import TopologyByExample.Theorems.LiphamObstructionsWave3
 public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalCharacter
 public import TopologyByExample.Theorems.LocalHomotopy
@@ -2196,6 +2198,14 @@ example (X : Type u) [TopologicalSpace X] [NormalSpace X] [ParacompactSpace X] [
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
     TopologyByExample.UltraconnectedSpace X :=
     TopologyByExample.ultraconnectedSpace_of_normalSpace_of_stronglyConnectedSpace
+-- not-has-dispersion-point-implies-dispersion-free: Spaces without a dispersion point are dispersion-free
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(TopologyByExample.HasDispersionPoint X)) :
+    ¬ TopologyByExample.HasDispersionPoint X :=
+    ‹¬ TopologyByExample.HasDispersionPoint X›
+-- not-subsingleton-implies-nondegenerate: Spaces without at most one point are nondegenerate
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(Subsingleton X)) :
+    Nontrivial X :=
+    not_subsingleton_iff_nontrivial.1 ‹¬ Subsingleton X›
 -- not-t1-biconnected-not-dispersion-implies-finite: Non-T₁ dispersion-free biconnected spaces are finite
 example (X : Type u) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExample.BiconnectedSpace X] (h3 : ¬(TopologyByExample.HasDispersionPoint X)) :
     Finite X :=
@@ -3076,6 +3086,14 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [T
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SeparableCompression X] :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.SeparableCompression.cardinality
+-- separable-hyperconnected-cdh-implies-homogeneous: Separable hyperconnected countable dense homogeneous spaces are homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [PreirreducibleSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+    TopologyByExample.HomogeneousSpace X :=
+    TopologyByExample.homogeneousSpace_of_separable_preirreducible_cdh
+-- separable-locally-connected-t1-nondegenerate-biconnected-implies-has-countable-dispersion-set: Separable locally connected nondegenerate T1 biconnected spaces have a countable dispersion set
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
+    TopologyByExample.HasCountableDispersionSet X :=
+    TopologyByExample.hasCountableDispersionSet_of_separable_locallyConnected_t1_biconnected
 -- separated-crossing-paths: Paths across a separated overlap
 noncomputable example := @TopologyByExample.HomotopyMore.obstruct
 assert_standard_axioms TopologyByExample.HomotopyMore.obstruct

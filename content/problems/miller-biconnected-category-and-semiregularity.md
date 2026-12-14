@@ -8,7 +8,6 @@ cells:
   - {space: k-modified-miller-biconnected-set, property: second-category}
   - {space: miller-arens-fort-attachment, property: second-category}
   - {space: miller-arens-square-attachment, property: second-category}
-  - {space: miller-biconnected-set, property: has-countable-dispersion-set}
   - {space: miller-biconnected-set, property: second-category}
   - {space: miller-deleted-rational-niemytzki-corkscrew-attachment, property: second-category}
   - {space: miller-diamond-compact-attachment, property: countable-tightness}

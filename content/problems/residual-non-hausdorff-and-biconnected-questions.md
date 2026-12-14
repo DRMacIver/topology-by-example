@@ -3,7 +3,7 @@ name: "Remaining structural questions on miscellaneous counterexample spaces"
 origin: here
 literature_search: "We have not found published answers to these individual questions for these specific spaces, and we have not searched exhaustively."
 status: open
-properties: [biconnected, has-countable-dispersion-set, locally-connected, scattered, second-category, semiregular, totally-disconnected, totally-path-disconnected]
+properties: [has-countable-dispersion-set, locally-connected, scattered, second-category, semiregular, totally-disconnected, totally-path-disconnected]
 cells:
   - {space: coded-cylinder-space, property: locally-connected}
   - {space: collapsed-spine, property: semiregular}
@@ -18,7 +18,6 @@ cells:
   - {space: hewitt-star-doubled-circle, property: semiregular}
   - {space: misra-all-pairs-limit, property: has-countable-dispersion-set}
   - {space: ordinal-fan, property: semiregular}
-  - {space: rational-affine-plane-co-line-space, property: biconnected}
   - {space: ray-extension-bernstein-cone, property: second-category}
   - {space: tight-novak, property: scattered}
   - {space: topologists-sine-curve-chain, property: totally-path-disconnected}

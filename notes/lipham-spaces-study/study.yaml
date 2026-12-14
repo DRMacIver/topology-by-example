@@ -1,0 +1,26 @@
+name: Lipham spaces
+ambient:
+  - nondegenerate
+  - t1
+  - biconnected
+  - dispersion-free
+properties:
+  - t2
+  - regular
+  - completely-regular
+  - normal
+  - perfectly-normal
+  - first-countable
+  - separable
+  - second-countable
+  - metrizable
+  - completely-metrizable
+  - lindelof
+  - paracompact
+  - baire
+  - has-countable-dispersion-set
+  - compact
+  - sigma-compact
+  - locally-connected
+  - homogeneous
+  - countable-dense-homogeneous

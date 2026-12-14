@@ -113,6 +113,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BoundedClosedHausdorff
+import TopologyByExample.Theorems.BridgeClassical
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRayTopologies
@@ -178,6 +179,9 @@ import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PlankDiscreteEdges
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PolishSpacesCore
 import TopologyByExample.Theorems.PolishSpacesExamples
@@ -11598,8 +11602,9 @@ private theorem factOKJRFQHDFSQT : ¬(TopologyByExample.PathPreconnectedSpace (s
   propLogicCOMKXTUXAOLK _ _ _ _ _ Shared00.factIU4VSISV47EV Shared00.factT2L26K2ARC3S factXACBOCKG4RS6 («conditional_rule.wedge-path-connected» (X := (TopologyByExample.BridgeProfiles.Plank)) (Y := (spZ3SDOVQSSCC5)))
 private theorem fact6F3O2GSUBUDV : T1Space TopologyByExample.BridgeProfiles.Plank :=
   propLogicOVQ5B3QYRHE2 _ _ factPGTEV2HAVU67 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.BridgeProfiles.Plank)))
+private theorem factM4S7KIPIWZTZ : ¬(∀ S : Set (Set TopologyByExample.BridgeProfiles.Plank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.BiconnectedBridgeTree.not_ccc
 private theorem fact2A77JEFHE6MH : ¬(PreirreducibleSpace TopologyByExample.BridgeProfiles.Plank) :=
-  propLogicBTI3WTX5LYSO _ _ Shared00.factM4S7KIPIWZTZ (fun _ ↦ «conditional_rule.hyperconnected-implies-countable-chain-condition» (X := (TopologyByExample.BridgeProfiles.Plank)))
+  propLogicBTI3WTX5LYSO _ _ factM4S7KIPIWZTZ (fun _ ↦ «conditional_rule.hyperconnected-implies-countable-chain-condition» (X := (TopologyByExample.BridgeProfiles.Plank)))
 private theorem factPNEHFJVCMWH5 : ¬(LocallyConnectedSpace TopologyByExample.BridgeProfiles.Plank) :=
   propLogic5BCOJZKOQKEX _ _ _ _ fact6F3O2GSUBUDV Shared00.factPPZCISTGRBG2 fact2A77JEFHE6MH (fun _ _ _ ↦ «conditional_rule.t1-locally-connected-biconnected-implies-hyperconnected» (X := (TopologyByExample.BridgeProfiles.Plank)))
 private theorem fact3M6T4HSV57EW : ¬(LocallyConnectedSpace (spLAKCQTH33HQ6)) :=
@@ -11631,7 +11636,7 @@ private theorem factBYTMCG7SLPBQ : ¬(TopologicalSpace.SeparableSpace (spLAKCQTH
 private theorem fact2MGIMVVUZ7YO : ¬(LindelofSpace (spLAKCQTH33HQ6)) :=
   propLogicCOMKXTUXAOLK _ _ _ _ _ Shared00.factIU4VSISV47EV Shared00.factT2L26K2ARC3S Shared00.fact75X5UR5BWYKP («conditional_rule.wedge-lindelof» (X := (TopologyByExample.BridgeProfiles.Plank)) (Y := (spZ3SDOVQSSCC5)))
 private theorem factB4LX6MPPHSVM : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.BridgeProfiles.Plank) :=
-  propLogicHSOW4744KAQM _ _ factBBRHDWNZZIB6 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.BridgeProfiles.Plank)))
+  propLogicBTI3WTX5LYSO _ _ Shared00.factOBF5EC5G5QJ5 (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (TopologyByExample.BridgeProfiles.Plank)))
 private theorem fact5WUZQMO2T2VD : ¬(TopologicalSpace.MetrizableSpace (spLAKCQTH33HQ6)) :=
   propLogicCOMKXTUXAOLK _ _ _ _ _ Shared00.factIU4VSISV47EV Shared00.factT2L26K2ARC3S factB4LX6MPPHSVM («conditional_rule.wedge-metrizable» (X := (TopologyByExample.BridgeProfiles.Plank)) (Y := (spZ3SDOVQSSCC5)))
 private theorem factFQRWUVVPYTCS : ¬(SigmaCompactSpace TopologyByExample.BridgeProfiles.Plank) :=

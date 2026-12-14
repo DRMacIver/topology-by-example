@@ -1,0 +1,35 @@
+\chapter{Overview and Ambient Resolution}
+\label{chap:overview}
+
+\section{The ambient category of Lipham spaces}
+
+A topological space $X$ is a \emph{Lipham space} if it satisfies four standing hypotheses:
+\begin{enumerate}
+  \item \emph{Nondegenerate:} $|X| \ge 2$;
+  \item $T_1$: every singleton is closed;
+  \item \emph{Biconnected:} $X$ is connected and cannot be partitioned into two disjoint
+    nondegenerate connected subsets~\cite{knaster-kuratowski-1921};
+  \item \emph{Dispersion-free:} $X$ has no point $p$ such that $X \setminus \{p\}$ is totally
+    disconnected.
+\end{enumerate}
+
+Under this ambient hypothesis alone, forty-seven properties in our library are already completely
+resolved. Every Lipham space is automatically connected and totally path disconnected (hence
+simply connected and with trivial fundamental group), while no Lipham space can be finite,
+discrete, scattered, Alexandrov, path connected, arc connected, locally path connected,
+contractible, linearly orderable, embeddable in $\mathbb{R}$, zero-dimensional, totally
+disconnected, totally separated, ultraconnected, or possess an isolated point.
+
+\section{Polish-forced properties and current status}
+
+By contrast, seventy-five properties that would be forced by a hypothetical \emph{Polish} Lipham
+space still vary over general Lipham spaces. This monograph selects nineteen core properties
+tracing the exact progression toward a Polish example. Our Lean~4 implication library restricts
+the $2^{19} = 524{,}288$ Boolean assignments to \LipCandCount\ candidate profiles, of which only
+\LipPolishCandCount\ satisfy both complete metrizability and separability (distinguished solely by
+homogeneity and countable dense homogeneity). Tables~\ref{tab:lip-status} and
+\ref{tab:lip-property-coverage} summarise the current verified state.
+
+\input{generated/summary_tables}
+
+\input{generated/hasse_diagram}

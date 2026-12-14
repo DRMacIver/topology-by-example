@@ -1,0 +1,25 @@
+id: lipham-spaces
+series: Topology by Example
+status: wip
+title: Lipham Spaces
+subtitle: A Work-in-Progress Partial Classification of Nineteen Properties of Nondegenerate Dispersion-Free Biconnected T1 Spaces
+version: "0.1.0"
+date: "2026-12-13"
+slice: lipham-spaces
+summary: >-
+  An unnumbered work-in-progress monograph investigating nineteen separation,
+  countability, metrizability, covering, Baire-category, compactness,
+  dispersion-set, and symmetry properties under the ambient hypothesis of a
+  Lipham space: a nondegenerate, T1, biconnected space with no dispersion
+  point. Designed as an incremental roadmap toward Lipham's dispersion-point
+  question for Polish spaces, the property core tracks the invariants forced by
+  a hypothetical Polish Lipham space (separable, completely metrizable,
+  perfectly normal, paracompact, Lindelof, Baire, non-compact, non-sigma-compact,
+  not locally connected, with a countable dispersion set) alongside homogeneity
+  and countable dense homogeneity. Lean 4-verified exclusion theorems (including
+  eight locally-connected hyperconnectedness obstructions via Hewitt's
+  dispersion-character resolvability theorem and separable hyperconnected CDH
+  homogeneity) restrict the nineteen-property classification to 871 candidate
+  profiles, of which 24 are realised by complete ZFC witnesses (including 11 of
+  the 24 locally-connected candidates) and 5 are realised conditionally under CH,
+  closing both truth values of all nineteen studied properties.

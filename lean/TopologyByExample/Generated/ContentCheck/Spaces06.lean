@@ -119,6 +119,7 @@ public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BridgeClassical
 public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
+public import TopologyByExample.Theorems.BridgeTreeLiphamProfiles
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWSums
 public import TopologyByExample.Theorems.CardinalityOnlyMainClosures
@@ -197,6 +198,7 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LiphamZfcHarvest
 public import TopologyByExample.Theorems.LocalMoreCircle
 public import TopologyByExample.Theorems.LocalMoreCompact
 public import TopologyByExample.Theorems.LocalMoreMetric
@@ -235,6 +237,9 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesGlue
@@ -505,6 +510,9 @@ example : Nontrivial TopologyByExample.AlexandroffDuplicateCantor.Space :=
     TopologyByExample.AlexandroffDuplicateCantor.nontrivial
 -- bridge-tree-bing-h
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.BingH := inferInstance
+-- bridge-tree-bing-h: baire = false
+example : ¬(BaireSpace TopologyByExample.BridgeProfiles.BingH) :=
+    TopologyByExample.BridgeProfiles.BingH.not_baireSpace
 -- bridge-tree-bing-h: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BridgeProfiles.BingH.biconnectedSpace
@@ -523,6 +531,9 @@ example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.BridgeProfi
 -- bridge-tree-bing-h: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BridgeProfiles.BingH.countablyMetacompactSpace
+-- bridge-tree-bing-h: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.BridgeProfiles.BingH) :=
+    TopologyByExample.BridgeProfiles.BingH.not_firstCountableTopology
 -- bridge-tree-bing-h: fully-t4 = false
 example : ¬(TopologyByExample.FullyT4Space TopologyByExample.BridgeProfiles.BingH) :=
     TopologyByExample.BridgeProfiles.BingH.not_fullyT4Space
@@ -538,6 +549,9 @@ example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.Br
 -- bridge-tree-bing-h: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.BridgeProfiles.BingH :=
     TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
+-- bridge-tree-bing-h: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.BridgeProfiles.BingH) :=
+    TopologyByExample.BridgeProfiles.BingH.not_homogeneousSpace
 -- bridge-tree-bing-h: metacompact = false
 example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BridgeProfiles.BingH) :=
     TopologyByExample.BridgeProfiles.BingH.not_metacompactSpace
@@ -556,6 +570,9 @@ example : ¬(TopologyByExample.RadialSpace TopologyByExample.BridgeProfiles.Bing
 -- bridge-tree-bing-h: second-category = false
 example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BridgeProfiles.BingH)) :=
     fun h => h TopologyByExample.BiconnectedBridgeTree.meagre
+-- bridge-tree-bing-h: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.BridgeProfiles.BingH) :=
+    TopologyByExample.BridgeProfiles.BingH.not_separableSpace
 -- bridge-tree-bing-h: sequentially-discrete = false
 example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.BridgeProfiles.BingH) :=
     TopologyByExample.BridgeProfiles.BingH.not_sequentiallyDiscreteSpace
@@ -1363,6 +1380,9 @@ example : Nontrivial TopologyByExample.DispersionTailOnePointNat :=
     inferInstance
 -- doubled-bridge-point
 noncomputable example : TopologicalSpace TopologyByExample.DoubledBridgePoint := inferInstance
+-- doubled-bridge-point: baire = false
+example : ¬(BaireSpace TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_baireSpace
 -- doubled-bridge-point: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.DoubledBridgePoint :=
     inferInstance
@@ -1375,12 +1395,18 @@ example : ¬(CompactSpace TopologyByExample.DoubledBridgePoint) :=
 -- doubled-bridge-point: countable-tightness = true
 example : TopologyByExample.CountablyTightSpace TopologyByExample.DoubledBridgePoint :=
     TopologyByExample.MediumCluster3MainClosures.doubledBridgePoint_countablyTightSpace
+-- doubled-bridge-point: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_firstCountableTopology
 -- doubled-bridge-point: has-countable-dispersion-set = true
 example : TopologyByExample.HasCountableDispersionSet TopologyByExample.DoubledBridgePoint :=
     TopologyByExample.MediumCluster3MainClosures.doubledBridgePoint_hasCountableDispersionSet
 -- doubled-bridge-point: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.DoubledBridgePoint) :=
     TopologyByExample.DoubledBridgePoint.not_hasDispersionPoint
+-- doubled-bridge-point: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_homogeneousSpace
 -- doubled-bridge-point: kc-square = true
 example : TopologyByExample.KCSquare TopologyByExample.DoubledBridgePoint :=
     TopologyByExample.DoubledBridgePoint.kcSquare
@@ -1399,6 +1425,9 @@ example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.DoubledBridgePoint)) 
 -- doubled-bridge-point: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.DoubledBridgePoint) :=
     TopologyByExample.MediumCluster3MainClosures.doubledBridgePoint_not_semiregularSpace
+-- doubled-bridge-point: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.DoubledBridgePoint) :=
+    TopologyByExample.DoubledBridgePoint.not_separableSpace
 -- doubled-bridge-point: sequential = false
 example : ¬(SequentialSpace TopologyByExample.DoubledBridgePoint) :=
     TopologyByExample.MediumCluster3MainClosures.doubledBridgePoint_not_sequentialSpace
@@ -2472,24 +2501,36 @@ noncomputable example : TopologicalSpace TopologyByExample.UltrafilterRudinDowke
 -- ultrafilter-rudin-dowker: anticompact = true
 example : TopologyByExample.AnticompactSpace TopologyByExample.UltrafilterRudinDowker :=
     TopologyByExample.MediumCluster4MainClosures.UltrafilterRudinDowkerClosures.anticompactSpace
+-- ultrafilter-rudin-dowker: baire = false
+example : ¬(BaireSpace TopologyByExample.UltrafilterRudinDowker) :=
+    TopologyByExample.UltrafilterRudinDowker.not_baireSpace
 -- ultrafilter-rudin-dowker: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterRudinDowker :=
     TopologyByExample.UltrafilterRudinDowker.biconnectedSpace
 -- ultrafilter-rudin-dowker: cardinality-less-than-c = false
 example : ¬(Cardinal.mk TopologyByExample.UltrafilterRudinDowker < Cardinal.continuum) :=
     TopologyByExample.MediumCluster4MainClosures.UltrafilterRudinDowkerClosures.not_cardinality_lt_continuum
+-- ultrafilter-rudin-dowker: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterRudinDowker) :=
+    TopologyByExample.UltrafilterRudinDowker.not_countableDenseHomogeneousSpace
 -- ultrafilter-rudin-dowker: countable-tightness = false
 example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.UltrafilterRudinDowker) :=
     TopologyByExample.MediumCluster4MainClosures.UltrafilterRudinDowkerClosures.not_countablyTightSpace
 -- ultrafilter-rudin-dowker: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterRudinDowker) :=
     TopologyByExample.UltrafilterRudinDowker.not_countablyMetacompactSpace
+-- ultrafilter-rudin-dowker: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.UltrafilterRudinDowker) :=
+    TopologyByExample.UltrafilterRudinDowker.not_firstCountableTopology
 -- ultrafilter-rudin-dowker: has-countable-dispersion-set = true
 example : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterRudinDowker :=
     TopologyByExample.MediumCluster4MainClosures.UltrafilterRudinDowkerClosures.hasCountableDispersionSet
 -- ultrafilter-rudin-dowker: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker) :=
     TopologyByExample.UltrafilterRudinDowker.not_hasDispersionPoint
+-- ultrafilter-rudin-dowker: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterRudinDowker) :=
+    TopologyByExample.UltrafilterRudinDowker.not_homogeneousSpace
 -- ultrafilter-rudin-dowker: hyperconnected = true
 example : PreirreducibleSpace TopologyByExample.UltrafilterRudinDowker :=
     TopologyByExample.UltrafilterRudinDowker.preirreducibleSpace

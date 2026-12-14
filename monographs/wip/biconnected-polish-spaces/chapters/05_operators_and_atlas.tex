@@ -1,0 +1,50 @@
+\chapter{Constructions, Operators, and Landmark Spaces}
+\label{chap:atlas}
+
+\section{Category-preserving constructions}
+
+Standard product and disjoint-union operators do not preserve biconnectedness: a product $X \times Y$
+is biconnected only when one factor has at most one point, and a disjoint union of two nonempty
+spaces is disconnected. Building a rich library of biconnected Polish spaces therefore relies on
+constructions tailored to the category:
+\begin{enumerate}
+  \item \emph{Clopen-hitting quotients $Y / T$:} Given a totally disconnected Polish space $Y$ and
+    a proper closed subset $T \subsetneq Y$ meeting every nonempty clopen subset of $Y$, collapsing
+    $T$ to a single point $p$ (with the quotient metric) yields a Polish space with dispersion point
+    $p$. This unifies one-point connectifications of cohesive almost zero-dimensional Polish
+    spaces~\cite{abry-dijkstra-van-mill-2007,dijkstra-lipham-2021} and higher-dimensional
+    constructions over $Y \times Z$.
+  \item \emph{Dispersion-point wedges and shrinking bouquets:} Identifying two or countably many
+    Polish dispersion-point spaces at their dispersion points (with diameters shrinking to $0$ in
+    the countable case) preserves complete metrizability, separability, and the dispersion point,
+    providing direct control over $\Homeo(X)$ and dimension.
+  \item \emph{Multi-point gluings:} Gluing two copies of a dispersion-point space at the dispersion
+    point together with additional closed discrete points (as in the two-point Erd\H{o}s dispersion
+    double) alters global mapping invariants such as the Bruschlinsky group $[X, S^1]$ while
+    preserving the dispersion point.
+\end{enumerate}
+
+\section{Seed library of nondegenerate biconnected Polish spaces}
+
+Four nondegenerate biconnected Polish spaces are already formalised in the repository:
+\begin{itemize}
+  \item \textbf{Complete Erd\H{o}s dispersion space} ($\Ec \cup \{p\}$): obtained by adjoining a
+    point at infinity to the dyadic presentation of complete Erd\H{o}s space inside
+    $\ell^2(\mathbb{N}, \mathbb{R}) \times \mathbb{R}$. It has a dispersion point, $\dim \le 1$,
+    $\mathrm{HFPP}$, and an uncountable non-abelian homeomorphism group (realising the first
+    complete 12-bit witness in Appendix~\ref{app:zfc}).
+  \item \textbf{Two-point Erd\H{o}s dispersion double}: two closed copies of $\Ec \cup \{p\}$ glued
+    at $p$ and a second point $q$, with $\dim \le 1$ and a continuous map to $S^1$ admitting no
+    continuous lift to $\mathbb{R}$.
+  \item \textbf{Clopen dispersion tree}: a Polish dispersion-point space whose puncture has no
+    countable clopen algebra $\pi$-base.
+  \item \textbf{High-dimensional dispersion Polish space}: the metric quotient of $Y \times Z$
+    (with $Z$ the strongly infinite-dimensional Rubin--Schori--Walsh space) by $T \times Z$,
+    witnessing $\mathrm{Disp} \land \neg\mathrm{WID}$.
+\end{itemize}
+
+Notable constructions from the literature targeted for future formalisation include Lipham's planar
+completely metrizable dispersion-point space embeddable in a rational
+curve~\cite{lipham-2020-proc}, Dijkstra and Lipham's rim-discrete explosion-point
+space~\cite{dijkstra-lipham-2021}, and Polish analogues of Gutek's fixed-point-free dispersion-point
+construction~\cite{gutek-1980}.

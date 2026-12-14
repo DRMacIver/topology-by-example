@@ -129,6 +129,7 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
@@ -152,6 +153,9 @@ public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
@@ -191,6 +195,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.VidnyanszkyCoanalyticInduction
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
@@ -552,6 +557,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- discrete
 example (X : Type u) [TopologicalSpace X] : Prop :=
     DiscreteTopology X
+-- dispersion-free
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    ¬ TopologyByExample.HasDispersionPoint X
 -- door
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.DoorSpace X
@@ -852,6 +860,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- noetherian
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologicalSpace.NoetherianSpace X
+-- nondegenerate
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    Nontrivial X
 -- normal-hausdorff
 example (X : Type u) [TopologicalSpace X] : Prop :=
     NormalSpace X ∧ T2Space X
@@ -1545,6 +1556,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (DiscreteTopology X) ↔ (DiscreteTopology Y) :=
     TopologyByExample.Homeomorph.discreteTopology_iff e
+-- dispersion-free
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (¬ TopologyByExample.HasDispersionPoint X) ↔ (¬ TopologyByExample.HasDispersionPoint Y) :=
+    TopologyByExample.Homeomorph.not_hasDispersionPoint_iff e
 -- door
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.DoorSpace X) ↔ (TopologyByExample.DoorSpace Y) :=
@@ -1945,6 +1960,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologicalSpace.NoetherianSpace X) ↔ (TopologicalSpace.NoetherianSpace Y) :=
     TopologyByExample.Homeomorph.noetherianSpace_iff e
+-- nondegenerate
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (Nontrivial X) ↔ (Nontrivial Y) :=
+    TopologyByExample.Homeomorph.nontrivial_iff e
 -- normal-hausdorff
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (NormalSpace X ∧ T2Space X) ↔ (NormalSpace Y ∧ T2Space Y) :=
@@ -2589,6 +2608,9 @@ example : Prop :=
 -- tower-number-continuum
 example : Prop :=
     TopologyByExample.towerNumber = Cardinal.continuum
+-- vidnyanszky-coanalytic-induction
+example : Prop :=
+    TopologyByExample.VidnyanszkyCoanalyticInduction
 
 /-! ## Side conditions: each property literal recorded as implying a condition implies it -/
 

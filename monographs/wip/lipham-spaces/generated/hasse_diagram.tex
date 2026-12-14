@@ -1,0 +1,51 @@
+% Auto-generated implication Hasse diagram for Lipham space properties
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.82cm and 0.95cm,
+  prop/.style={draw=linknavy!65, fill=boxbg, rounded corners=2pt, inner sep=3.2pt, font=\scriptsize\sffamily, align=center},
+  arr/.style={-{Stealth[length=2.1mm]}, thick, linknavy!80}
+]
+  % Row 1: Separation ladder
+  \node[prop] (cm) {$\mathrm{CM}$};
+  \node[prop, right=of cm] (met) {$\mathrm{Met}$};
+  \node[prop, right=of met] (t6) {$T_6$};
+  \node[prop, right=of t6] (t4) {$T_4$};
+  \node[prop, right=of t4] (t35) {$T_{3\frac{1}{2}}$};
+  \node[prop, right=of t35] (t3) {$T_3$};
+  \node[prop, right=of t3] (t2) {$T_2$};
+  % Row 2: Countability & covering
+  \node[prop, below=1.2cm of cm] (baire) {$\mathrm{Baire}$};
+  \node[prop, right=of baire] (c1) {$1\mathrm{C}$};
+  \node[prop, right=of c1] (c2) {$2\mathrm{C}$};
+  \node[prop, right=of c2] (sep) {$\mathrm{Sep}$};
+  \node[prop, right=of sep] (lind) {$\mathrm{Lind}$};
+  \node[prop, right=of lind] (para) {$\mathrm{Para}$};
+  % Row 3: Compactness & symmetry
+  \node[prop, below=1.2cm of baire] (cmp) {$\mathrm{Cmp}$};
+  \node[prop, right=of cmp] (sigc) {$\sigma\mathrm{C}$};
+  \node[prop, right=of sigc] (lc) {$\mathrm{LC}$};
+  \node[prop, right=of lc] (cds) {$\mathrm{CDS}$};
+  \node[prop, right=of cds] (cdh) {$\mathrm{CDH}$};
+  \node[prop, right=of cdh] (hom) {$\mathrm{Hom}$};
+  % Edges
+  \draw[arr] (cm) -- (met);
+  \draw[arr] (met) -- (t6);
+  \draw[arr] (t6) -- (t4);
+  \draw[arr] (t4) -- (t35);
+  \draw[arr] (t35) -- (t3);
+  \draw[arr] (t3) -- (t2);
+  \draw[arr] (cm) -- (baire);
+  \draw[arr] (met) -- (c1);
+  \draw[arr] (met) to[bend left=14] (para);
+  \draw[arr] (c2) -- (c1);
+  \draw[arr] (c2) -- (sep);
+  \draw[arr] (c2) to[bend right=16] (lind);
+  \draw[arr] (cmp) -- (sigc);
+  \draw[arr] (sigc) to[bend right=14] (lind);
+  \draw[arr] (cmp) to[bend right=24] (para);
+  \draw[arr] (cdh) -- (hom);
+\end{tikzpicture}
+\caption{Selected principal positive implications among the nineteen properties under the ambient Lipham-space hypothesis. Key negative obstructions---including $T_2 \Rightarrow \neg\mathrm{Cmp}$, $T_2 \Rightarrow \neg\mathrm{LC}$, and $T_4 \Rightarrow \neg\sigma\mathrm{C}$---are detailed in \Cref{chap:exclusions}.}
+\label{fig:lip-hasse}
+\end{figure}

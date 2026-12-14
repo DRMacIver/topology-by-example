@@ -1,0 +1,15 @@
+problem_id: TBE-OP-5726
+resolution: proved
+date: '2026-12-13'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5726.proved
+notes: >-
+  Yes. Collapse the tail of the comb onto the limit tooth and treat the
+  remaining teeth in small neighborhoods to obtain approximate
+  retractions from the square. Their products with the identity on the
+  interval give approximate retractions from the cube. Brouwer's theorem
+  and compactness give the fixed-point property of the comb cylinder.
+  The existing rigid attachment theorem transfers it to the stated space.

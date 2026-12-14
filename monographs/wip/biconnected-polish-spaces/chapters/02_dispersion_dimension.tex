@@ -1,0 +1,40 @@
+\chapter{Dispersion Structure and Covering Dimension}
+\label{chap:dispersion-dimension}
+
+\section{Dispersion points and countable dispersion sets}
+
+A point $p \in X$ in a connected space $X$ is a \emph{dispersion point} (or \emph{explosion
+point}) if the punctured subspace $X \setminus \{p\}$ is totally disconnected~\cite{knaster-kuratowski-1921}.
+In any $T_1$ space with at least two points, a dispersion point is unique if it exists, and every
+space with a dispersion point is biconnected.
+
+Historically, Knaster and Kuratowski~\cite{knaster-kuratowski-1921} constructed a planar
+metrizable space with a dispersion point (the Knaster--Kuratowski fan), and
+Miller~\cite{miller-1932-ajm} constructed under $\mathsf{CH}$ a planar metrizable biconnected set
+without a dispersion point; neither construction is completely metrizable. In the Polish setting,
+complete metrizability imposes strong Baire-category constraints: every nondegenerate biconnected
+Polish space has a countable dispersion set~\cite{lipham-2018-fm}, yet whether that countable
+dispersion set can always be reduced to a single point remains open.
+
+\section{The covering-dimension hierarchy}
+
+Because every nondegenerate connected space has positive covering dimension, the zero-dimensional
+stratum is empty in our ambient category. Four nested dimension properties partition all
+nondegenerate biconnected Polish spaces into five strata:
+\begin{enumerate}
+  \item $\dim X \le 1$ (equivalently $\dim X = 1$);
+  \item $1 < \dim X < \infty$ (finite-dimensional of dimension at least $2$);
+  \item $\dim X = \infty$ and countable-dimensional (a countable union of zero-dimensional
+    subspaces);
+  \item weakly infinite-dimensional (in the sense of Alexandroff) but not countable-dimensional;
+  \item strongly infinite-dimensional ($\neg\mathrm{WID}$).
+\end{enumerate}
+
+Every classical dispersion-point example built from complete Erd\H{o}s space $\Ec$ (such as the
+complete Erd\H{o}s dispersion space $\Ec \cup \{p\}$) lies in the $\dim = 1$ stratum, because
+$\dim \Ec = 1$~\cite{dijkstra-van-mill-2010}. At the opposite extreme, collapsing $T \times Z$ in
+$Y \times Z$ where $Z$ is a strongly infinite-dimensional totally separated Polish space (such as
+the Rubin--Schori--Walsh space) produces a strongly infinite-dimensional Polish space with a
+dispersion point. Filling the three intermediate dimension strata ($1 < \dim < \infty$,
+countable-dimensional, and weakly infinite-dimensional) is a primary near-term target of this
+monograph.
