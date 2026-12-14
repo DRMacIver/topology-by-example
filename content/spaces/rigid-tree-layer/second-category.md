@@ -4,5 +4,4 @@ status: lean
 lean: TopologyByExample.RigidTreeLayer.meagre
 lean_proof: "fun h => h TopologyByExample.RigidTreeLayer.meagre"
 ---
-The space is countable and has no isolated points, so it is the countable union of its
-singletons, each nowhere dense. $\blacksquare$
+The space is $T_1$ and has no isolated points, so each singleton is closed with empty interior, that is, nowhere dense. The space is countable, so it is a countable union of nowhere dense sets. $\blacksquare$

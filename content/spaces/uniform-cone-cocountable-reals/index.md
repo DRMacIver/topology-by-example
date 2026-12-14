@@ -20,4 +20,4 @@ The space is the [uniform-height cone](../../operators/uniform-cone.md) over the
 
 ## Description
 
-The cone is contractible and its square is a KC space, but it is [not Hausdorff](t2.md), [not sober](sober.md) and [not semiregular](semiregular.md).
+The cone is [contractible](../../theorems/uniform-cone-contractible.md) and [its square is a KC space](kc-square.md), but it is [not Hausdorff](t2.md), [not sober](sober.md) and [not semiregular](semiregular.md).
