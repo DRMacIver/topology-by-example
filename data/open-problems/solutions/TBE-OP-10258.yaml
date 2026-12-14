@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10258
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OrdinalWeight.op10258
+notes: >-
+  Use the cocountable topology on a set larger than the power set
+  of the reals. Countable subsets are closed and discrete, and the
+  T₁ cardinality bound forces large weight.

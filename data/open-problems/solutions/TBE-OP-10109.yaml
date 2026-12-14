@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10109
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OrdinalWeight.op10109
+notes: >-
+  Equip a long well-order with a greatest element with the upper
+  topology. Every nonempty open set has a least element, so every
+  base contains that open set. The specialization order recovers
+  the well-order.
