@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6096
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.LabelledProfiles.op6096
+notes: >-
+  Use closed subsets of Chen’s non-Baire dcpo with two optional labels. Unlabelled sets
+  must be finitely generated. Union gives coherence. Local compactness would force the
+  ground space to be Baire by a compact-layer argument using He and Zhang’s rank method.
+  Add a discrete countable summand. An uncountable discrete summand prevents second
+  countability. The upper topology on ℕ as a summand prevents the Baire property.
