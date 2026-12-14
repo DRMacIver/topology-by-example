@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8873
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidDouble.op8873
+notes: >-
+  Embed the space obtained by splitting a free ultrafilter in βℕ into a rigid
+  space. Distinct accumulation cardinals fix the tree vertices, and disjoint
+  marker sets determine the original points. Each sheet embeds βℕ. Every
+  neighbourhood of the root contains an infinite closed discrete subset. This
+  also obstructs core compactness via the cover by open sets meeting that
+  subset in at most one point.
