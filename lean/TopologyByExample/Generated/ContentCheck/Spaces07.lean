@@ -81,6 +81,7 @@ public import TopologyByExample.Spaces.IntegerShiftRigidSpace
 public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.MarkedWordSpace
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.MillerPowerBlowUps
@@ -116,6 +117,7 @@ public import TopologyByExample.Spaces.PolLocalMetric
 public import TopologyByExample.Spaces.PolSpace
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PuncturedFedorchuk
+public import TopologyByExample.Spaces.PuncturedRigidSquareSum
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
@@ -124,6 +126,8 @@ public import TopologyByExample.Spaces.ReverseNatExtensionCantor
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
+public import TopologyByExample.Spaces.RigidTreeAttachment
+public import TopologyByExample.Spaces.RigidTreeExamples
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.SimplifiedArensSquare
@@ -132,6 +136,7 @@ public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
@@ -161,6 +166,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
@@ -282,6 +288,7 @@ public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.RightOrderTopologies
@@ -1193,6 +1200,17 @@ example : Nonempty TopologyByExample.KnasterNonUrysohnBouquet :=
 -- Condition nontrivial of knaster-non-urysohn-bouquet
 example : Nontrivial TopologyByExample.KnasterNonUrysohnBouquet :=
     TopologyByExample.KnasterNonUrysohnBouquet.nontrivial
+-- marked-word-space
+noncomputable example : TopologicalSpace TopologyByExample.MarkedWordSpace := inferInstance
+-- marked-word-space: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.MarkedWordSpace) :=
+    TopologyByExample.MarkedWordSpace.not_countablyMetacompactSpace
+-- marked-word-space: pseudonormal = true
+example : TopologyByExample.PseudonormalSpace TopologyByExample.MarkedWordSpace :=
+    inferInstance
+-- marked-word-space: submetrizable = true
+example : TopologyByExample.SubmetrizableSpace TopologyByExample.MarkedWordSpace :=
+    inferInstance
 -- miller-deleted-rational-niemytzki-corkscrew-attachment
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.S2MillerRefinements.MillerDeletedRatNiemytzki required_pos_ch) := inferInstance
 -- miller-deleted-rational-niemytzki-corkscrew-attachment: biconnected = true
@@ -1990,6 +2008,32 @@ assert_standard_axioms TopologyByExample.Pol.isClosedEmbedding_baire
 -- Result pol-space/metrizable-initial-segments: Metrizability of the bounded subspaces
 noncomputable example := @TopologyByExample.Pol.metrizable_initial
 assert_standard_axioms TopologyByExample.Pol.metrizable_initial
+-- punctured-rigid-square-sum
+noncomputable example : TopologicalSpace TopologyByExample.PuncturedRigidSquareSum.Space := inferInstance
+-- punctured-rigid-square-sum: cardinality-c = true
+example : Cardinal.mk TopologyByExample.PuncturedRigidSquareSum.Space = Cardinal.continuum :=
+    TopologyByExample.PuncturedRigidSquareSum.mk_space
+-- punctured-rigid-square-sum: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.PuncturedRigidSquareSum.Space :=
+    TopologyByExample.PuncturedRigidSquareSum.isCompletelyMetrizableSpace
+-- punctured-rigid-square-sum: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.PuncturedRigidSquareSum.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.PuncturedRigidSquareSum.not_countableChainCondition
+-- punctured-rigid-square-sum: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.PuncturedRigidSquareSum.Space :=
+    TopologyByExample.PuncturedRigidSquareSum.locallyArcConnectedSpace
+-- punctured-rigid-square-sum: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.PuncturedRigidSquareSum.Space :=
+    TopologyByExample.PuncturedRigidSquareSum.locallyCompactSpace
+-- punctured-rigid-square-sum: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.PuncturedRigidSquareSum.Space :=
+    TopologyByExample.PuncturedRigidSquareSum.rigidSpace
+-- punctured-rigid-square-sum: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.PuncturedRigidSquareSum.Space :=
+    TopologyByExample.PuncturedRigidSquareSum.weightAtMostContinuum
+-- Condition nonempty of punctured-rigid-square-sum
+example : Nonempty TopologyByExample.PuncturedRigidSquareSum.Space :=
+    by nonempty_of_literal (TopologyByExample.PuncturedRigidSquareSum.not_lindelofSpace)
 -- rational-sequence-compactification
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.RationalSequence) := inferInstance
 -- rational-sequence-compactification: first-countable = false
@@ -2178,6 +2222,26 @@ example : Nonempty TopologyByExample.Spaces.RigidContinuumCube.Space :=
 -- Condition nontrivial of rigid-continuum-cube
 example : Nontrivial TopologyByExample.Spaces.RigidContinuumCube.Space :=
     inferInstance
+-- rigid-tree-stone-cech-naturals
+noncomputable example : TopologicalSpace TopologyByExample.RigidTreeAttachment.Stone := inferInstance
+-- rigid-tree-stone-cech-naturals: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.RigidTreeAttachment.Stone :=
+    TopologyByExample.RigidTreeAttachment.Stone.containsBetaNat
+-- rigid-tree-stone-cech-naturals: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidTreeAttachment.Stone :=
+    inferInstance
+-- rigid-tree-stone-cech-naturals: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.RigidTreeAttachment.Stone :=
+    inferInstance
+-- rigid-tree-stone-cech-naturals: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.RigidTreeAttachment.Stone :=
+    inferInstance
+-- rigid-tree-stone-cech-naturals: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.RigidTreeAttachment.Stone :=
+    inferInstance
+-- Condition nonempty of rigid-tree-stone-cech-naturals
+example : Nonempty TopologyByExample.RigidTreeAttachment.Stone :=
+    ⟨TopologyByExample.RigidTreeAttachment.Space.tree []⟩
 -- rp3-cylinder
 noncomputable example : TopologicalSpace (TopologyByExample.RealProjectiveThreeSpace × unitInterval) := inferInstance
 -- rp3-cylinder: homogeneous = false

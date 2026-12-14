@@ -72,6 +72,22 @@ jobs:
       # CLI commands. Skips only the Mathlib Counterexamples check, which needs lean/.lake below.
       - name: Tests
         run: uv run pytest
+        # pytest-xdist already keeps every CPU of the runner busy, and inside an xdist worker a
+        # site build spawns its render processes and sends each a pickled copy of the site. One
+        # render process per build cut the suite's peak memory to about a third, at no cost in
+        # time with four workers; without it the runner ran out of memory and cancelled the step.
+        env:
+          TBX_SITE_JOBS: "1"
+
+      # Open-problem awards are pinned when a problem is solved: no existing award may change,
+      # and a new solution pins the rating of the base catalogue (data/open-problems/solutions/).
+      - name: Solution awards pinned against the base
+        if: github.event_name == 'pull_request'
+        run: |
+          # The checkout is the shallow merge commit; its first parent is the base branch tip.
+          base=$(git cat-file -p HEAD | sed -n 's/^parent //p' | head -n 1)
+          git fetch --no-tags --depth=1 origin "$base"
+          uv run tools/check_solution_points.py --base "$base"
 
   lean:
     name: Lean (lake build --wfail, lake lint)
@@ -93,7 +109,11 @@ jobs:
       #   build   — the Lean build or lint can change: lean/ (except the separate Textbooks
       #             package and Markdown), the scripts the build and lint steps run, this file.
       #             Generated Lean is committed and the Python job checks it is up to date, so a
-      #             content/ or crosswalk change that alters it shows up under lean/.
+      #             content/ or crosswalk change that alters it shows up under lean/. The one
+      #             exception is the open-problem award link check, generated in this job (below)
+      #             and never committed: its inputs (the solution records, the bonus ledger, the
+      #             open-problem catalogue, the record parser and the generator) count as build
+      #             inputs.
       #   library — the steps that need Mathlib's sources (the Counterexamples test) also read
       #             content/, data/, the open-problem catalogue and the Python package. If only
       #             these changed, just that test runs, with no Lean compilation and no lint.
@@ -125,7 +145,7 @@ jobs:
           changed=$(git diff --name-only "$base" HEAD)
           # The finite T₀ benchmark step below reads this list.
           printf '%s\n' "$changed" > "$RUNNER_TEMP/changed-inputs"
-          build_paths='^(lean/|tools/(prune_lean_cache|lean_solution_lint|lean_build_profile|gen_finite_t0_compact|gen_finite_t0_catalogue)\.py$|\.github/workflows/checks\.yml$)'
+          build_paths='^(lean/|data/open-problems/(solutions|bonuses)/|notes/open-problems-survey/catalogue\.json$|src/topology_by_example/(open_problems|yaml_load)\.py$|tools/(prune_lean_cache|lean_solution_lint|lean_build_profile|gen_finite_t0_compact|gen_finite_t0_catalogue|gen_open_problem_solution_check)\.py$|\.github/workflows/checks\.yml$)'
           not_build='^lean/(Textbooks/|.*\.md$)'
           library_paths='^(content/|data/|notes/open-problems-survey/|src/topology_by_example/|tools/lean_env_export\.lean$|tests/test_mathlib_crosswalk_data\.py$|pyproject\.toml$|uv\.lock$)'
           not_library='^src/topology_by_example/site/'
@@ -141,6 +161,15 @@ jobs:
             echo "library=false" >> "$GITHUB_OUTPUT"
             echo "No Lean or Counterexamples-test inputs changed in this pull request; skipping the Lean job's steps."
           fi
+
+      # The open-problem award link check (lean/TopologyByExample/OpenProblems/Solutions/LinkCheck/,
+      # gitignored) is generated from the solution records before anything prunes or builds, so
+      # that `lake build` elaborates it with the rest of the library and the cache keeps its outputs.
+      - if: steps.scope.outputs.build == 'true'
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: Generate the open-problem award link check
+        if: steps.scope.outputs.build == 'true'
+        run: uv run tools/gen_open_problem_solution_check.py
 
       # The toolchain and the dependencies with their prebuilt oleans (Mathlib's from its cache),
       # keyed on the toolchain and the manifest. Saved, on a miss, as soon as they are verified.
@@ -292,6 +321,7 @@ jobs:
 
       # Warnings, including Mathlib's standard linter set, are errors. Modules that are up to date
       # replay their stored messages, so an old warning fails the build as a new one does.
+      # --fail-fast stops scheduling new modules after the first error, so a failing build ends early.
       - name: lake build --wfail
         id: build
         if: steps.scope.outputs.build == 'true'
@@ -303,7 +333,7 @@ jobs:
             python3 ../tools/lean_build_profile.py --cold --threads "$(nproc)" \
               --output ../work/lean-build-profile
           else
-            lake build --wfail
+            lake build --wfail --fail-fast
           fi
 
       # The 32-coordinate classification is a separate Lake target while being

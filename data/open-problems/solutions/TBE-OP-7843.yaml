@@ -10,3 +10,4 @@ notes: >-
   Adjoin a point to the rigid tree from TBE-OP-6651 with smallest neighborhood the complement of
   the root. The root and the added point are closed points, and the resulting connected space
   has no path between them.
+points: 20

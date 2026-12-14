@@ -74,6 +74,7 @@ public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.KnasterDeletedPlankBouquet
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
 public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
+public import TopologyByExample.Spaces.ListWedge
 public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.MarkerSeparation
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
@@ -87,10 +88,13 @@ public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.OrderedRigidity
+public import TopologyByExample.Spaces.OrderedTree
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RealLayeredSpace
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
+public import TopologyByExample.Spaces.RigidTreeProperties
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SmallFedorchuk
@@ -136,6 +140,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
@@ -245,6 +250,7 @@ public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
 public import TopologyByExample.Theorems.OrderCountablyMetacompact
 public import TopologyByExample.Theorems.OrderMoreCozero
+public import TopologyByExample.Theorems.OrderedTreeProperties
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.PSpaces
@@ -272,6 +278,7 @@ public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.ScatteredGaps
@@ -2803,6 +2810,29 @@ example (I : Type u) [h_uncountable : Uncountable I] :
 -- line-uncountably-many-origins: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.LineWithOrigins ℝ) = Cardinal.continuum :=
     TopologyByExample.CoordinateCardinalities.lineContinuumOrigins
+-- list-wedge-deleted-plank-bouquet
+noncomputable example : TopologicalSpace TopologyByExample.ListWedge.Plank := inferInstance
+-- list-wedge-deleted-plank-bouquet: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ListWedge.Plank = Cardinal.continuum :=
+    TopologyByExample.ListWedge.Plank.cardinal_eq_continuum
+-- list-wedge-deleted-plank-bouquet: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.ListWedge.Plank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.ListWedge.Plank.not_ccc
+-- list-wedge-deleted-plank-bouquet: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.ListWedge.Plank) :=
+    TopologyByExample.ListWedge.Plank.not_fixedPointProperty
+-- list-wedge-deleted-plank-bouquet: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.ListWedge.Plank :=
+    TopologyByExample.ListWedge.Plank.hasDispersionPoint
+-- list-wedge-deleted-plank-bouquet: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.ListWedge.Plank) :=
+    TopologyByExample.ListWedge.Plank.not_pseudocompactSpace
+-- list-wedge-deleted-plank-bouquet: t1 = true
+example : T1Space TopologyByExample.ListWedge.Plank :=
+    inferInstance
+-- Condition nonempty of list-wedge-deleted-plank-bouquet
+example : Nonempty TopologyByExample.ListWedge.Plank :=
+    inferInstance
 -- miller-biconnected-set
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.MillerBiconnectedSet := inferInstance
 -- miller-biconnected-set: biconnected = true
@@ -3393,6 +3423,41 @@ example : ¬(SimplyConnectedSpace TopologyByExample.Wild.PRP3) :=
 -- Condition nonempty of real-projective-three-space-paired-cylinders
 example : Nonempty TopologyByExample.Wild.PRP3 :=
     inferInstance
+-- rigid-ordered-tree
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.OrderedTree.X := inferInstance
+-- rigid-ordered-tree: baire = false
+example : ¬(BaireSpace TopologyByExample.Spaces.OrderedTree.X) :=
+    TopologyByExample.Spaces.OrderedTree.notBaire
+-- rigid-ordered-tree: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.Spaces.OrderedTree.X ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.Spaces.OrderedTree.not_mk_le_two_pow_continuum
+-- rigid-ordered-tree: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.Spaces.OrderedTree.X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.Spaces.OrderedTree.notCCC
+-- rigid-ordered-tree: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.Spaces.OrderedTree.X) :=
+    TopologyByExample.Spaces.OrderedTree.not_countablyTightSpace
+-- rigid-ordered-tree: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.Spaces.OrderedTree.X) :=
+    TopologyByExample.Spaces.OrderedTree.not_hasIsolatedPoint
+-- rigid-ordered-tree: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.Spaces.OrderedTree.X) :=
+    TopologyByExample.Spaces.OrderedTree.notLindelof
+-- rigid-ordered-tree: linearly-orderable = true
+example : ∃ o : LinearOrder TopologyByExample.Spaces.OrderedTree.X, @OrderTopology TopologyByExample.Spaces.OrderedTree.X _ o.toPreorder :=
+    TopologyByExample.Spaces.OrderedTree.linearlyOrderable
+-- rigid-ordered-tree: p-space = true
+example : TopologyByExample.PSpace TopologyByExample.Spaces.OrderedTree.X :=
+    TopologyByExample.Spaces.OrderedTree.pSpace
+-- rigid-ordered-tree: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.Spaces.OrderedTree.X :=
+    inferInstance
+-- rigid-ordered-tree: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.Spaces.OrderedTree.X) :=
+    TopologyByExample.Spaces.OrderedTree.not_separableSpace
+-- rigid-ordered-tree: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.Spaces.OrderedTree.X) :=
+    TopologyByExample.Spaces.OrderedTree.notWeight
 -- small-fedorchuk
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.SmallFedorchuk.Space required_pos_diamond) := inferInstance
 -- small-fedorchuk: anticompact = true
