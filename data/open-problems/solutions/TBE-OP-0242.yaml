@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0242
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.MinimalSequence.op0242
+notes: >-
+  More generally, an infinite dense minimal subgroup of a compact Hausdorff
+  group contains an injective convergent sequence. Otherwise essentiality
+  restricts descending sequences of closed normal subgroups. Finite quotient
+  arguments, averaging on characters and a packing bound on chains in finite-
+  dimensional representations then force the completion to be first countable.
+  This answers Problem 23 of Dikranjan and Shakhmatov, Selected topics from
+  the structure theory of topological groups.
