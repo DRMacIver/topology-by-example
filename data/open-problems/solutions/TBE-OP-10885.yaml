@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10885
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Clouds.op10885
+notes: >-
+  Give each point of the split ultrafilter space its own uncountable set of
+  isolated neighbours. Neighbourhoods contain all but countably many of these
+  neighbours, giving a semiregular extension. Countable subsets of the new
+  points are closed and discrete. Two compact subsets of the original copy
+  have noncompact intersection.
