@@ -32,6 +32,10 @@ public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.CHScatteredQuotients
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactSuslinInterval

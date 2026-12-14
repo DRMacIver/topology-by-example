@@ -90,7 +90,8 @@ theorem compact : CompactSpace Stick := cwStick_compactSpace
 
 /-- The interval meets the connected product. -/
 theorem connected : PreconnectedSpace Stick :=
-  (cwStick_connectedSpace (x₀ := GraphStick.point (CWKleinBottle × EuclSphere 2))).toPreconnectedSpace
+  (cwStick_connectedSpace
+    (x₀ := GraphStick.point (CWKleinBottle × EuclSphere 2))).toPreconnectedSpace
 
 /-- The first factor has nonabelian fundamental group. -/
 theorem nonabelian : ¬AbelianFundamentalGroupSpace Stick :=
