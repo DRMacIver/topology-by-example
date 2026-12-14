@@ -145,7 +145,7 @@ there exist a topological space that is linearly orderable, is rigid, and does n
 cardinality at most $2^{\mathfrak{c}}$? -/
 def Curated100Frontier7216 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     TopologyByExample.RigidSpace X ∧
     ¬(Cardinal.mk X ≤ 2 ^ Cardinal.continuum)
 
@@ -182,7 +182,7 @@ def Curated100Frontier7220 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CountableDenseHomogeneousSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
-    ¬(TopologyByExample.FullyT4Space X ∧ T1Space X)
+    (¬(TopologyByExample.FullyT4Space X ∧ T1Space X))
 
 /-- TBE-OP-7221: Space: rigid, totally separated, not countable dense homogeneous. Does there exist
 a topological space that is rigid, is totally separated, and is not countable dense homogeneous? -/
@@ -243,7 +243,7 @@ def Curated100Frontier7227 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.AdmitsTopologicalGroupStructure X ∧
     TopologyByExample.CorsonCompactSpace X ∧
-    ¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))
 
 /-- TBE-OP-7228: Space: rigid, submetrizable, not cardinality at most $2^{\mathfrak{c}}$. Does there
 exist a topological space that is rigid, is submetrizable, and does not have cardinality at most
@@ -321,7 +321,7 @@ def Curated100Frontier7236 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CorsonCompactSpace X ∧
     TopologyByExample.RigidSpace X ∧
-    ¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))
 
 /-- TBE-OP-7237: Space: rigid, not compact, not countable tightness. Does there exist a topological
 space that is rigid, is not compact, and does not have countable tightness? -/
@@ -404,7 +404,7 @@ def Curated100Frontier7246 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CountableDenseHomogeneousSpace X ∧
     TopologyByExample.HereditarilySeparableSpace X ∧
-    ¬(TopologyByExample.FullyT4Space X ∧ T1Space X)
+    (¬(TopologyByExample.FullyT4Space X ∧ T1Space X))
 
 /-- TBE-OP-7247: Space: has a dispersion point, sequentially discrete, not countably metacompact.
 Does there exist a topological space that has a dispersion point, is sequentially discrete, and
@@ -422,7 +422,7 @@ def Curated100Frontier7248 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.HasDispersionPoint X ∧
     TopologyByExample.SequentiallyDiscreteSpace X ∧
-    ¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))
 
 /-- TBE-OP-7249: Space: perfectly normal, rigid, not fully normal. Does there exist a topological
 space that is perfectly normal, is rigid, and is not fully normal? -/
@@ -430,7 +430,7 @@ def Curated100Frontier7249 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     PerfectlyNormalSpace X ∧
     TopologyByExample.RigidSpace X ∧
-    ¬(TopologyByExample.FullyT4Space X ∧ T1Space X)
+    (¬(TopologyByExample.FullyT4Space X ∧ T1Space X))
 
 /-- TBE-OP-7250: Space: has a dispersion point, sequentially discrete, not pseudocompact. Does there
 exist a topological space that has a dispersion point, is sequentially discrete, and is not
@@ -518,7 +518,7 @@ def Curated100Frontier7259 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.RealcompactSpace X ∧
     TopologyByExample.RigidSpace X ∧
-    ¬(TopologyByExample.FullyT4Space X ∧ T1Space X)
+    (¬(TopologyByExample.FullyT4Space X ∧ T1Space X))
 
 /-- TBE-OP-7260: Space: rigid, not countable tightness, not countably compact. Does there exist a
 topological space that is rigid, does not have countable tightness, and is not countably
@@ -659,7 +659,7 @@ topological space that has a KC square, is σ-locally compact, and is not paraco
 def Curated100Frontier7276 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.KCSquare X ∧
-    SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X ∧
+    (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) ∧
     ¬(ParacompactSpace X)
 
 /-- TBE-OP-7277: Space: rigid, T₁, not Hausdorff. Does there exist a topological space that is
@@ -692,13 +692,13 @@ def Curated100Frontier7280 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.HasDispersionPoint X ∧
     TopologyByExample.RigidSpace X ∧
-    ¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)
+    (¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X))
 
 /-- TBE-OP-7281: Space: linearly orderable, perfectly normal, not realcompact. Does there exist a
 topological space that is linearly orderable, is perfectly normal, and is not realcompact? -/
 def Curated100Frontier7281 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     PerfectlyNormalSpace X ∧
     ¬(TopologyByExample.RealcompactSpace X)
 
@@ -798,7 +798,7 @@ def Curated100Frontier7293 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CWComplexSpace X ∧
     TopologyByExample.RigidSpace X ∧
-    ¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)
+    (¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X))
 
 /-- TBE-OP-7294: Space: rigid, unique sequential limits, not functionally Hausdorff. Does there
 exist a topological space that is rigid, has unique sequential limits, and is not functionally
@@ -961,7 +961,7 @@ compact? -/
 def Curated100Frontier7312 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     CountablyCompactSpace X ∧
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     ¬(LocallyCompactSpace X)
 
 /-- TBE-OP-7313: Space: anticompact, has a dispersion point, not locally connected. Does there exist
@@ -1010,7 +1010,7 @@ def Curated100Frontier7317 : Prop :=
 space that is linearly orderable, is rigid, and is not realcompact? -/
 def Curated100Frontier7318 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     TopologyByExample.RigidSpace X ∧
     ¬(TopologyByExample.RealcompactSpace X)
 
@@ -1249,7 +1249,7 @@ exist a topological space that is linearly orderable, is rigid, and does not hav
 $\mathfrak{c}$? -/
 def Curated100Frontier7346 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     TopologyByExample.RigidSpace X ∧
     ¬(TopologyByExample.WeightAtMostContinuum X)
 
@@ -1363,7 +1363,7 @@ def Curated100Frontier7359 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.RigidSpace X ∧
     TopologyByExample.SemiregularSpace X ∧
-    ¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))
 
 /-- TBE-OP-7360: Space: Corson compact, rigid, not first countable. Does there exist a topological
 space that is Corson compact, is rigid, and is not first countable? -/
@@ -1378,7 +1378,7 @@ there exist a topological space that is linearly orderable, is locally connected
 locally relatively compact? -/
 def Curated100Frontier7361 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     LocallyConnectedSpace X ∧
     ¬(TopologyByExample.LocallyRelativelyCompactSpace X)
 
@@ -1448,7 +1448,7 @@ def Curated100Frontier7369 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.RealcompactSpace X ∧
     TopologyByExample.RigidSpace X ∧
-    ¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))
 
 /-- TBE-OP-7370: Space: rigid, sequentially discrete, not hereditarily separable. Does there exist a
 topological space that is rigid, is sequentially discrete, and is not hereditarily separable? -/
@@ -1481,7 +1481,7 @@ Lindelöf? -/
 def Curated100Frontier7373 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.RigidSpace X ∧
-    ¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧
+    (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) ∧
     ¬(LindelofSpace X)
 
 /-- TBE-OP-7374: Space: rigid, submetrizable, not normal. Does there exist a topological space that
@@ -1526,7 +1526,7 @@ def Curated100Frontier7378 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.RigidSpace X ∧
     ¬(TopologyByExample.CountablyTightSpace X) ∧
-    ¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)
+    (¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X))
 
 /-- TBE-OP-7379: Space: contains a copy of $\beta\mathbb{N}$, locally compact, rigid. Does there
 exist a topological space that contains a copy of $\beta\mathbb{N}$, is locally compact, and is
@@ -1568,7 +1568,7 @@ def Curated100Frontier7383 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.BiconnectedSpace X ∧
     TopologyByExample.RigidSpace X ∧
-    ¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)
+    (¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X))
 
 /-- TBE-OP-7384: Space: has a dispersion point, sequentially discrete, not hereditarily paracompact.
 Does there exist a topological space that has a dispersion point, is sequentially discrete, and
@@ -1585,7 +1585,7 @@ def Curated100Frontier7385 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.PseudocompactSpace X ∧
     TopologyByExample.SubmetrizableSpace X ∧
-    ¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)
+    (¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X))
 
 /-- TBE-OP-7386: Space: semiregular, weakly locally compact, not countably metacompact. Does there
 exist a topological space that is semiregular, is weakly locally compact, and is not countably
@@ -1634,7 +1634,7 @@ topological space that is contractible, is linearly orderable, and is not locall
 def Curated100Frontier7391 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ContractibleSpace X ∧
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     ¬(LocallyCompactSpace X)
 
 /-- TBE-OP-7392: Space: rigid, Urysohn, not countably metacompact. Does there exist a topological
@@ -1686,14 +1686,14 @@ def Curated100Frontier7397 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.RigidSpace X ∧
     ¬(TopologyByExample.CountablyTightSpace X) ∧
-    ¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))
+    (¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)))
 
 /-- TBE-OP-7398: Space: connected, linearly orderable, not locally compact. Does there exist a
 topological space that is connected, is linearly orderable, and is not locally compact? -/
 def Curated100Frontier7398 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     PreconnectedSpace X ∧
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     ¬(LocallyCompactSpace X)
 
 /-- TBE-OP-7399: Space: completely regular, rigid, not completely normal. Does there exist a
@@ -1786,7 +1786,7 @@ def Curated100Frontier7409 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.AnticompactSpace X ∧
     TopologyByExample.UltraconnectedSpace X ∧
-    ¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)
+    (¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X))
 
 /-- TBE-OP-7410: Space: functionally Hausdorff, rigid, not metacompact. Does there exist a
 topological space that is functionally Hausdorff, is rigid, and is not metacompact? -/
@@ -1801,7 +1801,7 @@ exist a topological space that is linearly orderable, is simply connected, and i
 locally compact? -/
 def Curated100Frontier7411 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     SimplyConnectedSpace X ∧
     ¬(WeaklyLocallyCompactSpace X)
 
@@ -1809,7 +1809,7 @@ def Curated100Frontier7411 : Prop :=
 space that is linearly orderable, is rigid, and is not countable? -/
 def Curated100Frontier7412 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     TopologyByExample.RigidSpace X ∧
     ¬(Countable X)
 
@@ -2036,7 +2036,7 @@ a topological space that is linearly orderable, is sequentially discrete, and is
 paracompact? -/
 def Curated100Frontier7439 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     TopologyByExample.SequentiallyDiscreteSpace X ∧
     ¬(ParacompactSpace X)
 
@@ -2045,7 +2045,7 @@ topological space that is perfectly normal, is σ-locally compact, and is not se
 def Curated100Frontier7440 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     PerfectlyNormalSpace X ∧
-    SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X ∧
+    (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) ∧
     ¬(TopologicalSpace.SeparableSpace X)
 
 /-- TBE-OP-7441: Space: countable chain condition, perfectly normal, not metacompact. Does there
@@ -2053,7 +2053,7 @@ exist a topological space that satisfies the countable chain condition, is perfe
 is not metacompact? -/
 def Curated100Frontier7441 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable ∧
+    (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧
     PerfectlyNormalSpace X ∧
     ¬(TopologyByExample.MetacompactSpace X)
 
@@ -2235,7 +2235,7 @@ def Curated100Frontier7462 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.RigidSpace X ∧
     TopologyByExample.SequentiallyDiscreteSpace X ∧
-    ¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))
 
 /-- TBE-OP-7463: Space: rigid, sequentially discrete, not countably metacompact. Does there exist a
 topological space that is rigid, is sequentially discrete, and is not countably metacompact? -/
@@ -2252,7 +2252,7 @@ def Curated100Frontier7464 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.FixedPointProperty X ∧
     TopologyByExample.RigidSpace X ∧
-    ¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))
 
 /-- TBE-OP-7465: Space: regular, rigid, not functionally Hausdorff. Does there exist a topological
 space that is regular, is rigid, and is not functionally Hausdorff? -/
@@ -2312,7 +2312,7 @@ def Curated100Frontier7471 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.AdmitsTopologicalGroupStructure X ∧
     TopologyByExample.BiconnectedSpace X ∧
-    ¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))
 
 /-- TBE-OP-7472: Space: hereditarily paracompact, KC square, not realcompact. Does there exist a
 topological space that is hereditarily paracompact, has a KC square, and is not realcompact? -/
@@ -2504,7 +2504,7 @@ def Curated100Frontier7494 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.RigidSpace X ∧
     TopologyByExample.SequentiallyDiscreteSpace X ∧
-    ¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)
+    (¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X))
 
 /-- TBE-OP-7495: Space: rigid, sequentially discrete, not totally disconnected. Does there exist a
 topological space that is rigid, is sequentially discrete, and is not totally disconnected? -/
@@ -2527,7 +2527,7 @@ topological space that is contractible, is linearly orderable, and is not sequen
 def Curated100Frontier7497 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ContractibleSpace X ∧
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     ¬(SequentialSpace X)
 
 /-- TBE-OP-7498: Space: KC square, rigid, not Urysohn. Does there exist a topological space that has
@@ -2545,14 +2545,14 @@ def Curated100Frontier7499 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.HasDispersionPoint X ∧
     TopologyByExample.RigidSpace X ∧
-    ¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))
 
 /-- TBE-OP-7500: Space: anticompact, linearly orderable, not realcompact. Does there exist a
 topological space that is anticompact, is linearly orderable, and is not realcompact? -/
 def Curated100Frontier7500 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.AnticompactSpace X ∧
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     ¬(TopologyByExample.RealcompactSpace X)
 
 /-- TBE-OP-7501: Space: biconnected, not fixed-point property, not hereditarily Lindelöf. Does there
@@ -2577,7 +2577,7 @@ def Curated100Frontier7502 : Prop :=
 topological space that is linearly orderable, is submetrizable, and is not realcompact? -/
 def Curated100Frontier7503 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     TopologyByExample.SubmetrizableSpace X ∧
     ¬(TopologyByExample.RealcompactSpace X)
 
@@ -2585,7 +2585,7 @@ def Curated100Frontier7503 : Prop :=
 topological space that is linearly orderable, is simply connected, and is not a Baire space? -/
 def Curated100Frontier7504 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     SimplyConnectedSpace X ∧
     ¬(BaireSpace X)
 
@@ -2614,7 +2614,7 @@ def Curated100Frontier7507 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.BiconnectedSpace X ∧
     TopologyByExample.SubmetrizableSpace X ∧
-    ¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))
 
 /-- TBE-OP-7508: Space: extremally disconnected, linearly orderable, not realcompact. Does there
 exist a topological space that is extremally disconnected, is linearly orderable, and is not
@@ -2622,14 +2622,14 @@ realcompact? -/
 def Curated100Frontier7508 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ExtremallyDisconnected X ∧
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     ¬(TopologyByExample.RealcompactSpace X)
 
 /-- TBE-OP-7509: Space: linearly orderable, P-space, not realcompact. Does there exist a topological
 space that is linearly orderable, is a P-space, and is not realcompact? -/
 def Curated100Frontier7509 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     TopologyByExample.PSpace X ∧
     ¬(TopologyByExample.RealcompactSpace X)
 
@@ -2706,7 +2706,7 @@ space that is arc connected, is linearly orderable, and is not a Baire space? -/
 def Curated100Frontier7518 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ArcConnectedSpace X ∧
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     ¬(BaireSpace X)
 
 /-- TBE-OP-7519: Space: ultraconnected, not first countable, not has a nontrivial convergent
@@ -2827,7 +2827,7 @@ def Curated100Frontier7532 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.RigidSpace X ∧
     TopologyByExample.SubmetrizableSpace X ∧
-    ¬(TopologyByExample.FullyT4Space X ∧ T1Space X)
+    (¬(TopologyByExample.FullyT4Space X ∧ T1Space X))
 
 /-- TBE-OP-7533: Space: anticompact, ultraconnected, not locally path connected. Does there exist a
 topological space that is anticompact, is ultraconnected, and is not locally path connected? -/
@@ -2891,7 +2891,7 @@ def Curated100Frontier7539 : Prop :=
 topological space that is linearly orderable, is rigid, and is not second countable? -/
 def Curated100Frontier7540 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     TopologyByExample.RigidSpace X ∧
     ¬(SecondCountableTopology X)
 
@@ -2899,7 +2899,7 @@ def Curated100Frontier7540 : Prop :=
 space that is fully normal, is rigid, and is not completely normal? -/
 def Curated100Frontier7541 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.FullyT4Space X ∧ T1Space X ∧
+    (TopologyByExample.FullyT4Space X ∧ T1Space X) ∧
     TopologyByExample.RigidSpace X ∧
     ¬(CompletelyNormalSpace X)
 
@@ -3001,7 +3001,7 @@ countably metacompact? -/
 def Curated100Frontier7553 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.SequentiallyDiscreteSpace X ∧
-    SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X ∧
+    (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) ∧
     ¬(TopologyByExample.CountablyMetacompactSpace X)
 
 /-- TBE-OP-7554: Space: KC, rigid, not countably paracompact. Does there exist a topological space
@@ -3173,7 +3173,7 @@ def Curated100Frontier7573 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.HasDispersionPoint X ∧
     ¬(TopologyByExample.FixedPointProperty X) ∧
-    ¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))
+    (¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)))
 
 /-- TBE-OP-7574: Space: has a dispersion point, not fixed-point property, not paracompact. Does
 there exist a topological space that has a dispersion point, does not have the fixed-point
@@ -3303,7 +3303,7 @@ def Curated100Frontier7588 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.AdmitsTopologicalGroupStructure X ∧
     ¬(TopologyByExample.FunctionallyHausdorffSpace X) ∧
-    ¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))
+    (¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)))
 
 /-- TBE-OP-7589: Space: cardinality less than $\mathfrak{c}$, sequentially discrete, not KC square.
 Does there exist a topological space that has cardinality less than $\mathfrak{c}$, is
@@ -3431,7 +3431,7 @@ def Curated100Frontier7603 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CoherentSpace X ∧
     TopologyByExample.RigidSpace X ∧
-    ¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))
 
 /-- TBE-OP-7604: Space: admits a topological group structure, biconnected, has a nontrivial
 convergent sequence. Does there exist a topological space that admits a topological group
@@ -3499,7 +3499,7 @@ topological space that is contractible, is linearly orderable, and is not of sec
 def Curated100Frontier7611 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ContractibleSpace X ∧
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     ¬(¬ IsMeagre (Set.univ : Set X))
 
 /-- TBE-OP-7612: Space: hereditarily separable, realcompact, not countably metacompact. Does there
@@ -3533,7 +3533,7 @@ space that is contractible, is linearly orderable, and is not a Baire space? -/
 def Curated100Frontier7615 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ContractibleSpace X ∧
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     ¬(BaireSpace X)
 
 /-- TBE-OP-7616: Space: admits a topological group structure, sequentially compact, not has a
@@ -3626,7 +3626,7 @@ a topological space that is linearly orderable, is simply connected, and is not 
 category? -/
 def Curated100Frontier7626 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     SimplyConnectedSpace X ∧
     ¬(¬ IsMeagre (Set.univ : Set X))
 
@@ -3701,7 +3701,7 @@ a topological space that is linearly orderable, is sequentially discrete, and is
 realcompact? -/
 def Curated100Frontier7635 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     TopologyByExample.SequentiallyDiscreteSpace X ∧
     ¬(TopologyByExample.RealcompactSpace X)
 
@@ -3990,7 +3990,7 @@ paracompact? -/
 def Curated100Frontier7669 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ExtremallyDisconnected X ∧
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     ¬(ParacompactSpace X)
 
 /-- TBE-OP-7670: Space: KC square, σ-locally compact, not semiregular. Does there exist a
@@ -3998,7 +3998,7 @@ topological space that has a KC square, is σ-locally compact, and is not semire
 def Curated100Frontier7670 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.KCSquare X ∧
-    SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X ∧
+    (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) ∧
     ¬(TopologyByExample.SemiregularSpace X)
 
 /-- TBE-OP-7671: Space: rigid, totally path disconnected, not sober. Does there exist a topological
@@ -4159,7 +4159,7 @@ def Curated100Frontier7689 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.AnticompactSpace X ∧
     TopologyByExample.UltraconnectedSpace X ∧
-    ¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable))
 
 /-- TBE-OP-7690: Space: completely regular, hereditarily separable, not perfectly normal. Does there
 exist a topological space that is completely regular, is hereditarily separable, and is not
@@ -4236,7 +4236,7 @@ def Curated100Frontier7698 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.BiconnectedSpace X ∧
     ¬(TopologyByExample.FixedPointProperty X) ∧
-    ¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))
+    (¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)))
 
 /-- TBE-OP-7699: Space: biconnected, not fixed-point property, not sequential. Does there exist a
 topological space that is biconnected, does not have the fixed-point property, and is not
@@ -4251,7 +4251,7 @@ def Curated100Frontier7699 : Prop :=
 topological space that is linearly orderable, is simply connected, and is not sequential? -/
 def Curated100Frontier7700 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     SimplyConnectedSpace X ∧
     ¬(SequentialSpace X)
 
@@ -4288,7 +4288,7 @@ def Curated100Frontier7704 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CWComplexSpace X ∧
     TopologyByExample.RigidSpace X ∧
-    ¬(∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder)
+    (¬(∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder))
 
 /-- TBE-OP-7705: Space: functionally Hausdorff, hereditarily separable, not hereditarily Lindelöf.
 Does there exist a topological space that is functionally Hausdorff, is hereditarily separable,
@@ -4491,7 +4491,7 @@ def Curated100Frontier7727 : Prop :=
 that is linearly orderable, is rigid, and is not compact? -/
 def Curated100Frontier7728 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     TopologyByExample.RigidSpace X ∧
     ¬(CompactSpace X)
 
@@ -4537,7 +4537,7 @@ def Curated100Frontier7733 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.HasDispersionPoint X ∧
     ¬(TopologyByExample.FixedPointProperty X) ∧
-    ¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)
+    (¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X))
 
 /-- TBE-OP-7734: Space: rigid, submetrizable, not Lindelöf. Does there exist a topological space
 that is rigid, is submetrizable, and is not Lindelöf? -/
@@ -4579,7 +4579,7 @@ def Curated100Frontier7738 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.HasDispersionPoint X ∧
     TopologyByExample.RigidSpace X ∧
-    ¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))
+    (¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)))
 
 /-- TBE-OP-7739: Space: KC square, locally relatively compact, not semiregular. Does there exist a
 topological space that has a KC square, is locally relatively compact, and is not semiregular? -/
@@ -4666,7 +4666,7 @@ def Curated100Frontier7748 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.HasCountableDispersionSet X ∧
     TopologyByExample.RigidSpace X ∧
-    ¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)
+    (¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X))
 
 /-- TBE-OP-7749: Space: hereditarily separable, semiregular, not metacompact. Does there exist a
 topological space that is hereditarily separable, is semiregular, and is not metacompact? -/
@@ -4723,7 +4723,7 @@ space? -/
 def Curated100Frontier7755 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ExtremallyDisconnected X ∧
-    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder ∧
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∧
     ¬(BaireSpace X)
 
 /-- TBE-OP-7756: Space: rigid, sequentially discrete, not Baire. Does there exist a topological
@@ -4783,7 +4783,7 @@ not limit point compact, and is not realcompact? -/
 def Curated100Frontier7762 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.AdmitsTopologicalGroupStructure X ∧
-    ¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) ∧
+    (¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))) ∧
     ¬(TopologyByExample.RealcompactSpace X)
 
 /-- TBE-OP-7763: Space: hereditarily separable, realcompact, not normal. Does there exist a

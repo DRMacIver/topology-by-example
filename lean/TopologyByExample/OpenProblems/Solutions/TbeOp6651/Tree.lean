@@ -1031,7 +1031,7 @@ theorem op8201 : Curated100Frontier8201 :=
 
 /-- TBE-OP-8234 follows from the rigid tree layer. -/
 theorem op8234 : Curated100Frontier8234 :=
-  ⟨X, inferInstance, has_fullyNormal.1, has_fullyNormal.2, has_sequentiallyDiscrete, no_baire⟩
+  ⟨X, inferInstance, has_fullyNormal, has_sequentiallyDiscrete, no_baire⟩
 
 /-- TBE-OP-8235 follows from the rigid tree layer. -/
 theorem op8235 : Curated100Frontier8235 :=
@@ -1051,7 +1051,7 @@ theorem op8276 : Curated100Frontier8276 :=
 
 /-- TBE-OP-8281 follows from the rigid tree layer. -/
 theorem op8281 : Curated100Frontier8281 :=
-  ⟨X, inferInstance, has_extremallyDisconnected, has_fullyNormal.1, has_fullyNormal.2, no_baire⟩
+  ⟨X, inferInstance, has_extremallyDisconnected, has_fullyNormal, no_baire⟩
 
 /-- TBE-OP-8291 follows from the rigid tree layer. -/
 theorem op8291 : Curated100Frontier8291 :=
@@ -1083,7 +1083,7 @@ theorem op8326 : Curated100Frontier8326 :=
 
 /-- TBE-OP-8328 follows from the rigid tree layer. -/
 theorem op8328 : Curated100Frontier8328 :=
-  ⟨X, inferInstance, has_anticompact, has_fullyNormal.1, has_fullyNormal.2, no_baire⟩
+  ⟨X, inferInstance, has_anticompact, has_fullyNormal, no_baire⟩
 
 /-- TBE-OP-8329 follows from the rigid tree layer. -/
 theorem op8329 : Curated100Frontier8329 :=
@@ -1103,7 +1103,7 @@ theorem op8390 : Curated100Frontier8390 :=
 
 /-- TBE-OP-8394 follows from the rigid tree layer. -/
 theorem op8394 : Curated100Frontier8394 :=
-  ⟨X, inferInstance, has_fullyNormal.1, has_fullyNormal.2, has_rigid, no_baire⟩
+  ⟨X, inferInstance, has_fullyNormal, has_rigid, no_baire⟩
 
 /-- TBE-OP-8395 follows from the rigid tree layer. -/
 theorem op8395 : Curated100Frontier8395 :=

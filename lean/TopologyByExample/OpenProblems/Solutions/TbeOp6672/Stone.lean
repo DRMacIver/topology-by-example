@@ -212,7 +212,7 @@ theorem op6799 : Curated100Frontier6799 :=
 
 /-- TBE-OP-6890 follows from the rigid extension of the Stone–Čech compactification. -/
 theorem op6890 : Curated100Frontier6890 :=
-  ⟨Stone, inferInstance, has_fullyNormal.1, has_fullyNormal.2, has_rigid,
+  ⟨Stone, inferInstance, has_fullyNormal, has_rigid,
     no_hereditarilySeparable⟩
 
 /-- TBE-OP-7059 follows from the rigid extension of the Stone–Čech compactification. -/
@@ -257,7 +257,7 @@ theorem op7120 : Curated100Frontier7120 :=
 
 /-- TBE-OP-7129 follows from the rigid extension of the Stone–Čech compactification. -/
 theorem op7129 : Curated100Frontier7129 :=
-  ⟨Stone, inferInstance, Stone.containsBetaNat, has_fullyNormal.1, has_fullyNormal.2, has_rigid⟩
+  ⟨Stone, inferInstance, Stone.containsBetaNat, has_fullyNormal, has_rigid⟩
 
 /-- TBE-OP-7130 follows from the rigid extension of the Stone–Čech compactification. -/
 theorem op7130 : Curated100Frontier7130 :=
@@ -293,7 +293,7 @@ theorem op7166 : Curated100Frontier7166 :=
 
 /-- TBE-OP-7195 follows from the rigid extension of the Stone–Čech compactification. -/
 theorem op7195 : Curated100Frontier7195 :=
-  ⟨Stone, inferInstance, has_fullyNormal.1, has_fullyNormal.2, has_rigid,
+  ⟨Stone, inferInstance, has_fullyNormal, has_rigid,
     Stone.not_countablyTight⟩
 
 /-- TBE-OP-7196 follows from the rigid extension of the Stone–Čech compactification. -/
@@ -314,7 +314,7 @@ theorem op7534 : Curated100Frontier7534 :=
 
 /-- TBE-OP-7541 follows from the rigid extension of the Stone–Čech compactification. -/
 theorem op7541 : Curated100Frontier7541 :=
-  ⟨Stone, inferInstance, has_fullyNormal.1, has_fullyNormal.2, has_rigid, no_completelyNormal⟩
+  ⟨Stone, inferInstance, has_fullyNormal, has_rigid, no_completelyNormal⟩
 
 /-- TBE-OP-7550 follows from the rigid extension of the Stone–Čech compactification. -/
 theorem op7550 : Curated100Frontier7550 :=

@@ -325,7 +325,7 @@ theorem op6809 : Curated100Frontier6809 :=
 
 /-- TBE-OP-6829 follows from the large rigid tree. -/
 theorem op6829 : Curated100Frontier6829 :=
-  ⟨X, inferInstance, has_fullyNormal.1, has_fullyNormal.2, has_rigid, no_lindelof⟩
+  ⟨X, inferInstance, has_fullyNormal, has_rigid, no_lindelof⟩
 
 /-- TBE-OP-6831 follows from the large rigid tree. -/
 theorem op6831 : Curated100Frontier6831 :=
@@ -385,7 +385,7 @@ theorem op6906 : Curated100Frontier6906 :=
 
 /-- TBE-OP-6907 follows from the large rigid tree. -/
 theorem op6907 : Curated100Frontier6907 :=
-  ⟨X, inferInstance, has_fullyNormal.1, has_fullyNormal.2, has_rigid, no_separable⟩
+  ⟨X, inferInstance, has_fullyNormal, has_rigid, no_separable⟩
 
 /-- TBE-OP-6917 follows from the large rigid tree. -/
 theorem op6917 : Curated100Frontier6917 :=
@@ -417,7 +417,7 @@ theorem op6986 : Curated100Frontier6986 :=
 
 /-- TBE-OP-6988 follows from the large rigid tree. -/
 theorem op6988 : Curated100Frontier6988 :=
-  ⟨X, inferInstance, has_fullyNormal.1, has_fullyNormal.2, has_rigid, no_ccc⟩
+  ⟨X, inferInstance, has_fullyNormal, has_rigid, no_ccc⟩
 
 /-- TBE-OP-6990 follows from the large rigid tree. -/
 theorem op6990 : Curated100Frontier6990 :=
@@ -457,7 +457,7 @@ theorem op7064 : Curated100Frontier7064 :=
 
 /-- TBE-OP-7070 follows from the large rigid tree. -/
 theorem op7070 : Curated100Frontier7070 :=
-  ⟨X, inferInstance, has_fullyNormal.1, has_fullyNormal.2, has_rigid, no_weightAtMostC⟩
+  ⟨X, inferInstance, has_fullyNormal, has_rigid, no_weightAtMostC⟩
 
 /-- TBE-OP-7071 follows from the large rigid tree. -/
 theorem op7071 : Curated100Frontier7071 :=
@@ -485,7 +485,7 @@ theorem op7124 : Curated100Frontier7124 :=
 
 /-- TBE-OP-7128 follows from the large rigid tree. -/
 theorem op7128 : Curated100Frontier7128 :=
-  ⟨X, inferInstance, has_fullyNormal.1, has_fullyNormal.2, has_rigid, no_small_cardinality⟩
+  ⟨X, inferInstance, has_fullyNormal, has_rigid, no_small_cardinality⟩
 
 /-- TBE-OP-7150 follows from the large rigid tree. -/
 theorem op7150 : Curated100Frontier7150 :=
@@ -917,7 +917,7 @@ theorem op9071 : Curated100Frontier9071 :=
 
 /-- TBE-OP-9196 follows from the large rigid tree. -/
 theorem op9196 : Curated100Frontier9196 :=
-  ⟨X, inferInstance, has_fullyNormal.1, has_fullyNormal.2, has_perfectlyNormal, no_tight⟩
+  ⟨X, inferInstance, has_fullyNormal, has_perfectlyNormal, no_tight⟩
 
 /-- TBE-OP-9234 follows from the large rigid tree. -/
 theorem op9234 : Curated100Frontier9234 :=
@@ -1033,7 +1033,7 @@ theorem op10121 : Curated100Frontier10121 :=
 
 /-- TBE-OP-10132 follows from the large rigid tree. -/
 theorem op10132 : Curated100Frontier10132 :=
-  ⟨X, inferInstance, has_fullyNormal.1, has_fullyNormal.2, has_submetrizable, no_tight⟩
+  ⟨X, inferInstance, has_fullyNormal, has_submetrizable, no_tight⟩
 
 /-- TBE-OP-10361 follows from the large rigid tree. -/
 theorem op10361 : Curated100Frontier10361 :=

@@ -415,7 +415,7 @@ theorem op8606 : Curated100Frontier8606 :=
 
 /-- TBE-OP-8630 follows from the large Erdős star. -/
 theorem op8630 : Curated100Frontier8630 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_fullyNormal.1, has_fullyNormal.2,
+  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_fullyNormal,
     LargeStar.not_cardinal_le⟩
 
 /-- TBE-OP-8725 follows from the large Erdős star. -/
@@ -428,8 +428,7 @@ theorem op8788 : Curated100Frontier8788 :=
 
 /-- TBE-OP-8946 follows from the large Erdős star. -/
 theorem op8946 : Curated100Frontier8946 :=
-  ⟨LargeStar, inferInstance, has_biconnected, has_fullyNormal.1,
-    has_fullyNormal.2, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, has_biconnected, has_fullyNormal, LargeStar.not_cardinal_le⟩
 
 /-- TBE-OP-9148 follows from the large Erdős star. -/
 theorem op9148 : Curated100Frontier9148 :=
@@ -442,13 +441,12 @@ theorem op9150 : Curated100Frontier9150 :=
 
 /-- TBE-OP-9193 follows from the large Erdős star. -/
 theorem op9193 : Curated100Frontier9193 :=
-  ⟨LargeStar, inferInstance, has_fullyNormal.1, has_fullyNormal.2, LargeStar.hasDispersionPoint,
+  ⟨LargeStar, inferInstance, has_fullyNormal, LargeStar.hasDispersionPoint,
     LargeStar.not_cardinal_le⟩
 
 /-- TBE-OP-9228 follows from the large Erdős star. -/
 theorem op9228 : Curated100Frontier9228 :=
-  ⟨LargeStar, inferInstance, has_biconnected, has_fullyNormal.1,
-    has_fullyNormal.2, no_weightAtMostC⟩
+  ⟨LargeStar, inferInstance, has_biconnected, has_fullyNormal, no_weightAtMostC⟩
 
 /-- TBE-OP-9307 follows from the large Erdős star. -/
 theorem op9307 : Curated100Frontier9307 :=
@@ -469,7 +467,7 @@ theorem op9853 : Curated100Frontier9853 :=
 
 /-- TBE-OP-9858 follows from the large Erdős star. -/
 theorem op9858 : Curated100Frontier9858 :=
-  ⟨LargeStar, inferInstance, has_fullyNormal.1, has_fullyNormal.2, LargeStar.hasDispersionPoint,
+  ⟨LargeStar, inferInstance, has_fullyNormal, LargeStar.hasDispersionPoint,
     no_weightAtMostC⟩
 
 /-- TBE-OP-10587 follows from the large Erdős star. -/

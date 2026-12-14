@@ -71,7 +71,7 @@ theorem op9760 : Curated100Frontier9760 :=
 /-- The discrete label space answers TBE-OP-9990. -/
 theorem op9990 : Curated100Frontier9990 := by
   obtain ⟨o, ho⟩ := discrete_linearlyOrderable (X := Labels)
-  exact ⟨Labels, inferInstance, o, ho, labels_realcompact, large⟩
+  exact ⟨Labels, inferInstance, ⟨o, ho⟩, labels_realcompact, large⟩
 
 /-- The discrete label space answers TBE-OP-10240. -/
 theorem op10240 : Curated100Frontier10240 :=
