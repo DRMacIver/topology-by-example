@@ -1,0 +1,18 @@
+problem_id: TBE-OP-6404
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ContactLimits.op6404
+notes: >-
+  Use the contact graph for the product of S₃ with the direct sum of countably
+  many groups of order two. Repeat finite colour patterns at pairs of central
+  translates whose product fails a fixed colour test. Deleting sets missed by
+  countably many free ultrafilters preserves the graph and its translation
+  action while making compact subsets finite. Thus the translations converge
+  to the identity along a filter in the compact-open topology but their
+  products do not. Adjoin two isolated points and swap them while translating
+  the connected component to obtain a fixed-point-free homeomorphism. The
+  countable nontrivial connected component rules out metrizability.

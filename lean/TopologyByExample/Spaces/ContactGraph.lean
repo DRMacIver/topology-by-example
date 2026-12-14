@@ -6,6 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.IncidenceExamples
+public import Mathlib.GroupTheory.Subgroup.Center
 
 /-!
 # A graph with an action of an incidence group
@@ -14,7 +15,8 @@ Attach a private leaf to each point of a point-block incidence graph.
 The optional apex, indexed by a subsingleton type, is adjacent to every vertex.
 The leaves distinguish points from blocks even if the incidence graph admits dualities.
 
-This file was written by Codex (OpenAI GPT-6.3 Astra) under the direction of Evgenii Pavlov.
+This file was written by Codex (OpenAI GPT-6.3 Astra and GPT-6) under the direction of
+Evgenii Pavlov.
 -/
 
 @[expose] public section
@@ -66,13 +68,10 @@ theorem touch_shift (g : M.G) (x y : V M A) :
 /-- A state is a nonempty set of colours avoiding the two opposite colours together. -/
 def Legal (s : Set (Fin 4)) : Prop := s.Nonempty ∧ ¬ (0 ∈ s ∧ 2 ∈ s)
 
-/-- The local constraints on a colouring. The fourth colour marks the point at the
-identity among point vertices. Leaves have no such restriction. -/
+/-- The local constraints shared by both kinds of colourings. -/
 structure Valid (c : V M A → Set (Fin 4)) : Prop where
   legal : ∀ x, Legal (c x)
   compatible : ∀ x y, Touch x y → 0 ∈ c x → 2 ∉ c y
-  marker : ∀ g, 3 ∈ c (.pt g) ↔ g = 1
-  root : c (.pt 1) = {3}
   apex : ∀ a, c (.apex a) = {1}
 
 /-- Finite shift tests will generate the topology. The leaf orbit realizes all finite
@@ -85,5 +84,18 @@ structure Paint (M : Model) (A : Type) where
   apart : ∀ x y, ¬Touch x y → ∃ g : M.G, c (shift g x) = {0} ∧ c (shift g y) = {2}
   rich : ∀ (T : Set M.G), T.Finite → ∀ d : M.G → Set (Fin 4),
     (∀ t ∈ T, Legal (d t)) → ∃ b : M.G, ∀ t ∈ T, c (.leaf (t * b)) = d t
+
+/-- The fourth colour marks just the identity among point vertices. -/
+def Paint.Marked (P : Paint M A) : Prop :=
+  (∀ g, 3 ∈ P.c (.pt g) ↔ g = 1) ∧ P.c (.pt 1) = {3}
+
+/-- Two central translations reproduce every prescribed finite window but their product
+changes the colour at the identity. Both translations can avoid a prescribed finite set. -/
+def Paint.Recurrent (P : Paint M A) : Prop :=
+  P.c (.pt 1) = {3} ∧
+    ∀ T : Set (V M A), T.Finite → ∀ F : Set M.G, F.Finite →
+      ∃ a b : M.G, (∀ g, a * g = g * a) ∧ (∀ g, b * g = g * b) ∧ a ∉ F ∧ b ∉ F ∧
+        (∀ x ∈ T, P.c (shift a x) = P.c x ∧ P.c (shift b x) = P.c x) ∧
+        P.c (shift (a * b) (.pt 1)) = {1}
 
 end TopologyByExample.Spaces.ContactGraph
