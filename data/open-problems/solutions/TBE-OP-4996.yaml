@@ -14,3 +14,4 @@ notes: >
   horizontal translations and the antiperiodic vertical shear `(x, y) |-> (x, y + b cos(pi x))`)
   whose fundamental group `Z rtimes Z` is infinite and non-abelian, hence cannot admit a
   topological group structure by Eckmann-Hilton.
+points: 20

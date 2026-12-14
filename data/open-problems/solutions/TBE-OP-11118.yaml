@@ -13,3 +13,4 @@ notes: >
   Equips `X = (Set (Set R) -> Z)` with the upper-set Alexandrov topology of the pointwise partial
   order. Pointwise translation makes `X` homogeneous, pointwise `max` makes `X` hyperconnected,
   and `T_0`-separation forces `2^{2^c} <= #X <= 2^{w(X)}`, so `w(X) > c`.
+points: 10

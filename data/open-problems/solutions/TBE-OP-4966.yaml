@@ -14,3 +14,4 @@ notes: >
   TopologyByExample.Spaces.KleinBottle: a compact connected 2-dimensional CW-complex with
   torsion-free fundamental group π₁(K) ≅ ℤ ⋊ ℤ and first integral homology H₁(K; ℤ) ≅ ℤ ⊕ ℤ/2ℤ
   containing an element of order 2.
+points: 20
