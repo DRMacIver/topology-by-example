@@ -298,6 +298,7 @@ jobs:
 
       # Warnings, including Mathlib's standard linter set, are errors. Modules that are up to date
       # replay their stored messages, so an old warning fails the build as a new one does.
+      # --fail-fast stops scheduling new modules after the first error, so a failing build ends early.
       - name: lake build --wfail
         id: build
         if: steps.scope.outputs.build == 'true'
@@ -309,7 +310,7 @@ jobs:
             python3 ../tools/lean_build_profile.py --cold --threads "$(nproc)" \
               --output ../work/lean-build-profile
           else
-            lake build --wfail
+            lake build --wfail --fail-fast
           fi
 
       # The 32-coordinate classification is a separate Lake target while being
