@@ -149,3 +149,14 @@ def test_a_credit_change_at_the_same_value_is_reported_not_failed():
     now = {"P1": _rec("P1", points=30, contributor="B", model="N")}
     errors, notes = tool.check(base, cat, now, cat)
     assert errors == [] and notes == ["P1: credit changed from A (M) to B (N) at 30 points"]
+
+
+def test_a_record_merged_unpinned_is_noted_but_a_new_one_must_pin():
+    cat = _catalogue()
+    rated = problem_points("B", "D2")
+    # Unpinned on the base and unchanged (its pull request predates pinning): a note, not an error.
+    errors, notes = tool.check({"P1": _rec("P1")}, cat, {"P1": _rec("P1")}, cat)
+    assert errors == [] and any("unpinned" in n and str(rated) in n for n in notes)
+    # A record new in this change must pin its award.
+    errors, _ = tool.check({}, cat, {"P1": _rec("P1")}, cat)
+    assert len(errors) == 1
