@@ -872,6 +872,7 @@ public import TopologyByExample.Theorems.BiconnectedProducts
 public import TopologyByExample.Theorems.BiconnectedSmallNormal
 public import TopologyByExample.Theorems.BiconnectedStrong
 public import TopologyByExample.Theorems.BiconnectedT0
+public import TopologyByExample.Theorems.BiconnectedWellFiltered
 public import TopologyByExample.Theorems.BinaryCW
 public import TopologyByExample.Theorems.BinaryClosedTree
 public import TopologyByExample.Theorems.BinaryHomology
