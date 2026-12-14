@@ -10,6 +10,7 @@ template variable, and (after writing) any internal link or anchor that does not
 
 from __future__ import annotations
 
+import contextlib
 import dataclasses
 import functools
 import hashlib
@@ -424,6 +425,10 @@ class BibBacklink:
     locator: str = ""
 
 
+#: how many derived rows of expressions (examples of studies) a site keeps at a time
+EXPRESSION_ROWS_KEPT = 256
+
+
 @dataclass
 class RowView:
     row: str
@@ -434,7 +439,6 @@ class RowView:
     expression: Expr | None = None
     requires: tuple[str, ...] = ()
     refutation_axioms: tuple[str, ...] = ()
-    used_theorems: set[str] = field(default_factory=set)
     forbidden: frozenset[int] = frozenset()  # for a refuted row: the columns the theorem forbids
     awaiting: list[tuple[str, str]] = field(default_factory=list)  # expected: (kind, id) not yet in Lean
 
@@ -478,7 +482,9 @@ class OccurringView:
     basic: bool
     kind: str  # witness / expected
     awaiting: list[tuple[str, str]] = field(default_factory=list)
-    used_theorems: set[str] = field(default_factory=set)
+    #: the theorems used at the example's operator nodes (one tuple shared by the examples that use
+    #: the same theorems)
+    used_theorems: tuple[str, ...] = ()
 
     @property
     def summands(self) -> int:
@@ -632,13 +638,12 @@ class Site:
             if self.monograph_by_slice:
                 # Archived non-monograph slices stay in content/slices/ and Lean, but only
                 # monograph-backed slices are published on the site.
-                prev_rows = self.full.__dict__.get("_rows")
+                unrestricted = self.full
                 self.full = dataclasses.replace(
                     self.full,
                     slices={sid: sl for sid, sl in self.full.slices.items() if sid in self.monograph_by_slice},
                 )
-                if prev_rows is not None:
-                    self.full.__dict__["_rows"] = prev_rows
+                self.full.share_derived_caches(unrestricted)
         self.src = sources
         self.repo_root = repo_root.resolve()
         lean_dir = config.lean_dir
@@ -694,6 +699,9 @@ class Site:
         self._resolve_lean_links()
         if not config.full_lean_pages:
             self._compact_lean_modules()
+        # Only a module's own page shows its proofs: each is read again when that page renders.
+        for m in self.lean_modules:
+            m.release_proofs()
 
     def _init_rendering(self) -> None:
         """The body renderer and the template environment (not pickled: :meth:`__getstate__`)."""
@@ -754,7 +762,7 @@ class Site:
             and not any(sc.status != "lean" for sp in full.spaces.values() for sc in sp.conditions.values())
         )
         if pub_matches_full:
-            pub.__dict__["_rows"] = full._rows
+            pub.share_derived_caches(full)
         if self.drafts:
             self.c = full
         else:
@@ -763,7 +771,7 @@ class Site:
                                          families={fid: f for fid, f in pub.families.items()
                                                    if any(pub.spaces[s].family == fid for s in listed)})
             if not ex.spaces:
-                self.c.__dict__["_rows"] = pub._rows
+                self.c.share_derived_caches(pub)
             else:
                 self.c._rows.update(pub._rows)  # rows already derived from the Lean-verified material
         c = self.c
@@ -793,6 +801,7 @@ class Site:
         self.family_order = list(dict.fromkeys(c.spaces[s].family for s in self.space_order if c.spaces[s].family))
         self.rows: dict[str, list[RowView]] = {}
         self.studies: dict[str, StudyView] = {}
+        self._theorem_sets: dict[tuple[str, ...], tuple[str, ...]] = {}
         self._results: dict[str, dict[int, Any]] = {}
         self._sparse_status: dict[str, dict] = {}
         for sid, s in sorted(full.slices.items()):
@@ -828,6 +837,12 @@ class Site:
                         ex.rows_open.append((sid, v.row))
                     if isinstance(res, Open):
                         ex.rows_explained.append((sid, v.row, res.problem))
+            # The rows of this study's examples are not wanted again until its pages render,
+            # which derives the few it shows.
+            for content in (full, self.pub, c):
+                content._rows.trim_expressions(EXPRESSION_ROWS_KEPT)
+        for content in (full, self.pub, c):
+            content._rows.max_expressions = EXPRESSION_ROWS_KEPT
         published = [x for x in c.slices if not c.slices[x].in_progress]
         #: the studies the front page presents, in order (``study_order``); ``featured_slice`` limits it to one
         self.front_studies = self.study_order(published or list(c.slices))
@@ -1484,8 +1499,6 @@ class Site:
             rv.forbidden = frozenset(s.properties.index(p) for p, _ in t.forbidden())
         if witness is not None:
             rv.expression, rv.requires = witness.expression, witness.requires
-            if rv.verified or self.drafts:
-                rv.used_theorems = self._used_theorems(witness.expression)
         return rv
 
     def _study_view(self, s, views: list[RowView], imp: list[ImpossibleView], *,
@@ -1588,7 +1601,7 @@ class Site:
             kind, awaiting = cls.kind, cls.awaiting
         else:
             kind, awaiting = rv.kind, rv.awaiting
-        used = self._used_theorems(e) if (kind == "witness" or self.drafts) else set()
+        used = self._used_theorems(e) if (kind == "witness" or self.drafts) else ()
         return OccurringView(rv, e, basic, kind, awaiting, used)
 
     def problem_combinations(self, s, row: str) -> list[tuple[str, str, tuple[tuple[str, bool], ...]]]:
@@ -1609,10 +1622,10 @@ class Site:
                     out.append((key, pid, tuple(sorted(cl, key=lambda lit: idx[lit[0]]))))
         return out
 
-    def _used_theorems(self, e: Expr) -> set[str]:
-        """The theorems used at a witness's operator nodes."""
+    def _used_theorems(self, e: Expr) -> tuple[str, ...]:
+        """The theorems used at a witness's operator nodes, sorted."""
         if isinstance(e, SolutionExpression):
-            return set()
+            return ()
         c = self.c
         axioms = sorted({a for x in expr_leaves(e) for a in space_requirements(self.full, x)})
         used: set[str] = set()
@@ -1627,7 +1640,8 @@ class Site:
                 walk(a)
 
         walk(e)
-        return used
+        ids = tuple(sorted(used))
+        return self._theorem_sets.setdefault(ids, ids)
 
     def listed(self, kind: str, rid: str) -> bool:
         try:
@@ -2696,7 +2710,8 @@ class Site:
                             show(target[0].page, target[1].anchor)
                         break
         for name, m in compact.items():
-            compact_module(m, shown[m.page], (self.repo_root / m.path).read_bytes())
+            compact_module(m, shown[m.page], None if m.source_file is not None
+                           else (self.repo_root / m.path).read_bytes())
 
     def _lean_target(self, name: str | None, subject: tuple[str, str] | None, where: str) -> tuple[str, str] | None:
         """(module page, anchor) for a content item proved by ``name`` (a declaration, or
@@ -4984,8 +4999,10 @@ class Site:
     def render_html(self, path: str, template: str, **ctx: Any) -> str:
         """The HTML of the page at ``path``."""
         root = "../" * path.count("/")
+        module = ctx.get("module") if template == "lean_module.html" else None
         try:
-            html = self.env.get_template(template).render(root=root, page_path=path, **ctx)
+            with module.proofs() if module is not None else contextlib.nullcontext():
+                html = self.env.get_template(template).render(root=root, page_path=path, **ctx)
         except TemplateError as exc:
             raise SiteError(f"{path}: template {template}: {exc.__class__.__name__}: {exc}") from exc
         return self._mathjax(html, root, force=(path == "grid.html" and self.grid_has_math))
