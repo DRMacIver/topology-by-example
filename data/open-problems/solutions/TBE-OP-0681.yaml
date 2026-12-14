@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0681
+resolution: disproved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ComponentQuotient.op0681
+notes: >-
+  For Question 5.10 of Dikranjan, He and Peng (QAGT 42, p. 98), let the countable-support
+  subgroup B of the Boolean cube on the reals swap pairs of circles in a torus A.
+  Conjugating a fixed element of A recovers every coordinate of B, forcing minimality of
+  the semidirect product. Every sequence lies in a compact subspace. Its identity component
+  is A. The quotient B misses the nontrivial constant element of its completion and fails
+  minimality. The countable-support argument adapts Deklan Webster’s solution to 0327.
