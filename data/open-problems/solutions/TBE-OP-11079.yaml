@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11079
+resolved: true
+answer: "false"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11079.not_curated100Frontier11079"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11079.lean"
+notes: >
+  Proves that every hyperconnected (`PreirreducibleSpace`) space with a countable dispersion set
+  `D` is separable: if `D` is not dense, `(closure D)^c` is a nonempty open preconnected subset of
+  `D^c`, hence a singleton `{u_0}`, which is open and nonempty in a hyperconnected space and thus
+  dense. Reusable theorem in `TopologyByExample.Theorems.HyperconnectedDispersion`.
