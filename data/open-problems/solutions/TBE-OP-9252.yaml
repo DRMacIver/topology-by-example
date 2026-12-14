@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9252
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ColumnExamples.op9252
+notes: >-
+  Refine the rigid dendrite by opening disjoint columns and the complements of
+  small sets. Every continuous real function is continuous for the original
+  compact topology and hence bounded. The levels, the reserved Cantor copy and
+  the remaining points give a countable cover by nowhere dense sets.

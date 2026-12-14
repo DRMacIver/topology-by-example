@@ -433,20 +433,17 @@ rule out parallelism, or to run a single test or a small file without starting a
 core). To run with xdist not loaded at all, `-p no:xdist` also needs `-o addopts="-ra"` (or
 other options without `-n`/`--dist`). `tests/conftest.py`
 supplies the scheduler: each group of tests runs in one worker, a test's group is its file (so
-a module-scoped fixture is built once), except that the published-build and drafts-build tests
-of `test_site_data.py` form two groups (so the two builds run in parallel) and a few single
-slow tests get groups of their own; the heavy groups start first. (`xdist_group` marks have no
+a module-scoped fixture is built once), except that a few single slow tests get groups of
+their own; the heavy groups start first. (`xdist_group` marks have no
 effect: xdist 3.8 cannot tag pytest 9.2's node ids.)
 
-The full suite includes real-data frontier enumeration, one strict published site build and
-one complete drafts build; keep both modes. Each build checks every page and link (the builder
-fails on any problem; `BuildResult.checked_pages` is the number of pages its check resolved);
-the published build, with `scan_resources=True`, makes the external-resource scan from the same
-parse. (A partial drafts fixture, without the Lean pages, was tried on 2026-12-05 and reverted:
-the drafts Lean pages differ from the published ones, and with the parallel build the complete
-drafts build cost no suite wall time: 90.4 s vs 89.3 s with `-n auto`, 96.2 s vs 97.4 s with
-`-n 4`.) Site builds started from the tests use `$TBX_SITE_JOBS` processes; under xdist
-`tests/conftest.py` sets it, unless set, to a third of the CPUs (at least 2). The suite
+The full suite includes one strict build of the published site (`tests/test_site_data.py`). The
+build checks every page and link (the builder fails on any problem; `BuildResult.checked_pages`
+is the number of pages its check resolved) and, with `scan_resources=True`, makes the
+external-resource scan from the same parse. The draft mode is tested on the synthetic fixture
+only. Site builds started from the tests use `$TBX_SITE_JOBS` processes; under xdist
+`tests/conftest.py` sets it, unless set, to 1, because each render process holds its own copy
+of the site (about 3 GB). The suite
 also covers canonical validation, the grid, all study checks, pinned source
 differences, and exact bytes for ContentCheck, SliceCheck and MathlibCheck. A passing full
 run supplies those local gates without rerunning the equivalent standalone commands on

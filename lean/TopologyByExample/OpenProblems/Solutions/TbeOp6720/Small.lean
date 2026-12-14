@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp6720
+public import TopologyByExample.Spaces.DiscreteErdosStars
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
@@ -34,34 +34,37 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp6720.Small
 
 open FrontierMined
 
-private theorem has_biconnected : BiconnectedSpace RealcompactStar := by
-  have := RealcompactStar.hasDispersionPoint
+/-- The Erdős star over the discrete power set of the reals. -/
+private abbrev SmallStar := PowerSetErdosStar
+
+private theorem has_biconnected : BiconnectedSpace SmallStar := by
+  have := PowerSetErdosStar.hasDispersionPoint
   exact inferInstance
 
-private theorem no_hereditarilyLindelof : ¬(HereditarilyLindelofSpace RealcompactStar) := by
+private theorem no_hereditarilyLindelof : ¬(HereditarilyLindelofSpace SmallStar) := by
   intro h
   have := h
-  apply RealcompactStar.not_ccc
+  apply PowerSetErdosStar.not_ccc
   exact countableChainCondition_of_hereditarilyLindelofSpace
 
-private theorem has_metrizable : MetrizableSpace RealcompactStar := by
-  have := RealcompactStar.isCompletelyMetrizableSpace
+private theorem has_metrizable : MetrizableSpace SmallStar := by
+  have := PowerSetErdosStar.isCompletelyMetrizableSpace
   exact metrizableSpace_of_isCompletelyMetrizableSpace
 
-private theorem no_separable : ¬(SeparableSpace RealcompactStar) := by
+private theorem no_separable : ¬(SeparableSpace SmallStar) := by
   intro h
   have := h
-  apply RealcompactStar.not_ccc
+  apply PowerSetErdosStar.not_ccc
   exact countableChainCondition_of_separableSpace
 
-private theorem no_lindelof : ¬(LindelofSpace RealcompactStar) := by
+private theorem no_lindelof : ¬(LindelofSpace SmallStar) := by
   intro h
   have := has_metrizable
   have := h
   apply no_separable
   exact inferInstance
 
-private theorem no_hereditarilySeparable : ¬(HereditarilySeparableSpace RealcompactStar) := by
+private theorem no_hereditarilySeparable : ¬(HereditarilySeparableSpace SmallStar) := by
   intro h
   have := h
   apply no_separable
@@ -69,65 +72,65 @@ private theorem no_hereditarilySeparable : ¬(HereditarilySeparableSpace Realcom
 
 /-- TBE-OP-8285 follows from the realcompact Erdős star. -/
 theorem op8285 : Curated100Frontier8285 :=
-  ⟨RealcompactStar, inferInstance, has_biconnected,
-    RealcompactStar.realcompactSpace, no_hereditarilyLindelof⟩
+  ⟨SmallStar, inferInstance, has_biconnected,
+    PowerSetErdosStar.realcompactSpace, no_hereditarilyLindelof⟩
 
 /-- TBE-OP-8549 follows from the realcompact Erdős star. -/
 theorem op8549 : Curated100Frontier8549 :=
-  ⟨RealcompactStar, inferInstance, has_biconnected, RealcompactStar.realcompactSpace, no_lindelof⟩
+  ⟨SmallStar, inferInstance, has_biconnected, PowerSetErdosStar.realcompactSpace, no_lindelof⟩
 
 /-- TBE-OP-8742 follows from the realcompact Erdős star. -/
 theorem op8742 : Curated100Frontier8742 :=
-  ⟨RealcompactStar, inferInstance, RealcompactStar.hasDispersionPoint,
-    RealcompactStar.realcompactSpace, no_hereditarilyLindelof⟩
+  ⟨SmallStar, inferInstance, PowerSetErdosStar.hasDispersionPoint,
+    PowerSetErdosStar.realcompactSpace, no_hereditarilyLindelof⟩
 
 /-- TBE-OP-9015 follows from the realcompact Erdős star. -/
 theorem op9015 : Curated100Frontier9015 :=
-  ⟨RealcompactStar, inferInstance, has_biconnected,
-    RealcompactStar.realcompactSpace, no_hereditarilySeparable⟩
+  ⟨SmallStar, inferInstance, has_biconnected,
+    PowerSetErdosStar.realcompactSpace, no_hereditarilySeparable⟩
 
 /-- TBE-OP-9123 follows from the realcompact Erdős star. -/
 theorem op9123 : Curated100Frontier9123 :=
-  ⟨RealcompactStar, inferInstance, RealcompactStar.hasDispersionPoint,
-    RealcompactStar.realcompactSpace, no_lindelof⟩
+  ⟨SmallStar, inferInstance, PowerSetErdosStar.hasDispersionPoint,
+    PowerSetErdosStar.realcompactSpace, no_lindelof⟩
 
 /-- TBE-OP-9553 follows from the realcompact Erdős star. -/
 theorem op9553 : Curated100Frontier9553 :=
-  ⟨RealcompactStar, inferInstance, has_biconnected, RealcompactStar.realcompactSpace, no_separable⟩
+  ⟨SmallStar, inferInstance, has_biconnected, PowerSetErdosStar.realcompactSpace, no_separable⟩
 
 /-- TBE-OP-9620 follows from the realcompact Erdős star. -/
 theorem op9620 : Curated100Frontier9620 :=
-  ⟨RealcompactStar, inferInstance, RealcompactStar.hasDispersionPoint,
-    RealcompactStar.realcompactSpace, no_hereditarilySeparable⟩
+  ⟨SmallStar, inferInstance, PowerSetErdosStar.hasDispersionPoint,
+    PowerSetErdosStar.realcompactSpace, no_hereditarilySeparable⟩
 
 /-- TBE-OP-9793 follows from the realcompact Erdős star. -/
 theorem op9793 : Curated100Frontier9793 :=
-  ⟨RealcompactStar, inferInstance, RealcompactStar.fixedPointProperty,
-    RealcompactStar.realcompactSpace, no_lindelof⟩
+  ⟨SmallStar, inferInstance, PowerSetErdosStar.fixedPointProperty,
+    PowerSetErdosStar.realcompactSpace, no_lindelof⟩
 
 /-- TBE-OP-9812 follows from the realcompact Erdős star. -/
 theorem op9812 : Curated100Frontier9812 :=
-  ⟨RealcompactStar, inferInstance, RealcompactStar.hasDispersionPoint,
-    RealcompactStar.realcompactSpace, RealcompactStar.not_ccc⟩
+  ⟨SmallStar, inferInstance, PowerSetErdosStar.hasDispersionPoint,
+    PowerSetErdosStar.realcompactSpace, PowerSetErdosStar.not_ccc⟩
 
 /-- TBE-OP-9860 follows from the realcompact Erdős star. -/
 theorem op9860 : Curated100Frontier9860 :=
-  ⟨RealcompactStar, inferInstance, RealcompactStar.hasDispersionPoint,
-    RealcompactStar.realcompactSpace, RealcompactStar.not_weightAtMostContinuum⟩
+  ⟨SmallStar, inferInstance, PowerSetErdosStar.hasDispersionPoint,
+    PowerSetErdosStar.realcompactSpace, PowerSetErdosStar.not_weightAtMostContinuum⟩
 
 /-- TBE-OP-10068 follows from the realcompact Erdős star. -/
 theorem op10068 : Curated100Frontier10068 :=
-  ⟨RealcompactStar, inferInstance, has_biconnected, RealcompactStar.realcompactSpace,
-    RealcompactStar.not_weightAtMostContinuum⟩
+  ⟨SmallStar, inferInstance, has_biconnected, PowerSetErdosStar.realcompactSpace,
+    PowerSetErdosStar.not_weightAtMostContinuum⟩
 
 /-- TBE-OP-10092 follows from the realcompact Erdős star. -/
 theorem op10092 : Curated100Frontier10092 :=
-  ⟨RealcompactStar, inferInstance, RealcompactStar.hasDispersionPoint,
-    RealcompactStar.realcompactSpace, no_separable⟩
+  ⟨SmallStar, inferInstance, PowerSetErdosStar.hasDispersionPoint,
+    PowerSetErdosStar.realcompactSpace, no_separable⟩
 
 /-- TBE-OP-10296 follows from the realcompact Erdős star. -/
 theorem op10296 : Curated100Frontier10296 :=
-  ⟨RealcompactStar, inferInstance, has_biconnected,
-    RealcompactStar.realcompactSpace, RealcompactStar.not_ccc⟩
+  ⟨SmallStar, inferInstance, has_biconnected,
+    PowerSetErdosStar.realcompactSpace, PowerSetErdosStar.not_ccc⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp6720.Small

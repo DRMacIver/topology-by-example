@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0978
+resolution: literature_resolution
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TsabanDSpace.not_gruenhageSubparacompact_of_ch"
+forcing_declaration: "TopologyByExample.OpenProblems.Solutions.TsabanDSpace.chConsistent"
+notes: >-
+  Consistent negative resolution under CH (not provable in ZFC). Follows from
+  Theorem 1.1 of Boaz Tsaban, A consistent solution of the D-space Problem,
+  arXiv:2609.08039 (September 2026; unrefereed preprint): every regular Lindelöf
+  space is subparacompact, so Tsaban's CH hereditarily Lindelöf non-D-space in
+  2^{ω₁} refutes GruenhageSubparacompactDSpace under CH, paired with
+  Forcing.chIndependentOfZFC. The proof was written by Gemini for this statement;
+  this record was added by Claude Code (Claude Opus 5.5), which noticed that the
+  declaration settles this catalogue entry. Not claimed as new.

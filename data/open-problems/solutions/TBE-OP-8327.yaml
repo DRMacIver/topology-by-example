@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8327
+resolution: disproved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedRefutations.LinearlyOrderable.disproved8327
+notes: >-
+  An anticompact T1 space is sequentially discrete, and a linearly ordered space is Hausdorff. A
+  sequentially discrete linearly ordered space is a P-space: no point is the limit of a strictly
+  monotone sequence, so countably many neighbourhoods of a point contain a common interval around
+  it. A Hausdorff P-space is zero-dimensional, hence totally separated and totally disconnected.
