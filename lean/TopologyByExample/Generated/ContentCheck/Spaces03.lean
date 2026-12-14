@@ -31,6 +31,8 @@ public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.Brooms
+public import TopologyByExample.Spaces.CocountableRealCone
+public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CoherentFan
@@ -59,6 +61,10 @@ public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Spaces.FinitePresentation22851dff
+public import TopologyByExample.Spaces.FiniteSupportCocountable
+public import TopologyByExample.Spaces.FiniteSupportExtension
+public import TopologyByExample.Spaces.FiniteSupportFilters
+public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FragaRodriguesWallace
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -72,10 +78,12 @@ public import TopologyByExample.Spaces.KnasterRudinBouquet
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicDowkerCone
 public import TopologyByExample.Spaces.LexicographicHilbertCube
+public import TopologyByExample.Spaces.ListDispersion
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
+public import TopologyByExample.Spaces.NonseparableRigidCW
 public import TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakNotNormal
@@ -99,13 +107,17 @@ public import TopologyByExample.Spaces.RealLayeredSpace
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RefinementOrder
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidCWComponent
+public import TopologyByExample.Spaces.RigidTreeLayer
 public import TopologyByExample.Spaces.RoyLattice
+public import TopologyByExample.Spaces.RudinBoxHomeomorphisms
 public import TopologyByExample.Spaces.RudinPart01
 public import TopologyByExample.Spaces.RudinPart02
 public import TopologyByExample.Spaces.RudinPart03
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SimpleProducts
+public import TopologyByExample.Spaces.SingleUltrafilter
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasCorkscrew
@@ -137,6 +149,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CombBroomArcs
+public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
@@ -258,6 +271,7 @@ public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
@@ -298,6 +312,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniformConeCompact
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WeightBounds
@@ -1108,6 +1123,29 @@ example : TopologyByExample.PathPreconnectedSpace TopologyByExample.FinitePoset.
 -- finite-presentation-22851dff: t0 = true
 example : T0Space TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space :=
     inferInstance
+-- finite-support-extension-single-ultrafilter
+noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportExtension.SingleFilter := inferInstance
+-- finite-support-extension-single-ultrafilter: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.FiniteSupportExtension.SingleFilter :=
+    TopologyByExample.FiniteSupportExtension.SingleFilter.anticompactSpace
+-- finite-support-extension-single-ultrafilter: countable = true
+example : Countable TopologyByExample.FiniteSupportExtension.SingleFilter :=
+    inferInstance
+-- finite-support-extension-single-ultrafilter: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.FiniteSupportExtension.SingleFilter) :=
+    TopologyByExample.FiniteSupportExtension.SingleFilter.not_locallyConnectedSpace
+-- finite-support-extension-single-ultrafilter: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.FiniteSupportExtension.SingleFilter :=
+    TopologyByExample.FiniteSupportExtension.SingleFilter.scatteredSpace
+-- finite-support-extension-single-ultrafilter: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.FiniteSupportExtension.SingleFilter :=
+    inferInstance
+-- Condition nonempty of finite-support-extension-single-ultrafilter
+example : Nonempty TopologyByExample.FiniteSupportExtension.SingleFilter :=
+    inferInstance
+-- Condition nontrivial of finite-support-extension-single-ultrafilter
+example : Nontrivial TopologyByExample.FiniteSupportExtension.SingleFilter :=
+    ⟨⟨TopologyByExample.FiniteSupportExtension.vertex ∅, TopologyByExample.FiniteSupportExtension.vertex {TopologyByExample.SingleUltrafilter.point (Filter.hyperfilter ℕ)}, by simp⟩⟩
 -- fraga-rodrigues-countably-compact-group
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.FragaRodriguesWallace.FragaRodriguesGroup := inferInstance
 -- fraga-rodrigues-countably-compact-group: admits-topological-group-structure = true
@@ -1769,6 +1807,35 @@ example : Nonempty TopologyByExample.LexicographicHilbertCube :=
 -- Condition nontrivial of lexicographic-hilbert-cube
 example : Nontrivial TopologyByExample.LexicographicHilbertCube :=
     inferInstance
+-- list-dispersion-space
+noncomputable example : TopologicalSpace TopologyByExample.ListDispersion.Space := inferInstance
+-- list-dispersion-space: countable = true
+example : Countable TopologyByExample.ListDispersion.Space :=
+    inferInstance
+-- list-dispersion-space: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.ListDispersion.Space) :=
+    TopologyByExample.ListDispersion.not_countablyParacompactSpace
+-- list-dispersion-space: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.ListDispersion.Space) :=
+    TopologyByExample.ListDispersion.not_fixedPointProperty
+-- list-dispersion-space: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.ListDispersion.Space :=
+    inferInstance
+-- list-dispersion-space: second-countable = true
+example : SecondCountableTopology TopologyByExample.ListDispersion.Space :=
+    inferInstance
+-- list-dispersion-space: t1 = true
+example : T1Space TopologyByExample.ListDispersion.Space :=
+    inferInstance
+-- list-dispersion-space: t2 = false
+example : ¬(T2Space TopologyByExample.ListDispersion.Space) :=
+    TopologyByExample.ListDispersion.not_t2Space
+-- Condition nonempty of list-dispersion-space
+example : Nonempty TopologyByExample.ListDispersion.Space :=
+    inferInstance
+-- Condition nontrivial of list-dispersion-space
+example : Nontrivial TopologyByExample.ListDispersion.Space :=
+    inferInstance
 -- mrowka-qset-compact
 noncomputable example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologicalSpace (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) := inferInstance
 -- mrowka-qset-compact: cardinality-at-most-c = true
@@ -1877,6 +1944,38 @@ example : ¬(T1Space TopologyByExample.NonCoherentAlexandrovSpace) :=
 -- Condition nonempty of non-coherent-alexandrov
 example : Nonempty TopologyByExample.NonCoherentAlexandrovSpace :=
     inferInstance
+-- nonseparable-rigid-cw-complex-component
+noncomputable example : TopologicalSpace TopologyByExample.NonseparableRigidCW.RootComponent := inferInstance
+-- nonseparable-rigid-cw-complex-component: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.NonseparableRigidCW.RootComponent :=
+    TopologyByExample.NonseparableRigidCW.cellData.component_arcConnected TopologyByExample.NonseparableRigidCW.root
+-- nonseparable-rigid-cw-complex-component: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.NonseparableRigidCW.RootComponent ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.NonseparableRigidCW.not_mk_rootComponent_le
+-- nonseparable-rigid-cw-complex-component: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.NonseparableRigidCW.RootComponent), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.NonseparableRigidCW.cellData.component_not_ccc TopologyByExample.NonseparableRigidCW.root
+-- nonseparable-rigid-cw-complex-component: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.NonseparableRigidCW.RootComponent :=
+    TopologyByExample.NonseparableRigidCW.cellData.component_cw TopologyByExample.NonseparableRigidCW.root
+-- nonseparable-rigid-cw-complex-component: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.NonseparableRigidCW.RootComponent) :=
+    TopologyByExample.NonseparableRigidCW.cellData.component_not_firstCountable TopologyByExample.NonseparableRigidCW.root
+-- nonseparable-rigid-cw-complex-component: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.NonseparableRigidCW.RootComponent) :=
+    TopologyByExample.NonseparableRigidCW.cellData.component_not_lindelof TopologyByExample.NonseparableRigidCW.root
+-- nonseparable-rigid-cw-complex-component: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.NonseparableRigidCW.RootComponent :=
+    TopologyByExample.NonseparableRigidCW.cellData.component_locallyArcConnected TopologyByExample.NonseparableRigidCW.root
+-- nonseparable-rigid-cw-complex-component: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.NonseparableRigidCW.RootComponent :=
+    TopologyByExample.NonseparableRigidCW.cellData.component_rigid TopologyByExample.NonseparableRigidCW.root
+-- Condition nonempty of nonseparable-rigid-cw-complex-component
+example : Nonempty TopologyByExample.NonseparableRigidCW.RootComponent :=
+    TopologyByExample.RigidCW.Data.component_nontrivial TopologyByExample.NonseparableRigidCW.cellData TopologyByExample.NonseparableRigidCW.root |>.to_nonempty
+-- Condition nontrivial of nonseparable-rigid-cw-complex-component
+example : Nontrivial TopologyByExample.NonseparableRigidCW.RootComponent :=
+    TopologyByExample.RigidCW.Data.component_nontrivial TopologyByExample.NonseparableRigidCW.cellData TopologyByExample.NonseparableRigidCW.root
 -- novak-space-square
 noncomputable example : TopologicalSpace (TopologyByExample.NovakSpace.Carrier × TopologyByExample.NovakSpace.Carrier) := inferInstance
 -- novak-space-square: countably-compact = false
@@ -2262,6 +2361,41 @@ example : Nonempty TopologyByExample.RigidBetaNat :=
 -- Condition nontrivial of rigid-beta-nat
 example : Nontrivial TopologyByExample.RigidBetaNat :=
     TopologyByExample.RigidBetaNat.instNontrivial
+-- rigid-tree-layer
+noncomputable example : TopologicalSpace TopologyByExample.RigidTreeLayer.X := inferInstance
+-- rigid-tree-layer: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.RigidTreeLayer.X :=
+    TopologyByExample.RigidTreeLayer.anticompact
+-- rigid-tree-layer: countable = true
+example : Countable TopologyByExample.RigidTreeLayer.X :=
+    inferInstance
+-- rigid-tree-layer: discrete = false
+example : ¬(DiscreteTopology TopologyByExample.RigidTreeLayer.X) :=
+    TopologyByExample.RigidTreeLayer.not_discrete
+-- rigid-tree-layer: extremally-disconnected = true
+example : ExtremallyDisconnected TopologyByExample.RigidTreeLayer.X :=
+    TopologyByExample.RigidTreeLayer.extremallyDisconnected
+-- rigid-tree-layer: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidTreeLayer.X :=
+    TopologyByExample.RigidTreeLayer.rigid
+-- rigid-tree-layer: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.RigidTreeLayer.X)) :=
+    fun h => h TopologyByExample.RigidTreeLayer.meagre
+-- rigid-tree-layer: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.RigidTreeLayer.X :=
+    TopologyByExample.RigidTreeLayer.sequentiallyDiscrete
+-- rigid-tree-layer: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.RigidTreeLayer.X :=
+    TopologyByExample.RigidTreeLayer.totallySeparated
+-- rigid-tree-layer: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.RigidTreeLayer.X :=
+    TopologyByExample.RigidTreeLayer.zeroDimensional
+-- Condition nonempty of rigid-tree-layer
+example : Nonempty TopologyByExample.RigidTreeLayer.X :=
+    inferInstance
+-- Condition nontrivial of rigid-tree-layer
+example : Nontrivial TopologyByExample.RigidTreeLayer.X :=
+    inferInstance
 -- roy-lattice-subspace
 noncomputable example : TopologicalSpace TopologyByExample.RoyLattice.Point := inferInstance
 -- roy-lattice-subspace: countable = true
@@ -2314,6 +2448,9 @@ example : (¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum)) → (¬
 -- rudin-realcompactification: cardinality-less-than-c = false
 example : ¬(Cardinal.mk TopologyByExample.RudinRealcompactification.Space < Cardinal.continuum) :=
     TopologyByExample.RudinRealcompactification.not_cardinality_less_than_continuum
+-- rudin-realcompactification: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.RudinRealcompactification.Space) :=
+    TopologyByExample.RudinRealcompactification.not_compactOpenHomeoGroup
 -- rudin-realcompactification: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.RudinRealcompactification.Space) :=
     TopologyByExample.RudinRealcompactification.not_completelyNormalSpace
@@ -2760,6 +2897,26 @@ example : Nonempty TopologyByExample.UltrafilterDiscreteExtension :=
 -- Condition nontrivial of ultrafilter-discrete-extension
 example : Nontrivial TopologyByExample.UltrafilterDiscreteExtension :=
     inferInstance
+-- uniform-cone-cocountable-reals
+noncomputable example : TopologicalSpace (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ)) := inferInstance
+-- uniform-cone-cocountable-reals: kc-square = true
+example : TopologyByExample.KCSquare (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ)) :=
+    TopologyByExample.CocountableReal.cone_kcSquare
+-- uniform-cone-cocountable-reals: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ))) :=
+    TopologyByExample.CocountableReal.cone_not_semiregularSpace
+-- uniform-cone-cocountable-reals: sober = false
+example : ¬(TopologyByExample.SoberSpace (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ))) :=
+    TopologyByExample.CocountableReal.cone_not_soberSpace
+-- uniform-cone-cocountable-reals: t2 = false
+example : ¬(T2Space (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ))) :=
+    TopologyByExample.CocountableReal.cone_not_t2Space
+-- Condition nonempty of uniform-cone-cocountable-reals
+example : Nonempty (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ)) :=
+    inferInstance
+-- Condition nontrivial of uniform-cone-cocountable-reals
+example : Nontrivial (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ)) :=
+    TopologyByExample.UniformCone.nontrivial
 -- van-mill-pol-costationary-factor
 noncomputable example : TopologicalSpace (TopologyByExample.OpenProblems.Solutions.StationaryBaire.SupSpace TopologyByExample.CoreProductTransfers.vanMillPolStationaryᶜ) := inferInstance
 -- van-mill-pol-costationary-factor: baire = true

@@ -197,6 +197,7 @@ public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
+public import TopologyByExample.Theorems.LongCycles
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
@@ -211,6 +212,7 @@ public import TopologyByExample.Theorems.OpenExtensionArcs
 public import TopologyByExample.Theorems.OpenOrbitDomain
 public import TopologyByExample.Theorems.OpenOrbitSeparation
 public import TopologyByExample.Theorems.OpenProblemTheorems
+public import TopologyByExample.Theorems.OrderConnectedIntervals
 public import TopologyByExample.Theorems.OrderEndpoints
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderIntervals
@@ -276,6 +278,7 @@ public import TopologyByExample.Theorems.SelectionCardinalResults
 public import TopologyByExample.Theorems.SelectionPrinciples
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
+public import TopologyByExample.Theorems.SequentiallyDiscretePSpace
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineCurveArcs
 public import TopologyByExample.Theorems.SizeThreeGapResolutions
@@ -1773,6 +1776,10 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologicalSpac
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [TopologyByExample.CountablyTightSpace X] :
     FirstCountableTopology X :=
     TopologyByExample.CompactHausdorff.linearlyOrderable_countablyTight_firstCountable h1
+-- linearly-orderable-first-category-implies-totally-separated: Linearly orderable spaces of the first category are totally separated
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) (h2 : ¬(¬ IsMeagre (Set.univ : Set X))) :
+    TotallySeparatedSpace X :=
+    by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact TopologyByExample.totallySeparatedSpace_of_isMeagre_univ (not_not.1 h2)
 -- linearly-orderable-implies-abelian-fundamental-group: Every linearly orderable space has abelian fundamental groups
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.AbelianFundamentalGroupSpace X :=
@@ -2746,6 +2753,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] [TopologyByExample.RigidSpace X] :
     DiscreteTopology X :=
     TopologyByExample.PolishSpaces.scattered_t1_rigid_discrete
+-- second-countable-homogeneous-totally-separated-torsion-implies-countable: Second-countable homogeneous totally separated spaces with a torsion homeomorphism group are countable
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.HomogeneousSpace X] [TotallySeparatedSpace X] [TopologyByExample.TorsionHomeomorphismGroup X] :
+    Countable X :=
+    TopologyByExample.HomeoGroups.LongCycles.countable_of_torsion
 -- second-countable-implies-sigma-locally-finite-base: Second countable spaces have a σ-locally finite base
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     TopologyByExample.SigmaLocallyFiniteBase X :=
@@ -2805,6 +2816,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscret
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
     TopologyByExample.UniqueSequentialLimitsSpace X :=
     TopologyByExample.uniqueSequentialLimitsSpace_of_sequentiallyDiscreteSpace
+-- sequentially-discrete-radial-implies-p-space: Radial sequentially discrete spaces are P-spaces
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [TopologyByExample.RadialSpace X] :
+    TopologyByExample.PSpace X :=
+    TopologyByExample.SequentiallyDiscreteSpace.pSpace_of_radialSpace
 -- sigma-compact-implies-lindelof: σ-compact spaces are Lindelöf
 example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
     LindelofSpace X :=
