@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10691
+resolution: literature_resolution
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.LargeRealcompact.op10691
+notes: >-
+  Give the double power set of the reals the discrete topology. The metrizable case of the
+  Katětov–Shirota theorem applies because iterated power sets of the reals remain below every
+  measurable cardinal. See Garrido and Meroño, The Samuel realcompactification of a metric
+  space, §5.
