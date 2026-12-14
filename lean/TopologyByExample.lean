@@ -1041,6 +1041,7 @@ public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 public import TopologyByExample.Theorems.HajnalFreeSet
 public import TopologyByExample.Theorems.HurewiczSquare.Main
 public import TopologyByExample.Theorems.IncidenceRealisation
+public import TopologyByExample.Theorems.LindelofSequentialSubcover
 public import TopologyByExample.Theorems.LindelofSubparacompact
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
 public import TopologyByExample.Theorems.MediumCluster1MainClosures

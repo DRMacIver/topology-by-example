@@ -28,7 +28,7 @@ gives consistent negative answers under CH to:
 * `TBE-OP-0012` (`VanDouwenLindelofDSpace`): van Douwen's Lindelöf D-space problem.
 * `TBE-OP-0152` (`EisworthHereditarilyLindelofIsDSpace`): hereditarily Lindelöf D-space problem.
 * `TBE-OP-0269` (`GruenhageParacompactDSpace`): paracompact Hausdorff D-space problem.
-* `TBE-OP-0297` (`GruenhageSubparacompactDSpace`): regular subparacompact D-space problem.
+* `TBE-OP-0978` (`GruenhageSubparacompactDSpace`): regular subparacompact D-space problem.
 
 The construction and its properties live in the library module
 `TopologyByExample.Spaces.TsabanDSpace` (the space `TopologyByExample.TsabanSpace`); this file
@@ -68,7 +68,7 @@ theorem not_gruenhageParacompact_of_ch (hCH : Cardinal.continuum.{0} = ℵ₁) :
   intro h
   exact hnotD (h X inferInstance this)
 
-/-- Under CH, `GruenhageSubparacompactDSpace` (`TBE-OP-0297`) fails. -/
+/-- Under CH, `GruenhageSubparacompactDSpace` (`TBE-OP-0978`) fails. -/
 theorem not_gruenhageSubparacompact_of_ch (hCH : Cardinal.continuum.{0} = ℵ₁) :
     ¬ GruenhageSubparacompactDSpace := by
   obtain ⟨X, hHL, hnotD⟩ := Tsaban.exists_hereditarilyLindelof_not_vanDouwenDSpace_of_ch hCH
