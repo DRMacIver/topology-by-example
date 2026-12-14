@@ -77,6 +77,16 @@ add one); `docs/agents/lean.md`; `../research.md`; your results file and its `.c
   instead build a scratch module with one `example` per record in the generator's declaration shape (copy
   the shape from a generated example in `lean/TopologyByExample/Generated/` for a similar record), and say
   so in the hand-back. The integrator runs the real generator.
+- **Lessons from the first new-space parcel (SJ)**, for parcels that add spaces:
+  - `new_space.py` writes a stub `lean/TopologyByExample/Wip/<Id>.lean` and `lean: null` in the index: delete
+    the stub and point the index's `lean.module` at your own `Wip/SatS…` module by hand.
+  - The generator refuses to run while a staged space's module is under `Wip/`, so for the scratch check drop
+    the `module:` line from the scratch copy of the index, import your Wip module by hand, and build only
+    the `example` blocks for your own records. Copy only your own parcel's records into the scratch content
+    (other parcels' staged theorems can conflict with existing value files).
+  - `remaining <id>` and `new_space.py --check` each take over a minute: run each once. Assert the base
+    values first, then only what `remaining` still lists as unknown among the witnessed literals; many
+    are derived.
 - **Budget and staging of results.** Do the short results first and write the hand-back as you go
   (`notes/sat-sampling/batch-1/handbacks/<parcel>.md`): a long classical proof that will not fit a
   parcel-sized effort is left as a clearly marked unfinished Wip file (no `sorry` in a module you report
