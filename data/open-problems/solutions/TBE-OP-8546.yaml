@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8546
+resolution: proved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.CuratedWitnessKInterval.op8546"
+points_waived: true
+notes: >-
+  From the leaderboard-exploit audit (Curated100 leftovers). Trick: one cheap new space. The
+  interval [-2, 2] with the K-topology (ExploitAudit/KInterval) is pseudocompact, submetrizable,
+  Hausdorff and second countable, has the fixed-point property, and is not regular; the rest is
+  mechanical (work/exploit-audit/stage_kint.py).

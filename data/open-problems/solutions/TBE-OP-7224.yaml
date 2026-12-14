@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7224
+resolution: disproved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.CuratedRefutedByImplications.op7224"
+points_waived: true
+notes: >-
+  From the leaderboard-exploit audit (Curated100 leftovers). Trick: existing implication
+  theorems. Implication theorems already in content/theorems exclude the profile; the refutation
+  is rendered mechanically (work/exploit-audit/content_witness.py, stage1.py).

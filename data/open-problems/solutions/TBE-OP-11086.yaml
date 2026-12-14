@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11086
+resolution: proved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.CuratedWitnessUltrafilterGroup.op11086"
+points_waived: true
+notes: >-
+  From the leaderboard-exploit audit (Curated100 leftovers). Trick: one cheap new space. The
+  Boolean group of finitely supported functions ℕ → ZMod 2 with the subgroups supported in
+  members of a free ultrafilter as a neighbourhood basis
+  (ExploitAudit/CountableUltrafilterGroup) is countable, Hausdorff, not discrete and has no
+  injective convergent sequence; the rest is mechanical (work/exploit-audit/stage_group.py).

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10561
+resolution: proved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.CuratedWitnessContinuumSequentialFan.op10561"
+points_waived: true
+notes: >-
+  From the leaderboard-exploit audit (Curated100 leftovers). Trick: one new fact about an
+  existing space. The continuum sequential fan has weight greater than the continuum (diagonal
+  argument, ExploitAudit/ContinuumSequentialFanWeight); with its recorded facts this witnesses
+  the row (work/exploit-audit/stage_fan.py).

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10988
+resolution: proved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.CuratedWitnessLongLine.op10988"
+points_waived: true
+notes: >-
+  From the leaderboard-exploit audit (Curated100 leftovers). Trick: facts outside content. The
+  long line has the fixed-point property (Theorems/FixedMore) and is strongly 2-homogeneous
+  (TbeOp5650); neither is recorded in content, and together with its recorded facts and the
+  implication theorems they witness the row (work/exploit-audit/stage2_longline.py).
