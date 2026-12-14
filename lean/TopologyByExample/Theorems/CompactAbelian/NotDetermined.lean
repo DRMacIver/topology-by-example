@@ -6,8 +6,8 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.CompactAbelian.NotDeterminedBasic
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.NotDeterminedTransfer
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.WeightBridge
+public import TopologyByExample.Theorems.CompactAbelian.NotDeterminedTransfer
+public import TopologyByExample.Theorems.CompactAbelian.WeightBridge
 
 /-!
 # A determined compact abelian group is metrizable
@@ -67,7 +67,7 @@ separate points of compact abelian groups and that compact abelian groups with u
 characters have quotients with a countable dense subgroup and uncountably many characters. -/
 theorem secondCountable_of_isDetermined (hsep : CompactAbelianCharsSeparate)
     (hquot : SeparableQuotientStatement) {G : Type} [CommGroup G] [TopologicalSpace G]
-    [CompactSpace G] (hG : Opit2Ch38To55.IsDeterminedAbelianGroup G) :
+    [CompactSpace G] (hG : TopologyByExample.IsDeterminedAbelianGroup G) :
     SecondCountableTopology G := by
   have hTG := hG.1
   have hT2 := hG.2.1
@@ -82,7 +82,7 @@ theorem secondCountable_of_isDetermined (hsep : CompactAbelianCharsSeparate)
 `secondCountable_of_isDetermined`. -/
 theorem topWeight_lt_aleph_one_of_isDetermined (hsep : CompactAbelianCharsSeparate)
     (hquot : SeparableQuotientStatement) {G : Type} [CommGroup G] [TopologicalSpace G]
-    [CompactSpace G] (hG : Opit2Ch38To55.IsDeterminedAbelianGroup G) :
+    [CompactSpace G] (hG : TopologyByExample.IsDeterminedAbelianGroup G) :
     topWeight G < (Cardinal.aleph 1 : Cardinal.{0}) :=
   topWeight_lt_aleph_one_iff.2 (secondCountable_of_isDetermined hsep hquot hG)
 

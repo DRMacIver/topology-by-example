@@ -5,13 +5,13 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Opit2Ch38To55
+public import TopologyByExample.Theorems.CompactAbelian.Determined
 public import TopologyByExample.Theorems.CompactAbelian.DualDiscrete
 
 /-!
-# The catalogue's character group of a compact abelian group is discrete
+# The character group `CharDual` of a compact abelian group is discrete
 
-The catalogue's `CharDual X` is the group of continuous characters of `X` as a subtype of
+The character group `CharDual X` is the group of continuous characters of `X` as a subtype of
 `C(X, Circle)`. It is identified here with `ContinuousMonoidHom X Circle`, and discreteness of
 the latter for compact `X` is transferred to it.
 
@@ -26,10 +26,10 @@ namespace TopologyByExample.OpenProblems.Solutions.CompactAbelian
 open Set Real
 open TopologyByExample.OpenProblems
 
-/-- An element of the catalogue's character group `CharDual X`, as a continuous monoid
+/-- An element of the character group `CharDual X`, as a continuous monoid
 homomorphism. -/
 def charDualToHom {X : Type*} [CommGroup X] [TopologicalSpace X]
-    (χ : Opit2Ch38To55.CharDual X) : ContinuousMonoidHom X Circle where
+    (χ : TopologyByExample.CharDual X) : ContinuousMonoidHom X Circle where
   toFun := χ.val
   map_one' := by
     have h := χ.property 1 1
@@ -41,7 +41,7 @@ def charDualToHom {X : Type*} [CommGroup X] [TopologicalSpace X]
 /-- Evaluation of `charDualToHom`. -/
 @[simp]
 theorem charDualToHom_apply {X : Type*} [CommGroup X] [TopologicalSpace X]
-    (χ : Opit2Ch38To55.CharDual X) (x : X) : charDualToHom χ x = χ.val x :=
+    (χ : TopologyByExample.CharDual X) (x : X) : charDualToHom χ x = χ.val x :=
   rfl
 
 /-- `charDualToHom` is continuous. -/
@@ -58,13 +58,13 @@ theorem injective_charDualToHom {X : Type*} [CommGroup X] [TopologicalSpace X] :
   ext x
   exact congrArg (fun φ : ContinuousMonoidHom X Circle => (φ x : ℂ)) h
 
-/-- If the continuous characters of `X` are discrete, so is the catalogue's `CharDual X`. -/
+/-- If the continuous characters of `X` are discrete, so is `CharDual X`. -/
 theorem discreteTopology_charDual_of_discrete {X : Type*} [CommGroup X] [TopologicalSpace X]
     [DiscreteTopology (ContinuousMonoidHom X Circle)] :
-    DiscreteTopology (Opit2Ch38To55.CharDual X) := by
+    DiscreteTopology (TopologyByExample.CharDual X) := by
   rw [discreteTopology_iff_isOpen_singleton]
   intro χ
-  have : ({χ} : Set (Opit2Ch38To55.CharDual X)) = charDualToHom ⁻¹' {charDualToHom χ} := by
+  have : ({χ} : Set (TopologyByExample.CharDual X)) = charDualToHom ⁻¹' {charDualToHom χ} := by
     ext ψ
     simp only [mem_singleton_iff, mem_preimage]
     exact ⟨fun h => h ▸ rfl, fun h => injective_charDualToHom h⟩
@@ -75,7 +75,7 @@ theorem discreteTopology_charDual_of_discrete {X : Type*} [CommGroup X] [Topolog
 is discrete. -/
 theorem discreteTopology_charDual_of_compactSpace (G : Type*) [CommGroup G]
     [TopologicalSpace G] [CompactSpace G] :
-    DiscreteTopology (Opit2Ch38To55.CharDual G) :=
+    DiscreteTopology (TopologyByExample.CharDual G) :=
   haveI := discreteTopology_continuousMonoidHom_of_compactSpace G
   discreteTopology_charDual_of_discrete
 

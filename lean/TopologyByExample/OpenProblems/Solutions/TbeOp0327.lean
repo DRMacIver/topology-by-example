@@ -7,7 +7,7 @@ module
 
 public import Mathlib.GroupTheory.SpecificGroups.Alternating.Centralizer
 public import TopologyByExample.OpenProblems.TopologicalGroups
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.WeightBridge
+public import TopologyByExample.Theorems.CompactAbelian.WeightBridge
 public import TopologyByExample.Spaces.SigmaProduct.PerfectGroup
 
 /-!

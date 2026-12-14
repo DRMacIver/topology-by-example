@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
 public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotient
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.NotDetermined
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.MetrizableDetermined
+public import TopologyByExample.Theorems.CompactAbelian.NotDetermined
+public import TopologyByExample.Theorems.CompactAbelian.MetrizableDetermined
 
 /-!
 # A compact abelian group is determined if and only if it has countable weight
@@ -54,7 +54,7 @@ theorem separableQuotientStatement : SeparableQuotientStatement :=
 /-- **A compact Hausdorff abelian group is determined iff its weight is countable.** -/
 theorem isDeterminedAbelianGroup_iff_topWeight_lt_aleph_one {G : Type} [CommGroup G]
     [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] [CompactSpace G] :
-    Opit2Ch38To55.IsDeterminedAbelianGroup G ↔
+    TopologyByExample.IsDeterminedAbelianGroup G ↔
       topWeight G < (Cardinal.aleph 1 : Cardinal.{0}) := by
   constructor
   · exact topWeight_lt_aleph_one_of_isDetermined compactAbelianCharsSeparate

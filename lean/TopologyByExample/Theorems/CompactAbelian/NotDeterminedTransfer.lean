@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.DualDiscrete
+public import TopologyByExample.Theorems.CompactAbelian.CharDualDiscrete
 public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientDense
 public import Mathlib.Topology.UniformSpace.CompactConvergence
 
@@ -54,7 +54,7 @@ homomorphism onto a Hausdorff abelian group and `D` a dense subgroup of `K`, the
 `X ⊆ D` and some open neighbourhood `U` of `1` in the circle are such that the only continuous
 character of `K` mapping `X` into `U` is the trivial one. -/
 theorem exists_isCompact_forall_mapsTo_eq_one {G : Type} [CommGroup G] [TopologicalSpace G]
-    [CompactSpace G] (hG : Opit2Ch38To55.IsDeterminedAbelianGroup G) {K : Type} [CommGroup K]
+    [CompactSpace G] (hG : TopologyByExample.IsDeterminedAbelianGroup G) {K : Type} [CommGroup K]
     [TopologicalSpace K] [T2Space K] (f : ContinuousMonoidHom G K)
     (hf : Function.Surjective f) (D : Subgroup K) (hD : Dense (D : Set K)) :
     ∃ X : Set K, X ⊆ D ∧ IsCompact X ∧ ∃ U : Set Circle, IsOpen U ∧ (1 : Circle) ∈ U ∧
@@ -64,13 +64,13 @@ theorem exists_isCompact_forall_mapsTo_eq_one {G : Type} [CommGroup G] [Topologi
   have hD' : Dense (D' : Set G) := dense_comap_of_surjective f hf D hD
   obtain ⟨-, -, hopen⟩ := hdet D' hD'
   have := discreteTopology_charDual_of_compactSpace G
-  let tG : Opit2Ch38To55.CharDual G := ⟨1, fun x y => by simp⟩
+  let tG : TopologyByExample.CharDual G := ⟨1, fun x y => by simp⟩
   have ho := hopen {tG} (isOpen_discrete _)
   rw [image_singleton] at ho
   obtain ⟨W, hW, hWeq⟩ := isOpen_induced_iff.1 ho
   set e : C(D', Circle) := ⟨fun d => tG.val d.val, tG.val.continuous.comp continuous_subtypeVal⟩
   have he : e ∈ W := by
-    have : (⟨e, fun x y => tG.property x.val y.val⟩ : Opit2Ch38To55.CharDual D') ∈
+    have : (⟨e, fun x y => tG.property x.val y.val⟩ : TopologyByExample.CharDual D') ∈
         Subtype.val ⁻¹' W := by
       rw [hWeq]
       rfl
@@ -85,7 +85,7 @@ theorem exists_isCompact_forall_mapsTo_eq_one {G : Type} [CommGroup G] [Topologi
   · rintro _ ⟨_, ⟨⟨g, hg⟩, -, rfl⟩, rfl⟩
     exact Subgroup.mem_comap.1 hg
   intro χ hχ
-  let ψ : Opit2Ch38To55.CharDual D' :=
+  let ψ : TopologyByExample.CharDual D' :=
     ⟨⟨fun d => χ (f d.val), (χ.continuous.comp f.continuous).comp continuous_subtypeVal⟩,
       fun x y => by simp⟩
   have hψW : ψ ∈ Subtype.val ⁻¹' W := by
@@ -97,7 +97,7 @@ theorem exists_isCompact_forall_mapsTo_eq_one {G : Type} [CommGroup G] [Topologi
     exact hx'
   rw [hWeq, mem_singleton_iff] at hψW
   have hD'one : ∀ d : D', χ (f d.val) = 1 := fun d =>
-    congrArg (fun φ : Opit2Ch38To55.CharDual D' => φ.val d) hψW
+    congrArg (fun φ : TopologyByExample.CharDual D' => φ.val d) hψW
   have hclosed : IsClosed {g : G | χ (f g) = 1} :=
     isClosed_eq (χ.continuous.comp f.continuous) continuous_const
   have hall : ∀ g : G, χ (f g) = 1 := fun g =>
