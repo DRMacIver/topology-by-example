@@ -293,6 +293,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.UniversalDendriteNonRigid
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
@@ -3903,6 +3904,9 @@ example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Universal
 -- wazewski-universal-dendrite: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.UniversalDendriteConstruction.Space :=
     inferInstance
+-- wazewski-universal-dendrite: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
+    TopologyByExample.UniversalDendriteConstruction.not_rigidSpace
 -- Result wazewski-universal-dendrite/branch-point-order: Countably infinite neighbourhood order at branch points
 noncomputable example := @TopologyByExample.UniversalDendriteConstruction.branch_neighborhood_order
 assert_standard_axioms TopologyByExample.UniversalDendriteConstruction.branch_neighborhood_order
