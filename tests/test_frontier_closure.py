@@ -65,21 +65,26 @@ def test_tarjan_scc_and_condensation_impacts() -> None:
 
 
 def test_score_importance_and_difficulty() -> None:
-    high = {
+    size2_main = {
         "size": 17, "rep_k": 2, "rep_main": True, "has_main_member": True,
         "down_nodes": 54, "up_nodes": 226, "one_sided_ref": [], "one_sided_wit": [],
     }
-    score, tier = fc.score_importance(high)
+    score, tier = fc.score_importance(size2_main)
     assert 90 <= score <= 99
     assert tier in ("S", "A")
-    ltype, diff, _ = fc.estimate_difficulty(high)
+    ltype, diff, _ = fc.estimate_difficulty(size2_main)
     assert ltype == "Type A (ZFC)"
     assert diff == "D4"
 
-    cond = dict(high, one_sided_ref=["CH"])
-    ltype_c, diff_c, _ = fc.estimate_difficulty(cond)
-    assert ltype_c == "Type C (Consistency)"
-    assert diff_c == "D4"
+    size3_bulk = dict(size2_main, rep_k=3, profile_cluster_size=50, one_sided_ref=["CH"])
+    ltype_b, diff_b, _ = fc.estimate_difficulty(size3_bulk)
+    assert ltype_b == "Type C (Consistency)"
+    assert diff_b == "D2"
+
+    size3_core = dict(size2_main, rep_k=3, profile_cluster_size=5)
+    ltype_c, diff_c, _ = fc.estimate_difficulty(size3_core)
+    assert ltype_c == "Type A (ZFC)"
+    assert diff_c == "D3"
 
     assert fc.pick_domain(["rigid", "totally-disconnected"]) == "compacta-homogeneity"
     assert fc.pick_domain(["admits-topological-group-structure", "compact"]) == "topological-groups"
