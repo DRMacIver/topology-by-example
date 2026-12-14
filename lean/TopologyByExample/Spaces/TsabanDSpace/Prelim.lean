@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Data.Finset.Sort
 public import Mathlib.Topology.Compactness.Lindelof
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.MooreLSpace.HereditarilyLindelof
 public import TopologyByExample.Theorems.Morita.LemmaG
-public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 
 /-!
 # Auxiliary lemmas for Tsaban's consistent solution of the D-space problem
@@ -28,9 +29,9 @@ This file formalizes Section 2 of Boaz Tsaban, *A consistent solution of the D-s
   sequence `x : OmegaOne → Cantor` of countably-supported points, and any `α : OmegaOne`, there
   exists `δ > α` such that every `t ∈ F` not contained in `Iio δ` is coordinatewise approximated
   in `Cantor` by an injective sequence `s : ℕ → Fin m → OmegaOne` in `F` inside `Iio δ`.
-* `not_isDSpace_of_contains_closed_discrete` (Lemma 2.5): if a Lindelöf subspace `X = range x`
-  with `support (x α) ⊆ Iio α` contains a point dominating every countable closed discrete index
-  set, then `X` is not a D-space.
+* `not_vanDouwenDSpace_of_contains_closed_discrete` (Lemma 2.5): if a Lindelöf subspace
+  `X = range x` with `support (x α) ⊆ Iio α` contains a point dominating every countable closed
+  discrete index set, then `X` is not a D-space.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R.
 MacIver, who reviews it and is responsible for it.
@@ -40,7 +41,7 @@ MacIver, who reviews it and is responsible for it.
 
 open Set Filter Topology TopologicalSpace Cardinal
 
-namespace TopologyByExample.OpenProblems.Solutions.TsabanDSpace
+namespace TopologyByExample.Tsaban
 
 /-- The first uncountable ordinal as a type. -/
 abbrev Ω := TopologyByExample.OmegaOne
@@ -164,7 +165,8 @@ theorem hereditarilyLindelof_of_disjoint_families (X : Set Cantor)
       ((fun U : Set Cantor ↦ (Subtype.val : X → Cantor) ⁻¹' U) ''
         {U : Set Cantor | ∃ (S : Finset Ω) (c : Ω → Bool), U = basicCyl S c}) :=
     isTopologicalBasis_basicCyl.induced Subtype.val
-  refine MooreLSpace.hereditarilyLindelofSpace_of_forall_not_rightSeparated hB ?_
+  refine OpenProblems.Solutions.MooreLSpace.hereditarilyLindelofSpace_of_forall_not_rightSeparated
+    hB ?_
   intro x U hU hxU
   choose V hV hVU using hU
   choose S c hVeq using hV
@@ -619,14 +621,14 @@ theorem exists_approx_ordinal {m : ℕ} (_hm : 0 < m) (F : Set (Fin m → Ω))
 `x α ∈ PowBelow α` for every `α : Ω`, and every countable `I : Set Ω` on which `x` is injective
 with `x '' I` closed and discrete in `X` has a point `y ∈ X` with `I ⊆ support y`, then `X` is
 not a D-space. -/
-theorem not_isDSpace_of_contains_closed_discrete (x : Ω → Cantor)
+theorem not_vanDouwenDSpace_of_contains_closed_discrete (x : Ω → Cantor)
     (hx_below : ∀ α, x α ∈ PowBelow α)
     (hLind : LindelofSpace (range x))
     (hdom : ∀ I : Set Ω, I.Countable → InjOn x I →
       IsClosed ((Subtype.val : range x → Cantor) ⁻¹' (x '' I)) →
       IsDiscrete ((Subtype.val : range x → Cantor) ⁻¹' (x '' I)) →
       ∃ y ∈ range x, ∀ α ∈ I, y α = true) :
-    ¬ IsDSpace (range x) := by
+    ¬ VanDouwenDSpace (range x) := by
   classical
   -- Choose a unique index `idx p : Ω` for each `p : range x` with `x (idx p) = p.val`.
   choose idx hidx using fun p : range x ↦ p.property
@@ -690,5 +692,5 @@ theorem not_isDSpace_of_contains_closed_discrete (x : Ω → Cantor)
   rw [htrue] at hfalse
   exact Bool.noConfusion hfalse
 
-end TopologyByExample.OpenProblems.Solutions.TsabanDSpace
+end TopologyByExample.Tsaban
 

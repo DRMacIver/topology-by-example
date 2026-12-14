@@ -468,6 +468,9 @@ public import TopologyByExample.Spaces.SigmaProduct.FiniteDiscrete
 public import TopologyByExample.Spaces.SigmaProduct.LargeIndex
 public import TopologyByExample.Spaces.SigmaProduct.PerfectGroup
 public import TopologyByExample.Spaces.SigmaProduct.Properties
+public import TopologyByExample.Spaces.TsabanDSpace
+public import TopologyByExample.Spaces.TsabanDSpace.Construction
+public import TopologyByExample.Spaces.TsabanDSpace.Prelim
 public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 public import TopologyByExample.Spaces.Gao
@@ -1035,6 +1038,7 @@ public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 public import TopologyByExample.Theorems.HajnalFreeSet
 public import TopologyByExample.Theorems.HurewiczSquare.Main
 public import TopologyByExample.Theorems.IncidenceRealisation
+public import TopologyByExample.Theorems.LindelofSubparacompact
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
 public import TopologyByExample.Theorems.MediumCluster1MainClosures
 public import TopologyByExample.Theorems.MediumCluster2MainClosures

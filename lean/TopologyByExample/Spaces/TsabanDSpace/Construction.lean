@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TsabanDSpace.Prelim
+public import TopologyByExample.Spaces.TsabanDSpace.Prelim
 
 /-!
 # Tsaban's CH construction of a regular hereditarily Lindelöf non-D-space
@@ -23,7 +23,7 @@ MacIver, who reviews it and is responsible for it.
 
 open Set Filter Topology TopologicalSpace Cardinal
 
-namespace TopologyByExample.OpenProblems.Solutions.TsabanDSpace
+namespace TopologyByExample.Tsaban
 
 /-! ### Cofinal enumerations under CH -/
 
@@ -461,10 +461,10 @@ theorem hereditarilyLindelof_X : HereditarilyLindelofSpace D.X := by
     exact mem_biUnion (Or.inr (mem_image_of_mem Subtype.val huB₁)) hyu
 
 /-- **Claim 3.4**: `D.X` is not a D-space. -/
-theorem not_isDSpace_X : ¬ IsDSpace D.X := by
+theorem not_vanDouwenDSpace_X : ¬ VanDouwenDSpace D.X := by
   have hHL : HereditarilyLindelofSpace (range D.x) := D.hereditarilyLindelof_X
   have hLind : LindelofSpace (range D.x) := inferInstance
-  refine not_isDSpace_of_contains_closed_discrete D.x D.x_mem_powBelow hLind ?_
+  refine not_vanDouwenDSpace_of_contains_closed_discrete D.x D.x_mem_powBelow hLind ?_
   intro I hIcnt hIinj hIclosed hIdisc
   -- For every active stage `β`, infinitely many `u ∈ D.F β` are disjoint from `I`.
   have hact_inf : ∀ β : Ω, D.Active β → {u ∈ D.F β | Disjoint (range u) I}.Infinite := by
@@ -590,9 +590,9 @@ end ConstructionData
 /-- **Tsaban's Main Theorem (Theorem 1.1 of arXiv:2609.08039)**: assuming CH, there exists a
 subspace `X ⊆ Cantor` (hence regular, `T₁`, `T₂`, `T₃.₅`) that is hereditarily Lindelöf and not
 a D-space. -/
-theorem exists_hereditarilyLindelof_not_isDSpace_of_ch (hCH : Cardinal.continuum.{0} = ℵ₁) :
-    ∃ X : Set Cantor, HereditarilyLindelofSpace X ∧ ¬ IsDSpace X := by
+theorem exists_hereditarilyLindelof_not_vanDouwenDSpace_of_ch (hCH : Cardinal.continuum.{0} = ℵ₁) :
+    ∃ X : Set Cantor, HereditarilyLindelofSpace X ∧ ¬ VanDouwenDSpace X := by
   obtain ⟨D⟩ := exists_constructionData_of_ch hCH
-  exact ⟨D.X, D.hereditarilyLindelof_X, D.not_isDSpace_X⟩
+  exact ⟨D.X, D.hereditarilyLindelof_X, D.not_vanDouwenDSpace_X⟩
 
-end TopologyByExample.OpenProblems.Solutions.TsabanDSpace
+end TopologyByExample.Tsaban
