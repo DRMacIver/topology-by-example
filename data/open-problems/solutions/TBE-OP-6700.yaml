@@ -1,0 +1,12 @@
+problem_id: TBE-OP-6700
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6700.op6700
+notes: >-
+  A countable T₁ space of finite lists of words with one extra point has the empty list as a
+  dispersion point. The shift swaps the empty list and the extra point and has no fixed point.
+  For metric examples see Gutek (1988) and Dijkstra (2006).
