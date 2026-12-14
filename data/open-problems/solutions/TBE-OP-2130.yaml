@@ -1,0 +1,27 @@
+problem_id: TBE-OP-2130
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ArhangelskiiLSpacePointCountable.not_op2130"
+forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B literature closure. Szentmiklossy's theorem (1980; Abraham-Todorcevic's
+  chapter of the Handbook of Set-Theoretic Topology, Thm 2.1 of section 2, printed p. 335, also
+  Roitman's chapter, printed p. 316): under MA(aleph_1) there is no first-countable regular
+  hereditarily Lindelof non-separable space, so none with a point-countable base. The detailed
+  proof is a reconstruction: a left-separated omega_1-sequence with regular neighbourhoods
+  defines a poset of finite sets with no obstruction; a Delta-system and block-thinning argument
+  using hereditary Lindelofness and first countability shows it is ccc, and an uncountable
+  centred family of singleton conditions (a general consequence of MA(aleph_1), proved
+  separately) gives an uncountable discrete subspace. Main-library theorems:
+  TopologyByExample.Szentmiklossy.separableSpace_of_martinsAxiom and
+  TopologyByExample.SetTheory.exists_uncountable_centred_of_martinsAxiom
+  (TopologyByExample/Theorems/SzentmiklossyFirstCountableLSpace.lean and
+  MartinAxiomCentredSubfamily.lean). The other direction (a Souslin tree gives such a space) is
+  the second award.

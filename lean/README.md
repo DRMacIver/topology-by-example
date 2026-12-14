@@ -1723,6 +1723,11 @@ singular step of uncountable cofinality as a hypothesis; point-separated sets ar
 with a greedy choice of distinct representatives), so under the diamond for stationary systems
 and GCH such spaces are collectionwise Hausdorff.
 
+`Theorems/MartinAxiomCentredSubfamily.lean` shows that under `MA(ℵ₁)` every `ω₁`-indexed family in a
+ccc poset has an uncountable centred subfamily, and `SzentmiklossyFirstCountableLSpace.lean` uses it
+for Szentmiklóssy's theorem: under `MA(ℵ₁)` a regular hereditarily Lindelöf first-countable space
+(in particular one with a point-countable base) is separable.
+
 `Theorems/CollectionwiseNormal.lean`, `DiscreteOpenRefinements.lean` and
 `Developments.lean` provide arbitrary-index expansions and discrete closed
 refinements. `SigmaDiscreteBase.lean`, `SigmaLocallyFiniteNormal.lean`,
