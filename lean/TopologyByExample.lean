@@ -368,6 +368,10 @@ public import TopologyByExample.Spaces.CompleteQBranchingTree.Basic
 public import TopologyByExample.Spaces.CompleteQBranchingTree.FixedPoint
 public import TopologyByExample.Spaces.CompleteQBranchingTree.Noncompact
 public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.ConeDihedral.CompactOpen
+public import TopologyByExample.Spaces.ConeDihedral.Group
+public import TopologyByExample.Spaces.ConeDihedral.Rigid
+public import TopologyByExample.Spaces.ConeDihedral.Space
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ConnectedLongPlankCorkscrew
 public import TopologyByExample.Spaces.ContinuumCube
@@ -1181,6 +1185,7 @@ public import TopologyByExample.Theorems.CompletelyNormalConnectedScattered
 public import TopologyByExample.Theorems.Composants
 public import TopologyByExample.Theorems.CompressedMetricExamples
 public import TopologyByExample.Theorems.CompressedRealMetric
+public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.ConnectedCardinality
 public import TopologyByExample.Theorems.ConnectedClosedWedges
 public import TopologyByExample.Theorems.Connectedness
