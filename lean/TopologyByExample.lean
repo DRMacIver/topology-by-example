@@ -1336,6 +1336,7 @@ public import TopologyByExample.Theorems.KnasterDowkerBouquet
 public import TopologyByExample.Theorems.Lawrence.Closed
 public import TopologyByExample.Theorems.Lawrence.Code
 public import TopologyByExample.Theorems.Lawrence.Coding
+public import TopologyByExample.Theorems.Lawrence.Main
 public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.Lawrence.Regressive
 public import TopologyByExample.Theorems.LexicographicSum

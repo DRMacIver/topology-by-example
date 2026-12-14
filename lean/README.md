@@ -2215,3 +2215,7 @@ remaining separable question.
 - `Theorems/Lawrence/Closed.lean`: the open-closed sets `U(c)`, the sets `V(c)`, `D(c)`, `W(c)`, and the
   closedness of the set of points of nodes, together with open neighbourhoods of node points that
   miss the points of ends.
+- `Theorems/Lawrence/Main.lean`: Lawrence's theorem (Trans. Amer. Math. Soc. 348 (1996) 187–203):
+  `not_normalSpace_box_omegaPlusOne` (the box product of `ω₁` copies of `ω + 1` is not normal) and,
+  under `2 ^ ℵ₁ = 𝔠`, `not_normalSpace_sigma_box_omegaPlusOne` for its `Σ`-subproduct. The proof is
+  a reorganisation of Lawrence's argument.
