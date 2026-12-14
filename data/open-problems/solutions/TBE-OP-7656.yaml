@@ -1,0 +1,17 @@
+problem_id: TBE-OP-7656
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CdhSeparation.op7656
+notes: >-
+  Choose a countable dense set meeting each basic frontier only finitely
+  often. Countable dense homogeneity then allows neighbourhoods to shrink with
+  only finitely many closure points outside the original neighbourhood. Thus
+  each point has only countably many points inseparable from it by open
+  neighbourhoods. Closing a countable dense set under this relation and
+  applying homogeneity gives Hausdorff separation. The finite exceptions can
+  now be removed, yielding regularity and hence metrizability. Metrizable
+  spaces are paracompact, hence countably paracompact.

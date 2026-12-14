@@ -1,0 +1,21 @@
+problem_id: TBE-OP-7476
+resolution: literature_resolution
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CdhSeparation.op7476
+notes: >-
+  Negative by the T₁ theorem for separable CDH spaces, recorded in
+  M. Hevessy, Countable dense homogeneous spaces (2024), Theorem 2.1,
+  attributed there to Fitzpatrick, White and Zhou.
+  Second countability gives separability. In a countable dense set retain the
+  first point of each nonempty open set. In this subspace singleton closures
+  are finite. An infinite singleton closure in the space would supply a
+  countable infinite subset movable into this subspace together with its
+  generating point. Enlarging a countable dense set by the closures of its
+  singletons and applying homogeneity shows every countable dense set already
+  contains those closures. If a singleton closure contained another point,
+  omitting that point while keeping the generator would preserve density, a
+  contradiction.
