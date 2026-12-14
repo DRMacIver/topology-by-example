@@ -208,14 +208,16 @@ theorem stageFun_apply (n : ℕ) (f : C(ℕ → Fin 3, ℝ)) (t : ℕ → unitIn
   rfl
 
 theorem abs_sum_stage_mul_le (n : ℕ) (t : ℕ → ℝ) {G : (ℕ → Fin 3) → ℝ} {M : ℝ}
-    (hG : ∀ a : Fin n → Fin 3, |G (extend a)| ≤ M) :
+    (hG : ∀ a : Fin n → Fin 3, 0 < stage n (extend a) t → |G (extend a)| ≤ M) :
     |∑ a : Fin n → Fin 3, stage n (extend a) t * G (extend a)| ≤ M := by
   calc |∑ a : Fin n → Fin 3, stage n (extend a) t * G (extend a)|
       ≤ ∑ a : Fin n → Fin 3, |stage n (extend a) t * G (extend a)| := Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ a : Fin n → Fin 3, stage n (extend a) t * M := by
         refine Finset.sum_le_sum fun a _ => ?_
         rw [abs_mul, abs_of_nonneg (stage_nonneg _ _ _)]
-        exact mul_le_mul_of_nonneg_left (hG a) (stage_nonneg _ _ _)
+        rcases (stage_nonneg n (extend a) t).eq_or_lt with h0 | hpos
+        · rw [← h0]; simp
+        · exact mul_le_mul_of_nonneg_left (hG a hpos) (stage_nonneg _ _ _)
     _ = M := by rw [← Finset.sum_mul, sum_stage_eq_one, one_mul]
 
 /-- The stage operator `U_n : C(W) →L C(Q)`, of norm at most `1`. -/
@@ -234,7 +236,7 @@ def stageOp (n : ℕ) : C(ℕ → Fin 3, ℝ) →L[ℝ] C(ℕ → unitInterval, 
       rw [one_mul]
       refine (ContinuousMap.norm_le _ (norm_nonneg _)).2 fun t => ?_
       rw [Real.norm_eq_abs]
-      exact abs_sum_stage_mul_le n _ (G := f) fun a => by
+      exact abs_sum_stage_mul_le n _ (G := f) fun a _ => by
         simpa using f.norm_coe_le_norm (extend a))
 
 theorem stageOp_apply (n : ℕ) (f : C(ℕ → Fin 3, ℝ)) (t : ℕ → unitInterval) :
@@ -307,8 +309,8 @@ theorem exists_forall_norm_stageOp_sub_le (f : C(ℕ → Fin 3, ℝ)) {ε : ℝ}
     refine (hN _ _ fun k hk => ?_).le
     have hkn : k < n := lt_of_lt_of_le hk hn
     rw [extend_of_lt (fun k : Fin n => extend b k) hkn]
-  convert abs_sum_stage_mul_le m (fun i => (t i : ℝ)) (G := fun z => f z - G z) (M := ε) this
-    using 3
+  convert abs_sum_stage_mul_le m (fun i => (t i : ℝ)) (G := fun z => f z - G z) (M := ε)
+    (fun b _ => this b) using 3
   ring
 
 end
