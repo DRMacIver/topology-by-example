@@ -48,12 +48,10 @@ On a pull request the Lean job builds and lints only when the diff from the merg
 parent touches `lean/` (except `lean/Textbooks/` and Markdown), the build and lint scripts
 (`tools/prune_lean_cache.py`, `tools/lean_solution_lint.py`, `tools/lean_build_profile.py`) or
 `checks.yml`. Generated Lean is committed and the Python job checks it is up to date, so a content or
-crosswalk change that alters it appears under `lean/`. When only discovery inputs change (`content/`,
-`data/`, `notes/open-problems-survey/`, the Python package outside `site/`, the theory pipeline and
-exporter, the Counterexamples test, `pyproject.toml`, `uv.lock`), the job restores main's build of the
-base commit, checks it with `lake build --no-build --wfail`, and runs the Counterexamples test and
-discovery without compiling or linting; if that build is missing or incomplete, discovery is skipped
-with a warning. Otherwise the job's steps are skipped and the required check still passes. Before
+crosswalk change that alters it appears under `lean/`. When only the Counterexamples test's inputs change (`content/`,
+`data/`, `notes/open-problems-survey/`, the Python package outside `site/`, the exporter,
+`pyproject.toml`, `uv.lock`), the job restores main's build of the base commit and runs that test
+without compiling or linting. Theory discovery is not run in CI. Otherwise the job's steps are skipped and the required check still passes. Before
 restoring, a pull request waits up to 30 minutes for main's build of the base commit when a Checks run
 on main for that commit is still running its Lean job (a merge just before the PR's push would
 otherwise force a rebuild of everything it changed), then restores that commit's entry, or failing
