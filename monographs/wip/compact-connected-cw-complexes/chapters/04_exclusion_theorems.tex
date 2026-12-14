@@ -2,7 +2,7 @@
 \label{chap:exclusions}
 
 Under the ambient hypothesis of a compact connected CW-complex ($\mathrm{CW} \land \mathrm{C}
-\land \mathrm{Cmp}$), the canonical Lean~4 implication library eliminates $523{,}060$ of the
+\land \mathrm{Cmp}$), the canonical Lean~4 implication library eliminates \CwExcludedCount{} of the
 $2^{19} = 524{,}288$ raw Boolean assignments (over $99.7\%$), leaving a certified cover of
 \CwCandCount\ candidate profiles. This chapter groups the verified exclusion theorems into four
 mathematical families; the complete indexed inventory of direct implications appears in
@@ -118,8 +118,8 @@ For every compact connected $1$-dimensional CW-complex $X$:
 \end{enumerate}
 \end{theorem}
 
-Together, \Cref{thm:compact-1d-algebra} and \Cref{thm:compact-1d-symmetry} cut the $1$-dimensional
-sector of our nineteen-property study in half, eliminating over $1{,}200$ candidate profiles.
+In covering dimension at most one, the implications leave exactly eight
+profiles. Examples realise all eight.
 
 \section{Fixed-Point, Symmetry, and Subsingleton Collapses}
 

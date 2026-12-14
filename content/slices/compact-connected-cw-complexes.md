@@ -70,39 +70,37 @@ generated fundamental group, finitely generated homology, the equivalence of rig
 with having at most one point, and the equivalence of strong local homogeneity with
 homogeneity — and are therefore omitted from the nineteen-property classification.
 
-Under the ambient compact connected CW-complex hypothesis, implications among these
-nineteen properties — including the Hurewicz and Mayer–Vietoris homology constraints,
-the classification of compact connected $1$-dimensional CW-complexes (finite connected
-graphs) via bouquet homotopy equivalences, fixed-point dichotomies, and the
-characterisation of homogeneous finite graphs as the circle, together with H-space and
-symmetry obstructions — restrict every compact connected CW-complex to a cover of
-1228 candidate combinations.
+The nineteen properties give $2^{19}$ possible truth assignments. The known
+implications leave 501 candidates. Examples in ZFC realise 87 distinct
+combinations, so the number of realisable combinations is between **87 and 501**.
+The remaining 414 candidates have neither an example nor an exclusion here.
 
-## Examples in ZFC
+## Covering dimension at most one
 
-In ZFC, 16 of the 1228 candidate combinations are currently realised by named compact
-connected CW-complexes and products built from them, spanning subsingletons
-([empty space](../spaces/empty-space/index.md),
-[one-point space](../spaces/one-point-space/index.md)), contractible cells
-([unit interval](../spaces/unit-interval/index.md),
-[closed unit square](../spaces/closed-square/index.md)), compact $1$-dimensional graphs
-([circle](../spaces/circle/index.md),
-[tadpole](../spaces/tadpole/index.md),
-[figure-eight](../spaces/figure-eight/index.md)), compact Lie groups and products
-([torus](../spaces/torus/index.md),
-[three-sphere](../spaces/three-sphere/index.md),
-[real projective $3$-space](../spaces/real-projective-three-space/index.md),
-[product of the circle and the three-sphere](../spaces/circle-cross-three-sphere/index.md),
-[product of the circle and real projective $3$-space](../spaces/circle-cross-rp3/index.md)),
-and manifolds with boundary or attached stems
-([closed annulus](../spaces/closed-annulus/index.md),
-[torus with an attached interval](../spaces/torus-stick/index.md),
-[three-sphere with an attached interval](../spaces/three-sphere-stick/index.md),
-[real projective $3$-space with an attached interval](../spaces/rp3-stick/index.md)).
+All eight combinations in this range are realised. They include the
+[empty space](../spaces/empty-space/index.md), the
+[one-point space](../spaces/one-point-space/index.md), the
+[closed interval](../spaces/unit-interval/index.md) and the
+[circle](../spaces/circle/index.md). The other four illustrate how the
+placement of branch points affects fixed points. The
+[tadpole](../spaces/tadpole/index.md) and the
+[figure-eight](../spaces/figure-eight/index.md) each have a unique branch
+point. The [twin-tailed circle](../spaces/twin-tailed-circle/index.md) and
+the [theta graph](../spaces/theta-graph/index.md) each admit a homeomorphism
+that moves every point.
 
-## Status of the classification
+## Higher dimensions
 
-This is a work-in-progress partial classification: 16 of the 1228 candidate combinations
-are realised in ZFC and 1212 candidate combinations remain unresolved. An unresolved
-candidate records only the absence of an example or refutation here, not an open problem
-in the literature.
+A [rationally acyclic compact CW-complex has the fixed-point property](../theorems/cw-compact-rationally-acyclic-implies-fixed-point-property.md).
+The [real projective plane](../spaces/real-projective-plane/index.md)
+illustrates this even though its first integral homology group has order two.
+Both it and the [two-sphere](../spaces/sphere/index.md) have nonzero Euler
+characteristic and fail to be contractible. Neither can be an H-space, since
+[a noncontractible compact connected CW H-space has Euler characteristic zero](../theorems/cw-compact-connected-h-space-not-contractible-implies-euler-zero.md).
+
+The [oscillating mapping cylinder](../spaces/oscillating-cylinder/index.md)
+has a finite cell structure and infinitely many homeomorphism orbits.
+Attaching it to a [torus](../spaces/torus/index.md) at a single point gives
+[a space of the same homotopy type](../spaces/torus-oscillating-wedge/index.md)
+in which every homeomorphism fixes the attachment point, but some continuous
+self-maps have no fixed point.
