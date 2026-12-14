@@ -1,0 +1,12 @@
+problem_id: TBE-OP-7126
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SplitExtensions.Rigid.op7126
+notes: >-
+  The rigid envelope of the doubled ultrafilter space is totally disconnected by clopen
+  subtree cuts. Adjoin a point whose only neighbourhood is the whole space. Rigidity
+  persists, as do the two compact copies of βℕ with noncompact intersection.
