@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7588
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ProperSpecializations.op7588
+notes: >-
+  In a homogeneous non-T₁ space, each point has a proper specialization. Hence
+  every nonempty subset has an accumulation point, by taking a proper
+  specialization of any one of its members. A T₁ topological group is
+  completely regular and therefore functionally Hausdorff.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10171
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ProperSpecializations.op10171
+notes: >-
+  Take the disjoint union of the nonzero finite multiples of ω with the lower-
+  set topology. Each point specializes to its successor, so every nonempty
+  subset has an accumulation point. The component index is an unbounded
+  continuous real function. The well-orders distinguish the components and
+  force rigidity.
