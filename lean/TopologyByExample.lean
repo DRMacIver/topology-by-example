@@ -1215,6 +1215,7 @@ public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
+public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.FanCardinality
 public import TopologyByExample.Theorems.FewOrbitActions
