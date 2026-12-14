@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11121
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RationalSlices.op11121
+notes: >-
+  Replace each point of a well-order by a rational unit interval,
+  with the lexicographic order topology. Each rational height is
+  nowhere dense, and the lower endpoints form a closed copy of
+  the index order.
