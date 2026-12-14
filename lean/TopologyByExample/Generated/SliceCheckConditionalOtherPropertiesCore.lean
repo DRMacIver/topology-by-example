@@ -48,6 +48,7 @@ public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CompatibleGroupSeparation
 public import TopologyByExample.Theorems.CompleteProperties
+public import TopologyByExample.Theorems.CompletelyNormalCoherent
 public import TopologyByExample.Theorems.CompletelyNormalConnectedScattered
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
@@ -101,6 +102,7 @@ public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemTheorems
+public import TopologyByExample.Theorems.OrderCountablyMetacompact
 public import TopologyByExample.Theorems.OrderSeqCompact
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrdinalPerfectNormality
