@@ -1354,7 +1354,7 @@ def ZfcFirstCountablePropertyDNonPseudonormal : Prop :=
 
 /-- Normality of uncountable box products of locally compact metrizable spaces
 [handbook-set-theoretic-topology, Ch. 4, p. 177; Type A (ZFC)]: can the box product of
-uncountably many non-singleton locally compact metrizable spaces ever be normal? -/
+uncountably many non-discrete locally compact metrizable spaces ever be paracompact? -/
 def UncountableBoxProductLocallyCompactMetricNormal : Prop :=
   ∃ (I : Type) (X : I → Type) (_ : ∀ i, TopologicalSpace (X i)),
     Uncountable I ∧

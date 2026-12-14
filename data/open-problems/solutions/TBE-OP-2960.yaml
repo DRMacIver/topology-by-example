@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2960
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.LawrenceBoxProduct.op2960_of_two_pow_aleph_one_eq_continuum"
+    forcing_declaration: "TopologyByExample.Forcing.powerAleph1EqContinuumIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      Lawrence's corollary (Trans. Amer. Math. Soc. 348 (1996) 187-203, printed p. 201): if 2^aleph_1 = c then the
+      Sigma-product (functions with countable support) in the box product of omega_1 copies of omega+1 is not
+      normal. The Lean proof reorganises his argument
+      (TopologyByExample.Lawrence.not_normalSpace_sigma_box_omegaPlusOne). The hypothesis 2^aleph_1 = c is
+      certified by powerAleph1EqContinuumIndependentOfZFC, so the non-normality of the Sigma-product is consistent;
+      this is the half award for the consistency of the statement. The question in ZFC remains open (it is
+      question (1) of section 9, printed p. 202).
