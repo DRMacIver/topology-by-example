@@ -7,9 +7,11 @@ addition.
 
 ## Working structure (always)
 
-- The main Claude session is for **coordinating and planning only**. All
-  actual work (reading references, extracting data, writing code, running
-  checks) is delegated to subagents.
+- The main Claude session may do work directly when that is the quickest
+  route: answering questions, reading files, small edits, running checks.
+  Delegate to subagents what benefits from it: substantial or parallel
+  parcels, wide searches, long builds, and independent checks of work the
+  main session wrote.
 - Subagents must always run on **opus or a smaller model**. Always set the
   model explicitly; never let a subagent inherit a larger model. Never use
   forked agents.
