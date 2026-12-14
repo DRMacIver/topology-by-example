@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Spaces.BooleanAxes
+public import TopologyByExample.Theorems.BooleanAxes
 public import TopologyByExample.Spaces.AxisCompact
 public import TopologyByExample.Theorems.UnequalFactors
 import TopologyByExample.Theorems.HomeomorphismGroupCore

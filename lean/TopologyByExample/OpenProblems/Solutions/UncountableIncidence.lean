@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.Spaces.BooleanIncidenceFactor
+import TopologyByExample.Theorems.BooleanIncidenceFactor
 import TopologyByExample.Theorems.OmegaIncidenceFactor
 import TopologyByExample.Theorems.SplitCompactOpen
 import TopologyByExample.Theorems.SplitHomeomorphisms

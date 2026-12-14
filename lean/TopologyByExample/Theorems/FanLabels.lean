@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Spaces.BooleanAxes
+public import TopologyByExample.Theorems.BooleanAxes
 
 /-!
 # A distinguished coordinate and countably many Boolean coordinates

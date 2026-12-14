@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Spaces.IncidenceAxes
+public import TopologyByExample.Theorems.IncidenceAxes
 import all TopologyByExample.Spaces.IncidenceTopology
 import all TopologyByExample.Theorems.IncidenceNeighbours
 

@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Spaces.IncidenceAxes
+public import TopologyByExample.Theorems.IncidenceAxes
 
 /-!
 # The ambient product of countably many incidence spaces

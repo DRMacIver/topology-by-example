@@ -6,9 +6,9 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-import TopologyByExample.Spaces.BooleanIncidenceFactor
+import TopologyByExample.Theorems.BooleanIncidenceFactor
 import TopologyByExample.Theorems.OmegaIncidenceFactor
-import TopologyByExample.Spaces.FanLabels
+import TopologyByExample.Theorems.FanLabels
 import TopologyByExample.Theorems.SiblingCompact
 import TopologyByExample.Theorems.SiblingComposition
 import TopologyByExample.Theorems.TreeTranslations
