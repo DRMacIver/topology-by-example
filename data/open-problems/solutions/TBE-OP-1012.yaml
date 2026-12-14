@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1012
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp1012.op1012"
+    forcing_declaration: "TopologyByExample.OpenProblems.Solutions.TsabanDSpace.chConsistent"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure. Under CH a compact Hausdorff space of weight below the
+      continuum has countable weight, hence is metrizable. A countable compact metrizable space is
+      totally disconnected (take L = K); for an uncountable one, Miljutin's theorem (1966) gives a
+      Banach isomorphism of C(K) with C of the Cantor space, which is totally disconnected. The
+      source poses the question under MA plus not-CH. The Lean proof is an elementary write-up of
+      the classical argument via extension and averaging operators and the Pelczynski
+      decomposition method (TopologyByExample/Theorems/BanachCK/). Not claimed as new.

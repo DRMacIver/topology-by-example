@@ -1132,6 +1132,7 @@ public import TopologyByExample.Theorems.CountableExtentEmbeddings
 public import TopologyByExample.Theorems.CountableExtentRemainders
 public import TopologyByExample.Theorems.CountableExtentSum
 public import TopologyByExample.Theorems.CountableLocalOrder
+public import TopologyByExample.Theorems.CountableMetrizableTotallyDisconnected
 public import TopologyByExample.Theorems.CountableOpenOrbits
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableRemainderMetacompact
