@@ -833,19 +833,19 @@ def RudinD10PPointImpliesChainOfLengthContinuumPoint : Prop :=
 
 /-- Kunen's homogeneity question for `𝔠`-chain points in `ℕ*` under `MA + ¬CH`
 [pearl-2003-topology-proceedings-problems, Rudin's Lecture Notes, Problem D10 (part 2), p. 109;
-Type B (Conditional)]. Under `MA + ¬CH`, are any two points of `ℕ*` that are intersections of
+Type C (Consistency)]. Under `MA + ¬CH`, are any two points of `ℕ*` that are intersections of
 strictly decreasing well-ordered chains of length `𝔠` of open sets equivalent under an
-autohomeomorphism of `ℕ*`? -/
+autohomeomorphism of `ℕ*`? The source asks this under MA + ¬CH; the statement here drops that
+hypothesis, so a proof from it shows the statement consistent. -/
 def RudinD10MaNotChChainPointsSameTypeInBetaNatRemainder : Prop :=
-  MartinsAxiom → (𝔠 : Cardinal.{0}) ≠ (ℵ₁ : Cardinal.{0}) →
-    ∀ p q : BetaNatRemainder,
-      (∃ (I : Type) (_ : LinearOrder I) (_ : WellFoundedLT I), #I = (𝔠 : Cardinal.{0}) ∧
-        ∃ U : I → Set BetaNatRemainder,
-          (∀ i, IsOpen (U i)) ∧ (∀ i j, i < j → U j ⊂ U i) ∧ (⋂ i, U i) = {p}) →
-      (∃ (J : Type) (_ : LinearOrder J) (_ : WellFoundedLT J), #J = (𝔠 : Cardinal.{0}) ∧
-        ∃ V : J → Set BetaNatRemainder,
-          (∀ i, IsOpen (V i)) ∧ (∀ i j, i < j → V j ⊂ V i) ∧ (⋂ i, V i) = {q}) →
-      ∃ h : BetaNatRemainder ≃ₜ BetaNatRemainder, h p = q
+  ∀ p q : BetaNatRemainder,
+    (∃ (I : Type) (_ : LinearOrder I) (_ : WellFoundedLT I), #I = (𝔠 : Cardinal.{0}) ∧
+      ∃ U : I → Set BetaNatRemainder,
+        (∀ i, IsOpen (U i)) ∧ (∀ i j, i < j → U j ⊂ U i) ∧ (⋂ i, U i) = {p}) →
+    (∃ (J : Type) (_ : LinearOrder J) (_ : WellFoundedLT J), #J = (𝔠 : Cardinal.{0}) ∧
+      ∃ V : J → Set BetaNatRemainder,
+        (∀ i, IsOpen (V i)) ∧ (∀ i j, i < j → V j ⊂ V i) ∧ (⋂ i, V i) = {q}) →
+    ∃ h : BetaNatRemainder ≃ₜ BetaNatRemainder, h p = q
 
 /-- Nyikos's problem on perfectly normal collectionwise normal spaces with point-countable bases
 [pearl-2003-topology-proceedings-problems, Rudin's Lecture Notes, Problem D11(2), p. 110;
@@ -1206,13 +1206,13 @@ def ArhangelskiiS15SuccCellularityAlwaysPrecaliber : Prop :=
 
 /-- Does `2^{ℵ₀} < 2^{ℵ₁}` imply an L-space with a point-countable base?
 [pearl-2003-topology-proceedings-problems, Arhangel'skii Survey, From §1.6, p. 125;
-Type B (Conditional)]. Does `2^{ℵ₀} < 2^{ℵ₁}` imply the existence of a regular `T₁` hereditarily
-Lindelöf nonseparable space with a point-countable base? -/
+Type C (Consistency)]. Does `2^{ℵ₀} < 2^{ℵ₁}` imply the existence of a regular `T₁` hereditarily
+Lindelöf nonseparable space with a point-countable base? The source asks this under 2^ℵ₀ < 2^ℵ₁; the
+statement here drops that hypothesis, so a proof from it shows the statement consistent. -/
 def ArhangelskiiS16WeakChImpliesLSpacePointCountableBase : Prop :=
-  ((2 : Cardinal.{0}) ^ (ℵ₀ : Cardinal.{0})) < ((2 : Cardinal.{0}) ^ (ℵ₁ : Cardinal.{0})) →
-    ∃ (X : Type) (_ : TopologicalSpace X),
-      RegularSpace X ∧ T1Space X ∧ HereditarilyLindelofSpace X ∧
-      ¬ SeparableSpace X ∧ HasPointCountableBase X
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    RegularSpace X ∧ T1Space X ∧ HereditarilyLindelofSpace X ∧
+    ¬ SeparableSpace X ∧ HasPointCountableBase X
 
 /-- Does `2^{ℵ₀} < 2^{ℵ₁}` imply a nonseparable perfectly normal compactum?
 [pearl-2003-topology-proceedings-problems, Arhangel'skii Survey, From §1.6, p. 125;
@@ -1313,13 +1313,13 @@ def ArhangelskiiS32P4CompactDensityGtCellularityMulTightness : Prop :=
 
 /-- Separability of Lindelöf ccc countably tight `p`-spaces under `MA + ¬CH`
 [pearl-2003-topology-proceedings-problems, Arhangel'skii Survey, From §3.2, p. 126;
-Type B (Conditional)]. Does `MA + ¬CH` imply that every Lindelöf ccc `p`-space of countable
-tightness is separable? -/
+Type C (Consistency)]. Does `MA + ¬CH` imply that every Lindelöf ccc `p`-space of countable
+tightness is separable? The source asks this under MA + ¬CH; the statement here drops that
+hypothesis, so a proof from it shows the statement consistent. -/
 def ArhangelskiiS32MaNotChLindelofCccPSpaceCountablyTightSeparable : Prop :=
-  MartinsAxiom → (𝔠 : Cardinal.{0}) ≠ (ℵ₁ : Cardinal.{0}) →
-    ∀ (X : Type) [TopologicalSpace X],
-      LindelofSpace X → IsParacompactPSpace X →
-      topCellularity X ≤ (ℵ₀ : Cardinal.{0}) → CountablyTightSpace X → SeparableSpace X
+  ∀ (X : Type) [TopologicalSpace X],
+    LindelofSpace X → IsParacompactPSpace X →
+    topCellularity X ≤ (ℵ₀ : Cardinal.{0}) → CountablyTightSpace X → SeparableSpace X
 
 /-- Infinite extremally disconnected compacta of constant character
 [pearl-2003-topology-proceedings-problems, Arhangel'skii Survey, From §3.3, p. 126;
@@ -1668,18 +1668,18 @@ def OxfordAntonyanOpenMapWithLocalPerfectSectionsParacompact : Prop :=
 
 /-- Todorčević's OCA problem on Borel liftings of the measure algebra
 [pearl-2003-topology-proceedings-problems, Oxford 2000 (Hart), Problem 3, p. 157;
-Type B (Conditional)]. Does the Open Coloring Axiom `OCA` imply that there is no Borel lifting
-for the Lebesgue measure algebra `Bor(ℝ) / 𝒩`? -/
+Type C (Consistency)]. Does the Open Coloring Axiom `OCA` imply that there is no Borel lifting
+for the Lebesgue measure algebra `Bor(ℝ) / 𝒩`? The source asks this under OCA; the statement here
+drops that hypothesis, so a proof from it shows the statement consistent. -/
 def OxfordHart3OcaImpliesNoBorelLiftingMeasureAlgebra : Prop :=
-  OpenColoringAxiom →
-    ¬ ∃ L : Set ℝ → Set ℝ,
-      (∀ A ∈ RealBorelSets, L A ∈ RealBorelSets) ∧
-      (∀ A ∈ RealBorelSets, IsLebesgueNull ((L A \ A) ∪ (A \ L A))) ∧
-      (∀ A ∈ RealBorelSets, ∀ B ∈ RealBorelSets,
-        IsLebesgueNull ((A \ B) ∪ (B \ A)) → L A = L B) ∧
-      L ∅ = ∅ ∧ L univ = univ ∧
-      (∀ A ∈ RealBorelSets, L Aᶜ = (L A)ᶜ) ∧
-      (∀ A ∈ RealBorelSets, ∀ B ∈ RealBorelSets, L (A ∩ B) = L A ∩ L B)
+  ¬ ∃ L : Set ℝ → Set ℝ,
+    (∀ A ∈ RealBorelSets, L A ∈ RealBorelSets) ∧
+    (∀ A ∈ RealBorelSets, IsLebesgueNull ((L A \ A) ∪ (A \ L A))) ∧
+    (∀ A ∈ RealBorelSets, ∀ B ∈ RealBorelSets,
+      IsLebesgueNull ((A \ B) ∪ (B \ A)) → L A = L B) ∧
+    L ∅ = ∅ ∧ L univ = univ ∧
+    (∀ A ∈ RealBorelSets, L Aᶜ = (L A)ᶜ) ∧
+    (∀ A ∈ RealBorelSets, ∀ B ∈ RealBorelSets, L (A ∩ B) = L A ∩ L B)
 
 /-- Ludwig's Question 2 on normal right-separated spaces with smaller hereditary density
 [pearl-2003-topology-proceedings-problems, Oxford 2000 (Ludwig), Question 2, p. 157;

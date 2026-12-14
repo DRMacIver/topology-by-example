@@ -964,13 +964,13 @@ def SpmSfinTauOmegaImpliesSfinGammaOmega : Prop :=
     SelectionSfin (tauCovers ↥X) (omegaCovers ↥X)
 
 /-- Under CH, whether `Split(Λ, Λ)` for subsets of `ℝ` is closed under finite unions
-[spm-bulletin-13, Unsolved Issue 9]. -/
+[spm-bulletin-13, Unsolved Issue 9]. The source asks this under CH; the statement here drops that
+hypothesis, so a proof from it shows the statement consistent. -/
 def SpmChSplitLambdaLambdaFiniteUnion : Prop :=
-  Cardinal.continuum.{0} = (Cardinal.aleph 1 : Cardinal.{0}) →
-    ∀ X Y : Set ℝ,
-      SplitCovers (largeCovers ↥X) (largeCovers ↥X) →
-      SplitCovers (largeCovers ↥Y) (largeCovers ↥Y) →
-      SplitCovers (largeCovers ↥(X ∪ Y)) (largeCovers ↥(X ∪ Y))
+  ∀ X Y : Set ℝ,
+    SplitCovers (largeCovers ↥X) (largeCovers ↥X) →
+    SplitCovers (largeCovers ↥Y) (largeCovers ↥Y) →
+    SplitCovers (largeCovers ↥(X ∪ Y)) (largeCovers ↥(X ∪ Y))
 
 /-- Whether Menger's property fails to be `M`-invariant among Lindelöf Tychonoff spaces
 [spm-bulletin-11, Problem 3.5]. -/
@@ -1960,14 +1960,14 @@ def DowEisworthCompactCountablyTightSequentialUnderCh : Prop :=
 
 /-- Whether `𝔟 = 𝔰 = 𝔠` implies that every Tychonoff first-countable space of weight `< 𝔠`
 embeds densely into a Tychonoff first-countable countably compact space
-[bardyla-nyikos-zdomskyy-2025, Question 3.9]. -/
+[bardyla-nyikos-zdomskyy-2025, Question 3.9]. The source asks this under 𝔟 = 𝔰 = 𝔠; the statement
+here drops that hypothesis, so a proof from it shows the statement consistent. -/
 def BardylaNyikosZdomskyyDenseEmbedFirstCountableCountablyCompact : Prop :=
-  boundingNumber = splittingNumber → splittingNumber = Cardinal.continuum.{0} →
-    ∀ (X : Type) [TopologicalSpace X] [T35Space X] [FirstCountableTopology X],
-      topWeight X < Cardinal.continuum.{0} →
-      ∃ (Y : Type) (_ : TopologicalSpace Y) (_ : T35Space Y) (_ : FirstCountableTopology Y)
-        (_ : CountablyCompactSpace Y) (e : X → Y),
-        IsEmbedding e ∧ DenseRange e
+  ∀ (X : Type) [TopologicalSpace X] [T35Space X] [FirstCountableTopology X],
+    topWeight X < Cardinal.continuum.{0} →
+    ∃ (Y : Type) (_ : TopologicalSpace Y) (_ : T35Space Y) (_ : FirstCountableTopology Y)
+      (_ : CountablyCompactSpace Y) (e : X → Y),
+      IsEmbedding e ∧ DenseRange e
 
 /-! ## 9. Remaining Open Problems on βℕ and ℕ* (Hart–van Mill 2025) -/
 

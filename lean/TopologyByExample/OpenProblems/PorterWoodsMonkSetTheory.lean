@@ -463,17 +463,18 @@ def BorelLiftingUnitIntervalWithContinuumAtLeastAlephThree : Prop :=
 
 /-- Martin's Axiom and `¬CH` imply a Borel lifting of `[0, 1]` (Fremlin)
 [monk-1989-handbook-boolean-algebras-vol1, Ch. 22 (Fremlin), §4.8(c)(ii), p. 935;
-Type B (Conditional)]. Does `MA + ¬CH` imply that `([0, 1], Borel, μ)` admits a Borel lifting? -/
+Type C (Consistency)]. Does `MA + ¬CH` imply that `([0, 1], Borel, μ)` admits a Borel lifting? The
+source asks this under MA + ¬CH; the statement here drops that hypothesis, so a proof from it shows
+the statement consistent. -/
 def MartinsAxiomNotCHImpliesUnitIntervalBorelLifting : Prop :=
-  SetTheory.MartinsAxiom → ¬ CHProp →
-    ∃ θ : Set ℝ → Set ℝ,
-      (∀ A : Set ℝ, IsBorelSet A → IsBorelSet (θ A) ∧
-        IsLebesgueNullReal (symmDiff (θ A ∩ Icc 0 1) (A ∩ Icc 0 1))) ∧
-      θ ∅ = ∅ ∧ θ (Icc 0 1) = Icc 0 1 ∧
-      (∀ A B : Set ℝ, IsBorelSet A → IsBorelSet B →
-        IsLebesgueNullReal (symmDiff (A ∩ Icc 0 1) (B ∩ Icc 0 1)) → θ A = θ B) ∧
-      (∀ A B : Set ℝ, IsBorelSet A → IsBorelSet B → θ (A ∩ B) = θ A ∩ θ B) ∧
-      (∀ A : Set ℝ, IsBorelSet A → θ (Icc 0 1 \ A) = Icc 0 1 \ θ A)
+  ∃ θ : Set ℝ → Set ℝ,
+    (∀ A : Set ℝ, IsBorelSet A → IsBorelSet (θ A) ∧
+      IsLebesgueNullReal (symmDiff (θ A ∩ Icc 0 1) (A ∩ Icc 0 1))) ∧
+    θ ∅ = ∅ ∧ θ (Icc 0 1) = Icc 0 1 ∧
+    (∀ A B : Set ℝ, IsBorelSet A → IsBorelSet B →
+      IsLebesgueNullReal (symmDiff (A ∩ Icc 0 1) (B ∩ Icc 0 1)) → θ A = θ B) ∧
+    (∀ A B : Set ℝ, IsBorelSet A → IsBorelSet B → θ (A ∩ B) = θ A ∩ θ B) ∧
+    (∀ A : Set ℝ, IsBorelSet A → θ (Icc 0 1 \ A) = Icc 0 1 \ θ A)
 
 /-- Borel lifting of `[0, 1]` under random-real cardinal invariants (Fremlin)
 [monk-1989-handbook-boolean-algebras-vol1, Ch. 22 (Fremlin), §4.8(c)(iii), p. 935;
@@ -847,16 +848,11 @@ def TightnessSquareSequentialFanOmegaTwoLessThanAlephTwo : Prop :=
       (@instTopologicalSpaceProd _ _ tFan tFan) < (Cardinal.aleph 2 : Cardinal.{0})
 
 /-- P-Ideal Dichotomy implies tightness `ℵ₁` for the square of the `ℵ₂`-sequential fan
-[todorcevic-2007-walks-on-ordinals, Remark 7.1.25, p. 199; Type B (Conditional)].
+[todorcevic-2007-walks-on-ordinals, Remark 7.1.25, p. 199; Type C (Consistency)].
 Does the P-Ideal Dichotomy (`PID`) imply that the square `S_{ω₂}²` of the sequential fan with
-`ℵ₂` spines has tightness `ℵ₁`? -/
+`ℵ₂` spines has tightness `ℵ₁`? The source asks this under the P-ideal dichotomy; the statement here
+drops that hypothesis, so a proof from it shows the statement consistent. -/
 def PIdealDichotomyImpliesTightnessSquareSequentialFanAlephOne : Prop :=
-  (∀ (S : Type) (ℐ : Set (Set S)),
-    (∀ A ∈ ℐ, A.Countable) → (∀ A B : Set S, B ∈ ℐ → A ⊆ B → A ∈ ℐ) →
-    (∀ A ∈ ℐ, ∀ B ∈ ℐ, A ∪ B ∈ ℐ) →
-    (∀ f : ℕ → Set S, (∀ n, f n ∈ ℐ) → ∃ B ∈ ℐ, ∀ n, (f n \ B).Finite) →
-    (∃ Y : Set S, ¬ Y.Countable ∧ ∀ A ⊆ Y, A.Countable → A ∈ ℐ) ∨
-    (∃ C : ℕ → Set S, (⋃ n, C n) = univ ∧ ∀ n, ∀ A ∈ ℐ, (C n ∩ A).Finite)) →
   ∀ I : Type, #I = (Cardinal.aleph 2 : Cardinal.{0}) →
     let tFan : TopologicalSpace (Option (I × ℕ)) :=
       { IsOpen := fun U => none ∈ U → ∀ i : I, {n : ℕ | some (i, n) ∉ U}.Finite
@@ -1394,12 +1390,12 @@ def RandomModelHasSeparableMetricOfBorelOrderThree : Prop :=
     SecondCountableTopology X ∧ MetrizableSpace X ∧ HasExactFiniteBorelOrder X 3
 
 /-- Sierpiński set of cardinality `𝔠` implies a separable metrizable space of Borel order `3`
-[miller-1995-descriptive-set-theory-forcing, Ch. 15, pp. 63–67; Type B (Conditional)].
+[miller-1995-descriptive-set-theory-forcing, Ch. 15, pp. 63–67; Type C (Consistency)].
 Does the existence of a Sierpiński set in `ℝ` of cardinality `𝔠` (meeting every Lebesgue null
 set in a countable set) imply the existence of a separable metrizable space of exact Borel
-order `3`? -/
+order `3`? The source asks this under the existence of a Sierpiński set; the statement here drops
+that hypothesis, so a proof from it shows the statement consistent. -/
 def SierpinskiSetImpliesSeparableMetricOfBorelOrderThree : Prop :=
-  (∃ S : Set ℝ, #S = 𝔠 ∧ ∀ N : Set ℝ, IsLebesgueNullReal N → (S ∩ N).Countable) →
   ∃ (X : Type) (_ : TopologicalSpace X),
     SecondCountableTopology X ∧ MetrizableSpace X ∧ HasExactFiniteBorelOrder X 3
 

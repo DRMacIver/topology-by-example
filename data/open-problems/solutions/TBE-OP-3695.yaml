@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3695
+resolution: equivalent
+equivalent_to: TBE-OP-2979
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.Equivalences.pavlovTwoPow_iff_pavlovAlephOmega"
+points: 0
+points_waived: true
+notes: >-
+  From the leaderboard-exploit audit. Exploit class: duplicates created by restating conditional
+  problems as plain statements (2026-12-14). Both problems now ask for a first-countable Tychonoff
+  space that is linearly Lindelöf but not Lindelöf; Iff.rfl. Merged into the higher-rated (or, on a
+  tie, earlier) TBE-OP-2979.

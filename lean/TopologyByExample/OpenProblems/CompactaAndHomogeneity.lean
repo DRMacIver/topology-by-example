@@ -558,11 +558,11 @@ def KatetovPremetricNonmetrizableImpliesQsetOrLuzin : Prop :=
 
 /-- Does the existence of a Luzin set imply the existence of a nonmetrizable compact Hausdorff
 space whose square is hereditarily normal? [pearl-2007-open-problems-ii, Ch. 22
-(Gruenhage–Larson), p. 199; Axiom implication]. -/
+(Gruenhage–Larson), p. 199; Axiom implication]. The source asks this under the existence of a Luzin
+set; the statement here drops that hypothesis, so a proof from it shows the statement consistent. -/
 def GruenhageLuzinImpliesHereditarilyNormalSquareNonmetrizable : Prop :=
-  ExistsLuzinSet →
-    ∃ (X : Type) (_ : TopologicalSpace X),
-      CompactSpace X ∧ T2Space X ∧ ¬ MetrizableSpace X ∧ CompletelyNormalSpace (X × X)
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧ T2Space X ∧ ¬ MetrizableSpace X ∧ CompletelyNormalSpace (X × X)
 
 /-! ### 7. Compacta, Banach Spaces `C(K)`, Corson and Eberlein Compacta (OPIT II Ch. 52) -/
 
