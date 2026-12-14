@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10235
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SubmetricBouquets.op10235
+notes: >-
+  Delete √2 + ℚ from the countable complement extension of the real line to
+  get D. Index copies of the Knaster–Kuratowski fan by D × ℚ and identify
+  their apices. Off the common point the rational coordinate gives a countable
+  cover by nowhere dense sets. The common point is also nowhere dense.
