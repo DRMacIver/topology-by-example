@@ -1,0 +1,12 @@
+problem_id: TBE-OP-6895
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6691.Included.op6895
+notes: >-
+  Adjoin a point to the tree and include it in every nonempty open set. It is the unique
+  isolated point, so homeomorphisms fix it. The closed complement is the rigid tree from
+  TBE-OP-6651.

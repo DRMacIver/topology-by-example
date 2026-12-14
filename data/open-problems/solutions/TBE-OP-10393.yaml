@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10393
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidDispersion.op10393
+notes: >-
+  At each vertex of a tree of finite words, allow fewer than a prescribed
+  cardinal of child branches to be omitted. These cardinals are distinct and
+  recovered from the topology as minimum sizes of accumulating sets. The labels
+  are successor cardinals, so countable intersections of open sets are open.

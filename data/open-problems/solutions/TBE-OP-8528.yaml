@@ -1,0 +1,12 @@
+problem_id: TBE-OP-8528
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6663.op8528
+notes: >-
+  Delete the image of the zero vector from the rigid dyadic continuum of TBE-OP-6663. Every
+  homeomorphism extends over the missing point. The unit vectors in the remaining coordinates
+  give covering and separation obstructions.

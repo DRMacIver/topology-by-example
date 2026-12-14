@@ -54,6 +54,12 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   `data/sources/pi-base/README.md`.
 - `gen_mathlib_crosswalk_check.py [--check]` and `gen_content_check.py [--check]`: generate
   (or verify) the Lean checks of the Mathlib crosswalk and of `content/` (see `data.md` and `content.md`).
+- `lean_cache.py seed | build | status | prune | clean`: warm Lean builds across git worktrees.
+  `seed` clones the `lean/.lake` of the closest compatible checkout into a worktree without one;
+  `build` runs `lake build --wfail` through Lake's shared local artifact cache and publishes our
+  modules to it only when that build passed (`lean.md`, "Warm builds in a new worktree").
+  `lean_build_profile.py` (cold build and module profiles) and `prune_lean_cache.py` (CI's removal
+  of artifacts whose source is gone) are described in `lean.md`.
 - `new_space.py <id> --name "…" [--pibase S…] [--book N] [--lean-type "…"] [--construction "op(a, b)"]`,
   then `new_space.py <id> --check` and `--promote`: prepare a new space in `staging/spaces/<id>/` (outside
   `content/`, so the shared check passes meanwhile) with a Lean stub in `lean/TopologyByExample/Wip/`, check it

@@ -880,12 +880,10 @@ private theorem fact54NYRJPU36RA : ¬(Cardinal.mk (spZ3XAA6INL26A) ≤ Cardinal.
 private theorem factD3CEEQARYJRH : ¬(TopologyByExample.WeightAtMostContinuum (spZ3XAA6INL26A)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factSFDE7JX2OU7U («conditional_rule.sum-weight-at-most-c» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × Circle)))
 private theorem fact3ZDTAQPN7RKZ : TopologyByExample.ContainsBetaNat TopologyByExample.CantorCubeTwoToC.Space := TopologyByExample.CantorCubeTwoToC.containsBetaNat
-private theorem factILACWWG2SPAU : ¬(CompletelyNormalSpace TopologyByExample.CantorCubeTwoToC.Space) :=
-  propLogic27A7SAUGIGCQ _ _ fact3ZDTAQPN7RKZ (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
-private theorem factS4YV24X5KP5V : ¬(PerfectlyNormalSpace TopologyByExample.CantorCubeTwoToC.Space) :=
-  propLogicBTI3WTX5LYSO _ _ factILACWWG2SPAU (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
+private theorem factMOJHTABUNOMJ : ¬(TopologyByExample.HereditarilyParacompactSpace TopologyByExample.CantorCubeTwoToC.Space) :=
+  propLogic5WFBFOOQH3TN _ _ fact3ZDTAQPN7RKZ (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-hereditarily-paracompact» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 private theorem factOKM42Z4ZAFMH : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CantorCubeTwoToC.Space) :=
-  propLogicHSOW4744KAQM _ _ factS4YV24X5KP5V (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
+  propLogicBTI3WTX5LYSO _ _ factMOJHTABUNOMJ (fun _ ↦ «conditional_rule.metrizable-implies-hereditarily-paracompact» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 private theorem fact5DOXWMPBJB42 : ¬(TopologicalSpace.MetrizableSpace (spZ3XAA6INL26A)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factOKM42Z4ZAFMH («conditional_rule.sum-metrizable» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × Circle)))
 private theorem factEKNEEE4EWEPE : TopologyByExample.DyadicSpace TopologyByExample.CantorCubeTwoToC.Space := TopologyByExample.CantorCubeTwoToC.dyadicSpace
@@ -905,8 +903,10 @@ private theorem factY2NHRWVP36J4 : ¬(FirstCountableTopology TopologyByExample.C
   propLogicKLNOMKWJHMBL _ _ _ _ fact74RRFT5PSA3N factXBZPXOXY5VBP factS55KMJLQMUOP (fun _ _ _ ↦ «conditional_rule.arhangelskii-first-countable-compact-t2-cardinality» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 private theorem factGIG4VWHCT4HQ : ¬(FirstCountableTopology (spZ3XAA6INL26A)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factY2NHRWVP36J4 («conditional_rule.sum-first-countable» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × Circle)))
+private theorem fact5X6XWKA2Q54V : ¬(TopologyByExample.RadialSpace TopologyByExample.CantorCubeTwoToC.Space) :=
+  propLogic5WFBFOOQH3TN _ _ fact3ZDTAQPN7RKZ (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-radial» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 private theorem fact5TVYT6BTRTP7 : ¬(FrechetUrysohnSpace TopologyByExample.CantorCubeTwoToC.Space) :=
-  propLogic6ASWTMXWB5L5 _ _ _ _ _ fact74RRFT5PSA3N factXBZPXOXY5VBP fact4KDRCWBWN26L factS55KMJLQMUOP (fun _ _ _ h4 ↦ «conditional_rule.compact-t2-frechet-urysohn-ccc-implies-cardinality-at-most-c» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (h4 := h4))
+  propLogicHSOW4744KAQM _ _ fact5X6XWKA2Q54V (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 private theorem factSTS5ZGO4QZJY : ¬(FrechetUrysohnSpace (spZ3XAA6INL26A)) :=
   propLogic6LDRQV7FJAA5 _ _ _ fact5TVYT6BTRTP7 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × Circle)))
 private theorem fact2PAPJIJ5XSSL : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.CantorCubeTwoToC.Space) :=
@@ -917,8 +917,6 @@ private theorem factDEPIKQVWGAYF : ¬(SequentialSpace (spZ3XAA6INL26A)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factZC7ODI7IEZ6M («conditional_rule.sum-sequential» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × Circle)))
 private theorem factWD26NSBE6Q7N : ¬(TopologyByExample.CountablyTightSpace (spZ3XAA6INL26A)) :=
   propLogic6LDRQV7FJAA5 _ _ _ fact2PAPJIJ5XSSL («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × Circle)))
-private theorem fact5X6XWKA2Q54V : ¬(TopologyByExample.RadialSpace TopologyByExample.CantorCubeTwoToC.Space) :=
-  propLogic6ASWTMXWB5L5 _ _ _ _ _ fact74RRFT5PSA3N factXBZPXOXY5VBP fact4KDRCWBWN26L factS55KMJLQMUOP (fun _ _ _ h4 ↦ «conditional_rule.compact-t2-radial-ccc-implies-cardinality-at-most-c» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (h4 := h4))
 private theorem factLI6FOBHFP5WN : ¬(TopologyByExample.RadialSpace (spZ3XAA6INL26A)) :=
   propLogic6LDRQV7FJAA5 _ _ _ fact5X6XWKA2Q54V («conditional_rule.sum-radial» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × Circle)))
 private theorem factV4ZT25TNCAZG : ¬(SeqCompactSpace TopologyByExample.CantorCubeTwoToC.Space) :=
@@ -931,10 +929,12 @@ private theorem factQGL3M5EVOZPX : TopologyByExample.HasNontrivialConvergentSequ
   propLogic6MSAPPXFRMD7 _ _ _ factSGLOI7U4JJWB («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × Circle)))
 private theorem fact2VMFRSNBPKZA : TopologyByExample.ContainsBetaNat (spZ3XAA6INL26A) :=
   propLogic6MSAPPXFRMD7 _ _ _ fact3ZDTAQPN7RKZ («conditional_rule.sum-contains-beta-nat» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × Circle)))
+private theorem factILACWWG2SPAU : ¬(CompletelyNormalSpace TopologyByExample.CantorCubeTwoToC.Space) :=
+  propLogic27A7SAUGIGCQ _ _ fact3ZDTAQPN7RKZ (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
+private theorem factS4YV24X5KP5V : ¬(PerfectlyNormalSpace TopologyByExample.CantorCubeTwoToC.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factILACWWG2SPAU (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 private theorem factYRF3S5KLPT7R : ¬(PerfectlyNormalSpace (spZ3XAA6INL26A)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factS4YV24X5KP5V («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × Circle)))
-private theorem factMOJHTABUNOMJ : ¬(TopologyByExample.HereditarilyParacompactSpace TopologyByExample.CantorCubeTwoToC.Space) :=
-  propLogic4UB2S7LKD7V7 _ _ _ factXBZPXOXY5VBP factILACWWG2SPAU (fun _ _ ↦ «conditional_rule.hereditarily-paracompact-t2-implies-completely-normal» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 private theorem factABFC2V3GVZZI : ¬(TopologyByExample.HereditarilyParacompactSpace (spZ3XAA6INL26A)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factMOJHTABUNOMJ («conditional_rule.sum-hereditarily-paracompact» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × Circle)))
 private theorem factGLLCBSTOCIO7 : ¬(CompletelyNormalSpace (spZ3XAA6INL26A)) :=
@@ -944,7 +944,7 @@ private theorem factSPK6Q2JUXZ5J : ¬(TopologyByExample.HereditarilySeparableSpa
 private theorem factYADEI6PSECUQ : ¬(TopologyByExample.HereditarilySeparableSpace (spZ3XAA6INL26A)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factSPK6Q2JUXZ5J («conditional_rule.sum-hereditarily-separable» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × Circle)))
 private theorem factILOEXDHTQ7A2 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CantorCubeTwoToC.Space) :=
-  propLogicHXGCY2TARWSJ _ _ _ factEKNEEE4EWEPE factQ6QNGEN4PEKG (fun _ _ ↦ «conditional_rule.dyadic-scattered-implies-countable» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
+  propLogic5WFBFOOQH3TN _ _ fact3ZDTAQPN7RKZ (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-scattered» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 private theorem factD7FUTMDQIBVS : ¬(TopologyByExample.ScatteredSpace (spZ3XAA6INL26A)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factILOEXDHTQ7A2 («conditional_rule.sum-scattered» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × Circle)))
 private theorem factMJEZFEMEBOQK : ¬(ZeroDimensionalSpace (spZ3XAA6INL26A)) :=

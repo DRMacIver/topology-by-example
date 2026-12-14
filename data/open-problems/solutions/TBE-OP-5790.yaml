@@ -1,0 +1,19 @@
+problem_id: TBE-OP-5790
+resolved: true
+answer: "false"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp5790.not_partialMatchWazewskiUniversalDendriteHasRigid"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp5790.lean"
+references:
+  - "T. Wazewski, Sur les courbes de Jordan ne renfermant aucune courbe simple fermee de Jordan, Ann. Soc. Polon. Math. 2 (1923), 49-170."
+  - "J. J. Charatonik, Monotone mappings of universal dendrites, Topology Appl. 38 (1991), 163-187."
+notes: >
+  Proves that Wazewski's universal dendrite (UniversalDendriteConstruction.Space) is not rigid by
+  constructing, for any two branch points a, b in retainedPorts, a self-homeomorphism sending a to b
+  via a back-and-forth recursion on finite arc hulls (TopologyByExample.Theorems.UniversalDendriteNonRigid).
+  Also integrated into content/spaces/wazewski-universal-dendrite/rigid.md.

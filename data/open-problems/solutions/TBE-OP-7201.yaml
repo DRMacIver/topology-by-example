@@ -1,0 +1,11 @@
+problem_id: TBE-OP-7201
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6697.Middle.op7201
+notes: >-
+  Use the rigid tree of TBE-OP-6697 with 2^𝔠 nodes. A closed discrete set of size 2^𝔠 precludes
+  weight at most continuum. The coarser metric topology and cardinal bound give realcompactness.

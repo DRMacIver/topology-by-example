@@ -1,0 +1,12 @@
+problem_id: TBE-OP-7736
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6700.PlankFacts.op7736
+notes: >-
+  Use the wedge of the list space with the bouquet over the deleted plank. Countable dense
+  homogeneity holds vacuously under the stated definition because this space has no countable
+  dense subset. The shift on the list retract gives a fixed-point-free map.

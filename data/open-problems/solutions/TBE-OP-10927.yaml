@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10927
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ForkPowerExamples.op10927
+notes: >-
+  Use finitely supported functions on the countable ordinals with values in the three-point
+  fork. Basic open sets prescribe countably many tip values. The space is a contractible meagre
+  P-space with finite compact subsets.

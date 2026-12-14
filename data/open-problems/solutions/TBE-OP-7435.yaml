@@ -1,0 +1,12 @@
+problem_id: TBE-OP-7435
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6724.Psi.op7435
+notes: >-
+  Use the space from TBE-OP-6724. Adapt Leiderman and Szeptycki, On Δ-spaces, Example 4.5.
+  Choosing distinct real limits for the sequences gives a locally compact submetrizable space
+  that fails countable metacompactness in ZFC.

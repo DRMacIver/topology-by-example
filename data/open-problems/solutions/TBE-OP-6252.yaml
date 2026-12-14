@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6252
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.IncidenceProfiles.op6252
+notes: >-
+  Refine the incidence topology for the product of the symmetric group on three
+  letters and a countably infinite Boolean group by retaining only the cofinite
+  condition on each block. Compact subsets recover the original topology, so all
+  homeomorphisms are still translations. A closed discrete transversal both
+  witnesses noncompactness and isolates the identity in the compact-open
+  topology.

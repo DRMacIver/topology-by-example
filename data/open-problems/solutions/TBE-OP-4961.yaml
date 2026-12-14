@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4961
+resolution: literature_resolution
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.StationaryProduct.tychonoff
+notes: >-
+  No. Adapt Theorem 1 of Y. Hirata and N. Kemoto, Countable metacompactness of
+  products of LOTS’
+  (https://kitchom.ed.oita-u.ac.jp/nkemoto/final-countablymeta4.pdf). Use the
+  clopen initial-agreement topology on countable subsets of ω₁. Its product with
+  ω₁ has a closed discrete graph whose stationary coloring prevents countable
+  metacompactness. Both factors are Tychonoff.

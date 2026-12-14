@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11048
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.BingCone.op11048
+notes: >-
+  The same cone is perfectly normal and simply connected. It is not countably tight, because it
+  contains a copy of Example H. Claude Opus 5.5 wrote the proof; a separate Claude Opus 5.5 session
+  reviewed the mathematics and the Lean.

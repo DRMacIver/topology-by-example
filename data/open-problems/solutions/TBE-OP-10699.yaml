@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10699
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ForkTipsExamples.op10699
+notes: >-
+  Use two copies of the Fortissimo space and a common centre. Each point of the first copy and
+  the centre specialise to the corresponding point of the second copy. The tips form an open
+  subspace.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10499
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidDispersion.op10499
+notes: >-
+  Give the vertices of a tree distinct minimum sizes of accumulating sets. Add a
+  point whose neighbourhoods trace out the dense open sets. This point is
+  inseparable from every old point. Its removal leaves the totally separated
+  tree. The disjoint open subtrees at the first level outnumber the reals.

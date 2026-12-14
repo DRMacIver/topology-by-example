@@ -1,0 +1,11 @@
+problem_id: TBE-OP-9837
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6664.RadialCases.op9837
+notes: >-
+  The biconnected group of TBE-OP-6664 is submetrizable and has uncountable tightness. Radiality
+  would make it Fréchet–Urysohn, hence countably tight.

@@ -1,0 +1,1256 @@
+/*
+ * Copyright (c) 2026 David R. MacIver. All rights reserved.
+ * Released under Apache 2.0 license as described in the file LICENSE.
+ *
+ * Fast bit-parallel operator-closure, minimal-unwitnessed-assignment (size <= 3),
+ * and operator-equivalence graph engine for Topology by Example.
+ *
+ * Compiled on demand by tools/frontier_closure.py with -DN_PROPS=<count>
+ * (and optional -DMAX_CLAUSE_WORDS=<count>).
+ *
+ * This file was written by Gemini (Google's AI model) working under the direction
+ * of David R. MacIver, who reviews it and is responsible for it.
+ */
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <pthread.h>
+#include <time.h>
+
+#ifndef N_PROPS
+#define N_PROPS 302
+#endif
+#define MAX_PROPS N_PROPS
+#define W (2 * N_PROPS)
+/* Number of 64-bit words holding the W literals, and total words in State
+   (reserving bits 60..61 of w[NW - 1] for the 2-bit condition mask). */
+#define NW_LITS ((W + 63) / 64)
+#define NW ((W + 67) / 64)
+#define LIT_LAST_BITS (W - 64 * (NW_LITS - 1))
+#define LIT_LAST_MASK ((LIT_LAST_BITS == 64) ? ~0ULL : ((1ULL << LIT_LAST_BITS) - 1ULL))
+#define LAST_MASK ((NW > NW_LITS) ? 0ULL : LIT_LAST_MASK)
+#ifndef MAX_LIT_WORDS
+#define MAX_LIT_WORDS (((3 * W + 63) / 64) + 2)
+#endif
+#ifndef MAX_CLAUSE_WORDS
+#define MAX_CLAUSE_WORDS 64
+#endif
+
+typedef struct { uint64_t w[NW]; } State;
+
+static inline uint32_t state_cm(const State *s) { return (uint32_t)((s->w[NW - 1] >> 60) & 3ULL); }
+static inline void state_set_cm(State *s, uint32_t cm) {
+    s->w[NW - 1] = (s->w[NW - 1] & LAST_MASK) | ((uint64_t)(cm & 3U) << 60);
+}
+static inline int state_has_lit(const State *s, uint16_t lit) {
+    return (int)((s->w[lit >> 6] >> (lit & 63)) & 1ULL);
+}
+static inline int state_eq_full(const State *a, const State *b) {
+    for (int k = 0; k < NW; k++) if (a->w[k] != b->w[k]) return 0;
+    return 1;
+}
+static inline int state_eq_lits(const State *a, const State *b) {
+    for (int k = 0; k < NW - 1; k++) if (a->w[k] != b->w[k]) return 0;
+    return ((a->w[NW - 1] ^ b->w[NW - 1]) & LAST_MASK) == 0;
+}
+static inline int state_dominates_full(const State *a, const State *b) {
+    for (int k = 0; k < NW - 1; k++) if ((a->w[k] & b->w[k]) != b->w[k]) return 0;
+    if (((a->w[NW - 1] & b->w[NW - 1]) & LAST_MASK) != (b->w[NW - 1] & LAST_MASK)) return 0;
+    uint32_t ca = state_cm(a), cb = state_cm(b);
+    return (ca & cb) == cb;
+}
+static inline int state_dominates_fast(const State *a, const State *b) {
+#if NW >= 2
+    if ((a->w[0] & b->w[0]) != b->w[0]) return 0;
+    if (NW > 2 && (a->w[1] & b->w[1]) != b->w[1]) return 0;
+#endif
+    return state_dominates_full(a, b);
+}
+static inline uint64_t state_hash_full(const State *s) {
+    uint64_t h = 0x517cc1b727220a95ULL;
+    for (int k = 0; k < NW; k++) {
+        h ^= s->w[k] + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2);
+    }
+    return h ^ (h >> 30);
+}
+static inline uint64_t state_hash_lits(const State *s) {
+    uint64_t h = 0x517cc1b727220a95ULL;
+    for (int k = 0; k < NW - 1; k++) {
+        h ^= s->w[k] + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2);
+    }
+    h ^= (s->w[NW - 1] & LAST_MASK) + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2);
+    return h ^ (h >> 30);
+}
+static inline int state_popcnt(const State *s) {
+    int c = 0;
+    for (int k = 0; k < NW - 1; k++) c += __builtin_popcountll(s->w[k]);
+    c += __builtin_popcountll(s->w[NW - 1] & LAST_MASK);
+    c += __builtin_popcount(state_cm(s));
+    return c;
+}
+
+static double now_sec(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return ts.tv_sec + 1e-9 * ts.tv_nsec;
+}
+
+typedef struct {
+    uint32_t arity, res_cm, n_lits, n_long, n_lit_words, n_clause_words;
+    uint64_t unit_closed[MAX_LIT_WORDS];
+    uint64_t unit_sat[MAX_CLAUSE_WORDS];
+    uint64_t unit_wake[MAX_CLAUSE_WORDS];
+    uint64_t *bin_closure, *sat_closure, *wake_closure, *long_clauses;
+} Program;
+
+typedef struct { uint32_t arity; uint32_t prog_ids[16]; } Op;
+
+static uint32_t n_props, n_conds, n_base, n_ops, n_progs, nw_file;
+static State *base_states;
+static Op *ops;
+static Program *progs;
+
+static void load_data(const char *path) {
+    FILE *f = fopen(path, "rb");
+    if (!f) { perror("fopen data"); exit(1); }
+    uint32_t hdr[6];
+    if (fread(hdr, sizeof(uint32_t), 6, f) != 6) exit(1);
+    n_props = hdr[0]; n_conds = hdr[1]; n_base = hdr[2]; n_ops = hdr[3]; n_progs = hdr[4]; nw_file = hdr[5];
+    if (n_props != MAX_PROPS || nw_file != NW) {
+        fprintf(stderr, "Mismatch: n_props=%u (expected %d), NW=%u (expected %d)\n", n_props, MAX_PROPS, nw_file, NW);
+        exit(1);
+    }
+    base_states = calloc(n_base, sizeof(State));
+    for (uint32_t i = 0; i < n_base; i++) {
+        uint64_t w[NW]; uint32_t cm;
+        if (fread(w, sizeof(uint64_t), NW, f) != NW) exit(1);
+        if (fread(&cm, sizeof(uint32_t), 1, f) != 1) exit(1);
+        memcpy(base_states[i].w, w, sizeof(w));
+        state_set_cm(&base_states[i], cm);
+    }
+    ops = calloc(n_ops, sizeof(Op));
+    for (uint32_t i = 0; i < n_ops; i++) {
+        if (fread(&ops[i].arity, sizeof(uint32_t), 1, f) != 1) exit(1);
+        if (fread(ops[i].prog_ids, sizeof(uint32_t), 16, f) != 16) exit(1);
+    }
+    progs = calloc(n_progs, sizeof(Program));
+    for (uint32_t i = 0; i < n_progs; i++) {
+        Program *p = &progs[i];
+        uint32_t ph[6];
+        if (fread(ph, sizeof(uint32_t), 6, f) != 6) exit(1);
+        p->arity = ph[0]; p->res_cm = ph[1]; p->n_lits = ph[2]; p->n_long = ph[3];
+        p->n_lit_words = ph[4]; p->n_clause_words = ph[5];
+        if (p->n_lit_words > MAX_LIT_WORDS || p->n_clause_words > MAX_CLAUSE_WORDS) {
+            fprintf(stderr, "Overflow: lw=%u cw=%u\n", p->n_lit_words, p->n_clause_words);
+            exit(1);
+        }
+        if (fread(p->unit_closed, sizeof(uint64_t), p->n_lit_words, f) != p->n_lit_words) exit(1);
+        if (fread(p->unit_sat, sizeof(uint64_t), p->n_clause_words, f) != p->n_clause_words) exit(1);
+        if (fread(p->unit_wake, sizeof(uint64_t), p->n_clause_words, f) != p->n_clause_words) exit(1);
+        p->bin_closure = malloc((size_t)p->n_lits * p->n_lit_words * sizeof(uint64_t));
+        p->sat_closure = malloc((size_t)p->n_lits * p->n_clause_words * sizeof(uint64_t));
+        p->wake_closure = malloc((size_t)p->n_lits * p->n_clause_words * sizeof(uint64_t));
+        p->long_clauses = malloc((size_t)(p->n_long ? p->n_long : 1) * p->n_lit_words * sizeof(uint64_t));
+        if (fread(p->bin_closure, sizeof(uint64_t), (size_t)p->n_lits * p->n_lit_words, f) != (size_t)p->n_lits * p->n_lit_words) exit(1);
+        if (fread(p->sat_closure, sizeof(uint64_t), (size_t)p->n_lits * p->n_clause_words, f) != (size_t)p->n_lits * p->n_clause_words) exit(1);
+        if (fread(p->wake_closure, sizeof(uint64_t), (size_t)p->n_lits * p->n_clause_words, f) != (size_t)p->n_lits * p->n_clause_words) exit(1);
+        if (p->n_long && fread(p->long_clauses, sizeof(uint64_t), (size_t)p->n_long * p->n_lit_words, f) != (size_t)p->n_long * p->n_lit_words) exit(1);
+    }
+    fclose(f);
+}
+
+typedef struct {
+    uint64_t ck[MAX_LIT_WORDS];
+    uint64_t cs[MAX_CLAUSE_WORDS];
+    uint64_t cw[MAX_CLAUSE_WORDS];
+} ArgCache;
+
+static void build_arg_cache(const Program *p, int slot, const State *s, ArgCache *out) {
+    memset(out, 0, sizeof(*out));
+    uint32_t nw = p->n_lit_words, nc = p->n_clause_words;
+    uint32_t base = (uint32_t)(slot * W);
+    for (int wi = 0; wi < NW; wi++) {
+        uint64_t bits = s->w[wi];
+        if (wi == NW - 1) bits &= LAST_MASK;
+        while (bits) {
+            int b = __builtin_ctzll(bits); bits &= bits - 1;
+            uint32_t idx = base + (uint32_t)(wi * 64 + b);
+            const uint64_t *bc = p->bin_closure + (size_t)idx * nw;
+            const uint64_t *sc = p->sat_closure + (size_t)idx * nc;
+            const uint64_t *wc = p->wake_closure + (size_t)idx * nc;
+            for (uint32_t k = 0; k < nw; k++) out->ck[k] |= bc[k];
+            for (uint32_t k = 0; k < nc; k++) out->cs[k] |= sc[k];
+            for (uint32_t k = 0; k < nc; k++) out->cw[k] |= wc[k];
+        }
+    }
+}
+
+static const uint64_t POS_MASK = 0x5555555555555555ULL;
+static const uint64_t NEG_MASK = 0xAAAAAAAAAAAAAAAAULL;
+
+static inline int eval_prog(const Program *p, const ArgCache *a0, const ArgCache *a1, State *out) {
+    uint32_t nw = p->n_lit_words, nc = p->n_clause_words;
+    uint64_t known[MAX_LIT_WORDS], falsified[MAX_LIT_WORDS];
+    uint64_t satisfied[MAX_CLAUSE_WORDS], pending[MAX_CLAUSE_WORDS];
+    if (a1) {
+        for (uint32_t k = 0; k < nw; k++) known[k] = p->unit_closed[k] | a0->ck[k] | a1->ck[k];
+        for (uint32_t k = 0; k < nc; k++) {
+            satisfied[k] = p->unit_sat[k] | a0->cs[k] | a1->cs[k];
+            pending[k] = (p->unit_wake[k] | a0->cw[k] | a1->cw[k]) & ~satisfied[k];
+        }
+    } else {
+        for (uint32_t k = 0; k < nw; k++) known[k] = p->unit_closed[k] | a0->ck[k];
+        for (uint32_t k = 0; k < nc; k++) {
+            satisfied[k] = p->unit_sat[k] | a0->cs[k];
+            pending[k] = (p->unit_wake[k] | a0->cw[k]) & ~satisfied[k];
+        }
+    }
+    uint64_t conflict = 0;
+    for (uint32_t k = 0; k < nw; k++) {
+        uint64_t f = ((known[k] & POS_MASK) << 1) | ((known[k] & NEG_MASK) >> 1);
+        falsified[k] = f;
+        conflict |= (known[k] & f);
+    }
+    if (conflict) return 0;
+    for (;;) {
+        int found = -1;
+        for (uint32_t k = 0; k < nc; k++) {
+            if (pending[k]) {
+                int b = __builtin_ctzll(pending[k]);
+                pending[k] &= pending[k] - 1;
+                found = (int)(k * 64 + b);
+                break;
+            }
+        }
+        if (found < 0) break;
+        const uint64_t *cl = p->long_clauses + (size_t)found * nw;
+        int unit_lit = -1, multi = 0;
+        for (uint32_t k = 0; k < nw; k++) {
+            uint64_t m = cl[k] & ~falsified[k];
+            if (m) {
+                if (unit_lit >= 0 || (m & (m - 1))) { multi = 1; break; }
+                unit_lit = (int)(k * 64 + __builtin_ctzll(m));
+            }
+        }
+        if (multi) continue;
+        if (unit_lit < 0) return 0;
+        const uint64_t *bc = p->bin_closure + (size_t)unit_lit * nw;
+        uint64_t changed = 0;
+        for (uint32_t k = 0; k < nw; k++) {
+            uint64_t nb = bc[k] & ~known[k];
+            if (nb) {
+                changed = 1;
+                known[k] |= nb;
+                uint64_t nf = ((nb & POS_MASK) << 1) | ((nb & NEG_MASK) >> 1);
+                falsified[k] |= nf;
+                if (known[k] & falsified[k]) return 0;
+            }
+        }
+        if (!changed) continue;
+        const uint64_t *sc = p->sat_closure + (size_t)unit_lit * nc;
+        const uint64_t *wc = p->wake_closure + (size_t)unit_lit * nc;
+        for (uint32_t k = 0; k < nc; k++) {
+            satisfied[k] |= sc[k];
+            pending[k] = (pending[k] | wc[k]) & ~satisfied[k];
+        }
+    }
+    for (int k = 0; k < NW_LITS - 1; k++) out->w[k] = known[k];
+    out->w[NW_LITS - 1] = known[NW_LITS - 1] & LIT_LAST_MASK;
+    if (NW > NW_LITS) {
+        out->w[NW - 1] = ((uint64_t)(p->res_cm & 3U) << 60);
+    } else {
+        out->w[NW - 1] |= ((uint64_t)(p->res_cm & 3U) << 60);
+    }
+    return 1;
+}
+
+static State *load_states(const char *path, size_t *out_n) {
+    FILE *f = fopen(path, "rb");
+    if (!f) { perror("fopen states"); exit(1); }
+    uint64_t n = 0;
+    if (fread(&n, 8, 1, f) != 1) exit(1);
+    State *arr = malloc((size_t)(n ? n : 1) * sizeof(State));
+    if (n && fread(arr, sizeof(State), (size_t)n, f) != (size_t)n) exit(1);
+    fclose(f);
+    *out_n = (size_t)n;
+    return arr;
+}
+
+static void save_states(const char *path, const State *arr, size_t n) {
+    FILE *f = fopen(path, "wb");
+    if (!f) { perror("fopen save"); exit(1); }
+    uint64_t n64 = (uint64_t)n;
+    fwrite(&n64, 8, 1, f);
+    if (n) fwrite(arr, sizeof(State), n, f);
+    fclose(f);
+}
+
+/* State deduplication hash table */
+typedef struct {
+    State *slots;
+    uint8_t *used;
+    size_t cap, mask, len;
+} StateSet;
+
+static void ss_init(StateSet *ss, size_t cap_pow2) {
+    ss->cap = cap_pow2; ss->mask = cap_pow2 - 1; ss->len = 0;
+    ss->slots = malloc(cap_pow2 * sizeof(State));
+    ss->used = calloc(cap_pow2, 1);
+}
+static void ss_free(StateSet *ss) { free(ss->slots); free(ss->used); }
+static void ss_grow(StateSet *ss) {
+    StateSet nss;
+    ss_init(&nss, ss->cap * 2);
+    for (size_t i = 0; i < ss->cap; i++) {
+        if (ss->used[i]) {
+            size_t pos = (size_t)(state_hash_full(&ss->slots[i]) & nss.mask);
+            while (nss.used[pos]) pos = (pos + 1) & nss.mask;
+            nss.used[pos] = 1;
+            nss.slots[pos] = ss->slots[i];
+            nss.len++;
+        }
+    }
+    ss_free(ss);
+    *ss = nss;
+}
+static int ss_insert(StateSet *ss, const State *s) {
+    if (ss->len * 10 >= ss->cap * 7) ss_grow(ss);
+    size_t pos = (size_t)(state_hash_full(s) & ss->mask);
+    while (ss->used[pos]) {
+        if (state_eq_full(&ss->slots[pos], s)) return 0;
+        pos = (pos + 1) & ss->mask;
+    }
+    ss->used[pos] = 1;
+    ss->slots[pos] = *s;
+    ss->len++;
+    return 1;
+}
+
+typedef struct { State s; int pop; } PopState;
+static int cmp_pop_desc(const void *a, const void *b) {
+    int pa = ((const PopState *)a)->pop, pb = ((const PopState *)b)->pop;
+    return (pb > pa) - (pb < pa);
+}
+
+typedef struct {
+    int tid, n_threads;
+    const State *kept;
+    const int *kept_pop;
+    size_t nk;
+    const PopState *batch;
+    size_t nb;
+    uint8_t *dom_flags;
+} ReduceBatchTask;
+
+static void *reduce_batch_worker(void *arg) {
+    ReduceBatchTask *t = (ReduceBatchTask *)arg;
+    for (size_t i = (size_t)t->tid; i < t->nb; i += (size_t)t->n_threads) {
+        const State *cur = &t->batch[i].s;
+        int cpop = t->batch[i].pop;
+        int dom = 0;
+        for (size_t j = 0; j < t->nk; j++) {
+            if (t->kept_pop[j] < cpop) break;
+            if (state_dominates_fast(&t->kept[j], cur)) { dom = 1; break; }
+        }
+        t->dom_flags[i] = (uint8_t)dom;
+    }
+    return NULL;
+}
+
+/* Reduce array of states to undominated maximal states (parallelized batch filter) */
+static size_t reduce_undominated(State *arr, size_t n, int n_threads) {
+    if (n <= 1) return n;
+    size_t cap = 1024;
+    while (cap < n * 2) cap <<= 1;
+    StateSet ss;
+    ss_init(&ss, cap);
+    PopState *ps = malloc(n * sizeof(PopState));
+    size_t u = 0;
+    for (size_t i = 0; i < n; i++) {
+        if (ss_insert(&ss, &arr[i])) {
+            ps[u].s = arr[i];
+            ps[u].pop = state_popcnt(&arr[i]);
+            u++;
+        }
+    }
+    ss_free(&ss);
+    qsort(ps, u, sizeof(PopState), cmp_pop_desc);
+
+    State *kept = malloc(u * sizeof(State));
+    int *kept_pop = malloc(u * sizeof(int));
+    size_t nk = 0;
+
+    if (n_threads <= 1 || u < 2048) {
+        for (size_t i = 0; i < u; i++) {
+            const State *cur = &ps[i].s;
+            int cpop = ps[i].pop;
+            int dom = 0;
+            for (size_t j = 0; j < nk; j++) {
+                if (kept_pop[j] < cpop) break;
+                if (state_dominates_fast(&kept[j], cur)) { dom = 1; break; }
+            }
+            if (!dom) { kept[nk] = *cur; kept_pop[nk] = cpop; nk++; }
+        }
+    } else {
+        const size_t BATCH = 4096;
+        uint8_t *dom_flags = malloc(BATCH);
+        ReduceBatchTask *tasks = calloc((size_t)n_threads, sizeof(ReduceBatchTask));
+        pthread_t *th = malloc((size_t)n_threads * sizeof(pthread_t));
+        for (size_t base = 0; base < u; base += BATCH) {
+            size_t nb = (base + BATCH <= u) ? BATCH : (u - base);
+            if (nk > 0) {
+                for (int t = 0; t < n_threads; t++) {
+                    tasks[t].tid = t; tasks[t].n_threads = n_threads;
+                    tasks[t].kept = kept; tasks[t].kept_pop = kept_pop; tasks[t].nk = nk;
+                    tasks[t].batch = ps + base; tasks[t].nb = nb; tasks[t].dom_flags = dom_flags;
+                    pthread_create(&th[t], NULL, reduce_batch_worker, &tasks[t]);
+                }
+                for (int t = 0; t < n_threads; t++) pthread_join(th[t], NULL);
+            } else {
+                memset(dom_flags, 0, nb);
+            }
+            size_t nk_start = nk;
+            for (size_t i = 0; i < nb; i++) {
+                if (dom_flags[i]) continue;
+                const State *cur = &ps[base + i].s;
+                int cpop = ps[base + i].pop;
+                int dom = 0;
+                for (size_t j = nk_start; j < nk; j++) {
+                    if (kept_pop[j] < cpop) break;
+                    if (state_dominates_fast(&kept[j], cur)) { dom = 1; break; }
+                }
+                if (!dom) { kept[nk] = *cur; kept_pop[nk] = cpop; nk++; }
+            }
+        }
+        free(th); free(tasks); free(dom_flags);
+    }
+    memcpy(arr, kept, nk * sizeof(State));
+    free(kept); free(kept_pop); free(ps);
+    return nk;
+}
+
+/* ==================== MODE 1: VERIFY ==================== */
+static void run_verify(void) {
+    for (uint32_t op_i = 0; op_i < n_ops; op_i++) {
+        if (ops[op_i].arity == 1) {
+            uint32_t lim = n_base < 5 ? n_base : 5;
+            for (uint32_t a_i = 0; a_i < lim; a_i++) {
+                uint32_t pid = ops[op_i].prog_ids[state_cm(&base_states[a_i])];
+                ArgCache a1;
+                build_arg_cache(&progs[pid], 1, &base_states[a_i], &a1);
+                State out;
+                printf("%u %u", op_i, a_i);
+                if (eval_prog(&progs[pid], &a1, NULL, &out)) {
+                    for (int k = 0; k < NW - 1; k++) printf(" %llu", (unsigned long long)out.w[k]);
+                    printf(" %llu %u\n", (unsigned long long)(out.w[NW - 1] & LAST_MASK), state_cm(&out));
+                } else {
+                    printf(" NONE\n");
+                }
+            }
+        } else {
+            for (uint32_t a_i = 0; a_i < 3; a_i++) {
+                for (uint32_t b_i = 0; b_i < 3; b_i++) {
+                    uint32_t cm0 = state_cm(&base_states[a_i]), cm1 = state_cm(&base_states[b_i]);
+                    uint32_t pid = ops[op_i].prog_ids[(cm0 << 2) | cm1];
+                    ArgCache a1, a2;
+                    build_arg_cache(&progs[pid], 1, &base_states[a_i], &a1);
+                    build_arg_cache(&progs[pid], 2, &base_states[b_i], &a2);
+                    State out;
+                    printf("%u %u %u", op_i, a_i, b_i);
+                    if (eval_prog(&progs[pid], &a1, &a2, &out)) {
+                        for (int k = 0; k < NW - 1; k++) printf(" %llu", (unsigned long long)out.w[k]);
+                        printf(" %llu %u\n", (unsigned long long)(out.w[NW - 1] & LAST_MASK), state_cm(&out));
+                    } else {
+                        printf(" NONE\n");
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* ==================== MODE 2: UNARY_FIX ==================== */
+typedef struct {
+    int tid, n_threads;
+    const State *frontier;
+    size_t n_front;
+    State *out_buf;
+    size_t out_len, out_cap;
+} UnaryTask;
+
+static void *unary_worker(void *arg) {
+    UnaryTask *t = (UnaryTask *)arg;
+    for (size_t i = (size_t)t->tid; i < t->n_front; i += (size_t)t->n_threads) {
+        const State *s = &t->frontier[i];
+        uint32_t cm = state_cm(s);
+        for (uint32_t op = 0; op < n_ops; op++) {
+            if (ops[op].arity != 1) continue;
+            uint32_t pid = ops[op].prog_ids[cm];
+            ArgCache a1;
+            build_arg_cache(&progs[pid], 1, s, &a1);
+            State out;
+            if (eval_prog(&progs[pid], &a1, NULL, &out)) {
+                if (t->out_len == t->out_cap) {
+                    t->out_cap = t->out_cap ? t->out_cap * 2 : 4096;
+                    t->out_buf = realloc(t->out_buf, t->out_cap * sizeof(State));
+                }
+                t->out_buf[t->out_len++] = out;
+            }
+        }
+    }
+    return NULL;
+}
+
+static void run_unary_fix(const char *in_path, const char *out_path, int n_threads) {
+    size_t n_cur = 0;
+    State *cur = load_states(in_path, &n_cur);
+    n_cur = reduce_undominated(cur, n_cur, n_threads);
+
+    StateSet seen;
+    size_t cap = 4096;
+    while (cap < n_cur * 4) cap <<= 1;
+    ss_init(&seen, cap);
+    for (size_t i = 0; i < n_cur; i++) ss_insert(&seen, &cur[i]);
+
+    State *front = malloc((n_cur ? n_cur : 1) * sizeof(State));
+    memcpy(front, cur, n_cur * sizeof(State));
+    size_t n_front = n_cur;
+
+    int round = 0;
+    while (n_front > 0) {
+        round++;
+        double t0 = now_sec();
+        UnaryTask *tasks = calloc((size_t)n_threads, sizeof(UnaryTask));
+        pthread_t *th = malloc((size_t)n_threads * sizeof(pthread_t));
+        for (int t = 0; t < n_threads; t++) {
+            tasks[t].tid = t; tasks[t].n_threads = n_threads;
+            tasks[t].frontier = front; tasks[t].n_front = n_front;
+            pthread_create(&th[t], NULL, unary_worker, &tasks[t]);
+        }
+        size_t tot_new = 0;
+        for (int t = 0; t < n_threads; t++) { pthread_join(th[t], NULL); tot_new += tasks[t].out_len; }
+        free(th);
+
+        State *cand = malloc((tot_new ? tot_new : 1) * sizeof(State));
+        size_t nc = 0;
+        for (int t = 0; t < n_threads; t++) {
+            for (size_t k = 0; k < tasks[t].out_len; k++) {
+                if (ss_insert(&seen, &tasks[t].out_buf[k])) cand[nc++] = tasks[t].out_buf[k];
+            }
+            free(tasks[t].out_buf);
+        }
+        free(tasks);
+        free(front);
+        if (nc == 0) { free(cand); break; }
+
+        size_t old_cur = n_cur;
+        cur = realloc(cur, (n_cur + nc) * sizeof(State));
+        memcpy(cur + n_cur, cand, nc * sizeof(State));
+        n_cur = reduce_undominated(cur, n_cur + nc, n_threads);
+        /* Next frontier = newly surviving states from cand */
+        /* Build fast hash of cur to filter cand */
+        StateSet cur_set;
+        size_t ccap = 4096;
+        while (ccap < n_cur * 4) ccap <<= 1;
+        ss_init(&cur_set, ccap);
+        for (size_t i = 0; i < n_cur; i++) ss_insert(&cur_set, &cur[i]);
+        front = malloc((nc ? nc : 1) * sizeof(State));
+        n_front = 0;
+        for (size_t i = 0; i < nc; i++) {
+            /* check if cand[i] is in cur_set */
+            size_t pos = (size_t)(state_hash_full(&cand[i]) & cur_set.mask);
+            while (cur_set.used[pos]) {
+                if (state_eq_full(&cur_set.slots[pos], &cand[i])) { front[n_front++] = cand[i]; break; }
+                pos = (pos + 1) & cur_set.mask;
+            }
+        }
+        ss_free(&cur_set);
+        free(cand);
+        fprintf(stderr, "Unary round %d: prev=%zu, new_uniq=%zu -> undom=%zu (next_front=%zu) in %.2fs\n",
+                round, old_cur, nc, n_cur, n_front, now_sec() - t0);
+    }
+    ss_free(&seen);
+    save_states(out_path, cur, n_cur);
+    free(cur);
+}
+
+/* ==================== MODE 3: DEPTH1 ==================== */
+typedef struct {
+    int tid, n_threads;
+    ArgCache **bc1, **bc2;
+    State *out_buf;
+    size_t out_len, out_cap;
+} Depth1Task;
+
+static void *depth1_worker(void *arg) {
+    Depth1Task *t = (Depth1Task *)arg;
+    for (uint32_t a = (uint32_t)t->tid; a < n_base; a += (uint32_t)t->n_threads) {
+        uint32_t cm0 = state_cm(&base_states[a]);
+        /* Unary */
+        for (uint32_t op = 0; op < n_ops; op++) {
+            if (ops[op].arity != 1) continue;
+            uint32_t pid = ops[op].prog_ids[cm0];
+            ArgCache a1;
+            build_arg_cache(&progs[pid], 1, &base_states[a], &a1);
+            State out;
+            if (eval_prog(&progs[pid], &a1, NULL, &out)) {
+                if (t->out_len == t->out_cap) {
+                    t->out_cap = t->out_cap ? t->out_cap * 2 : 16384;
+                    t->out_buf = realloc(t->out_buf, t->out_cap * sizeof(State));
+                }
+                t->out_buf[t->out_len++] = out;
+            }
+        }
+        /* Binary */
+        for (uint32_t op = 0; op < n_ops; op++) {
+            if (ops[op].arity != 2) continue;
+            for (uint32_t b = 0; b < n_base; b++) {
+                uint32_t cm1 = state_cm(&base_states[b]);
+                uint32_t pid = ops[op].prog_ids[(cm0 << 2) | cm1];
+                State out;
+                if (eval_prog(&progs[pid], &t->bc1[pid][a], &t->bc2[pid][b], &out)) {
+                    if (t->out_len == t->out_cap) {
+                        t->out_cap = t->out_cap ? t->out_cap * 2 : 16384;
+                        t->out_buf = realloc(t->out_buf, t->out_cap * sizeof(State));
+                    }
+                    t->out_buf[t->out_len++] = out;
+                }
+            }
+        }
+    }
+    return NULL;
+}
+
+static void run_depth1(const char *out_path, int n_threads) {
+    double t0 = now_sec();
+    ArgCache **bc1 = calloc(n_progs, sizeof(ArgCache *));
+    ArgCache **bc2 = calloc(n_progs, sizeof(ArgCache *));
+    for (uint32_t pid = 0; pid < n_progs; pid++) {
+        if (progs[pid].arity == 2) {
+            bc1[pid] = malloc(n_base * sizeof(ArgCache));
+            bc2[pid] = malloc(n_base * sizeof(ArgCache));
+            for (uint32_t z = 0; z < n_base; z++) {
+                build_arg_cache(&progs[pid], 1, &base_states[z], &bc1[pid][z]);
+                build_arg_cache(&progs[pid], 2, &base_states[z], &bc2[pid][z]);
+            }
+        }
+    }
+    Depth1Task *tasks = calloc((size_t)n_threads, sizeof(Depth1Task));
+    pthread_t *th = malloc((size_t)n_threads * sizeof(pthread_t));
+    for (int t = 0; t < n_threads; t++) {
+        tasks[t].tid = t; tasks[t].n_threads = n_threads;
+        tasks[t].bc1 = bc1; tasks[t].bc2 = bc2;
+        pthread_create(&th[t], NULL, depth1_worker, &tasks[t]);
+    }
+    size_t tot = n_base;
+    for (int t = 0; t < n_threads; t++) { pthread_join(th[t], NULL); tot += tasks[t].out_len; }
+    free(th);
+    State *all = malloc(tot * sizeof(State));
+    memcpy(all, base_states, n_base * sizeof(State));
+    size_t pos = n_base;
+    for (int t = 0; t < n_threads; t++) {
+        memcpy(all + pos, tasks[t].out_buf, tasks[t].out_len * sizeof(State));
+        pos += tasks[t].out_len;
+        free(tasks[t].out_buf);
+    }
+    free(tasks);
+    for (uint32_t pid = 0; pid < n_progs; pid++) { free(bc1[pid]); free(bc2[pid]); }
+    free(bc1); free(bc2);
+    double t1 = now_sec();
+    size_t nk = reduce_undominated(all, tot, n_threads);
+    fprintf(stderr, "Depth1: raw=%zu (%.2fs) -> undom=%zu (%.2fs)\n", tot, t1 - t0, nk, now_sec() - t1);
+    save_states(out_path, all, nk);
+    free(all);
+}
+
+/* ==================== MODE 4: ENUM3 (exact minimal unwitnessed size 1, 2, 3) ==================== */
+typedef struct {
+    int tid, n_threads;
+    const uint64_t *lit_bits; /* [W * n_words] */
+    size_t n_words;
+    const uint8_t *wit1;
+    const uint8_t *wit2; /* [W * W] */
+    uint16_t *out3;
+    size_t len3, cap3;
+} Enum3Task;
+
+static void *enum3_worker(void *arg) {
+    Enum3Task *t = (Enum3Task *)arg;
+    size_t nw = t->n_words;
+    uint64_t *and_vals = malloc(nw * sizeof(uint64_t));
+    uint32_t *and_idx = malloc(nw * sizeof(uint32_t));
+
+    for (int i = t->tid; i < W; i += t->n_threads) {
+        if (!t->wit1[i]) continue;
+        const uint64_t *bi = t->lit_bits + (size_t)i * nw;
+        for (int j = i + 1; j < W; j++) {
+            if ((i >> 1) == (j >> 1)) continue;
+            if (!t->wit2[i * W + j]) continue;
+            const uint64_t *bj = t->lit_bits + (size_t)j * nw;
+            size_t nz = 0;
+            for (size_t w = 0; w < nw; w++) {
+                uint64_t v = bi[w] & bj[w];
+                if (v) { and_vals[nz] = v; and_idx[nz] = (uint32_t)w; nz++; }
+            }
+            for (int k = j + 1; k < W; k++) {
+                if ((k >> 1) == (i >> 1) || (k >> 1) == (j >> 1)) continue;
+                if (!t->wit2[i * W + k] || !t->wit2[j * W + k]) continue;
+                const uint64_t *bk = t->lit_bits + (size_t)k * nw;
+                int hit = 0;
+                for (size_t p = 0; p < nz; p++) {
+                    if (and_vals[p] & bk[and_idx[p]]) { hit = 1; break; }
+                }
+                if (!hit) {
+                    if (t->len3 + 3 > t->cap3) {
+                        t->cap3 = t->cap3 ? t->cap3 * 2 : 65536 * 3;
+                        t->out3 = realloc(t->out3, t->cap3 * sizeof(uint16_t));
+                    }
+                    t->out3[t->len3++] = (uint16_t)i;
+                    t->out3[t->len3++] = (uint16_t)j;
+                    t->out3[t->len3++] = (uint16_t)k;
+                }
+            }
+        }
+    }
+    free(and_vals); free(and_idx);
+    return NULL;
+}
+
+static void run_enum3(const char *states_path, const char *out_prefix, int n_threads) {
+    double t0 = now_sec();
+    size_t n_st = 0;
+    State *st = load_states(states_path, &n_st);
+    size_t nw = (n_st + 63) / 64;
+    uint64_t *lit_bits = calloc((size_t)W * nw, sizeof(uint64_t));
+    for (size_t s = 0; s < n_st; s++) {
+        uint64_t mask = 1ULL << (s & 63);
+        size_t wi = s >> 6;
+        for (int k = 0; k < NW; k++) {
+            uint64_t bits = st[s].w[k];
+            if (k == NW - 1) bits &= LAST_MASK;
+            while (bits) {
+                int b = __builtin_ctzll(bits); bits &= bits - 1;
+                int l = k * 64 + b;
+                lit_bits[(size_t)l * nw + wi] |= mask;
+            }
+        }
+    }
+    free(st);
+
+    uint8_t wit1[W];
+    size_t unw1 = 0;
+    for (int i = 0; i < W; i++) {
+        int hit = 0;
+        const uint64_t *bi = lit_bits + (size_t)i * nw;
+        for (size_t w = 0; w < nw; w++) if (bi[w]) { hit = 1; break; }
+        wit1[i] = (uint8_t)hit;
+        if (!hit) unw1++;
+    }
+
+    uint8_t *wit2 = calloc(W * W, 1);
+    uint16_t *unw2_buf = malloc((size_t)W * W * sizeof(uint16_t));
+    size_t unw2 = 0;
+    for (int i = 0; i < W; i++) {
+        if (!wit1[i]) continue;
+        const uint64_t *bi = lit_bits + (size_t)i * nw;
+        for (int j = i + 1; j < W; j++) {
+            if ((i >> 1) == (j >> 1) || !wit1[j]) continue;
+            const uint64_t *bj = lit_bits + (size_t)j * nw;
+            int hit = 0;
+            for (size_t w = 0; w < nw; w++) if (bi[w] & bj[w]) { hit = 1; break; }
+            if (hit) { wit2[i * W + j] = 1; wit2[j * W + i] = 1; }
+            else { unw2_buf[2 * unw2] = (uint16_t)i; unw2_buf[2 * unw2 + 1] = (uint16_t)j; unw2++; }
+        }
+    }
+
+    Enum3Task *tasks = calloc((size_t)n_threads, sizeof(Enum3Task));
+    pthread_t *th = malloc((size_t)n_threads * sizeof(pthread_t));
+    for (int t = 0; t < n_threads; t++) {
+        tasks[t].tid = t; tasks[t].n_threads = n_threads;
+        tasks[t].lit_bits = lit_bits; tasks[t].n_words = nw;
+        tasks[t].wit1 = wit1; tasks[t].wit2 = wit2;
+        pthread_create(&th[t], NULL, enum3_worker, &tasks[t]);
+    }
+    size_t unw3 = 0;
+    for (int t = 0; t < n_threads; t++) { pthread_join(th[t], NULL); unw3 += tasks[t].len3 / 3; }
+    free(th);
+
+    char p2[512], p3[512];
+    snprintf(p2, sizeof(p2), "%s_unw2.bin", out_prefix);
+    snprintf(p3, sizeof(p3), "%s_unw3.bin", out_prefix);
+    FILE *f2 = fopen(p2, "wb"); fwrite(unw2_buf, 2, unw2 * 2, f2); fclose(f2);
+    FILE *f3 = fopen(p3, "wb");
+    for (int t = 0; t < n_threads; t++) {
+        if (tasks[t].len3) fwrite(tasks[t].out3, 2, tasks[t].len3, f3);
+        free(tasks[t].out3);
+    }
+    fclose(f3);
+    free(tasks); free(unw2_buf); free(wit2); free(lit_bits);
+    fprintf(stderr, "Enum3 rows=%zu -> Size 1=%zu, Size 2=%zu, Size 3=%zu in %.2fs\n",
+            n_st, unw1, unw2, unw3, now_sec() - t0);
+}
+
+/* ==================== INVERTED INDEX FOR SIEVE3 & EQUIV3 ==================== */
+typedef struct { uint16_t lit; uint32_t qid; } IdxEntry;
+typedef struct {
+    uint32_t q2_off[W + 1];
+    IdxEntry *q2_entries;
+    uint32_t q3_off[W * W + 1];
+    IdxEntry *q3_entries;
+    uint64_t q2_mask[W][NW];
+    uint64_t q3_pair_mask[W][NW];
+    uint64_t active_a[NW];
+    uint32_t n2, n3;
+} QueryIndex;
+
+static void build_index(QueryIndex *qi, const uint16_t *l2, uint32_t n2, const uint16_t *l3, uint32_t n3, uint32_t qid_off3) {
+    memset(qi->q2_mask, 0, sizeof(qi->q2_mask));
+    memset(qi->q3_pair_mask, 0, sizeof(qi->q3_pair_mask));
+    memset(qi->active_a, 0, sizeof(qi->active_a));
+    qi->n2 = n2; qi->n3 = n3;
+    uint32_t *c2 = calloc(W, sizeof(uint32_t));
+    uint32_t *c3 = calloc(W * W, sizeof(uint32_t));
+    for (uint32_t i = 0; i < n2; i++) {
+        uint16_t a = l2[2 * i], b = l2[2 * i + 1];
+        c2[a]++;
+        qi->q2_mask[a][b >> 6] |= 1ULL << (b & 63);
+        qi->active_a[a >> 6] |= 1ULL << (a & 63);
+    }
+    for (uint32_t i = 0; i < n3; i++) {
+        uint16_t a = l3[3 * i], b = l3[3 * i + 1];
+        c3[(uint32_t)a * W + b]++;
+        qi->q3_pair_mask[a][b >> 6] |= 1ULL << (b & 63);
+        qi->active_a[a >> 6] |= 1ULL << (a & 63);
+    }
+    qi->q2_off[0] = 0;
+    for (int a = 0; a < W; a++) qi->q2_off[a + 1] = qi->q2_off[a] + c2[a];
+    qi->q3_off[0] = 0;
+    for (int ab = 0; ab < W * W; ab++) qi->q3_off[ab + 1] = qi->q3_off[ab] + c3[ab];
+    qi->q2_entries = malloc((size_t)(n2 ? n2 : 1) * sizeof(IdxEntry));
+    qi->q3_entries = malloc((size_t)(n3 ? n3 : 1) * sizeof(IdxEntry));
+    memset(c2, 0, W * sizeof(uint32_t));
+    memset(c3, 0, W * W * sizeof(uint32_t));
+    for (uint32_t i = 0; i < n2; i++) {
+        uint16_t a = l2[2 * i], b = l2[2 * i + 1];
+        uint32_t pos = qi->q2_off[a] + c2[a]++;
+        qi->q2_entries[pos].lit = b; qi->q2_entries[pos].qid = i;
+    }
+    for (uint32_t i = 0; i < n3; i++) {
+        uint16_t a = l3[3 * i], b = l3[3 * i + 1], c = l3[3 * i + 2];
+        uint32_t ab = (uint32_t)a * W + b;
+        uint32_t pos = qi->q3_off[ab] + c3[ab]++;
+        qi->q3_entries[pos].lit = c; qi->q3_entries[pos].qid = qid_off3 + i;
+    }
+    free(c2); free(c3);
+}
+static void free_index(QueryIndex *qi) { free(qi->q2_entries); free(qi->q3_entries); }
+
+static int index_hit_and_cover(const QueryIndex *qi, const State *st, uint8_t *covered) {
+    int newly_covered = 0;
+    for (int wa = 0; wa < NW; wa++) {
+        uint64_t abits = st->w[wa] & qi->active_a[wa];
+        if (wa == NW - 1) abits &= LAST_MASK;
+        while (abits) {
+            int ba = __builtin_ctzll(abits); abits &= abits - 1;
+            uint16_t a = (uint16_t)(wa * 64 + ba);
+            /* Size-2 fast check */
+            int any2 = 0;
+            for (int wb = wa; wb < NW; wb++) {
+                uint64_t m = st->w[wb] & qi->q2_mask[a][wb];
+                if (wb == NW - 1) m &= LAST_MASK;
+                if (m) { any2 = 1; break; }
+            }
+            if (any2) {
+                for (uint32_t k = qi->q2_off[a]; k < qi->q2_off[a + 1]; k++) {
+                    uint32_t qid = qi->q2_entries[k].qid;
+                    if (!__atomic_load_n(&covered[qid], __ATOMIC_RELAXED) && state_has_lit(st, qi->q2_entries[k].lit)) {
+                        __atomic_store_n(&covered[qid], 1, __ATOMIC_RELAXED);
+                        newly_covered = 1;
+                    }
+                }
+            }
+            /* Size-3 fast bitmask-filtered check */
+            uint32_t rb = (uint32_t)a * W;
+            for (int wb = wa; wb < NW; wb++) {
+                uint64_t bbits = st->w[wb] & qi->q3_pair_mask[a][wb];
+                if (wb == NW - 1) bbits &= LAST_MASK;
+                while (bbits) {
+                    int bb = __builtin_ctzll(bbits); bbits &= bbits - 1;
+                    uint16_t b = (uint16_t)(wb * 64 + bb);
+                    uint32_t bucket = rb + b;
+                    for (uint32_t k = qi->q3_off[bucket]; k < qi->q3_off[bucket + 1]; k++) {
+                        uint32_t qid = qi->q3_entries[k].qid;
+                        if (!__atomic_load_n(&covered[qid], __ATOMIC_RELAXED) && state_has_lit(st, qi->q3_entries[k].lit)) {
+                            __atomic_store_n(&covered[qid], 1, __ATOMIC_RELAXED);
+                            newly_covered = 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return newly_covered;
+}
+
+/* ==================== MODE 5: SIEVE3 ==================== */
+typedef struct { ArgCache *arr; uint32_t n; } CacheList;
+
+static void dedup_cache_list_arr(const Program *p, int slot, const State *states, size_t n_st, uint32_t cm_want, CacheList *out) {
+    ArgCache *tmp = malloc((size_t)(n_st ? n_st : 1) * sizeof(ArgCache));
+    uint32_t cnt = 0;
+    for (size_t z = 0; z < n_st; z++) {
+        if (state_cm(&states[z]) != cm_want) continue;
+        ArgCache c;
+        build_arg_cache(p, slot, &states[z], &c);
+        int dup = 0;
+        for (uint32_t k = 0; k < cnt; k++) {
+            if (memcmp(&tmp[k], &c, sizeof(ArgCache)) == 0) { dup = 1; break; }
+        }
+        if (!dup) tmp[cnt++] = c;
+    }
+    out->arr = realloc(tmp, (size_t)(cnt ? cnt : 1) * sizeof(ArgCache));
+    out->n = cnt;
+}
+
+typedef struct {
+    int tid, n_threads, both_dirs;
+    const State *A;
+    size_t nA;
+    const CacheList *B_slot1, *B_slot2;
+    const QueryIndex *qi;
+    uint8_t *covered;
+    State *out_buf;
+    size_t out_len, out_cap;
+    size_t evals;
+} SieveTask;
+
+static void *sieve_worker(void *arg) {
+    SieveTask *t = (SieveTask *)arg;
+    for (size_t i = (size_t)t->tid; i < t->nA; i += (size_t)t->n_threads) {
+        const State *s = &t->A[i];
+        uint32_t cm = state_cm(s);
+        for (uint32_t op = 0; op < n_ops; op++) {
+            if (ops[op].arity != 2) continue;
+            for (uint32_t cm2 = 0; cm2 < 4; cm2++) {
+                uint32_t pid_l = ops[op].prog_ids[(cm << 2) | cm2];
+                const CacheList *cl2 = &t->B_slot2[pid_l * 4 + cm2];
+                if (cl2->n) {
+                    ArgCache a1;
+                    build_arg_cache(&progs[pid_l], 1, s, &a1);
+                    for (uint32_t z = 0; z < cl2->n; z++) {
+                        State out;
+                        t->evals++;
+                        if (eval_prog(&progs[pid_l], &a1, &cl2->arr[z], &out)) {
+                            if (index_hit_and_cover(t->qi, &out, t->covered)) {
+                                if (t->out_len == t->out_cap) {
+                                    t->out_cap = t->out_cap ? t->out_cap * 2 : 1024;
+                                    t->out_buf = realloc(t->out_buf, t->out_cap * sizeof(State));
+                                }
+                                t->out_buf[t->out_len++] = out;
+                            }
+                        }
+                    }
+                }
+                if (t->both_dirs) {
+                    uint32_t pid_r = ops[op].prog_ids[(cm2 << 2) | cm];
+                    const CacheList *cl1 = &t->B_slot1[pid_r * 4 + cm2];
+                    if (cl1->n) {
+                        ArgCache a2;
+                        build_arg_cache(&progs[pid_r], 2, s, &a2);
+                        for (uint32_t z = 0; z < cl1->n; z++) {
+                            State out;
+                            t->evals++;
+                            if (eval_prog(&progs[pid_r], &cl1->arr[z], &a2, &out)) {
+                                if (index_hit_and_cover(t->qi, &out, t->covered)) {
+                                    if (t->out_len == t->out_cap) {
+                                        t->out_cap = t->out_cap ? t->out_cap * 2 : 1024;
+                                        t->out_buf = realloc(t->out_buf, t->out_cap * sizeof(State));
+                                    }
+                                    t->out_buf[t->out_len++] = out;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return NULL;
+}
+
+static void run_sieve3(const char *a_path, const char *b_path, const char *t_prefix, const char *out_path, int both_dirs, int n_threads) {
+    double t0 = now_sec();
+    size_t nA = 0, nB = 0;
+    State *A = load_states(a_path, &nA);
+    State *B = load_states(b_path, &nB);
+
+    char p2[512], p3[512];
+    snprintf(p2, sizeof(p2), "%s_cons2.bin", t_prefix);
+    snprintf(p3, sizeof(p3), "%s_cons3.bin", t_prefix);
+    FILE *f2 = fopen(p2, "rb"); fseek(f2, 0, SEEK_END); size_t sz2 = (size_t)ftell(f2); rewind(f2);
+    uint16_t *l2 = malloc(sz2 ? sz2 : 2); if (sz2) if (fread(l2, 1, sz2, f2) != sz2) exit(1); fclose(f2);
+    FILE *f3 = fopen(p3, "rb"); fseek(f3, 0, SEEK_END); size_t sz3 = (size_t)ftell(f3); rewind(f3);
+    uint16_t *l3 = malloc(sz3 ? sz3 : 2); if (sz3) if (fread(l3, 1, sz3, f3) != sz3) exit(1); fclose(f3);
+    uint32_t n2 = (uint32_t)(sz2 / 4), n3 = (uint32_t)(sz3 / 6);
+
+    QueryIndex qi;
+    build_index(&qi, l2, n2, l3, n3, n2);
+    free(l2); free(l3);
+    uint8_t *covered = calloc((size_t)(n2 + n3 ? n2 + n3 : 1), 1);
+
+    CacheList *B1 = calloc((size_t)n_progs * 4, sizeof(CacheList));
+    CacheList *B2 = calloc((size_t)n_progs * 4, sizeof(CacheList));
+    for (uint32_t pid = 0; pid < n_progs; pid++) {
+        if (progs[pid].arity == 2) {
+            for (uint32_t cm2 = 0; cm2 < 4; cm2++) {
+                dedup_cache_list_arr(&progs[pid], 2, B, nB, cm2, &B2[pid * 4 + cm2]);
+                if (both_dirs) dedup_cache_list_arr(&progs[pid], 1, B, nB, cm2, &B1[pid * 4 + cm2]);
+            }
+        }
+    }
+
+    SieveTask *tasks = calloc((size_t)n_threads, sizeof(SieveTask));
+    pthread_t *th = malloc((size_t)n_threads * sizeof(pthread_t));
+    for (int t = 0; t < n_threads; t++) {
+        tasks[t].tid = t; tasks[t].n_threads = n_threads; tasks[t].both_dirs = both_dirs;
+        tasks[t].A = A; tasks[t].nA = nA; tasks[t].B_slot1 = B1; tasks[t].B_slot2 = B2;
+        tasks[t].qi = &qi; tasks[t].covered = covered;
+        pthread_create(&th[t], NULL, sieve_worker, &tasks[t]);
+    }
+    size_t tot_hits = 0, tot_evals = 0;
+    for (int t = 0; t < n_threads; t++) {
+        pthread_join(th[t], NULL);
+        tot_hits += tasks[t].out_len;
+        tot_evals += tasks[t].evals;
+    }
+    free(th);
+    State *hits = malloc((tot_hits ? tot_hits : 1) * sizeof(State));
+    size_t pos = 0;
+    for (int t = 0; t < n_threads; t++) {
+        if (tasks[t].out_len) memcpy(hits + pos, tasks[t].out_buf, tasks[t].out_len * sizeof(State));
+        pos += tasks[t].out_len;
+        free(tasks[t].out_buf);
+    }
+    free(tasks);
+    size_t nk = reduce_undominated(hits, tot_hits, n_threads);
+    save_states(out_path, hits, nk);
+    fprintf(stderr, "Sieve3 A=%zu B=%zu targets=(%u,%u): evals=%zu hits=%zu -> uniq_undom=%zu in %.2fs\n",
+            nA, nB, n2, n3, tot_evals, tot_hits, nk, now_sec() - t0);
+    free(covered); free(hits); free(A); free(B); free_index(&qi);
+    for (uint32_t i = 0; i < n_progs * 4; i++) { free(B1[i].arr); free(B2[i].arr); }
+    free(B1); free(B2);
+}
+
+/* ==================== MODE 6: EQUIV3 ==================== */
+typedef struct { uint32_t u, v; } Edge;
+typedef struct { Edge *buf; size_t len, cap; } EdgeVec;
+
+static inline void push_edge(EdgeVec *ev, uint32_t u, uint32_t v) {
+    if (ev->len == ev->cap) {
+        ev->cap = ev->cap ? ev->cap * 2 : 65536;
+        ev->buf = realloc(ev->buf, ev->cap * sizeof(Edge));
+    }
+    ev->buf[ev->len].u = u; ev->buf[ev->len].v = v; ev->len++;
+}
+
+#define ST_HT_SIZE 4096
+#define ST_HT_MASK (ST_HT_SIZE - 1)
+typedef struct { State st; uint32_t gen; } StSlot;
+
+static inline int st_insert(StSlot *ht, uint32_t gen, const State *s) {
+    uint32_t idx = (uint32_t)(state_hash_lits(s) & ST_HT_MASK);
+    for (uint32_t step = 0; step < ST_HT_SIZE; step++) {
+        uint32_t pos = (idx + step) & ST_HT_MASK;
+        if (ht[pos].gen != gen) { ht[pos].st = *s; ht[pos].gen = gen; return 1; }
+        if (state_eq_lits(&ht[pos].st, s)) return 0;
+    }
+    return 1;
+}
+
+typedef struct {
+    int tid, n_threads;
+    uint32_t n_queries;
+    const State *q_cl;
+    const QueryIndex *qi;
+    const CacheList *u1, *u2;
+    EdgeVec ev;
+} EquivTask;
+
+static void check_equiv_state(uint32_t i, const State *st, const QueryIndex *qi, uint32_t *seen_gen, uint32_t gen, EdgeVec *ev) {
+    uint16_t lits[W];
+    int m = 0;
+    for (int wi = 0; wi < NW; wi++) {
+        uint64_t bits = st->w[wi];
+        if (wi == NW - 1) bits &= LAST_MASK;
+        while (bits) {
+            int b = __builtin_ctzll(bits); bits &= bits - 1;
+            lits[m++] = (uint16_t)(wi * 64 + b);
+        }
+    }
+    for (int p = 0; p < m; p++) {
+        uint16_t a = lits[p];
+        for (uint32_t k = qi->q2_off[a]; k < qi->q2_off[a + 1]; k++) {
+            if (state_has_lit(st, qi->q2_entries[k].lit)) {
+                uint32_t j = qi->q2_entries[k].qid;
+                if (j != i && seen_gen[j] != gen) { seen_gen[j] = gen; push_edge(ev, i, j); }
+            }
+        }
+        uint32_t rb = (uint32_t)a * W;
+        for (int q = p + 1; q < m; q++) {
+            uint32_t bucket = rb + lits[q];
+            for (uint32_t k = qi->q3_off[bucket]; k < qi->q3_off[bucket + 1]; k++) {
+                if (state_has_lit(st, qi->q3_entries[k].lit)) {
+                    uint32_t j = qi->q3_entries[k].qid;
+                    if (j != i && seen_gen[j] != gen) { seen_gen[j] = gen; push_edge(ev, i, j); }
+                }
+            }
+        }
+    }
+}
+
+static void *equiv_worker(void *arg) {
+    EquivTask *t = (EquivTask *)arg;
+    uint32_t *seen_gen = calloc(t->n_queries, sizeof(uint32_t));
+    StSlot *ht = calloc(ST_HT_SIZE, sizeof(StSlot));
+    uint32_t gen = 0;
+    for (uint32_t i = (uint32_t)t->tid; i < t->n_queries; i += (uint32_t)t->n_threads) {
+        gen++;
+        const State *s = &t->q_cl[i];
+        uint32_t cm = state_cm(s);
+        st_insert(ht, gen, s);
+        check_equiv_state(i, s, t->qi, seen_gen, gen, &t->ev);
+        for (uint32_t op = 0; op < n_ops; op++) {
+            if (ops[op].arity != 1) continue;
+            uint32_t pid = ops[op].prog_ids[cm];
+            ArgCache a1;
+            build_arg_cache(&progs[pid], 1, s, &a1);
+            State out;
+            if (eval_prog(&progs[pid], &a1, NULL, &out)) {
+                if (st_insert(ht, gen, &out)) check_equiv_state(i, &out, t->qi, seen_gen, gen, &t->ev);
+            }
+        }
+        for (uint32_t op = 0; op < n_ops; op++) {
+            if (ops[op].arity != 2) continue;
+            for (uint32_t cm2 = 0; cm2 < 4; cm2++) {
+                uint32_t pid_l = ops[op].prog_ids[(cm << 2) | cm2];
+                const CacheList *cl2 = &t->u2[pid_l * 4 + cm2];
+                if (cl2->n || cm2 == cm) {
+                    ArgCache a1;
+                    build_arg_cache(&progs[pid_l], 1, s, &a1);
+                    for (uint32_t z = 0; z < cl2->n; z++) {
+                        State out;
+                        if (eval_prog(&progs[pid_l], &a1, &cl2->arr[z], &out)) {
+                            if (st_insert(ht, gen, &out)) check_equiv_state(i, &out, t->qi, seen_gen, gen, &t->ev);
+                        }
+                    }
+                    if (cm2 == cm) {
+                        ArgCache a2;
+                        build_arg_cache(&progs[pid_l], 2, s, &a2);
+                        State out;
+                        if (eval_prog(&progs[pid_l], &a1, &a2, &out)) {
+                            if (st_insert(ht, gen, &out)) check_equiv_state(i, &out, t->qi, seen_gen, gen, &t->ev);
+                        }
+                    }
+                }
+                uint32_t pid_r = ops[op].prog_ids[(cm2 << 2) | cm];
+                const CacheList *cl1 = &t->u1[pid_r * 4 + cm2];
+                if (cl1->n) {
+                    ArgCache a2;
+                    build_arg_cache(&progs[pid_r], 2, s, &a2);
+                    for (uint32_t z = 0; z < cl1->n; z++) {
+                        State out;
+                        if (eval_prog(&progs[pid_r], &cl1->arr[z], &a2, &out)) {
+                            if (st_insert(ht, gen, &out)) check_equiv_state(i, &out, t->qi, seen_gen, gen, &t->ev);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    free(seen_gen); free(ht);
+    return NULL;
+}
+
+static void run_equiv3(const char *q_path, const char *out_path, int n_threads) {
+    double t0 = now_sec();
+    FILE *fq = fopen(q_path, "rb");
+    if (!fq) { perror("fopen queries"); exit(1); }
+    uint32_t nq = 0, n2 = 0, n3 = 0;
+    if (fread(&nq, 4, 1, fq) != 1) exit(1);
+    if (fread(&n2, 4, 1, fq) != 1) exit(1);
+    if (fread(&n3, 4, 1, fq) != 1) exit(1);
+    /* Layout: first n2 size-2 queries, then n3 size-3 queries (nq == n2 + n3) */
+    uint16_t *l2 = malloc((size_t)(n2 ? n2 : 1) * 2 * sizeof(uint16_t));
+    uint16_t *l3 = malloc((size_t)(n3 ? n3 : 1) * 3 * sizeof(uint16_t));
+    if (n2 && fread(l2, 2, (size_t)n2 * 2, fq) != (size_t)n2 * 2) exit(1);
+    if (n3 && fread(l3, 2, (size_t)n3 * 3, fq) != (size_t)n3 * 3) exit(1);
+    State *q_cl = malloc((size_t)(nq ? nq : 1) * sizeof(State));
+    if (nq && fread(q_cl, sizeof(State), nq, fq) != nq) exit(1);
+    fclose(fq);
+
+    QueryIndex qi;
+    build_index(&qi, l2, n2, l3, n3, n2);
+    free(l2); free(l3);
+
+    CacheList *u1 = calloc((size_t)n_progs * 4, sizeof(CacheList));
+    CacheList *u2 = calloc((size_t)n_progs * 4, sizeof(CacheList));
+    for (uint32_t pid = 0; pid < n_progs; pid++) {
+        if (progs[pid].arity == 2) {
+            for (uint32_t cm2 = 0; cm2 < 4; cm2++) {
+                dedup_cache_list_arr(&progs[pid], 1, base_states, n_base, cm2, &u1[pid * 4 + cm2]);
+                dedup_cache_list_arr(&progs[pid], 2, base_states, n_base, cm2, &u2[pid * 4 + cm2]);
+            }
+        }
+    }
+
+    EquivTask *tasks = calloc((size_t)n_threads, sizeof(EquivTask));
+    pthread_t *th = malloc((size_t)n_threads * sizeof(pthread_t));
+    for (int t = 0; t < n_threads; t++) {
+        tasks[t].tid = t; tasks[t].n_threads = n_threads; tasks[t].n_queries = nq;
+        tasks[t].q_cl = q_cl; tasks[t].qi = &qi; tasks[t].u1 = u1; tasks[t].u2 = u2;
+        pthread_create(&th[t], NULL, equiv_worker, &tasks[t]);
+    }
+    uint64_t tot_edges = 0;
+    for (int t = 0; t < n_threads; t++) { pthread_join(th[t], NULL); tot_edges += tasks[t].ev.len; }
+    free(th);
+
+    FILE *fo = fopen(out_path, "wb");
+    fwrite(&nq, 4, 1, fo);
+    fwrite(&tot_edges, 8, 1, fo);
+    for (int t = 0; t < n_threads; t++) {
+        if (tasks[t].ev.len) fwrite(tasks[t].ev.buf, sizeof(Edge), tasks[t].ev.len, fo);
+        free(tasks[t].ev.buf);
+    }
+    fclose(fo);
+    fprintf(stderr, "Equiv3 nq=%u (%u s2, %u s3) -> %llu directed edges in %.2fs\n",
+            nq, n2, n3, (unsigned long long)tot_edges, now_sec() - t0);
+    free(tasks); free(q_cl); free_index(&qi);
+    for (uint32_t i = 0; i < n_progs * 4; i++) { free(u1[i].arr); free(u2[i].arr); }
+    free(u1); free(u2);
+}
+
+int main(int argc, char **argv) {
+    if (argc < 3) {
+        fprintf(stderr, "Usage: %s closure_data.bin <verify|unary_fix|depth1|enum3|sieve3|equiv3> ...\n", argv[0]);
+        return 1;
+    }
+    load_data(argv[1]);
+    if (strcmp(argv[2], "verify") == 0) {
+        run_verify();
+    } else if (strcmp(argv[2], "unary_fix") == 0) {
+        run_unary_fix(argv[3], argv[4], atoi(argv[5]));
+    } else if (strcmp(argv[2], "depth1") == 0) {
+        run_depth1(argv[3], atoi(argv[4]));
+    } else if (strcmp(argv[2], "enum3") == 0) {
+        run_enum3(argv[3], argv[4], atoi(argv[5]));
+    } else if (strcmp(argv[2], "sieve3") == 0) {
+        run_sieve3(argv[3], argv[4], argv[5], argv[6], atoi(argv[7]), atoi(argv[8]));
+    } else if (strcmp(argv[2], "equiv3") == 0) {
+        run_equiv3(argv[3], argv[4], atoi(argv[5]));
+    } else {
+        fprintf(stderr, "Unknown mode: %s\n", argv[2]);
+        return 1;
+    }
+    return 0;
+}

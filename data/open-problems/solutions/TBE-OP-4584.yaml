@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4584
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.MeagreGroups.op4584
+notes: >-
+  Yes. The given countable union of translates of a nowhere dense set is meagre.
+  Apply the result for meagre Hausdorff semitopological groups to the opposite
+  group to reverse the factors.

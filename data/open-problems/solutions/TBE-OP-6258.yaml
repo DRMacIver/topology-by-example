@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6258
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TreeProfiles.op6258
+notes: >-
+  Use the ternary incidence model in direction zero of the binary tree and
+  distinct Boolean models elsewhere. Translations converge to the identity along
+  every path. Inverse products for sibling nodes form a compact set witnessing
+  discontinuity of composition. Countability and sharp transitivity rule out
+  countable dense homogeneity in this nondiscrete space.

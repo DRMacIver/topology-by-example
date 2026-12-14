@@ -1,0 +1,11 @@
+problem_id: TBE-OP-10444
+resolution: disproved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code / Codex"
+model: "Claude Fable 5.2 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PerfectOrder.op10444
+notes: >-
+  In a linearly ordered space with all closed sets Gδ, cofinal closed discrete sets at
+  gaps yield locally finite open refinements. Every such refinement is point-finite.

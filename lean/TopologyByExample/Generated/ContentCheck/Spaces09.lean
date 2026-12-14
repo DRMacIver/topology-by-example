@@ -84,6 +84,7 @@ public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
 public import TopologyByExample.Spaces.KModifiedMiller
 public import TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
 public import TopologyByExample.Spaces.LeftRay
+public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
@@ -217,6 +218,9 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.ParaDirected
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
@@ -234,6 +238,7 @@ public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
+public import TopologyByExample.Theorems.SampleTrivialResolutions
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -2233,6 +2238,47 @@ example : Nonempty (TopologyByExample.FiniteRSW.Cut 2) :=
 -- Condition nontrivial of rsw-two-coordinate-section
 example : Nontrivial (TopologyByExample.FiniteRSW.Cut 2) :=
     TopologyByExample.FiniteRSW.cut_nontrivial
+-- sigma-compact-uniform-ultrafilter-omega1
+noncomputable example : TopologicalSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne := inferInstance
+-- sigma-compact-uniform-ultrafilter-omega1: baire = false
+example : ¬(BaireSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_baireSpace
+-- sigma-compact-uniform-ultrafilter-omega1: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.biconnectedSpace
+-- sigma-compact-uniform-ultrafilter-omega1: compact = false
+example : ¬(CompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_compactSpace
+-- sigma-compact-uniform-ultrafilter-omega1: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_hasCountableDispersionSet
+-- sigma-compact-uniform-ultrafilter-omega1: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_hasDispersionPoint
+-- sigma-compact-uniform-ultrafilter-omega1: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_homogeneousSpace
+-- sigma-compact-uniform-ultrafilter-omega1: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.locallyConnectedSpace
+-- sigma-compact-uniform-ultrafilter-omega1: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_separableSpace
+-- sigma-compact-uniform-ultrafilter-omega1: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.sigmaCompactSpace
+-- sigma-compact-uniform-ultrafilter-omega1: t1 = true
+example : T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.t1Space
+-- sigma-compact-uniform-ultrafilter-omega1: t2 = false
+example : ¬(T2Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_t2Space
+-- Condition nonempty of sigma-compact-uniform-ultrafilter-omega1
+example : Nonempty TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
+    inferInstance
+-- Condition nontrivial of sigma-compact-uniform-ultrafilter-omega1
+example : Nontrivial TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
+    TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.nontrivial
 -- smyth-powerdomain-rationals
 noncomputable example : TopologicalSpace (TopologyByExample.SmythPowerdomain ℚ) := inferInstance
 -- smyth-powerdomain-rationals: baire = false
@@ -2258,5 +2304,25 @@ example : ¬(TopologyByExample.CountableDenseHomogeneousSpace ((unitInterval ⊕
 -- Result three-closed-intervals/closure-interior-closure: The corresponding closure–complement subset is a finite interval sum
 noncomputable example := @TopologyByExample.FiniteRealIntervalSums.closureInteriorClosureHomeomorph
 assert_standard_axioms TopologyByExample.FiniteRealIntervalSums.closureInteriorClosureHomeomorph
+-- two-point-indiscrete
+noncomputable example : TopologicalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+-- two-point-indiscrete: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
+    TopologyByExample.SampleTrivialResolutions.twoPointIndiscrete_abelianHomeo
+-- two-point-indiscrete: finite = true
+example : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
+    inferInstance
+-- two-point-indiscrete: indiscrete = true
+example : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
+    inferInstance
+-- two-point-indiscrete: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
+    TopologyByExample.SampleTrivialResolutions.twoPointIndiscrete_uniquelyHomogeneous
+-- Condition nonempty of two-point-indiscrete
+example : Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
+    ⟨(WithTopology.equiv Bool ⊤).symm false⟩
+-- Condition nontrivial of two-point-indiscrete
+example : Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
+    ⟨(WithTopology.equiv Bool ⊤).symm false, (WithTopology.equiv Bool ⊤).symm true, fun h ↦ Bool.false_ne_true ((WithTopology.equiv Bool ⊤).symm.injective h)⟩
 
 end TopologyByExample.Generated.ContentCheck.Spaces09

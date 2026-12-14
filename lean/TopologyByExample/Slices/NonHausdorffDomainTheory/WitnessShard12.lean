@@ -117,6 +117,9 @@ import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
@@ -3622,10 +3625,10 @@ private theorem factUIM74H75QVKI : TopologyByExample.DSpace TopologyByExample.Di
   propLogicOVQ5B3QYRHE2 _ _ factVHQ3Z4DNMRF2 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem fact7IH7KBFSDEBM : TopologyByExample.DSpace (sp2SMYRDSTGGI2) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factUIM74H75QVKI Shared01.factSS75UJGYTKSW («conditional_rule.sum-d-space» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.SmythPowerdomain ℚ)))
-private theorem fact3FZV56VKBD3W : TopologyByExample.KCSpace TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace :=
-  propLogicOVQ5B3QYRHE2 _ _ fact3RSABESDTSZO (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
+private theorem factCEXWRNEQYC2B : RegularSpace TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace :=
+  propLogic2ONNXVYZFURY _ _ factPGHOQJTX7H3C (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factSAW6APYLZEC3 : TopologyByExample.WellFilteredSpace TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace :=
-  propLogic2ONNXVYZFURY _ _ fact3FZV56VKBD3W (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
+  propLogic2ONNXVYZFURY _ _ factCEXWRNEQYC2B (fun _ ↦ «conditional_rule.regular-implies-well-filtered» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factKUO7N2W6RTRX : TopologyByExample.WellFilteredSpace (sp2SMYRDSTGGI2) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factSAW6APYLZEC3 Shared01.factAA44FVGZSMZH («conditional_rule.sum-well-filtered» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.SmythPowerdomain ℚ)))
 private theorem factB6T6DJ5BNQ7R : TopologyByExample.SoberSpace TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace :=
@@ -3676,7 +3679,7 @@ private theorem fact2K4MHISZJ4RF : ¬(LocallyCompactSpace (sp2SMYRDSTGGI2)) :=
 private theorem fact4WMS2C7DJR6Q : ¬(PrespectralSpace (sp2SMYRDSTGGI2)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared01.factRUMWTM3IY5N6 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.SmythPowerdomain ℚ)))
 private theorem factHLGPFWR5Z3TB : TopologyByExample.CoherentSpace TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace :=
-  propLogicOVQ5B3QYRHE2 _ _ fact3FZV56VKBD3W (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
+  propLogicOVQ5B3QYRHE2 _ _ factCEXWRNEQYC2B (fun _ ↦ «conditional_rule.regular-implies-coherent» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factHUQL5BLHT23F : TopologyByExample.CoherentSpace (sp2SMYRDSTGGI2) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factHLGPFWR5Z3TB Shared01.factXAR5SVK4AIHH («conditional_rule.sum-coherent» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.SmythPowerdomain ℚ)))
 private theorem factNMKWKKDPVEWE : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace) :=

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-7001
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6700.Lists.op7001
+notes: >-
+  Use the countable list space of TBE-OP-6700. It is second countable and T₁, the empty list is
+  a dispersion point and the shift has no fixed point.

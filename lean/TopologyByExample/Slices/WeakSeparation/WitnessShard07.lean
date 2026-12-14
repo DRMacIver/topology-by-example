@@ -96,6 +96,8 @@ import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+import TopologyByExample.Theorems.PolishSpacesExamples
+import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
@@ -189,33 +191,36 @@ private theorem factE6MN3D33PGPM : ¬(TopologyByExample.AnticompactSpace (sp2Y5Q
   propLogicEORSNBC7IGRK _ _ _ Shared00.fact7GCEYIN6USUV («conditional_rule.sum-anticompact» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ArensSpace)))
 private theorem factSUYFYVSRC2A7 : ¬(LocallyCompactSpace (sp2Y5QFJ3TZ4Y3)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factPN2JQP4X3SSG («conditional_rule.sum-locally-compact» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ArensSpace)))
-private theorem factYMJTYCTZIQN4 : TopologyByExample.KCSpace ℕ :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared00.factSKNEE3JBF5W7 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (ℕ)))
+private theorem factXOBO2ILNO2ST : TopologyByExample.AdmitsTopologicalGroupStructure ℕ := TopologyByExample.PolishSpaces.nat_admitsTopologicalGroupStructure
+private theorem factNNUUC6HDAYDH : CompletelyRegularSpace ℕ :=
+  propLogic2ONNXVYZFURY _ _ factXOBO2ILNO2ST (fun _ ↦ «conditional_rule.admits-group-implies-completely-regular» (X := (ℕ)))
+private theorem fact64RFBAA7DS3F : RegularSpace ℕ :=
+  propLogic2ONNXVYZFURY _ _ factNNUUC6HDAYDH (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (ℕ)))
 private theorem factPS5OQBUTTKFA : TopologyByExample.CoherentSpace ℕ :=
-  propLogicOVQ5B3QYRHE2 _ _ factYMJTYCTZIQN4 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (ℕ)))
+  propLogicOVQ5B3QYRHE2 _ _ fact64RFBAA7DS3F (fun _ ↦ «conditional_rule.regular-implies-coherent» (X := (ℕ)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionA2PR2OKYK3HD : Nonempty ℕ := by
-  have h26 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h26
-  have h25 : Nonempty ℕ := (by
+  have h28 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h28
+  have h27 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h26
+    let h_infinite := h28
     exact (inferInstance))
-  exact h25
+  exact h27
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionF637V35DXUHK : Nonempty (WithTopology Bool ⊤) := by
-  have h29 : Nontrivial (WithTopology Bool ⊤) := inferInstance
-  let : Nontrivial (WithTopology Bool ⊤) := h29
-  have h28 : Nonempty (WithTopology Bool ⊤) := (by
+  have h31 : Nontrivial (WithTopology Bool ⊤) := inferInstance
+  let : Nontrivial (WithTopology Bool ⊤) := h31
+  have h30 : Nonempty (WithTopology Bool ⊤) := (by
     let X := WithTopology Bool ⊤
-    let h_nontrivial := h29
+    let h_nontrivial := h31
     exact (inferInstance))
-  exact h28
+  exact h30
 private theorem factGMATBEDAX3GM : TopologyByExample.CoherentSpace (ℕ × WithTopology Bool ⊤) :=
-  have _h27 : Nonempty ℕ := conditionA2PR2OKYK3HD
-  have _h30 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h29 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  have _h32 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   propLogicNZCYJMNKL4VZ _ _ _ _ _ factPS5OQBUTTKFA Shared00.factJ3AP5W254AIC («conditional_rule.product-coherent-transfers» (X := (ℕ)) (Y := (WithTopology Bool ⊤)))
 private theorem fact7QQPMHOYOJLD : TopologyByExample.CoherentSpace (sp2Y5QFJ3TZ4Y3) :=
   propLogicWZFWVUAVDWQS _ _ _ factGMATBEDAX3GM Shared00.factUB7UDRTKQ56F («conditional_rule.sum-coherent» (X := (ℕ × WithTopology Bool ⊤)) (Y := (TopologyByExample.ArensSpace)))
@@ -465,20 +470,14 @@ private theorem factSLKWBHZEMC5E : CompactSpace (spSWWOT3Z5OSGM) :=
   propLogicEZ2KJRZJYXM4 _ _ _ fact7YDBE7P2X2UL Shared00.fact3GZWM4AFEHR4 («conditional_rule.sum-compact» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (TopologyByExample.RankExtension)))
 private theorem factYJHCVG4CEN2Y : CountablyCompactSpace (spSWWOT3Z5OSGM) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factNBFTPUHCT7ZT Shared00.factABS7NT6WJMW5 («conditional_rule.sum-countably-compact» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (TopologyByExample.RankExtension)))
-private theorem factDKR2ACZWJNJ2 : FirstCountableTopology TopologyByExample.OpenLongRay := TopologyByExample.OpenLongRay.instFirstCountableTopology
-private theorem factDAHXZVOHNGIY : FrechetUrysohnSpace TopologyByExample.OpenLongRay :=
-  propLogic2ONNXVYZFURY _ _ factDKR2ACZWJNJ2 (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.OpenLongRay)))
-private theorem factYJTS7GXPZ5QV : ¬(TopologyByExample.FullyT4Space TopologyByExample.OpenLongRay) := TopologyByExample.OpenLongRay.not_fullyT4Space
-private theorem factZ7TANQX5OKYJ : ¬(DiscreteTopology TopologyByExample.OpenLongRay) :=
-  propLogicHSOW4744KAQM _ _ factYJTS7GXPZ5QV (fun _ ↦ «conditional_rule.discrete-implies-fully-t4» (X := (TopologyByExample.OpenLongRay)))
-private theorem factM6XQ7VPYSF36 : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.OpenLongRay) :=
-  propLogic4Y7JZ2XRXGXJ _ _ _ factDAHXZVOHNGIY factZ7TANQX5OKYJ (fun _ _ ↦ «conditional_rule.sequentially-discrete-frechet-urysohn-implies-discrete» (X := (TopologyByExample.OpenLongRay)))
-private theorem factW5KZ77LLSZYO : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.OpenLongRay :=
-  propLogic64LFZQ3K5FAQ _ _ _ Shared00.factUNCEYRTH5C7K factM6XQ7VPYSF36 (fun _ h2 ↦ «conditional_rule.not-has-nontrivial-convergent-sequence-t1-implies-sequentially-discrete» (X := (TopologyByExample.OpenLongRay)) (h2 := h2))
-private theorem factWDAW5AZ4A3Z5 : TopologyByExample.HasNontrivialConvergentSequence (OnePoint TopologyByExample.OpenLongRay) :=
-  propLogicOVQ5B3QYRHE2 _ _ factW5KZ77LLSZYO (fun _ ↦ «conditional_rule.one-point-compactification-has-nontrivial-convergent-sequence» (X := (TopologyByExample.OpenLongRay)))
+private theorem factWGKSDANLMGOW : TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay) := TopologyByExample.LongCircle.arcConnectedSpace
+private theorem factI4UP2RVT34DS : ¬(CountablyCompactSpace TopologyByExample.OpenLongRay) := TopologyByExample.OpenLongRay.not_countablyCompactSpace
+private theorem factDN735ZKS3CKJ : ¬(CompactSpace TopologyByExample.OpenLongRay) :=
+  propLogicHSOW4744KAQM _ _ factI4UP2RVT34DS (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.OpenLongRay)))
+private theorem factQ6OUKQNVO2C2 : ¬(DiscreteTopology (OnePoint TopologyByExample.OpenLongRay)) :=
+  propLogicAHLBXSEGHYIE _ _ factDN735ZKS3CKJ («conditional_rule.one-point-compactification-not-discrete» (X := (TopologyByExample.OpenLongRay)))
 private theorem factLOYU2WM7R5RR : ¬(TopologyByExample.AnticompactSpace (OnePoint TopologyByExample.OpenLongRay)) :=
-  propLogic2LID34P6SCUI _ _ factWDAW5AZ4A3Z5 (fun _ ↦ «conditional_rule.anticompact-implies-no-injective-convergent-sequence» (X := (OnePoint TopologyByExample.OpenLongRay)))
+  propLogicPO62FX7M2V75 _ _ _ factWGKSDANLMGOW factQ6OUKQNVO2C2 (fun _ _ ↦ «conditional_rule.anticompact-arc-connected-implies-discrete» (X := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem factTRWCAACYP7NS : ¬(TopologyByExample.AnticompactSpace (spSWWOT3Z5OSGM)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factLOYU2WM7R5RR («conditional_rule.sum-anticompact» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (TopologyByExample.RankExtension)))
 private theorem factLZVKN66T2Z6P : ¬(LocallyCompactSpace (spSWWOT3Z5OSGM)) :=
@@ -494,6 +493,9 @@ private theorem factQJLIRNS26L2G : ¬(FirstCountableTopology (spSWWOT3Z5OSGM)) :
 private theorem fact4A7QBJ32HIBO : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpenLongRay := TopologyByExample.OpenLongRay.locallyArcConnectedSpace
 private theorem factTEW3QIPVD6BB : LocallyPathConnectedSpace TopologyByExample.OpenLongRay :=
   propLogic2ONNXVYZFURY _ _ fact4A7QBJ32HIBO (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.OpenLongRay)))
+private theorem factYJTS7GXPZ5QV : ¬(TopologyByExample.FullyT4Space TopologyByExample.OpenLongRay) := TopologyByExample.OpenLongRay.not_fullyT4Space
+private theorem factZ7TANQX5OKYJ : ¬(DiscreteTopology TopologyByExample.OpenLongRay) :=
+  propLogicHSOW4744KAQM _ _ factYJTS7GXPZ5QV (fun _ ↦ «conditional_rule.discrete-implies-fully-t4» (X := (TopologyByExample.OpenLongRay)))
 private theorem fact75TM4G2OGXFC : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.OpenLongRay) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factTEW3QIPVD6BB factZ7TANQX5OKYJ (fun _ _ ↦ «conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := (TopologyByExample.OpenLongRay)))
 private theorem factZ2KESDUWGBIH : ¬(TopologyByExample.TotallyPathDisconnectedSpace (OnePoint TopologyByExample.OpenLongRay)) :=

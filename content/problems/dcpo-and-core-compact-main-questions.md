@@ -3,7 +3,7 @@ name: "Covering, connectedness, and convergence questions on exotic dcpos and no
 origin: here
 literature_search: "We have not found a complete published profile of all separation, covering, convergence, and connectedness properties for these specific dcpo and core-compact constructions, and we have not searched exhaustively."
 status: open
-properties: [arc-connected, biconnected, completely-normal, connected, countable-chain-condition, countable-tightness, countably-compact, countably-metacompact, countably-paracompact, extremally-disconnected, frechet-urysohn, has-countable-dispersion-set, has-dispersion-point, hyperconnected, limit-point-compact, lindelof, locally-arc-connected, locally-connected, locally-path-connected, locally-relatively-compact, metacompact, normal, path-connected, pseudocompact, second-category, semiregular, separable, sequential, sequentially-compact, sequentially-discrete, sigma-compact, sigma-locally-compact, strongly-connected, totally-disconnected, totally-path-disconnected, ultraconnected, unique-sequential-limits, weakly-locally-compact]
+properties: [arc-connected, biconnected, completely-normal, connected, countable-chain-condition, countable-tightness, countably-compact, countably-metacompact, countably-paracompact, extremally-disconnected, frechet-urysohn, has-countable-dispersion-set, has-dispersion-point, hyperconnected, limit-point-compact, lindelof, locally-arc-connected, locally-connected, locally-path-connected, locally-relatively-compact, metacompact, normal, path-connected, pseudocompact, second-category, semiregular, separable, sequential, sequentially-compact, sequentially-discrete, sigma-compact, sigma-locally-compact, strongly-connected, totally-path-disconnected, ultraconnected, unique-sequential-limits, weakly-locally-compact]
 cells:
   - {space: chen-dcpo, property: arc-connected}
   - {space: chen-dcpo, property: locally-arc-connected}
@@ -54,7 +54,6 @@ cells:
   - {space: t1-core-compact-non-locally-compact, property: extremally-disconnected}
   - {space: t1-core-compact-non-locally-compact, property: frechet-urysohn}
   - {space: t1-core-compact-non-locally-compact, property: has-countable-dispersion-set}
-  - {space: t1-core-compact-non-locally-compact, property: has-dispersion-point}
   - {space: t1-core-compact-non-locally-compact, property: hyperconnected}
   - {space: t1-core-compact-non-locally-compact, property: limit-point-compact}
   - {space: t1-core-compact-non-locally-compact, property: lindelof}
@@ -74,7 +73,6 @@ cells:
   - {space: t1-core-compact-non-locally-compact, property: sigma-compact}
   - {space: t1-core-compact-non-locally-compact, property: sigma-locally-compact}
   - {space: t1-core-compact-non-locally-compact, property: strongly-connected}
-  - {space: t1-core-compact-non-locally-compact, property: totally-disconnected}
   - {space: t1-core-compact-non-locally-compact, property: totally-path-disconnected}
   - {space: t1-core-compact-non-locally-compact, property: unique-sequential-limits}
   - {space: t1-core-compact-non-locally-compact, property: weakly-locally-compact}

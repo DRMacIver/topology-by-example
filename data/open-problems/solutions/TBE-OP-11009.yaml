@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11009
+resolved: true
+answer: "false"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11009And11010.not_curated100Frontier11009"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11009And11010.lean"
+notes: >
+  Proves that every Noetherian quasi-sober (in particular, Noetherian sober) topological space is
+  separable: it has only finitely many irreducible components, and choosing a generic point in each
+  yields a finite dense subset. Reusable theorem in `TopologyByExample.Theorems.NoetherianWellFiltered`.

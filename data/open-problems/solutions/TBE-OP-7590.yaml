@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7590
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.BingCone.op7590
+notes: >-
+  The same cone is simply connected, since it is contractible, and perfectly normal. It is not
+  metacompact, because it contains Example H as a closed subspace. The proof uses only ZFC. Claude
+  Opus 5.5 wrote the proof; a separate Claude Opus 5.5 session reviewed the mathematics and the
+  Lean.

@@ -57,6 +57,7 @@ public import TopologyByExample.Spaces.HewittTelophase
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.LeftRay
+public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongLexicographicOrder
 public import TopologyByExample.Spaces.MarkerSeparation
@@ -150,6 +151,7 @@ public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
+public import TopologyByExample.Theorems.DispersionDoubleFixed
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
@@ -183,6 +185,8 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LiphamCompactAndT2Harvest
+public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LocalSeparation
 public import TopologyByExample.Theorems.LowerSetTopology
@@ -220,6 +224,9 @@ public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
@@ -464,9 +471,15 @@ example : CompactSpace TopologyByExample.CompactUltrafilterTopology :=
 -- compact-ultrafilter-topology: countable = true
 example : Countable TopologyByExample.CompactUltrafilterTopology :=
     inferInstance
+-- compact-ultrafilter-topology: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) :=
+    TopologyByExample.LiphamSpaces.compactUltrafilter_not_firstCountable
 -- compact-ultrafilter-topology: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterTopology) :=
     TopologyByExample.CompactUltrafilterTopology.not_hasDispersionPoint
+-- compact-ultrafilter-topology: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CompactUltrafilterTopology) :=
+    TopologyByExample.LiphamSpaces.compactUltrafilter_not_homogeneous
 -- compact-ultrafilter-topology: kc-space = false
 example : ¬(TopologyByExample.KCSpace TopologyByExample.CompactUltrafilterTopology) :=
     TopologyByExample.SinglePointUnique.not_kc
@@ -648,6 +661,9 @@ example : TopologyByExample.DimAtMostOneSpace TopologyByExample.DispersionDouble
 -- dispersion-point-double: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.DispersionDouble.Space) :=
     TopologyByExample.PolishSpaces.dispersionDouble_not_embeddableInRealLine
+-- dispersion-point-double: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.DispersionDouble.Space :=
+    TopologyByExample.DispersionDouble.fixedPointProperty
 -- dispersion-point-double: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint TopologyByExample.DispersionDouble.Space :=
     inferInstance
@@ -2211,8 +2227,46 @@ example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.ThreeSphe
 -- Condition nonempty of three-sphere
 example : Nonempty TopologyByExample.ThreeSphere :=
     inferInstance
+-- ultrafilter-baire-extension
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterBaireExtension := inferInstance
+-- ultrafilter-baire-extension: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterBaireExtension :=
+    TopologyByExample.UltrafilterBaireExtension.biconnectedSpace
+-- ultrafilter-baire-extension: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterBaireExtension) :=
+    TopologyByExample.UltrafilterBaireExtension.not_hasDispersionPoint
+-- ultrafilter-baire-extension: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterBaireExtension) :=
+    TopologyByExample.UltrafilterBaireExtension.not_homogeneousSpace
+-- ultrafilter-baire-extension: lindelof = true
+example : LindelofSpace TopologyByExample.UltrafilterBaireExtension :=
+    TopologyByExample.UltrafilterBaireExtension.lindelofSpace
+-- ultrafilter-baire-extension: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.UltrafilterBaireExtension :=
+    TopologyByExample.UltrafilterBaireExtension.locallyConnectedSpace
+-- ultrafilter-baire-extension: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterBaireExtension :=
+    TopologyByExample.UltrafilterBaireExtension.separableSpace
+-- ultrafilter-baire-extension: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.UltrafilterBaireExtension) :=
+    TopologyByExample.UltrafilterBaireExtension.not_sigmaCompactSpace
+-- ultrafilter-baire-extension: t1 = true
+example : T1Space TopologyByExample.UltrafilterBaireExtension :=
+    TopologyByExample.UltrafilterBaireExtension.t1Space
+-- ultrafilter-baire-extension: t2 = false
+example : ¬(T2Space TopologyByExample.UltrafilterBaireExtension) :=
+    TopologyByExample.UltrafilterBaireExtension.not_t2Space
+-- Condition nonempty of ultrafilter-baire-extension
+example : Nonempty TopologyByExample.UltrafilterBaireExtension :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-baire-extension
+example : Nontrivial TopologyByExample.UltrafilterBaireExtension :=
+    TopologyByExample.UltrafilterBaireExtension.nontrivial
 -- ultrafilter-corkscrew-tree-non-urysohn
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn := inferInstance
+-- ultrafilter-corkscrew-tree-non-urysohn: baire = false
+example : ¬(BaireSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
+    TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_baireSpace
 -- ultrafilter-corkscrew-tree-non-urysohn: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
     TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.biconnectedSpace
@@ -2246,6 +2300,9 @@ example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.Ultrafil
 -- ultrafilter-corkscrew-tree-non-urysohn: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
     TopologyByExample.CorkscrewMillerMainClosures.uctNonUrysohn_not_countablyParacompactSpace
+-- ultrafilter-corkscrew-tree-non-urysohn: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
+    TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_firstCountableTopology
 -- ultrafilter-corkscrew-tree-non-urysohn: has-countable-dispersion-set = true
 example : TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
     TopologyByExample.CorkscrewMillerMainClosures.uctNonUrysohn_hasCountableDispersionSet
@@ -2255,6 +2312,12 @@ example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterC
 -- ultrafilter-corkscrew-tree-non-urysohn: homeomorphism-fixed-point-property = true
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
     TopologyByExample.UltrafilterCorkscrewTree.homeomorphismFixedPointProperty
+-- ultrafilter-corkscrew-tree-non-urysohn: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
+    TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_homogeneousSpace
+-- ultrafilter-corkscrew-tree-non-urysohn: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
+    TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_lindelofSpace
 -- ultrafilter-corkscrew-tree-non-urysohn: metacompact = false
 example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
     TopologyByExample.CorkscrewMillerMainClosures.uctNonUrysohn_not_metacompactSpace
@@ -2264,6 +2327,9 @@ example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.UltrafilterCorkscrewT
 -- ultrafilter-corkscrew-tree-non-urysohn: semiregular = true
 example : TopologyByExample.SemiregularSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn :=
     TopologyByExample.CorkscrewMillerMainClosures.uctNonUrysohn_semiregularSpace
+-- ultrafilter-corkscrew-tree-non-urysohn: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
+    TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn.not_separableSpace
 -- ultrafilter-corkscrew-tree-non-urysohn: sequentially-discrete = false
 example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) :=
     TopologyByExample.CorkscrewMillerMainClosures.uctNonUrysohn_not_sequentiallyDiscreteSpace

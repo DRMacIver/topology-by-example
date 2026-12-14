@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9430
+resolution: disproved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SequentiallyDiscreteAnticompact.disproved9430
+notes: >-
+  In a perfectly normal space every closed set is a Gδ, so every compact subspace is hereditarily
+  Lindelöf. A compact hereditarily Lindelöf sequentially discrete space is finite, so a perfectly
+  normal sequentially discrete space is anticompact. Claude Fable 5.2 wrote the proof and Claude
+  Opus 5.5 reviewed the mathematics and the Lean independently.

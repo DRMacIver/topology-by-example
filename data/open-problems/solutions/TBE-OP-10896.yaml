@@ -1,0 +1,11 @@
+problem_id: TBE-OP-10896
+resolution: disproved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code / Codex"
+model: "Claude Fable 5.2 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HereditaryCovering.op10896
+notes: >-
+  The coarser metrizable topology agrees with the original topology on every compact
+  piece. A countable cover by such pieces gives a countable network.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6385
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ExtendedIncidenceProfiles.op6385
+notes: >-
+  Use the noncompact incidence topology for the product of the symmetric group
+  on three letters with the integers. Adjoin two points interchanged by a
+  fixed-point-free homeomorphism. Neighbourhoods of the added points meet each
+  block cofinitely. The added points form a nonopen orbit, and the compact-open
+  topology on the homeomorphism group is discrete.

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-8290
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6655.Crowded.op8290
+notes: >-
+  The finite support extension of a countable crowded ultrafilter space is anticompact. Its
+  original open subspace is meagre in itself.

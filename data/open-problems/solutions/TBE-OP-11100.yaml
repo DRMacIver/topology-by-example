@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11100
+resolved: true
+answer: "true"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11100.curated100Frontier11100"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11100.lean"
+notes: >
+  Constructs a subspace `X = N u range branchUltrafilter` of `beta N` (`Ultrafilter N`) using the
+  continuum-sized family of nonprincipal branch ultrafilters from `StoneCechNaturals`. Then
+  `#X = c`, `X` is sequentially discrete as a subspace of the extremally disconnected space
+  `beta N`, and `X` is not countable dense homogeneous since `N` consists of isolated points while
+  `N u {p}` contains a non-isolated branch ultrafilter `p`.

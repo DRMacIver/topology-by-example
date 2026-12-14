@@ -1,0 +1,12 @@
+problem_id: TBE-OP-6971
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6672.Cut.op6971
+notes: >-
+  Refine the topology of the rigid tree from TBE-OP-6651 by making the first level closed.
+  Clopen separators persist, but the root and the first level cannot be separated by disjoint
+  open sets. The ultrafilters still force every nonroot to be fixed.

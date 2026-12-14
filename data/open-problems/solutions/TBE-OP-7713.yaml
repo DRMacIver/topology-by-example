@@ -1,0 +1,11 @@
+problem_id: TBE-OP-7713
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6700.BetaFacts.op7713
+notes: >-
+  Join the list space of TBE-OP-6700 at its dispersion point to a Knaster–Kuratowski bouquet
+  indexed by the Stone–Čech compactification of the natural numbers. Both summands are retracts.

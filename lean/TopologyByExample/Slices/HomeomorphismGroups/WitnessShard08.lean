@@ -912,7 +912,7 @@ private theorem factHVK3HWDK7EEW : ¬(Finite TopologyByExample.BucketHandle.Spac
 private theorem factIC7INMQGXDYP : ¬(Finite (spOKMVQQUOW6TM)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factHVK3HWDK7EEW («conditional_rule.sum-finite» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.CompactFranklinRajagopalan)))
 private theorem factVX3GQV7RF4BM : T0Space TopologyByExample.BucketHandle.Space :=
-  propLogicOVQ5B3QYRHE2 _ _ fact7URDSSAG2TM4 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.BucketHandle.Space)))
+  propLogic2ONNXVYZFURY _ _ fact4VM65YVNSZMI (fun _ ↦ «conditional_rule.fixed-point-property-implies-t0» (X := (TopologyByExample.BucketHandle.Space)))
 private theorem factAVXAJ4KCGNDF : T0Space (spOKMVQQUOW6TM) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factVX3GQV7RF4BM factDBZHKDTVMXFZ («conditional_rule.sum-t0» (X := (TopologyByExample.BucketHandle.Space)) (Y := (TopologyByExample.CompactFranklinRajagopalan)))
 private theorem factEEIZJOPVZ2NE : ¬(TopologyByExample.RigidSpace (spHUUK3JOBJKN2)) :=

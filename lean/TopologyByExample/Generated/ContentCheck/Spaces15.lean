@@ -139,6 +139,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CoverMorePara
+public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
@@ -193,6 +194,8 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LiphamCompactAndT2Harvest
+public import TopologyByExample.Theorems.LiphamZfcHarvest
 public import TopologyByExample.Theorems.LocalMoreMetric
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
@@ -229,6 +232,9 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
 public import TopologyByExample.Theorems.PolishSpacesClassic1
@@ -855,6 +861,9 @@ example : ¬(TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpperSet T
 -- closed-ray-omega-one: noetherian = true
 example : TopologicalSpace.NoetherianSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
     TopologyByExample.DomainTheorySeedValues.closedRayOmegaOne_noetherianSpace
+-- closed-ray-omega-one: rigid = true
+example : TopologyByExample.RigidSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
+    TopologyByExample.closedRayOmegaOne_rigidSpace
 -- closed-ray-omega-one: scott = false
 example : ¬(TopologyByExample.ScottTopologySpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
     TopologyByExample.DomainTheorySeedValues.closedRayOmegaOne_not_scottTopologySpace
@@ -1012,6 +1021,9 @@ example : Nonempty TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace.Po
     ⟨.apex⟩
 -- compact-ultrafilter-doubled-cantor
 noncomputable example : TopologicalSpace TopologyByExample.CompactUltrafilterDoubledCantor := inferInstance
+-- compact-ultrafilter-doubled-cantor: baire = false
+example : ¬(BaireSpace TopologyByExample.CompactUltrafilterDoubledCantor) :=
+    TopologyByExample.CompactUltrafilterDoubledCantor.not_baireSpace
 -- compact-ultrafilter-doubled-cantor: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.CompactUltrafilterDoubledCantor :=
     TopologyByExample.CompactUltrafilterDoubledCantor.biconnectedSpace
@@ -1024,15 +1036,24 @@ example : ¬(TopologyByExample.CoherentSpace TopologyByExample.CompactUltrafilte
 -- compact-ultrafilter-doubled-cantor: compact = true
 example : CompactSpace TopologyByExample.CompactUltrafilterDoubledCantor :=
     TopologyByExample.CompactUltrafilterDoubledCantor.compactSpace
+-- compact-ultrafilter-doubled-cantor: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CompactUltrafilterDoubledCantor) :=
+    TopologyByExample.CompactUltrafilterDoubledCantor.not_countableDenseHomogeneousSpace
 -- compact-ultrafilter-doubled-cantor: countable-tightness = true
 example : TopologyByExample.CountablyTightSpace TopologyByExample.CompactUltrafilterDoubledCantor :=
     TopologyByExample.CompactUltrafilterDoubledCantor.countablyTightSpace
+-- compact-ultrafilter-doubled-cantor: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.CompactUltrafilterDoubledCantor) :=
+    TopologyByExample.CompactUltrafilterDoubledCantor.not_firstCountableTopology
 -- compact-ultrafilter-doubled-cantor: has-countable-dispersion-set = true
 example : TopologyByExample.HasCountableDispersionSet TopologyByExample.CompactUltrafilterDoubledCantor :=
     TopologyByExample.CompactUltrafilterDoubledCantor.hasCountableDispersionSet
 -- compact-ultrafilter-doubled-cantor: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactUltrafilterDoubledCantor) :=
     TopologyByExample.CompactUltrafilterDoubledCantor.not_hasDispersionPoint
+-- compact-ultrafilter-doubled-cantor: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CompactUltrafilterDoubledCantor) :=
+    TopologyByExample.CompactUltrafilterDoubledCantor.not_homogeneousSpace
 -- compact-ultrafilter-doubled-cantor: locally-compact = false
 example : ¬(LocallyCompactSpace TopologyByExample.CompactUltrafilterDoubledCantor) :=
     TopologyByExample.CompactUltrafilterDoubledCantor.not_locallyCompactSpace
@@ -2270,6 +2291,9 @@ example : Nontrivial TopologyByExample.UltrafilterCap.fanPower :=
     inferInstance
 -- ultrafilter-doubled-rudin-rationals
 noncomputable example : TopologicalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := inferInstance
+-- ultrafilter-doubled-rudin-rationals: baire = false
+example : ¬(BaireSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) :=
+    TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_baireSpace
 -- ultrafilter-doubled-rudin-rationals: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals :=
     TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.biconnectedSpace
@@ -2288,12 +2312,18 @@ example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.T1NonLocall
 -- ultrafilter-doubled-rudin-rationals: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) :=
     TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_countablyMetacompactSpace
+-- ultrafilter-doubled-rudin-rationals: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) :=
+    TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_firstCountableTopology
 -- ultrafilter-doubled-rudin-rationals: has-countable-dispersion-set = true
 example : TopologyByExample.HasCountableDispersionSet TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals :=
     TopologyByExample.Theorems.T1BiconnectedBingMainClosures.UltrafilterDoubledRudinRationals.hasCountableDispersionSet
 -- ultrafilter-doubled-rudin-rationals: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) :=
     TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_hasDispersionPoint
+-- ultrafilter-doubled-rudin-rationals: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) :=
+    TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_homogeneousSpace
 -- ultrafilter-doubled-rudin-rationals: lindelof = false
 example : ¬(LindelofSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) :=
     TopologyByExample.Theorems.T1BiconnectedBingMainClosures.UltrafilterDoubledRudinRationals.not_lindelofSpace
@@ -2306,6 +2336,9 @@ example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.T1NonLocallyConnected
 -- ultrafilter-doubled-rudin-rationals: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) :=
     TopologyByExample.Theorems.T1BiconnectedBingMainClosures.UltrafilterDoubledRudinRationals.not_semiregularSpace
+-- ultrafilter-doubled-rudin-rationals: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) :=
+    TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.not_separableSpace
 -- ultrafilter-doubled-rudin-rationals: strongly-connected = true
 example : TopologyByExample.StronglyConnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals :=
     TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals.stronglyConnectedSpace

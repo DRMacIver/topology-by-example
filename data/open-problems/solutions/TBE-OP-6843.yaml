@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6843
+resolution: independent
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6717.op6843
+forcing_declaration: TopologyByExample.Forcing.powerAleph1EqContinuumIndependentOfZFC
+notes: >-
+  A dyadic compactum failing first countability contains the Cantor cube of weight ℵ₁. That
+  cube itself is a witness exactly when 2^ℵ₁ equals the continuum. The forcing certificates
+  give opposite truth values for the cardinal sentence in countable transitive models of ZFC.
+  Lean proves the topological equivalence in the ambient universe.

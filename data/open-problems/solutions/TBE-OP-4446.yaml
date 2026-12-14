@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4446
+resolved: true
+answer: "false"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.PyrihSineCurveLocalSeparating.not_tymchatynLocalSeparatingPointsNotCountableClosedUnion"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/PyrihSineCurveLocalSeparating.lean"
+notes: >
+  Formalizes Pavel Pyrih (2000), "Local separating points and arcwise connectedness",
+  An. Stiint. Univ. Al. I. Cuza Iasi. Mat. (N.S.) 46(1), 39-46, refuting Tymchatyn's
+  Problem 67 from the Houston Problem Book using the closed topologist's sine curve
+  and Sierpinski's theorem on countable closed partitions of continua.

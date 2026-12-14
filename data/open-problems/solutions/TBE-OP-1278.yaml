@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1278
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp1278.proved
+notes: >-
+  Yes in ZFC. Refine the product topology on infinite words over an alphabet
+  of size ℵ_ω. Isolated words decode countable lists. At the remaining words,
+  countable exclusions from those lists give pseudonormality. A recursive
+  choice of words with increasing first missing tag shows that the decreasing
+  closed tails have no open enlargements with empty intersection.

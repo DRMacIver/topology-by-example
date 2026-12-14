@@ -42,6 +42,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch9Ivanov
 public import TopologyByExample.Spaces.CompactHausdorffBatch9MeasureFedorchuk
 public import TopologyByExample.Spaces.CompleteErdosInfinity
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
+public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DispersionCardinality
@@ -78,6 +79,7 @@ public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.PeriodicComponents
 public import TopologyByExample.Spaces.PeriodicSpectrum
+public import TopologyByExample.Spaces.PolishBiconnectedVL
 public import TopologyByExample.Spaces.PolishLineGap
 public import TopologyByExample.Spaces.PolishLineGapCompact
 public import TopologyByExample.Spaces.PostOfficeMetric
@@ -212,6 +214,9 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic2
@@ -268,6 +273,7 @@ public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.VidnyanszkyCoanalyticInduction
 public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WithTopology
@@ -592,12 +598,18 @@ example : Nontrivial (TopologyByExample.CofinitePoint TopologyByExample.CodedCyl
     inferInstance
 -- complete-erdos-dispersion-space
 noncomputable example : TopologicalSpace TopologyByExample.CompleteErdosInfinity := inferInstance
+-- complete-erdos-dispersion-space: abelian-homeomorphism-group = false
+example : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.CompleteErdosInfinity) :=
+    TopologyByExample.CompleteErdosInfinity.not_abelianHomeomorphismGroup
 -- complete-erdos-dispersion-space: cardinality-c = true
 example : Cardinal.mk TopologyByExample.CompleteErdosInfinity = Cardinal.continuum :=
     TopologyByExample.CompleteErdosInfinity.cardinalityContinuum
 -- complete-erdos-dispersion-space: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompleteErdosInfinity :=
     inferInstance
+-- complete-erdos-dispersion-space: countable-homeomorphism-group = false
+example : ¬(TopologyByExample.CountableHomeomorphismGroup TopologyByExample.CompleteErdosInfinity) :=
+    TopologyByExample.CompleteErdosInfinity.not_countableHomeomorphismGroup
 -- complete-erdos-dispersion-space: dim-at-most-one = true
 example : TopologyByExample.DimAtMostOneSpace TopologyByExample.CompleteErdosInfinity :=
     TopologyByExample.PolishSpaces.completeErdosDispersion_dimAtMostOne
@@ -1757,6 +1769,29 @@ example : ¬(4 ≤ Cardinal.mk (Unit ⊕ Prop)) :=
 -- point-plus-sierpinski: at-least-three-points = true
 example : 3 ≤ Cardinal.mk (Unit ⊕ Prop) :=
     (TopologyByExample.SmallCardinalities.sum_three Cardinal.mk_Prop).ge
+-- polish-biconnected-vl
+noncomputable example (required_pos_vidnyanszky_2d_coanalytic_2d_induction : TopologyByExample.VidnyanszkyCoanalyticInduction) : TopologicalSpace (TopologyByExample.PolishBiconnectedVL.Space required_pos_vidnyanszky_2d_coanalytic_2d_induction) := inferInstance
+-- polish-biconnected-vl: biconnected = true
+example (required_pos_vidnyanszky_2d_coanalytic_2d_induction : TopologyByExample.VidnyanszkyCoanalyticInduction) : TopologyByExample.BiconnectedSpace (TopologyByExample.PolishBiconnectedVL.Space required_pos_vidnyanszky_2d_coanalytic_2d_induction) :=
+    TopologyByExample.PolishBiconnectedVL.Space.biconnectedSpace required_pos_vidnyanszky_2d_coanalytic_2d_induction
+-- polish-biconnected-vl: completely-metrizable = true
+example (required_pos_vidnyanszky_2d_coanalytic_2d_induction : TopologyByExample.VidnyanszkyCoanalyticInduction) : TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.PolishBiconnectedVL.Space required_pos_vidnyanszky_2d_coanalytic_2d_induction) :=
+    TopologyByExample.PolishBiconnectedVL.Space.isCompletelyMetrizableSpace required_pos_vidnyanszky_2d_coanalytic_2d_induction
+-- polish-biconnected-vl: has-countable-dispersion-set = true
+example (required_pos_vidnyanszky_2d_coanalytic_2d_induction : TopologyByExample.VidnyanszkyCoanalyticInduction) : TopologyByExample.HasCountableDispersionSet (TopologyByExample.PolishBiconnectedVL.Space required_pos_vidnyanszky_2d_coanalytic_2d_induction) :=
+    TopologyByExample.PolishBiconnectedVL.Space.hasCountableDispersionSet required_pos_vidnyanszky_2d_coanalytic_2d_induction
+-- polish-biconnected-vl: has-dispersion-point = false
+example (required_pos_vidnyanszky_2d_coanalytic_2d_induction : TopologyByExample.VidnyanszkyCoanalyticInduction) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.PolishBiconnectedVL.Space required_pos_vidnyanszky_2d_coanalytic_2d_induction)) :=
+    TopologyByExample.PolishBiconnectedVL.Space.not_hasDispersionPoint required_pos_vidnyanszky_2d_coanalytic_2d_induction
+-- polish-biconnected-vl: separable = true
+example (required_pos_vidnyanszky_2d_coanalytic_2d_induction : TopologyByExample.VidnyanszkyCoanalyticInduction) : TopologicalSpace.SeparableSpace (TopologyByExample.PolishBiconnectedVL.Space required_pos_vidnyanszky_2d_coanalytic_2d_induction) :=
+    TopologyByExample.PolishBiconnectedVL.Space.separableSpace required_pos_vidnyanszky_2d_coanalytic_2d_induction
+-- Condition nonempty of polish-biconnected-vl
+example (required_pos_vidnyanszky_2d_coanalytic_2d_induction : TopologyByExample.VidnyanszkyCoanalyticInduction) : Nonempty (TopologyByExample.PolishBiconnectedVL.Space required_pos_vidnyanszky_2d_coanalytic_2d_induction) :=
+    TopologyByExample.PolishBiconnectedVL.Space.nonempty required_pos_vidnyanszky_2d_coanalytic_2d_induction
+-- Condition nontrivial of polish-biconnected-vl
+example (required_pos_vidnyanszky_2d_coanalytic_2d_induction : TopologyByExample.VidnyanszkyCoanalyticInduction) : Nontrivial (TopologyByExample.PolishBiconnectedVL.Space required_pos_vidnyanszky_2d_coanalytic_2d_induction) :=
+    TopologyByExample.PolishBiconnectedVL.Space.nontrivial required_pos_vidnyanszky_2d_coanalytic_2d_induction
 -- post-office-metric
 noncomputable example : TopologicalSpace TopologyByExample.PostOfficeMetric := inferInstance
 -- post-office-metric: almost-discrete = true
@@ -2131,6 +2166,23 @@ noncomputable example : TopologicalSpace (TopologyByExample.PolishLineGap.Space 
 -- reciprocal-deletion-plus-interval: linearly-orderable = false
 example : ¬(∃ o : LinearOrder (TopologyByExample.PolishLineGap.Space ⊕ unitInterval), @OrderTopology (TopologyByExample.PolishLineGap.Space ⊕ unitInterval) _ o.toPreorder) :=
     TopologyByExample.PolishLineGap.sumCompact_not_linearlyOrderable
+-- rigid-non-coherent
+noncomputable example : TopologicalSpace TopologyByExample.RigidNonCoherent := inferInstance
+-- rigid-non-coherent: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.RigidNonCoherent) :=
+    TopologyByExample.RigidNonCoherent.not_coherentSpace
+-- rigid-non-coherent: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidNonCoherent :=
+    inferInstance
+-- rigid-non-coherent: t0 = true
+example : T0Space TopologyByExample.RigidNonCoherent :=
+    inferInstance
+-- Condition nonempty of rigid-non-coherent
+example : Nonempty TopologyByExample.RigidNonCoherent :=
+    TopologyByExample.RigidNonCoherent.instNonempty
+-- Condition nontrivial of rigid-non-coherent
+example : Nontrivial TopologyByExample.RigidNonCoherent :=
+    TopologyByExample.RigidNonCoherent.instNontrivial
 -- scattered-plane-line-quotient
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHScattered.Single required_pos_ch) := inferInstance
 -- scattered-plane-line-quotient: first-countable = false

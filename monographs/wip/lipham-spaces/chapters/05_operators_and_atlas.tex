@@ -1,0 +1,78 @@
+\chapter{Constructions, Operators, and Seed Atlas}
+\label{chap:atlas}
+
+\section{Verified ZFC and conditional witnesses}
+
+Version~\MonographVersion\ certifies twenty-four complete 19-bit ZFC Lipham witnesses and five
+complete 19-bit conditional witnesses under $\mathsf{CH}$ in Lean~4, realising both truth values
+of every one of the nineteen studied properties:
+\begin{itemize}
+  \item \textbf{Seventeen non-Hausdorff ultrafilter and doubled constructions (ZFC):} eleven
+    locally-connected ultrafilter spaces realising $11$ of the $24$ locally-connected candidates
+    (every non-Baire, non-homogeneous locally-connected combination, plus three homogeneous ones):
+    the free ultrafilter topology on $\mathbb{N}$, the compactified free ultrafilter topology on
+    $\mathbb{N}$, the ultrafilter closed extension of Rudin's Dowker space, the ultrafilter
+    discrete extension by $\omega_1$ ($\mathrm{Sep} \land \mathrm{Hom} \land \mathrm{CDH}$), the
+    ultrafilter Baire extension ($\mathrm{Sep} \land \mathrm{Lind} \land \neg\sigma\mathrm{C}$),
+    the ultrafilter half-compact extension ($\mathrm{Sep} \land \sigma\mathrm{C} \land \neg\mathrm{Cmp}$),
+    the countably incomplete uniform ultrafilter topology on $\omega_1 \times \mathbb{N}$
+    ($\neg\mathrm{Sep} \land \neg\mathrm{CDS} \land \mathrm{Hom}$), and four asymmetric
+    $\omega_1$-uniform-ultrafilter variants realising all four covering strata ($\mathrm{Cmp}$,
+    $\sigma\mathrm{C} \land \neg\mathrm{Cmp}$, $\mathrm{Lind} \land \neg\sigma\mathrm{C}$, and
+    $\neg\mathrm{Lind}$) among non-separable, non-Baire, non-homogeneous locally-connected
+    Lipham spaces; together with six non-locally-connected ultrafilter and doubled constructions
+    (the compact ultrafilter doubled Cantor space, the ultrafilter Cantor chain, the doubled-point
+    ultrafilter bridge tree, the ultrafilter-attached doubled rationals, the ultrafilter-attached
+    doubled product of Rudin's Dowker space and $\mathbb{Q}$, and the uniform ultrafilter doubled
+    Cantor space).
+  \item \textbf{One Hausdorff, non-regular construction (ZFC):} the ultrafilter corkscrew tree
+    over the non-Urysohn space (Hausdorff, non-regular, non-first-countable, non-separable,
+    non-Lindel\"of, non-Baire, non-homogeneous, with a countable dispersion set).
+  \item \textbf{Six ultrafilter bridge trees (ZFC):} generic profile theorems for
+    $\mathrm{BiconnectedBridgeTree}(B)$ show that every bridge tree over a totally disconnected
+    seed with an isolated point is non-first-countable, non-separable (hence vacuously
+    $\mathrm{CDH}$), non-Lindel\"of, non-Baire, non-homogeneous, and has a countable dispersion
+    set (its global apexes). Instantiating over the Tychonoff corkscrew, the deleted Tychonoff
+    plank, $\omega_1$, the compact Tychonoff plank, Bing's Example~H, and a single point realises
+    all six separation/paracompactness strata from $T_3 \land \neg T_{3\frac{1}{2}}$ through
+    $T_6 \land \mathrm{Para}$ in ZFC.
+  \item \textbf{Complete metric dispersion-free biconnected space ($\mathsf{CH}$):} a
+    \emph{completely metrizable}, non-separable, paracompact, Baire, non-homogeneous Lipham space
+    with a countable dispersion set, reaching every Polish-forced property in the 19-property core
+    except separability (and its metrizable equivalents $2\mathrm{C}$ and $\mathrm{Lind}$).
+  \item \textbf{Doubled-point Baire Miller biconnected set ($\mathsf{CH}$):} obtained by
+    interleaving an $\omega_1$-enumeration of nonempty-open $\times$ dense-$G_\delta$ Baire targets
+    into Miller's transfinite recursion and doubling a single non-seed point. This yields a
+    non-Hausdorff, \emph{second countable}, paracompact, Baire, non-homogeneous, non-CDH Lipham
+    space with a countable dispersion set, closing the $2\mathrm{C} = \mathrm{true}$ side as a
+    complete 19-bit witness.
+  \item \textbf{Asymmetric Baire Miller biconnected set ($\mathsf{CH}$):} obtained by further
+    interleaving an $\omega_1$-enumeration of all maps from the countable dense seed into the
+    bucket-handle continuum to eliminate every self-homeomorphism carrying a fixed seed point
+    $p_0$ to a second seed point $p_1$. This yields a \emph{separable, metrizable, Baire},
+    non-completely-metrizable, non-homogeneous, non-CDH Lipham space with a countable dispersion
+    set---reaching eighteen of the nineteen coordinates of a non-homogeneous Polish Lipham space,
+    differing only on complete metrizability.
+  \item \textbf{$\omega_1$-multiplied-point Baire Miller biconnected set ($\mathsf{CH}$):}
+    obtained by replacing a single non-seed point of the Baire Miller set with $\omega_1$
+    indistinguishable twins. This yields a non-Hausdorff, \emph{first countable}, separable,
+    non-Lindel\"of, \emph{non-paracompact, Baire}, non-homogeneous, non-CDH Lipham space with a
+    countable dispersion set, closing both $1\mathrm{C} \land \neg\mathrm{Para}$ and
+    $\neg\mathrm{Para} \land \mathrm{Baire}$ under $\mathsf{CH}$.
+  \item \textbf{Metric port bouquet over $\omega_1$ ($\mathsf{CH}$):} obtained by replacing one
+    closed-discrete port of the complete metric dispersion-free biconnected space with $\omega_1$.
+    This yields a \emph{completely normal}, non-perfectly-normal, \emph{non-first-countable},
+    non-separable, non-paracompact, \emph{Baire}, non-homogeneous Lipham space with a countable
+    dispersion set, closing $\neg 1\mathrm{C} \land \mathrm{Baire}$ under $\mathsf{CH}$.
+\end{itemize}
+
+\section{Remaining seed inventory}
+
+Beyond these twenty-nine completed 19-bit profiles (twenty-four ZFC and five $\mathsf{CH}$), every
+guaranteed-new ZFC Lipham profile in the repository's existing space inventory has been harvested.
+The remaining fifty-one partial Lean-verified Lipham spaces (including Miller's original
+biconnected set~\cite{miller-1932-ajm}, the punctured-fan ultrafilter attachments, the six Swingle
+dense-filter expansions~\cite{swingle-1931}, and several $\mathsf{CH}/\diamondsuit$ Miller/Nyikos
+attachment and blow-up variants) are all compatible with at least one of the twenty-nine completed
+19-bit profiles above, though some may still separate on $\sigma$-compactness, separability, or
+Baire category if refined further.

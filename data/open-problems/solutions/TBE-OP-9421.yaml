@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9421
+resolution: disproved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6683.op9421
+notes: >-
+  Quotient the interval by equality of path values. Uniqueness of sequential limits makes this
+  quotient Hausdorff. An arc between distinct endpoint classes gives an injective path between
+  the original endpoints, staying in the path image.

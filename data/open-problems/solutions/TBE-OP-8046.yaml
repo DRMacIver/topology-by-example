@@ -1,0 +1,11 @@
+problem_id: TBE-OP-8046
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6655.Single.op8046
+notes: >-
+  Take the finite support extension of a countable space with one nonisolated ultrafilter point.
+  The original space is an open subspace, and the extension remains anticompact.

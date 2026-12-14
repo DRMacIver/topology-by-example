@@ -1,16 +1,16 @@
 ---
-name: A closed extension preserves countable tightness
+name: Closed extensions and countable tightness
 kind: transfer
 operator: closed-extension
-clauses:
-  - [~arg1.countable-tightness, result.countable-tightness]
+rule: iff-all
+property: countable-tightness
 status: lean
-lean: TopologyByExample.closedExtension_countablyTightSpace
+lean: TopologyByExample.GapTransfers.countablyTightSpace_closedExtension_iff
 ---
 ## Statement
 
-If $X$ has [countable tightness](../properties/countable-tightness.md), then so does its closed extension $X^*$.
+The [closed extension](../operators/closed-extension.md) of $X$ has [countable tightness](../properties/countable-tightness.md) if and only if $X$ does.
 
 ## Proof
 
-Let $A \subseteq X^*$ and $z \in \overline{A}$. If the added dense point $p$ belongs to $A$, then $z \in \overline{\{p\}}$. Otherwise $p \notin A$, so $z \in X$ lies in the closure of a countable subset $C \subseteq A \cap X$ in $X$, hence also in $X^*$. $\blacksquare$
+$X$ embeds into its closed extension, reflecting countable tightness. Conversely, if a subset contains the dense adjoined point then that singleton already witnesses closure everywhere; otherwise the subset lies in the closed subspace $X$, where countable tightness of $X$ applies. $\blacksquare$

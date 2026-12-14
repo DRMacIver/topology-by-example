@@ -20,6 +20,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AsymmetricBaireMillerSet
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaloghSpaces
@@ -44,6 +45,7 @@ public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.CountableScottLattice
 public import TopologyByExample.Spaces.CubeCovering
+public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
@@ -277,6 +279,9 @@ public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic1
@@ -528,6 +533,38 @@ assert_standard_axioms TopologyByExample.ClosedExtension.discreteTopology_of_isC
 -- Result particular-point-topologies/compact-iff-finite: Compact exactly when there are finitely many ordinary points
 noncomputable example := @TopologyByExample.ClosedExtension.compactSpace_iff_finite
 assert_standard_axioms TopologyByExample.ClosedExtension.compactSpace_iff_finite
+-- asymmetric-baire-miller-set
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.AsymmetricBaireMillerSet := inferInstance
+-- asymmetric-baire-miller-set: baire = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : BaireSpace TopologyByExample.AsymmetricBaireMillerSet :=
+    TopologyByExample.AsymmetricBaireMillerSet.baireSpace required_pos_ch
+-- asymmetric-baire-miller-set: biconnected = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace TopologyByExample.AsymmetricBaireMillerSet :=
+    TopologyByExample.AsymmetricBaireMillerSet.biconnectedSpace required_pos_ch
+-- asymmetric-baire-miller-set: completely-metrizable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.AsymmetricBaireMillerSet) :=
+    TopologyByExample.AsymmetricBaireMillerSet.not_isCompletelyMetrizableSpace required_pos_ch
+-- asymmetric-baire-miller-set: has-countable-dispersion-set = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HasCountableDispersionSet TopologyByExample.AsymmetricBaireMillerSet :=
+    TopologyByExample.AsymmetricBaireMillerSet.hasCountableDispersionSet required_pos_ch
+-- asymmetric-baire-miller-set: has-dispersion-point = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.AsymmetricBaireMillerSet) :=
+    TopologyByExample.AsymmetricBaireMillerSet.not_hasDispersionPoint required_pos_ch
+-- asymmetric-baire-miller-set: homogeneous = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.AsymmetricBaireMillerSet) :=
+    TopologyByExample.AsymmetricBaireMillerSet.not_homogeneousSpace required_pos_ch
+-- asymmetric-baire-miller-set: metrizable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet :=
+    TopologyByExample.AsymmetricBaireMillerSet.metrizableSpace
+-- asymmetric-baire-miller-set: second-countable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet :=
+    TopologyByExample.AsymmetricBaireMillerSet.secondCountableTopology
+-- Condition nonempty of asymmetric-baire-miller-set
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty TopologyByExample.AsymmetricBaireMillerSet :=
+    TopologyByExample.AsymmetricBaireMillerSet.nonempty required_pos_ch
+-- Condition nontrivial of asymmetric-baire-miller-set
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.AsymmetricBaireMillerSet :=
+    TopologyByExample.AsymmetricBaireMillerSet.nontrivial required_pos_ch
 -- attached-dispersion-fan
 noncomputable example : TopologicalSpace TopologyByExample.AttachedDispersionFan := inferInstance
 -- attached-dispersion-fan: coherent = true
@@ -2563,6 +2600,26 @@ example : Nonempty TopologyByExample.RigidDendrite :=
 -- Condition nontrivial of rigid-dendrite
 example : Nontrivial TopologyByExample.RigidDendrite :=
     TopologyByExample.RigidDendrite.nontrivial
+-- rigid-non-countably-tight
+noncomputable example : TopologicalSpace TopologyByExample.RigidNonCountablyTight := inferInstance
+-- rigid-non-countably-tight: alexandrov = false
+example : ¬(AlexandrovDiscrete TopologyByExample.RigidNonCountablyTight) :=
+    TopologyByExample.RigidNonCountablyTight.not_alexandrovDiscrete
+-- rigid-non-countably-tight: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.RigidNonCountablyTight) :=
+    TopologyByExample.RigidNonCountablyTight.not_countablyTightSpace
+-- rigid-non-countably-tight: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidNonCountablyTight :=
+    inferInstance
+-- rigid-non-countably-tight: t0 = true
+example : T0Space TopologyByExample.RigidNonCountablyTight :=
+    inferInstance
+-- Condition nonempty of rigid-non-countably-tight
+example : Nonempty TopologyByExample.RigidNonCountablyTight :=
+    TopologyByExample.RigidNonCountablyTight.instNonempty
+-- Condition nontrivial of rigid-non-countably-tight
+example : Nontrivial TopologyByExample.RigidNonCountablyTight :=
+    TopologyByExample.RigidNonCountablyTight.instNontrivial
 -- rudin-bernstein-space
 noncomputable example : TopologicalSpace TopologyByExample.RudinBernsteinSpace := inferInstance
 -- Case 1 of rudin-bernstein-space/cardinality-at-most-2-to-c: power-continuum-at-least-aleph-omega → cardinality-at-most-2-to-c = true

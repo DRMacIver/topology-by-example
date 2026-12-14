@@ -104,6 +104,7 @@ import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PolishSpacesCore
+import TopologyByExample.Theorems.PolishSpacesExamples
 import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
@@ -676,16 +677,17 @@ private theorem fact6LADFWVW5UCH : TopologyByExample.HasNontrivialConvergentSequ
   propLogicKYWSBY647C7G _ _ Shared01.factGPIYWK2LOKOY («conditional_rule.alexandroff-duplicate-has-nontrivial-convergent-sequence» (X := (ℕ → Bool)))
 private theorem factHTZ75P6ZIUYD : TopologyByExample.HasNontrivialConvergentSequence (spHMJ7G57FF6E6) :=
   propLogic6MSAPPXFRMD7 _ _ _ fact6LADFWVW5UCH («conditional_rule.sum-has-nontrivial-convergent-sequence» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
-private theorem factAZYMLBUTRFSL : CompletelyNormalSpace TopologyByExample.AlexandroffDuplicateCantor.Space :=
-  propLogicKYWSBY647C7G _ _ Shared01.factKSLWHEGVZ7VW («conditional_rule.alexandroff-duplicate-completely-normal» (X := (ℕ → Bool)))
+private theorem factUXZWPT4YHREO : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.AlexandroffDuplicateCantor.Space := TopologyByExample.AlexandroffDuplicateCantor.hereditarilyParacompactSpace
 private theorem factRN5UJCZS4F4E : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.AlexandroffDuplicateCantor.Space) :=
-  propLogicMWKKQGY7A2YT _ _ factAZYMLBUTRFSL (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)))
+  propLogic2LID34P6SCUI _ _ factUXZWPT4YHREO (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-hereditarily-paracompact» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)))
 private theorem factD62ZNSX3JPPL : ¬(TopologyByExample.ContainsBetaNat (spHMJ7G57FF6E6)) :=
   propLogicSDYYPOFVIXUN _ _ _ factRN5UJCZS4F4E Shared01.factNPO35C7KRHRH («conditional_rule.sum-contains-beta-nat» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factBKXZFDDLJMAP : ¬(PerfectlyNormalSpace (spHMJ7G57FF6E6)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared01.factM4TM5SNPEIIX («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factD4I64VOCXJQB : ¬(TopologyByExample.HereditarilyParacompactSpace (spHMJ7G57FF6E6)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared01.factQRW5KGH2BUTU («conditional_rule.sum-hereditarily-paracompact» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
+private theorem factAZYMLBUTRFSL : CompletelyNormalSpace TopologyByExample.AlexandroffDuplicateCantor.Space :=
+  propLogicKYWSBY647C7G _ _ Shared01.factKSLWHEGVZ7VW («conditional_rule.alexandroff-duplicate-completely-normal» (X := (ℕ → Bool)))
 private theorem factPLE53HVCEMRQ : CompletelyNormalSpace (spHMJ7G57FF6E6) :=
   propLogicWZFWVUAVDWQS _ _ _ factAZYMLBUTRFSL Shared01.factMTBWGPBT4Z2B («conditional_rule.sum-completely-normal» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
 private theorem factMMUZWED6WBBE : ¬(TopologyByExample.HereditarilySeparableSpace (spHMJ7G57FF6E6)) :=
@@ -700,8 +702,9 @@ private theorem factSX74XAKANO5S : ¬(ExtremallyDisconnected TopologyByExample.A
   propLogicFMFBO3QBI4TO _ _ Shared01.factYROHH5PF4ZNI («conditional_rule.alexandroff-duplicate-extremally-disconnected» (X := (ℕ → Bool)))
 private theorem factGBVWCVD4RP7S : ¬(ExtremallyDisconnected (spHMJ7G57FF6E6)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factSX74XAKANO5S («conditional_rule.sum-extremally-disconnected» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (OnePoint TopologyByExample.OmegaOne)))
+private theorem factMCX7EKVT3VTI : TopologyByExample.AdmitsTopologicalGroupStructure Bool := TopologyByExample.PolishSpaces.bool_admitsTopologicalGroupStructure
 private theorem factDS4YYQHAFCZ4 : CompletelyRegularSpace Bool :=
-  propLogic2ONNXVYZFURY _ _ Shared01.factMCX7EKVT3VTI (fun _ ↦ «conditional_rule.admits-group-implies-completely-regular» (X := (Bool)))
+  propLogic2ONNXVYZFURY _ _ factMCX7EKVT3VTI (fun _ ↦ «conditional_rule.admits-group-implies-completely-regular» (X := (Bool)))
 private theorem factHCWSIMUOQCU3 : CompletelyRegularSpace (ℕ → Bool) :=
   propLogic4PMWLDHUWOJX _ _ factDS4YYQHAFCZ4 («conditional_rule.countable-power-completely-regular» (X := (Bool)))
 private theorem fact63QL4RSTI2UI : CompletelyRegularSpace TopologyByExample.AlexandroffDuplicateCantor.Space :=
@@ -993,9 +996,9 @@ private theorem factTFSP54JFBZSM : Countable Unit :=
 private theorem factCQRCTFN4WQS2 : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
 private theorem factOKPNDP4FG3A3 : SecondCountableTopology Unit :=
   propLogic2ONNXVYZFURY _ _ factCQRCTFN4WQS2 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-second-countable» (X := (Unit)))
-private theorem factXADWT2GUID4E : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
+private theorem factYRVPQ3QFTO2H : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
 private theorem fact4D5NKS2MQEVE : T0Space Unit :=
-  propLogic2ONNXVYZFURY _ _ factXADWT2GUID4E (fun _ ↦ «conditional_rule.rigid-implies-t0» (X := (Unit)))
+  propLogic2ONNXVYZFURY _ _ factYRVPQ3QFTO2H (fun _ ↦ «conditional_rule.fixed-point-property-implies-t0» (X := (Unit)))
 private theorem factU5LUHT2WRYM4 : Cardinal.mk Unit ≤ Cardinal.continuum :=
   propLogicNA4FZDH3CX7X _ _ _ factOKPNDP4FG3A3 fact4D5NKS2MQEVE (fun _ _ ↦ «conditional_rule.second-countable-t0-implies-cardinality-at-most-c» (X := (Unit)))
 private theorem factCU6MYA6LXAWA : TopologyByExample.WeightAtMostContinuum Unit :=
@@ -1004,7 +1007,6 @@ private theorem factFMB24NQOEDL6 : TopologicalSpace.MetrizableSpace Unit :=
   propLogic2ONNXVYZFURY _ _ factCQRCTFN4WQS2 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-metrizable» (X := (Unit)))
 private theorem factOJZBE3JPJAET : TopologicalSpace.SeparableSpace Unit :=
   propLogic2ONNXVYZFURY _ _ factOKPNDP4FG3A3 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (Unit)))
-private theorem factYRVPQ3QFTO2H : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
 private theorem factUWJ5QALIGAHT : CompactSpace Unit :=
   propLogicZ5QG5UVBVFQI _ _ _ factYRVPQ3QFTO2H factCQRCTFN4WQS2 (fun _ _ ↦ «conditional_rule.fixed-point-property-embeddable-in-real-line-implies-compact» (X := (Unit)))
 private theorem factGEORFBCAEQOG : TopologyByExample.AdmitsTopologicalGroupStructure Unit := TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique

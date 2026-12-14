@@ -1,0 +1,12 @@
+problem_id: TBE-OP-8104
+resolution: disproved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6680.op8104
+notes: >-
+  Use the arc lemma arcConnected_not_hasNontrivialConvergentSequence_subsingleton. Without an
+  injective convergent sequence, every arc-connected open neighbourhood is a singleton. Local
+  arc connectedness therefore forces discreteness.

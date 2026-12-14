@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9058
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6683.UltraCases.op9058
+notes: >-
+  Adjoin a disjoint copy of the reals to the Stone–Čech compactification of the natural numbers.
+  A nonempty set is open if its trace on the compactification is open and its trace on the added
+  set is cocountable. The compactification is a closed subspace.

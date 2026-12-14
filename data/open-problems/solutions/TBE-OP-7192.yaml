@@ -1,0 +1,12 @@
+problem_id: TBE-OP-7192
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6698.Cells.op7192
+notes: >-
+  Attach cells at each point of the preceding level. Distinct points have distinct cardinalities
+  of families of attached cells. These labels are recovered by counting disjoint sets made
+  closed by adjoining the point. The zeroth level supplies uncountably many disjoint open sets.

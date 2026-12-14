@@ -1,0 +1,16 @@
+problem_id: TBE-OP-7718
+resolution: proved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CantorSpikeSweep.op7718
+notes: >-
+  The witness is the Cantor spike space (the Cantor set with the points of a countable dense set D
+  removed from the neighbourhoods of all other points, and a sequence of isolated points converging
+  to each point of D). It is second countable and totally separated, and it is not countably
+  metacompact: a decreasing sequence of cofinite subsets of D with empty intersection consists of
+  closed sets, while by the Baire category theorem any open sets containing them have a common
+  point. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics and the Lean
+  independently.

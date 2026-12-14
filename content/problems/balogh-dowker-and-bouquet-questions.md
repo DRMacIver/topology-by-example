@@ -43,9 +43,7 @@ cells:
   - {space: metric-port-bouquet-ordinal, property: cardinality-at-most-2-to-c}
   - {space: metric-port-bouquet-ordinal, property: cardinality-c}
   - {space: metric-port-bouquet-ordinal, property: countable-tightness}
-  - {space: metric-port-bouquet-ordinal, property: first-countable}
   - {space: metric-port-bouquet-ordinal, property: frechet-urysohn}
-  - {space: metric-port-bouquet-ordinal, property: has-countable-dispersion-set}
   - {space: metric-port-bouquet-ordinal, property: sequential}
 ---
 ## Statement

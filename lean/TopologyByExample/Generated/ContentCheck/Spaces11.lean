@@ -138,6 +138,7 @@ public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMorePara
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
+public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DeletedDiscArcs
@@ -201,6 +202,7 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LiphamSeedProfiles
 public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalMoreCompact
 public import TopologyByExample.Theorems.LocalMoreMetric
@@ -249,6 +251,9 @@ public import TopologyByExample.Theorems.ParaDirected
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
 public import TopologyByExample.Theorems.PolishSpacesClassic1
@@ -2815,6 +2820,9 @@ example : ¬(TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper Topo
 -- right-order-omega-one: noetherian = true
 example : TopologicalSpace.NoetherianSpace (Topology.WithUpper TopologyByExample.OmegaOne) :=
     TopologyByExample.NoetherianValues.upper TopologyByExample.OmegaOne
+-- right-order-omega-one: rigid = true
+example : TopologyByExample.RigidSpace (Topology.WithUpper TopologyByExample.OmegaOne) :=
+    TopologyByExample.rightOrderOmegaOne_rigidSpace
 -- right-order-omega-one: toronto = false
 example : ¬(TopologyByExample.TorontoSpace (Topology.WithUpper TopologyByExample.OmegaOne)) :=
     TopologyByExample.RightOrderTopologies.omegaOne_not_toronto
@@ -3626,9 +3634,15 @@ example : Countable TopologyByExample.T1NonLocallyConnectedBiconnected.Ultrafilt
 -- ultrafilter-doubled-rationals: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals :=
     TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals.countablyMetacompactSpace
+-- ultrafilter-doubled-rationals: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals) :=
+    TopologyByExample.LiphamSpaces.ultrafilterDoubledRationals_not_firstCountable
 -- ultrafilter-doubled-rationals: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals) :=
     TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals.not_hasDispersionPoint
+-- ultrafilter-doubled-rationals: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals) :=
+    TopologyByExample.LiphamSpaces.ultrafilterDoubledRationals_not_homogeneous
 -- ultrafilter-doubled-rationals: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals) :=
     TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRationals.not_locallyConnectedSpace

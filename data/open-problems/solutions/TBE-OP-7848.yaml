@@ -1,0 +1,11 @@
+problem_id: TBE-OP-7848
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code / Codex"
+model: "Claude Fable 5.2 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HereditaryCovering.op7848
+notes: >-
+  Give a set of cardinality above two to the continuum the cofinite topology. Each
+  infinite subspace has a countably infinite dense subset.

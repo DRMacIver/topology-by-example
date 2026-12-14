@@ -1,0 +1,20 @@
+problem_id: TBE-OP-8437
+resolution: independent
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CorsonCcc.independent8437
+forcing_declaration: TopologyByExample.Forcing.existsCccComplexIndependentOfZFC
+notes: >-
+  Independent of ZFC; this formalizes published mathematics. The certificate's sentence is that of
+  TBE-OP-7198, the negation of the small precaliber principle. Read in Lean's universe of sets it is
+  proved equivalent to the existence of a Corson compact space with the countable chain condition
+  that is not perfectly normal. It holds in the constructible model, which has a Souslin tree, and
+  fails in the finite-support iteration model of Martin's axiom at ℵ₁. The statement is equivalent
+  to that of TBE-OP-7198 because the space built from a ccc complex has a point that is not a G_δ,
+  and a metrizable space is perfectly normal. The published sources are those of TBE-OP-7198
+  (Leiderman, Spadaro and Todorcevic 2022; Todorčević and Veličković 1987). Nothing here is claimed
+  as new. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics and the Lean
+  independently.

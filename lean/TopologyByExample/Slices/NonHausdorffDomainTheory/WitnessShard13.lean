@@ -126,6 +126,9 @@ import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.ParaClosures
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
@@ -427,8 +430,9 @@ private theorem factJCMY5TGHZYFE : ¬(PrespectralSpace TopologyByExample.FiniteS
   propLogicHSOW4744KAQM _ _ fact3UB5UY7FELWF (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (TopologyByExample.FiniteSupportOrdinalPower.Space)))
 private theorem factJDKALUVDMPOM : TopologyByExample.CoherentSpace TopologyByExample.FiniteSupportOrdinalPower.Space :=
   propLogicOVQ5B3QYRHE2 _ _ factACRH4V3A3MDZ (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.FiniteSupportOrdinalPower.Space)))
+private theorem factJQBXMNJ65XWN : ¬(∀ S : Set (Set TopologyByExample.FiniteSupportOrdinalPower.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.FiniteSupportOrdinalPower.not_countableChainCondition
 private theorem factEM6DSB5AL54C : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.FiniteSupportOrdinalPower.Space) :=
-  propLogicBTI3WTX5LYSO _ _ factKVVMQAVKHDNC (fun _ ↦ «conditional_rule.noetherian-implies-compact» (X := (TopologyByExample.FiniteSupportOrdinalPower.Space)))
+  propLogicBTI3WTX5LYSO _ _ factJQBXMNJ65XWN (fun _ ↦ «conditional_rule.noetherian-implies-ccc» (X := (TopologyByExample.FiniteSupportOrdinalPower.Space)))
 private theorem factO5YQ5LY6IU7O : ZeroDimensionalSpace TopologyByExample.FiniteSupportOrdinalPower.Space := inferInstance
 private theorem factAJOEA5OQWQ5W : ¬(Finite TopologyByExample.FiniteSupportOrdinalPower.Space) :=
   propLogicBTI3WTX5LYSO _ _ factRRK62SGJBYUC (fun _ ↦ «conditional_rule.finite-implies-compact-open-homeo-group» (X := (TopologyByExample.FiniteSupportOrdinalPower.Space)))
@@ -440,7 +444,6 @@ private theorem factRZCS37Z53X63 : ¬(FrechetUrysohnSpace TopologyByExample.Fini
   propLogicHSOW4744KAQM _ _ factVURZXMXM4J23 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.FiniteSupportOrdinalPower.Space)))
 private theorem factH2VBYMZVWI54 : ¬(FirstCountableTopology TopologyByExample.FiniteSupportOrdinalPower.Space) :=
   propLogicHSOW4744KAQM _ _ factRZCS37Z53X63 (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.FiniteSupportOrdinalPower.Space)))
-private theorem factJQBXMNJ65XWN : ¬(∀ S : Set (Set TopologyByExample.FiniteSupportOrdinalPower.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.FiniteSupportOrdinalPower.not_countableChainCondition
 private theorem factXF5IEGUCJS7A : ¬(TopologicalSpace.SeparableSpace TopologyByExample.FiniteSupportOrdinalPower.Space) :=
   propLogicBTI3WTX5LYSO _ _ factJQBXMNJ65XWN (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.FiniteSupportOrdinalPower.Space)))
 private theorem factXYDTBQ3KS6PS : ¬(SecondCountableTopology TopologyByExample.FiniteSupportOrdinalPower.Space) :=
@@ -3670,6 +3673,8 @@ private theorem factBWGZHQAD32L7 : BaireSpace (sp7VZIGTBKHQHG) :=
   propLogicQ2XXCAEDUIB6 _ («conditional_rule.closed-extension-baire» (X := (CofiniteTopology ℕ)))
 private theorem factAERB5YF3CRFC : T0Space (sp7VZIGTBKHQHG) :=
   propLogic4PMWLDHUWOJX _ _ Shared01.factPB6WJRHL67RS («conditional_rule.closed-extension-t0» (X := (CofiniteTopology ℕ)))
+private theorem factO3KBIPE6VF4B : TopologyByExample.KCSpace Bool :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared01.factLKYBW25C66W2 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (Bool)))
 private theorem factDUGMDW3KW3FB : TopologyByExample.AnticompactSpace Bool :=
   propLogicOVQ5B3QYRHE2 _ _ Shared01.fact5IWEQYX7BZJ7 (fun _ ↦ «conditional_rule.finite-implies-anticompact» (X := (Bool)))
 private theorem factKICY2AEOL2ST : TopologyByExample.CoherentSpace Bool :=
@@ -3887,10 +3892,10 @@ private theorem factQOD2BOGXZKXY : ¬(TopologyByExample.HasIsolatedPoint Topolog
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionXGWTNHPB4XZB : Nonempty TopologyByExample.ArensSquare := by
-  have h3407 : Nonempty TopologyByExample.ArensSquare := ⟨⟨TopologyByExample.ArensPlane.mk 0 0, TopologyByExample.ArensSquare.isArensSet.left_mem⟩⟩
-  exact h3407
+  have h3409 : Nonempty TopologyByExample.ArensSquare := ⟨⟨TopologyByExample.ArensPlane.mk 0 0, TopologyByExample.ArensSquare.isArensSet.left_mem⟩⟩
+  exact h3409
 private theorem factV4SGYTOR76S5 : ¬(Subsingleton TopologyByExample.ArensSquare) :=
-  have _h3408 : Nonempty TopologyByExample.ArensSquare := conditionXGWTNHPB4XZB
+  have _h3410 : Nonempty TopologyByExample.ArensSquare := conditionXGWTNHPB4XZB
   propLogicBTI3WTX5LYSO _ _ factQOD2BOGXZKXY (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-has-isolated-point» (X := (TopologyByExample.ArensSquare)))
 private theorem factPJWWDRYI4KZZ : ¬(TopologyByExample.ScatteredSpace TopologyByExample.ArensSquare) :=
   propLogicYFONIEFLNX4A _ _ _ factQOD2BOGXZKXY factV4SGYTOR76S5 (fun _ h2 ↦ «conditional_rule.scattered-no-isolated-point-implies-subsingleton» (X := (TopologyByExample.ArensSquare)) (h2 := h2))
@@ -3926,7 +3931,7 @@ private theorem factG23TML2AVOXL : Countable TopologyByExample.ArensSquare := in
 private theorem factKDIPPXWRBE4Q : TopologyByExample.LocallyCountableSpace TopologyByExample.ArensSquare :=
   propLogic2ONNXVYZFURY _ _ factG23TML2AVOXL (fun _ ↦ «conditional_rule.countable-implies-locally-countable» (X := (TopologyByExample.ArensSquare)))
 private theorem fact4ITLR55Z7JGE : ¬(BaireSpace TopologyByExample.ArensSquare) :=
-  have _h3443 : Nonempty TopologyByExample.ArensSquare := conditionXGWTNHPB4XZB
+  have _h3445 : Nonempty TopologyByExample.ArensSquare := conditionXGWTNHPB4XZB
   propLogicK5XH5WZINRTU _ _ _ _ factPRE3JF6K6FG3 factKDIPPXWRBE4Q factQOD2BOGXZKXY (fun _ _ _ ↦ «conditional_rule.baire-locally-countable-t1-implies-isolated-point» (X := (TopologyByExample.ArensSquare)))
 private theorem factQR7QLXJZYX7D : ¬(LocallyCompactSpace TopologyByExample.ArensSquare) :=
   propLogic4UB2S7LKD7V7 _ _ _ fact3UB54V3MEKRE fact4ITLR55Z7JGE (fun _ _ ↦ «conditional_rule.locally-compact-well-filtered-implies-baire» (X := (TopologyByExample.ArensSquare)))
@@ -4137,8 +4142,10 @@ private theorem factH2N4ER6I5FHM : PrespectralSpace (spNFBQPVHTLFTM) :=
 private theorem factN6QYLPNXGVY6 : ¬(TopologyByExample.CoherentSpace (ℕ → CofiniteTopology ℕ)) := TopologyByExample.OpenProblemSpaceProperties.countablePower_cofiniteNat_not_coherent
 private theorem factQ3UZ2LTPEE5X : ¬(TopologyByExample.CoherentSpace (spNFBQPVHTLFTM)) :=
   propLogicFMFBO3QBI4TO _ _ factN6QYLPNXGVY6 («conditional_rule.alexandroff-duplicate-coherent» (X := (ℕ → CofiniteTopology ℕ)))
+private theorem fact2O77AYNUTIDY : ¬(∀ S : Set (Set (spNFBQPVHTLFTM)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+  propLogicAHLBXSEGHYIE _ _ factNY2FQBCM5A6H («conditional_rule.alexandroff-duplicate-countable-chain-condition» (X := (ℕ → CofiniteTopology ℕ)))
 private theorem fact4HYKWP4KEP4B : ¬(TopologicalSpace.NoetherianSpace (spNFBQPVHTLFTM)) :=
-  propLogicBTI3WTX5LYSO _ _ factQ3UZ2LTPEE5X (fun _ ↦ «conditional_rule.noetherian-implies-coherent» (X := (spNFBQPVHTLFTM)))
+  propLogicBTI3WTX5LYSO _ _ fact2O77AYNUTIDY (fun _ ↦ «conditional_rule.noetherian-implies-ccc» (X := (spNFBQPVHTLFTM)))
 private theorem factZVJPNB57V6F6 : ¬(ZeroDimensionalSpace (ℕ → CofiniteTopology ℕ)) :=
   propLogicNKU4AAMQSKQG _ _ Shared01.factJSWYPT4YJMWV («conditional_rule.countable-power-zero-dimensional» (X := (CofiniteTopology ℕ)))
 private theorem fact5MVSJ2H6LPKI : ¬(ZeroDimensionalSpace (spNFBQPVHTLFTM)) :=
@@ -4153,8 +4160,6 @@ private theorem factKHLCE6EMHWRY : ¬(Countable (spNFBQPVHTLFTM)) :=
   propLogic65OWCPMFE6TS _ _ factNY2FQBCM5A6H («conditional_rule.alexandroff-duplicate-countable» (X := (ℕ → CofiniteTopology ℕ)))
 private theorem factDXLITJSZTCLL : FirstCountableTopology (spNFBQPVHTLFTM) :=
   propLogicBSCFMXXAWFVF _ _ _ factY4MDIP5VUI45 factE5RMHKFIAH5L («conditional_rule.alexandroff-duplicate-first-countable» (X := (ℕ → CofiniteTopology ℕ)))
-private theorem fact2O77AYNUTIDY : ¬(∀ S : Set (Set (spNFBQPVHTLFTM)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
-  propLogicAHLBXSEGHYIE _ _ factNY2FQBCM5A6H («conditional_rule.alexandroff-duplicate-countable-chain-condition» (X := (ℕ → CofiniteTopology ℕ)))
 private theorem factC4MGCURXJABB : ¬(TopologicalSpace.SeparableSpace (spNFBQPVHTLFTM)) :=
   propLogicBTI3WTX5LYSO _ _ fact2O77AYNUTIDY (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (spNFBQPVHTLFTM)))
 private theorem fact6457KVCUGIYG : ¬(SecondCountableTopology (spNFBQPVHTLFTM)) :=
@@ -4592,7 +4597,7 @@ private theorem fact7OQBN2NM4CHS : ¬(T2Space (spNRSCX3TI6SPN)) :=
 private theorem factTP3TNA6GDUF2 : TopologyByExample.DSpace (spNRSCX3TI6SPN) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared01.factFUBJ7GESPT4C Shared01.fact46SL3ZVTKWGE («conditional_rule.sum-d-space» (X := (TopologyByExample.CofinitePoint (ℚ))) (Y := (unitInterval)))
 private theorem fact7EWZUR4EZNCH : TopologyByExample.WellFilteredSpace unitInterval :=
-  propLogic2ONNXVYZFURY _ _ Shared01.factBMHJKQ5GJISH (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (unitInterval)))
+  propLogic2ONNXVYZFURY _ _ Shared01.factPCGTQ5B7U2IJ (fun _ ↦ «conditional_rule.regular-implies-well-filtered» (X := (unitInterval)))
 private theorem fact53LE6AXQBJV5 : TopologyByExample.WellFilteredSpace (spNRSCX3TI6SPN) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared01.factP2JC5UMSP2UM fact7EWZUR4EZNCH («conditional_rule.sum-well-filtered» (X := (TopologyByExample.CofinitePoint (ℚ))) (Y := (unitInterval)))
 private theorem fact3K7536HSL7TH : TopologyByExample.SoberSpace unitInterval :=
@@ -5608,11 +5613,11 @@ theorem existsRow1102 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient 
 -- 11111111111111111111111: finite-discrete
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1116 : (TopologyByExample.TDSpace Bool) ∧ (T1Space Bool) ∧ (TopologyByExample.KCSpace Bool) ∧ (T2Space Bool) ∧ (TopologyByExample.DSpace Bool) ∧ (TopologyByExample.WellFilteredSpace Bool) ∧ (TopologyByExample.SoberSpace Bool) ∧ (AlexandrovDiscrete Bool) ∧ (TopologyByExample.ScottTopologySpace Bool) ∧ (TopologyByExample.BSpace Bool) ∧ (TopologyByExample.CSpace Bool) ∧ (TopologyByExample.CoreCompactSpace Bool) ∧ (CompactSpace Bool) ∧ (LocallyCompactSpace Bool) ∧ (PrespectralSpace Bool) ∧ (TopologyByExample.CoherentSpace Bool) ∧ (TopologicalSpace.NoetherianSpace Bool) ∧ (ZeroDimensionalSpace Bool) ∧ (Finite Bool) ∧ (Countable Bool) ∧ (FirstCountableTopology Bool) ∧ (SecondCountableTopology Bool) ∧ (BaireSpace Bool) := ⟨Shared01.factKRBTAD5EMFJB, Shared01.factIVLTXHFEXM4G, Shared01.factO3KBIPE6VF4B, Shared01.factLKYBW25C66W2, Shared01.fact6TCXSP4QCL2H, Shared01.factMH35GYDZQ27R, Shared01.factYCZ6NSHNI5DH, Shared01.factGPNRJDCK5KFE, Shared01.fact5I2TZKVIVK6F, Shared01.factEMXUIPL4U6E5, Shared01.fact2FCU3E2GE55A, Shared01.fact2P3GPUSWN4PI, Shared01.factDQORMFDCDOSA, Shared01.factVMBVCLNHS643, Shared01.factYJO37LEMUZJ7, factKICY2AEOL2ST, Shared01.factV2DN5HHNS6OA, Shared01.factI6M7N4X37LMJ, Shared01.fact5IWEQYX7BZJ7, factDSAVAFEVTSED, Shared01.factFTT4A2X52POO, Shared01.factXPUREMU64WBM, Shared01.factIOTCU3EJFSE2⟩
+theorem witness1116 : (TopologyByExample.TDSpace Bool) ∧ (T1Space Bool) ∧ (TopologyByExample.KCSpace Bool) ∧ (T2Space Bool) ∧ (TopologyByExample.DSpace Bool) ∧ (TopologyByExample.WellFilteredSpace Bool) ∧ (TopologyByExample.SoberSpace Bool) ∧ (AlexandrovDiscrete Bool) ∧ (TopologyByExample.ScottTopologySpace Bool) ∧ (TopologyByExample.BSpace Bool) ∧ (TopologyByExample.CSpace Bool) ∧ (TopologyByExample.CoreCompactSpace Bool) ∧ (CompactSpace Bool) ∧ (LocallyCompactSpace Bool) ∧ (PrespectralSpace Bool) ∧ (TopologyByExample.CoherentSpace Bool) ∧ (TopologicalSpace.NoetherianSpace Bool) ∧ (ZeroDimensionalSpace Bool) ∧ (Finite Bool) ∧ (Countable Bool) ∧ (FirstCountableTopology Bool) ∧ (SecondCountableTopology Bool) ∧ (BaireSpace Bool) := ⟨Shared01.factKRBTAD5EMFJB, Shared01.factIVLTXHFEXM4G, factO3KBIPE6VF4B, Shared01.factLKYBW25C66W2, Shared01.fact6TCXSP4QCL2H, Shared01.factMH35GYDZQ27R, Shared01.factYCZ6NSHNI5DH, Shared01.factGPNRJDCK5KFE, Shared01.fact5I2TZKVIVK6F, Shared01.factEMXUIPL4U6E5, Shared01.fact2FCU3E2GE55A, Shared01.fact2P3GPUSWN4PI, Shared01.factDQORMFDCDOSA, Shared01.factVMBVCLNHS643, Shared01.factYJO37LEMUZJ7, factKICY2AEOL2ST, Shared01.factV2DN5HHNS6OA, Shared01.factI6M7N4X37LMJ, Shared01.fact5IWEQYX7BZJ7, factDSAVAFEVTSED, Shared01.factFTT4A2X52POO, Shared01.factXPUREMU64WBM, Shared01.factIOTCU3EJFSE2⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1116 : Core.studyRow (Bool) = (fun i ↦ (8388607 : Nat).testBit i.val) :=
-  Core.mk_realises 8388607 (dec_true Shared01.factKRBTAD5EMFJB) (dec_true Shared01.factIVLTXHFEXM4G) (dec_true Shared01.factO3KBIPE6VF4B) (dec_true Shared01.factLKYBW25C66W2) (dec_true Shared01.fact6TCXSP4QCL2H) (dec_true Shared01.factMH35GYDZQ27R) (dec_true Shared01.factYCZ6NSHNI5DH) (dec_true Shared01.factGPNRJDCK5KFE) (dec_true Shared01.fact5I2TZKVIVK6F) (dec_true Shared01.factEMXUIPL4U6E5) (dec_true Shared01.fact2FCU3E2GE55A) (dec_true Shared01.fact2P3GPUSWN4PI) (dec_true Shared01.factDQORMFDCDOSA) (dec_true Shared01.factVMBVCLNHS643) (dec_true Shared01.factYJO37LEMUZJ7) (dec_true factKICY2AEOL2ST) (dec_true Shared01.factV2DN5HHNS6OA) (dec_true Shared01.factI6M7N4X37LMJ) (dec_true Shared01.fact5IWEQYX7BZJ7) (dec_true factDSAVAFEVTSED) (dec_true Shared01.factFTT4A2X52POO) (dec_true Shared01.factXPUREMU64WBM) (dec_true Shared01.factIOTCU3EJFSE2)
+  Core.mk_realises 8388607 (dec_true Shared01.factKRBTAD5EMFJB) (dec_true Shared01.factIVLTXHFEXM4G) (dec_true factO3KBIPE6VF4B) (dec_true Shared01.factLKYBW25C66W2) (dec_true Shared01.fact6TCXSP4QCL2H) (dec_true Shared01.factMH35GYDZQ27R) (dec_true Shared01.factYCZ6NSHNI5DH) (dec_true Shared01.factGPNRJDCK5KFE) (dec_true Shared01.fact5I2TZKVIVK6F) (dec_true Shared01.factEMXUIPL4U6E5) (dec_true Shared01.fact2FCU3E2GE55A) (dec_true Shared01.fact2P3GPUSWN4PI) (dec_true Shared01.factDQORMFDCDOSA) (dec_true Shared01.factVMBVCLNHS643) (dec_true Shared01.factYJO37LEMUZJ7) (dec_true factKICY2AEOL2ST) (dec_true Shared01.factV2DN5HHNS6OA) (dec_true Shared01.factI6M7N4X37LMJ) (dec_true Shared01.fact5IWEQYX7BZJ7) (dec_true factDSAVAFEVTSED) (dec_true Shared01.factFTT4A2X52POO) (dec_true Shared01.factXPUREMU64WBM) (dec_true Shared01.factIOTCU3EJFSE2)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1116 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (8388607 : Nat).testBit i.val) :=

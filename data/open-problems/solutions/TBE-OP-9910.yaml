@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9910
+resolution: disproved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.LinearlyOrderedDisconnected.disproved9910
+notes: >-
+  No such space exists. If two points `x < y` of a linearly ordered space are not separated by a
+  clopen set then `[x,y]` is connected, and a nested-interval argument inside a connected `[x,y]`
+  shows that countably many dense open sets have a common point; so a linearly ordered space of
+  first category is totally separated, hence totally path disconnected. Claude Fable 5.2 wrote the
+  proof and Claude Opus 5.5 reviewed the mathematics and the Lean independently.

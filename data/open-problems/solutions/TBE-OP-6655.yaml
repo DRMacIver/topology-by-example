@@ -1,0 +1,12 @@
+problem_id: TBE-OP-6655
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6655.op6655
+notes: >-
+  Adjoin a vertex for each finite set of real numbers. A compact homotopy meets only finitely
+  many vertices. Cutting the real interval away from their supports separates the ordinary path
+  from a path through a vertex.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8207
+resolution: disproved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SequentiallyDiscreteAnticompact.disproved8207
+notes: >-
+  In a compact hereditarily Lindelöf sequentially discrete space every chain of infinite closed sets
+  has an infinite intersection, so Zorn's lemma gives a minimal infinite closed set, which a
+  neighbourhood of one of its points missing infinitely many others contradicts; hence a
+  hereditarily Lindelöf sequentially discrete space is anticompact. So no such space fails to be
+  anticompact. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics and the
+  Lean independently.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5554
+resolution: literature_resolution
+date: "2026-12-13"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ClopenDispersionTreeDimension.proved_5554"
+notes: >-
+  Proves that ClopenDispersionTree.Space is finite-dimensional via a six-piece cover by
+  zero-dimensional subspaces (the dispersion point, the countable set of glued core nodes, and
+  four disjoint-union bulk pieces induced by the rational/irrational quadrants of ℝ²), applying
+  the finite zero-dimensional cover theorem (Hurewicz–Wallman, Dimension Theory, 1941).

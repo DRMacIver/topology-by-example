@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5553
+resolution: literature_resolution
+date: "2026-12-13"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ClopenDispersionTreeDimension.proved_5553"
+notes: >-
+  Proves that ClopenDispersionTree.Space is countable-dimensional as a direct consequence of
+  its finite-dimensionality (TBE-OP-5554) and second-countable regularity (Hurewicz–Wallman,
+  Dimension Theory, 1941).

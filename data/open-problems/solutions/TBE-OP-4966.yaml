@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4966
+resolved: true
+answer: "true"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.tbe_op_4966"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp4966.lean"
+notes: >
+  Witnessed by the classical Klein bottle K = (ℝ × ℝ) / (ℤ ⋊ ℤ) formalized in
+  TopologyByExample.Spaces.KleinBottle: a compact connected 2-dimensional CW-complex with
+  torsion-free fundamental group π₁(K) ≅ ℤ ⋊ ℤ and first integral homology H₁(K; ℤ) ≅ ℤ ⊕ ℤ/2ℤ
+  containing an element of order 2.

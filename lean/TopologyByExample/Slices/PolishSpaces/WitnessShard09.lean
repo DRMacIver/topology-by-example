@@ -1541,7 +1541,7 @@ private theorem factWEEUQ442GPKS : ¬(TopologyByExample.HasCountableDispersionSe
   have _h1147 : Nonempty TopologyByExample.MetricFan := conditionLTEHJQAX7S7X
   propLogicAQEP42RROULG _ _ _ Shared01.factC7CDT57MZ3CY («conditional_rule.product-has-countable-dispersion-set-factors» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (TopologyByExample.MetricFan)))
 private theorem factO6BXK2FZH4OF : ¬(ContractibleSpace (ℕ → TopologyByExample.PseudoArcConstruction.Space)) :=
-  propLogicAHLBXSEGHYIE _ _ Shared01.factYALDKNKP4U2Y («conditional_rule.countable-power-contractible-reflection» (X := (TopologyByExample.PseudoArcConstruction.Space)))
+  propLogicNKU4AAMQSKQG _ _ Shared01.factYALDKNKP4U2Y («conditional_rule.countable-power-contractible» (X := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factMZXGHLEZ4INX : ¬(ContractibleSpace (spR6SIHENCJKEH)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factO6BXK2FZH4OF («conditional_rule.product-contractible» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (TopologyByExample.MetricFan)))
 private theorem factHOJ2Z65LY7EF : ¬(TopologyByExample.FixedPointProperty (spR6SIHENCJKEH)) :=

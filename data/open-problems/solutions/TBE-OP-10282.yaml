@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10282
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6698.Component.op10282
+notes: >-
+  Take a connected component of the rigid CW complex. It is clopen and inherits rigidity. The
+  cells attached to a single point give a large family of disjoint open subsets and a large
+  closed discrete set.

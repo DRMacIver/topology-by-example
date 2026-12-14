@@ -16,7 +16,16 @@ public import Mathlib.Data.Finsupp.Fintype
 public import Mathlib.Data.Finsupp.Encodable
 
 /-!
-# TBE-OP-6221: assembly
+# TBE-OP-6221: an alternative witness
+
+TBE-OP-6221 was first resolved by Evgenii Pavlov, whose solution and credit are
+`TopologyByExample.OpenProblems.Solutions.UncountableIncidence.op6221` (a product with an
+uncountable compact Boolean incidence space). This directory gives an independent, single-space
+witness: the Boolean group `A^ℕ`, `A = F₂[x, x⁻¹]`, carrying a coset topology whose closed sets
+are intersections of finite unions of cosets of coordinate subgroups and edge-labelled subgroups of
+an asymmetric graph, together with product-nowhere-dense sets. Its homeomorphisms are exactly the
+translations, every compact set is finite and the space is hyperconnected. It is kept as a second
+example and earns no separate credit.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

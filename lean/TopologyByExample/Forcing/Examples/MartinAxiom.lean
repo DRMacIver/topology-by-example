@@ -3972,7 +3972,7 @@ theorem exists_ctm_not_boundingNumberEqAleph1 :
 /-! #### Consequence 3: `MA(ℵ₁) → ¬ ExistsBinarySouslinTreeIn` (Souslin's Hypothesis) -/
 
 /-- Reversed-inclusion forcing poset `(T, ⊇, ∅)` on a normal binary Souslin tree `T ∈ M`. -/
-private def souslinTreePoset (M : Set ZFSet.{u}) [TransitiveModel M] {T : ZFSet.{u}}
+def souslinTreePoset (M : Set ZFSet.{u}) [TransitiveModel M] {T : ZFSet.{u}}
     (hTM : T ∈ M) (hEmptyT : (∅ : ZFSet.{u}) ∈ T) : ForcingPoset M where
   P := T
   le := ZFSet.sep (fun pr => ∃ s ∈ T, ∃ t ∈ T, pr = ZFSet.pair s t ∧ t ⊆ s) (ZFSet.prod T T)
@@ -4005,7 +4005,7 @@ private def souslinTreePoset (M : Set ZFSet.{u}) [TransitiveModel M] {T : ZFSet.
     ZFSet.empty_subset _⟩
 
 /-- Helper: every normal binary Souslin tree `T ∈ M` contains `∅` and injects into `ω₁^M`. -/
-private theorem souslinTree_empty_and_inj {T : ZFSet.{u}} (hTM : T ∈ M)
+theorem souslinTree_empty_and_inj {T : ZFSet.{u}} (hTM : T ∈ M)
     (hT : IsBinarySouslinTreeIn M T) :
     (∅ : ZFSet.{u}) ∈ T ∧ HasInjectionIn M T (aleph1In M) := by
   have hω1M : aleph1In M ∈ M := aleph1In_mem
@@ -4261,7 +4261,7 @@ private theorem souslinTree_dense_family {T : ZFSet.{u}}
 
 /-- Helper: a cofinal branch `B : ω₁^M → 2` through a normal binary Souslin tree `T` produces an
 uncountable off-branch antichain, yielding a contradiction. -/
-private theorem souslinTree_no_cofinal_branch {T B : ZFSet.{u}}
+theorem souslinTree_no_cofinal_branch {T B : ZFSet.{u}}
     (hTM : T ∈ M) (hT : IsBinarySouslinTreeIn M T) (hBM : B ∈ M)
     (hBFunc : ZFSet.IsFunc (aleph1In M) (zfNat.{u} 2) B)
     (hRestrT : ∀ α ∈ aleph1In M, restrict B α ∈ T) : False := by

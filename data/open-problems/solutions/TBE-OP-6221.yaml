@@ -1,19 +1,15 @@
 problem_id: TBE-OP-6221
 resolution: proved
 date: '2026-12-14'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Claude Code
-model: Claude Opus / Claude Sonnet 5.5
-lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6221.proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.UncountableIncidence.op6221
 notes: >-
-  Witness: the Boolean group G = A^ℕ with A = F₂[x,x⁻¹] discrete, carrying the topology whose closed
-  sets are F ∪ N, with F an intersection of finite unions of cosets of the clopen subgroups
-  {v_i = 0} and {v_i = λ_e v_j} (one per edge e = ij of an asymmetric triangle-free theta graph with a
-  ray, labelled by multiplication by x on one edge and a swap of x⁰, x¹ on another), and N nowhere dense
-  in the product topology. Every compact set is finite and the space is hyperconnected, so the
-  compact-open topology on the homeomorphism group is the space's own topology and addition cannot be
-  continuous. The cosets are the maximal irreducible proper closed sets, which forces every homeomorphism
-  fixing 0 to be the identity via the triple hypergraph of the generators; the homeomorphisms are exactly
-  the translations. Informal argument checked separately; the Lean proof is the verification. Not claimed
-  as new.
+  Take the product with an uncountable compact Boolean incidence space. Its
+  proper closed sets are countable, forcing all homeomorphisms to split. The
+  ultrafilter block topology on the Boolean model gives a second factor with
+  only finite compact sets. Its failure of the compact-open group condition
+  passes to the product. The separable product is uniquely homogeneous and
+  nondiscrete, so countable dense homogeneity fails.

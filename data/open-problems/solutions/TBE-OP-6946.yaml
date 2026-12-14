@@ -1,0 +1,12 @@
+problem_id: TBE-OP-6946
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6651.Tree.op6946
+notes: >-
+  Use the countable tree from TBE-OP-6651. Incomparable ultrafilters give rigidity, and the
+  clopen neighborhoods separate nodes. The construction follows Vaughan, Two spaces
+  homeomorphic to Seq(p), Corollary 2.4, after Kannan and Rajagopalan.
