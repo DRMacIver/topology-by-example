@@ -458,6 +458,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.HomogeneousCellularity.CardinalInvariants
 public import TopologyByExample.Spaces.MarkedWordSpace
+public import TopologyByExample.Spaces.NonseparableRigidCW
 public import TopologyByExample.Spaces.PseudoArcNotPseudoContractible
 public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
 public import TopologyByExample.Spaces.RigidCubeQuotient.Properties
