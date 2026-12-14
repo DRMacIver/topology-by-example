@@ -56,8 +56,10 @@ published output from 292 MB to 253 MB (`ContentCheck` 9.3 → 3.2 MB, `SliceChe
 the conditional shard `…04` 7.7 → 0.76 MB, `…Core` 1.5 → 0.22 MB); `build --full-lean-pages` (`SiteConfig.full_lean_pages`) restores the full pages.
 
 **Parallel build.** `build_site(..., jobs=N)` / `site build --jobs N` renders the pages and
-parses each one for the check in N processes (`site/parallel.py`); the parent merges the pages,
-replays in page order what rendering records in the exclusions, and resolves links across pages
+parses each one for the check in N processes (`site/parallel.py`). Each page is written to a
+staging directory beside the output as soon as it is rendered, and only its scan (ids and links)
+is kept in memory; the staging directory replaces the output once every page has rendered. The
+parent replays in page order what rendering records in the exclusions, and resolves links across pages
 (`check.check_output`, whose page count is `BuildResult.checked_pages`). Output files,
 exclusions and check results are the same for every N (tested on the fixture; `jobs=1` is the
 old in-process path). The default is `$TBX_SITE_JOBS` if set, else the CPUs, at most 12, for a

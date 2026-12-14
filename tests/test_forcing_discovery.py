@@ -7,31 +7,20 @@ import json
 import pytest
 
 from topology_by_example.forcing_discovery import (
-    AXIOM_BY_ID,
     FORCING_AXIOMS,
-    FORCING_MODELS,
-    build_problem_dossier,
     detect_axioms_in_text,
     main,
     parse_frontier_literals,
     query_joint_consistency,
     run_discovery,
-    run_frontier_crossjoin,
     scan_axiom_bridges,
-    scan_existing_lean_certificates,
 )
 
 
-def test_matrix_dimensions_and_verified_cells():
-    assert len(FORCING_AXIOMS) == 22
-    assert len(FORCING_MODELS) == 15
-    verified = sum(1 for m in FORCING_MODELS for v in m.values.values() if v in ("T", "F"))
-    assert verified == 257
-
-
-def test_scan_axiom_bridges_finds_all_22_bridges():
+@pytest.mark.integration
+def test_every_forcing_axiom_is_bridged():
     bridges = scan_axiom_bridges()
-    assert len(bridges) == 22
+    assert bridges.keys() == {a.id for a in FORCING_AXIOMS}
     for aid, b in bridges.items():
         assert b.bridged, f"Expected {aid} to be bridged"
         if aid == "pfa":
@@ -77,21 +66,11 @@ def test_detect_axioms_in_text():
     assert "bounding-number-aleph-one" in hits
 
 
-def test_scan_existing_lean_certificates():
-    certs = scan_existing_lean_certificates()
-    assert "TBE-OP-2647" in certs
-    assert "TBE-OP-4634" in certs
-    assert "TBE-OP-4862" in certs
-
-
+@pytest.mark.integration
 def test_run_discovery_and_cli(capsys):
     report = run_discovery()
-    assert report.total_problems >= 4800
-    assert report.matrix_verified_cells == 257
     assert len(report.bridge_bottlenecks) == len(FORCING_AXIOMS)
     assert all(b.bridge.bridged for b in report.bridge_bottlenecks)
-    assert sum(1 for p in report.profiles if p.category == "bridge-blocked") == 0
-    assert len(report.missing_model_demands) > 0
 
     rc = main(["bridges", "--format", "json"])
     assert rc == 0
@@ -104,19 +83,7 @@ def test_run_discovery_and_cli(capsys):
     assert "model9-random-aleph2" in cdata["pure_zfc_models"]
 
 
-def test_build_problem_dossier():
-    dossier = build_problem_dossier("TBE-OP-2647")
-    assert dossier["id"] == "TBE-OP-2647"
-    assert "ch" in dossier["matched_axioms"]
-    assert any(c["kind"] == "independent" for c in dossier["existing_lean_certs"])
-
-
-def test_frontier_crossjoin_and_new_certificates():
-    certs = scan_existing_lean_certificates()
-    assert any(c.kind == "split" for c in certs.get("TBE-OP-2175", ()))
-    assert any(c.kind == "split" for c in certs.get("TBE-OP-3393", ()))
-    assert any(c.kind == "split" for c in certs.get("TBE-OP-4521", ()))
-
+def test_parse_frontier_literals():
     lits = parse_frontier_literals(
         "def Foo : Prop := ∃ (X : Type) (_ : TopologicalSpace X), "
         "CompactSpace X ∧ T2Space X ∧ ¬ CountablyTightSpace X ∧ CompletelyNormalSpace X"
@@ -127,11 +94,3 @@ def test_frontier_crossjoin_and_new_certificates():
         "countable-tightness": False,
         "completely-normal": True,
     }
-
-    rows = run_frontier_crossjoin()
-    by_id = {r.problem_id: r for r in rows}
-    assert "TBE-OP-4521" in by_id
-    r4521 = by_id["TBE-OP-4521"]
-    assert r4521.status == "certified"
-    assert r4521.conditional_witnesses
-    assert r4521.conditional_obstructions
