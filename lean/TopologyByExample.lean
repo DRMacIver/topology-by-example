@@ -456,11 +456,13 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
+public import TopologyByExample.Spaces.HomogeneousCellularity.CardinalInvariants
 public import TopologyByExample.Spaces.MarkedWordSpace
 public import TopologyByExample.Spaces.RigidCubeQuotient.Properties
 public import TopologyByExample.Spaces.RigidCubeQuotient.Puncture
 public import TopologyByExample.Spaces.RigidTreeProperties
 public import TopologyByExample.Spaces.SigmaProduct.Basic
+public import TopologyByExample.Spaces.SigmaProduct.Extent
 public import TopologyByExample.Spaces.SigmaProduct.FiniteDiscrete
 public import TopologyByExample.Spaces.SigmaProduct.LargeIndex
 public import TopologyByExample.Spaces.SigmaProduct.PerfectGroup

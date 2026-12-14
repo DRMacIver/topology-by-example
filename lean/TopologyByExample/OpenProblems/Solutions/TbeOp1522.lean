@@ -34,7 +34,7 @@ Lucas Wiman (lucaswiman).
 open TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
 open TopologyByExample.SigmaProduct
 open TopologyByExample.OpenProblems.Solutions.TbeOp1141
-  (Two not_countable_real isRFactorizableGroup topExtent_le)
+  (Two not_countable_real)
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp1522
 
@@ -42,6 +42,6 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp1522
 countable extent that is not Lindelöf: the countably supported elements of `{0, 1}^ℝ`. -/
 theorem proved : NormalRFactorizableCountableExtentNonLindelofZFC :=
   ⟨sigmaProduct ℝ Two, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-    isRFactorizableGroup, topExtent_le, not_lindelofSpace not_countable_real⟩
+    rFactorizableGroup, topExtent_le, not_lindelofSpace not_countable_real⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp1522

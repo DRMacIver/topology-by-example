@@ -23,7 +23,6 @@ David R. MacIver, who reviews it and is responsible for it.
 open Set Function Topology TopologicalSpace
 open scoped Cardinal
 open TopologyByExample.SigmaProduct
-open TopologyByExample.OpenProblems.Solutions.TbeOp1141 (isRFactorizableGroup topExtent_le)
 
 namespace TopologyByExample.OpenProblems.Solutions.CountableSupportExtension
 
@@ -46,7 +45,7 @@ theorem factorizes_of_contains_sigma {G : Subgroup (I → M)} (h : sigmaProduct 
   let inc := Subgroup.inclusion h
   have hinc : Continuous inc := continuous_subtypeVal.subtype_mk _
   obtain ⟨H, _, _, π, g, _, _, _, hπ, _, hg, he⟩ :=
-    isRFactorizableGroup (f ∘ inc) (hf.comp hinc)
+    rFactorizableGroup (f ∘ inc) (hf.comp hinc)
   obtain ⟨U, hU, hker⟩ := (((IsGδ.singleton (1 : H)).preimage hπ).eq_iInter_nat)
   have h1 : (1 : sigmaProduct I M) ∈ ⋂ n, U n := by rw [← hker]; simp
   have hfin (n : ℕ) : ∃ F : Finset I, ∀ x : sigmaProduct I M,
