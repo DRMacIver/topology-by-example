@@ -1738,6 +1738,7 @@ public import TopologyByExample.Theorems.SpecializingArcEndpoints
 public import TopologyByExample.Theorems.SplitInverseSequenceDensity
 public import TopologyByExample.Theorems.SplitInverseSequences
 public import TopologyByExample.Theorems.SquareConeArcs
+public import TopologyByExample.Theorems.SquareSequence.Coherence
 public import TopologyByExample.Theorems.SquareSequence.Walk
 public import TopologyByExample.Theorems.StationaryGraphFrame
 public import TopologyByExample.Theorems.StationaryGraphTail
