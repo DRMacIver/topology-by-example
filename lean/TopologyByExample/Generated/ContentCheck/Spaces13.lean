@@ -29,6 +29,7 @@ public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BoxComposition
 public import TopologyByExample.Spaces.BoxRealPower
+public import TopologyByExample.Spaces.CHBouquetOrdinalProfile
 public import TopologyByExample.Spaces.CHBouquetProfiles
 public import TopologyByExample.Spaces.CHScatteredQuotients
 public import TopologyByExample.Spaces.CWManifoldLandmarks
@@ -230,6 +231,9 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
+public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
 public import TopologyByExample.Theorems.PolishSpacesClassic1
@@ -1448,6 +1452,9 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivi
     TopologyByExample.CHBouquet.BaloghCube.nontrivial required_pos_ch
 -- metric-port-bouquet-ordinal
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch) := inferInstance
+-- metric-port-bouquet-ordinal: baire = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : BaireSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch) :=
+    TopologyByExample.CHBouquet.Ordinal.baireSpace required_pos_ch
 -- metric-port-bouquet-ordinal: biconnected = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.BiconnectedSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch) :=
     TopologyByExample.CHBouquet.Ordinal.biconnectedSpace required_pos_ch
@@ -1460,9 +1467,18 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(∀ S
 -- metric-port-bouquet-ordinal: countably-metacompact = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch) :=
     TopologyByExample.CHBouquet.Ordinal.countablyMetacompactSpace required_pos_ch
+-- metric-port-bouquet-ordinal: first-countable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(FirstCountableTopology (TopologyByExample.CHBouquet.Ordinal required_pos_ch)) :=
+    TopologyByExample.CHBouquet.Ordinal.not_firstCountableTopology required_pos_ch
+-- metric-port-bouquet-ordinal: has-countable-dispersion-set = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HasCountableDispersionSet (TopologyByExample.CHBouquet.Ordinal required_pos_ch) :=
+    TopologyByExample.CHBouquet.Ordinal.hasCountableDispersionSet required_pos_ch
 -- metric-port-bouquet-ordinal: has-dispersion-point = false
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.CHBouquet.Ordinal required_pos_ch)) :=
     TopologyByExample.CHBouquet.Ordinal.not_hasDispersionPoint required_pos_ch
+-- metric-port-bouquet-ordinal: homogeneous = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HomogeneousSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch)) :=
+    TopologyByExample.CHBouquet.Ordinal.not_homogeneousSpace required_pos_ch
 -- metric-port-bouquet-ordinal: limit-point-compact = false
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(∀ s : Set (TopologyByExample.CHBouquet.Ordinal required_pos_ch), s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.MainClosures.chBouquetOrdinal_not_limitPointCompact required_pos_ch
@@ -1478,6 +1494,9 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Perfe
 -- metric-port-bouquet-ordinal: second-category = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬ IsMeagre (Set.univ : Set (TopologyByExample.CHBouquet.Ordinal required_pos_ch)) :=
     TopologyByExample.MainClosures.chBouquetOrdinal_not_isMeagre_univ required_pos_ch
+-- metric-port-bouquet-ordinal: separable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch)) :=
+    TopologyByExample.CHBouquet.Ordinal.not_separableSpace required_pos_ch
 -- metric-port-bouquet-ordinal: sequentially-discrete = false
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.SequentiallyDiscreteSpace (TopologyByExample.CHBouquet.Ordinal required_pos_ch)) :=
     TopologyByExample.MainClosures.chBouquetOrdinal_not_sequentiallyDiscreteSpace required_pos_ch

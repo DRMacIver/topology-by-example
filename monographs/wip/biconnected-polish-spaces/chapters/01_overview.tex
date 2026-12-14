@@ -1,0 +1,41 @@
+\chapter{Overview and Ambient Resolution}
+\label{chap:overview}
+
+\section{The ambient category}
+
+A topological space $X$ belongs to the ambient category of this monograph if it satisfies four
+conditions simultaneously:
+\begin{enumerate}
+  \item \emph{Separable} and \emph{completely metrizable} (a Polish space);
+  \item \emph{Biconnected}: $X$ is connected and cannot be partitioned into two disjoint connected
+    subsets each containing at least two points;
+  \item \emph{Nondegenerate}: $|X| \ge 2$ (excluding the empty space and the one-point space).
+\end{enumerate}
+
+Restricting to this category immediately collapses almost the entire classical separation,
+countability, covering, compactness, and path-connectedness hierarchy. Every nondegenerate
+biconnected Polish space is automatically:
+\begin{itemize}
+  \item $T_0$ through $T_6$ (perfectly normal), second countable, paracompact, Lindel\"of,
+    hereditarily separable, hereditarily Lindel\"of, and Baire;
+  \item connected, punctiform (containing no nondegenerate compact connected subset), and totally
+    path disconnected;
+  \item nowhere locally compact and of cardinality $\mathfrak{c}$;
+  \item equipped with a \emph{countable dispersion set}: there is a countable subset $D \subseteq X$
+    such that $X \setminus D$ is totally disconnected (a key structural observation noted by
+    Lipham~\cite{lipham-2018-fm} and formalised in our Lean~4 library).
+\end{itemize}
+Conversely, no nondegenerate biconnected Polish space can be compact, weakly locally compact,
+$\sigma$-compact, locally connected, path connected, arc connected, contractible, scattered,
+discrete, linearly orderable, embeddable in $\mathbb{R}$, or possess an isolated point.
+
+\section{Current classification status}
+
+Over the twelve studied properties, our Lean~4 implication library restricts the $2^{12} = 4{,}096$
+Boolean truth assignments to \BpCandCount\ candidate profiles: \BpDispCandCount\ with a dispersion
+point and \BpNoDispCandCount\ without a dispersion point. Table~\ref{tab:bp-status} and
+Table~\ref{tab:bp-property-coverage} summarise the verified core and per-property distributions.
+
+\input{generated/summary_tables}
+
+\input{generated/hasse_diagram}

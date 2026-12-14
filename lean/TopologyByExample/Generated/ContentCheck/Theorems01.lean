@@ -236,6 +236,9 @@ public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.KatetovSequence
 public import TopologyByExample.Theorems.LindelofCharacterBound
+public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
+public import TopologyByExample.Theorems.LiphamObstructionsWave2
+public import TopologyByExample.Theorems.LiphamObstructionsWave3
 public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LocalCountabilityObstructions
 public import TopologyByExample.Theorems.LocalHomotopy
@@ -1501,6 +1504,10 @@ assert_standard_axioms TopologyByExample.firstCountableTopology_of_regularSpace_
 example (X : Type u) [TopologicalSpace X] [T2Space X] [FirstCountableTopology X] [LindelofSpace X] :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.CardinalFunctions.cardinal_le_continuum_of_firstCountable_lindelof
+-- first-countable-locally-connected-t1-biconnected-implies-subsingleton: First-countable locally connected T1 biconnected spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [LocallyConnectedSpace X] [T1Space X] [TopologyByExample.BiconnectedSpace X] :
+    Subsingleton X :=
+    TopologyByExample.subsingleton_of_firstCountable_locallyConnected_t1_biconnected
 -- first-countable-p-space-implies-locally-compact: Every first-countable P-space is locally compact
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TopologyByExample.PSpace X] :
     LocallyCompactSpace X :=
@@ -1833,6 +1840,10 @@ example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] [LocallyConnec
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.CountableDenseHomogeneousSpace X] (h4 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     TopologyByExample.HomogeneousSpace X :=
     TopologyByExample.PolishSpaces.locallyConnected_embeddableInRealLine_cdh_noIsolatedPoint_homogeneous h4
+-- locally-connected-has-countable-dispersion-set-t1-nondegenerate-biconnected-implies-separable: Locally connected nondegenerate T1 biconnected spaces with a countable dispersion set are separable
+example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TopologyByExample.HasCountableDispersionSet X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
+    TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.separableSpace_of_locallyConnected_hasCountableDispersionSet_t1_biconnected
 -- locally-connected-zero-dimensional-implies-locally-path-connected: Locally connected, zero-dimensional spaces are locally path connected
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] :
     LocallyPathConnectedSpace X :=
@@ -1964,6 +1975,10 @@ assert_standard_axioms TopologyByExample.exists_isClosedEmbedding_nat_of_not_cou
 -- non-normal-subspace-not-completely-normal: A space with a subspace that is not normal is not completely normal
 noncomputable example := @TopologyByExample.not_completelyNormalSpace_of_isInducing
 assert_standard_axioms TopologyByExample.not_completelyNormalSpace_of_isInducing
+-- nondegenerate-implies-not-subsingleton: Nondegenerate spaces do not have at most one point
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] :
+    ¬(Subsingleton X) :=
+    not_subsingleton_iff_nontrivial.2 inferInstance
 -- nondiscrete-frechet-urysohn-nontrivial-sequence: A nondiscrete Fréchet–Urysohn space has a nontrivial convergent sequence
 noncomputable example := @TopologyByExample.exists_tendsto_ne_of_not_discreteTopology
 assert_standard_axioms TopologyByExample.exists_tendsto_ne_of_not_discreteTopology
@@ -2956,6 +2971,22 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.SeparableCompressio
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.FullyT4Space X] :
     LindelofSpace X :=
     TopologyByExample.lindelofSpace_of_separableSpace_of_fullyT4Space
+-- separable-locally-connected-lindelof-homogeneous-t1-nondegenerate-biconnected-implies-sigma-compact: Separable locally connected Lindelof homogeneous nondegenerate T1 biconnected spaces are sigma-compact
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [LindelofSpace X] [TopologyByExample.HomogeneousSpace X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
+    SigmaCompactSpace X :=
+    TopologyByExample.sigmaCompactSpace_of_separable_locallyConnected_lindelof_homogeneous_t1_biconnected
+-- separable-locally-connected-lindelof-t1-nondegenerate-biconnected-implies-not-cdh: Separable locally connected Lindelof nondegenerate T1 biconnected spaces are not countable dense homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [LindelofSpace X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
+    ¬(TopologyByExample.CountableDenseHomogeneousSpace X) :=
+    TopologyByExample.not_cdh_of_separable_locallyConnected_lindelof_t1_biconnected
+-- separable-locally-connected-t1-nondegenerate-biconnected-cdh-implies-homogeneous: Separable locally connected nondegenerate T1 biconnected countable dense homogeneous spaces are homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+    TopologyByExample.HomogeneousSpace X :=
+    TopologyByExample.homogeneousSpace_of_separable_locallyConnected_t1_biconnected_cdh
+-- separable-locally-connected-t1-nondegenerate-biconnected-implies-not-baire: Separable locally connected nondegenerate T1 biconnected spaces are not Baire
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
+    ¬(BaireSpace X) :=
+    TopologyByExample.not_baireSpace_of_separable_locallyConnected_t1_biconnected
 -- separable-metrizable-implies-second-countable: Separable metrizable spaces are second countable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.SeparableSpace X] :
     SecondCountableTopology X :=
@@ -9060,6 +9091,26 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.noetherianSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.noetherianSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ ~nondegenerate
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    ¬(Nontrivial X) := by
+  have s1 : ¬(Nontrivial Empty) := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Nontrivial Empty) → ¬(Subsingleton Empty) := by
+      intro h1
+      exact (not_subsingleton_iff_nontrivial.2 inferInstance : ¬(Subsingleton Empty))
+    have v_nondegenerate : ¬(Nontrivial Empty) := fun hj ↦ (i_1 hj) v_subsingleton
+    exact v_nondegenerate
+  have s2 : ¬(Nontrivial Unit) := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Nontrivial Unit) → ¬(Subsingleton Unit) := by
+      intro h1
+      exact (not_subsingleton_iff_nontrivial.2 inferInstance : ¬(Subsingleton Unit))
+    have v_nondegenerate : ¬(Nontrivial Unit) := fun hj ↦ (i_1 hj) v_subsingleton
+    exact v_nondegenerate
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.nontrivial_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.nontrivial_iff h.some).1 hx)
 -- subsingleton-characterisation ⇒ normal-hausdorff
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     NormalSpace X ∧ T2Space X := by

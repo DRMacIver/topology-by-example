@@ -133,6 +133,9 @@ import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
@@ -692,12 +695,12 @@ theorem factSUOTT6NUVB2T : TopologyByExample.WeaklyInfiniteDimensionalSpace Topo
   propLogic7TZYYRTXJ2KD _ _ _ _ factC4HFFYA3SET3 factFGI4KZXZFY7K factGPTAKFMAMJB3 (fun _ _ _ ↦ «conditional_rule.countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional» (X := (TopologyByExample.CompactCubes)))
 theorem factEIUP33AT2JFL : ¬(ZeroDimensionalSpace TopologyByExample.CompactCubes) :=
   propLogicHXGCY2TARWSJ _ _ _ fact5YCSBW54YGO7 factT5PGSBOO25PM (fun _ _ ↦ «conditional_rule.zero-dimensional-lindelof-implies-dim-at-most-one» (X := (TopologyByExample.CompactCubes)))
+theorem factUMH54C4ZSRBV : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.CompleteErdosInfinity) := TopologyByExample.CompleteErdosInfinity.not_abelianHomeomorphismGroup
 theorem factFY4VWGKKMUB7 : TopologyByExample.HasDispersionPoint TopologyByExample.CompleteErdosInfinity := inferInstance
 theorem factGEPZMTEAUULP : TopologyByExample.BiconnectedSpace TopologyByExample.CompleteErdosInfinity :=
   propLogicOVQ5B3QYRHE2 _ _ factFY4VWGKKMUB7 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (TopologyByExample.CompleteErdosInfinity)))
-theorem factRWUKDKPIDJHH : ¬(TopologyByExample.RigidSpace TopologyByExample.CompleteErdosInfinity) := TopologyByExample.PolishSpaces.completeErdosDispersion_not_rigid
 theorem factRJ5ZWTZ5Q2ID : ¬(Subsingleton TopologyByExample.CompleteErdosInfinity) :=
-  propLogicBTI3WTX5LYSO _ _ factRWUKDKPIDJHH (fun _ ↦ «conditional_rule.subsingleton-implies-rigid» (X := (TopologyByExample.CompleteErdosInfinity)))
+  propLogicBTI3WTX5LYSO _ _ factUMH54C4ZSRBV (fun _ ↦ «conditional_rule.subsingleton-implies-abelian-homeomorphism-group» (X := (TopologyByExample.CompleteErdosInfinity)))
 theorem factC32BEJKAKCA5 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.CompleteErdosInfinity) :=
   propLogicNXLAYIACK4BU _ _ _ factGEPZMTEAUULP factRJ5ZWTZ5Q2ID (fun _ _ ↦ «conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := (TopologyByExample.CompleteErdosInfinity)))
 theorem factYGLOMGWWZNAP : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompleteErdosInfinity := inferInstance
@@ -754,6 +757,7 @@ theorem factOGXKZLBEGCID : TopologyByExample.PunctiformSpace TopologyByExample.C
   propLogicILAKSUV5ZV37 _ _ _ factKSEZP3XQ5W42 factGEPZMTEAUULP (fun _ _ ↦ «conditional_rule.biconnected-t2-implies-punctiform» (X := (TopologyByExample.CompleteErdosInfinity)))
 theorem factWLLP7L6CZMAL : TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.CompleteErdosInfinity :=
   propLogicVWKSLQRFF7X5 _ _ _ _ _ factCBK2L5ZTFLMD factKSEZP3XQ5W42 factOGXKZLBEGCID factRJ5ZWTZ5Q2ID (fun _ _ _ h4 ↦ «conditional_rule.connected-t2-punctiform-not-nlc-implies-subsingleton» (X := (TopologyByExample.CompleteErdosInfinity)) (h4 := h4))
+theorem factRWUKDKPIDJHH : ¬(TopologyByExample.RigidSpace TopologyByExample.CompleteErdosInfinity) := TopologyByExample.PolishSpaces.completeErdosDispersion_not_rigid
 theorem factMFEDOZNEP6IZ : TopologicalSpace.SeparableSpace TopologyByExample.CompleteErdosInfinity :=
   propLogic2ONNXVYZFURY _ _ factNRP4OC3XQU7A (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.CompleteErdosInfinity)))
 theorem factOHDXB27XANVC : ¬(TotallyDisconnectedSpace TopologyByExample.CompleteErdosInfinity) :=

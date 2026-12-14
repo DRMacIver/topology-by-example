@@ -1,0 +1,38 @@
+\chapter{Symmetry, Homeomorphism Groups, and Homogeneity}
+\label{chap:symmetry}
+
+\section{The homeomorphism-group hierarchy}
+
+For any space $X$, let $\Homeo(X)$ denote its group of autohomeomorphisms. Even when $X$ has a
+dispersion point $p$---which every autohomeomorphism must fix---the group $\Homeo(X)$ can vary
+widely in size and algebraic structure. Four properties in our core classify $\Homeo(X)$ into seven
+mutually exclusive strata:
+\begin{itemize}
+  \item \emph{Rigid} ($\mathrm{Rig}$): $|\Homeo(X)| = 1$;
+  \item \emph{Finite non-trivial abelian} ($\mathrm{FinH} \land \neg\mathrm{Rig} \land \mathrm{AbH}$),
+    e.g.\ $\mathbb{Z}/2\mathbb{Z}$;
+  \item \emph{Finite non-abelian} ($\mathrm{FinH} \land \neg\mathrm{AbH}$), e.g.\ $S_3$;
+  \item \emph{Countably infinite abelian} ($\mathrm{CntH} \land \neg\mathrm{FinH} \land \mathrm{AbH}$);
+  \item \emph{Countably infinite non-abelian} ($\mathrm{CntH} \land \neg\mathrm{FinH} \land \neg\mathrm{AbH}$);
+  \item \emph{Uncountable abelian} ($\neg\mathrm{CntH} \land \mathrm{AbH}$);
+  \item \emph{Uncountable non-abelian} ($\neg\mathrm{CntH} \land \neg\mathrm{AbH}$).
+\end{itemize}
+
+This $5 \times 7$ grid (five dimension strata crossed with seven homeomorphism-group strata)
+accounts for all \BpDispCandCount\ candidate profiles carrying a dispersion point.
+
+\section{Homeomorphism fixed points and homogeneity}
+
+A space has the \emph{homeomorphism fixed-point property} ($\mathrm{HFPP}$) if every
+autohomeomorphism fixes at least one point. Because every autohomeomorphism of a nondegenerate
+$T_1$ space with a dispersion point $p$ fixes $p$, we have $\mathrm{Disp} \Rightarrow \mathrm{HFPP}$
+and hence $\mathrm{Disp} \Rightarrow \neg\mathrm{Hom}$. In particular, both homogeneity
+($\mathrm{Hom}$) and countable dense homogeneity ($\mathrm{CDH}$) are confined strictly to the
+dispersion-free side of the classification.
+
+On a Polish space without isolated points, the Effros microtransitivity theorem implies that any
+homogeneous space has uncountably many autohomeomorphisms ($\mathrm{Hom} \Rightarrow \neg\mathrm{CntH}$).
+Countable dense homogeneity strengthens homogeneity by requiring that any two countable dense
+subsets be carried to one another by a homeomorphism. Whether a nondegenerate biconnected
+$\mathrm{CDH}$ Polish space can exist at all (a strengthening of Lipham's question), and whether
+any such space must be finite-dimensional, sit at the centre of the dispersion-free frontier.

@@ -128,6 +128,7 @@ import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
+import TopologyByExample.Theorems.LiphamSeedProfiles
 import TopologyByExample.Theorems.LowerSetTopology
 import TopologyByExample.Theorems.MediumCluster2MainClosures
 import TopologyByExample.Theorems.MediumCluster7MainClosures
@@ -150,6 +151,9 @@ import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PointGames
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PolishSpacesClassic2
 import TopologyByExample.Theorems.PolishSpacesProperties
@@ -6166,9 +6170,7 @@ private theorem factK35FOIOSEVZH : ¬(CompletelyNormalSpace TopologyByExample.Co
   propLogicNDFIW4KYMVYV _ _ _ factLBGLDWBDFKGA factR4J3U5QU2WRH (fun _ _ ↦ «conditional_rule.hyperconnected-completely-normal-implies-hereditarily-connected» (X := (TopologyByExample.CompactUltrafilterTopology)))
 private theorem factZGHRTS237PD4 : CountablyCompactSpace TopologyByExample.CompactUltrafilterTopology :=
   propLogic2ONNXVYZFURY _ _ factJNXSGGVEHLTR (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem factP3MYNFAO7PV5 : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.CompactUltrafilterTopology := TopologyByExample.SinglePointUnique.ultra
-private theorem factOYCGY24IEWD3 : ¬(FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) :=
-  propLogicT6Q6UI2ZKA6R _ _ _ factP3MYNFAO7PV5 factNI37GOQOQQ7V (fun _ _ ↦ «conditional_rule.first-countable-unique-sequential-limits-implies-t2» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem factOYCGY24IEWD3 : ¬(FirstCountableTopology TopologyByExample.CompactUltrafilterTopology) := TopologyByExample.LiphamSpaces.compactUltrafilter_not_firstCountable
 private theorem factD3PGPWY67C2O : ¬(PerfectlyNormalSpace TopologyByExample.CompactUltrafilterTopology) :=
   propLogic35ABAMOZBBM3 _ _ _ factZGHRTS237PD4 factOYCGY24IEWD3 (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.CompactUltrafilterTopology)))
 private theorem factTKQJBYWBBUQ2 : PreconnectedSpace TopologyByExample.CompactUltrafilterTopology :=
@@ -6180,22 +6182,24 @@ private theorem factDXT7AWEA5API : ¬(TopologyByExample.ArcConnectedSpace Topolo
   propLogicNXLAYIACK4BU _ _ _ factJEZHL2CDJRLC factPFGRY6W75KIM (fun _ _ ↦ «conditional_rule.countable-arc-connected-implies-subsingleton» (X := (TopologyByExample.CompactUltrafilterTopology)))
 private theorem fact5EOI2KNJL6MO : ¬(LocallyPathConnectedSpace TopologyByExample.CompactUltrafilterTopology) :=
   propLogicZZGHTQPGM6GV _ _ _ factTKQJBYWBBUQ2 factXPSOWFCI4ZZF (fun _ _ ↦ «conditional_rule.connected-locally-path-connected-implies-path-connected» (X := (TopologyByExample.CompactUltrafilterTopology)))
-private theorem factO5ESRECQNEXB : ¬(TopologyByExample.CWComplexSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogicYBXLQPAK6EFF _ _ _ factJNXSGGVEHLTR fact7EG2LOF4NGMP (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-locally-compact» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem factZF5AZYO2DW6L : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) :=
+  propLogicBTI3WTX5LYSO _ _ factOYCGY24IEWD3 (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (TopologyByExample.CompactUltrafilterTopology)))
 private theorem factZS2POZJSLIZ4 : ¬(DiscreteTopology TopologyByExample.CompactUltrafilterTopology) :=
-  propLogicBTI3WTX5LYSO _ _ factO5ESRECQNEXB (fun _ ↦ «conditional_rule.discrete-implies-cw-complex» (X := (TopologyByExample.CompactUltrafilterTopology)))
+  propLogicHSOW4744KAQM _ _ factZF5AZYO2DW6L (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.CompactUltrafilterTopology)))
 private theorem factOJWAIZ3TKQLY : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactUltrafilterTopology) :=
   propLogic35ABAMOZBBM3 _ _ _ factUBYCVOR5VWFN factZS2POZJSLIZ4 (fun _ _ ↦ «conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (TopologyByExample.CompactUltrafilterTopology)))
 private theorem factYYHATWJ4M7RS : ¬(TotallyDisconnectedSpace TopologyByExample.CompactUltrafilterTopology) :=
   propLogic35ABAMOZBBM3 _ _ _ factTKQJBYWBBUQ2 factPFGRY6W75KIM (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.CompactUltrafilterTopology)))
 private theorem fact3WGPCZKINPC4 : ¬(TotallySeparatedSpace TopologyByExample.CompactUltrafilterTopology) :=
   propLogicBTI3WTX5LYSO _ _ factNI37GOQOQQ7V (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem factJPGSGQFRC2ER : TopologicalSpace.SeparableSpace TopologyByExample.CompactUltrafilterTopology :=
+  propLogic2ONNXVYZFURY _ _ factJEZHL2CDJRLC (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.CompactUltrafilterTopology)))
+private theorem factZ6XC5MISDT5G : ¬(SecondCountableTopology TopologyByExample.CompactUltrafilterTopology) :=
+  propLogicBTI3WTX5LYSO _ _ factOYCGY24IEWD3 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.CompactUltrafilterTopology)))
 private theorem factE2HJOUP6O6RP : ¬(ZeroDimensionalSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogic35ABAMOZBBM3 _ _ _ factTKQJBYWBBUQ2 factJGP3ZIRSQ5T7 (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.CompactUltrafilterTopology)))
+  propLogic5KWLIOTEXS7A _ _ _ _ factRFJFGACROO7K factJPGSGQFRC2ER factZ6XC5MISDT5G (fun _ _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-separable-implies-second-countable» (X := (TopologyByExample.CompactUltrafilterTopology)))
 private theorem fact6C5TNIQKYEIA : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CompactUltrafilterTopology) :=
   propLogic6TT244Z4V2LU _ _ _ _ factUBYCVOR5VWFN factMGD5Q422RDHI factLTSCEMU6WBTX (fun _ h2 _ ↦ «conditional_rule.biconnected-not-dispersion-scattered-implies-finite» (X := (TopologyByExample.CompactUltrafilterTopology)) (h2 := h2))
-private theorem factZF5AZYO2DW6L : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CompactUltrafilterTopology) :=
-  propLogicHSOW4744KAQM _ _ factNI37GOQOQQ7V (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.CompactUltrafilterTopology)))
 private theorem factKCOKJRSQ6QMN : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompactUltrafilterTopology) :=
   propLogicHSOW4744KAQM _ _ factZF5AZYO2DW6L (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.CompactUltrafilterTopology)))
 private theorem factQTQSNGWCZBSD : TopologyByExample.CountablyParacompactSpace TopologyByExample.CompactUltrafilterTopology :=
