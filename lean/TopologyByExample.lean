@@ -461,6 +461,7 @@ public import TopologyByExample.Spaces.MarkedWordSpace
 public import TopologyByExample.Spaces.NonseparableRigidCW
 public import TopologyByExample.Spaces.PseudoArcNotPseudoContractible
 public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
+public import TopologyByExample.Spaces.RSWHomeoGroup
 public import TopologyByExample.Spaces.RigidCubeQuotient.Properties
 public import TopologyByExample.Spaces.RigidCubeQuotient.Puncture
 public import TopologyByExample.Spaces.RigidTreeProperties
@@ -1054,6 +1055,7 @@ public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 public import TopologyByExample.Theorems.HajnalFreeSet
 public import TopologyByExample.Theorems.HurewiczSquare.Main
 public import TopologyByExample.Theorems.IncidenceRealisation
+public import TopologyByExample.Theorems.IsolatedPointHomeoGroups
 public import TopologyByExample.Theorems.LindelofSequentialSubcover
 public import TopologyByExample.Theorems.LindelofSubparacompact
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
