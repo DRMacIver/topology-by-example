@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10881
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.WellOrderTails.op10881
+notes: >-
+  Use the upper-set topology on a well-order of cardinality larger than the
+  power set of the reals. Each subset is compact by its least element.
+  Homeomorphisms preserve the order, and every basis contains every principal
+  tail.
