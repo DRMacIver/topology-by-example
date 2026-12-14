@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1458
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CodedFans.op1458
+notes: >-
+  Take the pointwise function space itself as the frame. In the coded variant
+  of the one-point method of Leiderman (1988), the predecessor tests from 0440
+  make this frame Kσδ. Every countable cover has a piece containing an
+  infinite fan on which a continuous function is unbounded.
