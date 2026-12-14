@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7342
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.BingCone.op7342
+notes: >-
+  The uniform cone over Bing's Example H is contractible and, like its base, perfectly normal. It is
+  not metacompact, because Example H is a closed subspace and is not metacompact. The proof combines
+  existing library theorems with no set-theoretic hypothesis. Claude Opus 5.5 wrote the proof; a
+  separate Claude Opus 5.5 session reviewed the mathematics and the Lean.
