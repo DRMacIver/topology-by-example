@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10221
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SharedPeak.op10221
+notes: >-
+  Take two minimal points, each below a private maximal point and a shared
+  maximal point. The maximal successors distinguish the order, making the
+  upper-set topology semiregular. A monotone self-map fixes the shared point
+  or a point on an arm containing its image. The two minimal points are closed
+  but every neighbourhood of either contains the shared point.
