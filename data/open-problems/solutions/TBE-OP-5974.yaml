@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5974
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ErdosInversion.op5974
+notes: >-
+  No. Rational Erdős space is totally separated, homogeneous and meagre in
+  itself. Continuity of compact-open inversion would imply local compactness and
+  therefore the Baire property.

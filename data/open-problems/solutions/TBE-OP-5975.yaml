@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5975
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5975.disproved
+notes: >-
+  No. Compact subsets have bounded coordinate projections. A finite change
+  beyond any prescribed prefix escapes that bound while staying in the same
+  orbit. The clopen swap obstruction then rules out continuous inversion.
