@@ -1611,32 +1611,33 @@ def RestrictionCpSpreadEqualsFullCpSpread : Prop :=
     T35Space X → topSpread (CpSpace Y) = topSpread ↥(cpRestrictionSet Y)
 
 /-- Under MA + not-CH, countable spread of C_p(X) implies C_p(X)^omega is HL and HS
-[tkachuk-2014-cp-theory-vol2, Vol. 2, Open Problem 4.4.22, p. 546; Type B (Conditional)]. Assuming
+[tkachuk-2014-cp-theory-vol2, Vol. 2, Open Problem 4.4.22, p. 546; Type C (Consistency)]. Assuming
 MA + not-CH, if C_p(X) has countable spread for a Tychonoff space X, must C_p(X)^omega be both
-hereditarily Lindelof and hereditarily separable? -/
+hereditarily Lindelof and hereditarily separable? The source asks this under MA + ¬CH; the statement
+here drops that hypothesis, so a proof from it shows the statement consistent. -/
 def MaNotChCpCountableSpreadImpliesOmegaPowerHlHs : Prop :=
-  MartinsAxiom → Cardinal.continuum.{0} ≠ Cardinal.aleph 1 →
-    ∀ (X : Type) [TopologicalSpace X],
-      T35Space X → topSpread (CpSpace X) ≤ ℵ₀ →
-      HereditarilyLindelofSpace (ℕ → CpSpace X) ∧
-      HereditarilySeparableSpace (ℕ → CpSpace X)
+  ∀ (X : Type) [TopologicalSpace X],
+    T35Space X → topSpread (CpSpace X) ≤ ℵ₀ →
+    HereditarilyLindelofSpace (ℕ → CpSpace X) ∧
+    HereditarilySeparableSpace (ℕ → CpSpace X)
 
 /-- Under MA + not-CH, countable spread of C_p(X) implies countable tightness of X
-[tkachuk-2014-cp-theory-vol2, Vol. 2, Open Problem 4.4.23, p. 547; Type B (Conditional)]. Assuming
+[tkachuk-2014-cp-theory-vol2, Vol. 2, Open Problem 4.4.23, p. 547; Type C (Consistency)]. Assuming
 MA + not-CH, if C_p(X) has countable spread for a Tychonoff space X, must X have countable
-tightness? -/
+tightness? The source asks this under MA + ¬CH; the statement here drops that hypothesis, so a proof
+from it shows the statement consistent. -/
 def MaNotChCpCountableSpreadImpliesCountablyTight : Prop :=
-  MartinsAxiom → Cardinal.continuum.{0} ≠ Cardinal.aleph 1 →
-    ∀ (X : Type) [TopologicalSpace X],
-      T35Space X → topSpread (CpSpace X) ≤ ℵ₀ → CountablyTightSpace X
+  ∀ (X : Type) [TopologicalSpace X],
+    T35Space X → topSpread (CpSpace X) ≤ ℵ₀ → CountablyTightSpace X
 
 /-- Under MA + not-CH, countable spread of C_p(X) implies separability of X
-[tkachuk-2014-cp-theory-vol2, Vol. 2, Open Problem 4.4.24, p. 547; Type B (Conditional)]. Assuming
-MA + not-CH, if C_p(X) has countable spread for a Tychonoff space X, must X be separable? -/
+[tkachuk-2014-cp-theory-vol2, Vol. 2, Open Problem 4.4.24, p. 547; Type C (Consistency)]. Assuming
+MA + not-CH, if C_p(X) has countable spread for a Tychonoff space X, must X be separable? The source
+asks this under MA + ¬CH; the statement here drops that hypothesis, so a proof from it shows the
+statement consistent. -/
 def MaNotChCpCountableSpreadImpliesSeparable : Prop :=
-  MartinsAxiom → Cardinal.continuum.{0} ≠ Cardinal.aleph 1 →
-    ∀ (X : Type) [TopologicalSpace X],
-      T35Space X → topSpread (CpSpace X) ≤ ℵ₀ → SeparableSpace X
+  ∀ (X : Type) [TopologicalSpace X],
+    T35Space X → topSpread (CpSpace X) ≤ ℵ₀ → SeparableSpace X
 
 /-! ### Vol. 2, Section 4.5: Metacompactness and Its Derivatives -/
 

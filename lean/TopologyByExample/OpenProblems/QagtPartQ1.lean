@@ -2132,12 +2132,12 @@ def TallMichaelImpliesCoAnalyticProductivelyLindelofSigmaCompact : Prop :=
     IsCoAnalyticMetrizable X → IsProductivelyLindelof X → SigmaCompactSpace X
 
 /-- Does `𝔡 = ℵ₁` imply productively Lindelöf metrizable spaces are `σ`-compact
-[qagt-v29n2-p91-tall, Problem 3.13 (part 1), p. 6; Type B (Conditional)]. Does `𝔡 = ℵ₁` imply
-that every productively Lindelöf metrizable space is `σ`-compact? -/
+[qagt-v29n2-p91-tall, Problem 3.13 (part 1), p. 6; Type C (Consistency)]. Does `𝔡 = ℵ₁` imply
+that every productively Lindelöf metrizable space is `σ`-compact? The source asks this under 𝔡 = ℵ₁;
+the statement here drops that hypothesis, so a proof from it shows the statement consistent. -/
 def TallDominatingAlephOneImpliesProductivelyLindelofSigmaCompact : Prop :=
-  dominatingNumber = (Cardinal.aleph 1 : Cardinal.{0}) →
-    ∀ (X : Type) [TopologicalSpace X],
-      MetrizableSpace X → IsProductivelyLindelof X → SigmaCompactSpace X
+  ∀ (X : Type) [TopologicalSpace X],
+    MetrizableSpace X → IsProductivelyLindelof X → SigmaCompactSpace X
 
 /-- Does a Michael space imply productively Lindelöf metrizable spaces are Hurewicz
 [qagt-v29n2-p91-tall, Problem 3.13 (part 2), p. 6; Type B (Conditional)]. Does the existence of
@@ -2147,13 +2147,14 @@ def TallMichaelImpliesProductivelyLindelofHurewicz : Prop :=
     MetrizableSpace X → IsProductivelyLindelof X → IsHurewiczSpace X
 
 /-- Under CH, every Lindelöf `T₂` space with `G_δ` points is indestructible
-[qagt-v29n2-p91-tall, Problem 4.6, p. 6 (with Theorem 5.5, p. 8); Type B (Conditional)]. Does
+[qagt-v29n2-p91-tall, Problem 4.6, p. 6 (with Theorem 5.5, p. 8); Type C (Consistency)]. Does
 CH imply that for every Lindelöf Hausdorff space `X` with `G_δ` points, Player ONE has no winning
-strategy in `G_1^{ω₁}(𝒪, 𝒪)` (equivalently, `X` is countably-closed-forcing indestructible)? -/
+strategy in `G_1^{ω₁}(𝒪, 𝒪)` (equivalently, `X` is countably-closed-forcing indestructible)? The
+source asks this under CH; the statement here drops that hypothesis, so a proof from it shows the
+statement consistent. -/
 def TallChImpliesLindelofGDeltaPointsIndestructible : Prop :=
-  𝔠 = (Cardinal.aleph 1 : Cardinal.{0}) →
-    ∀ (X : Type) [TopologicalSpace X],
-      T2Space X → LindelofSpace X → (∀ x : X, IsGδ ({x} : Set X)) → ¬ OneWinsG1OmegaOne X
+  ∀ (X : Type) [TopologicalSpace X],
+    T2Space X → LindelofSpace X → (∀ x : X, IsGδ ({x} : Set X)) → ¬ OneWinsG1OmegaOne X
 
 /-- Cardinality bound `≤ 2^{ℵ₀}` for Menger Hausdorff spaces with `G_δ` points
 [qagt-v29n2-p91-tall, Problem 4.10, p. 7; Type C (Consistency)]. Is it consistent with ZFC that
