@@ -1,0 +1,12 @@
+problem_id: TBE-OP-7514
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6655.Cocountable.op7514
+notes: >-
+  Take the finite support extension of the reals with the cocountable topology. The original
+  space embeds as an open subspace, and the extension preserves the P-space property and
+  anticompactness.

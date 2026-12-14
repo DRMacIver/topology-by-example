@@ -1,0 +1,12 @@
+problem_id: TBE-OP-7866
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6700.SolomonFacts.op7866
+notes: >-
+  Join the list space of TBE-OP-6700 to a Knaster–Kuratowski bouquet over Solomon’s space at
+  their dispersion points. The index space embeds as a closed subspace and the list space is a
+  retract.

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-7607
+resolution: disproved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6717.op7607
+notes: >-
+  A compact Hausdorff space that fails sequential compactness has at least 2^ℵ₁ points, hence
+  at least continuum many.

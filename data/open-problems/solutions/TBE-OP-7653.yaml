@@ -1,0 +1,12 @@
+problem_id: TBE-OP-7653
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code / Codex"
+model: "Claude Fable 5.2 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SigmaGroup.op7653
+notes: >-
+  Take the subgroup of a large Boolean cube consisting of the elements with countable
+  support. This uses Lucas Wiman’s formalization of the countable-support group. The
+  group is countably compact and fails to be Lindelöf.

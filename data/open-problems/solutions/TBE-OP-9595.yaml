@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9595
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code / Codex"
+model: "Claude Fable 5.2 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.InitialSegmentCantor.op9595
+notes: >-
+  Inject the first uncountable ordinal into Cantor space and refine the induced topology
+  by declaring initial segments open. Every subspace is separable, while the countable
+  initial segments cover the space without a countable subcover.

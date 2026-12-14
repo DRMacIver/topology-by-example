@@ -1,0 +1,11 @@
+problem_id: TBE-OP-10296
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6720.Small.op10296
+notes: >-
+  Use the Erdős star from TBE-OP-6720 with the discrete power set of the reals as labels. This
+  metrizable space of size 2^𝔠 is realcompact and has an uncountable closed discrete subspace.

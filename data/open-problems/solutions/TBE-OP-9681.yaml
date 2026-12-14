@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9681
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6683.ConeCases.op9681
+notes: >-
+  Take the uniform cone over the cocountable real line. The cone contracts to the vertex. Height
+  separates the vertex from the other points, and closed slabs away from the vertex have KC
+  square. Together these give KC square for the cone.

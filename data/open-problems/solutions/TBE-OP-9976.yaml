@@ -1,0 +1,11 @@
+problem_id: TBE-OP-9976
+resolution: disproved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6655.Obstructions.op9976
+notes: >-
+  Without a common specialization, a well-ordering gives a continuous fixed-point-free map. A
+  common specialization lies in no proper open set and yields a contraction.

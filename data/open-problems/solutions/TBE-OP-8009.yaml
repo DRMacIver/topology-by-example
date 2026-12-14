@@ -1,0 +1,12 @@
+problem_id: TBE-OP-8009
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code / Codex"
+model: "Claude Fable 5.2 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HereditaryCovering.op8009
+notes: >-
+  Well-order a set of cardinality two to the continuum and take the lower sets as the
+  open sets. Every nonempty subspace has a least point that is both isolated and dense.
+  Every base contains each principal initial segment.

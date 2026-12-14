@@ -1,0 +1,11 @@
+problem_id: TBE-OP-7328
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6655.Paths.op7328
+notes: >-
+  Use the finite support extension of the sum of the real line and the discrete power set of the
+  reals. Every basis must contain each isolated singleton in the second summand.

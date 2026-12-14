@@ -1,0 +1,12 @@
+problem_id: TBE-OP-7987
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6664.CoarserMetric.op7987
+notes: >-
+  The group of TBE-OP-6664 is submetrizable. One coordinate projection has a nonempty countable
+  fibre. Countably many more coordinates separate a chosen point of that fibre from the other
+  points of the fibre. Translation then separates every pair.

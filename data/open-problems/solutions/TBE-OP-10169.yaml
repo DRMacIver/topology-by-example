@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10169
+resolution: disproved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6655.Obstructions.op10169
+notes: >-
+  The compact saturations of the points of a countable dispersion set cover the space unless
+  some point has no specialization in that set. In the latter case that point is a common
+  specialization and the space is compact.

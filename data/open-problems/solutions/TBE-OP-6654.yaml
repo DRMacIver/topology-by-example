@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6654
+resolution: literature_resolution
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6651.Tree.op6654
+notes: >-
+  A countable tree of finite sequences has clopen separators. The projection argument with
+  incomparable ultrafilters forces every continuous injection to fix each node. See Vaughan,
+  Two spaces homeomorphic to Seq(p), Lemma 2.2 and Corollaries 2.3–2.4, following Kannan and
+  Rajagopalan.

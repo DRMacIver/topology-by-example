@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7440
+resolution: independent
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code / Codex"
+model: "Claude Fable 5.2 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormalCcc.op7440
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormal.models4829
+notes: >-
+  A nonseparable σ-compact space has a nonseparable compact piece. Conversely, compact
+  spaces are weakly locally compact and σ-compact. This transfers Lucas Wiman’s
+  two-model certificate for TBE-OP-4829.

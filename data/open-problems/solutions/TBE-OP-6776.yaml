@@ -1,0 +1,12 @@
+problem_id: TBE-OP-6776
+resolution: disproved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6683.op6776
+notes: >-
+  The diagonal image of a compact neighbourhood is closed in the square. Separating an
+  off-diagonal pair from that image gives disjoint neighbourhoods of the two points. The
+  resulting σ-compact locally compact Hausdorff space has the required property.

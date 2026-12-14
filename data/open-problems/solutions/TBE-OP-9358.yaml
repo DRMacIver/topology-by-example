@@ -1,0 +1,11 @@
+problem_id: TBE-OP-9358
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6655.Discrete.op9358
+notes: >-
+  Adjoin vertices indexed by the finite subsets of the discrete double power set of the reals.
+  The minimal open neighborhoods are regular open, and compact subsets are finite.

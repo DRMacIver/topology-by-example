@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7646
+resolution: independent
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code / Codex"
+model: "Claude Fable 5.2 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormalCcc.op7646
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormal.models4827
+notes: >-
+  In a countably compact perfectly normal space, failure of hereditary separability
+  yields a closed nonseparable subspace. The resulting equivalence transfers Lucas
+  Wiman’s two-model certificate for TBE-OP-4827.

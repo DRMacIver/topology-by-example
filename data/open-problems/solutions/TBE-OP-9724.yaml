@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9724
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6672.ProductBase.op9724
+notes: >-
+  Attach a dense open copy of the rigid tree from TBE-OP-6651 to the power of the discrete
+  natural numbers indexed by the unit interval. Local rigidity forces every homeomorphism to be
+  the identity. The original product is a closed retract.

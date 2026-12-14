@@ -1,0 +1,12 @@
+problem_id: TBE-OP-8414
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6700.BetaFacts.op8414
+notes: >-
+  The bouquet over the ultrafilter space of the natural numbers gives the required copy of the
+  Stone–Čech compactification in the wedge with the list space. The common vertex is a
+  dispersion point.
