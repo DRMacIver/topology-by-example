@@ -21,7 +21,7 @@ from .expand_open_problems import (
 from .open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions
 
 PROFILE_PREFIXES = tuple(module.removesuffix("s") for module in MINED_SUPPLEMENTS
-                         if module.endswith("Profiles"))
+                         if module.endswith("Profiles")) + ("Curated100Frontier",)
 CELL = re.compile(r"Partial-match space cell \(([\w-]+) / ([\w-]+)\)")
 EXISTS = "∃ (X : Type) (_ : TopologicalSpace X), "
 
