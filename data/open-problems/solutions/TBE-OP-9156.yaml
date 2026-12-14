@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9156
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactSheets.op9156
+notes: >-
+  Glue countably many copies of βℕ along their shared isolated points, treating ℕ as
+  discrete. The compact open copies force every convergent sequence to be eventually
+  constant. Every neighbourhood of one copy of a free ultrafilter has all its copies in
+  its closure. No finite collection of sheets covers this closure.
