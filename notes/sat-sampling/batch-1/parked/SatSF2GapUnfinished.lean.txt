@@ -1,0 +1,81 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import Mathlib.Order.Interval.Set.OrdConnectedComponent
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Topology.Connected.PathConnected
+public import TopologyByExample.Theorems.ArcConnectedness
+
+/-!
+# The unit interval with cofinite gaps
+
+For a set `K ⊆ [0, 1]`, the *gaps* of `K` are the order-connected components of its complement.
+`TopologyByExample.GapSpace K` is the set `[0, 1]` with the topology in which `U` is open when
+
+* `U` is open in the usual topology of `[0, 1]`,
+* for every `y ∈ U`, the gap of `y` meets the complement of `U` in a finite set, and
+* whenever a point `x ∈ U` is a limit point of a gap `G` outside `G`, the whole of `G` lies in `U`.
+
+So a gap carries the cofinite topology and every neighbourhood of an endpoint of a gap contains the
+whole gap. The identity from `[0, 1]` is a continuous bijection, which gives compactness,
+connectedness and arc connectedness at once.
+
+This file was written by Claude (Anthropic's AI model) working under the direction of David R.
+MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+
+open Set Filter Topology unitInterval
+
+namespace TopologyByExample
+
+/-- The gap of `K` through `x`: the order-connected component of `x` in the complement of `K`
+(empty when `x ∈ K`). -/
+def gap (K : Set I) (x : I) : Set I := ordConnectedComponent Kᶜ x
+
+/-- The unit interval with the topology in which the gaps of `K` carry the cofinite topology and
+neighbourhoods of the endpoints of a gap contain the gap. -/
+def GapSpace (_K : Set I) : Type := I
+
+namespace GapSpace
+
+variable (K : Set I)
+
+instance : TopologicalSpace (GapSpace K) where
+  IsOpen U := IsOpen (U : Set I) ∧ (∀ y ∈ (U : Set I), (gap K y \ U).Finite) ∧
+    ∀ x ∈ (U : Set I), ∀ y, x ∈ closure (gap K y) → x ∉ gap K y → gap K y ⊆ U
+  isOpen_univ := ⟨isOpen_univ, fun y _ ↦ by simp, fun x _ y _ _ ↦ subset_univ _⟩
+  isOpen_inter s t hs ht := by
+    refine ⟨hs.1.inter ht.1, fun y hy ↦ ?_, fun x hx y hxy hxg ↦ ?_⟩
+    · have := (hs.2.1 y hy.1).union (ht.2.1 y hy.2)
+      refine this.subset ?_
+      intro z hz
+      by_cases h : z ∈ s
+      · exact Or.inr ⟨hz.1, fun h' ↦ hz.2 ⟨h, h'⟩⟩
+      · exact Or.inl ⟨hz.1, h⟩
+    · exact subset_inter (hs.2.2 x hx.1 y hxy hxg) (ht.2.2 x hx.2 y hxy hxg)
+  isOpen_sUnion S hS := by
+    refine ⟨isOpen_sUnion fun U hU ↦ (hS U hU).1, fun y ⟨U, hUS, hyU⟩ ↦ ?_,
+      fun x ⟨U, hUS, hxU⟩ y hxy hxg ↦ ?_⟩
+    · exact ((hS U hUS).2.1 y hyU).subset fun z hz ↦ ⟨hz.1, fun h ↦ hz.2 ⟨U, hUS, h⟩⟩
+    · exact ((hS U hUS).2.2 x hxU y hxy hxg).trans (subset_sUnion_of_mem hUS)
+
+/-- The identity from the unit interval to the gap space. -/
+def toGap : I → GapSpace K := id
+
+theorem continuous_toGap : Continuous (toGap K) := continuous_def.2 fun _ hU ↦ hU.1
+
+instance : CompactSpace (GapSpace K) :=
+  ⟨by simpa [toGap, range_id] using (isCompact_univ (X := I)).image (continuous_toGap K)⟩
+
+instance : ConnectedSpace (GapSpace K) :=
+  (show Function.Surjective (toGap K) from fun x ↦ ⟨x, rfl⟩).connectedSpace (continuous_toGap K)
+
+end GapSpace
+
+end TopologyByExample
