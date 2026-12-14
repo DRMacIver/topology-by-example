@@ -51,6 +51,28 @@ add one); `docs/agents/lean.md`; `../research.md`; your results file and its `.c
   The generator may write several shard files next to `--output`; build the ones that contain your
   records (grep for your declaration names), and delete every scratch file afterwards. If that is too
   large to build in reasonable time, cut it down to the checks of your own records and say so.
+- **Use the triage.** `notes/sat-sampling/batch-1/triage.yaml` (summary: `triage.md`) lists, for each
+  ledger theorem, a proposed record id with `hypotheses` and `conclusion`, whether an existing record
+  already states it (`existing:`: then add nothing), and whether it is a corollary recorded
+  implications already chain to (`follows_from`: then no record, but make sure the statements it
+  follows from are recorded or in your parcel). The triage is bookkeeping by another agent: check
+  each entry you rely on. Where it says a supporting implication is missing (for example "σ-discrete
+  base ⇒ σ-locally finite base"), that implication is yours if it is in your results file's area.
+- **Lessons from the pilot parcel (T-A).**
+  - Declaration shape: the generator makes a hypothesis an instance binder only when the property's Lean
+    expression is exactly `Name X` (a class applied to the space); anything else (`KOmega b X`, a
+    negation, a `Prop`-valued def) is an explicit argument `(h : ...)`, in the order of `hypotheses`.
+    See `CLASS_EXPR_RE` in `src/topology_by_example/content_lean.py`, and the pilot's records and
+    `lean/TopologyByExample/Wip/SatA.lean` for worked examples.
+  - Definitions not exposed by another module need `import all <Module>` to unfold; private lemmas of
+    other files cannot be reused (copy, or prove afresh).
+  - The Mathlib pin has deprecated names; the build shows them as warnings: use the suggested names.
+  - Scratch check: the generator writes the whole content check (an `--output` file plus a
+    `ScratchSat<Parcel>/` shard directory). Do not build all of it: find the generated `example` blocks
+    for your records (grep the shards for your declaration names), copy them with the file's header,
+    `open`s and universe lines into one small scratch module that imports your Wip modules, and build
+    that. Delete the scratch file and the shard directory afterwards.
+  - Edit files with your editing tools or python, not `sed -i` (macOS `sed` differs).
 - **Budget and staging of results.** Do the short results first and write the hand-back as you go
   (`notes/sat-sampling/batch-1/handbacks/<parcel>.md`): a long classical proof that will not fit a
   parcel-sized effort is left as a clearly marked unfinished Wip file (no `sorry` in a module you report
