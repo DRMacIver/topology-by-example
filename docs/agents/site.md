@@ -68,6 +68,25 @@ workflow), sharing the computed `Site`; otherwise (a pytest-xdist worker has exe
 thread) they are spawned and receive the `Site` pickled without its renderer and template
 environment (`Site.__getstate__`).
 
+**Memory.** Building the `Site` for the real content takes about 1.3 GB (measured 2026-12-14), and
+each spawned render worker holds a copy. What keeps it there:
+
+- *Derived-value caches are shared between the content views.* `full`, `pub` and `c` are filters
+  of one content; where the same rows follow from two of them, the later one takes the earlier
+  one's caches with `Content.share_derived_caches` (rows, grounded clauses and their pool), so
+  nothing is derived or stored twice. Do not hand caches between views any other way.
+- *Rows of expressions are not kept.* `Content._rows` is a `RowCache`: rows of spaces stay, rows
+  of expressions (one per example of every study) are trimmed after each study is computed and
+  capped at `EXPRESSION_ROWS_KEPT` afterwards. Rendering derives again the few it shows.
+- *Grounded clauses are pooled.* The entries of `Content._combine_cache` differ in a few clauses
+  only, so they share their clauses through `Content._combine_pool`.
+- *Lean sources are read again, not held.* A module read from a file keeps its path and SHA-256,
+  not its bytes; the download of a certificate module is copied from the file, which must still
+  have that digest (`Module.raw_bytes`). After the site is computed each ordinary module releases
+  the text of its proofs (`Module.release_proofs`), and its own page reads them back while it
+  renders (`Module.proofs`, entered by `Site.render_html`). Bodies of definitions stay in memory:
+  other pages show them.
+
 
 **The site lists only what has been proved in Lean; unformalised content never appears in a publishing
 build.** A slice marked `in_progress` is left out of publishing builds entirely (its properties that no
