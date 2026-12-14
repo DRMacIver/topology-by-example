@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10372
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidBlocks.op10372
+notes: >-
+  Use the reversed initial segments of a well-order of the reals above a rigid
+  four-point fork. The upper-set topology is scattered and rigid. Any
+  countable deletion misses a nonsingleton connected block.

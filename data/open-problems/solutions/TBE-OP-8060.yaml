@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8060
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidBlocks.op8060
+notes: >-
+  Use the upper-set topology on the reversed finite initial segments of ℕ,
+  with a rigid four-point fork below all blocks. Block lengths distinguish
+  them and the order distinguishes the fork. Two principal opens intersect in
+  the noncompact union of the blocks.
