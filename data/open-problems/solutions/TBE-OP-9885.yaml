@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9885
+resolution: proved
+date: "2026-12-14"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NoetherianSemiregularNotNormal.op9885
+notes: >-
+  The five-point upper set space of TBE-OP-9426 (minimal points a, b and maximal points c1, c2,
+  c3, with a < c1, a < c2, b < c2 and b < c3) is Noetherian and semiregular but not normal, so
+  it is not completely normal.
