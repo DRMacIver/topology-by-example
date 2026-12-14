@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7660
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidDispersion.op7660
+notes: >-
+  Two additional roots in a rigid tree are limits of the same sequence of
+  children. Their distinct neighbourhood systems prevent a homeomorphism from
+  exchanging them. The compact sets consisting of the sequence and one limit
+  intersect in the noncompact sequence range.

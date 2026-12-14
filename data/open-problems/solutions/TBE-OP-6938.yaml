@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6938
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidDispersion.op6938
+notes: >-
+  Attach a second root to a rigid tree with distinct local cardinal bounds. Its
+  neighbourhoods contain all but finitely many first-level branches. The
+  first-level vertices together with the new root form a compact set missing an
+  accumulation point.

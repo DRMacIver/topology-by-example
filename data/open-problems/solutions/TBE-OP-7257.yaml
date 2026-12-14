@@ -1,0 +1,14 @@
+problem_id: TBE-OP-7257
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidDispersion.op7257
+notes: >-
+  Give the vertices of a tree distinct minimum sizes of accumulating sets. Add a
+  point whose neighbourhoods trace out the dense open sets. This point is
+  inseparable from every old point. Its removal leaves the totally separated
+  tree. Countable sets remain closed, hence compact sets are finite. The
+  alphabet is larger than the power set of the reals.
