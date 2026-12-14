@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11149
+resolved: true
+answer: "false"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11149.not_curated100Frontier11149"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11149.lean"
+notes: >
+  Proves that every homogeneous Noetherian space is extremally disconnected
+  (`TopologyByExample.homogeneous_noetherian_extremallyDisconnected`): homogeneity forces the
+  finitely many irreducible components to be pairwise disjoint, hence clopen, so the closure of
+  every open set is the union of the irreducible components it meets and is therefore open.

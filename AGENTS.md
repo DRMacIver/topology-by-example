@@ -187,6 +187,8 @@ uv run tools/gen_mathlib_crosswalk_check.py [--check]  # regenerate (verify) the
 uv run tools/new_space.py <id> --name "…" --pibase S…          # scaffold a staged space; then --check, --promote
 uv run python -m topology_by_example.site build [--out DIR] [--strict]   # the static site; Lean-verified results only
 (cd lean && lake exe cache get && lake build --wfail)  # build the Lean library (never Mathlib from source)
+uv run tools/lean_cache.py seed                        # new worktree: clone a warm lean/.lake from the closest checkout
+uv run tools/lean_cache.py build [lake args]           # lake build --wfail sharing built modules between worktrees
 (cd lean && lake lint)                                 # environment linters (docBlame, simpNF, ...)
 ```
 
