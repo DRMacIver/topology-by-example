@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2211
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2211.disproved
+notes: >-
+  No. Colour Baire space by nonmeagre classes invariant under eventual equality.
+  Partial graphs containing a graph tail of colour at least n form decreasing
+  closed sets with empty intersection. A finite block argument forces all open
+  enlargements to meet. The equivalence in EllentuckVanDouwen gives the same
+  negative answer for van Douwen’s Omega.
