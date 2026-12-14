@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6389
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ContactProfiles.op6389
+notes: >-
+  Use the incidence graph of S₃ × ℤ with one leaf per point. Finite colour
+  tests give a connected Hausdorff topology in which the graph can be
+  recovered from intersections of neighbourhood closures. Only translations
+  survive as homeomorphisms. A marker colour isolates each one in the compact-
+  open topology. Adjoin a single isolated point. Every homeomorphism fixes it.
+  The countable nontrivial connected component rules out metrizability.
