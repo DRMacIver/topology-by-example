@@ -322,6 +322,25 @@ jobs:
       # Warnings, including Mathlib's standard linter set, are errors. Modules that are up to date
       # replay their stored messages, so an old warning fails the build as a new one does.
       # --fail-fast stops scheduling new modules after the first error, so a failing build ends early.
+      # Fast stand-in for Mathlib's longLine linter (lines containing http are exempt).
+      - name: Long lines in changed Lean files
+        if: steps.scope.outputs.build == 'true'
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          lst = os.path.join(os.environ["RUNNER_TEMP"], "changed-inputs")
+          files = open(lst).read().split() if os.path.exists(lst) else []
+          bad = 0
+          for f in files:
+              if not (f.startswith("lean/") and f.endswith(".lean") and os.path.exists(f)):
+                  continue
+              for n, line in enumerate(open(f, encoding="utf-8"), 1):
+                  line = line.rstrip("\n")
+                  if len(line) > 100 and "http" not in line:
+                      bad += 1
+                      print(f"::error file={f},line={n}::{f}:{n}: line exceeds 100 characters")
+          sys.exit(1 if bad else 0)
+          PY
       - name: lake build --wfail
         id: build
         if: steps.scope.outputs.build == 'true'

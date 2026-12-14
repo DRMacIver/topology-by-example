@@ -32,7 +32,8 @@ onto `[0, 1]`, hence satisfy the fixed-point property by the intermediate value 
 
 Problems `TBE-OP-10592`, `8319`, `8341`, `8358`, `8384`, `8532` and `8546` are credited to the
 earlier pull request #709, as are `8593`, `8602`, `8830`, `8878`, `9026`, `9063`, `9088`, `9101`,
-`9312`, `9401`, `9447`, `9559` and `9717`; the theorems here for all of those ids are alternative proofs.
+`9312`, `9401`, `9447`, `9559` and `9717`; the theorems here for all of those ids are alternative
+proofs.
 
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
