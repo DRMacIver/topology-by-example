@@ -515,11 +515,11 @@ def BoxSigmaProductOmegaOneNonNormalZfc : Prop :=
   ¬ @NormalSpace BoxSigmaOmegaOne boxSigmaOmegaOneTop
 
 /-- CH and paracompactness of the `Σ`-product in `□^{ω₁}(ω + 1)` [encyclopedia-general-topology,
-b-2, p. 40; Type C (Consistency)]: does the Continuum Hypothesis imply that the `Σ`-product in
-`□^{ω₁}(ω + 1)` is paracompact? The source asks this under CH; the statement here drops that
-hypothesis, so a proof from it shows the statement consistent. -/
+b-2, p. 40; Type B (Conditional)]: does the Continuum Hypothesis imply that the `Σ`-product in
+`□^{ω₁}(ω + 1)` is paracompact? -/
 def ChImpliesBoxSigmaProductOmegaOneParacompact : Prop :=
-  @ParacompactSpace BoxSigmaOmegaOne boxSigmaOmegaOneTop
+  (Cardinal.continuum : Cardinal.{0}) = Cardinal.aleph 1 →
+    @ParacompactSpace BoxSigmaOmegaOne boxSigmaOmegaOneTop
 
 /-- Compact spaces cleavable over `ind ≤ n` [encyclopedia-general-topology, b-7, p. 52;
 Type A (ZFC)]: if a compact Hausdorff space `X` is cleavable over a Hausdorff space `Y` with
@@ -1261,17 +1261,17 @@ abbrev IsPContinuumPoint (p : BetaNatRemainder) : Prop :=
 /-! ### 2A. Cardinal Functions, Sequential Compactness, and Box Products -/
 
 /-- No Kurepa trees implying character `≤ ℵ₁` for `ω₁` in first-countable spaces
-[handbook-set-theoretic-topology, Ch. 2, p. 102; Type C (Consistency)]: does the non-existence
+[handbook-set-theoretic-topology, Ch. 2, p. 102; Type B (Conditional)]: does the non-existence
 of an `ℵ₁`-Kurepa tree (`¬KH`) imply that whenever `ω₁` embeds in a first-countable `T₃`
-space `X`, the embedded copy of `ω₁` has a neighborhood base of size at most `ℵ₁` in `X`? The source
-asks this under ¬KH (no ℵ₁-Kurepa tree); the statement here drops that hypothesis, so a proof from
-it shows the statement consistent. -/
+space `X`, the embedded copy of `ω₁` has a neighborhood base of size at most `ℵ₁` in `X`? -/
 def NotKhImpliesCharacterOmegaOneFirstCountable : Prop :=
-  ∀ (X : Type) [TopologicalSpace X] (e : TopologyByExample.OmegaOne → X),
-    RegularSpace X → T1Space X → FirstCountableTopology X → IsEmbedding e →
-    ∃ ℬ : Set (Set X), #ℬ ≤ (Cardinal.aleph 1 : Cardinal.{0}) ∧
-      (∀ U ∈ ℬ, IsOpen U ∧ range e ⊆ U) ∧
-      (∀ W : Set X, IsOpen W → range e ⊆ W → ∃ U ∈ ℬ, U ⊆ W)
+  (¬ ∃ (T : Type) (_ : PartialOrder T) (ht : T → (Cardinal.aleph 1 : Cardinal.{0}).ord.ToType),
+      IsKappaKurepaTree (Cardinal.aleph 1) ht) →
+    ∀ (X : Type) [TopologicalSpace X] (e : TopologyByExample.OmegaOne → X),
+      RegularSpace X → T1Space X → FirstCountableTopology X → IsEmbedding e →
+      ∃ ℬ : Set (Set X), #ℬ ≤ (Cardinal.aleph 1 : Cardinal.{0}) ∧
+        (∀ U ∈ ℬ, IsOpen U ∧ range e ⊆ U) ∧
+        (∀ W : Set X, IsOpen W → range e ⊆ W → ∃ U ∈ ℬ, U ⊆ W)
 
 /-- Spread attainment at singular cardinals of uncountable cofinality above `𝔠`
 [handbook-set-theoretic-topology, Ch. 2, p. 108; Type A (ZFC)]: if `X` is Hausdorff and
@@ -1522,13 +1522,13 @@ def ZfcPointOmegaStarComplementNotCStarEmbedded : Prop :=
   ∃ p : BetaNatRemainder, ¬ IsCStarEmbedded ({p}ᶜ : Set BetaNatRemainder)
 
 /-- Two non-autohomeomorphic `P_𝔠`-points in `βℕ \ ℕ` under `MA + ¬CH`
-[handbook-set-theoretic-topology, Ch. 11, Question 18, p. 550; Type C (Consistency)]: does
+[handbook-set-theoretic-topology, Ch. 11, Question 18, p. 550; Type B (Conditional)]: does
 `MA + ¬CH` imply that there exist two `P_𝔠`-points `p, q ∈ βℕ \ ℕ` such that no
-autohomeomorphism of `βℕ \ ℕ` maps `p` to `q`? The source asks this under MA + ¬CH; the statement
-here drops that hypothesis, so a proof from it shows the statement consistent. -/
+autohomeomorphism of `βℕ \ ℕ` maps `p` to `q`? -/
 def MaImpliesTwoNonAutohomeoPcPointsOmegaStar : Prop :=
-  ∃ p q : BetaNatRemainder, IsPContinuumPoint p ∧ IsPContinuumPoint q ∧
-    ∀ h : BetaNatRemainder ≃ₜ BetaNatRemainder, h p ≠ q
+  MartinsAxiom → (Cardinal.aleph 1 : Cardinal.{0}) < Cardinal.continuum →
+    ∃ p q : BetaNatRemainder, IsPContinuumPoint p ∧ IsPContinuumPoint q ∧
+      ∀ h : BetaNatRemainder ≃ₜ BetaNatRemainder, h p ≠ q
 
 /-- ZFC point of `βℕ \ ℕ` whose every non-principal `βf`-image has character `𝔠`
 [handbook-set-theoretic-topology, Ch. 11, Question 24, p. 550; Type A (ZFC)]: does there exist
@@ -1651,14 +1651,14 @@ def InitialKappaCompactProductiveOnlySingularStrongLimit : Prop :=
     (Cardinal.ord κ).cof < κ ∧ ∀ μ < κ, (2 : Cardinal.{0}) ^ μ < κ
 
 /-- Closed discrete sets as `G_δ`-sets in normal first-countable spaces under `MA + ¬CH`
-[handbook-set-theoretic-topology, Ch. 14, Problem 1.2, p. 617; Type C (Consistency)]: under
+[handbook-set-theoretic-topology, Ch. 14, Problem 1.2, p. 617; Type B (Conditional)]: under
 `MA + ¬CH`, is every closed discrete subset of a normal first-countable `T₁` space a
-`G_δ`-set? The source asks this under MA + ¬CH; the statement here drops that hypothesis, so a proof
-from it shows the statement consistent. -/
+`G_δ`-set? -/
 def MaNotChNormalFirstCountableClosedDiscreteGDelta : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    T1Space X → NormalSpace X → FirstCountableTopology X →
-      ∀ D : Set X, IsClosed D → IsDiscrete D → IsGδ D
+  MartinsAxiom → (Cardinal.aleph 1 : Cardinal.{0}) < Cardinal.continuum →
+    ∀ (X : Type) [TopologicalSpace X],
+      T1Space X → NormalSpace X → FirstCountableTopology X →
+        ∀ D : Set X, IsClosed D → IsDiscrete D → IsGδ D
 
 /-- Collectionwise normality of normal manifolds [handbook-set-theoretic-topology, Ch. 14,
 Problem 2.19, p. 624; Type C (Consistency)]: is it consistent with ZFC that every normal
@@ -1780,14 +1780,15 @@ def LocallyCompactNormalScreenableIsParacompact : Prop :=
     T2Space X → LocallyCompactSpace X → NormalSpace X → IsScreenable X → ParacompactSpace X
 
 /-- Jones's inequality `2^{ℵ₀} < 2^{ℵ₁}` and countably paracompact separable spaces
-[handbook-set-theoretic-topology, Ch. 15, Problem 5(b), p. 704; Type C (Consistency)]: does
+[handbook-set-theoretic-topology, Ch. 15, Problem 5(b), p. 704; Type B (Conditional)]: does
 `2^{ℵ₀} < 2^{ℵ₁}` imply that every countably paracompact separable `T₃` space has no
-uncountable closed discrete subset? The source asks this under 2^ℵ₀ < 2^ℵ₁; the statement here drops
-that hypothesis, so a proof from it shows the statement consistent. -/
+uncountable closed discrete subset? -/
 def JonesInequalityCountablyParacompactSeparableNoUncountableClosedDiscrete : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    RegularSpace X → T1Space X → SeparableSpace X → CountablyParacompactSpace X →
-    ∀ D : Set X, IsClosed D → IsDiscrete D → D.Countable
+  (2 : Cardinal.{0}) ^ (ℵ₀ : Cardinal.{0}) <
+      (2 : Cardinal.{0}) ^ (Cardinal.aleph 1 : Cardinal.{0}) →
+    ∀ (X : Type) [TopologicalSpace X],
+      RegularSpace X → T1Space X → SeparableSpace X → CountablyParacompactSpace X →
+      ∀ D : Set X, IsClosed D → IsDiscrete D → D.Countable
 
 /-- CH, small character, and `ℵ₁`-CWN implying CWN [handbook-set-theoretic-topology, Ch. 15,
 Problem 6(a), p. 704; Type B (Conditional)]: under CH, is every normal `T₁` space of character

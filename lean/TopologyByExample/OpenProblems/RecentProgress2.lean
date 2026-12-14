@@ -2194,9 +2194,9 @@ def KuratowskiIndecomposableContinuumBorelComposantUnionBaire : Prop :=
 
 /-- Tkachenko (after Theorem 2.6, p. 522): Under Martin's Axiom, is every precompact Hausdorff
 abelian group a continuous isomorphic image of a closed subgroup of a product of countably
-compact Hausdorff abelian groups? The source asks this under MA; the statement here drops that
-hypothesis, so a proof from it shows the statement consistent. -/
+compact Hausdorff abelian groups? -/
 def TkachenkoMaPrecompactGroupImageClosedSubgroupProductCC : Prop :=
+  MartinsAxiom →
   ∀ (G : Type) [CommGroup G] [TopologicalSpace G],
     IsTopologicalGroup G → T2Space G → IsPrecompactGroup G →
     ∃ (ι : Type) (K : ι → Type) (_ : ∀ i, CommGroup (K i)) (_ : ∀ i, TopologicalSpace (K i))

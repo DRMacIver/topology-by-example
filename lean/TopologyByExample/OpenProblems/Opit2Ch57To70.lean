@@ -1926,12 +1926,13 @@ def GalwayFourSpaceBottleneckCountable : Prop :=
       (∃ e : ℕ → ℕ, @IsEmbedding ℕ ℕ (t i) s e)
 
 /-- Single measurable cardinal and non-collectionwise-Hausdorff `MCP` spaces
-[pearl-2007-open-problems-ii, Ch. 63, Question 3.1, p. 685; Type C (Consistency)]. Does the
+[pearl-2007-open-problems-ii, Ch. 63, Question 3.1, p. 685; Type B (Conditional)]. Does the
 existence of a measurable cardinal imply the existence of a `T₁` monotonically countably
-paracompact space that is not collectionwise Hausdorff? The source asks this under the existence of
-a measurable cardinal; the statement here drops that hypothesis, so a proof from it shows the
-statement consistent. -/
+paracompact space that is not collectionwise Hausdorff? -/
 def GalwaySingleMeasurableCardinalNonCwhMcp : Prop :=
+  (∃ (κ : Type) (U : Ultrafilter κ),
+    ℵ₀ < #κ ∧ (∀ x : κ, U ≠ pure x) ∧
+    ∀ A : ℕ → Set κ, (∀ n, A n ∈ U) → (⋂ n, A n) ∈ U) →
   ∃ (X : Type) (_ : TopologicalSpace X),
     T2Space X ∧ IsMonotonicallyCountablyParacompact X ∧ ¬ IsCollectionwiseHausdorff X
 

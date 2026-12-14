@@ -1673,11 +1673,10 @@ def KoszmiderZfcPsiCompactFewOperators : Prop :=
 
 /-- Under MA, equal-cardinality small AD families yield isomorphic Banach spaces `C(F(𝒜))`
 [hart-van-mill-simon-2014-recent-progress-iii, Hrušák, Problem 9.6(1) (Koszmider [101]), p. 625;
-Type C (Consistency)]. Assuming Martin's Axiom, if two infinite AD families `𝒜` and `𝒜'` satisfy
-`#𝒜 = #𝒜' < 𝔠`, must `C(F(𝒜))` and `C(F(𝒜'))` be isomorphic as Banach spaces? The source asks this
-under MA; the statement here drops that hypothesis, so a proof from it shows the statement
-consistent. -/
+Type B (Conditional)]. Assuming Martin's Axiom, if two infinite AD families `𝒜` and `𝒜'` satisfy
+`#𝒜 = #𝒜' < 𝔠`, must `C(F(𝒜))` and `C(F(𝒜'))` be isomorphic as Banach spaces? -/
 def KoszmiderMaSmallEqualCardAdIsomorphicCf : Prop :=
+  MartinsAxiom →
   ∀ (𝒜 𝒜' : Set (Set ℕ)) (K K' : Type) [TopologicalSpace K] [TopologicalSpace K']
     (p : K) (p' : K'),
     IsAlmostDisjointFamily 𝒜 → IsAlmostDisjointFamily 𝒜' →
@@ -1689,10 +1688,10 @@ def KoszmiderMaSmallEqualCardAdIsomorphicCf : Prop :=
 
 /-- Under MA, small AD families yield `C(F(𝒜))` isomorphic to its square
 [hart-van-mill-simon-2014-recent-progress-iii, Hrušák, Problem 9.6(2) (Koszmider [101]), p. 625;
-Type C (Consistency)]. Assuming Martin's Axiom, if an infinite AD family `𝒜` satisfies `#𝒜 < 𝔠`,
-must `C(F(𝒜))` be Banach-isomorphic to `C(F(𝒜)) × C(F(𝒜))`? The source asks this under MA; the
-statement here drops that hypothesis, so a proof from it shows the statement consistent. -/
+Type B (Conditional)]. Assuming Martin's Axiom, if an infinite AD family `𝒜` satisfies `#𝒜 < 𝔠`,
+must `C(F(𝒜))` be Banach-isomorphic to `C(F(𝒜)) × C(F(𝒜))`? -/
 def KoszmiderMaSmallAdCfIsomorphicSquare : Prop :=
+  MartinsAxiom →
   ∀ (𝒜 : Set (Set ℕ)) (K : Type) [TopologicalSpace K] (p : K),
     IsAlmostDisjointFamily 𝒜 → #𝒜 < Cardinal.continuum.{0} →
     CompactSpace K → T2Space K →

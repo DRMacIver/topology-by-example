@@ -2721,22 +2721,21 @@ def PearlP35ProductOfLindelofAcrinNonLindelof : Prop :=
 
 /-- Good's `MA + ¬CH` question on locally compact Dowker spaces
 [pearl-2003-topology-proceedings-problems, Contributed Problems P37, p. 50;
-Type C (Consistency)]. Does `MA + ¬CH` imply the existence of a locally compact Dowker
-space? The source asks this under MA + ¬CH; the statement here drops that hypothesis, so a proof
-from it shows the statement consistent. -/
+Type B (Conditional)]. Does `MA + ¬CH` imply the existence of a locally compact Dowker
+space? -/
 def PearlP37MaNotChImpliesLocallyCompactDowker : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X), IsDowkerSpace X ∧ LocallyCompactSpace X
+  MartinsAxiom ∧ (𝔠 : Cardinal.{0}) ≠ (Cardinal.aleph 1 : Cardinal.{0}) →
+    ∃ (X : Type) (_ : TopologicalSpace X), IsDowkerSpace X ∧ LocallyCompactSpace X
 
 /-- Good's `MA + ¬CH` question on countable paracompactness of normal squares
 [pearl-2003-topology-proceedings-problems, Contributed Problems P38, p. 50;
-Type C (Consistency)]. Does `MA + ¬CH` imply that whenever `X` is a normal countably
-paracompact `T₁` space with normal square `X²`, the square `X²` is countably paracompact? The source
-asks this under MA + ¬CH; the statement here drops that hypothesis, so a proof from it shows the
-statement consistent. -/
+Type B (Conditional)]. Does `MA + ¬CH` imply that whenever `X` is a normal countably
+paracompact `T₁` space with normal square `X²`, the square `X²` is countably paracompact? -/
 def PearlP38MaNotChNormalSquareCountablyParacompact : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-    NormalSpace X → T1Space X → CountablyParacompactSpace X →
-    NormalSpace (X × X) → CountablyParacompactSpace (X × X)
+  MartinsAxiom ∧ (𝔠 : Cardinal.{0}) ≠ (Cardinal.aleph 1 : Cardinal.{0}) →
+    ∀ (X : Type) [TopologicalSpace X],
+      NormalSpace X → T1Space X → CountablyParacompactSpace X →
+      NormalSpace (X × X) → CountablyParacompactSpace (X × X)
 
 /-- Good's question on Dowker spaces whose every finite power is Dowker
 [pearl-2003-topology-proceedings-problems, Contributed Problems P39, p. 50; Type A (ZFC)]. Does

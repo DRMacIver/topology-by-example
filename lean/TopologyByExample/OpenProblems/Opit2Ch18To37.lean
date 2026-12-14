@@ -762,32 +762,32 @@ def ArhangelskiiBuzyakovaCompactHusekLeAlephOneSequential : Prop :=
     HasHusekNumberLeAlephOne X → SequentialSpace X
 
 /-- First-countable linearly Lindelöf non-Lindelöf space from `ℵ_ω < 𝔠`
-[pearl-2007-open-problems-ii, Ch. 26 (Pearl), Question 11, p. 230; Type C (Consistency)]. Does
+[pearl-2007-open-problems-ii, Ch. 26 (Pearl), Question 11, p. 230; Type B (Conditional)]. Does
 `ℵ_ω < 𝔠` imply the existence of a first-countable Tychonoff linearly Lindelöf non-Lindelöf
-space? The source asks this under ℵ_ω < 𝔠; the statement here drops that hypothesis, so a proof from
-it shows the statement consistent. -/
+space? -/
 def PavlovAlephOmegaLtCImpliesFirstCountableLinearlyLindelof : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X),
-    T35Space X ∧ FirstCountableTopology X ∧ LinearlyLindelofSpace X ∧ ¬ LindelofSpace X
+  (Cardinal.aleph Ordinal.omega0 : Cardinal.{0}) < Cardinal.continuum.{0} →
+    ∃ (X : Type) (_ : TopologicalSpace X),
+      T35Space X ∧ FirstCountableTopology X ∧ LinearlyLindelofSpace X ∧ ¬ LindelofSpace X
 
 /-- First-countable linearly Lindelöf non-Lindelöf space from `2^(ℵ_ω) = 𝔠`
-[pearl-2007-open-problems-ii, Ch. 26 (Pearl), Question 11, p. 230; Type C (Consistency)]. Does
+[pearl-2007-open-problems-ii, Ch. 26 (Pearl), Question 11, p. 230; Type B (Conditional)]. Does
 `2^(ℵ_ω) = 𝔠` imply the existence of a first-countable Tychonoff linearly Lindelöf non-Lindelöf
-space? The source asks this under 2^ℵ_ω = 𝔠; the statement here drops that hypothesis, so a proof
-from it shows the statement consistent. -/
+space? -/
 def PavlovTwoPowAlephOmegaEqCImpliesFirstCountableLinearlyLindelof : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X),
-    T35Space X ∧ FirstCountableTopology X ∧ LinearlyLindelofSpace X ∧ ¬ LindelofSpace X
+  (2 : Cardinal.{0}) ^ (Cardinal.aleph Ordinal.omega0 : Cardinal.{0}) = Cardinal.continuum.{0} →
+    ∃ (X : Type) (_ : TopologicalSpace X),
+      T35Space X ∧ FirstCountableTopology X ∧ LinearlyLindelofSpace X ∧ ¬ LindelofSpace X
 
 /-- Countable-pseudocharacter linearly Lindelöf non-Lindelöf space from `ℵ_ω < 𝔠`
-[pearl-2007-open-problems-ii, Ch. 26 (Pearl), Question 12, p. 230; Type C (Consistency)]. Does
+[pearl-2007-open-problems-ii, Ch. 26 (Pearl), Question 12, p. 230; Type B (Conditional)]. Does
 `ℵ_ω < 𝔠` imply the existence of a Tychonoff linearly Lindelöf non-Lindelöf space of countable
-pseudocharacter? The source asks this under ℵ_ω < 𝔠; the statement here drops that hypothesis, so a
-proof from it shows the statement consistent. -/
+pseudocharacter? -/
 def PavlovAlephOmegaLtCImpliesCountablePseudocharLinearlyLindelof : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X),
-    T35Space X ∧ topPseudocharacter X ≤ (ℵ₀ : Cardinal.{0}) ∧
-    LinearlyLindelofSpace X ∧ ¬ LindelofSpace X
+  (Cardinal.aleph Ordinal.omega0 : Cardinal.{0}) < Cardinal.continuum.{0} →
+    ∃ (X : Type) (_ : TopologicalSpace X),
+      T35Space X ∧ topPseudocharacter X ≤ (ℵ₀ : Cardinal.{0}) ∧
+      LinearlyLindelofSpace X ∧ ¬ LindelofSpace X
 
 /-- Locally compact first-countable linearly Lindelöf spaces [pearl-2007-open-problems-ii, Ch. 26
 (Pearl), Question 14, p. 230; Type A (ZFC)]. Is every locally compact, first-countable Hausdorff

@@ -347,11 +347,10 @@ def TallCardinalInequalityWitnessNormalitySeparated : Prop :=
 
 /-- Jones's lemma for separable first-countable countably paracompact spaces
 [van-mill-reed-1990-open-problems, Ch. 3 (Tall), Question D6, p. 27; Ch. 4 (Watson), Problem 26, p.
-47; Type C (Consistency)]. Does `2^{ℵ₀} < 2^{ℵ₁}` imply that every separable, first-countable,
-countably paracompact Hausdorff space is collectionwise Hausdorff? The source asks this under 2^ℵ₀ <
-2^ℵ₁; the statement here drops that hypothesis, so a proof from it shows the statement consistent.
--/
+47; Type B (Conditional)]. Does `2^{ℵ₀} < 2^{ℵ₁}` imply that every separable, first-countable,
+countably paracompact Hausdorff space is collectionwise Hausdorff? -/
 def TallSeparableCountablyParacompactCwn : Prop :=
+  (2 : Cardinal.{0}) ^ (ℵ₀ : Cardinal.{0}) < (2 : Cardinal.{0}) ^ (ℵ₁ : Cardinal.{0}) →
   ∀ (X : Type) [TopologicalSpace X],
     T2Space X → SeparableSpace X → FirstCountableTopology X → CountablyParacompactSpace X →
     IsCollectionwiseHausdorff X
@@ -440,21 +439,26 @@ def WatsonPowerSetOmegaOneGenSizeAlephTwo : Prop :=
       ∃ C : ℕ → Set TopologyByExample.OmegaOne, (∀ n, C n ∈ ℱ) ∧ ⋃ n, C n = A
 
 /-- Does `◇_S` for all stationary `S ⊆ ω₁` imply `ℵ₁`-CWH for normal first-countable spaces?
-[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 6, p. 39; Type C (Consistency)]. The
-source asks this under ◇_S for every stationary S ⊆ ω₁; the statement here drops that hypothesis, so
-a proof from it shows the statement consistent. -/
+[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 6, p. 39; Type B (Conditional)]. -/
 def WatsonDiamondAllStationaryNormalFcAlephOneCwh : Prop :=
+  (∀ S : Set TopologyByExample.OmegaOne,
+    (∀ C : Set TopologyByExample.OmegaOne, IsClosed C → (∀ α, ∃ β ∈ C, α ≤ β) → (S ∩ C).Nonempty) →
+    ∃ A : TopologyByExample.OmegaOne → Set TopologyByExample.OmegaOne,
+      (∀ α, A α ⊆ Iio α) ∧
+      ∀ X : Set TopologyByExample.OmegaOne,
+        ∀ C : Set TopologyByExample.OmegaOne, IsClosed C → (∀ α, ∃ β ∈ C, α ≤ β) →
+          ∃ α ∈ S ∩ C, A α = X ∩ Iio α) →
   ∀ (X : Type) [TopologicalSpace X], NormalSpace X → T1Space X → FirstCountableTopology X →
     ∀ D : Set X, IsClosed D → IsDiscrete D → #D ≤ (ℵ₁ : Cardinal.{0}) →
       ∃ U : D → Set X, (∀ x : D, IsOpen (U x) ∧ x.val ∈ U x) ∧
         Pairwise (fun x y => Disjoint (U x) (U y))
 
 /-- Fleissner's GCH reflection question for normal first-countable spaces
-[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 8, p. 40; Type C (Consistency)]. Does GCH
+[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 8, p. 40; Type B (Conditional)]. Does GCH
 imply that every normal, first-countable, `T₁`, `ℵ₁`-collectionwise Hausdorff space is
-collectionwise Hausdorff? The source asks this under GCH; the statement here drops that hypothesis,
-so a proof from it shows the statement consistent. -/
+collectionwise Hausdorff? -/
 def WatsonGchNormalFcAlephOneCwhImpliesCwh : Prop :=
+  (∀ κ : Cardinal.{0}, (ℵ₀ : Cardinal.{0}) ≤ κ → (2 : Cardinal.{0}) ^ κ = Order.succ κ) →
   ∀ (X : Type) [TopologicalSpace X], NormalSpace X → T1Space X → FirstCountableTopology X →
     (∀ D : Set X, IsClosed D → IsDiscrete D → #D ≤ (ℵ₁ : Cardinal.{0}) →
       ∃ U : D → Set X, (∀ x : D, IsOpen (U x) ∧ x.val ∈ U x) ∧
@@ -538,11 +542,11 @@ def WatsonRudinNormalManifoldCwh : Prop :=
     IsCollectionwiseHausdorff X
 
 /-- Non-countable-paracompactness of special Aronszajn trees under `2^{ℵ₀} < 2^{ℵ₁}`
-[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 27, p. 46; Type C (Consistency)]. Does
+[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 27, p. 46; Type B (Conditional)]. Does
 `2^{ℵ₀} < 2^{ℵ₁}` imply that no special Aronszajn tree with the tree topology is countably
-paracompact? The source asks this under 2^ℵ₀ < 2^ℵ₁; the statement here drops that hypothesis, so a
-proof from it shows the statement consistent. -/
+paracompact? -/
 def WatsonSpecialAronszajnTreeNotCountablyParacompact : Prop :=
+  (2 : Cardinal.{0}) ^ (ℵ₀ : Cardinal.{0}) < (2 : Cardinal.{0}) ^ (ℵ₁ : Cardinal.{0}) →
   ∀ (T : Type) [PartialOrder T] [TopologicalSpace T] (ht : T → TopologyByExample.OmegaOne),
     (∀ s t : T, s < t → ht s < ht t) →
     (∀ (t : T) (β : TopologyByExample.OmegaOne), β < ht t → ∃ s < t, ht s = β) →
@@ -553,20 +557,24 @@ def WatsonSpecialAronszajnTreeNotCountablyParacompact : Prop :=
     ¬ CountablyParacompactSpace T
 
 /-- Shapirovskii-Tall extent bound for countably paracompact first-countable spaces
-[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 28, p. 46; Type C (Consistency)]. If `κ ↦
+[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 28, p. 46; Type B (Conditional)]. If `κ ↦
 2^κ` is injective on infinite cardinals, does every countably paracompact first-countable `T₁` space
-satisfy `e(X) ≤ c(X)`? The source asks this under the injectivity of κ ↦ 2^κ on infinite cardinals;
-the statement here drops that hypothesis, so a proof from it shows the statement consistent. -/
+satisfy `e(X) ≤ c(X)`? -/
 def WatsonInjectiveContinuumCountablyParacompactFcExtentLeCellularity : Prop :=
+  (∀ κ μ : Cardinal.{0}, (ℵ₀ : Cardinal.{0}) ≤ κ → (ℵ₀ : Cardinal.{0}) ≤ μ →
+    (2 : Cardinal.{0}) ^ κ = (2 : Cardinal.{0}) ^ μ → κ = μ) →
   ∀ (X : Type) [TopologicalSpace X],
     T2Space X → FirstCountableTopology X → CountablyParacompactSpace X →
     max ℵ₀ (topExtent X) ≤ max ℵ₀ (topCellularity X)
 
 /-- Does `◇*` imply `ℵ₁`-CWH for countably paracompact first-countable spaces?
-[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 29, p. 47; Type C (Consistency)]. The
-source asks this under ◇*; the statement here drops that hypothesis, so a proof from it shows the
-statement consistent. -/
+[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 29, p. 47; Type B (Conditional)]. -/
 def WatsonDiamondStarCountablyParacompactFcAlephOneCwh : Prop :=
+  (∃ A : TopologyByExample.OmegaOne → Set (Set TopologyByExample.OmegaOne),
+    (∀ α, (A α).Countable) ∧
+    ∀ X : Set TopologyByExample.OmegaOne,
+      ∃ C : Set TopologyByExample.OmegaOne, IsClosed C ∧ (∀ α, ∃ β ∈ C, α ≤ β) ∧
+        ∀ α ∈ C, X ∩ Iio α ∈ A α) →
   ∀ (X : Type) [TopologicalSpace X],
     T2Space X → FirstCountableTopology X → CountablyParacompactSpace X →
     ∀ D : Set X, IsClosed D → IsDiscrete D → #D ≤ (ℵ₁ : Cardinal.{0}) →
@@ -1106,11 +1114,10 @@ def HartVanMillWeaklyTrivialProperInQuasiTrivial : Prop :=
         ¬ (IsRudinKeislerBelow p.val (h p).val ∧ IsRudinKeislerBelow (h p).val p.val)}
 
 /-- Transitivity of `Aut(ℕ*)` on `P_𝔠`-points under `MA + ¬CH` [van-mill-reed-1990-open-problems,
-Ch. 7 (Hart-van Mill), Question 11, p. 104; Type C (Consistency)]. Does `MA + ¬CH` imply that any
-two `P_𝔠`-points of `ℕ*` can be mapped to each other by an autohomeomorphism of `ℕ*`? The source
-asks this under MA + ¬CH; the statement here drops that hypothesis, so a proof from it shows the
-statement consistent. -/
+Ch. 7 (Hart-van Mill), Question 11, p. 104; Type B (Conditional)]. Does `MA + ¬CH` imply that any
+two `P_𝔠`-points of `ℕ*` can be mapped to each other by an autohomeomorphism of `ℕ*`? -/
 def HartVanMillMaNotChPcPointsAutohomeo : Prop :=
+  MartinsAxiom ∧ Cardinal.continuum.{0} ≠ (ℵ₁ : Cardinal.{0}) →
   ∀ p q : BetaNatRemainder,
     (∀ 𝒰 : Set (Set BetaNatRemainder), #𝒰 < (𝔠 : Cardinal.{0}) →
       (∀ U ∈ 𝒰, IsOpen U ∧ p ∈ U) → p ∈ interior (⋂₀ 𝒰)) →
@@ -1508,11 +1515,10 @@ def ReedZfcFirstCountablePerfectRegularNoDenseMoore : Prop :=
     ¬ ∃ D : Set X, Dense D ∧ IsMooreSpace D
 
 /-- Covering Moore spaces by fewer than `𝔠` metrizable subspaces under `MA + ¬CH`
-[van-mill-reed-1990-open-problems, Ch. 9 (Reed), Problem 5.4, p. 173; Type C (Consistency)]. Does
-`MA + ¬CH` yield a Moore space not covered by fewer than `𝔠` metrizable subspaces? The source asks
-this under MA + ¬CH; the statement here drops that hypothesis, so a proof from it shows the
-statement consistent. -/
+[van-mill-reed-1990-open-problems, Ch. 9 (Reed), Problem 5.4, p. 173; Type B (Conditional)]. Does
+`MA + ¬CH` yield a Moore space not covered by fewer than `𝔠` metrizable subspaces? -/
 def ReedMaNotChMooreNotUnionFewMetrizable : Prop :=
+  MartinsAxiom ∧ Cardinal.continuum.{0} ≠ (ℵ₁ : Cardinal.{0}) →
   ∃ (X : Type) (_ : TopologicalSpace X), IsMooreSpace X ∧
     ¬ ∃ ℱ : Set (Set X), #ℱ < (𝔠 : Cardinal.{0}) ∧
       (∀ M ∈ ℱ, MetrizableSpace M) ∧ ⋃₀ ℱ = univ

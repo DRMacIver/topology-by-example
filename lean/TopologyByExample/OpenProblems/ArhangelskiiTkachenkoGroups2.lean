@@ -2283,15 +2283,14 @@ def CountablyCompactTychonoffClosedInCountablyCompactGroup : Prop :=
 
 /-- Arhangel'skii--Tkachenko (2008), Ch. 9, §9.12, Open Problem 9.12.6, p. 691: Under MA,
 omega-bounded group topology on Z(2)^(omega) + Z(4)^(c). Assuming Martin's Axiom, does the abelian
-group Z(2)^(omega) + Z(4)^(c) admit an omega-bounded Hausdorff topological group topology? The
-source asks this under MA; the statement here drops that hypothesis, so a proof from it shows the
-statement consistent. -/
+group Z(2)^(omega) + Z(4)^(c) admit an omega-bounded Hausdorff topological group topology? -/
 def MAImpliesZ2OmegaPlusZ4ContinuumOmegaBounded : Prop :=
-  ∀ (ι G G₁ G₂ : Type) [CommGroup G] [CommGroup G₁] [CommGroup G₂],
-    #ι = 𝔠 → IsCyclicDirectSum ℕ 2 G₁ → IsCyclicDirectSum ι 4 G₂ →
-    Nonempty (G ≃* G₁ × G₂) →
-    ∃ t : TopologicalSpace G,
-      @IsTopologicalGroup G t _ ∧ @T2Space G t ∧ @IsOmegaBoundedSpace G t
+  MartinsAxiom →
+    ∀ (ι G G₁ G₂ : Type) [CommGroup G] [CommGroup G₁] [CommGroup G₂],
+      #ι = 𝔠 → IsCyclicDirectSum ℕ 2 G₁ → IsCyclicDirectSum ι 4 G₂ →
+      Nonempty (G ≃* G₁ × G₂) →
+      ∃ t : TopologicalSpace G,
+        @IsTopologicalGroup G t _ ∧ @T2Space G t ∧ @IsOmegaBoundedSpace G t
 
 /-- Arhangel'skii--Tkachenko (2008), Ch. 9, §9.12, Open Problem 9.12.12, p. 691: Countably compact
 countably tight group topology on the free abelian group of size c in ZFC. Does the free abelian
