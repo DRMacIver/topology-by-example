@@ -212,7 +212,7 @@ def test_front_page_lists(built, content):
         assert counts["unresolved"] == len(re.findall(rf'<li id="o-{sid}-[01]+"', page))
         assert sum(counts.values()) == len(s.sparse.candidates)
         assert ("Incomplete classification" in block) == (counts["unresolved"] > 0)
-        if sid in (SPARSE_STUDY, WEAK_STUDY):
+        if sid in (SPARSE_STUDY, "weak-separation"):
             # These studies are completely classified; a regression would reopen candidates.
             assert counts["unresolved"] == 0
         assert counts["zfc"] == s.sparse.manifest["witness_count"]
