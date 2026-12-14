@@ -1158,6 +1158,10 @@ theorem rswSpace_not_rigid : ¬RigidSpace RSWSpace :=
   not_rigid_of_two_isolated (fun h ↦ absurd (rswIso_injective h) (by decide))
     (isOpen_singleton_rswIso 0) (isOpen_singleton_rswIso 1)
 
+/-- The isolated points of `RSWSpace` are dense. -/
+theorem rswSpace_dense_isolated : Dense {z : RSWSpace | IsOpen ({z} : Set RSWSpace)} :=
+  dense_range_rswIso.mono (by rintro _ ⟨j, rfl⟩; exact isOpen_singleton_rswIso j)
+
 /-- `RSWSpace` is not countable dense homogeneous. -/
 theorem rswSpace_not_countableDenseHomogeneous : ¬CountableDenseHomogeneousSpace RSWSpace :=
   not_cdh_of_countable_dense_isolated (countable_range rswIso) dense_range_rswIso

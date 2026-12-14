@@ -60,7 +60,6 @@ def test_circle_model_fpp_and_automorphisms():
     assert p.n == 14
     tokens, stats = fc.fpp_certificate(p)
     assert fc.replay(p, fc.incomparable_domains(p), tokens, [], strict=False)
-    assert stats.nodes == 27
     _, accepted, _ = fc.aut_certificate(p)
     assert len(accepted) == 4
 

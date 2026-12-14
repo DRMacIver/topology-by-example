@@ -1,0 +1,16 @@
+problem_id: TBE-OP-6006
+resolution: disproved
+date: "2026-12-14"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RswCompactOpen.disproved
+notes: >-
+  The space is separable metrizable, not sigma-compact, and its isolated
+  points are dense, so two distinct points have no compact neighbourhood.
+  A three-cycle of isolated points c -> d -> b, with c and d near the first
+  point and b near the second, passes any compact-open test at the
+  identity, while its inverse moves c far away; so inversion is not
+  continuous. The general criterion is
+  TopologyByExample.HomeoGroups.not_compactOpenHomeoGroup_of_dense_isolated_not_sigmaCompact.

@@ -49,6 +49,7 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
@@ -100,12 +101,17 @@ import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.ScatteredGaps
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
@@ -509,12 +515,8 @@ private theorem factHMPJ7427KI5E : ¬(FrechetUrysohnSpace (sp5NFZT65KYUUR)) :=
 private theorem fact7SBWKQCIBJFI : ¬(FirstCountableTopology (sp5NFZT65KYUUR)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factJ7YULJQPGXNI («conditional_rule.sum-first-countable» (X := (Circle × Circle)) (Y := (TopologyByExample.RankExtension)))
 private theorem factU3Q7TA7UQKUB : TopologyByExample.ScatteredSpace TopologyByExample.RankExtension := TopologyByExample.ScatteredGaps.rank
-private theorem factAHNBGRPYZFDM : SeqCompactSpace TopologyByExample.RankExtension :=
-  propLogicVXPYTCAQVOBL _ _ _ Shared00.fact3GZWM4AFEHR4 factU3Q7TA7UQKUB (fun _ _ ↦ «conditional_rule.compact-scattered-implies-sequentially-compact» (X := (TopologyByExample.RankExtension)))
-private theorem fact3SFA6XKRFRMR : ¬(Finite TopologyByExample.RankExtension) :=
-  propLogicBTI3WTX5LYSO _ _ factC7KK2MXUTM5Q (fun _ ↦ «conditional_rule.finite-implies-anticompact» (X := (TopologyByExample.RankExtension)))
 private theorem factDZYMLKWCYKYS : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.RankExtension) :=
-  propLogic4Y7JZ2XRXGXJ _ _ _ factAHNBGRPYZFDM fact3SFA6XKRFRMR (fun _ _ ↦ «conditional_rule.sequentially-discrete-sequentially-compact-implies-finite» (X := (TopologyByExample.RankExtension)))
+  propLogic4Y7JZ2XRXGXJ _ _ _ factU3Q7TA7UQKUB factC7KK2MXUTM5Q (fun _ _ ↦ «conditional_rule.sequentially-discrete-scattered-implies-anticompact» (X := (TopologyByExample.RankExtension)))
 private theorem factS5TLJRURPGFR : ¬(TopologyByExample.SequentiallyDiscreteSpace (sp5NFZT65KYUUR)) :=
   propLogicFV2LFWBCLOWO _ _ _ factDZYMLKWCYKYS («conditional_rule.sum-sequentially-discrete» (X := (Circle × Circle)) (Y := (TopologyByExample.RankExtension)))
 private theorem factGJB3DLK33MTK : TopologyByExample.CountablyTightSpace (sp5NFZT65KYUUR) :=

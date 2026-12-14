@@ -5,8 +5,8 @@
 # builds and CI"): Lake re-elaborates every changed module and every module whose imports' public interface
 # changed, and replays the stored messages of the rest, so `lake build --wfail` still fails on any warning, old
 # or new. A weekly scheduled run, and a manual run with `clean` ticked, build the library from scratch instead.
-# On a pull request the Lean job builds and lints only when Lean inputs change; when only discovery inputs
-# change it runs discovery on main's cached build of the base commit (see the job's first step).
+# On a pull request the Lean job builds and lints only when Lean inputs change; when only the inputs of the
+# Counterexamples test change it runs that test alone (see the job's first step).
 
 name: Checks
 
@@ -72,6 +72,12 @@ jobs:
       # CLI commands. Skips only the Mathlib Counterexamples check, which needs lean/.lake below.
       - name: Tests
         run: uv run pytest
+        # pytest-xdist already keeps every CPU of the runner busy, and inside an xdist worker a
+        # site build spawns its render processes and sends each a pickled copy of the site. One
+        # render process per build cut the suite's peak memory to about a third, at no cost in
+        # time with four workers; without it the runner ran out of memory and cancelled the step.
+        env:
+          TBX_SITE_JOBS: "1"
 
   lean:
     name: Lean (lake build --wfail, lake lint)
@@ -94,10 +100,9 @@ jobs:
       #             package and Markdown), the scripts the build and lint steps run, this file.
       #             Generated Lean is committed and the Python job checks it is up to date, so a
       #             content/ or crosswalk change that alters it shows up under lean/.
-      #   library — the steps that need a compiled library (discovery) or Mathlib's sources (the
-      #             Counterexamples test) also read content/, data/, the open-problem catalogue and
-      #             the Python package. If only these changed, they run on main's cached build of
-      #             the base commit, with no Lean compilation and no lint.
+      #   library — the steps that need Mathlib's sources (the Counterexamples test) also read
+      #             content/, data/, the open-problem catalogue and the Python package. If only
+      #             these changed, just that test runs, with no Lean compilation and no lint.
       # Otherwise nothing Lean runs. Pushes to main, clean and manual runs always do everything.
       # `base` is the commit whose main build to restore: a pull request's merge commit's first
       # parent (the payload's base.sha can lag behind it), or a push's previous main tip.
@@ -128,7 +133,7 @@ jobs:
           printf '%s\n' "$changed" > "$RUNNER_TEMP/changed-inputs"
           build_paths='^(lean/|tools/(prune_lean_cache|lean_solution_lint|lean_build_profile|gen_finite_t0_compact|gen_finite_t0_catalogue)\.py$|\.github/workflows/checks\.yml$)'
           not_build='^lean/(Textbooks/|.*\.md$)'
-          library_paths='^(content/|data/|notes/open-problems-survey/|src/topology_by_example/|tools/(theory_pipeline\.py|lean_env_export\.lean)$|tests/test_mathlib_crosswalk_data\.py$|pyproject\.toml$|uv\.lock$)'
+          library_paths='^(content/|data/|notes/open-problems-survey/|src/topology_by_example/|tools/lean_env_export\.lean$|tests/test_mathlib_crosswalk_data\.py$|pyproject\.toml$|uv\.lock$)'
           not_library='^src/topology_by_example/site/'
           if grep -Ev "$not_build" <<< "$changed" | grep -Eq "$build_paths"; then
             echo "build=true" >> "$GITHUB_OUTPUT"
@@ -136,11 +141,11 @@ jobs:
           elif grep -Ev "$not_library" <<< "$changed" | grep -Eq "$library_paths"; then
             echo "build=false" >> "$GITHUB_OUTPUT"
             echo "library=true" >> "$GITHUB_OUTPUT"
-            echo "No Lean inputs changed; running discovery on main's build of $base, without building or linting."
+            echo "No Lean inputs changed; running only the Counterexamples test, without building or linting."
           else
             echo "build=false" >> "$GITHUB_OUTPUT"
             echo "library=false" >> "$GITHUB_OUTPUT"
-            echo "No Lean or discovery inputs changed in this pull request; skipping the Lean job's steps."
+            echo "No Lean or Counterexamples-test inputs changed in this pull request; skipping the Lean job's steps."
           fi
 
       # The toolchain and the dependencies with their prebuilt oleans (Mathlib's from its cache),
@@ -291,28 +296,9 @@ jobs:
         if: steps.scope.outputs.build == 'true' && steps.build-cache.outputs.cache-matched-key != ''
         run: python3 tools/prune_lean_cache.py
 
-      # When no Lean input changed, the base commit's build is this commit's build. Discovery
-      # needs it complete and current (it refuses stale oleans), so check that without building;
-      # if main has no complete build of the base, skip discovery here (main runs it after merge).
-      - name: Check main's build of the base commit
-        id: library
-        if: steps.scope.outputs.build != 'true' && steps.scope.outputs.library == 'true'
-        working-directory: lean
-        env:
-          MATCHED: ${{ steps.build-cache.outputs.cache-matched-key }}
-          BASE_KEY: ${{ steps.keys.outputs.base }}
-        run: |
-          if [ -z "$BASE_KEY" ] || [[ "$MATCHED" != "$BASE_KEY"* ]]; then
-            echo "::warning::main's build of the base commit is not cached; skipping discovery"
-          elif ! lake build --no-build --wfail > "$RUNNER_TEMP/no-build.log" 2>&1; then
-            tail -n 40 "$RUNNER_TEMP/no-build.log"
-            echo "::warning::main's cached build of the base commit is incomplete; skipping discovery"
-          else
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          fi
-
       # Warnings, including Mathlib's standard linter set, are errors. Modules that are up to date
       # replay their stored messages, so an old warning fails the build as a new one does.
+      # --fail-fast stops scheduling new modules after the first error, so a failing build ends early.
       - name: lake build --wfail
         id: build
         if: steps.scope.outputs.build == 'true'
@@ -324,7 +310,7 @@ jobs:
             python3 ../tools/lean_build_profile.py --cold --threads "$(nproc)" \
               --output ../work/lean-build-profile
           else
-            lake build --wfail
+            lake build --wfail --fail-fast
           fi
 
       # The 32-coordinate classification is a separate Lake target while being
@@ -463,45 +449,6 @@ jobs:
       - name: Mathlib Counterexamples declarations
         if: steps.scope.outputs.library == 'true'
         run: uv run pytest -n 0 tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations
-
-      # Cache only the query state. Re-read the declarations and recheck the
-      # applications on this commit even when every SAT model can be reused.
-      - name: Restore theory queries
-        if: (steps.scope.outputs.build == 'true' || steps.library.outputs.ready == 'true')
-        uses: actions/cache/restore@v6
-        with:
-          path: work/theory/state.sqlite
-          key: theory-v1-${{ runner.os }}-${{ github.sha }}
-          restore-keys: theory-v1-${{ runner.os }}-
-
-      - name: Harvest theorems and replay consequences
-        if: (steps.scope.outputs.build == 'true' || steps.library.outputs.ready == 'true')
-        run: |
-          flags=()
-          if [ "$CLEAN" = true ]; then flags+=(--audit); fi
-          uv run python tools/theory_pipeline.py update "${flags[@]}"
-          cat work/theory/summary.md >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload discovery report and Lean certificates
-        if: always() && (steps.scope.outputs.build == 'true' || steps.library.outputs.ready == 'true') && hashFiles('work/theory/rules.json') != ''
-        uses: actions/upload-artifact@v7
-        with:
-          name: theory-discovery
-          path: |
-            work/theory/rules.json
-            work/theory/summary.md
-            work/theory/report.json
-            work/theory/guidance.json
-            work/theory/transfers.json
-            work/theory/engine.json.gz
-            work/theory/proofs/
-
-      - name: Save theory queries
-        if: (steps.scope.outputs.build == 'true' || steps.library.outputs.ready == 'true') && github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/cache/save@v6
-        with:
-          path: work/theory/state.sqlite
-          key: theory-v1-${{ runner.os }}-${{ github.sha }}
 
   monograph:
     name: Monographs (LaTeX PDF builds)
