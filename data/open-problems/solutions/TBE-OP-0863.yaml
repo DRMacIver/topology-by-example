@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0863
+resolution: literature_resolution
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.BoundedFactor.every_subgroup
+notes: >-
+  Apply the principle of Tkachenko, Topological groups between compactness
+  and ℵ₀-boundedness, Theorem 4.2(c). The bounded functions form a σ-compact
+  group in the pointwise topology. Prove the case needed here directly.
+  Finite coloring gives countable cellularity. Use saturation of closures
+  and compact boxes to factor a continuous real function through a countable
+  coordinate projection. The proof draws on Sanchis and Tkachenko (2010),
+  Proposition 3.16.
+points: 180

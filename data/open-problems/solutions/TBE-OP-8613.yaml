@@ -13,3 +13,4 @@ notes: >-
   points and the unions of cofinitely many columns are regular open and form a base. The
   unions of the columns with index at least n are open, hence saturated, compact and
   nonempty, and they decrease to the empty set, so the space is not well-filtered.
+points: 20

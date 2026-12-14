@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10946
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.WellOrderTails.op10946
+notes: >-
+  Give a well-order of the reals its upper-set topology. Each subset is
+  compact by its least element. The specialization order recovers the
+  well-order, so the space is rigid.
+points: 20

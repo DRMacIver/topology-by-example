@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Solutions.ScottBool.Basic
 public import TopologyByExample.OpenProblems.Solutions.ScottBool.Interval
-public import TopologyByExample.OpenProblems.Solutions.ScottBool.RegularOpen
+public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import Mathlib.Topology.Instances.Real.Lemmas
 
 /-!
@@ -40,9 +40,7 @@ noncomputable section
 
 open Set
 
-namespace TopologyByExample.OpenProblems.Solutions.ScottBool
-
-namespace RegOpen
+namespace TopologyByExample.RegOpen
 
 /-- A nonempty open interval as a regular open subset of `ℝ`. -/
 def ioo {r s : ℝ} (h : r < s) : RegOpen ℝ :=
@@ -82,7 +80,9 @@ theorem reflect_compl_negHalf : reflect negHalfᶜ = negHalf := by
   rw [compl_negHalf_val]
   ext x; simp
 
-end RegOpen
+end TopologyByExample.RegOpen
+
+namespace TopologyByExample.OpenProblems.Solutions.ScottBool
 
 open RegOpen TopologyByExample.OpenProblems
 

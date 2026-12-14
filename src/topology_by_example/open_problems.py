@@ -35,7 +35,7 @@ def is_frontier_module(module: str) -> bool:
 
 
 VALID_RESOLUTIONS = frozenset(
-    {"proved", "disproved", "consistent", "independent", "literature_resolution"}
+    {"proved", "disproved", "consistent", "independent", "literature_resolution", "equivalent"}
 )
 
 RESOLUTION_LABELS = {
@@ -44,7 +44,53 @@ RESOLUTION_LABELS = {
     "consistent": "Consistency proved",
     "independent": "Independence proved",
     "literature_resolution": "Literature formalization",
+    "equivalent": "Equivalence to another problem",
 }
+
+# What an award establishes about the problem's statement ``P`` (its ``side``).
+#   proved / disproved: ``P`` / ``¬ P`` in ZFC; independent: both directions consistent at once;
+#   resolved: a full resolution of unrecorded direction (legacy ``literature_resolution`` records);
+#   consistent / consistent_not: one direction consistent (a half award; the problem stays open);
+#   equivalent: ``P ↔ Q`` (or ``P ↔ ¬ Q``) for another open problem ``Q``, which survives.
+FULL_SIDES = frozenset({"proved", "disproved", "independent", "resolved"})
+HALF_SIDES = frozenset({"consistent", "consistent_not"})
+VALID_SIDES = FULL_SIDES | HALF_SIDES | {"equivalent"}
+SIDE_LABELS = {
+    "proved": "Proved in ZFC",
+    "disproved": "Refuted in ZFC",
+    "independent": "Independent of ZFC",
+    "resolved": "Resolved",
+    "consistent": "Consistent with ZFC",
+    "consistent_not": "Negation consistent with ZFC",
+    "equivalent": "Equivalent to another problem",
+}
+# The side each resolution implies when the record gives none (``None``: the record must say).
+DEFAULT_SIDES = {
+    "proved": "proved",
+    "disproved": "disproved",
+    "independent": "independent",
+    "literature_resolution": "resolved",
+    "consistent": None,
+    "equivalent": "equivalent",
+}
+# The sides each resolution may record.
+ALLOWED_SIDES = {
+    "proved": {"proved"},
+    "disproved": {"disproved"},
+    "independent": {"independent"},
+    "consistent": set(HALF_SIDES),
+    "equivalent": {"equivalent"},
+    "literature_resolution": FULL_SIDES | HALF_SIDES,
+}
+# Sides that contradict each other on one problem.
+_CONTRADICTORY = (
+    {"proved", "disproved"}, {"proved", "consistent_not"}, {"disproved", "consistent"},
+)
+NEGATED_SIDE = {"proved": "disproved", "disproved": "proved", "consistent": "consistent_not",
+                "consistent_not": "consistent", "independent": "independent", "resolved": "resolved"}
+
+# Problem states derived from the set of awards.
+STATE_LABELS = {"open": "Open", "half": "Half solved", "solved": "Solved", "merged": "Merged"}
 
 TIER_ORDER = {"S": 0, "A": 1, "B": 2, "C": 3}
 
@@ -70,6 +116,17 @@ ACCESSIBLE_WEIGHTS = {"D1": 1000, "D2": 100, "D3": 10, "D4": 1, "D5": 0.1, "unkn
 
 def problem_points(tier: str, difficulty: str) -> int:
     return TIER_POINTS[tier] * DIFFICULTY_QUARTERS[difficulty] // 4
+
+
+def half_points(rating: int) -> int:
+    """A half award: half the problem's rating, rounded down (the completing award gets the
+    odd point, since it pays the rating minus what was already paid)."""
+    return rating // 2
+
+
+def completion_points(rating: int, paid: int) -> int:
+    """The award that completes a problem: its current rating minus the total already paid."""
+    return rating - paid
 
 
 def validate_difficulty(item: Mapping[str, Any]) -> None:
@@ -111,10 +168,60 @@ class SolutionRecord:
     forcing_declaration: str = ""
     pr_url: str = ""
     notes: str = ""
+    # The problem counts as solved, but the resolution earns no leaderboard points.
+    points_waived: bool = False
+    # The award pinned when the problem was solved (``points`` in the YAML); ``None`` only for a
+    # waived record or a problem whose award is frozen in the catalogue's ``legacy_points``.
+    points: int | None = None
+    # What the award establishes (``VALID_SIDES``); derived from ``resolution`` when not given.
+    side: str = ""
+    # For ``side: equivalent``: the surviving problem, and whether the declaration is ``P ↔ ¬ Q``.
+    equivalent_to: str = ""
+    negated: bool = False
+
+    def __post_init__(self) -> None:
+        if not self.side:
+            object.__setattr__(self, "side", DEFAULT_SIDES.get(self.resolution) or "resolved")
+
+    @property
+    def is_half(self) -> bool:
+        return self.side in HALF_SIDES
+
+    @property
+    def is_equivalence(self) -> bool:
+        return self.side == "equivalent"
+
+    @property
+    def side_label(self) -> str:
+        if self.side == "resolved":
+            return self.resolution_label
+        return SIDE_LABELS.get(self.side, self.side)
 
     @property
     def resolution_label(self) -> str:
         return RESOLUTION_LABELS.get(self.resolution, self.resolution)
+
+    @property
+    def agent_label(self) -> str:
+        return self.model or self.agent or "Unspecified"
+
+
+@dataclass(frozen=True)
+class BonusEvent:
+    """A discrete leaderboard bonus from ``data/open-problems/bonuses/<ID>.yaml``.
+
+    Bonuses are issued by the owner. They count towards the contributor and model totals but are
+    not part of any problem's award (so not "already paid" when a problem is completed)."""
+
+    id: str
+    contributor: str
+    points: int
+    date: str
+    note: str
+    problem_ids: tuple[str, ...] = ()
+    github: str = ""
+    agent: str = ""
+    model: str = ""
 
     @property
     def agent_label(self) -> str:
@@ -171,28 +278,116 @@ class OpenProblemEntry:
     lean_file: str
     lean_line: int
     follow_up_to: str = ""
-    solution: SolutionRecord | None = None
+    # Every award on the problem, in the order recorded (see ``derive_state``).
+    awards: tuple[SolutionRecord, ...] = ()
     difficulty: str = "unknown"
     difficulty_reason: str = ""
     legacy_points: int | None = None
+    # ``open`` | ``half`` | ``solved`` | ``merged``, derived from the awards (``derive_state``).
+    state: str = "open"
+    # For a merged problem: the problem it was merged into, the end of the chain of merges (the
+    # survivor), whether an odd number of the equivalences on the way are negated, and the
+    # survivor's state and sides as seen from this problem (flipped when negated).
+    merged_into: str = ""
+    survivor: str = ""
+    merge_negated: bool = False
+    survivor_state: str = ""
+    survivor_sides: tuple[str, ...] = ()
 
     @property
     def assessment(self) -> str:
         return self.difficulty_reason or (self.status_notes if self.difficulty != "unknown" else "")
 
     @property
-    def points(self) -> int:
-        if self.is_solved and self.legacy_points is not None:
-            return self.legacy_points
+    def rating(self) -> int:
+        """The live catalogue rating."""
         return problem_points(self.tier, self.difficulty)
+
+    def award_points(self, award: SolutionRecord) -> int:
+        """The points ``award`` pays (0 when waived, the frozen ``legacy_points`` award for an
+        early solution without a pin)."""
+        if award.points_waived:
+            return 0
+        if award.points is not None:
+            return award.points
+        if self.legacy_points is not None:
+            return self.legacy_points
+        return self.rating  # an unpinned full award floats at the live rating until it is pinned
+
+    @property
+    def paid(self) -> int:
+        """The total already paid on the problem by its awards (bonuses excluded)."""
+        return sum(self.award_points(a) for a in self.awards)
+
+    @property
+    def remaining_points(self) -> int:
+        """Points still on offer: the current rating minus what was paid (0 once closed)."""
+        if self.is_solved:
+            return 0
+        return completion_points(self.rating, self.paid)
+
+    @property
+    def points(self) -> int:
+        """Once closed, the total awarded on the problem (pins; 0 when waived; the frozen
+        ``legacy_points`` award for early solutions); while open (or half solved), the points
+        still on offer."""
+        if self.is_solved:
+            return self.paid
+        return self.remaining_points
+
+    @property
+    def solution(self) -> SolutionRecord | None:
+        """The award that closed the problem (resolved or merged), or ``None`` while open."""
+        return self.awards[-1] if self.is_solved and self.awards else None
+
+    @property
+    def half_awards(self) -> tuple[SolutionRecord, ...]:
+        return tuple(a for a in self.awards if a.is_half)
+
+    @property
+    def points_waived(self) -> bool:
+        return self.solution is not None and self.solution.points_waived
+
+    @property
+    def nominal_points(self) -> int:
+        """The award the problem would carry if its points were not waived."""
+        if self.solution is not None and self.legacy_points is not None:
+            return self.legacy_points
+        if self.solution is not None and len(self.awards) == 1 and self.solution.points is not None:
+            return self.solution.points
+        if self.solution is not None and self.solution.points_waived:
+            return self.rating
+        return self.points
 
     @property
     def is_solved(self) -> bool:
-        return self.solution is not None
+        """Closed: resolved by its own awards, or merged into an equivalent problem."""
+        return self.state in ("solved", "merged")
+
+    @property
+    def is_resolved(self) -> bool:
+        return self.state == "solved"
+
+    @property
+    def is_half_solved(self) -> bool:
+        return self.state == "half"
+
+    @property
+    def is_merged(self) -> bool:
+        return self.state == "merged"
+
+    @property
+    def known_sides(self) -> tuple[str, ...]:
+        """The sides established by the problem's own non-equivalence awards."""
+        return tuple(a.side for a in self.awards if not a.is_equivalence)
 
     @property
     def status(self) -> str:
-        return "solved" if self.solution is not None else "open"
+        return self.state
+
+    @property
+    def status_label(self) -> str:
+        return STATE_LABELS.get(self.state, self.state)
 
     @property
     def type_slug(self) -> str:
@@ -226,6 +421,9 @@ class LeaderboardRow:
     tier_c: int
     agents: tuple[str, ...]
     latest_date: str
+    # Half awards that did not complete a problem, and bonus points (included in ``points``).
+    half: int = 0
+    bonus: int = 0
 
 
 @dataclass(frozen=True)
@@ -238,6 +436,8 @@ class AgentLeaderboardRow:
     points: int
     tier_s: int
     contributors: int
+    half: int = 0
+    bonus: int = 0
 
 
 @dataclass
@@ -258,6 +458,7 @@ class OpenProblemsCatalogue:
     generated: str
     follow_ups_by_id: dict[str, tuple[OpenProblemEntry, ...]] = field(default_factory=dict)
     lean_snippet_lengths: dict[str, int] = field(default_factory=dict)
+    bonuses: tuple[BonusEvent, ...] = ()
 
     def follow_ups(self, problem_id: str) -> tuple[OpenProblemEntry, ...]:
         """Return follow-up problems linked to ``problem_id`` via ``follow_up_to``."""
@@ -269,13 +470,29 @@ class OpenProblemsCatalogue:
             return None
         return self.by_id.get(entry.follow_up_to)
 
+    def merged_from(self, problem_id: str) -> tuple[OpenProblemEntry, ...]:
+        """Problems merged (directly) into ``problem_id`` by an equivalence award."""
+        return tuple(p for p in self.problems if p.merged_into == problem_id)
+
+    def bonuses_for(self, problem_id: str) -> tuple[BonusEvent, ...]:
+        return tuple(b for b in self.bonuses if problem_id in b.problem_ids)
+
     @property
     def total(self) -> int:
         return len(self.problems)
 
     @property
     def solved_count(self) -> int:
+        """Closed problems: resolved, or merged into an equivalent problem."""
         return sum(1 for p in self.problems if p.is_solved)
+
+    @property
+    def half_count(self) -> int:
+        return sum(1 for p in self.problems if p.is_half_solved)
+
+    @property
+    def merged_count(self) -> int:
+        return sum(1 for p in self.problems if p.is_merged)
 
     @property
     def open_count(self) -> int:
@@ -306,6 +523,7 @@ class OpenProblemsCatalogue:
         return dict(c)
 
     def resolution_counts(self) -> dict[str, int]:
+        """Closed problems by the resolution of the award that closed them."""
         c: collections.Counter[str] = collections.Counter(
             p.solution.resolution for p in self.problems if p.solution is not None
         )
@@ -314,34 +532,47 @@ class OpenProblemsCatalogue:
     def source_citation(self, source_id: str) -> SourceCitation:
         return self.sources.get(source_id, SourceCitation(source_id=source_id, title=source_id))
 
-    def contributor_leaderboard(self) -> list[LeaderboardRow]:
-        grouped: dict[str, list[tuple[OpenProblemEntry, SolutionRecord]]] = collections.defaultdict(list)
+    def credit_items(self) -> list[tuple[OpenProblemEntry | None, SolutionRecord | BonusEvent, int, str]]:
+        """Every credited item: ``(problem, award, points, kind)`` with ``kind`` one of ``solve``
+        (the award that closed the problem), ``half`` (a half award that did not), or ``bonus``
+        (a bonus event, with problem ``None``)."""
+        out: list[tuple[OpenProblemEntry | None, SolutionRecord | BonusEvent, int, str]] = []
         for p in self.problems:
-            if p.solution is not None:
-                grouped[p.solution.contributor].append((p, p.solution))
+            closing = p.solution
+            for a in p.awards:
+                out.append((p, a, p.award_points(a), "solve" if a is closing else "half"))
+        for b in self.bonuses:
+            out.append((None, b, b.points, "bonus"))
+        return out
+
+    def contributor_leaderboard(self) -> list[LeaderboardRow]:
+        grouped: dict[str, list[tuple[OpenProblemEntry | None, Any, int, str]]] = collections.defaultdict(list)
+        for item in self.credit_items():
+            grouped[item[1].contributor].append(item)
         raw_rows: list[LeaderboardRow] = []
         for contributor, items in grouped.items():
-            points = sum(p.points for p, _ in items)
-            tiers = collections.Counter(p.tier for p, _ in items)
-            github = next((s.github for _, s in items if s.github), "")
+            points = sum(pts for _, _, pts, _ in items)
+            solves = [p for p, _, _, kind in items if kind == "solve"]
+            tiers = collections.Counter(p.tier for p in solves if p is not None)
+            github = next((s.github for _, s, _, _ in items if s.github), "")
             agents = tuple(
                 sorted(
                     {
                         part.strip()
-                        for _, s in items
+                        for _, s, _, _ in items
                         if s.agent or s.model
                         for part in s.agent_label.split("/")
                         if part.strip()
                     }
                 )
             )
-            latest = max((s.date for _, s in items), default="")
+            latest = max((s.date for _, s, _, _ in items), default="")
             raw_rows.append(
                 LeaderboardRow(
                     rank=0,
                     contributor=contributor,
                     github=github,
-                    solved=len(items),
+                    solved=len(solves),
                     points=points,
                     tier_s=tiers.get("S", 0),
                     tier_a=tiers.get("A", 0),
@@ -349,63 +580,45 @@ class OpenProblemsCatalogue:
                     tier_c=tiers.get("C", 0),
                     agents=agents,
                     latest_date=latest,
+                    half=sum(1 for *_, kind in items if kind == "half"),
+                    bonus=sum(pts for _, _, pts, kind in items if kind == "bonus"),
                 )
             )
         raw_rows.sort(key=lambda r: (-r.points, -r.solved, -r.tier_s, r.contributor.lower()))
-        return [
-            LeaderboardRow(
-                rank=i,
-                contributor=r.contributor,
-                github=r.github,
-                solved=r.solved,
-                points=r.points,
-                tier_s=r.tier_s,
-                tier_a=r.tier_a,
-                tier_b=r.tier_b,
-                tier_c=r.tier_c,
-                agents=r.agents,
-                latest_date=r.latest_date,
-            )
-            for i, r in enumerate(raw_rows, 1)
-        ]
+        return [replace(r, rank=i) for i, r in enumerate(raw_rows, 1)]
 
     def agent_leaderboard(self) -> list[AgentLeaderboardRow]:
-        grouped: dict[str, list[tuple[OpenProblemEntry, SolutionRecord]]] = collections.defaultdict(list)
-        for p in self.problems:
-            if p.solution is not None:
-                grouped[p.solution.agent_label].append((p, p.solution))
+        grouped: dict[str, list[tuple[OpenProblemEntry | None, Any, int, str]]] = collections.defaultdict(list)
+        for item in self.credit_items():
+            grouped[item[1].agent_label].append(item)
         raw_rows: list[AgentLeaderboardRow] = []
         for agent, items in grouped.items():
-            points = sum(p.points for p, _ in items)
-            tier_s = sum(1 for p, _ in items if p.tier == "S")
-            contributors = len({s.contributor for _, s in items})
+            solves = [p for p, _, _, kind in items if kind == "solve"]
             raw_rows.append(
                 AgentLeaderboardRow(
                     rank=0,
                     agent=agent,
-                    solved=len(items),
-                    points=points,
-                    tier_s=tier_s,
-                    contributors=contributors,
+                    solved=len(solves),
+                    points=sum(pts for _, _, pts, _ in items),
+                    tier_s=sum(1 for p in solves if p is not None and p.tier == "S"),
+                    contributors=len({s.contributor for _, s, _, _ in items}),
+                    half=sum(1 for *_, kind in items if kind == "half"),
+                    bonus=sum(pts for _, _, pts, kind in items if kind == "bonus"),
                 )
             )
         raw_rows.sort(key=lambda r: (-r.points, -r.solved, -r.tier_s, r.agent.lower()))
-        return [
-            AgentLeaderboardRow(
-                rank=i,
-                agent=r.agent,
-                solved=r.solved,
-                points=r.points,
-                tier_s=r.tier_s,
-                contributors=r.contributors,
-            )
-            for i, r in enumerate(raw_rows, 1)
-        ]
+        return [replace(r, rank=i) for i, r in enumerate(raw_rows, 1)]
 
     def solved_entries_chronological(self) -> list[OpenProblemEntry]:
         solved = [p for p in self.problems if p.solution is not None]
         solved.sort(key=lambda p: (p.solution.date if p.solution else "", -p.importance_score), reverse=True)
         return solved
+
+    def half_solved_entries(self) -> list[OpenProblemEntry]:
+        """Half-solved problems, most recent half award first."""
+        half = [p for p in self.problems if p.is_half_solved]
+        half.sort(key=lambda p: (max(a.date for a in p.awards), -p.importance_score), reverse=True)
+        return half
 
 
 def _load_source_citations(repo_root: Path) -> dict[str, SourceCitation]:
@@ -492,12 +705,13 @@ def _parse_solution_entry(
     entry: Any,
     *,
     source: str,
-    seen_ids: set[str],
+    seen_ids: set[str] | None,
     expected_pid: str | None = None,
 ) -> SolutionRecord:
+    """Parse one award mapping. ``seen_ids`` (when given) rejects a second record for a problem."""
     if not isinstance(entry, dict):
         raise ValueError(f"{source}: expected a YAML mapping")
-    pid = str(entry.get("problem_id") or "").strip()
+    pid = str(entry.get("problem_id") or expected_pid or "").strip()
     res = str(entry.get("resolution") or "").strip()
     date = str(entry.get("date") or "").strip()
     contrib = str(entry.get("contributor") or "").strip()
@@ -508,9 +722,10 @@ def _parse_solution_entry(
         raise ValueError(
             f"{source}: problem_id {pid!r} does not match filename stem {expected_pid!r}"
         )
-    if pid in seen_ids:
-        raise ValueError(f"{source}: duplicate solution for {pid}")
-    seen_ids.add(pid)
+    if seen_ids is not None:
+        if pid in seen_ids:
+            raise ValueError(f"{source}: duplicate solution for {pid}")
+        seen_ids.add(pid)
     if res not in VALID_RESOLUTIONS:
         raise ValueError(
             f"{source} ({pid}): invalid resolution {res!r}; "
@@ -520,6 +735,35 @@ def _parse_solution_entry(
         raise ValueError(f"{source} ({pid}): missing contributor")
     if not decl:
         raise ValueError(f"{source} ({pid}): missing lean_declaration")
+    waived = entry.get("points_waived", False)
+    if not isinstance(waived, bool):
+        raise ValueError(f"{source} ({pid}): points_waived must be true or false")
+    pinned = entry.get("points")
+    if pinned is not None and (type(pinned) is not int or pinned < 0):
+        raise ValueError(f"{source} ({pid}): points must be a non-negative integer")
+    if waived and pinned not in (None, 0):
+        raise ValueError(f"{source} ({pid}): a record with points_waived pins 0 points")
+    side = str(entry.get("side") or "").strip() or DEFAULT_SIDES.get(res) or ""
+    if not side:
+        raise ValueError(
+            f"{source} ({pid}): a `{res}` record must say which direction it establishes "
+            "(`side: consistent` or `side: consistent_not`)"
+        )
+    if side not in VALID_SIDES:
+        raise ValueError(f"{source} ({pid}): invalid side {side!r}; expected one of {sorted(VALID_SIDES)}")
+    if side not in ALLOWED_SIDES[res]:
+        raise ValueError(f"{source} ({pid}): side {side!r} does not fit resolution {res!r}")
+    target = str(entry.get("equivalent_to") or "").strip()
+    negated = entry.get("negated", False)
+    if not isinstance(negated, bool):
+        raise ValueError(f"{source} ({pid}): negated must be true or false")
+    if side == "equivalent":
+        if not target:
+            raise ValueError(f"{source} ({pid}): an equivalence record needs `equivalent_to`")
+        if target == pid:
+            raise ValueError(f"{source} ({pid}): a problem cannot be equivalent to itself")
+    elif target or negated:
+        raise ValueError(f"{source} ({pid}): `equivalent_to`/`negated` belong to equivalence records")
     return SolutionRecord(
         problem_id=pid,
         resolution=res,
@@ -532,10 +776,37 @@ def _parse_solution_entry(
         forcing_declaration=str(entry.get("forcing_declaration") or "").strip(),
         pr_url=str(entry.get("pr_url") or "").strip(),
         notes=str(entry.get("notes") or "").strip(),
+        points_waived=waived,
+        points=pinned,
+        side=side,
+        equivalent_to=target,
+        negated=negated,
     )
 
 
-def _resolve_contributor_names(records: list[SolutionRecord]) -> list[SolutionRecord]:
+def parse_solution_file(raw: Any, *, source: str, expected_pid: str) -> list[SolutionRecord]:
+    """The awards in one ``<ID>.yaml`` file: a single award mapping, or a mapping with
+    ``problem_id`` and an ``awards`` list (several awards on one problem, in the order made)."""
+    if isinstance(raw, dict) and "awards" in raw:
+        pid = str(raw.get("problem_id") or "").strip()
+        if pid != expected_pid:
+            raise ValueError(
+                f"{source}: problem_id {pid!r} does not match filename stem {expected_pid!r}"
+            )
+        if extra := sorted(set(raw) - {"problem_id", "awards"}):
+            raise ValueError(f"{source}: unexpected keys {extra} beside `awards`")
+        items = raw["awards"]
+        if not isinstance(items, list) or not items:
+            raise ValueError(f"{source}: `awards` must be a non-empty list")
+        return [
+            _parse_solution_entry(item, source=f"{source}: awards[{i}]", seen_ids=None,
+                                  expected_pid=expected_pid)
+            for i, item in enumerate(items, 1)
+        ]
+    return [_parse_solution_entry(raw, source=source, seen_ids=None, expected_pid=expected_pid)]
+
+
+def _resolve_contributor_names(records: list[Any]) -> list[Any]:
     """Expand handle-only credits when the same account has one unambiguous name."""
     names: dict[str, set[str]] = collections.defaultdict(set)
     for record in records:
@@ -552,59 +823,187 @@ def _resolve_contributor_names(records: list[SolutionRecord]) -> list[SolutionRe
 
 
 def load_solutions(path: Path | None) -> list[SolutionRecord]:
-    """Parse and validate verified resolutions from a per-problem directory
-    (``data/open-problems/solutions/*.yaml``) or a legacy single ``solutions.yaml`` file."""
+    """Parse and validate verified awards from a per-problem directory
+    (``data/open-problems/solutions/*.yaml``).
+
+    A problem may carry several awards (an ``awards:`` list); they are returned in file order."""
     if path is None or not path.exists():
         return []
+    if not path.is_dir():
+        raise ValueError(f"{path}: expected a directory of per-problem solution files")
     out: list[SolutionRecord] = []
-    seen_ids: set[str] = set()
-    if path.is_dir():
-        yaml_files = sorted(
-            p for p in path.iterdir() if p.is_file() and p.suffix in (".yaml", ".yml")
-        )
-        for f in yaml_files:
-            raw = safe_load_yaml(f.read_text(encoding="utf-8"))
-            if raw is None:
-                raise ValueError(f"{f}: empty solution file")
-            out.append(
-                _parse_solution_entry(
-                    raw,
-                    source=str(f),
-                    seen_ids=seen_ids,
-                    expected_pid=f.stem,
-                )
-            )
-        return _resolve_contributor_names(out)
-    if not path.is_file():
-        return []
-    raw = safe_load_yaml(path.read_text(encoding="utf-8"))
-    if raw is None:
-        return []
-    if not isinstance(raw, dict):
-        raise ValueError(f"{path}: expected a YAML mapping with a 'solutions' list")
-    items = raw.get("solutions")
-    if items is None:
-        return []
-    if not isinstance(items, list):
-        raise ValueError(f"{path}: 'solutions' must be a list")
-    for idx, entry in enumerate(items, 1):
-        out.append(_parse_solution_entry(entry, source=f"{path}: solutions[{idx}]", seen_ids=seen_ids))
+    for f in sorted(p for p in path.iterdir() if p.is_file() and p.suffix in (".yaml", ".yml")):
+        raw = safe_load_yaml(f.read_text(encoding="utf-8"))
+        if raw is None:
+            raise ValueError(f"{f}: empty solution file")
+        out.extend(parse_solution_file(raw, source=str(f), expected_pid=f.stem))
     return _resolve_contributor_names(out)
+
+
+def default_bonuses_path(solutions_path: Path | None) -> Path | None:
+    """The bonus ledger beside a solutions directory (``data/open-problems/bonuses``)."""
+    if solutions_path is None:
+        return None
+    return solutions_path.parent / "bonuses"
+
+
+def parse_bonus(raw: Any, *, source: str, expected_id: str) -> BonusEvent:
+    if not isinstance(raw, dict):
+        raise ValueError(f"{source}: expected a YAML mapping")
+    bid = str(raw.get("id") or expected_id).strip()
+    if bid != expected_id:
+        raise ValueError(f"{source}: id {bid!r} does not match filename stem {expected_id!r}")
+    contrib = str(raw.get("contributor") or "").strip()
+    note = str(raw.get("note") or "").strip()
+    pts = raw.get("points")
+    pids = raw.get("problem_ids") or ()
+    if isinstance(pids, str):
+        pids = [pids]
+    if not contrib:
+        raise ValueError(f"{source}: missing contributor")
+    if not note:
+        raise ValueError(f"{source}: a bonus needs a `note` explaining why it exists")
+    if type(pts) is not int or pts <= 0:
+        raise ValueError(f"{source}: points must be a positive integer")
+    if not isinstance(pids, (list, tuple)):
+        raise ValueError(f"{source}: problem_ids must be a list")
+    return BonusEvent(
+        id=bid,
+        contributor=contrib,
+        points=pts,
+        date=str(raw.get("date") or "").strip(),
+        note=note,
+        problem_ids=tuple(str(x).strip() for x in pids),
+        github=str(raw.get("github") or "").strip(),
+        agent=str(raw.get("agent") or "").strip(),
+        model=str(raw.get("model") or "").strip(),
+    )
+
+
+def load_bonuses(path: Path | None) -> list[BonusEvent]:
+    """Bonus events from ``data/open-problems/bonuses/<ID>.yaml`` (one mapping per file)."""
+    if path is None or not path.is_dir():
+        return []
+    out = []
+    for f in sorted(p for p in path.iterdir() if p.is_file() and p.suffix in (".yaml", ".yml")):
+        raw = safe_load_yaml(f.read_text(encoding="utf-8"))
+        out.append(parse_bonus(raw, source=str(f), expected_id=f.stem))
+    return out
+
+
+def derive_state(awards: Iterable[SolutionRecord]) -> str:
+    """A problem's own state from its awards: ``solved`` once ``P`` is proved or refuted in
+    ZFC or both directions are shown consistent; else ``merged`` after an equivalence award;
+    else ``half`` with one consistent direction; else ``open``."""
+    awards = list(awards)
+    sides = {a.side for a in awards if not a.is_equivalence}
+    if sides & FULL_SIDES or HALF_SIDES <= sides:
+        return "solved"
+    if any(a.is_equivalence for a in awards):
+        return "merged"
+    if sides & HALF_SIDES:
+        return "half"
+    return "open"
+
+
+def validate_awards(pid: str, awards: list[SolutionRecord]) -> list[str]:
+    """Structural problems with one problem's awards, in the order recorded."""
+    errors = []
+    sides = [a.side for a in awards]
+    for a, b in _CONTRADICTORY:
+        if a in sides and b in sides:
+            errors.append(f"{pid}: awards for both `{a}` and `{b}` contradict each other")
+    for side in set(sides):
+        if sides.count(side) > 1:
+            errors.append(f"{pid}: more than one `{side}` award")
+    for i in range(1, len(awards)):
+        if derive_state(awards[:i]) in ("solved", "merged"):
+            errors.append(f"{pid}: award {i + 1} follows the award that closed the problem")
+            break
+    return errors
+
+
+def _flip(side: str, negated: bool) -> str:
+    return NEGATED_SIDE.get(side, side) if negated else side
 
 
 def load_open_problems_catalogue(
     catalogue_path: Path = DEFAULT_CATALOGUE_PATH,
     solutions_path: Path | None = DEFAULT_SOLUTIONS_PATH,
     repo_root: Path = REPO_ROOT,
+    bonuses_path: Path | str | None = "auto",
 ) -> OpenProblemsCatalogue:
-    """Load the open-problems catalogue JSON and verified solutions YAML."""
+    """Load the open-problems catalogue JSON, verified awards, and the bonus ledger
+    (``bonuses_path="auto"``: the ``bonuses`` directory beside ``solutions_path``)."""
     data = json.loads(catalogue_path.read_text(encoding="utf-8"))
     legacy = data.get("legacy_points", {})
     if not isinstance(legacy, dict) or any(type(n) is not int or not 55 <= n <= 99 for n in legacy.values()):
         raise ValueError("legacy_points must map problem IDs to original scores from 55 to 99")
     solutions_list = load_solutions(solutions_path)
-    sol_by_id = {s.problem_id: s for s in solutions_list}
+    if bonuses_path == "auto":
+        bonuses_path = default_bonuses_path(solutions_path)
+    bonuses = load_bonuses(Path(bonuses_path) if bonuses_path else None)
+    # Handle-only bonus credits resolve against the names used on awards too.
+    resolved = _resolve_contributor_names([*solutions_list, *bonuses])
+    bonuses = resolved[len(solutions_list):]
+    awards_by_id: dict[str, list[SolutionRecord]] = collections.defaultdict(list)
+    for sol in solutions_list:
+        awards_by_id[sol.problem_id].append(sol)
     sources = _load_source_citations(repo_root)
+    raw_by_id = {str(raw["id"]).strip(): raw for raw in data.get("problems", [])}
+
+    errors: list[str] = []
+    if unknown_sols := sorted(set(awards_by_id) - set(raw_by_id)):
+        raise ValueError(f"solutions ledger references unknown problem_id(s): {', '.join(unknown_sols)}")
+    if unknown_awards := sorted(set(legacy) - set(raw_by_id)):
+        raise ValueError(f"legacy_points references unknown problem IDs {unknown_awards}")
+    for b in bonuses:
+        if unknown := sorted(set(b.problem_ids) - set(raw_by_id)):
+            raise ValueError(f"bonus {b.id} references unknown problem IDs {unknown}")
+    own_state: dict[str, str] = {}
+    edges: dict[str, tuple[str, bool]] = {}
+    for pid, awards in awards_by_id.items():
+        errors += validate_awards(pid, awards)
+        own_state[pid] = derive_state(awards)
+        frozen = legacy.get(pid)
+        unpinned = [a for a in awards if a.points is None and not a.points_waived]
+        for sol in awards:
+            if frozen is not None and sol.points is not None and not sol.points_waived and sol.points != frozen:
+                errors.append(
+                    f"{pid}: pinned points {sol.points} differ from the frozen legacy award {frozen}"
+                )
+        # A single full award with no pin is tolerated (it floats at the live rating until pinned):
+        # a pull request that passed its checks before pinning was introduced can still merge, and
+        # must not break the catalogue. `tools/check_solution_points.py` refuses new unpinned
+        # records and reports the ones already on the base.
+        floating = len(awards) == 1 and not awards[0].is_half and not awards[0].is_equivalence
+        if unpinned and (frozen is None or len(awards) > 1) and not floating:
+            errors.append(
+                f"{pid}: solution record must pin its award (`points: N`, the problem's "
+                "rating when solved) or set `points_waived: true`"
+            )
+        for sol in awards:
+            if sol.is_equivalence:
+                if sol.equivalent_to not in raw_by_id:
+                    errors.append(f"{pid}: equivalent_to names unknown problem {sol.equivalent_to!r}")
+                else:
+                    edges[pid] = (sol.equivalent_to, sol.negated)
+    # Follow chains of merges to their survivor; reject cycles.
+    survivors: dict[str, tuple[str, bool]] = {}
+    for start in edges:
+        seen = [start]
+        cur, parity = start, False
+        while cur in edges and own_state.get(cur) == "merged":
+            cur, neg = edges[cur]
+            parity ^= neg
+            if cur in seen:
+                errors.append(f"{start}: equivalence awards form a cycle ({' -> '.join(seen + [cur])})")
+                break
+            seen.append(cur)
+        else:
+            survivors[start] = (cur, parity)
+    if errors:
+        raise ValueError("invalid open-problem awards:\n" + "\n".join(errors))
 
     entries: list[OpenProblemEntry] = []
     by_id: dict[str, OpenProblemEntry] = {}
@@ -612,8 +1011,7 @@ def load_open_problems_catalogue(
     domain_buckets: dict[str, list[OpenProblemEntry]] = collections.defaultdict(list)
     domain_labels: dict[str, str] = {}
 
-    for raw in data.get("problems", []):
-        pid = str(raw["id"]).strip()
+    for pid, raw in raw_by_id.items():
         try:
             validate_difficulty(raw)
         except ValueError as exc:
@@ -622,6 +1020,18 @@ def load_open_problems_catalogue(
         dom = str(raw["domain"]).strip()
         dom_label = str(raw.get("domain_label") or dom).strip()
         domain_labels[dom] = dom_label
+        state = own_state.get(pid, "open")
+        merge: dict[str, Any] = {}
+        if state == "merged":
+            survivor, parity = survivors[pid]
+            surv_awards = awards_by_id.get(survivor, [])
+            merge = dict(
+                merged_into=edges[pid][0],
+                survivor=survivor,
+                merge_negated=parity,
+                survivor_state=own_state.get(survivor, "open"),
+                survivor_sides=tuple(_flip(a.side, parity) for a in surv_awards if not a.is_equivalence),
+            )
         entry = OpenProblemEntry(
             id=pid,
             rank=int(raw["rank"]),
@@ -646,21 +1056,28 @@ def load_open_problems_catalogue(
             lean_file=str(raw["lean_file"]).strip(),
             lean_line=int(raw["lean_line"]),
             follow_up_to=str(raw.get("follow_up_to") or "").strip(),
-            solution=sol_by_id.get(pid),
+            awards=tuple(awards_by_id.get(pid, ())),
             difficulty=raw.get("difficulty", "unknown"),
             difficulty_reason=raw.get("difficulty_reason", "").strip(),
             legacy_points=legacy.get(pid),
+            state=state,
+            **merge,
         )
         entries.append(entry)
         by_id[pid] = entry
         by_slug[slug] = entry
         domain_buckets[dom].append(entry)
 
-    if unknown_awards := sorted(set(legacy) - set(by_id)):
-        raise ValueError(f"legacy_points references unknown problem IDs {unknown_awards}")
-    unknown_sols = sorted(set(sol_by_id) - set(by_id))
-    if unknown_sols:
-        raise ValueError(f"solutions ledger references unknown problem_id(s): {', '.join(unknown_sols)}")
+    # A half-solved problem's remainder must stay strictly positive: it may be re-rated upward,
+    # but not to or below what was already paid on it.
+    for entry in entries:
+        if entry.is_half_solved and entry.rating <= entry.paid:
+            errors.append(
+                f"{entry.id}: half solved with {entry.paid} points already paid, but its current "
+                f"rating is {entry.rating}; rate it above {entry.paid} so the remainder stays positive"
+            )
+    if errors:
+        raise ValueError("invalid open-problem awards:\n" + "\n".join(errors))
 
     follow_up_buckets: dict[str, list[OpenProblemEntry]] = collections.defaultdict(list)
     for entry in entries:
@@ -692,6 +1109,7 @@ def load_open_problems_catalogue(
         total_modules=int(data.get("total_modules") or 0),
         generated=str(data.get("generated") or ""),
         follow_ups_by_id=follow_ups_by_id,
+        bonuses=tuple(bonuses),
     )
 
 
@@ -881,9 +1299,12 @@ def filter_problems(
 
     out: list[OpenProblemEntry] = []
     for p in catalogue.problems:
+        # Half-solved problems are open; merged problems are closed.
         if status == "open" and p.is_solved:
             continue
         if status == "solved" and not p.is_solved:
+            continue
+        if status in ("half", "merged") and p.state != status:
             continue
         if tier_set and p.tier.upper() not in tier_set:
             continue
@@ -1011,6 +1432,14 @@ def format_agent_prompt(
             follow_up_line = f"- **Follow-up to**: `{follow_up_parent.id}` ({follow_up_parent.title})\n"
         else:
             follow_up_line = f"- **Follow-up to**: `{entry.follow_up_to}`\n"
+    half_line = ""
+    if entry.is_half_solved:
+        known = " and ".join(SIDE_LABELS[a.side].lower() for a in entry.half_awards)
+        half_line = (
+            f"- **Half solved**: already shown {known} ({entry.paid} points paid); a proof of the "
+            "other direction's consistency, or a ZFC proof or refutation, completes it for the "
+            f"remaining {entry.remaining_points} points.\n"
+        )
     forcing_line = ""
     if entry.type_slug in ("conditional", "consistency"):
         forcing_line = (
@@ -1027,6 +1456,7 @@ def format_agent_prompt(
         f"- **Logical type**: {entry.logical_type}\n"
         f"- **Origin**: {citation.formatted(entry.locator)}\n"
         f"{follow_up_line}"
+        f"{half_line}"
         f"- **Lean declaration**: `{entry.lean_name}` (`{entry.lean_file}` line {entry.lean_line})\n"
         f"{forcing_line}\n"
         f"## Mathematical Statement\n\n{entry.statement_prose}\n\n"

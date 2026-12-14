@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0809.uniformly_d
 notes: >-
   This follows by contraposition of the implication from normality to separability proved for
   TBE-OP-0809. Claude Opus 5.5 reviewed the Lean proof.
+points: 60

@@ -12,3 +12,4 @@ notes: >-
   models of the infinitary sentence from Ackerman, Freer and Knight, Theorem 4.36, via the existing
   Palomar formalization. Transfer the CH certificate along the equivalence. Claude Opus 5.5 reviewed
   the Lean proof.
+points: 180

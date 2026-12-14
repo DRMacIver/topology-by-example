@@ -34,10 +34,7 @@ open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp6698.Cells
 
-open FrontierMined RigidCW
-
-private theorem large : ¬ Cardinal.mk cellData.X ≤ 2 ^ Cardinal.continuum :=
-  (lt_of_lt_of_le RigidCellLabels.large_index cellData.mk_le).not_ge
+open FrontierMined RigidCW NonseparableRigidCW
 
 private theorem has_cwComplex : CWComplexSpace cellData.X := inferInstance
 
@@ -69,7 +66,7 @@ private theorem has_t0 : T0Space cellData.X :=
 private theorem no_weightAtMostC : ¬(WeightAtMostContinuum cellData.X) := by
   intro h
   have := has_t0
-  apply large
+  apply not_mk_le
   exact CompactHausdorff.weightAtMostContinuum_t0_cardinalityAtMostTwoToContinuum
 
 private theorem no_hereditarilySeparable : ¬(HereditarilySeparableSpace cellData.X) := by
@@ -133,7 +130,7 @@ theorem op6926 : Curated100Frontier6926 :=
 
 /-- TBE-OP-7008 follows from the rigid CW complex. -/
 theorem op7008 : Curated100Frontier7008 :=
-  ⟨cellData.X, inferInstance, has_cwComplex, has_rigid, large⟩
+  ⟨cellData.X, inferInstance, has_cwComplex, has_rigid, not_mk_le⟩
 
 /-- TBE-OP-7147 follows from the rigid CW complex. -/
 theorem op7147 : Curated100Frontier7147 :=
@@ -173,6 +170,6 @@ theorem op10338 : Curated100Frontier10338 :=
 
 /-- TBE-OP-10690 follows from the rigid CW complex. -/
 theorem op10690 : Curated100Frontier10690 :=
-  ⟨cellData.X, inferInstance, has_locallyArcConnected, has_rigid, large⟩
+  ⟨cellData.X, inferInstance, has_locallyArcConnected, has_rigid, not_mk_le⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp6698.Cells

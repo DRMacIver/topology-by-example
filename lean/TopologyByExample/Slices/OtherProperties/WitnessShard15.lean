@@ -98,6 +98,7 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OverlappingInterval
+import TopologyByExample.Spaces.RSWHomeoGroup
 public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialMetric
@@ -111,6 +112,7 @@ public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SuslinCantorCone
+public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
@@ -125,6 +127,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
@@ -153,6 +156,7 @@ import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HasClosedPoint
 import TopologyByExample.Theorems.HewittRealcompactification
+import TopologyByExample.Theorems.HomeomorphismGroupProperties
 import TopologyByExample.Theorems.IndependentLinkedMatrix
 import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
@@ -177,6 +181,9 @@ import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
@@ -185,6 +192,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
@@ -12685,9 +12693,9 @@ private theorem fact4CRLMGEIKI3V : ¬(TopologyByExample.PathPreconnectedSpace (s
   propLogicBTI3WTX5LYSO _ _ factDAUSABJLKXNB (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (spRBZGJCU5O36Z)))
 private theorem factC4AZTVB7FEHL : TotallyDisconnectedSpace TopologyByExample.RSWSpace :=
   propLogicOVQ5B3QYRHE2 _ _ factDVT4JGD4JG4I (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.RSWSpace)))
-private theorem factKLBZSTVQH7FG : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.RSWSpace) := TopologyByExample.rswSpace_not_countableDenseHomogeneous
+private theorem factFXME6ISY7GRK : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.RSWSpace) := TopologyByExample.rswSpace_not_compactOpenHomeoGroup
 private theorem fact7LBO37N5TUTZ : ¬(DiscreteTopology TopologyByExample.RSWSpace) :=
-  propLogicBTI3WTX5LYSO _ _ factKLBZSTVQH7FG (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (TopologyByExample.RSWSpace)))
+  propLogicBTI3WTX5LYSO _ _ factFXME6ISY7GRK (fun _ ↦ «conditional_rule.discrete-implies-compact-open-homeo-group» (X := (TopologyByExample.RSWSpace)))
 private theorem factWT6K5JUDLEWV : ¬(LocallyConnectedSpace TopologyByExample.RSWSpace) :=
   propLogic4UB2S7LKD7V7 _ _ _ factC4AZTVB7FEHL fact7LBO37N5TUTZ (fun _ _ ↦ «conditional_rule.locally-connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.RSWSpace)))
 private theorem factI3JDCLWIGRCN : ¬(LocallyConnectedSpace (spRBZGJCU5O36Z)) :=
@@ -12714,16 +12722,16 @@ private theorem fact2CUEXHNVQGIN : ¬(SecondCountableTopology (spRBZGJCU5O36Z)) 
   propLogicHSOW4744KAQM _ _ factPTUFRQGKWI7T (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (spRBZGJCU5O36Z)))
 private theorem factLYXVFOOJJAFS : ¬(TopologicalSpace.MetrizableSpace (spRBZGJCU5O36Z)) :=
   propLogicYBXLQPAK6EFF _ _ _ factZDGOE44GW5IA factPTUFRQGKWI7T (fun _ _ ↦ «conditional_rule.lindelof-metrizable-implies-separable» (X := (spRBZGJCU5O36Z)))
-private theorem factJ3RD2MZJFX3K : ¬(SigmaCompactSpace TopologyByExample.RSWSpace) :=
-  propLogicZHA6M7GDYTEU _ _ _ _ _ factOBII7EU4Y24F factIOC6VIXPFNCV factC4AZTVB7FEHL factURSOLJ46GCGQ (fun _ _ _ _ ↦ «conditional_rule.normal-hausdorff-sigma-compact-totally-disconnected-implies-zero-dimensional» (X := (TopologyByExample.RSWSpace)))
 private theorem factBLQNIO7V25WD : ¬(CompactSpace TopologyByExample.RSWSpace) :=
-  propLogicHSOW4744KAQM _ _ factJ3RD2MZJFX3K (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.RSWSpace)))
+  propLogicT6Q6UI2ZKA6R _ _ _ factIOC6VIXPFNCV factFXME6ISY7GRK (fun _ _ ↦ «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X := (TopologyByExample.RSWSpace)))
 private theorem factPFAH4KBSEPTB : ¬(CompactSpace (spRBZGJCU5O36Z)) :=
   propLogic65OWCPMFE6TS _ _ factBLQNIO7V25WD («conditional_rule.alexandroff-duplicate-compact» (X := (TopologyByExample.RSWSpace)))
+private theorem factJ3RD2MZJFX3K : ¬(SigmaCompactSpace TopologyByExample.RSWSpace) :=
+  propLogicZHA6M7GDYTEU _ _ _ _ _ factOBII7EU4Y24F factIOC6VIXPFNCV factC4AZTVB7FEHL factURSOLJ46GCGQ (fun _ _ _ _ ↦ «conditional_rule.normal-hausdorff-sigma-compact-totally-disconnected-implies-zero-dimensional» (X := (TopologyByExample.RSWSpace)))
 private theorem factISUUU4UZOI46 : ¬(SigmaCompactSpace (spRBZGJCU5O36Z)) :=
   propLogic65OWCPMFE6TS _ _ factJ3RD2MZJFX3K («conditional_rule.alexandroff-duplicate-sigma-compact» (X := (TopologyByExample.RSWSpace)))
 private theorem fact5OFQLYNMH63T : ¬(CountablyCompactSpace TopologyByExample.RSWSpace) :=
-  propLogic7P4VMALEVM6E _ _ _ fact76JF3O7UBUFR factBLQNIO7V25WD (fun _ _ ↦ «conditional_rule.lindelof-countably-compact-implies-compact» (X := (TopologyByExample.RSWSpace)))
+  propLogic7P4VMALEVM6E _ _ _ fact26ZID53O5M3Y factBLQNIO7V25WD (fun _ _ ↦ «conditional_rule.paracompact-countably-compact-implies-compact» (X := (TopologyByExample.RSWSpace)))
 private theorem factNH3PM6BF4ORQ : ¬(CountablyCompactSpace (spRBZGJCU5O36Z)) :=
   propLogic65OWCPMFE6TS _ _ fact5OFQLYNMH63T («conditional_rule.alexandroff-duplicate-countably-compact» (X := (TopologyByExample.RSWSpace)))
 private theorem factJTFXCULM27D2 : ¬(SeqCompactSpace TopologyByExample.RSWSpace) :=
