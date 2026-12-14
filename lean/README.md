@@ -1381,6 +1381,8 @@ arc connectedness of indiscrete locally arc-connected spaces.
 
 `Theorems/PseudocompactProduct.lean` proves pseudocompactness of a product with a compact factor, in either order and without separation assumptions.
 
+`Theorems/NonRealcompactMeasurable.lean` proves that a class of paracompact Hausdorff spaces containing every discrete space has a member that is not realcompact exactly when some set carries a countably complete ultrafilter that is not principal (a measurable cardinal exists), and applies this to metrizable spaces, completely metrizable spaces, fully normal `T₁` spaces and CW-complexes.
+
 ## Maximal almost-disjoint families and Ψ-spaces
 
 `Theorems/AlmostDisjointFamily.lean` proves the Zorn extension theorem and existence of an infinite maximal almost-disjoint family on the naturals. `Spaces/PsiSpace.lean` defines the associated topology and proves its basis, separation, local compactness, countability and scatteredness properties. `Spaces/PsiPseudocompact.lean` proves pseudocompactness from maximality. `Spaces/MADPsiSpace.lean` selects a maximal extension of the binary-branch family, proves continuum cardinality and the countable-compactness, normality, realcompactness and countable-paracompactness obstructions, and supplies the database's chosen Ψ-space.
@@ -1939,7 +1941,10 @@ quotient. `OpenProblems/Conditional/` uses these for twelve perfectly normal fro
 Ostaszewski's space, the uniform cone over it, or the compact Suslin interval), fails under
 `MA(ℵ₁)` (`UnderMartinsAxiom.lean`), and gets a `SplitByConsistentHypotheses` certificate
 (`Splits.lean`). A split is not a proof that the problem is independent of ZFC, nor that Lean
-leaves it undecided.
+leaves it undecided. `MeasurableCardinal.lean` shows that four frontier problems asking for a space
+that is not realcompact (TBE-OP-6657, 6721, 6722 and 6774: fully normal, completely metrizable,
+metrizable, CW-complex) are each equivalent to the existence of a measurable cardinal, using
+`Theorems/NonRealcompactMeasurable.lean`; it settles none of them and carries no certificate.
 
 The shared `BrownMonotone*` theorems prove increasing open-plane exhaustion by
 radial engulfing and stabilization. The generic `PrueferAttachment*` and
