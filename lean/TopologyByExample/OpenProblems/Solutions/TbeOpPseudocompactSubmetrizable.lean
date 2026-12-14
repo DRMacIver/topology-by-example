@@ -24,6 +24,9 @@ spaces:
   `9427`):** Witnessed by `CocountableInterval`, the unit interval `[0, 1]` equipped with the
   join of its Euclidean topology and the cocountable topology.
 
+Problems `TBE-OP-6999`, `7385`, `7908`, `7910`, `7981`, `8101`, `8107`, `8139` and `8240` are
+credited to the earlier pull request #709; the theorems here for those ids are alternative proofs.
+
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
 -/
