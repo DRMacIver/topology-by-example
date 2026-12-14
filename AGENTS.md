@@ -161,6 +161,9 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   add one or more new catalogue entries with `"follow_up_to": "<ORIGINAL-ID>"` and fresh Lean `Prop`
   declarations rather than overwriting the original problem (when the intended hypothesis is unclear and
   several distinct variants are clearly interesting, adding a couple of linked follow-up problems is welcome).
+  A formalization bug is fixed in place while the problem has no award; once it has one, keep the statement,
+  say in its `status_notes` that it is a variation of the source's question, and add a follow-up entry with
+  the source's formulation (fresh Lean `Prop`, `"follow_up_to"`, rated on its own merits).
 - Git commits made by an agent carry a `Co-Authored-By` trailer naming that agent, as its tool prescribes.
 
 ## Repository map

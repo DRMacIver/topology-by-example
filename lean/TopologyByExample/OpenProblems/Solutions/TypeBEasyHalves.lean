@@ -11,6 +11,7 @@ public import TopologyByExample.Axioms.Independence.SigmaCentred
 public import TopologyByExample.OpenProblems.CompactaAndHomogeneity
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
+public import TopologyByExample.OpenProblems.Solutions.NiemytzkiQSet
 public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
 public import TopologyByExample.Spaces.CompactHausdorffBatch7GruenhageNyikos
 public import TopologyByExample.Spaces.CompactSuslinInterval
@@ -30,7 +31,11 @@ consistent with ZFC, by applying a known result:
 * TBE-OP-1726, under `CH`: a Tychonoff space of weight less than `𝔠 = ℵ₁` is second countable,
   hence a dense subspace of a metrizable compactum;
 * TBE-OP-3412, from a Souslin tree: a compact interval of a Souslin line is a compact, hence
-  Lindelöf paracompact `p`-space, which is ccc and first countable but not separable.
+  Lindelöf paracompact `p`-space, which is ccc and first countable but not separable;
+* the follow-up TBE-OP-11156 (TBE-OP-1257 with collectionwise normality as the conclusion),
+  refuted under `MA(σ-centred) + ¬CH`: in a separable collectionwise normal `T₁` space every
+  closed discrete set is countable, so the Niemytzki plane over a `Q`-set of size `ℵ₁` is not
+  collectionwise normal.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -144,5 +149,48 @@ theorem not_op3412 (h : ExistsBinarySouslinTree) :
     (hQ X inferInstance isParacompactPSpace_of_compactSpace
       (topCellularity_le_aleph0 countableChainCondition_of_hereditarilyLindelofSpace)
       inferInstance)
+
+/-! ### TBE-OP-11156 under `MA(σ-centred) + ¬CH` -/
+
+/-- The singletons of a closed discrete subset of a space form a discrete family. -/
+theorem isDiscreteFamily_singleton {X : Type} [TopologicalSpace X] {D : Set X}
+    (hDc : IsClosed D) (hDd : IsDiscrete D) :
+    IsDiscreteFamily (fun d : D ↦ ({(d : X)} : Set X)) := by
+  have := hDd.to_subtype
+  intro x
+  by_cases hx : x ∈ D
+  · obtain ⟨U, hU, hUx⟩ := isOpen_induced_iff.1 (isOpen_discrete {(⟨x, hx⟩ : D)})
+    refine ⟨U, hU, ?_, ?_⟩
+    · have : (⟨x, hx⟩ : D) ∈ Subtype.val ⁻¹' U := hUx ▸ rfl
+      exact this
+    · have key : ∀ i : D, (U ∩ {(i : X)}).Nonempty → i = ⟨x, hx⟩ := by
+        rintro i ⟨y, hyU, rfl⟩
+        have : i ∈ Subtype.val ⁻¹' U := hyU
+        rw [hUx] at this
+        exact this
+      exact fun i j hi hj ↦ (key i hi).trans (key j hj).symm
+  · refine ⟨Dᶜ, hDc.isOpen_compl, hx, ?_⟩
+    rintro i j ⟨y, hy, rfl⟩
+    exact absurd i.property hy
+
+/-- In a separable collectionwise normal `T₁` space every closed discrete set is countable. -/
+theorem countable_of_isCollectionwiseNormal {X : Type} [TopologicalSpace X] [T1Space X]
+    [SeparableSpace X] (hX : IsCollectionwiseNormal X) {D : Set X} (hDc : IsClosed D)
+    (hDd : IsDiscrete D) : D.Countable := by
+  obtain ⟨U, hU, hdisj⟩ := hX D (fun d ↦ {(d : X)}) (fun _ ↦ isClosed_singleton)
+    (isDiscreteFamily_singleton hDc hDd)
+  have := NiemytzkiQSet.countable_of_separated U
+    (fun d ↦ ⟨(hU d).1, (hU d).2 (mem_singleton _)⟩) hdisj
+  exact Cardinal.le_aleph0_iff_set_countable.1 this
+
+/-- TBE-OP-11156: in a model of `ST + MA(σ-centred) + ¬CH + 𝔠 = ℵ₂` some regular separable
+countably paracompact space is not collectionwise normal. -/
+theorem not_op11156 (h : ExistsBinarySouslinTree ∧ MartinsAxiomSigmaCentredFull ∧
+    ¬ (Cardinal.continuum.{0} = Cardinal.aleph 1) ∧ Cardinal.continuum.{0} = Cardinal.aleph 2) :
+    ¬ EncyclopediaAndHandbook.TallCountablyParacompactSeparableCollectionwiseNormal := by
+  intro hQ
+  refine NiemytzkiQSet.not_op1257 h fun X _ hr ht hs hcp D hDc hDd ↦ ?_
+  have := hs
+  exact countable_of_isCollectionwiseNormal (hQ X hr ht hs hcp) hDc hDd
 
 end TopologyByExample.OpenProblems.Solutions.TypeBEasyHalves
