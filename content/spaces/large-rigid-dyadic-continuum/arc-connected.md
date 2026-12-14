@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: TopologyByExample.RigidCubeQuotient.Continuum.arcConnectedSpace
 ---
-Paths in the cube descend to the quotient, and in a Hausdorff space path-connectedness gives arc-connectedness. $\blacksquare$
+The cube $[0, 1]^J$ is path connected, and the quotient map carries paths to paths, so the space is path connected. It is [Hausdorff](t2.md), and [Hausdorff path connected spaces are arc connected](../../theorems/hausdorff-path-connected-implies-arc-connected.md). $\blacksquare$
