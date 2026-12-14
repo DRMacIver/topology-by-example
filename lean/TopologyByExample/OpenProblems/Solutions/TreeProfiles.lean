@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 import TopologyByExample.Spaces.BooleanIncidenceFactor
-import TopologyByExample.Spaces.OmegaIncidenceFactor
+import TopologyByExample.Theorems.OmegaIncidenceFactor
 import TopologyByExample.Spaces.FanLabels
 import TopologyByExample.Theorems.SiblingCompact
 import TopologyByExample.Theorems.SiblingComposition
