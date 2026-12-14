@@ -9,7 +9,7 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-import TopologyByExample.OpenProblems.Solutions.TbeOp6698
+import TopologyByExample.Spaces.NonseparableRigidCW
 import all TopologyByExample.Spaces.RigidCW
 import TopologyByExample.Spaces.RigidCWComponent
 import TopologyByExample.Spaces.StarMetrization
@@ -34,7 +34,7 @@ open scoped Cardinal
 
 namespace TopologyByExample.OpenProblems.Solutions.RigidLevels
 
-open FrontierMined RigidCW RigidCW.Data TbeOp6698
+open FrontierMined RigidCW RigidCW.Data NonseparableRigidCW
 
 variable (D : Data)
 

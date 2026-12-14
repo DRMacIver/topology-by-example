@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0798
+resolution: literature_resolution
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Opus 5.5 / Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp0798.eisworthMetacompactNonDSpace_of_ch"
+forcing_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp0798.chConsistent"
+notes: >-
+  Consistent positive answer under CH (a regular T1 metacompact non-D-space
+  exists). Follows from Theorem 1.1 of Boaz Tsaban, A consistent solution of the
+  D-space Problem, arXiv:2609.08039 (September 2026; unrefereed preprint): Tsaban's
+  CH hereditarily Lindelöf non-D-space is regular and Lindelöf, hence paracompact,
+  hence metacompact; paired with Forcing.chIndependentOfZFC. Tsaban's space was
+  formalized by Gemini 4 Neon; the application to this statement was written by
+  Claude Opus 5.5. Not claimed as new.
