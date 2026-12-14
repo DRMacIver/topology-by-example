@@ -1273,6 +1273,17 @@ def NotKhImpliesCharacterOmegaOneFirstCountable : Prop :=
       (∀ U ∈ ℬ, IsOpen U ∧ range e ⊆ U) ∧
       (∀ W : Set X, IsOpen W → range e ⊆ W → ∃ U ∈ ℬ, U ⊆ W)
 
+/-- No Kurepa trees implying character `≤ ℵ₁` for `ω₁` in first-countable spaces
+[handbook-set-theoretic-topology, Ch. 2, p. 102; Type B (Conditional)]: does the non-existence of an
+`ℵ₁`-Kurepa tree (`¬KH`) imply that whenever `ω₁` embeds in a first-countable `T₃` space `X`, the
+embedded copy of `ω₁` has a neighborhood base of size at most `ℵ₁` in `X`? This is the question as
+the source poses it, under ¬KH (no ℵ₁-Kurepa tree); TBE-OP-2951 states the conclusion alone. It is a
+model question: a model of ¬KH (no ℵ₁-Kurepa tree) in which the conclusion fails answers it. -/
+def NotKhImpliesCharacterOmegaOneFirstCountableConditional : Prop :=
+  (¬ ∃ (T : Type) (_ : PartialOrder T) (ht : T → (Cardinal.aleph 1 : Cardinal.{0}).ord.ToType),
+      IsKappaKurepaTree (Cardinal.aleph 1) ht) →
+    NotKhImpliesCharacterOmegaOneFirstCountable
+
 /-- Spread attainment at singular cardinals of uncountable cofinality above `𝔠`
 [handbook-set-theoretic-topology, Ch. 2, p. 108; Type A (ZFC)]: if `X` is Hausdorff and
 `s(X) = μ` is a singular cardinal of uncountable cofinality with `2^{ℵ₀} < μ`, must `X` have
@@ -2187,14 +2198,23 @@ def HomeomorphismPolishMetricSpacesBorelReducibleToAnalytic : Prop :=
       IsBorelReducible (fun F₁ F₂ : {F : Set U // IsClosed F} => Nonempty (F₁.val ≃ₜ F₂.val)) E
 
 /-- Countably paracompact separable spaces and collectionwise normality
-[handbook-set-theoretic-topology, Ch. 15, Problem 5(b), p. 723; Type C (Consistency)]: is every
-countably paracompact separable `T₃` space collectionwise normal? The source asks whether
-`2^{ℵ₀} < 2^{ℵ₁}` implies this (perhaps only for first-countable spaces); the statement here drops
-that hypothesis, so a proof from it shows the statement consistent. Follow-up to TBE-OP-1257, whose
-statement asks only that closed discrete sets be countable. -/
+[handbook-set-theoretic-topology, Ch. 15, Problem 5(b), p. 723]: every countably paracompact
+separable `T₃` space is collectionwise normal. This is the conclusion of TBE-OP-11156
+(`TallCountablyParacompactSeparableCollectionwiseNormalConditional`), which asks whether
+`2^{ℵ₀} < 2^{ℵ₁}` implies it. -/
 def TallCountablyParacompactSeparableCollectionwiseNormal : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     RegularSpace X → T1Space X → SeparableSpace X → CountablyParacompactSpace X →
       IsCollectionwiseNormal X
+
+/-- Countably paracompact separable spaces and collectionwise normality under
+`2^{ℵ₀} < 2^{ℵ₁}` [handbook-set-theoretic-topology, Ch. 15, Problem 5(b), p. 723; Type B
+(Conditional)]: does `2^{ℵ₀} < 2^{ℵ₁}` imply that every countably paracompact separable `T₃` space
+is collectionwise normal (the source adds: perhaps only for first-countable spaces)? Follow-up to
+TBE-OP-1257, whose statement asks only that closed discrete sets be countable. It is a model
+question: a model of `2^{ℵ₀} < 2^{ℵ₁}` in which the conclusion fails answers it. -/
+def TallCountablyParacompactSeparableCollectionwiseNormalConditional : Prop :=
+  (2 : Cardinal.{0}) ^ (ℵ₀ : Cardinal.{0}) < (2 : Cardinal.{0}) ^ (ℵ₁ : Cardinal.{0}) →
+    TallCountablyParacompactSeparableCollectionwiseNormal
 
 end TopologyByExample.OpenProblems.EncyclopediaAndHandbook

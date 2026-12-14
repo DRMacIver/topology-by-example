@@ -564,6 +564,15 @@ def GruenhageLuzinImpliesHereditarilyNormalSquareNonmetrizable : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     CompactSpace X ∧ T2Space X ∧ ¬ MetrizableSpace X ∧ CompletelyNormalSpace (X × X)
 
+/-- Does the existence of a Luzin set imply the existence of a nonmetrizable compact Hausdorff space
+whose square is hereditarily normal? [pearl-2007-open-problems-ii, Ch. 22 (Moore), p. 199; Axiom
+implication]. This is the question as the source poses it, under the existence of a Luzin set;
+TBE-OP-3444 states the conclusion alone. It is a model question: a model of the existence of a Luzin
+set in which the conclusion fails answers it. -/
+def GruenhageLuzinImpliesHereditarilyNormalSquareNonmetrizableConditional : Prop :=
+  ExistsLuzinSet →
+    GruenhageLuzinImpliesHereditarilyNormalSquareNonmetrizable
+
 /-! ### 7. Compacta, Banach Spaces `C(K)`, Corson and Eberlein Compacta (OPIT II Ch. 52) -/
 
 /-- If `K` is a Corson compactum and `L` is a compact Hausdorff space with `C(L)` isomorphic to

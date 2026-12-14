@@ -476,6 +476,15 @@ def MartinsAxiomNotCHImpliesUnitIntervalBorelLifting : Prop :=
     (∀ A B : Set ℝ, IsBorelSet A → IsBorelSet B → θ (A ∩ B) = θ A ∩ θ B) ∧
     (∀ A : Set ℝ, IsBorelSet A → θ (Icc 0 1 \ A) = Icc 0 1 \ θ A)
 
+/-- Martin's Axiom and `¬CH` imply a Borel lifting of `[0, 1]` (Fremlin)
+[monk-1989-handbook-boolean-algebras-vol1, Ch. 22 (Fremlin), §4.8(c)(ii), p. 935; Type B
+(Conditional)]. Does `MA + ¬CH` imply that `([0, 1], Borel, μ)` admits a Borel lifting? This is the
+question as the source poses it, under MA + ¬CH; TBE-OP-1985 states the conclusion alone. It is a
+model question: a model of MA + ¬CH in which the conclusion fails answers it. -/
+def MartinsAxiomNotCHImpliesUnitIntervalBorelLiftingConditional : Prop :=
+  SetTheory.MartinsAxiom → ¬ CHProp →
+    MartinsAxiomNotCHImpliesUnitIntervalBorelLifting
+
 /-- Borel lifting of `[0, 1]` under random-real cardinal invariants (Fremlin)
 [monk-1989-handbook-boolean-algebras-vol1, Ch. 22 (Fremlin), §4.8(c)(iii), p. 935;
 Type C (Consistency)]. Is the existence of a Borel lifting of `([0, 1], Borel, μ)` consistent
@@ -1398,6 +1407,17 @@ that hypothesis, so a proof from it shows the statement consistent. -/
 def SierpinskiSetImpliesSeparableMetricOfBorelOrderThree : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     SecondCountableTopology X ∧ MetrizableSpace X ∧ HasExactFiniteBorelOrder X 3
+
+/-- Sierpiński set of cardinality `𝔠` implies a separable metrizable space of Borel order `3`
+[miller-1995-descriptive-set-theory-forcing, Ch. 15, pp. 63–67; Type B (Conditional)]. Does the
+existence of a Sierpiński set in `ℝ` of cardinality `𝔠` (meeting every Lebesgue null set in a
+countable set) imply the existence of a separable metrizable space of exact Borel order `3`? This is
+the question as the source poses it, under the existence of a Sierpiński set; TBE-OP-2612 states the
+conclusion alone. It is a model question: a model of the existence of a Sierpiński set in which the
+conclusion fails answers it. -/
+def SierpinskiSetImpliesSeparableMetricOfBorelOrderThreeConditional : Prop :=
+  (∃ S : Set ℝ, #S = 𝔠 ∧ ∀ N : Set ℝ, IsLebesgueNullReal N → (S ∩ N).Countable) →
+    SierpinskiSetImpliesSeparableMetricOfBorelOrderThree
 
 /-- Universal `Π¹₁` set for non-Borel `Π¹₁` subsets of Baire space (Mauldin / Miller)
 [miller-1995-descriptive-set-theory-forcing, Question 33.8, p. 122; Type A (ZFC)].

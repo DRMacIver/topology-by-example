@@ -1935,6 +1935,18 @@ def GalwaySingleMeasurableCardinalNonCwhMcp : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T2Space X ∧ IsMonotonicallyCountablyParacompact X ∧ ¬ IsCollectionwiseHausdorff X
 
+/-- Single measurable cardinal and non-collectionwise-Hausdorff `MCP` spaces
+[pearl-2007-open-problems-ii, Ch. 63, Question 3.1, p. 685; Type B (Conditional)]. Does the
+existence of a measurable cardinal imply the existence of a `T₁` monotonically countably paracompact
+space that is not collectionwise Hausdorff? This is the question as the source poses it, under the
+existence of a measurable cardinal; TBE-OP-1709 states the conclusion alone. It is a model question:
+a model of the existence of a measurable cardinal in which the conclusion fails answers it. -/
+def GalwaySingleMeasurableCardinalNonCwhMcpConditional : Prop :=
+  (∃ (κ : Type) (U : Ultrafilter κ),
+    ℵ₀ < #κ ∧ (∀ x : κ, U ≠ pure x) ∧
+    ∀ A : ℕ → Set κ, (∀ n, A n ∈ U) → (⋂ n, A n) ∈ U) →
+    GalwaySingleMeasurableCardinalNonCwhMcp
+
 /-- Does `nMCP` imply `MCP`? [pearl-2007-open-problems-ii, Ch. 63, Question 3.2, p. 685;
 Type A (ZFC)]. Is every `T₁` nowhere-dense monotonically countably paracompact space monotonically
 countably paracompact? -/

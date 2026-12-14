@@ -1122,6 +1122,15 @@ def HartVanMillEvenAndTripleCyclePermsConjugateCh : Prop :=
     IsInducedByPerm π₁ h₁ → IsInducedByPerm π₂ h₂ →
     ∃ g : BetaNatRemainder ≃ₜ BetaNatRemainder, g.symm.trans (h₁.trans g) = h₂
 
+/-- Conjugacy of `π_{2ℕ}^*` and `π_{3ℕ}^*` in `Aut(ℕ*)` under CH [qagt-v40n1-p11-hart, Question 2,
+p. 5; Type B (Conditional)]. Assuming CH, if `π₁, π₂ ∈ S_ℕ` have exact cycle-length sets `{2n | n ≥
+1}` and `{3n | n ≥ 1}`, are their induced autohomeomorphisms of `ℕ*` conjugate in `Aut(ℕ*)`? This is
+the question as the source poses it, under CH; TBE-OP-1745 states the conclusion alone. It is a
+model question: a model of CH in which the conclusion fails answers it. -/
+def HartVanMillEvenAndTripleCyclePermsConjugateChConditional : Prop :=
+  Cardinal.continuum.{0} = ℵ₁ →
+    HartVanMillEvenAndTripleCyclePermsConjugateCh
+
 /-- Conjugacy of finite-order autohomeomorphisms of `ℕ*` with the same fixed-point set under CH
 [qagt-v40n1-p11-hart, Question 4, p. 6; Type C (Consistency)]. Assuming CH, if `h, g ∈ Aut(ℕ*)`
 have the same finite order `n ≥ 1` and the same fixed-point set, must `h` and `g` be conjugate in
@@ -1132,6 +1141,15 @@ def HartVanMillSameFixedSetFiniteOrderConjugateCh : Prop :=
     HasExactOrderHomeo n h → HasExactOrderHomeo n g →
     {p : BetaNatRemainder | h p = p} = {p : BetaNatRemainder | g p = p} →
     ∃ k : BetaNatRemainder ≃ₜ BetaNatRemainder, k.symm.trans (h.trans k) = g
+
+/-- Conjugacy of finite-order autohomeomorphisms of `ℕ*` with the same fixed-point set under CH
+[qagt-v40n1-p11-hart, Question 4, p. 6; Type B (Conditional)]. Assuming CH, if `h, g ∈ Aut(ℕ*)` have
+the same finite order `n ≥ 1` and the same fixed-point set, must `h` and `g` be conjugate in
+`Aut(ℕ*)`? This is the question as the source poses it, under CH; TBE-OP-0989 states the conclusion
+alone. It is a model question: a model of CH in which the conclusion fails answers it. -/
+def HartVanMillSameFixedSetFiniteOrderConjugateChConditional : Prop :=
+  Cardinal.continuum.{0} = ℵ₁ →
+    HartVanMillSameFixedSetFiniteOrderConjugateCh
 
 /-! ### 6. Groupwise Embedded Subspaces of Tychonoff Cubes (Arhangel'skii–van Mill, QAGT 40(2)) -/
 

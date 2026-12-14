@@ -32,10 +32,11 @@ consistent with ZFC, by applying a known result:
   hence a dense subspace of a metrizable compactum;
 * TBE-OP-3412, from a Souslin tree: a compact interval of a Souslin line is a compact, hence
   Lindelöf paracompact `p`-space, which is ccc and first countable but not separable;
-* the follow-up TBE-OP-11156 (TBE-OP-1257 with collectionwise normality as the conclusion),
-  refuted under `MA(σ-centred) + ¬CH`: in a separable collectionwise normal `T₁` space every
-  closed discrete set is countable, so the Niemytzki plane over a `Q`-set of size `ℵ₁` is not
-  collectionwise normal.
+* the conclusion of the follow-up TBE-OP-11156 (TBE-OP-1257 with collectionwise normality as
+  the conclusion), refuted under `MA(σ-centred) + ¬CH`: in a separable collectionwise normal `T₁`
+  space every closed discrete set is countable, so the Niemytzki plane over a `Q`-set of size
+  `ℵ₁` is not collectionwise normal. TBE-OP-11156 itself asks whether `2^{ℵ₀} < 2^{ℵ₁}` implies
+  the conclusion, which this does not answer (the model has `2^{ℵ₀} = 2^{ℵ₁}`).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -183,8 +184,8 @@ theorem countable_of_isCollectionwiseNormal {X : Type} [TopologicalSpace X] [T1S
     (fun d ↦ ⟨(hU d).1, (hU d).2 (mem_singleton _)⟩) hdisj
   exact Cardinal.le_aleph0_iff_set_countable.1 this
 
-/-- TBE-OP-11156: in a model of `ST + MA(σ-centred) + ¬CH + 𝔠 = ℵ₂` some regular separable
-countably paracompact space is not collectionwise normal. -/
+/-- The conclusion of TBE-OP-11156 fails in a model of `ST + MA(σ-centred) + ¬CH + 𝔠 = ℵ₂`: some
+regular separable countably paracompact space is not collectionwise normal. -/
 theorem not_op11156 (h : ExistsBinarySouslinTree ∧ MartinsAxiomSigmaCentredFull ∧
     ¬ (Cardinal.continuum.{0} = Cardinal.aleph 1) ∧ Cardinal.continuum.{0} = Cardinal.aleph 2) :
     ¬ EncyclopediaAndHandbook.TallCountablyParacompactSeparableCollectionwiseNormal := by

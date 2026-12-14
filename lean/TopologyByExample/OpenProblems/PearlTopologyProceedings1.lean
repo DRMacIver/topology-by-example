@@ -2727,6 +2727,15 @@ from it shows the statement consistent. -/
 def PearlP37MaNotChImpliesLocallyCompactDowker : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X), IsDowkerSpace X ∧ LocallyCompactSpace X
 
+/-- Good's `MA + ¬CH` question on locally compact Dowker spaces
+[pearl-2003-topology-proceedings-problems, Contributed Problems P37, p. 50; Type B (Conditional)].
+Does `MA + ¬CH` imply the existence of a locally compact Dowker space? This is the question as the
+source poses it, under MA + ¬CH; TBE-OP-4267 states the conclusion alone. It is a model question: a
+model of MA + ¬CH in which the conclusion fails answers it. -/
+def PearlP37MaNotChImpliesLocallyCompactDowkerConditional : Prop :=
+  MartinsAxiom ∧ (𝔠 : Cardinal.{0}) ≠ (Cardinal.aleph 1 : Cardinal.{0}) →
+    PearlP37MaNotChImpliesLocallyCompactDowker
+
 /-- Good's `MA + ¬CH` question on countable paracompactness of normal squares
 [pearl-2003-topology-proceedings-problems, Contributed Problems P38, p. 50;
 Type C (Consistency)]. Does `MA + ¬CH` imply that whenever `X` is a normal countably
