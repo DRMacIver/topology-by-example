@@ -179,7 +179,9 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     if (out / "result.json").exists():
         parser.error("output already contains a measurement; choose a new directory")
-    env = dict(os.environ, LEAN_NUM_THREADS=str(threads))
+    # Lake reads its local artifact cache by default when one exists (`--no-cache` covers only
+    # downloads); `false` keeps a measurement cold even when LAKE_CACHE_DIR is set.
+    env = dict(os.environ, LEAN_NUM_THREADS=str(threads), LAKE_ARTIFACT_CACHE="false")
     # This guard cannot compile Mathlib or discard a warm project build on failure.
     subprocess.run(["lake", "build", "--no-build", "Mathlib"], cwd=lean, env=env, check=True)
     before = input_digest(lean)
