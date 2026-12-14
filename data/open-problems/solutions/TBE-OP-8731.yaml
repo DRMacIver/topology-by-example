@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8731
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DomainFactors.op8731
+notes: >-
+  Take the product of the real projective plane with the closed extension of
+  the two-level noncoherent Alexandrov space. The dense point forces the first
+  coordinate to descend to the plane. A fixed point on the plane leaves a
+  fibre invariant, where a natural-number rank gives a fixed point. The plane
+  is a retract, preserving the homotopy obstruction.
