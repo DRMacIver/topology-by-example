@@ -3,4 +3,8 @@ value: false
 status: lean
 lean: TopologyByExample.Spaces.RigidTree.DenseExtension.not_paracompactSpace
 ---
-A locally finite open cover has only finitely many nonempty members, since a neighbourhood of $p$ meets them all. Hence every open cover has a finite open refinement, and so a finite subcover. As the space is not compact, some open cover has no such refinement, and the space is not paracompact. $\blacksquare$
+A neighbourhood of $p$ meets every nonempty open set, so a locally finite family of open sets has
+only finitely many nonempty members. If the space were paracompact, every open cover would have a
+locally finite open refinement, hence one with finitely many nonempty members, each inside a member
+of the cover; so every open cover would have a finite subcover and the space would be compact. But
+its compact subsets are [finite](anticompact.md) and it is infinite. $\blacksquare$

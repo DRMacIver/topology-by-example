@@ -12,9 +12,11 @@ forms:
 ---
 ## Definition
 
-Let $\kappa = \aleph_\omega$ and let the alphabet be $\mathbb{N} \times \kappa$. Fix an injective
-coding of pairs $(n, v)$, with $n \in \mathbb{N}$ and $v$ a letter, by letters, called *markers
-with tag $n$ and payload $v$*, using a pairing function on $\mathbb{N}$. The points are the
+Let $\kappa = \aleph_\omega$ and let the alphabet be $\mathbb{N} \times \kappa$. Fix a pairing
+function $\langle \cdot, \cdot \rangle$, a bijection $\mathbb{N} \times \mathbb{N} \to \mathbb{N}$.
+For $n \in \mathbb{N}$ and a letter $v = (m, \alpha)$, the *marker with tag $n$ and payload $v$*
+is the letter $(\langle n, m \rangle + 1, \alpha)$; distinct pairs $(n, v)$ give distinct
+markers. The points are the
 infinite words $x : \mathbb{N} \to \mathbb{N} \times \kappa$. A word containing a marker of every
 tag is *complete*; from a complete word $d$ one decodes a sequence of words
 $(d_i)_{i \in \mathbb{N}}$, where the $j$-th letter of $d_i$ is the payload of the first marker in

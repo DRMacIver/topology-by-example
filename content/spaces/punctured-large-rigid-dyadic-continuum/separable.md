@@ -3,4 +3,6 @@ value: false
 status: lean
 lean: TopologyByExample.RigidCubeQuotient.Puncture.not_separableSpace
 ---
-A countable dense subset together with the removed point would be dense in the non-separable continuum. $\blacksquare$
+If $D$ were a countable dense subset of the puncture, then $D$ together with the removed point
+would be a countable dense subset of the large rigid dyadic continuum, which
+[is not separable](../large-rigid-dyadic-continuum/separable.md). $\blacksquare$

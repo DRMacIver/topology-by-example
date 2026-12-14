@@ -33,5 +33,7 @@ weak topology determined by the characteristic maps of the cells.
 This [CW complex](cw-complex.md) is [rigid](rigid.md): the label of a point is the largest
 size of a disjoint family of nonclosed sets each made closed by adjoining that point, so every
 homeomorphism preserves labels and fixes every point. The sets of points lying above the
-different vertices form an uncountable family of disjoint open sets, so the complex is not
-[separable](separable.md) and has more than $2^{\mathfrak c}$ points.
+different vertices form an uncountable family of disjoint open sets, so the complex fails the
+[countable chain condition](countable-chain-condition.md), is not [separable](separable.md) and is
+not [Lindelöf](lindelof.md). It is not [first countable](first-countable.md), and its
+$|A|$ vertices make it [larger than $2^{\mathfrak c}$](cardinality-at-most-2-to-c.md).

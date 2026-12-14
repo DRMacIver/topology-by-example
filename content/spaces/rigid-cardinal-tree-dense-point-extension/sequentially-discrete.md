@@ -3,4 +3,5 @@ value: true
 status: lean
 lean: instance
 ---
-Every countable set is closed, so a sequence with infinitely many distinct terms has a subsequence whose range misses any prescribed limit and is closed. $\blacksquare$
+Let $x_n \to x$. The set of terms different from $x$ is countable, hence closed, and misses $x$,
+so its complement is a neighbourhood of $x$. Hence $x_n = x$ for all large $n$. $\blacksquare$

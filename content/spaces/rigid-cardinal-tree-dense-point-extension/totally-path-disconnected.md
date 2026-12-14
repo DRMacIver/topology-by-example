@@ -3,4 +3,5 @@ value: true
 status: lean
 lean: instance
 ---
-The space is biconnected and has unique sequential limits, which forces every path to be constant. $\blacksquare$
+The image of a path is compact, hence [finite](anticompact.md). A finite T₁ space is discrete, and
+the image is connected, so it is a single point. $\blacksquare$
