@@ -148,11 +148,7 @@ abbrev IsOrthocompact (Z : Type u) [TopologicalSpace Z] : Prop :=
 /-- A space `Z` is *`σ`-metacompact* if every open cover has an open `σ`-point-finite
 refinement. -/
 abbrev IsSigmaMetacompact (Z : Type u) [TopologicalSpace Z] : Prop :=
-  ∀ 𝒰 : Set (Set Z), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
-    ∃ 𝒱 : ℕ → Set (Set Z),
-      (∀ n, (∀ V ∈ 𝒱 n, IsOpen V ∧ ∃ U ∈ 𝒰, V ⊆ U) ∧
-        ∀ z : Z, {V ∈ 𝒱 n | z ∈ V}.Finite) ∧
-      ⋃ n, ⋃₀ (𝒱 n) = univ
+  SigmaMetacompact Z
 
 /-- A space `Z` is *submetacompact* (`θ`-refinable) if every open cover admits a sequence of
 open refinements covering `Z` such that each point lies in finitely many sets of some layer. -/
