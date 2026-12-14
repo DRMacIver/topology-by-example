@@ -11,6 +11,7 @@ public import TopologyByExample.Axioms.Independence.Diamond
 public import TopologyByExample.Axioms.Independence.DiamondStat
 public import TopologyByExample.Axioms.Independence.Joint
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
+public import TopologyByExample.Axioms.Independence.MartinsAxiomFull
 public import TopologyByExample.Axioms.Independence.NSVTower
 public import TopologyByExample.Axioms.Independence.OCA
 public import TopologyByExample.Axioms.Independence.PFA
