@@ -16,4 +16,5 @@ notes: >-
   with the library's certified consistency of CH (Forcing.chIndependentOfZFC).
   Whether it is consistent that every regular Lindelöf space is a D-space
   remains open. Not claimed as new.
-points: 540
+side: consistent_not
+points: 270

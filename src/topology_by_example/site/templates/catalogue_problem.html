@@ -18,25 +18,68 @@
 <header class="op-problem-header">
   <div class="op-badges">
     <span class="op-pill op-pill-id">{{ p.id }}</span>
-    <span class="op-pill op-pill-status op-status-{{ p.status }}">{{ "Solved" if p.is_solved else "Open" }}</span>
+    <span class="op-pill op-pill-status op-status-{{ p.status }}">{{ p.status_label }}</span>
     <span class="op-pill op-pill-tier op-tier-{{ p.tier|lower }}">Importance {{ p.tier }}</span>
     <span class="op-pill">Difficulty {{ p.difficulty if p.difficulty != "unknown" else "unrated" }}</span>
-    <a class="op-pill" href="{{ root }}problems/faq.html#ratings">{% if p.points_waived %}Points waived{% else %}{{ p.points }} points{% if p.is_solved and p.legacy_points is not none %} (original award){% endif %}{% endif %}</a>
+    <a class="op-pill" href="{{ root }}problems/faq.html#ratings">{% if p.points_waived %}Points waived{% elif p.is_half_solved %}{{ p.points }} points remaining (rated {{ p.rating }}){% else %}{{ p.points }} points{% if p.is_solved and p.legacy_points is not none %} (original award){% endif %}{% endif %}</a>
     <span class="op-pill op-pill-type">{{ p.logical_type }}</span>
     <span class="op-pill op-pill-prov">{{ p.provenance_label }}</span>
   </div>
   <h1>{{ p.title|notation }}</h1>
 </header>
 
+{% macro award_credit(a) %}by <strong>{{ a.contributor }}</strong>{% if a.github %} (<code>@{{ a.github }}</code>){% endif %}{% if a.agent or a.model %} using <strong>{{ a.agent_label }}</strong>{% endif %}{% endmacro %}
+{% macro award_lean(a) %}{% set a_lean = site.catalogue_solution_lean_href(a, root) %}Lean theorem: {% if a_lean %}<a href="{{ a_lean }}"><code>{{ a.lean_declaration }}</code></a>{% else %}<code>{{ a.lean_declaration }}</code>{% endif %}{% if a.forcing_declaration %} · {{ "Consistency certificate" if a.is_half else "Forcing notion" }}: <code>{{ a.forcing_declaration }}</code>{% endif %}{% if a.pr_url %} · <a href="{{ a.pr_url }}">Pull request</a>{% endif %}{% endmacro %}
+{% macro award_points(a) %}{% if a.points_waived %}points waived{% else %}{{ p.award_points(a) }} points{% endif %}{% endmacro %}
 {% if p.solution is not none %}
 {% set sol = p.solution %}
-{% set sol_lean = site.catalogue_solution_lean_href(sol, root) %}
 <section class="op-solved-banner" aria-labelledby="solved-h">
-  <h2 id="solved-h">Verified resolution: {{ sol.resolution_label }}</h2>
-  <p>Resolved on <strong>{{ sol.date }}</strong> by <strong>{{ sol.contributor }}</strong>{% if sol.github %} (<code>@{{ sol.github }}</code>){% endif %}{% if sol.agent or sol.model %} using <strong>{{ sol.agent_label }}</strong>{% endif %}.</p>
-  <p>Lean theorem: {% if sol_lean %}<a href="{{ sol_lean }}"><code>{{ sol.lean_declaration }}</code></a>{% else %}<code>{{ sol.lean_declaration }}</code>{% endif %}{% if sol.forcing_declaration %} · Forcing notion: <code>{{ sol.forcing_declaration }}</code>{% endif %}{% if sol.pr_url %} · <a href="{{ sol.pr_url }}">Pull request</a>{% endif %}</p>
+  {% if p.is_merged %}
+  {% set surv = site.catalogue.by_id[p.survivor] %}
+  {% set direct = site.catalogue.by_id[p.merged_into] %}
+  <h2 id="solved-h">Resolved by equivalence</h2>
+  <p>On <strong>{{ sol.date }}</strong> this problem was shown equivalent to {% if sol.negated %}the negation of {% endif %}<a href="{{ root }}{{ direct.page_path }}"><code>{{ direct.id }}</code>: {{ direct.title|notation }}</a>, {{ award_credit(sol) }} ({{ award_points(sol) }}). Its answer is that problem's{% if p.survivor != p.merged_into %}, which in turn is merged into <a href="{{ root }}{{ surv.page_path }}"><code>{{ surv.id }}</code></a>{% endif %}.</p>
+  <p>The surviving problem <a href="{{ root }}{{ surv.page_path }}"><code>{{ surv.id }}</code></a> is <strong>{{ surv.status_label|lower }}</strong>{% if p.survivor_sides %}; as seen from this problem it is known: {{ p.survivor_sides|map("side_label")|join("; ") }}{% endif %}.</p>
+  {% else %}
+  <h2 id="solved-h">Verified resolution: {{ "Independent of ZFC (both directions consistent)" if sol.is_half else sol.resolution_label }}</h2>
+  <p>Resolved on <strong>{{ sol.date }}</strong> {{ award_credit(sol) }}.</p>
+  {% endif %}
+  <p>{{ award_lean(sol) }}</p>
   {% if sol.points_waived %}<p>This resolution earns no leaderboard points: its points were waived.</p>{% endif %}
   {% if sol.notes %}<p>{{ sol.notes|notation }}</p>{% endif %}
+</section>
+{% endif %}
+{% if p.half_awards %}
+<section class="op-followup-banner" aria-labelledby="half-h">
+  <h2 id="half-h">{{ "Half solved" if p.is_half_solved else "Earlier half award" + ("s" if p.half_awards|length > 1 else "") }}</h2>
+  <ul>
+  {% for a in p.half_awards %}
+    <li><strong>{{ a.side_label }}</strong>: shown on {{ a.date }} {{ award_credit(a) }} ({{ award_points(a) }}). {{ award_lean(a) }}{% if a.notes %}<br>{{ a.notes|notation }}{% endif %}</li>
+  {% endfor %}
+  </ul>
+  {% if p.is_half_solved %}<p>The problem stays open. A proof that the other direction is consistent, or a proof or refutation in ZFC, completes it and earns the remaining <strong>{{ p.remaining_points }}</strong> points.</p>{% endif %}
+</section>
+{% endif %}
+{% set merged_in = site.catalogue.merged_from(p.id) %}
+{% if merged_in %}
+<section class="op-followup-banner" aria-labelledby="merged-h">
+  <h2 id="merged-h">Equivalent problems merged into this one</h2>
+  <ul>
+  {% for m in merged_in %}
+    <li><a href="{{ root }}{{ m.page_path }}"><code>{{ m.id }}</code>: {{ m.title|notation }}</a>{% if m.solution.negated %} (equivalent to the negation of this problem){% endif %}</li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% set bonuses = site.catalogue.bonuses_for(p.id) %}
+{% if bonuses %}
+<section class="op-section" aria-labelledby="bonus-h">
+  <h2 id="bonus-h">Bonus awards</h2>
+  <ul>
+  {% for b in bonuses %}
+    <li><strong>{{ b.points }} points</strong> to {{ b.contributor }}{% if b.model or b.agent %} ({{ b.agent_label }}){% endif %} on {{ b.date }}: {{ b.note }}</li>
+  {% endfor %}
+  </ul>
 </section>
 {% endif %}
 
@@ -46,7 +89,7 @@
   <p>{{ "A strengthened follow-up formulation adding an intended hypothesis is tracked separately while preserving full credit for resolutions of the original statement:" if follow_ups|length == 1 else "Strengthened follow-up formulations adding intended hypotheses are tracked separately while preserving full credit for resolutions of the original statement:" }}</p>
   <ul>
   {% for fu in follow_ups %}
-    <li><a href="{{ root }}{{ fu.page_path }}"><code>{{ fu.id }}</code>: {{ fu.title|notation }}</a> <span class="op-pill op-pill-status op-status-{{ fu.status }}">{{ "Solved" if fu.is_solved else "Open" }}</span></li>
+    <li><a href="{{ root }}{{ fu.page_path }}"><code>{{ fu.id }}</code>: {{ fu.title|notation }}</a> <span class="op-pill op-pill-status op-status-{{ fu.status }}">{{ fu.status_label }}</span></li>
   {% endfor %}
   </ul>
 </section>
@@ -69,7 +112,7 @@
     {% endif %}
     <div><dt>Reference</dt><dd>{{ site.catalogue_citation_html(p, root) }}</dd></div>
     {% if parent_e %}
-    <div><dt>Follow-up to</dt><dd><a href="{{ root }}{{ parent_e.page_path }}"><code>{{ parent_e.id }}</code>: {{ parent_e.title|notation }}</a> <span class="op-pill op-pill-status op-status-{{ parent_e.status }}">{{ "Solved" if parent_e.is_solved else "Open" }}</span></dd></div>
+    <div><dt>Follow-up to</dt><dd><a href="{{ root }}{{ parent_e.page_path }}"><code>{{ parent_e.id }}</code>: {{ parent_e.title|notation }}</a> <span class="op-pill op-pill-status op-status-{{ parent_e.status }}">{{ parent_e.status_label }}</span></dd></div>
     {% endif %}
   </dl>
 </section>

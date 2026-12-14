@@ -6,6 +6,8 @@ import importlib.util
 import sys
 from pathlib import Path
 
+import pytest
+
 _SCRIPT = Path(__file__).parents[1] / "tools" / "gen_open_problem_solution_check.py"
 _spec = importlib.util.spec_from_file_location("gen_open_problem_solution_check", _SCRIPT)
 gen = importlib.util.module_from_spec(_spec)
@@ -31,8 +33,8 @@ noncomputable def t5 : Nat := 0
     assert gen._declared_names(text) == ["A.B.t1", "A.B.t2", "A.B.C.t3", "Top.t4", "t5"]
 
 
-def _record(resolution: str, forcing: str = "") -> object:
-    return gen.Record("TBE-OP-0001", resolution, "Sol.thm", forcing, "Cat.P", "Cat")
+def _record(resolution: str, forcing: str = "", **kw) -> object:
+    return gen.Record("TBE-OP-0001", resolution, "Sol.thm", forcing, "Cat.P", "Cat", **kw)
 
 
 def test_check_lines_assert_the_claimed_form():
@@ -44,9 +46,76 @@ def test_check_lines_assert_the_claimed_form():
     assert "@F.model" in ind
     # An independence claim without a forcing declaration fails the check.
     assert "#guard false" in gen.render_check_lines(_record("independent"))
+    # A literature resolution recording no side must be a full resolution: no consistency forms.
     lit = "\n".join(gen.render_check_lines(_record("literature_resolution")))
-    assert lit.count("| exact") == len(gen.FORMS)
+    assert lit.count("| exact") == 4 and "ConsistentWithZFC" not in lit
     assert "| exact Or.inl Sol.thm" in lit and "| exact Or.inr (Or.inl Sol.thm)" in lit
+
+
+def test_half_awards_accept_a_bundle_or_an_implication_with_a_certificate():
+    half = "\n".join(gen.render_check_lines(_record("literature_resolution", "F.cert", side="consistent_not")))
+    assert "Nonempty (TopologyByExample.Forcing.ConsistentWithZFC (¬ Cat.P))" in half
+    assert "ConsistentRelativeToSupercompact (¬ Cat.P)" in half
+    # The implication and the certificate are checked against the same hypothesis `H`.
+    assert "∃ H : Prop, (H → ¬ Cat.P) ∧ (Nonempty (TopologyByExample.Forcing.ConsistentWithZFC H)" in half
+    for cert in ("⟨F.cert⟩", "⟨F.cert.toConsistentWithZFC⟩", "⟨F.cert.consistentNot⟩"):
+        assert f"⟨_, Sol.thm, Or.inl {cert}⟩" in half
+    assert "⟨_, Sol.thm, Or.inr ⟨F.cert⟩⟩" in half
+    assert "assert_standard_axioms F.cert" in half
+    # Without a certificate only the bundles are accepted.
+    bare = "\n".join(gen.render_check_lines(_record("consistent", side="consistent")))
+    assert "∃ H" not in bare and bare.count("| exact") == 2
+    assert gen.accepted_forms(_record("consistent", "F.c", side="consistent")) == (
+        "consistent", "supercompact", "implies")
+
+
+def test_equivalence_awards_check_the_iff_with_its_polarity():
+    eq = "\n".join(gen.render_check_lines(_record("equivalent", other="Cat.Q", other_module="Cat")))
+    assert "(Cat.P ↔ Cat.Q) := by" in eq or "Cat.P ↔ Cat.Q := by" in eq
+    assert "| exact Sol.thm" in eq and "| exact Sol.thm.symm" in eq
+    neg = "\n".join(gen.render_check_lines(_record("equivalent", other="Cat.Q", negated=True)))
+    assert "Cat.P ↔ ¬ Cat.Q" in neg
+    assert "#guard false" in gen.render_check_lines(_record("equivalent"))
+    # Several awards on one problem are labelled and kept in order in one shard.
+    r1 = _record("literature_resolution", "F.c", side="consistent", index=1, count=2)
+    r2 = _record("proved", index=2, count=2)
+    assert gen.render_check_lines(r1)[0] == "-- TBE-OP-0001 award 1 (literature_resolution, consistent)"
+    (text,) = gen.render_shards([r2, r1], audit=False, module_prefix="X", modules={}).values()
+    assert text.index("award 1") < text.index("award 2")
+    assert "import TopologyByExample.Axioms.Independence.PFA" in text
+
+
+def test_orphan_report_finds_unawarded_statements(tmp_path):
+    import json
+
+    cat = tmp_path / "catalogue.json"
+    cat.write_text(json.dumps({"problems": [
+        {"id": "TBE-OP-0001", "lean_name": "Cat.Alpha"}, {"id": "TBE-OP-0002", "lean_name": "Cat.Beta"},
+        {"id": "TBE-OP-0003", "lean_name": "Cat.Gamma"}, {"id": "TBE-OP-0004", "lean_name": "Cat.Delta"}]}))
+    sols = tmp_path / "solutions"
+    sols.mkdir()
+    (sols / "TBE-OP-0003.yaml").write_text("problem_id: TBE-OP-0003\n")
+    lean = tmp_path / "lean-solutions"
+    lean.mkdir()
+    (lean / "A.lean").write_text("""namespace S
+theorem a : ¬ Cat.Alpha := sorry
+theorem b (h : Cat.Delta) : Beta := sorry
+theorem c : Cat.Gamma := sorry
+def d : IndependentOfZFC Cat.Delta := sorry
+theorem e (h : Cat.Alpha) : True := trivial
+end S
+""")
+    found = {o["problem_id"]: o for o in gen.find_orphans(cat, sols, lean)}
+    assert set(found) == {"TBE-OP-0001", "TBE-OP-0002", "TBE-OP-0004"}  # 0003 has an award
+    assert found["TBE-OP-0001"]["exact"] == ["S.a"]
+    assert found["TBE-OP-0002"]["exact"] == [] and found["TBE-OP-0002"]["mentions"] == ["S.b"]
+    assert found["TBE-OP-0004"]["exact"] == ["S.d"]
+
+
+@pytest.mark.integration
+def test_generated_link_check_up_to_date(capsys):
+    """The committed LinkCheck shards are what the generator writes from the records."""
+    assert gen.main(["--check"]) == 0, capsys.readouterr().out
 
 
 def test_identifiers_are_quoted_when_needed():

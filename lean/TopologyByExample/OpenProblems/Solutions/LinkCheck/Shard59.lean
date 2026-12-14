@@ -1,0 +1,394 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+import TopologyByExample.Axioms.Independence.CardinalCharacteristics
+import TopologyByExample.Forcing.Bridge.Basic
+import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
+import TopologyByExample.OpenProblems.ContinuaAndDimension
+import TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces
+import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
+import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
+import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
+import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
+import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
+import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
+import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
+import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
+import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
+import TopologyByExample.OpenProblems.FrontierMined.Domains
+import TopologyByExample.OpenProblems.FrontierMined.Homeomorphisms
+import TopologyByExample.OpenProblems.FrontierMined.Implications
+import TopologyByExample.OpenProblems.FrontierMined.NamedABC
+import TopologyByExample.OpenProblems.FrontierMined.NamedJKLM
+import TopologyByExample.OpenProblems.FrontierMined.NamedRS
+import TopologyByExample.OpenProblems.FrontierMined.OtherProperties
+import TopologyByExample.OpenProblems.FrontierMined.Polish
+import TopologyByExample.OpenProblems.HomeomorphismProfiles
+import TopologyByExample.OpenProblems.HoustonAndNadlerContinua
+import TopologyByExample.OpenProblems.PearlTopologyProceedings2
+import TopologyByExample.OpenProblems.QagtPartQ3
+import TopologyByExample.OpenProblems.SelectionAndReals
+import TopologyByExample.OpenProblems.Solutions.CardinalRowReuse
+import TopologyByExample.OpenProblems.Solutions.CorsonTree
+import TopologyByExample.OpenProblems.Solutions.ExploitAudit.CuratedWitnessKInterval
+import TopologyByExample.OpenProblems.Solutions.IncidenceSums
+import TopologyByExample.OpenProblems.Solutions.OrderedRigidity
+import TopologyByExample.OpenProblems.Solutions.RigidDispersion
+import TopologyByExample.OpenProblems.Solutions.ScatteredIntervalProperties
+import TopologyByExample.OpenProblems.Solutions.SlowRay
+import TopologyByExample.OpenProblems.Solutions.SmallTranslations
+import TopologyByExample.OpenProblems.Solutions.TbeOp0007
+import TopologyByExample.OpenProblems.Solutions.TbeOp0056
+import TopologyByExample.OpenProblems.Solutions.TbeOp0498
+import TopologyByExample.OpenProblems.Solutions.TbeOp1394
+import TopologyByExample.OpenProblems.Solutions.TbeOp1530
+import TopologyByExample.OpenProblems.Solutions.TbeOp3146
+import TopologyByExample.OpenProblems.Solutions.TbeOp3308
+import TopologyByExample.OpenProblems.Solutions.TbeOp3912
+import TopologyByExample.OpenProblems.Solutions.TbeOp4287
+import TopologyByExample.OpenProblems.Solutions.TbeOp4552
+import TopologyByExample.OpenProblems.Solutions.TbeOp4854
+import TopologyByExample.OpenProblems.Solutions.TbeOp4898
+import TopologyByExample.OpenProblems.Solutions.TbeOp4904
+import TopologyByExample.OpenProblems.Solutions.TbeOp5046
+import TopologyByExample.OpenProblems.Solutions.TbeOp5132
+import TopologyByExample.OpenProblems.Solutions.TbeOp5144
+import TopologyByExample.OpenProblems.Solutions.TbeOp5159
+import TopologyByExample.OpenProblems.Solutions.TbeOp5177
+import TopologyByExample.OpenProblems.Solutions.TbeOp5190
+import TopologyByExample.OpenProblems.Solutions.TbeOp5329
+import TopologyByExample.OpenProblems.Solutions.TbeOp5348
+import TopologyByExample.OpenProblems.Solutions.TbeOp5352
+import TopologyByExample.OpenProblems.Solutions.TbeOp5452
+import TopologyByExample.OpenProblems.Solutions.TbeOp5562
+import TopologyByExample.OpenProblems.Solutions.TbeOp5658
+import TopologyByExample.OpenProblems.Solutions.TbeOp6651.Tree
+import TopologyByExample.OpenProblems.Solutions.TbeOp6653.Apex
+import TopologyByExample.OpenProblems.Solutions.TbeOp6671.Rational
+import TopologyByExample.OpenProblems.Solutions.TbeOp6680.Powers
+import TopologyByExample.OpenProblems.Solutions.TbeOp6683
+import TopologyByExample.OpenProblems.Solutions.TbeOp6683.ConeCases
+import TopologyByExample.OpenProblems.Solutions.TbeOp6683.UltraCases
+import TopologyByExample.OpenProblems.Solutions.TbeOp6691.Excluded
+import TopologyByExample.OpenProblems.Solutions.TbeOp6697.Giant
+import TopologyByExample.OpenProblems.Solutions.TbeOp6700.BetaBouquetFacts
+import TopologyByExample.OpenProblems.Solutions.TbeOp6720.Small
+import TopologyByExample.OpenProblems.SpmAndArxivSurveys
+import TopologyByExample.OpenProblems.TkachukCpOpenProblems
+meta import TopologyByExample.Crosswalk.AssertDecl
+
+/-!
+# Open-problem solution records against their statements (shard 59)
+
+GENERATED by `tools/gen_open_problem_solution_check.py` from `data/open-problems/solutions/`
+and the open-problems catalogue. Do not edit by hand. Each `example` checks that an award's
+`lean_declaration` establishes its side of the catalogue statement in a form that side accepts,
+and `assert_standard_axioms` that it depends only on the standard axioms.
+
+The generator was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+-- Generated lines are not wrapped.
+set_option linter.style.longLine false
+-- This validation-only module intentionally exports no named declarations.
+set_option linter.privateModule false
+
+-- TBE-OP-0007 (disproved)
+example : ¬ TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces.CpIntervalHomeoCpSquare := TopologyByExample.OpenProblems.Solutions.TbeOp0007.disproved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp0007.disproved
+
+-- TBE-OP-0056 (proved)
+example : TopologyByExample.OpenProblems.ContinuaAndDimension.TEquivalencePreservesDimCompacta := TopologyByExample.OpenProblems.Solutions.TbeOp0056.proved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp0056.proved
+
+-- TBE-OP-0498 (literature_resolution)
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+example :
+    (TopologyByExample.OpenProblems.HoustonAndNadlerContinua.KuperbergPseudoArcNotPseudoContractible) ∨ (¬ TopologyByExample.OpenProblems.HoustonAndNadlerContinua.KuperbergPseudoArcNotPseudoContractible) ∨ (Nonempty (TopologyByExample.Forcing.IndependentOfZFC TopologyByExample.OpenProblems.HoustonAndNadlerContinua.KuperbergPseudoArcNotPseudoContractible)) ∨ (Nonempty (TopologyByExample.Forcing.IndependentOfZFC (¬ TopologyByExample.OpenProblems.HoustonAndNadlerContinua.KuperbergPseudoArcNotPseudoContractible))) := by
+  first
+  | exact Or.inl TopologyByExample.OpenProblems.Solutions.TbeOp0498.proved
+  | exact Or.inr (Or.inl TopologyByExample.OpenProblems.Solutions.TbeOp0498.proved)
+  | exact Or.inr (Or.inr (Or.inl ⟨TopologyByExample.OpenProblems.Solutions.TbeOp0498.proved⟩))
+  | exact Or.inr (Or.inr (Or.inr (⟨TopologyByExample.OpenProblems.Solutions.TbeOp0498.proved⟩)))
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp0498.proved
+
+-- TBE-OP-10092 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10092 := TopologyByExample.OpenProblems.Solutions.TbeOp6720.Small.op10092
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6720.Small.op10092
+
+-- TBE-OP-10250 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10250 := TopologyByExample.OpenProblems.Solutions.TbeOp6653.Apex.op10250
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6653.Apex.op10250
+
+-- TBE-OP-10517 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10517 := TopologyByExample.OpenProblems.Solutions.TbeOp6653.Apex.op10517
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6653.Apex.op10517
+
+-- TBE-OP-10592 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10592 := TopologyByExample.OpenProblems.Solutions.ExploitAudit.CuratedWitnessKInterval.op10592
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.ExploitAudit.CuratedWitnessKInterval.op10592
+
+-- TBE-OP-10716 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10716 := TopologyByExample.OpenProblems.Solutions.RigidDispersion.op10716
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.RigidDispersion.op10716
+
+-- TBE-OP-10770 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10770 := TopologyByExample.OpenProblems.Solutions.ForkPowerExamples.op10770
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.ForkPowerExamples.op10770
+
+-- TBE-OP-10976 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10976 := TopologyByExample.OpenProblems.Solutions.TbeOp6651.Tree.op10976
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6651.Tree.op10976
+
+-- TBE-OP-1394 (literature_resolution)
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+example :
+    (TopologyByExample.OpenProblems.PearlTopologyProceedings2.Chattanooga1UncountableNoncompactTychonoffProductKSpace) ∨ (¬ TopologyByExample.OpenProblems.PearlTopologyProceedings2.Chattanooga1UncountableNoncompactTychonoffProductKSpace) ∨ (Nonempty (TopologyByExample.Forcing.IndependentOfZFC TopologyByExample.OpenProblems.PearlTopologyProceedings2.Chattanooga1UncountableNoncompactTychonoffProductKSpace)) ∨ (Nonempty (TopologyByExample.Forcing.IndependentOfZFC (¬ TopologyByExample.OpenProblems.PearlTopologyProceedings2.Chattanooga1UncountableNoncompactTychonoffProductKSpace))) := by
+  first
+  | exact Or.inl TopologyByExample.OpenProblems.Solutions.TbeOp1394.proved
+  | exact Or.inr (Or.inl TopologyByExample.OpenProblems.Solutions.TbeOp1394.proved)
+  | exact Or.inr (Or.inr (Or.inl ⟨TopologyByExample.OpenProblems.Solutions.TbeOp1394.proved⟩))
+  | exact Or.inr (Or.inr (Or.inr (⟨TopologyByExample.OpenProblems.Solutions.TbeOp1394.proved⟩)))
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp1394.proved
+
+-- TBE-OP-1530 (disproved)
+example : ¬ TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2.ZeroDimCountableCellularityGroupStronglyZeroDim := TopologyByExample.OpenProblems.Solutions.TbeOp1530.disproved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp1530.disproved
+
+-- TBE-OP-3146 (literature_resolution)
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+example :
+    (TopologyByExample.OpenProblems.QagtPartQ3.TkachukCpIDenseCofinallyPolishImpliesPseudocompact) ∨ (¬ TopologyByExample.OpenProblems.QagtPartQ3.TkachukCpIDenseCofinallyPolishImpliesPseudocompact) ∨ (Nonempty (TopologyByExample.Forcing.IndependentOfZFC TopologyByExample.OpenProblems.QagtPartQ3.TkachukCpIDenseCofinallyPolishImpliesPseudocompact)) ∨ (Nonempty (TopologyByExample.Forcing.IndependentOfZFC (¬ TopologyByExample.OpenProblems.QagtPartQ3.TkachukCpIDenseCofinallyPolishImpliesPseudocompact))) := by
+  first
+  | exact Or.inl TopologyByExample.OpenProblems.Solutions.TbeOp3146.proved
+  | exact Or.inr (Or.inl TopologyByExample.OpenProblems.Solutions.TbeOp3146.proved)
+  | exact Or.inr (Or.inr (Or.inl ⟨TopologyByExample.OpenProblems.Solutions.TbeOp3146.proved⟩))
+  | exact Or.inr (Or.inr (Or.inr (⟨TopologyByExample.OpenProblems.Solutions.TbeOp3146.proved⟩)))
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp3146.proved
+
+-- TBE-OP-3308 (literature_resolution)
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+example :
+    (TopologyByExample.OpenProblems.SpmAndArxivSurveys.DikranjanImpieriArithmeticCharacterizedCircleNotGDeltaSigma) ∨ (¬ TopologyByExample.OpenProblems.SpmAndArxivSurveys.DikranjanImpieriArithmeticCharacterizedCircleNotGDeltaSigma) ∨ (Nonempty (TopologyByExample.Forcing.IndependentOfZFC TopologyByExample.OpenProblems.SpmAndArxivSurveys.DikranjanImpieriArithmeticCharacterizedCircleNotGDeltaSigma)) ∨ (Nonempty (TopologyByExample.Forcing.IndependentOfZFC (¬ TopologyByExample.OpenProblems.SpmAndArxivSurveys.DikranjanImpieriArithmeticCharacterizedCircleNotGDeltaSigma))) := by
+  first
+  | exact Or.inl TopologyByExample.OpenProblems.Solutions.TbeOp3308.proved
+  | exact Or.inr (Or.inl TopologyByExample.OpenProblems.Solutions.TbeOp3308.proved)
+  | exact Or.inr (Or.inr (Or.inl ⟨TopologyByExample.OpenProblems.Solutions.TbeOp3308.proved⟩))
+  | exact Or.inr (Or.inr (Or.inr (⟨TopologyByExample.OpenProblems.Solutions.TbeOp3308.proved⟩)))
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp3308.proved
+
+-- TBE-OP-3912 (literature_resolution)
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+example :
+    (TopologyByExample.OpenProblems.TkachukCpOpenProblems.CpUnitIntervalPseudocompleteImpliesPseudocompact) ∨ (¬ TopologyByExample.OpenProblems.TkachukCpOpenProblems.CpUnitIntervalPseudocompleteImpliesPseudocompact) ∨ (Nonempty (TopologyByExample.Forcing.IndependentOfZFC TopologyByExample.OpenProblems.TkachukCpOpenProblems.CpUnitIntervalPseudocompleteImpliesPseudocompact)) ∨ (Nonempty (TopologyByExample.Forcing.IndependentOfZFC (¬ TopologyByExample.OpenProblems.TkachukCpOpenProblems.CpUnitIntervalPseudocompleteImpliesPseudocompact))) := by
+  first
+  | exact Or.inl TopologyByExample.OpenProblems.Solutions.TbeOp3912.proved
+  | exact Or.inr (Or.inl TopologyByExample.OpenProblems.Solutions.TbeOp3912.proved)
+  | exact Or.inr (Or.inr (Or.inl ⟨TopologyByExample.OpenProblems.Solutions.TbeOp3912.proved⟩))
+  | exact Or.inr (Or.inr (Or.inr (⟨TopologyByExample.OpenProblems.Solutions.TbeOp3912.proved⟩)))
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp3912.proved
+
+-- TBE-OP-4287 (literature_resolution)
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+example :
+    (TopologyByExample.OpenProblems.SelectionAndReals.OmegaGammaIncreasingUnion) ∨ (¬ TopologyByExample.OpenProblems.SelectionAndReals.OmegaGammaIncreasingUnion) ∨ (Nonempty (TopologyByExample.Forcing.IndependentOfZFC TopologyByExample.OpenProblems.SelectionAndReals.OmegaGammaIncreasingUnion)) ∨ (Nonempty (TopologyByExample.Forcing.IndependentOfZFC (¬ TopologyByExample.OpenProblems.SelectionAndReals.OmegaGammaIncreasingUnion))) := by
+  first
+  | exact Or.inl TopologyByExample.OpenProblems.Solutions.TbeOp4287.proved
+  | exact Or.inr (Or.inl TopologyByExample.OpenProblems.Solutions.TbeOp4287.proved)
+  | exact Or.inr (Or.inr (Or.inl ⟨TopologyByExample.OpenProblems.Solutions.TbeOp4287.proved⟩))
+  | exact Or.inr (Or.inr (Or.inr (⟨TopologyByExample.OpenProblems.Solutions.TbeOp4287.proved⟩)))
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp4287.proved
+
+-- TBE-OP-4552 (proved)
+example : TopologyByExample.OpenProblems.QagtPartQ3.BeshimovUniversalNormalSpaceBoundedDensity := TopologyByExample.OpenProblems.Solutions.TbeOp4552.proved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp4552.proved
+
+-- TBE-OP-4854 (disproved)
+example : ¬ TopologyByExample.OpenProblems.FrontierMined.SharpnessFSpaceCccDropCompletelyRegular := TopologyByExample.OpenProblems.Solutions.TbeOp4854.disproved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp4854.disproved
+
+-- TBE-OP-4898 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.NonHausdorffFrontierWellFilteredScottNotCoreCompact := TopologyByExample.OpenProblems.Solutions.TbeOp4898.proved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp4898.proved
+
+-- TBE-OP-4904 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.PolishFrontierFppNotSigmaCompact := TopologyByExample.OpenProblems.Solutions.TbeOp4904.proved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp4904.proved
+
+-- TBE-OP-5004 (independent)
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+example :
+    (Nonempty (TopologyByExample.Forcing.IndependentOfZFC TopologyByExample.OpenProblems.FrontierMined.CompactHausdorffRowMUA3x009NotFirstCountableAndSequentiallyCompactAndDyadic)) ∨ (Nonempty (TopologyByExample.Forcing.IndependentOfZFC (¬ TopologyByExample.OpenProblems.FrontierMined.CompactHausdorffRowMUA3x009NotFirstCountableAndSequentiallyCompactAndDyadic))) := by
+  first
+  | exact Or.inl ⟨TopologyByExample.OpenProblems.Solutions.CardinalRowReuse.op5004⟩
+  | exact Or.inr (⟨TopologyByExample.OpenProblems.Solutions.CardinalRowReuse.op5004⟩)
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.CardinalRowReuse.op5004
+example : True := (fun _ ↦ trivial) @TopologyByExample.Forcing.splittingNumberEqAleph1IndependentOfZFC
+
+-- TBE-OP-5005 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.CompactHausdorffRowMUA4x010CompletelyNormalAndNotEberleinCompactAndCorsonH2C8EDE := TopologyByExample.OpenProblems.Solutions.CorsonTree.op5005
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.CorsonTree.op5005
+
+-- TBE-OP-5006 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.CompactHausdorffRowMUA3x011SeparableAndNotHasNontrivialConvergentSequenceHE26D13 := TopologyByExample.OpenProblems.Solutions.SlowRay.op5006
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.SlowRay.op5006
+
+-- TBE-OP-5046 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.HomeomorphismGroupsRowMUA3x033NotCompactOpenHomeoGroupAndNotStrongly2HomoH5815B7 := TopologyByExample.OpenProblems.Solutions.TbeOp5046.proved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp5046.proved
+
+-- TBE-OP-5132 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.NonHausdorffDomainTheoryRowMUA4x014NotTDAndDSpaceAndCoreCompactAndNotLocaHF31EFB := TopologyByExample.OpenProblems.Solutions.TbeOp5132.proved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp5132.proved
+
+-- TBE-OP-5144 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.NonHausdorffDomainTheoryRowMUA4x026T1AndNotWellFilteredAndCountableAndBaire := TopologyByExample.OpenProblems.Solutions.TbeOp5144.proved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp5144.proved
+
+-- TBE-OP-5159 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.OtherPropertiesRowMUA5x011T1AndLocallyConnectedAndSeparableAndNotCompactAHF96708 := TopologyByExample.OpenProblems.Solutions.TbeOp5159.proved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp5159.proved
+
+-- TBE-OP-5177 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.OtherPropertiesRowMUA4x036RegularAndNotNormalAndLocallyPathConnectedAndSeH71679C := TopologyByExample.OpenProblems.Solutions.TbeOp5177.proved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp5177.proved
+
+-- TBE-OP-5190 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.OtherPropertiesRowMUA4x051T2AndNotUrysohnAndNotLocallyPathConnectedAndCouH1377C0 := TopologyByExample.OpenProblems.Solutions.TbeOp5190.proved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp5190.proved
+
+-- TBE-OP-5329 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.OtherPropertiesRowMUA11x215NotT0AndNotRegularAndNormalAndNotCompletelyNorHE5D74C := TopologyByExample.OpenProblems.Solutions.TbeOp5329.proved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp5329.proved
+
+-- TBE-OP-5348 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.OtherPropertiesRowMUA9x236NotT0AndNormalAndPathConnectedAndLocallyConnectH325D8E := TopologyByExample.OpenProblems.Solutions.TbeOp5348.proved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp5348.proved
+
+-- TBE-OP-5352 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.OtherPropertiesRowMUA8x241T0AndCompletelyNormalAndNotPathConnectedAndLocaH3A7D1F := TopologyByExample.OpenProblems.Solutions.TbeOp5352.proved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp5352.proved
+
+-- TBE-OP-5452 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.PolishSpacesRowMUA4x101ConnectedAndNotTotallyPathDisconnectedAndNotContraH544DD8 := TopologyByExample.OpenProblems.Solutions.TbeOp5452.proved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp5452.proved
+
+-- TBE-OP-5562 (disproved)
+example : ¬ TopologyByExample.OpenProblems.FrontierMined.PartialMatchCombSpaceHasFinitelyManyOrbits := TopologyByExample.OpenProblems.Solutions.TbeOp5562.disproved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp5562.disproved
+
+-- TBE-OP-5658 (disproved)
+example : ¬ TopologyByExample.OpenProblems.FrontierMined.PartialMatchMichaelLineHasStrongly2Homogeneous := TopologyByExample.OpenProblems.Solutions.TbeOp5658.disproved
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp5658.disproved
+
+-- TBE-OP-5744 (disproved)
+example : ¬ TopologyByExample.OpenProblems.FrontierMined.PartialMatchScatteredOmegaOneIntervalHasWeaklyLocallyCompact := TopologyByExample.OpenProblems.Solutions.ScatteredIntervalProperties.not_weakly_locally_compact
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.ScatteredIntervalProperties.not_weakly_locally_compact
+
+-- TBE-OP-6282 (disproved)
+example : ¬ TopologyByExample.OpenProblems.HomeomorphismProfiles.HomeomorphismProfile00001011101100111100100 := TopologyByExample.OpenProblems.Solutions.SmallTranslations.not_6282
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.SmallTranslations.not_6282
+
+-- TBE-OP-6629 (proved)
+example : TopologyByExample.OpenProblems.HomeomorphismProfiles.HomeomorphismProfile00011000000110101000000 := TopologyByExample.OpenProblems.Solutions.IncidenceSums.op6629
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.IncidenceSums.op6629
+
+-- TBE-OP-6649 (proved)
+example : TopologyByExample.OpenProblems.HomeomorphismProfiles.HomeomorphismProfile00011100001110101000000 := TopologyByExample.OpenProblems.Solutions.IncidenceSums.op6649
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.IncidenceSums.op6649
+
+-- TBE-OP-6790 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier6790 := TopologyByExample.OpenProblems.Solutions.TbeOp6671.Rational.op6790
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6671.Rational.op6790
+
+-- TBE-OP-6831 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier6831 := TopologyByExample.OpenProblems.Solutions.TbeOp6697.Giant.op6831
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6697.Giant.op6831
+
+-- TBE-OP-6838 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier6838 := TopologyByExample.OpenProblems.Solutions.TbeOp6653.Apex.op6838
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6653.Apex.op6838
+
+-- TBE-OP-6839 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier6839 := TopologyByExample.OpenProblems.Solutions.TbeOp6653.Apex.op6839
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6653.Apex.op6839
+
+-- TBE-OP-6954 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier6954 := TopologyByExample.OpenProblems.Solutions.TbeOp6671.Rational.op6954
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6671.Rational.op6954
+
+-- TBE-OP-7088 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier7088 := TopologyByExample.OpenProblems.Solutions.TbeOp6697.Giant.op7088
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6697.Giant.op7088
+
+-- TBE-OP-7160 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier7160 := TopologyByExample.OpenProblems.Solutions.TbeOp6653.Apex.op7160
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6653.Apex.op7160
+
+-- TBE-OP-7216 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier7216 := TopologyByExample.OpenProblems.Solutions.OrderedRigidity.op7216
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.OrderedRigidity.op7216
+
+-- TBE-OP-7255 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier7255 := TopologyByExample.OpenProblems.Solutions.RigidDispersion.op7255
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.RigidDispersion.op7255
+
+-- TBE-OP-7569 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier7569 := TopologyByExample.OpenProblems.Solutions.TbeOp6671.Rational.op7569
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6671.Rational.op7569
+
+-- TBE-OP-7677 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier7677 := TopologyByExample.OpenProblems.Solutions.TbeOp6697.Giant.op7677
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6697.Giant.op7677
+
+-- TBE-OP-7840 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier7840 := TopologyByExample.OpenProblems.Solutions.TbeOp6691.Excluded.op7840
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6691.Excluded.op7840
+
+-- TBE-OP-7913 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier7913 := TopologyByExample.OpenProblems.Solutions.TbeOp6653.Apex.op7913
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6653.Apex.op7913
+
+-- TBE-OP-8175 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier8175 := TopologyByExample.OpenProblems.Solutions.KnasterBetaBouquetExamples.op8175
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.KnasterBetaBouquetExamples.op8175
+
+-- TBE-OP-8381 (disproved)
+example : ¬ TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier8381 := TopologyByExample.OpenProblems.Solutions.TbeOp6683.op8381
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6683.op8381
+
+-- TBE-OP-8563 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier8563 := TopologyByExample.OpenProblems.Solutions.TbeOp6683.UltraCases.op8563
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6683.UltraCases.op8563
+
+-- TBE-OP-8616 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier8616 := TopologyByExample.OpenProblems.Solutions.RigidDispersion.op8616
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.RigidDispersion.op8616
+
+-- TBE-OP-9042 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier9042 := TopologyByExample.OpenProblems.Solutions.TbeOp6697.Giant.op9042
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6697.Giant.op9042
+
+-- TBE-OP-9069 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier9069 := TopologyByExample.OpenProblems.Solutions.TbeOp6683.ConeCases.op9069
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6683.ConeCases.op9069
+
+-- TBE-OP-9475 (disproved)
+example : ¬ TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier9475 := TopologyByExample.OpenProblems.Solutions.TbeOp6683.op9475
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.TbeOp6683.op9475
+
+-- TBE-OP-9768 (proved)
+example : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier9768 := TopologyByExample.OpenProblems.Solutions.RigidDispersion.op9768
+assert_standard_axioms TopologyByExample.OpenProblems.Solutions.RigidDispersion.op9768

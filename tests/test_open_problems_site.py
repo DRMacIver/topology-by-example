@@ -245,7 +245,11 @@ def test_real_catalogue_and_solutions_load():
     solved_ids = {e["problem_id"] for e in entries}
     assert len(solved_ids) == len(entries)
     assert solved_ids <= set(cat.by_id)
-    assert cat.solved_count == len(solved_ids) >= 20
+    # Every record file is one award; the five one-sided awards reopened on 2026-12-14 are halves.
+    half = {e["problem_id"] for e in entries if e.get("side") in ("consistent", "consistent_not")}
+    assert half == {p.id for p in cat.problems if p.is_half_solved} >= {
+        "TBE-OP-0012", "TBE-OP-0152", "TBE-OP-0269", "TBE-OP-0297", "TBE-OP-0555"}
+    assert cat.solved_count == len(solved_ids - half) >= 20
     assert cat.open_count == cat.total - cat.solved_count
     assert cat.by_id["TBE-OP-4824"].is_solved
     assert cat.by_id["TBE-OP-4856"].is_solved
@@ -254,7 +258,7 @@ def test_real_catalogue_and_solutions_load():
     solved_by = {r.contributor: r.solved for r in cat.contributor_leaderboard()}
     for login, name in [("deklanw", "Deklan Webster"), ("lucaswiman", "Lucas Wiman")]:
         assert login not in solved_by
-        assert solved_by[name] == sum(e.get("github") == login for e in entries)
+        assert solved_by[name] == sum(e.get("github") == login and e["problem_id"] not in half for e in entries)
     assert solved_by["David R. MacIver"] >= 39
     assert sum(solved_by.values()) == cat.solved_count
     assert {e.id for e in cat.follow_ups("TBE-OP-2409")} >= {"TBE-OP-4949", "TBE-OP-4950"}

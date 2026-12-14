@@ -15,4 +15,5 @@ notes: >-
   so Tsaban's CH hereditarily Lindelöf non-D-space in 2^{ω₁} refutes
   GruenhageParacompactDSpace under CH, paired with Forcing.chIndependentOfZFC.
   Not claimed as new.
-points: 180
+side: consistent_not
+points: 90
