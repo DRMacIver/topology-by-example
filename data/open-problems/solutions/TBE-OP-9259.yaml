@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9259
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CorsonFans.op9259
+notes: >-
+  Keep the height as an extra coordinate of a compact hedgehog.
+  This adds a limiting spine. If the vertex maps there, take the
+  first fixed height and exclude an earlier change of spine.
+  A deleted plank obstructs complete normality.

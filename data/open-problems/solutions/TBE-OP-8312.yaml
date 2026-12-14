@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8312
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CorsonFans.op8312
+notes: >-
+  Use the compact subspace of a large cube consisting of points
+  with at most one nonzero coordinate. Project a self-map onto the
+  spine containing the image of the vertex and take a fixed point
+  of the resulting interval map. A positive value in that coordinate
+  forces every other coordinate to vanish.
