@@ -1,0 +1,409 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+public import TopologyByExample.Prelude
+public import TopologyByExample.Slices.CompactConnectedCWComplexes.WitnessCore
+import TopologyByExample.Axioms.TowerNumber
+import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.OnePoint
+import TopologyByExample.Operators.OpenExtension
+import TopologyByExample.Operators.PointwiseFunctionSpace
+import TopologyByExample.Operators.Product
+import TopologyByExample.Operators.ProductTransfers
+import TopologyByExample.Operators.SmythPowerdomain.Basic
+import TopologyByExample.Operators.SmythPowerdomain.Rat
+import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWedgeLandmarks
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleTwoOrigins
+public import TopologyByExample.Spaces.ClosureComplementOriginal
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.RealProjectivePlane
+public import TopologyByExample.Spaces.RigidContinuumCube
+public import TopologyByExample.Spaces.Sphere
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
+public import TopologyByExample.Spaces.Telophase
+public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Spaces.WheelAdditionalProperties
+import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.ArcPathTools
+import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CWRP2Antipodal
+public import TopologyByExample.Theorems.CWSphereObstruction
+import TopologyByExample.Theorems.CauchySequenceCompletion
+import TopologyByExample.Theorems.ClosedSetMetricCollapse
+import TopologyByExample.Theorems.CocountableTopology
+import TopologyByExample.Theorems.CofiniteTopology
+import TopologyByExample.Theorems.CoherentOpenUnion
+import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
+public import TopologyByExample.Theorems.CompactHausdorffExamples
+import TopologyByExample.Theorems.CompactPathlessCone
+import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.Connectedness
+import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableDispersionSet
+import TopologyByExample.Theorems.DenseFilterExpansion
+import TopologyByExample.Theorems.DiamondScatteredQuotient
+import TopologyByExample.Theorems.Disconnectedness
+import TopologyByExample.Theorems.DiscreteCompactExtension
+import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
+import TopologyByExample.Theorems.DispersionPoint
+import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+import TopologyByExample.Theorems.DomainTheoryProperties
+import TopologyByExample.Theorems.DoubleJones
+import TopologyByExample.Theorems.Dowker
+import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
+import TopologyByExample.Theorems.DowkerAlephTwo.Topology
+import TopologyByExample.Theorems.Effros
+import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.FilterAttachment
+import TopologyByExample.Theorems.FortSpaces
+import TopologyByExample.Theorems.FortissimoSpaces
+import TopologyByExample.Theorems.FullNormality
+import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+import TopologyByExample.Theorems.IndependentLinkedMatrix
+import TopologyByExample.Theorems.Indiscrete
+import TopologyByExample.Theorems.IntervalGaps
+import TopologyByExample.Theorems.KappaDowker.Basic
+import TopologyByExample.Theorems.KappaDowker.Cardinals
+import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.LinesWithOrigins
+import TopologyByExample.Theorems.LinkedFilterRecursion
+import TopologyByExample.Theorems.LowerSetTopology
+import TopologyByExample.Theorems.Metacompactness
+import TopologyByExample.Theorems.Morita.Balogh.Basic
+import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
+import TopologyByExample.Theorems.Morita.Balogh.Setup
+import TopologyByExample.Theorems.Morita.BingH
+import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
+import TopologyByExample.Theorems.Morita.MichaelType
+import TopologyByExample.Theorems.OnePointWithTop
+import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.PSpaces
+import TopologyByExample.Theorems.PSpacesPermanence
+import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesClassic1
+public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Theorems.PolishSpacesSphereRP2
+import TopologyByExample.Theorems.PortAdjunction
+import TopologyByExample.Theorems.ProdLex
+import TopologyByExample.Theorems.PrueferPart01
+import TopologyByExample.Theorems.RayExtensions
+import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.Separation
+import TopologyByExample.Theorems.SeparationQuotient
+import TopologyByExample.Theorems.SeparationVariants
+import TopologyByExample.Theorems.SeqCompactProduct
+import TopologyByExample.Theorems.SequentialInverseLimit
+import TopologyByExample.Theorems.SigmaDiscreteBase
+import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallClasses
+import TopologyByExample.Theorems.StationaryGraphTail
+import TopologyByExample.Theorems.StationaryGraphTopology
+import TopologyByExample.Theorems.StationaryOrdinal
+import TopologyByExample.Theorems.StoneCechConstruction
+import TopologyByExample.Theorems.StoneCechZeroSetConstruction
+import TopologyByExample.Theorems.StoneFiniteCode
+import TopologyByExample.Theorems.Submetrizable
+import TopologyByExample.Theorems.SuslinCarrier
+import TopologyByExample.Theorems.TwinPoints
+import TopologyByExample.Theorems.UltraconnectedMetacompact
+import TopologyByExample.Theorems.UniformCone
+import TopologyByExample.Theorems.WithTopology
+import TopologyByExample.Theorems.ZeroSetCompactness
+import TopologyByExample.Theorems.ZeroSets
+/-!
+Generated shared intermediate witness facts (shard 01).
+
+The generator was written by Codex (OpenAI's AI model), Gemini (Google's AI model) and
+Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it
+and is responsible for it.
+-/
+-- Generated expressions and proof tables are not manually line-wrapped.
+set_option linter.style.longLine false
+-- Exhaustive finite tables and case proofs can exceed the hand-written declaration limit.
+set_option linter.longDeclaration false
+open Set Filter Topology Cardinal
+set_option maxRecDepth 20000
+-- The shared proof engine clears local hypotheses also in cases where none remain.
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+-- Per-command style linters for hand-written source are a large share of these modules' cost.
+set_option linter.dupNamespace false
+set_option linter.unnecessarySeqFocus false
+set_option linter.style.docString false
+set_option linter.style.nameCheck false
+set_option linter.internalConstructors false
+set_option linter.tacticAnalysis false
+set_option linter.overlappingInstances false
+set_option linter.concreteInstances false
+set_option linter.unusedDecidableInType false
+set_option linter.unusedFintypeInType false
+set_option linter.style.whitespace false
+@[expose] public section
+namespace TopologyByExample.Slices.CompactConnectedCWComplexes.Witnesses.Shared01
+open TopologyByExample.Slices.CompactConnectedCWComplexes.Witnesses.Core
+theorem factUGFSLWTW37TR : TopologyByExample.AdmitsTopologicalGroupStructure Circle := TopologyByExample.PolishSpaces.circle_admitsTopologicalGroupStructure
+theorem factYLJMLOZTVLK4 : TopologyByExample.AbelianFundamentalGroupSpace Circle :=
+  propLogicOVQ5B3QYRHE2 _ _ factUGFSLWTW37TR (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-abelian-fundamental-group» (X := (Circle)))
+theorem fact4CHUTI2GBRTX : ¬(TopologyByExample.TrivialFirstHomologySpace Circle) := TopologyByExample.CWManifolds.circle_not_trivialFirstHomology
+theorem fact3CRPV7TX6EO2 : ¬(TopologyByExample.AcyclicSpace Circle) :=
+  propLogicHSOW4744KAQM _ _ fact4CHUTI2GBRTX (fun _ ↦ «conditional_rule.acyclic-implies-trivial-first-homology» (X := (Circle)))
+theorem factTSC4N3S2LMXY : TopologyByExample.ArcConnectedSpace Circle := TopologyByExample.arcConnectedSpace_circle
+theorem factO3ML7JGPAGWD : TopologyByExample.BihomogeneousSpace Circle :=
+  propLogic2ONNXVYZFURY _ _ factUGFSLWTW37TR (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (Circle)))
+theorem factZDGZINGKFVX6 : CompactSpace Circle := TopologyByExample.Circle.compactSpace
+theorem fact4KY3B2TUSJY7 : TopologyByExample.PathPreconnectedSpace Circle :=
+  propLogic2ONNXVYZFURY _ _ factTSC4N3S2LMXY (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (Circle)))
+theorem fact7IOEVKABKI3D : PreconnectedSpace Circle :=
+  propLogicOVQ5B3QYRHE2 _ _ fact4KY3B2TUSJY7 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (Circle)))
+theorem fact5BF4YIWU5KYP : ¬(ContractibleSpace Circle) := TopologyByExample.PolishSpaces.circle_not_contractible
+theorem factBWDBZK2R3JOV : TopologyByExample.CWComplexSpace Circle := TopologyByExample.CWManifolds.circle_cwComplexSpace
+theorem fact4GQDWPDDYQYM : TopologyByExample.DimAtMostOneSpace Circle := TopologyByExample.CWManifolds.circle_dimAtMostOne
+theorem factHX7DJF3KQS3K : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) := TopologyByExample.CompactHausdorff.circle_not_linearlyOrderable
+theorem factUJDPTQDS4S74 : ¬(DiscreteTopology Circle) :=
+  propLogicHSOW4744KAQM _ _ factHX7DJF3KQS3K (fun _ ↦ «conditional_rule.discrete-implies-linearly-orderable» (X := (Circle)))
+theorem factZBOTCV46LJ37 : TopologyByExample.EulerCharacteristicZeroSpace Circle := TopologyByExample.CWManifolds.circle_eulerCharacteristicZero
+theorem factZKEDKUGDAHOB : ¬(TopologyByExample.FiniteFundamentalGroupSpace Circle) := TopologyByExample.CWManifolds.circle_not_finiteFundamentalGroup
+theorem factMPOZHKJOSQ6I : TopologyByExample.FinitelyManyOrbitsSpace Circle :=
+  propLogicEQZXJHKU5NX6 _ _ _ _ factBWDBZK2R3JOV factZDGZINGKFVX6 fact4GQDWPDDYQYM (fun _ _ _ ↦ «conditional_rule.cw-compact-dim1-implies-finitely-many-orbits» (X := (Circle)))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem conditionTDZT5IY3ECRS : Nonempty Circle := by
+  have h17 : Nonempty Circle := TopologyByExample.Circle.nonempty
+  exact h17
+theorem fact346XHJ7BJDIW : ¬(Subsingleton Circle) :=
+  have _h18 : Nonempty Circle := conditionTDZT5IY3ECRS
+  propLogicBTI3WTX5LYSO _ _ fact5BF4YIWU5KYP (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-contractible» (X := (Circle)))
+theorem factOKAXLSZNSLYC : ¬(TopologyByExample.FixedPointProperty Circle) :=
+  propLogicZZGHTQPGM6GV _ _ _ factUGFSLWTW37TR fact346XHJ7BJDIW (fun _ _ ↦ «conditional_rule.admits-topological-group-structure-fixed-point-property-implies-subsingleton» (X := (Circle)))
+theorem factBKJEVG7OKWW4 : ¬(TopologyByExample.HomeomorphismFixedPointProperty Circle) :=
+  propLogicZZGHTQPGM6GV _ _ _ factUGFSLWTW37TR fact346XHJ7BJDIW (fun _ _ ↦ «conditional_rule.admits-group-hfpp-implies-subsingleton» (X := (Circle)))
+theorem fact3YBNUIIUYUH2 : TopologyByExample.HomogeneousSpace Circle :=
+  propLogic2ONNXVYZFURY _ _ factO3ML7JGPAGWD (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (Circle)))
+theorem factK6TBV6VPJPSI : LocallyCompactSpace Circle :=
+  propLogicIRMZMUXRMMDI _ _ _ factBWDBZK2R3JOV factZDGZINGKFVX6 (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-locally-compact» (X := (Circle)))
+theorem factQQKGVP34JPFB : ¬(TopologyByExample.RationallyAcyclicSpace Circle) :=
+  propLogicMWKKQGY7A2YT _ _ factZBOTCV46LJ37 (fun _ ↦ «conditional_rule.rationally-acyclic-implies-not-euler-characteristic-zero» (X := (Circle)))
+theorem fact3GL43PISXF6E : ¬(SimplyConnectedSpace Circle) :=
+  propLogicBTI3WTX5LYSO _ _ factZKEDKUGDAHOB (fun _ ↦ «conditional_rule.simply-connected-implies-finite-fundamental-group» (X := (Circle)))
+theorem factALYPEDYDN2GA : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.FigureEight) := TopologyByExample.FigureEight.not_abelianFundamentalGroupSpace
+theorem factENDJHKQMTT5H : CompactSpace TopologyByExample.FigureEight := TopologyByExample.FigureEight.compactSpace
+theorem factMVSDDE3ONHXI : TopologyByExample.PathPreconnectedSpace TopologyByExample.FigureEight := inferInstance
+theorem factFOHRTKCH4RWN : PreconnectedSpace TopologyByExample.FigureEight :=
+  propLogicOVQ5B3QYRHE2 _ _ factMVSDDE3ONHXI (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.FigureEight)))
+theorem fact3EHPIHFNVQMT : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.FigureEight) := TopologyByExample.FigureEight.not_rationallyAcyclicSpace
+theorem factWC53HGOZJB66 : ¬(ContractibleSpace TopologyByExample.FigureEight) :=
+  propLogicHSOW4744KAQM _ _ fact3EHPIHFNVQMT (fun _ ↦ «conditional_rule.contractible-implies-rationally-acyclic» (X := (TopologyByExample.FigureEight)))
+theorem factBCQQABHE4A3O : TopologyByExample.CWComplexSpace TopologyByExample.FigureEight := TopologyByExample.FigureEight.cwComplexSpace
+theorem factV723UHJSJHBQ : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.FigureEight) := TopologyByExample.FigureEight.not_finiteFundamentalGroupSpace
+theorem factZSCHLDHA7DCB : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.FigureEight := TopologyByExample.FigureEight.finitelyManyOrbitsSpace
+theorem factLFLAOEM6L7OI : ¬(TopologyByExample.FixedPointProperty TopologyByExample.FigureEight) := TopologyByExample.FigureEight.not_fixedPointProperty
+theorem factS7FW6IVVS4OJ : ¬(TopologyByExample.AdmitsHSpaceStructure TopologyByExample.FigureEight) :=
+  propLogic7P4VMALEVM6E _ _ _ factMVSDDE3ONHXI factALYPEDYDN2GA (fun _ _ ↦ «conditional_rule.path-connected-h-space-implies-abelian-fundamental-group» (X := (TopologyByExample.FigureEight)))
+theorem factECWPPFPCGGGA : LocallyCompactSpace TopologyByExample.FigureEight :=
+  propLogicIRMZMUXRMMDI _ _ _ factBCQQABHE4A3O factENDJHKQMTT5H (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-locally-compact» (X := (TopologyByExample.FigureEight)))
+theorem factBSQKWAX7RABN : ¬(SimplyConnectedSpace TopologyByExample.FigureEight) :=
+  propLogicBTI3WTX5LYSO _ _ factALYPEDYDN2GA (fun _ ↦ «conditional_rule.simply-connected-implies-abelian-fundamental-group» (X := (TopologyByExample.FigureEight)))
+theorem factHDK3M54VYGXE : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.FigureEight := TopologyByExample.FigureEight.torsionFreeFundamentalGroupSpace
+theorem factTKSFZRHWMDMD : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectivePlane := TopologyByExample.CWManifolds.realProjectivePlane_abelianFundamentalGroup
+theorem factKYXLUS2GD654 : ¬(TopologyByExample.AsphericalSpace TopologyByExample.RealProjectivePlane) := TopologyByExample.CWManifolds.realProjectivePlane_not_aspherical
+theorem factQJQJBBB2W4F6 : TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectivePlane := TopologyByExample.PolishSpaces.realProjectivePlane_bihomogeneous
+theorem factWCEZ64E6GAFB : CompactSpace TopologyByExample.RealProjectivePlane := TopologyByExample.RealProjectivePlane.compactSpace
+theorem factD4KLAPUKPJTX : TopologyByExample.PathPreconnectedSpace TopologyByExample.RealProjectivePlane := TopologyByExample.RealProjectivePlane.pathPreconnectedSpace
+theorem factT6AZR2K6TSDG : PreconnectedSpace TopologyByExample.RealProjectivePlane :=
+  propLogicOVQ5B3QYRHE2 _ _ factD4KLAPUKPJTX (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.RealProjectivePlane)))
+theorem factB2Y7EOFMGUHM : TopologyByExample.CWComplexSpace TopologyByExample.RealProjectivePlane := TopologyByExample.CWManifolds.realProjectivePlane_cwComplexSpace
+theorem factNGJEC4ITQDTL : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RealProjectivePlane) := TopologyByExample.PolishSpaces.realProjectivePlane_not_dimAtMostOne
+theorem factGZQINBWKNT5U : TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectivePlane :=
+  propLogic2ONNXVYZFURY _ _ factQJQJBBB2W4F6 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (TopologyByExample.RealProjectivePlane)))
+theorem factSQI22LHU7FOE : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectivePlane :=
+  propLogicOVQ5B3QYRHE2 _ _ factGZQINBWKNT5U (fun _ ↦ «conditional_rule.homogeneous-implies-finitely-many-orbits» (X := (TopologyByExample.RealProjectivePlane)))
+theorem factIJPOXKRQSJOQ : ¬(TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectivePlane) := TopologyByExample.CWComplexes.realProjectivePlane_not_hSpace
+theorem factY6QL6AWZJUFR : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectivePlane) := TopologyByExample.CWManifolds.realProjectivePlane_not_torsionFreeFundamentalGroup
+theorem factAKMD2UT3IPZ6 : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectivePlane) := TopologyByExample.CWManifolds.realProjectivePlane_not_torsionFreeHomology
+theorem factJQRUY7IQQQHN : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.CWManifolds.realProjectiveThreeSpace_admitsTopologicalGroupStructure
+theorem factCV7A7ZRRN2A2 : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace :=
+  propLogicOVQ5B3QYRHE2 _ _ factJQRUY7IQQQHN (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-abelian-fundamental-group» (X := (TopologyByExample.RealProjectiveThreeSpace)))
+theorem factCDZ7VQJEU7NH : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_torsionFreeHomology
+theorem factYDSX5KX3LI6Y : ¬(TopologyByExample.AcyclicSpace TopologyByExample.RealProjectiveThreeSpace) :=
+  propLogicHSOW4744KAQM _ _ factCDZ7VQJEU7NH (fun _ ↦ «conditional_rule.acyclic-implies-torsion-free-homology» (X := (TopologyByExample.RealProjectiveThreeSpace)))
+theorem fact7UF5BDYYGYVS : ¬(TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_aspherical
+theorem factMD3BYFAFUGS5 : TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectiveThreeSpace :=
+  propLogic2ONNXVYZFURY _ _ factJQRUY7IQQQHN (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (TopologyByExample.RealProjectiveThreeSpace)))
+theorem factCMK3MUC3PON2 : CompactSpace TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.CWManifolds.realProjectiveThreeSpace_compactSpace
+theorem factEOVXA6H2M5J7 : TopologyByExample.PathPreconnectedSpace TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.pathPreconnectedSpace_iff_isEmpty_or_pathConnectedSpace.mpr (Or.inr TopologyByExample.CWManifolds.realProjectiveThreeSpace_pathConnectedSpace)
+theorem fact7IKDMCZRLJ7K : PreconnectedSpace TopologyByExample.RealProjectiveThreeSpace :=
+  propLogicOVQ5B3QYRHE2 _ _ factEOVXA6H2M5J7 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.RealProjectiveThreeSpace)))
+theorem factS23SZ6FXF7IO : ¬(ContractibleSpace TopologyByExample.RealProjectiveThreeSpace) :=
+  propLogicBTI3WTX5LYSO _ _ fact7UF5BDYYGYVS (fun _ ↦ «conditional_rule.contractible-implies-aspherical» (X := (TopologyByExample.RealProjectiveThreeSpace)))
+theorem factGLAI7NN7NWMU : TopologyByExample.CWComplexSpace TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.CWManifolds.realProjectiveThreeSpace_cwComplexSpace
+theorem factLAK6VNNGUWKS : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_dimAtMostOne
+theorem factOCPARYWET3OJ : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.CWManifolds.realProjectiveThreeSpace_eulerCharacteristicZero
+theorem factULTGDLTIJFZC : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.CWManifolds.realProjectiveThreeSpace_finiteFundamentalGroup
+theorem factOWBWAB5653KC : TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.CWManifolds.realProjectiveThreeSpace_stronglyLocallyHomogeneous
+theorem factXHNHUL3WBL6D : TopologyByExample.OpenOrbitsSpace TopologyByExample.RealProjectiveThreeSpace :=
+  propLogicOVQ5B3QYRHE2 _ _ factOWBWAB5653KC (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (TopologyByExample.RealProjectiveThreeSpace)))
+theorem factKXQRTE5POGLN : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace :=
+  propLogicILAKSUV5ZV37 _ _ _ factXHNHUL3WBL6D factCMK3MUC3PON2 (fun _ _ ↦ «conditional_rule.open-orbits-compact-implies-finitely-many-orbits» (X := (TopologyByExample.RealProjectiveThreeSpace)))
+theorem factNRYQRQGWKQDW : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_homeomorphismFixedPointProperty
+theorem fact4Z37QLB7IGBY : ¬(TopologyByExample.FixedPointProperty TopologyByExample.RealProjectiveThreeSpace) :=
+  propLogicHSOW4744KAQM _ _ factNRYQRQGWKQDW (fun _ ↦ «conditional_rule.fixed-point-property-implies-hfpp» (X := (TopologyByExample.RealProjectiveThreeSpace)))
+theorem fact3JRCBLNQNCUU : TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace :=
+  propLogic2ONNXVYZFURY _ _ factMD3BYFAFUGS5 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (TopologyByExample.RealProjectiveThreeSpace)))
+theorem factNTPL772U47HB : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.RealProjectiveThreeSpace) :=
+  propLogicMWKKQGY7A2YT _ _ factOCPARYWET3OJ (fun _ ↦ «conditional_rule.rationally-acyclic-implies-not-euler-characteristic-zero» (X := (TopologyByExample.RealProjectiveThreeSpace)))
+theorem fact6SGH6676X5FU : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_torsionFreeFundamentalGroup
+theorem factXUIL77Z7C7ZH : ¬(SimplyConnectedSpace TopologyByExample.RealProjectiveThreeSpace) :=
+  propLogicHSOW4744KAQM _ _ fact6SGH6676X5FU (fun _ ↦ «conditional_rule.simply-connected-implies-torsion-free-fundamental-group» (X := (TopologyByExample.RealProjectiveThreeSpace)))
+theorem factGMZAXFQUN576 : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_trivialFirstHomology
+theorem factCD4AZZ534LDA : SimplyConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := TopologyByExample.CWManifolds.sphere_simplyConnected
+theorem factXXIHMHEQH7LN : TopologyByExample.AbelianFundamentalGroupSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+  propLogicOVQ5B3QYRHE2 _ _ factCD4AZZ534LDA (fun _ ↦ «conditional_rule.simply-connected-implies-abelian-fundamental-group» (X := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)))
+theorem factUR6AA6RAUZ4R : ¬(TopologyByExample.RationallyAcyclicSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) := TopologyByExample.CWManifolds.sphere_not_rationallyAcyclic
+theorem factO6OWYOJUQBUG : ¬(TopologyByExample.AcyclicSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
+  propLogicHSOW4744KAQM _ _ factUR6AA6RAUZ4R (fun _ ↦ «conditional_rule.acyclic-implies-rationally-acyclic» (X := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)))
+theorem factC3MZAY4255HO : ¬(TopologyByExample.AsphericalSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) := TopologyByExample.CWManifolds.sphere_not_aspherical
+theorem factXTNP7W7HY7WL : TopologyByExample.BihomogeneousSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := TopologyByExample.PolishSpaces.sphere_bihomogeneous
+theorem factLVLBALH3SVLA : CompactSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := TopologyByExample.Sphere.compactSpace
+theorem factVLPAK6BAPRSU : TopologyByExample.PathPreconnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := TopologyByExample.Sphere.pathPreconnectedSpace
+theorem factTFDWUWKYC2IF : PreconnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+  propLogicOVQ5B3QYRHE2 _ _ factVLPAK6BAPRSU (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)))
+theorem factC5PLLKP6UVWB : ¬(ContractibleSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) := TopologyByExample.PolishSpaces.sphere_not_contractible
+theorem factUT65C33GL4JN : TopologyByExample.CWComplexSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := TopologyByExample.CWManifolds.sphere_cwComplexSpace
+theorem factIDIYT3MT3A3B : ¬(TopologyByExample.DimAtMostOneSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) := TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_sphere
+theorem fact5XRCRCFW6LPF : ¬(∃ o : LinearOrder (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), @OrderTopology (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) _ o.toPreorder) := TopologyByExample.CompactHausdorff.sphere_not_linearlyOrderable
+theorem fact62WJA2LFVZFB : ¬(DiscreteTopology (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
+  propLogicHSOW4744KAQM _ _ fact5XRCRCFW6LPF (fun _ ↦ «conditional_rule.discrete-implies-linearly-orderable» (X := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)))
+theorem factJLU365SRD6YD : TopologyByExample.FiniteFundamentalGroupSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+  propLogicOVQ5B3QYRHE2 _ _ factCD4AZZ534LDA (fun _ ↦ «conditional_rule.simply-connected-implies-finite-fundamental-group» (X := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)))
+theorem factVO23UFJMPULX : TopologyByExample.HomogeneousSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+  propLogic2ONNXVYZFURY _ _ factXTNP7W7HY7WL (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)))
+theorem fact25C676OUATZB : TopologyByExample.FinitelyManyOrbitsSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+  propLogicOVQ5B3QYRHE2 _ _ factVO23UFJMPULX (fun _ ↦ «conditional_rule.homogeneous-implies-finitely-many-orbits» (X := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)))
+theorem factE3CHKBTIUWY6 : ¬(TopologyByExample.FixedPointProperty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) := TopologyByExample.PolishSpaces.sphere_not_fixedPointProperty
+theorem fact2B3J67EEDRSR : ¬(TopologyByExample.AdmitsHSpaceStructure (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) := TopologyByExample.CWComplexes.sphere_not_hSpace
+theorem factMXY3KDMXVJ5J : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) := TopologyByExample.HomeoGroups.sphere_not_hfpp
+theorem factKE45BRK2RDVH : LocallyCompactSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+  propLogicIRMZMUXRMMDI _ _ _ factUT65C33GL4JN factLVLBALH3SVLA (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-locally-compact» (X := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)))
+theorem factEZ4JDBSYYZBE : TopologyByExample.TorsionFreeFundamentalGroupSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+  propLogic2ONNXVYZFURY _ _ factCD4AZZ534LDA (fun _ ↦ «conditional_rule.simply-connected-implies-torsion-free-fundamental-group» (X := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)))
+theorem fact6S47UOZTHMHZ : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere := TopologyByExample.CWManifolds.threeSphere_admitsTopologicalGroupStructure
+theorem factS5ABM5IMBJXH : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphere :=
+  propLogicOVQ5B3QYRHE2 _ _ fact6S47UOZTHMHZ (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-abelian-fundamental-group» (X := (TopologyByExample.ThreeSphere)))
+theorem factXTM7XKRA2R3S : SimplyConnectedSpace TopologyByExample.ThreeSphere := TopologyByExample.CWManifolds.threeSphere_simplyConnected
+theorem factTCAIVQYU4M7A : ¬(TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere) := TopologyByExample.CWManifolds.threeSphere_not_aspherical
+theorem factIFMSOSDT74KO : ¬(TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphere) :=
+  propLogicT6Q6UI2ZKA6R _ _ _ factXTM7XKRA2R3S factTCAIVQYU4M7A (fun _ _ ↦ «conditional_rule.acyclic-simply-connected-implies-aspherical» (X := (TopologyByExample.ThreeSphere)))
+theorem fact73YBSVV32TAS : CompactSpace TopologyByExample.ThreeSphere := TopologyByExample.CWManifolds.threeSphere_compactSpace
+theorem factTINKHBCWGAGN : PreconnectedSpace TopologyByExample.ThreeSphere :=
+  propLogicOVQ5B3QYRHE2 _ _ factXTM7XKRA2R3S (fun _ ↦ «conditional_rule.simply-connected-implies-connected» (X := (TopologyByExample.ThreeSphere)))
+theorem fact5G2HQDUJHPH3 : ¬(ContractibleSpace TopologyByExample.ThreeSphere) :=
+  propLogicBTI3WTX5LYSO _ _ factTCAIVQYU4M7A (fun _ ↦ «conditional_rule.contractible-implies-aspherical» (X := (TopologyByExample.ThreeSphere)))
+theorem factNN2VSXDNVNFI : TopologyByExample.CWComplexSpace TopologyByExample.ThreeSphere := TopologyByExample.CWManifolds.threeSphere_cwComplexSpace
+theorem factS6HDJDEOQBF4 : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.ThreeSphere) := TopologyByExample.CWManifolds.threeSphere_not_dimAtMostOne
+theorem fact7A4Y3ZHPIJCX : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.ThreeSphere := TopologyByExample.CWManifolds.threeSphere_eulerCharacteristicZero
+theorem factEWYBZI7ZXZYM : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphere :=
+  propLogicOVQ5B3QYRHE2 _ _ factXTM7XKRA2R3S (fun _ ↦ «conditional_rule.simply-connected-implies-finite-fundamental-group» (X := (TopologyByExample.ThreeSphere)))
+theorem factVYHN7PEEVW2O : TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.ThreeSphere := TopologyByExample.CWManifolds.threeSphere_stronglyLocallyHomogeneous
+theorem factY45BAQX36JOL : TopologyByExample.OpenOrbitsSpace TopologyByExample.ThreeSphere :=
+  propLogicOVQ5B3QYRHE2 _ _ factVYHN7PEEVW2O (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (TopologyByExample.ThreeSphere)))
+theorem factS2ZSXEEMJHDO : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ThreeSphere :=
+  propLogicILAKSUV5ZV37 _ _ _ factY45BAQX36JOL fact73YBSVV32TAS (fun _ _ ↦ «conditional_rule.open-orbits-compact-implies-finitely-many-orbits» (X := (TopologyByExample.ThreeSphere)))
+theorem factHZKXCWU33GPA : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphere) := TopologyByExample.CWManifolds.threeSphere_not_homeomorphismFixedPointProperty
+theorem factQVLAB3QWHXX7 : ¬(TopologyByExample.FixedPointProperty TopologyByExample.ThreeSphere) :=
+  propLogicHSOW4744KAQM _ _ factHZKXCWU33GPA (fun _ ↦ «conditional_rule.fixed-point-property-implies-hfpp» (X := (TopologyByExample.ThreeSphere)))
+theorem fact5NLU666LAWDU : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.ThreeSphere :=
+  propLogic2ONNXVYZFURY _ _ fact6S47UOZTHMHZ (fun _ ↦ «conditional_rule.admits-group-implies-h-space» (X := (TopologyByExample.ThreeSphere)))
+theorem factD34O6N5MV6WI : LocallyCompactSpace TopologyByExample.ThreeSphere :=
+  propLogicIRMZMUXRMMDI _ _ _ factNN2VSXDNVNFI fact73YBSVV32TAS (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-locally-compact» (X := (TopologyByExample.ThreeSphere)))
+theorem factNTW3XXUT6QF5 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphere) :=
+  propLogicMWKKQGY7A2YT _ _ fact7A4Y3ZHPIJCX (fun _ ↦ «conditional_rule.rationally-acyclic-implies-not-euler-characteristic-zero» (X := (TopologyByExample.ThreeSphere)))
+theorem fact2RIIFWGKD3L2 : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphere :=
+  propLogic2ONNXVYZFURY _ _ factXTM7XKRA2R3S (fun _ ↦ «conditional_rule.simply-connected-implies-torsion-free-fundamental-group» (X := (TopologyByExample.ThreeSphere)))
+theorem factIMYOCPR7Q7A7 : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.ThreeSphere := TopologyByExample.CWManifolds.threeSphere_torsionFreeHomology
+theorem factK4CLBUHRVK5P : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphere :=
+  propLogic2ONNXVYZFURY _ _ factXTM7XKRA2R3S (fun _ ↦ «conditional_rule.simply-connected-implies-trivial-first-homology» (X := (TopologyByExample.ThreeSphere)))
+theorem fact3J46DJHMDNEY : ∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder := TopologyByExample.CompactHausdorff.unitInterval_linearlyOrderable
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem factERXVCC552O46 : TopologyByExample.AbelianFundamentalGroupSpace unitInterval := by
+  first
+  | infer_instance
+  |
+    have h114 : (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) → (TopologyByExample.AbelianFundamentalGroupSpace unitInterval) := by
+      clear * -
+      let X : Type _ := unitInterval
+      intro h1
+      first
+      | exact («conditional_rule.linearly-orderable-implies-abelian-fundamental-group» (X := X) (h1 := h1) : TopologyByExample.AbelianFundamentalGroupSpace unitInterval)
+      | exact («conditional_rule.linearly-orderable-implies-abelian-fundamental-group» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.AbelianFundamentalGroupSpace unitInterval)
+    have h113 : TopologyByExample.AbelianFundamentalGroupSpace unitInterval := propLogicOVQ5B3QYRHE2 (TopologyByExample.AbelianFundamentalGroupSpace unitInterval) (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) fact3J46DJHMDNEY h114
+    exact h113
+theorem factKUOPZWI4E7GA : ContractibleSpace unitInterval := TopologyByExample.PolishSpaces.unitInterval_contractible
+theorem factOKLAA7CBCLRY : TopologyByExample.AcyclicSpace unitInterval :=
+  propLogicOVQ5B3QYRHE2 _ _ factKUOPZWI4E7GA (fun _ ↦ «conditional_rule.contractible-implies-acyclic» (X := (unitInterval)))
+theorem factVTRKYSP53DJD : TopologyByExample.AsphericalSpace unitInterval :=
+  propLogicOVQ5B3QYRHE2 _ _ factKUOPZWI4E7GA (fun _ ↦ «conditional_rule.contractible-implies-aspherical» (X := (unitInterval)))
+theorem fact4WUNBJAIIFDP : CompactSpace unitInterval := TopologyByExample.UnitInterval.compactSpace
+theorem factIVXFGWZB3ELY : TopologyByExample.FixedPointProperty unitInterval := TopologyByExample.PolishSpaces.unitInterval_fixedPointProperty
+theorem factS4LGU2DRFLIA : PreconnectedSpace unitInterval :=
+  propLogicOVQ5B3QYRHE2 _ _ factIVXFGWZB3ELY (fun _ ↦ «conditional_rule.fixed-point-property-implies-connected» (X := (unitInterval)))
+theorem fact6JIIX4VPO64F : TopologyByExample.CWComplexSpace unitInterval := TopologyByExample.CWManifolds.unitInterval_cwComplexSpace
+theorem factDQ6VXZR7LGYD : TopologyByExample.DimAtMostOneSpace unitInterval := TopologyByExample.PolishSpaces.unitInterval_dimAtMostOne
+theorem factPBYDCH2OKAYR : TopologyByExample.RationallyAcyclicSpace unitInterval :=
+  propLogic2ONNXVYZFURY _ _ factKUOPZWI4E7GA (fun _ ↦ «conditional_rule.contractible-implies-rationally-acyclic» (X := (unitInterval)))
+theorem factBFEQHTSZOIDB : ¬(TopologyByExample.EulerCharacteristicZeroSpace unitInterval) :=
+  propLogic27A7SAUGIGCQ _ _ factPBYDCH2OKAYR (fun _ ↦ «conditional_rule.rationally-acyclic-implies-not-euler-characteristic-zero» (X := (unitInterval)))
+theorem factOCJTHFF7Y6HF : SimplyConnectedSpace unitInterval :=
+  propLogic2ONNXVYZFURY _ _ factKUOPZWI4E7GA (fun _ ↦ «conditional_rule.contractible-implies-simply-connected» (X := (unitInterval)))
+theorem factP63KEP37MBU5 : TopologyByExample.FiniteFundamentalGroupSpace unitInterval :=
+  propLogicOVQ5B3QYRHE2 _ _ factOCJTHFF7Y6HF (fun _ ↦ «conditional_rule.simply-connected-implies-finite-fundamental-group» (X := (unitInterval)))
+theorem factXFQCT3HWLR65 : TopologyByExample.FinitelyManyOrbitsSpace unitInterval := TopologyByExample.HomeoGroups.unitInterval_finitelyManyOrbits
+theorem factVBLXYDUTCYOT : TopologyByExample.AdmitsHSpaceStructure unitInterval := TopologyByExample.CWManifolds.unitInterval_admitsHSpaceStructure
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem factWZYTKGVRDETY : TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval := by
+  first
+  | infer_instance
+  |
+    have h130 : (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) → (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) := by
+      clear * -
+      let X : Type _ := unitInterval
+      intro h1
+      first
+      | exact («conditional_rule.linearly-orderable-implies-torsion-free-fundamental-group» (X := X) (h1 := h1) : TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval)
+      | exact («conditional_rule.linearly-orderable-implies-torsion-free-fundamental-group» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval)
+    have h129 : TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval := propLogic2ONNXVYZFURY (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) fact3J46DJHMDNEY h130
+    exact h129
+theorem fact72EY3N6E63R5 : TopologyByExample.TorsionFreeHomologySpace unitInterval :=
+  propLogicEQZXJHKU5NX6 _ _ _ _ fact6JIIX4VPO64F fact4WUNBJAIIFDP factDQ6VXZR7LGYD (fun _ _ _ ↦ «conditional_rule.cw-compact-dim1-implies-torsion-free-homology» (X := (unitInterval)))
+theorem factAXCPW6GDAWAS : TopologyByExample.TrivialFirstHomologySpace unitInterval :=
+  propLogic2ONNXVYZFURY _ _ factOKLAA7CBCLRY (fun _ ↦ «conditional_rule.acyclic-implies-trivial-first-homology» (X := (unitInterval)))
+end TopologyByExample.Slices.CompactConnectedCWComplexes.Witnesses.Shared01

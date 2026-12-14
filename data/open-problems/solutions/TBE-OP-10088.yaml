@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10088
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ColumnExamples.op10088
+notes: >-
+  Refine the rigid dendrite by opening disjoint columns and the complements of
+  small sets. Every continuous self-map is continuous for the original
+  topology, preserving the fixed point property. At a point of the reserved
+  dense set every regular open neighbourhood contains an old neighbourhood,
+  but the complement of the other points of this dense set does not.

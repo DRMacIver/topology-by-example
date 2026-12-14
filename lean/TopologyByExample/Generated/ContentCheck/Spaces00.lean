@@ -32,8 +32,17 @@ public import TopologyByExample.Spaces.BiconnectedGroups.Example
 public import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
 public import TopologyByExample.Spaces.BucketHandle
 public import TopologyByExample.Spaces.BucketHandleArcs
+public import TopologyByExample.Spaces.CWCylinderExamples
+public import TopologyByExample.Spaces.CWKleinAttachments
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWThetaProductsTubes
 public import TopologyByExample.Spaces.CWWedgeLandmarks
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosureComplementChart
 public import TopologyByExample.Spaces.ClosureComplementComplement
 public import TopologyByExample.Spaces.ClosureComplementOriginal
@@ -100,6 +109,7 @@ public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.OpcRationalsSquare
 public import TopologyByExample.Spaces.OpcSequentialFan
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OrdinalFan
@@ -128,6 +138,7 @@ public import TopologyByExample.Spaces.SolomonVariantDouble
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SpecialLuzinSpace
+public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace
@@ -135,6 +146,7 @@ public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.ArcConnectedExamples
@@ -922,6 +934,11 @@ example : Nonempty TopologyByExample.BucketHandle.Space :=
 -- Condition nontrivial of bucket-handle
 example : Nontrivial TopologyByExample.BucketHandle.Space :=
     inferInstance
+-- circle-sphere-cylinder
+noncomputable example : TopologicalSpace ((Circle × TopologyByExample.EuclSphere 2) × unitInterval) := inferInstance
+-- circle-sphere-cylinder: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace ((Circle × TopologyByExample.EuclSphere 2) × unitInterval)) :=
+    TopologyByExample.Cylinders.sphereCircle
 -- closed-extension-rigid-tree-layer
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension TopologyByExample.RigidTreeLayer.X) := inferInstance
 -- Condition nonempty of closed-extension-rigid-tree-layer
@@ -1744,6 +1761,44 @@ noncomputable example := @TopologyByExample.KirchSpace.isPreconnected_prog
 assert_standard_axioms TopologyByExample.KirchSpace.isPreconnected_prog
 -- Condition nonempty of kirch-space
 example : Nonempty TopologyByExample.KirchSpace :=
+    inferInstance
+-- klein-bottle-stick
+noncomputable example : TopologicalSpace TopologyByExample.CWKleinBottle.Stick := inferInstance
+-- klein-bottle-stick: aspherical = true
+example : TopologyByExample.AsphericalSpace TopologyByExample.CWKleinBottle.Stick :=
+    TopologyByExample.CWKleinBottle.Stick.asph
+-- klein-bottle-stick: compact = true
+example : CompactSpace TopologyByExample.CWKleinBottle.Stick :=
+    TopologyByExample.CWKleinBottle.Stick.compact
+-- klein-bottle-stick: connected = true
+example : PreconnectedSpace TopologyByExample.CWKleinBottle.Stick :=
+    TopologyByExample.CWKleinBottle.Stick.connected
+-- klein-bottle-stick: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.CWKleinBottle.Stick :=
+    TopologyByExample.CWKleinBottle.Stick.cw
+-- klein-bottle-stick: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.CWKleinBottle.Stick :=
+    TopologyByExample.CWKleinBottle.Stick.eulerZero
+-- klein-bottle-stick: finitely-many-orbits = true
+example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.CWKleinBottle.Stick :=
+    TopologyByExample.CWKleinBottle.Stick.orbits
+-- klein-bottle-stick: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.CWKleinBottle.Stick) :=
+    TopologyByExample.CWKleinBottle.Stick.fpp
+-- klein-bottle-stick: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.CWKleinBottle.Stick :=
+    TopologyByExample.CWKleinBottle.Stick.hfpp
+-- klein-bottle-stick: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CWKleinBottle.Stick) :=
+    TopologyByExample.CWKleinBottle.Stick.not_homogeneous
+-- klein-bottle-stick: torsion-free-homology = false
+example : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.CWKleinBottle.Stick) :=
+    TopologyByExample.CWKleinBottle.Stick.homology
+-- klein-bottle-stick: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.CWKleinBottle.Stick) :=
+    TopologyByExample.CWKleinBottle.Stick.first
+-- Condition nonempty of klein-bottle-stick
+example : Nonempty TopologyByExample.CWKleinBottle.Stick :=
     inferInstance
 -- knaster-stone-cech-naturals-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.ListWedge.BetaBouquet := inferInstance
@@ -3195,6 +3250,34 @@ example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Tadpo
 -- Condition nonempty of tadpole
 example : Nonempty TopologyByExample.Tadpole :=
     inferInstance
+-- tailed-figure-eight
+noncomputable example : TopologicalSpace TopologyByExample.TailedFigureEight := inferInstance
+-- tailed-figure-eight: abelian-fundamental-group = false
+example : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.TailedFigureEight) :=
+    TopologyByExample.TailedFigureEight.not_abelianFundamentalGroupSpace
+-- tailed-figure-eight: compact = true
+example : CompactSpace TopologyByExample.TailedFigureEight :=
+    TopologyByExample.TailedFigureEight.compactSpace
+-- tailed-figure-eight: connected = true
+example : PreconnectedSpace TopologyByExample.TailedFigureEight :=
+    TopologyByExample.TailedFigureEight.preconnectedSpace
+-- tailed-figure-eight: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.TailedFigureEight :=
+    TopologyByExample.TailedFigureEight.cwComplexSpace
+-- tailed-figure-eight: dim-at-most-one = true
+example : TopologyByExample.DimAtMostOneSpace TopologyByExample.TailedFigureEight :=
+    TopologyByExample.TailedFigureEight.dimAtMostOneSpace
+-- tailed-figure-eight: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.TailedFigureEight :=
+    TopologyByExample.TailedFigureEight.homeomorphismFixedPointProperty
+-- Condition nonempty of tailed-figure-eight
+example : Nonempty TopologyByExample.TailedFigureEight :=
+    inferInstance
+-- three-sphere-cylinder
+noncomputable example : TopologicalSpace (TopologyByExample.ThreeSphere × unitInterval) := inferInstance
+-- three-sphere-cylinder: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace (TopologyByExample.ThreeSphere × unitInterval)) :=
+    TopologyByExample.Cylinders.threeSphere
 -- tsaban-space
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.TsabanSpace := inferInstance
 -- tsaban-space: hereditarily-lindelof = true

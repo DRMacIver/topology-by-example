@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8346
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ColumnExamples.op8346
+notes: >-
+  Refine the rigid dendrite by opening disjoint columns and the complements of
+  small sets. Every continuous real function is continuous for the original
+  compact topology and hence bounded. At a point of the reserved dense set,
+  delete one point in a different column for each of at most continuum many
+  proposed basic neighbourhoods. The resulting open set contains none of them.

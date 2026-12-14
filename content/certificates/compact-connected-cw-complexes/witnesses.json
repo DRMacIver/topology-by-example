@@ -67,6 +67,290 @@
     {
       "pattern": "1111111111101111111",
       "recipe": "one-point-space"
+    },
+    {
+      "pattern": "0000110000100010010",
+      "recipe": "theta-graph"
+    },
+    {
+      "pattern": "0010111000110010010",
+      "recipe": "twin-tailed-circle"
+    },
+    {
+      "pattern": "0000110000100000010",
+      "recipe": "theta-cylinder"
+    },
+    {
+      "pattern": "0000110000100000011",
+      "recipe": "theta-cylinder-stick"
+    },
+    {
+      "pattern": "0000110000110000010",
+      "recipe": "circle-cross-tailed-figure-eight"
+    },
+    {
+      "pattern": "0000110000110000011",
+      "recipe": "circle-cross-tailed-figure-eight-stick"
+    },
+    {
+      "pattern": "0011000010001001011",
+      "recipe": "real-projective-plane"
+    },
+    {
+      "pattern": "0111100001100001010",
+      "recipe": "sphere"
+    },
+    {
+      "pattern": "0111100001100000011",
+      "recipe": "sphere-stick"
+    },
+    {
+      "pattern": "0011000010001000011",
+      "recipe": "real-projective-plane-stick"
+    },
+    {
+      "pattern": "0010000000010001010",
+      "recipe": "circle-cross-real-projective-plane"
+    },
+    {
+      "pattern": "0010000000010000011",
+      "recipe": "circle-cross-real-projective-plane-stick"
+    },
+    {
+      "pattern": "0010100000110001010",
+      "recipe": "circle-cross-sphere"
+    },
+    {
+      "pattern": "0010100000110000011",
+      "recipe": "circle-cross-sphere-stick"
+    },
+    {
+      "pattern": "1111111111101000001",
+      "recipe": "oscillating-cylinder"
+    },
+    {
+      "pattern": "0111100001100000001",
+      "recipe": "sphere-oscillating-wedge"
+    },
+    {
+      "pattern": "0011000010001000001",
+      "recipe": "real-projective-plane-oscillating-wedge"
+    },
+    {
+      "pattern": "0111101001110000001",
+      "recipe": "three-sphere-oscillating-wedge"
+    },
+    {
+      "pattern": "0011001000010000001",
+      "recipe": "real-projective-three-space-oscillating-wedge"
+    },
+    {
+      "pattern": "0010111000110000001",
+      "recipe": "torus-oscillating-wedge"
+    },
+    {
+      "pattern": "0010100000110000001",
+      "recipe": "circle-cross-sphere-oscillating-wedge"
+    },
+    {
+      "pattern": "0010000000010000001",
+      "recipe": "circle-cross-real-projective-plane-oscillating-wedge"
+    },
+    {
+      "pattern": "0010101000110000001",
+      "recipe": "circle-cross-three-sphere-oscillating-wedge"
+    },
+    {
+      "pattern": "0010001000010000001",
+      "recipe": "circle-cross-rp3-oscillating-wedge"
+    },
+    {
+      "pattern": "0000110000100000001",
+      "recipe": "theta-cylinder-oscillating-wedge"
+    },
+    {
+      "pattern": "0000110000110000001",
+      "recipe": "circle-cross-tailed-figure-eight-oscillating-wedge"
+    },
+    {
+      "pattern": "0111100001100000010",
+      "recipe": "sphere-cylinder"
+    },
+    {
+      "pattern": "0111101001110000010",
+      "recipe": "three-sphere-cylinder"
+    },
+    {
+      "pattern": "0010101000110000010",
+      "recipe": "circle-three-sphere-cylinder"
+    },
+    {
+      "pattern": "0000100000110000010",
+      "recipe": "figure-eight-cross-three-sphere"
+    },
+    {
+      "pattern": "0000110000010000011",
+      "recipe": "klein-bottle-stick"
+    },
+    {
+      "pattern": "0000110000010000010",
+      "recipe": "klein-bottle-cylinder"
+    },
+    {
+      "pattern": "0000110000010001010",
+      "recipe": "klein-bottle"
+    },
+    {
+      "pattern": "0000000000010000010",
+      "recipe": "figure-eight-cross-rp3"
+    },
+    {
+      "pattern": "0000110000010000001",
+      "recipe": "klein-bottle-oscillating-wedge"
+    },
+    {
+      "pattern": "0010100000110000010",
+      "recipe": "circle-sphere-cylinder"
+    },
+    {
+      "pattern": "0011001000010000010",
+      "recipe": "rp3-cylinder"
+    },
+    {
+      "pattern": "0010001000010000010",
+      "recipe": "circle-rp3-cylinder"
+    },
+    {
+      "pattern": "0010000000010000010",
+      "recipe": "circle-rp2-cylinder"
+    },
+    {
+      "pattern": "0000000000000000010",
+      "recipe": "theta-cylinder-cross-rp2"
+    },
+    {
+      "pattern": "0000100000100000010",
+      "recipe": "figure-eight-cross-sphere"
+    },
+    {
+      "pattern": "0111101001110000000",
+      "recipe": "three-sphere-paired-cylinders"
+    },
+    {
+      "pattern": "0010000000010000000",
+      "recipe": "circle-cross-real-projective-plane-paired-cylinders"
+    },
+    {
+      "pattern": "0010001000010000000",
+      "recipe": "circle-cross-rp3-paired-cylinders"
+    },
+    {
+      "pattern": "0010111000110000000",
+      "recipe": "torus-paired-cylinders"
+    },
+    {
+      "pattern": "0010100000110000000",
+      "recipe": "circle-cross-sphere-paired-cylinders"
+    },
+    {
+      "pattern": "0011001000010000000",
+      "recipe": "real-projective-three-space-paired-cylinders"
+    },
+    {
+      "pattern": "0111100001100000000",
+      "recipe": "sphere-paired-cylinders"
+    },
+    {
+      "pattern": "0000110000100000000",
+      "recipe": "theta-cylinder-paired-cylinders"
+    },
+    {
+      "pattern": "0010101000110000000",
+      "recipe": "circle-cross-three-sphere-paired-cylinders"
+    },
+    {
+      "pattern": "0000110000010000000",
+      "recipe": "klein-bottle-paired-cylinders"
+    },
+    {
+      "pattern": "0000110000110000000",
+      "recipe": "circle-cross-tailed-figure-eight-paired-cylinders"
+    },
+    {
+      "pattern": "0000000000010000011",
+      "recipe": "figure-eight-cross-rp3-stick"
+    },
+    {
+      "pattern": "0000100000010001010",
+      "recipe": "klein-bottle-cross-sphere"
+    },
+    {
+      "pattern": "0111100011001000011",
+      "recipe": "suspended-projective-plane"
+    },
+    {
+      "pattern": "0000000000000000011",
+      "recipe": "theta-cylinder-cross-rp2-stick"
+    },
+    {
+      "pattern": "0111100001110000011",
+      "recipe": "sphere-cross-three-sphere-stick"
+    },
+    {
+      "pattern": "0011000000000001010",
+      "recipe": "sphere-cross-rp2"
+    },
+    {
+      "pattern": "0011000000010001010",
+      "recipe": "sphere-cross-rp3"
+    },
+    {
+      "pattern": "0000100000110000011",
+      "recipe": "figure-eight-cross-three-sphere-stick"
+    },
+    {
+      "pattern": "0000100000100000011",
+      "recipe": "figure-eight-cross-sphere-stick"
+    },
+    {
+      "pattern": "0011000000000000011",
+      "recipe": "sphere-cross-rp2-stick"
+    },
+    {
+      "pattern": "0111100001110000010",
+      "recipe": "sphere-cross-three-sphere-cylinder"
+    },
+    {
+      "pattern": "0000100000010000010",
+      "recipe": "klein-bottle-cross-sphere-cylinder"
+    },
+    {
+      "pattern": "0111100001110001010",
+      "recipe": "sphere-cross-three-sphere"
+    },
+    {
+      "pattern": "0000100000010000011",
+      "recipe": "klein-bottle-cross-sphere-stick"
+    },
+    {
+      "pattern": "0011000000010000010",
+      "recipe": "sphere-cross-rp3-cylinder"
+    },
+    {
+      "pattern": "0011000000000000010",
+      "recipe": "sphere-cross-rp2-cylinder"
+    },
+    {
+      "pattern": "0011000000010000011",
+      "recipe": "sphere-cross-rp3-stick"
+    },
+    {
+      "pattern": "0000000000010001010",
+      "recipe": "klein-bottle-cross-rp2"
+    },
+    {
+      "pattern": "0111100011001000001",
+      "recipe": "suspended-projective-plane-oscillating-wedge"
     }
   ]
 }
