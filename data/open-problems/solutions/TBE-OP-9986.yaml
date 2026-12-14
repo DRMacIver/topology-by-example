@@ -1,0 +1,11 @@
+problem_id: TBE-OP-9986
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6664.ConsequencesOfGroup.op9986
+notes: >-
+  Use the biconnected Hausdorff group of TBE-OP-6664. It has a countable dense subset, a closed
+  discrete subset of cardinality continuum and uncountable tightness.

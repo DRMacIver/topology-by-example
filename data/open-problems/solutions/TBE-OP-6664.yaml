@@ -1,0 +1,12 @@
+problem_id: TBE-OP-6664
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6664.op6664
+notes: >-
+  Construct a dense subgroup of a product of real planes by transfinite recursion. The subgroup
+  meets every cut. Its prescribed intersections with parabolas rule out partitions into two
+  nontrivial connected subsets.
