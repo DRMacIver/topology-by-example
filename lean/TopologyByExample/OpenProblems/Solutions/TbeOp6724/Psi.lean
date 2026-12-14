@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Solutions.TbeOp6724
+public import TopologyByExample.Spaces.DiagonalSequenceLine
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
@@ -40,7 +41,10 @@ open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp6724.Psi
 
-open FrontierMined
+open FrontierMined DiagonalSequenceLine
+
+/-- The witness space. -/
+private abbrev X : Type := DiagonalSequenceLine
 
 private theorem has_zeroDimensional : ZeroDimensionalSpace X := inferInstance
 

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-7227
+resolution: disproved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedRefutations.Misc.disproved7227
+notes: >-
+  A Corson compact space is compact. A compact space admitting a topological group structure has a
+  Haar probability measure that is positive on nonempty open sets, so it satisfies the countable
+  chain condition.

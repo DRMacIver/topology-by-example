@@ -36,8 +36,7 @@ private theorem no_ccc :
     ¬∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
   not_ccc Index
 private theorem no_radial : ¬RadialSpace X := not_radial Index
-private theorem tree_size : Cardinal.mk X = Cardinal.continuum :=
-  (cardinality ℝ).trans Cardinal.mk_real
+private theorem tree_size : Cardinal.mk X = Cardinal.continuum := real_cardinality
 
 private theorem has_rigid : RigidSpace X := inferInstance
 
