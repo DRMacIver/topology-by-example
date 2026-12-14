@@ -1520,6 +1520,7 @@ public import TopologyByExample.Theorems.OverlappingIntervalArcs
 public import TopologyByExample.Theorems.PPointClosedConstruction
 public import TopologyByExample.Theorems.PPointClosedIntersection
 public import TopologyByExample.Theorems.PPointClosedUnion
+public import TopologyByExample.Theorems.PContinuumPointHomogeneity
 public import TopologyByExample.Theorems.PPointHomogeneity
 public import TopologyByExample.Theorems.PSets
 public import TopologyByExample.Theorems.PSpaces

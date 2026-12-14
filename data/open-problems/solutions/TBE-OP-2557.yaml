@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2557
+resolution: literature_resolution
+side: consistent
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.RudinPContinuumPointsCh.op2557"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B literature closure. W. Rudin (1956; proved in van Mill's chapter of the Handbook
+  of Set-Theoretic Topology, Thm 1.6.5): under CH any two P-points of the remainder of beta N are
+  related by an autohomeomorphism. Under CH every P_c-point is a P-point, so the statement holds in
+  any model of CH. Rudin's theorem was already in the library
+  (TopologyByExample.StoneCechRemainder.exists_homeomorph_pPoints); the transfer to P_c-points is
+  TopologyByExample.StoneCechRemainder.exists_homeomorph_of_pContinuumPoint_of_ch
+  (TopologyByExample/Theorems/PContinuumPointHomogeneity.lean). The same theorem refutes the
+  statement of TBE-OP-3000 under CH (not credited here). The other direction (consistently two
+  P_c-points of different types, e.g. under PFA) is not formalised, so this is a half award.

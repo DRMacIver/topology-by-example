@@ -1700,7 +1700,9 @@ Tychonoff corkscrew and proves its full profile.
 `Theorems/PointedClopenExtension.lean`, `PointedClopenCorrespondence.lean`,
 `PointedClopenBackAndForth.lean` and `PPointHomogeneity.lean` prove CH
 homogeneity of P-points through a pointed version of the existing clopen
-matching construction. Ordinary and pointed proofs share signature-preserving
+matching construction. `PContinuumPointHomogeneity.lean` shows that `P_κ`-points
+(`κ > ℵ₀`) are P-points and transfers the CH theorem to the `P_𝔠`-points of the
+free-ultrafilter remainder. Ordinary and pointed proofs share signature-preserving
 homeomorphism reconstruction and relation insertion. `ClosedClopenSeparation.lean`
 and `PPointClosedIntersection.lean` supply the closed-subspace separation and
 one-point-intersection lemmas for the continuing puncture construction.
