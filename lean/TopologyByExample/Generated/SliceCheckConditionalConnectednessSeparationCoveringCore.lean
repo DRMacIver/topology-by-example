@@ -104,6 +104,7 @@ public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionBiconnected
 public import TopologyByExample.Theorems.ExtensionDispersion
+public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FewerThanContinuum
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces

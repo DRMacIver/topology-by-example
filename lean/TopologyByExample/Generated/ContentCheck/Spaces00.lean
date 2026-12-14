@@ -214,6 +214,7 @@ public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionDispersion
+public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FamilyMainClosures
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FinalTopologyArcs

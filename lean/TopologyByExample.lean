@@ -947,6 +947,7 @@ public import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.CWOrderedRegions
 public import TopologyByExample.Theorems.CWPunctures
 public import TopologyByExample.Theorems.CWRadial
+public import TopologyByExample.Theorems.CWSubmetrizable
 public import TopologyByExample.Theorems.CWSums
 public import TopologyByExample.Theorems.CWWhiteheadContractible
 public import TopologyByExample.Theorems.CantorBendixsonRank
@@ -1160,6 +1161,7 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ContinuousMapSecondCountable
 public import TopologyByExample.Theorems.ContinuumArcs
 public import TopologyByExample.Theorems.ContinuumwiseDenseSets
+public import TopologyByExample.Theorems.ContractibleOrder
 public import TopologyByExample.Theorems.ConvergentFreeSequence
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
@@ -1300,6 +1302,7 @@ public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
+public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.FanCardinality
 public import TopologyByExample.Theorems.FewOrbitActions
@@ -1402,6 +1405,7 @@ public import TopologyByExample.Theorems.LocalParovicenko
 public import TopologyByExample.Theorems.LocalReturn
 public import TopologyByExample.Theorems.LocallyCompactCompression
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
+public import TopologyByExample.Theorems.LocallyConnectedOrder
 public import TopologyByExample.Theorems.LocallyConnectedZeroDimensional
 public import TopologyByExample.Theorems.LocallyFiniteMap
 public import TopologyByExample.Theorems.LongOrderArcs
