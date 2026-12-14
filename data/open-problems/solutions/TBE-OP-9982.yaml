@@ -12,3 +12,4 @@ lean_file: lean/TopologyByExample/OpenProblems/Solutions/TbeOpOmegaOneOmegaTwoPS
 notes: >-
   Witnessed in ZFC by TopologyByExample.OmegaOneOmegaTwoPSpace: the one-point (aleph_1, aleph_2)
   cocountable-co-aleph_1 product-filter space is a semiregular, non-radial P-space.
+points: 10

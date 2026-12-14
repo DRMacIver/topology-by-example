@@ -12,3 +12,4 @@ lean_file: lean/TopologyByExample/OpenProblems/Solutions/TbeOpOmegaOneOmegaTwoPG
 notes: >-
   Witnessed in ZFC by TopologyByExample.OmegaOneOmegaTwoPGroup: the (aleph_1, aleph_2)
   cocountable-co-aleph_1 Boolean topological P-group is a homogeneous non-radial P-space.
+points: 10

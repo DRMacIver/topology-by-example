@@ -12,3 +12,4 @@ notes: >-
   Definition 4.3.9. Scale k uses k² small balls on a square grid with a fixed sum of radii. The
   energy of near-minimizing measures bounds capacity below, while counting grid points in square
   shells controls interactions across scales. Claude Opus 5.5 reviewed the Lean proof.
+points: 180

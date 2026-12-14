@@ -10,3 +10,4 @@ notes: >-
   In a totally disconnected linearly ordered space no interval [x, y] with x < y is connected, and
   a non-connected interval is split by a clopen initial segment, so the space is totally
   separated.
+points: 10
