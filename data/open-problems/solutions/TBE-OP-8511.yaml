@@ -11,5 +11,5 @@ notes: >-
   From the leaderboard-exploit audit (Curated100 leftovers). Trick: one cheap new space. The
   Boolean group of finitely supported functions ℕ → ZMod 2 with the subgroups supported in
   members of a free ultrafilter as a neighbourhood basis
-  (ExploitAudit/CountableUltrafilterGroup) is countable, Hausdorff, not discrete and has no
+  (Spaces/CountableUltrafilterGroup) is countable, Hausdorff, not discrete and has no
   injective convergent sequence; the rest is mechanical (work/exploit-audit/stage_group.py).

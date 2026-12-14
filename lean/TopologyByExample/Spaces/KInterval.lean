@@ -30,7 +30,7 @@ David R. MacIver, who reviews it and is responsible for it.
 open Set Filter Topology TopologicalSpace
 open TopologyByExample.KTopology
 
-namespace TopologyByExample.OpenProblems.Solutions.ExploitAudit
+namespace TopologyByExample
 
 /-- The closed interval `[-2, 2]` with the K-topology. -/
 abbrev KInterval : Type := ↥(toReal ⁻¹' Icc (-2 : ℝ) 2 : Set TopologyByExample.KTopology)
@@ -228,4 +228,4 @@ theorem fixedPointProperty : FixedPointProperty KInterval := by
 
 end KInterval
 
-end TopologyByExample.OpenProblems.Solutions.ExploitAudit
+end TopologyByExample

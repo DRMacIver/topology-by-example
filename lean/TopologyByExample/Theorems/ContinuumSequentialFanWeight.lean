@@ -27,7 +27,7 @@ public section
 
 open Set Cardinal TopologicalSpace
 
-namespace TopologyByExample.OpenProblems.Solutions.ExploitAudit
+namespace TopologyByExample.CoreProductTransfers
 
 open TopologyByExample TopologyByExample.CoreProductTransfers
 open TopologyByExample.CoreProductTransfers.ContinuumSequentialFan
@@ -74,4 +74,4 @@ theorem continuumSequentialFan_not_weightAtMostContinuum :
     exact this
   exact lt_irrefl _ (hbU hmem f (N f) rfl)
 
-end TopologyByExample.OpenProblems.Solutions.ExploitAudit
+end TopologyByExample.CoreProductTransfers

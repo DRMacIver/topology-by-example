@@ -9,6 +9,6 @@ lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.Curated
 points_waived: true
 notes: >-
   From the leaderboard-exploit audit (Curated100 leftovers). Trick: one cheap new space. The
-  interval [-2, 2] with the K-topology (ExploitAudit/KInterval) is pseudocompact, submetrizable,
+  interval [-2, 2] with the K-topology (Spaces/KInterval) is pseudocompact, submetrizable,
   Hausdorff and second countable, has the fixed-point property, and is not regular; the rest is
   mechanical (work/exploit-audit/stage_kint.py).
