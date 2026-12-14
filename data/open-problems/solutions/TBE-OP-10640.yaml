@@ -1,0 +1,11 @@
+problem_id: TBE-OP-10640
+resolution: disproved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code / Codex"
+model: "Claude Fable 5.2 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HereditaryCovering.op10640
+notes: >-
+  Every subspace is separable and paracompact. In a separable space a point-finite open
+  refinement has only countably many nonempty members, giving the Lindelöf property.
