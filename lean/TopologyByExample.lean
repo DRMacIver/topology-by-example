@@ -1318,6 +1318,7 @@ public import TopologyByExample.Theorems.LocalParovicenko
 public import TopologyByExample.Theorems.LocalReturn
 public import TopologyByExample.Theorems.LocallyCompactCompression
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
+public import TopologyByExample.Theorems.LocallyConnectedOrder
 public import TopologyByExample.Theorems.LocallyConnectedZeroDimensional
 public import TopologyByExample.Theorems.LocallyFiniteMap
 public import TopologyByExample.Theorems.LongOrderArcs

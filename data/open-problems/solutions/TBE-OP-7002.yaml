@@ -1,0 +1,15 @@
+problem_id: TBE-OP-7002
+resolved: true
+answer: "false"
+resolution: disproved
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOpLocallyConnectedOrder.not_curated100Frontier7002
+lean_file: lean/TopologyByExample/OpenProblems/Solutions/TbeOpLocallyConnectedOrder.lean
+notes: >-
+  Refuted in ZFC via TopologyByExample.locallyCompactSpace_of_preconnectedSpace_orderTopology
+  and locallyCompactSpace_of_locallyConnectedSpace_orderTopology: every linearly ordered
+  topological space that is arc-connected (hence preconnected) is locally compact.
