@@ -13,13 +13,13 @@ public import Mathlib.Topology.Irreducible
 
 Every autohomeomorphism of the cone-dihedral space is a left translation.
 
-The infinite irreducible proper closed sets are exactly the translates `y · A m` of the levels
-of the gadget (`ConeDihedral.isIrred_iff`). One inclusion: `A m` is irreducible because each
-trace of a subbasic set on `A 0` is finite or a level up to a finite set, and the blocks are
-infinite. The other: such a set lies in a gadget (it cannot lie in a piece, whose traces are Hausdorff); off one
+The infinite irreducible proper closed sets are exactly the translates `y · A m` of the levels of
+the gadget (`ConeDihedral.isIrred_iff`). One inclusion: `A m` is irreducible because each trace of a
+subbasic set on `A 0` is finite or a level up to a finite set, and the blocks are infinite. The
+other: such a set lies in a gadget (it cannot lie in a piece, whose traces are Hausdorff); off one
 coset the representation of its points in the gadget is unique, and separating two values of the
-apex coordinate by disjoint open sets of the cone topology splits the gadget; so the set lies in
-a translate `y · A 0`, and then equals some `y · A j`. These sets form disjoint ω-chains under
+apex coordinate by disjoint open sets of the cone topology splits the gadget; so the set lies in a
+translate `y · A 0`, and then equals some `y · A j`. These sets form disjoint ω-chains under
 inclusion, so a homeomorphism `φ` maps `y · A m` to `φ y · A m`, hence each block `y · B m` to
 `φ y · B m`. The colours `a`, `s`, `t` are recognised by the blocks containing them and their
 inverses, so `φ` commutes with right translation by generators, and `φ` is left translation by
