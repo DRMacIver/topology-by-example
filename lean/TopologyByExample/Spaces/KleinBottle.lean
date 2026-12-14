@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Topology.Covering.Quotient
 public import TopologyByExample.Spaces.CWManifoldLandmarks
@@ -1007,6 +1008,142 @@ theorem cwComplexSpace : CWComplexSpace KleinBottle := by
       exact mem_univ z)⟩⟩
 
 end CWStructure
+
+/-! ### Homogeneity and non-group / non-H-space properties -/
+
+/-- The Klein bottle does not have abelian fundamental group (`ℤ ⋊ ℤ` is non-abelian). -/
+theorem not_abelianFundamentalGroupSpace : ¬ AbelianFundamentalGroupSpace KleinBottle := by
+  intro hAb
+  let x₀ : KleinBottle := mk (0, 0)
+  obtain ⟨e⟩ := fundamentalGroupMulEquiv x₀
+  let a : FundamentalGroup KleinBottle x₀ := e.symm (MulOpposite.op ⟨1, 0⟩)
+  let b : FundamentalGroup KleinBottle x₀ := e.symm (MulOpposite.op ⟨0, 1⟩)
+  have hcomm := hAb.out x₀ a b
+  have h1 := congrArg (fun u ↦ (MulOpposite.unop (e u)).snd) hcomm
+  simp only [a, b, map_mul, e.apply_symm_apply, MulOpposite.unop_mul, MulOpposite.unop_op] at h1
+  change (1 : ℤ) + KleinGroup.sign 0 * 0 = 0 + KleinGroup.sign 1 * 1 at h1
+  simp [KleinGroup.sign_zero, KleinGroup.sign_one] at h1
+
+/-- The Klein bottle does not have finite fundamental group (`ℤ ⋊ ℤ` is infinite). -/
+theorem not_finiteFundamentalGroupSpace : ¬ FiniteFundamentalGroupSpace KleinBottle := by
+  intro hFin
+  let x₀ : KleinBottle := mk (0, 0)
+  obtain ⟨e⟩ := fundamentalGroupMulEquiv x₀
+  have : Finite (FundamentalGroup KleinBottle x₀) := hFin.out x₀
+  have hinj : Function.Injective (fun n : ℤ ↦ e.symm (MulOpposite.op ⟨n, 0⟩)) := fun m n h ↦ by
+    have h' := congrArg (fun u ↦ (MulOpposite.unop (e u)).fst) h
+    simpa using h'
+  have : Finite ℤ := Finite.of_injective _ hinj
+  exact _root_.not_finite ℤ
+
+/-- The Klein bottle does not admit an H-space structure (its fundamental group is non-abelian). -/
+theorem not_admitsHSpaceStructure : ¬ AdmitsHSpaceStructure KleinBottle := fun hH ↦
+  not_abelianFundamentalGroupSpace
+    (@CWComplexes.pathConnected_admitsHSpaceStructure_abelianFundamentalGroup
+      KleinBottle _ inferInstance hH)
+
+/-- The Klein bottle does not admit a topological group structure. -/
+theorem not_admitsTopologicalGroupStructure : ¬ AdmitsTopologicalGroupStructure KleinBottle :=
+  fun hG ↦ not_admitsHSpaceStructure
+    (@CWComplexes.admitsTopologicalGroupStructure_admitsHSpaceStructure KleinBottle _ hG)
+
+private theorem cos_pi_mul_add_int (x : ℝ) (m : ℤ) :
+    Real.cos (Real.pi * (x + m)) = (KleinGroup.sign m : ℝ) * Real.cos (Real.pi * x) := by
+  unfold KleinGroup.sign
+  by_cases hm : Even m
+  · obtain ⟨k, rfl⟩ := hm
+    have heq : Real.pi * (x + ((k + k : ℤ) : ℝ)) = Real.pi * x + (k : ℤ) * (2 * Real.pi) := by
+      push_cast; ring
+    rw [ite_eq_left ⟨k, rfl⟩, heq, Real.cos_add_int_mul_two_pi]
+    simp
+  · have hodd : Odd m := Int.not_even_iff_odd.mp hm
+    obtain ⟨k, rfl⟩ := hodd
+    have heq : Real.pi * (x + ((2 * k + 1 : ℤ) : ℝ)) =
+        (Real.pi * x + Real.pi) + (k : ℤ) * (2 * Real.pi) := by
+      push_cast; ring
+    rw [ite_eq_right hm, heq, Real.cos_add_int_mul_two_pi, Real.cos_add_pi]
+    simp
+
+/-- Horizontal translation `(x, y) ↦ (x + a, y)` descends to an autohomeomorphism of `KleinBottle`.
+-/
+private noncomputable def shiftX (a : ℝ) : KleinBottle ≃ₜ KleinBottle :=
+  let f : ℝ × ℝ → ℝ × ℝ := fun p ↦ (p.1 + a, p.2)
+  have hf_eqv : ∀ (g : KleinGroup) (p : ℝ × ℝ), f (g • p) = g • f p := fun g p ↦ by
+    apply Prod.ext
+    · change p.1 + (g.fst : ℝ) + a = p.1 + a + (g.fst : ℝ); ring
+    · rfl
+  let toFun : KleinBottle → KleinBottle :=
+    Quotient.lift (fun p ↦ mk (f p)) (fun _ q ⟨g, hg⟩ ↦ by
+      rw [← hg, hf_eqv]; exact mk_smul g (f q))
+  let invFun : KleinBottle → KleinBottle :=
+    Quotient.lift (fun p ↦ mk (p.1 - a, p.2)) (fun _ q ⟨g, hg⟩ ↦ by
+      rw [← hg]
+      have heq : ((g • q).1 - a, (g • q).2) = g • (q.1 - a, q.2) := by
+        apply Prod.ext
+        · change q.1 + (g.fst : ℝ) - a = q.1 - a + (g.fst : ℝ); ring
+        · rfl
+      rw [heq]; exact mk_smul g (q.1 - a, q.2))
+  { toFun := toFun
+    invFun := invFun
+    left_inv := fun z ↦ Quotient.inductionOn z fun p ↦ by
+      change mk (p.1 + a - a, p.2) = mk p
+      congr 1; exact Prod.ext (by ring) rfl
+    right_inv := fun z ↦ Quotient.inductionOn z fun p ↦ by
+      change mk (p.1 - a + a, p.2) = mk p
+      congr 1; exact Prod.ext (by ring) rfl
+    continuous_toFun := continuous_quot_lift _
+      (continuous_mk.comp ((continuous_fst.add continuous_const).prodMk continuous_snd))
+    continuous_invFun := continuous_quot_lift _
+      (continuous_mk.comp ((continuous_fst.sub continuous_const).prodMk continuous_snd)) }
+
+/-- Antiperiodic vertical shear `(x, y) ↦ (x, y + b * cos (π * x))` descends to an
+autohomeomorphism of `KleinBottle`. -/
+private noncomputable def shearY (b : ℝ) : KleinBottle ≃ₜ KleinBottle :=
+  let f : ℝ × ℝ → ℝ × ℝ := fun p ↦ (p.1, p.2 + b * Real.cos (Real.pi * p.1))
+  have hf_eqv : ∀ (g : KleinGroup) (p : ℝ × ℝ), f (g • p) = g • f p := fun g p ↦ by
+    apply Prod.ext
+    · rfl
+    · change (KleinGroup.sign g.fst : ℝ) * p.2 + (g.snd : ℝ) +
+          b * Real.cos (Real.pi * (p.1 + (g.fst : ℝ))) =
+          (KleinGroup.sign g.fst : ℝ) * (p.2 + b * Real.cos (Real.pi * p.1)) + (g.snd : ℝ)
+      rw [cos_pi_mul_add_int]; ring
+  let ginv : ℝ × ℝ → ℝ × ℝ := fun p ↦ (p.1, p.2 - b * Real.cos (Real.pi * p.1))
+  have hginv_eqv : ∀ (g : KleinGroup) (p : ℝ × ℝ), ginv (g • p) = g • ginv p := fun g p ↦ by
+    apply Prod.ext
+    · rfl
+    · change (KleinGroup.sign g.fst : ℝ) * p.2 + (g.snd : ℝ) -
+          b * Real.cos (Real.pi * (p.1 + (g.fst : ℝ))) =
+          (KleinGroup.sign g.fst : ℝ) * (p.2 - b * Real.cos (Real.pi * p.1)) + (g.snd : ℝ)
+      rw [cos_pi_mul_add_int]; ring
+  { toFun := Quotient.lift (fun p ↦ mk (f p)) (fun _ q ⟨g, hg⟩ ↦ by
+      rw [← hg, hf_eqv]; exact mk_smul g (f q))
+    invFun := Quotient.lift (fun p ↦ mk (ginv p)) (fun _ q ⟨g, hg⟩ ↦ by
+      rw [← hg, hginv_eqv]; exact mk_smul g (ginv q))
+    left_inv := fun z ↦ Quotient.inductionOn z fun p ↦ by
+      change mk (p.1, p.2 + b * Real.cos (Real.pi * p.1) - b * Real.cos (Real.pi * p.1)) = mk p
+      congr 1; exact Prod.ext rfl (by ring)
+    right_inv := fun z ↦ Quotient.inductionOn z fun p ↦ by
+      change mk (p.1, p.2 - b * Real.cos (Real.pi * p.1) + b * Real.cos (Real.pi * p.1)) = mk p
+      congr 1; exact Prod.ext rfl (by ring)
+    continuous_toFun := continuous_quot_lift _ (continuous_mk.comp
+      (continuous_fst.prodMk (continuous_snd.add (continuous_const.mul
+        (Real.continuous_cos.comp (continuous_const.mul continuous_fst))))))
+    continuous_invFun := continuous_quot_lift _ (continuous_mk.comp
+      (continuous_fst.prodMk (continuous_snd.sub (continuous_const.mul
+        (Real.continuous_cos.comp (continuous_const.mul continuous_fst)))))) }
+
+/-- The Klein bottle is homogeneous: composing horizontal translations `shiftX` with the
+antiperiodic vertical shear `shearY` maps any point to any other point. -/
+theorem homogeneousSpace : HomogeneousSpace KleinBottle :=
+  ⟨fun x y ↦ by
+    obtain ⟨p, rfl⟩ := surjective_mk x
+    obtain ⟨q, rfl⟩ := surjective_mk y
+    refine ⟨((shiftX (-p.1)).trans (shearY (q.2 - p.2))).trans (shiftX q.1), ?_⟩
+    change mk (p.1 + -p.1 + q.1, p.2 + (q.2 - p.2) * Real.cos (Real.pi * (p.1 + -p.1))) = mk q
+    congr 1
+    apply Prod.ext
+    · ring
+    · simp⟩
 
 end KleinBottle
 
