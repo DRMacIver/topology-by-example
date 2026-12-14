@@ -12,13 +12,18 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
 public import TopologyByExample.Theorems.LocallyConnectedOrder
 
 /-!
-# Solutions to `TBE-OP-6998`, `7002`, `7391`, `7398`, `8440`
+# Solutions to `TBE-OP-6998`, `7002`, `7391`, `7398`, `7518`, `7615`, `8033`, `8440`
 
 Every preconnected or locally connected linearly ordered topological space is locally compact
 (`TopologyByExample.locallyCompactSpace_of_preconnectedSpace_orderTopology` and
 `TopologyByExample.locallyCompactSpace_of_locallyConnectedSpace_orderTopology`). Since local
 arc-connectedness implies local connectedness, and arc-connectedness, contractibility, and the
-fixed-point property all imply preconnectedness, this refutes all five frontier statements in ZFC.
+fixed-point property all imply preconnectedness, this refutes these frontier statements in ZFC;
+for the Baire variants, a locally compact Hausdorff space is a Baire space.
+
+The same argument gives a second proof that a contractible linearly ordered space is not meagre
+in itself (`not_curated100Frontier7611`), through local compactness and the Baire category
+theorem.
 
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

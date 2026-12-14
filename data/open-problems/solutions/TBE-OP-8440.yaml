@@ -12,4 +12,4 @@ lean_file: lean/TopologyByExample/OpenProblems/Solutions/TbeOpLocallyConnectedOr
 notes: >-
   Refuted in ZFC via TopologyByExample.locallyCompactSpace_of_preconnectedSpace_orderTopology
   and locallyCompactSpace_of_locallyConnectedSpace_orderTopology: every linearly ordered
-  topological space that is has the fixed-point property (hence preconnected) is locally compact.
+  topological space that has the fixed-point property (hence preconnected) is locally compact.
