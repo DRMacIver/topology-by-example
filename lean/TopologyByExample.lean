@@ -884,9 +884,12 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.AuxiliaryStudyTheorems
 public import TopologyByExample.Theorems.AvoidingFibreRecursion
+public import TopologyByExample.Theorems.BaireBranchFamily
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion
+public import TopologyByExample.Theorems.BetaNatBiorthogonal
+public import TopologyByExample.Theorems.BetaNatLEquivalence
 public import TopologyByExample.Theorems.BiconnectedBridge
 public import TopologyByExample.Theorems.BiconnectedBridgeCover
 public import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
@@ -1033,6 +1036,13 @@ public import TopologyByExample.Theorems.CompactComponentSumRealisation
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CorsonCompactGroups
 public import TopologyByExample.Theorems.CpDefinitions
+public import TopologyByExample.Theorems.CpLinear
+public import TopologyByExample.Theorems.CpOmegaOnePlusOne.BoolValued
+public import TopologyByExample.Theorems.CpOmegaOnePlusOne.Metacompact
+public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotLindelof
+public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotRealcompact
+public import TopologyByExample.Theorems.CpOmegaOnePlusOne.SigmaMetacompact
+public import TopologyByExample.Theorems.CpOmegaOnePlusOne.StepApprox
 public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DomainTheoryMainClosures

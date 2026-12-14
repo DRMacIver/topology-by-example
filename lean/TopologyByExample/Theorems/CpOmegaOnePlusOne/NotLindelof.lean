@@ -5,7 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Definitions
+public import Mathlib.Topology.Algebra.Indicator
+public import TopologyByExample.Theorems.CpDefinitions
+public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 
 /-!
@@ -20,12 +22,15 @@ to it and is not `ω₁`, so the function is `b_m`). The set `B` is discrete: th
 functions `f` with `f(i) > 1/2` and `f(i + 1) < 1/2` meets `B` only in `b_i`. Since `i ↦ b_i` is
 injective, `B` is an uncountable closed discrete subset, so `C_p([0, ω₁])` is not Lindelöf.
 
+Here `C_p(X)` is presented as the subtype `{f : X → ℝ // Continuous f}` of the product `X → ℝ`.
 The space `[0, ω₁]` is modelled as `OnePoint OmegaOne`, transported to `WithTop OmegaOne` by
 `TopologyByExample.OmegaOnePlusOne.homeomorphWithTop`.
 
 ## Main statements
 
 * `TopologyByExample.CpOrdinal.not_lindelofSpace_cpSpace`: `C_p([0, ω₁])` is not Lindelöf.
+* `TopologyByExample.CpOrdinal.not_lindelofSpace_pointwiseFunctionSpace`: the same for
+  `PointwiseFunctionSpace (OnePoint OmegaOne) ℝ`.
 
 That `C_p([0, ω₁])` is not Lindelöf is a standard fact of `C_p`-theory. The direct argument here
 was proposed by an AI model (OpenAI's Codex, GPT-6.2 Astra) asked for help on this problem, and
@@ -37,7 +42,7 @@ Lucas Wiman (lucaswiman).
 
 @[expose] public section
 
-open Set Topology TopologyByExample TopologyByExample.OpenProblems
+open Set Topology TopologyByExample
 
 namespace TopologyByExample.CpOrdinal
 
@@ -45,11 +50,11 @@ open OmegaOnePlusOne
 
 /-- Evaluation at a point is continuous on `C_p(X)`. -/
 theorem continuous_eval {X : Type*} [TopologicalSpace X] (x : X) :
-    Continuous fun f : CpSpace X ↦ f.val x :=
+    Continuous fun f : {f : X → ℝ // Continuous f} ↦ f.val x :=
   (continuous_apply x).comp continuous_subtypeVal
 
 /-- The indicator of `[0, i]` on `[0, ω₁]`, transported to `OnePoint OmegaOne`. -/
-noncomputable def iicIndicator (i : OmegaOne) : CpSpace (OnePoint OmegaOne) :=
+noncomputable def iicIndicator (i : OmegaOne) : {f : OnePoint OmegaOne → ℝ // Continuous f} :=
   ⟨fun y ↦ (Iic (i : WithTop OmegaOne)).indicator (1 : WithTop OmegaOne → ℝ)
       (homeomorphWithTop y), by
     refine (IsClopen.continuous_indicator ⟨isClosed_Iic, ?_⟩ continuous_const).comp
@@ -68,7 +73,7 @@ theorem iicIndicator_apply (i : OmegaOne) (x : WithTop OmegaOne) :
 /-- The set of these indicators is closed in `C_p([0, ω₁])`. -/
 theorem isClosed_range_iicIndicator : IsClosed (range iicIndicator) := by
   set e := homeomorphWithTop
-  have key : range iicIndicator = {f : CpSpace (OnePoint OmegaOne) |
+  have key : range iicIndicator = {f : {f : OnePoint OmegaOne → ℝ // Continuous f} |
       (∀ x, f.val (e.symm x) ∈ ({0, 1} : Set ℝ)) ∧
       (∀ x y : WithTop OmegaOne, x ≤ y → f.val (e.symm y) ≤ f.val (e.symm x)) ∧
       f.val (e.symm ⊥) = 1 ∧ f.val (e.symm ⊤) = 0} := by
@@ -121,7 +126,7 @@ theorem isClosed_range_iicIndicator : IsClosed (range iicIndicator) := by
   · exact isClosed_eq (continuous_eval _) continuous_const
 
 /-- The open set isolating `iicIndicator i` among these indicators. -/
-def isolating (i : OmegaOne) : Set (CpSpace (OnePoint OmegaOne)) :=
+def isolating (i : OmegaOne) : Set {f : OnePoint OmegaOne → ℝ // Continuous f} :=
   {f | 1 / 2 < f.val (homeomorphWithTop.symm i) ∧
     f.val (homeomorphWithTop.symm (Order.succ i : OmegaOne)) < 1 / 2}
 
@@ -155,13 +160,20 @@ theorem eq_of_iicIndicator_mem_isolating {i j : OmegaOne} (h : iicIndicator j �
   exact le_antisymm (Order.lt_succ_iff.mp hji) hij
 
 /-- `C_p([0, ω₁])` is not Lindelöf: these indicators form an uncountable closed discrete set. -/
-theorem not_lindelofSpace_cpSpace : ¬ LindelofSpace (CpSpace (OnePoint OmegaOne)) := by
+theorem not_lindelofSpace_cpSpace :
+    ¬ LindelofSpace {f : OnePoint OmegaOne → ℝ // Continuous f} := by
   intro hL
   obtain ⟨r, hr, hcover⟩ := isClosed_range_iicIndicator.isLindelof.elim_countable_subcover isolating
     isOpen_isolating (by rintro _ ⟨j, rfl⟩; exact mem_iUnion.mpr ⟨j, iicIndicator_mem_isolating j⟩)
   refine not_countable_univ (hr.mono fun j _ ↦ ?_)
   obtain ⟨i, hi, hj⟩ := mem_iUnion₂.mp (hcover (mem_range_self j))
   rwa [eq_of_iicIndicator_mem_isolating hj]
+
+/-- `C_p([0, ω₁])`, as the library's pointwise function space, is not Lindelöf. -/
+theorem not_lindelofSpace_pointwiseFunctionSpace :
+    ¬ LindelofSpace (PointwiseFunctionSpace (OnePoint OmegaOne) ℝ) := fun h ↦
+  not_lindelofSpace_cpSpace
+    ((Homeomorph.lindelofSpace_iff PointwiseFunctionSpace.homeomorphSubtype).1 h)
 
 end TopologyByExample.CpOrdinal
 

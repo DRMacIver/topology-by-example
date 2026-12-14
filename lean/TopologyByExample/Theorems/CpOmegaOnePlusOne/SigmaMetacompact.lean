@@ -5,10 +5,19 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
+public import TopologyByExample.Theorems.CpDefinitions
+public import TopologyByExample.Theorems.GeneralTopologyDefinitions
+public import TopologyByExample.Theorems.CpOmegaOnePlusOne.StepApprox
+public import TopologyByExample.Spaces.OmegaOnePlusOne
 
 /-!
-# An abstract refinement criterion for `σ`-metacompactness of subspaces of `C_p(K)`
+# `C_p([0, ω₁])` is hereditarily `σ`-metacompact
+
+Throughout, `C_p(K)` is presented as the subtype `{f : K → ℝ // Continuous f}` of the product
+`K → ℝ`; `TopologyByExample.PointwiseFunctionSpace.homeomorphSubtype` identifies it with
+`TopologyByExample.PointwiseFunctionSpace K ℝ`.
+
+## An abstract refinement criterion
 
 Let `K` be a topological space, `ι` an index type, `Q` a countable type, `a c : ι → K` two families
 of points and `σ : Finset ι → Q → K → ℝ` a family of "model" functions. Suppose that
@@ -33,27 +42,57 @@ contained in the finite set of indices where `g` jumps by more than `1 / (k + 1)
 The argument was proposed by an AI model (OpenAI's Codex, GPT-6.2 Astra) asked for help on this
 problem, and checked by the agents and by Lean. Not claimed as new; not checked by a human.
 
+## `C_p([0, ω₁])`
+
+Let `K = [0, ω₁]`, the one-point compactification of the countable ordinals. Every subspace of
+the pointwise function space `C_p(K)` is `σ`-metacompact, while `C_p(K)` itself is not Lindelöf.
+
+Hereditary `σ`-metacompactness of `C_p(K)` is a special case of Corollary 1.7 of A. Dow,
+H. Junnila and J. Pelant, *Weak covering properties of weak topologies*, Proc. London Math. Soc.
+(3) 75 (1997), 349–368 (read in the authors' manuscript): for every tree `T` whose bounded chains
+have suprema, the function space of the one-point compactification of `T` is hereditarily
+`σ`-metacompact; the chain `[0, ω₁)` is such a tree. The proof here does not follow the
+sheltering-base argument of that paper. Each continuous function on `K` has only finitely many
+jumps `|f (i + 1) - f i|` above any positive threshold, and is uniformly approximated by a step
+function with rational values whose cuts are finitely many positive jumps of `f`; layers indexed
+by the precision, the threshold and the rational values give the refinement. This argument was
+proposed by an AI model (OpenAI's Codex, GPT-6.2 Astra) asked for help on this problem, and
+checked by the agents and by Lean. The failure of the Lindelöf property comes from the
+uncountable closed discrete set of indicators of the initial intervals `[0, i]`, `i < ω₁`.
+Not claimed as new; not checked by a human.
+
+## Main statements
+
+* `TopologyByExample.CpOrdinal.isSigmaMetacompact_cpSpace_subset`: every subspace of
+  `C_p([0, ω₁])` is `σ`-metacompact.
+* `TopologyByExample.CpOrdinal.isSigmaMetacompact_cpSpace`: `C_p([0, ω₁])` is `σ`-metacompact.
+* `TopologyByExample.CpOrdinal.isSigmaMetacompact_of_homeomorph`: invariance under homeomorphisms.
+* `TopologyByExample.CpOrdinal.sigmaMetacompact_pointwiseFunctionSpace`,
+  `TopologyByExample.CpOrdinal.sigmaMetacompact_subset_pointwiseFunctionSpace`: the same for
+  `PointwiseFunctionSpace (OnePoint OmegaOne) ℝ`.
+
 This file was written by Claude (Anthropic's AI model) working under the direction of
 Lucas Wiman (lucaswiman).
 -/
 
 @[expose] public section
 
-open Set Filter Topology TopologyByExample.OpenProblems
+open Set Filter Topology
 
 namespace TopologyByExample.CpOrdinal
 
 /-- Evaluation at a point is continuous on a subspace of `C_p(K)`. -/
-theorem continuous_cpEval {K : Type*} [TopologicalSpace K] (S : Set (CpSpace K)) (x : K) :
+theorem continuous_cpEval {K : Type*} [TopologicalSpace K] (S : Set {f : K → ℝ // Continuous f})
+    (x : K) :
     Continuous fun w : ↥S => w.val.val x :=
   (continuous_apply x).comp (continuous_subtypeVal.comp continuous_subtypeVal)
 
 /-- An open set of a subspace of `C_p(K)` contains, around each of its points, all points of
 the subspace that are uniformly close to it. -/
-theorem exists_uniform_ball {K : Type*} [TopologicalSpace K] {S : Set (CpSpace K)}
+theorem exists_uniform_ball {K : Type*} [TopologicalSpace K] {S : Set {f : K → ℝ // Continuous f}}
     {U : Set ↥S} (hU : IsOpen U) {z : ↥S} (hz : z ∈ U) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ w : ↥S, (∀ x, |w.val.val x - z.val.val x| < ρ) → w ∈ U := by
-  have h1 : IsInducing fun f : CpSpace K => f.val := ⟨rfl⟩
+  have h1 : IsInducing fun f : {f : K → ℝ // Continuous f} => f.val := ⟨rfl⟩
   have hind : IsInducing fun w : ↥S => w.val.val := h1.comp IsInducing.subtypeVal
   obtain ⟨O, hO, rfl⟩ := hind.isOpen_iff.1 hU
   have hmem : O ∈ 𝓝 z.val.val := hO.mem_nhds hz
@@ -85,7 +124,7 @@ theorem isSigmaMetacompact_of_approx {K ι Q : Type*} [TopologicalSpace K] [Coun
     (hfin : ∀ f : K → ℝ, Continuous f → ∀ η : ℝ, 0 < η → {i | η < |f (a i) - f (c i)|}.Finite)
     (happrox : ∀ f : K → ℝ, Continuous f → ∀ δ : ℝ, 0 < δ → ∃ (F : Finset ι) (q : Q),
       (∀ i ∈ F, f (a i) ≠ f (c i)) ∧ ∀ x, |f x - σ F q x| < δ)
-    (S : Set (CpSpace K)) : TkachukCpOpenProblems.IsSigmaMetacompact ↥S := by
+    (S : Set {f : K → ℝ // Continuous f}) : SigmaMetacompact ↥S := by
   intro 𝒰 h𝒰o h𝒰c
   rcases isEmpty_or_nonempty ↥S with hS | hS
   · exact ⟨fun _ => ∅, fun _ => ⟨by simp, fun z => isEmptyElim z⟩,
@@ -150,5 +189,57 @@ theorem isSigmaMetacompact_of_approx {K ι Q : Type*} [TopologicalSpace K] [Coun
     rw [abs_sub_comm (σ (F z) (q z) x)] at e4
     have e5 : 2 / ((n z : ℝ) + 1) = 1 / ((n z : ℝ) + 1) + 1 / ((n z : ℝ) + 1) := by ring
     linarith
+
+
+/-- **Dow–Junnila–Pelant.** Every subspace of `C_p([0, ω₁])` is `σ`-metacompact. -/
+theorem isSigmaMetacompact_cpSpace_subset (S : Set {f : OnePoint OmegaOne → ℝ // Continuous f}) :
+    SigmaMetacompact ↥S := by
+  set e := OmegaOnePlusOne.homeomorphWithTop
+  refine isSigmaMetacompact_of_approx (fun i ↦ e.symm (Order.succ i)) (fun i ↦ e.symm i)
+    (fun F q x ↦ stepFn F q (e x)) (fun f hf η hη ↦ ?_) (fun f hf δ hδ ↦ ?_) S
+  · exact finite_jumps (f ∘ e.symm) (hf.comp e.symm.continuous) η hη
+  · obtain ⟨F, q, hF, hq⟩ := exists_step_approx (f ∘ e.symm) (hf.comp e.symm.continuous) δ hδ
+    exact ⟨F, q, hF, fun x ↦ by simpa using hq (e x)⟩
+
+/-- `σ`-metacompactness is invariant under homeomorphisms. -/
+theorem isSigmaMetacompact_of_homeomorph {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
+    (hY : SigmaMetacompact Y) (e : Y ≃ₜ Z) : SigmaMetacompact Z := by
+  intro 𝒰 h𝒰 hcov
+  obtain ⟨𝒱, h𝒱, hcov'⟩ := hY ((e ⁻¹' ·) '' 𝒰)
+    (by rintro _ ⟨U, hU, rfl⟩; exact (h𝒰 U hU).preimage e.continuous)
+    (by rw [Set.sUnion_image, ← Set.preimage_sUnion, hcov, Set.preimage_univ])
+  refine ⟨fun n ↦ (e '' ·) '' 𝒱 n, fun n ↦ ⟨?_, fun z ↦ ?_⟩, ?_⟩
+  · rintro _ ⟨V, hV, rfl⟩
+    obtain ⟨hVo, _, ⟨U, hU, rfl⟩, hVU⟩ := (h𝒱 n).1 V hV
+    exact ⟨e.isOpenMap V hVo, U, hU, by
+      rw [Set.image_subset_iff]; exact hVU⟩
+  · refine ((h𝒱 n).2 (e.symm z)).image (e '' ·) |>.subset ?_
+    rintro _ ⟨⟨V, hV, rfl⟩, hz⟩
+    refine ⟨V, ⟨hV, ?_⟩, rfl⟩
+    obtain ⟨y, hy, rfl⟩ := hz
+    simpa using hy
+  · refine Set.eq_univ_of_forall fun z ↦ ?_
+    obtain ⟨_, ⟨n, rfl⟩, h⟩ := (Set.eq_univ_iff_forall.1 hcov' (e.symm z))
+    obtain ⟨V, hV, hzV⟩ := h
+    exact Set.mem_iUnion.2 ⟨n, ⟨e '' V, ⟨V, hV, rfl⟩, ⟨e.symm z, hzV, by simp⟩⟩⟩
+
+/-- `C_p([0, ω₁])` is `σ`-metacompact. -/
+theorem isSigmaMetacompact_cpSpace : SigmaMetacompact {f : OnePoint OmegaOne → ℝ // Continuous f} :=
+  isSigmaMetacompact_of_homeomorph (isSigmaMetacompact_cpSpace_subset Set.univ)
+    (Homeomorph.Set.univ _)
+
+/-- `C_p([0, ω₁])`, as the library's pointwise function space, is `σ`-metacompact. -/
+theorem sigmaMetacompact_pointwiseFunctionSpace :
+    SigmaMetacompact (PointwiseFunctionSpace (OnePoint OmegaOne) ℝ) :=
+  isSigmaMetacompact_of_homeomorph isSigmaMetacompact_cpSpace
+    PointwiseFunctionSpace.homeomorphSubtype.symm
+
+/-- Every subspace of `C_p([0, ω₁])`, as the library's pointwise function space, is
+`σ`-metacompact. -/
+theorem sigmaMetacompact_subset_pointwiseFunctionSpace
+    (S : Set (PointwiseFunctionSpace (OnePoint OmegaOne) ℝ)) : SigmaMetacompact ↥S :=
+  isSigmaMetacompact_of_homeomorph
+    (isSigmaMetacompact_cpSpace_subset (PointwiseFunctionSpace.homeomorphSubtype '' S))
+    (PointwiseFunctionSpace.homeomorphSubtype.image S).symm
 
 end TopologyByExample.CpOrdinal

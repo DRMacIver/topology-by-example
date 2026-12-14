@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp0752.Borel
+public import TopologyByExample.Theorems.BaireBranchFamily
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.Compactification.StoneCech
 public import Mathlib.SetTheory.Cardinal.Continuum
@@ -17,12 +17,15 @@ This file contains the combinatorial core of the classical theorem of Phillips (
 is not complemented in `ℓ_∞`, in the form of Whitley's proof (1966) by an uncountable almost
 disjoint family.
 
-* `IsFinMeasure.countable_ne_zero`: a bounded real function on the subsets of `ℕ` that is
-  additive on disjoint sets and vanishes on singletons is nonzero on only countably many members
-  of an almost disjoint family.
-* `not_exists_biorthogonal`: there are no functions `u k ∈ C(βℕ)` and functionals `lam n` on
-  `C(βℕ)`, uniformly bounded and tending to `0` pointwise, with `lam n (u k) = δ_{kn}`, such that
-  the `u k` are point-finite on `ℕ` and have uniformly bounded finite sums on `ℕ`.
+* `TopologyByExample.Phillips.IsFinMeasure.countable_ne_zero`: a bounded real function on the
+  subsets of `ℕ` that is additive on disjoint sets and vanishes on singletons is nonzero on only
+  countably many members of an almost disjoint family.
+* `TopologyByExample.Phillips.not_exists_biorthogonal`: there are no functions `u k ∈ C(βℕ)` and
+  functionals `lam n` on `C(βℕ)`, uniformly bounded and tending to `0` pointwise, with
+  `lam n (u k) = δ_{kn}`, such that the `u k` are point-finite on `ℕ` and have uniformly bounded
+  finite sums on `ℕ`.
+
+The almost disjoint family used is the family of branches of `TopologyByExample.BaireBranches`.
 
 This file was written by Claude Fable 5.2 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -30,10 +33,10 @@ Deklan Webster.
 
 @[expose] public section
 
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0446
+namespace TopologyByExample.Phillips
 
 open Set Filter Topology
-open TopologyByExample.OpenProblems.Solutions.TbeOp0752
+open TopologyByExample.BaireBranches
 
 /-- A real function on the subsets of `ℕ` that is bounded by `M`, additive on disjoint sets and
 zero on singletons. -/
@@ -216,4 +219,4 @@ theorem not_exists_biorthogonal (lam : ℕ → C(Ultrafilter ℕ, ℝ) →ₗ[�
     ((Nat.frequently_atTop_iff_infinite.2 (branch_infinite x)).and_eventually hev).exists
   simp [hx' n, hn] at hlt
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp0446
+end TopologyByExample.Phillips

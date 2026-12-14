@@ -5,14 +5,23 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp0223.Consequences
+public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotLindelof
+public import TopologyByExample.Theorems.Realcompact
 
 /-!
-# The ordinal function space is not realcompact
+# `C_p([0, ω₁])` is not realcompact
 
-For every continuous real-valued observable, the initial segment indicators form a
-Cauchy net after applying the observable. A limit in the evaluation image would be
-the discontinuous indicator of all the countable ordinals.
+For every continuous real-valued function `F` on `C_p([0, ω₁])`, the values of `F` at the
+indicators of the initial segments `[0, i]`, `i < ω₁`, form a Cauchy sequence along `ω₁`. A limit
+of the indicators in the image of the evaluation map would be the indicator of all the countable
+ordinals, which is not continuous.
+
+## Main statements
+
+* `TopologyByExample.CpOrdinal.not_realcompactSpace_cpSpace`: `C_p([0, ω₁])`, as the subtype
+  `{f : OnePoint OmegaOne → ℝ // Continuous f}`, is not realcompact.
+* `TopologyByExample.CpOrdinal.not_realcompactSpace_pointwiseFunctionSpace`: the same for
+  `PointwiseFunctionSpace (OnePoint OmegaOne) ℝ`.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Deklan Webster.
 -/
@@ -20,13 +29,12 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 @[expose] public noncomputable section
 
 open Set Function Filter Topology
-open TopologyByExample.CpOrdinal TopologyByExample.OpenProblems.TkachukCpOpenProblems
 
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0223
+namespace TopologyByExample.CpOrdinal
 
-open OmegaOnePlusOne CpTheoryAndFunctionSpaces
+open OmegaOnePlusOne
 
-private abbrev P := CpSpace (OnePoint OmegaOne)
+private abbrev P := {f : OnePoint OmegaOne → ℝ // Continuous f}
 
 private theorem finite_test (F : C(P, ℝ)) (i : OmegaOne) {δ : ℝ} (hδ : 0 < δ) :
     ∃ S : Finset (OnePoint OmegaOne), ∀ g : P, (∀ x ∈ S, g.val x = (iicIndicator i).val x) →
@@ -139,8 +147,10 @@ private theorem cauchy_indicators (F : C(P, ℝ)) : CauchySeq (F ∘ iicIndicato
         (add_le_add (dist_triangle _ _ _) (dist_triangle _ _ _))
     _ < ε := by rw [dist_comm _ (F u), dist_comm _ (F v)]; linarith
 
-/-- The real evaluation of the indicators has a limit which cannot belong to the image. -/
-theorem not_realcompact : ¬ RealcompactSpace (CpSpace (OnePoint OmegaOne)) := by
+/-- `C_p([0, ω₁])` is not realcompact: the real evaluation of the indicators of the initial
+segments has a limit which cannot belong to the image. -/
+theorem not_realcompactSpace_cpSpace :
+    ¬ RealcompactSpace {f : OnePoint OmegaOne → ℝ // Continuous f} := by
   intro hr
   choose r hr' using fun F : C(P, ℝ) => cauchySeq_tendsto_of_complete (cauchy_indicators F)
   have ht : Tendsto (realEvaluation ∘ iicIndicator) atTop (𝓝 r) :=
@@ -156,12 +166,10 @@ theorem not_realcompact : ¬ RealcompactSpace (CpSpace (OnePoint OmegaOne)) := b
   obtain ⟨j, hj, hij⟩ := (hn.and (eventually_gt_atTop i)).exists
   exact hij.ne (eq_of_iicIndicator_mem_isolating hj).symm
 
-/-- TBE-OP-2718. -/
-theorem disproved2718 : ¬ CpMetacompactImpliesRealcompact :=
-  fun h => not_realcompact (h _ inferInstance metacompact_cp)
+/-- `C_p([0, ω₁])`, as the library's pointwise function space, is not realcompact. -/
+theorem not_realcompactSpace_pointwiseFunctionSpace :
+    ¬ RealcompactSpace (PointwiseFunctionSpace (OnePoint OmegaOne) ℝ) := fun h ↦
+  not_realcompactSpace_cpSpace
+    ((Homeomorph.realcompactSpace_iff PointwiseFunctionSpace.homeomorphSubtype).1 h)
 
-/-- TBE-OP-2747. -/
-theorem disproved2747 : ¬ CompactCpMetacompactImpliesRealcompact :=
-  fun h => not_realcompact (h _ inferInstance inferInstance inferInstance metacompact_cp)
-
-end TopologyByExample.OpenProblems.Solutions.TbeOp0223
+end TopologyByExample.CpOrdinal
