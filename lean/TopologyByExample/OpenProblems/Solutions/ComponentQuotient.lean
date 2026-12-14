@@ -7,7 +7,7 @@ Authors: Deklan Webster, Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.QagtPartQ3
-import TopologyByExample.OpenProblems.Solutions.TbeOp0327
+import TopologyByExample.Spaces.SigmaProduct.Basic
 import TopologyByExample.OpenProblems.Solutions.TbeOp1153.Criterion
 import Mathlib.GroupTheory.SemidirectProduct
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
@@ -43,7 +43,7 @@ This proof was developed with Codex (OpenAI GPT-6) under the direction of Evgeni
 
 open Set Function Topology Filter TopologicalSpace
 namespace TopologyByExample.OpenProblems.Solutions.ComponentQuotient
-open QagtPartQ3 TbeOp0327
+open QagtPartQ3
 noncomputable section
 
 private abbrev F := Multiplicative (ZMod 2)
@@ -216,7 +216,7 @@ private theorem minimal : IsMinimalGroup W := by
 
 private theorem countably_compact : CountablyCompactSpace W := by
   refine isCountablyCompact_univ_iff.mp (.of_seq_clusterPt fun x _ => ?_)
-  obtain ⟨s, hs, hx⟩ := common_support (countable_range fun n => (x n).right)
+  obtain ⟨s, hs, hx⟩ := SigmaProduct.common_support (countable_range fun n => (x n).right)
   let cut : (ℝ → F) → B := fun f =>
     ⟨s.mulIndicator f, hs.mono mulSupport_mulIndicator_subset⟩
   have hc : Continuous cut := by

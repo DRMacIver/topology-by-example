@@ -83,7 +83,7 @@ private theorem spikes_tend (f : CpSpace Y) (n : ℕ) : Tendsto (spike f n) atTo
 /-- The discrete natural numbers fail S-stability. -/
 public theorem nat_not_sStable : ¬ IsSStable ℕ := by
   rintro ⟨e, _, _⟩
-  let : BaireSpace (CpSpace ℕ) := discCp.isOpenEmbedding.baireSpace
+  let : BaireSpace {f : ℕ → ℝ // Continuous f} := discCp.isOpenEmbedding.baireSpace
   let : BaireSpace (CpSpace Y) := e.symm.isOpenEmbedding.baireSpace
   let : Nonempty (CpSpace Y) := ⟨⟨fun _ ↦ 0, continuous_const⟩⟩
   obtain ⟨n, f, hf⟩ := nonempty_interior_of_iUnion_of_closed closedF coverF
