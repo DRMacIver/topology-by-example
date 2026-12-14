@@ -12,3 +12,4 @@ lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOpLocallyCompactGro
 notes: >
   Every weakly locally compact topological group is paracompact and regular (hence R1), so it is
   normal. Reusable theorem in `TopologyByExample.Theorems.LocallyCompactGroup`.
+points: 10
