@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3973
+resolution: disproved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ClosedEmbedding.Component.op3973
+notes: >-
+  Dikranjan and Megrelishvili, Question 8.17(i).
+  Let a cyclic group of order six act on a two-dimensional torus by
+  (a,b) mapping to (-b,a+b). In a power of the semidirect product,
+  restrict only the torus coordinates to have countable support.
+  The rotation detects the torus part of every central coset, yielding
+  total minimality. The identity component is the countably supported
+  torus subgroup and is nonminimal since it misses the diagonal
+  subgroup of its completion except at the identity.
