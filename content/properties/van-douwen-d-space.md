@@ -17,4 +17,6 @@ A *neighbourhood assignment* on a space $X$ is a map $N$ sending each point $x$ 
 $N(x)$ containing $x$. The space $X$ is a *D-space* if for every neighbourhood assignment $N$
 there is a closed discrete subset $D \subseteq X$ with $\bigcup_{d \in D} N(d) = X$.
 
-This notion is unrelated to the $d$-spaces (monotone convergence spaces) of domain theory.
+## Conventions
+
+The term is unrelated to the $d$-spaces (monotone convergence spaces) of domain theory.

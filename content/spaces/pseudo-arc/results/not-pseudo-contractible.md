@@ -15,4 +15,4 @@ Choose a fine map $u : P \to [0, 1]$ sending the two ends of the construction to
 Hereditary indecomposability lets us fold $u$ into a continuous map with three monotone arms.
 On $P \times P$ the folded coordinates give boundary data that would extend, along $F$, to a
 continuous field with no zeros pointing outwards on all four sides. Pushed down to the square
-$[0, 1]^2$, such a field contradicts the Brouwer fixed point theorem.
+$[0, 1]^2$, such a field contradicts the Brouwer fixed point theorem. $\blacksquare$

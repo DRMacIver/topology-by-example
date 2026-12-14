@@ -29,4 +29,4 @@ its sequence, so the space is locally compact, first countable and zero-dimensio
 points are isolated, which makes it scattered. The topology refines the usual topology of the real
 line, so the space is submetrizable. The closed sets of labels $r(n, s)$ with $n > k$ decrease to
 the empty set, but no open sets containing them have empty intersection, so the space is not
-countably metacompact. The construction adapts an example of Leiderman and Szeptycki.
+countably metacompact.

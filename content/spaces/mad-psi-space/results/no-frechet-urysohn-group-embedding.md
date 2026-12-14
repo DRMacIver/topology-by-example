@@ -19,4 +19,4 @@ $t_{i_j}\, e(p_{A_{i_j}})^{-1} e(n_j)$ with $i_j \to \infty$, so
 $e(p_{A_{i_j}})^{-1} e(n_j) \to 1$. By maximality of $\mathcal{A}$ the points $n_j$ have a
 cluster point $x$, and along an ultrafilter witnessing it the added points $p_{A_{i_j}}$ also
 converge to $x$. This is impossible, since the added points form a closed discrete set and the
-$A_{i_j}$ are eventually distinct from any given member.
+$A_{i_j}$ are eventually distinct from any given member. $\blacksquare$

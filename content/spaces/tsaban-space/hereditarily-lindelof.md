@@ -6,7 +6,7 @@ lean_proof: TopologyByExample.TsabanSpace.hereditarilyLindelofSpace required_pos
 ---
 ## Proof
 
-By a lemma of Juhász, a subspace of $2^{\omega_1}$ is hereditarily Lindelöf provided that, for
+By a standard criterion, a subspace of $2^{\omega_1}$ is hereditarily Lindelöf provided that, for
 every pattern $b$ of positive length $m$ and every pairwise disjoint family $F$ of increasing
 $m$-tuples, countably many of the cylinders $[b, s]$ with $s \in F$ cover the part of the subspace
 lying in $\bigcup_{s \in F} [b, s]$. Given such a family, an approximation argument and the
