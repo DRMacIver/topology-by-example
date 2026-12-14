@@ -1,0 +1,15 @@
+problem_id: TBE-OP-7060
+resolution: disproved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SequentiallyDiscreteAnticompact.disproved7060
+notes: >-
+  A countable space is hereditarily Lindelöf, and a compact hereditarily Lindelöf sequentially
+  discrete space is finite (Zorn's lemma gives a minimal infinite closed set, which a neighbourhood
+  of one of its points missing infinitely many others contradicts), so a countable sequentially
+  discrete space is anticompact. An anticompact space is coherent, because the intersection of two
+  compact sets is finite. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the
+  mathematics and the Lean independently.

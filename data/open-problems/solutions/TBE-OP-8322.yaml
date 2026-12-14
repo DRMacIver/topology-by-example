@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8322
+resolution: disproved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.LinearlyOrderedDisconnected.disproved8322
+notes: >-
+  No such space exists. A nonconstant path in a linearly ordered space contains an arc, which is a
+  strictly monotone image of `[0,1]` and hence an order interval; reparametrising this arc by `t ↦
+  t²` and fixing every other point is a strictly increasing bijection, so a homeomorphism other than
+  the identity. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics and
+  the Lean independently.

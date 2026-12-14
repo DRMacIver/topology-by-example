@@ -1,0 +1,16 @@
+problem_id: TBE-OP-8484
+resolution: disproved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SequentiallyDiscreteAnticompact.disproved8484
+notes: >-
+  Call an open set thin if the closed sets it contains are finite: in a compact scattered
+  sequentially discrete space, an isolated point of the complement of the union of the thin sets
+  would have a neighbourhood containing an infinite closed set, and removing a smaller neighbourhood
+  of the point would leave an infinite closed set covered by thin sets, which is impossible; hence a
+  scattered sequentially discrete space is anticompact. A sequentially discrete space is T₁, and an
+  anticompact T₁ space has KC square. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed
+  the mathematics and the Lean independently.

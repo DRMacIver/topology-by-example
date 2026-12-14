@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8231
+resolution: disproved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SequentiallyDiscretePSpace.disproved8231
+notes: >-
+  A sequentially discrete linearly ordered space is a P-space, because countably many neighbourhoods
+  of a point contain a common interval around it (otherwise a monotone sequence would converge to
+  the point without reaching it). A linearly ordered space is completely regular and Hausdorff, so
+  this P-space is totally separated, hence totally disconnected. Claude Fable 5.2 wrote the proof
+  and Claude Opus 5.5 reviewed the mathematics and the Lean independently.
