@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1870
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SorgenfreyProducts.op1870
+notes: >-
+  Suppose e is a closed embedding of the Sorgenfrey line in a normal Hausdorff
+  group. By the one-sided ultrafilter lemma of Lucas Wiman’s TBE-OP-0688
+  solution, the products e(t)e(−t) for 0 ≤ t ≤ 1 form a closed discrete set of
+  size continuum. The image of the Sorgenfrey plane lies in a separable closed
+  subspace containing this set, contradicting Jones’s lemma. Apply the
+  obstruction to the additive group of the proposed vector space. The line is
+  collectionwise normal by paracompactness.
