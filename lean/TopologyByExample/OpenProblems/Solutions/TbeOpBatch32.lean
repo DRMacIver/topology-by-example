@@ -30,6 +30,9 @@ onto `[0, 1]`, hence satisfy the fixed-point property by the intermediate value 
   semiregular, not sequential (hence not Fréchet–Urysohn, first countable, or having a `σ`-locally
   finite base), not countably tight, and not radial.
 
+Problems `TBE-OP-10592`, `8319`, `8341`, `8358`, `8384`, `8532` and `8546` are credited to the
+earlier pull request #709; the theorems here for those ids are alternative proofs.
+
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
 -/

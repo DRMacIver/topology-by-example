@@ -1,9 +1,0 @@
-problem_id: TBE-OP-8384
-resolution: proved
-date: 2026-12-14
-contributor: David R. MacIver
-github: DRMacIver
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.tbe_op_8384
-notes: "Witnessed by CI: fixed-point property, submetrizable, and not completely regular (not regular)."
