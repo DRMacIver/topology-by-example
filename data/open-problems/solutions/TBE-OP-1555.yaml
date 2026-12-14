@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1555
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SigmaCritical.op1555
+notes: >-
+  Construct a dense σ-compact subgroup of the 2-adic integers. Successively
+  double the precision of a multiplier, minimizing the simultaneous residue
+  distances for finite tuples. A packing bound in each finite torus limits
+  the number of failures. A common multiplier then gives minimality of every
+  countable power. The subgroup misses every 2^a/3, so the power indexed by
+  all 2-adic integers misses a nontrivial compact line except at zero.
