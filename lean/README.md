@@ -1657,6 +1657,14 @@ that is not totally separated and has cardinality continuum.
   `ButterflyNonextension.lean`: countable support and separation arguments,
   the omega-one butterfly construction under CH, and its extension obstruction.
 
+- `Theorems/SquareSequence/`: `Walk.lean` defines `SquareOmegaOne`, a closure-free variant of
+  `□_{ω₁}` on `ω₂` (not claimed equivalent to it), with the walk step `nxt` and the step count
+  `rho2`; `Coherence.lean` proves that `ρ₂` differs boundedly along any two ordinals (`d`, its
+  subadditivity); `Unbounded.lean` proves, using Fodor's lemma on the points of cofinality `ω₁`,
+  that `ρ₂` and `d` are unbounded on every unbounded set; `FanTightness.lean` defines the sequential
+  fan `fanTopology I` and proves that `SquareOmegaOne` implies that the square of the fan with `ℵ₂`
+  spines has tightness above `ℵ₁`.
+
 `Theorems/IndependentLinkedMatrix.lean`, `LinkedRowFilter.lean`,
 `IndependentLinkedFilters.lean`, `LinkedOKRefinement.lean`,
 `LinkedSequenceRequirements.lean`, `LinkedFilterRecursion.lean`,

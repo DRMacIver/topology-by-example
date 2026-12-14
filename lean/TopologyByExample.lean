@@ -1739,6 +1739,7 @@ public import TopologyByExample.Theorems.SplitInverseSequenceDensity
 public import TopologyByExample.Theorems.SplitInverseSequences
 public import TopologyByExample.Theorems.SquareConeArcs
 public import TopologyByExample.Theorems.SquareSequence.Coherence
+public import TopologyByExample.Theorems.SquareSequence.FanTightness
 public import TopologyByExample.Theorems.SquareSequence.Unbounded
 public import TopologyByExample.Theorems.SquareSequence.Walk
 public import TopologyByExample.Theorems.StationaryGraphFrame
