@@ -1712,6 +1712,10 @@ free-ultrafilter remainder. Ordinary and pointed proofs share signature-preservi
 homeomorphism reconstruction and relation insertion. `ClosedClopenSeparation.lean`
 and `PPointClosedIntersection.lean` supply the closed-subspace separation and
 one-point-intersection lemmas for the continuing puncture construction.
+`FirstCountableLinearlyLindelofCh.lean` proves, by a closing-off argument of
+length `ω₁`, that under CH every first-countable Hausdorff linearly Lindelöf
+space is Lindelöf (the Arhangel'skii–Buzyakova cardinality bound in the form
+needed under CH).
 
 `Theorems/CollectionwiseNormal.lean`, `DiscreteOpenRefinements.lean` and
 `Developments.lean` provide arbitrary-index expansions and discrete closed
