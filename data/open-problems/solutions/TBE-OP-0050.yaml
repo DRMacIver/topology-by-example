@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0050
+resolution: literature_resolution
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Bohr.op0050
+notes: >-
+  Negative answer via a self-contained variant of Corollary 2 of
+  A Bohr recurrent set of integers with a finitely colorable distance
+  graph, Hexagon 2612.01885v1 (2026), submitted by Ryan Alweiss.
+  The preprint credits OpenAI Codex GPT-6.3 Astra Persistent for the
+  proof. This formalization uses an explicit quaternion contraction,
+  sparse torus approximation, greedy step selection and four-point
+  offsets. It proves existence without a computability assertion.
