@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9496
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NoetherianDispersion.op9496
+notes: >-
+  A biconnected Noetherian space is finite. Otherwise one can split a minimal
+  infinite closed set away from finitely many chosen points so that one
+  infinite part and its complement are both connected. A finite space has only
+  finitely many dense open sets, so their intersection is dense.

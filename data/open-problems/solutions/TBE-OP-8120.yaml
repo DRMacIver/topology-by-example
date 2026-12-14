@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8120
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NoetherianDispersion.op8120
+notes: >-
+  A dispersion point implies biconnectedness. The Noetherian finiteness
+  theorem then applies. Equivalently, deleting the point leaves a Noetherian
+  subspace whose finitely many irreducible components are singletons. Each set
+  is itself a countable witness for its closure points.
