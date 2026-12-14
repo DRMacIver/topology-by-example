@@ -19,4 +19,4 @@ The space is the [closed extension](../../operators/closed-extension.md) of the 
 
 ## Description
 
-The rigid tree layer is countable, totally disconnected and rigid, so its closed extension has a [dispersion point](../../theorems/closed-extension-dispersion-point.md) and is [rigid](../../theorems/closed-extension-rigid.md).
+The rigid tree layer is [totally separated](../rigid-tree-layer/totally-separated.md), hence totally disconnected, and [rigid](../rigid-tree-layer/rigid.md), so its closed extension has a [dispersion point](../../theorems/closed-extension-dispersion-point.md) and is [rigid](../../theorems/closed-extension-rigid.md).

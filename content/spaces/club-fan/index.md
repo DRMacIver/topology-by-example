@@ -18,4 +18,4 @@ Let $X = \omega_1 \sqcup \{a_0, a_1, a_2, \dots\}$: the countable ordinals toget
 
 ## Description
 
-Since the intersection of countably many closed unbounded sets is closed and unbounded, the club fan is a T₁ [P-space](p-space.md). Its apexes are not isolated, so it is not discrete; it is [not radial](radial.md), not locally connected, and [not countably metacompact](countably-metacompact.md), because the open neighbourhoods of the apexes always share an isolated point. It has [$\aleph_1$ points](cardinality-aleph-one.md).
+Since the intersection of countably many closed unbounded sets is closed and unbounded, the club fan is a [T₁](t1.md) [P-space](p-space.md). Its apexes are not isolated, so it is [not discrete](discrete.md). It is [not radial](radial.md) and [not locally connected](locally-connected.md), and it is [not countably metacompact](countably-metacompact.md), because open neighbourhoods of the countably many apexes always have an ordinal in common. It has [$\aleph_1$ points](cardinality-aleph-one.md).

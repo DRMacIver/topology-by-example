@@ -44,9 +44,11 @@ so none of the stronger covering properties holds.
 
 *Answer.* The Ellentuck space is
 [not countably metacompact](../spaces/ellentuck-topology/countably-metacompact.md):
-a family of decreasing closed sets of partial graphs, indexed by nonmeagre colour
-classes of functions $\mathbb{N} \to \mathbb{N}$, has no open enlargements with
-empty intersection. By the equivalence above,
+coding pairs of natural numbers as natural numbers and splitting Baire space into
+countably many nonmeagre classes $C_0, C_1, \dots$, the partial graphs that contain
+a tail of the graph of a function in $C_m$ for some $m \ge n$ form a decreasing
+sequence of closed sets with empty intersection, but any open sets containing them
+have a common point. By the equivalence above,
 [$\Omega$ is not countably metacompact either](../spaces/ellentuck-topology/results/van-douwen-omega-not-countably-metacompact.md).
 
 ## Why it matters here

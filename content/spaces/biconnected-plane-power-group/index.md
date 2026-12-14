@@ -16,13 +16,15 @@ forms:
 
 Fix an index set $I$ of cardinality $\mathfrak{c}$. The space is a subgroup $G$ of the product
 $(\mathbb{R}^2)^I$, closed under multiplication by rationals, with the subspace topology. It is
-the rational span of a countable dense seed together with $\mathfrak{c}$ further points added by a
-transfinite recursion of length $\mathfrak{c}$. In each coordinate the parabola $y = x^2 + 1$
-separates the plane, and the seed is chosen so that the rational span meets each such parabola
-only in a prescribed countable set of points whose colours, for any splitting of the seed, are
-eventually monochromatic. The points added during the recursion meet every separation of the
-product that a disconnection of a connected subset of $G$ would require, which forces any two
-nondegenerate connected subsets to meet.
+the rational span of a countable dense *seed* together with points added by a transfinite
+recursion of length $\mathfrak{c}$. In each coordinate the parabola $y = x^2 + 1$ separates the
+plane. Each coordinate $i \in I$ carries a colouring of the seed in two colours and finitely many
+*sign requests*, each naming a stage of the recursion and a side of the parabola. The seed is
+chosen so that, in every coordinate $i$, the only points of its rational span lying on the parabola
+at $i$ are seed points, all of one colour for the colouring carried by $i$. The recursion adds
+points that meet every disconnection of the group built so far, while preserving this property of
+the parabolas and honouring, on all but countably many coordinates, the sign requests that name
+the stage at which each point is added.
 
 ## Description
 
@@ -31,5 +33,5 @@ The group $G$ is [biconnected](biconnected.md), [Hausdorff](t2.md), [separable](
 dense in an uncountable product of planes, it is [not first countable](first-countable.md) and
 [not pseudocompact](pseudocompact.md), and it [has a nontrivial convergent
 sequence](has-nontrivial-convergent-sequence.md). It also has [uncountable
-tightness](countable-tightness.md) and contains a closed discrete subset of cardinality
-$\mathfrak{c}$.
+tightness](countable-tightness.md). It is a group under addition, and [admits a topological group
+structure](admits-topological-group-structure.md).

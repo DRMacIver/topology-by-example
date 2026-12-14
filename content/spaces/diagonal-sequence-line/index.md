@@ -25,8 +25,9 @@ lies eventually in $U$.
 ## Description
 
 Each point has a countable base of compact open neighbourhoods, the point together with a tail of
-its sequence, so the space is locally compact, first countable and zero-dimensional. The ground
-points are isolated, which makes it scattered. The topology refines the usual topology of the real
-line, so the space is submetrizable. The closed sets of labels $r(n, s)$ with $n > k$ decrease to
-the empty set, but no open sets containing them have empty intersection, so the space is not
-countably metacompact.
+its sequence, so the space is [locally compact](locally-compact.md), [first
+countable](first-countable.md) and [zero-dimensional](zero-dimensional.md). The ground points are
+isolated, which makes it [scattered](scattered.md). The topology refines the usual topology of the
+real line, so the space is [submetrizable](submetrizable.md). The closed sets of labels $r(n, s)$
+with $n > k$ decrease to the empty set, but no open sets containing them have empty intersection,
+so the space is [not countably metacompact](countably-metacompact.md).

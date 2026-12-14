@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: instance
 ---
-A set of fewer points than the alphabet is nowhere dense in $T$, so its closure is the same in both topologies. Hence the least size of a set accumulating at a point is the same as in $T$, and distinct points have distinct such sizes. $\blacksquare$
+A set with fewer points than the alphabet has the same closure in both topologies ([by the argument in the description](index.md)). The least size of a set accumulating at a word $x$ in $T$ is $\kappa(x)$, which is at most the size of the alphabet, so it is also the least size of a set accumulating at $x$ in this space. A homeomorphism preserves this number, and distinct words have distinct labels, so every homeomorphism is the identity. $\blacksquare$

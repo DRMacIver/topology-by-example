@@ -11,14 +11,23 @@ open refinement $\bigcup_n \mathcal{V}_n$ in which each family $\mathcal{V}_n$ i
 
 ## Proof
 
-Each continuous $f$ on $[0, \omega_1]$ has, for every $\eta > 0$, only finitely many jumps
-$|f(\alpha + 1) - f(\alpha)| > \eta$, and is uniformly approximated to within any $\delta > 0$ by
-a step function with rational values whose steps are at finitely many points where $f$ jumps.
-Given an open cover, each $f \in S$ lies in a member containing all points of $S$ uniformly
-within some $\rho_f$ of $f$. Choose a precision $n$, a rational step function within
-$1/(n+1)$ of $f$ with jump set $F$, and a threshold $k$ below the jumps of $f$ at $F$; for each
-such tuple fix one representative and take the open set of points of its member whose jumps at
-$F$ all exceed $1/(k+1)$. Grouping these sets by the countably many keys (precision, threshold,
-rational values) gives the layers. They cover $S$, and each layer is point-finite since a point
-$g$ lies only in sets whose $F$ is contained in the finite set of jumps of $g$ above
-$1/(k+1)$. $\blacksquare$
+Two facts about a continuous $f$ on $[0, \omega_1]$: for every $\eta > 0$ it has only finitely many
+*jumps* $|f(\alpha + 1) - f(\alpha)| > \eta$; and for every $\delta > 0$ it is within $\delta$
+everywhere of a step function with rational values whose steps occur at a finite set $F$ of
+points where $f$ jumps (that is, $f(\alpha + 1) \ne f(\alpha)$ for $\alpha \in F$). Both follow
+from compactness of $[0, \omega_1]$ and the fact that each initial segment $[0, \alpha]$ is clopen.
+
+Let $\mathcal{U}$ be an open cover of $S$. Each $f \in S$ lies in a member $U_f$ that contains every
+$g \in S$ within some $\rho_f > 0$ of $f$ at every point (an open set of the product contains a
+basic cylinder around $f$). Choose $n$ with $2/(n+1) < \rho_f$, a rational step function $\sigma$
+within $1/(n+1)$ of $f$ with step set $F$ as above, and $k$ with $1/(k+1)$ below the jumps of $f$
+at the points of $F$. Call $(n, k, \sigma)$, which determines $F$, the *tuple* of $f$. For each tuple
+that occurs fix one representative $h$, and let $O$ be the set of $g \in U_h$ whose jumps at all
+points of $F$ exceed $1/(k+1)$; this is open in $S$ and contains every $f$ with this tuple, since
+such $f$ is within $2/(n+1) < \rho_h$ of $h$.
+
+Group these open sets by the pair $(n, k)$ and the finite list of rational values of $\sigma$:
+there are countably many such keys, and the sets with a given key form one layer. The layers
+together cover $S$ and refine $\mathcal{U}$. Each layer is point-finite: a point $g$ lies only in sets
+whose step set $F$ is contained in the finite set of points where $g$ jumps by more than $1/(k+1)$,
+and once the key is fixed, $F$ determines the set. $\blacksquare$

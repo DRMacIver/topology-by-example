@@ -20,7 +20,8 @@ $U$, and, if $p \in U$, the complement $X \setminus U$ is countable.
 
 ## Description
 
-Countable sets are closed, so convergent sequences are eventually constant. Every neighbourhood of
-$p$ is dense, which makes every continuous real function constant, while the rays
-$(-\infty, y)$ and $[y, \infty)$ separate any two real points of $X \setminus \{p\}$; thus $p$ is a
-dispersion point. The space has cardinality $\mathfrak{c}$.
+[Countable sets are closed](countable-sets-closed.md), so convergent sequences are eventually
+constant. Every neighbourhood of $p$ is dense, which makes the space [not
+Hausdorff](t2.md) and [strongly connected](strongly-connected.md), while the rays $(-\infty, y)$
+and $[y, \infty)$ separate any two real points of $X \setminus \{p\}$; thus $p$ is a [dispersion
+point](has-dispersion-point.md). The space has [cardinality $\mathfrak{c}$](cardinality-c.md).
