@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2576
+resolution: literature_resolution
+side: consistent
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.WatsonSpecialAronszajnDiamond.op2576"
+forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B literature closure. Watson (1985, as reported in his chapter of Open Problems in
+  Topology, Problem 27): diamond_S for every stationary S implies that no special Aronszajn tree
+  is countably paracompact. Formalised from diamond for stationary systems, which gives diamond_S
+  for every stationary S through the constant system; the proof was written independently of
+  Watson's paper. Main-library theorem:
+  TopologyByExample.SpecialAronszajn.not_countablyParacompactSpace_of_diamondStat
+  (TopologyByExample/Theorems/SpecialAronszajnCountablyParacompact.lean). The other direction
+  (Fleissner: under MA + not CH special Aronszajn trees are countably paracompact) is not yet
+  formalised, so this is a half award.
