@@ -6,6 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.IncidenceExtension
+public import TopologyByExample.Theorems.IncidenceExtensionActions
 
 /-!
 # Orbits and the compact-open topology on the finite extension
@@ -24,36 +25,6 @@ open Set Topology TopologicalSpace
 namespace TopologyByExample.Spaces.Incidence.Model
 
 variable (M : Model) (I : Type) [Finite I]
-
-/-- A single core point and the finitely many extra points meet all orbits. -/
-public theorem finitelyManyOrbitsZ : FinitelyManyOrbitsSpace (M.Z I) := by
-  let rep : Option I → M.Z I
-    | none => M.core I (M.pt 1)
-    | some i => M.extra I i
-  refine ⟨Finite.of_surjective (fun i ↦ Quotient.mk (homeoOrbitSetoid (M.Z I)) (rep i)) ?_⟩
-  intro q
-  obtain ⟨z, rfl⟩ := Quotient.exists_rep q
-  rcases M.casesZ I z with ⟨x, rfl⟩ | ⟨i, rfl⟩
-  · obtain ⟨f, hf, _⟩ := M.sharpY.out (M.pt 1) x
-    refine ⟨none, Quotient.sound ⟨M.lift I f (Equiv.refl I), ?_⟩⟩
-    change M.lift I f _ (M.core I (M.pt 1)) = _
-    rw [M.lift_core, hf]
-  · exact ⟨some i, rfl⟩
-
-/-- The orbit of any extra point is the nonopen set of all extra points. -/
-public theorem notOpenOrbitsZ [Nonempty I] : ¬ OpenOrbitsSpace (M.Z I) := by
-  classical
-  intro h
-  let i := Classical.arbitrary I
-  apply M.not_open_extra I
-  convert h.out (M.extra I i) using 1
-  ext z
-  constructor
-  · rintro ⟨j, rfl⟩
-    exact ⟨M.lift I (Homeomorph.refl _) (Equiv.swap i j), by simp⟩
-  · rintro ⟨e, rfl⟩
-    obtain ⟨f, σ, rfl⟩ := M.exists_lift I e
-    exact ⟨σ i, (M.lift_extra I f σ i).symm⟩
 
 /-- The compact-open topology on homeomorphisms of the extension is discrete. -/
 public theorem discreteZ :
@@ -103,5 +74,22 @@ public theorem cogZ : CompactOpenHomeoGroup (M.Z I) := by
   let : TopologicalSpace (M.Z I ≃ₜ M.Z I) := compactOpenHomeoTopology (M.Z I)
   have : DiscreteTopology (M.Z I ≃ₜ M.Z I) := M.discreteZ I
   exact ⟨continuous_of_discreteTopology, continuous_of_discreteTopology⟩
+
+end TopologyByExample.Spaces.Incidence.Model
+
+namespace TopologyByExample.Spaces.Incidence.Model
+
+/-- The finite extension has the full action by translations and permutations. -/
+@[expose] public noncomputable def actionZ (M : Model) (I : Type) [Finite I] :
+    M.TranslationAction I (M.Z I) where
+  core := M.core I
+  extra := M.extra I
+  core_inj := M.core_inj I
+  extra_inj := M.extra_inj I
+  cases := M.casesZ I
+  lift := M.lift I
+  lift_core := M.lift_core I
+  lift_extra := M.lift_extra I
+  exists_lift := M.exists_lift I
 
 end TopologyByExample.Spaces.Incidence.Model
