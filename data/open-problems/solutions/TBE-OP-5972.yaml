@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5972
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5972.disproved
+notes: >-
+  Finite changes in the range act by homeomorphisms on Duncan’s space. Deleting
+  a sufficiently long late block takes the base point outside any prescribed
+  compact set. Thus its orbit witnesses discontinuity of compact-open inversion.
